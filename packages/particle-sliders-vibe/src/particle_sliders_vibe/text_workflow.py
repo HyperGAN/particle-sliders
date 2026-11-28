@@ -256,39 +256,20 @@ def load_frozen(source, root, identity, vibe):
     return pairs, rows
 
 
-def select_constant_text(host, judge, root, last_raw, checkpoints, off, progress):
-    """Choose a RAW at unit strength, then measure Anima's constant-alpha search."""
+def tune_constant_text(host, judge, root, raw, updates, off, progress):
+    """Tune constant strength on the completed fit's final RAW."""
     from lumen_studio.study.scalar_search import search_constant, verify_search
 
-    def activate(raw):
-        host.mixer.close()
-        return host.load_adapter("training", raw)
-
-    candidates = []
-    for i, check in enumerate(checkpoints):
-        step = check["updates"]
-        raw = (
-            last_raw if i == len(checkpoints) - 1 else root / f"raw-{step}.safetensors"
-        )
-        activate(raw)
-        row = compare(host, judge, RANK, off, 1.0, "constant")
-        candidates.append(dict(file=raw.name, updates=step, score=row))
-        progress(
-            "checkpoint", i + 1, len(checkpoints), f"Compared RAW{step} at strength 1"
-        )
-    eligible = [r for r in candidates if r["score"]["intact"]]
-    if not eligible:
-        raise ValueError("No intact RAW checkpoint at unit strength")
-    selected = max(eligible, key=lambda r: r["score"]["gain"])
-    raw = root / selected["file"]
-    config = activate(raw)
+    host.mixer.close()
+    config = host.load_adapter("training", raw)
+    if config["updates"] != updates:
+        raise ValueError("Final RAW update count differs from the fit budget")
     digest = sha256(raw.read_bytes()).hexdigest()
     write_json(
         root / "training-selection.json",
-        dict(candidates=candidates, selected=raw.name, raw_sha256=digest),
+        dict(selected=raw.name, updates=updates, raw_sha256=digest),
     )
-
-    probes = {1.0: selected["score"]}
+    probes = {}
 
     def score(alpha):
         if alpha not in probes:
@@ -300,6 +281,8 @@ def select_constant_text(host, judge, root, last_raw, checkpoints, off, progress
 
     trace = list(search_constant(score).items())
     measured = [(alpha, value) for alpha, value in trace if value is not None]
+    if not measured:
+        raise ValueError("No measured constant strength produced intact replies")
     alpha, gain = max(measured, key=lambda pair: (pair[1], -pair[0]))
     verify_search(trace, alpha)
     if gain <= 0:
@@ -308,7 +291,7 @@ def select_constant_text(host, judge, root, last_raw, checkpoints, off, progress
         root / "confirmation-selection.json",
         dict(raw_sha256=digest, alpha=alpha, trace=trace, prompts=CONFIRM),
     )
-    return raw, config, probes[alpha]
+    return config, probes[alpha]
 
 
 def train_vibe(
@@ -394,12 +377,12 @@ def train_vibe(
             (r, judge.measure(p, r)) for p, r in zip(prompts, baseline, strict=True)
         ]
 
-    progress("strength", 0, 12, "Generating baseline replies for strength selection")
-    off = baselines(RANK)
     constant = host.identity["model"] == "inkling-2-mini"
+    progress("strength", 0, 0 if constant else 12, "Generating baseline replies for strength selection")
+    off = baselines(RANK)
     if constant:
-        path, config, winner = select_constant_text(
-            host, judge, root, path, checks, off, progress
+        config, winner = tune_constant_text(
+            host, judge, root, path, steps, off, progress
         )
     else:
         board = []

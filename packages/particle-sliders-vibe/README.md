@@ -108,8 +108,7 @@ plan is saved before GPU admission. A prompt-only retry reuses completed batches
 from `prompt-rewrites/`. Set `INKLING_PROMPT_MODEL` to override Gemini Flash.
 Inkling generates matched replies and Jev scores the original phrase. The winning
 treatment’s stronger instruction supplies the positive target for stock EMPF
-training on the final attention block. Inkling
-ranks saved RAW checkpoints on matched unit-strength replies. It then calls
-Anima’s constant-strength search and verifies the full scalar trace before
+training on the final attention block. Inkling runs 448 updates on a 1,024-step
+optimizer schedule and uses the final RAW for Anima’s constant-strength search and verifies the full scalar trace before
 judging the reserved setting on separate held-out prompts. An intact, positive
 held-out gain and token replay are required for a successful run.

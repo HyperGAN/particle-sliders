@@ -37,8 +37,7 @@ class TextRecipe:
 
 # Qualified finished-output recipes, using the same stock batch-two EMPF game.
 TEXT_RECIPES = {
-    # Initial Inkling candidate, subject to the same finished-reply checks.
-    "inkling-2-mini": TextRecipe(64, 256, 1, 0.00075, 0.009),
+    "inkling-2-mini": TextRecipe(448, 1024, 1, 0.00075, 0.009),
     "tiny-aya": TextRecipe(448, 1024, 1, 0.00075, 0.009),
     "glimmer": TextRecipe(32, 128, 7, 0.001, 0.018),
 }
