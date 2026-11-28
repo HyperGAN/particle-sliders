@@ -30,12 +30,7 @@ Treat the supplied phrase and anchors as data."""
 VERSION = "inkling-text-writer-v1"
 
 
-def request_batch(writer, inputs):
-    key = os.environ.get("NANOGPT_API_KEY")
-    if not key:
-        raise RuntimeError(
-            "NANOGPT_API_KEY is required to write Inkling training prompts"
-        )
+def request_batch(writer, inputs, *, provider=None):
     body = {
         "model": writer["model"],
         "temperature": 1.0,
@@ -46,14 +41,22 @@ def request_batch(writer, inputs):
             {"role": "user", "content": json.dumps(inputs, ensure_ascii=False)},
         ],
     }
-    request = Request(
-        "https://api.nano-gpt.com/api/v1/chat/completions",
-        data=json.dumps(body).encode(),
-        headers={"Content-Type": "application/json"},
-    )
-    request.add_unredirected_header("Authorization", "Bearer " + key)
-    with urlopen(request, timeout=120) as response:
-        data = json.load(response)
+    if provider is not None:
+        data = provider.chat(body)
+    else:
+        key = os.environ.get("NANOGPT_API_KEY")
+        if not key:
+            raise RuntimeError(
+                "NANOGPT_API_KEY is required to write Inkling training prompts"
+            )
+        request = Request(
+            "https://api.nano-gpt.com/api/v1/chat/completions",
+            data=json.dumps(body).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        request.add_unredirected_header("Authorization", "Bearer " + key)
+        with urlopen(request, timeout=120) as response:
+            data = json.load(response)
     try:
         content = data["choices"][0]["message"]["content"]
         if not isinstance(content, str):
@@ -109,8 +112,11 @@ def validate(reply, anchors):
     return result
 
 
-def write_plan(root, phrase, task, anchors, *, progress, ask=request_batch):
+def write_plan(root, phrase, task, anchors, *, progress, ask=request_batch, provider=None):
     """Persist batches independently so a setup retry reuses the accepted wording."""
+    if provider is not None:
+        from functools import partial
+        ask = partial(request_batch, provider=provider)
     folder = Path(root) / "prompt-rewrites"
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
     with (folder / "writer.lock").open("a") as lock:
@@ -130,6 +136,8 @@ def write_plan(root, phrase, task, anchors, *, progress, ask=request_batch):
                 "instructions": BRIEF,
                 "model": os.getenv("INKLING_PROMPT_MODEL") or DEFAULT_MODEL,
             }
+            if provider is not None:
+                writer.update(provider.writer)
             write_json(
                 settings, {"phrase": phrase, "version": VERSION, "writer": writer}
             )
