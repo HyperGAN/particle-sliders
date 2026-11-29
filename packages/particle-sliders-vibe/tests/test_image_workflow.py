@@ -219,6 +219,31 @@ def test_failed_heldout_stops_before_any_slider_is_published(tmp_path, monkeypat
     assert not (tmp_path / "slider").exists()
 
 
+def test_interrupted_export_copy_preserves_previous_qualified_files(tmp_path, monkeypatch):
+    from particle_sliders_vibe.image_run import pin
+
+    run = SimpleNamespace(root=tmp_path, vibe="fog", host=SimpleNamespace(profile={"product": "test", "steps": 1}))
+    reader = SimpleNamespace(panel=lambda *args: {"status": "pass", "score": 1., "rows": {}})
+    monkeypatch.setattr(flow, "panel_cases", lambda *args: ({}, {}, {}))
+    monkeypatch.setattr(flow, "search", lambda *args: (0.25, [(0.25, 0.5)]))
+    path = tmp_path / "RAW.safetensors"
+    for suffix in (".safetensors", ".engine.json", ".scoped.json"):
+        path.with_suffix(suffix).write_bytes(b"qualified contents")
+    raw = pin(path)
+    flow.evaluate(run, raw, {"kept": {}}, reader, False)
+    dest = tmp_path / "slider"
+    previous = {p.name: p.read_bytes() for p in dest.iterdir()}
+
+    def interrupt(source, target):
+        target.write_bytes(b"partial")
+        raise OSError("interrupted copy")
+
+    monkeypatch.setattr(flow.shutil, "copyfile", interrupt)
+    with pytest.raises(OSError, match="interrupted copy"):
+        flow.evaluate(run, raw, {"kept": {}}, reader, False)
+    assert {p.name: p.read_bytes() for p in dest.iterdir()} == previous
+
+
 def test_image_grid_freezes_writer_and_rejects_cross_split_reuse(tmp_path, monkeypatch):
     from particle_sliders_vibe import scene_grid
     from particle_sliders_vibe.image_run import ImageRun
