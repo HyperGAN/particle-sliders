@@ -99,7 +99,7 @@ def install_routed_union(session, packets, weights):
     return install_residuals(plans)
 
 
-def routed_raw_provider(model, backend_names):
+def routed_raw_provider(model, backend_names, *, initialization_keys=("initialization",)):
     """A merge task for products whose native RAW exclusively owns routed leaves."""
     from .native import raw_identity, open_raw_union
     from .union import write_union
@@ -109,7 +109,7 @@ def routed_raw_provider(model, backend_names):
         # Different training seeds produce different fresh-initialization receipts.
         # Those receipts stay with the original leaves. They do not change the
         # deployed weights' architecture, source-lock, placement or base identity.
-        config = {k: v for k, v in spec["configuration"].items() if k != "initialization"}
+        config = {k: v for k, v in spec["configuration"].items() if k not in initialization_keys}
         return dict(spec, configuration=config)
 
     def merge(request):
