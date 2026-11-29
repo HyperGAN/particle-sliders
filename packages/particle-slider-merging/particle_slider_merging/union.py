@@ -1,8 +1,10 @@
 """Lossless routed union storage. Native loaders receive their original files."""
+
 from contextlib import ExitStack, contextmanager
 from hashlib import sha256
 import json
 import math
+import os
 from pathlib import Path
 import re
 import struct
@@ -76,8 +78,14 @@ def is_union(path):
 
 
 def _safe_name(name):
-    if (not isinstance(name, str) or name in ("", ".", "..") or "/" in name
-            or "\\" in name or "\0" in name or len(name.encode("utf8")) > 255):
+    if (
+        not isinstance(name, str)
+        or name in ("", ".", "..")
+        or "/" in name
+        or "\\" in name
+        or "\0" in name
+        or len(name.encode("utf8")) > 255
+    ):
         raise ValueError("invalid embedded native filename")
 
 
@@ -86,9 +94,14 @@ def _manifest(header, model):
     if not isinstance(raw, str):
         raise ValueError("expected a native particle union")
     value = json.loads(raw)
-    if (not isinstance(value, dict) or value.get("schema") != SCHEMA
-            or not isinstance(value.get("model"), str) or not value["model"]
-            or model is not None and value["model"] != model):
+    if (
+        not isinstance(value, dict)
+        or value.get("schema") != SCHEMA
+        or not isinstance(value.get("model"), str)
+        or not value["model"]
+        or model is not None
+        and value["model"] != model
+    ):
         raise ValueError("incompatible particle union model or schema")
     leaves = value.get("leaves")
     if not isinstance(leaves, list) or len(leaves) < 2:
@@ -110,8 +123,12 @@ def _manifest(header, model):
                 raise ValueError("invalid or duplicate native file record")
             names.add(name)
             tensor = header.get(digest, {})
-            if (tensor.get("dtype") != "U8" or not isinstance(tensor.get("shape"), list)
-                    or len(tensor["shape"]) != 1 or tensor["shape"][0] <= 0):
+            if (
+                tensor.get("dtype") != "U8"
+                or not isinstance(tensor.get("shape"), list)
+                or len(tensor["shape"]) != 1
+                or tensor["shape"][0] <= 0
+            ):
                 raise ValueError("invalid embedded native file tensor")
             used.add(digest)
     if set(header) != used | {"__metadata__"}:
@@ -162,22 +179,39 @@ def open_union(path, *, model=None):
 
 
 @contextmanager
-def open_rack(sources, *, model):
-    """Expand a native rack. Apply each signed strength to its own native controls."""
+def _expanded_sources(sources, model):
     with ExitStack() as stack:
-        result = []
-        cache = {}
+        result, cache = [], {}
         for path, outer in sources:
             outer = strength(outer)
             if not outer:
                 continue
             path = Path(path).resolve(strict=True)
             if path not in cache:
-                cache[path] = (stack.enter_context(open_union(path, model=model)) if is_union(path)
-                               else ((path, 1.),))
-            for source, inner in cache[path]:
-                result.append((source, strength(inner * outer)))
-        yield tuple(result)
+                if is_union(path):
+                    manifest = read_manifest(path, model=model)
+                    leaves = stack.enter_context(open_union(path, model=model))
+                    cache[path] = [
+                        (
+                            source,
+                            inner,
+                            tuple(source.parent / f["name"] for f in record["companions"]),
+                            manifest["cohort"],
+                        )
+                        for (source, inner), record in zip(leaves, manifest["leaves"], strict=True)
+                    ]
+                else:
+                    cache[path] = [(path, 1.0, (), None)]
+            for source, inner, sidecars, identity in cache[path]:
+                result.append((source, strength(inner * outer), sidecars, identity))
+        yield result
+
+
+@contextmanager
+def open_rack(sources, *, model):
+    """Expand a native rack. Apply each signed strength to its own native controls."""
+    with _expanded_sources(sources, model) as rack:
+        yield tuple((path, weight) for path, weight, _, _ in rack)
 
 
 def write_union(request, *, validate=None, companions=None):
@@ -197,18 +231,19 @@ def write_union(request, *, validate=None, companions=None):
         if source.get("sha256") and source["sha256"] != file_hash(path):
             raise ValueError("source file differs from merge request")
         sources.append((path, source["weight"]))
-    with open_rack(sources, model=model) as rack:
+    with _expanded_sources(sources, model) as rack:
         if len(rack) < 2:
             raise ValueError("at least two active sources are required")
         verified = {}
-        for path, weight in rack:
+        for path, weight, archived_companions, archived_identity in rack:
             if path not in verified:
-                identity = validate(path, model) if validate is not None else None
+                identity = validate(path, model) if validate is not None else archived_identity
                 comparable = _json(identity)
                 if cohort is not None and comparable != cohort:
                     raise ValueError("native adapter cohorts differ")
                 cohort = comparable
-                files = [path, *(companions(path) if companions is not None else ())]
+                sidecars = companions(path) if companions is not None else ()
+                files = [path, *dict.fromkeys([*archived_companions, *map(Path, sidecars)])]
                 records, names = [], set()
                 for item in files:
                     item = Path(item)
@@ -222,29 +257,45 @@ def write_union(request, *, validate=None, companions=None):
                 verified[path] = records
             records = verified[path]
             leaves.append({"file": records[0], "companions": records[1:], "weight": weight})
-        manifest = {"schema": SCHEMA, "model": model, "cohort": json.loads(cohort), "leaves": leaves}
+        manifest = {
+            "schema": SCHEMA,
+            "model": model,
+            "cohort": json.loads(cohort),
+            "leaves": leaves,
+        }
         header = {"__metadata__": {_METADATA_KEY: _json(manifest)}}
         offset = 0
         for digest, path in sorted(blobs.items()):
             size = path.stat().st_size
             if size <= 0:
                 raise ValueError("empty native adapter file")
-            header[digest] = {"dtype": "U8", "shape": [size], "data_offsets": [offset, offset + size]}
+            header[digest] = {
+                "dtype": "U8",
+                "shape": [size],
+                "data_offsets": [offset, offset + size],
+            }
             offset += size
         encoded = _json(header).encode()
         encoded += b" " * (-len(encoded) % 8)
         if len(encoded) > _HEADER_LIMIT:
             raise ValueError("union metadata exceeds the safetensors header limit")
         output = Path(request["output"])
-        with output.open("xb") as out:
-            out.write(struct.pack("<Q", len(encoded)))
-            out.write(encoded)
-            for digest, path in sorted(blobs.items()):
-                with path.open("rb") as src:
-                    if _copy_hash(src, out) != digest:
-                        raise ValueError("native input changed during merge")
-    with open_union(output, model=model) as restored:
-        if len(restored) != len(leaves):
-            raise ValueError("native contribution count changed during export")
-    return {"method": "exact_native_union", "scores": {}, "leaf_count": len(leaves),
-            "unique_files": len(blobs)}
+        with TemporaryDirectory(dir=output.parent, prefix=".union-") as scratch:
+            pending = Path(scratch) / "union.safetensors"
+            with pending.open("xb") as out:
+                out.write(struct.pack("<Q", len(encoded)))
+                out.write(encoded)
+                for digest, path in sorted(blobs.items()):
+                    with path.open("rb") as src:
+                        if _copy_hash(src, out) != digest:
+                            raise ValueError("native input changed during merge")
+            with open_union(pending, model=model) as restored:
+                if len(restored) != len(leaves):
+                    raise ValueError("native contribution count changed during export")
+            os.link(pending, output)
+    return {
+        "method": "exact_native_union",
+        "scores": {},
+        "leaf_count": len(leaves),
+        "unique_files": len(blobs),
+    }
