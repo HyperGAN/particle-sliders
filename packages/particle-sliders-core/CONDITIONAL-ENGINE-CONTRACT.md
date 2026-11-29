@@ -1,7 +1,7 @@
 # Conditional ParticleGAN engine
 
 `ConditionalParticleGAN` owns the shared adversarial response game, optimizer state,
-private sampling streams and exact continuation. Current core 0.15.3 uses exact
+private sampling streams and exact continuation. Current core 0.15.4 uses exact
 released ParticleGAN 0.12.0. For the explanation and equations, see
 [teacher/student training](../../docs/math.md); for model usage, see the
 [product repositories](../../docs/products.md).

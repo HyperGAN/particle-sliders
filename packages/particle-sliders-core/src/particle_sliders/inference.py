@@ -250,6 +250,15 @@ def read_inference(path):
 def open_inference(artifact, *, options=None, backend=None, operation='render', strength=1.,
                    references=False, output_type=None, native_request=None):
     """Open an export using only native local options; never reconstruct training."""
+    if isinstance(artifact, (str, Path)) and Path(artifact).suffix == '.safetensors':
+        from particle_slider_merging.union import is_union
+        if is_union(artifact):
+            from particle_slider_merging.task import open_merged_inference
+            request = dict(options=options or {}, operation=operation, strength=strength,
+                           references=references, output_type=output_type, native_request=native_request)
+            if backend is not None:
+                request['backend'] = backend
+            return open_merged_inference(artifact, **request)
     packet = read_inference(artifact) if isinstance(artifact, (str, Path)) else deepcopy(artifact)
     spec = _validate_packet(packet)
     descriptor = spec.as_dict()

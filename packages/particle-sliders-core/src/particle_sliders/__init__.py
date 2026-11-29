@@ -53,7 +53,7 @@ def __dir__():
     return sorted(set(globals()) | set(_EXPORTS))
 
 
-__version__ = "0.15.3"
+__version__ = "0.15.4"
 
 __all__ = [
     "BISPFGame",

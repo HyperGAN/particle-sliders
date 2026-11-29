@@ -1,6 +1,6 @@
 # ParticleGAN compatibility
 
-Core 0.15.3 runs on the published `particlegan==0.12.0` wheel. The shared
+Core 0.15.4 runs on the published `particlegan==0.12.0` wheel. The shared
 engine is `particle_sliders.engine` (`ConditionalParticleGAN`,
 `validate_engine_domain`, `engine_options`). Its `engine_release.json` manifest
 binds the installed ParticleGAN Python files to wheel SHA-256

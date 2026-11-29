@@ -12,7 +12,13 @@ import torch
 from torch import nn
 from safetensors import safe_open
 from safetensors.torch import load_file, save_file
-from particle_sliders.routed_mixer import Branch, Mixer
+try:
+    from particle_sliders.routed_mixer import Branch, Mixer
+except ModuleNotFoundError as exc:
+    if exc.name != "particle_sliders.routed_mixer":
+        raise
+    # Earlier 0.15.3 training environments carry the same native mixer in Anima.
+    from lumen_studio.particles import Branch, Mixer
 from particle_sliders.weight_policy import require_no_weight_ema
 from particle_sliders.backends import PreparedResponse, ResponseRow
 from particle_sliders.engine import ConditionalParticleGAN
@@ -48,10 +54,10 @@ TEXT_RECIPES = {
 def require_formulation():
     if (
         version("particlegan") != "0.12.0"
-        or version("particle-sliders-core") != "0.15.3"
+        or version("particle-sliders-core") not in ("0.15.3", "0.15.4")
     ):
         raise RuntimeError(
-            "Text vibes require ParticleGAN 0.12.0 and particle-sliders-core 0.15.3"
+            "Text vibes require ParticleGAN 0.12.0 and particle-sliders-core 0.15.3 or 0.15.4"
         )
 
 
@@ -207,11 +213,18 @@ class TextModel:
         schedules = self.profiles if profiles is None else profiles
         with ExitStack() as stack:
             stack.enter_context(self.mixer.scales(strengths))
-            if any(schedules.get(key, "constant") != "constant" for key in strengths):
+            unions = [adapter.particles for key in strengths
+                      if (adapter := self.mixer.adapters.get(key)) is not None
+                      and getattr(adapter.particles, "has_schedule", False)]
+            for clouds in unions:
+                stack.callback(clouds.set_position, 0)
+            if unions or any(schedules.get(key, "constant") != "constant" for key in strengths):
                 position = 0
 
                 def apply_schedule(module, args):
                     nonlocal position
+                    for clouds in unions:
+                        clouds.set_position(position)
                     for key, strength in strengths.items():
                         self.mixer.strengths[key] = strength * token_gain(
                             schedules.get(key, "constant"), position
@@ -244,6 +257,12 @@ class TextModel:
     def load_adapter(self, key, path):
         with safe_open(path, framework="pt", device="cpu") as file:
             meta = json.loads((file.metadata() or {}).get("text_vibe", "{}"))
+        from .text_merge import UNION_FORMAT, load_union
+        if meta.get("format") == UNION_FORMAT:
+            adapter, meta = load_union(path, self.identity, self.tower)
+            self.mixer.add(key, adapter.to(self.device))
+            self.profiles[key] = "constant"
+            return meta
         if (
             meta.get("format") != FORMAT
             or meta.get("identity") != self.identity
