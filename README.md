@@ -70,7 +70,7 @@ objective and the search metric.
 
 ## Shared core
 
-Current core **0.15.4** requires Python 3.11+, PyTorch 2.6–2.x and exact
+Current core **0.15.5** requires Python 3.11+, PyTorch 2.6–2.x and exact
 **`particlegan==0.12.0`**. Products pin reviewed source commits and retain their
 own compatible native environments.
 

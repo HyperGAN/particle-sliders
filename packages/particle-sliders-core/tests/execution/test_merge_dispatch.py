@@ -110,3 +110,26 @@ def test_legacy_companion_registrations_get_a_callable_probe(tmp_path, monkeypat
     assert any(v["model"] == "available" for v in result["providers"])
     broken = next(v for v in result["unavailable"] if v["model"] == "broken")
     assert "absent_merge_dependency" in broken["reason"]
+
+
+def test_hung_legacy_import_expires_within_one_runtime_deadline(tmp_path, monkeypatch):
+    from particle_sliders.execution import merge as dispatch
+
+    # The registry handshake consumes part of the deadline before legacy imports start.
+    times = iter((0.0, 72.0))
+    monkeypatch.setattr(dispatch, "monotonic", lambda: next(times))
+    calls = []
+
+    def run(args, **kwargs):
+        calls.append(kwargs["timeout"])
+        if len(calls) == 1:
+            return subprocess.CompletedProcess(
+                args, 0, '{"schema":"particle-slider-merge-providers-v1","providers":[]}', ""
+            )
+        raise subprocess.TimeoutExpired(args, kwargs["timeout"])
+
+    monkeypatch.setattr(dispatch.subprocess, "run", run)
+    result, error = dispatch._discovery("/runtime/bin/python")
+    assert result == {}
+    assert calls == [90, 18]
+    assert error == "provider discovery timed out after 90s in /runtime/bin/python"

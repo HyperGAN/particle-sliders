@@ -9,6 +9,11 @@ from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from time import monotonic
+
+
+# Cold torch imports during concurrent jobs can take tens of seconds on shared hosts.
+_DISCOVERY_TIMEOUT = 90
 
 
 def _runtime_models():
@@ -39,12 +44,13 @@ def _runtime_models():
 
 
 def _discovery(python):
+    deadline = monotonic() + _DISCOVERY_TIMEOUT
     try:
         proc = subprocess.run(
             [python, "-m", "particle_slider_merging.task", "--list"],
             capture_output=True,
             text=True,
-            timeout=20,
+            timeout=_DISCOVERY_TIMEOUT,
             check=False,
         )
         if proc.returncode:
@@ -60,13 +66,15 @@ def _discovery(python):
                 [python, str(Path(__file__).with_name("merge_probe.py"))],
                 capture_output=True,
                 text=True,
-                timeout=20,
+                timeout=max(0, deadline - monotonic()),
                 check=True,
             )
             response = json.loads(verified.stdout)
         if not all(isinstance(response[k], list) for k in ("providers", "unavailable")):
             raise ValueError("invalid merge discovery result")
         return response, None
+    except subprocess.TimeoutExpired:
+        return {}, f"provider discovery timed out after {_DISCOVERY_TIMEOUT:g}s in {python}"
     except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError) as exc:
         return {}, str(exc)
 
