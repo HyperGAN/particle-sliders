@@ -129,7 +129,7 @@ train both exports. The weights below are the same signed strengths that the
 runtime receives when sampling a rack.
 
 ```sh
-particle-slider merge --model tiny-aya --source first.safetensors 1 --source second.safetensors -0.5 --output blend.safetensors
+particle-slider merge --model tiny-aya --slider first.safetensors 1 --slider second.safetensors -0.5 --out blend.safetensors
 particle-text-vibe --model tiny-aya --snapshot "$MODEL_SNAPSHOT" --prompt "Name three colors in a garden." --adapter blend.safetensors --strength 1
 ```
 
