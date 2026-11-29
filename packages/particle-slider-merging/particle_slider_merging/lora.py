@@ -149,7 +149,7 @@ def _shared_layout(adapters, model):
                         unet_namespaces.add("comfy")
                     elif name.startswith(("lora_unet_input_blocks_", "lora_unet_output_blocks_", "lora_unet_middle_block_")):
                         unet_namespaces.add("sgm")
-                    elif name.startswith("lora_unet_"):
+                    elif name.startswith(("lora_unet_down_blocks_", "lora_unet_up_blocks_", "lora_unet_mid_block_")):
                         unet_namespaces.add("diffusers")
             if len(unet_namespaces) > 1:
                 raise ValueError("Use matching SDXL target namespaces across U-Net projections")
