@@ -4,6 +4,7 @@ import re
 import shutil
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import torch
 from PIL import Image, ImageDraw, ImageFont
@@ -236,15 +237,21 @@ def evaluate(run, raw, teachers, reader, measure):
     dest.mkdir(exist_ok=True)
     slug = re.sub(r"[^\w-]+", "-", run.vibe).strip("-") or "slider"
     target = dest / (slug + ".safetensors")
-    for suffix in (".safetensors", ".engine.json", ".scoped.json"):
-        shutil.copyfile(Path(raw["path"]).with_suffix(suffix), target.with_suffix(suffix))
-    sheet(
-        [(c, off[c], on[c]) for c in off],
-        dest / "samples.jpg",
-        product=run.host.profile["product"],
-        vibe=run.vibe,
-        alpha=alpha,
-    )
+    # Stage the complete copies before replacing published files. A failed
+    # write during a rerun must leave the preceding qualified export usable.
+    with TemporaryDirectory(dir=dest, prefix=".export-") as directory:
+        staging = Path(directory)
+        for suffix in (".safetensors", ".engine.json", ".scoped.json"):
+            shutil.copyfile(Path(raw["path"]).with_suffix(suffix), staging / target.with_suffix(suffix).name)
+        sheet(
+            [(c, off[c], on[c]) for c in off],
+            staging / "samples.jpg",
+            product=run.host.profile["product"],
+            vibe=run.vibe,
+            alpha=alpha,
+        )
+        for path in staging.iterdir():
+            path.replace(dest / path.name)
     write_json(
         dest / "use.json",
         dict(

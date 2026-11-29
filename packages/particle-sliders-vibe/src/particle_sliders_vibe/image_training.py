@@ -1,13 +1,62 @@
 """Train from immutable fields with the product's stock ParticleGAN implementation."""
 import os
 from importlib.metadata import version
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import torch
 
-from . import digest, read_json, write_json
+from . import digest, file_digest, read_json, write_json
 from .image_run import pin
 from .image_targets import TrainingRows, save_tensors
 
 UPDATES, HORIZON, SEED = 448, 1024, 1
+
+
+def export_raw(adapter, path, **provenance):
+    # The product exporter requires a fresh path. Compare an interrupted export
+    # with the weights reconstructed from the final FULL before adopting it.
+    with TemporaryDirectory(dir=path.parent) as directory:
+        candidate = Path(directory) / path.name
+        adapter.export(candidate, **provenance)
+        try:
+            os.link(candidate, path)
+        except FileExistsError:
+            if file_digest(candidate) != file_digest(path):
+                raise ValueError("existing RAW differs from the final checkpoint") from None
+    return pin(path)
+
+
+def export_sidecars(manifest, raw_hash, initialization):
+    return {
+        ".engine.json": dict(**manifest, regularizer_calls=manifest["updates"], sha256=raw_hash),
+        ".scoped.json": dict(initialization=initialization, sha256=raw_hash),
+    }
+
+
+def verify_finished(done, path, manifest, fingerprint):
+    saved = read_json(done)
+    if saved["manifest"] != fingerprint or saved["raw"] != pin(path):
+        raise ValueError("frozen adapter changed")
+    if "sidecars" in saved:
+        hashes = {suffix: file_digest(path.with_suffix(suffix)) for suffix in (".engine.json", ".scoped.json")}
+        if hashes != saved["sidecars"]:
+            raise ValueError("frozen adapter sidecars changed")
+    else:
+        # A 0.3.0 receipt pinned only the RAW. Validate the original sidecars
+        # against the fit's recorded recipe and initialization.
+        init_path = path.parent / "initialization.json"
+        if init_path.exists():
+            initialization = read_json(init_path)
+        else:
+            checkpoint = torch.load(path.parent / "FULL.pt", map_location="cpu", weights_only=False)
+            if checkpoint["manifest"] != fingerprint:
+                raise ValueError("checkpoint belongs to a different training manifest")
+            initialization = checkpoint["initialization"]
+        expected = export_sidecars(manifest, saved["raw"]["sha256"], initialization)
+        for suffix, contents in expected.items():
+            if read_json(path.with_suffix(suffix)) != contents:
+                raise ValueError("frozen adapter sidecars changed")
+    return saved["raw"]
 
 
 def check_checkpoint(run, reader, step, fingerprint):
@@ -64,10 +113,7 @@ def train(run, shards, reader):
     raw_path = root / f"RAW{UPDATES}.safetensors"
     done = root / "finished.json"
     if done.exists():
-        saved = read_json(done)
-        if saved["manifest"] != fingerprint or saved["raw"] != pin(raw_path):
-            raise ValueError("frozen adapter changed")
-        return saved["raw"]
+        return verify_finished(done, raw_path, manifest, fingerprint)
 
     rows = TrainingRows(host, shards)
     ckpt = root/"FULL.pt"
@@ -107,11 +153,14 @@ def train(run, shards, reader):
         calls = game.opt_d.state_dict()["regularizer"]["record"]["calls"]
         if calls != UPDATES or game.completed_steps != UPDATES:
             raise RuntimeError("training update/regularizer accounting differs from declared budget")
-        adapter.export(raw_path, model_identity=host.runtime.identity,
-                       normalization=dict(profile=host.raw_profile,ema_decay=None), manifest_hash=fingerprint, step=UPDATES)
-        raw = pin(raw_path)
-        write_json(raw_path.with_suffix(".engine.json"),dict(**manifest,regularizer_calls=calls,sha256=raw["sha256"]))
-        write_json(raw_path.with_suffix(".scoped.json"),dict(initialization=report,sha256=raw["sha256"]))
-        write_json(done,dict(manifest=fingerprint,raw=raw))
+        raw = export_raw(adapter, raw_path, model_identity=host.runtime.identity,
+                         normalization=dict(profile=host.raw_profile, ema_decay=None),
+                         manifest_hash=fingerprint, step=UPDATES)
+        hashes = {}
+        for suffix, contents in export_sidecars(manifest, raw["sha256"], report).items():
+            path = raw_path.with_suffix(suffix)
+            write_json(path, contents)
+            hashes[suffix] = file_digest(path)
+        write_json(done, dict(manifest=fingerprint, raw=raw, sidecars=hashes))
     rows.load.cache_clear()
     return raw
