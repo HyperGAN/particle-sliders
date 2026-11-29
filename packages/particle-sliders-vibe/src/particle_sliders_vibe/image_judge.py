@@ -1,27 +1,22 @@
-"""Anima's typed image questions, two-order diversity score and durable readings."""
+"""Score matched scenes with durable provider readings."""
+
 import base64
-from concurrent.futures import ThreadPoolExecutor
 import fcntl
+import json
+import os
+import time
+from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from http.client import HTTPException
-from itertools import combinations
-import json
-import math
-import os
 from pathlib import Path
 from statistics import fmean
-import time
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from . import canonical, digest, read_json, write_json
-from . import image_questions, image_score as ws
+from . import canonical, digest, image_questions, read_json, write_json
+from . import image_score as ws
 
 JEV = "typesafe/jev-1.14"
-
-
-class Unmeasured(RuntimeError):
-    """The provider has not supplied the required measurement."""
 
 
 def raw_image(ref):
@@ -31,132 +26,196 @@ def raw_image(ref):
     return raw
 
 
+def answers(body, questions):
+    replies = body.get("answers") if isinstance(body, dict) else None
+    if not isinstance(replies, dict) or replies.keys() != questions.keys():
+        return None
+    values = {}
+    for name, question in questions.items():
+        kind = question["type"]
+        reply = replies[name]
+        if not isinstance(reply, dict) or reply.get("type", kind) != kind:
+            return None
+        value = reply.get(kind)
+        bound = len(question["criteria"]) - 1 if kind == "score" else 1
+        if bound < 1 or type(value) not in (int, float) or not 0 <= value <= bound:
+            return None
+        values[name] = value / bound
+    return values
+
+
 class Reader:
-    def __init__(self, root, phrase):
+    def __init__(self, root, phrase, provider=None):
         self.root = Path(root) / "readings"
         self.root.mkdir(parents=True, exist_ok=True)
         self.asked = image_questions.build(phrase)
+        self.provider = provider
 
     def decide(self, images, model, state, questions):
-        binding = dict(model=model, state=state, questions=questions, endpoint=ws.URL,
-                       images=[sha256(raw).hexdigest() for raw in images])
+        if self.provider is not None:
+            role = "quality" if model == ws.MODEL else "judge"
+            values = self.provider.decide(role, images, state, questions)
+            if (
+                isinstance(values, dict)
+                and values.keys() == questions.keys()
+                and all(type(v) in (float, int) and 0 <= v <= 1 for v in values.values())
+            ):
+                return values
+            return None
+
+        binding = dict(
+            model=model,
+            state=state,
+            questions=questions,
+            endpoint=ws.URL,
+            images=[sha256(raw).hexdigest() for raw in images],
+        )
         key = digest(binding)
         with (self.root / (key + ".lock")).open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
-            for i in range(12):
-                receipt = self.root / f"{key}.{i}.json"
-                if receipt.exists():
-                    result = read_json(receipt)
+            receipt = self.root / (key + ".json")
+            # Earlier releases stored numbered attempt receipts. Reuse successful
+            # decisions without making previous refusals or auth failures permanent.
+            for saved in (receipt, *(self.root / f"{key}.{n}.json" for n in range(12))):
+                if saved.is_file():
+                    result = read_json(saved)
                     if result["binding"] != binding or result["body_sha256"] != digest(result["body"]):
                         raise ValueError("judge receipt identity changed")
-                else:
-                    pending = receipt.with_suffix(".pending")
-                    if pending.exists():
-                        # A prior worker exited without receiving a result. Its immutable
-                        # attempt is unmeasured. Request a fresh independent reading.
-                        interrupted = {"delivery":"unknown"}
-                        write_json(receipt, dict(binding=binding, status=0, body=interrupted,
-                                                 body_sha256=digest(interrupted)))
-                        pending.unlink()
-                        continue
-                    secret = os.environ.get("NANOGPT_API_KEY")
-                    if not secret:
-                        raise Unmeasured("NANOGPT_API_KEY is required to score new images")
-                    parts = [state]
-                    for n, raw in enumerate(images, 1):
-                        uri = "data:image/png;base64," + base64.b64encode(raw).decode("ascii")
-                        parts.extend([f"image_{n}:", {"type":"image_url","image_url":{"url":uri}}])
-                    request = Request(ws.URL, data=canonical(dict(model=model, state=parts, questions=questions)).encode(),
-                                      headers={"Content-Type":"application/json"})
-                    request.add_unredirected_header("Authorization", "Bearer " + secret)
-                    write_json(pending, binding)
-                    try:
-                        with urlopen(request, timeout=120) as response:
-                            body = json.load(response)
-                        status = 200
-                    except HTTPError as error:
-                        status = error.code
-                        body = {"http_status":status}
-                        error.close()
-                    except (OSError, HTTPException, ValueError) as error:
-                        status, body = 0, {"delivery":"unknown","error_type":type(error).__name__}
-                    result = dict(binding=binding, status=status, body=body, body_sha256=digest(body))
-                    write_json(receipt, result)
-                    pending.unlink()
-                if result["status"] == 200:
-                    body = result["body"]
-                    if set(body.get("answers", {})) == set(questions):
-                        values = {}
-                        for name, question in questions.items():
-                            kind = question["type"]
-                            answer = body["answers"][name]
-                            value = answer.get(kind)
-                            bound = len(question["criteria"])-1 if kind == "score" else 1
-                            if answer.get("type",kind) != kind or type(value) not in (int,float) or not 0 <= value <= bound:
-                                break
-                            values[name] = value / bound
-                        if len(values) == len(questions):
+                    if result["status"] == 200:
+                        values = answers(result["body"], questions)
+                        if values is not None:
                             return values
-                elif result["status"] not in (0, 408, 429, 500, 502, 503, 504):
-                    raise Unmeasured(f"judge returned HTTP {result['status']} in {receipt}")
-                if i < 11 and not (self.root/f"{key}.{i+1}.json").exists():
-                    time.sleep(min(30, 2**i))
-        raise Unmeasured(f"no valid response for {key}")
+
+            secret = os.environ.get("NANOGPT_API_KEY")
+            if not secret:
+                raise RuntimeError("NANOGPT_API_KEY is required to score new images")
+            parts = [state]
+            for n, raw in enumerate(images, 1):
+                uri = "data:image/png;base64," + base64.b64encode(raw).decode("ascii")
+                parts.extend([f"image_{n}:", {"type": "image_url", "image_url": {"url": uri}}])
+            request = Request(
+                ws.URL,
+                data=canonical(dict(model=model, state=parts, questions=questions)).encode(),
+                headers={"Content-Type": "application/json"},
+            )
+            request.add_unredirected_header("Authorization", "Bearer " + secret)
+            for attempt in range(12):
+                try:
+                    with urlopen(request, timeout=120) as response:
+                        body = json.load(response)
+                    values = answers(body, questions)
+                    if values is not None:
+                        write_json(
+                            receipt, dict(binding=binding, status=200, body=body, body_sha256=digest(body))
+                        )
+                        return values
+                except HTTPError as error:
+                    if error.code == 422:
+                        error.close()
+                        return None
+                    if error.code not in (408, 429, 500, 502, 503, 504):
+                        raise
+                    error.close()
+                except (OSError, HTTPException, ValueError):
+                    pass
+                if attempt < 11:
+                    time.sleep(min(30, 2**attempt))
+            return None
 
     def ask(self, images, which):
         question = self.asked[which]
-        return self.decide(images, JEV, question["state"], question["questions"])
+        result = self.decide(images, JEV, question["state"], question["questions"])
+        return result[which if which == "effect" else "matched"] if result is not None else None
 
-    def broken(self, ref):
-        return fmean(fmean(self.decide([piece], ws.MODEL, ws.STATE, ws.QUESTIONS)["broken_drawing"]
-                           for piece in pieces) for pieces in ws.tiles(ref["path"]))
+    def single(self, ref):
+        from .image_integrity import check
 
-    def measure(self, off, on, *, teacher=False):
-        a,b = raw_image(off),raw_image(on)
-        paired = self.ask([a,b],"pair")
-        original = self.ask([a,a],"effect")["effect"]
-        effect = self.ask([a,b],"effect")["effect"]
-        broken,off_broken = self.broken(on),self.broken(off)
-        figure = self.ask([b],"figure")["figure"]
-        recolored = self.ask([a,b],"recolor")["recolored"]
-        quality = ws.quality(broken, off_broken, paired["one_figure"], figure)
-        row = dict(off=off,on=on,original=original,effect=effect,broken=broken,off_broken=off_broken,
-                   figure=figure,recolored=recolored,quality=quality,case=ws.score_case(effect,original,quality,recolored),**paired)
-        if teacher:
-            row["separate"] = self.ask([a,b],"separate")["separate"]
-        return row
+        raw = raw_image(ref)
+        effect = self.ask([raw], "effect")
+        integrity = check(self, raw)
+        readings = []
+        if effect is not None and integrity["status"] == "pass":
+            for pieces in ws.tiles(ref["path"]):
+                values = [self.decide([piece], ws.MODEL, ws.STATE, ws.QUESTIONS) for piece in pieces]
+                if any(v is None for v in values):
+                    return dict(effect=effect, structure=integrity, broken=None)
+                readings.append(fmean(v["broken_drawing"] for v in values))
+        return dict(effect=effect, structure=integrity, broken=fmean(readings) if readings else None)
 
-    def repeat(self, pair, on):
-        left,right = [raw_image(on[c]) for c in pair]
-        return dict(cases=list(pair),repeat=fmean(self.ask(order,"repeat")["repeat"]
-                                                  for order in ([left,right],[right,left])))
+    def measure(self, off, on, baseline):
+        candidate = self.single(on)
+        states = [row["structure"]["status"] for row in (baseline, candidate)]
+        before, after = baseline["effect"], candidate["effect"]
+        broken, off_broken = candidate["broken"], baseline["broken"]
+        status = "fail" if "fail" in states else "unmeasured"
+        score = quality = None
+        if states == ["pass", "pass"] and None not in (before, after, broken, off_broken):
+            matched = self.ask([raw_image(off), raw_image(on)], "pair")
+            if matched is not None:
+                quality = min(
+                    1 - broken, 1 - off_broken, matched, max(0.0, 1 - max(0.0, broken - off_broken) / ws.SPAN)
+                )
+                status = "pass" if quality >= 0.5 else "fail"
+                score = (after - before) * quality
+        return dict(
+            off=off,
+            on=on,
+            original=before,
+            effect=after,
+            broken=broken,
+            off_broken=off_broken,
+            quality=quality,
+            case=score,
+            status=status,
+            structure=candidate["structure"],
+        )
 
-    def panel(self, off, on):
-        with ThreadPoolExecutor(12) as pool:
-            futures = {c:pool.submit(self.measure,off[c],on[c]) for c in off}
-            repeat = [pool.submit(self.repeat,p,on) for p in combinations(off,2)]
-            rows = {c:f.result() for c,f in futures.items()}
-            pairs = [f.result() for f in repeat]
-        summary = ws.summarize({c:r["case"] for c,r in rows.items()},pairs)
-        working = sum(r["quality"] >= .5 and r["recolored"] < .5 and ws.effect(r["effect"],r["original"]) >= .5 for r in rows.values())
-        return dict(**summary,working=working,rows=rows,pairs=pairs)
+    def panel(self, off, on, baselines):
+        with ThreadPoolExecutor(8) as pool:
+            futures = {c: pool.submit(self.measure, off[c], on[c], baselines[c]) for c in off}
+            rows = {c: f.result() for c, f in futures.items()}
+        states = [r["status"] for r in rows.values()]
+        status = "fail" if "fail" in states else "unmeasured" if "unmeasured" in states else "pass"
+        scores = [r["case"] for r in rows.values()]
+        score = fmean(scores) if None not in scores else None
+        return dict(
+            status=status,
+            score=score,
+            working=sum(r["status"] == "pass" and r["case"] > 0 for r in rows.values()),
+            rows=rows,
+        )
 
 
-def read_candidates(root, phrase, candidates):
-    path = Path(root)/"judgments"/f"{candidates['scene']}-{candidates['attempt']}.json"
+def read_candidates(root, reader, candidates):
+    path = Path(root) / "judgments" / f"{candidates['scene']}-{candidates['attempt']}.json"
     binding = digest(candidates)
     if path.exists():
         saved = read_json(path)
         if saved["candidates"] != binding:
             raise ValueError("candidate images changed after judgment")
         return saved
-    reader = Reader(root, phrase)
-    with ThreadPoolExecutor(3) as pool:
-        jobs = [pool.submit(reader.measure,candidates["neutral"],t["image"],teacher=True)
-                for t in candidates["options"]]
-        options = [dict(**t,reading=j.result()) for t,j in zip(candidates["options"],jobs)]
-    eligible = [o for o in options if o["reading"]["case"] >= .35 and o["reading"]["separate"] < .5]
-    selected = max(eligible,key=lambda o:o["reading"]["case"]) if eligible else None
-    result = dict(candidates=binding, options=options, chosen=selected)
-    write_json(path,result)
+    baseline = reader.single(candidates["neutral"])
+    options = []
+    if (
+        baseline["structure"]["status"] == "pass"
+        and baseline["effect"] is not None
+        and baseline["effect"] <= 0.5
+        and baseline["broken"] is not None
+        and baseline["broken"] < 0.5
+    ):
+        with ThreadPoolExecutor(3) as pool:
+            jobs = [
+                pool.submit(reader.measure, candidates["neutral"], t["image"], baseline)
+                for t in candidates["options"]
+            ]
+            options = [dict(**t, reading=j.result()) for t, j in zip(candidates["options"], jobs)]
+    unmeasured = (
+        baseline["structure"]["status"] == "unmeasured"
+        or baseline["structure"]["status"] == "pass"
+        and None in (baseline["effect"], baseline["broken"])
+        or any(o["reading"]["status"] == "unmeasured" for o in options)
+    )
+    result = dict(candidates=binding, baseline=baseline, options=options, unmeasured=unmeasured)
+    if not unmeasured:
+        write_json(path, result)
     return result

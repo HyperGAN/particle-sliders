@@ -4,7 +4,7 @@ from .image_judge import JEV
 DEFECTS = {
     "no_readable_image": (
         "Has the render collapsed largely into texture, color, glare or noise, so a recognizable "
-        "figure and coherent illustration are missing? A readable fantasy figure or a dim scene is normal."
+        "scene or subject is missing? Deliberate abstraction and dim lighting are normal."
     ),
     "split_or_duplication": (
         "Does the candidate visibly break into separate panels or repeat the main character "
@@ -46,7 +46,7 @@ def check(reader, image):
         return {"status": "unmeasured", "checks": None}
     details = None
     for name, probability in list(checks.items()):
-        if 0.5 <= probability < 0.8:
+        if probability is not None and 0.5 <= probability < 0.8:
             if name == "broken_structure":
                 details = reader.decide(
                     (image,), JEV,
@@ -56,7 +56,7 @@ def check(reader, image):
                         for key, text in STRUCTURE_DETAILS.items()
                     },
                 )
-                checks[name] = max(details.values()) if details else None
+                checks[name] = (max(details.values()) if details and None not in details.values() else None)
             else:
                 independently = reader.decide(
                     (image,), JEV,
