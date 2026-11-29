@@ -12,7 +12,7 @@ CORE_MODULES = frozenset({
     'field_critic', 'formulation', 'formulation_game', 'grad_regularizers', 'hndl_critic',
     'inference', 'initialization', 'legacy_compat', 'lifecycle', 'native_lora',
     'native_lora_compat', 'optimizer_policy', 'peft_scaling', 'prompt_steering', 'readout_critic', 'recipe',
-    'reference', 'response', 'restoration', 'routed_projection', 'session_cli',
+    'reference', 'response', 'restoration', 'routed_mixer', 'routed_projection', 'scalar_search', 'session_cli',
     'strength_schedule', 'teachers',
     'weight_policy',
 })
