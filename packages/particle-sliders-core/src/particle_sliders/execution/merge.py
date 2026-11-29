@@ -7,7 +7,6 @@ import json
 import os
 from pathlib import Path
 import subprocess
-import sys
 from tempfile import TemporaryDirectory
 
 
@@ -48,9 +47,8 @@ def _discovery(python):
             check=False,
         )
         if proc.returncode:
-            return [], proc.stderr.strip().splitlines()[
-                -1
-            ] if proc.stderr.strip() else f"exit {proc.returncode}"
+            diagnostics = proc.stderr.strip().splitlines()
+            return [], diagnostics[-1] if diagnostics else f"exit {proc.returncode}"
         response = json.loads(proc.stdout)
         if response["schema"] != "particle-slider-merge-providers-v1":
             raise ValueError("unexpected discovery schema")
@@ -132,6 +130,10 @@ def dispatch(args):
             return subprocess.run(
                 [python, "-m", "particle_slider_merging.task", *command]
             ).returncode
-        from particle_slider_merging.task import main
-
+        try:
+            from particle_slider_merging.task import main
+        except ModuleNotFoundError as exc:
+            if exc.name not in ("particle_slider_merging", "particle_slider_merging.task"):
+                raise
+            raise ValueError("install particle-slider-merging or select the product's --runtime-python") from exc
         return main(command)

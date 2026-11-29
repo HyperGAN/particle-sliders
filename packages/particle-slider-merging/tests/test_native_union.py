@@ -143,3 +143,26 @@ def test_repacked_union_preserves_embedded_sidecars_without_extracting_global_fi
     assert read_manifest(second)["cohort"] == ["fixture", "cohort-a"]
     with open_union(second, model="fixture") as leaves:
         assert all((p.parent / "cohort.json").is_file() for p, _ in leaves)
+
+
+def test_standard_inference_entry_point_executes_native_union_in_one_session(tmp_path, monkeypatch):
+    from contextlib import contextmanager
+    from types import SimpleNamespace
+
+    from particle_sliders.inference import open_inference
+    from particle_slider_merging import task
+
+    a, b = fixture_file(tmp_path / "a", 2), fixture_file(tmp_path / "b", 7)
+    path = tmp_path / "saved.safetensors"
+    merge("fixture", [(a, 1.0), (b, -0.5)], path, provider=product)
+
+    @contextmanager
+    def native(artifact, *, strength, **request):
+        assert request["options"] == {"precision": "fp32"}
+        with open_union(artifact, model="fixture") as parts:
+            yield sum(float(p.read_text()) * w for p, w in parts) * strength
+
+    provider = SimpleNamespace(open_inference=native)
+    monkeypatch.setattr(task, "_provider", lambda model: provider)
+    with open_inference(path, options={"precision": "fp32"}, strength=-2.0) as measured:
+        assert measured == 3.0
