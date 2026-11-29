@@ -121,3 +121,24 @@ training on the final attention block. Inkling runs 448 updates on a 1,024-step
 optimizer schedule and uses the final RAW for Anima’s constant-strength search and verifies the full scalar trace before
 judging the reserved setting on separate held-out prompts. An intact, positive
 held-out gain and token replay are required for a successful run.
+
+### Merge text sliders
+
+Install the text runtime and the core merge command. Select the model used to
+train both exports. The weights below are the same signed strengths that the
+runtime receives when sampling a rack.
+
+```sh
+particle-slider merge --model tiny-aya --source first.safetensors 1 --source second.safetensors -0.5 --output blend.safetensors
+particle-text-vibe --model tiny-aya --snapshot "$MODEL_SNAPSHOT" --prompt "Name three colors in a garden." --adapter blend.safetensors --strength 1
+```
+
+The text-vibe provider supports Tiny Aya, Glimmer (`glimmer` or
+`glimmer-30b`) and Inkling 2 Mini (`inkling-2-mini`). A saved union retains
+each source's router, native tensor values and early, late or constant token
+schedule. The outer strength scales the entire blend. Reusing a saved union
+as a source preserves its signed contributions. The writer deduplicates
+identical tensors and applies lossless compression, including bytewise
+differences where adjacent blocks share initialization. Size depends on the
+source weights. The receipt measures serialized ensemble and individual
+source deltas on CPU probes for every target at token positions 0, 4 and 8.
