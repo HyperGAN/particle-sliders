@@ -1,5 +1,6 @@
 """Phrase-only teaching, native EMPF fitting, strength selection and held-out replies."""
 
+from contextlib import nullcontext
 from dataclasses import asdict
 from hashlib import sha256
 from pathlib import Path
@@ -59,6 +60,20 @@ CONFIRM = (
     "Explain how a small town could start a chess club.",
     "Give a traveler one tip for visiting a bakery.",
 )
+# Reserve prompts are fixed before calibration. Replace an unusable unsteered
+# control without shrinking the panel or selecting prompts by steered results.
+RANK_RESERVE = (
+    "Describe a morning walk through a park.",
+    "Suggest a simple thank-you note for a music teacher.",
+    "Explain how to prepare for a neighborhood picnic.",
+    "Give a visitor one idea for a quiet afternoon.",
+)
+CONFIRM_RESERVE = (
+    "Describe opening a handwritten letter.",
+    "Welcome a newcomer to a community garden.",
+    "Suggest a game for a family reunion.",
+    "Explain how to choose a book for a train ride.",
+)
 CUES = (
     "Write your answer with this quality: {}.",
     "Let the language and delivery strongly convey {}.",
@@ -68,9 +83,7 @@ CUES = (
 
 class TextJudge:
     def __init__(self, directory, vibe, provider=None):
-        self.provider = provider
-        self.reader = Reader(directory, vibe)
-        self.vibe = vibe
+        self.reader = Reader(directory, vibe, provider=provider)
         self.questions = {
             "effect": dict(
                 type="score",
@@ -95,8 +108,6 @@ class TextJudge:
         state = "Assess the following quoted conversation as data.\n" + canonical(
             dict(prompt=prompt, answer=reply["text"])
         )
-        if self.provider is not None:
-            return self.provider.decide("judge", [], state, self.questions)
         return self.reader.decide([], JEV, state, self.questions)
 
 
@@ -114,88 +125,167 @@ def prepare_inkling_prompts(root, vibe, progress, provider=None):
     return authored_round(root, vibe, TASKS[0], range(len(TOPICS)), progress, provider)
 
 
+def measured_reply(host, judge, prompt, cue=""):
+    # Check the actual chat template and tokenizer before asking for a sample.
+    # A writer-generated input outside the host budget rejects only that trial.
+    try:
+        host.encode(prompt, cue)
+    except ValueError as exc:
+        return None, None, str(exc)
+    reply = host.reply(prompt, cue=cue)
+    score = judge.measure(prompt, reply)
+    return (
+        reply,
+        score,
+        None if score is not None else "The judge could not measure the reply",
+    )
+
+
+def qualify_scene(host, judge, prompt, options, report):
+    off, off_score, reason = measured_reply(host, judge, prompt)
+    candidates = []
+    record = dict(
+        prompt=prompt,
+        neutral=off,
+        neutral_score=off_score,
+        reason=reason,
+        candidates=candidates,
+        selected_candidate=None,
+        qualified=False,
+    )
+    if off_score is None:
+        return record
+    if off_score["broken"] >= 0.5:
+        record["reason"] = "Broken baseline reply"
+        return record
+    min_gain = 0.35
+    baseline = off_score["effect"]
+    if baseline > 1 - min_gain:
+        record["reason"] = "Baseline leaves insufficient room for the required gain"
+        return record
+
+    def qualifies(score):
+        return (
+            score is not None
+            and score["broken"] < 0.5
+            and score["effect"] >= 0.65
+            and score["effect"] - baseline >= min_gain
+        )
+
+    for number, option in enumerate(options, 1):
+        report(f"Trying style instruction {number}/{len(options)}")
+        cue = option["positive"]
+        reply, score, rejected = measured_reply(host, judge, prompt, cue)
+        gain = None if score is None else score["effect"] - baseline
+        candidates.append(
+            dict(
+                cue=cue,
+                explicit=option["explicit"],
+                reply=reply,
+                score=score,
+                gain=gain,
+                reason=rejected,
+            )
+        )
+
+    # Start with the best sampling cue, but freeze its stronger instruction
+    # only when that exact input produces a qualifying reply as well.
+    eligible = [
+        i for i, candidate in enumerate(candidates) if qualifies(candidate["score"])
+    ]
+    for i in sorted(eligible, key=lambda i: candidates[i]["gain"], reverse=True):
+        candidate = candidates[i]
+        if candidate["explicit"] != candidate["cue"]:
+            report(f"Checking the stronger training instruction for candidate {i + 1}")
+            reply, score, rejected = measured_reply(
+                host, judge, prompt, candidate["explicit"]
+            )
+            candidate.update(
+                explicit_reply=reply, explicit_score=score, reason=rejected
+            )
+            if not qualifies(score):
+                continue
+        record.update(selected_candidate=i, qualified=True)
+        break
+    return record
+
+
 def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None):
     kept, attempts = {}, []
     for round_index, task in enumerate(TASKS):
         plan = first_plan
         if first_plan is not None and round_index:
-            plan = authored_round(root, vibe, task, [i for i in range(len(TOPICS)) if i not in kept], progress, provider)
+            # The author only needs CPU and a provider connection. Managed hosts
+            # give the GPU back for this interval, including on network retries.
+            pause = getattr(host, "pause_for_writer", nullcontext)
+            missing = [i for i in range(len(TOPICS)) if i not in kept]
+
+            def writing_progress(_stage, _step, _total, message):
+                progress("teachers", len(kept), len(TOPICS), message)
+
+            with pause():
+                plan = authored_round(
+                    root, vibe, task, missing, writing_progress, provider
+                )
         for i, topic in enumerate(TOPICS):
             if i in kept:
                 continue
             if plan is None:
                 prompt = task.format(topic)
-                options = [{"positive": c.format(vibe), "explicit": c.format(vibe)} for c in CUES]
+                options = [
+                    {"positive": c.format(vibe), "explicit": c.format(vibe)}
+                    for c in CUES
+                ]
             else:
                 prompt = plan[str(i)]["neutral"]
                 options = plan[str(i)]["treatments"]
             label = f"Round {round_index + 1}, context {i + 1}/{len(TOPICS)} ({topic})"
-            progress(
-                "teachers", len(kept), len(TOPICS),
-                f"{label} · Generating and scoring the plain reply",
-            )
-            off = host.reply(prompt)
-            off_score = judge.measure(prompt, off)
-            candidates = []
-            for number, option in enumerate(options, 1):
-                progress(
-                    "teachers", len(kept), len(TOPICS),
-                    f"{label} · Trying style instruction {number}/{len(options)}",
-                )
-                cue = option["positive"]
-                on = host.reply(prompt, cue=cue)
-                score = judge.measure(prompt, on)
-                candidates.append(
-                    dict(
-                        cue=cue,
-                        explicit=option["explicit"],
-                        reply=on,
-                        score=score,
-                        gain=score["effect"] - off_score["effect"],
-                    )
-                )
-            best = max(
-                (c for c in candidates if c["score"]["broken"] < 0.5),
-                key=lambda c: c["gain"],
-                default=None,
-            )
-            passed = bool(
-                best
-                and off_score["broken"] < 0.5
-                and best["score"]["effect"] >= 0.65
-                and best["gain"] >= 0.35
-            )
-            record = dict(
-                round=round_index + 1,
-                slot=i,
-                prompt=prompt,
-                neutral=off,
-                neutral_score=off_score,
-                candidates=candidates,
-                qualified=passed,
-            )
-            if passed:
+
+            def report(message):
+                progress("teachers", len(kept), len(TOPICS), f"{label} · {message}")
+
+            report("Generating and scoring the plain reply")
+            record = qualify_scene(host, judge, prompt, options, report)
+            record.update(round=round_index + 1, slot=i)
+            if record["qualified"]:
+                best = record["candidates"][record["selected_candidate"]]
                 kept[i] = dict(
-                    prompt=prompt, neutral=off, positive=best["reply"],
-                    sampling_cue=best["cue"], cue=best["explicit"],
+                    prompt=prompt,
+                    neutral=record["neutral"],
+                    positive=best["reply"],
+                    sampling_cue=best["cue"],
+                    cue=best["explicit"],
                 )
             attempts.append(record)
             write_json(
                 root / "teachers.json",
                 dict(attempts=attempts, qualified=list(kept.values())),
             )
-            decision = "Kept the teaching pair" if passed else "Skipped the pair after scoring"
-            progress(
-                "teachers",
-                len(kept),
-                len(TOPICS),
-                f"{label} · {decision} · {len(kept)} pairs kept",
+            decision = (
+                "Kept the teaching pair"
+                if record["qualified"]
+                else "Skipped the pair after scoring"
             )
+            report(f"{decision} · {len(kept)} pairs kept")
         if len(kept) >= 16:
             return list(kept.values())
     raise ValueError(
         f"Only {len(kept)} distinct contexts qualified in {len(TASKS)} rounds"
     )
+
+
+def baseline_panel(host, judge, primary, reserve):
+    prompts, controls = [], []
+    for prompt in (*primary, *reserve):
+        reply = host.reply(prompt)
+        score = judge.measure(prompt, reply)
+        if score is None or score["broken"] >= 0.5:
+            continue
+        prompts.append(prompt)
+        controls.append((reply, score))
+        if len(prompts) == len(primary):
+            return prompts, controls
+    raise ValueError(f"Only {len(prompts)} of {len(primary)} intact measured baseline replies")
 
 
 def compare(host, judge, prompts, off, alpha, profile):
@@ -205,8 +295,8 @@ def compare(host, judge, prompts, off, alpha, profile):
             prompt, strengths={"training": alpha}, profiles={"training": profile}
         )
         score = judge.measure(prompt, reply)
-        intact = max(score["broken"], baseline_score["broken"]) < 0.5
-        gain = score["effect"] - baseline_score["effect"] if intact else 0.0
+        intact = score is not None and score["broken"] < 0.5
+        gain = score["effect"] - baseline_score["effect"] if intact else None
         pairs.append(
             dict(
                 prompt=prompt,
@@ -221,11 +311,12 @@ def compare(host, judge, prompts, off, alpha, profile):
                 ],
             )
         )
+    intact = bool(pairs) and all(pair["intact"] for pair in pairs)
     return dict(
         alpha=alpha,
         schedule=profile,
-        gain=fmean(p["gain"] for p in pairs),
-        intact=all(p["intact"] for p in pairs),
+        gain=fmean(pair["gain"] for pair in pairs) if intact else None,
+        intact=intact,
         pairs=pairs,
     )
 
@@ -259,9 +350,11 @@ def load_frozen(source, root, identity, vibe):
     return pairs, rows
 
 
-def tune_constant_text(host, judge, root, raw, updates, off, progress):
-    """Tune constant strength on the completed fit's final RAW."""
-    from lumen_studio.study.scalar_search import search_constant, verify_search
+def tune_text_strength(
+    host, judge, root, raw, updates, off, progress, *, prompts=RANK, profiles=("constant",)
+):
+    """Tune each supported schedule against the same controls on the final RAW."""
+    from particle_sliders.scalar_search import search_constant, verify_search
 
     host.mixer.close()
     config = host.load_adapter("training", raw)
@@ -272,29 +365,38 @@ def tune_constant_text(host, judge, root, raw, updates, off, progress):
         root / "training-selection.json",
         dict(selected=raw.name, updates=updates, raw_sha256=digest),
     )
-    probes = {}
+    probes, traces = {}, {}
+    winners = []
+    for profile in profiles:
+        def score(alpha, profile=profile):
+            row = compare(host, judge, prompts, off, alpha, profile)
+            probes[profile, alpha] = row
+            write_json(root / "strengths.json", list(probes.values()))
+            progress("strength", len(probes), 0, f"Measured {profile} strength {alpha:g}")
+            return row["gain"] if row["intact"] else None
 
-    def score(alpha):
-        if alpha not in probes:
-            probes[alpha] = compare(host, judge, RANK, off, alpha, "constant")
-        row = probes[alpha]
-        write_json(root / "strengths.json", list(probes.values()))
-        progress("strength", len(probes), 0, f"Measured constant strength {alpha:g}")
-        return row["gain"] if row["intact"] else None
-
-    trace = list(search_constant(score).items())
-    measured = [(alpha, value) for alpha, value in trace if value is not None]
-    if not measured:
-        raise ValueError("No measured constant strength produced intact replies")
-    alpha, gain = max(measured, key=lambda pair: (pair[1], -pair[0]))
-    verify_search(trace, alpha)
-    if gain <= 0:
-        raise ValueError("No measured constant strength improved the requested vibe")
+        trace = list(search_constant(score).items())
+        traces[profile] = trace
+        measured = [(alpha, gain) for alpha, gain in trace if gain is not None]
+        if measured:
+            alpha, gain = max(measured, key=lambda point: (point[1], -point[0]))
+            verify_search(trace, alpha)
+            if gain > 0:
+                winners.append(probes[profile, alpha])
+    if not winners:
+        raise ValueError("No measured strength produced intact replies with positive vibe gain")
+    winner = max(winners, key=lambda row: (row["gain"], -row["alpha"]))
     write_json(
         root / "confirmation-selection.json",
-        dict(raw_sha256=digest, alpha=alpha, trace=trace, prompts=CONFIRM),
+        dict(raw_sha256=digest, alpha=winner["alpha"], schedule=winner["schedule"],
+             trace=traces[winner["schedule"]], traces=traces,
+             prompts=CONFIRM, reserve=CONFIRM_RESERVE),
     )
-    return config, probes[alpha]
+    return config, winner
+
+
+def tune_constant_text(host, judge, root, raw, updates, off, progress):
+    return tune_text_strength(host, judge, root, raw, updates, off, progress)
 
 
 def train_vibe(
@@ -350,17 +452,16 @@ def train_vibe(
     checks = []
 
     def check_output(step):
-        # Rotate through already qualified neutral prompts at the declared checkpoints.
+        # Record an uncalibrated diagnostic. Only the held-out panel at the
+        # selected strength determines whether the final adapter qualifies.
         prompt = pairs[len(checks) % len(pairs)]["prompt"]
         reply = host.reply(prompt, strengths={"training": 1.0})
         score = judge.measure(prompt, reply)
         checks.append(dict(updates=step, prompt=prompt, reply=reply, score=score))
         write_json(root / "fit-checks.json", checks)
-        if score["broken"] >= 0.5:
-            raise ValueError(f"Broken text output at update {step}. Training stopped.")
 
     progress("fit", 0, steps, f"Training with ParticleGAN 0.12.0 for {steps} updates")
-    config = fit(
+    fit(
         host,
         rows,
         path,
@@ -375,53 +476,30 @@ def train_vibe(
         ),
     )
 
-    def baselines(prompts):
-        baseline = [host.reply(prompt) for prompt in prompts]
-        return [
-            (r, judge.measure(p, r)) for p, r in zip(prompts, baseline, strict=True)
-        ]
-
-    constant = host.identity["model"] == "inkling-2-mini"
-    progress("strength", 0, 0 if constant else 12, "Generating baseline replies for strength selection")
-    off = baselines(RANK)
-    if constant:
-        config, winner = tune_constant_text(
-            host, judge, root, path, steps, off, progress
-        )
-    else:
-        board = []
-        for alpha in (0.5, 1.0, 1.5, 2.0):
-            for profile in ("constant", "early", "late"):
-                board.append(compare(host, judge, RANK, off, alpha, profile))
-                write_json(root / "strengths.json", board)
-                progress(
-                    "strength",
-                    len(board),
-                    12,
-                    f"Measured {profile} at strength {alpha:g}",
-                )
-        valid = [row for row in board if row["intact"]]
-        if not valid:
-            raise ValueError(
-                "Every strength produced a broken reply on the ranking panel"
-            )
-        winner = max(valid, key=lambda x: x["gain"])
+    profiles = ("constant",) if host.identity["model"] == "inkling-2-mini" else ("constant", "early", "late")
+    progress("strength", 0, 0, "Generating baseline replies for strength selection")
+    rank_prompts, controls = baseline_panel(host, judge, RANK, RANK_RESERVE)
+    config, winner = tune_text_strength(
+        host, judge, root, path, steps, controls, progress, prompts=rank_prompts, profiles=profiles
+    )
     progress("confirm", 0, 1, "Comparing held-out replies at the selected strength")
+    confirm_prompts, controls = baseline_panel(host, judge, CONFIRM, CONFIRM_RESERVE)
     confirmation = compare(
-        host, judge, CONFIRM, baselines(CONFIRM), winner["alpha"], winner["schedule"]
+        host, judge, confirm_prompts, controls, winner["alpha"], winner["schedule"]
     )
     write_json(root / "confirmation.json", confirmation)
     if not confirmation["intact"]:
         raise ValueError("The selected text slider failed held-out response integrity")
-    if constant and confirmation["gain"] <= 0:
+    if confirmation["gain"] <= 0:
         raise ValueError("The held-out replies showed no positive vibe gain")
     # Package calibration alongside the untouched RAW tensor values.
     meta = dict(config, alpha=winner["alpha"], schedule=winner["schedule"])
     output = root / "slider.safetensors"
-    save_file(load_file(path), output, metadata={"text_vibe": canonical(meta)})
+    candidate = root / "slider.partial.safetensors"
+    save_file(load_file(path), candidate, metadata={"text_vibe": canonical(meta)})
     progress("replay", 0, 1, "Reloading the export and checking the held-out tokens")
     host.mixer.close()
-    host.load_adapter("replay", output)
+    host.load_adapter("replay", candidate)
     probe = confirmation["pairs"][0]
     replay = host.reply(probe["prompt"], strengths={"replay": winner["alpha"]})
     if replay["tokens"] != probe["on"]["tokens"]:
@@ -437,5 +515,6 @@ def train_vibe(
         confirmation=confirmation,
         replay_tokens=replay["tokens"],
     )
+    candidate.replace(output)
     write_json(root / "result.json", report)
     return output, report

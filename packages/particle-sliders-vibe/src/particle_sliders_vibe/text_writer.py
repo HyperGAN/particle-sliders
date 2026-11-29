@@ -1,11 +1,12 @@
 """Author Inkling teaching tasks and style instructions before collecting replies."""
 
 import fcntl
+from http.client import HTTPException
 import json
 import os
 import time
 from pathlib import Path
-from urllib.error import HTTPError, URLError
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from . import digest, read_json, write_json
@@ -85,7 +86,12 @@ def validate(reply, anchors):
 
     def field(row, name):
         value = row.get(name) if isinstance(row, dict) else None
-        if not isinstance(value, str) or not value.strip() or len(value) > 2400:
+        if (
+            not isinstance(value, str)
+            or not value.strip()
+            or len(value) > 2400
+            or len(value.split()) > 35
+        ):
             raise ValueError(f"Invalid {name} in authored text")
         return value.strip()
 
@@ -103,8 +109,8 @@ def validate(reply, anchors):
         treatments = [
             {name: field(t, name) for name in ("positive", "explicit")} for t in options
         ]
-        prompts = [neutral, *(t["positive"] for t in treatments)]
-        if len({" ".join(p.casefold().split()) for p in prompts}) != 4:
+        prompts = [neutral, *(cue for pair in treatments for cue in pair.values())]
+        if len({" ".join(p.casefold().split()) for p in prompts}) != len(prompts):
             raise ValueError("Duplicate teaching prompt")
         result.append(
             {"id": anchor["id"], "neutral": neutral, "treatments": treatments}
@@ -112,10 +118,13 @@ def validate(reply, anchors):
     return result
 
 
-def write_plan(root, phrase, task, anchors, *, progress, ask=request_batch, provider=None):
+def write_plan(
+    root, phrase, task, anchors, *, progress, ask=request_batch, provider=None
+):
     """Persist batches independently so a setup retry reuses the accepted wording."""
     if provider is not None:
         from functools import partial
+
         ask = partial(request_batch, provider=provider)
     folder = Path(root) / "prompt-rewrites"
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -129,6 +138,12 @@ def write_plan(root, phrase, task, anchors, *, progress, ask=request_batch, prov
                     "The saved prompt plan belongs to a different vibe or version"
                 )
             writer = saved["writer"]
+            if provider is not None and any(
+                writer.get(k) != v for k, v in provider.writer.items()
+            ):
+                raise ValueError(
+                    "The saved prompts use a different writer. Use a new run directory."
+                )
         else:
             writer = {
                 "provider": "NanoGPT",
@@ -148,10 +163,23 @@ def write_plan(root, phrase, task, anchors, *, progress, ask=request_batch, prov
             inputs = {"idea": phrase, "task": task, "scenes": group}
             identity = digest({"version": VERSION, "writer": writer, "inputs": inputs})
             path = folder / (identity + ".json")
-            cached = path.is_file()
+            rows = None
+            if path.is_file():
+                batch = read_json(path)
+                if (
+                    batch["inputs"] != inputs
+                    or digest(batch["scenes"]) != batch["scenes_sha256"]
+                ):
+                    raise ValueError("Saved teaching prompts changed")
+                # Old, intact receipts could contain duplicate or oversized cues.
+                # Rewrite only batches that fail the current qualification rules.
+                try:
+                    rows = validate(batch, group)
+                except ValueError:
+                    pass
             action = (
                 "Reusing saved prompts"
-                if cached
+                if rows is not None
                 else f"{writer['model']} is writing teaching prompts"
             )
             progress(
@@ -160,15 +188,7 @@ def write_plan(root, phrase, task, anchors, *, progress, ask=request_batch, prov
                 len(anchors),
                 f"{action} · {start}/{len(anchors)} contexts ready",
             )
-            if cached:
-                batch = read_json(path)
-                if (
-                    batch["inputs"] != inputs
-                    or digest(batch["scenes"]) != batch["scenes_sha256"]
-                ):
-                    raise ValueError("Saved teaching prompts changed")
-                rows = validate(batch, group)
-            else:
+            if rows is None:
                 for attempt in range(3):
                     try:
                         served, reply = ask(writer, inputs)
@@ -180,7 +200,7 @@ def write_plan(root, phrase, task, anchors, *, progress, ask=request_batch, prov
                             or attempt == 2
                         ):
                             raise
-                    except (TimeoutError, URLError, ValueError):
+                    except (OSError, HTTPException, ValueError):
                         if attempt == 2:
                             raise
                     time.sleep(2**attempt)

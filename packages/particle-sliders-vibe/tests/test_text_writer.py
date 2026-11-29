@@ -121,3 +121,67 @@ def test_provider_json_with_markdown_fence_is_validated_normally(monkeypatch):
     )
     assert served == "served"
     assert writer.validate(parsed, inputs["scenes"]) == result["scenes"]
+
+
+def test_rejects_repeated_or_overlong_explicit_instruction():
+    anchors = [{"id": "0", "topic": "a library"}]
+    _, answer = reply({}, {"scenes": anchors})
+    treatment = answer["scenes"][0]["treatments"][0]
+    treatment["explicit"] = treatment["positive"].upper()
+    with pytest.raises(ValueError, match="Duplicate"):
+        writer.validate(answer, anchors)
+    treatment["explicit"] = "word " * 36
+    with pytest.raises(ValueError, match="Invalid explicit"):
+        writer.validate(answer, anchors)
+
+
+def test_rejects_changed_explicit_provider_on_prompt_resume(tmp_path):
+    from types import SimpleNamespace
+
+    args = tmp_path, "rhymes", "Tell a story", [{"id": "0", "topic": "music"}]
+    writer.write_plan(*args, progress=lambda *_: None, ask=reply)
+    other = SimpleNamespace(
+        writer={"model": "a-different-model", "provider": "a-different-host"}
+    )
+    with pytest.raises(ValueError, match="different writer"):
+        writer.write_plan(*args, progress=lambda *_: None, provider=other)
+
+
+def test_retries_connection_and_http_protocol_errors(tmp_path, monkeypatch):
+    from http.client import IncompleteRead
+
+    errors = iter([ConnectionResetError(), IncompleteRead(b"partial")])
+
+    def retry(settings, inputs):
+        error = next(errors, None)
+        if error is not None:
+            raise error
+        return reply(settings, inputs)
+
+    monkeypatch.setattr(writer.time, "sleep", lambda _: None)
+    plan = writer.write_plan(
+        tmp_path,
+        "rhymes",
+        "Write a note",
+        [{"id": "1", "topic": "music"}],
+        progress=lambda *_: None,
+        ask=retry,
+    )
+    assert plan["1"]["neutral"] == "Visit music"
+
+
+def test_intact_legacy_duplicate_explicit_is_reauthored(tmp_path):
+    args = tmp_path, "rhymes", "Write a note", [{"id": "1", "topic": "music"}]
+    plan = writer.write_plan(*args, progress=lambda *_: None, ask=reply)
+    path = next(
+        p
+        for p in (tmp_path / "prompt-rewrites").glob("*.json")
+        if p.name != "writer.json"
+    )
+    batch = read_json(path)
+    option = batch["scenes"][0]["treatments"][0]
+    option["explicit"] = option["positive"]
+    batch["scenes_sha256"] = writer.digest(batch["scenes"])
+    write_json(path, batch)
+    assert writer.write_plan(*args, progress=lambda *_: None, ask=reply) == plan
+    assert read_json(path)["scenes"] == [plan["1"]]
