@@ -1,4 +1,4 @@
-"""Native Glimmer and Tiny Aya prompt and vibe entry point."""
+"""Native text prompt and vibe entry point."""
 
 import argparse
 from pathlib import Path
@@ -7,7 +7,7 @@ from pathlib import Path
 def main(argv=None, *, model=None):
     parser = argparse.ArgumentParser()
     if model is None:
-        parser.add_argument("--model", required=True, choices=("glimmer", "tiny-aya"))
+        parser.add_argument("--model", required=True, choices=("glimmer", "tiny-aya", "inkling-2-mini"))
     else:
         parser.set_defaults(model=model)
     parser.add_argument("--snapshot", type=Path, required=True)
@@ -50,41 +50,39 @@ def main(argv=None, *, model=None):
         or (args.strength is not None and not args.adapter)
     ):
         parser.error("--prompt takes an optional --adapter and its --strength")
-    from .text_model import TextModel
-    from .text_device import gpu_slot
-    from .text_workflow import train_vibe
+    from .text_device import text_host
+    from .text_workflow import prepare_inkling_prompts, train_vibe
 
-    with gpu_slot(args.model):
-        host = TextModel.load(args.model, args.snapshot)
-        try:
-            if args.vibe:
+    def progress(stage, step, total, message):
+        print(f"{stage} {step}/{total} {message}", flush=True)
 
-                def progress(stage, step, total, message):
-                    print(f"{stage} {step}/{total} {message}", flush=True)
-
-                path, _ = train_vibe(
-                    host,
-                    args.vibe,
-                    args.out,
-                    progress=progress,
-                    frozen_source=args.frozen_source,
-                    generator_lr=args.g_lr,
-                    critic_lr=args.d_lr,
-                    steps=args.steps,
-                    horizon=args.horizon,
-                    seed=args.seed,
+    plan = None
+    if args.model == "inkling-2-mini" and args.vibe and not args.frozen_source:
+        plan = prepare_inkling_prompts(args.out, args.vibe, progress)
+    with text_host(args.model, args.snapshot) as host:
+        if args.vibe:
+            path, _ = train_vibe(
+                host,
+                args.vibe,
+                args.out,
+                progress=progress,
+                frozen_source=args.frozen_source,
+                generator_lr=args.g_lr,
+                critic_lr=args.d_lr,
+                steps=args.steps,
+                horizon=args.horizon,
+                seed=args.seed,
+                teaching_plan=plan,
+            )
+            print(path)
+        else:
+            strengths = {}
+            if args.adapter:
+                meta = host.load_adapter("slider", args.adapter)
+                strengths["slider"] = (
+                    args.strength if args.strength is not None else meta["alpha"]
                 )
-                print(path)
-            else:
-                strengths = {}
-                if args.adapter:
-                    meta = host.load_adapter("slider", args.adapter)
-                    strengths["slider"] = (
-                        args.strength if args.strength is not None else meta["alpha"]
-                    )
-                print(host.reply(args.prompt, strengths=strengths)["text"])
-        finally:
-            host.mixer.close()
+            print(host.reply(args.prompt, strengths=strengths)["text"])
 
 
 if __name__ == "__main__":

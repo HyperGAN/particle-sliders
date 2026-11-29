@@ -29,14 +29,18 @@ requires reconciliation before `--retry-pending` retries its original ID.
 
 
 Image products that implement a native `VibeHost` can call `image_cli.entry` to train a
-character slider from its phrase. Install the `image` extra alongside the host's CUDA and
-ParticleGAN dependencies. The workflow keeps per-scene image judgments and structural
-checks, retries unqualified scenes, freezes matched fields on both trajectories, and
-searches a constant strength after the 448-update RAW export. Open `teachers.html` in the
-run directory to see the starting image, all three candidates and the selection for
-each scene and round. The measured run prints the ranking and confirmation scores,
-working case counts and structure verdicts. Product READMEs give their model
-locations, sampler and replay commands.
+visual effect from a phrase. A prompt writer authors three matched treatments for each
+teaching scene and separate neutral scenes for training checks and held-out evaluation.
+Use `NANOGPT_API_KEY` for the default writer and judges, or pass the job's TrainingReader
+as `provider` to the entry point. The run records successful prompt batches and image
+judgments. Open `teachers.html` to see each scene, candidate and structural verdict.
+
+The trainer needs sixteen intact, positive-gain pairs in at most four rounds. It freezes
+the full scene on both sampler trajectories and checks for broken renders during fitting.
+After 448 updates it calibrates the final RAW against matched, vibe-neutral baselines.
+Publication requires positive gain and intact structure on separate ranking and confirmation
+panels. Use `--measure` to print the qualification summary. Earlier character-specific runs
+keep their original artifacts. Resuming their directory writes this protocol under `scene-v2/`.
 
 ## Train and sample a text vibe
 
@@ -61,6 +65,11 @@ local Hugging Face snapshot directory named for that revision. Tiny Aya uses
 BF16 and Glimmer uses NF4 with BF16 compute. Glimmer generates in the ATEM
 user channel. Both use greedy decoding.
 
+Local text jobs reserve 2 GiB of available host memory by default. Set
+`PARTICLE_TEXT_HOST_RESERVE_GIB` to change that reserve. Admission also requires
+8 GiB available for loading Tiny Aya or Inkling, or 16 GiB for Glimmer, above
+the configured reserve.
+
 The trainer compares three prompt treatments per context and retries missing
 contexts with a new task. It requires 16 qualifying contexts. For each kept
 pair it freezes both final-layer hidden responses at matched continuation
@@ -74,7 +83,7 @@ optimizer schedule with seed 1 and generator, critic and particle rates of
 seed 7 and rates of 0.001, 0.018 and 0.03. Both use batch two and disable
 model-weight EMA. On a rhyme qualification, three longer Glimmer candidates
 stopped for broken replies at updates 448, 224 and 336 respectively. Each quarter of the update budget saves RAW weights and
-checks a generated reply for catastrophic failure before the next update.
+records the integrity of a generated reply at strength one. The final RAW goes through calibration even if that diagnostic reply breaks.
 
 Use `--frozen-source PRIOR_RUN` with the same phrase and base revision to train a
 fresh candidate on identical teaching data. Its manifest binds the teacher
@@ -84,10 +93,10 @@ a specific training recipe.
 
 The run directory contains the teacher verdicts, frozen targets, RAW weights,
 strength leaderboard and matched held-out replies. Calibration compares
-constant, early and late token strengths on a separate panel. The numeric
+constant, early and late token schedules on a separate panel, with adaptive strength selection for each schedule. The numeric
 strength and schedule travel in the exported adapter. Qualification includes
-an intact held-out panel and exact token replay after reloading the export.
-`result.json` records the measured effect, including weak or negative gains.
+positive gains on both development and held-out panels, intact replies and exact token replay after reloading the export.
+`result.json` records the measured effect of a qualified slider.
 
 
 For “answer in short, clearly rhyming couplets,” both models qualified 24
@@ -97,3 +106,18 @@ measured +0.593 mean held-out effect at strength 1.5 with the early schedule.
 The Glimmer adapter measured +0.053 at constant strength 2.0. Three of its
 four held-out replies changed very little on the rhyme score. Both exports
 reproduced the first held-out reply token for token after reload.
+
+
+### Inkling 2 Mini
+
+Install the Inkling product’s separate `vibe` environment to use `inkling-vibe`.
+A NanoGPT language model writes neutral tasks, three different ways to express
+the phrase, and stronger training instructions for the 24 contexts. The initial
+plan is saved before GPU admission. A prompt-only retry reuses completed batches
+from `prompt-rewrites/`. Set `INKLING_PROMPT_MODEL` to override Gemini Flash.
+Inkling generates matched replies and Jev scores the original phrase. The winning
+treatment’s stronger instruction supplies the positive target for stock EMPF
+training on the final attention block. Inkling runs 448 updates on a 1,024-step
+optimizer schedule and uses the final RAW for Anima’s constant-strength search and verifies the full scalar trace before
+judging the reserved setting on separate held-out prompts. An intact, positive
+held-out gain and token replay are required for a successful run.

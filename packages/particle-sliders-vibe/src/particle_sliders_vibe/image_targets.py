@@ -1,11 +1,9 @@
 """Freeze the selected native prediction pairs on both sampler trajectories."""
 from functools import lru_cache
-import math
 import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-import numpy as np
 from PIL import Image
 import torch
 
@@ -36,10 +34,10 @@ def offload(value):
 @torch.no_grad()
 def capture(run, scene):
     host = run.host
-    for key in ("neutral_image", "positive_image", "matte"):
+    for key in ("neutral_image", "positive_image"):
         if pin(scene[key]["path"]) != scene[key]:
-            raise ValueError("teacher image or matte changed")
-    binding = digest(dict(profile=run.identity, scene=scene, layout="both-native-trajectories-late-cues-v1"))
+            raise ValueError("teacher image changed")
+    binding = digest(dict(profile=run.identity, scene=scene, layout="both-native-trajectories-full-scene-v2"))
     path = run.root / "targets" / (binding + ".pt")
     receipt = path.with_suffix(".json")
     if receipt.exists():
@@ -49,9 +47,6 @@ def capture(run, scene):
         return result
 
     plain, treated, explicit = (host.encode(scene[k]) for k in ("neutral", "positive", "explicit"))
-    with Image.open(scene["matte"]["path"]) as image:
-        mask = torch.from_numpy(np.asarray(image.convert("L"), dtype=np.float32).copy()).to(host.runtime.device)
-    mask = mask[None,None] / 255
     rows = []
     for trajectory, name in enumerate(("neutral","positive")):
         def observe(position, sample, time, condition, native):
@@ -59,19 +54,8 @@ def capture(run, scene):
                 neutral, positive = native.float(), host.runtime.predict(sample, time, treated).float()
             else:
                 neutral, positive = host.runtime.predict(sample, time, plain).float(), native.float()
-            residual = positive - neutral
-            mixed = residual
-            if position >= math.ceil(.7 * host.profile["steps"]):
-                cue = host.runtime.predict(sample, time, explicit).float()
-                mixed = residual.lerp(cue-neutral, .35)
-            weight = .45 + .55 * torch.nn.functional.interpolate(mask, size=sample.shape[-2:], mode="area")
-            if sample.ndim == 5:
-                weight = weight.unsqueeze(2)
-            weighted = mixed * weight
-            norm = weighted.norm()
-            if not torch.isfinite(norm) or norm <= 1.e-10:
-                raise ValueError("degenerate native teacher field")
-            target = neutral + weighted * (residual.norm() / norm)
+            cue = host.runtime.predict(sample, time, explicit).float()
+            target = positive.lerp(cue, .35)
             if not torch.isfinite(target).all():
                 raise ValueError("nonfinite native teacher field")
             rows.append(dict(sample=offload(sample), time=offload(time), target=offload(target),

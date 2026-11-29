@@ -1,5 +1,7 @@
-from pathlib import Path
+import json
+from io import BytesIO
 from types import SimpleNamespace
+from urllib.error import HTTPError
 
 import pytest
 
@@ -9,45 +11,303 @@ from particle_sliders_vibe import image_workflow as flow
 
 
 def test_continues_after_two_rounds_and_skips_a_broken_first_choice(tmp_path, monkeypatch):
-    model = tmp_path / "u2net"
-    model.write_bytes(b"model")
-    monkeypatch.setenv("U2NET_MODEL",str(model))
-    monkeypatch.setattr(flow,"MATTE_SHA",flow.file_digest(model))
-    qualified = {str(i):{"seed":i} for i in range(15)}
-    write_json(tmp_path/"teacher-progress.json",{"round":2,"kept":qualified,"attempts":[]})
-    scene = {"id":"15","neutral":"street","framing":"portrait"}
+    qualified = {str(i): {"seed": i} for i in range(15)}
+    write_json(tmp_path / "teacher-progress.json", {"round": 2, "kept": qualified, "attempts": []})
+    scene = {"id": "15", "neutral": "street", "framing": "portrait"}
     calls = []
+
     def candidates(s, attempt):
-        calls.append((s["id"],attempt))
-        return {"scene":s["id"], "seed":42+104729*attempt, "attempt":attempt,
-                "neutral":{"sha256":"off"},"options":[]}
-    def option(image,score):
-        return dict(positive=image,explicit=image+" outfit",image={"sha256":image},
-                    reading=dict(case=score,separate=0,quality=1,broken=0,off_broken=0))
-    options = [option("broken",.9),option("usable",.8),option("weak",.1)]
+        calls.append((s["id"], attempt))
+        return {
+            "scene": s["id"],
+            "seed": 42 + 104729 * attempt,
+            "attempt": attempt,
+            "neutral": {"sha256": "off"},
+            "options": [],
+        }
+
+    def option(image, score):
+        return dict(
+            positive=image,
+            explicit=image + " outfit",
+            image={"sha256": image},
+            reading=dict(
+                case=score,
+                status="fail" if image == "broken" else "pass",
+                structure={"status": "fail" if image == "broken" else "pass"},
+            ),
+        )
+
+    options = [option("broken", 0.9), option("usable", 0.8), option("weak", 0.1)]
     for item in options:
         item["image"]["path"] = str(tmp_path / (item["positive"] + ".png"))
-    monkeypatch.setattr(flow,"read_candidates",lambda *args:{"options":options})
-    monkeypatch.setattr(flow,"raw_image",lambda ref:ref["sha256"])
-    monkeypatch.setattr(flow,"check",lambda reader,image:{"status":"fail" if image=="broken" else "pass"})
-    def matte(cmd,**kwargs):
-        Path(cmd[-1]).write_bytes(b"matte")
-        return SimpleNamespace(returncode=0)
-    monkeypatch.setattr(flow.subprocess,"run",matte)
-    def render_candidates(s,attempt):
-        data = candidates(s,attempt)
+    monkeypatch.setattr(
+        flow,
+        "read_candidates",
+        lambda *args: {"options": options, "baseline": {"structure": {"status": "pass"}}},
+    )
+
+    def render_candidates(s, attempt):
+        data = candidates(s, attempt)
         data["neutral"]["path"] = str(tmp_path / "starting.png")
         data["options"] = options
         return data
-    run = SimpleNamespace(root=tmp_path,vibe="pirate",grid={"teaching":[*({"id":k} for k in qualified),scene]},
-                          candidates=render_candidates)
+
+    run = SimpleNamespace(
+        root=tmp_path,
+        vibe="pirate",
+        provider=None,
+        grid={"teaching": [*({"id": k} for k in qualified), scene]},
+        candidates=render_candidates,
+    )
     result = flow.collect(run)
-    assert calls == [("15",2)]
+    assert calls == [("15", 2)]
     assert len(result["kept"]) == 16 and result["kept"]["15"]["positive"] == "usable"
     assert result["attempts"][0]["structure"]["broken"] == "fail"
     assert result["attempts"][0]["structure"]["weak"] == "pass"
     gallery = (tmp_path / "teachers.html").read_text()
-    for label in ("Starting image", "Candidate 1 · Broken image", "Candidate 2 · Selected", "Candidate 3 · Skipped"):
+    for label in (
+        "Starting image",
+        "Candidate 1 · Broken image",
+        "Candidate 2 · Selected",
+        "Candidate 3 · Skipped",
+    ):
         assert label in gallery
     assert digest(flow.collect(run)) == digest(result)
     assert len(calls) == 1
+
+
+def test_exhausted_collection_stops_before_requesting_another_render(tmp_path):
+    write_json(
+        tmp_path / "teacher-progress.json", {"round": flow.MAX_TEACHER_ROUNDS, "kept": {}, "attempts": []}
+    )
+    run = SimpleNamespace(
+        root=tmp_path, vibe="moonlight", provider=None, grid={"teaching": [{"id": "missing"}]}
+    )
+    with pytest.raises(ValueError, match="0/16 image teachers"):
+        flow.collect(run)
+
+
+def test_auth_error_is_recoverable_and_refusal_is_unmeasured(tmp_path, monkeypatch):
+    from particle_sliders_vibe import image_judge as judge
+    from particle_sliders_vibe.image_integrity import check
+
+    reader = judge.Reader(tmp_path, "foggy")
+    monkeypatch.setenv("NANOGPT_API_KEY", "test")
+    question = {"effect": {"type": "noul"}}
+
+    def error(status):
+        def response(*args, **kwargs):
+            raise HTTPError("https://example.invalid/test", status, "", {}, None)
+
+        return response
+
+    monkeypatch.setattr(judge, "urlopen", error(401))
+    with pytest.raises(HTTPError):
+        reader.decide([], "model", "state", question)
+    monkeypatch.setattr(judge, "urlopen", error(422))
+    assert check(reader, b"image")["status"] == "unmeasured"
+    assert not list(reader.root.glob("*.json"))
+    ok = {"answers": {"effect": {"noul": 0.65}}}
+    monkeypatch.setattr(judge, "urlopen", lambda *a, **kw: BytesIO(json.dumps(ok).encode()))
+    assert reader.decide([], "model", "state", question) == {"effect": 0.65}
+    monkeypatch.setattr(judge, "urlopen", error(401))
+    assert reader.decide([], "model", "state", question) == {"effect": 0.65}
+
+
+def test_provider_scene_score_uses_individual_images_and_explicit_roles(tmp_path):
+    from particle_sliders_vibe.image_judge import Reader
+    from particle_sliders_vibe.image_run import pin
+    from PIL import Image
+
+    images = []
+    for name, color in (("off", "gray"), ("on", "orange")):
+        path = tmp_path / f"{name}.png"
+        Image.new("RGB", (256, 256), color).save(path)
+        images.append(pin(path))
+    off, on = images
+    from particle_sliders_vibe.image_judge import raw_image
+
+    edited = raw_image(on)
+    calls = []
+
+    class Provider:
+        def decide(self, role, images, state, questions):
+            calls.append((role, tuple(questions), len(images)))
+            if "effect" in questions:
+                assert len(images) == 1
+                return {"effect": float(images[0] == edited)}
+            if "matched" in questions:
+                return {"matched": 1.0}
+            return {q: 0.0 for q in questions}
+
+    reader = Reader(tmp_path, "orange lighting", Provider())
+    result = reader.measure(off, on, reader.single(off))
+    assert result["case"] == 1.0 and result["status"] == "pass"
+    assert ("quality", ("broken_drawing",), 1) in calls
+    assert calls.count(("judge", ("effect",), 1)) == 2
+
+
+def test_zero_gain_and_inconclusive_trials_never_select_a_strength(tmp_path, monkeypatch):
+    raw = {"sha256": "raw"}
+    run = SimpleNamespace(root=tmp_path)
+    monkeypatch.setattr(flow, "named_images", lambda run, cases, a, raw: a)
+
+    def scores(off, on, baselines):
+        return {"score": 0 if on < 1 else None, "status": "pass" if on < 1 else "unmeasured"}
+
+    reader = SimpleNamespace(panel=scores)
+    with pytest.raises(ValueError, match="No intact strength improved"):
+        flow.search(run, reader, raw, {}, {}, {})
+    run.root = tmp_path / "new"
+    reader.panel = lambda off, on, baseline: {"score": 1 - abs(on - 0.125), "status": "pass"}
+    assert flow.search(run, reader, raw, {}, {}, {})[0] == 0.125
+
+
+def test_scene_fields_mix_positive_and_explicit_even_when_they_cancel(tmp_path):
+    import torch
+    from particle_sliders_vibe.image_run import pin
+    from particle_sliders_vibe.image_targets import capture
+    from PIL import Image
+
+    values = {"neutral": 0.0, "positive": 1.0, "explicit": -13 / 7}
+    reference = Image.new("RGB", (16, 16))
+
+    class Host:
+        runtime = SimpleNamespace(predict=lambda sample, time, condition: condition.expand_as(sample))
+        profile = {"steps": 1}
+
+        def encode(self, prompt):
+            return torch.tensor(values[prompt])
+
+        def features(self, *args):
+            return torch.tensor(1.0)
+
+        def observe(self, prompt, seed, visitor):
+            sample = torch.zeros(1, 1, 2, 2)
+            visitor(0, sample, torch.tensor(0.0), None, self.encode(prompt).expand_as(sample))
+            return reference
+
+    path = tmp_path / "scene.png"
+    reference.save(path)
+    run = SimpleNamespace(host=Host(), root=tmp_path, identity={"test": 1})
+    result = capture(
+        run,
+        dict(
+            neutral="neutral",
+            positive="positive",
+            explicit="explicit",
+            neutral_image=pin(path),
+            positive_image=pin(path),
+            seed=7,
+        ),
+    )
+    targets = torch.load(result["shard"]["path"], weights_only=True)["rows"]
+    assert len(targets) == 2
+    for row in targets:
+        assert row["target"].abs().max() < 1e-6
+
+
+def test_failed_heldout_stops_before_any_slider_is_published(tmp_path, monkeypatch):
+    run = SimpleNamespace(root=tmp_path, vibe="fog")
+    reader = SimpleNamespace(panel=lambda *args: {"status": "unmeasured", "score": None, "rows": {}})
+    monkeypatch.setattr(flow, "panel_cases", lambda *args: ({}, {}, {}))
+    monkeypatch.setattr(flow, "search", lambda *args: (0.25, [(0.25, 0.5)]))
+    with pytest.raises(ValueError, match="ranking qualification"):
+        flow.evaluate(run, {"sha256": "raw"}, {"kept": {}}, reader, False)
+    assert (tmp_path / "ranking.json").is_file()
+    assert not (tmp_path / "slider").exists()
+
+
+def test_image_grid_freezes_writer_and_rejects_cross_split_reuse(tmp_path, monkeypatch):
+    from particle_sliders_vibe import scene_grid
+    from particle_sliders_vibe.image_run import ImageRun
+
+    calls = []
+
+    class Writer:
+        writer = dict(provider="local", model="test")
+        config = dict(judge={"model": "example"})
+
+        def chat(self, body):
+            inputs = json.loads(body["messages"][1]["content"])
+            calls.append((inputs["split"], inputs["scenes"]))
+            rows = []
+            for anchor in inputs["scenes"]:
+                key = anchor["id"]
+                neutral = f"An illustration of {key}."
+                if inputs["split"] == "ranking" and sum(s == "ranking" for s, _ in calls) == 1:
+                    neutral = "An illustration of archive."  # identical to a search case
+                row = dict(id=key, neutral=neutral)
+                if inputs["split"] == "teaching":
+                    row["treatments"] = [
+                        dict(positive=f"{key}, fog {i}", explicit=f"{key}, dense fog {i}") for i in range(3)
+                    ]
+                rows.append(row)
+            return {"choices": [{"message": {"content": json.dumps({"scenes": rows})}}]}
+
+    monkeypatch.setattr(scene_grid.time, "sleep", lambda _: None)
+    host = SimpleNamespace(runtime=SimpleNamespace(identity={"model": "test"}), profile={"steps": 2})
+    provider = Writer()
+    run = ImageRun(tmp_path, host, "fog", provider)
+    assert len(run.grid["teaching"]) == 24 and len(run.grid["confirmation"]) == 16
+    assert [s for s, _ in calls].count("ranking") == 4
+    count = len(calls)
+    assert ImageRun(tmp_path, host, "fog", provider).identity == run.identity
+    assert len(calls) == count
+    provider.config = dict(judge={"model": "changed"})
+    with pytest.raises(ValueError, match="provider"):
+        ImageRun(tmp_path, host, "fog", provider)
+
+
+def test_training_screen_checks_reduced_strength_before_stopping(tmp_path, monkeypatch):
+    from particle_sliders_vibe import image_integrity, image_judge, image_training
+
+    calls = []
+    run = SimpleNamespace(root=tmp_path, grid={"watched": [{"neutral": "harbor", "seed": 7}]})
+
+    def image(_prompt, _seed, raw=None, strength=0):
+        calls.append(strength)
+        return dict(strength=strength)
+
+    run.image = image
+    monkeypatch.setattr(image_judge, "raw_image", lambda ref: ref["strength"])
+    monkeypatch.setattr(
+        image_integrity, "check", lambda reader, value: {"status": "fail" if value == 1 else "pass"}
+    )
+    image_training.check_checkpoint(run, None, 112, "fit")
+    assert calls == [0.0, 1.0, 0.25]
+    image_training.check_checkpoint(run, None, 112, "fit")
+    assert calls == [0.0, 1.0, 0.25]
+
+
+def test_refused_scene_resumes_with_same_seed_after_provider_recovers(tmp_path, monkeypatch):
+    kept = {str(n): {} for n in range(15)}
+    write_json(tmp_path / "teacher-progress.json", dict(kept=kept, round=0, attempts=[]))
+    scene = dict(id="missing", neutral="market", framing="wide")
+    ref = {"path": str(tmp_path / "frame.png"), "sha256": "frame"}
+    option = dict(positive="misty market", explicit="fog at the market", image=ref)
+    rounds = []
+
+    def candidates(scene, attempt):
+        rounds.append(attempt)
+        return dict(scene=scene["id"], neutral=ref, options=[option], attempt=attempt, seed=7 + attempt)
+
+    run = SimpleNamespace(
+        root=tmp_path, provider=None, vibe="fog", grid={"teaching": [scene]}, candidates=candidates
+    )
+
+    def judge(*args):
+        status = "unmeasured" if len(rounds) == 1 else "pass"
+        return dict(
+            baseline={"structure": {"status": "pass"}},
+            options=[dict(option, reading={"case": 0.6, "status": status, "structure": {"status": status}})],
+            unmeasured=status == "unmeasured",
+        )
+
+    monkeypatch.setattr(flow, "read_candidates", judge)
+    with pytest.raises(RuntimeError, match="resume to retry"):
+        flow.collect(run)
+    result = flow.collect(run)
+    assert rounds == [0, 0]
+    assert len(result["kept"]) == 16 and len(result["attempts"]) == 1

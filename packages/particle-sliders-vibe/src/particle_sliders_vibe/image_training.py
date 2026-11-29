@@ -10,7 +10,45 @@ from .image_targets import TrainingRows, save_tensors
 UPDATES, HORIZON, SEED = 448, 1024, 1
 
 
-def train(run, shards):
+def check_checkpoint(run, reader, step, fingerprint):
+    """Check finished native renders with the in-training adapter attached."""
+    from .image_integrity import check
+    from .image_judge import raw_image
+
+    path = run.root / "fit" / "screens" / f"{step}.json"
+    binding = dict(manifest=fingerprint, step=step)
+    if path.is_file():
+        saved = read_json(path)
+        if saved["binding"] != binding:
+            raise ValueError("Training screen belongs to another fit")
+        if saved["status"] == "pass":
+            return
+    # A damaged render at unit strength can still calibrate at a smaller alpha.
+    # Rotate the held-back scene at each quarter. Check the baseline at the same seed.
+    scene = run.grid["watched"][(step // (UPDATES // 4) - 1) % len(run.grid["watched"])]
+    examples = []
+    for attempt in range(4):
+        seed = scene["seed"] + attempt * 104729
+        off = run.image(scene["neutral"], seed)
+        baseline = check(reader, raw_image(off))
+        examples.append(dict(off=off, baseline=baseline))
+        if baseline["status"] == "pass":
+            break
+    else:
+        write_json(path, dict(binding=binding, status="unmeasured", examples=examples))
+        raise ValueError(f"No intact baseline for image training screen at step {step}")
+    for strength in (1., .25, 1/32):
+        ref = run.image(scene["neutral"], seed, raw=digest(binding), strength=strength)
+        decision = check(reader, raw_image(ref))
+        examples.append(dict(strength=strength, on=ref, structure=decision))
+        if decision["status"] == "pass":
+            write_json(path, dict(binding=binding, status="pass", examples=examples))
+            return
+    write_json(path, dict(binding=binding, status="failed", examples=examples))
+    raise ValueError(f"No intact native render for image training screen at step {step}")
+
+
+def train(run, shards, reader):
     host = run.host
     root = run.root / "fit"
     root.mkdir(exist_ok=True)
@@ -46,11 +84,12 @@ def train(run, shards):
                                     critic=critic.state_dict(),initialization=report,metrics=metrics))
             record = dict(step=step, budget=UPDATES, metrics=metrics)
             write_json(root/"updates"/f"{step:04}.json",record)
-            if step % (UPDATES//4) == 0:
+            if step and step % (UPDATES//4) == 0:
                 snapshot = root/f"FULL{step}.pt"
                 if not snapshot.exists():
                     os.link(ckpt,snapshot)
                 write_json(root/"progress.json",record)
+                check_checkpoint(run, reader, step, fingerprint)
                 print(f"training {step}/{UPDATES}",flush=True)
         if initial:
             game.load_state_dict(initial["game"])

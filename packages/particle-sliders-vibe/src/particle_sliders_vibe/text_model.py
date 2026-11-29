@@ -12,11 +12,13 @@ import torch
 from torch import nn
 from safetensors import safe_open
 from safetensors.torch import load_file, save_file
-from lumen_studio.particles import Branch, Mixer
+from particle_sliders.routed_mixer import Branch, Mixer
 from particle_sliders.weight_policy import require_no_weight_ema
 from particle_sliders.backends import PreparedResponse, ResponseRow
 from particle_sliders.engine import ConditionalParticleGAN
 from particlegan import init as pg_init
+
+from .text_device import check_resources
 
 MODELS = {
     "glimmer": ("muse_glimmer", "a4e59da52a7bc87ae7251dd5545c0dd437c44b68"),
@@ -37,6 +39,7 @@ class TextRecipe:
 
 # Qualified finished-output recipes, using the same stock batch-two EMPF game.
 TEXT_RECIPES = {
+    "inkling-2-mini": TextRecipe(448, 1024, 1, 0.00075, 0.009),
     "tiny-aya": TextRecipe(448, 1024, 1, 0.00075, 0.009),
     "glimmer": TextRecipe(32, 128, 7, 0.001, 0.018),
 }
@@ -125,6 +128,10 @@ class TextModel:
         require_formulation()
         torch.backends.cuda.matmul.allow_tf32 = False
         snapshot = Path(snapshot).resolve(strict=True)
+        if name == "inkling-2-mini":
+            from inkling_vibe import load_model
+
+            return load_model(snapshot)
         kind, revision = MODELS[name]
         config = AutoConfig.from_pretrained(snapshot, local_files_only=True)
         if config.model_type != kind or snapshot.name != revision:
@@ -213,6 +220,8 @@ class TextModel:
 
                 handle = self.model.register_forward_pre_hook(apply_schedule)
                 stack.callback(handle.remove)
+            guard = self.model.register_forward_pre_hook(lambda *_: check_resources())
+            stack.callback(guard.remove)
             out = self.model.generate(
                 input_ids=ids,
                 attention_mask=torch.ones_like(ids),
@@ -275,6 +284,7 @@ def freeze_rows(host, pairs):
     rows = []
     with torch.no_grad(), host.mixer.scales({}):
         for pair in pairs:
+            check_resources()
             neutral = host.encode(pair["prompt"])
             positive = host.encode(pair["prompt"], pair["cue"])
             # Both conditions see exactly the same continuation tokens at each observation.
@@ -335,6 +345,9 @@ def fit(
     pg_init.deterministic_orthogonal_(FreshWeights(adapter), seed=seed, strict=True)
     if any(torch.count_nonzero(b.up.weight) for b in adapter.branches):
         raise RuntimeError("Fresh text adapter must start at zero output")
+    prepare_prefixes = getattr(host, "prepare_training_prefixes", None)
+    if prepare_prefixes is not None:
+        prepare_prefixes(rows)
     conditions = torch.cat([row.neutral for row in rows])
     critic = ResponseCritic(conditions.shape[1]).to(host.device)
     ratio = 0.00075 / g_lr
@@ -398,6 +411,7 @@ def fit(
             block.training = True
         stack.enter_context(host.mixer.scales({"training": 1.0}))
         for step in range(1, steps + 1):
+            check_resources()
             game.step()
             if step % max(1, steps // 4) == 0 or step == steps:
                 path = Path(destination)
