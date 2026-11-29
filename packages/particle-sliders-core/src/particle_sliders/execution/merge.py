@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 
 
@@ -48,49 +49,53 @@ def _discovery(python):
         )
         if proc.returncode:
             diagnostics = proc.stderr.strip().splitlines()
-            return [], diagnostics[-1] if diagnostics else f"exit {proc.returncode}"
+            raise ValueError(diagnostics[-1] if diagnostics else f"exit {proc.returncode}")
         response = json.loads(proc.stdout)
-        if response["schema"] != "particle-slider-merge-providers-v1":
-            raise ValueError("unexpected discovery schema")
-        entries = response["providers"]
-        if not isinstance(entries, list) or not all(
-            isinstance(v, dict)
-            and isinstance(v.get("model"), str)
-            and isinstance(v.get("provider"), str)
-            for v in entries
-        ):
-            raise ValueError("invalid merge registration")
-        return entries, None
-    except (OSError, subprocess.TimeoutExpired, ValueError, KeyError, TypeError) as exc:
-        return [], str(exc)
+        if response.get("schema") != "particle-slider-merge-providers-v1":
+            raise ValueError("unexpected merge discovery schema")
+        if response.get("probe") != "callable_import":
+            # Historical product runtimes advertised installed metadata. Resolve those
+            # callables using the same pinned interpreter before offering their models.
+            verified = subprocess.run(
+                [python, str(Path(__file__).with_name("merge_probe.py"))],
+                capture_output=True,
+                text=True,
+                timeout=20,
+                check=True,
+            )
+            response = json.loads(verified.stdout)
+        if not all(isinstance(response[k], list) for k in ("providers", "unavailable")):
+            raise ValueError("invalid merge discovery result")
+        return response, None
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError) as exc:
+        return {}, str(exc)
 
 
 def _installed(models):
-    available = [
-        {"model": ep.name, "provider": ep.value}
-        for ep in entry_points(group="particle_sliders.merge_backends")
-        if ep.name not in models
-    ]
-    unavailable = []
-    runtimes = defaultdict(list)
+    available, unavailable = [], []
+    runtimes = defaultdict(set)
+    for ep in entry_points(group="particle_sliders.merge_backends"):
+        if ep.name not in models:
+            runtimes[sys.executable].add(ep.name)
     for name, (python, _) in models.items():
-        runtimes[python].append(name)
+        runtimes[python].add(name)
     if runtimes:
         with ThreadPoolExecutor(max_workers=min(4, len(runtimes))) as pool:
-            for python, (entries, error) in zip(runtimes, pool.map(_discovery, runtimes)):
+            for python, (response, error) in zip(runtimes, pool.map(_discovery, runtimes)):
+                matches = {v["model"]: v for v in response.get("providers", ())}
+                failed = {v["model"]: v for v in response.get("unavailable", ())}
                 for model in runtimes[python]:
-                    matches = [ep for ep in entries if ep["model"] == model]
-                    if len(matches) == 1:
-                        available.append({**matches[0], "runtime_python": python})
+                    route = {"runtime_python": python} if model in models else {}
+                    if model in matches:
+                        available.append({**matches[model], **route})
                     else:
-                        reason = error or (
-                            "provider is missing" if not matches else "provider is ambiguous"
+                        reason = (
+                            error or failed.get(model, {}).get("reason") or "provider is missing"
                         )
-                        unavailable.append(
-                            {"model": model, "runtime_python": python, "reason": reason}
-                        )
+                        unavailable.append({"model": model, **route, "reason": reason})
     return {
         "schema": "particle-slider-merge-providers-v1",
+        "probe": "callable_import",
         "providers": sorted(available, key=lambda v: v["model"]),
         "unavailable": sorted(unavailable, key=lambda v: v["model"]),
     }
@@ -102,10 +107,9 @@ def dispatch(args):
         if args.model or args.slider or args.out is not None or args.options is not None:
             raise ValueError("--list does not accept merge inputs")
         if args.runtime_python:
-            entries, error = _discovery(args.runtime_python)
+            result, error = _discovery(args.runtime_python)
             if error is not None:
                 raise ValueError(f"merge runtime discovery failed: {error}")
-            result = {"schema": "particle-slider-merge-providers-v1", "providers": entries}
         else:
             result = _installed(models)
         print(json.dumps(result, indent=2))
@@ -135,5 +139,7 @@ def dispatch(args):
         except ModuleNotFoundError as exc:
             if exc.name not in ("particle_slider_merging", "particle_slider_merging.task"):
                 raise
-            raise ValueError("install particle-slider-merging or select the product's --runtime-python") from exc
+            raise ValueError(
+                "install particle-slider-merging or select the product's --runtime-python"
+            ) from exc
         return main(command)

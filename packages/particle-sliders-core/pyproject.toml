@@ -13,7 +13,7 @@ license = {file = "LICENSE"}
 dependencies = [
     "torch>=2.6,<3",
     "particlegan==0.12.0",
-    "particle-slider-merging @ git+https://github.com/HyperGAN/particle-sliders.git@84c285b38c56d153fb76cd643bb47346579ae29b#subdirectory=packages/particle-slider-merging",
+    "particle-slider-merging @ git+https://github.com/HyperGAN/particle-sliders.git@70d98a31177c440e23497ae988e235cc502def20#subdirectory=packages/particle-slider-merging",
 ]
 
 [project.optional-dependencies]

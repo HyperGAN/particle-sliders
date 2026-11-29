@@ -58,8 +58,8 @@ The controller reads an optional `$XDG_CONFIG_HOME/particle-sliders/merge-models
 
 Explicit `--runtime-python` overrides the configured interpreter. Fields in
 `--options` override the corresponding top-level configured options.
-`--list` checks registrations in each configured interpreter and reports missing
-ones under `unavailable`. Discovery does not allocate a model.
+`--list` checks that each registered provider is importable and callable in its runtime. Missing
+registrations and import errors appear under `unavailable`. Model weights load during a job.
 
 The current core installs the merge companion. In historical product environments
 keep the pinned core and install the compatible `particle-slider-merging` wheel
