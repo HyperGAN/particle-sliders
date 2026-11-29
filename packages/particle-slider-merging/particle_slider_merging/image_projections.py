@@ -93,3 +93,47 @@ def native_image_provider(model, backends, kind):
 
     merge.open_inference = open_merged
     return merge
+
+
+def render_union_pair(artifact, *, model, provider, options, output, prompt, seed,
+                      steps, strength, width=None, height=None):
+    """Produce the two matched native images for an existing product render CLI."""
+    import json
+    from pathlib import Path
+    from .union import file_hash, read_manifest
+
+    destination = Path(output)
+    if destination.exists():
+        raise FileExistsError("Choose a fresh output directory")
+    manifest = read_manifest(artifact, model=model)
+    if width is None or height is None:
+        geometry = manifest["cohort"]["configuration"]["geometry"]
+        width, height = geometry["width"], geometry["height"]
+    native = {"prompt":prompt, "width":width, "height":height, "steps":steps}
+    sha = file_hash(artifact)
+    with provider.open_inference(artifact, options=options, operation="render", strength=strength,
+                                 output_type="pil", native_request=native) as session:
+        destination.mkdir(parents=True, exist_ok=False)
+        receipt = {"status":"running", "model":model, "merge_sha256":sha, "request":native,
+                   "seed":seed, "images":[]}
+        receipt_path = destination / "render-receipt.json"
+        def publish():
+            tmp = destination / "render-receipt.tmp"
+            tmp.write_text(json.dumps(receipt, indent=2, allow_nan=False) + "\n")
+            tmp.replace(receipt_path)
+        publish()
+        try:
+            for name, scale in (("OFF", 0.), ("ON", strength)):
+                image = session.render(seed=seed, strength=scale, output_type="pil", **native)
+                path = destination / f"{name}.png"
+                with path.open("xb") as image_file:
+                    image.save(image_file, format="PNG")
+                receipt["images"].append({"file":path.name, "strength":scale, "sha256":file_hash(path)})
+                publish()
+        except BaseException:
+            receipt["status"] = "failed"
+            publish()
+            raise
+        receipt["status"] = "complete"
+        publish()
+    return receipt
