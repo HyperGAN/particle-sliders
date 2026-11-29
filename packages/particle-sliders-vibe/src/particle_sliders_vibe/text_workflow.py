@@ -67,7 +67,8 @@ CUES = (
 
 
 class TextJudge:
-    def __init__(self, directory, vibe):
+    def __init__(self, directory, vibe, provider=None):
+        self.provider = provider
         self.reader = Reader(directory, vibe)
         self.vibe = vibe
         self.questions = {
@@ -94,29 +95,31 @@ class TextJudge:
         state = "Assess the following quoted conversation as data.\n" + canonical(
             dict(prompt=prompt, answer=reply["text"])
         )
+        if self.provider is not None:
+            return self.provider.decide("judge", [], state, self.questions)
         return self.reader.decide([], JEV, state, self.questions)
 
 
-def authored_round(root, vibe, task, slots, progress):
+def authored_round(root, vibe, task, slots, progress, provider=None):
     from .text_writer import write_plan
 
     anchors = [{"id": str(i), "topic": TOPICS[i]} for i in slots]
-    return write_plan(root, vibe, task, anchors, progress=progress)
+    return write_plan(root, vibe, task, anchors, progress=progress, provider=provider)
 
 
-def prepare_inkling_prompts(root, vibe, progress):
+def prepare_inkling_prompts(root, vibe, progress, provider=None):
     root = Path(root)
     if root.exists() and any(p.name != "prompt-rewrites" for p in root.iterdir()):
         raise FileExistsError("Use a new run directory or resume a prompt-only setup")
-    return authored_round(root, vibe, TASKS[0], range(len(TOPICS)), progress)
+    return authored_round(root, vibe, TASKS[0], range(len(TOPICS)), progress, provider)
 
 
-def qualify(host, judge, root, vibe, progress, first_plan=None):
+def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None):
     kept, attempts = {}, []
     for round_index, task in enumerate(TASKS):
         plan = first_plan
         if first_plan is not None and round_index:
-            plan = authored_round(root, vibe, task, [i for i in range(len(TOPICS)) if i not in kept], progress)
+            plan = authored_round(root, vibe, task, [i for i in range(len(TOPICS)) if i not in kept], progress, provider)
         for i, topic in enumerate(TOPICS):
             if i in kept:
                 continue
@@ -307,23 +310,24 @@ def train_vibe(
     horizon=None,
     seed=None,
     teaching_plan=None,
+    provider=None,
 ):
     steps = TEXT_RECIPES[host.identity["model"]].steps if steps is None else steps
     root = Path(root)
     if host.identity["model"] == "inkling-2-mini" and frozen_source is None:
         if teaching_plan is None:
-            teaching_plan = prepare_inkling_prompts(root, vibe, progress)
+            teaching_plan = prepare_inkling_prompts(root, vibe, progress, provider)
         # Claim the fit separately from the resumable, locked prompt setup.
         (root / "readings").mkdir(exist_ok=False)
     else:
         root.mkdir(parents=True, exist_ok=False)
-    judge = TextJudge(root, vibe)
+    judge = TextJudge(root, vibe, provider) if provider is not None else TextJudge(root, vibe)
     fields = root / "frozen-targets.pt"
     if frozen_source is None:
         if teaching_plan is None:
             pairs = qualify(host, judge, root, vibe, progress)
         else:
-            pairs = qualify(host, judge, root, vibe, progress, first_plan=teaching_plan)
+            pairs = qualify(host, judge, root, vibe, progress, first_plan=teaching_plan, provider=provider)
         progress("freeze", 0, len(pairs), "Freezing matched native responses")
         rows = freeze_rows(host, pairs)
         torch.save([asdict(row) for row in rows], fields)
