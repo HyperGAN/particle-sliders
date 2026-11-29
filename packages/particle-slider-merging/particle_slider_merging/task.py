@@ -17,11 +17,36 @@ from .union import file_hash, read_manifest, strength
 GROUP = "particle_sliders.merge_backends"
 
 
-def providers():
-    return sorted(
-        ({"model": ep.name, "provider": ep.value} for ep in entry_points(group=GROUP)),
-        key=lambda item: (item["model"], item["provider"]),
-    )
+def discovery():
+    """Test each distinct product entry point once without constructing a model."""
+    entries = sorted(entry_points(group=GROUP), key=lambda ep: (ep.name, ep.value))
+    names = {}
+    for ep in entries:
+        names[ep.name] = names.get(ep.name, 0) + 1
+    checked, available, unavailable = {}, [], []
+    for ep in entries:
+        item = {"model": ep.name, "provider": ep.value}
+        if names[ep.name] != 1:
+            unavailable.append({**item, "reason": "multiple providers registered for this model"})
+            continue
+        if ep.value not in checked:
+            try:
+                if not callable(ep.load()):
+                    raise TypeError("registered merge provider must be callable")
+                checked[ep.value] = None
+            except Exception as exc:
+                # A broken optional native dependency belongs to this provider only.
+                checked[ep.value] = f"{type(exc).__name__}: {exc}"
+        if checked[ep.value] is None:
+            available.append(item)
+        else:
+            unavailable.append({**item, "reason": checked[ep.value]})
+    return {
+        "schema": "particle-slider-merge-providers-v1",
+        "probe": "callable_import",
+        "providers": available,
+        "unavailable": unavailable,
+    }
 
 
 def _provider(model):
@@ -150,7 +175,8 @@ def main(argv=None):
         if args.list:
             if args.model or args.slider or args.out or args.options:
                 parser.error("--list does not accept merge inputs")
-            result = {"schema": "particle-slider-merge-providers-v1", "providers": providers()}
+            with _provider_output():
+                result = discovery()
         else:
             if not args.model or not args.slider or args.out is None:
                 parser.error("--model, repeated --slider PATH STRENGTH and --out are required")
