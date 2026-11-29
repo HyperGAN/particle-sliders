@@ -27,6 +27,12 @@ test = ["pytest>=8", "pillow>=13.0.0"]
 particle-text-vibe = "particle_sliders_vibe.text_cli:main"
 particle-slider-vibe = "particle_sliders_vibe:main"
 
+[project.entry-points."particle_sliders.merge_backends"]
+inkling-2-mini = "particle_sliders_vibe.text_merge:merge"
+tiny-aya = "particle_sliders_vibe.text_merge:merge"
+glimmer = "particle_sliders_vibe.text_merge:merge"
+glimmer-30b = "particle_sliders_vibe.text_merge:merge"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 include = ["particle_sliders_vibe"]
