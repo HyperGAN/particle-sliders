@@ -59,11 +59,11 @@ def _image_layout(network, kind):
     raise ValueError("Unknown native projection layout")
 
 
-def native_image_provider(model, backends, kind):
+def native_image_provider(model, backends, kind, *, identity=None):
     """Bind a product's native v2 RAW packet formats to its existing reader."""
     def validate(path, _model):
         from .native import raw_identity
-        return raw_identity(path, backends)
+        return raw_identity(path, backends, identity=identity)
 
     def merge(request):
         from .union import write_union
@@ -89,7 +89,8 @@ def native_image_provider(model, backends, kind):
 
     def open_merged(artifact, **kwargs):
         from .native import open_raw_union
-        return open_raw_union(artifact, model=model, backend_names=backends, install=install, **kwargs)
+        return open_raw_union(artifact, model=model, backend_names=backends, install=install,
+                              identity=identity, **kwargs)
 
     merge.open_inference = open_merged
     return merge
