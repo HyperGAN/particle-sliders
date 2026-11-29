@@ -54,10 +54,10 @@ TEXT_RECIPES = {
 def require_formulation():
     if (
         version("particlegan") != "0.12.0"
-        or version("particle-sliders-core") != "0.15.3"
+        or version("particle-sliders-core") not in ("0.15.3", "0.15.4")
     ):
         raise RuntimeError(
-            "Text vibes require ParticleGAN 0.12.0 and particle-sliders-core 0.15.3"
+            "Text vibes require ParticleGAN 0.12.0 and particle-sliders-core 0.15.3 or 0.15.4"
         )
 
 
