@@ -4,7 +4,7 @@ from types import SimpleNamespace
 import pytest
 
 # With the optional model extra installed this suite exercises the real collection logic.
-pytest.importorskip("lumen_studio.particles")
+pytest.importorskip("particle_sliders.routed_mixer")
 from particle_sliders_vibe import text_workflow as flow
 from particle_sliders_vibe.text_model import token_gain
 
@@ -28,7 +28,7 @@ def test_qualification_retries_missing_slots_and_requires_intact_replies(
 
     monkeypatch.setattr(flow, "TOPICS", flow.TOPICS[:16])
     pairs = flow.qualify(
-        SimpleNamespace(reply=reply),
+        SimpleNamespace(encode=lambda *_: None, reply=reply),
         SimpleNamespace(measure=measure),
         tmp_path,
         "warm",
@@ -50,7 +50,11 @@ def test_token_profiles_have_equal_dose_across_the_first_eight_tokens():
         token_gain("typo", 0)
 
 
-def test_export_uses_intact_winner_and_replays_saved_schedule(monkeypatch, tmp_path):
+@pytest.mark.parametrize("model", ["glimmer", "tiny-aya"])
+@pytest.mark.parametrize("held_out_gain", [True, False])
+def test_only_publish_a_replayed_positive_gain_at_calibrated_strength(
+    monkeypatch, tmp_path, model, held_out_gain
+):
     import json
     from dataclasses import dataclass
     from safetensors import safe_open
@@ -63,32 +67,33 @@ def test_export_uses_intact_winner_and_replays_saved_schedule(monkeypatch, tmp_p
 
     class Host:
         def __init__(self):
-            self.identity = {"model": "tiny-aya"}
+            self.identity = {"model": model}
+            self.profile = "constant"
             self.mixer = SimpleNamespace(close=lambda: None)
-            self.replay_profile = None
 
         def reply(self, prompt, *, strengths=None, profiles=None):
             if not strengths:
                 gain = 0
             else:
                 alpha = next(iter(strengths.values()))
-                profile = (
-                    next(iter(profiles.values())) if profiles else self.replay_profile
-                )
-                gain = (
-                    10
-                    if alpha == 2
-                    else int(4 * alpha) + (2 if profile == "late" else 0)
-                )
+                profile = next(iter(profiles.values())) if profiles else self.profile
+                # Strong adapters break output at the conventional strength.
+                gain = -1 if alpha >= 0.5 else max(0, 100 - round(100 * abs(alpha - 0.25)))
+                if gain >= 0 and profile != "late":
+                    gain //= 2
+                if not held_out_gain and prompt in flow.CONFIRM:
+                    gain = 0
             return dict(text=str(gain), tokens=[gain])
 
         def load_adapter(self, key, path):
             with safe_open(path, framework="pt") as f:
-                self.replay_profile = json.loads(f.metadata()["text_vibe"])["schedule"]
+                meta = json.loads(f.metadata()["text_vibe"])
+            self.profile = meta.get("schedule", "constant")
+            return meta
 
     judge = SimpleNamespace(
         measure=lambda p, r: dict(
-            effect=int(r["text"]) / 10, broken=float(r["text"] == "10")
+            effect=max(0, int(r["text"])) / 100, broken=float(r["text"] == "-1")
         )
     )
 
@@ -101,33 +106,38 @@ def test_export_uses_intact_winner_and_replays_saved_schedule(monkeypatch, tmp_p
     monkeypatch.setattr(flow, "freeze_rows", lambda *args: [Row(1)])
     monkeypatch.setattr(flow, "TextJudge", lambda *args: judge)
 
-    def fit(
-        host,
-        rows,
-        path,
-        *,
-        steps,
-        generator_lr,
-        critic_lr,
-        horizon,
-        seed,
-        check_output,
-        progress,
-    ):
-        save_file(dict(a=torch.ones(1)), path)
+    def fit(host, rows, path, *, steps, check_output, **options):
+        meta = dict(updates=steps, weights="raw")
+        save_file(dict(a=torch.ones(1)), path, metadata={"text_vibe": json.dumps(meta)})
         check_output(steps)
-        return dict(updates=steps, weights="raw")
+        return meta
 
     monkeypatch.setattr(flow, "fit", fit)
-    out, report = flow.train_vibe(
-        Host(), "warmth", tmp_path / "run", steps=1, progress=lambda *_: None
-    )
+    root = tmp_path / "run"
+    if not held_out_gain:
+        with pytest.raises(ValueError, match="no positive vibe gain"):
+            flow.train_vibe(Host(), "warmth", root, steps=1, progress=lambda *_: None)
+        assert not (root / "slider.safetensors").exists()
+        return
+    out, report = flow.train_vibe(Host(), "warmth", root, steps=1, progress=lambda *_: None)
     assert out.is_file()
-    assert (report["alpha"], report["schedule"]) == (1.5, "late")
-    assert report["confirmation"]["gain"] == 0.8
-    assert report["replay_tokens"] == [8]
-    assert len(json.loads((out.parent / "strengths.json").read_text())) == 12
-    assert json.loads((out.parent / "fit-checks.json").read_text())[0]["updates"] == 1
+    assert abs(report["alpha"] - 0.25) <= 1 / 32 and report["schedule"] == "late"
+    assert report["confirmation"]["gain"] >= 0.96
+    assert report["replay_tokens"] == report["confirmation"]["pairs"][0]["on"]["tokens"]
+    assert flow.read_json(root / "fit-checks.json")[0]["score"]["broken"] == 1
+
+
+def test_unusable_controls_are_replaced_before_measuring_steered_replies():
+    host = SimpleNamespace(reply=lambda prompt, **kwargs: {"text": prompt, "tokens": [1]})
+    judge = SimpleNamespace(measure=lambda p, r: None if p == "refused" else
+                            dict(effect=0.1, broken=float(p == "broken")))
+    prompts, controls = flow.baseline_panel(host, judge, ["good", "broken"], ["refused", "second"])
+    assert prompts == ["good", "second"] and len(controls) == 2
+    judge.measure = lambda *_: None
+    row = flow.compare(host, judge, prompts, controls, 0.5, "constant")
+    assert not row["intact"] and row["gain"] is None
+    with pytest.raises(ValueError, match="0 of 2"):
+        flow.baseline_panel(host, judge, prompts, ["retry"])
 
 
 def test_reusing_frozen_targets_binds_the_vibe_model_and_hashes(tmp_path):
@@ -212,22 +222,213 @@ def test_constant_text_tunes_only_final_raw_and_reserves_before_confirmation(
     assert selection["alpha"] == winner["alpha"]
 
 
-def test_authored_instructions_render_then_freeze_the_winning_explicit_cue(tmp_path, monkeypatch):
+def test_authored_instructions_render_then_freeze_the_winning_explicit_cue(
+    tmp_path, monkeypatch
+):
     monkeypatch.setattr(flow, "TOPICS", flow.TOPICS[:16])
     plan = {
-        str(i): {"neutral": f"neutral {i}", "treatments": [
-            {"positive": f"render {j}", "explicit": f"strong {j}"} for j in range(3)
-        ]} for i in range(16)
+        str(i): {
+            "neutral": f"neutral {i}",
+            "treatments": [
+                {"positive": f"render {j}", "explicit": f"strong {j}"} for j in range(3)
+            ],
+        }
+        for i in range(16)
     }
     calls = []
+
     def reply(prompt, *, cue=""):
         assert prompt.startswith("neutral ")
         calls.append(cue)
         return {"text": cue or "plain", "tokens": [1, 2]}
-    judge = SimpleNamespace(measure=lambda prompt, r: {
-        "broken": 0, "effect": 1.0 if r["text"] == "render 2" else 0,
-    })
-    pairs = flow.qualify(SimpleNamespace(reply=reply), judge, tmp_path, "warmth", lambda *_: None, plan)
-    assert calls == ["", "render 0", "render 1", "render 2"] * 16
+
+    judge = SimpleNamespace(
+        measure=lambda prompt, r: {
+            "broken": 0,
+            "effect": 1.0 if r["text"] in ("render 2", "strong 2") else 0,
+        }
+    )
+    pairs = flow.qualify(
+        SimpleNamespace(encode=lambda *_: None, reply=reply),
+        judge,
+        tmp_path,
+        "warmth",
+        lambda *_: None,
+        plan,
+    )
+    assert calls == ["", "render 0", "render 1", "render 2", "strong 2"] * 16
     assert len(pairs) == 16 and all(p["cue"] == "strong 2" for p in pairs)
     assert all(p["sampling_cue"] == "render 2" for p in pairs)
+
+
+def test_unmeasured_and_already_styled_baselines_skip_candidate_requests():
+    def reply(prompt, *, cue=""):
+        assert not cue
+        return {"text": prompt}
+
+    host = SimpleNamespace(encode=lambda *_: None, reply=reply)
+    options = [dict(positive="advice", explicit="stronger")]
+    for off in (None, {"effect": 0.75, "broken": 0}, {"effect": 0, "broken": 1}):
+        judge = SimpleNamespace(measure=lambda *_: off)
+        row = flow.qualify_scene(host, judge, "neutral", options, lambda _: None)
+        assert not row["qualified"] and row["candidates"] == []
+
+
+def test_rejects_unencodable_or_unmeasured_explicit_and_tries_next_candidate():
+    replies = []
+
+    def encode(prompt, cue):
+        if cue == "oversize":
+            raise ValueError("this text backend accepts up to 256 prompt tokens")
+
+    def reply(prompt, *, cue):
+        replies.append(cue)
+        return {"text": cue or "plain"}
+
+    host = SimpleNamespace(encode=encode, reply=reply)
+    scores = dict(plain=0, best=1, second=0.9, third=0.8, usable=0.9)
+
+    def measure(prompt, reply):
+        effect = scores.get(reply["text"])
+        return None if effect is None else {"effect": effect, "broken": 0}
+
+    options = [
+        dict(positive="best", explicit="oversize"),
+        dict(positive="second", explicit="refused"),
+        dict(positive="third", explicit="usable"),
+    ]
+    row = flow.qualify_scene(
+        host, SimpleNamespace(measure=measure), "neutral", options, lambda _: None
+    )
+    assert row["qualified"] and row["selected_candidate"] == 2
+    assert "256" in row["candidates"][0]["reason"]
+    assert row["candidates"][1]["explicit_score"] is None
+    assert replies == ["", "best", "second", "third", "refused", "usable"]
+
+
+def test_reauthoring_missing_slots_releases_host_and_keeps_teachers_stage(
+    tmp_path, monkeypatch
+):
+    from contextlib import contextmanager
+
+    monkeypatch.setattr(flow, "TOPICS", flow.TOPICS[:16])
+    state = {"paused": False}
+    events = []
+
+    @contextmanager
+    def paused():
+        state["paused"] = True
+        try:
+            yield
+        finally:
+            state["paused"] = False
+
+    def reply(prompt, *, cue):
+        assert not state["paused"]
+        return {"text": cue or "plain", "tokens": [0]}
+
+    def plan(slots, task):
+        return {
+            str(i): {
+                "neutral": f"{task} {i}",
+                "treatments": [{"positive": "positive", "explicit": "explicit"}],
+            }
+            for i in slots
+        }
+
+    def author(root, vibe, task, slots, progress, provider):
+        assert state["paused"] and slots == [0]
+        progress("writing_prompts", 0, 1, "Writing the missing context")
+        return plan(slots, task)
+
+    def score(prompt, reply):
+        return {
+            "effect": float(reply["text"] != "plain" or prompt == "first 0"),
+            "broken": 0,
+        }
+
+    monkeypatch.setattr(flow, "authored_round", author)
+    pairs = flow.qualify(
+        SimpleNamespace(encode=lambda *_: None, reply=reply, pause_for_writer=paused),
+        SimpleNamespace(measure=score),
+        tmp_path,
+        "warm",
+        lambda *row: events.append(row),
+        plan(range(16), "first"),
+    )
+    assert len(pairs) == 16
+    assert ("teachers", 15, 16, "Writing the missing context") in events
+
+
+def test_qualification_replaces_repeated_and_reserved_contexts_without_sampling(tmp_path, monkeypatch):
+    monkeypatch.setattr(flow, "TOPICS", flow.TOPICS[:16])
+    reserved = [
+        flow.RANK[0],
+        flow.CONFIRM[0],
+        flow.RANK_RESERVE[0],
+        flow.CONFIRM_RESERVE[0],
+    ]
+    prompts = [
+        "Describe the library",
+        "DESCRIBE   THE LIBRARY?",
+        *reserved,
+        *(f"Visit location {i}" for i in range(6, 16)),
+    ]
+
+    def scene(prompt):
+        return {
+            "neutral": prompt,
+            "treatments": [{"positive": "cue", "explicit": "cue"}],
+        }
+
+    def rewrites(_root, _vibe, _task, slots, _progress, _provider):
+        assert slots == [1, 2, 3, 4, 5]
+        return {str(i): scene(f"Next task {i}") for i in slots}
+
+    called = []
+
+    def reply(prompt, *, cue):
+        called.append(prompt)
+        return {"text": cue or "plain", "tokens": [0]}
+
+    monkeypatch.setattr(flow, "authored_round", rewrites)
+    judge = SimpleNamespace(
+        measure=lambda p, r: {"effect": float(r["text"] == "cue"), "broken": 0}
+    )
+    pairs = flow.qualify(
+        SimpleNamespace(encode=lambda *_: None, reply=reply),
+        judge,
+        tmp_path,
+        "warmth",
+        lambda *_: None,
+        {str(i): scene(p) for i, p in enumerate(prompts)},
+    )
+    assert len({flow.prompt_key(pair["prompt"]) for pair in pairs}) == 16
+    assert set(called).isdisjoint([prompts[1], *reserved])
+
+
+@pytest.mark.parametrize("last", ["  TEACHER    0? ", flow.CONFIRM_RESERVE[3]])
+def test_frozen_refit_rejects_repeated_or_reserved_teacher(tmp_path, last):
+    source = tmp_path / "source"
+    target = tmp_path / "target"
+    source.mkdir()
+    target.mkdir()
+    pairs = [{"prompt": f"teacher {i}"} for i in range(15)] + [{"prompt": last}]
+    flow.write_json(source / "teachers.json", {"qualified": pairs})
+    # An invalid collection should be rejected before deserializing the tensors.
+    tensors = source / "frozen-targets.pt"
+    tensors.write_bytes(b"unused")
+    flow.write_json(
+        source / "frozen-source.json",
+        {
+            "format": "text-vibe-frozen-v1",
+            "identity": {},
+            "vibe": "warmth",
+            "teachers_sha256": flow.sha256(
+                (source / "teachers.json").read_bytes()
+            ).hexdigest(),
+            "targets_sha256": flow.sha256(tensors.read_bytes()).hexdigest(),
+        },
+    )
+    with pytest.raises(ValueError, match="repeated or reserved prompt"):
+        flow.load_frozen(source, target, {}, "warmth")

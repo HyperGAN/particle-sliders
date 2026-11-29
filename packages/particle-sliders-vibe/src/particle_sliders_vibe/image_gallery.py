@@ -35,9 +35,7 @@ def teacher_gallery(root, vibe, attempts, kept):
         off = bank["neutral"]
         tiles = [("Starting image", off, "", False)]
         for index, option in enumerate(bank["options"], 1):
-            clause = option["positive"].split(", alone, ", 1)[-1]
-            clause = clause.partition(", standing in ")[0].partition(", sitting on a stool in ")[0]
-            tiles.append((f'Candidate {index}', option["image"], clause,
+            tiles.append((f'Candidate {index}', option["image"], option["positive"],
                           option["positive"] == attempt["chosen"]))
         for label, ref, prompt, selected in tiles:
             url = quote(os.path.relpath(ref["path"], root), safe="/")

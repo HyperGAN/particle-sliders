@@ -7,12 +7,12 @@ import re
 from . import collection_lock
 
 
-def entry(argv, *, product, env_model, default_model, host_factory):
+def entry(argv, *, product, env_model, default_model, host_factory, provider=None):
     p = argparse.ArgumentParser(prog=product)
-    p.add_argument("--vibe", required=True, metavar="PHRASE", help="train a character-vibe slider")
+    p.add_argument("--vibe", required=True, metavar="PHRASE", help="train a slider for a visual effect")
     p.add_argument("--model",type=Path,default=os.environ.get(env_model,default_model))
     p.add_argument("--output",type=Path,help="run directory to create or resume")
-    p.add_argument("--measure",action="store_true",help="score the eight ranking and sixteen confirmation cases")
+    p.add_argument("--measure", action="store_true", help="print held-out ranking and confirmation scores")
     a = p.parse_args(argv)
     if not a.vibe.strip():
         p.error("provide a nonempty phrase")
@@ -29,9 +29,10 @@ def entry(argv, *, product, env_model, default_model, host_factory):
     with collection_lock(root):
         host = host_factory(a.model)
         try:
-            result = finish(ImageRun(root,host,a.vibe),measure=a.measure)
+            run = ImageRun(root, host, a.vibe, provider=provider)
+            result = finish(run, measure=a.measure)
             print(result["slider"]["path"],"alpha",result["alpha"],flush=True)
-            print("Teacher comparisons", root / "teachers.html", flush=True)
+            print("Teacher comparisons", run.root / "teachers.html", flush=True)
             if a.measure:
                 for panel in ("ranking", "confirmation"):
                     measured = result[panel]
