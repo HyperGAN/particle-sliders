@@ -358,3 +358,77 @@ def test_reauthoring_missing_slots_releases_host_and_keeps_teachers_stage(
     )
     assert len(pairs) == 16
     assert ("teachers", 15, 16, "Writing the missing context") in events
+
+
+def test_qualification_replaces_repeated_and_reserved_contexts_without_sampling(tmp_path, monkeypatch):
+    monkeypatch.setattr(flow, "TOPICS", flow.TOPICS[:16])
+    reserved = [
+        flow.RANK[0],
+        flow.CONFIRM[0],
+        flow.RANK_RESERVE[0],
+        flow.CONFIRM_RESERVE[0],
+    ]
+    prompts = [
+        "Describe the library",
+        "DESCRIBE   THE LIBRARY?",
+        *reserved,
+        *(f"Visit location {i}" for i in range(6, 16)),
+    ]
+
+    def scene(prompt):
+        return {
+            "neutral": prompt,
+            "treatments": [{"positive": "cue", "explicit": "cue"}],
+        }
+
+    def rewrites(_root, _vibe, _task, slots, _progress, _provider):
+        assert slots == [1, 2, 3, 4, 5]
+        return {str(i): scene(f"Next task {i}") for i in slots}
+
+    called = []
+
+    def reply(prompt, *, cue):
+        called.append(prompt)
+        return {"text": cue or "plain", "tokens": [0]}
+
+    monkeypatch.setattr(flow, "authored_round", rewrites)
+    judge = SimpleNamespace(
+        measure=lambda p, r: {"effect": float(r["text"] == "cue"), "broken": 0}
+    )
+    pairs = flow.qualify(
+        SimpleNamespace(encode=lambda *_: None, reply=reply),
+        judge,
+        tmp_path,
+        "warmth",
+        lambda *_: None,
+        {str(i): scene(p) for i, p in enumerate(prompts)},
+    )
+    assert len({flow.prompt_key(pair["prompt"]) for pair in pairs}) == 16
+    assert set(called).isdisjoint([prompts[1], *reserved])
+
+
+@pytest.mark.parametrize("last", ["  TEACHER    0? ", flow.CONFIRM_RESERVE[3]])
+def test_frozen_refit_rejects_repeated_or_reserved_teacher(tmp_path, last):
+    source = tmp_path / "source"
+    target = tmp_path / "target"
+    source.mkdir()
+    target.mkdir()
+    pairs = [{"prompt": f"teacher {i}"} for i in range(15)] + [{"prompt": last}]
+    flow.write_json(source / "teachers.json", {"qualified": pairs})
+    # An invalid collection should be rejected before deserializing the tensors.
+    tensors = source / "frozen-targets.pt"
+    tensors.write_bytes(b"unused")
+    flow.write_json(
+        source / "frozen-source.json",
+        {
+            "format": "text-vibe-frozen-v1",
+            "identity": {},
+            "vibe": "warmth",
+            "teachers_sha256": flow.sha256(
+                (source / "teachers.json").read_bytes()
+            ).hexdigest(),
+            "targets_sha256": flow.sha256(tensors.read_bytes()).hexdigest(),
+        },
+    )
+    with pytest.raises(ValueError, match="repeated or reserved prompt"):
+        flow.load_frozen(source, target, {}, "warmth")

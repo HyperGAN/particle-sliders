@@ -6,6 +6,7 @@ from hashlib import sha256
 from pathlib import Path
 from statistics import fmean
 import shutil
+import unicodedata
 
 import torch
 from safetensors.torch import load_file, save_file
@@ -210,8 +211,23 @@ def qualify_scene(host, judge, prompt, options, report):
     return record
 
 
+def prompt_key(prompt):
+    if not isinstance(prompt, str):
+        return ""
+    text = unicodedata.normalize("NFKC", prompt).casefold()
+    return " ".join(text.split()).rstrip(".!? ").strip()
+
+
+def reserved_prompt_keys():
+    return {
+        prompt_key(prompt)
+        for prompt in (*RANK, *RANK_RESERVE, *CONFIRM, *CONFIRM_RESERVE)
+    }
+
+
 def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None):
     kept, attempts = {}, []
+    used_prompts = reserved_prompt_keys()
     for round_index, task in enumerate(TASKS):
         plan = first_plan
         if first_plan is not None and round_index:
@@ -244,8 +260,19 @@ def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None):
             def report(message):
                 progress("teachers", len(kept), len(TOPICS), f"{label} · {message}")
 
-            report("Generating and scoring the plain reply")
-            record = qualify_scene(host, judge, prompt, options, report)
+            key = prompt_key(prompt)
+            if not key or key in used_prompts:
+                record = dict(
+                    prompt=prompt,
+                    qualified=False,
+                    selected_candidate=None,
+                    candidates=[],
+                    reason="The teaching context is empty, repeated or reserved for evaluation",
+                )
+            else:
+                used_prompts.add(key)
+                report("Generating and scoring the plain reply")
+                record = qualify_scene(host, judge, prompt, options, report)
             record.update(round=round_index + 1, slot=i)
             if record["qualified"]:
                 best = record["candidates"][record["selected_candidate"]]
@@ -264,7 +291,7 @@ def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None):
             decision = (
                 "Kept the teaching pair"
                 if record["qualified"]
-                else "Skipped the pair after scoring"
+                else record.get("reason") or "Skipped the pair after scoring"
             )
             report(f"{decision} · {len(kept)} pairs kept")
         if len(kept) >= 16:
@@ -338,6 +365,12 @@ def load_frozen(source, root, identity, vibe):
         if sha256(path.read_bytes()).hexdigest() != manifest.get(key):
             raise ValueError(f"Frozen source hash changed for {filename}")
     pairs = read_json(root / "teachers.json")["qualified"]
+    used_prompts = reserved_prompt_keys()
+    for pair in pairs:
+        key = prompt_key(pair.get("prompt"))
+        if not key or key in used_prompts:
+            raise ValueError("Frozen teachers contain an empty, repeated or reserved prompt")
+        used_prompts.add(key)
     rows = [
         PreparedResponse(ResponseRow(**entry["row"]), entry["target"], entry["neutral"])
         for entry in torch.load(
