@@ -85,6 +85,7 @@ python -m pip install './packages/particle-sliders-core[serialization]'
 | Bind teacher/student responses and use the shared game | [Response sessions](packages/particle-sliders-core/RESPONSE-SESSIONS.md) · [Engine contract](packages/particle-sliders-core/CONDITIONAL-ENGINE-CONTRACT.md) |
 | Train, evaluate, resume and export an image adapter | [Image sessions](packages/particle-sliders-core/IMAGE-LIFECYCLE.md) |
 | Load an adapter without rebuilding training resources | [Native inference](packages/particle-sliders-core/NATIVE-INFERENCE.md) |
+| Merge a signed rack into one native adapter | [Merge command and model registration](packages/particle-sliders-core/MERGING.md) |
 | Plan and dispatch training in the product's environment | [Training command](packages/particle-sliders-core/TRAINING-COMMAND.md) |
 | Build a product slider from a vibe and publish the winning RAW and alpha | [Shared `--vibe` instructions and Anima worked example](docs/vibe.md) · [Collection API](packages/particle-sliders-core/VIBE-COLLECTION.md) |
 | Select rates from intended effect | [Evaluation and saved-output workflow](packages/particle-sliders-core/EVALUATION-AND-LR-SEARCH.md) · [Historical SSE runner](packages/particle-sliders-core/PARAMETER-SEARCH.md) |
