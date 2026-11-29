@@ -1,12 +1,10 @@
-"""Content-bound native renders shared by the two character-vibe products."""
-from importlib.resources import files
-import json
+"""Content-bound native renders for phrase-defined image training."""
 import os
 from pathlib import Path
 from uuid import uuid4
 
 from . import digest, file_digest, read_json, write_json
-from .scene_grid import spec
+from .scene_grid import author_grid, writer_settings
 
 
 def pin(path):
@@ -15,21 +13,39 @@ def pin(path):
 
 
 class ImageRun:
-    def __init__(self, directory, host, phrase):
+    def __init__(self, directory, host, phrase, provider=None):
         self.root = Path(directory).resolve()
         self.root.mkdir(parents=True, exist_ok=True)
         self.host = host
         self.vibe = phrase.strip()
         if not self.vibe:
-            raise ValueError("a character vibe phrase is required")
-        self.grid = spec(self.vibe)
-        self.panel = json.loads(files(__package__).joinpath("image_panel.json").read_text())
-        self.identity = dict(version="character-vibe-v1", model=host.runtime.identity,
-                             profile=host.profile, grid=self.grid, panel=self.panel)
+            raise ValueError("a visual effect phrase is required")
+        self.provider = provider
         path = self.root / "spec.json"
-        if path.exists() and read_json(path) != self.identity:
-            raise ValueError("this run belongs to another phrase, model, grid or sampler")
-        write_json(path, self.identity)
+        if path.is_file() and read_json(path).get("version") == "character-vibe-v1":
+            # The previous scorer, foreground targets and calibration are incompatible.
+            # Preserve all old outputs if a caller resumes an old directory.
+            old = read_json(path)
+            if (old["grid"]["vibe"] != self.vibe or old["model"] != host.runtime.identity
+                    or old["profile"] != host.profile):
+                raise ValueError("Run belongs to another phrase, model or sampler")
+            self.root = self.root / "scene-v2"
+            self.root.mkdir(exist_ok=True)
+            path = self.root / "spec.json"
+        writer = writer_settings(provider)
+        binding = dict(version="scene-vibe-v2", model=host.runtime.identity, profile=host.profile,
+                       phrase=self.vibe, writer=writer, judge=digest(getattr(provider, "config", None)))
+        if path.exists():
+            self.identity = read_json(path)
+            if any(self.identity.get(k) != v for k, v in binding.items()):
+                raise ValueError("Image run belongs to another phrase, sampler or provider")
+            self.grid = self.identity["grid"]
+            if digest(self.grid) != self.identity["grid_sha256"]:
+                raise ValueError("Saved image grid changed")
+        else:
+            self.grid = author_grid(self.root, self.vibe, writer, provider)
+            self.identity = dict(binding, grid=self.grid, grid_sha256=digest(self.grid))
+            write_json(path, self.identity)
 
     def image(self, prompt, seed, *, raw=None, strength=0.):
         cfg = dict(model=self.host.runtime.identity, profile=self.host.profile, prompt=prompt,

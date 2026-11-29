@@ -42,6 +42,8 @@ def test_rebuild_removes_stale_product_files_and_aliases(stale_build_wheel):
     names = set(stale_build_wheel)
     assert 'particle_sliders/initialization.py' in names
     assert 'particle_sliders/native_lora.py' in names
+    assert 'particle_sliders/routed_mixer.py' in names
+    assert 'particle_sliders/scalar_search.py' in names
     assert 'particle_sliders/native_lora_compat.py' in names
     assert 'particle_sliders/candidate_failure.py' in names
     assert 'particle_sliders/adaptive_steering.py' in names
