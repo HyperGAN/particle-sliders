@@ -97,3 +97,30 @@ def install_routed_union(session, packets, weights):
     if consumed != expected:
         raise ValueError("native merge cannot account for every trainable source leaf")
     return install_residuals(plans)
+
+
+def routed_raw_provider(model, backend_names):
+    """A merge task for products whose native RAW exclusively owns routed leaves."""
+    from .native import raw_identity, open_raw_union
+    from .union import write_union
+
+    def cohort(packet):
+        spec = packet["specification"]
+        # Different training seeds produce different fresh-initialization receipts.
+        # Those receipts stay with the original leaves. They do not change the
+        # deployed weights' architecture, source-lock, placement or base identity.
+        config = {k: v for k, v in spec["configuration"].items() if k != "initialization"}
+        return dict(spec, configuration=config)
+
+    def merge(request):
+        if request["model"] != model:
+            raise ValueError(f"expected {model} merge request")
+        return write_union(request, validate=lambda path, _: raw_identity(path, backend_names, identity=cohort))
+
+    def open_inference(artifact, *, options=None, operation="render", **request):
+        return open_raw_union(artifact, model=model, backend_names=backend_names,
+                              install=install_routed_union, identity=cohort,
+                              options=options, operation=operation, **request)
+
+    merge.open_inference = open_inference
+    return merge
