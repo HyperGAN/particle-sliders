@@ -73,3 +73,22 @@ def test_refuses_nonlinear_or_nonfinite_inputs(tmp_path):
         merge(dict(model="krea-2", output=tmp_path / "out", sources=[dict(path=p, weight=1)]*2))
     with pytest.raises(ValueError, match="finite"):
         concat_factors([(torch.zeros(3,1), torch.full((2,3), float("nan")), 1.)])
+
+
+@pytest.mark.parametrize("model,dotted,kohya,output", [
+    ("krea-2","transformer.transformer_blocks.0.attn.to_q","diffusion_model.blocks.0.attn.wq","diffusers"),
+    ("sdxl-1.0","unet.down_blocks.0.attn.to_q","lora_unet_down_blocks_0_attn_to_q","comfy"),
+])
+def test_native_and_comfy_sources_address_the_same_projection(tmp_path, model, dotted, kohya, output):
+    a, b = torch.randn(4, 8), torch.randn(7, 4)
+    p, q, dest = [tmp_path / (key + ".safetensors") for key in ("a","b","combined")]
+    save_file({dotted + ".lora_A.weight": a, dotted + ".lora_B.weight": b}, str(p))
+    save_file({kohya + ".lora_down.weight": 2*a, kohya + ".lora_up.weight": b,
+               kohya + ".alpha": torch.tensor(3.)}, str(q))
+    receipt = merge(dict(model=model, sources=[dict(path=p,weight=1),dict(path=q,weight=-1)], output=dest))
+    assert receipt["scores"]["projections"] == 1
+    actual = load_file(str(dest))
+    down, up = ((dotted + ".lora_A.weight", dotted + ".lora_B.weight") if output=="diffusers"
+                else (kohya + ".lora_down.weight", kohya + ".lora_up.weight"))
+    assert actual[down].shape[0] == 8
+    torch.testing.assert_close(actual[up] @ actual[down], -.5*(b @ a), atol=2e-6, rtol=1e-5)
