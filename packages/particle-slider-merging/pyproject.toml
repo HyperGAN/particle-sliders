@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "particle-slider-merging"
-version = "0.1.0"
+version = "0.2.0"
 description = "Block-union compression for routed particle adapters"
 requires-python = ">=3.11"
-dependencies = ["torch>=2.4"]
+dependencies = ["torch>=2.4", "safetensors>=0.4,<1"]
