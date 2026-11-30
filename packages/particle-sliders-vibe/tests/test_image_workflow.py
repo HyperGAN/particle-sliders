@@ -77,15 +77,41 @@ def test_continues_after_two_rounds_and_skips_a_broken_first_choice(tmp_path, mo
     assert len(calls) == 1
 
 
-def test_exhausted_collection_stops_before_requesting_another_render(tmp_path):
-    write_json(
-        tmp_path / "teacher-progress.json", {"round": flow.MAX_TEACHER_ROUNDS, "kept": {}, "attempts": []}
-    )
-    run = SimpleNamespace(
-        root=tmp_path, vibe="moonlight", provider=None, grid={"teaching": [{"id": "missing"}]}
-    )
-    with pytest.raises(ValueError, match="0/16 image teachers"):
-        flow.collect(run)
+def test_exhausted_collection_authors_fresh_scene_and_relaxes_only_the_effect(tmp_path, monkeypatch):
+    monkeypatch.setenv("SLIDERS_VIBE_TEACHER_BATCH_SIZE", "1")
+    old = {str(i): {"seed": i} for i in range(15)}
+    write_json(tmp_path / "teacher-progress.json", {"round": 4, "kept": old, "attempts": []})
+    fresh = {"id": "extra-000001", "neutral": "new composition", "framing": "wide"}
+    calls = []
+
+    def author(root, vibe, writer, provider, *, groups, previous, seed):
+        assert groups == {"teaching": [fresh["id"]]}
+        assert previous == [{"id": "old", "neutral": "old composition"}]
+        return {"teaching": [fresh]}
+
+    def candidates(scene, attempt):
+        assert scene == fresh
+        calls.append(attempt)
+        return dict(scene=scene["id"], seed=42, attempt=attempt, neutral={"sha256": "off"}, options=[])
+
+    def option(name, score, status):
+        return dict(positive=name, explicit=name + " cue", image={"sha256": name},
+                    reading=dict(status=status, case=score, structure={"status": status}))
+
+    monkeypatch.setattr(flow, "author_grid", author)
+    monkeypatch.setattr(flow, "teacher_gallery", lambda *_: None)
+    monkeypatch.setattr(flow, "read_candidates", lambda *_: {
+        "options": [option("broken", .99, "fail"), option("usable", .31, "pass")],
+        "baseline": {"structure": {"status": "pass"}}
+    })
+    run = SimpleNamespace(root=tmp_path, vibe="moonlight", provider=None, identity={"writer": {}},
+                          grid={"teaching": [{"id": "old", "neutral": "old composition"}]},
+                          candidates=candidates)
+    result = flow.collect(run)
+    assert calls == [0]
+    assert result["admission"]["minimum_score"] == 30
+    assert result["kept"][fresh["id"]]["positive"] == "usable"
+    assert all(result["kept"][k] == row for k, row in old.items())
 
 
 def test_auth_error_is_recoverable_and_refusal_is_unmeasured(tmp_path, monkeypatch):

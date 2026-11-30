@@ -15,9 +15,11 @@ from .image_judge import Reader, read_candidates
 from .image_run import pin
 from .image_targets import capture
 from .image_training import UPDATES, train
+from .scene_grid import author_grid
+from .teacher_admission import TeacherAdmission
 
-MAX_TEACHER_ROUNDS = 4
 MIN_TEACHERS = 16
+LEGACY_ROUNDS = 4
 
 
 def collect(run):
@@ -29,74 +31,96 @@ def collect(run):
     progress = run.root / "teacher-progress.json"
     prior = read_json(progress) if progress.exists() else {}
     kept, record = prior.get("kept", {}), prior.get("attempts", [])
+    policy = TeacherAdmission(.35, prior.get("admission"))
+    authored = run.root / "teacher-scenes.json"
+    extras = read_json(authored) if authored.exists() else []
+    base = run.grid["teaching"]
     next_round = prior.get("next_round", {})
-    resumed_round = prior.get("round", 0)
-    deferred = set()
+    legacy_round = prior.get("round", 0)
     reader = Reader(run.root, run.vibe, run.provider)
+    deferred = set()
+
+    def admit(row):
+        pair = row.get("best_pair")
+        if (pair is None or row["scene"] in kept or len(kept) >= MIN_TEACHERS
+                or pair["case"] <= 0 or pair["case"] < policy.minimum):
+            return False
+        row["chosen"] = pair["positive"]
+        kept[row["scene"]] = pair
+        return True
+
+    def candidate_pair(scene, candidates, judged):
+        passing = [o for o in judged["options"] if o["reading"]["status"] == "pass"
+                   and o["reading"]["case"] is not None]
+        if not passing:
+            return None
+        best = max(passing, key=lambda o: o["reading"]["case"])
+        return dict(neutral=scene["neutral"], positive=best["positive"], explicit=best["explicit"],
+                    seed=candidates["seed"], framing=scene["framing"], case=best["reading"]["case"],
+                    neutral_image=candidates["neutral"], positive_image=best["image"])
+
+    def persist():
+        write_json(progress, dict(kept=kept, attempts=record, round=legacy_round, next_round=next_round,
+                                  admission=policy.state))
+
+    scenes = {scene["id"]: scene for scene in [*base, *extras]}
+    for row in record:
+        key, attempt = row["scene"], row["attempt"]
+        candidate_path = run.root / "candidates" / f"{key}-{attempt}.json"
+        judgment_path = run.root / "judgments" / f"{key}-{attempt}.json"
+        if "best_pair" not in row and key not in kept and candidate_path.is_file() and judgment_path.is_file():
+            candidates = read_json(candidate_path)
+            row["best_pair"] = candidate_pair(scenes[key], candidates, read_candidates(run.root, reader, candidates))
+
     with ThreadPoolExecutor(4) as pool:
-        for _ in range(MAX_TEACHER_ROUNDS):
-            if len(kept) >= MIN_TEACHERS:
-                break
-            pending = []
-            for scene in run.grid["teaching"]:
-                key = scene["id"]
-                attempt = next_round.get(key, resumed_round)
-                if attempt >= MAX_TEACHER_ROUNDS or key in kept or key in deferred:
-                    continue
+        while len(kept) < MIN_TEACHERS:
+            observed = {(r["scene"], r["attempt"]) for r in record if not r.get("unmeasured")}
+            pending = [(scene, next_round.get(scene["id"], legacy_round)) for scene in base if scene["id"] not in kept]
+            pending.extend((scene, 0) for scene in extras if scene["id"] not in kept)
+            pending = [(scene, attempt) for scene, attempt in pending
+                       if (scene["id"], attempt) not in observed and scene["id"] not in deferred
+                       and attempt < LEGACY_ROUNDS]
+            if not pending:
+                count = min(MIN_TEACHERS - len(kept), policy.remaining)
+                start = len(extras)
+                anchors = [f"extra-{start + i + 1:06d}" for i in range(count)]
+                history = [*(row for group in run.grid.values() for row in group), *extras]
+                new = author_grid(run.root, run.vibe, run.identity["writer"], run.provider,
+                                  groups={"teaching": anchors}, previous=history, seed=80000 + start)["teaching"]
+                extras.extend(new)
+                write_json(authored, extras)
+                pending = [(scene, 0) for scene in new]
+            jobs = []
+            for scene, attempt in pending[:policy.remaining]:
                 candidates = run.candidates(scene, attempt)
                 write_json(run.root / "candidates" / f"{scene['id']}-{attempt}.json", candidates)
-                pending.append(
-                    (scene, candidates, pool.submit(read_candidates, run.root, reader, candidates))
-                )
-            if not pending:
-                break
-            for scene, candidates, job in pending:
-                attempt = candidates["attempt"]
+                jobs.append((scene, candidates, pool.submit(read_candidates, run.root, reader, candidates)))
+            measured = False
+            for scene, candidates, job in jobs:
                 judged = job.result()
-                options = judged["options"]
-                viable = [
-                    o for o in options if o["reading"]["status"] == "pass" and o["reading"]["case"] >= 0.35
-                ]
-                chosen = max(viable, key=lambda o: o["reading"]["case"], default=None)
-                structure = {o["image"]["sha256"]: o["reading"]["structure"]["status"] for o in options}
+                key, attempt = scene["id"], candidates["attempt"]
+                structure = {o["image"]["sha256"]: o["reading"]["structure"]["status"] for o in judged["options"]}
                 structure[candidates["neutral"]["sha256"]] = judged["baseline"]["structure"]["status"]
-                key = scene["id"]
-                if chosen is None and judged.get("unmeasured"):
+                row = dict(scene=key, attempt=attempt, seed=candidates["seed"], structure=structure,
+                           chosen=None, best_pair=candidate_pair(scene, candidates, judged),
+                           unmeasured=bool(judged.get("unmeasured")))
+                record[:] = [r for r in record if (r["scene"], r["attempt"]) != (key, attempt)]
+                record.append(row)
+                accepted = admit(row)
+                if row["unmeasured"] and not accepted:
                     deferred.add(key)
                 else:
-                    next_round[key] = attempt + 1
-                record = [r for r in record if (r["scene"], r["attempt"]) != (key, attempt)]
-                record.append(
-                    dict(
-                        scene=key,
-                        attempt=attempt,
-                        seed=candidates["seed"],
-                        chosen=chosen["positive"] if chosen else None,
-                        structure=structure,
-                    )
-                )
-                if chosen is not None:
-                    kept[key] = dict(
-                        neutral=scene["neutral"],
-                        positive=chosen["positive"],
-                        explicit=chosen["explicit"],
-                        seed=candidates["seed"],
-                        framing=scene["framing"],
-                        case=chosen["reading"]["case"],
-                        neutral_image=candidates["neutral"],
-                        positive_image=chosen["image"],
-                    )
-            write_json(progress, dict(kept=kept, round=resumed_round, next_round=next_round, attempts=record))
+                    measured = True
+                    if policy.measure(accepted, len(record)):
+                        for past in sorted(record, key=lambda r: (r.get("best_pair") or {}).get("case", 0), reverse=True):
+                            admit(past)
+                persist()
+                if len(kept) == MIN_TEACHERS:
+                    break
             teacher_gallery(run.root, run.vibe, record, kept)
-    if len(kept) < MIN_TEACHERS and deferred:
-        raise RuntimeError(
-            f"Unmeasured image teachers in {len(deferred)} scenes; resume to retry their saved renders"
-        )
-    if len(kept) < MIN_TEACHERS:
-        raise ValueError(
-            f"Only {len(kept)}/{MIN_TEACHERS} image teachers qualified in {MAX_TEACHER_ROUNDS} rounds"
-        )
-    result = dict(vibe=run.vibe, kept=kept, attempts=record)
+            if not measured:
+                raise RuntimeError("Image teacher batch was unmeasured; resume to retry the saved renders")
+    result = dict(vibe=run.vibe, kept=kept, attempts=record, admission=policy.state)
     write_json(saved, result)
     return result
 

@@ -41,6 +41,27 @@ def test_qualification_retries_missing_slots_and_requires_intact_replies(
     )
 
 
+
+def test_empty_text_batch_lowers_effect_cutoff_and_reuses_measured_replies(tmp_path, monkeypatch):
+    monkeypatch.setenv("SLIDERS_VIBE_TEACHER_BATCH_SIZE", "8")
+    monkeypatch.setattr(flow, "TOPICS", flow.TOPICS[:16])
+    counted = []
+
+    def reply(prompt, *, cue=""):
+        counted.append((prompt, cue))
+        return {"text": cue or "plain"}
+
+    def measure(prompt, reply):
+        return {"effect": .61 if reply["text"] != "plain" else .05, "broken": 0}
+
+    pairs = flow.qualify(SimpleNamespace(encode=lambda *_: None, reply=reply),
+                         SimpleNamespace(measure=measure), tmp_path, "warmth", lambda *_: None)
+    result = flow.read_json(tmp_path / "teachers.json")
+    assert result["admission"]["changes"] == [{"after": 8, "previous": 65, "current": 60}]
+    assert len(pairs) == 16
+    assert len([p for p, cue in counted if not cue]) == 16
+
+
 def test_token_profiles_have_equal_dose_across_the_first_eight_tokens():
     for profile in ("constant", "early", "late"):
         assert sum(token_gain(profile, i) for i in range(8)) == 8.0
