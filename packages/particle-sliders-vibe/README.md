@@ -142,3 +142,13 @@ identical tensors and applies lossless compression, including bytewise
 differences where adjacent blocks share initialization. Size depends on the
 source weights. The receipt measures serialized ensemble and individual
 source deltas on CPU probes for every target at token positions 0, 4 and 8.
+
+
+### Native teacher admission
+
+The native image and text trainers keep collecting distinct contexts until the
+teacher target is met. A batch with zero admissions lowers the intended-effect
+cutoff by five percentage points and reuses measured candidates. The native
+quality and gain checks apply at every cutoff. Set
+`SLIDERS_VIBE_TEACHER_BATCH_SIZE` to change the default of eight measured
+attempts. Teacher receipts record cutoff changes.

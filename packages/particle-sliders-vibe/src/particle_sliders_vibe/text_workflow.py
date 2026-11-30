@@ -1,6 +1,7 @@
 """Phrase-only teaching, native EMPF fitting, strength selection and held-out replies."""
 
 from contextlib import nullcontext
+from itertools import count
 from dataclasses import asdict
 from hashlib import sha256
 from pathlib import Path
@@ -16,6 +17,8 @@ from particle_sliders.backends import PreparedResponse, ResponseRow
 from . import canonical, read_json, write_json
 from .image_judge import JEV, Reader
 from .text_model import TEXT_RECIPES, fit, freeze_rows, token_gain
+
+from .teacher_admission import TeacherAdmission
 
 TOPICS = (
     "a neighborhood library",
@@ -142,7 +145,7 @@ def measured_reply(host, judge, prompt, cue=""):
     )
 
 
-def qualify_scene(host, judge, prompt, options, report):
+def qualify_scene(host, judge, prompt, options, report, *, minimum=.65):
     off, off_score, reason = measured_reply(host, judge, prompt)
     candidates = []
     record = dict(
@@ -165,14 +168,6 @@ def qualify_scene(host, judge, prompt, options, report):
         record["reason"] = "Baseline leaves insufficient room for the required gain"
         return record
 
-    def qualifies(score):
-        return (
-            score is not None
-            and score["broken"] < 0.5
-            and score["effect"] >= 0.65
-            and score["effect"] - baseline >= min_gain
-        )
-
     for number, option in enumerate(options, 1):
         report(f"Trying style instruction {number}/{len(options)}")
         cue = option["positive"]
@@ -189,6 +184,22 @@ def qualify_scene(host, judge, prompt, options, report):
             )
         )
 
+    return select_candidate(host, judge, record, report, minimum)
+
+
+def select_candidate(host, judge, record, report, minimum):
+    baseline = record["neutral_score"]["effect"]
+    candidates = record["candidates"]
+    prompt = record["prompt"]
+
+    def qualifies(score):
+        return (
+            score is not None
+            and score["broken"] < 0.5
+            and score["effect"] >= minimum
+            and score["effect"] - baseline >= 0.35
+        )
+
     # Start with the best sampling cue, but freeze its stronger instruction
     # only when that exact input produces a qualifying reply as well.
     eligible = [
@@ -197,14 +208,11 @@ def qualify_scene(host, judge, prompt, options, report):
     for i in sorted(eligible, key=lambda i: candidates[i]["gain"], reverse=True):
         candidate = candidates[i]
         if candidate["explicit"] != candidate["cue"]:
-            report(f"Checking the stronger training instruction for candidate {i + 1}")
-            reply, score, rejected = measured_reply(
-                host, judge, prompt, candidate["explicit"]
-            )
-            candidate.update(
-                explicit_reply=reply, explicit_score=score, reason=rejected
-            )
-            if not qualifies(score):
+            if candidate.get("explicit_score") is None:
+                report(f"Checking the stronger training instruction for candidate {i + 1}")
+                reply, score, rejected = measured_reply(host, judge, prompt, candidate["explicit"])
+                candidate.update(explicit_reply=reply, explicit_score=score, reason=rejected)
+            if not qualifies(candidate["explicit_score"]):
                 continue
         record.update(selected_candidate=i, qualified=True)
         break
@@ -227,10 +235,20 @@ def reserved_prompt_keys():
 
 def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None):
     kept, attempts = {}, []
+    policy = TeacherAdmission(.65)
     used_prompts = reserved_prompt_keys()
-    for round_index, task in enumerate(TASKS):
+
+    def retain(record):
+        best = record["candidates"][record["selected_candidate"]]
+        kept[record["slot"]] = dict(prompt=record["prompt"], neutral=record["neutral"],
+                                    positive=best["reply"], sampling_cue=best["cue"], cue=best["explicit"])
+
+    for round_index in count():
+        task = TASKS[round_index % len(TASKS)]
+        if round_index >= len(TASKS):
+            task += f" Invent a substantially different situation for collection round {round_index + 1}."
         plan = first_plan
-        if first_plan is not None and round_index:
+        if round_index and (first_plan is not None or round_index >= len(TASKS)):
             # The author only needs CPU and a provider connection. Managed hosts
             # give the GPU back for this interval, including on network retries.
             pause = getattr(host, "pause_for_writer", nullcontext)
@@ -243,6 +261,7 @@ def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None):
                 plan = authored_round(
                     root, vibe, task, missing, writing_progress, provider
                 )
+        measured_round = requested = False
         for i, topic in enumerate(TOPICS):
             if i in kept:
                 continue
@@ -272,33 +291,37 @@ def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None):
             else:
                 used_prompts.add(key)
                 report("Generating and scoring the plain reply")
-                record = qualify_scene(host, judge, prompt, options, report)
+                requested = True
+                record = qualify_scene(host, judge, prompt, options, report, minimum=policy.minimum)
             record.update(round=round_index + 1, slot=i)
             if record["qualified"]:
-                best = record["candidates"][record["selected_candidate"]]
-                kept[i] = dict(
-                    prompt=prompt,
-                    neutral=record["neutral"],
-                    positive=best["reply"],
-                    sampling_cue=best["cue"],
-                    cue=best["explicit"],
-                )
+                retain(record)
             attempts.append(record)
-            write_json(
-                root / "teachers.json",
-                dict(attempts=attempts, qualified=list(kept.values())),
+            measured = record.get("neutral_score") is not None and (
+                not record["candidates"] or any(c["score"] is not None for c in record["candidates"])
             )
+            if measured:
+                measured_round = True
+                if policy.measure(record["qualified"], len(attempts)):
+                    for past in attempts:
+                        if past["slot"] in kept or not past["candidates"]:
+                            continue
+                        if select_candidate(host, judge, past, report, policy.minimum)["qualified"]:
+                            retain(past)
+                            if len(kept) >= 16:
+                                break
+            write_json(root / "teachers.json", dict(attempts=attempts, qualified=list(kept.values()),
+                                                    admission=policy.state))
             decision = (
                 "Kept the teaching pair"
                 if record["qualified"]
                 else record.get("reason") or "Skipped the pair after scoring"
             )
             report(f"{decision} · {len(kept)} pairs kept")
-        if len(kept) >= 16:
-            return list(kept.values())
-    raise ValueError(
-        f"Only {len(kept)} distinct contexts qualified in {len(TASKS)} rounds"
-    )
+            if len(kept) >= 16:
+                return list(kept.values())
+        if requested and not measured_round:
+            raise RuntimeError("Text teacher round was unmeasured; check the judging provider")
 
 
 def baseline_panel(host, judge, primary, reserve):
@@ -459,7 +482,7 @@ def train_vibe(
     judge = TextJudge(root, vibe, provider) if provider is not None else TextJudge(root, vibe)
     fields = root / "frozen-targets.pt"
     if frozen_source is None:
-        if teaching_plan is None:
+        if teaching_plan is None and provider is None:
             pairs = qualify(host, judge, root, vibe, progress)
         else:
             pairs = qualify(host, judge, root, vibe, progress, first_plan=teaching_plan, provider=provider)

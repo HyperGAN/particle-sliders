@@ -110,14 +110,14 @@ def validate(reply, anchors, teaching, previous=()):
     return result
 
 
-def author_grid(root, vibe, writer, provider):
-    groups = dict(
+def author_grid(root, vibe, writer, provider, *, groups=None, previous=(), seed=70001):
+    groups = groups if groups is not None else dict(
         teaching=PLACES[:24], confirmation=PLACES[24:40], watched=PLACES[40:], search=SEARCH, ranking=RANKING
     )
     grid = {}
-    seed = 70001
-    used = set()
-    neutrals = []
+    used = {" ".join(value.casefold().split()) for row in previous for value in
+            [row["neutral"], *(value for option in row.get("treatments", []) for value in option.values())]}
+    neutrals = [row["neutral"] for row in previous]
     for split, places in groups.items():
         grid[split] = []
         for start in range(0, len(places), 3):
