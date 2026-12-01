@@ -1,0 +1,460 @@
+{
+  "workstream": "A5",
+  "kind": "retained",
+  "pr": null,
+  "pr_head_sha": null,
+  "junit": null,
+  "test_file": null,
+  "repo_sha": "654038ff393b1c5461276db830d671e1ef8dc0f2",
+  "reader_commit": "34ee51865f3f3b0d4bc646ac75c7daddaf86d6b3",
+  "sources": {
+    "R1": "9298939c280bc23ff60372d0af78787065ce1c46",
+    "R2": "e27e356c125274640a704145a713b14cebc43956",
+    "R3": "5baecec5bd00a2542189be3a625717b4e43836bc",
+    "R4": "d2f8adea2b275fad9995bb1b7828e069eaeceb9c",
+    "R5": "097b54f0cb0fc12fbca9bc2f52849b51c9cd6df7",
+    "R6": "83ce4b25e09f052a170d6c71830887819a04ee69",
+    "R7": "04a3cde4697c7402913ce42b23fc9e5f2d7a3589",
+    "T1": "a1f0fc03ce5b2d931a6d42a9f9864ac6a6535341",
+    "W1": "0a9bdf60180ae790d5fb74195f71c2abb3d606f8",
+    "W2": "8e0c2483e7d136fbce384c7238326f1bc211f7bc"
+  },
+  "command": "python /home/mikkel/goal-clones/A5/tiny-aya-particle-sliders/research/goal-A5/score/screen.py /ml2/particlesliders-working/pr411-goals/A5 d15f2aeea85d0f5f3c2d63043b98b4271feacf74 9298939c280bc23ff60372d0af78787065ce1c46 e27e356c125274640a704145a713b14cebc43956 5baecec5bd00a2542189be3a625717b4e43836bc d2f8adea2b275fad9995bb1b7828e069eaeceb9c 097b54f0cb0fc12fbca9bc2f52849b51c9cd6df7 83ce4b25e09f052a170d6c71830887819a04ee69 04a3cde4697c7402913ce42b23fc9e5f2d7a3589 a1f0fc03ce5b2d931a6d42a9f9864ac6a6535341 0a9bdf60180ae790d5fb74195f71c2abb3d606f8 8e0c2483e7d136fbce384c7238326f1bc211f7bc",
+  "exit_code": 0,
+  "started_at": "2026-12-01T15:39:32.063876+00:00",
+  "wall_seconds": 3.286,
+  "log_sha256": "9e944b230508c509303e392f5da00d535535a95657b1038f573fe24359319ab9",
+  "log_tail": [],
+  "env": {
+    "device": "cpu",
+    "host": "pop-os"
+  },
+  "seeds": [],
+  "metrics": {
+    "04a3cde4697c7402913ce42b23fc9e5f2d7a3589": {
+      "candidates": [],
+      "ledgers": [
+        "docs/research/ledger/R7.jsonl"
+      ],
+      "pending": [
+        "R7-215",
+        "R7-216",
+        "R7-221",
+        "R7-222",
+        "R7-224",
+        "R7-232",
+        "R7-234",
+        "R7-237",
+        "R7-238",
+        "R7-242",
+        "R7-243",
+        "R7-254",
+        "R7-272",
+        "R7-283",
+        "R7-330",
+        "R7-332"
+      ],
+      "rule_files": [],
+      "toys": [
+        "research/toys/R7/test_adapter_displacement.py",
+        "research/toys/R7/test_layer_selection.py",
+        "research/toys/R7/test_strength_frontier.py",
+        "research/toys/R7/test_target_deflation.py"
+      ]
+    },
+    "097b54f0cb0fc12fbca9bc2f52849b51c9cd6df7": {
+      "candidates": [],
+      "ledgers": [
+        "docs/research/ledger/R5.jsonl"
+      ],
+      "pending": [
+        "R5-250",
+        "R5-275",
+        "R5-276",
+        "R5-278",
+        "R5-285",
+        "R5-288",
+        "R5-293",
+        "R5-295",
+        "R5-302",
+        "R5-304",
+        "R5-305",
+        "R5-309",
+        "R5-313",
+        "R5-314",
+        "R5-315",
+        "R5-318",
+        "R5-323",
+        "R5-331",
+        "R5-392"
+      ],
+      "rule_files": [],
+      "toys": [
+        "research/toys/R5/test_pool_dilution.py",
+        "research/toys/R5/test_score_selection.py",
+        "research/toys/R5/test_source_consensus.py"
+      ]
+    },
+    "0a9bdf60180ae790d5fb74195f71c2abb3d606f8": {
+      "candidates": [
+        {
+          "id": "W1-244",
+          "receipt": "docs/research/receipts/W1/244-merge.json",
+          "seat": "architecture",
+          "variant": null,
+          "verdict": "partial"
+        },
+        {
+          "id": "W1-229",
+          "receipt": "docs/research/receipts/W1/229-merge.json",
+          "seat": "targets",
+          "variant": null,
+          "verdict": "partial"
+        },
+        {
+          "id": "W1-230",
+          "receipt": "docs/research/receipts/W1/230-merge.json",
+          "seat": "export",
+          "variant": null,
+          "verdict": "partial"
+        },
+        {
+          "id": "W1-240",
+          "receipt": "docs/research/receipts/W1/240-merge.json",
+          "seat": "export",
+          "variant": null,
+          "verdict": "partial"
+        },
+        {
+          "id": "W1-235",
+          "receipt": "docs/research/receipts/W1/235-merge.json",
+          "seat": "judge",
+          "variant": null,
+          "verdict": "proven"
+        },
+        {
+          "id": "W1-246",
+          "receipt": "docs/research/receipts/W1/246-merge.json",
+          "seat": "targets",
+          "variant": null,
+          "verdict": "proven"
+        },
+        {
+          "id": "W1-251",
+          "receipt": "docs/research/receipts/W1/251-merge.json",
+          "seat": "judge",
+          "variant": null,
+          "verdict": "proven"
+        }
+      ],
+      "ledgers": [
+        "docs/research/ledger/W1.jsonl"
+      ],
+      "pending": [
+        "W1-253",
+        "W1-225",
+        "W1-228",
+        "W1-245",
+        "W1-220"
+      ],
+      "rule_files": [],
+      "toys": []
+    },
+    "5baecec5bd00a2542189be3a625717b4e43836bc": {
+      "candidates": [
+        {
+          "id": "R3-280",
+          "receipt": "docs/research/receipts/R3/280-main.json",
+          "seat": "gate",
+          "variant": null,
+          "verdict": "proven"
+        },
+        {
+          "id": "R3-287",
+          "receipt": "docs/research/receipts/R3/287-main.json",
+          "seat": "gate",
+          "variant": null,
+          "verdict": "proven"
+        },
+        {
+          "id": "R3-320",
+          "receipt": "docs/research/receipts/R3/320-main.json",
+          "seat": "gate",
+          "variant": null,
+          "verdict": "proven"
+        },
+        {
+          "id": "R3-340",
+          "receipt": "docs/research/receipts/R3/340-main.json",
+          "seat": "gate",
+          "variant": null,
+          "verdict": "proven"
+        },
+        {
+          "id": "R3-345",
+          "receipt": "docs/research/receipts/R3/345-main.json",
+          "seat": "gate",
+          "variant": null,
+          "verdict": "proven"
+        },
+        {
+          "id": "R3-349",
+          "receipt": "docs/research/receipts/R3/349-main.json",
+          "seat": "gate",
+          "variant": null,
+          "verdict": "proven"
+        },
+        {
+          "id": "R3-365",
+          "receipt": "docs/research/receipts/R3/365-main.json",
+          "seat": "gate",
+          "variant": null,
+          "verdict": "proven"
+        },
+        {
+          "id": "R3-371",
+          "receipt": "docs/research/receipts/R3/371-head-noguard.json",
+          "seat": "gate",
+          "variant": null,
+          "verdict": "proven"
+        },
+        {
+          "id": "R3-379",
+          "receipt": "docs/research/receipts/R3/379-head-noguard.json",
+          "seat": "gate",
+          "variant": null,
+          "verdict": "proven"
+        },
+        {
+          "id": "R3-390",
+          "receipt": "docs/research/receipts/R3/390-head-noguard.json",
+          "seat": "collection",
+          "variant": "Use matched teacher collection and frozen replies with the standard ParticleGAN game; no reverse-KL objective.",
+          "verdict": "proven"
+        },
+        {
+          "id": "R3-400",
+          "receipt": "docs/research/receipts/R3/400-head-noguard.json",
+          "seat": "removal",
+          "variant": null,
+          "verdict": "proven"
+        },
+        {
+          "id": "R3-407",
+          "receipt": "docs/research/receipts/R3/407-head-noguard.json",
+          "seat": "gate",
+          "variant": null,
+          "verdict": "proven"
+        }
+      ],
+      "ledgers": [
+        "docs/research/ledger/R3.jsonl"
+      ],
+      "pending": [
+        "R3-323",
+        "R3-328",
+        "R3-368",
+        "R3-374",
+        "R3-384",
+        "R3-388",
+        "R3-393",
+        "R3-396",
+        "R3-397",
+        "R3-398"
+      ],
+      "rule_files": [],
+      "toys": [
+        "research/toys/R3/test_refusal_panel.py"
+      ]
+    },
+    "83ce4b25e09f052a170d6c71830887819a04ee69": {
+      "candidates": [],
+      "ledgers": [
+        "docs/research/ledger/R6.jsonl"
+      ],
+      "pending": [
+        "R6-282",
+        "R6-307",
+        "R6-308",
+        "R6-311",
+        "R6-324",
+        "R6-341",
+        "R6-342",
+        "R6-348",
+        "R6-402",
+        "R6-403"
+      ],
+      "rule_files": [
+        "docs/research/synthesis/R6-rules.json"
+      ],
+      "toys": [
+        "research/toys/R6/test_agreement_scale_pick.py",
+        "research/toys/R6/test_data_metric_overlap.py",
+        "research/toys/R6/test_merge_scale.py",
+        "research/toys/R6/test_receiver_anchor_fit.py"
+      ]
+    },
+    "8e0c2483e7d136fbce384c7238326f1bc211f7bc": {
+      "candidates": [],
+      "ledgers": [
+        "docs/research/ledger/W2.jsonl"
+      ],
+      "pending": [
+        "W2-409"
+      ],
+      "rule_files": [],
+      "toys": []
+    },
+    "9298939c280bc23ff60372d0af78787065ce1c46": {
+      "candidates": [
+        {
+          "id": "R1-217",
+          "receipt": "docs/research/receipts/R1/217-main.json",
+          "seat": "collection",
+          "variant": null,
+          "verdict": "partial"
+        },
+        {
+          "id": "R1-390",
+          "receipt": "docs/research/receipts/R1/390-main.json",
+          "seat": "collection",
+          "variant": "Collect paired abstain and answerable teacher examples across categories. The fitted adapter keeps the released formulation.",
+          "verdict": "proven"
+        }
+      ],
+      "ledgers": [
+        "docs/research/ledger/R1.jsonl"
+      ],
+      "pending": [
+        "R1-218",
+        "R1-223",
+        "R1-226",
+        "R1-227",
+        "R1-281",
+        "R1-290",
+        "R1-296",
+        "R1-301",
+        "R1-317",
+        "R1-322",
+        "R1-326",
+        "R1-327",
+        "R1-329",
+        "R1-333",
+        "R1-343",
+        "R1-347",
+        "R1-351",
+        "R1-363",
+        "R1-366",
+        "R1-367",
+        "R1-370",
+        "R1-372",
+        "R1-377",
+        "R1-380",
+        "R1-381",
+        "R1-385",
+        "R1-389",
+        "R1-401",
+        "R1-404",
+        "R1-405",
+        "R1-408"
+      ],
+      "rule_files": [],
+      "toys": [
+        "research/toys/R1/test_frontier_budget.py",
+        "research/toys/R1/test_matched_collection_feedback.py",
+        "research/toys/R1/test_replay_order.py",
+        "research/toys/R1/test_student_seeded_replay.py",
+        "research/toys/R1/test_vibe_collection_hook.py"
+      ]
+    },
+    "a1f0fc03ce5b2d931a6d42a9f9864ac6a6535341": {
+      "candidates": [],
+      "ledgers": [
+        "docs/research/ledger/T1.jsonl"
+      ],
+      "pending": [],
+      "rule_files": [],
+      "toys": [
+        "research/toys/T1/test_blindspots.py",
+        "research/toys/T1/test_goodhart.py",
+        "research/toys/T1/test_leakage.py"
+      ]
+    },
+    "d15f2aeea85d0f5f3c2d63043b98b4271feacf74": {
+      "candidates": [],
+      "ledgers": [],
+      "pending": [],
+      "rule_files": [],
+      "toys": []
+    },
+    "d2f8adea2b275fad9995bb1b7828e069eaeceb9c": {
+      "candidates": [
+        {
+          "id": "R4-286",
+          "receipt": "docs/research/receipts/R4/286-main.json",
+          "seat": "gate",
+          "variant": null,
+          "verdict": "proven"
+        },
+        {
+          "id": "R4-400",
+          "receipt": "docs/research/receipts/R4/400-head-noguard.json",
+          "seat": "gate",
+          "variant": null,
+          "verdict": "proven"
+        }
+      ],
+      "ledgers": [
+        "docs/research/ledger/R4.jsonl"
+      ],
+      "pending": [],
+      "rule_files": [],
+      "toys": [
+        "research/toys/R4/test_removal_relearn.py"
+      ]
+    },
+    "e27e356c125274640a704145a713b14cebc43956": {
+      "candidates": [
+        {
+          "id": "R2-252",
+          "receipt": "docs/research/receipts/R2/252-main-5seed.json",
+          "seat": "judge",
+          "variant": null,
+          "verdict": "proven"
+        },
+        {
+          "id": "R2-259",
+          "receipt": "docs/research/receipts/R2/259-main-5seed.json",
+          "seat": "judge",
+          "variant": null,
+          "verdict": "proven"
+        },
+        {
+          "id": "R2-260",
+          "receipt": "docs/research/receipts/R2/260-main-5seed.json",
+          "seat": "judge",
+          "variant": null,
+          "verdict": "proven"
+        }
+      ],
+      "ledgers": [
+        "docs/research/ledger/R2.jsonl"
+      ],
+      "pending": [
+        "R2-255",
+        "R2-270",
+        "R2-271",
+        "R2-274",
+        "R2-294",
+        "R2-299",
+        "R2-300",
+        "R2-325",
+        "R2-328",
+        "R2-409"
+      ],
+      "rule_files": [],
+      "toys": []
+    }
+  },
+  "notes": "Structured output retained as metrics. Evidence availability only. No recommendation or native result is derived from CPU rank."
+}
