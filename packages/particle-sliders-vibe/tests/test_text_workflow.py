@@ -62,6 +62,52 @@ def test_empty_text_batch_lowers_effect_cutoff_and_reuses_measured_replies(tmp_p
     assert len([p for p, cue in counted if not cue]) == 16
 
 
+def test_resume_fixed_search_keeps_pairs_and_measured_replies_then_writes_fresh_contexts(tmp_path, monkeypatch):
+    monkeypatch.setenv("SLIDERS_VIBE_TEACHER_BATCH_SIZE", "8")
+    monkeypatch.setattr(flow, "TOPICS", flow.TOPICS[:16])
+    historical = tmp_path / "previous"
+    output = tmp_path / "continued"
+    (historical / "prompt-rewrites").mkdir(parents=True)
+    output.mkdir()
+    flow.write_json(historical / "prompt-rewrites" / "writer.json", {"phrase": "warm"})
+    reply = {"text": "styled", "tokens": [1]}
+    plain = {"text": "plain", "tokens": [2]}
+    attempts = [dict(
+        round=4, slot=i, prompt=f"Past prompt {i}", neutral=plain,
+        neutral_score={"effect": .05, "broken": 0},
+        qualified=i < 4, selected_candidate=0 if i < 4 else None,
+        candidates=[dict(cue="style", explicit="style", reply=reply, gain=.65 if i < 4 else .56,
+                         score={"effect": .70 if i < 4 else .61, "broken": 0})],
+    ) for i in range(12)]
+    prior_pairs = [dict(prompt=r["prompt"], neutral=plain, positive=reply, sampling_cue="style", cue="style")
+                   for r in attempts[:4]]
+    flow.write_json(historical / "teachers.json", dict(attempts=attempts, qualified=prior_pairs))
+    original = (historical / "teachers.json").read_bytes()
+    drafted = []
+    generated = []
+
+    def author(root, vibe, task, slots, progress, provider):
+        drafted.append((task, list(slots)))
+        return {str(i): {"neutral": f"Fresh prompt {i}", "treatments": [{"positive": "style", "explicit": "style"}]}
+                for i in slots}
+
+    def generate(prompt, *, cue=""):
+        generated.append(prompt)
+        return reply if cue else plain
+
+    monkeypatch.setattr(flow, "authored_round", author)
+    pairs = flow.qualify(SimpleNamespace(encode=lambda *_: None, reply=generate),
+                         SimpleNamespace(measure=lambda p, r: {"effect": .65 if r == reply else .05, "broken": 0}),
+                         output, "warm", lambda *_: None, teacher_source=historical)
+    assert (historical / "teachers.json").read_bytes() == original
+    assert len(pairs) == 16 and pairs[:4] == prior_pairs
+    assert len(drafted) == 1 and "round 5" in drafted[0][0] and drafted[0][1] == [12, 13, 14, 15]
+    assert all(prompt.startswith("Fresh prompt") for prompt in generated)
+    evidence = flow.read_json(output / "teachers.json")
+    assert evidence["admission"]["changes"] == [{"after": 12, "previous": 65, "current": 60}]
+    assert [r["round"] for r in evidence["attempts"]] == [4] * 12 + [5] * 4
+
+
 def test_token_profiles_have_equal_dose_across_the_first_eight_tokens():
     for profile in ("constant", "early", "late"):
         assert sum(token_gain(profile, i) for i in range(8)) == 8.0
