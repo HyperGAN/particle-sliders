@@ -1,0 +1,116 @@
+{
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1 RESEARCH_METRICS_DIR=/tmp/pr411-r7/metrics-221-adapter-first PATH=/ml2/particlesliders-working/pr411-goals/baseline/env/bin:\"$PATH\" /ml2/particlesliders-working/pr411-goals/baseline/env/bin/python -m pytest -q -s -p no:cacheprovider research/toys/R7/test_layer_selection.py --junitxml=/tmp/pr411-r7/221-adapter-first.xml",
+  "env": {
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particle-sliders-core": "0.15.5",
+    "particlegan": "0.12.0",
+    "pytest": "9.1.1",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "exit_code": 0,
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "kind": "main",
+  "log_sha256": "f1e78691a4dd48d5c5149e86485e07cb0248f792457404659cf2f18bf612818d",
+  "log_tail": "  {\n    \"best\": 1.0,\n    \"extent\": 0,\n    \"extent_gain\": 1.0,\n    \"gains\": [\n      1.0,\n      0.0005521774291992188\n    ],\n    \"low_extent\": 0,\n    \"low_separability\": 0,\n    \"seed\": 3,\n    \"sep_gain\": 0.0005521774291992188,\n    \"separability\": 1,\n    \"signal\": 0\n  },\n  {\n    \"best\": 1.0,\n    \"extent\": 1,\n    \"extent_gain\": 1.0,\n    \"gains\": [\n      -0.007439732551574707,\n      1.0\n    ],\n    \"low_extent\": 1,\n    \"low_separability\": 1,\n    \"seed\": 4,\n    \"sep_gain\": -0.007439732551574707,\n    \"separability\": 0,\n    \"signal\": 1\n  }\n]\n\n.\n=============================== warnings summary ===============================\nresearch/toys/R7/test_layer_selection.py:9\n  /tmp/pr411-r7/toy-check/research/toys/R7/test_layer_selection.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    pytestmark = pytest.mark.research\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 1 warning in 0.19s",
+  "metrics": {
+    "R7-221": [
+      {
+        "best": 1.0,
+        "extent": 0,
+        "extent_gain": 1.0,
+        "gains": [
+          1.0,
+          -0.003481626510620117
+        ],
+        "low_extent": 0,
+        "low_separability": 0,
+        "seed": 0,
+        "sep_gain": -0.003481626510620117,
+        "separability": 1,
+        "signal": 0
+      },
+      {
+        "best": 1.0,
+        "extent": 1,
+        "extent_gain": 1.0,
+        "gains": [
+          -6.723403930664062e-05,
+          1.0
+        ],
+        "low_extent": 1,
+        "low_separability": 1,
+        "seed": 1,
+        "sep_gain": -6.723403930664062e-05,
+        "separability": 0,
+        "signal": 1
+      },
+      {
+        "best": 1.0,
+        "extent": 1,
+        "extent_gain": 1.0,
+        "gains": [
+          -0.004064202308654785,
+          1.0
+        ],
+        "low_extent": 1,
+        "low_separability": 1,
+        "seed": 2,
+        "sep_gain": -0.004064202308654785,
+        "separability": 0,
+        "signal": 1
+      },
+      {
+        "best": 1.0,
+        "extent": 0,
+        "extent_gain": 1.0,
+        "gains": [
+          1.0,
+          0.0005521774291992188
+        ],
+        "low_extent": 0,
+        "low_separability": 0,
+        "seed": 3,
+        "sep_gain": 0.0005521774291992188,
+        "separability": 1,
+        "signal": 0
+      },
+      {
+        "best": 1.0,
+        "extent": 1,
+        "extent_gain": 1.0,
+        "gains": [
+          -0.007439732551574707,
+          1.0
+        ],
+        "low_extent": 1,
+        "low_separability": 1,
+        "seed": 4,
+        "sep_gain": -0.007439732551574707,
+        "separability": 0,
+        "signal": 1
+      }
+    ]
+  },
+  "pr": 221,
+  "pr_head_sha": "ef996268f9181c4986183807e8e7376ba0760b11",
+  "repo_sha": "f327d169e558c561771c6f5111738f763f9b4a68",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "started_at": "2026-12-01T15:28:55+00:00",
+  "test_file": "research/toys/R7/test_layer_selection.py",
+  "wall_seconds": 14.356,
+  "workstream": "R7"
+}

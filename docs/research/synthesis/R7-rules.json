@@ -1,0 +1,83 @@
+[
+  {
+    "id": "R7.rule-1",
+    "kind": "layer",
+    "status": "candidate",
+    "ledger_ids": [
+      "R7-221"
+    ],
+    "native_receipts": []
+  },
+  {
+    "id": "R7.rule-2",
+    "kind": "strength",
+    "status": "toy",
+    "ledger_ids": [
+      "R7-224"
+    ],
+    "native_receipts": []
+  },
+  {
+    "id": "R7.rule-3",
+    "kind": "diagnostic",
+    "status": "toy",
+    "ledger_ids": [
+      "R7-242"
+    ],
+    "native_receipts": []
+  },
+  {
+    "id": "R7.rule-4",
+    "kind": "targets",
+    "status": "toy",
+    "ledger_ids": [
+      "R7-254",
+      "R7-232",
+      "R7-237",
+      "R7-243"
+    ],
+    "native_receipts": []
+  },
+  {
+    "id": "R7.rule-5",
+    "kind": "routing",
+    "status": "candidate",
+    "ledger_ids": [
+      "R7-222"
+    ],
+    "native_receipts": []
+  },
+  {
+    "id": "R7.rule-6",
+    "kind": "init",
+    "status": "candidate",
+    "ledger_ids": [
+      "R7-283"
+    ],
+    "native_receipts": []
+  },
+  {
+    "id": "R7.rule-7",
+    "kind": "diagnostic",
+    "status": "toy",
+    "ledger_ids": [
+      "R7-215",
+      "R7-234",
+      "R7-238",
+      "R7-272",
+      "R7-330",
+      "R7-297"
+    ],
+    "native_receipts": []
+  },
+  {
+    "id": "R7.rule-8",
+    "kind": "diagnostic",
+    "status": "toy",
+    "ledger_ids": [
+      "R7-216",
+      "R7-332"
+    ],
+    "native_receipts": []
+  }
+]

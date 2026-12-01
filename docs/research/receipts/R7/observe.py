@@ -37,6 +37,7 @@ SAMPLES = {
     272: ('assert rho >= 0.8', {'coherence_efficacy_spearman': 'rho'}),
     279: ('assert abs(trait) <= 0.01', {'corridor_trait': 'trait', 'plain_trait': 'plain_trait'}),
     283: ('assert a2["frozen"] >= 0.20', {'in_basis_gain_share': 'a1["share"]', 'missing_basis_gain_share': 'a2["share"]'}),
+    297: ('assert desc_rep >=', {'description_report': 'desc_rep', 'description_behavior': 'desc_beh', 'behavior_report': 'beh_rep', 'behavior_behavior': 'beh_beh'}),
     330: ('assert rho_coh >= 0.5', {'separability_spearman': 'rho_sep', 'coherence_spearman': 'rho_coh'}),
     332: ('assert pg >= ag', {'priced_gain': 'pg', 'aligned_gain': 'ag', 'priced_drift': 'pd_', 'aligned_drift': 'ad'}),
 }
