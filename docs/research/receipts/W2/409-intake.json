@@ -61,5 +61,21 @@
       "outside an incoming submission: packages/particle-sliders-core/tests/test_rar2_reliability_gated_rubrics.py",
       "expected one submission directory, found 0"
     ]
+  },
+  "submission": {
+    "number": 409,
+    "title": "Paper test cycle 50: RAR2 reliability-gated rubrics (arXiv:2611.39795) — PROVEN",
+    "head": {
+      "sha": "a63da8ab8eb2de0dbb81e316d1d2d04d1cd21332"
+    },
+    "base": {
+      "ref": "develop",
+      "sha": "61878caddeb626fbe77def072051276b7b1f92a1"
+    },
+    "body": "## Paper test cycle 50: RAR² reliability-aware rubrics as rewards (arXiv:2611.39795)\n**Verdict: PROVEN** (at toy scale, at the demonstrated margins below; one honest limit asserted in the open — the reliability gate admits the *stable* spurious channel and pays a bounded correlation tax for it, see claim (e)).\n### The paper's claim\n\"Reliability-Aware Rubrics as Rewards for Reinforcement Learning\" (RAR²): rubric-based rewards (RaR) aggregate rubric-level verdicts into a reward signal, implicitly assuming noise-free verdicts. RAR² characterizes each rubric channel on two dimensions — **discrimination** (between-response variance of verdicts) and **stability** (within-response variance across repeated evaluations) — and gates: a Beta-Binomial random-effects model tests whether a channel's apparent discrimination is supported by stable judgments, and a reliability gate filters out channels that lack such support. The gated reward beats the ungated aggregate across models/tasks."
+  },
+  "offline_replay": {
+    "code_sha": "bf343b3f588c685ede91174e29ab854f2997cb8a",
+    "command": "python research/tools/check_intake.py 409 --target develop --receipt docs/research/receipts/W2/409-intake.json"
   }
 }
