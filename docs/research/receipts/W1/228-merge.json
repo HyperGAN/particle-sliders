@@ -19,7 +19,9 @@
     "setuptools": "84.2.1",
     "particle-slider-merging": "0.2.0"
   },
-  "seeds": [],
+  "seeds": [
+    1729
+  ],
   "exit_code": 0,
   "wall_seconds": 35.14,
   "junit": {
@@ -36,5 +38,6 @@
   "started_at": "2026-12-01T15:43:16Z",
   "shipped_imports": [
     "from particle_sliders.audio import AudioRow, audio_conditions"
-  ]
+  ],
+  "seed_scope": "Explicit seeds in the regression fixture."
 }

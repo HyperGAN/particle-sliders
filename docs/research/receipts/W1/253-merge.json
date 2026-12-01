@@ -19,7 +19,10 @@
     "setuptools": "84.2.1",
     "particle-slider-merging": "0.2.0"
   },
-  "seeds": [],
+  "seeds": [
+    3,
+    17
+  ],
   "exit_code": 0,
   "wall_seconds": 51.683,
   "junit": {
@@ -37,5 +40,6 @@
   "shipped_imports": [
     "from particle_sliders import ComponentInitialization, initialize_fresh_components",
     "from particle_sliders.native_lora import LoRANetwork"
-  ]
+  ],
+  "seed_scope": "Explicit seeds in the regression fixture."
 }

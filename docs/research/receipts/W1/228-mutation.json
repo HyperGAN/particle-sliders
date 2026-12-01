@@ -19,7 +19,9 @@
     "setuptools": "84.2.1",
     "particle-slider-merging": "0.2.0"
   },
-  "seeds": [],
+  "seeds": [
+    1729
+  ],
   "exit_code": 1,
   "wall_seconds": 69.428,
   "junit": {
@@ -36,5 +38,6 @@
   "log_sha256": "5a419c254473169793de2f52642650c8e86c46f2a49d8d5fb4de6c80ef34aee7",
   "log_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_______ test_same_continuation_keeps_distinct_native_prefix_conditioning _______\npackages/particle-sliders-core/tests/test_hidden_state_reelicitation.py:30: in test_same_continuation_keeps_distinct_native_prefix_conditioning\n    torch.testing.assert_close(prepared.target, target, rtol=0, atol=0)\nE   AssertionError: Tensor-likes are not equal!\nE   \nE   Mismatched elements: 32 / 32 (100.0%)\nE   Greatest absolute difference: 3.5260496139526367 at index (0, 19)\nE   Greatest relative difference: 30.864017486572266 at index (0, 29)\n=========================== short test summary info ============================\nFAILED packages/particle-sliders-core/tests/test_hidden_state_reelicitation.py::test_same_continuation_keeps_distinct_native_prefix_conditioning\n1 failed in 44.68s",
   "started_at": "2026-12-01T15:43:51Z",
-  "mutation_patch": "diff --git i/packages/particle-sliders-core/src/particle_sliders/audio.py w/packages/particle-sliders-core/src/particle_sliders/audio.py\nindex 0bc07e7..de69e39 100644\n--- i/packages/particle-sliders-core/src/particle_sliders/audio.py\n+++ w/packages/particle-sliders-core/src/particle_sliders/audio.py\n@@ -146,7 +146,7 @@ class ARLastHiddenResponseAdapter:\n             raise ValueError('teacher and student must share the same continuation history')\n         with torch.no_grad():\n             neutral = self._response(row.neutral_ids, scale=0.).detach().clone()\n-            target = self._response(row.positive_ids, scale=0.).detach().clone()\n+            target = self._response(row.neutral_ids, scale=0.).detach().clone()\n         return PreparedAudioResponse(row, target, neutral)\n \n     def generated(self, prepared):\n"
+  "mutation_patch": "diff --git i/packages/particle-sliders-core/src/particle_sliders/audio.py w/packages/particle-sliders-core/src/particle_sliders/audio.py\nindex 0bc07e7..de69e39 100644\n--- i/packages/particle-sliders-core/src/particle_sliders/audio.py\n+++ w/packages/particle-sliders-core/src/particle_sliders/audio.py\n@@ -146,7 +146,7 @@ class ARLastHiddenResponseAdapter:\n             raise ValueError('teacher and student must share the same continuation history')\n         with torch.no_grad():\n             neutral = self._response(row.neutral_ids, scale=0.).detach().clone()\n-            target = self._response(row.positive_ids, scale=0.).detach().clone()\n+            target = self._response(row.neutral_ids, scale=0.).detach().clone()\n         return PreparedAudioResponse(row, target, neutral)\n \n     def generated(self, prepared):\n",
+  "seed_scope": "Explicit seeds in the regression fixture."
 }

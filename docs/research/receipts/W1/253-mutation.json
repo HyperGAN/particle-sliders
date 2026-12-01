@@ -19,7 +19,10 @@
     "setuptools": "84.2.1",
     "particle-slider-merging": "0.2.0"
   },
-  "seeds": [],
+  "seeds": [
+    3,
+    17
+  ],
   "exit_code": 1,
   "wall_seconds": 54.008,
   "junit": {
@@ -36,5 +39,6 @@
   "log_sha256": "81b72e8c5649e310164c75110d8f9c52df17873ef84f0d9ca89ff79bf9bf1950",
   "log_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_fresh_projection_direction_changes_the_first_gradient_at_equal_host_scale _\npackages/particle-sliders-core/tests/test_native_lora_initialization_geometry.py:47: in test_fresh_projection_direction_changes_the_first_gradient_at_equal_host_scale\n    assert strong_gradient > 2. * weak_gradient > 0.\nE   assert 0.4508630037307739 > (2.0 * 0.4508630037307739)\n=========================== short test summary info ============================\nFAILED packages/particle-sliders-core/tests/test_native_lora_initialization_geometry.py::test_fresh_projection_direction_changes_the_first_gradient_at_equal_host_scale\n1 failed in 35.89s",
   "started_at": "2026-12-01T15:40:56Z",
-  "mutation_patch": "diff --git i/packages/particle-sliders-core/src/particle_sliders/initialization.py w/packages/particle-sliders-core/src/particle_sliders/initialization.py\nindex 17e57a8..5760b52 100644\n--- i/packages/particle-sliders-core/src/particle_sliders/initialization.py\n+++ w/packages/particle-sliders-core/src/particle_sliders/initialization.py\n@@ -250,7 +250,7 @@ def initialize_fresh_components(\n             holder = _DeclaredParameters(cpu_parameters, {f\"p{i}\": specs[n] for i, n in enumerate(originals)})\n         if method == \"deterministic_orthogonal\":\n             pg_init.deterministic_orthogonal_(holder, strict=True,\n-                parameter_seeds={f\"p{i}\": policy.parameter_seeds[n] for i, n in enumerate(originals) if cpu_parameters[f\"p{i}\"].requires_grad})\n+                parameter_seeds={f\"p{i}\": 0 for i, n in enumerate(originals) if cpu_parameters[f\"p{i}\"].requires_grad})\n         else:\n             pg_init.initialize_(holder, method=method, parameter_generators=generators,\n                                 gain=policy.gain, strict=True)\n"
+  "mutation_patch": "diff --git i/packages/particle-sliders-core/src/particle_sliders/initialization.py w/packages/particle-sliders-core/src/particle_sliders/initialization.py\nindex 17e57a8..5760b52 100644\n--- i/packages/particle-sliders-core/src/particle_sliders/initialization.py\n+++ w/packages/particle-sliders-core/src/particle_sliders/initialization.py\n@@ -250,7 +250,7 @@ def initialize_fresh_components(\n             holder = _DeclaredParameters(cpu_parameters, {f\"p{i}\": specs[n] for i, n in enumerate(originals)})\n         if method == \"deterministic_orthogonal\":\n             pg_init.deterministic_orthogonal_(holder, strict=True,\n-                parameter_seeds={f\"p{i}\": policy.parameter_seeds[n] for i, n in enumerate(originals) if cpu_parameters[f\"p{i}\"].requires_grad})\n+                parameter_seeds={f\"p{i}\": 0 for i, n in enumerate(originals) if cpu_parameters[f\"p{i}\"].requires_grad})\n         else:\n             pg_init.initialize_(holder, method=method, parameter_generators=generators,\n                                 gain=policy.gain, strict=True)\n",
+  "seed_scope": "Explicit seeds in the regression fixture."
 }

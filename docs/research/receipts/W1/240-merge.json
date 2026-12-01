@@ -19,7 +19,9 @@
     "setuptools": "84.2.1",
     "particle-slider-merging": "0.2.0"
   },
-  "seeds": [],
+  "seeds": [
+    11
+  ],
   "exit_code": 0,
   "wall_seconds": 30.757,
   "junit": {
@@ -39,5 +41,6 @@
     "from particle_sliders.native_lora import LoRANetwork",
     "from particle_sliders.routed_projection import TinyParticleProjection",
     "from particle_sliders.weight_policy import require_raw_checkpoint"
-  ]
+  ],
+  "seed_scope": "Explicit seeds in the regression fixture."
 }

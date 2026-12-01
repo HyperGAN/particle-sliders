@@ -19,7 +19,9 @@
     "setuptools": "84.2.1",
     "particle-slider-merging": "0.2.0"
   },
-  "seeds": [],
+  "seeds": [
+    20261101
+  ],
   "exit_code": 0,
   "wall_seconds": 57.708,
   "junit": {
@@ -37,5 +39,6 @@
   "shipped_imports": [
     "from particle_sliders.peft_scaling import peft_adapter_scale_context",
     "from particle_sliders.backends import ("
-  ]
+  ],
+  "seed_scope": "Explicit seeds in the regression fixture."
 }

@@ -19,7 +19,9 @@
     "setuptools": "84.2.1",
     "particle-slider-merging": "0.2.0"
   },
-  "seeds": [],
+  "seeds": [
+    11
+  ],
   "exit_code": 1,
   "wall_seconds": 27.08,
   "junit": {
@@ -36,5 +38,6 @@
   "log_sha256": "8e9766401ce63a1dbb4c535ab770d62774d4ed55d0d7c750bd34f71f066c6749",
   "log_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n______ test_captured_routed_features_roundtrip_as_a_raw_ordinary_adapter _______\npackages/particle-sliders-core/tests/test_routed_distillation_export.py:37: in test_captured_routed_features_roundtrip_as_a_raw_ordinary_adapter\n    torch.testing.assert_close(fit @ covariance, features.T @ x)\nE   AssertionError: Tensor-likes are not close!\nE   \nE   Mismatched elements: 18 / 18 (100.0%)\nE   Greatest absolute difference: 2.264290117599415 at index (2, 5) (up to 1e-07 allowed)\nE   Greatest relative difference: 2.0000000000002602 at index (0, 3) (up to 1e-07 allowed)\n=========================== short test summary info ============================\nFAILED packages/particle-sliders-core/tests/test_routed_distillation_export.py::test_captured_routed_features_roundtrip_as_a_raw_ordinary_adapter\n1 failed in 16.80s",
   "started_at": "2026-12-01T15:30:20Z",
-  "mutation_patch": "diff --git i/packages/particle-sliders-core/src/particle_sliders/distillation.py w/packages/particle-sliders-core/src/particle_sliders/distillation.py\nindex b1dcaa1..4149c2f 100644\n--- i/packages/particle-sliders-core/src/particle_sliders/distillation.py\n+++ w/packages/particle-sliders-core/src/particle_sliders/distillation.py\n@@ -33,4 +33,4 @@ def fit_routed_down(x, routed_targets, *, ridge_fraction=0.01):\n     down = torch.linalg.solve(gram, routed_targets).T @ x\n     if not torch.isfinite(down).all():\n         raise FloatingPointError(\"Non-finite fitted projection\")\n-    return down, ridge\n+    return -down, ridge\n"
+  "mutation_patch": "diff --git i/packages/particle-sliders-core/src/particle_sliders/distillation.py w/packages/particle-sliders-core/src/particle_sliders/distillation.py\nindex b1dcaa1..4149c2f 100644\n--- i/packages/particle-sliders-core/src/particle_sliders/distillation.py\n+++ w/packages/particle-sliders-core/src/particle_sliders/distillation.py\n@@ -33,4 +33,4 @@ def fit_routed_down(x, routed_targets, *, ridge_fraction=0.01):\n     down = torch.linalg.solve(gram, routed_targets).T @ x\n     if not torch.isfinite(down).all():\n         raise FloatingPointError(\"Non-finite fitted projection\")\n-    return down, ridge\n+    return -down, ridge\n",
+  "seed_scope": "Explicit seeds in the regression fixture."
 }
