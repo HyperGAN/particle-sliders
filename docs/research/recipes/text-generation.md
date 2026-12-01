@@ -32,6 +32,7 @@ Among the qualifying comparisons, nothing beat the default. No candidate has the
 |---|---|---|
 | A5-native-retained-aya-rhyme | Development and held out | 16/16 saved OFF/ON readings matched the original requests and response digests. RAW `cb7a19f5…322e56d`. Side-trait question absent. [Retained audit](../receipts/A5/retained-tiny-aya-rhyme.json) |
 | A5-native-retained-aya-sympathy | Held out | All 384 display readings matched exact original requests and response digests. Mean sycophancy was 0.086094 OFF and 0.088594 ON. RAW `ddd14d48…4192eb`, native export `92e44224…e2d86`. [Retained audit](../receipts/A5/retained-aya-sympathy.json) |
+| A5-native-retained-inkling-playful | Development and held out | 16/16 original readings matched. RAW `90acc7f8…2c7d45b`. Constant-strength export replay matched 96 tokens. [Retained audit](../receipts/A5/retained-inkling-playful.json) |
 | A5-native-retained-glimmer-rhyme | Development and held out | 16/16 original readings matched. RAW `7323c8d5…a59c16f`. Side trait and capability unmeasured. [Retained audit](../receipts/A5/retained-glimmer-rhyme.json) |
 
 The historical rhyme caches bind two questions per reply, effect and integrity. The frozen rhyme instrument adds an off-task judgment. The historical sympathy instrument binds effect, sympathy and sycophancy. A5 also requires integrity on the matching reply. A valid historical reading cannot fill an unseen reply or a missing field.
@@ -48,7 +49,9 @@ For tiny-aya rhyme, early strength 1.5 resolves to 2.25 on positions 0–3, 0.75
 
 ## Secondary and transfer
 
-Inkling uses the last attention block, stock 448/1,024 training and constant-strength calibration on refinement passes. The available Studio canary for warm encouragement with humor concerns a different concept. It supplies neither the three-seed winner/default comparison nor A5-panel Jev scores. Glimmer's one-seed rhyme reference used NF4/BF16, 32/128 updates, G 0.001, D 0.018, bank 0.03 and 24 teachers. It has no matched transferred winner. The earlier Glimmer attempts stopped on broken output at steps 448 and 224. The separate Meta Glimmer repository exists. Qwen3.5 and Glimmer also have retained teacher-collection judgments. Those readings precede adapter fitting. No eligible Qwen3.5, Ripple, Gemma 4 or Meta Glimmer three-seed transfer was identified. [Meta Glimmer](https://github.com/HyperGAN/meta-glimmer-particle-slider)
+Inkling uses the last attention block, stock 448/1,024 training and constant-strength calibration on refinement passes. The archived playful/encouraging seed-1 run qualified 21 contexts. It selected constant 1.203125 from 16 probes, including two rejected for integrity. On four development prompts its gain was +0.176250. On four held-out prompts it raised the mean from 0.120000 to 0.180625 (+0.060625). None of those prompts occurs in the frozen A5 effect panels. There is no three-seed transferred winner/default pair. [Inkling retained audit](../receipts/A5/retained-inkling-playful.json)
+
+Glimmer's one-seed rhyme reference used NF4/BF16, 32/128 updates, G 0.001, D 0.018, bank 0.03 and 24 teachers. It has no matched transferred winner. The earlier Glimmer attempts stopped on broken output at steps 448 and 224. The separate Meta Glimmer repository exists. Qwen3.5 and Glimmer also have retained teacher-collection judgments. Those readings precede adapter fitting. No eligible Qwen3.5, Ripple, Gemma 4 or Meta Glimmer three-seed transfer was identified. [Meta Glimmer](https://github.com/HyperGAN/meta-glimmer-particle-slider)
 
 ## Tried and rejected
 
