@@ -1422,14 +1422,15 @@
   "repo_sha": "98233b13418f76e362ed293335563b36a6996db0",
   "result_sha256": "d74aa3d9a7e963e9fcbbd91016d7acec320956b9866a6d3469b35993fc180492",
   "score": {
-    "delta": [
-      0.030015737465901804
-    ],
+    "name": "paired log active seconds, full shifted early over OFF",
     "off": [
       0.9779139072884364
     ],
     "on": [
       1.0079296447543382
+    ],
+    "per_seed": [
+      0.030015737465901804
     ]
   },
   "seeds": [
@@ -1438,6 +1439,9 @@
   "started_at": "2026-12-01T16:03:10.496994+00:00",
   "teacher_cache_sha256": "db2ff2bda521f8d21a1695edf71b4ea3c73c19cb4994a78c2612468f671c0696",
   "test_file": null,
+  "training_seeds": [
+    7
+  ],
   "wall_seconds": 100.39,
   "workstream": "A4"
 }
