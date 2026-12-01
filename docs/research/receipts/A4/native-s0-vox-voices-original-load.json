@@ -1,0 +1,73 @@
+{
+  "admission": {
+    "gpu_available_mib": 39909,
+    "host_available_gib": 59.389625549316406
+  },
+  "arm": "s0-vox-voices-original-load",
+  "clip_sha256": [],
+  "command": "python research/goal-A4/run_arm.py --arm s0-vox-voices --seed 7 --gpu 1 --archive \"$A4_VOX_ARCHIVE\" --out \"$HOME/runs/A4/s0-vox-voices-s7\"",
+  "core_commit": "52102e88c89056d7da44bf5df1b7d3ac28fe3ea9",
+  "env": {
+    "device": "physical cuda:1",
+    "host": "pop-os"
+  },
+  "exit_code": 1,
+  "gpus": [
+    1
+  ],
+  "guard": {
+    "foreign_processes_untouched": true,
+    "peak_own_GPU_MiB": 594,
+    "peak_own_RSS_GiB": 9.836563110351562,
+    "physical_GPU": 1,
+    "reaped": true,
+    "resource_failure": "live host available memory below 47 GiB",
+    "returncode": -15
+  },
+  "junit": null,
+  "kind": "native",
+  "limits": {
+    "allocator_GiB": 12,
+    "disk_floor_GiB": 50,
+    "gpu_entry_GiB": 11.5,
+    "gpu_floor_GiB": 5,
+    "host_entry_GiB": 59,
+    "host_floor_GiB": 47,
+    "own_nvml_GiB": 13,
+    "own_rss_GiB": 24
+  },
+  "log_sha256": "20b74c3c5087a66ba2d3a4bdf20008bf46664188b9bfada325285a953af1c965",
+  "log_tail": [
+    "Running on device: cuda:0, dtype: bfloat16"
+  ],
+  "metrics": {
+    "development_renders": 0,
+    "voice_references": 0
+  },
+  "notes": "The original loader stopped during model construction before any per-case render claim. No duplicate utterance was rendered. A separate GPU-construction derivative requires four previously frozen OFF PCMs to match before producing voices.",
+  "particlegan": "0.10.1",
+  "patch_profile": null,
+  "pr": null,
+  "pr_head_sha": null,
+  "product_commit": "13821d1c86542ddf5d150f8c1d8a7d60ebef125a",
+  "product_repo": "HyperGAN/voxcpm2-particle-sliders",
+  "raw_sha256": "2f43ce750c03503a90a01423aa850d9b3c97edd6ca5e8ae515170546d655903e",
+  "repo_sha": "e97dea22f8747169c119fbd47745bc0bf34a311c",
+  "score": {
+    "name": "resource admission only",
+    "off": [],
+    "on": [],
+    "per_seed": []
+  },
+  "seeds": [
+    7
+  ],
+  "started_at": "2026-12-01T16:20:37.139399+00:00",
+  "teacher_cache_sha256": "db2ff2bda521f8d21a1695edf71b4ea3c73c19cb4994a78c2612468f671c0696",
+  "test_file": null,
+  "training_seeds": [
+    7
+  ],
+  "wall_seconds": 126.887,
+  "workstream": "A4"
+}
