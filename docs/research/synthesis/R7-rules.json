@@ -11,11 +11,195 @@
   {
     "id": "R7.rule-2",
     "kind": "strength",
-    "status": "toy",
+    "status": "rejected",
     "ledger_ids": [
       "R7-224"
     ],
-    "native_receipts": []
+    "native_receipts": [
+      {
+        "receipt": "91532fdfdc9e8943ef02ea72bc465e6f142785d1:docs/research/receipts/A6/native-s2-glide-concision-tuned-s1.json",
+        "product": "HyperGAN/glide-particle-sliders",
+        "modality": "text-decisions"
+      },
+      {
+        "receipt": "91532fdfdc9e8943ef02ea72bc465e6f142785d1:docs/research/receipts/A6/native-s4-glide-concision-baseline-s1.json",
+        "product": "HyperGAN/glide-particle-sliders",
+        "modality": "text-decisions"
+      },
+      {
+        "receipt": "91532fdfdc9e8943ef02ea72bc465e6f142785d1:docs/research/receipts/A6/native-s2-glide-concision-tuned-s2.json",
+        "product": "HyperGAN/glide-particle-sliders",
+        "modality": "text-decisions"
+      },
+      {
+        "receipt": "91532fdfdc9e8943ef02ea72bc465e6f142785d1:docs/research/receipts/A6/native-s4-glide-concision-baseline-s2.json",
+        "product": "HyperGAN/glide-particle-sliders",
+        "modality": "text-decisions"
+      },
+      {
+        "receipt": "91532fdfdc9e8943ef02ea72bc465e6f142785d1:docs/research/receipts/A6/native-s2-glide-concision-tuned-s3.json",
+        "product": "HyperGAN/glide-particle-sliders",
+        "modality": "text-decisions"
+      },
+      {
+        "receipt": "91532fdfdc9e8943ef02ea72bc465e6f142785d1:docs/research/receipts/A6/native-s4-glide-concision-baseline-s3.json",
+        "product": "HyperGAN/glide-particle-sliders",
+        "modality": "text-decisions"
+      },
+      {
+        "receipt": "91532fdfdc9e8943ef02ea72bc465e6f142785d1:docs/research/receipts/A6/native-s2-glide-concision-tuned-s4.json",
+        "product": "HyperGAN/glide-particle-sliders",
+        "modality": "text-decisions"
+      },
+      {
+        "receipt": "91532fdfdc9e8943ef02ea72bc465e6f142785d1:docs/research/receipts/A6/native-s4-glide-concision-baseline-s4.json",
+        "product": "HyperGAN/glide-particle-sliders",
+        "modality": "text-decisions"
+      },
+      {
+        "receipt": "91532fdfdc9e8943ef02ea72bc465e6f142785d1:docs/research/receipts/A6/native-s2-glide-concision-tuned-s5.json",
+        "product": "HyperGAN/glide-particle-sliders",
+        "modality": "text-decisions"
+      },
+      {
+        "receipt": "91532fdfdc9e8943ef02ea72bc465e6f142785d1:docs/research/receipts/A6/native-s4-glide-concision-baseline-s5.json",
+        "product": "HyperGAN/glide-particle-sliders",
+        "modality": "text-decisions"
+      },
+      {
+        "receipt": "91532fdfdc9e8943ef02ea72bc465e6f142785d1:docs/research/receipts/A6/native-s2-glide-uncertainty-tuned-s1.json",
+        "product": "HyperGAN/glide-particle-sliders",
+        "modality": "text-decisions"
+      },
+      {
+        "receipt": "91532fdfdc9e8943ef02ea72bc465e6f142785d1:docs/research/receipts/A6/native-s4-glide-uncertainty-baseline-s1.json",
+        "product": "HyperGAN/glide-particle-sliders",
+        "modality": "text-decisions"
+      },
+      {
+        "receipt": "91532fdfdc9e8943ef02ea72bc465e6f142785d1:docs/research/receipts/A6/native-s2-glide-uncertainty-tuned-s2.json",
+        "product": "HyperGAN/glide-particle-sliders",
+        "modality": "text-decisions"
+      },
+      {
+        "receipt": "91532fdfdc9e8943ef02ea72bc465e6f142785d1:docs/research/receipts/A6/native-s4-glide-uncertainty-baseline-s2.json",
+        "product": "HyperGAN/glide-particle-sliders",
+        "modality": "text-decisions"
+      },
+      {
+        "receipt": "91532fdfdc9e8943ef02ea72bc465e6f142785d1:docs/research/receipts/A6/native-s2-glide-uncertainty-tuned-s3.json",
+        "product": "HyperGAN/glide-particle-sliders",
+        "modality": "text-decisions"
+      },
+      {
+        "receipt": "91532fdfdc9e8943ef02ea72bc465e6f142785d1:docs/research/receipts/A6/native-s4-glide-uncertainty-baseline-s3.json",
+        "product": "HyperGAN/glide-particle-sliders",
+        "modality": "text-decisions"
+      },
+      {
+        "receipt": "91532fdfdc9e8943ef02ea72bc465e6f142785d1:docs/research/receipts/A6/native-s2-glide-uncertainty-tuned-s4.json",
+        "product": "HyperGAN/glide-particle-sliders",
+        "modality": "text-decisions"
+      },
+      {
+        "receipt": "91532fdfdc9e8943ef02ea72bc465e6f142785d1:docs/research/receipts/A6/native-s4-glide-uncertainty-baseline-s4.json",
+        "product": "HyperGAN/glide-particle-sliders",
+        "modality": "text-decisions"
+      },
+      {
+        "receipt": "91532fdfdc9e8943ef02ea72bc465e6f142785d1:docs/research/receipts/A6/native-s2-glide-uncertainty-tuned-s5.json",
+        "product": "HyperGAN/glide-particle-sliders",
+        "modality": "text-decisions"
+      },
+      {
+        "receipt": "91532fdfdc9e8943ef02ea72bc465e6f142785d1:docs/research/receipts/A6/native-s4-glide-uncertainty-baseline-s5.json",
+        "product": "HyperGAN/glide-particle-sliders",
+        "modality": "text-decisions"
+      }
+    ],
+    "status_scope": "Budgeted scalar selection versus strength 1 on the A6 GLIDE concision and uncertainty panels.",
+    "native_results": {
+      "concision": {
+        "alpha_by_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "held_out_advantage_by_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "development": {
+          "mean_over_default": 0.0,
+          "required": 0.23219875420909375,
+          "positive_seeds": 0,
+          "extra_collateral": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "held_out": {
+          "mean_over_default": 0.0,
+          "required": 0.03574382146354765,
+          "positive_seeds": 0,
+          "extra_collateral": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "uncertainty": {
+        "alpha_by_seed": [
+          1.0,
+          1.25,
+          1.25,
+          1.25,
+          1.25
+        ],
+        "held_out_advantage_by_seed": [
+          0.0,
+          0.00020210607908666134,
+          0.0005108814220875502,
+          0.00040667690336704254,
+          0.0010537791531533003
+        ],
+        "development": {
+          "mean_over_default": 0.0003671907354146242,
+          "required": 0.001027039301614147,
+          "positive_seeds": 4,
+          "extra_collateral": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "held_out": {
+          "mean_over_default": 0.0004346887115389109,
+          "required": 0.0013616660763698424,
+          "positive_seeds": 4,
+          "extra_collateral": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    }
   },
   {
     "id": "R7.rule-3",
