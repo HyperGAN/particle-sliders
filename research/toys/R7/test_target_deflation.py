@@ -76,6 +76,8 @@ def experiment(seed):
 def test_teacher_only_deflation(report):
     rows = [experiment(s) for s in SEEDS]
     report("R7-254", rows)
+    assert all(abs(r["plain_gain"] - 1.0) <= NULL_TOLERANCE
+               and abs(r["plain_leak"] - 0.75) <= NULL_TOLERANCE for r in rows)
     for method in METHODS:
         assert all(r[method]["null_max_error"] <= NULL_TOLERANCE for r in rows)
         assert sum(r[method]["leak"] <= MAX_LEAK_FRACTION * r["plain_leak"]
