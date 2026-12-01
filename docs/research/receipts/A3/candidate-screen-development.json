@@ -1,0 +1,1048 @@
+{
+  "as_of": "2026-12-01T17:20:32.902087+00:00",
+  "prior": "candidate-screen-refresh.json",
+  "scientific_main": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "producer_refs": {
+    "main": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+    "origin/goal/W0-ledger": "951d19237406e07463ef7578c903f35cf0384134",
+    "origin/goal/W1-ledger": "727921f0535ccb98fef423b39ded42b1bd518e99",
+    "origin/goal/W2-ledger": "03d60dfdc7f3aa8c4420fa2b60812da18c3b7702",
+    "origin/goal/R1-ledger": "e71456f5352ed006fc6ba46a0b1a50bf6d64c610",
+    "origin/goal/R2-ledger": "26fd93eaf1c8ea0037bb94252f243c91a9c9b829",
+    "origin/goal/R3-ledger": "7f2e39ab76540313c3f212db68c642225d8d79fb",
+    "origin/goal/R4-ledger": "f51c49a14dfc860b4624cb1edca05b3a5012d18e",
+    "origin/goal/R5-ledger": "9f67e135a7f3942b10db55a92024c391379f2872",
+    "origin/goal/R6-ledger": "bab2002d6a3733ace269749b0f25419cd00b0795",
+    "origin/goal/R7-ledger": "5997b96d830a1401609b2d19696872483d5d3a04",
+    "origin/goal/T1-ledger": "c0118e6707fb743e75cdfe7229d8aa9162f73280"
+  },
+  "eligible_count": 101,
+  "entries": {
+    "R1-218": {
+      "branch": "origin/goal/R1-ledger",
+      "commit": "e71456f5352ed006fc6ba46a0b1a50bf6d64c610",
+      "seat": "collection",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R1/218-main-5seed.json"
+    },
+    "R1-281": {
+      "branch": "origin/goal/R1-ledger",
+      "commit": "e71456f5352ed006fc6ba46a0b1a50bf6d64c610",
+      "seat": "collection",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R1/281-main.json"
+    },
+    "R1-296": {
+      "branch": "origin/goal/R1-ledger",
+      "commit": "e71456f5352ed006fc6ba46a0b1a50bf6d64c610",
+      "seat": "collection",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R1/296-main-5seed.json"
+    },
+    "R1-301": {
+      "branch": "origin/goal/R1-ledger",
+      "commit": "e71456f5352ed006fc6ba46a0b1a50bf6d64c610",
+      "seat": "collection",
+      "verdict": "partial",
+      "admissibility": "admissible_variant",
+      "receipt": "docs/research/receipts/R1/301-main.json"
+    },
+    "R1-322": {
+      "branch": "origin/goal/R1-ledger",
+      "commit": "e71456f5352ed006fc6ba46a0b1a50bf6d64c610",
+      "seat": "collection",
+      "verdict": "partial",
+      "admissibility": "admissible_variant",
+      "receipt": "docs/research/receipts/R1/322-main.json"
+    },
+    "R1-326": {
+      "branch": "origin/goal/R1-ledger",
+      "commit": "e71456f5352ed006fc6ba46a0b1a50bf6d64c610",
+      "seat": "targets",
+      "verdict": "partial",
+      "admissibility": "admissible_variant",
+      "receipt": "docs/research/receipts/R1/326-main.json"
+    },
+    "R1-333": {
+      "branch": "origin/goal/R1-ledger",
+      "commit": "e71456f5352ed006fc6ba46a0b1a50bf6d64c610",
+      "seat": "targets",
+      "verdict": "partial",
+      "admissibility": "admissible_variant",
+      "receipt": "docs/research/receipts/R1/333-main.json"
+    },
+    "R1-343": {
+      "branch": "origin/goal/R1-ledger",
+      "commit": "e71456f5352ed006fc6ba46a0b1a50bf6d64c610",
+      "seat": "collection",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R1/343-main.json"
+    },
+    "R1-347": {
+      "branch": "origin/goal/R1-ledger",
+      "commit": "e71456f5352ed006fc6ba46a0b1a50bf6d64c610",
+      "seat": "collection",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R1/347-main.json"
+    },
+    "R1-351": {
+      "branch": "origin/goal/R1-ledger",
+      "commit": "e71456f5352ed006fc6ba46a0b1a50bf6d64c610",
+      "seat": "collection",
+      "verdict": "not_reproduced",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R1/351-main.json"
+    },
+    "R1-366": {
+      "branch": "origin/goal/R1-ledger",
+      "commit": "e71456f5352ed006fc6ba46a0b1a50bf6d64c610",
+      "seat": "collection",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R1/366-main.json"
+    },
+    "R1-367": {
+      "branch": "origin/goal/R1-ledger",
+      "commit": "e71456f5352ed006fc6ba46a0b1a50bf6d64c610",
+      "seat": "collection",
+      "verdict": "not_reproduced",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R1/367-main.json"
+    },
+    "R1-370": {
+      "branch": "origin/goal/R1-ledger",
+      "commit": "e71456f5352ed006fc6ba46a0b1a50bf6d64c610",
+      "seat": "collection",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R1/370-main.json"
+    },
+    "R1-372": {
+      "branch": "origin/goal/R1-ledger",
+      "commit": "e71456f5352ed006fc6ba46a0b1a50bf6d64c610",
+      "seat": "targets",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R1/372-main.json"
+    },
+    "R1-377": {
+      "branch": "origin/goal/R1-ledger",
+      "commit": "e71456f5352ed006fc6ba46a0b1a50bf6d64c610",
+      "seat": "collection",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R1/377-main.json"
+    },
+    "R1-380": {
+      "branch": "origin/goal/R1-ledger",
+      "commit": "e71456f5352ed006fc6ba46a0b1a50bf6d64c610",
+      "seat": "collection",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R1/380-main.json"
+    },
+    "R1-385": {
+      "branch": "origin/goal/R1-ledger",
+      "commit": "e71456f5352ed006fc6ba46a0b1a50bf6d64c610",
+      "seat": "collection",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R1/385-main.json"
+    },
+    "R1-401": {
+      "branch": "origin/goal/R1-ledger",
+      "commit": "e71456f5352ed006fc6ba46a0b1a50bf6d64c610",
+      "seat": "collection",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R1/401-main.json"
+    },
+    "R1-408": {
+      "branch": "origin/goal/R1-ledger",
+      "commit": "e71456f5352ed006fc6ba46a0b1a50bf6d64c610",
+      "seat": "collection",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R1/408-main.json"
+    },
+    "R2-259": {
+      "branch": "origin/goal/R2-ledger",
+      "commit": "26fd93eaf1c8ea0037bb94252f243c91a9c9b829",
+      "seat": "judge",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R2/259-main-5seed.json"
+    },
+    "R2-260": {
+      "branch": "origin/goal/R2-ledger",
+      "commit": "26fd93eaf1c8ea0037bb94252f243c91a9c9b829",
+      "seat": "judge",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R2/260-main-5seed.json"
+    },
+    "R2-270": {
+      "branch": "origin/goal/R2-ledger",
+      "commit": "26fd93eaf1c8ea0037bb94252f243c91a9c9b829",
+      "seat": "gate",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R2/270-main-5seed.json"
+    },
+    "R2-271": {
+      "branch": "origin/goal/R2-ledger",
+      "commit": "26fd93eaf1c8ea0037bb94252f243c91a9c9b829",
+      "seat": "judge",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R2/271-main-5seed.json"
+    },
+    "R2-300": {
+      "branch": "origin/goal/R2-ledger",
+      "commit": "26fd93eaf1c8ea0037bb94252f243c91a9c9b829",
+      "seat": "judge",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R2/300-main.json"
+    },
+    "R2-325": {
+      "branch": "origin/goal/R2-ledger",
+      "commit": "26fd93eaf1c8ea0037bb94252f243c91a9c9b829",
+      "seat": "judge",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R2/325-main.json"
+    },
+    "R2-328": {
+      "branch": "origin/goal/R2-ledger",
+      "commit": "26fd93eaf1c8ea0037bb94252f243c91a9c9b829",
+      "seat": "export",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R2/328-main.json"
+    },
+    "R2-409": {
+      "branch": "origin/goal/R2-ledger",
+      "commit": "26fd93eaf1c8ea0037bb94252f243c91a9c9b829",
+      "seat": "judge",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R2/409-main.json"
+    },
+    "R3-280": {
+      "branch": "origin/goal/R3-ledger",
+      "commit": "7f2e39ab76540313c3f212db68c642225d8d79fb",
+      "seat": "gate",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R3/280-main.json"
+    },
+    "R3-287": {
+      "branch": "origin/goal/R3-ledger",
+      "commit": "7f2e39ab76540313c3f212db68c642225d8d79fb",
+      "seat": "gate",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R3/287-main.json"
+    },
+    "R3-323": {
+      "branch": "origin/goal/R3-ledger",
+      "commit": "7f2e39ab76540313c3f212db68c642225d8d79fb",
+      "seat": "gate",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R3/323-main.json"
+    },
+    "R3-328": {
+      "branch": "origin/goal/R3-ledger",
+      "commit": "7f2e39ab76540313c3f212db68c642225d8d79fb",
+      "seat": "gate",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R3/328-main.json"
+    },
+    "R3-400": {
+      "branch": "origin/goal/R3-ledger",
+      "commit": "7f2e39ab76540313c3f212db68c642225d8d79fb",
+      "seat": "removal",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R3/400-head-noguard.json"
+    },
+    "R3-407": {
+      "branch": "origin/goal/R3-ledger",
+      "commit": "7f2e39ab76540313c3f212db68c642225d8d79fb",
+      "seat": "gate",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R3/407-head-noguard.json"
+    },
+    "R4-376": {
+      "branch": "origin/goal/R4-ledger",
+      "commit": "f51c49a14dfc860b4624cb1edca05b3a5012d18e",
+      "seat": "gate",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R4/376-head-noguard.json"
+    },
+    "R4-382": {
+      "branch": "origin/goal/R4-ledger",
+      "commit": "f51c49a14dfc860b4624cb1edca05b3a5012d18e",
+      "seat": "gate",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R4/382-head-noguard.json"
+    },
+    "R4-386": {
+      "branch": "origin/goal/R4-ledger",
+      "commit": "f51c49a14dfc860b4624cb1edca05b3a5012d18e",
+      "seat": "gate",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R4/386-head-noguard.json"
+    },
+    "R4-406": {
+      "branch": "origin/goal/R4-ledger",
+      "commit": "f51c49a14dfc860b4624cb1edca05b3a5012d18e",
+      "seat": "gate",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R4/406-head-noguard.json"
+    },
+    "R5-250": {
+      "branch": "origin/goal/R5-ledger",
+      "commit": "9f67e135a7f3942b10db55a92024c391379f2872",
+      "seat": "architecture",
+      "verdict": "partial",
+      "admissibility": "admissible_variant",
+      "receipt": "docs/research/receipts/R5/250-main-5seed.json"
+    },
+    "R5-275": {
+      "branch": "origin/goal/R5-ledger",
+      "commit": "9f67e135a7f3942b10db55a92024c391379f2872",
+      "seat": "collection",
+      "verdict": "proven",
+      "admissibility": "admissible_variant",
+      "receipt": "docs/research/receipts/R5/275-main-5seed.json"
+    },
+    "R5-276": {
+      "branch": "origin/goal/R5-ledger",
+      "commit": "9f67e135a7f3942b10db55a92024c391379f2872",
+      "seat": "collection",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R5/276-main-5seed.json"
+    },
+    "R5-278": {
+      "branch": "origin/goal/R5-ledger",
+      "commit": "9f67e135a7f3942b10db55a92024c391379f2872",
+      "seat": "collection",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R5/278-main-5seed.json"
+    },
+    "R5-285": {
+      "branch": "origin/goal/R5-ledger",
+      "commit": "9f67e135a7f3942b10db55a92024c391379f2872",
+      "seat": "collection",
+      "verdict": "proven",
+      "admissibility": "admissible_variant",
+      "receipt": "docs/research/receipts/R5/285-main.json"
+    },
+    "R5-288": {
+      "branch": "origin/goal/R5-ledger",
+      "commit": "9f67e135a7f3942b10db55a92024c391379f2872",
+      "seat": "collection",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R5/288-main.json"
+    },
+    "R5-293": {
+      "branch": "origin/goal/R5-ledger",
+      "commit": "9f67e135a7f3942b10db55a92024c391379f2872",
+      "seat": "collection",
+      "verdict": "not_validated",
+      "admissibility": "admissible",
+      "receipt": null
+    },
+    "R5-295": {
+      "branch": "origin/goal/R5-ledger",
+      "commit": "9f67e135a7f3942b10db55a92024c391379f2872",
+      "seat": "collection",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R5/295-main.json"
+    },
+    "R5-302": {
+      "branch": "origin/goal/R5-ledger",
+      "commit": "9f67e135a7f3942b10db55a92024c391379f2872",
+      "seat": "collection",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R5/302-main.json"
+    },
+    "R5-304": {
+      "branch": "origin/goal/R5-ledger",
+      "commit": "9f67e135a7f3942b10db55a92024c391379f2872",
+      "seat": "collection",
+      "verdict": "not_reproduced",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R5/304-main.json"
+    },
+    "R5-305": {
+      "branch": "origin/goal/R5-ledger",
+      "commit": "9f67e135a7f3942b10db55a92024c391379f2872",
+      "seat": "collection",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R5/305-main.json"
+    },
+    "R5-309": {
+      "branch": "origin/goal/R5-ledger",
+      "commit": "9f67e135a7f3942b10db55a92024c391379f2872",
+      "seat": "collection",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R5/309-main.json"
+    },
+    "R5-313": {
+      "branch": "origin/goal/R5-ledger",
+      "commit": "9f67e135a7f3942b10db55a92024c391379f2872",
+      "seat": "collection",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R5/313-main.json"
+    },
+    "R5-314": {
+      "branch": "origin/goal/R5-ledger",
+      "commit": "9f67e135a7f3942b10db55a92024c391379f2872",
+      "seat": "targets",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R5/314-main.json"
+    },
+    "R5-315": {
+      "branch": "origin/goal/R5-ledger",
+      "commit": "9f67e135a7f3942b10db55a92024c391379f2872",
+      "seat": "collection",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R5/315-main.json"
+    },
+    "R5-318": {
+      "branch": "origin/goal/R5-ledger",
+      "commit": "9f67e135a7f3942b10db55a92024c391379f2872",
+      "seat": "gate",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R5/318-main.json"
+    },
+    "R5-323": {
+      "branch": "origin/goal/R5-ledger",
+      "commit": "9f67e135a7f3942b10db55a92024c391379f2872",
+      "seat": "gate",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R5/323-main.json"
+    },
+    "R5-331": {
+      "branch": "origin/goal/R5-ledger",
+      "commit": "9f67e135a7f3942b10db55a92024c391379f2872",
+      "seat": "collection",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R5/331-main.json"
+    },
+    "R5-392": {
+      "branch": "origin/goal/R5-ledger",
+      "commit": "9f67e135a7f3942b10db55a92024c391379f2872",
+      "seat": "gate",
+      "verdict": "not_validated",
+      "admissibility": "admissible",
+      "receipt": null
+    },
+    "R6-282": {
+      "branch": "origin/goal/R6-ledger",
+      "commit": "bab2002d6a3733ace269749b0f25419cd00b0795",
+      "seat": "merge",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R6/282-main-5seed.json"
+    },
+    "R6-307": {
+      "branch": "origin/goal/R6-ledger",
+      "commit": "bab2002d6a3733ace269749b0f25419cd00b0795",
+      "seat": "merge",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R6/307-main-5seed.json"
+    },
+    "R6-308": {
+      "branch": "origin/goal/R6-ledger",
+      "commit": "bab2002d6a3733ace269749b0f25419cd00b0795",
+      "seat": "merge",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R6/308-main-5seed.json"
+    },
+    "R6-311": {
+      "branch": "origin/goal/R6-ledger",
+      "commit": "bab2002d6a3733ace269749b0f25419cd00b0795",
+      "seat": "merge",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R6/311-main-5seed.json"
+    },
+    "R6-324": {
+      "branch": "origin/goal/R6-ledger",
+      "commit": "bab2002d6a3733ace269749b0f25419cd00b0795",
+      "seat": "collection",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R6/324-main-5seed.json"
+    },
+    "R6-341": {
+      "branch": "origin/goal/R6-ledger",
+      "commit": "bab2002d6a3733ace269749b0f25419cd00b0795",
+      "seat": "merge",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R6/341-main.json"
+    },
+    "R6-342": {
+      "branch": "origin/goal/R6-ledger",
+      "commit": "bab2002d6a3733ace269749b0f25419cd00b0795",
+      "seat": "architecture",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R6/342-main.json"
+    },
+    "R6-348": {
+      "branch": "origin/goal/R6-ledger",
+      "commit": "bab2002d6a3733ace269749b0f25419cd00b0795",
+      "seat": "architecture",
+      "verdict": "not_reproduced",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R6/348-main.json"
+    },
+    "R6-402": {
+      "branch": "origin/goal/R6-ledger",
+      "commit": "bab2002d6a3733ace269749b0f25419cd00b0795",
+      "seat": "merge",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R6/402-main.json"
+    },
+    "R6-403": {
+      "branch": "origin/goal/R6-ledger",
+      "commit": "bab2002d6a3733ace269749b0f25419cd00b0795",
+      "seat": "merge",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R6/403-main.json"
+    },
+    "R7-215": {
+      "branch": "origin/goal/R7-ledger",
+      "commit": "5997b96d830a1401609b2d19696872483d5d3a04",
+      "seat": "gate",
+      "verdict": "partial",
+      "admissibility": "admissible_variant",
+      "receipt": "docs/research/receipts/R7/215-main-5seed.json"
+    },
+    "R7-216": {
+      "branch": "origin/goal/R7-ledger",
+      "commit": "5997b96d830a1401609b2d19696872483d5d3a04",
+      "seat": "collection",
+      "verdict": "proven",
+      "admissibility": "admissible_variant",
+      "receipt": "docs/research/receipts/R7/216-main-5seed.json"
+    },
+    "R7-221": {
+      "branch": "origin/goal/R7-ledger",
+      "commit": "5997b96d830a1401609b2d19696872483d5d3a04",
+      "seat": "architecture",
+      "verdict": "partial",
+      "admissibility": "admissible_variant",
+      "receipt": "docs/research/receipts/R7/221-main-5seed.json"
+    },
+    "R7-222": {
+      "branch": "origin/goal/R7-ledger",
+      "commit": "5997b96d830a1401609b2d19696872483d5d3a04",
+      "seat": "architecture",
+      "verdict": "proven",
+      "admissibility": "admissible_variant",
+      "receipt": "docs/research/receipts/R7/222-main-5seed.json"
+    },
+    "R7-224": {
+      "branch": "origin/goal/R7-ledger",
+      "commit": "5997b96d830a1401609b2d19696872483d5d3a04",
+      "seat": "strength",
+      "verdict": "proven",
+      "admissibility": "admissible_variant",
+      "receipt": "docs/research/receipts/R7/224-main-5seed.json"
+    },
+    "R7-232": {
+      "branch": "origin/goal/R7-ledger",
+      "commit": "5997b96d830a1401609b2d19696872483d5d3a04",
+      "seat": "targets",
+      "verdict": "proven",
+      "admissibility": "admissible_variant",
+      "receipt": "docs/research/receipts/R7/232-main-5seed.json"
+    },
+    "R7-234": {
+      "branch": "origin/goal/R7-ledger",
+      "commit": "5997b96d830a1401609b2d19696872483d5d3a04",
+      "seat": "gate",
+      "verdict": "partial",
+      "admissibility": "admissible_variant",
+      "receipt": "docs/research/receipts/R7/234-main-5seed.json"
+    },
+    "R7-237": {
+      "branch": "origin/goal/R7-ledger",
+      "commit": "5997b96d830a1401609b2d19696872483d5d3a04",
+      "seat": "targets",
+      "verdict": "proven",
+      "admissibility": "admissible_variant",
+      "receipt": "docs/research/receipts/R7/237-main-5seed.json"
+    },
+    "R7-238": {
+      "branch": "origin/goal/R7-ledger",
+      "commit": "5997b96d830a1401609b2d19696872483d5d3a04",
+      "seat": "gate",
+      "verdict": "proven",
+      "admissibility": "admissible_variant",
+      "receipt": "docs/research/receipts/R7/238-main-5seed.json"
+    },
+    "R7-242": {
+      "branch": "origin/goal/R7-ledger",
+      "commit": "5997b96d830a1401609b2d19696872483d5d3a04",
+      "seat": "gate",
+      "verdict": "partial",
+      "admissibility": "admissible_variant",
+      "receipt": "docs/research/receipts/R7/242-main-5seed.json"
+    },
+    "R7-243": {
+      "branch": "origin/goal/R7-ledger",
+      "commit": "5997b96d830a1401609b2d19696872483d5d3a04",
+      "seat": "targets",
+      "verdict": "proven",
+      "admissibility": "admissible_variant",
+      "receipt": "docs/research/receipts/R7/243-main-5seed.json"
+    },
+    "R7-254": {
+      "branch": "origin/goal/R7-ledger",
+      "commit": "5997b96d830a1401609b2d19696872483d5d3a04",
+      "seat": "targets",
+      "verdict": "proven",
+      "admissibility": "admissible_variant",
+      "receipt": "docs/research/receipts/R7/254-main-5seed.json"
+    },
+    "R7-272": {
+      "branch": "origin/goal/R7-ledger",
+      "commit": "5997b96d830a1401609b2d19696872483d5d3a04",
+      "seat": "gate",
+      "verdict": "proven",
+      "admissibility": "admissible_variant",
+      "receipt": "docs/research/receipts/R7/272-main-5seed.json"
+    },
+    "R7-283": {
+      "branch": "origin/goal/R7-ledger",
+      "commit": "5997b96d830a1401609b2d19696872483d5d3a04",
+      "seat": "architecture",
+      "verdict": "proven",
+      "admissibility": "admissible_variant",
+      "receipt": "docs/research/receipts/R7/283-main-5seed.json"
+    },
+    "R7-330": {
+      "branch": "origin/goal/R7-ledger",
+      "commit": "5997b96d830a1401609b2d19696872483d5d3a04",
+      "seat": "gate",
+      "verdict": "proven",
+      "admissibility": "admissible_variant",
+      "receipt": "docs/research/receipts/R7/330-main.json"
+    },
+    "R7-332": {
+      "branch": "origin/goal/R7-ledger",
+      "commit": "5997b96d830a1401609b2d19696872483d5d3a04",
+      "seat": "collection",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/R7/332-main.json"
+    },
+    "T1-audio-selection": {
+      "branch": "origin/goal/T1-ledger",
+      "commit": "c0118e6707fb743e75cdfe7229d8aa9162f73280",
+      "seat": "judge",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/T1/audio-selection-main.json"
+    },
+    "T1-blindspots": {
+      "branch": "origin/goal/T1-ledger",
+      "commit": "c0118e6707fb743e75cdfe7229d8aa9162f73280",
+      "seat": "judge",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/T1/blindspots-main.json"
+    },
+    "T1-gan-stability": {
+      "branch": "origin/goal/T1-ledger",
+      "commit": "c0118e6707fb743e75cdfe7229d8aa9162f73280",
+      "seat": "gate",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/T1/gan-stability-hist.json"
+    },
+    "T1-goodhart": {
+      "branch": "origin/goal/T1-ledger",
+      "commit": "c0118e6707fb743e75cdfe7229d8aa9162f73280",
+      "seat": "judge",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/T1/goodhart-main.json"
+    },
+    "T1-leakage": {
+      "branch": "origin/goal/T1-ledger",
+      "commit": "c0118e6707fb743e75cdfe7229d8aa9162f73280",
+      "seat": "gate",
+      "verdict": "proven",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/T1/leakage-main.json"
+    },
+    "T1-listening-studies": {
+      "branch": "origin/goal/T1-ledger",
+      "commit": "c0118e6707fb743e75cdfe7229d8aa9162f73280",
+      "seat": "judge",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/T1/listening-studies-retained.json"
+    },
+    "T1-lm-exams": {
+      "branch": "origin/goal/T1-ledger",
+      "commit": "c0118e6707fb743e75cdfe7229d8aa9162f73280",
+      "seat": "targets",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/T1/lm-exams-hist.json"
+    },
+    "T1-tf-leak": {
+      "branch": "origin/goal/T1-ledger",
+      "commit": "c0118e6707fb743e75cdfe7229d8aa9162f73280",
+      "seat": "targets",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/T1/tf-leak-hist.json"
+    },
+    "T1-unipolar": {
+      "branch": "origin/goal/T1-ledger",
+      "commit": "c0118e6707fb743e75cdfe7229d8aa9162f73280",
+      "seat": "lr_budget",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/T1/unipolar-hist.json"
+    },
+    "T1-yue2": {
+      "branch": "origin/goal/T1-ledger",
+      "commit": "c0118e6707fb743e75cdfe7229d8aa9162f73280",
+      "seat": "strength",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/T1/yue2-hist.json"
+    },
+    "W1-220": {
+      "branch": "origin/goal/W1-ledger",
+      "commit": "727921f0535ccb98fef423b39ded42b1bd518e99",
+      "seat": "targets",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/W1/220-merge.json"
+    },
+    "W1-225": {
+      "branch": "origin/goal/W1-ledger",
+      "commit": "727921f0535ccb98fef423b39ded42b1bd518e99",
+      "seat": "architecture",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/W1/225-merge.json"
+    },
+    "W1-229": {
+      "branch": "origin/goal/W1-ledger",
+      "commit": "727921f0535ccb98fef423b39ded42b1bd518e99",
+      "seat": "targets",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/W1/229-merge.json"
+    },
+    "W1-230": {
+      "branch": "origin/goal/W1-ledger",
+      "commit": "727921f0535ccb98fef423b39ded42b1bd518e99",
+      "seat": "export",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/W1/230-merge.json"
+    },
+    "W1-240": {
+      "branch": "origin/goal/W1-ledger",
+      "commit": "727921f0535ccb98fef423b39ded42b1bd518e99",
+      "seat": "export",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/W1/240-merge.json"
+    },
+    "W1-244": {
+      "branch": "origin/goal/W1-ledger",
+      "commit": "727921f0535ccb98fef423b39ded42b1bd518e99",
+      "seat": "architecture",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/W1/244-merge.json"
+    },
+    "W1-245": {
+      "branch": "origin/goal/W1-ledger",
+      "commit": "727921f0535ccb98fef423b39ded42b1bd518e99",
+      "seat": "architecture",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/W1/245-merge.json"
+    },
+    "W1-253": {
+      "branch": "origin/goal/W1-ledger",
+      "commit": "727921f0535ccb98fef423b39ded42b1bd518e99",
+      "seat": "architecture",
+      "verdict": "partial",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/W1/253-merge.json"
+    },
+    "W2-409": {
+      "branch": "origin/goal/W2-ledger",
+      "commit": "03d60dfdc7f3aa8c4420fa2b60812da18c3b7702",
+      "seat": "judge",
+      "verdict": "not_validated",
+      "admissibility": "admissible",
+      "receipt": "docs/research/receipts/W2/409-intake.json"
+    }
+  },
+  "rules": [
+    {
+      "id": "R6.rule-1",
+      "status": "solver",
+      "source": [
+        "R6-311",
+        "R6-307",
+        "R6-308"
+      ],
+      "commit": "bab2002d6a3733ace269749b0f25419cd00b0795",
+      "file": "docs/research/synthesis/R6-rules.json",
+      "source_sha256": "fe5ca1554b64198b7a63f89251fb0df146e706e38d2f2f1ea6461e9b4d02124d",
+      "native_references": 0,
+      "modalities": []
+    },
+    {
+      "id": "R6.rule-2",
+      "status": "solver",
+      "source": [
+        "R6-402",
+        "R6-311"
+      ],
+      "commit": "bab2002d6a3733ace269749b0f25419cd00b0795",
+      "file": "docs/research/synthesis/R6-rules.json",
+      "source_sha256": "fe5ca1554b64198b7a63f89251fb0df146e706e38d2f2f1ea6461e9b4d02124d",
+      "native_references": 0,
+      "modalities": []
+    },
+    {
+      "id": "R6.rule-3",
+      "status": "solver",
+      "source": [
+        "R6-403"
+      ],
+      "commit": "bab2002d6a3733ace269749b0f25419cd00b0795",
+      "file": "docs/research/synthesis/R6-rules.json",
+      "source_sha256": "fe5ca1554b64198b7a63f89251fb0df146e706e38d2f2f1ea6461e9b4d02124d",
+      "native_references": 0,
+      "modalities": []
+    },
+    {
+      "id": "R6.rule-4",
+      "status": "solver",
+      "source": [
+        "R6-282"
+      ],
+      "commit": "bab2002d6a3733ace269749b0f25419cd00b0795",
+      "file": "docs/research/synthesis/R6-rules.json",
+      "source_sha256": "fe5ca1554b64198b7a63f89251fb0df146e706e38d2f2f1ea6461e9b4d02124d",
+      "native_references": 0,
+      "modalities": []
+    },
+    {
+      "id": "R6.rule-5",
+      "status": "toy",
+      "source": [
+        "R6-324"
+      ],
+      "commit": "bab2002d6a3733ace269749b0f25419cd00b0795",
+      "file": "docs/research/synthesis/R6-rules.json",
+      "source_sha256": "fe5ca1554b64198b7a63f89251fb0df146e706e38d2f2f1ea6461e9b4d02124d",
+      "native_references": 0,
+      "modalities": []
+    },
+    {
+      "id": "R6.rule-6",
+      "status": "toy",
+      "source": [
+        "R6-341"
+      ],
+      "commit": "bab2002d6a3733ace269749b0f25419cd00b0795",
+      "file": "docs/research/synthesis/R6-rules.json",
+      "source_sha256": "fe5ca1554b64198b7a63f89251fb0df146e706e38d2f2f1ea6461e9b4d02124d",
+      "native_references": 0,
+      "modalities": []
+    },
+    {
+      "id": "R6.rule-7",
+      "status": "toy",
+      "source": [
+        "R6-342"
+      ],
+      "commit": "bab2002d6a3733ace269749b0f25419cd00b0795",
+      "file": "docs/research/synthesis/R6-rules.json",
+      "source_sha256": "fe5ca1554b64198b7a63f89251fb0df146e706e38d2f2f1ea6461e9b4d02124d",
+      "native_references": 0,
+      "modalities": []
+    },
+    {
+      "id": "R6.rule-8",
+      "status": "rejected",
+      "source": [
+        "R6-348",
+        "R6-342",
+        "R6-341"
+      ],
+      "commit": "bab2002d6a3733ace269749b0f25419cd00b0795",
+      "file": "docs/research/synthesis/R6-rules.json",
+      "source_sha256": "fe5ca1554b64198b7a63f89251fb0df146e706e38d2f2f1ea6461e9b4d02124d",
+      "native_references": 0,
+      "modalities": []
+    },
+    {
+      "id": "R7.rule-1",
+      "status": "candidate",
+      "source": [
+        "R7-221"
+      ],
+      "commit": "5997b96d830a1401609b2d19696872483d5d3a04",
+      "file": "docs/research/synthesis/R7-rules.json",
+      "source_sha256": "7690c5f2721898ac6aaea774959218b5002cbc08f620340f27bd08410f213d8a",
+      "native_references": 0,
+      "modalities": []
+    },
+    {
+      "id": "R7.rule-2",
+      "status": "rejected",
+      "source": [
+        "R7-224"
+      ],
+      "commit": "5997b96d830a1401609b2d19696872483d5d3a04",
+      "file": "docs/research/synthesis/R7-rules.json",
+      "source_sha256": "7690c5f2721898ac6aaea774959218b5002cbc08f620340f27bd08410f213d8a",
+      "native_references": 20,
+      "modalities": [
+        "text-decisions"
+      ]
+    },
+    {
+      "id": "R7.rule-3",
+      "status": "toy",
+      "source": [
+        "R7-242"
+      ],
+      "commit": "5997b96d830a1401609b2d19696872483d5d3a04",
+      "file": "docs/research/synthesis/R7-rules.json",
+      "source_sha256": "7690c5f2721898ac6aaea774959218b5002cbc08f620340f27bd08410f213d8a",
+      "native_references": 0,
+      "modalities": []
+    },
+    {
+      "id": "R7.rule-4",
+      "status": "toy",
+      "source": [
+        "R7-254",
+        "R7-232",
+        "R7-237",
+        "R7-243"
+      ],
+      "commit": "5997b96d830a1401609b2d19696872483d5d3a04",
+      "file": "docs/research/synthesis/R7-rules.json",
+      "source_sha256": "7690c5f2721898ac6aaea774959218b5002cbc08f620340f27bd08410f213d8a",
+      "native_references": 0,
+      "modalities": []
+    },
+    {
+      "id": "R7.rule-5",
+      "status": "candidate",
+      "source": [
+        "R7-222"
+      ],
+      "commit": "5997b96d830a1401609b2d19696872483d5d3a04",
+      "file": "docs/research/synthesis/R7-rules.json",
+      "source_sha256": "7690c5f2721898ac6aaea774959218b5002cbc08f620340f27bd08410f213d8a",
+      "native_references": 0,
+      "modalities": []
+    },
+    {
+      "id": "R7.rule-6",
+      "status": "candidate",
+      "source": [
+        "R7-283"
+      ],
+      "commit": "5997b96d830a1401609b2d19696872483d5d3a04",
+      "file": "docs/research/synthesis/R7-rules.json",
+      "source_sha256": "7690c5f2721898ac6aaea774959218b5002cbc08f620340f27bd08410f213d8a",
+      "native_references": 0,
+      "modalities": []
+    },
+    {
+      "id": "R7.rule-7",
+      "status": "toy",
+      "source": [
+        "R7-215",
+        "R7-234",
+        "R7-238",
+        "R7-272",
+        "R7-330",
+        "R7-297"
+      ],
+      "commit": "5997b96d830a1401609b2d19696872483d5d3a04",
+      "file": "docs/research/synthesis/R7-rules.json",
+      "source_sha256": "7690c5f2721898ac6aaea774959218b5002cbc08f620340f27bd08410f213d8a",
+      "native_references": 0,
+      "modalities": []
+    },
+    {
+      "id": "R7.rule-8",
+      "status": "toy",
+      "source": [
+        "R7-216",
+        "R7-332"
+      ],
+      "commit": "5997b96d830a1401609b2d19696872483d5d3a04",
+      "file": "docs/research/synthesis/R7-rules.json",
+      "source_sha256": "7690c5f2721898ac6aaea774959218b5002cbc08f620340f27bd08410f213d8a",
+      "native_references": 0,
+      "modalities": []
+    }
+  ],
+  "rule_status_counts": {
+    "solver": 4,
+    "toy": 7,
+    "rejected": 2,
+    "candidate": 3
+  },
+  "adopted_for_music": [],
+  "interpretation": "Producer entries are screened at their frozen branch tips. Only published main entries may be cited in the recipe. The rejected R7 strength rule links native GLIDE text decisions. The A3 preregistered Music3 constant/timed comparison uses matched audio on each saved RAW."
+}

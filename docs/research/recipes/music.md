@@ -24,7 +24,7 @@ In completed comparisons, **nothing beat the default**. The eight-rate historica
 | Panel | Arm | Training seed | Strength | Finished proxy | LM veto |
 | --- | --- | ---: | --- | --- | --- |
 | Historical development | A3-native-retained-music3-cell6 | 7 | constant 0, 1 | +0.089370 | Unmeasured |
-| A3 development, first of eight captions | Scoped Crisp Piano default, RAW32 | 1 | constant 0, 1 | +0.103515 | FAIL, lyric hold and same song |
+| A3 development, three of eight captions | Scoped Crisp Piano default, RAW32 | 1 | constant 0, 1 | +0.103515, +0.030247, +0.073167 | FAIL, FAIL, PASS |
 | A3 development | Other Crisp Piano seeds and brightness default | Planned | 0–1 | Unmeasured | Unmeasured |
 | A3 held-out | New recipe vs default | 1–3 planned | Unfrozen | Unmeasured | Unmeasured |
 
@@ -35,6 +35,8 @@ The original teacher tensor fingerprint is `2855fa3cb16bd6e507a5df5c1c84f8eae253
 The current GPU0 collector completed both registered piano training rows. Each contains a neutral and a target hidden response with 4,096 values. A host-floor stop interrupted cache finalization. Recovery verified every pretrained parameter and sealed the rows in a cache accepted by the product’s restricted reader. Seed 1 completed 32/32 updates. The [training receipt](../receipts/A3/native-s0-music3-piano-s1-training.json) identifies RAW32 and every quarter checkpoint. [Collection receipt](../receipts/A3/native-s0-music3-piano-s1-attempt5.json)
 
 On the first new caption, the separated-piano score rose from 0.837868 to 0.941383. Both clips contained 440,832 stereo frames at 44.1 kHz. The attached-zero WAV and MP3 exactly matched the independently rendered detached base. Whisper recovered zero requested lyric words at OFF, ON and the positive-caption reference. The frozen scorer failed lyric hold and same-song continuity. This case stays in baseline reporting and is ineligible for candidate comparisons. [Four-render case receipt](../receipts/A3/native-s0-music3-piano-s1-dev1.json)
+
+The second caption gained +0.030247 on the piano proxy. Whisper recovered all requested words at OFF and on the positive-caption reference, then recovered none at strength 1. Both lyric hold and same-song continuity failed. The third caption gained +0.073167, with lyric recall rising from 0.8 to 1.0. It passed every veto and is the first eligible development caption for same-RAW strength comparisons. All three zero waveforms exactly match their separately rendered detached bases. [Per-caption results](../receipts/A3/native-s0-music3-piano-s1-development.json)
 
 ### Listening
 
@@ -56,10 +58,10 @@ YuE2 main `b636ecd4fd909a7e0b06a77549706d21a7a5a3eb` also pins core 0.15.2 / PG0
 
 ## Tried and rejected
 
-The historical eight-rate bank contains 35 WAVs and one recorded native zero outcome. Keeping that outcome and every negative case reproduces cell6 in first place. The closest historical rate was cell5 at +0.053464. No new candidate was rejected by listening. The strength-search toy passed on five seeds and its sign-reversed control failed. Its held-out response is a linear fixture. The upstream screen contains 97 music-relevant entries and 12 R6/R7 rules, all at solver, toy or candidate status. [Screen and controls](../receipts/A3/candidate-screen-refresh.json)
+The historical eight-rate bank contains 35 WAVs and one recorded native zero outcome. Keeping that outcome and every negative case reproduces cell6 in first place. The closest historical rate was cell5 at +0.053464. No new candidate was rejected by listening. The strength-search toy passed on five seeds and its sign-reversed control failed. Its held-out response is a linear fixture. The updated producer screen includes 101 music-relevant entries and 16 merge or strength rules. Four rules have solver evidence, seven have toy evidence, three remain candidates and two were rejected. The rejected strength rule has native GLIDE text evidence. No producer rule reached adoption for music. [Development screen](../receipts/A3/candidate-screen-development.json) [Earlier screen and controls](../receipts/A3/candidate-screen-refresh.json)
 
 The legacy LM trainer's five retained sidecar verdicts do not measure the two prospective Music3 concepts.
 
 ## Open questions
 
-The next scientific result is the current scoped default on three training seeds, followed by the frozen LM no-harm veto, a same-RAW strength comparison and held-out listening. The product's release CLI and separate scoped library use different RAW formats. The source RAW-v2 loader refused the scoped format. The research exporter preserved all 2,593 trainable tensors and 144 fixed alpha buffers on the pretrained host. On one 41-token native context, the released loader and scoped owner gave bitwise-identical hidden responses at strengths 0, 0.5 and 1. OFF matched the detached base, and ON changed the response. Waveform OFF equality is measured on the first new development caption. [Pretrained export](../receipts/A3/native-s0-music3-piano-s1-export.json) [Software and preflight evidence](../receipts/A3/scoped-software.json) See the [workstream journal](../journal/A3.md) for admission and validation evidence.
+The next scientific result is the current scoped default on three training seeds, followed by the frozen LM no-harm veto, a same-RAW strength comparison and held-out listening. The product's release CLI and separate scoped library use different RAW formats. The source RAW-v2 loader refused the scoped format. The research exporter preserved all 2,593 trainable tensors and 144 fixed alpha buffers on the pretrained host. On one 41-token native context, the released loader and scoped owner gave bitwise-identical hidden responses at strengths 0, 0.5 and 1. OFF matched the detached base, and ON changed the response. Waveform OFF equality is measured on each scored development caption. [Pretrained export](../receipts/A3/native-s0-music3-piano-s1-export.json) [Software and preflight evidence](../receipts/A3/scoped-software.json) See the [workstream journal](../journal/A3.md) for admission and validation evidence.
