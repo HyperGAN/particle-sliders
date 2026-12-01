@@ -162,5 +162,11 @@
   "main_pin": "0.12.0",
   "observer_path": "research/toys/R6/replay_history.py",
   "observer_sha256": "2292854291cbcaf16787b3d2b4a5514821b73f845ab1dc0f55be8edac0a4b0b1",
-  "seeds_widened_from": 3
+  "seeds_widened_from": 3,
+  "failed_assertions": [
+    {
+      "test": "test_base_point_forecast_is_near_orthogonal",
+      "message": "AssertionError: seed-mean base |cos| 0.308"
+    }
+  ]
 }

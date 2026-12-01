@@ -442,5 +442,15 @@
   "main_pin": "0.12.0",
   "observer_path": "research/toys/R6/replay_history.py",
   "observer_sha256": "2292854291cbcaf16787b3d2b4a5514821b73f845ab1dc0f55be8edac0a4b0b1",
-  "seeds_widened_from": 3
+  "seeds_widened_from": 3,
+  "failed_assertions": [
+    {
+      "test": "test_regime_and_calibration_vs_pr307",
+      "message": "AssertionError: seed 4: valid solo gains [3, 2, 3]"
+    },
+    {
+      "test": "test_dare_merge_does_not_beat_averaging",
+      "message": "AssertionError: seed 4: |dare_avg50 - avg| 0.151"
+    }
+  ]
 }
