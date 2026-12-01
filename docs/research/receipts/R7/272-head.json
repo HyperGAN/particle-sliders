@@ -1,0 +1,50 @@
+{
+  "body_particlegan": "0.10.1",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=272 timeout 1800 /tmp/pr411-r7/env-head/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_activation_difference_coherence.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/272-head.xml",
+  "env": {
+    "core": "0.14.2",
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particlegan": "0.10.1",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "executed_source_sha256": "c82b790a8a2f6e21e7302498b7e5a18e24d32f9ea2bfebc2816eb4699228104b",
+  "executor": {
+    "cwd": "head",
+    "mode": "fresh child per call; standalone equivalent in command",
+    "script": "docs/research/receipts/R7/fork_pytest.py"
+  },
+  "exit_code": 0,
+  "head_pin": "0.9.5",
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "kind": "head",
+  "log_sha256": "51f5f63bc2e498e9781341e75903a0d7dc134fa84f24708c1a9b9112b80a0f43",
+  "log_tail": "R7_METRIC {\"coherence_efficacy_spearman\": 1.0, \"seed\": 0}\nR7_METRIC {\"coherence_efficacy_spearman\": 1.0, \"seed\": 1}\nR7_METRIC {\"coherence_efficacy_spearman\": 1.0, \"seed\": 2}\n.\n1 passed in 0.05s",
+  "metrics": {
+    "coherence_efficacy_spearman": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "pr": 272,
+  "pr_head_sha": "4142315fcad079d94b979dc6b9a75bca6ee93985",
+  "repo_sha": "4142315fcad079d94b979dc6b9a75bca6ee93985",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "source_sha256": "c82b790a8a2f6e21e7302498b7e5a18e24d32f9ea2bfebc2816eb4699228104b",
+  "started_at": "2026-12-01T15:51:15+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_activation_difference_coherence.py",
+  "wall_seconds": 6.112,
+  "workstream": "R7"
+}
