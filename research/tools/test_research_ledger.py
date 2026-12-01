@@ -82,6 +82,13 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(self.call("validate", "--in-flight").returncode, 0)
         self.assertEqual(self.call("render").returncode, 0)
 
+    def test_administrative_supersession_without_successor_pr(self):
+        self.entry.update(id="W0-335", workstream="W0", pr=335, disposition="superseded",
+                          chain={"depends_on": [], "superseded_by": None},
+                          notes="The shipped commit contains the change.")
+        self.dump(self.path.with_name("W0.jsonl"), self.entry)
+        self.assertEqual(self.call("validate").returncode, 0)
+
     def test_duplicate_id(self):
         with self.path.open("a") as f:
             print(json.dumps(self.entry), file=f)

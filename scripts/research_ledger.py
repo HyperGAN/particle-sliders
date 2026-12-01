@@ -52,8 +52,6 @@ def check_metadata(entry):
         successor = chain.get("superseded_by")
         require(successor is None or (type(successor) is int and successor > 0),
                 "chain.superseded_by must be a PR number or null")
-    if entry["disposition"] == "superseded":
-        require(chain and chain.get("superseded_by"), "superseded needs a successor PR")
     if entry.get("sources") is not None:
         sources = entry["sources"]
         require(isinstance(sources, list) and all(words(source) for source in sources),
