@@ -24,8 +24,9 @@ The equal-case mean is **+0.08936980775216061**. The instrument separates a pian
 | Crisp Piano | [3](../receipts/A3/native-s0-music3-piano-s3-development.json) | 0.656042 | 0.900579 | +0.244536 | 0/8 | 8/8 |
 | Whole-mix brightness | [1](../receipts/A3/native-s0-music3-brightness-s1-development.json) | 0.036834 | 0.052940 | +0.016106 | 1/8 | 8/8 |
 | Whole-mix brightness | [2](../receipts/A3/native-s0-music3-brightness-s2-development.json) | 0.036834 | 0.028503 | -0.008331 | 3/8 | 8/8 |
+| Whole-mix brightness | [3](../receipts/A3/native-s0-music3-brightness-s3-development.json) | 0.036834 | 0.031444 | -0.005389 | 0/8 | 8/8 |
 
-Piano has a three-seed mean of +0.143590 and sample sd_base of 0.120356.
+Across the three training seeds, the mean gain was +0.143590 for piano (sample SD 0.120356) and +0.000795 for brightness (sample SD 0.013341). That brightness gain is 0.080 percentage points of total spectral power. Of 48 baseline comparisons across 16 distinct captions, eight passed the frozen checks. All 48 attached-zero waveforms and MP3s matched the detached originals exactly.
 
 ## Recommended recipe
 
@@ -41,6 +42,7 @@ In completed comparisons, **nothing beat the default**. The eight-rate historica
 | A3 development | Crisp Piano current default | 3 | constant 0, 1 | +0.244536 | 0/8 pass |
 | A3 development | Whole-mix brightness current default | 1 | constant 0, 1 | +0.016106 | 1/8 pass |
 | A3 development | Whole-mix brightness current default | 2 | constant 0, 1 | -0.008331 | 3/8 pass |
+| A3 development | Whole-mix brightness current default | 3 | constant 0, 1 | -0.005389 | 0/8 pass |
 | A3 held-out | New recipe vs default | 1–3 planned | Unfrozen | Unmeasured | Unmeasured |
 
 Selected historical RAW SHA-256 `c5dfba5b751a3047c9dac8156408c6df5d41e353889eea40d108738f377da00e`. A clean replay through the pinned separator and descriptor returned exactly 0.6034013605442177 on the first historical OFF WAV. [Instrument replay](../receipts/A3/piano-instrument-replay.json)
@@ -75,6 +77,8 @@ Piano seed 3 had the largest eight-caption gain, +0.244536. Every caption failed
 For whole-mix brightness seed 1, the high-frequency power fraction rose from 3.68% to 5.29% on average. The only two captions that became brighter both failed the lyric and same-song checks. The third caption was the only one to pass and became 0.99 percentage points less bright. Each attached-zero WAV and MP3 matched its detached original. [Brightness seed 1 evidence](../receipts/A3/native-s0-music3-brightness-s1-development.json)
 
 On brightness seed 2 the high-frequency power fraction fell from 3.68% to 2.85% across all eight captions. Three passed the frozen checks. Their changes were +3.89, +0.31 and −6.80 percentage points. All eight OFF waveforms matched their detached originals. [Brightness seed 2 evidence](../receipts/A3/native-s0-music3-brightness-s2-development.json)
+
+Brightness seed 3 averaged −0.005389, and all eight captions failed the frozen checks. As with piano, seed 3 has no eligible brightness comparison. The observed two-seed advancement thresholds are +0.060178 for piano and +0.010000 for brightness. [Brightness seed 3 evidence](../receipts/A3/native-s0-music3-brightness-s3-development.json)
 
 ### Listening
 
@@ -117,4 +121,4 @@ The legacy LM trainer's five retained sidecar verdicts do not measure the two pr
 
 ## Open questions
 
-The three-seed brightness baseline and the remaining eligible same-RAW strength comparisons are in progress. Held-out audio and listening require a qualifying candidate. The product's release CLI and separate scoped library use different RAW formats. The source RAW-v2 loader refused the scoped format. The research exporter preserved all 2,593 trainable tensors and 144 fixed alpha buffers on the pretrained host. On one 41-token native context, the released loader and scoped owner gave bitwise-identical hidden responses at strengths 0, 0.5 and 1. OFF matched the detached base, and ON changed the response. Waveform OFF equality is measured on each scored development caption. [Pretrained export](../receipts/A3/native-s0-music3-piano-s1-export.json) [Software and preflight evidence](../receipts/A3/scoped-software.json) See the [workstream journal](../journal/A3.md) for admission and validation evidence.
+Both three-seed defaults are measured. Native strength comparisons continue on the first two seeds’ eligible captions. Held-out audio and listening require a qualifying candidate. The product's release CLI and separate scoped library use different RAW formats. The source RAW-v2 loader refused the scoped format. The research exporter preserved all 2,593 trainable tensors and 144 fixed alpha buffers on the pretrained host. On one 41-token native context, the released loader and scoped owner gave bitwise-identical hidden responses at strengths 0, 0.5 and 1. OFF matched the detached base, and ON changed the response. Waveform OFF equality is measured on each scored development caption. [Pretrained export](../receipts/A3/native-s0-music3-piano-s1-export.json) [Software and preflight evidence](../receipts/A3/scoped-software.json) See the [workstream journal](../journal/A3.md) for admission and validation evidence.
