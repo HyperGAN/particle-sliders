@@ -44,7 +44,7 @@ verdict: n/a (no winner)
 
 ## OFF and strength
 
-The original per-patch sidecars bind the two shifted schedules and constant to the same RAW. Fresh comparisons of all-zero scheduling against native OFF and half-strength against full strength are in progress. Four render seeds across different utterances do not estimate variation across training seeds.
+The original per-patch sidecars bind the two shifted schedules and constant to the same RAW. On the four development utterances, a new all-zero schedule reproduced every sample in the archived native OFF streams. The WAV containers differ only in the four-byte PEAK timestamp field. Sixteen fresh outputs reached native EOS, including the all-zero schedule, second-seed OFF, half strength and whispered stock-voice controls. [A4-native-s0-vox-controls](../receipts/A4/native-s0-vox-controls-s7.json) Four render seeds across different utterances do not estimate variation across training seeds.
 
 ## Secondary and transfer
 
