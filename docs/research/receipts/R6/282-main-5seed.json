@@ -1,0 +1,166 @@
+{
+  "workstream": "R6",
+  "pr": 282,
+  "kind": "main",
+  "command": "cd /tmp/goal-R6/main && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 nice -n 10 timeout 1800 /tmp/goal-R6/env-main/bin/python /ml2/particlesliders-working/pr411-goals/R6/research/toys/R6/replay_history.py 282 packages/particle-sliders-core/tests/test_merging_interference_linearization.py /tmp/goal-R6/logs/282-main-5seed.metrics --five-seeds --junitxml=/tmp/goal-R6/logs/282-main-5seed.xml",
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "pr_head_sha": "d1f1396ca233d30a5f0df1ae9a8c2a35215801a5",
+  "test_file": "packages/particle-sliders-core/tests/test_merging_interference_linearization.py",
+  "env": {
+    "python": "3.11.17",
+    "device": "cpu",
+    "host": "pop-os",
+    "torch": "2.14.1+cu130",
+    "particlegan": "0.12.0",
+    "particle-sliders-core": "0.15.5",
+    "pytest": "9.1.1",
+    "numpy": "1.26.4"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "exit_code": 1,
+  "wall_seconds": 19.641,
+  "junit": {
+    "tests": 3,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "0": {
+      "base_cos": 0.4703288935124874,
+      "base_err": 1.23164514452219,
+      "correlation": {
+        "base": 0.4912974117842917,
+        "rand": 0.01824104962096981,
+        "recv": 0.8741967838539736,
+        "third": 0.32699472063770746
+      },
+      "rand_cos": 0.0375617858953774,
+      "rand_err": 1.3650342151522636,
+      "recv_cos": 0.9189939200878143,
+      "recv_err": 0.40248331241309643,
+      "third_cos": 0.3679206296801567,
+      "third_err": 1.488237515091896
+    },
+    "1": {
+      "base_cos": 0.15902194706723094,
+      "base_err": 1.3886561542749405,
+      "correlation": {
+        "base": 0.18732842546606984,
+        "rand": -0.16279196674254054,
+        "recv": 0.9606264776016604,
+        "third": 0.21718356863430802
+      },
+      "rand_cos": -0.2118838718160987,
+      "rand_err": 1.3219653069972992,
+      "recv_cos": 0.9693259671330452,
+      "recv_err": 0.2388739325106144,
+      "third_cos": 0.2765365280210972,
+      "third_err": 1.2560312449932098
+    },
+    "2": {
+      "base_cos": 0.09381822310388088,
+      "base_err": 1.4035059213638306,
+      "correlation": {
+        "base": 0.30045503051577316,
+        "rand": 0.1152948272661411,
+        "recv": 0.9146533954814161,
+        "third": 0.03798477891164993
+      },
+      "rand_cos": -0.030342879705131054,
+      "rand_err": 1.4808669239282608,
+      "recv_cos": 0.9378645420074463,
+      "recv_err": 0.3885249551385641,
+      "third_cos": -0.08022230863571167,
+      "third_err": 1.8468962162733078
+    },
+    "3": {
+      "base_cos": 0.4215486813336611,
+      "base_err": 1.1329603046178818,
+      "correlation": {
+        "base": 0.354641723876681,
+        "rand": -0.029314815697151483,
+        "recv": 0.9474213562165296,
+        "third": 0.285424976833782
+      },
+      "rand_cos": 0.06374605372548103,
+      "rand_err": 1.1541669070720673,
+      "recv_cos": 0.9611693918704987,
+      "recv_err": 0.2637965101748705,
+      "third_cos": 0.28279141522943974,
+      "third_err": 1.2815272882580757
+    },
+    "4": {
+      "base_cos": 0.39617917966097593,
+      "base_err": 1.131117805838585,
+      "correlation": {
+        "base": 0.31333227349411863,
+        "rand": 0.3371448277276147,
+        "recv": 0.8462363335693227,
+        "third": 0.16125493450025954
+      },
+      "rand_cos": 0.2634835969656706,
+      "rand_err": 1.0887783095240593,
+      "recv_cos": 0.9047320261597633,
+      "recv_err": 0.4293124880641699,
+      "third_cos": 0.2458811472170055,
+      "third_err": 1.175105668604374
+    }
+  },
+  "log_sha256": "91b5981dcb7781105f28224fd2f5f0232938c9ea999297e646b8272278b59ce3",
+  "log_tail": [
+    "            d = _seed(seed)",
+    "            rows = d[\"rows\"]",
+    "            bc = _mean(rows, \"base_cos\", NEAR)",
+    "            base_cos.append(abs(bc))",
+    "            # The base forecast is never good: its error stays",
+    "            # at/above the no-change baseline at nearby merges",
+    "            # (demonstrated 1.21-1.44) -- reading the Jacobian",
+    "            # at theta_0 certifies nothing about the merge.",
+    "            assert _mean(rows, \"base_err\", NEAR) >= 0.90, (",
+    "                f\"seed {seed}: base rel err at nearby merges \"",
+    "                f\"{_mean(rows, 'base_err', NEAR):.3f}\")",
+    "            # And the receiver beats it by a wide per-seed gap",
+    "            # (demonstrated 0.44-0.85).",
+    "            gap = _mean(rows, \"recv_cos\", NEAR) - bc",
+    "            assert gap >= 0.35, (",
+    "                f\"seed {seed}: receiver-base cosine gap {gap:.3f}\")",
+    "            assert d[\"corr\"][\"base\"] <= d[\"corr\"][\"recv\"] - 0.25, (",
+    "                f\"seed {seed}: base pooled correlation \"",
+    "                f\"{d['corr']['base']:.3f} vs receiver \"",
+    "                f\"{d['corr']['recv']:.3f}\")",
+    "        # Pooled across seeds the base forecast is nearly",
+    "        # orthogonal (demonstrated seed-mean |cos| ~0.24;",
+    "        # per-seed orthogonality is NOT asserted -- seed 0 is",
+    "        # partly predictive, the paper's LoRA-pilot regime).",
+    ">       assert float(np.mean(base_cos)) <= 0.30, (",
+    "            f\"seed-mean base |cos| {np.mean(base_cos):.3f}\")",
+    "E       AssertionError: seed-mean base |cos| 0.308",
+    "E       assert 0.3081793849356472 <= 0.3",
+    "E        +  where 0.3081793849356472 = float(0.3081793849356472)",
+    "E        +    where 0.3081793849356472 = <function mean at 0x75fcdb613830>([0.4703288935124874, 0.15902194706723094, 0.09381822310388088, 0.4215486813336611, 0.39617917966097593])",
+    "E        +      where <function mean at 0x75fcdb613830> = np.mean",
+    "",
+    "/tmp/R6-replay-6egjlad7/test_merging_interference_linearization.py:350: AssertionError",
+    "=============================== warnings summary ===============================",
+    "R6-replay-6egjlad7/test_merging_interference_linearization.py::test_receiver_local_forecast_tracks_interference",
+    "  /mnt/nvme/ai/conda/anaconda3/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.",
+    "    warnings.warn(",
+    "",
+    "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+    "1 failed, 2 passed, 1 warning in 15.25s"
+  ],
+  "started_at": "2026-12-01T15:22:43.201066+00:00",
+  "head_pin": "0.9.5",
+  "body_version": "0.10.1",
+  "main_pin": "0.12.0",
+  "observer_path": "research/toys/R6/replay_history.py",
+  "observer_sha256": "2292854291cbcaf16787b3d2b4a5514821b73f845ab1dc0f55be8edac0a4b0b1",
+  "seeds_widened_from": 3
+}

@@ -1,0 +1,301 @@
+{
+  "workstream": "R6",
+  "pr": 307,
+  "kind": "main",
+  "command": "cd /tmp/goal-R6/main && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 nice -n 10 timeout 1800 /tmp/goal-R6/env-main/bin/python /ml2/particlesliders-working/pr411-goals/R6/research/toys/R6/replay_history.py 307 packages/particle-sliders-core/tests/test_ties_merging_interference.py /tmp/goal-R6/logs/307-main-5seed.metrics --five-seeds --junitxml=/tmp/goal-R6/logs/307-main-5seed.xml",
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "pr_head_sha": "9f9a01ab58e62007655e28c4d51499ad38b5550e",
+  "test_file": "packages/particle-sliders-core/tests/test_ties_merging_interference.py",
+  "env": {
+    "python": "3.11.17",
+    "device": "cpu",
+    "host": "pop-os",
+    "torch": "2.14.1+cu130",
+    "particlegan": "0.12.0",
+    "particle-sliders-core": "0.15.5",
+    "pytest": "9.1.1",
+    "numpy": "1.26.4"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "exit_code": 1,
+  "wall_seconds": 38.612,
+  "junit": {
+    "tests": 3,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "0": {
+      "a_gain": 2.4024705588817596,
+      "arms": {
+        "avg": [
+          0.5914892136235705,
+          0.44212086995442706,
+          0.8504602442588166
+        ],
+        "plain": [
+          -0.16312960764068482,
+          1.079240534040663,
+          0.011682471601491403
+        ],
+        "rand_trim": [
+          0.473978778701103,
+          0.27276132504145306,
+          0.9231725871674858
+        ],
+        "shuffled": [
+          0.18352167571023328,
+          0.07403652814941274,
+          0.9580243400400028
+        ],
+        "sign_only": [
+          0.5049842831259579,
+          0.40761653665039277,
+          0.7486466964470256
+        ],
+        "ties": [
+          0.46675216063245245,
+          0.3245171602401468,
+          0.7479142222622212
+        ],
+        "trim_only": [
+          0.546970247953883,
+          0.44603020946184796,
+          0.6159018581681104
+        ]
+      },
+      "conflict": 0.7507942110836568,
+      "n_valid": [
+        3,
+        3,
+        3
+      ]
+    },
+    "1": {
+      "a_gain": 1.7255452275276184,
+      "arms": {
+        "avg": [
+          0.18709824116322893,
+          0.4410872260729472,
+          0.8717881851641462
+        ],
+        "plain": [
+          -2.440312184333834,
+          1.0586565931638081,
+          0.09048750807934665
+        ],
+        "rand_trim": [
+          0.10188612211455163,
+          0.28787316713068223,
+          0.9356947478187418
+        ],
+        "shuffled": [
+          0.22826549656890416,
+          0.11308221187856464,
+          0.9639460936664773
+        ],
+        "sign_only": [
+          -0.3111254132168438,
+          0.4068538364436891,
+          0.7761736030020195
+        ],
+        "ties": [
+          -0.3490149467217618,
+          0.33488177922036916,
+          0.7301771736601698
+        ],
+        "trim_only": [
+          -0.571947369057584,
+          0.4520227644178602,
+          0.6389377099140484
+        ]
+      },
+      "conflict": 0.7596187786798447,
+      "n_valid": [
+        3,
+        3,
+        3
+      ]
+    },
+    "2": {
+      "a_gain": 2.4092968702316284,
+      "arms": {
+        "avg": [
+          0.44973543139865907,
+          0.4800787369410197,
+          0.7570810820653094
+        ],
+        "plain": [
+          -0.8673520315225981,
+          1.1398757961061265,
+          -0.6382448815221007
+        ],
+        "rand_trim": [
+          0.4454272436317835,
+          0.3288106818993886,
+          0.886909244749397
+        ],
+        "shuffled": [
+          0.16293370774818094,
+          0.10979734004164736,
+          0.9325270363685041
+        ],
+        "sign_only": [
+          0.18089527944370085,
+          0.47212197052107924,
+          0.6108009143233596
+        ],
+        "ties": [
+          0.03791199661138841,
+          0.4321807813313272,
+          0.5461856482542757
+        ],
+        "trim_only": [
+          0.0006711148653616809,
+          0.5259511131379339,
+          0.3365687897077219
+        ]
+      },
+      "conflict": 0.7100247087892694,
+      "n_valid": [
+        3,
+        3,
+        3
+      ]
+    },
+    "3": {
+      "a_gain": 2.8239579498767853,
+      "arms": {
+        "avg": [
+          0.6288229057700693,
+          0.5117644435829587,
+          0.8412930446510481
+        ],
+        "plain": [
+          0.014397056007233696,
+          1.2435863680309718,
+          -0.055918966729091725
+        ],
+        "rand_trim": [
+          0.3843818521517661,
+          0.3002538714143965,
+          0.9144754958522284
+        ],
+        "shuffled": [
+          0.2620349956295603,
+          0.1422623892625173,
+          0.9657218377183451
+        ],
+        "sign_only": [
+          0.49439131727199825,
+          0.502729958958096,
+          0.7261480489345802
+        ],
+        "ties": [
+          0.38275222778294077,
+          0.5019557194577323,
+          0.6645023076124943
+        ],
+        "trim_only": [
+          0.3100734444934889,
+          0.6090767333904902,
+          0.5716040390839076
+        ]
+      },
+      "conflict": 0.7146134839392869,
+      "n_valid": [
+        3,
+        3,
+        3
+      ]
+    },
+    "4": {
+      "a_gain": 1.554078459739685,
+      "arms": {
+        "avg": [
+          0.27538922112474146,
+          0.41749976740943057,
+          0.8116760268849145
+        ],
+        "plain": [
+          -1.203977977050868,
+          1.0560985604921977,
+          -0.3286085421595915
+        ],
+        "rand_trim": [
+          0.2521140120410405,
+          0.25832551469405496,
+          0.9097091537347609
+        ],
+        "shuffled": [
+          0.0781638622710424,
+          0.056945754422081836,
+          0.9514758564155433
+        ],
+        "sign_only": [
+          -0.17492099811767606,
+          0.3503669997056325,
+          0.6880088719757635
+        ],
+        "ties": [
+          -0.2174759442205635,
+          0.2814259456677569,
+          0.6486864947577536
+        ],
+        "trim_only": [
+          -0.4330865649688573,
+          0.35861298193534213,
+          0.4122299436724912
+        ]
+      },
+      "conflict": 0.741351923755736,
+      "n_valid": [
+        3,
+        2,
+        3
+      ]
+    }
+  },
+  "log_sha256": "b6c1a6cc9a1cbbb2fec52301974ae6d0b049f5ace9a1201461dff6b21c8303a8",
+  "log_tail": [
+    "F..",
+    "=================================== FAILURES ===================================",
+    "_____________________ test_interference_regime_at_receiver _____________________",
+    "",
+    "    def test_interference_regime_at_receiver():",
+    "        _empf_recipe()",
+    "        for seed in range(5):",
+    "            d = _seed(seed)",
+    "            # The harvested deltas genuinely fight: a large share",
+    "            # of shared coordinates carry both signs across the",
+    "            # group (demonstrated 0.71-0.76), and every incoming",
+    "            # behavior's solo delta realizes a real gain at the",
+    "            # receiver (validity floor cleared by all 9).",
+    "            assert d[\"conflict\"] >= 0.60, (",
+    "                f\"seed {seed}: sign-conflict rate {d['conflict']:.3f}\")",
+    ">           assert d[\"n_valid\"] == [N_IN] * N_GROUPS, (",
+    "                f\"seed {seed}: valid solo gains {d['n_valid']}\")",
+    "E           AssertionError: seed 4: valid solo gains [3, 2, 3]",
+    "E           assert [3, 2, 3] == [3, 3, 3]",
+    "E             ",
+    "E             At index 1 diff: 2 != 3",
+    "E             Use -v to get more diff",
+    "",
+    "/tmp/R6-replay-m1nocg1z/test_ties_merging_interference.py:358: AssertionError",
+    "1 failed, 2 passed in 32.39s"
+  ],
+  "started_at": "2026-12-01T15:24:00.081326+00:00",
+  "head_pin": "0.9.5",
+  "body_version": "0.10.1",
+  "main_pin": "0.12.0",
+  "observer_path": "research/toys/R6/replay_history.py",
+  "observer_sha256": "2292854291cbcaf16787b3d2b4a5514821b73f845ab1dc0f55be8edac0a4b0b1",
+  "seeds_widened_from": 3
+}
