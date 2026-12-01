@@ -43,7 +43,7 @@ The current GPU0 collector completed both registered piano training rows. Each c
 
 On the first new caption, the separated-piano score rose from 0.837868 to 0.941383. Both clips contained 440,832 stereo frames at 44.1 kHz. The attached-zero WAV and MP3 exactly matched the independently rendered detached base. Whisper recovered zero requested lyric words at OFF, ON and the positive-caption reference. The frozen scorer failed lyric hold and same-song continuity. This case stays in baseline reporting and is ineligible for candidate comparisons. [Four-render case receipt](../receipts/A3/native-s0-music3-piano-s1-dev1.json)
 
-Across the eight new captions, the piano proxy increased on three, decreased on three and gave zero gain on two. The second caption lost all requested words at strength 1 after full lyric recall on the detached reference and at OFF. The sixth improved lyric recall but failed same-song continuity. The third and eighth captions passed the complete frozen check, with gains of +0.073167 and 0.000000. The other six remain in the baseline mean and are excluded from candidate comparisons. All eight attached-zero WAVs and MP3s exactly matched their independently rendered detached bases. [Per-caption results](../receipts/A3/native-s0-music3-piano-s1-development.json)
+Across the eight new captions, the piano proxy increased on three, decreased on three and gave zero gain on two. The second caption lost all requested words at strength 1 after full lyric recall on the detached reference and at OFF. The sixth improved lyric recall but failed same-song continuity. The third and eighth captions passed the complete frozen check, with gains of +0.073167 and 0.000000. The other six remain in the baseline mean and are excluded from candidate comparisons. All cases requested 10 seconds. The native sampler ended earlier on two captions. On the third, OFF and ON ran for 3.796 and 3.750 seconds. On the sixth, they ran for 6.792 and 7.872 seconds. The descriptor measured each complete decoded waveform. The remaining six pairs ran for 9.996 seconds. All eight attached-zero WAVs and MP3s exactly matched their independently rendered detached bases. [Per-caption results](../receipts/A3/native-s0-music3-piano-s1-development.json)
 
 ### Listening
 
@@ -58,6 +58,19 @@ Component and combined gains require a surviving recipe and held-out native outp
 ## OFF and strength
 
 Historical development used matched constant 0 and 1. One shared OFF WAV per case is present. A detached-base repeat, a half-strength rung and a timed schedule on this cell6 RAW remain unmeasured. ARM-to-ARM reuse of the same OFF WAV gives no independent waveform-equality test. On a separate historical RAW64 cohort the equal-dose constant/early/late comparison remains incomplete. Its archived constant-1 score uses a different bank and is excluded from the RAW32 result.
+
+On current piano seed 1, the first caption to pass the baseline veto was piano-dev-3. Its independent detached repeat and scheduled zero both reproduced the original waveform exactly. Each registered lower stock constant failed the same-song check. Strength 0.5 also failed lyric hold. At 0.5, piano intensity exceeded the strength-1 value, so the 0, 0.5, 1 sequence was nonmonotone on this caption. Strength 1 passed both eligible captions and is the only positive stock setting left on this RAW.
+
+| Seed 1, piano-dev-3 | Gain vs OFF | Frozen veto |
+| --- | ---: | --- |
+| Constant 0.25 | −0.213681 | FAIL |
+| Constant 0.5 | +0.085639 | FAIL |
+| Constant 0.75 | −0.064021 | FAIL |
+| Constant 1 | +0.073167 | PASS |
+| Zero-prefill, constant 0.5 on cached steps | +0.030763 | FAIL |
+| Zero-prefill, alternating 1 and 0 on cached steps | −0.036584 | FAIL |
+
+The cached-constant and alternating runs ended at different native steps. The applied strengths summed to 70.5 and 72.0 respectively, including a zero prefill. Both failed same-song continuity. A matched-dose schedule effect remains unmeasured on this caption. [Waveforms, checks and applied gains](../receipts/A3/native-s2-music3-strength-sentinel-s1.json)
 
 ## Secondary and transfer
 
