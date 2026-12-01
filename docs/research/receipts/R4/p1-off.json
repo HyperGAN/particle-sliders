@@ -20,19 +20,23 @@
     "device": "cpu",
     "head_pin": null,
     "pr_body_particlegan": null,
-    "main_pin": "0.12.0"
+    "main_pin": "0.12.0",
+    "peft": "0.17.1",
+    "accelerate": "1.12.0",
+    "transformers": "4.57.6"
   },
   "seeds": [],
   "exit_code": 0,
-  "wall_seconds": 9.885,
+  "wall_seconds": 108.986,
   "junit": {
-    "tests": 31,
+    "tests": 73,
     "failures": 0,
     "errors": 0,
-    "skipped": 21
+    "skipped": 20
   },
   "metrics": {},
-  "log_sha256": "b19714a908b1848a4c415321beb31a90192b14616315978d78a9e9d20ac36045",
-  "log_tail": ".ss.ss.ss.ss.ss.ss.ss.ss.ss.ss\n10 passed, 21 skipped in 6.56s",
-  "started_at": "2026-12-01T15:22:05Z"
+  "log_sha256": "22886ae14baa2e565dec924ca936e8269908f9f410009d237442d007a9c9f4e9",
+  "log_tail": ".ss.ss.ss.ss.ss.ss.ss.ss.ss.ss\n===================================BUG REPORT===================================\nWelcome to bitsandbytes. For bug reports, please submit your error trace to: https://github.com/TimDettmers/bitsandbytes/issues\n================================================================================\nCUDA SETUP: Required library version not found: libsbitsandbytes_cpu.so. Maybe you need to compile it from source?\nCUDA SETUP: Defaulting to libbitsandbytes_cpu.so...\n...........................................\n=============================== warnings summary ===============================\ntests/test_peft_scaling.py::test_explicit_selection_preserves_fixed_companion_and_original_dicts[0.0]\n  /mnt/nvme/ai/conda/anaconda3/lib/python3.11/site-packages/bitsandbytes/cextension.py:31: UserWarning: The installed version of bitsandbytes was compiled without GPU support. 8-bit optimizers and GPU quantization are unavailable.\n    warn(\"The installed version of bitsandbytes was compiled without GPU support. \"\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n53 passed, 20 skipped, 1 warning in 69.28s (0:01:09)",
+  "started_at": "2026-12-01T15:44:33Z",
+  "notes": "53 executed. Twenty parametrized legacy/DoRA cases skip in the installed core package because it excludes embedded textsliders. All native and modern PEFT cases executed, including the numeric-zero nonfinite branch control."
 }

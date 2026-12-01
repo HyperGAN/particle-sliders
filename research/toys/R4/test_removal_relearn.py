@@ -3,7 +3,7 @@
 P4 applies to Anima's Final Boss post-training fork of a selected RAW512.
 No core API measures the time to relearn a planted trait. This five-seed CPU
 experiment uses #346's synthetic classification task and supervised learner.
-The ratio is a diagnostic for audit design, not a threshold for native images.
+The clock ratios calibrate this synthetic experiment.
 """
 
 from copy import deepcopy

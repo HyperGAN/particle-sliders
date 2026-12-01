@@ -9,6 +9,9 @@ import os
 
 
 def _read(pr, module, seed, r):
+    if pr == 400:
+        return {f"rank{rank}_{name}": value for rank in module.RANKS
+                for name, value in module._cell(seed, rank).items()}
     if pr == 286:
         t = r["trait"]
         return dict(screen_ratio=t["screen"][10] / t["screen"][1],
@@ -75,6 +78,8 @@ def pytest_sessionfinish(session, exitstatus):
     key = {375: "_CACHE38", 376: "_CACHE39", 382: "_CACHE40", 386: "_CACHE41",
            406: "_CACHE48", 391: "_RESULTS", 395: "_RESULTS"}.get(pr, "_CACHE")
     rows = getattr(m, key, None)
+    if pr == 400 and m._cell.cache_info().currsize:
+        rows = dict.fromkeys(m.SEEDS)
     if pr in (394, 399) and m._sweep.cache_info().currsize:
         rows = {r["seed"]: r for r in m._sweep()}
     if not rows:
