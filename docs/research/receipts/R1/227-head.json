@@ -1,0 +1,78 @@
+{
+  "body_version": "0.10.1",
+  "command": "cd /tmp/ps411-r1/whead && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R1/research/toys/R1 R1_METRICS=/tmp/ps411-r1/run/227-head.metrics nice -n 10 timeout 1800 /tmp/ps411-r1/reported/bin/python -m pytest -q -s packages/particle-sliders-core/tests/test_sh_opd_stochastic_horizons.py -p no:cacheprovider -p replay_observer --junitxml=/tmp/ps411-r1/run/227.xml",
+  "env": {
+    "core": "0.14.2",
+    "device": "cpu",
+    "head_pin": "0.9.5",
+    "host": "pop-os",
+    "particlegan": "0.10.1",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "exit_code": 0,
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "kind": "head",
+  "log_sha256": "26c0c53c6c988e450f14adf6f515f792138a653582e7e204b67e0c7ee3f8600a",
+  "log_tail": ".\n1 passed in 396.19s (0:06:36)",
+  "metrics": {
+    "dense/deep_acc": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "dense/overall_acc": [
+      1.0,
+      1.0,
+      0.9998971819877625
+    ],
+    "fixed_short/deep_acc": [
+      0.1169704869389534,
+      0.1055772602558136,
+      0.1762152761220932
+    ],
+    "sh_opd/deep_acc": [
+      0.9644097089767456,
+      0.9548611044883728,
+      0.9606119990348816
+    ],
+    "sh_opd/overall_acc": [
+      0.9829872250556946,
+      0.9782072305679321,
+      0.9811369180679321
+    ],
+    "sh_opd/sup_frac": [
+      0.5107368445247412,
+      0.5257894761115313,
+      0.5312631597220898
+    ]
+  },
+  "metrics_layout": "Each array is in observed_seeds order. Slash-separated keys address the historical return object; tuple indices follow the pinned source.",
+  "observations_sha256": "f01b9ceaa2a0e189430d5ae076f457866b68beeb062737264912e2ee4b8f21d0",
+  "observed_seeds": [
+    0,
+    1,
+    2
+  ],
+  "observer_sha256": "dcb2710e822882e397cb91376712339e086185614609f054f907ffc1b88af026",
+  "pr": 227,
+  "pr_head_sha": "2a74c341b4d1d7999bcb889808731966403f7dab",
+  "pytest_seconds": 396.19,
+  "repo_sha": "2a74c341b4d1d7999bcb889808731966403f7dab",
+  "run": "head",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "source_sha256": "1b5559cd2f8cf74b6da83b84e65742ce2d743fe86af9ad4f3e603d9a082c6142",
+  "started_at": "2026-12-01T16:05:50.355973+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_sh_opd_stochastic_horizons.py",
+  "wall_seconds": 403.12,
+  "workstream": "R1"
+}
