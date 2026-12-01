@@ -1,0 +1,56 @@
+{
+  "workstream": "T1",
+  "kind": "retained_caller_collection",
+  "tested_files": [
+    "tests/test_mmd_precision.py",
+    "tests/test_mmd_confirmation_cache.py",
+    "tests/test_mmd_coverage.py",
+    "tests/test_mmd_families.py",
+    "tests/test_mmd_strength.py",
+    "tests/test_reward_game.py",
+    "tests/test_reward_sliders.py",
+    "tests/test_reward_search.py",
+    "tests/test_reward_preference.py"
+  ],
+  "command": [
+    "/tmp/pr411-T1/venv-hist/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--collect-only",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_mmd_precision.py",
+    "tests/test_mmd_confirmation_cache.py",
+    "tests/test_mmd_coverage.py",
+    "tests/test_mmd_families.py",
+    "tests/test_mmd_strength.py",
+    "tests/test_reward_game.py",
+    "tests/test_reward_sliders.py",
+    "tests/test_reward_search.py",
+    "tests/test_reward_preference.py"
+  ],
+  "env": {
+    "python": "3.11.17",
+    "particlegan": "0.9.5",
+    "particle-sliders-core": "0.13.0",
+    "device": "cpu"
+  },
+  "identical_node_count": 64,
+  "node_list_sha256": "aa6949c8831d8e06822fb46aa5ecf5feb376d2c4ae187907ee49ac97b16dafad",
+  "runs": {
+    "current_source": {
+      "source_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+      "exit_code": 0,
+      "wall_seconds": 10.477,
+      "log_sha256": "1c441770b43fcd56f74a66d5a191c685767a0ce60f70af0a605223d0c22bd850"
+    },
+    "approved_removal": {
+      "source_sha": "503c3c418d54689675465f21fce33b3b20f86ee8",
+      "exit_code": 0,
+      "wall_seconds": 7.547,
+      "log_sha256": "ea9a0f462f469974b403bc758feb4d4f6c090d08b20d8539b23c68bddf100033"
+    }
+  },
+  "note": "Compare current sources before/after deletion with the same historical wheel, since most of the retained test files import the retired namespace. This checks collectability of the paths named in the MMD runners and reward README."
+}
