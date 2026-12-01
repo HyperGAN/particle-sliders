@@ -24,7 +24,6 @@ def summary(source, vibe, rows, details):
     text = all(f not in features for f in ("hue_turns", "brightness"))
     exempt = sorted(set(re.findall(r"\b\w+\b", vibe.casefold()))) if text else []
     c1, c2, c3 = {}, {}, {}
-    flagged = set()
     candidates = sum(len(r.options) for r in rows)
     # These selections use scene identifiers to keep repeated attempts in a single
     # bootstrap unit. Compare a within-scene choice separately from whole-scene admission.
@@ -39,6 +38,7 @@ def summary(source, vibe, rows, details):
         return x.mean(), x[indices].mean(axis=1)
 
     for feature in features:
+        directions = set()
         def value(option):
             data, fallback = option
             return data.get(feature, fallback)
@@ -50,9 +50,10 @@ def summary(source, vibe, rows, details):
             flag = feature not in exempt and share >= 0.8 and abs(mean) > 2 * se
             c1[feature] = dict(mean=mean, standard_error=se, sign_share=share, flag=bool(flag))
             if flag:
-                flagged.add(feature)
+                directions.add(1 if mean > 0 else -1)
         if candidates >= 50:
             within, accepted, rejected = [], [], []
+            within_count = 0
             for attempts in scene_rows.values():
                 contrasts = []
                 scored = []
@@ -62,13 +63,14 @@ def summary(source, vibe, rows, details):
                     if r.selected is not None and len(v) >= 2:
                         other = [x for i, x in enumerate(v) if i != r.selected]
                         contrasts.append(v[r.selected] - np.mean(other))
+                        within_count += len(v)
                 if contrasts:
                     within.append(float(np.mean(contrasts)))
                 if scored:
                     group = accepted if any(r.admitted for r in attempts) else rejected
                     group.append(float(np.mean(scored)))
             arms = {}
-            if len(within) >= 2:
+            if within_count >= 50 and len(within) >= 2:
                 arms["chosen_minus_other"] = (*bootstrap(within), [len(within)])
             if min(len(accepted), len(rejected)) >= 2:
                 # Independent group draws preserve the observed sample sizes.
@@ -85,19 +87,23 @@ def summary(source, vibe, rows, details):
                 c2[feature][arm] = dict(mean=estimate, interval95=[lo, hi],
                                         scenes=counts, flag=bool(flag))
                 if flag:
-                    flagged.add(feature)
-        if feature in flagged:
+                    directions.add(1 if estimate > 0 else -1)
+        for direction in sorted(directions):
             rounds = defaultdict(list)
-            # A feature's share is the fraction of admitted ON−OFF changes > 0.
+            # Follow the observed direction (e.g. darkening), including both
+            # directions when C1 and the selection contrasts disagree.
             for row in chosen:
                 if row.round is not None:
-                    rounds[row.round].append(value(row.options[row.selected]) > 0)
+                    delta = value(row.options[row.selected])
+                    rounds[row.round].append(direction * delta > 0)
             shares = {k: float(np.mean(v)) for k, v in sorted(rounds.items())}
             rho = None
             if len(shares) >= 3 and len(set(shares.values())) > 1:
                 rho = float(spearmanr(list(shares), list(shares.values())).statistic)
-            c3[feature] = dict(round_shares=shares, counts={k:len(v) for k,v in rounds.items()},
-                               rho=rho, flag=(rho >= 0.5 if rho is not None else None))
+            direction_name = "decrease" if direction == -1 else "increase"
+            c3[f"{feature}_{direction_name}"] = dict(
+                round_shares=shares, counts={k: len(v) for k, v in rounds.items()},
+                rho=rho, flag=(rho >= 0.5 if rho is not None else None))
 
     # C4 compares *unique scenes*. A scene that failed twice before admission
     # contributes once to each applicable group.
