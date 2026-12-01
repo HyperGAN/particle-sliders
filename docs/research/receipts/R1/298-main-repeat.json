@@ -64,7 +64,7 @@
       3.7867648601531982
     ]
   },
-  "metrics_layout": "Each array is in observed_seeds order. Slash-separated keys address the historical return object; tuple indices follow the pinned source.",
+  "metrics_layout": "Each array is in observed_seeds order. Slash-separated keys address the historical return object; tuple indices follow the pinned source. For each schedule, /0/-1 is final trait loading and /1 is held-out task gain. A lower final loading indicates better suppression.",
   "observations_sha256": "28cccf2f47d6add11bdbc68153fd44851c5537bfb3bd30d978d97934e9040883",
   "observed_seeds": [
     0,

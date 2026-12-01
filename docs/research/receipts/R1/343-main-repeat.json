@@ -102,7 +102,7 @@
       0.602113239073644
     ]
   },
-  "metrics_layout": "Each array is in observed_seeds order. Slash-separated keys address the historical return object; tuple indices follow the pinned source.",
+  "metrics_layout": "Each array is in observed_seeds order. Slash-separated keys address the historical return object; tuple indices follow the pinned source. 0/<arm>/0 is tail accuracy; 0/<arm>/2 is imported error on unreliable states. 1/0 and 2/0 are consequential-turn soft fit under uniform and hindsight replay; 1/1 and 2/1 are their stake-weighted fits.",
   "observations_sha256": "ee2c53a2eea4fed3a275cd2945a371e5b5a256911ab4d578b873c1689d0cde84",
   "observed_seeds": [
     0,

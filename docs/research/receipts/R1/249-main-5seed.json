@@ -64,7 +64,7 @@
       0.19999783322329723
     ]
   },
-  "metrics_layout": "Each array is in observed_seeds order. Slash-separated keys address the historical return object; tuple indices follow the pinned source.",
+  "metrics_layout": "Each array is in observed_seeds order. Slash-separated keys address the historical return object; tuple indices follow the pinned source. Keys encode objective and future-bias setting. settled/0 is the first position's settling step; settled/-1 is the last position's. q0/1 is the final probability of token 1 at the first position.",
   "observations_sha256": "ce953532d967cd4be83a7e2d5f9c0f0e1fe995e806209278a7b5bce759255665",
   "observed_seeds": [
     0,
