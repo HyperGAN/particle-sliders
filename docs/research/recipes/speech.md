@@ -115,6 +115,18 @@ Both fixed development sentinels receive OFF and shifted ON. The delivery proxy 
 | 1 | 48 | 4/4 | +0.00295 | 0.09091 | 11,388 MiB / 10.12 GiB | `b935561eabaf` | [Quarter 48](../receipts/A4/native-s0-vox-whispered-s1-q48.json) |
 | 1 | 64 | 4/4 | -0.00905 | 0.09091 | 11,388 MiB / 10.47 GiB | `acc32789a22f` | [Quarter 64](../receipts/A4/native-s0-vox-whispered-s1-q64.json) |
 
+### Whispered delivery RAW64 development
+
+Each trained RAW uses the same 16 development cases. Mean whisper proxy is the signed change from OFF over eligible, equal-word-count pairs. Integrity, WER and speaker cosine use the common baseline-eligible cases.
+
+| Seed | Arm | Mean whisper proxy | Matched pairs | Integrity | WER | Speaker cosine | Receipt |
+|---:|---|---:|---:|---:|---:|---:|---|
+| 1 | early | -0.01129 | 14 | 15/15 | 0.09710 | 0.98258 | [Evidence](../receipts/A4/native-s2-vox-whispered-early-s1.json) |
+| 1 | half | +0.00101 | 15 | 15/15 | 0.09104 | 0.99301 | [Evidence](../receipts/A4/native-s2-vox-whispered-half-s1.json) |
+| 1 | constant | -0.00560 | 14 | 15/15 | 0.09710 | 0.98456 | [Evidence](../receipts/A4/native-s2-vox-whispered-constant-s1.json) |
+| 1 | zero | -0.00001 | 15 | 15/15 | 0.09104 | 0.99954 | [Evidence](../receipts/A4/native-s2-vox-whispered-zero-s1.json) |
+| 1 | second-off | +0.06700 | 13 | 14/15 | 0.08559 | 0.96106 | [Evidence](../receipts/A4/native-s2-vox-whispered-second-off-s1.json) |
+
 ### Listening
 
 The held-out blind session requires 24 randomized same-seed comparisons with the intended clip in each position 12 times. A listener must identify the intended direction on ≥10/12 in each position. No stage-4 finalist or listening result exists.
