@@ -1,0 +1,20 @@
+{
+  "workstream": "R5",
+  "kind": "source-audit",
+  "pr": 273,
+  "originals": {
+    "273": {
+      "head_sha": "3c1f9e0727598c54e807eb2eb65547778429d312",
+      "body_utf8_bytes": 8396,
+      "body_sha256": "204b7945f408db5c66bdd530a863d2b55b8ee1ec020da93bdeea52982c3c3430"
+    },
+    "274": {
+      "head_sha": "410c93cea20f2887f5b69cd936c07940acae1757",
+      "body_utf8_bytes": 8396,
+      "body_sha256": "204b7945f408db5c66bdd530a863d2b55b8ee1ec020da93bdeea52982c3c3430"
+    }
+  },
+  "identical_body": true,
+  "claim_provenance": "First docstring and run_seed of the test at the pinned #273 head.",
+  "command": "For PR 273 and 274, gh api repos/HyperGAN/particle-sliders/pulls/<PR>, then SHA-256 of the body encoded in UTF-8 with no extra newline."
+}
