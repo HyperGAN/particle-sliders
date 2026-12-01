@@ -1,7 +1,7 @@
 {
-  "started_at": "2026-12-01T15:44:33Z",
-  "finished_at": "2026-12-01T15:44:59Z",
-  "candidate": "7987dd227013b4fe64735bfc369ae78865be7035",
+  "started_at": "2026-12-01T15:50:51Z",
+  "finished_at": "2026-12-01T15:51:16Z",
+  "candidate": "6fcb0c687c9af5c8711a4c532a50e3d798242d24",
   "handoff_base": "abffb064f9263393e908577e3cdc576916cfff4e",
   "scientific_main": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
   "python": "3.11.17",
@@ -18,6 +18,7 @@
     "docs/research/receipts/W2/409-intake.json",
     "docs/research/receipts/W2/410-intake.json",
     "docs/research/receipts/W2/ci-red-green.json",
+    "docs/research/receipts/W2/clean-audit.json",
     "pytest.ini",
     "research/README.md",
     "research/incoming/.gitkeep",
@@ -81,7 +82,7 @@
       "baseRefName": "develop",
       "comments": 0,
       "headRefName": "goal/W2-ledger",
-      "headRefOid": "7987dd227013b4fe64735bfc369ae78865be7035",
+      "headRefOid": "6fcb0c687c9af5c8711a4c532a50e3d798242d24",
       "isDraft": true,
       "mergeable": "MERGEABLE",
       "reviews": 0,
@@ -111,11 +112,11 @@
         "research/tools"
       ],
       "exit_code": 0,
-      "sha256": "b5f7c10071f5dea970f961ec97c682409e4f4ccddc1f577c07dbe58f6efeaa66",
+      "sha256": "b0c7fc5d6c99f70375db86b31e7468bd9838e859024dd7ce6c084219148debf8",
       "tail": [
-        "............",
+        ".............",
         "----------------------------------------------------------------------",
-        "Ran 12 tests in 7.590s",
+        "Ran 13 tests in 8.425s",
         "",
         "OK"
       ]
@@ -174,10 +175,10 @@
         "abffb064f9263393e908577e3cdc576916cfff4e"
       ],
       "exit_code": 0,
-      "sha256": "eb662caaec5601471d20fbba9b1863f2d908ad23970dbedb25f173dbde3aeff1",
+      "sha256": "be2345e8deca6ff39bb2cd372fed4038a8adb09c9e18ec8f783e1a33ebdcf9fe",
       "tail": [
         "{",
-        "  \"open_prs\": 190,",
+        "  \"open_prs\": 197,",
         "  \"inventory\": 164,",
         "  \"handoff_exception\": 411,",
         "  \"unrouted\": [],",
@@ -242,20 +243,23 @@
     }
   ],
   "routing_sources": [
+    "origin/goal/A1-ledger 73c450aaa7ce601bd221475af6a80157ca515009",
     "origin/goal/A2-ledger 07f19a23456975efd0699123aec106108210d0cd",
+    "origin/goal/A3-ledger 9aab91d49e0bfad0abf7edf6dcfc279bf86f0a58",
     "origin/goal/A4-ledger 09f5d2cd29cd160b6cb488a73c957ce320cc361d",
+    "origin/goal/A5-ledger 700936034d3a35a9e33dc94d545f2936f21dcd84",
     "origin/goal/A6-ledger 59e009de440e0ed5223dd743077227be87688bf6",
-    "origin/goal/R1-ledger 0a88a941c9b64971d35f1c3012080e6a341a8c89",
-    "origin/goal/R2-ledger e27e356c125274640a704145a713b14cebc43956",
+    "origin/goal/R1-ledger 23c489a69b7625847f38811d82a58b9d970f8941",
+    "origin/goal/R2-ledger 7d4f4dd26b3ed97186248f420d683f45ef101df1",
     "origin/goal/R3-ledger 07a2214cad0bfaf145b542d8bb309048aa136a04",
-    "origin/goal/R4-ledger 7fef41d7960b69dae75601761b3bc6258915d426",
-    "origin/goal/R5-ledger 097b54f0cb0fc12fbca9bc2f52849b51c9cd6df7",
+    "origin/goal/R4-ledger 6ea3acfb33e919c1f7629535fc1af55b76bbb6c9",
+    "origin/goal/R5-ledger 0ffd92ab2a3e746b8faf3e77ed3c3cecf87a8356",
     "origin/goal/R6-ledger 89190317a44e4cf4e343c19ca8aae41ee2a0b665",
-    "origin/goal/R7-ledger 2c84b7ccc9ccbba500fe2459ef723acd612173cf",
-    "origin/goal/T1-ledger a1f0fc03ce5b2d931a6d42a9f9864ac6a6535341",
+    "origin/goal/R7-ledger aa4437569aa9bc6b4b316a5cc8dee5289400f587",
+    "origin/goal/T1-ledger 64c2c46609d7bc4659b9b90180c7cb8bac6059d2",
     "origin/goal/W0-ledger 41d22603fbba0672662eda3efefee67d03b9e3ae",
     "origin/goal/W1-ledger 40b0bde419d4240c692cd65395fc37bdb55cda4a",
-    "origin/goal/W2-ledger 7987dd227013b4fe64735bfc369ae78865be7035"
+    "origin/goal/W2-ledger 6fcb0c687c9af5c8711a4c532a50e3d798242d24"
   ],
   "formulation_guard": "Verbatim pattern checks from docs/handoff/03-validation-harness.md, section Formulation guard."
 }
