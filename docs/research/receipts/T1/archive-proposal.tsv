@@ -2,24 +2,24 @@ path	family	decision	reason
 analysis/README.md	listening-studies	retain	Package marker, shared fixture or directory index
 analysis/__init__.py	listening-studies	retain	Package marker, shared fixture or directory index
 analysis/ce_600_vs_660_20260910/build.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/fresh_seed_20260910/README.md	listening-studies	propose	Archive exact file at the pinned revision
-analysis/fresh_seed_20260910/finish.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/fresh_seed_20260910/premeasure.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/fresh_seed_20260910/prewarm.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/fresh_seed_20260910/train.py	listening-studies	propose	Archive exact file at the pinned revision
+analysis/fresh_seed_20260910/README.md	listening-studies	retain	Referenced by analysis/uni16_fresh3400_20260912/prepare.py:25
+analysis/fresh_seed_20260910/finish.py	listening-studies	retain	Referenced by analysis/uni16_fresh3400_20260912/prepare.py:25
+analysis/fresh_seed_20260910/premeasure.py	listening-studies	retain	Referenced by analysis/uni16_fresh3400_20260912/prepare.py:25
+analysis/fresh_seed_20260910/prewarm.py	listening-studies	retain	Referenced by analysis/uni16_fresh3400_20260912/prepare.py:25
+analysis/fresh_seed_20260910/train.py	listening-studies	retain	Referenced by analysis/uni16_fresh3400_20260912/prepare.py:25
 analysis/fresh_seed_break_20260911/README.md	listening-studies	propose	Archive exact file at the pinned revision
 analysis/fresh_seed_break_20260911/finish.py	listening-studies	propose	Archive exact file at the pinned revision
 analysis/fresh_seed_break_20260911/result.md	listening-studies	propose	Archive exact file at the pinned revision
 analysis/fresh_seed_break_20260911/start_when_ready.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/fresh_seed_break_20260911/train.py	listening-studies	propose	Archive exact file at the pinned revision
+analysis/fresh_seed_break_20260911/train.py	listening-studies	retain	Referenced by tests/test_uni16_campaign.py:107
 analysis/fresh_seed_long_20260910/README.md	listening-studies	propose	Archive exact file at the pinned revision
 analysis/fresh_seed_long_20260910/finish.py	listening-studies	propose	Archive exact file at the pinned revision
 analysis/fresh_seed_long_20260910/result.md	listening-studies	propose	Archive exact file at the pinned revision
-analysis/fresh_seed_long_20260910/train.py	listening-studies	propose	Archive exact file at the pinned revision
+analysis/fresh_seed_long_20260910/train.py	listening-studies	retain	Referenced by tests/test_uni16_campaign.py:107
 analysis/fresh_seed_stress_20260910/README.md	listening-studies	propose	Archive exact file at the pinned revision
 analysis/fresh_seed_stress_20260910/finish.py	listening-studies	propose	Archive exact file at the pinned revision
 analysis/fresh_seed_stress_20260910/result.md	listening-studies	propose	Archive exact file at the pinned revision
-analysis/fresh_seed_stress_20260910/train.py	listening-studies	propose	Archive exact file at the pinned revision
+analysis/fresh_seed_stress_20260910/train.py	listening-studies	retain	Referenced by tests/test_uni16_campaign.py:107
 analysis/gan_bcap/README.md	gan-stability	retain	Input, source identity or artifact directory named by a checked-in workflow
 analysis/gan_bcap/__init__.py	gan-stability	retain	Input, source identity or artifact directory named by a checked-in workflow
 analysis/gan_bcap/adapter_geometry.py	gan-stability	retain	Input, source identity or artifact directory named by a checked-in workflow
@@ -143,11 +143,11 @@ analysis/hub_release_20260916/validate_comfyui.py	listening-studies	propose	Arch
 analysis/lofi_release_test_20260912/README.md	listening-studies	propose	Archive exact file at the pinned revision
 analysis/lofi_release_test_20260912/prepare.py	listening-studies	propose	Archive exact file at the pinned revision
 analysis/lofi_release_test_20260912/server.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/lofi_release_test_20260912/study.py	listening-studies	propose	Archive exact file at the pinned revision
+analysis/lofi_release_test_20260912/study.py	listening-studies	retain	Referenced by analysis/lofi_release_test_20260912/worker.py:23
 analysis/lofi_release_test_20260912/test_study.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/lofi_release_test_20260912/worker.py	listening-studies	propose	Archive exact file at the pinned revision
+analysis/lofi_release_test_20260912/worker.py	listening-studies	retain	Referenced by packages/particle-sliders-core/tests/execution/test_dispatch.py:20
 analysis/music3_critic_sweep_20260917/leaderboard.md	listening-studies	retain	Input, source identity or artifact directory named by a checked-in workflow
-analysis/music3_critic_sweep_mix_20260917/leaderboard.md	listening-studies	propose	Archive exact file at the pinned revision
+analysis/music3_critic_sweep_mix_20260917/leaderboard.md	listening-studies	retain	Referenced by packages/particle-sliders-core/src/particle_sliders/textsliders/reward_game/acoustic_evaluate.py:158
 analysis/reward_game_v1_20260908/CONFIRMATION.md	reward-game	retain	Input, source identity or artifact directory named by a checked-in workflow
 analysis/reward_game_v1_20260908/CURRENT.md	reward-game	retain	Input, source identity or artifact directory named by a checked-in workflow
 analysis/reward_game_v1_20260908/EXPERIMENTS.md	reward-game	retain	Input, source identity or artifact directory named by a checked-in workflow
@@ -174,9 +174,9 @@ analysis/slider2d/exam.py	lm-exams	retain	Referenced by tests/test_lm_pair_exam.
 analysis/slider2d/faithful.py	lm-exams	retain	Referenced by analysis/slider2d/scoreboard.py
 analysis/slider2d/field.py	geometry	retain	Referenced by analysis/slider2d/sheet.py
 analysis/slider2d/field3d.py	geometry	retain	Referenced by analysis/slider2d/gan.py
-analysis/slider2d/formulation_leaderboard.py	formulations	propose	Archive exact file at the pinned revision
+analysis/slider2d/formulation_leaderboard.py	formulations	retain	Referenced by analysis/slider2d/yue2_gan_exam.py:22
 analysis/slider2d/gan.py	lm-exams	retain	Referenced by tests/test_lm_2d_adv.py
-analysis/slider2d/gan_bcap_findings.md	lm-exams	propose	Archive exact file at the pinned revision
+analysis/slider2d/gan_bcap_findings.md	lm-exams	retain	Referenced by analysis/gan_bcap/README.md:4
 analysis/slider2d/genre_rewrite.py	geometry	propose	Archive exact file at the pinned revision
 analysis/slider2d/grad_regularizers.py	lm-exams	retain	Legacy provenance or current source reference
 analysis/slider2d/highd.py	lm-exams	retain	Referenced by analysis/slider2d/sheet.py
@@ -308,16 +308,16 @@ analysis/slider2d/notes/vicreg0_n1_propose_stress_20260909.py	geometry	propose	A
 analysis/slider2d/notes/vicreg_n1_close_knife_20260909.md	geometry	propose	Archive exact file at the pinned revision
 analysis/slider2d/notes/wire_music_posture_warn_fire23_20260909.md	geometry	propose	Archive exact file at the pinned revision
 analysis/slider2d/overlap.py	lm-exams	retain	Referenced by analysis/slider2d/scoreboard.py
-analysis/slider2d/pg_clone_propose.py	formulations	propose	Archive exact file at the pinned revision
-analysis/slider2d/plus_exam.py	lm-exams	propose	Archive exact file at the pinned revision
-analysis/slider2d/plus_neu_exam.py	lm-exams	propose	Archive exact file at the pinned revision
+analysis/slider2d/pg_clone_propose.py	formulations	retain	Referenced by analysis/slider2d/notes/PG_CLONE_SALVAGE_20260916.md:25
+analysis/slider2d/plus_exam.py	lm-exams	retain	Referenced by analysis/slider2d/plus_neu_exam.py:49
+analysis/slider2d/plus_neu_exam.py	lm-exams	retain	Referenced by docs/yue2-gan-toy-audit.json:74
 analysis/slider2d/research_log_20260909.md	lm-exams	propose	Archive exact file at the pinned revision
 analysis/slider2d/rich.py	lm-exams	retain	Referenced by analysis/slider2d/scoreboard.py
 analysis/slider2d/rng.py	harness	retain	Referenced by analysis/slider2d/sheet.py
 analysis/slider2d/roles.py	lm-exams	propose	Archive exact file at the pinned revision
 analysis/slider2d/run_analysis.py	lm-exams	propose	Archive exact file at the pinned revision
 analysis/slider2d/run_formulation_leaderboard.py	formulations	propose	Archive exact file at the pinned revision
-analysis/slider2d/run_lm_adv.py	lm-exams	propose	Archive exact file at the pinned revision
+analysis/slider2d/run_lm_adv.py	lm-exams	retain	Referenced by analysis/slider2d/locked_baseline_defaults.py:91
 analysis/slider2d/run_lm_even_leftover.py	lm-exams	propose	Archive exact file at the pinned revision
 analysis/slider2d/run_lm_exam.py	lm-exams	propose	Archive exact file at the pinned revision
 analysis/slider2d/run_lm_faithful.py	lm-exams	propose	Archive exact file at the pinned revision
@@ -341,8 +341,8 @@ analysis/slider2d/run_unipolar_gan_sweep.py	unipolar	propose	Archive exact file 
 analysis/slider2d/scoreboard.py	lm-exams	retain	Referenced by tests/test_lm_2d_adv.py
 analysis/slider2d/sheet.py	lm-exams	retain	Legacy provenance or current source reference
 analysis/slider2d/train.py	lm-exams	retain	Referenced by analysis/slider2d/rich.py
-analysis/slider2d/unipolar_gan.py	unipolar	propose	Archive exact file at the pinned revision
-analysis/slider2d/yue2_gan_exam.py	yue2	propose	Archive exact file at the pinned revision
+analysis/slider2d/unipolar_gan.py	unipolar	retain	Referenced by analysis/slider2d/formulation_leaderboard.py:66
+analysis/slider2d/yue2_gan_exam.py	yue2	retain	Referenced by docs/yue2-gan-toy-audit.json:73
 analysis/slider2d/yue2_gmix_v2_exam.py	yue2	propose	Archive exact file at the pinned revision
 analysis/slider2d/yue2_particle_exam.py	yue2	propose	Archive exact file at the pinned revision
 analysis/slider2d/yue2_unipg_c.py	unipolar	propose	Archive exact file at the pinned revision
@@ -354,13 +354,13 @@ analysis/slider_selection/pilot_report.py	audio-selection	propose	Archive exact 
 analysis/studio_combo_energy_20260907/README.md	listening-studies	propose	Archive exact file at the pinned revision
 analysis/studio_combo_energy_20260907/audit.py	listening-studies	propose	Archive exact file at the pinned revision
 analysis/studio_combo_energy_20260907/build_screen.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/studio_combo_energy_20260907/common.py	listening-studies	propose	Archive exact file at the pinned revision
+analysis/studio_combo_energy_20260907/common.py	listening-studies	retain	Referenced by analysis/studio_combo_energy_20260907/report.py:6
 analysis/studio_combo_energy_20260907/finish.py	listening-studies	propose	Archive exact file at the pinned revision
 analysis/studio_combo_energy_20260907/measure.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/studio_combo_energy_20260907/metric-selection.md	listening-studies	propose	Archive exact file at the pinned revision
+analysis/studio_combo_energy_20260907/metric-selection.md	listening-studies	retain	Referenced by analysis/studio_combo_energy_20260907/results.md:6
 analysis/studio_combo_energy_20260907/render.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/studio_combo_energy_20260907/report.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/studio_combo_energy_20260907/results.md	listening-studies	propose	Archive exact file at the pinned revision
+analysis/studio_combo_energy_20260907/report.py	listening-studies	retain	Referenced by tests/test_uni16_campaign.py:108
+analysis/studio_combo_energy_20260907/results.md	listening-studies	retain	Referenced by analysis/gan_bcap/v2_report.py:203
 analysis/studio_combo_energy_20260907/select_by_metric.py	listening-studies	propose	Archive exact file at the pinned revision
 analysis/studio_combo_energy_20260907/summarize.py	listening-studies	propose	Archive exact file at the pinned revision
 analysis/studio_creation_probe_20260907/README.md	listening-studies	propose	Archive exact file at the pinned revision
@@ -369,7 +369,7 @@ analysis/studio_mergers_20260907/audit.py	listening-studies	propose	Archive exac
 analysis/studio_mergers_20260907/build_artifacts.py	listening-studies	propose	Archive exact file at the pinned revision
 analysis/studio_mergers_20260907/build_screen.py	listening-studies	propose	Archive exact file at the pinned revision
 analysis/studio_mergers_20260907/check_real_alignment.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/studio_mergers_20260907/common.py	listening-studies	propose	Archive exact file at the pinned revision
+analysis/studio_mergers_20260907/common.py	listening-studies	retain	Referenced by analysis/studio_mergers_20260907/report.py:6
 analysis/studio_mergers_20260907/decision-path.md	listening-studies	propose	Archive exact file at the pinned revision
 analysis/studio_mergers_20260907/dense_runtime.py	listening-studies	propose	Archive exact file at the pinned revision
 analysis/studio_mergers_20260907/measure.py	listening-studies	propose	Archive exact file at the pinned revision
@@ -378,24 +378,24 @@ analysis/studio_mergers_20260907/metric-agreement.md	listening-studies	propose	A
 analysis/studio_mergers_20260907/metric_agreement.py	listening-studies	propose	Archive exact file at the pinned revision
 analysis/studio_mergers_20260907/publish.py	listening-studies	propose	Archive exact file at the pinned revision
 analysis/studio_mergers_20260907/render.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/studio_mergers_20260907/report.py	listening-studies	propose	Archive exact file at the pinned revision
+analysis/studio_mergers_20260907/report.py	listening-studies	retain	Referenced by tests/test_uni16_campaign.py:108
 analysis/studio_mergers_20260907/restore_studio.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/studio_mergers_20260907/results.md	listening-studies	propose	Archive exact file at the pinned revision
+analysis/studio_mergers_20260907/results.md	listening-studies	retain	Referenced by analysis/gan_bcap/v2_report.py:203
 analysis/studio_mergers_20260907/summarize.py	listening-studies	propose	Archive exact file at the pinned revision
 analysis/studio_mergers_20260907/test_dense_runtime.py	listening-studies	propose	Archive exact file at the pinned revision
 analysis/studio_mergers_20260907/test_mergers.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/studio_mix_20260907/README.md	listening-studies	propose	Archive exact file at the pinned revision
+analysis/studio_mix_20260907/README.md	listening-studies	retain	Referenced by analysis/studio_mix_20260907/results.md:5
 analysis/studio_mix_20260907/audit.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/studio_mix_20260907/build_screen.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/studio_mix_20260907/geometry.py	listening-studies	propose	Archive exact file at the pinned revision
+analysis/studio_mix_20260907/build_screen.py	listening-studies	retain	Referenced by analysis/studio_mix_20260907/README.md:229
+analysis/studio_mix_20260907/geometry.py	listening-studies	retain	Referenced by analysis/studio_mix_20260907/README.md:72
 analysis/studio_mix_20260907/measure.py	listening-studies	propose	Archive exact file at the pinned revision
 analysis/studio_mix_20260907/publish.py	listening-studies	propose	Archive exact file at the pinned revision
 analysis/studio_mix_20260907/render.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/studio_mix_20260907/report.py	listening-studies	propose	Archive exact file at the pinned revision
+analysis/studio_mix_20260907/report.py	listening-studies	retain	Referenced by tests/test_uni16_campaign.py:108
 analysis/studio_mix_20260907/restore_studio.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/studio_mix_20260907/results.md	listening-studies	propose	Archive exact file at the pinned revision
+analysis/studio_mix_20260907/results.md	listening-studies	retain	Referenced by analysis/gan_bcap/v2_report.py:203
 analysis/studio_mix_20260907/summarize.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/tf_leak/__init__.py	tf-leak	propose	Archive exact file at the pinned revision
+analysis/tf_leak/__init__.py	tf-leak	retain	Referenced by legacy/parameter-search/20261104/parameter-search-parent-validation-20261104.json:15
 analysis/tf_leak/captions.py	tf-leak	propose	Archive exact file at the pinned revision
 analysis/tf_leak/field_music.py	tf-leak	propose	Archive exact file at the pinned revision
 analysis/tf_leak/run_leak.py	tf-leak	propose	Archive exact file at the pinned revision
@@ -420,17 +420,17 @@ analysis/uni16_fresh3400_20260912/test_budget.py	listening-studies	retain	Input,
 analysis/uni16_fresh3400_20260912/test_campaign.py	listening-studies	retain	Input, source identity or artifact directory named by a checked-in workflow
 analysis/uni16_fresh3400_20260912/test_gpu_routing.py	listening-studies	retain	Input, source identity or artifact directory named by a checked-in workflow
 analysis/uni16_fresh3400_20260912/train.py	listening-studies	retain	Input, source identity or artifact directory named by a checked-in workflow
-analysis/uni16_release_audit_20260914/README.md	listening-studies	propose	Archive exact file at the pinned revision
-analysis/uni16_release_audit_20260914/common.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/uni16_release_audit_20260914/dsp.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/uni16_release_audit_20260914/prepare.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/uni16_release_audit_20260914/rank.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/uni16_release_audit_20260914/report.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/uni16_release_audit_20260914/selection.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/uni16_release_audit_20260914/test_audit.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/uni16_release_audit_20260914/test_selection.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/uni16_release_audit_20260914/waveforms.py	listening-studies	propose	Archive exact file at the pinned revision
-analysis/uni16_release_audit_20260914/worker.py	listening-studies	propose	Archive exact file at the pinned revision
+analysis/uni16_release_audit_20260914/README.md	listening-studies	retain	Referenced by analysis/yue2_female_fresh3400_20260916/common.py:13
+analysis/uni16_release_audit_20260914/common.py	listening-studies	retain	Referenced by analysis/uni16_release_audit_20260914/report.py:5
+analysis/uni16_release_audit_20260914/dsp.py	listening-studies	retain	Referenced by analysis/uni16_release_audit_20260914/worker.py:9
+analysis/uni16_release_audit_20260914/prepare.py	listening-studies	retain	Referenced by analysis/yue2_female_fresh3400_20260916/common.py:13
+analysis/uni16_release_audit_20260914/rank.py	listening-studies	retain	Referenced by analysis/uni16_release_audit_20260914/worker.py:10
+analysis/uni16_release_audit_20260914/report.py	listening-studies	retain	Referenced by tests/test_uni16_campaign.py:108
+analysis/uni16_release_audit_20260914/selection.py	listening-studies	retain	Referenced by analysis/uni16_release_audit_20260914/report.py:17
+analysis/uni16_release_audit_20260914/test_audit.py	listening-studies	retain	Referenced by analysis/yue2_female_fresh3400_20260916/common.py:13
+analysis/uni16_release_audit_20260914/test_selection.py	listening-studies	retain	Referenced by analysis/yue2_female_fresh3400_20260916/common.py:13
+analysis/uni16_release_audit_20260914/waveforms.py	listening-studies	retain	Referenced by analysis/uni16_release_audit_20260914/report.py:6
+analysis/uni16_release_audit_20260914/worker.py	listening-studies	retain	Referenced by packages/particle-sliders-core/tests/execution/test_dispatch.py:20
 analysis/yue2_arm_b_audit_20260916/verify.py	yue2	propose	Archive exact file at the pinned revision
 analysis/yue2_critic_search_20260917/scoreboard.md	yue2	retain	Input, source identity or artifact directory named by a checked-in workflow
 analysis/yue2_editnorm_critics_20260918/DISTRIBUTION_CONVERGENCE.md	yue2	propose	Archive exact file at the pinned revision
@@ -444,10 +444,10 @@ analysis/yue2_female_20260916/render.py	yue2	propose	Archive exact file at the p
 analysis/yue2_female_20260916/verify.py	yue2	propose	Archive exact file at the pinned revision
 analysis/yue2_female_fresh3400_20260916/README.md	yue2	propose	Archive exact file at the pinned revision
 analysis/yue2_female_fresh3400_20260916/campaign.py	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_female_fresh3400_20260916/common.py	yue2	propose	Archive exact file at the pinned revision
+analysis/yue2_female_fresh3400_20260916/common.py	yue2	retain	Referenced by analysis/yue2_female_fresh3400_20260916/report.py:3
 analysis/yue2_female_fresh3400_20260916/measure.py	yue2	propose	Archive exact file at the pinned revision
 analysis/yue2_female_fresh3400_20260916/render.py	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_female_fresh3400_20260916/report.py	yue2	propose	Archive exact file at the pinned revision
+analysis/yue2_female_fresh3400_20260916/report.py	yue2	retain	Referenced by tests/test_uni16_campaign.py:108
 analysis/yue2_gender_v2_20260918/README.md	yue2	propose	Archive exact file at the pinned revision
 analysis/yue2_gmix_catalog_20260918/controller.py	yue2	propose	Archive exact file at the pinned revision
 analysis/yue2_gmix_catalog_20260918/onoff_listen.py	yue2	propose	Archive exact file at the pinned revision
@@ -460,42 +460,42 @@ analysis/yue2_patch64_catalog_20260918/controller.py	yue2	propose	Archive exact 
 analysis/yue2_patch64_catalog_20260918/publish_progress.py	yue2	propose	Archive exact file at the pinned revision
 analysis/yue2_uni16_1200_20260917/.gitignore	yue2	propose	Archive exact file at the pinned revision
 analysis/yue2_uni16_1200_20260917/README.md	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/manifest.json	yue2	propose	Archive exact file at the pinned revision
+analysis/yue2_uni16_1200_20260917/manifest.json	yue2	retain	Referenced by .github/actions/hub-model-release/README.md:34
 analysis/yue2_uni16_1200_20260917/music-yue2-particle-1200-page.service	yue2	propose	Archive exact file at the pinned revision
 analysis/yue2_uni16_1200_20260917/music-yue2-particle-1200@.service	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/acoustic-folk-eval.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/acoustic-folk-train.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/afrobeats-eval.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/afrobeats-train.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/country-eval.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/country-train.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/disco-funk-eval.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/disco-funk-train.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/female-eval.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/female-train.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/hiphop-eval.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/hiphop-train.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/house-eval.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/house-train.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/indie-rock-eval.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/indie-rock-train.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/kpop-eval.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/kpop-train.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/lofi-eval.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/lofi-train.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/male-eval.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/male-train.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/metal-eval.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/metal-train.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/pop-eval.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/pop-punk-eval.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/pop-punk-train.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/pop-train.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/reggaeton-eval.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/reggaeton-train.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/rnb-eval.yaml	yue2	propose	Archive exact file at the pinned revision
-analysis/yue2_uni16_1200_20260917/prompts/rnb-train.yaml	yue2	propose	Archive exact file at the pinned revision
-docs/2d-analysis/metrics.json	geometry	propose	Archive exact file at the pinned revision
+analysis/yue2_uni16_1200_20260917/prompts/acoustic-folk-eval.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:635
+analysis/yue2_uni16_1200_20260917/prompts/acoustic-folk-train.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:634
+analysis/yue2_uni16_1200_20260917/prompts/afrobeats-eval.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:955
+analysis/yue2_uni16_1200_20260917/prompts/afrobeats-train.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:954
+analysis/yue2_uni16_1200_20260917/prompts/country-eval.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:571
+analysis/yue2_uni16_1200_20260917/prompts/country-train.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:570
+analysis/yue2_uni16_1200_20260917/prompts/disco-funk-eval.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:763
+analysis/yue2_uni16_1200_20260917/prompts/disco-funk-train.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:762
+analysis/yue2_uni16_1200_20260917/prompts/female-eval.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:59
+analysis/yue2_uni16_1200_20260917/prompts/female-train.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:58
+analysis/yue2_uni16_1200_20260917/prompts/hiphop-eval.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:315
+analysis/yue2_uni16_1200_20260917/prompts/hiphop-train.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:314
+analysis/yue2_uni16_1200_20260917/prompts/house-eval.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:699
+analysis/yue2_uni16_1200_20260917/prompts/house-train.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:698
+analysis/yue2_uni16_1200_20260917/prompts/indie-rock-eval.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:443
+analysis/yue2_uni16_1200_20260917/prompts/indie-rock-train.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:442
+analysis/yue2_uni16_1200_20260917/prompts/kpop-eval.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:827
+analysis/yue2_uni16_1200_20260917/prompts/kpop-train.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:826
+analysis/yue2_uni16_1200_20260917/prompts/lofi-eval.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:1019
+analysis/yue2_uni16_1200_20260917/prompts/lofi-train.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:1018
+analysis/yue2_uni16_1200_20260917/prompts/male-eval.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:187
+analysis/yue2_uni16_1200_20260917/prompts/male-train.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:186
+analysis/yue2_uni16_1200_20260917/prompts/metal-eval.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:123
+analysis/yue2_uni16_1200_20260917/prompts/metal-train.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:122
+analysis/yue2_uni16_1200_20260917/prompts/pop-eval.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:251
+analysis/yue2_uni16_1200_20260917/prompts/pop-punk-eval.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:507
+analysis/yue2_uni16_1200_20260917/prompts/pop-punk-train.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:506
+analysis/yue2_uni16_1200_20260917/prompts/pop-train.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:250
+analysis/yue2_uni16_1200_20260917/prompts/reggaeton-eval.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:891
+analysis/yue2_uni16_1200_20260917/prompts/reggaeton-train.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:890
+analysis/yue2_uni16_1200_20260917/prompts/rnb-eval.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:379
+analysis/yue2_uni16_1200_20260917/prompts/rnb-train.yaml	yue2	retain	Referenced by analysis/yue2_uni16_1200_20260917/manifest.json:378
+docs/2d-analysis/metrics.json	geometry	retain	Referenced by analysis/slider2d/run_lm_adv.py:450
 docs/2d-analysis/quiver.png	geometry	propose	Archive exact file at the pinned revision
 docs/2d-analysis/scatter.png	geometry	propose	Archive exact file at the pinned revision
 docs/2d-analysis/trajectories.png	geometry	propose	Archive exact file at the pinned revision
@@ -504,57 +504,57 @@ docs/formulation-leaderboard/metrics_bi.json	formulations	propose	Archive exact 
 docs/formulation-leaderboard/metrics_both.json	formulations	propose	Archive exact file at the pinned revision
 docs/formulation-leaderboard/metrics_uni.json	formulations	propose	Archive exact file at the pinned revision
 docs/formulation-leaderboard/uni-scale.png	formulations	propose	Archive exact file at the pinned revision
-docs/lm-2d-adv/metrics.json	lm-exams	propose	Archive exact file at the pinned revision
+docs/lm-2d-adv/metrics.json	lm-exams	retain	Referenced by analysis/slider2d/run_lm_adv.py:450
 docs/lm-2d-scoreboard/exam-score.png	lm-exams	propose	Archive exact file at the pinned revision
-docs/lm-2d-scoreboard/metrics.json	lm-exams	propose	Archive exact file at the pinned revision
+docs/lm-2d-scoreboard/metrics.json	lm-exams	retain	Referenced by analysis/slider2d/run_lm_adv.py:450
 docs/lm-2d-scoreboard/scoreboard.png	lm-exams	propose	Archive exact file at the pinned revision
-docs/lm-even-leftover/metrics.json	lm-exams	propose	Archive exact file at the pinned revision
+docs/lm-even-leftover/metrics.json	lm-exams	retain	Referenced by analysis/slider2d/run_lm_adv.py:450
 docs/lm-faithful-2d/compare.png	lm-exams	propose	Archive exact file at the pinned revision
-docs/lm-faithful-2d/metrics.json	lm-exams	propose	Archive exact file at the pinned revision
+docs/lm-faithful-2d/metrics.json	lm-exams	retain	Referenced by analysis/slider2d/run_lm_adv.py:450
 docs/lm-faithful-2d/sweep.png	lm-exams	propose	Archive exact file at the pinned revision
 docs/lm-highd-leftover/lambda_dim.png	lm-exams	propose	Archive exact file at the pinned revision
-docs/lm-highd-leftover/metrics.json	lm-exams	propose	Archive exact file at the pinned revision
+docs/lm-highd-leftover/metrics.json	lm-exams	retain	Referenced by analysis/slider2d/run_lm_adv.py:450
 docs/lm-highd-leftover/polarity.png	lm-exams	propose	Archive exact file at the pinned revision
 docs/lm-highd-leftover/wording.png	lm-exams	propose	Archive exact file at the pinned revision
-docs/lm-hold-overlap/metrics.json	lm-exams	propose	Archive exact file at the pinned revision
+docs/lm-hold-overlap/metrics.json	lm-exams	retain	Referenced by analysis/slider2d/run_lm_adv.py:450
 docs/lm-hold-overlap/residuals.png	lm-exams	propose	Archive exact file at the pinned revision
 docs/lm-hold-overlap/sweep.png	lm-exams	propose	Archive exact file at the pinned revision
 docs/lm-live-cells/energy.png	lm-exams	propose	Archive exact file at the pinned revision
-docs/lm-live-cells/metrics.json	lm-exams	propose	Archive exact file at the pinned revision
-docs/lm-lyric-hold/metrics.json	lm-exams	propose	Archive exact file at the pinned revision
+docs/lm-live-cells/metrics.json	lm-exams	retain	Referenced by analysis/slider2d/run_lm_adv.py:450
+docs/lm-lyric-hold/metrics.json	lm-exams	retain	Referenced by analysis/slider2d/run_lm_adv.py:450
 docs/lm-lyric-hold/want-box.png	lm-exams	propose	Archive exact file at the pinned revision
 docs/lm-lyric-orth/lyric-orth-scale.png	lm-exams	propose	Archive exact file at the pinned revision
-docs/lm-lyric-orth/metrics.json	lm-exams	propose	Archive exact file at the pinned revision
+docs/lm-lyric-orth/metrics.json	lm-exams	retain	Referenced by analysis/slider2d/run_lm_adv.py:450
 docs/lm-lyric-recall/existing-ood.png	lm-exams	propose	Archive exact file at the pinned revision
-docs/lm-lyric-recall/metrics.json	lm-exams	propose	Archive exact file at the pinned revision
+docs/lm-lyric-recall/metrics.json	lm-exams	retain	Referenced by analysis/slider2d/run_lm_adv.py:450
 docs/lm-pair-exam/divergence.png	lm-exams	propose	Archive exact file at the pinned revision
-docs/lm-pair-exam/metrics.json	lm-exams	propose	Archive exact file at the pinned revision
+docs/lm-pair-exam/metrics.json	lm-exams	retain	Referenced by analysis/slider2d/run_lm_adv.py:450
 docs/lm-pair-exam/pairs.png	lm-exams	propose	Archive exact file at the pinned revision
 docs/lm-pair-exam/visible.png	lm-exams	propose	Archive exact file at the pinned revision
-docs/lm-plus-exam/metrics.json	lm-exams	propose	Archive exact file at the pinned revision
+docs/lm-plus-exam/metrics.json	lm-exams	retain	Referenced by analysis/slider2d/run_lm_adv.py:450
 docs/lm-plus-exam/plus-scale.png	lm-exams	propose	Archive exact file at the pinned revision
-docs/lm-plus-neu-exam/metrics.json	lm-exams	propose	Archive exact file at the pinned revision
+docs/lm-plus-neu-exam/metrics.json	lm-exams	retain	Referenced by analysis/slider2d/run_lm_adv.py:450
 docs/lm-plus-neu-exam/plus-neu-scale.png	lm-exams	propose	Archive exact file at the pinned revision
 docs/lm-rich-2d/align.png	lm-exams	propose	Archive exact file at the pinned revision
-docs/lm-rich-2d/metrics.json	lm-exams	propose	Archive exact file at the pinned revision
+docs/lm-rich-2d/metrics.json	lm-exams	retain	Referenced by analysis/slider2d/run_lm_adv.py:450
 docs/lm-rich-2d/onaxis.png	lm-exams	propose	Archive exact file at the pinned revision
 docs/lm-rich-2d/sweeps.png	lm-exams	propose	Archive exact file at the pinned revision
 docs/lm-rich-2d/teachers.png	lm-exams	propose	Archive exact file at the pinned revision
-docs/lm-roles/metrics.json	lm-exams	propose	Archive exact file at the pinned revision
+docs/lm-roles/metrics.json	lm-exams	retain	Referenced by analysis/slider2d/run_lm_adv.py:450
 docs/lm-roles/roles-board.png	lm-exams	propose	Archive exact file at the pinned revision
 docs/lm-sheet-goodhart/beta.png	lm-exams	propose	Archive exact file at the pinned revision
 docs/lm-sheet-goodhart/common.png	lm-exams	propose	Archive exact file at the pinned revision
-docs/lm-sheet-goodhart/metrics.json	lm-exams	propose	Archive exact file at the pinned revision
+docs/lm-sheet-goodhart/metrics.json	lm-exams	retain	Referenced by analysis/slider2d/run_lm_adv.py:450
 docs/lm-sheet-goodhart/recipes.png	lm-exams	propose	Archive exact file at the pinned revision
 docs/lm-v9-2d/compare.png	lm-exams	propose	Archive exact file at the pinned revision
-docs/lm-v9-2d/metrics.json	lm-exams	propose	Archive exact file at the pinned revision
+docs/lm-v9-2d/metrics.json	lm-exams	retain	Referenced by analysis/slider2d/run_lm_adv.py:450
 docs/lm-v9-2d/quiver.png	lm-exams	propose	Archive exact file at the pinned revision
 docs/lm-v9-2d/scatter.png	lm-exams	propose	Archive exact file at the pinned revision
 docs/lm-v9-mismatch/compare.png	lm-exams	propose	Archive exact file at the pinned revision
 docs/lm-v9-mismatch/knee.png	lm-exams	propose	Archive exact file at the pinned revision
-docs/lm-v9-mismatch/metrics.json	lm-exams	propose	Archive exact file at the pinned revision
-docs/tf-leak/metrics.json	tf-leak	propose	Archive exact file at the pinned revision
-docs/unipolar-gan-sweep/scoreboard.json	unipolar	propose	Archive exact file at the pinned revision
+docs/lm-v9-mismatch/metrics.json	lm-exams	retain	Referenced by analysis/slider2d/run_lm_adv.py:450
+docs/tf-leak/metrics.json	tf-leak	retain	Referenced by analysis/slider2d/run_lm_adv.py:450
+docs/unipolar-gan-sweep/scoreboard.json	unipolar	retain	Referenced by scripts/music_architecture_scoreboard.py:169
 scratchpad/blindspots.md	blindspots	retain	Referenced by scripts/blindspot_analyze.py
 scratchpad/goodhart.md	goodhart	retain	Referenced by slider_pipeline/gates.py
 scratchpad/listening_protocol.md	listening-studies	retain	Blind listening tools and A3 use this protocol
@@ -618,13 +618,13 @@ tests/test_lm_v9_mismatch.py	lm-exams	propose	Archive exact file at the pinned r
 tests/test_ltx25_slider.py	product-bindings	propose	Archive exact file at the pinned revision
 tests/test_minimax_h3_slider.py	product-bindings	propose	Archive exact file at the pinned revision
 tests/test_mmd_adaptive.py	mmd	retain	Referenced by analysis/gan_bcap/mmd_game_20260905/run_round0001.py
-tests/test_mmd_confirmation_cache.py	mmd	propose	Archive exact file at the pinned revision
-tests/test_mmd_coverage.py	mmd	propose	Archive exact file at the pinned revision
-tests/test_mmd_families.py	mmd	propose	Archive exact file at the pinned revision
+tests/test_mmd_confirmation_cache.py	mmd	retain	Referenced by analysis/gan_bcap/mmd_game_20260905/run_round0003.py:38
+tests/test_mmd_coverage.py	mmd	retain	Referenced by analysis/gan_bcap/mmd_game_20260905/run_round0003.py:38
+tests/test_mmd_families.py	mmd	retain	Referenced by analysis/gan_bcap/mmd_game_20260905/run_round0004.py:40
 tests/test_mmd_game.py	mmd	retain	Referenced by analysis/gan_bcap/mmd_game_20260905/run_round0001.py
 tests/test_mmd_policy_geometry.py	mmd	propose	Archive exact file at the pinned revision
-tests/test_mmd_precision.py	mmd	propose	Archive exact file at the pinned revision
-tests/test_mmd_strength.py	mmd	propose	Archive exact file at the pinned revision
+tests/test_mmd_precision.py	mmd	retain	Referenced by analysis/gan_bcap/mmd_game_20260905/run_round0002.py:33
+tests/test_mmd_strength.py	mmd	retain	Referenced by analysis/gan_bcap/mmd_game_20260905/run_round0004.py:40
 tests/test_music3_condition_cache_identity.py	music-operations	retain	Regression coverage for caches, recovery, listen endpoints or score tools
 tests/test_music3_particle_no_ema.py	music-operations	retain	Regression coverage for caches, recovery, listen endpoints or score tools
 tests/test_music3_sweep_owner.py	music-operations	retain	Regression coverage for caches, recovery, listen endpoints or score tools
@@ -635,9 +635,9 @@ tests/test_music_arm_b_yaml_lint.py	music-arm-b	propose	Archive exact file at th
 tests/test_music_to_toy_stressors.py	geometry	propose	Archive exact file at the pinned revision
 tests/test_package_publication.py	recovery	retain	Regression coverage for caches, recovery, listen endpoints or score tools
 tests/test_particle_sliders_formulation.py	formulations	propose	Archive exact file at the pinned revision
-tests/test_pg_clone_consolidated.py	formulations	propose	Archive exact file at the pinned revision
+tests/test_pg_clone_consolidated.py	formulations	retain	Referenced by analysis/slider2d/notes/PG_CLONE_SALVAGE_20260916.md:14
 tests/test_pipeline_cache_identity.py	audio-selection	retain	Regression coverage for caches, recovery, listen endpoints or score tools
-tests/test_reward_game.py	reward-game	propose	Archive exact file at the pinned revision
+tests/test_reward_game.py	reward-game	retain	Referenced by packages/particle-sliders-core/src/particle_sliders/textsliders/reward_game/README.md:95
 tests/test_reward_game_acoustic_confirmation.py	reward-game	propose	Archive exact file at the pinned revision
 tests/test_reward_game_acoustic_identity.py	reward-game	propose	Archive exact file at the pinned revision
 tests/test_reward_game_acoustic_tail.py	reward-game	propose	Archive exact file at the pinned revision
@@ -662,10 +662,10 @@ tests/test_reward_game_robust_block_training.py	reward-game	retain	Historical at
 tests/test_reward_game_robust_ce.py	reward-game	propose	Archive exact file at the pinned revision
 tests/test_reward_game_transport_confirmation.py	reward-game	propose	Archive exact file at the pinned revision
 tests/test_reward_game_transport_training.py	reward-game	retain	Historical attempt builders hash the test input
-tests/test_reward_preference.py	reward-game	propose	Archive exact file at the pinned revision
+tests/test_reward_preference.py	reward-game	retain	Referenced by packages/particle-sliders-core/src/particle_sliders/textsliders/reward_game/README.md:96
 tests/test_reward_queue_recovery.py	recovery	retain	Regression coverage for caches, recovery, listen endpoints or score tools
-tests/test_reward_search.py	reward-game	propose	Archive exact file at the pinned revision
-tests/test_reward_sliders.py	reward-game	propose	Archive exact file at the pinned revision
+tests/test_reward_search.py	reward-game	retain	Referenced by packages/particle-sliders-core/src/particle_sliders/textsliders/reward_game/README.md:96
+tests/test_reward_sliders.py	reward-game	retain	Referenced by packages/particle-sliders-core/src/particle_sliders/textsliders/reward_game/README.md:95
 tests/test_sana_slider.py	product-bindings	propose	Archive exact file at the pinned revision
 tests/test_seed_isolation.py	harness	propose	Archive exact file at the pinned revision
 tests/test_slider_quality.py	audio-selection	retain	Regression coverage for caches, recovery, listen endpoints or score tools
