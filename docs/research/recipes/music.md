@@ -23,6 +23,7 @@ The equal-case mean is **+0.08936980775216061**. The instrument separates a pian
 | Crisp Piano | [2](../receipts/A3/native-s0-music3-piano-s2-development.json) | 0.656042 | 0.831881 | +0.175839 | 2/8 | 8/8 |
 | Crisp Piano | [3](../receipts/A3/native-s0-music3-piano-s3-development.json) | 0.656042 | 0.900579 | +0.244536 | 0/8 | 8/8 |
 | Whole-mix brightness | [1](../receipts/A3/native-s0-music3-brightness-s1-development.json) | 0.036834 | 0.052940 | +0.016106 | 1/8 | 8/8 |
+| Whole-mix brightness | [2](../receipts/A3/native-s0-music3-brightness-s2-development.json) | 0.036834 | 0.028503 | -0.008331 | 3/8 | 8/8 |
 
 Piano has a three-seed mean of +0.143590 and sample sd_base of 0.120356.
 
@@ -39,6 +40,7 @@ In completed comparisons, **nothing beat the default**. The eight-rate historica
 | A3 development | Crisp Piano current default | 2 | constant 0, 1 | +0.175839 | 2/8 pass |
 | A3 development | Crisp Piano current default | 3 | constant 0, 1 | +0.244536 | 0/8 pass |
 | A3 development | Whole-mix brightness current default | 1 | constant 0, 1 | +0.016106 | 1/8 pass |
+| A3 development | Whole-mix brightness current default | 2 | constant 0, 1 | -0.008331 | 3/8 pass |
 | A3 held-out | New recipe vs default | 1–3 planned | Unfrozen | Unmeasured | Unmeasured |
 
 Selected historical RAW SHA-256 `c5dfba5b751a3047c9dac8156408c6df5d41e353889eea40d108738f377da00e`. A clean replay through the pinned separator and descriptor returned exactly 0.6034013605442177 on the first historical OFF WAV. [Instrument replay](../receipts/A3/piano-instrument-replay.json)
@@ -71,6 +73,8 @@ Piano seed 2 gained +0.175839 across all eight captions. The two largest gains, 
 Piano seed 3 had the largest eight-caption gain, +0.244536. Every caption failed the frozen lyric or same-song check. Across the three training seeds, four of 24 ladders qualified for candidate comparisons, and every zero-strength waveform matched its detached original. The eligible captions differed between seeds 1 and 2. Seed 3 has no eligible caption on which to measure a paired improvement. [Seed 3 development evidence](../receipts/A3/native-s0-music3-piano-s3-development.json)
 
 For whole-mix brightness seed 1, the high-frequency power fraction rose from 3.68% to 5.29% on average. The only two captions that became brighter both failed the lyric and same-song checks. The third caption was the only one to pass and became 0.99 percentage points less bright. Each attached-zero WAV and MP3 matched its detached original. [Brightness seed 1 evidence](../receipts/A3/native-s0-music3-brightness-s1-development.json)
+
+On brightness seed 2 the high-frequency power fraction fell from 3.68% to 2.85% across all eight captions. Three passed the frozen checks. Their changes were +3.89, +0.31 and −6.80 percentage points. All eight OFF waveforms matched their detached originals. [Brightness seed 2 evidence](../receipts/A3/native-s0-music3-brightness-s2-development.json)
 
 ### Listening
 
