@@ -1,0 +1,324 @@
+{
+  "arm": "s0-vox-retained-raw64-timing",
+  "budget": 256,
+  "cases": {
+    "sleepy-dinner": {
+      "OFF": {
+        "expected_word_order_fraction": 1.0,
+        "integrity": "pass",
+        "native_patches": 21,
+        "pace": 1.0508216248317612,
+        "render_seed": 611193,
+        "sha256": "db18a9a9cee74bd5a2e2888bbf31a9222b1bdc868a69d2d23ac1a3d4cb80fea1",
+        "sidecar_sha256": "53cdf40fdb197c21e1f85cf438527ac294e3befbcb4d5b1ac436e44383c2b024",
+        "wer": 0.0,
+        "whisper": 0.14416093266367347,
+        "words": 12
+      },
+      "constant": {
+        "expected_word_order_fraction": 1.0,
+        "integrity": "pass",
+        "native_patches": 23,
+        "pace": 1.1249295969854831,
+        "render_seed": 611193,
+        "sha256": "54acdc7f224fd657c230101957687841d3eb22d86dc22c2395060eab9c4da103",
+        "sidecar_sha256": "8342276428f630fee41f3c65c7cdc3fa9088733e1a093200296b9e698669bb4c",
+        "wer": 0.0,
+        "whisper": 0.16200088635906562,
+        "words": 12
+      },
+      "early": {
+        "expected_word_order_fraction": 1.0,
+        "integrity": "pass",
+        "native_patches": 23,
+        "pace": 1.1378330018213911,
+        "render_seed": 611193,
+        "sha256": "060e08b9dd033114018ba9b9188af0d898722cc76aa2867681bf06b38b06fd9f",
+        "sidecar_sha256": "1955efea9e5ccb494ff4d356950723523642064593782eb0831a6eb29563cf44",
+        "wer": 0.0,
+        "whisper": 0.1796509929272534,
+        "words": 12
+      },
+      "late": {
+        "expected_word_order_fraction": 1.0,
+        "integrity": "pass",
+        "native_patches": 23,
+        "pace": 1.1378330018213911,
+        "render_seed": 611193,
+        "sha256": "c24fba35dd2ea08208e2c2d1eece0ab78649046b51facd6faf57b7d6ea880d51",
+        "sidecar_sha256": "5743a1064edad536bf6b4e6a9c34aa67ebffc0c6e66ed6671c1e8f7723751576",
+        "wer": 0.0,
+        "whisper": 0.17052052807179408,
+        "words": 12
+      }
+    },
+    "sleepy-park": {
+      "OFF": {
+        "expected_word_order_fraction": 1.0,
+        "integrity": "pass",
+        "native_patches": 22,
+        "pace": 0.8415671856782185,
+        "render_seed": 611197,
+        "sha256": "fe80b5c1d879df3ffcdc05c52ee865996860a840b41bc37239ef579a1af3ced7",
+        "sidecar_sha256": "1d6b66e71d74c31485a35acbfa3005ad212ae9776db7a02c20d475e605725cd6",
+        "wer": 0.0,
+        "whisper": 0.09165214333078331,
+        "words": 12
+      },
+      "constant": {
+        "expected_word_order_fraction": 1.0,
+        "integrity": "pass",
+        "native_patches": 22,
+        "pace": 0.9400072584914712,
+        "render_seed": 611197,
+        "sha256": "5106c5221506197f3d97b09ec2f5405e73ff4b0094ae137112da3fa1b9571519",
+        "sidecar_sha256": "5ecc62f374a70d7899a1415d02506024681f67da4f454564619855edffa1155b",
+        "wer": 0.0,
+        "whisper": 0.07522777147134307,
+        "words": 12
+      },
+      "early": {
+        "expected_word_order_fraction": 1.0,
+        "integrity": "pass",
+        "native_patches": 22,
+        "pace": 0.9400072584914712,
+        "render_seed": 611197,
+        "sha256": "65d340e0862880c54b79ceb2785c2693528152ec5700b0fe1593adfb122971ec",
+        "sidecar_sha256": "4dd1433498052a5c9dd059530436c307187e91b71e7b017d3c81d055f7859632",
+        "wer": 0.0,
+        "whisper": 0.07712808184126341,
+        "words": 12
+      },
+      "late": {
+        "expected_word_order_fraction": 1.0,
+        "integrity": "pass",
+        "native_patches": 22,
+        "pace": 0.9400072584914712,
+        "render_seed": 611197,
+        "sha256": "2b586c1d75aa88bcc7b7bb5542703a0741713c21951e1217206d35d4c121107e",
+        "sidecar_sha256": "976fa07832162ed58bdd8312fedb853398331d9901815209f981e56b8cf7c33b",
+        "wer": 0.0,
+        "whisper": 0.07328231873835533,
+        "words": 12
+      }
+    },
+    "sleepy-porch": {
+      "OFF": {
+        "expected_word_order_fraction": 1.0,
+        "integrity": "pass",
+        "native_patches": 27,
+        "pace": 1.2584609896100056,
+        "render_seed": 611191,
+        "sha256": "bbcaa11f08a3dd1855e3af567882ab1f68c579764c5e24ee7c8d2e0d56149954",
+        "sidecar_sha256": "c070940c696b8a37ecc4d6408cb79dbea3fedccf12d6029db6c2c437136dcb43",
+        "wer": 0.0,
+        "whisper": 0.10123280290903525,
+        "words": 13
+      },
+      "constant": {
+        "expected_word_order_fraction": 1.0,
+        "integrity": "pass",
+        "native_patches": 25,
+        "pace": 1.1939224684724346,
+        "render_seed": 611191,
+        "sha256": "b74196607e067e9366c29ecf6e4551d6f06d56d399d51fbae71ad0f0c925b581",
+        "sidecar_sha256": "476bcc3537defc8ddb8403185c7dd0adb97974b27ed30bfabd01253247131998",
+        "wer": 0.0,
+        "whisper": 0.10486503475053388,
+        "words": 13
+      },
+      "early": {
+        "expected_word_order_fraction": 1.0,
+        "integrity": "pass",
+        "native_patches": 26,
+        "pace": 1.2119409739751128,
+        "render_seed": 611191,
+        "sha256": "29b5b8530444afdfd4e42e601f2e188e73c90036a8a36301bee6e4d9e6b343a8",
+        "sidecar_sha256": "0566a1db0ca887d2c26e4ab5a16d4d6e1dd0f2ae116a151b75c852ac8e729c04",
+        "wer": 0.0,
+        "whisper": 0.12512125885823133,
+        "words": 13
+      },
+      "late": {
+        "expected_word_order_fraction": 1.0,
+        "integrity": "pass",
+        "native_patches": 26,
+        "pace": 1.1999647829283973,
+        "render_seed": 611191,
+        "sha256": "e3feb4eb02bebb3db40cdc759512cc2589d95d1897251ea4157adc503d18d03a",
+        "sidecar_sha256": "b0508d4da5e9cb164dd77f456213812617a904849e1a424bf685aecd689e83b5",
+        "wer": 0.0,
+        "whisper": 0.12937197888444874,
+        "words": 13
+      }
+    },
+    "sleepy-shop": {
+      "OFF": {
+        "expected_word_order_fraction": 1.0,
+        "integrity": "pass",
+        "native_patches": 18,
+        "pace": 0.7608058290337602,
+        "render_seed": 611199,
+        "sha256": "b9e2b9f73484b2af38d9df819f4d37671e29baf121e77b7fb6d3d0a347715713",
+        "sidecar_sha256": "69359cea243f3459e813928cde48a399418d4956c188c5d2ae9c7330964f8a64",
+        "wer": 0.0,
+        "whisper": 0.042556307810405536,
+        "words": 12
+      },
+      "constant": {
+        "expected_word_order_fraction": 1.0,
+        "integrity": "pass",
+        "native_patches": 18,
+        "pace": 0.7514160886839212,
+        "render_seed": 611199,
+        "sha256": "aebb21afdda4402d139ccea3a848fd4e8a68787d650b6fa1970e78ff7d774d6e",
+        "sidecar_sha256": "21fdb8d46afeaf3521e2c78c5f0b2373aa4a595ecc9982c69b30cc5ead830733",
+        "wer": 0.0,
+        "whisper": 0.04264267405188105,
+        "words": 12
+      },
+      "early": {
+        "expected_word_order_fraction": 0.9166666666666666,
+        "integrity": "pass",
+        "native_patches": 18,
+        "pace": 0.7419373447293773,
+        "render_seed": 611199,
+        "sha256": "a0c28b926bb144892d8c5165c52f5dc698f15323e89e2b3a7e2061bc44d5988b",
+        "sidecar_sha256": "ce7d013890db7ab7036bc43eb10ad283f153b421d72f66d096a17af1df3cf2e0",
+        "wer": 0.08333333333333333,
+        "whisper": 0.04367385559111536,
+        "words": 12
+      },
+      "late": {
+        "expected_word_order_fraction": 1.0,
+        "integrity": "pass",
+        "native_patches": 18,
+        "pace": 0.7514160886839212,
+        "render_seed": 611199,
+        "sha256": "12b105a5c38dc52df65a96168efe73ed0567d10b31649acf7cd0ad7282cf2675",
+        "sidecar_sha256": "8b30d8a911e006cd2f43c80e582fa5b208b182c61bee0e4f4d00ff2498038602",
+        "wer": 0.0,
+        "whisper": 0.04306192392530672,
+        "words": 12
+      }
+    }
+  },
+  "command": "python research/goal-A4/parse_run.py --archive \"$A4_VOX_ARCHIVE\"",
+  "completed": 64,
+  "core_commit": "52102e88c89056d7da44bf5df1b7d3ac28fe3ea9",
+  "current_product": {
+    "core_commit": "b1f780decc516808cfd3019d5e5b674457161f86",
+    "particlegan": "0.11.1"
+  },
+  "env": {
+    "device": "cpu PCM arithmetic only",
+    "host": "pop-os",
+    "python": "3.11.17"
+  },
+  "exit_code": 0,
+  "files": [
+    "docs/sleepy-raw64-shifted-six-native-eos.json",
+    "scheduled-strength-sleepy-raw64-confirmation-20261121.fxxixmvj/native-firsts.json",
+    "scheduled-strength-sleepy-raw64-confirmation-20261121.fxxixmvj/verified-result.json",
+    "sleepy-native48k-PG0101-dhalf-example256-v2/quarter-0064/train/training-result.json"
+  ],
+  "gpus": [],
+  "hosts": [
+    "dit"
+  ],
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "fb1f705e95702d31c4faeb0cbc2203db25ab6ee5a62417d3c6f4cb804c1225db",
+  "log_tail": [
+    "  \"renderer_product_commit\": \"481b66eb5546057f4318d13d651552565426f31d\",",
+    "  \"teacher_cache_sha256\": \"db2ff2bda521f8d21a1695edf71b4ea3c73c19cb4994a78c2612468f671c0696\",",
+    "  \"training_seed\": 7,",
+    "  \"verified_result_sha256\": \"3230a72ab8bdf443a540ca9ad08240a2e5a6bb71592d2bf4371c9a0ae1d1e535\"",
+    "}"
+  ],
+  "means": {
+    "constant": 0.024654945869891115,
+    "early": 0.03001573746590172,
+    "late": 0.029391375692858795
+  },
+  "notes": "A4_VOX_ARCHIVE points to the voxcpm2 experiment root. Log digest covers canonical parser stdout. These are original native clips with freshly recomputed PCM pacing and retained-ASR WER. The current product pin is reported separately from the renderer.",
+  "particlegan": "0.10.1",
+  "patch_profile": {
+    "OFF": [
+      0.0
+    ],
+    "constant": [
+      0.75
+    ],
+    "early": [
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.75
+    ],
+    "late": [
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.75
+    ]
+  },
+  "pr": null,
+  "pr_head_sha": null,
+  "product_commit": "c355cd9870eb650fd4831d2fd1686e512118e517",
+  "product_repo": "HyperGAN/voxcpm2-particle-sliders",
+  "public_evidence_sha256": "7046f80663a1c0363d40d3d209df7213984d5f2f0b9a7d893c39cc85045c412b",
+  "rank": 8,
+  "rates": [
+    0.012,
+    0.009000000000000001,
+    0.03
+  ],
+  "raw_sha256": "2f43ce750c03503a90a01423aa850d9b3c97edd6ca5e8ae515170546d655903e",
+  "reference_sha256": "4a3954efc564d156125e45f3479f2d0b61db0dcdb25a63cfaad9cc968eac048f",
+  "renderer_product_commit": "481b66eb5546057f4318d13d651552565426f31d",
+  "repo_sha": "cda7acf8d690b004da5026b9bc43f14c8c704788",
+  "seeds": [
+    7
+  ],
+  "started_at": "2026-12-01T15:36:11.063127+00:00",
+  "teacher_cache_sha256": "db2ff2bda521f8d21a1695edf71b4ea3c73c19cb4994a78c2612468f671c0696",
+  "test_file": null,
+  "training_seed": 7,
+  "training_seeds": [
+    7
+  ],
+  "verified_result_sha256": "3230a72ab8bdf443a540ca9ad08240a2e5a6bb71592d2bf4371c9a0ae1d1e535",
+  "wall_seconds": 4.199,
+  "workstream": "A4"
+}

@@ -1,0 +1,59 @@
+# Speech slider qualification
+
+## Scope
+
+VoxCPM2 Sleepy changes delivery while preserving the spoken words and speaker. The second concept is whispered delivery. The original eager cached sampler emits mono 48 kHz audio to native EOS with 10 Euler steps and CFG 2.0. Sophon's original two-device speech path is the transfer target.
+
+### Scorer
+
+Pacing is the natural log of active seconds. The instrument measures 20 ms blocks above −30 dB relative to their 90th-percentile nonzero power. Compare matched ON minus OFF only at equal ASR word count. Integrity uses ordered word coverage ≥0.80. WER uses word-level edit distance divided by reference words. Equal word counts do not guarantee a correct transcription.
+
+The prospective whispered-delivery proxy is one minus median normalized frame periodicity over active speech in the 90–400 Hz lag range. Stage 4 requires listening. WavLM Base Plus SV is pinned at `feb593a6c23c1cc3d9510425c29b0a14d2b07b1e`. Use cosine on same-utterance ON/OFF embeddings, a threshold capped at 0.85 midway between same- and different-speaker OFF means, and ≥14 correct decisions on 16 preregistered pairs. Naturalness is unmeasured. [Scoring and panels](https://github.com/HyperGAN/voxcpm2-particle-sliders/tree/c355cd9870eb650fd4831d2fd1686e512118e517/research/goal-A4)
+
+## Baseline
+
+The Sleepy timing reference is one DiT-only, rank-8 RAW at update 64 of a 256-update horizon, seed 7, G 0.012, D 0.009000000000000001 and bank 0.03. Its original core is `52102e88c89056d7da44bf5df1b7d3ac28fe3ea9` with ParticleGAN 0.10.1. Its frozen cache SHA-256 is `db2ff2bda521f8d21a1695edf71b4ea3c73c19cb4994a78c2612468f671c0696`. Its RAW SHA-256 is `2f43ce750c03503a90a01423aa850d9b3c97edd6ca5e8ae515170546d655903e`. The current product uses core `b1f780decc516808cfd3019d5e5b674457161f86` and ParticleGAN 0.11.1. The historical eight learning-rate settings and the older RAW32 zero tie retain their original budgets and cohorts.
+
+The original four-utterance confirmation supplies A4 development evidence. It used one reference voice. The mean shifted-profile gain was +0.030016. Between-training-seed `sd_base` and the A4 held-out score remain unmeasured.
+
+## Recommended recipe
+
+At this checkpoint, **nothing beat the default** under A4's three-training-seed, speaker-preserving confirmation rule. Keep the existing replay setting for the tested Sleepy RAW64. For one call to `eos_patch_schedule`, pass `[0.75]*6 + [0.80]*6 + [0.70]*6 + [0.75]`. The final value repeats to native EOS. The source establishes this product-specific replay and makes no general release claim. [Product evidence](https://github.com/HyperGAN/voxcpm2-particle-sliders/blob/c117ec870f1b9d4faa06c22b6be6d59483ce977c/docs/sleepy-raw64-shifted-six-native-eos.json)
+
+## Native receipts
+
+Every row below is development on historical RAW64 at seed 7. Each mean gives four utterances equal weight. All 16 WAVs, native sidecars, archived independent ASR firsts, adapter and cache passed SHA-256 verification. The shared OFF mean WER was 0. Speaker similarity is pending independent calibration. [A4-native-s0-vox-retained-raw64-timing](../receipts/A4/retained-s0-vox-raw64.json)
+
+| Split | Patch profile | Mean gain over OFF | Speech integrity | Mean WER |
+|---|---|---:|---|---:|
+| Development | Constant 0.75 | +0.024655 | 4/4 | 0 |
+| Development | Shifted early | +0.030016 | 4/4 | 0.020833 |
+| Development | Shifted late | +0.029391 | 4/4 | 0 |
+
+Shifted early beat constant on two utterances, tied on one and fell on one. Its +0.005361 aggregate advantage is smaller than the minimum +0.01 required by A4. Its WER increase over constant also exceeds 0.02 absolute. Stage 2 compares candidates to shifted early. None of these rows qualifies a replacement. The legacy two-prompt clock/window panel excluded the clock across all arms because OFF missed the transcript threshold. The surviving window case tied across the three profiles.
+
+### Listening
+
+The held-out blind session requires 24 randomized same-seed comparisons with the intended clip in each position 12 times. A listener must identify the intended direction on ≥10/12 in each position. No stage-4 finalist or listening result exists.
+
+## Interaction check
+
+Single-component gains and a factorial winner have not been measured on the held-out A4 panel.
+
+verdict: n/a (no winner)
+
+## OFF and strength
+
+The original per-patch sidecars bind the two shifted schedules and constant to the same RAW. Fresh comparisons of all-zero scheduling against native OFF and half-strength against full strength are in progress. Four render seeds across different utterances do not estimate variation across training seeds.
+
+## Secondary and transfer
+
+Sophon requires its 32/32 physical placement and a live execution owner. Its captured RAW32 laughter comparison used a single utterance and an unqualified trait observer. The A4 two-GPU entry is separate from those earlier results. VoxCPM2 whispered delivery provides the second concept.
+
+## Tried and rejected
+
+The archived constant and reversed schedules fell below the shifted reference on the four-utterance mean. The native cached-prefix CFP and CLABS gates had negative signed pacing gain against OFF in their own four-utterance study. Fitted S-PSR editing at RAW strength zero is outside A4's trained-slider route. [Product comparison](https://github.com/HyperGAN/voxcpm2-particle-sliders/blob/c117ec870f1b9d4faa06c22b6be6d59483ce977c/docs/sleepy-raw64-cached-prefix-heldout.json)
+
+## Open questions
+
+The pinned reference bundle contains one speaker. A separately identified panel uses independently synthesized voices, with distinct development and held-out identities. Published host budgets are 60 GiB on one GPU for current Vox training and 56/66 GiB on two for Sophon speech. The A4 host has two 49,140 MiB cards. Native inference on saved adapters can proceed under the existing owner when its live caps and floors admit it. Three-seed current-cohort training, factor screening, held-out confirmation and listener evidence remain open.
