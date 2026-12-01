@@ -47,6 +47,8 @@ class LedgerTests(unittest.TestCase):
         for field, invalid in (("claim", None), ("seat", "bad"), ("admissibility", "bad"),
                                ("verdict", "yes"), ("applications", ["film"]), ("disposition", "keep"),
                                ("pr_action", "keep_open"), ("reproduced.receipt", "missing.json"),
+                               ("chain", {"depends_on": "12"}), ("sources", "R1-4"),
+                               ("variant", "wrong status"), ("notes", {}),
                                ("workstream", "R2"), ("head_sha", "abc"), ("id", "incoming-20260101-toy")):
             with self.subTest(field=field):
                 value = copy.deepcopy(self.entry)

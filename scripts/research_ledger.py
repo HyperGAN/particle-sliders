@@ -39,6 +39,31 @@ def words(value):
     return isinstance(value, str) and value.strip()
 
 
+def check_metadata(entry):
+    for key in ("paper", "variant", "production_check", "pr_action_approved", "notes", "question"):
+        value = entry.get(key)
+        require(value is None or isinstance(value, str), f"{key} must be text or null")
+    chain = entry.get("chain")
+    if chain is not None:
+        require(isinstance(chain, dict), "chain must be an object")
+        parents = chain.get("depends_on")
+        require(isinstance(parents, list) and all(type(n) is int and n > 0 for n in parents),
+                "chain.depends_on must be an array of PR numbers")
+        successor = chain.get("superseded_by")
+        require(successor is None or (type(successor) is int and successor > 0),
+                "chain.superseded_by must be a PR number or null")
+    if entry["disposition"] == "superseded":
+        require(chain and chain.get("superseded_by"), "superseded needs a successor PR")
+    if entry.get("sources") is not None:
+        sources = entry["sources"]
+        require(isinstance(sources, list) and all(words(source) for source in sources),
+                "sources must be an array of ledger IDs")
+    if entry.get("reassign") is not None:
+        member(entry["reassign"], WORKSTREAMS, "reassign owner")
+    if entry["admissibility"] != "admissible_variant":
+        require(entry.get("variant") is None, "variant must be null unless admissibility is admissible_variant")
+
+
 def check_receipt(value, path, incoming):
     require(words(value), "missing receipt path")
     ref = Path(value)
@@ -72,6 +97,7 @@ def check_runs(entry, path, incoming):
     require(isinstance(run.get("values"), dict), "values must be an object")
     if incoming or entry["verdict"] != "not_validated":
         require(words(run.get("threshold")), "missing threshold")
+        require(words(run.get("metric")), "missing metric")
     if entry["verdict"] == "not_validated":
         require(run["at_head"] == "not_run", "not_validated requires at_head not_run")
         if entry["pr"] is not None:
@@ -143,6 +169,7 @@ def validate_entry(entry, path, in_flight):
         require(entry["pr_action"] == "none", "non-PR entries and reassignments require pr_action none")
     if entry["pr_action"] == "merge":
         require(entry["disposition"] == "merge_as_is", "merge requires merge_as_is")
+    check_metadata(entry)
     check_runs(entry, path, incoming)
 
 
