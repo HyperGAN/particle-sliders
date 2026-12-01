@@ -112,4 +112,3 @@ def pytest_sessionfinish(session, exitstatus):
     rows = [seed_metrics(toy, int(os.environ["R3_PR"]), seed) for seed in toy.SEEDS]
     values = {key: [float(row[key]) for row in rows] for key in rows[0]}
     print("R3_METRICS " + json.dumps(values, sort_keys=True, allow_nan=False))
-

@@ -25,4 +25,3 @@ env CUDA_VISIBLE_DEVICES='' OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THR
 - `python research/toys/R3/audit_admission.py /path/to/clean/main` runs the shipped `TeacherAdmission` policy on measured-score fixtures. Each slot has one candidate. Relaxation triggers the caller's published reconsideration rule.
 - `python research/toys/R3/audit_coherence.py` measures the preregistered 0.80 full-vector cutoff on matched bad, clean and harmless heterogeneous updates. The readout can detect dispersion without telling whether it changes the outcome.
 - `readouts.py` represents a reference panel by candidate-minus-reference category vectors. Take the minimum reference rate for each category before median-centering. Applying a minimum to the final scalar statistics gives a different rule. Quoting the mixture ceiling requires the independently known clean disparity.
-

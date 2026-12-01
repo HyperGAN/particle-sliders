@@ -64,4 +64,3 @@ def cross_state_alignment(update_vectors):
 def profile_cosine(displacement, basis, bad_profile):
     """R3-287. Cosine in the fixed trait basis whose columns span the monitor space."""
     return _cosine(np.asarray(basis).T @ displacement, bad_profile)
-

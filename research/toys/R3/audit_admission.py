@@ -51,4 +51,3 @@ if __name__ == "__main__":
         for minimum in (0.35, 0.65) for size in (4, 8, 16) for pool in ("mixed", "hard")
     ]
     print(json.dumps(result, sort_keys=True))
-

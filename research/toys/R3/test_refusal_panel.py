@@ -53,4 +53,3 @@ def test_panel_separates_concentration():
     assert paired.sum() >= 4
     assert good.max() <= MAX_SEED_FALSE_BLOCK
     assert np.all(good.mean(axis=1) <= MAX_POOLED_FALSE_BLOCK)
-
