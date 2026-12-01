@@ -28,4 +28,3 @@ CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS
 ```
 
 Append `--five-seeds` for the widened run. The receipt records the measured dependency versions and log hash. JUnit totals and exact metrics can be compared across independent reruns. Wall time, filenames in temporary worktrees and log hashes can differ.
-

@@ -63,4 +63,3 @@ def test_receiver_fit():
     assert max(r["no_depth_difference"] for r in rows) <= NO_DEPTH_TOLERANCE
     assert sum(r["receiver"] - r["base"] >= MIN_IMPROVEMENT for r in rows) >= MIN_WINS
     assert max(r["untouched_difference"] for r in rows) <= UNTOUCHED_TOLERANCE
-

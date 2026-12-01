@@ -49,4 +49,3 @@ def test_agreement_pick(tmp_path):
     assert sum(r["oracle"] - r["agreement"] <= MAX_ORACLE_GAP for r in rows) >= MIN_WINS
     assert mean(r["agreement"] - r["constant"] for r in rows) >= MIN_IMPROVEMENT
     assert mean(r["shuffled"] - r["constant"] for r in rows) <= SHUFFLED_MARGIN
-

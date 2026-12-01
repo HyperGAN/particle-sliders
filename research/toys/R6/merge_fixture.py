@@ -77,4 +77,3 @@ class Receiver:
 
 def dense_factors(deltas):
     return [(delta, torch.eye(delta.shape[1], dtype=delta.dtype)) for delta in deltas]
-

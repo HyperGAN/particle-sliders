@@ -57,4 +57,3 @@ def test_retained_gain(tmp_path):
     assert means["average"] > means["sum"]
     assert max(means["ties"], means["dare"]) <= means["average"] + CONTROL_MARGIN
     assert max(max(r["random"]) for r in rows) < NULL_LIMIT
-

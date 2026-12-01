@@ -65,4 +65,3 @@ def test_overlap(tmp_path):
     assert sum(r["metric"] >= MIN_RHO for r in rows) >= MIN_WINS
     assert mean(r["metric"] - r["euclidean"] for r in rows) >= MIN_MARGIN
     assert max(r["mismatch"] for r in rows) <= MAX_WRONG_RHO
-
