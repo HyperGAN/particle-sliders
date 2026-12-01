@@ -114,6 +114,7 @@ Both fixed development sentinels receive OFF and shifted ON. The delivery proxy 
 | 1 | 32 | 4/4 | +0.00559 | 0.09091 | 11,388 MiB / 10.87 GiB | `3e6db0d9546e` | [Quarter 32](../receipts/A4/native-s0-vox-whispered-s1-q32.json) |
 | 1 | 48 | 4/4 | +0.00295 | 0.09091 | 11,388 MiB / 10.12 GiB | `b935561eabaf` | [Quarter 48](../receipts/A4/native-s0-vox-whispered-s1-q48.json) |
 | 1 | 64 | 4/4 | -0.00905 | 0.09091 | 11,388 MiB / 10.47 GiB | `acc32789a22f` | [Quarter 64](../receipts/A4/native-s0-vox-whispered-s1-q64.json) |
+| 2 | 16 | 4/4 | +0.01899 | 0.09091 | 11,388 MiB / 10.62 GiB | `c5d6f89a3816` | [Quarter 16](../receipts/A4/native-s0-vox-whispered-s2-q16.json) |
 
 ### Whispered delivery RAW64 development
 
