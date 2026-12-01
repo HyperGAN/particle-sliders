@@ -11,6 +11,7 @@ import sys
 REPO = "HyperGAN/particle-sliders"
 LOG = Path("docs/research/intake/routing.tsv")
 W2 = Path("docs/research/ledger/W2.jsonl")
+NON_PAPERS = Path("docs/research/receipts/W2/non-paper.json")
 OWNERS = ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "A1", "A2", "A3", "A4", "A5", "A6",
           "W0", "W1", "T1"]
 HANDOFF_PR = 411
@@ -42,6 +43,11 @@ def open_prs():
 def fingerprint(pr):
     opening = [line.strip() for line in (pr["body"] or "").splitlines() if line.strip()][:4]
     return pr["head"]["sha"], pr["base"]["ref"], pr["base"]["sha"], opening
+
+
+def reviewed_non_papers(prs, reviews):
+    reviewed = {(r["pr"], r["head_sha"], r["base_ref"]) for r in reviews}
+    return {p["number"] for p in prs if (p["number"], p["head"]["sha"], p["base"]["ref"]) in reviewed}
 
 
 def candidates(prs, inventory, rows, checked):
@@ -121,7 +127,8 @@ def main():
         if receipt.get("submission"):
             checked[e["pr"]] = fingerprint(receipt["submission"])
     prs = list(open_prs())
-    pending, recheck = candidates(prs, inventory, rows, checked)
+    non_papers = reviewed_non_papers(prs, json.loads(NON_PAPERS.read_text()))
+    pending, recheck = candidates((p for p in prs if p["number"] not in non_papers), inventory, rows, checked)
     overrides = dict(ref.split("=", 1) for ref in args.owner_ref)
     changes = list(transfers(inventory, rows, owner_entries(args.base_ref, overrides)))
     if args.apply_reassignments and changes:
@@ -130,7 +137,7 @@ def main():
             writer = csv.writer(f, delimiter="\t", lineterminator="\n")
             writer.writerows((*row, now) for row in changes)
     summary = {"open_prs": len(prs), "inventory": len(inventory),
-               "handoff_exception": HANDOFF_PR, "unrouted": pending,
+               "handoff_exception": HANDOFF_PR, "reviewed_non_papers": sorted(non_papers), "unrouted": pending,
                "recheck_submissions": recheck, "reassignments": changes}
     print(json.dumps(summary, indent=2))
     return int(bool(pending or recheck or (changes and not args.apply_reassignments)))

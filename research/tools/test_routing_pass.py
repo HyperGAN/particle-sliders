@@ -1,6 +1,6 @@
 import unittest
 
-from routing_pass import candidates, fingerprint, transfers
+from routing_pass import candidates, fingerprint, reviewed_non_papers, transfers
 
 
 def pull(number, ref, sha="a", body="", base="develop"):
@@ -9,6 +9,17 @@ def pull(number, ref, sha="a", body="", base="develop"):
 
 
 class RoutingTests(unittest.TestCase):
+    def test_non_paper_review_only_covers_its_pr_head_and_target(self):
+        reviews = [{"pr": 447, "head_sha": "a", "base_ref": "main"}]
+        for pr, expected in (
+            (pull(447, "maintenance", sha="a", base="main"), {447}),
+            (pull(447, "maintenance", sha="b", base="main"), set()),
+            (pull(447, "maintenance", sha="a", base="develop"), set()),
+            (pull(448, "maintenance", sha="a", base="main"), set()),
+        ):
+            with self.subTest(pr=pr):
+                self.assertEqual(reviewed_non_papers([pr], reviews), expected)
+
     def test_scope_and_changed_heads(self):
         prs = [pull(407, "old"), pull(409, "reviewed"), pull(410, "new-head"), pull(411, "handoff"),
                pull(413, "goal/coordinator"), pull(414, "new"), pull(415, "inventoried")]

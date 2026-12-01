@@ -1,0 +1,13 @@
+[
+  {
+    "pr": 447,
+    "title": "Upgrade Accelerate in the Vibe text engine",
+    "url": "https://github.com/HyperGAN/particle-sliders/pull/447",
+    "head_sha": "c6845d376c7de7cb22808b515011837405cf36fa",
+    "base_ref": "main",
+    "merge_base": "4f3ffe1edac4c20fbcc8fd1fd1cf553cc869e358",
+    "changed_files": ["packages/particle-sliders-vibe/pyproject.toml"],
+    "reason": "Dependency maintenance. The only edit changes the Vibe text-engine Accelerate pin from 1.14.0 to 1.16.0.",
+    "reviewed_at": "2026-12-01T17:45:00Z"
+  }
+]

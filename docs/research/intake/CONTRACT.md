@@ -22,6 +22,8 @@ W2 reviews the base, directory, added files, PR opening lines, ledger, formulati
 
 Central `goal/<ID>-*` and product `research/goal-<ID>-*` PRs belong to their workstream and are exempt. The original handoff #411 and its integration PR #413 are coordination documents.
 
+W2 inspects unfamiliar branches, including maintenance branches. For a confirmed non-paper PR, record the reviewed head, target, changed files and reason in the [non-paper review log](../receipts/W2/non-paper.json). A new commit or a new target returns the PR to the intake queue.
+
 ## Run a routing pass
 
 Fetch the base and the workstreams' `goal/*-ledger` refs, then run `python research/tools/routing_pass.py`. During this batch use `--inventory-ref abffb064f9263393e908577e3cdc576916cfff4e` for the handoff snapshot. The command paginates open PRs, compares live heads, bases and opening fields with intake receipts, and reads each owner's ledger. Review its proposed transfers and apply them with `--apply-reassignments`. For a simultaneous workstream with a verified local commit, `--owner-ref ID=REF` pins its source for the pass.
