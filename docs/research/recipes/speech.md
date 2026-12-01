@@ -53,6 +53,18 @@ Each development quarter uses two fixed text/speaker pairs. Both receive OFF and
 | 1 | 48 | 4/4 | +0.02453 | 0.04545 | 11,388 MiB / 10.46 GiB | `6a4da168470a` | [Quarter 48](../receipts/A4/native-s0-vox-current-s1-q48.json) |
 | 1 | 64 | 4/4 | +0.07890 | 0.04545 | 11,388 MiB / 10.58 GiB | `3448cc189e3c` | [Quarter 64](../receipts/A4/native-s0-vox-current-s1-q64.json) |
 
+### Current RAW64 development
+
+Each trained RAW uses the same 16 development cases. Mean pacing is the signed change from OFF over eligible, equal-word-count pairs. Integrity, WER and speaker cosine use the common baseline-eligible cases.
+
+| Seed | Arm | Mean pacing | Matched pairs | Integrity | WER | Speaker cosine | Receipt |
+|---:|---|---:|---:|---:|---:|---:|---|
+| 1 | early | +0.04057 | 14 | 15/15 | 0.09165 | 0.97883 | [Evidence](../receipts/A4/native-s2-vox-sleepy-early-s1.json) |
+| 1 | half | +0.01183 | 14 | 15/15 | 0.09104 | 0.98170 | [Evidence](../receipts/A4/native-s2-vox-sleepy-half-s1.json) |
+| 1 | constant | +0.03494 | 14 | 14/15 | 0.09226 | 0.97889 | [Evidence](../receipts/A4/native-s2-vox-sleepy-constant-s1.json) |
+| 1 | zero | -0.00098 | 15 | 15/15 | 0.09104 | 0.99954 | [Evidence](../receipts/A4/native-s2-vox-sleepy-zero-s1.json) |
+| 1 | second-off | +0.00044 | 13 | 14/15 | 0.08559 | 0.96106 | [Evidence](../receipts/A4/native-s2-vox-sleepy-second-off-s1.json) |
+
 ### Listening
 
 The held-out blind session requires 24 randomized same-seed comparisons with the intended clip in each position 12 times. A listener must identify the intended direction on ≥10/12 in each position. No stage-4 finalist or listening result exists.
