@@ -1,0 +1,138 @@
+{
+  "workstream": "R6",
+  "pr": 402,
+  "kind": "mutation",
+  "command": "cd /ml2/particlesliders-working/pr411-goals/R6 && cp -R /ml2/particlesliders-working/pr411-goals/R6/research/toys/R6 /tmp/goal-R6/solver-logs/402-mutation/fixture && python -c 'from pathlib import Path;p=Path('\"'\"'/tmp/goal-R6/solver-logs/402-mutation/fixture/merge_fixture.py'\"'\"');p.write_text(p.read_text().replace('\"'\"'gain = torch.full((count,), spill)'\"'\"','\"'\"'gain = torch.ones(count)'\"'\"'))' && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 RESEARCH_METRICS_DIR=/tmp/goal-R6/solver-logs/402-mutation/metrics nice -n 10 taskset -c 5 timeout 120 /tmp/goal-R6/env-main/bin/python -m pytest -q -s /tmp/goal-R6/solver-logs/402-mutation/fixture/test_agreement_scale_pick.py -p no:cacheprovider --junitxml=/tmp/goal-R6/solver-logs/402-mutation.xml",
+  "repo_sha": "7c4d79526944208c67132b8e81ab4d378adcf469",
+  "pr_head_sha": "8f90220c39744432a28aaca35d3d38034e63755d",
+  "test_file": "research/toys/R6/test_agreement_scale_pick.py",
+  "env": {
+    "python": "3.11.17",
+    "device": "cpu",
+    "host": "pop-os",
+    "torch": "2.14.1+cu130",
+    "particlegan": "0.12.0",
+    "particle-sliders-core": "0.15.5",
+    "pytest": "9.1.1",
+    "numpy": "1.26.4",
+    "scipy": "1.16.0"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "exit_code": 1,
+  "wall_seconds": 10.452,
+  "junit": {
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "per_seed": [
+      {
+        "seed": 0,
+        "pick": 1.0,
+        "shuffled_pick": 1.0,
+        "oracle_pick": 1.0,
+        "agreement": 1.0006145902505266,
+        "shuffled": 1.0006145902505266,
+        "oracle": 1.0006145902505266,
+        "constant": 1.0006145902505266
+      },
+      {
+        "seed": 1,
+        "pick": 1.0,
+        "shuffled_pick": 1.0,
+        "oracle_pick": 1.0,
+        "agreement": 1.0005378605245656,
+        "shuffled": 1.0005378605245656,
+        "oracle": 1.0005378605245656,
+        "constant": 1.0005378605245656
+      },
+      {
+        "seed": 2,
+        "pick": 1.0,
+        "shuffled_pick": 1.0,
+        "oracle_pick": 1.0,
+        "agreement": 1.000341232498529,
+        "shuffled": 1.000341232498529,
+        "oracle": 1.000341232498529,
+        "constant": 1.000341232498529
+      },
+      {
+        "seed": 3,
+        "pick": 1.0,
+        "shuffled_pick": 1.0,
+        "oracle_pick": 1.0,
+        "agreement": 1.0001023256675434,
+        "shuffled": 1.0001023256675434,
+        "oracle": 1.0001023256675434,
+        "constant": 1.0001023256675434
+      },
+      {
+        "seed": 4,
+        "pick": 1.0,
+        "shuffled_pick": 1.0,
+        "oracle_pick": 1.0,
+        "agreement": 1.00029318638831,
+        "shuffled": 1.00029318638831,
+        "oracle": 1.00029318638831,
+        "constant": 1.00029318638831
+      }
+    ]
+  },
+  "log_sha256": "4531aa115dcdf3d8506814b384106ff695fbac3685f0b9f5e8f7a78240caccc6",
+  "log_tail": [
+    "",
+    "    def test_agreement_pick(tmp_path):",
+    "        rows = []",
+    "        for seed in SEEDS:",
+    "            host = Receiver(seed)",
+    "            reference = average(merge, tmp_path / \"scale-reference\", host)",
+    "            grid = {}",
+    "            for gamma in GRID:",
+    "                up, down = merge_factors(merge, tmp_path / \"grid\", host.factors, gamma)",
+    "                if gamma == 1:",
+    "                    assert torch.equal(up, reference[0]) and torch.equal(down, reference[1])",
+    "                delta = up @ down",
+    "                grid[gamma] = (agreement(host, delta, 0), agreement(host, delta, 1),",
+    "                               mean(host.retention(delta)))",
+    "            chosen = max(GRID, key=lambda g: grid[g][0])",
+    "            shuffled = max(GRID, key=lambda g: grid[g][1])",
+    "            oracle = max(GRID, key=lambda g: grid[g][2])",
+    "            rows.append(dict(seed=seed, pick=chosen, shuffled_pick=shuffled, oracle_pick=oracle,",
+    "                             agreement=grid[chosen][2], shuffled=grid[shuffled][2],",
+    "                             oracle=grid[oracle][2], constant=grid[1][2]))",
+    "        record(\"R6-402\", rows)",
+    "        assert sum(r[\"oracle\"] - r[\"agreement\"] <= MAX_ORACLE_GAP for r in rows) >= MIN_WINS",
+    ">       assert mean(r[\"agreement\"] - r[\"constant\"] for r in rows) >= MIN_IMPROVEMENT",
+    "E       assert 0.0 >= 0.02",
+    "E        +  where 0.0 = mean(<generator object test_agreement_pick.<locals>.<genexpr> at 0x7817a631e420>)",
+    "",
+    "research/toys/R6/test_agreement_scale_pick.py:50: AssertionError",
+    "=============================== warnings summary ===============================",
+    "research/toys/R6/test_merge_scale.py:10",
+    "  /ml2/particlesliders-working/pr411-goals/R6/research/toys/R6/test_merge_scale.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html",
+    "    pytestmark = pytest.mark.research",
+    "",
+    "research/toys/R6/test_agreement_scale_pick.py:11",
+    "  /ml2/particlesliders-working/pr411-goals/R6/research/toys/R6/test_agreement_scale_pick.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html",
+    "    pytestmark = pytest.mark.research",
+    "",
+    "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+    "=========================== short test summary info ============================",
+    "FAILED ../../../../tmp/goal-R6/solver-logs/402-mutation/fixture/test_agreement_scale_pick.py::test_agreement_pick",
+    "1 failed, 2 warnings in 4.30s"
+  ],
+  "started_at": "2026-12-01T15:27:35.028112+00:00",
+  "mutation": {
+    "file": "merge_fixture.py",
+    "before": "gain = torch.full((count,), spill)",
+    "after": "gain = torch.ones(count)"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "workstream": "R6",
+  "pr": 403,
+  "kind": "mutation",
+  "command": "cd /ml2/particlesliders-working/pr411-goals/R6 && cp -R /ml2/particlesliders-working/pr411-goals/R6/research/toys/R6 /tmp/goal-R6/solver-logs/403-mutation/fixture && python -c 'from pathlib import Path;p=Path('\"'\"'/tmp/goal-R6/solver-logs/403-mutation/fixture/test_data_metric_overlap.py'\"'\"');p.write_text(p.read_text().replace('\"'\"'1., 1., 0.003, 0.003, 0.001, 0.001'\"'\"','\"'\"'1., 1., 1., 1., 1., 1.'\"'\"'))' && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 RESEARCH_METRICS_DIR=/tmp/goal-R6/solver-logs/403-mutation/metrics nice -n 10 taskset -c 5 timeout 120 /tmp/goal-R6/env-main/bin/python -m pytest -q -s /tmp/goal-R6/solver-logs/403-mutation/fixture/test_data_metric_overlap.py -p no:cacheprovider --junitxml=/tmp/goal-R6/solver-logs/403-mutation.xml",
+  "repo_sha": "7c4d79526944208c67132b8e81ab4d378adcf469",
+  "pr_head_sha": "14780cdb0edb0cb494445371aa13e99076e153cc",
+  "test_file": "research/toys/R6/test_data_metric_overlap.py",
+  "env": {
+    "python": "3.11.17",
+    "device": "cpu",
+    "host": "pop-os",
+    "torch": "2.14.1+cu130",
+    "particlegan": "0.12.0",
+    "particle-sliders-core": "0.15.5",
+    "pytest": "9.1.1",
+    "numpy": "1.26.4",
+    "scipy": "1.16.0"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "exit_code": 1,
+  "wall_seconds": 20.703,
+  "junit": {
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "per_seed": [
+      {
+        "seed": 0,
+        "orthogonal_cos": 0.0,
+        "orthogonal_interference": 0.015264332294464111,
+        "euclidean": 0.9990380660479382,
+        "metric": 0.9975274725274724,
+        "mismatch": 0.9971153846153845
+      },
+      {
+        "seed": 1,
+        "orthogonal_cos": 0.0,
+        "orthogonal_interference": 0.004392504692077637,
+        "euclidean": 0.9986257326261999,
+        "metric": 0.9987179487179487,
+        "mismatch": 0.9970695970695969
+      },
+      {
+        "seed": 2,
+        "orthogonal_cos": 0.0,
+        "orthogonal_interference": 0.007938504219055176,
+        "euclidean": 0.9986257326261999,
+        "metric": 0.9987637362637363,
+        "mismatch": 0.9963369963369962
+      },
+      {
+        "seed": 3,
+        "orthogonal_cos": 0.0,
+        "orthogonal_interference": 0.012114346027374268,
+        "euclidean": 0.9983737510906929,
+        "metric": 0.9983974358974358,
+        "mismatch": 0.9982600732600732
+      },
+      {
+        "seed": 4,
+        "orthogonal_cos": 0.0,
+        "orthogonal_interference": 0.01231318712234497,
+        "euclidean": 0.9989006215740256,
+        "metric": 0.9964743589743588,
+        "mismatch": 0.9992216117216116
+      }
+    ]
+  },
+  "log_sha256": "39e1a9d33c1d7ea1f43fde62c5769757eb539a10c8248a6a47937842c36e9a70",
+  "log_tail": [
+    "    def test_overlap(tmp_path):",
+    "        rows = []",
+    "        for seed in SEEDS:",
+    "            rng = torch.Generator().manual_seed(6300 + seed)",
+    "            # Three independent two-dimensional planes. Deployment observes the",
+    "            # first most strongly; the unrelated calibration set observes the second.",
+    "            scale = torch.tensor([1., 1., 1., 1., 1., 1.])",
+    "            cal = torch.randn(1024, 6, generator=rng) * scale",
+    "            held = torch.randn(2048, 6, generator=rng) * scale",
+    "            wrong = torch.randn(1024, 6, generator=rng) * scale.roll(2)",
+    "            up = torch.randn(5, 1, generator=rng)",
+    "            v1 = torch.tensor([1., 0, 0, 0, 1., 0])",
+    "            v2 = torch.tensor([1., 0, 0, 0, -1., 0])",
+    "            orthogonal = measure(tmp_path, up, v1, v2, cal, held, wrong)",
+    "            family = []",
+    "            for a, b, c in product((0.1, 0.35, 0.6, 0.85), repeat=3):",
+    "                # Raw weight angle is dominated by plane three. Independently vary",
+    "                # its angle and both calibration angles in a balanced factorial.",
+    "                v1 = torch.tensor([1., 0, 1., 0, 6., 0])",
+    "                v2 = torch.tensor([a, (1-a*a)**0.5, b, (1-b*b)**0.5, 6*c, 6*(1-c*c)**0.5])",
+    "                family.append(measure(tmp_path, up, v1, v2, cal, held, wrong))",
+    "            euclidean, metric, mismatch, interference = zip(*family)",
+    "            rho = lambda values: float(spearmanr(values, interference).statistic)",
+    "            rows.append(dict(seed=seed, orthogonal_cos=orthogonal[0], orthogonal_interference=orthogonal[3],",
+    "                             euclidean=rho(euclidean), metric=rho(metric), mismatch=rho(mismatch)))",
+    "        record(\"R6-403\", rows)",
+    ">       assert all(r[\"orthogonal_cos\"] < 1e-6 and r[\"orthogonal_interference\"] >= MIN_INTERFERENCE for r in rows)",
+    "E       assert False",
+    "E        +  where False = all(<generator object test_overlap.<locals>.<genexpr> at 0x7a4d10bc4ee0>)",
+    "",
+    "/tmp/goal-R6/solver-logs/403-mutation/fixture/test_data_metric_overlap.py:64: AssertionError",
+    "=============================== warnings summary ===============================",
+    "../../../../tmp/goal-R6/solver-logs/403-mutation/fixture/test_data_metric_overlap.py:12",
+    "  /tmp/goal-R6/solver-logs/403-mutation/fixture/test_data_metric_overlap.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html",
+    "    pytestmark = pytest.mark.research",
+    "",
+    "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+    "=========================== short test summary info ============================",
+    "FAILED ../../../../tmp/goal-R6/solver-logs/403-mutation/fixture/test_data_metric_overlap.py::test_overlap",
+    "1 failed, 1 warning in 11.04s"
+  ],
+  "started_at": "2026-12-01T15:27:45.485788+00:00",
+  "mutation": {
+    "file": "test_data_metric_overlap.py",
+    "before": "1., 1., 0.003, 0.003, 0.001, 0.001",
+    "after": "1., 1., 1., 1., 1., 1."
+  }
+}

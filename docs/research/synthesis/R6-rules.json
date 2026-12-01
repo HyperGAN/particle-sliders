@@ -1,0 +1,53 @@
+[
+  {
+    "id": "R6.rule-1",
+    "rule": "Compare averaging-equivalent strengths (1/k per source) with the all-ones rack on held-out source concepts.",
+    "seat": "merge",
+    "provider": "particle_slider_merging.lora.merge",
+    "status": "solver",
+    "ledger_ids": [
+      "R6-311",
+      "R6-307",
+      "R6-308"
+    ],
+    "solver_receipt": "docs/research/receipts/R6/311-solver.json",
+    "native_receipts": []
+  },
+  {
+    "id": "R6.rule-2",
+    "rule": "Choose one rack-wide gamma by expert agreement on each component's own unlabeled inputs.",
+    "seat": "merge",
+    "provider": "particle_slider_merging.lora.merge",
+    "status": "solver",
+    "ledger_ids": [
+      "R6-402",
+      "R6-311"
+    ],
+    "solver_receipt": "docs/research/receipts/R6/402-solver.json",
+    "native_receipts": []
+  },
+  {
+    "id": "R6.rule-3",
+    "rule": "Estimate additive interference with activation-weighted overlap before composing additive factors.",
+    "seat": "merge",
+    "provider": "particle_slider_merging.lora.merge",
+    "status": "solver",
+    "ledger_ids": [
+      "R6-403"
+    ],
+    "solver_receipt": "docs/research/receipts/R6/403-solver.json",
+    "native_receipts": []
+  },
+  {
+    "id": "R6.rule-4",
+    "rule": "Collect downstream calibration probes with the source rack active for a compressed routed fit.",
+    "seat": "merge",
+    "provider": "particle_slider_merging.solver.fit_branch",
+    "status": "solver",
+    "ledger_ids": [
+      "R6-282"
+    ],
+    "solver_receipt": "docs/research/receipts/R6/282-solver.json",
+    "native_receipts": []
+  }
+]
