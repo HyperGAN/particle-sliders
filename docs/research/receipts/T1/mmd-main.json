@@ -1,0 +1,34 @@
+{
+  "workstream": "T1",
+  "pr": null,
+  "kind": "main",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 RESEARCH_METRICS_DIR=/tmp/pr411-T1/mmd-main/metrics nice -n 10 timeout 1800 /tmp/pr411-T1/venv-main/bin/python -m pytest -q -p no:cacheprovider -rfE tests/test_mmd_families.py::test_non_mmd_win_does_not_claim_mmd_record --junitxml=/tmp/pr411-T1/mmd-main/junit.xml",
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "pr_head_sha": null,
+  "test_file": "tests/test_mmd_families.py::test_non_mmd_win_does_not_claim_mmd_record",
+  "env": {
+    "python": "3.11.17",
+    "device": "cpu",
+    "host": "pop-os",
+    "particle-sliders-core": "0.15.5",
+    "torch": "2.14.1+cu130",
+    "particlegan": "0.12.0",
+    "numpy": "1.26.4",
+    "pytest": "9.1.1",
+    "setuptools": "84.2.1",
+    "Pillow": "13.0.0"
+  },
+  "seeds": [],
+  "exit_code": 0,
+  "wall_seconds": 20.07,
+  "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {},
+  "log_sha256": "f4c77b58e2280613a49ba18da1c4a02d440e862c49a6c8fe5daaf277333ff99d",
+  "log_tail": ".                                                                        [100%]\n1 passed in 0.04s",
+  "started_at": "2026-12-01T15:29:47+00:00"
+}

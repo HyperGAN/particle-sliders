@@ -1,0 +1,108 @@
+{
+  "workstream": "T1",
+  "pr": null,
+  "kind": "main",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 RESEARCH_METRICS_DIR=/tmp/pr411-T1/blindspots-repeat/metrics nice -n 10 timeout 1800 /tmp/pr411-T1/venv-main/bin/python -m pytest -q -p no:cacheprovider -rfE research/toys/T1/test_blindspots.py --junitxml=/tmp/pr411-T1/blindspots-repeat/junit.xml",
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "pr_head_sha": null,
+  "test_file": "research/toys/T1/test_blindspots.py",
+  "env": {
+    "python": "3.11.17",
+    "device": "cpu",
+    "host": "pop-os",
+    "particle-sliders-core": "0.15.5",
+    "torch": "2.14.1+cu130",
+    "particlegan": "0.12.0",
+    "numpy": "1.26.4",
+    "pytest": "9.1.1",
+    "setuptools": "84.2.1",
+    "Pillow": "13.0.0"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "exit_code": 0,
+  "wall_seconds": 8.0,
+  "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "T1-blindspots": {
+      "rows": [
+        {
+          "seed": 0,
+          "width_db": 6.0205999050787025,
+          "swap_db": 0.0,
+          "mono_deltas": {
+            "rms": 0.0,
+            "centroid": 0.0,
+            "hi4k": 0.0,
+            "flatness": 0.0,
+            "crest": 0.0
+          }
+        },
+        {
+          "seed": 1,
+          "width_db": 6.020599904886286,
+          "swap_db": 0.0,
+          "mono_deltas": {
+            "rms": 0.0,
+            "centroid": 4.547473508864641e-13,
+            "hi4k": 0.0,
+            "flatness": 0.0,
+            "crest": 0.0
+          }
+        },
+        {
+          "seed": 2,
+          "width_db": 6.020599905149121,
+          "swap_db": 0.0,
+          "mono_deltas": {
+            "rms": 0.0,
+            "centroid": 0.0,
+            "hi4k": 0.0,
+            "flatness": 0.0,
+            "crest": 0.0
+          }
+        },
+        {
+          "seed": 3,
+          "width_db": 6.020599905059923,
+          "swap_db": 0.0,
+          "mono_deltas": {
+            "rms": 0.0,
+            "centroid": 4.547473508864641e-13,
+            "hi4k": 5.551115123125783e-17,
+            "flatness": 1.1102230246251565e-16,
+            "crest": 0.0
+          }
+        },
+        {
+          "seed": 4,
+          "width_db": 6.020599905135158,
+          "swap_db": 0.0,
+          "mono_deltas": {
+            "rms": 0.0,
+            "centroid": 0.0,
+            "hi4k": 5.551115123125783e-17,
+            "flatness": 0.0,
+            "crest": 0.0
+          }
+        }
+      ]
+    }
+  },
+  "log_sha256": "cf2bf5f41a6378bddbec9bf5fca46e9992a760f3d867b988d42bc695c3aa7369",
+  "log_tail": ".                                                                        [100%]\n=============================== warnings summary ===============================\nresearch/toys/T1/test_blindspots.py:12\n  /tmp/pr411-T1/main/research/toys/T1/test_blindspots.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    pytestmark = pytest.mark.research\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 1 warning in 1.65s",
+  "started_at": "2026-12-01T15:33:49+00:00",
+  "test_source_sha": "7b2d323b45ef90d8a852c92b176e34bcc4a2e001",
+  "test_sha256": "ff192b655f2d95a29daadac77d1d5ce6393c96dda87f81d82fc901679e2ac1ef",
+  "overlay": "git show 7b2d323b45ef90d8a852c92b176e34bcc4a2e001:research/toys/T1/test_blindspots.py > research/toys/T1/test_blindspots.py"
+}
