@@ -45,6 +45,9 @@ def toys(interpreter):
             if not any("/test_" in p for p in paths):
                 continue
             root = Path(tmp) / name
+            if name == "T1":
+                paths.extend("scripts/" + file for file in ("__init__.py", "check_slider_gate.py",
+                                                           "score_render_curve.py", "blindspot_metrics.py"))
             for path in paths:
                 dst = root / path
                 dst.parent.mkdir(parents=True, exist_ok=True)
