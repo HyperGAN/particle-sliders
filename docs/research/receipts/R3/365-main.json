@@ -187,5 +187,17 @@
   "head_pin": "0.9.5",
   "body_particlegan": "0.10.1",
   "guard_removed": false,
-  "notes": "Shared CPU dependencies. The pytest observer prints source readouts after the original assertions complete."
+  "notes": "Shared CPU dependencies. The pytest observer prints source readouts after the original assertions complete.",
+  "repeat": {
+    "started_at": "2026-12-01T15:29:57+00:00",
+    "log_sha256": "5d57278ef689ed9dd3979b4ce9163af14cb5912cd23ca09fe4688c6be4399f1d",
+    "identical_metrics": true,
+    "exit_code": 0,
+    "junit": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  }
 }

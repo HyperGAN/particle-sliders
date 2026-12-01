@@ -1,0 +1,43 @@
+{
+  "workstream": "R3",
+  "pr": 368,
+  "kind": "head",
+  "command": "cd /tmp/ps411-R3/head && nice -n 10 env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R3/research/toys/R3 R3_PR=368 timeout 1800 /tmp/ps411-R3/py-headpin/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_refusal_diff_reference_diversification.py -p no:cacheprovider -p replay_metrics --junitxml=/tmp/ps411-R3/logs/368-head.xml",
+  "repo_sha": "9d07beaa2530fac3d900e5b30f59d8a92eae6779",
+  "pr_head_sha": "9d07beaa2530fac3d900e5b30f59d8a92eae6779",
+  "test_file": "packages/particle-sliders-core/tests/test_refusal_diff_reference_diversification.py",
+  "test_file_sha256": "d6ab6f67c16eb052d894d5ae496771a079ee05336264fa56d2ba04603a5eefbf",
+  "env": {
+    "python": "3.14.4",
+    "particlegan": "0.9.5",
+    "particle-sliders-core": "0.14.2",
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "pytest": "9.2.0",
+    "device": "cpu",
+    "host": "pop-os"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "exit_code": 0,
+  "wall_seconds": 20.118,
+  "junit": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 6
+  },
+  "metrics": {},
+  "log_sha256": "ee9bbd5b5e931ac8eb9b829b37b71abf38e0b064270e753fcdb3ebd9308fd341",
+  "log_tail": "ssssss\n=========================== short test summary info ============================\nSKIPPED [6] packages/particle-sliders-core/tests/test_refusal_diff_reference_diversification.py:239: installed particlegan has no empf recipe\n6 skipped in 13.36s",
+  "started_at": "2026-12-01T15:30:31+00:00",
+  "head_pin": "0.9.5",
+  "body_particlegan": null,
+  "guard_removed": false,
+  "notes": "skipped by particlegan empf guard"
+}

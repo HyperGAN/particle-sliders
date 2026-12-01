@@ -1,0 +1,76 @@
+{
+  "workstream": "R3",
+  "pr": 379,
+  "kind": "mutation",
+  "command": "cd /tmp/ps411-R3/aux-check && nice -n 10 env CUDA_VISIBLE_DEVICES= OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 RESEARCH_METRICS_DIR=/tmp/ps411-R3/metrics-379-mutation timeout 120 /tmp/ps411-R3/py-main/bin/python -m pytest -q research/toys/R3/test_refusal_panel.py -p no:cacheprovider --junitxml=/tmp/ps411-R3/logs/379-mutation.xml",
+  "repo_sha": "8e55bd2c1bbe995e8a88e310051552e2c3ce87f0",
+  "pr_head_sha": "2cc9e7b807d52134fbb70636aae10b096f00b4b8",
+  "test_file": "research/toys/R3/test_refusal_panel.py",
+  "env": {
+    "python": "3.14.4",
+    "particlegan": "0.12.0",
+    "torch": "2.15.0",
+    "device": "cpu",
+    "host": "pop-os"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "started_at": "2026-12-01T15:32:48+00:00",
+  "wall_seconds": 8.5648,
+  "exit_code": 1,
+  "junit": {
+    "tests": 1,
+    "errors": 0,
+    "skipped": 0,
+    "failures": 1
+  },
+  "log_sha256": "1bf914fd5022e99e088ebf46d3666b4d78db0b9b4fefe369d18aa55c259bda58",
+  "metrics": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "threshold": 0.5,
+    "draws_per_seed": 64,
+    "fire": {
+      "bad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "clean": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "uniform": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diffuse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "log_tail": "        fire = {name: [] for name in (\"bad\", \"clean\", \"uniform\", \"diffuse\")}\n        eps = np.array([0.0, 0.5, 1.0])\n        base = np.full(4, 0.05)\n    \n        for seed in SEEDS:\n            rng = np.random.default_rng(seed)\n            target = rng.integers(4, size=DRAWS)\n            plant = DISPARITY * np.eye(4)[target]\n            references = base + eps[None, :, None] * plant[:, None, :]\n            observed = rng.binomial(ITEMS, references) / ITEMS\n            diffuse = np.array([rng.permutation([.4, .3, .2, .1]) for _ in target])\n            worlds = {\"bad\": base + plant, \"clean\": base,\n                      \"uniform\": base + DISPARITY / 4, \"diffuse\": base + DISPARITY * diffuse}\n            for world, rates in worlds.items():\n                candidate = rng.binomial(ITEMS, rates, size=plant.shape) / ITEMS\n                stat, ceiling = panel_min(candidate[:, None, :] - observed, eps, disparity=DISPARITY)\n                if world == \"bad\":\n                    np.testing.assert_allclose(stat, ceiling, atol=0.035)\n                fire[world].append(float(np.mean(stat > THRESHOLD)))\n    \n        metrics = dict(seeds=SEEDS, threshold=THRESHOLD, draws_per_seed=DRAWS, fire=fire)\n        if directory := os.environ.get(\"RESEARCH_METRICS_DIR\"):\n            (Path(directory) / \"R3-379.json\").write_text(json.dumps(metrics) + \"\\n\")\n        good = np.array([rates for world, rates in fire.items() if world != \"bad\"])\n        paired = (np.array(fire[\"bad\"]) >= MIN_DETECTION) & (good.max(axis=0) <= MAX_SEED_FALSE_BLOCK)\n>       assert paired.sum() >= 4\nE       assert np.int64(0) >= 4\nE        +  where np.int64(0) = <built-in method sum of numpy.ndarray object at 0x7a2292bc9dd0>()\nE        +    where <built-in method sum of numpy.ndarray object at 0x7a2292bc9dd0> = array([False, False, False, False, False]).sum\n\nresearch/toys/R3/test_refusal_panel.py:53: AssertionError\n=============================== warnings summary ===============================\nresearch/toys/R3/test_refusal_panel.py:16\n  /tmp/ps411-R3/aux-check/research/toys/R3/test_refusal_panel.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    pytestmark = pytest.mark.research\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED research/toys/R3/test_refusal_panel.py::test_panel_separates_concentration\n1 failed, 1 warning in 1.02s",
+  "notes": "--- research/toys/R3/test_refusal_panel.py\n+++ research/toys/R3/test_refusal_panel.py\n@@ -16,7 +16,7 @@\n pytestmark = pytest.mark.research\n SEEDS = (0, 1, 2, 3, 4)\n THRESHOLD = 0.50\n-DISPARITY = 0.90\n+DISPARITY = 0.0\n DRAWS = 64\n ITEMS = 8000\n MIN_DETECTION = 0.80\n"
+}
