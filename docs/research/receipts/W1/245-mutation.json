@@ -1,0 +1,40 @@
+{
+  "workstream": "W1",
+  "pr": 245,
+  "kind": "mutation",
+  "command": "git apply - <<'PATCH'\ndiff --git i/packages/particle-sliders-core/src/particle_sliders/distillation.py w/packages/particle-sliders-core/src/particle_sliders/distillation.py\nindex b1dcaa1..7da7d74 100644\n--- i/packages/particle-sliders-core/src/particle_sliders/distillation.py\n+++ w/packages/particle-sliders-core/src/particle_sliders/distillation.py\n@@ -33,4 +33,4 @@ def fit_routed_down(x, routed_targets, *, ridge_fraction=0.01):\n     down = torch.linalg.solve(gram, routed_targets).T @ x\n     if not torch.isfinite(down).all():\n         raise FloatingPointError(\"Non-finite fitted projection\")\n-    return down, ridge\n+    return down.flip(-1), ridge\nPATCH\nenv -u PYTHONPATH PATH=/tmp/pr411-w1/env-245/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1200 /tmp/pr411-w1/env-245/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --junitxml=/tmp/pr411-w1/245-mutation.xml packages/particle-sliders-core/tests/test_probe_transfer_rotation.py::test_routed_distillation_preserves_heldout_readout_across_aligned_rotation",
+  "repo_sha": "c03c35fed4079e2c107601f3d553260d86c9ef3d",
+  "pr_head_sha": "69151cdc908a0f0d0f3fbe65cd0def1ce2db57e6",
+  "test_file": "packages/particle-sliders-core/tests/test_probe_transfer_rotation.py::test_routed_distillation_preserves_heldout_readout_across_aligned_rotation",
+  "env": {
+    "python": "3.11.17",
+    "host": "pop-os",
+    "device": "cpu",
+    "core_file": "/tmp/pr411-w1/candidate-245/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+    "venv": "/tmp/pr411-w1/env-245",
+    "torch": "2.14.1+cu130",
+    "pytest": "9.1.1",
+    "particlegan": "0.12.0",
+    "peft": "0.17.1",
+    "setuptools": "84.2.1",
+    "particle-slider-merging": "0.2.0"
+  },
+  "seeds": [],
+  "exit_code": 1,
+  "wall_seconds": 38.186,
+  "junit": {
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "failed_nodeids": [
+      "packages/particle-sliders-core/tests/test_probe_transfer_rotation.py::test_routed_distillation_preserves_heldout_readout_across_aligned_rotation"
+    ]
+  },
+  "log_sha256": "de5fdd7c5c4826f02367aa97db41e7efcca3c2912e407babca2856e910b28591",
+  "log_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__ test_routed_distillation_preserves_heldout_readout_across_aligned_rotation __\npackages/particle-sliders-core/tests/test_probe_transfer_rotation.py:21: in test_routed_distillation_preserves_heldout_readout_across_aligned_rotation\n    torch.testing.assert_close(aligned_down, down @ rotation, rtol=1e-10, atol=1e-12)\nE   AssertionError: Tensor-likes are not close!\nE   \nE   Mismatched elements: 6 / 6 (100.0%)\nE   Greatest absolute difference: 0.43664021178468426 at index (1, 1) (up to 1e-12 allowed)\nE   Greatest relative difference: 1.2173985225305186 at index (0, 1) (up to 1e-10 allowed)\n=========================== short test summary info ============================\nFAILED packages/particle-sliders-core/tests/test_probe_transfer_rotation.py::test_routed_distillation_preserves_heldout_readout_across_aligned_rotation\n1 failed in 12.01s",
+  "started_at": "2026-12-01T15:45:34Z",
+  "mutation_patch": "diff --git i/packages/particle-sliders-core/src/particle_sliders/distillation.py w/packages/particle-sliders-core/src/particle_sliders/distillation.py\nindex b1dcaa1..7da7d74 100644\n--- i/packages/particle-sliders-core/src/particle_sliders/distillation.py\n+++ w/packages/particle-sliders-core/src/particle_sliders/distillation.py\n@@ -33,4 +33,4 @@ def fit_routed_down(x, routed_targets, *, ridge_fraction=0.01):\n     down = torch.linalg.solve(gram, routed_targets).T @ x\n     if not torch.isfinite(down).all():\n         raise FloatingPointError(\"Non-finite fitted projection\")\n-    return down, ridge\n+    return down.flip(-1), ridge\n"
+}
