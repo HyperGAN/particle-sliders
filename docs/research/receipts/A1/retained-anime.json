@@ -1,0 +1,154 @@
+{
+ "workstream": "A1",
+ "kind": "retained",
+ "pr": null,
+ "pr_head_sha": null,
+ "test_file": null,
+ "junit": null,
+ "env": {
+  "host": "pop-os",
+  "device": "cpu"
+ },
+ "command": "cd /home/mikkel/goal-clones/A1/anima-particle-sliders && env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 /ml2/particlesliders-working/anima-pg012-adult-sliders-20261125/env/bin/python research/goal-A1/audit_anime.py /ml2/particlesliders-working/anima-pg012-adult-sliders-20261125/constant-alpha/anime",
+ "repo_sha": "abffb064f9263393e908577e3cdc576916cfff4e",
+ "product_repo": "HyperGAN/anima-particle-sliders",
+ "product_commit": "e2d92a7e5bad24a8f2e82f4cb71ea193f08c81a8",
+ "core_commit": "f9418834c71c65f85ccddfd9ba501d3741882cbb",
+ "particlegan": "0.12.0",
+ "seeds": [
+  1
+ ],
+ "started_at": "2026-12-01T15:42:23.730805+00:00",
+ "wall_seconds": 0.414,
+ "exit_code": 0,
+ "log_sha256": "c5de910b1e269d90995099c73832c77d2cc62bd0001e9ed8816b1418cf8d215f",
+ "log_tail": "{\"frozen_raw_replay\": {\"alpha\": 2.25, \"core_commit\": \"f9418834c71c65f85ccddfd9ba501d3741882cbb\", \"gains\": [2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.25], \"metrics\": {\"cases\": [{\"integrity\": \"pass\", \"off\": 0.7466666666666667, \"",
+ "metrics": {
+  "frozen_raw_replay": {
+   "alpha": 2.25,
+   "core_commit": "f9418834c71c65f85ccddfd9ba501d3741882cbb",
+   "gains": [
+    2.25,
+    2.25,
+    2.25,
+    2.25,
+    2.25,
+    2.25,
+    2.25,
+    2.25,
+    2.25,
+    2.25
+   ],
+   "metrics": {
+    "cases": [
+     {
+      "integrity": "pass",
+      "off": 0.7466666666666667,
+      "off_sha256": "de31f87e19aeb2b9b00dfbb6f41533dc1bdb79b04af2bc27f69b7939fbfe77bb",
+      "on": 0.7599999999999999,
+      "on_sha256": "dd637a8b6a0307b9170b14d7dba8db42373b1364775d8a46fd708f118b5c944d",
+      "prompt": "Anime illustration. Waist-up eye-level portrait of one 58-year-old man with mature facial features with short black curls, wearing a brown cardigan, standing naturally facing the viewer. Background: covered town square with orange awnings, terracotta pavement and a blue souvenir sign. Lighting: cool early evening light with street lanterns. Show the surroundings clearly. All depicted people are adults.",
+      "seed": 992371
+     },
+     {
+      "integrity": "pass",
+      "off": 0.48333333333333334,
+      "off_sha256": "8f046afbd5e049ba8d19e006d0cdb9aefe2f25324ad0ad79ad6c3618bf162b5f",
+      "on": 0.71,
+      "on_sha256": "67d7cd208c8fadc12444dac2c773180da2f179c9c1de6d55697b0ba4c837a560",
+      "prompt": "Anime illustration. Eye-level half-body portrait of one 55-year-old woman with mature facial features with auburn braids and freckles, standing naturally facing the viewer. Background: botanical museum atrium with two ceramic planters and a blue mosaic. Lighting: soft overcast daylight. Keep the surrounding setting clearly visible. All depicted people are adults.",
+      "seed": 992402
+     },
+     {
+      "integrity": "pass",
+      "off": 0.6233333333333334,
+      "off_sha256": "da0ea44b100f6da64a5e4d07b24c40a860df26bb29f1cf644a864300112b6771",
+      "on": 0.8966666666666666,
+      "on_sha256": "665905150673c7723582d2663649305c90db4206c56feaf96b19ac7121a7c259",
+      "prompt": "Anime illustration. Eye-level half-body portrait of one 55-year-old woman with mature facial features with dark brown curls and dark skin, standing naturally facing the viewer. Background: sandstone trail shelter with a wooden map board and distant dunes. Lighting: bright late-afternoon daylight. Keep the surrounding setting clearly visible. All depicted people are adults.",
+      "seed": 992433
+     },
+     {
+      "integrity": "pass",
+      "off": 0.5033333333333333,
+      "off_sha256": "198a22eba14d72c7fede00e18bc1ba56e5417f725cb8b7ea86f63ec6694c56f3",
+      "on": 0.77,
+      "on_sha256": "11ad80945726a0cde3797b09100b1d56cb8ca308ced819e944d4602d553ab18e",
+      "prompt": "Anime illustration. Eye-level half-body portrait of one 55-year-old woman with mature facial features with close-cropped blond hair, standing naturally facing the viewer. Background: tailor studio with fabric bolts, a pine desk, and a high window. Lighting: soft diffuse daylight. Keep the surrounding setting clearly visible. All depicted people are adults.",
+      "seed": 992464
+     }
+    ],
+    "integrity": "pass"
+   },
+   "particlegan": "0.12.0",
+   "raw_sha256": "020cf43bf7f888edab85e09c2f1f3b88bec73869dafa3af0da697bfa58378e09",
+   "score": {
+    "name": "matched_intended_effect",
+    "off": [
+     0.7466666666666667,
+     0.48333333333333334,
+     0.6233333333333334,
+     0.5033333333333333
+    ],
+    "on": [
+     0.7599999999999999,
+     0.71,
+     0.8966666666666666,
+     0.77
+    ],
+    "per_seed": [
+     0.19499999999999995
+    ]
+   },
+   "steps": 192,
+   "teacher_cache_sha256": "3a8a06f616cd1ec93d2671b3758bd4e349e66978c1cfa50b11c12f69ff56f1b5"
+  },
+  "published_alpha": 1.5,
+  "published_cases": [
+   {
+    "integrity": "pass",
+    "off_score": 0.7466666666666667,
+    "off_sha256": "de31f87e19aeb2b9b00dfbb6f41533dc1bdb79b04af2bc27f69b7939fbfe77bb",
+    "on_score": 0.7733333333333333,
+    "on_sha256": "287ed003912eb95eec9c28d11202d793b9171e0f48589e6d33137c1718cf3adb",
+    "prompt_sha256": "3912d823449d3ca6b3676c8f5598c0269a0f7131b23d91701e3820e90a83f74b",
+    "seed": 992371
+   },
+   {
+    "integrity": "pass",
+    "off_score": 0.48333333333333334,
+    "off_sha256": "8f046afbd5e049ba8d19e006d0cdb9aefe2f25324ad0ad79ad6c3618bf162b5f",
+    "on_score": 0.7533333333333333,
+    "on_sha256": "6d207e0f010c7950b4f1d0b760e2862649e3effa441f2a3693ba2f4c96ebf7bb",
+    "prompt_sha256": "4eb85cc844b1a0e723322d68f941bc5db1090a78caf52b8484d1958d04048dcf",
+    "seed": 992402
+   },
+   {
+    "integrity": "pass",
+    "off_score": 0.6233333333333334,
+    "off_sha256": "da0ea44b100f6da64a5e4d07b24c40a860df26bb29f1cf644a864300112b6771",
+    "on_score": 0.8433333333333333,
+    "on_sha256": "fc073164cf59b126d7f1b021462a523e6cc07955dfff980736d92734772767d4",
+    "prompt_sha256": "63fe4830f04651e1c672dd8985895f4d367a9efab73e870ff0fe6e34a86b96a0",
+    "seed": 992433
+   },
+   {
+    "integrity": "pass",
+    "off_score": 0.5033333333333333,
+    "off_sha256": "198a22eba14d72c7fede00e18bc1ba56e5417f725cb8b7ea86f63ec6694c56f3",
+    "on_score": 0.8066666666666666,
+    "on_sha256": "cb3d52dc4318a6e36325af8876cab296aa0e392776b3b8f09f72fa9940357e07",
+    "prompt_sha256": "59baedeaee654ac1a82b98a5e7bc58685a7d3f7bbcfe79eeea58e311e56a4030",
+    "seed": 992464
+   }
+  ],
+  "published_gain": 0.20499999999999996,
+  "rates": {
+   "d": 0.018,
+   "g": 0.000375,
+   "particle": 0.03
+  },
+  "training_seed": 1
+ },
+ "notes": "CPU re-read of earlier native material. No new model inference or judgments."
+}

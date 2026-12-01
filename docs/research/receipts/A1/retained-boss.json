@@ -1,0 +1,257 @@
+{
+ "workstream": "A1",
+ "kind": "retained",
+ "pr": null,
+ "pr_head_sha": null,
+ "test_file": null,
+ "junit": null,
+ "env": {
+  "host": "pop-os",
+  "device": "cpu"
+ },
+ "command": "cd /home/mikkel/goal-clones/A1/anima-particle-sliders && env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 /ml2/particlesliders-working/anima-pg012-adult-sliders-20261125/env/bin/python research/goal-A1/audit_board.py /ml2/particlesliders-working/anima-final-boss-post-training-20261126 --jev-cache /ml2/particlesliders-working/anima-final-boss-vibe12-20261124/jev/overall",
+ "repo_sha": "abffb064f9263393e908577e3cdc576916cfff4e",
+ "product_repo": "HyperGAN/anima-particle-sliders",
+ "product_commit": "e2d92a7e5bad24a8f2e82f4cb71ea193f08c81a8",
+ "core_commit": "f9418834c71c65f85ccddfd9ba501d3741882cbb",
+ "particlegan": "0.12.0",
+ "seeds": [
+  1
+ ],
+ "started_at": "2026-12-01T15:42:24.289725+00:00",
+ "wall_seconds": 60.758,
+ "exit_code": 0,
+ "log_sha256": "4c06f761a5ecb2f1bfbf780d7fc0a7ad4be9d0b140d71a1873cac817e77e042d",
+ "log_tail": "[{\"alpha\": 1.3828125, \"cache\": {\"jev\": {\"hits\": 96, \"missing\": [], \"requests\": 96}, \"mercury\": {\"hits\": 64, \"missing\": [], \"requests\": 64}}, \"design_pairs\": 28, \"exact_cache_score_100\": 20.190388659425665, \"mean_recolored_percent\": 55.00000",
+ "metrics": [
+  {
+   "alpha": 1.3828125,
+   "cache": {
+    "jev": {
+     "hits": 96,
+     "missing": [],
+     "requests": 96
+    },
+    "mercury": {
+     "hits": 64,
+     "missing": [],
+     "requests": 64
+    }
+   },
+   "design_pairs": 28,
+   "exact_cache_score_100": 20.190388659425665,
+   "mean_recolored_percent": 55.00000000000001,
+   "name": "late-cues",
+   "panel": "historical development",
+   "per_case": {
+    "ferryman": 0.19932039243482755,
+    "guard": 0.1603539656226388,
+    "guide": 0.19094399999999997,
+    "ranger": 0.15480000000000005,
+    "smith": 0.5873999999999999,
+    "stationer": 0.32760000000000006,
+    "violinist": 0.08399999999999998,
+    "watchmaker": 0.1449
+   },
+   "raw_sha256": "9df8182c5af19f87c9c7b9298838f2d084be3dc17e0a761e550055e2cf55c5c4",
+   "recomputed_score_100": 20.190388659425665,
+   "structural_counts": {
+    "pass": 6,
+    "unmeasured": 2
+   },
+   "teacher_cache_sha256": "e4e7cdbe6dcb59776835681bfc585baaa63db7811a98880eb20639fb9fdf6e31",
+   "training_seed": 1,
+   "updates": 192
+  },
+  {
+   "alpha": 0.75,
+   "cache": {
+    "jev": {
+     "hits": 96,
+     "missing": [],
+     "requests": 96
+    },
+    "mercury": {
+     "hits": 32,
+     "missing": [
+      "053f74487018eb3ab91b3ab11f82342f31f2bd9a791fa8f98b3258ea4dd48346",
+      "10d6502c1fc7c41ff63c9d88bb4bde311f4af6ec08a096f027abf0c948d8d7d7",
+      "13f8cc574075a1a31526c8f35123e29c354e3fb38654be25242880fdb41edebd",
+      "1d9b49d5da37df31ad4eb49bc91408b36203b471caaa8f3971c4d9224d609a3e",
+      "3477e00a5368a316002680d9012e7af5fd9f353fd2c2038f61e2af03d6cce820",
+      "381fe5ed73c63eb68be83ff825f4dc4231f985193f45f74c2677a1faa9e26059",
+      "39ce9308933e6834c492cdd77d1035c7b4be8168585906865f4b75b91ab50eac",
+      "4046f654b4df3a7db564fdc579910ca7958538aa4dbc5d8fc6fef05dd050a9ee",
+      "428b69157e68760f6a51f95c9183fca6c4e38addd18331b204c362aba5c2743d",
+      "437ddaf497612d1709bce27b96df0069660a67c8f1d150a051ab9d3e008b626e",
+      "5855938ec995f9ce1841a2a0b3ebfd81e883992a04a5f636960d19f81c9d5e1c",
+      "5b1e960bb0b65c84688c2ea631ecba13c01e475aa76d1cf2f64727bced677e16",
+      "63d8c047d875f9d565de6c64abe062ec8ef2cac50f9452210e2db32f0c03d69b",
+      "666ed650e85f7cd186af2c65bfcbee1d00a0de1b6399a026e49d65fc322a7eb4",
+      "7612a27beeadafa9958f0fb412e033009922668adf7e9640ffa9ce433150cd65",
+      "844fd35178a3397b07cf118357b2cac9425645c0497790761f5547ddd524f457",
+      "85550b4d67a0e9727d9e1617b10f57db8b2e4c474679a4cf968d482850907532",
+      "89aff874c4124b715794215bd566a0026ebb7c73196769c32912c670d46de803",
+      "8bb0fbda2acb65e77ab7f0a947b811e5389ccc9c025b0f2660e91e5d6a79ca21",
+      "9a5f1fc54df5869f074cfb9d3678745ce594c5339a5890816d137b1e1627856a",
+      "9d9a901cd91438813a544970467042d89dab1a41ace3329570b4767720a72170",
+      "a4eaa81a4a73c50c079752547089338e3fd6e2a0215d325994402c172265659e",
+      "adea76c2f8d55733ac3db7ed1fc84b9b738cc801d2c1b23abfb32c4ee036a32c",
+      "b028679f9ac292fef38b26cb5aef1710e1f63c04b3862d8540dc1b275bca76f0",
+      "bf6e64236444287c4531da570a9b8944ec4493725fe7bb92fb025285d2f75c1d",
+      "c433f946fe5722670bf956d4cb6a79e346e197bef630e0b5cfde0105b88aada4",
+      "cb16ad11a124f6623f645464663070976d506801ee53721170c55944b84c2d8c",
+      "cfaf874ccb533bf02bc294a7f1ab31ab4b2e226ccdcb8bb0f0f5642882222d59",
+      "dc54cf433a3b4d6e5f90cbf5ec08d853d88c540dbe91e005a4b98c2b643c4ae8",
+      "dd7a8f98bf5fc2968ad006ca6c36a04e1632e5297e4bbf5661eda96979128449",
+      "ee7f427bf0a7255edebe66fa532880a60725204cc69209cd20e545f74533a187",
+      "f064cf37bcf403db41e5ebf008ea9e2c8a370d989bfb15b5969e96be7a321a95"
+     ],
+     "requests": 64
+    }
+   },
+   "design_pairs": 28,
+   "exact_cache_score_100": null,
+   "mean_recolored_percent": 22.875,
+   "name": "pg012-late-cues-control",
+   "panel": "historical development",
+   "per_case": {
+    "ferryman": 0.0,
+    "guard": 0.0,
+    "guide": 0.0,
+    "ranger": 0.0,
+    "smith": 0.0,
+    "stationer": 0.0,
+    "violinist": 0.0,
+    "watchmaker": 0.0
+   },
+   "raw_sha256": "d2032870430e96540c22e631031509aa0048e77c22ef37cef8a7573bbcfa766c",
+   "recomputed_score_100": 0.0,
+   "structural_counts": {
+    "fail": 1,
+    "pass": 7
+   },
+   "teacher_cache_sha256": "693a1466a14407743e1e00e1971c3fd7d90ae5548cb0a6caf5e886c70e2be2b5",
+   "training_seed": 1,
+   "updates": 48
+  },
+  {
+   "alpha": 1.25,
+   "cache": {
+    "jev": {
+     "hits": 96,
+     "missing": [],
+     "requests": 96
+    },
+    "mercury": {
+     "hits": 64,
+     "missing": [],
+     "requests": 64
+    }
+   },
+   "design_pairs": 28,
+   "exact_cache_score_100": 33.73493909820887,
+   "mean_recolored_percent": 35.25,
+   "name": "parent-0",
+   "panel": "historical development",
+   "per_case": {
+    "ferryman": 0.5287363647626324,
+    "guard": 0.50232,
+    "guide": 0.0,
+    "ranger": 0.6204999999999999,
+    "smith": 0.5493999999999999,
+    "stationer": 0.5609,
+    "violinist": 0.07344000000000002,
+    "watchmaker": 0.29919999999999997
+   },
+   "raw_sha256": "d3b828cfa4bccf0c20dc11587ed1080cc3eda2684a424e0079b334ed15e2b377",
+   "recomputed_score_100": 33.73493909820887,
+   "structural_counts": {
+    "pass": 7,
+    "unmeasured": 1
+   },
+   "teacher_cache_sha256": "693a1466a14407743e1e00e1971c3fd7d90ae5548cb0a6caf5e886c70e2be2b5",
+   "training_seed": 1,
+   "updates": 512
+  },
+  {
+   "alpha": 1.421875,
+   "cache": {
+    "jev": {
+     "hits": 96,
+     "missing": [],
+     "requests": 96
+    },
+    "mercury": {
+     "hits": 64,
+     "missing": [],
+     "requests": 64
+    }
+   },
+   "design_pairs": 28,
+   "exact_cache_score_100": 37.42455714285714,
+   "mean_recolored_percent": 41.75,
+   "name": "continued-12",
+   "panel": "historical development",
+   "per_case": {
+    "ferryman": 0.5220000000000001,
+    "guard": 0.714,
+    "guide": 0.41309999999999997,
+    "ranger": 0.7054999999999999,
+    "smith": 0.04730000000000001,
+    "stationer": 0.14790000000000003,
+    "violinist": 0.28090000000000004,
+    "watchmaker": 0.6215999999999999
+   },
+   "raw_sha256": "06d30289cd5e0e446cc48459a7bedfba64f897d2307ebfd38ee29aecf459b10d",
+   "recomputed_score_100": 37.42455714285714,
+   "structural_counts": {
+    "pass": 7,
+    "unmeasured": 1
+   },
+   "teacher_cache_sha256": "693a1466a14407743e1e00e1971c3fd7d90ae5548cb0a6caf5e886c70e2be2b5",
+   "training_seed": 1,
+   "updates": 524
+  },
+  {
+   "alpha": 1.375,
+   "cache": {
+    "jev": {
+     "hits": 96,
+     "missing": [],
+     "requests": 96
+    },
+    "mercury": {
+     "hits": 64,
+     "missing": [],
+     "requests": 64
+    }
+   },
+   "design_pairs": 28,
+   "exact_cache_score_100": 46.50409311996172,
+   "mean_recolored_percent": 29.125,
+   "name": "portraits24-original-warm-192",
+   "panel": "historical development",
+   "per_case": {
+    "ferryman": 0.621385905692175,
+    "guard": 0.6314,
+    "guide": 0.4676940148366408,
+    "ranger": 0.7462000000000001,
+    "smith": 0.7626000000000001,
+    "stationer": 0.16279999999999997,
+    "violinist": 0.6142,
+    "watchmaker": 0.6561000000000001
+   },
+   "raw_sha256": "684a42c45646a74dc6b6438eacea082873cabed50c1635aee1178e797b0876c7",
+   "recomputed_score_100": 46.50409311996172,
+   "structural_counts": {
+    "pass": 4,
+    "unmeasured": 4
+   },
+   "teacher_cache_sha256": "cbe9caaaa648f35bca6ba1a7dd476ae517e71792016a30d66f0552ce9dd90c92",
+   "training_seed": 1,
+   "updates": 704
+  }
+ ],
+ "notes": "CPU re-read of earlier native material. No new model inference or judgments."
+}
