@@ -87,6 +87,10 @@ Each trained RAW uses the same 16 development cases. Mean pacing is the signed c
 | 2 | constant | +0.02441 | 13 | 14/15 | 0.06438 | 0.98578 | [Evidence](../receipts/A4/native-s2-vox-sleepy-constant-s2.json) |
 | 2 | zero | -0.00098 | 15 | 15/15 | 0.09104 | 0.99954 | [Evidence](../receipts/A4/native-s2-vox-sleepy-zero-s2.json) |
 | 2 | second-off | +0.00044 | 13 | 14/15 | 0.08559 | 0.96106 | [Evidence](../receipts/A4/native-s2-vox-sleepy-second-off-s2.json) |
+| 3 | early | +0.01942 | 15 | 15/15 | 0.07771 | 0.98418 | [Evidence](../receipts/A4/native-s2-vox-sleepy-early-s3.json) |
+| 3 | half | +0.01842 | 14 | 15/15 | 0.09771 | 0.99032 | [Evidence](../receipts/A4/native-s2-vox-sleepy-half-s3.json) |
+| 3 | zero | -0.00098 | 15 | 15/15 | 0.09104 | 0.99954 | [Evidence](../receipts/A4/native-s2-vox-sleepy-zero-s3.json) |
+| 3 | second-off | +0.00044 | 13 | 14/15 | 0.08559 | 0.96106 | [Evidence](../receipts/A4/native-s2-vox-sleepy-second-off-s3.json) |
 
 ### Listening
 
