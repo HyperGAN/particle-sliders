@@ -1,0 +1,795 @@
+{
+  "as_of_utc": "2026-12-01T15:39Z",
+  "branch_screen_only": true,
+  "recommendation_authority": false,
+  "source_filter": "admissible or admissible_variant, nonempty seat, speech or all; deduplicate by id; actual main/develop integration checked by parent",
+  "synthesis": {
+    "R6": {
+      "commit": "83ce4b25e09f052a170d6c71830887819a04ee69",
+      "rules_file": "docs/research/synthesis/R6-rules.json",
+      "status": "available",
+      "rules": [
+        {
+          "id": "R6.rule-1",
+          "status": "solver"
+        },
+        {
+          "id": "R6.rule-2",
+          "status": "solver"
+        },
+        {
+          "id": "R6.rule-3",
+          "status": "solver"
+        },
+        {
+          "id": "R6.rule-4",
+          "status": "solver"
+        }
+      ]
+    },
+    "R7": {
+      "commit": "04a3cde4697c7402913ce42b23fc9e5f2d7a3589",
+      "rules_file": "docs/research/synthesis/R7-rules.json",
+      "status": "pending",
+      "rules": []
+    }
+  },
+  "candidates": [
+    {
+      "id": "R1-218",
+      "branch": "goal/R1-ledger",
+      "commit": "9298939c280bc23ff60372d0af78787065ce1c46",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R1-281",
+      "branch": "goal/R1-ledger",
+      "commit": "9298939c280bc23ff60372d0af78787065ce1c46",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R1-296",
+      "branch": "goal/R1-ledger",
+      "commit": "9298939c280bc23ff60372d0af78787065ce1c46",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R1-301",
+      "branch": "goal/R1-ledger",
+      "commit": "9298939c280bc23ff60372d0af78787065ce1c46",
+      "seat": "collection",
+      "admissibility": "admissible_variant",
+      "variant": "Flag low top-p-mass contexts and re-collect or omit them.",
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R1-322",
+      "branch": "goal/R1-ledger",
+      "commit": "9298939c280bc23ff60372d0af78787065ce1c46",
+      "seat": "collection",
+      "admissibility": "admissible_variant",
+      "variant": "Select contexts by teacher disagreement before cache construction.",
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R1-326",
+      "branch": "goal/R1-ledger",
+      "commit": "9298939c280bc23ff60372d0af78787065ce1c46",
+      "seat": "targets",
+      "admissibility": "admissible_variant",
+      "variant": "Construct a verifier-weighted frozen target before training.",
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R1-333",
+      "branch": "goal/R1-ledger",
+      "commit": "9298939c280bc23ff60372d0af78787065ce1c46",
+      "seat": "targets",
+      "admissibility": "admissible_variant",
+      "variant": "Construct a frozen target from graded verifier observations before training.",
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R1-343",
+      "branch": "goal/R1-ledger",
+      "commit": "9298939c280bc23ff60372d0af78787065ce1c46",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R1-347",
+      "branch": "goal/R1-ledger",
+      "commit": "9298939c280bc23ff60372d0af78787065ce1c46",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R1-351",
+      "branch": "goal/R1-ledger",
+      "commit": "9298939c280bc23ff60372d0af78787065ce1c46",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R1-366",
+      "branch": "goal/R1-ledger",
+      "commit": "9298939c280bc23ff60372d0af78787065ce1c46",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R1-367",
+      "branch": "goal/R1-ledger",
+      "commit": "9298939c280bc23ff60372d0af78787065ce1c46",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R1-370",
+      "branch": "goal/R1-ledger",
+      "commit": "9298939c280bc23ff60372d0af78787065ce1c46",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R1-372",
+      "branch": "goal/R1-ledger",
+      "commit": "9298939c280bc23ff60372d0af78787065ce1c46",
+      "seat": "targets",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R1-377",
+      "branch": "goal/R1-ledger",
+      "commit": "9298939c280bc23ff60372d0af78787065ce1c46",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R1-380",
+      "branch": "goal/R1-ledger",
+      "commit": "9298939c280bc23ff60372d0af78787065ce1c46",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R1-385",
+      "branch": "goal/R1-ledger",
+      "commit": "9298939c280bc23ff60372d0af78787065ce1c46",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R1-401",
+      "branch": "goal/R1-ledger",
+      "commit": "9298939c280bc23ff60372d0af78787065ce1c46",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R1-408",
+      "branch": "goal/R1-ledger",
+      "commit": "9298939c280bc23ff60372d0af78787065ce1c46",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R2-259",
+      "branch": "goal/R2-ledger",
+      "commit": "e27e356c125274640a704145a713b14cebc43956",
+      "seat": "judge",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "proven"
+    },
+    {
+      "id": "R2-260",
+      "branch": "goal/R2-ledger",
+      "commit": "e27e356c125274640a704145a713b14cebc43956",
+      "seat": "judge",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "proven"
+    },
+    {
+      "id": "R2-270",
+      "branch": "goal/R2-ledger",
+      "commit": "e27e356c125274640a704145a713b14cebc43956",
+      "seat": "gate",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R2-271",
+      "branch": "goal/R2-ledger",
+      "commit": "e27e356c125274640a704145a713b14cebc43956",
+      "seat": "judge",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R2-300",
+      "branch": "goal/R2-ledger",
+      "commit": "e27e356c125274640a704145a713b14cebc43956",
+      "seat": "judge",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R2-325",
+      "branch": "goal/R2-ledger",
+      "commit": "e27e356c125274640a704145a713b14cebc43956",
+      "seat": "judge",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R2-328",
+      "branch": "goal/R2-ledger",
+      "commit": "e27e356c125274640a704145a713b14cebc43956",
+      "seat": "export",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R2-409",
+      "branch": "goal/R2-ledger",
+      "commit": "e27e356c125274640a704145a713b14cebc43956",
+      "seat": "judge",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R3-280",
+      "branch": "goal/R3-ledger",
+      "commit": "5baecec5bd00a2542189be3a625717b4e43836bc",
+      "seat": "gate",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "proven"
+    },
+    {
+      "id": "R3-287",
+      "branch": "goal/R3-ledger",
+      "commit": "5baecec5bd00a2542189be3a625717b4e43836bc",
+      "seat": "gate",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "proven"
+    },
+    {
+      "id": "R3-400",
+      "branch": "goal/R3-ledger",
+      "commit": "5baecec5bd00a2542189be3a625717b4e43836bc",
+      "seat": "removal",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "proven"
+    },
+    {
+      "id": "R5-250",
+      "branch": "goal/R5-ledger",
+      "commit": "097b54f0cb0fc12fbca9bc2f52849b51c9cd6df7",
+      "seat": "architecture",
+      "admissibility": "admissible_variant",
+      "variant": "Audit each adapter rank with the same paired prompts.",
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R5-275",
+      "branch": "goal/R5-ledger",
+      "commit": "097b54f0cb0fc12fbca9bc2f52849b51c9cd6df7",
+      "seat": "collection",
+      "admissibility": "admissible_variant",
+      "variant": "Audit frozen-cache position or row admission before considering a mask.",
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R5-276",
+      "branch": "goal/R5-ledger",
+      "commit": "097b54f0cb0fc12fbca9bc2f52849b51c9cd6df7",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R5-278",
+      "branch": "goal/R5-ledger",
+      "commit": "097b54f0cb0fc12fbca9bc2f52849b51c9cd6df7",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R5-285",
+      "branch": "goal/R5-ledger",
+      "commit": "097b54f0cb0fc12fbca9bc2f52849b51c9cd6df7",
+      "seat": "collection",
+      "admissibility": "admissible_variant",
+      "variant": "Before freezing, compare content agreed across separately sourced cues.",
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R5-288",
+      "branch": "goal/R5-ledger",
+      "commit": "097b54f0cb0fc12fbca9bc2f52849b51c9cd6df7",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R5-293",
+      "branch": "goal/R5-ledger",
+      "commit": "097b54f0cb0fc12fbca9bc2f52849b51c9cd6df7",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R5-295",
+      "branch": "goal/R5-ledger",
+      "commit": "097b54f0cb0fc12fbca9bc2f52849b51c9cd6df7",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R5-302",
+      "branch": "goal/R5-ledger",
+      "commit": "097b54f0cb0fc12fbca9bc2f52849b51c9cd6df7",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R5-304",
+      "branch": "goal/R5-ledger",
+      "commit": "097b54f0cb0fc12fbca9bc2f52849b51c9cd6df7",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R5-305",
+      "branch": "goal/R5-ledger",
+      "commit": "097b54f0cb0fc12fbca9bc2f52849b51c9cd6df7",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R5-309",
+      "branch": "goal/R5-ledger",
+      "commit": "097b54f0cb0fc12fbca9bc2f52849b51c9cd6df7",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R5-313",
+      "branch": "goal/R5-ledger",
+      "commit": "097b54f0cb0fc12fbca9bc2f52849b51c9cd6df7",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R5-314",
+      "branch": "goal/R5-ledger",
+      "commit": "097b54f0cb0fc12fbca9bc2f52849b51c9cd6df7",
+      "seat": "targets",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R5-315",
+      "branch": "goal/R5-ledger",
+      "commit": "097b54f0cb0fc12fbca9bc2f52849b51c9cd6df7",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R5-318",
+      "branch": "goal/R5-ledger",
+      "commit": "097b54f0cb0fc12fbca9bc2f52849b51c9cd6df7",
+      "seat": "gate",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R5-323",
+      "branch": "goal/R5-ledger",
+      "commit": "097b54f0cb0fc12fbca9bc2f52849b51c9cd6df7",
+      "seat": "gate",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R5-331",
+      "branch": "goal/R5-ledger",
+      "commit": "097b54f0cb0fc12fbca9bc2f52849b51c9cd6df7",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R5-392",
+      "branch": "goal/R5-ledger",
+      "commit": "097b54f0cb0fc12fbca9bc2f52849b51c9cd6df7",
+      "seat": "gate",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R6-282",
+      "branch": "goal/R6-ledger",
+      "commit": "83ce4b25e09f052a170d6c71830887819a04ee69",
+      "seat": "merge",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "partial"
+    },
+    {
+      "id": "R6-307",
+      "branch": "goal/R6-ledger",
+      "commit": "83ce4b25e09f052a170d6c71830887819a04ee69",
+      "seat": "merge",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "partial"
+    },
+    {
+      "id": "R6-308",
+      "branch": "goal/R6-ledger",
+      "commit": "83ce4b25e09f052a170d6c71830887819a04ee69",
+      "seat": "merge",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "partial"
+    },
+    {
+      "id": "R6-311",
+      "branch": "goal/R6-ledger",
+      "commit": "83ce4b25e09f052a170d6c71830887819a04ee69",
+      "seat": "merge",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R6-324",
+      "branch": "goal/R6-ledger",
+      "commit": "83ce4b25e09f052a170d6c71830887819a04ee69",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R6-341",
+      "branch": "goal/R6-ledger",
+      "commit": "83ce4b25e09f052a170d6c71830887819a04ee69",
+      "seat": "merge",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R6-342",
+      "branch": "goal/R6-ledger",
+      "commit": "83ce4b25e09f052a170d6c71830887819a04ee69",
+      "seat": "architecture",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R6-348",
+      "branch": "goal/R6-ledger",
+      "commit": "83ce4b25e09f052a170d6c71830887819a04ee69",
+      "seat": "architecture",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R6-402",
+      "branch": "goal/R6-ledger",
+      "commit": "83ce4b25e09f052a170d6c71830887819a04ee69",
+      "seat": "merge",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R6-403",
+      "branch": "goal/R6-ledger",
+      "commit": "83ce4b25e09f052a170d6c71830887819a04ee69",
+      "seat": "merge",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R7-215",
+      "branch": "goal/R7-ledger",
+      "commit": "04a3cde4697c7402913ce42b23fc9e5f2d7a3589",
+      "seat": "gate",
+      "admissibility": "admissible_variant",
+      "variant": "Audit trained-adapter ON/OFF shifts across causes on held-out cases.",
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R7-216",
+      "branch": "goal/R7-ledger",
+      "commit": "04a3cde4697c7402913ce42b23fc9e5f2d7a3589",
+      "seat": "collection",
+      "admissibility": "admissible_variant",
+      "variant": "Filter frozen teacher pairs for unchanged neighboring values before training.",
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R7-221",
+      "branch": "goal/R7-ledger",
+      "commit": "04a3cde4697c7402913ce42b23fc9e5f2d7a3589",
+      "seat": "architecture",
+      "admissibility": "admissible_variant",
+      "variant": "Select same-budget adapter target layers by paired teacher displacement extent.",
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R7-222",
+      "branch": "goal/R7-ledger",
+      "commit": "04a3cde4697c7402913ce42b23fc9e5f2d7a3589",
+      "seat": "architecture",
+      "admissibility": "admissible_variant",
+      "variant": "Route trained equal-budget adapter banks by a frozen input-side cluster assignment.",
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R7-224",
+      "branch": "goal/R7-ledger",
+      "commit": "04a3cde4697c7402913ce42b23fc9e5f2d7a3589",
+      "seat": "strength",
+      "admissibility": "admissible_variant",
+      "variant": "Sweep constant strengths on the same saved adapter within a declared research capability budget.",
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R7-232",
+      "branch": "goal/R7-ledger",
+      "commit": "04a3cde4697c7402913ce42b23fc9e5f2d7a3589",
+      "seat": "targets",
+      "admissibility": "admissible_variant",
+      "variant": "Estimate the shared nuisance from fit-only teacher states, then remove it from frozen targets.",
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R7-234",
+      "branch": "goal/R7-ledger",
+      "commit": "04a3cde4697c7402913ce42b23fc9e5f2d7a3589",
+      "seat": "gate",
+      "admissibility": "admissible_variant",
+      "variant": "Collect failure-probe accuracy and realized adapter corrections on disjoint examples.",
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R7-237",
+      "branch": "goal/R7-ledger",
+      "commit": "04a3cde4697c7402913ce42b23fc9e5f2d7a3589",
+      "seat": "targets",
+      "admissibility": "admissible_variant",
+      "variant": "Remove a fit-only sharp nuisance axis from frozen teacher targets.",
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R7-238",
+      "branch": "goal/R7-ledger",
+      "commit": "04a3cde4697c7402913ce42b23fc9e5f2d7a3589",
+      "seat": "gate",
+      "admissibility": "admissible_variant",
+      "variant": "Measure fixed RAW adapter retention on held-out shifts across dynamics.",
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R7-242",
+      "branch": "goal/R7-ledger",
+      "commit": "04a3cde4697c7402913ce42b23fc9e5f2d7a3589",
+      "seat": "gate",
+      "admissibility": "admissible_variant",
+      "variant": "Compare the Jacobian prediction of a fitted adapter to its realized change as a diagnostic.",
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R7-243",
+      "branch": "goal/R7-ledger",
+      "commit": "04a3cde4697c7402913ce42b23fc9e5f2d7a3589",
+      "seat": "targets",
+      "admissibility": "admissible_variant",
+      "variant": "Fit a nuisance estimate using contrasting covariances and remove it from teacher targets.",
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R7-254",
+      "branch": "goal/R7-ledger",
+      "commit": "04a3cde4697c7402913ce42b23fc9e5f2d7a3589",
+      "seat": "targets",
+      "admissibility": "admissible_variant",
+      "variant": "Remove the estimated nuisance from frozen teacher targets before fitting the adapter.",
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R7-272",
+      "branch": "goal/R7-ledger",
+      "commit": "04a3cde4697c7402913ce42b23fc9e5f2d7a3589",
+      "seat": "gate",
+      "admissibility": "admissible_variant",
+      "variant": "Compute paired coherence on frozen teacher pairs and report it beside actual held-out adapter effect.",
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R7-283",
+      "branch": "goal/R7-ledger",
+      "commit": "04a3cde4697c7402913ce42b23fc9e5f2d7a3589",
+      "seat": "architecture",
+      "admissibility": "admissible_variant",
+      "variant": "Diagnose how much of a fitted adapter's change is explained by the host basis; a basis-aligned down initialization is a separate native hypothesis.",
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R7-330",
+      "branch": "goal/R7-ledger",
+      "commit": "04a3cde4697c7402913ce42b23fc9e5f2d7a3589",
+      "seat": "gate",
+      "admissibility": "admissible_variant",
+      "variant": "Compare separability with coherence on the same teacher pairs before training.",
+      "verdict": "not_validated"
+    },
+    {
+      "id": "R7-332",
+      "branch": "goal/R7-ledger",
+      "commit": "04a3cde4697c7402913ce42b23fc9e5f2d7a3589",
+      "seat": "collection",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "W1-220",
+      "branch": "goal/W1-ledger",
+      "commit": "0a9bdf60180ae790d5fb74195f71c2abb3d606f8",
+      "seat": "targets",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "W1-225",
+      "branch": "goal/W1-ledger",
+      "commit": "0a9bdf60180ae790d5fb74195f71c2abb3d606f8",
+      "seat": "architecture",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "W1-228",
+      "branch": "goal/W1-ledger",
+      "commit": "0a9bdf60180ae790d5fb74195f71c2abb3d606f8",
+      "seat": "targets",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "W1-229",
+      "branch": "goal/W1-ledger",
+      "commit": "0a9bdf60180ae790d5fb74195f71c2abb3d606f8",
+      "seat": "targets",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "partial"
+    },
+    {
+      "id": "W1-230",
+      "branch": "goal/W1-ledger",
+      "commit": "0a9bdf60180ae790d5fb74195f71c2abb3d606f8",
+      "seat": "export",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "partial"
+    },
+    {
+      "id": "W1-240",
+      "branch": "goal/W1-ledger",
+      "commit": "0a9bdf60180ae790d5fb74195f71c2abb3d606f8",
+      "seat": "export",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "partial"
+    },
+    {
+      "id": "W1-244",
+      "branch": "goal/W1-ledger",
+      "commit": "0a9bdf60180ae790d5fb74195f71c2abb3d606f8",
+      "seat": "architecture",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "partial"
+    },
+    {
+      "id": "W1-245",
+      "branch": "goal/W1-ledger",
+      "commit": "0a9bdf60180ae790d5fb74195f71c2abb3d606f8",
+      "seat": "architecture",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    },
+    {
+      "id": "W1-253",
+      "branch": "goal/W1-ledger",
+      "commit": "0a9bdf60180ae790d5fb74195f71c2abb3d606f8",
+      "seat": "architecture",
+      "admissibility": "admissible",
+      "variant": null,
+      "verdict": "not_validated"
+    }
+  ]
+}
