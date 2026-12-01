@@ -1,0 +1,30 @@
+{
+  "workstream": "A2",
+  "pr": null,
+  "pr_head_sha": null,
+  "test_file": null,
+  "kind": "retained",
+  "command": "CUDA_VISIBLE_DEVICES=\"\" \"$HOME/runs/A2/software-env/bin/ltx25-native\" train --config /dev/stdin --output \"$HOME/runs/A2/unadmitted-one-step\" --stop-after 1 </dev/null",
+  "working_directory": "/home/mikkel/runs/A2/clean-product",
+  "repo_sha": "bef8738dc1240132dff33f3750e9275ec2587714",
+  "product_repo": "HyperGAN/ltx25-particle-sliders",
+  "product_commit": "f893552067e8ba811e5dbc01137c2eecf5b7cd0c",
+  "core_commit": "ec1161f5d74481be3540cb0dfa63d0e8f8b54e90",
+  "particlegan": "0.11.1",
+  "started_at": "2026-12-01T15:51:04.072884+00:00",
+  "wall_seconds": 0.298,
+  "exit_code": 2,
+  "env": {
+    "host": "pop-os",
+    "device": "cpu"
+  },
+  "seeds": [],
+  "junit": null,
+  "log_sha256": "d1c354f4f40acefb825f3956e1267d1ae403ec7586aed18194b5946e487d6aab",
+  "log_tail": [
+    "usage: ltx25-native [-h] {check,cache,train,sample-latents,decode} ...",
+    "ltx25-native: error: runner must call main(argv, admission=actual_owned_admission); console creates no owner"
+  ],
+  "notes": "Actual installed product console, stop_after=1, no attached owner. No valid current session cache available. The console requires admission before consuming any config, before Torch, before any GPU work. Empty stdin documents that no config was consumed; no output directory was produced.",
+  "metrics": {}
+}

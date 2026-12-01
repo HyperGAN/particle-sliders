@@ -35,6 +35,10 @@ Within the available evidence, **nothing beat the default**. No fresh held-out c
 | Development feasibility | LTX baseline, 1-update request | 1 requested | No scored outputs | Neither a resolved strength nor a committed RAW |
 | Held-out | LTX and H3 | None executed | All unmeasured | None |
 
+The actual installed console refused the one-update request before reading a config, importing Torch, creating a cache or writing a RAW. The bounded host inventory found 45 constructor matches across 11 unique historical implementations. [Owner inventory](../receipts/A2/owner-inventory.json)
+
+A2 withdrew its unacquired two-GPU lease request to give A3 its turn; under the missing-runner stop condition, no GPU execution followed. [Console refusal](../receipts/A2/shipped-refusal.json) · [Lease record](../receipts/A2/lease-yield.json)
+
 The GPU estimates for the LTX BF16 training split are 48/80 GiB, and sampling is 48/48 GiB. Each installed card has 49,140 MiB total. A pre-entry sample showed 28,660 and 20,927 MiB free; loads can change. A size estimate and an admission refusal cannot establish an allocator peak or OOM. [LTX memory profile](https://github.com/HyperGAN/ltx25-particle-sliders/blob/4afeef0573e68655cb50f12df6b1834ea120ee21/MEMORY.md)
 
 ## Interaction check
@@ -53,11 +57,13 @@ The retained eight-interval Warm Sunset RAW3 result used the original adapter. A
 
 ## Secondary and transfer
 
-H3's published BF16 default plans 96/96 GiB GPU and 80 GiB host for training, with 48/52 GiB GPU at 5 s / 480p for sampling. The separate FP4 AV cohort has its own receipts. A2 transfer is conditional on a primary held-out winner. There is no winner to transfer. No H3 job, buffer change, audio-routing change or resumed update belongs to this comparison. [H3 memory profile](https://github.com/HyperGAN/minimax-h3-particle-sliders/blob/3c4b0d7cdac759b3743bdcd9cdcd69f029518048/MEMORY.md)
+H3's published BF16 default plans 96/96 GiB GPU and 80 GiB host for training, with 48/52 GiB GPU at 5 s / 480p for sampling. Fresh H3 work requires its separate FP4 or smaller derivative. The local FP4 AV training profile plans 72/72 GiB GPU and 48 GiB host and has its own receipts. A2 transfer is conditional on a primary held-out winner. There is no winner to transfer. No H3 job, buffer change, audio-routing change or resumed update belongs to this comparison. [H3 memory profile](https://github.com/HyperGAN/minimax-h3-particle-sliders/blob/3c4b0d7cdac759b3743bdcd9cdcd69f029518048/MEMORY.md)
 
 ## Tried and rejected
 
-The LTX synthetic preview exercised training, FULL resume, RAW response inference and packaging on CPU. The score software uses deliberate test readings to verify its acceptance rules. Neither supplies a finished-video quality score. Candidate filtering and any provisional Layer 1 toy results are recorded against their exact commits. They provide no audiovisual production qualification. [A2 journal](../journal/A2.md)
+The LTX synthetic preview exercised training, FULL resume, RAW response inference and packaging on CPU. A separate central-core screen passed 21 promoted tests across 7 workstreams. No A2 stage-2 arm ran. [Preview](../receipts/A2/preview-software.json) · [Layer 1 toy screen](../receipts/A2/layers.json)
+
+The score software uses deliberate test readings to verify its acceptance rules. Neither supplies a finished-video quality score. Candidate filtering and any provisional Layer 1 toy results are recorded against their exact commits. They provide no audiovisual production qualification. [A2 journal](../journal/A2.md)
 
 ## Open questions
 

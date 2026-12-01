@@ -1,0 +1,88 @@
+{
+  "workstream": "A2",
+  "pr": null,
+  "pr_head_sha": null,
+  "test_file": null,
+  "kind": "retained",
+  "command": "nice -n 10 python -B docs/research/receipts/A2/layer_screen.py --toy-python \"$HOME/runs/A2/toy-env/bin/python\"",
+  "working_directory": "/ml2/particlesliders-working/pr411-goals/A2",
+  "repo_sha": "bef8738dc1240132dff33f3750e9275ec2587714",
+  "particlegan": "0.12.0",
+  "started_at": "2026-12-01T15:47:03.705856+00:00",
+  "wall_seconds": 290.339,
+  "exit_code": 0,
+  "env": {
+    "host": "pop-os",
+    "device": "cpu",
+    "python": "3.11.17",
+    "core": "0.15.5",
+    "particlegan": "0.12.0",
+    "vibe": "0.3.3"
+  },
+  "seeds": [],
+  "junit": {
+    "tests": 21,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "log_sha256": "1593238c46aa7af651b60885c8fb3f40d469d4ffedd19a6bd761729af401f2ea",
+  "log_tail": [
+    "{\"owner\": \"R1\", \"commit\": \"9298939c280bc23ff60372d0af78787065ce1c46\", \"junit\": {\"tests\": 5, \"failures\": 0, \"errors\": 0, \"skipped\": 0}, \"metrics_sha256\": {\"R1-343.json\": \"c35765107d3898414ce7a6fcdc5bfd98321e317e66a40c42065b59385cd2731e\", \"R1-370.json\": \"18ee5958c87ba04c7944bb2308e69f17cb3f8fcacbdc0882494a4cb908a18a70\", \"R1-401.json\": \"ff096562928b275c77330ccbcdb12b940dfcdfc5f374f72bd0a7953abca0a858\", \"R1-408.json\": \"2069841d5e9efc3881437e8bc636a6023a524cb572851de41e1d2cec00f144a3\"}, \"exit_code\": 0}",
+    "{\"owner\": \"R3\", \"commit\": \"8505eeb3fe40a8256f74ee06316eafe842f455ab\", \"junit\": {\"tests\": 1, \"failures\": 0, \"errors\": 0, \"skipped\": 0}, \"metrics_sha256\": {\"R3-379.json\": \"22556ef133376c9daf3f4c00faa1d440122b43305d4a1533704b75410d8fab2a\"}, \"exit_code\": 0}",
+    "{\"owner\": \"R4\", \"commit\": \"d2f8adea2b275fad9995bb1b7828e069eaeceb9c\", \"junit\": {\"tests\": 1, \"failures\": 0, \"errors\": 0, \"skipped\": 0}, \"metrics_sha256\": {\"R4-346.json\": \"58f59c87f20fad05800b9971eed6e37760b40fff13904911315be1cd7dff2a42\"}, \"exit_code\": 0}",
+    "{\"owner\": \"R5\", \"commit\": \"097b54f0cb0fc12fbca9bc2f52849b51c9cd6df7\", \"junit\": {\"tests\": 3, \"failures\": 0, \"errors\": 0, \"skipped\": 0}, \"metrics_sha256\": {\"R5-278.json\": \"45dd89595340077b21d7ac2d2d06a0afb585de9ace344410b1dab5814a0ccd20\", \"R5-295.json\": \"f875e1676b0f916d48a4ef64bdb01d4cc521d3de3850d29e035b8d21ed05ef2c\", \"R5-315.json\": \"f13926932023ca65ec029b9e71dbf47755784b36dffab399447f3d0a1f9bfdf7\"}, \"exit_code\": 0}",
+    "{\"owner\": \"R6\", \"commit\": \"83ce4b25e09f052a170d6c71830887819a04ee69\", \"junit\": {\"tests\": 4, \"failures\": 0, \"errors\": 0, \"skipped\": 0}, \"metrics_sha256\": {\"R6-282.json\": \"a9fdeba6becd56751bfe29fc392b6e72f2ceb124e623a650484192a860e82919\", \"R6-311.json\": \"68053f0956fbdbc2357f7a52ce993dbdcf500ddea03554213c5869dd4a0af8d8\", \"R6-402.json\": \"2ae5fa04fe699e3224dc4dc648cc3d821a6d2355e23c38f442cf4f120b6c8774\", \"R6-403.json\": \"c4f720a15e354f5d57a8ceda2b11647be8580cd0b722a238b35fe8a2faeed022\"}, \"exit_code\": 0}",
+    "{\"owner\": \"R7\", \"commit\": \"2c84b7ccc9ccbba500fe2459ef723acd612173cf\", \"junit\": {\"tests\": 4, \"failures\": 0, \"errors\": 0, \"skipped\": 0}, \"metrics_sha256\": {\"R7-221.json\": \"0afb0cab22542591b895f46e60343ae947dfb5e702bcc03eb5e288e44071b07a\", \"R7-224.json\": \"d40a7acd7ab7e0e3dbeb120d7bdf729b0db5866ef8d54e6966ad2ac3d3de2918\", \"R7-242.json\": \"05ed15080f1524b02097bd4a90a671ad18a0e207bfaf1c1882b30995fe05acd2\", \"R7-254.json\": \"3f2384442c3281e73f35e57dd7ebc100c89d7e00c548badf85192736a5926e61\"}, \"exit_code\": 0}",
+    "{\"owner\": \"T1\", \"commit\": \"a1f0fc03ce5b2d931a6d42a9f9864ac6a6535341\", \"junit\": {\"tests\": 3, \"failures\": 0, \"errors\": 0, \"skipped\": 0}, \"metrics_sha256\": {\"T1-blindspots.json\": \"010a7a7a26ac5df78cc2f723231c08f8d7dff95b9d751dbe7b4e2352380d4d48\", \"T1-goodhart.json\": \"684bc5e3c510d6f4dc14c08d827d9dd6610b5b77c1aaccd1d5ce323012bf8983\", \"T1-leakage.json\": \"4d1f27fa0d0519332c7c6f1d624cd3d3c40b0c3f85506ec6c169c802ecb33431\"}, \"exit_code\": 0}"
+  ],
+  "notes": "Archived promoted fixtures from the exact Layer 1 commits in layer-pins.json with the main core/PG and matching installed Vibe. Each stdout row carries its own JUnit result and deterministic metrics digests. Earlier staging omissions for Vibe and T1 scripts are recorded in the journal; neither was scored as a failing toy.",
+  "metrics": {
+    "promoted_toys": {
+      "R1": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "R3": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "R4": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "R5": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "R6": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "R7": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "T1": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "groups": 7,
+    "tests": 21
+  }
+}
