@@ -1,0 +1,105 @@
+{
+  "workstream": "R6",
+  "pr": 402,
+  "kind": "main",
+  "command": "cd /ml2/particlesliders-working/pr411-goals/R6 && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 RESEARCH_METRICS_DIR=/tmp/goal-R6/solver-logs/402-solver/metrics nice -n 10 taskset -c 5 timeout 120 /tmp/goal-R6/env-main/bin/python -m pytest -q -s /ml2/particlesliders-working/pr411-goals/R6/research/toys/R6/test_agreement_scale_pick.py -p no:cacheprovider --junitxml=/tmp/goal-R6/solver-logs/402-solver.xml",
+  "repo_sha": "90833ddf1ad3caa20907f3b4261bfd454bf31b4f",
+  "pr_head_sha": "8f90220c39744432a28aaca35d3d38034e63755d",
+  "test_file": "research/toys/R6/test_agreement_scale_pick.py",
+  "env": {
+    "python": "3.11.17",
+    "device": "cpu",
+    "host": "pop-os",
+    "torch": "2.14.1+cu130",
+    "particlegan": "0.12.0",
+    "particle-sliders-core": "0.15.5",
+    "pytest": "9.1.1",
+    "numpy": "1.26.4",
+    "scipy": "1.16.0"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "exit_code": 0,
+  "wall_seconds": 8.501,
+  "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "per_seed": [
+      {
+        "seed": 0,
+        "pick": 0.8,
+        "shuffled_pick": 1.0,
+        "oracle_pick": 0.8,
+        "agreement": 0.9985966431054636,
+        "shuffled": 0.9054095246015551,
+        "oracle": 0.9985966431054636,
+        "constant": 0.9054095246015551
+      },
+      {
+        "seed": 1,
+        "pick": 0.6,
+        "shuffled_pick": 1.25,
+        "oracle_pick": 0.7,
+        "agreement": 0.9941007536583147,
+        "shuffled": 0.1681033785098918,
+        "oracle": 0.9958386118773244,
+        "constant": 0.7200025591926982
+      },
+      {
+        "seed": 2,
+        "pick": 0.6,
+        "shuffled_pick": 1.25,
+        "oracle_pick": 0.6,
+        "agreement": 1.0008966019052976,
+        "shuffled": -0.18301593638025754,
+        "oracle": 1.0008966019052976,
+        "constant": 0.5515001425223153
+      },
+      {
+        "seed": 3,
+        "pick": 0.7,
+        "shuffled_pick": 1.25,
+        "oracle_pick": 0.7,
+        "agreement": 0.9982614283135239,
+        "shuffled": 0.5021959703119101,
+        "oracle": 0.9982614283135239,
+        "constant": 0.8673617107682275
+      },
+      {
+        "seed": 4,
+        "pick": 0.6,
+        "shuffled_pick": 1.25,
+        "oracle_pick": 0.6,
+        "agreement": 0.9990071074953324,
+        "shuffled": 0.006915033359103001,
+        "oracle": 0.9990071074953324,
+        "constant": 0.6437933991677333
+      }
+    ]
+  },
+  "log_sha256": "ec0ec39f47f487c9ddadd73d50f0bb6974dd82c42cc61f5808ec63954027bfa4",
+  "log_tail": [
+    ".",
+    "=============================== warnings summary ===============================",
+    "research/toys/R6/test_merge_scale.py:10",
+    "  /ml2/particlesliders-working/pr411-goals/R6/research/toys/R6/test_merge_scale.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html",
+    "    pytestmark = pytest.mark.research",
+    "",
+    "research/toys/R6/test_agreement_scale_pick.py:11",
+    "  /ml2/particlesliders-working/pr411-goals/R6/research/toys/R6/test_agreement_scale_pick.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html",
+    "    pytestmark = pytest.mark.research",
+    "",
+    "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+    "1 passed, 2 warnings in 5.22s"
+  ],
+  "started_at": "2026-12-01T15:26:03.652356+00:00"
+}
