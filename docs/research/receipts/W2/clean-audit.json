@@ -1,7 +1,7 @@
 {
-  "started_at": "2026-12-01T15:50:51Z",
-  "finished_at": "2026-12-01T15:51:16Z",
-  "candidate": "6fcb0c687c9af5c8711a4c532a50e3d798242d24",
+  "started_at": "2026-12-01T16:31:47Z",
+  "finished_at": "2026-12-01T16:32:10Z",
+  "candidate": "f9f4100196494c5ac4f76c4fae5d411ad43aa584",
   "handoff_base": "abffb064f9263393e908577e3cdc576916cfff4e",
   "scientific_main": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
   "python": "3.11.17",
@@ -19,6 +19,8 @@
     "docs/research/receipts/W2/410-intake.json",
     "docs/research/receipts/W2/ci-red-green.json",
     "docs/research/receipts/W2/clean-audit.json",
+    "docs/research/receipts/W2/core-suite.json",
+    "docs/research/receipts/W2/integration-preview.json",
     "pytest.ini",
     "research/README.md",
     "research/incoming/.gitkeep",
@@ -82,7 +84,7 @@
       "baseRefName": "develop",
       "comments": 0,
       "headRefName": "goal/W2-ledger",
-      "headRefOid": "6fcb0c687c9af5c8711a4c532a50e3d798242d24",
+      "headRefOid": "f9f4100196494c5ac4f76c4fae5d411ad43aa584",
       "isDraft": true,
       "mergeable": "MERGEABLE",
       "reviews": 0,
@@ -97,7 +99,7 @@
       "isDraft": true,
       "mergeable": "MERGEABLE",
       "reviews": 0,
-      "state": "OPEN",
+      "state": "CLOSED",
       "url": "https://github.com/HyperGAN/particle-sliders/pull/418"
     }
   ],
@@ -112,11 +114,11 @@
         "research/tools"
       ],
       "exit_code": 0,
-      "sha256": "b0c7fc5d6c99f70375db86b31e7468bd9838e859024dd7ce6c084219148debf8",
+      "sha256": "22c5b722b72c1901a3b0bd65aa4c80cb18f01c50446b7fd02f237cf9bcb4a8e0",
       "tail": [
-        ".............",
+        "..............",
         "----------------------------------------------------------------------",
-        "Ran 13 tests in 8.425s",
+        "Ran 14 tests in 7.616s",
         "",
         "OK"
       ]
@@ -243,23 +245,23 @@
     }
   ],
   "routing_sources": [
-    "origin/goal/A1-ledger 73c450aaa7ce601bd221475af6a80157ca515009",
-    "origin/goal/A2-ledger 07f19a23456975efd0699123aec106108210d0cd",
-    "origin/goal/A3-ledger 9aab91d49e0bfad0abf7edf6dcfc279bf86f0a58",
-    "origin/goal/A4-ledger 09f5d2cd29cd160b6cb488a73c957ce320cc361d",
-    "origin/goal/A5-ledger 700936034d3a35a9e33dc94d545f2936f21dcd84",
-    "origin/goal/A6-ledger 59e009de440e0ed5223dd743077227be87688bf6",
-    "origin/goal/R1-ledger 23c489a69b7625847f38811d82a58b9d970f8941",
-    "origin/goal/R2-ledger 7d4f4dd26b3ed97186248f420d683f45ef101df1",
-    "origin/goal/R3-ledger 07a2214cad0bfaf145b542d8bb309048aa136a04",
-    "origin/goal/R4-ledger 6ea3acfb33e919c1f7629535fc1af55b76bbb6c9",
-    "origin/goal/R5-ledger 0ffd92ab2a3e746b8faf3e77ed3c3cecf87a8356",
-    "origin/goal/R6-ledger 89190317a44e4cf4e343c19ca8aae41ee2a0b665",
-    "origin/goal/R7-ledger aa4437569aa9bc6b4b316a5cc8dee5289400f587",
-    "origin/goal/T1-ledger 64c2c46609d7bc4659b9b90180c7cb8bac6059d2",
-    "origin/goal/W0-ledger 41d22603fbba0672662eda3efefee67d03b9e3ae",
-    "origin/goal/W1-ledger 40b0bde419d4240c692cd65395fc37bdb55cda4a",
-    "origin/goal/W2-ledger 6fcb0c687c9af5c8711a4c532a50e3d798242d24"
+    "origin/goal/A1-ledger 8908fd5f78580eae395e526d039310fa6c99e725",
+    "origin/goal/A2-ledger 770f776054a5124e69ec98e28385728a83b63a79",
+    "origin/goal/A3-ledger 40e67699cee537ec782c355903b4baba96882461",
+    "origin/goal/A4-ledger 98233b13418f76e362ed293335563b36a6996db0",
+    "origin/goal/A5-ledger 2436124b4162ad0a8086237c81866b25333a0e06",
+    "origin/goal/A6-ledger 4674c3cc6e91f9e886bb3a3f55c7f83a52aada1c",
+    "origin/goal/R1-ledger 99041671adc32289026cf8922d9d44c04be44894",
+    "origin/goal/R2-ledger bc4cb6c2ab3655c0e7856d8acb276214259269ef",
+    "origin/goal/R3-ledger a66d4bc549adff21e29a4b8f3385154944601080",
+    "origin/goal/R4-ledger 9616809d1a416f3810f812b3813517c6e8061ef4",
+    "origin/goal/R5-ledger 2835dcfc4cec26bab39a09358fcbf57624c93e98",
+    "origin/goal/R6-ledger bfa0aa4da75947b4699c689159e7e265d6ee7bd5",
+    "origin/goal/R7-ledger 85b9cca405c412d54898b4551ff5a039a6d5b8fa",
+    "origin/goal/T1-ledger 6fa8b1188ebd0760cf4a193c79e1c25a57ac5c13",
+    "origin/goal/W0-ledger 951d19237406e07463ef7578c903f35cf0384134",
+    "origin/goal/W1-ledger 11b0ff67aebaf2d82b44652c543b203df1aa06d0",
+    "origin/goal/W2-ledger f9f4100196494c5ac4f76c4fae5d411ad43aa584"
   ],
   "formulation_guard": "Verbatim pattern checks from docs/handoff/03-validation-harness.md, section Formulation guard."
 }
