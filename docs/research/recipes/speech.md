@@ -52,6 +52,7 @@ Each development quarter uses two fixed text/speaker pairs. Both receive OFF and
 | 1 | 32 | 4/4 | +0.01734 | 0.04545 | 11,386 MiB / 10.23 GiB | `966643ace50a` | [Quarter 32](../receipts/A4/native-s0-vox-current-s1-q32.json) |
 | 1 | 48 | 4/4 | +0.02453 | 0.04545 | 11,388 MiB / 10.46 GiB | `6a4da168470a` | [Quarter 48](../receipts/A4/native-s0-vox-current-s1-q48.json) |
 | 1 | 64 | 4/4 | +0.07890 | 0.04545 | 11,388 MiB / 10.58 GiB | `3448cc189e3c` | [Quarter 64](../receipts/A4/native-s0-vox-current-s1-q64.json) |
+| 2 | 16 | 4/4 | +0.01734 | 0.09091 | 11,386 MiB / 10.63 GiB | `9809eca8449c` | [Quarter 16](../receipts/A4/native-s0-vox-current-s2-q16.json) |
 
 ### Current RAW64 development
 
