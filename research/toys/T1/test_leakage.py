@@ -16,6 +16,10 @@ pytestmark = pytest.mark.research
 SEEDS = range(5)
 MIN_WINS = 4
 MIN_MEAN_MARGIN = 0.79
+BOUNDARIES = {"cos_dplus_dminus": (-0.81, -0.79),
+              "cos_dplus_caption_axis": (0.51, 0.49),
+              "cos_dminus_caption_axis": (-0.51, -0.49),
+              "dplus_norm": (0.031, 0.029)}
 
 
 def measurements(plus, minus, axis):
@@ -53,10 +57,23 @@ def test_symmetric_lm_leakage_decisions(tmp_path, monkeypatch):
         for name, (plus, minus) in arms.items():
             probe.measure.return_value = measurements(plus, minus, axis)
             accepted[name], _ = check_leakage(tmp_path, tmp_path / "synthetic", 0, 0)
-        rows.append({"seed": seed, "accepted": accepted})
+        # These tuples are feasible Gram matrices. Crossing any one threshold
+        # leaves the other three fixed and on the passing side.
+        boundary = {}
+        for field, (inside, outside) in BOUNDARIES.items():
+            base = {"cos_dplus_dminus": -0.85, "cos_dplus_caption_axis": 0.70,
+                    "cos_dminus_caption_axis": -0.70, "dplus_norm": gain}
+            outcomes = []
+            for value in (inside, outside):
+                probe.measure.return_value = {**base, field: value}
+                passed, _ = check_leakage(tmp_path, tmp_path / "synthetic", 0, 0)
+                outcomes.append(passed)
+            boundary[field] = outcomes
+        rows.append({"seed": seed, "accepted": accepted, "boundary": boundary})
     if dest := os.getenv("RESEARCH_METRICS_DIR"):
         (Path(dest) / "T1-leakage.json").write_text(json.dumps({"rows": rows}))
     margins = [int(a["on_axis"]) - int(any(a[k] for k in ("shared", "off_axis", "tiny")))
                for a in (r["accepted"] for r in rows)]
     assert sum(m == 1 for m in margins) >= MIN_WINS
     assert np.mean(margins) > MIN_MEAN_MARGIN
+    assert all(pair == [True, False] for r in rows for pair in r["boundary"].values())
