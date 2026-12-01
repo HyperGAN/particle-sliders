@@ -42,7 +42,14 @@ On the registered **two-voice development panel**, OFF passed on 15 of 16 cases.
 
 Shifted early beat constant on two utterances, tied on one and fell on one. Its +0.005361 aggregate advantage is smaller than the minimum +0.01 required by A4. Its WER increase over constant also exceeds 0.02 absolute. Stage 2 compares candidates to shifted early. None of these rows qualifies a replacement. The legacy two-prompt clock/window panel excluded the clock across all arms because OFF missed the transcript threshold. The surviving window case tied across the three profiles.
 
-On current core and ParticleGAN 0.11.1, seed 1 reached update 16 of 64 from the original FULL1. The exported adapter tensors matched FULL16 exactly. Both references passed speech integrity with the slider off and with the shifted profile on (4/4). Mean pacing change was +0.01734 across the two matched sentinel cases. Peak training memory was 11,386 MiB GPU and 11.02 GiB host RSS. This quarter checks continuation and intelligibility. The 16-case development comparison follows RAW64. [A4-native-s0-vox-current-s1-q16](../receipts/A4/native-s0-vox-current-s1-q16.json)
+### Current training quarters
+
+Each development quarter uses two fixed text/speaker pairs. Both receive OFF and shifted ON at render seed 431. Pacing uses matches with equal transcript word counts. Training and inference use raw weights, with each quarter export verified against its FULL checkpoint. Speaker similarity is measured on the full development panel at update 64.
+
+| Seed | Update | Integrity | Paired pacing | ON WER | Peak training GPU / host RSS | RAW SHA-256 | Receipt |
+|---:|---:|---:|---:|---:|---|---|---|
+| 1 | 16 | 4/4 | +0.01734 | 0.09091 | 11,386 MiB / 11.02 GiB | `19cd71a88976` | [Quarter 16](../receipts/A4/native-s0-vox-current-s1-q16.json) |
+| 1 | 32 | 4/4 | +0.01734 | 0.04545 | 11,386 MiB / 10.23 GiB | `966643ace50a` | [Quarter 32](../receipts/A4/native-s0-vox-current-s1-q32.json) |
 
 ### Listening
 
