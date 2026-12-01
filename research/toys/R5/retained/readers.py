@@ -94,8 +94,12 @@ def best_of(source, path, audit=None):
     data = source.read(path)
     if audit is not None and source.read(audit)["collection_sha256"] != digest(data):
         raise ValueError("Saved audit and collection digests differ")
-    selected = {(s["neutral"]["output"]["sha256"], s["positive"]["output"]["sha256"])
-                for s in data["selected"]}
+    def identity(pair, round_index):
+        return (round_index, pair["seed"], pair["neutral"]["output"]["sha256"],
+                pair["positive"]["output"]["sha256"])
+
+    selected = Counter(identity(s, s["round"]) for s in data["selected"])
+    observed = Counter()
     rows = []
     for group in data["rounds"]:
         for rank in group["ranking"]:
@@ -106,8 +110,13 @@ def best_of(source, path, audit=None):
                 options.append(difference(source, neutral, positive))
             best = rank["best"]
             case = rank["cases"][best]
-            pair = tuple(case[s]["output"]["sha256"] for s in ("neutral", "positive"))
-            rows.append(Attempt(key, None, group["index"], options, best, pair in selected))
+            pair = identity(case, group["index"])
+            admitted = observed[pair] < selected[pair]
+            if admitted:
+                observed[pair] += 1
+            rows.append(Attempt(key, None, group["index"], options, best, admitted))
+    if observed != selected:
+        raise ValueError("Some selected seed, round and media bindings were not found in the ranked cases")
     return data["identity"]["vibe"], rows, {"declared_selected": len(data["selected"])}
 
 
@@ -128,6 +137,9 @@ def teacher_file(source, path):
             key = f"{scene}-{attempt}.json"
             candidates = source.read(path.parent / "candidates" / key)
             judgment = source.read(path.parent / "judgments" / key)
+            if (candidates["scene"], candidates["attempt"], candidates["seed"]) != (
+                    scene, attempt, record["seed"]):
+                raise ValueError(f"Different scene, round or seed in candidate record: {key}")
             if judgment["candidates"] != digest(candidates):
                 raise ValueError(f"Candidate binding mismatch: {key}")
             allowed = {o["image"]["sha256"] for o in candidates["options"]}
@@ -138,6 +150,8 @@ def teacher_file(source, path):
         chosen = None
         if record["chosen"] is not None:
             pair = data["kept"][scene]
+            if pair["seed"] != record["seed"]:
+                raise ValueError("Chosen case seed differs from the frozen teacher")
             if pair["neutral_image"]["sha256"] != neutral["sha256"]:
                 raise ValueError("Chosen case has a different neutral")
             chosen = next(i for i, o in enumerate(options)
