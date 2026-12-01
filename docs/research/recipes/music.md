@@ -41,6 +41,8 @@ The original teacher tensor fingerprint is `2855fa3cb16bd6e507a5df5c1c84f8eae253
 
 The current GPU0 collector completed both registered piano training rows. Each contains a neutral and a target hidden response with 4,096 values. A host-floor stop interrupted cache finalization. Recovery verified every pretrained parameter and sealed the rows in a cache accepted by the product’s restricted reader. Seed 1 completed 32/32 updates. The [training receipt](../receipts/A3/native-s0-music3-piano-s1-training.json) identifies RAW32 and every quarter checkpoint. [Collection receipt](../receipts/A3/native-s0-music3-piano-s1-attempt5.json)
 
+The separate whole-mix brightness teacher cache contains both registered training-only caption pairs. Each neutral and positive response has 4,096 FP32 values. The restricted loader reproduced all four tensors exactly from the sealed cache. [Brightness teacher evidence](../receipts/A3/native-s0-music3-brightness-cache.json)
+
 ### Trained RAW32 adapters
 
 Each row completed 32 updates. The released loader matched the scoped owner at hidden-response strengths 0, 0.5 and 1. The linked receipts identify the complete checkpoints, frozen cache and released adapter.
