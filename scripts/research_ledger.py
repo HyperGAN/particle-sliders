@@ -206,24 +206,33 @@ def questions(entry):
     # also carry the question explicitly or spell it out in notes.
     if words(entry.get("question")):
         return entry["question"]
-    asks = []
+    unlabelled = []
     journal = LEDGER.parent / "journal" / (entry["workstream"] + ".md")
     if journal.exists():
         content = journal.read_text(encoding="utf-8")
-        section = re.search(r"(?ims)^\s*(?:#+\s*)?(?:\*\*)?asks\s*:(?:\*\*)?(.*?)(?=^\s*(?:#+\s|(?:state|requests)\s*:|\d{4}-\d\d-\d\d)|\Z)", content)
-        if section:
-            asks = section[1].strip().splitlines()
-            keys = [entry["id"]]
+        field = r"(?:[-*+][ \t]+)?(?:\*\*)?"
+        header = re.search(r"(?im)^[ \t]*(?:#{1,6}[ \t]+)?" + field + r"asks(?:\*\*)?[ \t]*:(?:\*\*)?", content)
+        if header:
+            end = r"(?im)^[ \t]*(?:#{1,6}[ \t]+|\d{4}-\d\d-\d\d|" + field + r"(?:state|requests)(?:\*\*)?[ \t]*:)"
+            section = re.split(end, content[header.end():], maxsplit=1)[0]
+            keys = {entry["id"]}
             if entry["pr"] is not None:
-                keys.append("#" + str(entry["pr"]))
-            matches = [a.strip(" -\t") for a in asks if any(k in a for k in keys)]
+                keys.add(f"#{entry['pr']}")
+            matches = []
+            for line in section.splitlines():
+                ask = re.sub(r"^[-*+][ \t]+", "", line.strip())
+                refs = re.findall(r"(?<![\w-])[ARTW]\d+-[a-z0-9]+(?:-[a-z0-9]+)*(?![\w-])|#\d+\b", ask)
+                if keys.intersection(refs):
+                    matches.append(ask)
+                elif ask and not refs:
+                    unlabelled.append(ask)
             if matches:
                 return " ".join(matches)
     notes = entry.get("notes") or ""
     if "?" in notes:
         return notes
-    if asks:
-        return " ".join(a.strip(" -\t") for a in asks if a.strip())
+    if unlabelled:
+        return " ".join(unlabelled)
     return f"See [{entry['workstream']} journal asks](../journal/{entry['workstream']}.md) for the boundary question."
 
 

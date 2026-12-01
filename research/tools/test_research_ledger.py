@@ -132,16 +132,28 @@ class LedgerTests(unittest.TestCase):
         self.dump(self.path.with_name("R2.jsonl"), e)
         journal = self.root / "docs/research/journal/R2.md"
         journal.parent.mkdir()
-        journal.write_text("# R2\n\nasks:\n- R2-13 Can this audit change the critic shape?\n\n## Log\n")
+        journal.write_text("# R2\n\n- **asks:**\n"
+                           "  - R2-130 Should the export change?\n"
+                           "  - #130 Should a different gate change?\n"
+                           "  - #13 Can this audit change the critic shape?\n"
+                           "- **requests:**\n  - #13 W2 should regenerate the index.\n\n## Log\n")
         run = self.call("render")
         self.assertEqual(run.returncode, 0, run.stderr)
         first = self.path.with_name("README.md").read_text()
         self.assertEqual(first.count("| R1-12 |"), 1)
         self.assertEqual(first.count("| R2-13 |"), 1)
         self.assertIn("2 entries across 2 workstreams", first)
-        self.assertIn("Can this audit change the critic shape?", first)
+        self.assertIn("- R2-13 — #13 Can this audit change the critic shape?\n", first)
+        self.assertNotIn("Should the export change?", first)
+        self.assertNotIn("Should a different gate change?", first)
+        self.assertNotIn("W2 should regenerate", first)
         self.assertEqual(self.call("render").returncode, 0)
         self.assertEqual(self.path.with_name("README.md").read_text(), first)
+        journal.write_text("## asks:\n- R2-130 Should the export change?\n- #130 Should the gate change?\n")
+        self.assertEqual(self.call("render").returncode, 0)
+        index = self.path.with_name("README.md").read_text()
+        self.assertIn("[R2 journal asks]", index)
+        self.assertNotIn("Should the", index)
 
 
 if __name__ == "__main__":
