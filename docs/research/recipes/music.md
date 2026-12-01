@@ -74,6 +74,8 @@ On current piano seed 1, the first caption to pass the baseline veto was piano-d
 
 The cached-constant and alternating runs ended at different native steps. The applied strengths summed to 70.5 and 72.0 respectively, including a zero prefill. Both failed same-song continuity. A matched-dose schedule effect remains unmeasured on this caption. [Waveforms, checks and applied gains](../receipts/A3/native-s2-music3-strength-sentinel-s1.json)
 
+On the second eligible caption, cached constant 0.5 produced +0.935147 and failed lyric hold. Alternating 1/0 produced 0.000000 and failed same-song continuity. The two runs applied total gains of 125 and 104. This exhausts the seed-1 eligible captions. Neither timed comparison delivered equal realized dose, and the frozen veto rejected every half-strength output on both captions. [Second caption and traces](../receipts/A3/native-s2-music3-strength-s1-dev8.json)
+
 ## Secondary and transfer
 
 YuE2 main `b636ecd4fd909a7e0b06a77549706d21a7a5a3eb` also pins core 0.15.2 / PG0.11.1. Its published examples include Metal, Female and House, with a calculated 92 GiB full-length pipeline budget. I verified all 16 archived YuE2 FLACs across three rates and recomputed its historical four-case Crisp Piano comparison. Cell1 G1e-5 RAW64 led at +0.014078 on training seed 7. That session had weight EMA configured at 0.9 and exported RAW weights. It belongs to the historical comparison. No A3 transfer candidate has qualified. [YuE2 audit](../receipts/A3/retained-yue2.json) [YuE2 product](https://github.com/HyperGAN/yue2-particle-sliders/blob/b636ecd4fd909a7e0b06a77549706d21a7a5a3eb/README.md)
