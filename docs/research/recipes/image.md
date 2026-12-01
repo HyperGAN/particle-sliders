@@ -6,7 +6,7 @@ Anima Turbo v1.1 at 512², ten Euler steps and CFG 1. The source snapshot is Ani
 
 ## Baseline
 
-Use **late-cues RAW192** as the fresh-fit Final Boss comparator. The product sets this recipe for new training. The original published slider used early α 1.15625 on a distinct-Boss metric. Its ten gains were 1.734375 seven times, 1.117708470556506, then 0.578125 twice. For A1, freeze the training recipe and search one constant alpha using working Boss v4. This gives effect credit until the edit reads as a boss, weights it by drawing quality, single intact figure and retained scene color, then discounts repeated designs using both image orders. The full formula is in the pinned product's `lumen_studio/study/working_score.py` and `design_score.py`.
+Use **late-cues RAW192** as the fresh-fit Final Boss comparator. The product sets this recipe for new training. The original published slider used early α 1.15625 on a distinct-Boss metric. Its ten gains were 1.734375 seven times, 1.117708470556506, then 0.578125 twice. For A1, freeze the training recipe and search one constant alpha using working Boss v4. This gives effect credit until the edit reads as a boss, weights it by drawing quality, single intact figure and retained scene color, then discounts repeated designs using both image orders. Use both presentation orders for the repeated-design judgment. Keep the original source-to-target order for teacher admission, which asks whether the target strengthens the intended effect. The full formula is in the pinned product's `lumen_studio/study/working_score.py` and `design_score.py`.
 
 | Component | Released training reference | Finished-output evidence |
 | --- | --- | --- |
