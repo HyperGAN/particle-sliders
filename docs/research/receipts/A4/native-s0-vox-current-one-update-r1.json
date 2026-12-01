@@ -1,0 +1,69 @@
+{
+  "admission": {
+    "available_host_GiB": 55.75971603393555,
+    "free_gpu_MiB": 39909
+  },
+  "arm": "s0-vox-current-one-update-r1",
+  "command": "python research/goal-A4/probe.py --archive \"$A4_VOX_ARCHIVE\" --site \"$HOME/runs/A4/probe-env/site\" --out \"$HOME/runs/A4/s0-current-pg0111-one-step\"",
+  "config_sha256": "0bf2b62fbfe2396c7bc093b131addf72fe25e8a188c9c76a5f5d3a2da76a6b52",
+  "core_commit": "b1f780decc516808cfd3019d5e5b674457161f86",
+  "env": {
+    "device": "physical cuda:1",
+    "host": "pop-os",
+    "torch": "2.9.1"
+  },
+  "exit_code": 1,
+  "gpus": [
+    1
+  ],
+  "guard": {
+    "foreign_processes_untouched": true,
+    "peak_own_GPU_MiB": 530,
+    "peak_own_RSS_GiB": 7.337001800537109,
+    "physical_GPU": 1,
+    "reaped": true,
+    "resource_failure": "live host available memory below 47 GiB",
+    "returncode": -15
+  },
+  "junit": null,
+  "kind": "native",
+  "limits": {
+    "allocator_GiB": 12,
+    "disk_floor_GiB": 50,
+    "gpu_entry_GiB": 5,
+    "gpu_floor_GiB": 5,
+    "host_entry_GiB": 47,
+    "host_floor_GiB": 47,
+    "own_nvml_GiB": 13,
+    "own_rss_GiB": 24
+  },
+  "log_sha256": "20b74c3c5087a66ba2d3a4bdf20008bf46664188b9bfada325285a953af1c965",
+  "log_tail": [
+    "Running on device: cuda:0, dtype: bfloat16"
+  ],
+  "metrics": {
+    "finished_teacher_caches": 0,
+    "optimizer_updates": 0,
+    "raw_exports": 0
+  },
+  "notes": "Public tail contains the final line only. Duration runs from plan creation through reaping. No optimizer step was claimed. No effect was measured.",
+  "particlegan": "0.11.1",
+  "plan_sha256": "29ec7c60f983febe79d2e5952f19dfc3628c6ffd500b2e159e9cf2da98bcb324",
+  "pr": null,
+  "pr_head_sha": null,
+  "product_commit": "c18ea2f48c9a7f03eaf4afaf2d859e2be3d2a244",
+  "product_repo": "HyperGAN/voxcpm2-particle-sliders",
+  "repo_sha": "09f5d2cd29cd160b6cb488a73c957ce320cc361d",
+  "score": {
+    "delta": null,
+    "off": [],
+    "on": []
+  },
+  "seeds": [
+    1
+  ],
+  "started_at": "2026-12-01T15:50:30.107442+00:00",
+  "test_file": null,
+  "wall_seconds": 123.92,
+  "workstream": "A4"
+}

@@ -791,5 +791,828 @@
       "variant": null,
       "verdict": "not_validated"
     }
-  ]
+  ],
+  "integration_screen": {
+    "commit": "d3016f7450f350516cb3280ade29f8a9cb6b7627",
+    "as_of_utc": "2026-12-01T15:59Z",
+    "candidate_count": 85,
+    "entries": [
+      {
+        "id": "R1-218",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "proven",
+        "file": "docs/research/ledger/R1.jsonl"
+      },
+      {
+        "id": "R1-281",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R1.jsonl"
+      },
+      {
+        "id": "R1-296",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R1.jsonl"
+      },
+      {
+        "id": "R1-301",
+        "seat": "collection",
+        "admissibility": "admissible_variant",
+        "variant": "Flag low top-p-mass contexts and re-collect or omit them.",
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R1.jsonl"
+      },
+      {
+        "id": "R1-322",
+        "seat": "collection",
+        "admissibility": "admissible_variant",
+        "variant": "Select contexts by teacher disagreement before cache construction.",
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R1.jsonl"
+      },
+      {
+        "id": "R1-326",
+        "seat": "targets",
+        "admissibility": "admissible_variant",
+        "variant": "Construct a verifier-weighted frozen target before training.",
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R1.jsonl"
+      },
+      {
+        "id": "R1-333",
+        "seat": "targets",
+        "admissibility": "admissible_variant",
+        "variant": "Construct a frozen target from graded verifier observations before training.",
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R1.jsonl"
+      },
+      {
+        "id": "R1-343",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R1.jsonl"
+      },
+      {
+        "id": "R1-347",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R1.jsonl"
+      },
+      {
+        "id": "R1-351",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R1.jsonl"
+      },
+      {
+        "id": "R1-366",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R1.jsonl"
+      },
+      {
+        "id": "R1-367",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R1.jsonl"
+      },
+      {
+        "id": "R1-370",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R1.jsonl"
+      },
+      {
+        "id": "R1-372",
+        "seat": "targets",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R1.jsonl"
+      },
+      {
+        "id": "R1-377",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R1.jsonl"
+      },
+      {
+        "id": "R1-380",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R1.jsonl"
+      },
+      {
+        "id": "R1-385",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R1.jsonl"
+      },
+      {
+        "id": "R1-401",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R1.jsonl"
+      },
+      {
+        "id": "R1-408",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R1.jsonl"
+      },
+      {
+        "id": "R2-259",
+        "seat": "judge",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "proven",
+        "file": "docs/research/ledger/R2.jsonl"
+      },
+      {
+        "id": "R2-260",
+        "seat": "judge",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "proven",
+        "file": "docs/research/ledger/R2.jsonl"
+      },
+      {
+        "id": "R2-270",
+        "seat": "gate",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "proven",
+        "file": "docs/research/ledger/R2.jsonl"
+      },
+      {
+        "id": "R2-271",
+        "seat": "judge",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "partial",
+        "file": "docs/research/ledger/R2.jsonl"
+      },
+      {
+        "id": "R2-300",
+        "seat": "judge",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R2.jsonl"
+      },
+      {
+        "id": "R2-325",
+        "seat": "judge",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R2.jsonl"
+      },
+      {
+        "id": "R2-328",
+        "seat": "export",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R2.jsonl"
+      },
+      {
+        "id": "R2-409",
+        "seat": "judge",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R2.jsonl"
+      },
+      {
+        "id": "R3-280",
+        "seat": "gate",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "proven",
+        "file": "docs/research/ledger/R3.jsonl"
+      },
+      {
+        "id": "R3-287",
+        "seat": "gate",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "proven",
+        "file": "docs/research/ledger/R3.jsonl"
+      },
+      {
+        "id": "R3-400",
+        "seat": "removal",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "proven",
+        "file": "docs/research/ledger/R3.jsonl"
+      },
+      {
+        "id": "R5-250",
+        "seat": "architecture",
+        "admissibility": "admissible_variant",
+        "variant": "Audit each adapter rank with the same paired prompts.",
+        "verdict": "partial",
+        "file": "docs/research/ledger/R5.jsonl"
+      },
+      {
+        "id": "R5-275",
+        "seat": "collection",
+        "admissibility": "admissible_variant",
+        "variant": "Audit frozen-cache position or row admission before considering a mask.",
+        "verdict": "partial",
+        "file": "docs/research/ledger/R5.jsonl"
+      },
+      {
+        "id": "R5-276",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R5.jsonl"
+      },
+      {
+        "id": "R5-278",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "partial",
+        "file": "docs/research/ledger/R5.jsonl"
+      },
+      {
+        "id": "R5-285",
+        "seat": "collection",
+        "admissibility": "admissible_variant",
+        "variant": "Before freezing, compare content agreed across separately sourced cues.",
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R5.jsonl"
+      },
+      {
+        "id": "R5-288",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R5.jsonl"
+      },
+      {
+        "id": "R5-293",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R5.jsonl"
+      },
+      {
+        "id": "R5-295",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "proven",
+        "file": "docs/research/ledger/R5.jsonl"
+      },
+      {
+        "id": "R5-302",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R5.jsonl"
+      },
+      {
+        "id": "R5-304",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R5.jsonl"
+      },
+      {
+        "id": "R5-305",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R5.jsonl"
+      },
+      {
+        "id": "R5-309",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R5.jsonl"
+      },
+      {
+        "id": "R5-313",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R5.jsonl"
+      },
+      {
+        "id": "R5-314",
+        "seat": "targets",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R5.jsonl"
+      },
+      {
+        "id": "R5-315",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "proven",
+        "file": "docs/research/ledger/R5.jsonl"
+      },
+      {
+        "id": "R5-318",
+        "seat": "gate",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R5.jsonl"
+      },
+      {
+        "id": "R5-323",
+        "seat": "gate",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R5.jsonl"
+      },
+      {
+        "id": "R5-331",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R5.jsonl"
+      },
+      {
+        "id": "R5-392",
+        "seat": "gate",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R5.jsonl"
+      },
+      {
+        "id": "R6-282",
+        "seat": "merge",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "partial",
+        "file": "docs/research/ledger/R6.jsonl"
+      },
+      {
+        "id": "R6-307",
+        "seat": "merge",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "partial",
+        "file": "docs/research/ledger/R6.jsonl"
+      },
+      {
+        "id": "R6-308",
+        "seat": "merge",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "partial",
+        "file": "docs/research/ledger/R6.jsonl"
+      },
+      {
+        "id": "R6-311",
+        "seat": "merge",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "partial",
+        "file": "docs/research/ledger/R6.jsonl"
+      },
+      {
+        "id": "R6-324",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R6.jsonl"
+      },
+      {
+        "id": "R6-341",
+        "seat": "merge",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R6.jsonl"
+      },
+      {
+        "id": "R6-342",
+        "seat": "architecture",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R6.jsonl"
+      },
+      {
+        "id": "R6-348",
+        "seat": "architecture",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R6.jsonl"
+      },
+      {
+        "id": "R6-402",
+        "seat": "merge",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R6.jsonl"
+      },
+      {
+        "id": "R6-403",
+        "seat": "merge",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R6.jsonl"
+      },
+      {
+        "id": "R7-215",
+        "seat": "gate",
+        "admissibility": "admissible_variant",
+        "variant": "Audit trained-adapter ON/OFF shifts across causes on held-out cases.",
+        "verdict": "partial",
+        "file": "docs/research/ledger/R7.jsonl"
+      },
+      {
+        "id": "R7-216",
+        "seat": "collection",
+        "admissibility": "admissible_variant",
+        "variant": "Filter frozen teacher pairs for unchanged neighboring values before training.",
+        "verdict": "proven",
+        "file": "docs/research/ledger/R7.jsonl"
+      },
+      {
+        "id": "R7-221",
+        "seat": "architecture",
+        "admissibility": "admissible_variant",
+        "variant": "Select same-budget adapter target layers by paired teacher displacement extent.",
+        "verdict": "partial",
+        "file": "docs/research/ledger/R7.jsonl"
+      },
+      {
+        "id": "R7-222",
+        "seat": "architecture",
+        "admissibility": "admissible_variant",
+        "variant": "Route trained equal-budget adapter banks by a frozen input-side cluster assignment.",
+        "verdict": "proven",
+        "file": "docs/research/ledger/R7.jsonl"
+      },
+      {
+        "id": "R7-224",
+        "seat": "strength",
+        "admissibility": "admissible_variant",
+        "variant": "Sweep constant strengths on the same saved adapter within a declared research capability budget.",
+        "verdict": "proven",
+        "file": "docs/research/ledger/R7.jsonl"
+      },
+      {
+        "id": "R7-232",
+        "seat": "targets",
+        "admissibility": "admissible_variant",
+        "variant": "Estimate the shared nuisance from fit-only teacher states, then remove it from frozen targets.",
+        "verdict": "proven",
+        "file": "docs/research/ledger/R7.jsonl"
+      },
+      {
+        "id": "R7-234",
+        "seat": "gate",
+        "admissibility": "admissible_variant",
+        "variant": "Collect failure-probe accuracy and realized adapter corrections on disjoint examples.",
+        "verdict": "partial",
+        "file": "docs/research/ledger/R7.jsonl"
+      },
+      {
+        "id": "R7-237",
+        "seat": "targets",
+        "admissibility": "admissible_variant",
+        "variant": "Remove a fit-only sharp nuisance axis from frozen teacher targets.",
+        "verdict": "proven",
+        "file": "docs/research/ledger/R7.jsonl"
+      },
+      {
+        "id": "R7-238",
+        "seat": "gate",
+        "admissibility": "admissible_variant",
+        "variant": "Measure fixed RAW adapter retention on held-out shifts across dynamics.",
+        "verdict": "proven",
+        "file": "docs/research/ledger/R7.jsonl"
+      },
+      {
+        "id": "R7-242",
+        "seat": "gate",
+        "admissibility": "admissible_variant",
+        "variant": "Compare the Jacobian prediction of a fitted adapter to its realized change as a diagnostic.",
+        "verdict": "partial",
+        "file": "docs/research/ledger/R7.jsonl"
+      },
+      {
+        "id": "R7-243",
+        "seat": "targets",
+        "admissibility": "admissible_variant",
+        "variant": "Fit a nuisance estimate using contrasting covariances and remove it from teacher targets.",
+        "verdict": "proven",
+        "file": "docs/research/ledger/R7.jsonl"
+      },
+      {
+        "id": "R7-254",
+        "seat": "targets",
+        "admissibility": "admissible_variant",
+        "variant": "Remove the estimated nuisance from frozen teacher targets before fitting the adapter.",
+        "verdict": "proven",
+        "file": "docs/research/ledger/R7.jsonl"
+      },
+      {
+        "id": "R7-272",
+        "seat": "gate",
+        "admissibility": "admissible_variant",
+        "variant": "Compute paired coherence on frozen teacher pairs and report it beside actual held-out adapter effect.",
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R7.jsonl"
+      },
+      {
+        "id": "R7-283",
+        "seat": "architecture",
+        "admissibility": "admissible_variant",
+        "variant": "Diagnose how much of a fitted adapter's change is explained by the host basis; a basis-aligned down initialization is a separate native hypothesis.",
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R7.jsonl"
+      },
+      {
+        "id": "R7-330",
+        "seat": "gate",
+        "admissibility": "admissible_variant",
+        "variant": "Compare separability with coherence on the same teacher pairs before training.",
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R7.jsonl"
+      },
+      {
+        "id": "R7-332",
+        "seat": "collection",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/R7.jsonl"
+      },
+      {
+        "id": "W1-220",
+        "seat": "targets",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "partial",
+        "file": "docs/research/ledger/W1.jsonl"
+      },
+      {
+        "id": "W1-225",
+        "seat": "architecture",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "partial",
+        "file": "docs/research/ledger/W1.jsonl"
+      },
+      {
+        "id": "W1-228",
+        "seat": "targets",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "partial",
+        "file": "docs/research/ledger/W1.jsonl"
+      },
+      {
+        "id": "W1-229",
+        "seat": "targets",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "partial",
+        "file": "docs/research/ledger/W1.jsonl"
+      },
+      {
+        "id": "W1-230",
+        "seat": "export",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "partial",
+        "file": "docs/research/ledger/W1.jsonl"
+      },
+      {
+        "id": "W1-240",
+        "seat": "export",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "partial",
+        "file": "docs/research/ledger/W1.jsonl"
+      },
+      {
+        "id": "W1-244",
+        "seat": "architecture",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "partial",
+        "file": "docs/research/ledger/W1.jsonl"
+      },
+      {
+        "id": "W1-245",
+        "seat": "architecture",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "partial",
+        "file": "docs/research/ledger/W1.jsonl"
+      },
+      {
+        "id": "W1-253",
+        "seat": "architecture",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "partial",
+        "file": "docs/research/ledger/W1.jsonl"
+      },
+      {
+        "id": "W2-409",
+        "seat": "judge",
+        "admissibility": "admissible",
+        "variant": null,
+        "verdict": "not_validated",
+        "file": "docs/research/ledger/W2.jsonl"
+      }
+    ],
+    "R6_rules": [
+      {
+        "id": "R6.rule-1",
+        "rule": "Compare averaging-equivalent strengths (1/k per source) with the all-ones rack on held-out source concepts.",
+        "seat": "merge",
+        "provider": "particle_slider_merging.lora.merge",
+        "status": "solver",
+        "ledger_ids": [
+          "R6-311",
+          "R6-307",
+          "R6-308"
+        ],
+        "solver_receipt": "docs/research/receipts/R6/311-solver.json",
+        "native_receipts": []
+      },
+      {
+        "id": "R6.rule-2",
+        "rule": "Choose one rack-wide gamma by expert agreement on each component's own unlabeled inputs.",
+        "seat": "merge",
+        "provider": "particle_slider_merging.lora.merge",
+        "status": "solver",
+        "ledger_ids": [
+          "R6-402",
+          "R6-311"
+        ],
+        "solver_receipt": "docs/research/receipts/R6/402-solver.json",
+        "native_receipts": []
+      },
+      {
+        "id": "R6.rule-3",
+        "rule": "Estimate additive interference with activation-weighted overlap before composing additive factors.",
+        "seat": "merge",
+        "provider": "particle_slider_merging.lora.merge",
+        "status": "solver",
+        "ledger_ids": [
+          "R6-403"
+        ],
+        "solver_receipt": "docs/research/receipts/R6/403-solver.json",
+        "native_receipts": []
+      },
+      {
+        "id": "R6.rule-4",
+        "rule": "Collect downstream calibration probes with the source rack active for a compressed routed fit.",
+        "seat": "merge",
+        "provider": "particle_slider_merging.solver.fit_branch",
+        "status": "solver",
+        "ledger_ids": [
+          "R6-282"
+        ],
+        "solver_receipt": "docs/research/receipts/R6/282-solver.json",
+        "native_receipts": []
+      }
+    ],
+    "R7_rules": [
+      {
+        "id": "R7.rule-1",
+        "kind": "layer",
+        "status": "candidate",
+        "ledger_ids": [
+          "R7-221"
+        ],
+        "native_receipts": []
+      },
+      {
+        "id": "R7.rule-2",
+        "kind": "strength",
+        "status": "toy",
+        "ledger_ids": [
+          "R7-224"
+        ],
+        "native_receipts": []
+      },
+      {
+        "id": "R7.rule-3",
+        "kind": "diagnostic",
+        "status": "toy",
+        "ledger_ids": [
+          "R7-242"
+        ],
+        "native_receipts": []
+      },
+      {
+        "id": "R7.rule-4",
+        "kind": "targets",
+        "status": "toy",
+        "ledger_ids": [
+          "R7-254",
+          "R7-232",
+          "R7-237",
+          "R7-243"
+        ],
+        "native_receipts": []
+      },
+      {
+        "id": "R7.rule-5",
+        "kind": "routing",
+        "status": "candidate",
+        "ledger_ids": [
+          "R7-222"
+        ],
+        "native_receipts": []
+      },
+      {
+        "id": "R7.rule-6",
+        "kind": "init",
+        "status": "candidate",
+        "ledger_ids": [
+          "R7-283"
+        ],
+        "native_receipts": []
+      },
+      {
+        "id": "R7.rule-7",
+        "kind": "diagnostic",
+        "status": "toy",
+        "ledger_ids": [
+          "R7-215",
+          "R7-234",
+          "R7-238",
+          "R7-272",
+          "R7-330",
+          "R7-297"
+        ],
+        "native_receipts": []
+      },
+      {
+        "id": "R7.rule-8",
+        "kind": "diagnostic",
+        "status": "toy",
+        "ledger_ids": [
+          "R7-216",
+          "R7-332"
+        ],
+        "native_receipts": []
+      }
+    ]
+  }
 }
