@@ -1,0 +1,332 @@
+{
+  "tests/test_2d_slider_geometry.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_adapter_attachment_rollback.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_adapter_load_recovery.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_adapter_scope_restoration.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_anima_slider.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_attempt_archive_commit.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_bonsai_gguf_slider.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_cli_no_ema_defaults.py": {
+    "hist": "AssertionError: test must load actual isolated worktree source; assert False; +  where False = is_relative_to(PosixPath('/tmp/pr411-T1/hist')); +    where is_relative_to = PosixPath('/tmp/pr411-T1/venv-hist/lib/python3.11/site-packages/particle_sliders/textsliders/gan_v2/train.py').is_relative_to; +      where PosixPath('/tmp/pr411-T1/venv-hist/lib/python3.11/site-packages/particle_sliders/textsliders/gan_v2/train.py') = resolve(); +        where resolve = PosixPath('/tmp/pr411-T1/venv-hist/lib/python3.11/site-packages/particle_sliders/textsliders/gan_v2/train.py').resolve; +          where PosixPath('/tmp/pr411-T1/venv-hist/lib/python3.11/site-packages/particle_sliders/textsliders/gan_v2/train.py') = <class 'pathlib.Path'>('/tmp/pr411-T1/venv-hist/lib/python3.11/site-packages/particle_sliders/textsliders/gan_v2/train.py'); +            where '/tmp/pr411-T1/venv-hist/lib/python3.11/site-packages/particle_sliders/textsliders/gan_v2/train.py' = <module 'particle_sliders.textsliders.gan_v2.train' from '/tmp/pr411-T1/venv-hist/lib/python3.11/site-packages/particle_sliders/textsliders/gan_v2/train.py'>.__file__"
+  },
+  "tests/test_distribution_probe.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_field3d.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_formulation_leaderboard.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_gan_autonomous.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_gan_convergence.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_gan_paired_fast.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_gan_parameter_step_limit.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_gan_policy_metrics.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_gan_stability_experiment.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_gan_v2.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_gan_v2_quality_audit.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_genre_rewrite_2d.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_krea_slider.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_leaderboard_honesty.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_lm_2d_adv.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_lm_2d_scoreboard.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_lm_adv.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_lm_adv_condition.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_lm_adv_tx.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_lm_even_leftover.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_lm_faithful_2d.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_lm_gan.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_lm_gan_trainer_integration.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_lm_highd_leftover.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_lm_hold_overlap.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_lm_live_cells.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_lm_lyric_hold.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_lm_lyric_recall.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_lm_pair_exam.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_lm_particles.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_lm_plus_exam.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_lm_plus_neu_exam.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_lm_rich_2d.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_lm_roles.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_lm_sheet_goodhart.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_lm_trainer_v9.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_lm_uni_v1.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_lm_v9_2d.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_lm_v9_mismatch.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_ltx25_slider.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_minimax_h3_slider.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_mmd_confirmation_cache.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_mmd_coverage.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_mmd_strength.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_music3_condition_cache_identity.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_music3_particle_no_ema.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_music3_sweep_owner.py": {
+    "hist": "ModuleNotFoundError: No module named 'particle_sliders.execution.process_identity'"
+  },
+  "tests/test_music_arm_b.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_music_arm_b_gates.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_music_arm_b_yaml_lint.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_music_to_toy_stressors.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_package_publication.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_pg_clone_consolidated.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_reward_game.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_reward_game_acoustic_confirmation.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_reward_game_acoustic_identity.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_reward_game_cached_merge.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_reward_game_complete_confirmation.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_reward_game_composition.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_reward_game_confirmation.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_reward_game_confirmation_observe.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_reward_game_confirmation_runner.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_reward_game_joint.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_reward_game_joint_confirmation.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_reward_game_latent_transport.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_reward_game_overview.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_reward_game_policy_objective.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_reward_game_residual.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_reward_game_robust_block_confirmation.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_reward_game_robust_block_recompute.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_reward_game_robust_block_training.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_reward_game_robust_ce.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_reward_game_transport_confirmation.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_reward_game_transport_training.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_reward_preference.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_reward_queue_recovery.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_reward_search.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_reward_sliders.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_sana_slider.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_seed_isolation.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_supra_slider.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_tf_leak.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_tiny_llm_slider.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_uni16_campaign.py": {
+    "main": "no tests collected in 0.05s",
+    "hist": "no tests collected in 0.05s"
+  },
+  "tests/test_unipolar_gan.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_unipolar_gan_sweep.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_yue2_arm_b.py": {
+    "main": "no tests collected in 0.06s",
+    "hist": "no tests collected in 0.09s"
+  },
+  "tests/test_yue2_c9_native.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_yue2_canary_eval.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_yue2_catalog_queue.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_yue2_distillation.py": {
+    "main": "no tests collected in 0.03s",
+    "hist": "no tests collected in 0.05s"
+  },
+  "tests/test_yue2_fresh.py": {
+    "main": "no tests collected in 0.06s",
+    "hist": "no tests collected in 0.21s"
+  },
+  "tests/test_yue2_gan_exam.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_yue2_gmix_v2_exam.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders._legacy_namespace'"
+  },
+  "tests/test_yue2_native_lr.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_yue2_particle_bridge.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_yue2_slider.py": {
+    "main": "no tests collected in 0.11s",
+    "hist": "no tests collected in 0.13s"
+  },
+  "tests/test_yue2_uni.py": {
+    "main": "no tests collected in 0.06s",
+    "hist": "no tests collected in 0.60s"
+  },
+  "tests/test_yue2_unipg_c.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  },
+  "tests/test_zimage_slider.py": {
+    "main": "ModuleNotFoundError: No module named 'particle_sliders.textsliders'"
+  }
+}
