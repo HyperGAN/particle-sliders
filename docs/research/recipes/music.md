@@ -21,8 +21,9 @@ The equal-case mean is **+0.08936980775216061**. The instrument separates a pian
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Crisp Piano | [1](../receipts/A3/native-s0-music3-piano-s1-development.json) | 0.656042 | 0.666437 | +0.010394 | 2/8 | 8/8 |
 | Crisp Piano | [2](../receipts/A3/native-s0-music3-piano-s2-development.json) | 0.656042 | 0.831881 | +0.175839 | 2/8 | 8/8 |
+| Crisp Piano | [3](../receipts/A3/native-s0-music3-piano-s3-development.json) | 0.656042 | 0.900579 | +0.244536 | 0/8 | 8/8 |
 
-The three-seed standard deviations remain unmeasured.
+Piano has a three-seed mean of +0.143590 and sample sd_base of 0.120356.
 
 ## Recommended recipe
 
@@ -35,6 +36,7 @@ In completed comparisons, **nothing beat the default**. The eight-rate historica
 | Historical development | A3-native-retained-music3-cell6 | 7 | constant 0, 1 | +0.089370 | Unmeasured |
 | A3 development | Crisp Piano current default | 1 | constant 0, 1 | +0.010394 | 2/8 pass |
 | A3 development | Crisp Piano current default | 2 | constant 0, 1 | +0.175839 | 2/8 pass |
+| A3 development | Crisp Piano current default | 3 | constant 0, 1 | +0.244536 | 0/8 pass |
 | A3 held-out | New recipe vs default | 1–3 planned | Unfrozen | Unmeasured | Unmeasured |
 
 Selected historical RAW SHA-256 `c5dfba5b751a3047c9dac8156408c6df5d41e353889eea40d108738f377da00e`. A clean replay through the pinned separator and descriptor returned exactly 0.6034013605442177 on the first historical OFF WAV. [Instrument replay](../receipts/A3/piano-instrument-replay.json)
@@ -63,6 +65,8 @@ On the first new caption, the separated-piano score rose from 0.837868 to 0.9413
 Across the eight piano seed-1 captions, the proxy increased on three, decreased on three and gave zero gain on two. The second caption lost all requested words at strength 1 after full lyric recall on the detached reference and at OFF. The sixth improved lyric recall but failed same-song continuity. The third and eighth captions passed the complete frozen check, with gains of +0.073167 and 0.000000. The other six remain in the baseline mean and are excluded from candidate comparisons. All cases requested 10 seconds. The native sampler ended earlier on two captions. On the third, OFF and ON ran for 3.796 and 3.750 seconds. On the sixth, they ran for 6.792 and 7.872 seconds. The descriptor measured each complete decoded waveform. The remaining six pairs ran for 9.996 seconds. All eight attached-zero WAVs and MP3s exactly matched their independently rendered detached bases. [Per-caption results](../receipts/A3/native-s0-music3-piano-s1-development.json)
 
 Piano seed 2 gained +0.175839 across all eight captions. The two largest gains, +0.862812 and +0.557672, both failed the lyric check. The second and sixth captions passed, with gains of −0.063767 and +0.023803. Their mean was −0.019982. All eight attached-zero waveforms again matched the detached originals. [Seed 2 development evidence](../receipts/A3/native-s0-music3-piano-s2-development.json)
+
+Piano seed 3 had the largest eight-caption gain, +0.244536. Every caption failed the frozen lyric or same-song check. Across the three training seeds, four of 24 ladders qualified for candidate comparisons, and every zero-strength waveform matched its detached original. The eligible captions differed between seeds 1 and 2. Seed 3 has no eligible caption on which to measure a paired improvement. [Seed 3 development evidence](../receipts/A3/native-s0-music3-piano-s3-development.json)
 
 ### Listening
 
@@ -105,4 +109,4 @@ The legacy LM trainer's five retained sidecar verdicts do not measure the two pr
 
 ## Open questions
 
-The next scientific result is the current scoped default on three training seeds, followed by the frozen LM no-harm veto, a same-RAW strength comparison and held-out listening. The product's release CLI and separate scoped library use different RAW formats. The source RAW-v2 loader refused the scoped format. The research exporter preserved all 2,593 trainable tensors and 144 fixed alpha buffers on the pretrained host. On one 41-token native context, the released loader and scoped owner gave bitwise-identical hidden responses at strengths 0, 0.5 and 1. OFF matched the detached base, and ON changed the response. Waveform OFF equality is measured on each scored development caption. [Pretrained export](../receipts/A3/native-s0-music3-piano-s1-export.json) [Software and preflight evidence](../receipts/A3/scoped-software.json) See the [workstream journal](../journal/A3.md) for admission and validation evidence.
+The three-seed brightness baseline and the remaining eligible same-RAW strength comparisons are in progress. Held-out audio and listening require a qualifying candidate. The product's release CLI and separate scoped library use different RAW formats. The source RAW-v2 loader refused the scoped format. The research exporter preserved all 2,593 trainable tensors and 144 fixed alpha buffers on the pretrained host. On one 41-token native context, the released loader and scoped owner gave bitwise-identical hidden responses at strengths 0, 0.5 and 1. OFF matched the detached base, and ON changed the response. Waveform OFF equality is measured on each scored development caption. [Pretrained export](../receipts/A3/native-s0-music3-piano-s1-export.json) [Software and preflight evidence](../receipts/A3/scoped-software.json) See the [workstream journal](../journal/A3.md) for admission and validation evidence.
