@@ -1,0 +1,40 @@
+{
+  "workstream": "W1",
+  "pr": 230,
+  "kind": "mutation",
+  "command": "git apply - <<'PATCH'\ndiff --git i/packages/particle-sliders-core/src/particle_sliders/peft_scaling.py w/packages/particle-sliders-core/src/particle_sliders/peft_scaling.py\nindex ed25dca..8ddba8f 100644\n--- i/packages/particle-sliders-core/src/particle_sliders/peft_scaling.py\n+++ w/packages/particle-sliders-core/src/particle_sliders/peft_scaling.py\n@@ -44,7 +44,7 @@ class _PEFTScaleContext:\n         self._layer_type, self._linear_type = layer_type, linear_type\n         self._inventory = self._discover()\n         self._plan = []\n-        if not self._inventory:\n+        if self._inventory is None:\n             raise ValueError('selected PEFT adapters have no supported leaves')\n         for path, layer in self._inventory:\n             schema = self._inspect(path, layer)\nPATCH\nenv -u PYTHONPATH CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1200 /tmp/pr411-w1/env-230/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --junitxml=/tmp/pr411-w1/230-mutation.xml packages/particle-sliders-core/tests/test_peft_scaling.py::test_fused_native_export_cannot_receive_the_same_named_edit_again",
+  "repo_sha": "90dad86ac1f1cd36c9ffebe6d5208892d5d4f711",
+  "pr_head_sha": "347b19c3877ad740f23f14d77e244f5aed9ac829",
+  "test_file": "packages/particle-sliders-core/tests/test_peft_scaling.py::test_fused_native_export_cannot_receive_the_same_named_edit_again",
+  "env": {
+    "python": "3.11.17",
+    "host": "pop-os",
+    "device": "cpu",
+    "core_file": "/tmp/pr411-w1/candidate-230/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+    "venv": "/tmp/pr411-w1/env-230",
+    "torch": "2.14.1+cu130",
+    "pytest": "9.1.1",
+    "particlegan": "0.12.0",
+    "peft": "0.17.1",
+    "setuptools": "84.2.1",
+    "particle-slider-merging": "0.2.0"
+  },
+  "seeds": [],
+  "exit_code": 1,
+  "wall_seconds": 41.498,
+  "junit": {
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "failed_nodeids": [
+      "packages/particle-sliders-core/tests/test_peft_scaling.py::test_fused_native_export_cannot_receive_the_same_named_edit_again"
+    ]
+  },
+  "log_sha256": "269ab1ba47ae287e777bf76c7a4cdbd578ec8a35033dec52198ad02a780179b4",
+  "log_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n______ test_fused_native_export_cannot_receive_the_same_named_edit_again _______\npackages/particle-sliders-core/tests/test_peft_scaling.py:407: in test_fused_native_export_cannot_receive_the_same_named_edit_again\n    with pytest.raises(ValueError, match='no supported leaves'):\nE   Failed: DID NOT RAISE ValueError\n----------------------------- Captured stdout call -----------------------------\n\n===================================BUG REPORT===================================\nWelcome to bitsandbytes. For bug reports, please submit your error trace to: https://github.com/TimDettmers/bitsandbytes/issues\n================================================================================\nCUDA SETUP: Required library version not found: libsbitsandbytes_cpu.so. Maybe you need to compile it from source?\nCUDA SETUP: Defaulting to libbitsandbytes_cpu.so...\n=============================== warnings summary ===============================\ntests/test_peft_scaling.py::test_fused_native_export_cannot_receive_the_same_named_edit_again\n  /mnt/nvme/ai/conda/anaconda3/lib/python3.11/site-packages/bitsandbytes/cextension.py:31: UserWarning: The installed version of bitsandbytes was compiled without GPU support. 8-bit optimizers and GPU quantization are unavailable.\n    warn(\"The installed version of bitsandbytes was compiled without GPU support. \"\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED packages/particle-sliders-core/tests/test_peft_scaling.py::test_fused_native_export_cannot_receive_the_same_named_edit_again\n1 failed, 1 warning in 22.37s",
+  "started_at": "2026-12-01T15:28:56Z",
+  "mutation_patch": "diff --git i/packages/particle-sliders-core/src/particle_sliders/peft_scaling.py w/packages/particle-sliders-core/src/particle_sliders/peft_scaling.py\nindex ed25dca..8ddba8f 100644\n--- i/packages/particle-sliders-core/src/particle_sliders/peft_scaling.py\n+++ w/packages/particle-sliders-core/src/particle_sliders/peft_scaling.py\n@@ -44,7 +44,7 @@ class _PEFTScaleContext:\n         self._layer_type, self._linear_type = layer_type, linear_type\n         self._inventory = self._discover()\n         self._plan = []\n-        if not self._inventory:\n+        if self._inventory is None:\n             raise ValueError('selected PEFT adapters have no supported leaves')\n         for path, layer in self._inventory:\n             schema = self._inspect(path, layer)\n"
+}
