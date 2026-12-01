@@ -52,7 +52,14 @@ def pytest_runtest_call(item):
     # Use the first match only (a later independent arm may use the same assertion).
     line_no = next(i for i, line in enumerate(lines, 1) if line.strip().startswith(anchor))
 
+    pooled_line = None
+    if number == 330:
+        pooled_line = next(i for i, line in enumerate(lines, 1) if line.strip().startswith("assert corr >= 0.9"))
+
     def observe(frame, event, arg):
+        if event == "line" and frame.f_lineno == pooled_line:
+            stats = {key: float(frame.f_locals[key]) for key in ("corr", "rho_sep", "rho_coh")}
+            print("R7_POOLED", json.dumps(stats, sort_keys=True), flush=True)
         if event == "line" and frame.f_lineno == line_no:
             local = frame.f_locals
             if number == 215 and local["rho"] != 0.8:
