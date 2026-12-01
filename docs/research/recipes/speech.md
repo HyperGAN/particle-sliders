@@ -104,6 +104,14 @@ Each trained RAW uses the same 16 development cases. Mean pacing is the signed c
 | 3 | zero | -0.00098 | 15 | 15/15 | 0.09104 | 0.99954 | [Evidence](../receipts/A4/native-s2-vox-sleepy-zero-s3.json) |
 | 3 | second-off | +0.00044 | 13 | 14/15 | 0.08559 | 0.96106 | [Evidence](../receipts/A4/native-s2-vox-sleepy-second-off-s3.json) |
 
+### Whispered delivery training quarters
+
+Both fixed development sentinels receive OFF and shifted ON. The delivery proxy is one minus median normalized periodicity over active speech frames.
+
+| Seed | Update | Integrity | Paired whisper proxy | ON WER | Peak training GPU / host RSS | RAW SHA-256 | Receipt |
+|---:|---:|---:|---:|---:|---|---|---|
+| 1 | 16 | 4/4 | -0.00596 | 0.04545 | 11,388 MiB / 10.53 GiB | `94348ab6446c` | [Quarter 16](../receipts/A4/native-s0-vox-whispered-s1-q16.json) |
+
 ### Listening
 
 The held-out blind session requires 24 randomized same-seed comparisons with the intended clip in each position 12 times. A listener must identify the intended direction on ≥10/12 in each position. No stage-4 finalist or listening result exists.
