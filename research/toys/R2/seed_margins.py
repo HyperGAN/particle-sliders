@@ -1,7 +1,7 @@
 """Independent per-seed and mean evaluation of a failing five-seed extension.
 
-Feed the original source test path and an output JSON path. Only the three-seed
-test loop is replaced. Each assertion runs once per seed; for the mean it sees
+Feed the source test for #255, #271 or #299 and an output JSON path. The
+three-seed loop is replaced; the mean cost identity compares mean integer counts. Each assertion runs once per seed; for the mean it sees
 the arithmetic mean of each experiment readout across the same five seeds.
 """
 
@@ -15,6 +15,21 @@ import torch
 
 
 class SingleSeed(ast.NodeTransformer):
+    def visit_Assert(self, node):
+        # A query-count identity compares integer counts on each seed. Its mean
+        # compares mean counts on both sides; truncating a mean count loses a fraction.
+        expected = (
+            "r['gate_queries_fact'] == int(r['factadd_changed'] * r['n_correct'])"
+        )
+        if ast.unparse(node.test) == expected:
+            joined = node.test.comparators[0]
+            node.test.comparators[0] = ast.IfExp(
+                test=ast.Name(id="checking_mean", ctx=ast.Load()),
+                body=ast.Name(id="mean_fact_changes", ctx=ast.Load()),
+                orelse=joined,
+            )
+        return self.generic_visit(node)
+
     def visit_For(self, node):
         if isinstance(node.target, ast.Name) and node.target.id == "seed":
             literal = isinstance(node.iter, ast.Tuple) and tuple(
@@ -58,6 +73,12 @@ def main():
     results = {}
     for seed in [0, 1, 2, 3, 4, "mean"]:
         scope["selected_seed"] = seed if seed != "mean" else 0
+        scope["checking_mean"] = seed == "mean"
+        if seed == "mean" and "gate_queries_fact" in results["0"]["readout"]:
+            reads = [results[str(i)]["readout"] for i in range(5)]
+            scope["mean_fact_changes"] = np.mean(
+                [int(r["factadd_changed"] * r["n_correct"]) for r in reads]
+            )
         if seed == "mean":
             for name in ("run_seed", "run_capability_seed", "run_judge", "run_pair"):
                 if name in scope:

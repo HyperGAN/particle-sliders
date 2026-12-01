@@ -1,0 +1,75 @@
+{
+  "check": "J5",
+  "command": "python research/toys/R2/retained/audit.py anima --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R2/anima-particle-sliders --output docs/research/receipts/R2",
+  "exit_code": 0,
+  "files_read": 99253,
+  "input_scope": {
+    "boss": {
+      "conflicting_output_references_excluded": 0,
+      "leaderboard_members": {
+        "board-results.json": {
+          "matched": 101,
+          "published": 101
+        },
+        "working-results.json": {
+          "matched": 64,
+          "published": 64
+        }
+      },
+      "panels": 1827
+    },
+    "collections": [
+      {
+        "canonical_sha256": "08e72c548b13d8f04262fb4b16bf80ef58cc95d9d26b5a7b1a45c30dc36b0372",
+        "file": "vibe-validation-20261117/native-live-collection-v1/collection/collection.json",
+        "matches_251": true,
+        "rounds": 4,
+        "sides": {
+          "neutral": 16,
+          "positive": 16
+        }
+      }
+    ]
+  },
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "b39e1e8d3db88805f416fa20ed8cfd82f8f2802979d7804ec43147144b8854ab",
+  "metrics": {
+    "correction": {
+      "gain": 0.06362680058315795,
+      "reference": "retained per-case product score (includes effect)",
+      "rho_corrected": 0.6435527499329137,
+      "rho_raw": 0.5799259493497557,
+      "validation": "leave-one-scene-out"
+    },
+    "factors": [
+      {
+        "bootstrap95": [
+          1.767244171011852e-07,
+          2.000570185252376e-06
+        ],
+        "coefficient": 1.1546411327358337e-06,
+        "feature": "png_bytes"
+      },
+      {
+        "bootstrap95": [
+          -1.8645159992259834,
+          -1.1561966928302505
+        ],
+        "coefficient": -1.278355057328062,
+        "feature": "mean_brightness"
+      }
+    ],
+    "groups": 12,
+    "n": 7033,
+    "status": "measured"
+  },
+  "notes": "Product commit identifies inspected checkout. Historical runs bind by their own hashed inputs. No network or model calls.",
+  "pr": null,
+  "product_commit": "9f0e1879d6645ca1afdbb56704a156ffa4939dca",
+  "product_repo": "https://github.com/HyperGAN/anima-particle-sliders.git",
+  "relative_paths_and_file_bytes_manifest_sha256": "e2c06555fd59d099aabf7d4a6ecfe96e1486e0368d5b4e8fecd277c96c732bfd",
+  "repo_sha": "9f0e1879d6645ca1afdbb56704a156ffa4939dca",
+  "verified_media_set_sha256": "94fb8388d698da0da25c8151fc11036da385e405cd253b6004bf48139af19353",
+  "workstream": "R2"
+}
