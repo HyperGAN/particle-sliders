@@ -52,6 +52,7 @@ Each row completed 32 updates. The released loader matched the scoped owner at h
 | Piano | 1 | `5c049ded7f9d767e1537152cb7847d54eee76a0a247be34f19275ba972ce0b7d` | [Native checks](../receipts/A3/native-s0-music3-piano-s1-export.json) |
 | Piano | 2 | `427abdc3f5333a1edaa0176e6f6a3aace91795bf041d2617c472f3f21b0ba1d3` | [Native checks](../receipts/A3/native-s0-music3-piano-s2-training-export.json) |
 | Piano | 3 | `8363aa6c016331b6679c67712e5fa155155466850e3d58a825f7b6fc05e962bf` | [Native checks](../receipts/A3/native-s0-music3-piano-s3-training-export.json) |
+| Brightness | 1 | `20b4f6f4bd6a06418ba7fe69a43388606b4eb350112e47ce150bd187651bad21` | [Native checks](../receipts/A3/native-s0-music3-brightness-s1-training-export.json) |
 
 On the first new caption, the separated-piano score rose from 0.837868 to 0.941383. Both clips contained 440,832 stereo frames at 44.1 kHz. The attached-zero WAV and MP3 exactly matched the independently rendered detached base. Whisper recovered zero requested lyric words at OFF, ON and the positive-caption reference. The frozen scorer failed lyric hold and same-song continuity. This case stays in baseline reporting and is ineligible for candidate comparisons. [Four-render case receipt](../receipts/A3/native-s0-music3-piano-s1-dev1.json)
 
