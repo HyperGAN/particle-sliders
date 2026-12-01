@@ -45,7 +45,7 @@ The separate whole-mix brightness teacher cache contains both registered trainin
 
 ### Trained RAW32 adapters
 
-Each row completed 32 updates. The released loader matched the scoped owner at hidden-response strengths 0, 0.5 and 1. The linked receipts identify the complete checkpoints, frozen cache and released adapter.
+All six registered baselines completed 32 updates. The released loader matched the scoped owner at hidden-response strengths 0, 0.5 and 1. The linked receipts identify the complete checkpoints, frozen cache and released adapter.
 
 | Concept | Training seed | RAW32 SHA-256 | Evidence |
 | --- | ---: | --- | --- |
@@ -53,6 +53,8 @@ Each row completed 32 updates. The released loader matched the scoped owner at h
 | Piano | 2 | `427abdc3f5333a1edaa0176e6f6a3aace91795bf041d2617c472f3f21b0ba1d3` | [Native checks](../receipts/A3/native-s0-music3-piano-s2-training-export.json) |
 | Piano | 3 | `8363aa6c016331b6679c67712e5fa155155466850e3d58a825f7b6fc05e962bf` | [Native checks](../receipts/A3/native-s0-music3-piano-s3-training-export.json) |
 | Brightness | 1 | `20b4f6f4bd6a06418ba7fe69a43388606b4eb350112e47ce150bd187651bad21` | [Native checks](../receipts/A3/native-s0-music3-brightness-s1-training-export.json) |
+| Brightness | 2 | `02c39db679fb2f162acdd3849606adf3ae40ce74968535164802e57bbb45e904` | [Native checks](../receipts/A3/native-s0-music3-brightness-s2-training-export.json) |
+| Brightness | 3 | `076e49534c84eb0d2d2ef40abee62fc15c1bd00eecf0e189beeabacbc0299a1c` | [Native checks](../receipts/A3/native-s0-music3-brightness-s3-training-export.json) |
 
 On the first new caption, the separated-piano score rose from 0.837868 to 0.941383. Both clips contained 440,832 stereo frames at 44.1 kHz. The attached-zero WAV and MP3 exactly matched the independently rendered detached base. Whisper recovered zero requested lyric words at OFF, ON and the positive-caption reference. The frozen scorer failed lyric hold and same-song continuity. This case stays in baseline reporting and is ineligible for candidate comparisons. [Four-render case receipt](../receipts/A3/native-s0-music3-piano-s1-dev1.json)
 
