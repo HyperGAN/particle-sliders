@@ -425,7 +425,7 @@
    }
   }
  },
- "notes": " Widened only the seed tuple relative to the runnable main copy.",
+ "notes": " Widened only the seed tuple relative to the runnable main copy. Parent recorder waited after the pytest process exited while retained audits used the CPU slot. Its wall_seconds includes that wait; pytest reported 62.00 seconds.",
  "pr": 270,
  "pr_head_sha": "6a9f388ae1cb77aaea75119ca58849a0c2e832ad",
  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",

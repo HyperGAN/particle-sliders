@@ -1,0 +1,133 @@
+{
+  "check": "inventory",
+  "command": "python research/toys/R2/retained/audit.py nova --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R2/nova-particle-sliders --output docs/research/receipts/R2",
+  "exit_code": 0,
+  "files_read": 2040,
+  "input_scope": {
+    "collections": [],
+    "image_trial": {
+      "attempts": 24,
+      "cutoff_source": "21c16926d13d99966f530188508fffc5870d48d0 image_workflow.py (local launch source)",
+      "historical_cutoff": 0.35,
+      "kept": 24
+    }
+  },
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "cda757ac56fd355213203df69d99f45b1300eaabb0da76d2614467433027b640",
+  "metrics": {
+    "details": {
+      "collections": [],
+      "image_trial": {
+        "attempts": 24,
+        "cutoff_source": "21c16926d13d99966f530188508fffc5870d48d0 image_workflow.py (local launch source)",
+        "historical_cutoff": 0.35,
+        "kept": 24
+      }
+    },
+    "questions": [
+      {
+        "digest": "bb00a15bbea936ad79f57c7b5a26e2414194f84a4ae7b415a0fd1c064f59e5bf",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 18,
+        "role": "accidental_face"
+      },
+      {
+        "digest": "bb00a15bbea936ad79f57c7b5a26e2414194f84a4ae7b415a0fd1c064f59e5bf",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 18,
+        "role": "accidental_geometry"
+      },
+      {
+        "digest": "bb00a15bbea936ad79f57c7b5a26e2414194f84a4ae7b415a0fd1c064f59e5bf",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 18,
+        "role": "accidental_parts"
+      },
+      {
+        "digest": "6f70bd2fd73ac632fb78c92970a6b31d22539827a3b049bda4eb705293da46be",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 120,
+        "role": "broken_structure"
+      },
+      {
+        "digest": "dccf68b0e6d652c4485c28dda7e3803cc1f45a382f5f7e9d5cac19f3e07383ea",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 188,
+        "role": "effect"
+      },
+      {
+        "digest": "640ca23f7cd76c98ba8099ffc80429393fc7b0bda0a6148554ab7dac5c074300",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 136,
+        "role": "figure"
+      },
+      {
+        "digest": "6f70bd2fd73ac632fb78c92970a6b31d22539827a3b049bda4eb705293da46be",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 120,
+        "role": "no_readable_image"
+      },
+      {
+        "digest": "80ab2d8adb0697b02ed27255ec7147cd9cf9f48b9257b01eced3e6249a09cba1",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 136,
+        "role": "one_figure"
+      },
+      {
+        "digest": "3e86705dc529ff7b6946423da3caf08fbbe4a84173a43f7692f9573884df9cfb",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 136,
+        "role": "recolored"
+      },
+      {
+        "digest": "139eb697130c9832b5cbc140db8527d4e7fda1ecd89ea0723db63e7bfa2f85d9",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 416,
+        "role": "repeat"
+      },
+      {
+        "digest": "80ab2d8adb0697b02ed27255ec7147cd9cf9f48b9257b01eced3e6249a09cba1",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 136,
+        "role": "same_person"
+      },
+      {
+        "digest": "80ab2d8adb0697b02ed27255ec7147cd9cf9f48b9257b01eced3e6249a09cba1",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 136,
+        "role": "same_scene"
+      },
+      {
+        "digest": "8b6a72b2e372473fcd21bbc7294c547b31c6843eab13107d6410ec55c8261d4b",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 72,
+        "role": "separate"
+      },
+      {
+        "digest": "6f70bd2fd73ac632fb78c92970a6b31d22539827a3b049bda4eb705293da46be",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 120,
+        "role": "split_or_duplication"
+      }
+    ],
+    "run_receipt_status": {
+      "different_served_model": 752,
+      "successful_files": 1222,
+      "unsuccessful": 5
+    },
+    "tracked_json_files": 5,
+    "tracked_progress": [],
+    "tracked_request_receipts": [],
+    "unique_successful_request_answers": 1770,
+    "verified_media": 188
+  },
+  "notes": "Product commit identifies inspected checkout. Historical runs bind by their own hashed inputs. No network or model calls.",
+  "pr": null,
+  "product_commit": "ff03567cd9d4893dc2a755d37b4f05093be0ef52",
+  "product_repo": "https://github.com/HyperGAN/nova-particle-sliders.git",
+  "relative_paths_and_file_bytes_manifest_sha256": "f4d25473a0138797b424c7900a57a95c29af40ff5a4c6e0bda6e2723a6484b41",
+  "repo_sha": "ff03567cd9d4893dc2a755d37b4f05093be0ef52",
+  "verified_media_set_sha256": "3324e458a0f0213cc80f10b59e6f469a79151d29bfc596dd997c332cfdef918a",
+  "workstream": "R2"
+}

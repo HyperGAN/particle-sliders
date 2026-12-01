@@ -29,7 +29,9 @@ def observe(module, name):
         key = json.dumps([name, numeric(args), numeric(kwargs)], sort_keys=True)
         if name == "run_judge":
             # The direction toy returns raw item vectors alongside the scalar metrics.
-            values[key] = {k: numeric(v) for k, v in result.items() if getattr(v, "ndim", 0) == 0}
+            values[key] = {
+                k: numeric(v) for k, v in result.items() if getattr(v, "ndim", 0) == 0
+            }
         else:
             values[key] = numeric(result)
         return result
@@ -46,8 +48,14 @@ def pytest_addoption(parser):
 
 def pytest_collection_modifyitems(items):
     for module in {item.module for item in items}:
-        for name in ("run_seed", "run_capability_seed", "run_judge", "run_pair",
-                     "_run_experiment", "_run_family"):
+        for name in (
+            "run_seed",
+            "run_capability_seed",
+            "run_judge",
+            "run_pair",
+            "_run_experiment",
+            "_run_family",
+        ):
             if hasattr(module, name):
                 observe(module, name)
 

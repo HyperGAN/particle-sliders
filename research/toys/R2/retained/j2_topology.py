@@ -5,7 +5,9 @@ from collections import defaultdict
 
 class Comparisons:
     def __init__(self):
-        self.groups = defaultdict(lambda: defaultdict(lambda: {"digests": set(), "missing": 0, "linked": 0}))
+        self.groups = defaultdict(
+            lambda: defaultdict(lambda: {"digests": set(), "missing": 0, "linked": 0})
+        )
 
     def add(self, run, role, digests):
         group = self.groups[run][role]
@@ -21,12 +23,17 @@ class Comparisons:
         mixed, incomplete, complete = [], [], []
         for run, roles in sorted(self.groups.items()):
             for role, data in sorted(roles.items()):
-                row = dict(run=run, role=role, linked=data["linked"], missing=data["missing"],
-                           digests=sorted(data["digests"]))
+                row = {
+                    "run": run,
+                    "role": role,
+                    "linked": data["linked"],
+                    "missing": data["missing"],
+                    "digests": sorted(data["digests"]),
+                }
                 if len(row["digests"]) > 1:
                     mixed.append(row)
                 if row["missing"]:
                     incomplete.append(row)
                 elif len(row["digests"]) == 1:
                     complete.append(row)
-        return dict(mixed=mixed, incomplete=incomplete, complete=complete)
+        return {"mixed": mixed, "incomplete": incomplete, "complete": complete}

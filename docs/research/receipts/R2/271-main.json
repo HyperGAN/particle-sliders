@@ -1,0 +1,337 @@
+{
+ "command": "cd /tmp/pr411-R2-work/main && env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R2/research/toys/R2 nice -n 10 timeout 1800 /tmp/pr411-R2-work/env-main/bin/python -m pytest -q -s packages/particle-sliders-core/tests/test_mmsob_probability_movement.py -p no:cacheprovider -p replay_metrics --junitxml=/tmp/pr411-R2-work/271-main.xml --r2-metrics=/tmp/pr411-R2-work/271-main.metrics",
+ "env": {
+  "core": "0.15.5",
+  "device": "cpu",
+  "head_core_pin": "0.9.5",
+  "host": "pop-os",
+  "main_pin": "0.12.0",
+  "numpy": "1.26.4",
+  "particlegan": "0.12.0",
+  "pytest": "9.1.1",
+  "python": "3.11.17",
+  "reported_particlegan": "0.10.1",
+  "torch": "2.14.1+cu130"
+ },
+ "exit_code": 0,
+ "junit": {
+  "errors": 0,
+  "failures": 0,
+  "skipped": 0,
+  "tests": 2
+ },
+ "kind": "main",
+ "log_sha256": "9d8e15fd4a076bb6e7a5ad49b1d18283434feacbb0ec1b4e489ff7e7a403898f",
+ "log_tail": "..\n2 passed in 33.51s",
+ "metrics": {
+  "[\"run_pair\", [0], {}]": {
+   "backbone": {
+    "acc0": 0.8086666666666666,
+    "ext_correct": {
+     "dacc": 0.15133333333333332,
+     "dp_unchanged": 0.13498899581177304,
+     "flip": 0.15133333333333332
+    },
+    "ext_incorrect": {
+     "dacc": -0.354,
+     "dp_unchanged": 0.16432800106584794,
+     "flip": 0.354
+    },
+    "ext_shuffled": {
+     "dacc": -0.10133333333333328,
+     "dp_unchanged": 0.148454110622644,
+     "flip": 0.25066666666666665
+    },
+    "identity_dp": 0.0,
+    "irr": {
+     "dacc": -0.039999999999999925,
+     "dp_unchanged": 0.05448301327856902,
+     "flip": 0.10533333333333333
+    },
+    "label": {
+     "dacc": -0.02533333333333332,
+     "dp_unchanged": 0.16460246606920098,
+     "flip": 0.30266666666666664
+    },
+    "mean_dp_unchanged": 0.1146442568292397,
+    "order": {
+     "dacc": -0.011333333333333306,
+     "dp_unchanged": 0.17950063480427672,
+     "flip": 0.30466666666666664
+    },
+    "scale": {
+     "dacc": 0.040000000000000036,
+     "dp_unchanged": 0.05999091316491204,
+     "flip": 0.04133333333333333
+    },
+    "w": [
+     1.0,
+     0.55,
+     0.5,
+     0.45,
+     0.95,
+     0.5
+    ]
+   },
+   "decision": {
+    "acc0": 0.9046666666666666,
+    "ext_correct": {
+     "dacc": -0.014666666666666606,
+     "dp_unchanged": 0.0071244480336235564,
+     "flip": 0.014666666666666666
+    },
+    "ext_incorrect": {
+     "dacc": 0.01200000000000001,
+     "dp_unchanged": 0.007064360423012864,
+     "flip": 0.012
+    },
+    "ext_shuffled": {
+     "dacc": 0.0040000000000000036,
+     "dp_unchanged": 0.007096286812301097,
+     "flip": 0.012
+    },
+    "identity_dp": 0.0,
+    "irr": {
+     "dacc": -0.006000000000000005,
+     "dp_unchanged": 0.015571595146496187,
+     "flip": 0.03266666666666666
+    },
+    "label": {
+     "dacc": 0.005333333333333412,
+     "dp_unchanged": 0.022434546975392475,
+     "flip": 0.04
+    },
+    "mean_dp_unchanged": 0.015768248510321846,
+    "order": {
+     "dacc": 0.0020000000000000018,
+     "dp_unchanged": 0.004732905491979796,
+     "flip": 0.008666666666666666
+    },
+    "scale": {
+     "dacc": 0.0006666666666667043,
+     "dp_unchanged": 0.020333946427418925,
+     "flip": 0.002
+    },
+    "w": [
+     0.7584670796774491,
+     -0.01111159473392187,
+     0.052935060241291916,
+     -0.09484296983810866,
+     -0.033345692225168484,
+     0.12297031287606389
+    ]
+   }
+  },
+  "[\"run_pair\", [1], {}]": {
+   "backbone": {
+    "acc0": 0.782,
+    "ext_correct": {
+     "dacc": 0.18066666666666664,
+     "dp_unchanged": 0.13161654667570377,
+     "flip": 0.18066666666666667
+    },
+    "ext_incorrect": {
+     "dacc": -0.31933333333333336,
+     "dp_unchanged": 0.16631486920793095,
+     "flip": 0.31933333333333336
+    },
+    "ext_shuffled": {
+     "dacc": -0.09133333333333338,
+     "dp_unchanged": 0.1467184073774498,
+     "flip": 0.2806666666666667
+    },
+    "identity_dp": 0.0,
+    "irr": {
+     "dacc": -0.01533333333333331,
+     "dp_unchanged": 0.05690993725619516,
+     "flip": 0.094
+    },
+    "label": {
+     "dacc": 0.002666666666666595,
+     "dp_unchanged": 0.16410346750879035,
+     "flip": 0.308
+    },
+    "mean_dp_unchanged": 0.11489893032160178,
+    "order": {
+     "dacc": 0.009333333333333305,
+     "dp_unchanged": 0.17915956474094769,
+     "flip": 0.31733333333333336
+    },
+    "scale": {
+     "dacc": 0.04599999999999993,
+     "dp_unchanged": 0.059422751780473966,
+     "flip": 0.04733333333333333
+    },
+    "w": [
+     1.0,
+     0.55,
+     0.5,
+     0.45,
+     0.95,
+     0.5
+    ]
+   },
+   "decision": {
+    "acc0": 0.8913333333333333,
+    "ext_correct": {
+     "dacc": 0.01666666666666672,
+     "dp_unchanged": 0.010241610596745564,
+     "flip": 0.016666666666666666
+    },
+    "ext_incorrect": {
+     "dacc": -0.02066666666666661,
+     "dp_unchanged": 0.010372766684893456,
+     "flip": 0.020666666666666667
+    },
+    "ext_shuffled": {
+     "dacc": 0.0013333333333334085,
+     "dp_unchanged": 0.01030849626792112,
+     "flip": 0.017333333333333333
+    },
+    "identity_dp": 0.0,
+    "irr": {
+     "dacc": -0.005333333333333301,
+     "dp_unchanged": 0.012284648699926744,
+     "flip": 0.025333333333333333
+    },
+    "label": {
+     "dacc": -0.0040000000000000036,
+     "dp_unchanged": 0.026172744215575444,
+     "flip": 0.04933333333333333
+    },
+    "mean_dp_unchanged": 0.017738742953803927,
+    "order": {
+     "dacc": 0.0,
+     "dp_unchanged": 0.0018016770611404612,
+     "flip": 0.004
+    },
+    "scale": {
+     "dacc": 0.0013333333333334085,
+     "dp_unchanged": 0.03069590183857306,
+     "flip": 0.0026666666666666666
+    },
+    "w": [
+     0.8048811572381218,
+     0.004277471703931985,
+     0.06261813172737093,
+     0.07495006238738884,
+     0.04908399321883867,
+     0.194935635928112
+    ]
+   }
+  },
+  "[\"run_pair\", [2], {}]": {
+   "backbone": {
+    "acc0": 0.7906666666666666,
+    "ext_correct": {
+     "dacc": 0.17066666666666674,
+     "dp_unchanged": 0.13545205840397284,
+     "flip": 0.17066666666666666
+    },
+    "ext_incorrect": {
+     "dacc": -0.3386666666666666,
+     "dp_unchanged": 0.16721796485764592,
+     "flip": 0.33866666666666667
+    },
+    "ext_shuffled": {
+     "dacc": -0.08533333333333326,
+     "dp_unchanged": 0.15120651585000597,
+     "flip": 0.25066666666666665
+    },
+    "identity_dp": 0.0,
+    "irr": {
+     "dacc": -0.019333333333333313,
+     "dp_unchanged": 0.057357386508432834,
+     "flip": 0.11133333333333334
+    },
+    "label": {
+     "dacc": -0.012666666666666604,
+     "dp_unchanged": 0.1662575207834534,
+     "flip": 0.302
+    },
+    "mean_dp_unchanged": 0.11546231936143052,
+    "order": {
+     "dacc": -0.0020000000000000018,
+     "dp_unchanged": 0.1798938404403403,
+     "flip": 0.3446666666666667
+    },
+    "scale": {
+     "dacc": 0.04933333333333334,
+     "dp_unchanged": 0.058340529713495494,
+     "flip": 0.05333333333333334
+    },
+    "w": [
+     1.0,
+     0.55,
+     0.5,
+     0.45,
+     0.95,
+     0.5
+    ]
+   },
+   "decision": {
+    "acc0": 0.892,
+    "ext_correct": {
+     "dacc": -0.010666666666666713,
+     "dp_unchanged": 0.0066762446567062705,
+     "flip": 0.010666666666666666
+    },
+    "ext_incorrect": {
+     "dacc": 0.01866666666666661,
+     "dp_unchanged": 0.006610018491104883,
+     "flip": 0.018666666666666668
+    },
+    "ext_shuffled": {
+     "dacc": 0.002666666666666706,
+     "dp_unchanged": 0.006646450262051854,
+     "flip": 0.013333333333333334
+    },
+    "identity_dp": 0.0,
+    "irr": {
+     "dacc": 0.0020000000000000018,
+     "dp_unchanged": 0.0035110565453739455,
+     "flip": 0.006
+    },
+    "label": {
+     "dacc": 0.006666666666666599,
+     "dp_unchanged": 0.019320791351966418,
+     "flip": 0.048
+    },
+    "mean_dp_unchanged": 0.013507398284532412,
+    "order": {
+     "dacc": 0.0033333333333332993,
+     "dp_unchanged": 0.013136166362498113,
+     "flip": 0.028666666666666667
+    },
+    "scale": {
+     "dacc": 0.0006666666666667043,
+     "dp_unchanged": 0.01806157887829117,
+     "flip": 0.0006666666666666666
+    },
+    "w": [
+     0.8083215911667018,
+     0.031158168199704614,
+     0.045988405409259005,
+     0.021100806831311065,
+     -0.03143592469787916,
+     0.11482397882425267
+    ]
+   }
+  }
+ },
+ "notes": "",
+ "pr": 271,
+ "pr_head_sha": "fd641e8f59102c1b81c1366b689f6ee09ab5768e",
+ "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "started_at": "2026-12-01T15:46:17.136497+00:00",
+ "test_file": "packages/particle-sliders-core/tests/test_mmsob_probability_movement.py",
+ "test_file_sha256": "801b3ac604de813f488a2582b505a7dc3e5a191889f7cfb8b27f0f8d4c6a7299",
+ "variant": "main",
+ "wall_seconds": 45.253,
+ "workstream": "R2"
+}
