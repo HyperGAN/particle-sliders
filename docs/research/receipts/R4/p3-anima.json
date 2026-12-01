@@ -8,7 +8,7 @@
   "source_sha256": "34363b15323abbe421b946419b937dfe2ceee7cd8f73d1feb23ed923d34f07c5",
   "source_definition": "docs/post-training/README.md:5,13-18,22-23",
   "parent_raw_sha256": "d3b828cfa4bccf0c20dc11587ed1080cc3eda2684a424e0079b334ed15e2b377",
-  "command": "Read entries named parent-0 and continued-12; copy the indicated scalar fields and their eight per-character records.",
+  "command": "python -c 'import json,sys; rows=json.load(open(sys.argv[1]))['\"'\"'entries'\"'\"']; names=('\"'\"'parent-0'\"'\"','\"'\"'continued-12'\"'\"'); metrics={e['\"'\"'name'\"'\"']:{**{k:e[k] for k in ('\"'\"'updates'\"'\"','\"'\"'alpha'\"'\"','\"'\"'effect'\"'\"','\"'\"'recolored'\"'\"','\"'\"'score'\"'\"','\"'\"'working'\"'\"')},'\"'\"'per_character'\"'\"':{c:{k:v for k,v in row.items() if k in ('\"'\"'recolored'\"'\"','\"'\"'effect'\"'\"','\"'\"'working'\"'\"','\"'\"'score'\"'\"','\"'\"'kept'\"'\"')} for c,row in e['\"'\"'rows'\"'\"'].items()}} for e in rows if e['\"'\"'name'\"'\"'] in names}; print(json.dumps(metrics,sort_keys=True))' docs/post-training/working-results.json",
   "panel": "Four calibration characters disjoint from the eight ranking characters. Each RAW has its own measured constant alpha.",
   "measurement": "Matched-ON/OFF unintended background color cast. Parent and continuation use different selected alphas; this comparison cannot isolate a causal effect of additional updates. A cleaned-target repair at base nuisance level has not been established.",
   "metrics": {
