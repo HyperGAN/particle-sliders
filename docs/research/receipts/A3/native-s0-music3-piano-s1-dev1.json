@@ -42,7 +42,8 @@
   "exit_code": 1,
   "log_sha256": "40e6e438dd61a0ac9ce7cbd682c0b2905f1f99f09d68054d4365351a0dcce833",
   "log_tail": [
-    "FAIL U2_lyric_hold,U4_same_song"
+    "piano-dev-1                  FAIL        rec0=0.00 recU+=0.00 recREF+=0.00 proj+=+0.348 dsp+=+0.250 dsp-=   nan songfrac=0.989 E=  0.00 Esq= 0.00 U2_lyric_hold,U4_same_song WARN:U5_ending",
+    "wrote board -> /home/mikkel/runs/A3/piano-s1-eval-strength1/scores/development/piano-dev-1/board.tsv"
   ],
   "metrics": {
     "case": {
