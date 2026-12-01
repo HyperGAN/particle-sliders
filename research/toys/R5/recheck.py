@@ -35,6 +35,8 @@ def compare(repo, checkout, python, output, entry, tag):
                                    cwd=repo).decode()
     if tag == "main-5seed":
         text = widen(text)
+    if tag == "main-seed4":
+        text = text.replace("for seed in (0, 1, 2):", "for seed in (4,):")
     if sha256(text.encode()).hexdigest() != original["source_sha256"]:
         raise ValueError(f"{label}: source differs from the original run")
     subprocess.run(["git", "checkout", "-q", "--detach", original["repo_sha"]],
@@ -112,7 +114,7 @@ def main():
                         if mirror.read_bytes() != blob:
                             raise ValueError(f"Receiving owner's receipt differs: {mirror.name}")
                     continue
-                for tag in ("head", "main", "main-repeat", "main-5seed"):
+                for tag in ("head", "main", "main-repeat", "main-5seed", "main-seed4"):
                     if tag.split("-")[0] != side or tag.replace("-", "_") not in entry["reproduced"]["receipts"]:
                         continue
                     passed &= compare(repo, checkout, python.absolute(),
