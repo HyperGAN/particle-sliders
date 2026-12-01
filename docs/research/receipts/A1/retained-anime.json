@@ -9,19 +9,19 @@
   "host": "pop-os",
   "device": "cpu"
  },
- "command": "cd /home/mikkel/goal-clones/A1/anima-particle-sliders && env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 /ml2/particlesliders-working/anima-pg012-adult-sliders-20261125/env/bin/python research/goal-A1/audit_anime.py /ml2/particlesliders-working/anima-pg012-adult-sliders-20261125/constant-alpha/anime",
- "repo_sha": "abffb064f9263393e908577e3cdc576916cfff4e",
+ "command": "cd /home/mikkel/goal-clones/A1/anima-particle-sliders && env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 /tmp/pr411-a1/native-env/bin/python research/goal-A1/audit_anime.py /ml2/particlesliders-working/anima-pg012-adult-sliders-20261125/constant-alpha/anime",
+ "repo_sha": "8908fd5f78580eae395e526d039310fa6c99e725",
  "product_repo": "HyperGAN/anima-particle-sliders",
- "product_commit": "e2d92a7e5bad24a8f2e82f4cb71ea193f08c81a8",
+ "product_commit": "50dd5211e1e8b7b56702ea0f292d18d367615e2e",
  "core_commit": "f9418834c71c65f85ccddfd9ba501d3741882cbb",
  "particlegan": "0.12.0",
  "seeds": [
   1
  ],
- "started_at": "2026-12-01T15:42:23.730805+00:00",
- "wall_seconds": 0.414,
+ "started_at": "2026-12-01T16:00:13.538546+00:00",
+ "wall_seconds": 0.291,
  "exit_code": 0,
- "log_sha256": "c5de910b1e269d90995099c73832c77d2cc62bd0001e9ed8816b1418cf8d215f",
+ "log_sha256": "2efa499552146687e3301ace00dd39ef515d2d647beee9432a7f51987524b65e",
  "log_tail": "{\"frozen_raw_replay\": {\"alpha\": 2.25, \"core_commit\": \"f9418834c71c65f85ccddfd9ba501d3741882cbb\", \"gains\": [2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.25, 2.25], \"metrics\": {\"cases\": [{\"integrity\": \"pass\", \"off\": 0.7466666666666667, \"",
  "metrics": {
   "frozen_raw_replay": {
@@ -147,6 +147,23 @@
    "d": 0.018,
    "g": 0.000375,
    "particle": 0.03
+  },
+  "search_probes": {
+   "0.75": {
+    "cases": 4,
+    "integrity": "pass",
+    "mean_gain": 0.14749999999999994
+   },
+   "1.5": {
+    "cases": 4,
+    "integrity": "pass",
+    "mean_gain": 0.21499999999999994
+   },
+   "2.25": {
+    "cases": 4,
+    "integrity": "pass",
+    "mean_gain": 0.23999999999999996
+   }
   },
   "training_seed": 1
  },

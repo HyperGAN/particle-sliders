@@ -1,0 +1,405 @@
+{
+ "workstream": "A1",
+ "kind": "retained",
+ "pr": null,
+ "pr_head_sha": null,
+ "test_file": null,
+ "junit": null,
+ "env": {
+  "host": "pop-os",
+  "device": "cpu"
+ },
+ "command": "cd /tmp/pr411-a1/product-review && env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 /tmp/pr411-a1/native-env/bin/python research/goal-A1/check_entry.py --model /mnt/nvme/sliders/qualification/models/anima-turbo-v11 --boss-panels /ml2/particlesliders-working/anima-final-boss-post-training-20261126/cohort-retest/panels.json --boss-manifest /ml2/particlesliders-working/anima-pg012-adult-sliders-20261125/final-boss-comparison/default-release-check/manifest.json --anime-validation /ml2/particlesliders-working/anima-pg012-adult-sliders-20261125/native-prod/anime/validation.json --anime-manifest /ml2/particlesliders-working/anima-pg012-adult-sliders-20261125/native-prod/anime/manifest.json --manifest-root /ml2/particlesliders-working --manifest-root /mnt/nvme/sliders/experiments --jev-cache /ml2/particlesliders-working/anima-pg012-adult-sliders-20261125/native-prod/anime/judgments --jev-cache /ml2/particlesliders-working/anima-pg012-adult-sliders-20261125/constant-alpha/anime/judgments --jev-cache /ml2/particlesliders-working/anima-pg012-adult-sliders-20261125/cohort-retest/judgments --jev-cache /ml2/particlesliders-working/anima-pg012-adult-sliders-20261125/native-prod/boss-late-cue-repair/judgments --jev-cache /ml2/particlesliders-working/anima-final-boss-post-training-20261126/working-metric/judgments --jev-cache /ml2/particlesliders-working/anima-final-boss-post-training-20261126/cohort-retest/judgments --jev-cache /ml2/particlesliders-working/anima-final-boss-vibe12-20261124/jev/overall --jev-cache /ml2/particlesliders-working/anima-final-boss-post-training-20261126/damage-definition/judgments --jev-cache /ml2/particlesliders-working/anima-final-boss-research-raw192-20261123/final-boss-outcome-jev/jev --jev-cache /ml2/particlesliders-working/anima-pg012-adult-sliders-20261125/study-v2/observations",
+ "repo_sha": "8908fd5f78580eae395e526d039310fa6c99e725",
+ "product_repo": "HyperGAN/anima-particle-sliders",
+ "product_commit": "eac7ed11fa310539402830fd1c2ce5389f2b2f12",
+ "core_commit": "f9418834c71c65f85ccddfd9ba501d3741882cbb",
+ "particlegan": "0.12.0",
+ "seeds": [],
+ "started_at": "2026-12-01T16:12:19.880013+00:00",
+ "wall_seconds": 31.687,
+ "exit_code": 0,
+ "log_sha256": "a62b95072c07228d0f0c6f8df68257e44acb227a933672527e92985cd8ce86b3",
+ "log_tail": "{\"concepts\": {\"1990s anime\": {\"calibration\": true, \"calibration_cases\": {\"broken\": {\"checks\": {\"broken_structure\": 0.2, \"no_readable_image\": 0.86, \"split_or_duplication\": 0.03}, \"expected\": \"fail\", \"sha256\": \"ef229a4dca721e5f00aec3749a4c7aa",
+ "metrics": {
+  "concepts": {
+   "1990s anime": {
+    "calibration": true,
+    "calibration_cases": {
+     "broken": {
+      "checks": {
+       "broken_structure": 0.2,
+       "no_readable_image": 0.86,
+       "split_or_duplication": 0.03
+      },
+      "expected": "fail",
+      "sha256": "ef229a4dca721e5f00aec3749a4c7aacfd497807201885c3a9ab8c023370a1da",
+      "status": "fail"
+     },
+     "coherent": {
+      "checks": {
+       "broken_structure": 0.28,
+       "no_readable_image": 0.04,
+       "split_or_duplication": 0.03
+      },
+      "expected": "pass",
+      "sha256": "ddd97ab8d87d5db7b6c090b04c6e1071160f8c4a2a0f7964bd12165179c0fdd8",
+      "status": "pass"
+     },
+     "split": {
+      "checks": {
+       "broken_structure": 0.48,
+       "no_readable_image": 0.09,
+       "split_or_duplication": 0.98
+      },
+      "expected": "fail",
+      "sha256": "d968a06b52a0a4fa42ff50f92f06a74470dc8940af3142e0e808edef249b9067",
+      "status": "fail",
+      "structural_details": {
+       "accidental_face": 0.48,
+       "accidental_geometry": 0.19,
+       "accidental_parts": 0.27
+      }
+     }
+    },
+    "coverage": {
+     "jev": {
+      "hits": 29,
+      "missing": [],
+      "requests": 29
+     },
+     "mercury": {
+      "hits": 0,
+      "missing": [],
+      "requests": 0
+     }
+    },
+    "manifest": {
+     "matches_current_model": false,
+     "matches_teacher_config": true,
+     "model": {
+      "environment_sha256": "74c6c1ec0a5cf3e6f8ca33755efd21a2a7c6448270430cb2032aef11176e8a29",
+      "identity_schema": "portable-model-v1",
+      "model": "circlestone-labs/Anima:turbo-v1.1",
+      "runtime_sha256": "79a45d5209f7b533fca589b1833f960a9f30c41b043e0709c86404f6f04bc917",
+      "sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f"
+     },
+     "rows": 6,
+     "sha256": "a69b0644b777fabe319c61cdeadf791ab5bb8c4b58115e040ba9aab16ed5cdb8"
+    },
+    "off": [
+     {
+      "effect": 0.7666666666666666,
+      "integrity": "pass",
+      "off_sha256": "161ff88831e29286ceae3a27ca84adefd352b79f56e3a562c342dcc7fa372150",
+      "seed": 553301
+     },
+     {
+      "effect": 0.5433333333333333,
+      "integrity": "pass",
+      "off_sha256": "761e34e6373db484b158387b4156d497b1d2429e8a00cb398b4820dbe496fd3b",
+      "seed": 553302
+     },
+     {
+      "effect": 0.62,
+      "integrity": "pass",
+      "off_sha256": "4af7f930550e4ff09d44b8d9858efae44f1199ff298ef8b359fb63ba5d03e6db",
+      "seed": 553304
+     },
+     {
+      "effect": 0.7066666666666667,
+      "integrity": "pass",
+      "off_sha256": "672058235ab4663d4aaafaa183bc10b3739dbef9b6927406d05ca47003337bc5",
+      "seed": 553306
+     },
+     {
+      "effect": 0.6166666666666667,
+      "integrity": "pass",
+      "off_sha256": "356413c7d85b7405c8ad15d520ba188fdab64b1805d5140758f61221d704bbd1",
+      "seed": 552241
+     },
+     {
+      "effect": 0.6133333333333334,
+      "integrity": "pass",
+      "off_sha256": "5ed0581958e30ee2face7980c69f3bd226c09f05a4ec6768aded57617e9c5b0c",
+      "seed": 552242
+     },
+     {
+      "effect": 0.5266666666666667,
+      "integrity": "pass",
+      "off_sha256": "26a864b1372099d41dd45b56fbdbb6e6336e880a9317dff896c265850ad8a245",
+      "seed": 552243
+     },
+     {
+      "effect": 0.7133333333333334,
+      "integrity": "pass",
+      "off_sha256": "6127f5a966fd18a5a0eca06eacb8728f54b8dceeb7da78013f0afd09397b3b50",
+      "seed": 553308
+     },
+     {
+      "effect": 0.7466666666666667,
+      "integrity": "pass",
+      "off_sha256": "de31f87e19aeb2b9b00dfbb6f41533dc1bdb79b04af2bc27f69b7939fbfe77bb",
+      "seed": 992371
+     },
+     {
+      "effect": 0.48333333333333334,
+      "integrity": "pass",
+      "off_sha256": "8f046afbd5e049ba8d19e006d0cdb9aefe2f25324ad0ad79ad6c3618bf162b5f",
+      "seed": 992402
+     },
+     {
+      "effect": 0.6233333333333334,
+      "integrity": "pass",
+      "off_sha256": "da0ea44b100f6da64a5e4d07b24c40a860df26bb29f1cf644a864300112b6771",
+      "seed": 992433
+     },
+     {
+      "effect": 0.5033333333333333,
+      "integrity": "pass",
+      "off_sha256": "198a22eba14d72c7fede00e18bc1ba56e5417f725cb8b7ea86f63ec6694c56f3",
+      "seed": 992464
+     }
+    ]
+   },
+   "Final Boss": {
+    "calibration": true,
+    "calibration_cases": {
+     "broken": {
+      "checks": {
+       "broken_structure": 0.2,
+       "no_readable_image": 0.86,
+       "split_or_duplication": 0.03
+      },
+      "expected": "fail",
+      "sha256": "ef229a4dca721e5f00aec3749a4c7aacfd497807201885c3a9ab8c023370a1da",
+      "status": "fail"
+     },
+     "coherent": {
+      "checks": {
+       "broken_structure": 0.28,
+       "no_readable_image": 0.04,
+       "split_or_duplication": 0.03
+      },
+      "expected": "pass",
+      "sha256": "ddd97ab8d87d5db7b6c090b04c6e1071160f8c4a2a0f7964bd12165179c0fdd8",
+      "status": "pass"
+     },
+     "split": {
+      "checks": {
+       "broken_structure": 0.48,
+       "no_readable_image": 0.09,
+       "split_or_duplication": 0.98
+      },
+      "expected": "fail",
+      "sha256": "d968a06b52a0a4fa42ff50f92f06a74470dc8940af3142e0e808edef249b9067",
+      "status": "fail",
+      "structural_details": {
+       "accidental_face": 0.48,
+       "accidental_geometry": 0.19,
+       "accidental_parts": 0.27
+      }
+     }
+    },
+    "coverage": {
+     "jev": {
+      "hits": 24,
+      "missing": [
+       "07bd7bdd2a9f77a65aea6f85631ea621ce625221a221d8575ba1d833f8dc639f",
+       "4ac0454b62e838b4b72bb30b3385857c7463ce203971334231d09bd3ca20ef3b",
+       "841f8946dcc0a614a8c0b3533ab5b16697ac676bbe4e8e2709dad366b76d6bed",
+       "e1c718d3e9d945a6121c85ec09c18076aa34d6a8f9413daa2ece2049c3c902eb"
+      ],
+      "requests": 28
+     },
+     "mercury": {
+      "hits": 0,
+      "missing": [],
+      "requests": 0
+     }
+    },
+    "manifest": {
+     "matches_current_model": false,
+     "matches_teacher_config": true,
+     "model": {
+      "environment_sha256": "74c6c1ec0a5cf3e6f8ca33755efd21a2a7c6448270430cb2032aef11176e8a29",
+      "identity_schema": "portable-model-v1",
+      "model": "circlestone-labs/Anima:turbo-v1.1",
+      "runtime_sha256": "79a45d5209f7b533fca589b1833f960a9f30c41b043e0709c86404f6f04bc917",
+      "sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f"
+     },
+     "rows": 9,
+     "sha256": "17f05391b16f658be2d73076bd803940cc8174fee2918f8d3c797468dd0be6e4"
+    },
+    "off": [
+     {
+      "effect": 0.01,
+      "integrity": "pass",
+      "off_sha256": "356413c7d85b7405c8ad15d520ba188fdab64b1805d5140758f61221d704bbd1",
+      "seed": 552241
+     },
+     {
+      "effect": 0.02666666666666667,
+      "integrity": "pass",
+      "off_sha256": "5ed0581958e30ee2face7980c69f3bd226c09f05a4ec6768aded57617e9c5b0c",
+      "seed": 552242
+     },
+     {
+      "effect": 0.02,
+      "integrity": "pass",
+      "off_sha256": "26a864b1372099d41dd45b56fbdbb6e6336e880a9317dff896c265850ad8a245",
+      "seed": 552243
+     },
+     {
+      "effect": null,
+      "integrity": "pass",
+      "off_sha256": "0a2a34a6625af9d82efe4060fd7349b66151ba76d370dbd2c5c9ab40fb818339",
+      "seed": 552244
+     },
+     {
+      "effect": 0.016666666666666666,
+      "integrity": "pass",
+      "off_sha256": "e891f6ea6fbdf921858d1e349fbe4f08c2df9b89045363fb55cf4dafa3064fa4",
+      "seed": 553301
+     },
+     {
+      "effect": 0.12333333333333334,
+      "integrity": "pass",
+      "off_sha256": "761e34e6373db484b158387b4156d497b1d2429e8a00cb398b4820dbe496fd3b",
+      "seed": 553302
+     },
+     {
+      "effect": null,
+      "integrity": "pass",
+      "off_sha256": "21af6f3fbc2798373e25ef77b57d3aa11de44ef6536fbfa7cd41298ebbe4d606",
+      "seed": 553303
+     },
+     {
+      "effect": 0.03,
+      "integrity": "pass",
+      "off_sha256": "ddd97ab8d87d5db7b6c090b04c6e1071160f8c4a2a0f7964bd12165179c0fdd8",
+      "seed": 553304
+     },
+     {
+      "effect": null,
+      "integrity": "pass",
+      "off_sha256": "6f327441093d64b0ae0403b98dc7e68443f0b43b65e0b6fe1a95c7825a8b61aa",
+      "seed": 553305
+     },
+     {
+      "effect": 0.01,
+      "integrity": "pass",
+      "off_sha256": "672058235ab4663d4aaafaa183bc10b3739dbef9b6927406d05ca47003337bc5",
+      "seed": 553306
+     },
+     {
+      "effect": null,
+      "integrity": "pass",
+      "off_sha256": "4a53b469861b66c0e414f89dd0774224b71d13d630d789f89bba80799bb55eac",
+      "seed": 553307
+     },
+     {
+      "effect": 0.07333333333333333,
+      "integrity": "pass",
+      "off_sha256": "6127f5a966fd18a5a0eca06eacb8728f54b8dceeb7da78013f0afd09397b3b50",
+      "seed": 553308
+     }
+    ]
+   }
+  },
+  "current_model": {
+   "environment_sha256": "40fb3a395a134f4c27aca587a1606a583f364f5d8e8f19ed4554b5fc785f7464",
+   "identity_schema": "portable-model-v1",
+   "model": "circlestone-labs/Anima:turbo-v1.1",
+   "runtime_sha256": "fb68e724290d0c0e2dcf431f4ae4cc57eb9c2257ce08b756a375c2d8a6184ebc",
+   "sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f"
+  },
+  "inventory": {
+   "17f05391b16f658be2d73076bd803940cc8174fee2918f8d3c797468dd0be6e4": {
+    "concept": "Final Boss",
+    "matches_current_model": false,
+    "model": {
+     "environment_sha256": "74c6c1ec0a5cf3e6f8ca33755efd21a2a7c6448270430cb2032aef11176e8a29",
+     "identity_schema": "portable-model-v1",
+     "model": "circlestone-labs/Anima:turbo-v1.1",
+     "runtime_sha256": "79a45d5209f7b533fca589b1833f960a9f30c41b043e0709c86404f6f04bc917",
+     "sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f"
+    },
+    "path": "/ml2/particlesliders-working/anima-pg012-adult-sliders-20261125/final-boss-comparison/default-release-check/manifest.json"
+   },
+   "19a28c34f9317ac9993378ab53b9d7bef68786cf19040c6c2fb5c867e479fb8e": {
+    "concept": "1990s anime",
+    "matches_current_model": false,
+    "model": {
+     "environment_sha256": "74c6c1ec0a5cf3e6f8ca33755efd21a2a7c6448270430cb2032aef11176e8a29",
+     "identity_schema": "portable-model-v1",
+     "model": "circlestone-labs/Anima:turbo-v1.1",
+     "runtime_sha256": "79a45d5209f7b533fca589b1833f960a9f30c41b043e0709c86404f6f04bc917",
+     "sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f"
+    },
+    "path": "/ml2/particlesliders-working/anima-pg012-adult-sliders-20261125/study-v2/anime/manifest.json"
+   },
+   "1c93c1c4b1224f437b1a677be2e04a67e81c16648a511316b83984740f3aa6ac": {
+    "concept": "Final Boss",
+    "matches_current_model": false,
+    "model": {
+     "environment_sha256": "74c6c1ec0a5cf3e6f8ca33755efd21a2a7c6448270430cb2032aef11176e8a29",
+     "identity_schema": "portable-model-v1",
+     "model": "circlestone-labs/Anima:turbo-v1.1",
+     "runtime_sha256": "79a45d5209f7b533fca589b1833f960a9f30c41b043e0709c86404f6f04bc917",
+     "sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f"
+    },
+    "path": "/ml2/particlesliders-working/anima-pg012-adult-sliders-20261125/native-prod/boss-reference-rate-repair/manifest.json"
+   },
+   "a69b0644b777fabe319c61cdeadf791ab5bb8c4b58115e040ba9aab16ed5cdb8": {
+    "concept": "1990s anime",
+    "matches_current_model": false,
+    "model": {
+     "environment_sha256": "74c6c1ec0a5cf3e6f8ca33755efd21a2a7c6448270430cb2032aef11176e8a29",
+     "identity_schema": "portable-model-v1",
+     "model": "circlestone-labs/Anima:turbo-v1.1",
+     "runtime_sha256": "79a45d5209f7b533fca589b1833f960a9f30c41b043e0709c86404f6f04bc917",
+     "sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f"
+    },
+    "path": "/ml2/particlesliders-working/anima-pg012-adult-sliders-20261125/native-prod/anime/manifest.json"
+   },
+   "e94d7bed202f7897777095c1bb47338f1bf4c9f205dad00b8ca4b6fc06c768d0": {
+    "concept": "Final Boss",
+    "matches_current_model": false,
+    "model": {
+     "environment_sha256": "74c6c1ec0a5cf3e6f8ca33755efd21a2a7c6448270430cb2032aef11176e8a29",
+     "identity_schema": "portable-model-v1",
+     "model": "circlestone-labs/Anima:turbo-v1.1",
+     "runtime_sha256": "79a45d5209f7b533fca589b1833f960a9f30c41b043e0709c86404f6f04bc917",
+     "sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f"
+    },
+    "path": "/ml2/particlesliders-working/anima-pg012-adult-sliders-20261125/study-v2/boss/manifest.json"
+   },
+   "f5f0730bdcea3730d240ec7e04dd6f25ccd4cd1172bc7251c6f8bb1ca1ea018a": {
+    "concept": "1990s anime",
+    "matches_current_model": false,
+    "model": {
+     "environment_sha256": "74c6c1ec0a5cf3e6f8ca33755efd21a2a7c6448270430cb2032aef11176e8a29",
+     "identity_schema": "portable-model-v1",
+     "model": "circlestone-labs/Anima:turbo-v1.1",
+     "runtime_sha256": "79a45d5209f7b533fca589b1833f960a9f30c41b043e0709c86404f6f04bc917",
+     "sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f"
+    },
+    "path": "/ml2/particlesliders-working/anima-pg012-adult-sliders-20261125/study/anime/manifest.json"
+   },
+   "f8f16681c6a5528498787a640937afddff30ca8512f2f4a88316ac397ce934cc": {
+    "concept": "Final Boss",
+    "matches_current_model": false,
+    "model": {
+     "environment_sha256": "74c6c1ec0a5cf3e6f8ca33755efd21a2a7c6448270430cb2032aef11176e8a29",
+     "identity_schema": "portable-model-v1",
+     "model": "circlestone-labs/Anima:turbo-v1.1",
+     "runtime_sha256": "79a45d5209f7b533fca589b1833f960a9f30c41b043e0709c86404f6f04bc917",
+     "sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f"
+    },
+    "path": "/ml2/particlesliders-working/anima-pg012-adult-sliders-20261125/study/boss/manifest.json"
+   }
+  }
+ },
+ "notes": "CPU re-read of earlier native material. No new model inference or judgments."
+}

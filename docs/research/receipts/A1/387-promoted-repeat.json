@@ -1,0 +1,95 @@
+{
+ "workstream": "A1",
+ "pr": 387,
+ "kind": "main",
+ "pr_head_sha": "053c074da03010780cf89fa94583d706822e3ab9",
+ "command": "cd /tmp/pr411-a1/review && env PATH=/ml2/particlesliders-working/pr411-goals/baseline/env/bin:/home/mikkel/.cargo/bin:/home/mikkel/.rbenv/bin:/home/mikkel/.rbenv/shims:/ml2/codex-storage/packages/app-server-daemon/releases/local-4a6a24a71b09e43e64013547aa8aacfb679522dfaf3347aadf6dd3e6efaee7b7-x86_64-unknown-linux-musl/codex-path:/home/mikkel/.codex/tmp/arg0-linux/codex-arg0KCJWf6:/home/mikkel/.codex/tmp/arg0-linux/codex-arg0Q3OUG8:/ml2/codex-storage/packages/standalone/releases/0.169.0-x86_64-unknown-linux-musl/codex-path:/home/mikkel/.local/share/agent-babel/bin:/home/mikkel/.opencode/bin:/home/mikkel/.grok/bin:/home/mikkel/.asdf/shims:/home/mikkel/.asdf/bin:/usr/local/cuda/bin:/home/mikkel/.nvm/versions/node/v22.23.4/bin:/home/mikkel/.autojump/bin:/mnt/nvme/ai/conda/anaconda3/bin:/home/mikkel/.nodenv/shims:/home/mikkelml/.nodenv/bin:/home/mikkel/.rbenv/shims:/usr/local/php5/bin:/home/mikkel/.rbenv/shims:/usr/local/mysql/bin:/home/mikkel/.rbenv/bin:/home/mikkel/.local/opt/vim/bin:/opt/local/bin:/opt/local/sbin:/bin:/usr/sbin:/sbin:/usr/local/bin:/usr/bin:/usr/X11/bin:/usr/local/git/bin:/usr/local/share/npm/bin:/usr/local/sbin:/home/mikkel/.local/bin:/home/mikkel/bin:/snap/bin CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 RESEARCH_METRICS_DIR=/tmp/pr411-a1/metrics-387-promoted-repeat taskset -c 20 nice -n 10 /ml2/particlesliders-working/pr411-goals/baseline/env/bin/python -m pytest -q -s research/toys/A1/test_fg_matte_floor_capacity.py -p no:cacheprovider --junitxml=/tmp/pr411-a1/387-promoted-repeat.xml",
+ "repo_sha": "8908fd5f78580eae395e526d039310fa6c99e725",
+ "test_file": "research/toys/A1/test_fg_matte_floor_capacity.py",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "env": {
+  "host": "pop-os",
+  "python": "3.11.17",
+  "device": "cpu",
+  "particlegan": "0.12.0",
+  "cpu": 20
+ },
+ "exit_code": 0,
+ "started_at": "2026-12-01T15:55:07.376219+00:00",
+ "wall_seconds": 86.457,
+ "junit": {
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "log_sha256": "81865ec76db4c7277545c041c479d3b35d551e8906773a474cc7389089b10e51",
+ "log_tail": [
+  "A1_METRICS {\"w10-floor0.45\": [0.24630779027938843, 0.08884292840957642, 0.029235482215881348, 0.02918630838394165, 0.036557286977767944], \"w10-floor0.65\": [0.1693735122680664, 0.05744484066963196, 0.009316086769104004, 0.028994083404541016, 0.015045523643493652], \"w10-floor0.8\": [0.08599340915679932, 0.02485164999961853, 0.008947014808654785, 0.010491490364074707, 0.006812602281570435], \"w10-shuffled045\": [0.0026147961616516113, 0.04232475161552429, -0.019259333610534668, 0.0109139084815979, -0.011302769184112549], \"w80-floor0.45\": [0.04556982219219208, 0.005036167800426483, -0.027214854955673218, -0.02099590003490448, 0.025659076869487762], \"w80-floor0.65\": [0.024304553866386414, 0.013412699103355408, -0.016581803560256958, -0.0035208463668823242, 0.02290184795856476], \"w80-floor0.8\": [0.0067185163497924805, 0.01416318491101265, -0.038072824478149414, -0.0058707743883132935, 0.008837923407554626]}",
+  ".",
+  "=============================== warnings summary ===============================",
+  "research/toys/A1/test_fg_matte_floor_capacity.py:16",
+  "  /tmp/pr411-a1/review/research/toys/A1/test_fg_matte_floor_capacity.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html",
+  "    pytestmark = pytest.mark.research",
+  "",
+  "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+  "1 passed, 1 warning in 75.47s (0:01:15)"
+ ],
+ "metrics": {
+  "w10-floor0.45": [
+   0.24630779027938843,
+   0.08884292840957642,
+   0.029235482215881348,
+   0.02918630838394165,
+   0.036557286977767944
+  ],
+  "w10-floor0.65": [
+   0.1693735122680664,
+   0.05744484066963196,
+   0.009316086769104004,
+   0.028994083404541016,
+   0.015045523643493652
+  ],
+  "w10-floor0.8": [
+   0.08599340915679932,
+   0.02485164999961853,
+   0.008947014808654785,
+   0.010491490364074707,
+   0.006812602281570435
+  ],
+  "w10-shuffled045": [
+   0.0026147961616516113,
+   0.04232475161552429,
+   -0.019259333610534668,
+   0.0109139084815979,
+   -0.011302769184112549
+  ],
+  "w80-floor0.45": [
+   0.04556982219219208,
+   0.005036167800426483,
+   -0.027214854955673218,
+   -0.02099590003490448,
+   0.025659076869487762
+  ],
+  "w80-floor0.65": [
+   0.024304553866386414,
+   0.013412699103355408,
+   -0.016581803560256958,
+   -0.0035208463668823242,
+   0.02290184795856476
+  ],
+  "w80-floor0.8": [
+   0.0067185163497924805,
+   0.01416318491101265,
+   -0.038072824478149414,
+   -0.0058707743883132935,
+   0.008837923407554626
+  ]
+ }
+}

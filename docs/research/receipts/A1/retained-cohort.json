@@ -9,17 +9,18 @@
   "host": "pop-os",
   "device": "cpu"
  },
- "command": "cd /home/mikkel/goal-clones/A1/anima-particle-sliders && env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 python research/goal-A1/coverage.py /ml2/particlesliders-working/anima-final-boss-post-training-20261126",
- "repo_sha": "73c450aaa7ce601bd221475af6a80157ca515009",
+ "command": "cd /home/mikkel/goal-clones/A1/anima-particle-sliders && env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 /tmp/pr411-a1/native-env/bin/python research/goal-A1/coverage.py /ml2/particlesliders-working/anima-final-boss-post-training-20261126",
+ "repo_sha": "8908fd5f78580eae395e526d039310fa6c99e725",
  "product_repo": "HyperGAN/anima-particle-sliders",
- "product_commit": "8c8734ac610b0c31add645dd22c8355e762b60d7",
+ "product_commit": "50dd5211e1e8b7b56702ea0f292d18d367615e2e",
  "core_commit": "f9418834c71c65f85ccddfd9ba501d3741882cbb",
  "particlegan": "0.12.0",
  "seeds": [
-  1
+  1,
+  2
  ],
- "started_at": "2026-12-01T15:45:42.341128+00:00",
- "wall_seconds": 11.928,
+ "started_at": "2026-12-01T16:00:13.923282+00:00",
+ "wall_seconds": 6.684,
  "exit_code": 0,
  "log_sha256": "0a56497234ad38fcf39c6c0b43e4b93d3505d368c428194452478b0e28da31ff",
  "log_tail": "{\"heldout_overlaps\": [], \"missing_metadata\": [], \"pending_labels\": [\"boss-reference-rate-repair-ee3ee151 (unmeasured)\", \"control-36 (unmeasured)\", \"portraits-original-fresh-256 (unmeasured)\", \"portraits-original-low-g-warm-48 (unmeasured)\",",

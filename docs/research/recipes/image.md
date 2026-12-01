@@ -13,7 +13,7 @@ Use **late-cues RAW192** as the fresh-fit Final Boss comparator. The product set
 | Final Boss | G 0.00075, D 0.009, particle 0.03. RAW192, soft foreground 1, background 0.45, 35% explicit cue at the last three positions. Cache `e4e7cdbe6dcb59776835681bfc585baaa63db7811a98880eb20639fb9fdf6e31`. | PG 0.11.1 released RAW, native seed 1 development. Re-selected constant α 1.3828125 gives 20.1904/100. |
 | 1990s anime | G 0.000375, D 0.018, particle 0.03. RAW192, cache `3a8a06f616cd1ec93d2671b3758bd4e349e66978c1cfa50b11c12f69ff56f1b5`. | Reference α 1.5, mean matched gain +0.20500 on four earlier confirmation cases. Treat these as development for A1. |
 
-There are no three matched fresh-fit training seeds for either baseline in this audit. The between-seed standard deviations are unmeasured. The board's exact continuation and later portrait fork began at RAW512 and do not define a fresh 192-update comparator.
+The 101 ranked RAWs have sidecar metadata for 99 seed-1 checkpoints and two seed-2 checkpoints. All matched 192-update Boss rows in the two baseline cache cohorts use seed 1. The eight pre-registered A1 Boss prompt/seed pairs have zero overlaps with the published 12-character panel. See docs/research/receipts/A1/retained-cohort.json. There are no three matched fresh-fit training seeds for either baseline in this audit. The between-seed standard deviations are unmeasured. The board's exact continuation and later portrait fork began at RAW512 and do not define a fresh 192-update comparator.
 
 ## Recommended recipe
 
@@ -37,7 +37,9 @@ Retained native fits below all used training seed 1. The eight Boss characters a
 | Exact continuation, 524 total | 37.4246 | 0 / 1 | 1.421875 | `06d30289cd5e0e446cc48459a7bedfba64f897d2307ebfd38ee29aecf459b10d` |
 | Portrait-24 warm fork, 704 total | 46.5041 | 0 / 4 | 1.375 | `684a42c45646a74dc6b6438eacea082873cabed50c1635aee1178e797b0876c7` |
 
-The four-case anime RAW is `020cf43bf7f888edab85e09c2f1f3b88bec73869dafa3af0da697bfa58378e09`. A case-level re-read uses the exact PNG bytes. Constant α 2.25 on this same RAW gives +0.19500. All four OFF PNGs match the registered reference. See docs/research/receipts/A1/retained-anime.json.
+Working-score rows above are recorded in the ledger as A1-native-s0-anima-boss-raw192, A1-native-s0-anima-boss-control48, A1-native-s0-anima-boss-parent512, A1-native-s0-anima-boss-continued524 and A1-native-s0-anima-boss-portraits704.
+
+The four-case anime RAW is `020cf43bf7f888edab85e09c2f1f3b88bec73869dafa3af0da697bfa58378e09`. A case-level re-read uses the exact PNG bytes. Constant α 2.25 on this same RAW gives +0.19500. All four OFF PNGs match the registered reference. The corresponding entries are A1-native-s0-anima-anime-reference192 and A1-native-s0-anima-anime-replay192. See docs/research/receipts/A1/retained-anime.json.
 
 For the released RAW192, parent, continuation and warm fork, the product scorer recovered all 96 Jev and 64 Mercury decisions per eight-case ranking from the bound requests. The short control had 96/96 Jev and 32/64 Mercury hits. Its published zero recomputes from archived case and pair readings, but a fresh replay from typed responses remains unavailable. See docs/research/receipts/A1/retained-boss.json.
 
@@ -49,7 +51,14 @@ Held-out winner gain and the component-alone gains are unmeasured. The CPU matte
 
 ## OFF and strength
 
-The historical working-score alphas in the table apply the listed scalar on all ten steps of their own RAW. The product's RAW512 fork parity record also reports eight exact OFF images. This is separate from a new replay on the released RAW192. Strength monotonicity at 0, half the selected α and full α across three fresh training seeds remains unmeasured.
+The historical working-score alphas in the table apply the listed scalar on all ten steps of their own RAW. A fresh native GPU replay of the released RAW192 reproduced the certified reference ON image and both stored OFF PNGs (ranger 552242 and smith 552243) byte for byte. All ten effective gains were zero. See docs/research/receipts/A1/native-s0-anima-released-off.json. The historical RAW512 fork separately records eight exact OFF images. A1-native-s0-anima-released-off records this development check. The search trace on the anime RAW contains the half and full reference strengths on the same four cases. Boss half-strength is absent from the archived scalar grid; neighboring scalar values are not substitutes. The three-seed monotonicity check remains unmeasured.
+
+| Historical development strength | α 0 | Half reference α | Full reference α |
+| --- | --- | --- | --- |
+| Final Boss, selected working score | 2/2 fresh GPU renders match archived OFF | 0.69140625 unmeasured | 1.3828125, search 28.0967/100 |
+| 1990s anime, mean matched gain | no separate scored α0 probe | 0.75, +0.1475 | 1.5, +0.2150 |
+
+All three nonzero anime search observations (including α 2.25 at +0.2400) passed the stored integrity check. Search and independent confirmation means use different cases. See docs/research/receipts/A1/retained-anime.json.
 
 ## Secondary and transfer
 
@@ -61,4 +70,4 @@ A1-321 tests whether the surrogate reproduces the existing Final Boss ranking. I
 
 ## Open questions
 
-The remaining scientific question is whether a target-floor and rank combination improves both the pre-registered held-out score and the damage checks. The two held-out panels are frozen on the product research branch. New paid judging is capped at $0. Missing readings remain unmeasured.
+The remaining scientific question is whether a target-floor and rank combination improves both the pre-registered held-out score and the damage checks. The two held-out panels are frozen on the product research branch. The current Anima trainer binds both the teacher instructions and the runtime identity. Seven unique Boss/anime teacher manifests recovered from the two campaign archives use a prior runtime. The two baseline manifests match the current teacher instructions. Both detector calibration cases passed. Offline admission recovered 12/12 eligible anime development OFF images and 8/12 Boss images, with four missing Jev responses. See docs/research/receipts/A1/entry-preflight.json. New paid judging and actual spend are $0.
