@@ -1,6 +1,6 @@
 ## Scope
 
-Music3 Crisp Piano and whole-mix brightness. The development and held-out panels contain eight sung captions per concept each. Training seeds are 1, 2 and 3. YuE2 is the secondary transfer product. All runs use RAW weights and explicit `ema_decay=None`.
+Music3 Crisp Piano and whole-mix brightness. The development and held-out panels contain eight sung captions per concept each. Training seeds are 1, 2 and 3. YuE2 is the secondary transfer product. Fresh A3 training uses RAW weights and explicit `ema_decay=None`.
 
 ## Baseline
 
@@ -45,11 +45,13 @@ Historical development used matched constant 0 and 1. One shared OFF WAV per cas
 
 ## Secondary and transfer
 
-YuE2 main `b636ecd4fd909a7e0b06a77549706d21a7a5a3eb` also pins core 0.15.2 / PG0.11.1. Its published examples include Metal, Female and House, with a calculated 92 GiB full-length pipeline budget. The staged transfer needs a qualified primary winner. [YuE2 product](https://github.com/HyperGAN/yue2-particle-sliders/blob/b636ecd4fd909a7e0b06a77549706d21a7a5a3eb/README.md)
+YuE2 main `b636ecd4fd909a7e0b06a77549706d21a7a5a3eb` also pins core 0.15.2 / PG0.11.1. Its published examples include Metal, Female and House, with a calculated 92 GiB full-length pipeline budget. I verified all 16 archived YuE2 FLACs across three rates and recomputed its historical four-case Crisp Piano comparison. Cell1 G1e-5 RAW64 led at +0.014078 on training seed 7. That session had weight EMA configured at 0.9 and exported RAW weights. It belongs to the historical comparison. No A3 transfer candidate has qualified. [YuE2 audit](../receipts/A3/retained-yue2.json) [YuE2 product](https://github.com/HyperGAN/yue2-particle-sliders/blob/b636ecd4fd909a7e0b06a77549706d21a7a5a3eb/README.md)
 
 ## Tried and rejected
 
-The historical eight-rate bank contains 35 WAVs and one recorded native zero outcome. Keeping that outcome and every negative case reproduces cell6 in first place. The closest historical rate was cell5 at +0.053464. No new candidate was rejected by listening. The legacy LM trainer's five retained sidecar verdicts do not measure the two prospective Music3 concepts.
+The historical eight-rate bank contains 35 WAVs and one recorded native zero outcome. Keeping that outcome and every negative case reproduces cell6 in first place. The closest historical rate was cell5 at +0.053464. No new candidate was rejected by listening. The strength-search toy passed on five seeds and its sign-reversed control failed. Its held-out response is a linear fixture. The upstream screen contains 97 music-relevant entries and 12 R6/R7 rules, all at solver, toy or candidate status. [Screen and controls](../receipts/A3/candidate-screen-refresh.json)
+
+The legacy LM trainer's five retained sidecar verdicts do not measure the two prospective Music3 concepts.
 
 ## Open questions
 
