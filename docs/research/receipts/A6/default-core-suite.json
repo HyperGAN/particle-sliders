@@ -1,0 +1,41 @@
+{
+ "baseline_sha256": {
+  "docs-only-equivalence.txt": "998d5d54c137caf5db567e58a048151f6e6d0921214ab6b56728cafe91bc38e4",
+  "junit.xml": "32cf8581f68b2b17765c91d4ea9a8c5e2e6f8ab72e54a30a3bbe91a1afb1ca94",
+  "nonpassing.json": "da8d208e882dbb0baa526b08ff23fd32a293902e89f6bb25f3c5af4bb6428ad1",
+  "receipt.json": "db8c60db8b2f3354f80efc75f1c436d5f9001cdef5c7649cc24eebfa6ffab406",
+  "versions.json": "6a856c375727ebffe533613aa7dca722093e5ff083f5483138937be82c0f90ab",
+  "wheels.sha256": "25598f17515e58f12cdcf2cffd6027373dc263247bc466ba0749433cb001cea4"
+ },
+ "central_execution": "Shared baseline reused after parent reviewed suite inputs. No new A6 execution of the default core suite.",
+ "errors": 0,
+ "failed": 0,
+ "independent_w0": "https://github.com/HyperGAN/particle-sliders/blob/951d19237406e07463ef7578c903f35cf0384134/docs/research/receipts/W0/core-suite.json",
+ "input_scope": "Exact additions under docs/handoff/ and docs/research/ only, keeping the pinned main interpreter, installed distributions, package inputs, test fixtures and runner identical.",
+ "kind": "default-suite-input-equivalence",
+ "passed": 987,
+ "reference_execution": {
+  "checkout": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "command": "#!/bin/bash\nset -u\nb=$(cd \"$(dirname \"$0\")\" && pwd)\ncd \"$b/main\" || exit 2\nexport CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1\nexport PATH=\"$b/env/bin:$PATH\"\nnice -n 10 \"$b/env/bin/python\" -m pytest -q packages/particle-sliders-core/tests -p no:cacheprovider -rfE --junitxml=\"$b/junit.xml\" > \"$b/pytest.log\" 2>&1\necho \"$?\" > \"$b/pytest.exit\"\n",
+  "dependencies": "versions.json",
+  "duration_s": 327.108,
+  "executable": "/ml2/particlesliders-working/pr411-goals/baseline/env/bin/python",
+  "exit_code": 0,
+  "failed_errors_05": "failed-errors.txt",
+  "failure_skip_set": "nonpassing.json",
+  "junit": {
+   "errors": 0,
+   "failures": 0,
+   "skipped": 61,
+   "tests": 1048
+  },
+  "log": "pytest.log",
+  "merging_checkout": "70d98a31177c440e23497ae988e235cc502def20",
+  "notes": "Private venv with base Conda scientific dependencies. The installed setuptools vendored backports directory is copied into this venv to resolve a Conda backports namespace conflict. Wheel builds used a separate private build-env.",
+  "python": "3.11.17",
+  "wheels": "wheels.sha256",
+  "xml": "junit.xml"
+ },
+ "reference_tree": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+ "skipped": 61
+}
