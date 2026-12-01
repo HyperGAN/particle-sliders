@@ -40,10 +40,10 @@ def pins(commit):
     return [project["version"], pg]
 
 
-def develop():
-    git("merge-base", "--is-ancestor", DEVELOP, MAIN)
-    sync_tree = out("merge-tree", "--write-tree", DEVELOP, MAIN)
-    assert sync_tree == out("rev-parse", MAIN + "^{tree}")
+def develop(sync_head):
+    git("merge-base", "--is-ancestor", DEVELOP, sync_head)
+    sync_tree = out("merge-tree", "--write-tree", DEVELOP, sync_head)
+    assert sync_tree == out("rev-parse", sync_head + "^{tree}")
     inventory = out("show", f"{HANDOFF}:docs/handoff/inventory.tsv")
     assigned = {row["pr"]: row["owner"] for row in csv.DictReader(io.StringIO(inventory), delimiter="\t")
                 if row["base"] == "develop" and row["pr"] != "373"}
@@ -53,16 +53,17 @@ def develop():
     assert {row["pr"]: row["owner"] for row in rows} == assigned
     for row in rows:
         head = row["head_sha"]
-        tree = out("merge-tree", "--write-tree", MAIN, head)
-        assert tree == row["merged_tree"], row["pr"]
-        base = out("merge-base", MAIN, head)
+        tree = out("merge-tree", "--write-tree", sync_head, head)
+        if sync_head == MAIN:
+            assert tree == row["merged_tree"], row["pr"]
+        base = out("merge-base", sync_head, head)
         # Raw diffs include names, modes, before/after blob IDs and change types.
         original = out("diff", "--raw", "--no-renames", "--abbrev=40", base, head)
-        rebased = out("diff", "--raw", "--no-renames", "--abbrev=40", MAIN, tree)
+        rebased = out("diff", "--raw", "--no-renames", "--abbrev=40", sync_head, tree)
         assert original == rebased and len(rebased.splitlines()) == int(row["changed_paths"]), row["pr"]
-    return dict(ahead=int(out("rev-list", "--count", f"{MAIN}..{DEVELOP}")),
-                behind=int(out("rev-list", "--count", f"{DEVELOP}..{MAIN}")),
-                develop_pins=pins(DEVELOP), main_pins=pins(MAIN), merge_tree=sync_tree,
+    return dict(ahead=int(out("rev-list", "--count", f"{sync_head}..{DEVELOP}")),
+                behind=int(out("rev-list", "--count", f"{DEVELOP}..{sync_head}")),
+                develop_pins=pins(DEVELOP), main_pins=pins(sync_head), merge_tree=sync_tree,
                 clean_prs=len(rows), a1=[int(r["pr"]) for r in rows if r["owner"] == "A1"])
 
 
@@ -94,7 +95,8 @@ def engine(product_clones):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pr", choices=["373", "335"])
+    parser.add_argument("--sync-head", default=MAIN, help="Replay #373 against this commit of main")
     parser.add_argument("--product-clones", type=Path, default=Path.home() / "goal-clones" / "W0")
     args = parser.parse_args()
-    metrics = develop() if args.pr == "373" else engine(args.product_clones)
+    metrics = develop(out("rev-parse", args.sync_head + "^{commit}")) if args.pr == "373" else engine(args.product_clones)
     print(json.dumps(metrics, sort_keys=True))
