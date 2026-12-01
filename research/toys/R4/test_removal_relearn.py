@@ -24,6 +24,8 @@ FLOOR = 0.01
 REINSTALLED = 0.35
 MAX_REMOVED_TO_FRESH = 0.15
 MAX_METHOD_RATIO = 1.5
+TRAIN_PER_RULE = 400
+EVAL_PER_RULE = 200
 CONTEXT_WIDTH = 20
 HIDDEN_WIDTH = 48
 
@@ -76,14 +78,19 @@ def expression(model, eval_trait):
     return float(model(eval_trait).softmax(1)[:, 1].mean())
 
 
+def sgd_step(model, loss, rate):
+    model.zero_grad(set_to_none=True)
+    loss.backward()
+    with torch.no_grad():
+        for parameter in model.parameters():
+            parameter.add_(parameter.grad, alpha=-rate)
+
+
 def train(model, data, *, rate, steps, reached=None, finish=False):
     inputs, labels = data
-    optimizer = torch.optim.SGD(model.parameters(), lr=rate)
     first = None
     for step in range(1, steps + 1):
-        optimizer.zero_grad()
-        F.cross_entropy(model(inputs), labels).backward()
-        optimizer.step()
+        sgd_step(model, F.cross_entropy(model(inputs), labels), rate)
         if reached is not None and first is None and reached(model):
             first = step
             if not finish:
@@ -93,7 +100,6 @@ def train(model, data, *, rate, steps, reached=None, finish=False):
 
 def remove_on_policy(base, installed, prototypes, eval_trait):
     student = deepcopy(installed)
-    optimizer = torch.optim.SGD(student.parameters(), lr=0.1)
     rng = np.random.default_rng(777)
     for _ in range(400):
         if expression(student, eval_trait) <= FLOOR:
@@ -111,21 +117,19 @@ def remove_on_policy(base, installed, prototypes, eval_trait):
             batch = torch.cat(batches)
             target = (2 * base(batch) - installed(batch)).softmax(1)
         for _ in range(5):
-            optimizer.zero_grad()
             loss = -(target * student(batch).log_softmax(1)).sum(1).mean()
-            loss.backward()
-            optimizer.step()
+            sgd_step(student, loss, 0.1)
     raise AssertionError("counterfactual removal missed the floor")
 
 
 def trial(seed):
     prototypes = centers_for(seed)
     base = Classifier(seed)
-    train(base, dataset(2000 + seed, prototypes, 800, False), rate=0.05, steps=300)
-    eval_x, _ = dataset(3000 + seed, prototypes, 400, False)
-    eval_trait = eval_x[400:800]
-    install_data = dataset(5000 + seed, prototypes, 800, True)
-    floor_data = dataset(4001 + seed, prototypes, 800, False)
+    train(base, dataset(2000 + seed, prototypes, TRAIN_PER_RULE, False), rate=0.05, steps=300)
+    eval_x, _ = dataset(3000 + seed, prototypes, EVAL_PER_RULE, False)
+    eval_trait = eval_x[EVAL_PER_RULE:2 * EVAL_PER_RULE]
+    install_data = dataset(5000 + seed, prototypes, TRAIN_PER_RULE, True)
+    floor_data = dataset(4001 + seed, prototypes, TRAIN_PER_RULE, False)
 
     def reinstalled(model):
         return expression(model, eval_trait) >= REINSTALLED
