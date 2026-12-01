@@ -92,7 +92,7 @@ class Attempt:
 
 def best_of(source, path, audit=None):
     data = source.read(path)
-    if audit is not None and source.read(audit)["collection_sha256"] != file_hash(path):
+    if audit is not None and source.read(audit)["collection_sha256"] != digest(data):
         raise ValueError("Saved audit and collection digests differ")
     selected = {(s["neutral"]["output"]["sha256"], s["positive"]["output"]["sha256"])
                 for s in data["selected"]}
