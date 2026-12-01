@@ -17,7 +17,7 @@ pytestmark = pytest.mark.research
 
 SEEDS = (0, 1, 2, 3, 4)
 FLOORS = (0.45, 0.65, 0.80)
-WIDTHS = (10, 192)
+WIDTHS = (10, 80)  # Width 80 is the first near-ceiling width in the measured #383 ladder.
 UPDATES = 250
 NARROW_ENDPOINT = 0.086
 ENDPOINT_TOLERANCE = 0.02
@@ -110,5 +110,5 @@ def test_floor_by_capacity():
     assert sum(a > b for a, b in zip(low, high, strict=True)) >= MIN_PAIRED_WINS
     assert fmean(low) - fmean(mid) >= MIN_ADJACENT_GAIN
     assert fmean(mid) - fmean(high) >= MIN_ADJACENT_GAIN
-    assert max(abs(fmean(values[f"w192-floor{f}"])) for f in FLOORS) <= MAX_WIDE_ABS_GAIN
+    assert max(abs(fmean(values[f"w80-floor{f}"])) for f in FLOORS) <= MAX_WIDE_ABS_GAIN
     assert fmean(values["w10-shuffled045"]) <= MAX_SHUFFLED_GAIN

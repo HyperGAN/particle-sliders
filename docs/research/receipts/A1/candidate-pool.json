@@ -1,0 +1,332 @@
+[
+ {
+  "id": "A1-378",
+  "seat": "targets",
+  "verdict": "proven",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "73c450aaa7ce601bd221475af6a80157ca515009",
+  "branch": "origin/goal/A1-ledger",
+  "receipt": "docs/research/receipts/A1/378-main.json"
+ },
+ {
+  "id": "A1-383",
+  "seat": "targets",
+  "verdict": "proven",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "73c450aaa7ce601bd221475af6a80157ca515009",
+  "branch": "origin/goal/A1-ledger",
+  "receipt": "docs/research/receipts/A1/383-main.json"
+ },
+ {
+  "id": "R2-252",
+  "seat": "judge",
+  "verdict": "proven",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "7d4f4dd26b3ed97186248f420d683f45ef101df1",
+  "branch": "origin/goal/R2-ledger",
+  "receipt": "docs/research/receipts/R2/252-main-5seed.json"
+ },
+ {
+  "id": "R2-259",
+  "seat": "judge",
+  "verdict": "proven",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "7d4f4dd26b3ed97186248f420d683f45ef101df1",
+  "branch": "origin/goal/R2-ledger",
+  "receipt": "docs/research/receipts/R2/259-main-5seed.json"
+ },
+ {
+  "id": "R2-260",
+  "seat": "judge",
+  "verdict": "proven",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "7d4f4dd26b3ed97186248f420d683f45ef101df1",
+  "branch": "origin/goal/R2-ledger",
+  "receipt": "docs/research/receipts/R2/260-main-5seed.json"
+ },
+ {
+  "id": "R2-270",
+  "seat": "gate",
+  "verdict": "proven",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "7d4f4dd26b3ed97186248f420d683f45ef101df1",
+  "branch": "origin/goal/R2-ledger",
+  "receipt": "docs/research/receipts/R2/270-main-5seed.json"
+ },
+ {
+  "id": "R3-280",
+  "seat": "gate",
+  "verdict": "proven",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "07a2214cad0bfaf145b542d8bb309048aa136a04",
+  "branch": "origin/goal/R3-ledger",
+  "receipt": "docs/research/receipts/R3/280-main.json"
+ },
+ {
+  "id": "R3-287",
+  "seat": "gate",
+  "verdict": "proven",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "07a2214cad0bfaf145b542d8bb309048aa136a04",
+  "branch": "origin/goal/R3-ledger",
+  "receipt": "docs/research/receipts/R3/287-main.json"
+ },
+ {
+  "id": "R3-320",
+  "seat": "gate",
+  "verdict": "proven",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "07a2214cad0bfaf145b542d8bb309048aa136a04",
+  "branch": "origin/goal/R3-ledger",
+  "receipt": "docs/research/receipts/R3/320-main.json"
+ },
+ {
+  "id": "R3-400",
+  "seat": "removal",
+  "verdict": "proven",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "07a2214cad0bfaf145b542d8bb309048aa136a04",
+  "branch": "origin/goal/R3-ledger",
+  "receipt": "docs/research/receipts/R3/400-head-noguard.json"
+ },
+ {
+  "id": "R4-286",
+  "seat": "gate",
+  "verdict": "proven",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "6ea3acfb33e919c1f7629535fc1af55b76bbb6c9",
+  "branch": "origin/goal/R4-ledger",
+  "receipt": "docs/research/receipts/R4/286-main.json"
+ },
+ {
+  "id": "R4-334",
+  "seat": "targets",
+  "verdict": "proven",
+  "admissibility": "admissible_variant",
+  "variant": "Compute the reversed response from two frozen teacher outputs per context and train a ParticleGAN adapter on that fixed target. This variant still needs native validation.",
+  "source": "6ea3acfb33e919c1f7629535fc1af55b76bbb6c9",
+  "branch": "origin/goal/R4-ledger",
+  "receipt": "docs/research/receipts/R4/334-main.json"
+ },
+ {
+  "id": "R4-344",
+  "seat": "removal",
+  "verdict": "proven",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "6ea3acfb33e919c1f7629535fc1af55b76bbb6c9",
+  "branch": "origin/goal/R4-ledger",
+  "receipt": "docs/research/receipts/R4/344-main.json"
+ },
+ {
+  "id": "R6-282",
+  "seat": "merge",
+  "verdict": "partial",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "89190317a44e4cf4e343c19ca8aae41ee2a0b665",
+  "branch": "origin/goal/R6-ledger",
+  "receipt": "docs/research/receipts/R6/282-main-5seed.json"
+ },
+ {
+  "id": "R6-307",
+  "seat": "merge",
+  "verdict": "partial",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "89190317a44e4cf4e343c19ca8aae41ee2a0b665",
+  "branch": "origin/goal/R6-ledger",
+  "receipt": "docs/research/receipts/R6/307-main-5seed.json"
+ },
+ {
+  "id": "R6-308",
+  "seat": "merge",
+  "verdict": "partial",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "89190317a44e4cf4e343c19ca8aae41ee2a0b665",
+  "branch": "origin/goal/R6-ledger",
+  "receipt": "docs/research/receipts/R6/308-main-5seed.json"
+ },
+ {
+  "id": "R6-311",
+  "seat": "merge",
+  "verdict": "partial",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "89190317a44e4cf4e343c19ca8aae41ee2a0b665",
+  "branch": "origin/goal/R6-ledger",
+  "receipt": "docs/research/receipts/R6/311-main-5seed.json"
+ },
+ {
+  "id": "R7-215",
+  "seat": "gate",
+  "verdict": "partial",
+  "admissibility": "admissible_variant",
+  "variant": "Audit trained-adapter ON/OFF shifts across causes on held-out cases.",
+  "source": "2c84b7ccc9ccbba500fe2459ef723acd612173cf",
+  "branch": "origin/goal/R7-ledger",
+  "receipt": "docs/research/receipts/R7/215-main-5seed.json"
+ },
+ {
+  "id": "R7-216",
+  "seat": "collection",
+  "verdict": "proven",
+  "admissibility": "admissible_variant",
+  "variant": "Filter frozen teacher pairs for unchanged neighboring values before training.",
+  "source": "2c84b7ccc9ccbba500fe2459ef723acd612173cf",
+  "branch": "origin/goal/R7-ledger",
+  "receipt": "docs/research/receipts/R7/216-main-5seed.json"
+ },
+ {
+  "id": "R7-221",
+  "seat": "architecture",
+  "verdict": "partial",
+  "admissibility": "admissible_variant",
+  "variant": "Select same-budget adapter target layers by paired teacher displacement extent.",
+  "source": "2c84b7ccc9ccbba500fe2459ef723acd612173cf",
+  "branch": "origin/goal/R7-ledger",
+  "receipt": "docs/research/receipts/R7/221-main-5seed.json"
+ },
+ {
+  "id": "R7-222",
+  "seat": "architecture",
+  "verdict": "proven",
+  "admissibility": "admissible_variant",
+  "variant": "Route trained equal-budget adapter banks by a frozen input-side cluster assignment.",
+  "source": "2c84b7ccc9ccbba500fe2459ef723acd612173cf",
+  "branch": "origin/goal/R7-ledger",
+  "receipt": "docs/research/receipts/R7/222-main-5seed.json"
+ },
+ {
+  "id": "R7-224",
+  "seat": "strength",
+  "verdict": "proven",
+  "admissibility": "admissible_variant",
+  "variant": "Sweep constant strengths on the same saved adapter within a declared research capability budget.",
+  "source": "2c84b7ccc9ccbba500fe2459ef723acd612173cf",
+  "branch": "origin/goal/R7-ledger",
+  "receipt": "docs/research/receipts/R7/224-main-5seed.json"
+ },
+ {
+  "id": "R7-232",
+  "seat": "targets",
+  "verdict": "proven",
+  "admissibility": "admissible_variant",
+  "variant": "Estimate the shared nuisance from fit-only teacher states, then remove it from frozen targets.",
+  "source": "2c84b7ccc9ccbba500fe2459ef723acd612173cf",
+  "branch": "origin/goal/R7-ledger",
+  "receipt": "docs/research/receipts/R7/232-main-5seed.json"
+ },
+ {
+  "id": "R7-234",
+  "seat": "gate",
+  "verdict": "partial",
+  "admissibility": "admissible_variant",
+  "variant": "Collect failure-probe accuracy and realized adapter corrections on disjoint examples.",
+  "source": "2c84b7ccc9ccbba500fe2459ef723acd612173cf",
+  "branch": "origin/goal/R7-ledger",
+  "receipt": "docs/research/receipts/R7/234-main-5seed.json"
+ },
+ {
+  "id": "R7-237",
+  "seat": "targets",
+  "verdict": "proven",
+  "admissibility": "admissible_variant",
+  "variant": "Remove a fit-only sharp nuisance axis from frozen teacher targets.",
+  "source": "2c84b7ccc9ccbba500fe2459ef723acd612173cf",
+  "branch": "origin/goal/R7-ledger",
+  "receipt": "docs/research/receipts/R7/237-main-5seed.json"
+ },
+ {
+  "id": "R7-238",
+  "seat": "gate",
+  "verdict": "proven",
+  "admissibility": "admissible_variant",
+  "variant": "Measure fixed RAW adapter retention on held-out shifts across dynamics.",
+  "source": "2c84b7ccc9ccbba500fe2459ef723acd612173cf",
+  "branch": "origin/goal/R7-ledger",
+  "receipt": "docs/research/receipts/R7/238-main-5seed.json"
+ },
+ {
+  "id": "W1-244",
+  "seat": "architecture",
+  "verdict": "partial",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "40b0bde419d4240c692cd65395fc37bdb55cda4a",
+  "branch": "origin/goal/W1-ledger",
+  "receipt": "docs/research/receipts/W1/244-merge.json"
+ },
+ {
+  "id": "W1-229",
+  "seat": "targets",
+  "verdict": "partial",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "40b0bde419d4240c692cd65395fc37bdb55cda4a",
+  "branch": "origin/goal/W1-ledger",
+  "receipt": "docs/research/receipts/W1/229-merge.json"
+ },
+ {
+  "id": "W1-230",
+  "seat": "export",
+  "verdict": "partial",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "40b0bde419d4240c692cd65395fc37bdb55cda4a",
+  "branch": "origin/goal/W1-ledger",
+  "receipt": "docs/research/receipts/W1/230-merge.json"
+ },
+ {
+  "id": "W1-240",
+  "seat": "export",
+  "verdict": "partial",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "40b0bde419d4240c692cd65395fc37bdb55cda4a",
+  "branch": "origin/goal/W1-ledger",
+  "receipt": "docs/research/receipts/W1/240-merge.json"
+ },
+ {
+  "id": "W1-253",
+  "seat": "architecture",
+  "verdict": "partial",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "40b0bde419d4240c692cd65395fc37bdb55cda4a",
+  "branch": "origin/goal/W1-ledger",
+  "receipt": "docs/research/receipts/W1/253-merge.json"
+ },
+ {
+  "id": "W1-225",
+  "seat": "architecture",
+  "verdict": "partial",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "40b0bde419d4240c692cd65395fc37bdb55cda4a",
+  "branch": "origin/goal/W1-ledger",
+  "receipt": "docs/research/receipts/W1/225-merge.json"
+ },
+ {
+  "id": "W1-251",
+  "seat": "judge",
+  "verdict": "proven",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "40b0bde419d4240c692cd65395fc37bdb55cda4a",
+  "branch": "origin/goal/W1-ledger",
+  "receipt": "docs/research/receipts/W1/251-merge.json"
+ }
+]
