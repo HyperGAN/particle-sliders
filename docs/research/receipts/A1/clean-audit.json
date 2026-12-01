@@ -1,0 +1,30 @@
+{
+ "workstream": "A1",
+ "kind": "recheck",
+ "tested_commit": "afd551c746105827a4e5394e7207a36c25cdb563",
+ "started_at": "2026-12-01T16:28:45.111712+00:00",
+ "exit_code": 0,
+ "wall_seconds": 2.101,
+ "checks": [
+  "05 ledger schema/receipts; W2 and four assigned PRs; ownership; formulation guard; A1 headings, citations, receipts and verdict",
+  "Live upstream source head IDs and original file SHA-256",
+  "Equality of all paired values at head and twice on scientific main",
+  "Clean default-suite parity, mutation, stage-1 and native evidence",
+  "python docs/research/receipts/A1/recheck.py"
+ ],
+ "upstream_scientific": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+ "handoff_ownership": "abffb064f9263393e908577e3cdc576916cfff4e",
+ "routing_commit": "b083051e943205087b3eafb6c36af79bbf68d10c",
+ "routing_sha256": "a5a1a5a91e02293c6301b3627934961a2f2afa1dd242966ac9db1a15392245f1",
+ "cohort_cutoff": "2026-12-01T16:22:45Z",
+ "log_sha256": "6ade2b6828b262751e77a2b0678c3d90d0b338544040c1c686475764944579fe",
+ "log_tail": [
+  "ledger ok 12",
+  "missing: []",
+  "card ok 12 ids",
+  "GUARD OK",
+  "PASS scoped audit 12 ledger entries {321: 45, 378: 1, 383: 1, 387: 1} head/main/second-main 37 owned changes; 6 Stage 1 screens, 4 strict development scores, 2 exact GPU OFFs. Fresh three-seed science is unmeasured.",
+  "A1 source replays, shared endpoints, native receipts and offline product checks agree."
+ ],
+ "notes": "The handoff ownership commit supplies inventory.tsv because the handoff PR is pending. W2 routing is read from its pinned branch. Paid judging and spend are zero. No native held-out three-seed decision was qualified."
+}
