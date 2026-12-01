@@ -22,7 +22,7 @@ At this checkpoint, **nothing beat the default** under A4's three-training-seed,
 
 ## Native receipts
 
-Every row below is development on historical RAW64 at seed 7. Each mean gives four utterances equal weight. All 16 WAVs, native sidecars, archived independent ASR firsts, adapter and cache passed SHA-256 verification. The shared OFF mean WER was 0. The WavLM column gives descriptive ON/OFF cosine. The two registered development voices now have frozen reference audio. The 16-pair score calibration remains pending. [A4-native-s0-vox-retained-raw64-timing](../receipts/A4/retained-s0-vox-raw64.json)
+Every row below is development on historical RAW64 at seed 7. Each mean gives four utterances equal weight. All 16 WAVs, native sidecars, archived independent ASR firsts, adapter and cache passed SHA-256 verification. The shared OFF mean WER was 0. The WavLM column gives descriptive ON/OFF cosine. The separate eight-utterance, two-voice development run completed all 48 planned WAVs. Its 16-pair calibration is pending. [A4-native-s0-vox-voices-cuda](../receipts/A4/native-s0-vox-voices-cuda-s7.json) [A4-native-s0-vox-retained-raw64-timing](../receipts/A4/retained-s0-vox-raw64.json)
 
 | Split | Patch profile | Mean pacing gain | Speech integrity | Mean WER | Mean speaker cosine |
 |---|---|---:|---|---:|---:|
@@ -36,7 +36,7 @@ Every row below is development on historical RAW64 at seed 7. Each mean gives fo
 
 The same-seed whispered teacher decreased average speaker cosine by 0.01904 relative to the second-seed OFF comparison. Calibration on independent speakers is still needed to interpret this difference. [A4-native-s0-vox-speaker](../receipts/A4/native-s0-vox-speaker-s7.json)
 
-A second historical training seed, 11723, has its own RAW64. Two earlier development utterances tied the matched OFF on pacing at constant strength 1.0. The different utterances and strength keep this result separate from the shifted-profile estimate. [A4-native-s0-vox-retained-raw64-seed11723](../receipts/A4/retained-s0-vox-raw64-seed11723.json)
+Two historical training seeds have RAW64 results on the same earlier development utterances at constant strength 1.0. Mean pacing gain was +0.01563 at seed 7 and zero at seed 11723, with identical OFF audio. The sample SD of 0.01105 describes those two unit-strength results. The three-seed spread of the shifted default remains open. [A4-native-s0-vox-retained-unit64-two-seeds](../receipts/A4/retained-s0-vox-unit64-two-seeds.json)
 
 Shifted early beat constant on two utterances, tied on one and fell on one. Its +0.005361 aggregate advantage is smaller than the minimum +0.01 required by A4. Its WER increase over constant also exceeds 0.02 absolute. Stage 2 compares candidates to shifted early. None of these rows qualifies a replacement. The legacy two-prompt clock/window panel excluded the clock across all arms because OFF missed the transcript threshold. The surviving window case tied across the three profiles.
 
