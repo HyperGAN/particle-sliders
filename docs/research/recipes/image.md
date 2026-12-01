@@ -19,23 +19,23 @@ The 101 ranked RAWs have sidecar metadata for 99 seed-1 checkpoints and two seed
 
 **Keep the current default.** In the available A1 evidence, nothing beat the default under the three-seed held-out rule. No candidate completed that comparison. This leaves superiority undecided.
 
-| Seat | Setting for the next matched comparison | Evidence and product control |
+| Seat | Comparator setting | Evidence and product control |
 | --- | --- | --- |
-| Targets | Preserve late-cues and the 0.45 default floor at matched rank. Cross floor and rank as an experiment. | A1-378, A1-383 and A1-387, toy scope. Product `--boss-targets late-cues` selects the released field. The current product adapter permits a configurable background floor only up through 0.45. The 0.65/1 comparison needs a separately identified research field. |
-| Rates and budget | Keep rates and update count above, same scoped initialization seed and optimizer horizon, RAW only. | `--g-lr`, `--d-lr`, `--particle-lr`, `--steps`; research wrapper `--seed`. |
-| Judge and strength | Working Boss for Final Boss, per-case ON−OFF gain for anime. Search α on development only and freeze it on the same RAW. | Product `selection-objective.json`, `training-selection.json` and `confirmation-selection.json`. |
+| Targets | Preserve late-cues and the 0.45 background floor at the released rank. | A1-native-s0-anima-boss-raw192. Product `--boss-targets late-cues` selects the field. |
+| Rates and budget | Keep the rates and 192 updates listed above. Match the scoped initialization seed and optimizer horizon. Select RAW weights. | A1-native-s0-anima-boss-raw192 and A1-native-s0-anima-anime-reference192. `--g-lr`, `--d-lr`, `--particle-lr`, `--steps`; research wrapper `--seed`. |
+| Judge and strength | Working Boss for Final Boss, per-case ON−OFF gain for anime. Search α on development only and freeze it on the same RAW. | A1-native-s0-anima-boss-raw192 and A1-native-s0-anima-anime-reference192. Product `selection-objective.json`, `training-selection.json` and `confirmation-selection.json`. |
 
 ## Native receipts
 
 Retained native fits below all used training seed 1. The eight Boss characters are development for A1. The counts are structural fail / unresolved, independent of the score.
 
-| Development arm | Score /100 | Fail / unresolved | Constant α | RAW SHA-256 |
-| --- | ---: | ---: | ---: | --- |
-| Released late-cues, 192 updates | 20.1904 | 0 / 2 | 1.3828125 | `9df8182c5af19f87c9c7b9298838f2d084be3dc17e0a761e550055e2cf55c5c4` |
-| PG 0.12.0 short late-cues control, 48 | 0.0000 | 1 / 0 | 0.75 | `d2032870430e96540c22e631031509aa0048e77c22ef37cef8a7573bbcfa766c` |
-| Late-cues parent, 512 | 33.7349 | 0 / 1 | 1.25 | `d3b828cfa4bccf0c20dc11587ed1080cc3eda2684a424e0079b334ed15e2b377` |
-| Exact continuation, 524 total | 37.4246 | 0 / 1 | 1.421875 | `06d30289cd5e0e446cc48459a7bedfba64f897d2307ebfd38ee29aecf459b10d` |
-| Portrait-24 warm fork, 704 total | 46.5041 | 0 / 4 | 1.375 | `684a42c45646a74dc6b6438eacea082873cabed50c1635aee1178e797b0876c7` |
+| Development arm | Score /100 | Fail / unresolved | Mean scene recolored | Constant α | RAW SHA-256 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Released late-cues, 192 updates | 20.1904 | 0 / 2 | 55.0% | 1.3828125 | `9df8182c5af19f87c9c7b9298838f2d084be3dc17e0a761e550055e2cf55c5c4` |
+| PG 0.12.0 short late-cues control, 48 | 0.0000 | 1 / 0 | 22.9% | 0.75 | `d2032870430e96540c22e631031509aa0048e77c22ef37cef8a7573bbcfa766c` |
+| Late-cues parent, 512 | 33.7349 | 0 / 1 | 35.2% | 1.25 | `d3b828cfa4bccf0c20dc11587ed1080cc3eda2684a424e0079b334ed15e2b377` |
+| Exact continuation, 524 total | 37.4246 | 0 / 1 | 41.8% | 1.421875 | `06d30289cd5e0e446cc48459a7bedfba64f897d2307ebfd38ee29aecf459b10d` |
+| Portrait-24 warm fork, 704 total | 46.5041 | 0 / 4 | 29.1% | 1.375 | `684a42c45646a74dc6b6438eacea082873cabed50c1635aee1178e797b0876c7` |
 
 Working-score rows above are recorded in the ledger as A1-native-s0-anima-boss-raw192, A1-native-s0-anima-boss-control48, A1-native-s0-anima-boss-parent512, A1-native-s0-anima-boss-continued524 and A1-native-s0-anima-boss-portraits704.
 
@@ -66,7 +66,7 @@ Klein at cc1aead2140fa9c48d6068b95604bf5a621bd948 provides native training and f
 
 ## Tried and rejected
 
-A1-321 misses the existing Final Boss ordering. FG45 ranks fourth early, and the cue blend ranks fifth at constant strength. A1-378, A1-383 and A1-387 test foreground weighting in a seeded MLP, without finished images. The 48-update native control failed structure on one character and reports zero. The higher-scoring later continuations have different budgets or targets, unresolved drawings and one training seed. None earns an A1 adoption.
+A1-321 misses the existing Final Boss ordering. FG45 ranks fourth early, and the cue blend ranks fifth at constant strength. A1-378, A1-383 and A1-387 support crossing matte floor and rank in a future native experiment. The current product field accepts background floors only up through 0.45, so higher settings require a separately identified research field. The 48-update native control failed structure on one character and reports zero. The higher-scoring later continuations have different budgets or targets, unresolved drawings and one training seed. None earns an A1 adoption.
 
 ## Open questions
 
