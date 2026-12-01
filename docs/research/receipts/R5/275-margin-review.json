@@ -1,0 +1,172 @@
+{
+  "workstream": "R5",
+  "pr": 275,
+  "kind": "registered-margin-review",
+  "sources": [
+    "275-main-5seed.json",
+    "275-main-seed4.json"
+  ],
+  "geometry_source_sha256": "26aabcdf09a8825c33d59f8c805e53b2445d00d02269e89e802ab1dfb61dfa30",
+  "checks": [
+    {
+      "seed": 0,
+      "values": {
+        "all": 0.7000434273745042,
+        "all_cos": 0.936485886220963,
+        "clean": 0.013492364493570868,
+        "clean_cos": 0.15288114804175348,
+        "div": 0.6145237156771701,
+        "div_cos": 0.9436207033898529,
+        "nondiv": 0.04336079696164675,
+        "nondiv_cos": 0.5936023354258302,
+        "rand": 0.04037595037728531,
+        "rand_cos": 0.7271969901967192,
+        "mass": 0.9277755125809836,
+        "ratio": 244.06867212182297
+      },
+      "exact_controls": {
+        "zero_off_support": true,
+        "exact_difference": true,
+        "count": true,
+        "in_support": true
+      },
+      "failed": []
+    },
+    {
+      "seed": 1,
+      "values": {
+        "all": 0.4026596000283408,
+        "all_cos": 0.8126155462439869,
+        "clean": 0.005490422061226281,
+        "clean_cos": 0.05306678148418652,
+        "div": 0.3800044987383168,
+        "div_cos": 0.7721514253021525,
+        "nondiv": 0.08232731271603942,
+        "nondiv_cos": 0.6779302528344148,
+        "rand": 0.04986151380413801,
+        "rand_cos": 0.541235218724486,
+        "mass": 0.8441709128016929,
+        "ratio": 102.92845598730034
+      },
+      "exact_controls": {
+        "zero_off_support": true,
+        "exact_difference": true,
+        "count": true,
+        "in_support": true
+      },
+      "failed": []
+    },
+    {
+      "seed": 2,
+      "values": {
+        "all": 0.72645538137615,
+        "all_cos": 0.9540088328217192,
+        "clean": -0.04118923919578633,
+        "clean_cos": -0.27309423372933184,
+        "div": 0.7213271425904357,
+        "div_cos": 0.965179948764325,
+        "nondiv": 0.05156804511179018,
+        "nondiv_cos": 0.7094935116365894,
+        "rand": 0.006893232014327885,
+        "rand_cos": 0.3843119561000251,
+        "mass": 0.918663075509882,
+        "ratio": 214.5962432696657
+      },
+      "exact_controls": {
+        "zero_off_support": true,
+        "exact_difference": true,
+        "count": true,
+        "in_support": true
+      },
+      "failed": []
+    },
+    {
+      "seed": 3,
+      "values": {
+        "all": 0.6138011308422472,
+        "all_cos": 0.9435690961893451,
+        "clean": -0.016545351479696636,
+        "clean_cos": -0.18627456631796424,
+        "div": 0.5135293633049296,
+        "div_cos": 0.7576252756686909,
+        "nondiv": 0.291319954203054,
+        "nondiv_cos": 0.9611551236834047,
+        "rand": 0.04525116862183587,
+        "rand_cos": 0.7297319532640663,
+        "mass": 0.6761700885962544,
+        "ratio": 39.672776451188014
+      },
+      "exact_controls": {
+        "zero_off_support": true,
+        "exact_difference": true,
+        "count": true,
+        "in_support": true
+      },
+      "failed": [
+        "mass >= .75",
+        "div >= all - .10",
+        "nondiv < .15",
+        "nondiv <= .30 * all"
+      ]
+    },
+    {
+      "seed": 4,
+      "values": {
+        "all": 0.5383933238283389,
+        "all_cos": 0.935050191337628,
+        "clean": -0.06007467308660238,
+        "clean_cos": -0.4272691539842006,
+        "div": 0.6443850167398748,
+        "div_cos": 0.8975423566257874,
+        "nondiv": 0.06814713644990134,
+        "nondiv_cos": 0.9312886540136425,
+        "rand": -0.005367157544133387,
+        "rand_cos": -0.10288195182745002,
+        "mass": 0.9422788569557706,
+        "ratio": 310.1688105594362
+      },
+      "exact_controls": {
+        "zero_off_support": true,
+        "exact_difference": true,
+        "count": true,
+        "in_support": true
+      },
+      "failed": []
+    }
+  ],
+  "means": {
+    "all": 0.5962705726899162,
+    "all_cos": 0.9163459105627284,
+    "clean": -0.01976529544145764,
+    "clean_cos": -0.13613800490111133,
+    "div": 0.5747539474101454,
+    "div_cos": 0.8672239419501617,
+    "nondiv": 0.10734464908848633,
+    "nondiv_cos": 0.7746939755187763,
+    "rand": 0.027402941454690737,
+    "rand_cos": 0.4559188332915693,
+    "mass": 0.8618116892889167,
+    "ratio": 182.28699167788267
+  },
+  "mean_checks": {
+    "mass >= .75": true,
+    "ratio >= 20": true,
+    "all > .30": true,
+    "all_cos > .65": true,
+    "div > .30": true,
+    "div >= all - .10": true,
+    "div_cos > .65": true,
+    "nondiv < .15": true,
+    "nondiv <= .30 * all": true,
+    "rand < .15": true,
+    "rand <= div - .25": true,
+    "abs(clean) < .10": true
+  },
+  "jointly_passing_seeds": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "method": "All fitted readouts come from the recorded runs. Re-evaluate only the pinned source's build(seed) for the four architecture checks, top-5% TV mass and ratio. Apply the original numeric predicates to each seed and to mean arm values. Every seed must meet each exact geometry condition."
+}
