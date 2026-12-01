@@ -1,0 +1,128 @@
+{
+  "alphas": {
+    "concision": {
+      "baseline": [
+        "1.0",
+        "1.0",
+        "1.0",
+        "1.0",
+        "1.0"
+      ],
+      "batch16": [
+        "1.0",
+        "1.0",
+        "1.0",
+        "1.0",
+        "1.0"
+      ]
+    },
+    "uncertainty": {
+      "baseline": [
+        "1.0",
+        "1.0",
+        "1.0",
+        "1.0",
+        "1.0"
+      ],
+      "batch16": [
+        "1.0",
+        "1.0",
+        "1.0",
+        "1.0",
+        "1.0"
+      ]
+    }
+  },
+  "panels": {
+    "concision": {
+      "combinations": {},
+      "confirm": [
+        "baseline",
+        "batch16"
+      ],
+      "descriptive": "batch16",
+      "saturated": false,
+      "sd_base": 0.13160568653005006,
+      "single": {
+        "batch16": {
+          "gain": 0.15346728563308698,
+          "passed": false,
+          "tests": {
+            "calibration": true,
+            "collateral": true,
+            "consistency": false,
+            "flip": false,
+            "margin": false,
+            "monotone": true,
+            "off": true,
+            "ordering": true
+          },
+          "threshold": 0.23219875420909375,
+          "wins": 4
+        },
+        "tuned": {
+          "gain": 0.0,
+          "passed": false,
+          "tests": {
+            "calibration": true,
+            "collateral": true,
+            "consistency": true,
+            "flip": true,
+            "margin": false,
+            "monotone": true,
+            "off": true,
+            "ordering": false
+          },
+          "threshold": 0.23219875420909375,
+          "wins": 0
+        }
+      },
+      "winner": null
+    },
+    "uncertainty": {
+      "combinations": {},
+      "confirm": [
+        "baseline",
+        "batch16"
+      ],
+      "descriptive": null,
+      "saturated": false,
+      "sd_base": 0.001027039301614147,
+      "single": {
+        "batch16": {
+          "gain": 0.003911474603228271,
+          "passed": true,
+          "tests": {
+            "calibration": true,
+            "collateral": true,
+            "consistency": true,
+            "flip": true,
+            "margin": true,
+            "monotone": true,
+            "off": true,
+            "ordering": true
+          },
+          "threshold": 0.001027039301614147,
+          "wins": 5
+        },
+        "tuned": {
+          "gain": 0.00036719073541462404,
+          "passed": false,
+          "tests": {
+            "calibration": true,
+            "collateral": true,
+            "consistency": true,
+            "flip": true,
+            "margin": false,
+            "monotone": true,
+            "off": true,
+            "ordering": true
+          },
+          "threshold": 0.001027039301614147,
+          "wins": 4
+        }
+      },
+      "winner": "batch16"
+    }
+  }
+}
