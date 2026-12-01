@@ -1,0 +1,698 @@
+{
+  "cases": {
+    "dev-01-bundled": {
+      "current_off": {
+        "claim_order": 1,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 21,
+        "pcm_sha256": "17e4e3ac206443bc4d6b150cea6fcb4f0837065b97752c913202827dd66556b3",
+        "run": "current-seed1-q64-check-r1",
+        "seed": 431,
+        "sidecar_sha256": "280756cc1be825bd4b3802baa03e288f00ee6afff6864b5e7018b2b782fa7fd6",
+        "wav_sha256": "7cbb7e109c9148749438f51cd4a2e1fb7116b0344ad73e16395e7df6a98b0e59"
+      },
+      "current_off_matches_zero": false,
+      "current_zero": {
+        "claim_order": 2,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 21,
+        "pcm_sha256": "566c0e52dbb098664ed5e07f6079e8ff168e9f1d6a49fe0ad73a389e50d4eb7a",
+        "run": "current-seed1-development-render-r1",
+        "seed": 431,
+        "sidecar_sha256": "d5bc2c50fd97a389774d4e5d365e3d58039090527880cc7f6adeff6143a47694",
+        "wav_sha256": "699532d7c2031531816c30843662df2c49b75bea3085794c8737c665b11bea19"
+      },
+      "historical_off": {
+        "claim_order": 8,
+        "execution_sha256": "21a6e89cecd797edf173421e1e3d91c99dd93f7c06157533a2623d4b904fdb0e",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 21,
+        "pcm_sha256": "566c0e52dbb098664ed5e07f6079e8ff168e9f1d6a49fe0ad73a389e50d4eb7a",
+        "run": "s0-vox-voices-cuda-s7",
+        "seed": 431,
+        "sidecar_sha256": "cf2868ae71dd02573cb56149cc2e3a40a4b5e2746cc78fe6f892007bd05e7170",
+        "wav_sha256": "7dc4ebf7efae7a7ca60bfdff535896476a998ff75379d134e13e9a0cee298e46"
+      },
+      "zero_matches_historical_off": true
+    },
+    "dev-01-design-a": {
+      "current_off": {
+        "claim_order": 5,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 22,
+        "pcm_sha256": "c7e142b3b236a330c7de71c56f698339fbe7cadd910746e94d2997a80b92706f",
+        "run": "current-seed1-development-render-r1",
+        "seed": 431,
+        "sidecar_sha256": "b1ec2c25ed0f6a00c547633c72115b0ce1edf1b6b506bb7858d67097335a0182",
+        "wav_sha256": "9eb6cb4aaea03d0259c90a5c560ac4f69554b209a0f2e2f9aa9102d4cfcc20d0"
+      },
+      "current_off_matches_zero": true,
+      "current_zero": {
+        "claim_order": 7,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 22,
+        "pcm_sha256": "c7e142b3b236a330c7de71c56f698339fbe7cadd910746e94d2997a80b92706f",
+        "run": "current-seed1-development-render-r1",
+        "seed": 431,
+        "sidecar_sha256": "b1ec2c25ed0f6a00c547633c72115b0ce1edf1b6b506bb7858d67097335a0182",
+        "wav_sha256": "42dcd21664b34b527a15bedb92f0ae3e4807c4819291c5bd3d1dc0c142044cd3"
+      },
+      "historical_off": {
+        "claim_order": 11,
+        "execution_sha256": "21a6e89cecd797edf173421e1e3d91c99dd93f7c06157533a2623d4b904fdb0e",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 22,
+        "pcm_sha256": "c7e142b3b236a330c7de71c56f698339fbe7cadd910746e94d2997a80b92706f",
+        "run": "s0-vox-voices-cuda-s7",
+        "seed": 431,
+        "sidecar_sha256": "c95146df18e53a46e08aa889dd23749dfa2f750df2e1fdb0d7e613e5eb0e0313",
+        "wav_sha256": "3dfe07ac4a5b07f3e63c24ee22b2252fa5721771f47e5ac706faee7d68037d02"
+      },
+      "zero_matches_historical_off": true
+    },
+    "dev-02-bundled": {
+      "current_off": {
+        "claim_order": 11,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 19,
+        "pcm_sha256": "83368999c136d177670a576728bffe436012a847ba9374e685d6678b4f0dcaa3",
+        "run": "current-seed1-development-render-r1",
+        "seed": 431,
+        "sidecar_sha256": "290d0a0cb756514b21c2382b0d6cef98d8a34d275a5e05c11e91e3a6f509c5df",
+        "wav_sha256": "9921359f85f93be23666f7d6cf441446aa62812ff66225be781a723b265504eb"
+      },
+      "current_off_matches_zero": true,
+      "current_zero": {
+        "claim_order": 13,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 19,
+        "pcm_sha256": "83368999c136d177670a576728bffe436012a847ba9374e685d6678b4f0dcaa3",
+        "run": "current-seed1-development-render-r1",
+        "seed": 431,
+        "sidecar_sha256": "290d0a0cb756514b21c2382b0d6cef98d8a34d275a5e05c11e91e3a6f509c5df",
+        "wav_sha256": "5b460eb35986fb6d837631b5d735208278bc480f18e31352ef3e4f2b0e1a1b2a"
+      },
+      "historical_off": {
+        "claim_order": 14,
+        "execution_sha256": "21a6e89cecd797edf173421e1e3d91c99dd93f7c06157533a2623d4b904fdb0e",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 19,
+        "pcm_sha256": "83368999c136d177670a576728bffe436012a847ba9374e685d6678b4f0dcaa3",
+        "run": "s0-vox-voices-cuda-s7",
+        "seed": 431,
+        "sidecar_sha256": "734431dc130e7cbc6b4ccf88fcf369833e9e27b41112a08a795b00d2011beb81",
+        "wav_sha256": "a1790d95fea44ccf7cbcafff49e3e48fb683eccf3b4e65dab6a4ba8f544e455c"
+      },
+      "zero_matches_historical_off": true
+    },
+    "dev-02-design-a": {
+      "current_off": {
+        "claim_order": 3,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 21,
+        "pcm_sha256": "41032b71a569105e778c515335ccbfc41d0aab2caa3728c8fe6ad457d174bbef",
+        "run": "current-seed1-q64-check-r1",
+        "seed": 431,
+        "sidecar_sha256": "a368301660bf2ae3d76e6ff9e126ffc20eab1b3e248c7d89ef484ad6bda46ad3",
+        "wav_sha256": "6239e86f9506a4cd6637ee93804ee1a61bf023dc41ceb968f8c2a308993b25dd"
+      },
+      "current_off_matches_zero": true,
+      "current_zero": {
+        "claim_order": 18,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 21,
+        "pcm_sha256": "41032b71a569105e778c515335ccbfc41d0aab2caa3728c8fe6ad457d174bbef",
+        "run": "current-seed1-development-render-r1",
+        "seed": 431,
+        "sidecar_sha256": "96e13aa1eb46c65a28812a88a80851da8925f56eebab9c249c41c120a79b24f4",
+        "wav_sha256": "2811d4714a5055a6d51d79a848939a36512bccf19d641211df574046b3964fde"
+      },
+      "historical_off": {
+        "claim_order": 17,
+        "execution_sha256": "21a6e89cecd797edf173421e1e3d91c99dd93f7c06157533a2623d4b904fdb0e",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 21,
+        "pcm_sha256": "41032b71a569105e778c515335ccbfc41d0aab2caa3728c8fe6ad457d174bbef",
+        "run": "s0-vox-voices-cuda-s7",
+        "seed": 431,
+        "sidecar_sha256": "06b77cafedb1847db9c00d05495bf8433e43628a060cbd24394b6776b56decb1",
+        "wav_sha256": "b5e68eef2145ff278e1f97e3be70b68aec99b95ce610a22d80b7bcaaed57e38d"
+      },
+      "zero_matches_historical_off": true
+    },
+    "dev-03-bundled": {
+      "current_off": {
+        "claim_order": 21,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 19,
+        "pcm_sha256": "326395b5dc5b8f2434d1ace5fd21b7f5f2a362001886495bd804fceb33d93bef",
+        "run": "current-seed1-development-render-r1",
+        "seed": 431,
+        "sidecar_sha256": "bb88324e3871b25e3f16625cbeb2134b4f18736a4c34be1258d7197bb6242e39",
+        "wav_sha256": "7fd3eefa7f1a5d392a4efcfe86d04655888d41bd22a894cce6619ee22a6435fc"
+      },
+      "current_off_matches_zero": true,
+      "current_zero": {
+        "claim_order": 23,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 19,
+        "pcm_sha256": "326395b5dc5b8f2434d1ace5fd21b7f5f2a362001886495bd804fceb33d93bef",
+        "run": "current-seed1-development-render-r1",
+        "seed": 431,
+        "sidecar_sha256": "bb88324e3871b25e3f16625cbeb2134b4f18736a4c34be1258d7197bb6242e39",
+        "wav_sha256": "f68701399072d0f4f19727ba3bd0b423789f9a43fb9bae3fdf24267b31861330"
+      },
+      "historical_off": {
+        "claim_order": 20,
+        "execution_sha256": "21a6e89cecd797edf173421e1e3d91c99dd93f7c06157533a2623d4b904fdb0e",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 19,
+        "pcm_sha256": "326395b5dc5b8f2434d1ace5fd21b7f5f2a362001886495bd804fceb33d93bef",
+        "run": "s0-vox-voices-cuda-s7",
+        "seed": 431,
+        "sidecar_sha256": "f1fef7d0b20a45f64e4dc7d05c24fc3257f3290d1f26c823e87e143d1690b4a6",
+        "wav_sha256": "b166a71e27a190dc930cf012d97c4fc106a8b79f8b50c4c3f3722844e21a28aa"
+      },
+      "zero_matches_historical_off": true
+    },
+    "dev-03-design-a": {
+      "current_off": {
+        "claim_order": 27,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 19,
+        "pcm_sha256": "c4fa14066cc09c5cf8d568fad75df9d6e6d07d9bd4003b493a35fe4b1a445138",
+        "run": "current-seed1-development-render-r1",
+        "seed": 431,
+        "sidecar_sha256": "c231d3d10cc793665294e2def6bad156d13f90194c1501a94a7f9f861c6b6cf1",
+        "wav_sha256": "415748db3803ab165fee7f6d3d62666844041b4bc1230ebed656a72ed74af7fd"
+      },
+      "current_off_matches_zero": true,
+      "current_zero": {
+        "claim_order": 29,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 19,
+        "pcm_sha256": "c4fa14066cc09c5cf8d568fad75df9d6e6d07d9bd4003b493a35fe4b1a445138",
+        "run": "current-seed1-development-render-r1",
+        "seed": 431,
+        "sidecar_sha256": "c231d3d10cc793665294e2def6bad156d13f90194c1501a94a7f9f861c6b6cf1",
+        "wav_sha256": "0ce23f4c88f38c787bd720249cc91eab20dfbd806596aaa9b65b6ba83b89222d"
+      },
+      "historical_off": {
+        "claim_order": 23,
+        "execution_sha256": "21a6e89cecd797edf173421e1e3d91c99dd93f7c06157533a2623d4b904fdb0e",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 19,
+        "pcm_sha256": "c4fa14066cc09c5cf8d568fad75df9d6e6d07d9bd4003b493a35fe4b1a445138",
+        "run": "s0-vox-voices-cuda-s7",
+        "seed": 431,
+        "sidecar_sha256": "7f883d930b03a8bd1c51b4996d76209f4e07359a77bc00c8a80fb2764d604bfe",
+        "wav_sha256": "1a8179d46be4097d9f13110aab1369febe24f59ac55cb789482fcf9cbdfe8a7b"
+      },
+      "zero_matches_historical_off": true
+    },
+    "dev-04-bundled": {
+      "current_off": {
+        "claim_order": 33,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 21,
+        "pcm_sha256": "b8e78665ef65e88a585e52534dc7b98d4b1460ac5748d8927d1238ca72acf070",
+        "run": "current-seed1-development-render-r1",
+        "seed": 431,
+        "sidecar_sha256": "fb1e6de90a2d772f2438697e286efd2881be86ca5ff5b42f3aefbea8851f8b4c",
+        "wav_sha256": "34c0336f7edf8b292156e75eb76305263813c90980fc49b2322f26bd38a13863"
+      },
+      "current_off_matches_zero": true,
+      "current_zero": {
+        "claim_order": 35,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 21,
+        "pcm_sha256": "b8e78665ef65e88a585e52534dc7b98d4b1460ac5748d8927d1238ca72acf070",
+        "run": "current-seed1-development-render-r1",
+        "seed": 431,
+        "sidecar_sha256": "fb1e6de90a2d772f2438697e286efd2881be86ca5ff5b42f3aefbea8851f8b4c",
+        "wav_sha256": "2148fe2a25203f468675044036c850d644d15315ef40e879bed5b2c27ef3e763"
+      },
+      "historical_off": {
+        "claim_order": 26,
+        "execution_sha256": "21a6e89cecd797edf173421e1e3d91c99dd93f7c06157533a2623d4b904fdb0e",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 21,
+        "pcm_sha256": "b8e78665ef65e88a585e52534dc7b98d4b1460ac5748d8927d1238ca72acf070",
+        "run": "s0-vox-voices-cuda-s7",
+        "seed": 431,
+        "sidecar_sha256": "d71179882cd931b4d85ed1b39eb310812d479d4624e08313d7d38e68bfd382b3",
+        "wav_sha256": "01adfd395d0da7e4af47d6b796ff2fad7a86297856cc913003f4a9f87ff53ef2"
+      },
+      "zero_matches_historical_off": true
+    },
+    "dev-04-design-a": {
+      "current_off": {
+        "claim_order": 39,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 24,
+        "pcm_sha256": "1f1afd0c6c41c5f63825b72c33d1cb75a1f6563f839e9cb45df5c1693baa1a8b",
+        "run": "current-seed1-development-render-r1",
+        "seed": 431,
+        "sidecar_sha256": "e598b699fabe0a126666e328c9e716a54a9364a73689a0651988b94a694cad78",
+        "wav_sha256": "aed205b5cc764c0ddea36f7a2bd58b8b51cf615d13b461ba19c839dfcab3b393"
+      },
+      "current_off_matches_zero": true,
+      "current_zero": {
+        "claim_order": 41,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 24,
+        "pcm_sha256": "1f1afd0c6c41c5f63825b72c33d1cb75a1f6563f839e9cb45df5c1693baa1a8b",
+        "run": "current-seed1-development-render-r1",
+        "seed": 431,
+        "sidecar_sha256": "e598b699fabe0a126666e328c9e716a54a9364a73689a0651988b94a694cad78",
+        "wav_sha256": "d4b13375ace34ef96a49346ddaf20de00ce06449f9ff06a4746312824f61a4f0"
+      },
+      "historical_off": {
+        "claim_order": 29,
+        "execution_sha256": "21a6e89cecd797edf173421e1e3d91c99dd93f7c06157533a2623d4b904fdb0e",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 24,
+        "pcm_sha256": "1f1afd0c6c41c5f63825b72c33d1cb75a1f6563f839e9cb45df5c1693baa1a8b",
+        "run": "s0-vox-voices-cuda-s7",
+        "seed": 431,
+        "sidecar_sha256": "d5e5c9f7d636091e4b1508f64aca44f8d328e9f157d835fffc8ef8bf32fd969c",
+        "wav_sha256": "a27cc31e4bd5bc9a5347c96c7851c97d621a3c1e20bb4bc420821267e28cf6ec"
+      },
+      "zero_matches_historical_off": true
+    },
+    "dev-05-bundled": {
+      "current_off": {
+        "claim_order": 45,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 21,
+        "pcm_sha256": "3b397c1cd291ec5422fdc0137b68b0340e31dd40a8fd0318cc385f0f395a9ece",
+        "run": "current-seed1-development-render-r1",
+        "seed": 431,
+        "sidecar_sha256": "decb64bf3e556b69afc21e4a786c0de50b61510deec983ab878288d58a85ab02",
+        "wav_sha256": "bb5061f0f9361e034277cbf1d94e89eaef62fe026dfe93223ac656d457869ad7"
+      },
+      "current_off_matches_zero": true,
+      "current_zero": {
+        "claim_order": 47,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 21,
+        "pcm_sha256": "3b397c1cd291ec5422fdc0137b68b0340e31dd40a8fd0318cc385f0f395a9ece",
+        "run": "current-seed1-development-render-r1",
+        "seed": 431,
+        "sidecar_sha256": "decb64bf3e556b69afc21e4a786c0de50b61510deec983ab878288d58a85ab02",
+        "wav_sha256": "28ab7ed64028e52dc6558ee887e60a00be490c729e65afdac1a26bdd4df06240"
+      },
+      "historical_off": {
+        "claim_order": 32,
+        "execution_sha256": "21a6e89cecd797edf173421e1e3d91c99dd93f7c06157533a2623d4b904fdb0e",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 21,
+        "pcm_sha256": "3b397c1cd291ec5422fdc0137b68b0340e31dd40a8fd0318cc385f0f395a9ece",
+        "run": "s0-vox-voices-cuda-s7",
+        "seed": 431,
+        "sidecar_sha256": "df79484337cf20a27c8b44b16b4ad16cae6121b9902bf56613bff84520aabb3d",
+        "wav_sha256": "aef6956affc7f4a2408e7ad686aa87efad01747f6c33ce4af7ec628c23ca8b08"
+      },
+      "zero_matches_historical_off": true
+    },
+    "dev-05-design-a": {
+      "current_off": {
+        "claim_order": 51,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 19,
+        "pcm_sha256": "718c4a8e332a288d8e907b852cfc8d3a474a73f0bac3e652cdd3b9fe2093f5aa",
+        "run": "current-seed1-development-render-r1",
+        "seed": 431,
+        "sidecar_sha256": "4df3d0501af323d9b9c8142279280b17a62ffc3cf3ce714d2c1ddb698bae24ad",
+        "wav_sha256": "b88f0f1f475baa41894e737a28a6ec2d21691f29b5b36b353d5ccc6d4d01835c"
+      },
+      "current_off_matches_zero": true,
+      "current_zero": {
+        "claim_order": 53,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 19,
+        "pcm_sha256": "718c4a8e332a288d8e907b852cfc8d3a474a73f0bac3e652cdd3b9fe2093f5aa",
+        "run": "current-seed1-development-render-r1",
+        "seed": 431,
+        "sidecar_sha256": "4df3d0501af323d9b9c8142279280b17a62ffc3cf3ce714d2c1ddb698bae24ad",
+        "wav_sha256": "c98b31df2331a994ba4e8464f713bf5c1c7254b6a7055b1402de658629e4af0c"
+      },
+      "historical_off": {
+        "claim_order": 35,
+        "execution_sha256": "21a6e89cecd797edf173421e1e3d91c99dd93f7c06157533a2623d4b904fdb0e",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 19,
+        "pcm_sha256": "718c4a8e332a288d8e907b852cfc8d3a474a73f0bac3e652cdd3b9fe2093f5aa",
+        "run": "s0-vox-voices-cuda-s7",
+        "seed": 431,
+        "sidecar_sha256": "4557e2bf10dc3bdc2e6b8cb1b1531407a34a62ba48b78c245d0e03ccf2628e40",
+        "wav_sha256": "514ed53421519f9a03a9b605482c7c50918f7620f078a49d4a6d777712d60fec"
+      },
+      "zero_matches_historical_off": true
+    },
+    "dev-06-bundled": {
+      "current_off": {
+        "claim_order": 57,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 17,
+        "pcm_sha256": "9978daac7311b288a808cab9024b46be52ab0a3be2e3b87deab4e2ebcea5bdf5",
+        "run": "current-seed1-development-render-r1",
+        "seed": 431,
+        "sidecar_sha256": "5f6b34ba85dae96730d4a9b3ee5c1cf0a411b24e475538cf19fed3d075f76d47",
+        "wav_sha256": "c441c1889f4cdacc9e0c70902e5b74642afdd377ffb66741c4cc3948197f47e7"
+      },
+      "current_off_matches_zero": true,
+      "current_zero": {
+        "claim_order": 59,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 17,
+        "pcm_sha256": "9978daac7311b288a808cab9024b46be52ab0a3be2e3b87deab4e2ebcea5bdf5",
+        "run": "current-seed1-development-render-r1",
+        "seed": 431,
+        "sidecar_sha256": "5f6b34ba85dae96730d4a9b3ee5c1cf0a411b24e475538cf19fed3d075f76d47",
+        "wav_sha256": "cf80a2adc75b0aa161c8dc86606266abb8b9f3691efeeeb9ee885e1c723f2700"
+      },
+      "historical_off": {
+        "claim_order": 38,
+        "execution_sha256": "21a6e89cecd797edf173421e1e3d91c99dd93f7c06157533a2623d4b904fdb0e",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 17,
+        "pcm_sha256": "9978daac7311b288a808cab9024b46be52ab0a3be2e3b87deab4e2ebcea5bdf5",
+        "run": "s0-vox-voices-cuda-s7",
+        "seed": 431,
+        "sidecar_sha256": "f1b0b3e6d2c9f626bcab2122e0f42ae4f43b4ae9988ba3a03512c5c2be764cc2",
+        "wav_sha256": "9f649ce5170530738d6cb6575523ca637144bc6b6886639083ff3c14a585bb7f"
+      },
+      "zero_matches_historical_off": true
+    },
+    "dev-06-design-a": {
+      "current_off": {
+        "claim_order": 63,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 18,
+        "pcm_sha256": "b276b019a4458171527f119feac6251dd05a83e8174689465466f850b7ca8f49",
+        "run": "current-seed1-development-render-r1",
+        "seed": 431,
+        "sidecar_sha256": "b0ab2519484bddb133a4754d17153fdca37509ee07f4ef81d5b54488b3e43b47",
+        "wav_sha256": "130beab42ee2efde390a6b322204bc2a4c645d24d6be95bdaa2d76bc0fa2fb09"
+      },
+      "current_off_matches_zero": true,
+      "current_zero": {
+        "claim_order": 65,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 18,
+        "pcm_sha256": "b276b019a4458171527f119feac6251dd05a83e8174689465466f850b7ca8f49",
+        "run": "current-seed1-development-render-r1",
+        "seed": 431,
+        "sidecar_sha256": "b0ab2519484bddb133a4754d17153fdca37509ee07f4ef81d5b54488b3e43b47",
+        "wav_sha256": "20e551128b8cbf130002128b0449bf4f15aed146098de80cf46663198ab85236"
+      },
+      "historical_off": {
+        "claim_order": 41,
+        "execution_sha256": "21a6e89cecd797edf173421e1e3d91c99dd93f7c06157533a2623d4b904fdb0e",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 18,
+        "pcm_sha256": "b276b019a4458171527f119feac6251dd05a83e8174689465466f850b7ca8f49",
+        "run": "s0-vox-voices-cuda-s7",
+        "seed": 431,
+        "sidecar_sha256": "381b6537ad9f98a2ff7d8e3278d7692b83593d8fc5886510dff57a2c80e8367b",
+        "wav_sha256": "f751cd0de3287995106a561b7373fe3d26afb749411f01c8adc581182d10fb11"
+      },
+      "zero_matches_historical_off": true
+    },
+    "dev-07-bundled": {
+      "current_off": {
+        "claim_order": 69,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 18,
+        "pcm_sha256": "5f7be85dbed02bf31fb5d97083deaa12ac411c0090b172d6e98ab2c6d446f0b4",
+        "run": "current-seed1-development-render-r1",
+        "seed": 431,
+        "sidecar_sha256": "aaf2ab6f051884386a7b188cdb3d72348f3442cd18120a5203b32421b62d7e66",
+        "wav_sha256": "bf00ed4bffb69085e8f69bfda2b34c45c6c4e846a89adc8e2c654cf4cad5a56b"
+      },
+      "current_off_matches_zero": true,
+      "current_zero": {
+        "claim_order": 71,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 18,
+        "pcm_sha256": "5f7be85dbed02bf31fb5d97083deaa12ac411c0090b172d6e98ab2c6d446f0b4",
+        "run": "current-seed1-development-render-r1",
+        "seed": 431,
+        "sidecar_sha256": "aaf2ab6f051884386a7b188cdb3d72348f3442cd18120a5203b32421b62d7e66",
+        "wav_sha256": "b6d6d2459c96a2c29302430f0de5e2a28bb6c4a7861d40987b2fa68f2d9de93a"
+      },
+      "historical_off": {
+        "claim_order": 44,
+        "execution_sha256": "21a6e89cecd797edf173421e1e3d91c99dd93f7c06157533a2623d4b904fdb0e",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 18,
+        "pcm_sha256": "5f7be85dbed02bf31fb5d97083deaa12ac411c0090b172d6e98ab2c6d446f0b4",
+        "run": "s0-vox-voices-cuda-s7",
+        "seed": 431,
+        "sidecar_sha256": "6a45ba778d928a34eebcf0d586b268d895c4cdd7ec8407a1c6832e65cc79327d",
+        "wav_sha256": "aa7f7d45cb9108c3e5f805d5e13585f7d4ab155c492dd14dbebf1205eb2d3c90"
+      },
+      "zero_matches_historical_off": true
+    },
+    "dev-07-design-a": {
+      "current_off": {
+        "claim_order": 4,
+        "execution_sha256": "c84859a192bf88b49b81115561b792a92ca2d1d8d590e3875780a3e63aadc36c",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 22,
+        "pcm_sha256": "9b6685987ad94a664908084f77c12aecb850216bf53b3ded9598fa84ecdea04f",
+        "run": "current-seed1-development-render-r2",
+        "seed": 431,
+        "sidecar_sha256": "9a328bf0db25101e37b254d0358f60162f0e0853ee868adacb22ce95a616eb84",
+        "wav_sha256": "fda8521310e17b0e1ea9b5e1020803ec68182f2affaea27456ba5abef29d7f78"
+      },
+      "current_off_matches_zero": true,
+      "current_zero": {
+        "claim_order": 6,
+        "execution_sha256": "c84859a192bf88b49b81115561b792a92ca2d1d8d590e3875780a3e63aadc36c",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 22,
+        "pcm_sha256": "9b6685987ad94a664908084f77c12aecb850216bf53b3ded9598fa84ecdea04f",
+        "run": "current-seed1-development-render-r2",
+        "seed": 431,
+        "sidecar_sha256": "9a328bf0db25101e37b254d0358f60162f0e0853ee868adacb22ce95a616eb84",
+        "wav_sha256": "787a245dad9df0397a2b81723fb45428b71313ef70741b0c7cf0a46e575f937e"
+      },
+      "historical_off": {
+        "claim_order": 47,
+        "execution_sha256": "21a6e89cecd797edf173421e1e3d91c99dd93f7c06157533a2623d4b904fdb0e",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 22,
+        "pcm_sha256": "9b6685987ad94a664908084f77c12aecb850216bf53b3ded9598fa84ecdea04f",
+        "run": "s0-vox-voices-cuda-s7",
+        "seed": 431,
+        "sidecar_sha256": "0f190bf95dbbd8b427b1f03269c49159f51b98f63eef643ced9c0c6aaa605667",
+        "wav_sha256": "18142cd16d191cada76d1b1dc0f513fc66f1158917dbc79dd46f0e4c0a84fedf"
+      },
+      "zero_matches_historical_off": true
+    },
+    "dev-08-bundled": {
+      "current_off": {
+        "claim_order": 10,
+        "execution_sha256": "c84859a192bf88b49b81115561b792a92ca2d1d8d590e3875780a3e63aadc36c",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 22,
+        "pcm_sha256": "9d2a0b76ac33af5ddb143753d04f586e56703a4a78964089e119fe091fa24562",
+        "run": "current-seed1-development-render-r2",
+        "seed": 431,
+        "sidecar_sha256": "578fdf823399a681d2b94683b69eb8c167508c61baa82f4c2bed8fe68786370e",
+        "wav_sha256": "e4434217ce26ebfdbeb6601acd7e955d4566dce3181dee3c8522a8f2a3968888"
+      },
+      "current_off_matches_zero": true,
+      "current_zero": {
+        "claim_order": 12,
+        "execution_sha256": "c84859a192bf88b49b81115561b792a92ca2d1d8d590e3875780a3e63aadc36c",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 22,
+        "pcm_sha256": "9d2a0b76ac33af5ddb143753d04f586e56703a4a78964089e119fe091fa24562",
+        "run": "current-seed1-development-render-r2",
+        "seed": 431,
+        "sidecar_sha256": "578fdf823399a681d2b94683b69eb8c167508c61baa82f4c2bed8fe68786370e",
+        "wav_sha256": "4052f60b83e365e6bc50cc63b122cc08f55540890c8b2b0a96324fb731dfa984"
+      },
+      "historical_off": {
+        "claim_order": 50,
+        "execution_sha256": "21a6e89cecd797edf173421e1e3d91c99dd93f7c06157533a2623d4b904fdb0e",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 22,
+        "pcm_sha256": "9d2a0b76ac33af5ddb143753d04f586e56703a4a78964089e119fe091fa24562",
+        "run": "s0-vox-voices-cuda-s7",
+        "seed": 431,
+        "sidecar_sha256": "9a254d32ff6f1d702d28039a1e7ab8ca415672fb99db694b6760f03274d9646d",
+        "wav_sha256": "b46f33e78ad0fe24d11bac90fb3e0b22b4d39516ef213a07cf466f908a56033d"
+      },
+      "zero_matches_historical_off": true
+    },
+    "dev-08-design-a": {
+      "current_off": {
+        "claim_order": 16,
+        "execution_sha256": "c84859a192bf88b49b81115561b792a92ca2d1d8d590e3875780a3e63aadc36c",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 20,
+        "pcm_sha256": "457b50447f16e95e491596fceb9b806a5f5aece11cf4a97c0de12bc7a520a9ec",
+        "run": "current-seed1-development-render-r2",
+        "seed": 431,
+        "sidecar_sha256": "1d89240dc8235503d5a90db2b047fc4b3a152a05d3502f354860ea949f8614d1",
+        "wav_sha256": "73a428bfb403017f46e91aca8f8f5dac55d7c4febbb4c8bfd30faeb77c3ee9f1"
+      },
+      "current_off_matches_zero": true,
+      "current_zero": {
+        "claim_order": 18,
+        "execution_sha256": "c84859a192bf88b49b81115561b792a92ca2d1d8d590e3875780a3e63aadc36c",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 20,
+        "pcm_sha256": "457b50447f16e95e491596fceb9b806a5f5aece11cf4a97c0de12bc7a520a9ec",
+        "run": "current-seed1-development-render-r2",
+        "seed": 431,
+        "sidecar_sha256": "1d89240dc8235503d5a90db2b047fc4b3a152a05d3502f354860ea949f8614d1",
+        "wav_sha256": "6754e958188d51ad6bf38a63f61269e2f88854d8654644f9ba1b98447732a656"
+      },
+      "historical_off": {
+        "claim_order": 53,
+        "execution_sha256": "21a6e89cecd797edf173421e1e3d91c99dd93f7c06157533a2623d4b904fdb0e",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 20,
+        "pcm_sha256": "457b50447f16e95e491596fceb9b806a5f5aece11cf4a97c0de12bc7a520a9ec",
+        "run": "s0-vox-voices-cuda-s7",
+        "seed": 431,
+        "sidecar_sha256": "fa906106d003af156724bf437570c97824366df9b6af96df1cd466a7466badff",
+        "wav_sha256": "884a73e817953e11a1d582d5848601ad4db303e9883ba781242cb7d6d25ef96f"
+      },
+      "zero_matches_historical_off": true
+    }
+  },
+  "command": "python research/goal-A4/trace_off.py --current \"$HOME/runs/A4/current-seed1-development-render-r2\" --prior \"$HOME/runs/A4/s0-vox-voices-cuda-s7\" --quarters \"$HOME\"/runs/A4/current-seed1-q{16,32,48,64}-check-r1",
+  "cross_run_exact": 15,
+  "current_raw_sha256": "3448cc189e3cded532605b26f92dfc99f3d05ec5385800661f04c13c4991e53f",
+  "interpretation": "The two current calls used the same RAW, reference, target, seed, native implementation and 21 patches. The reused OFF was the first call of each quarter session. Scheduled zero was a later call and reproduces the earlier independent unscheduled OFF. The saved comparisons associate the mismatch with execution context; the specific internal cause is unresolved.",
+  "kind": "derived",
+  "product_commit": "c18f73b306c438f9b491ba7d556278b86149c4b1",
+  "quarter_off": {
+    "dev-01-bundled": {
+      "16": {
+        "claim_order": 1,
+        "execution_sha256": "6bbb3a1d0545e7ca411d7e229c20170754b7f7d98adbb3ed77eb7596ad251f6e",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 21,
+        "pcm_sha256": "17e4e3ac206443bc4d6b150cea6fcb4f0837065b97752c913202827dd66556b3",
+        "run": "current-seed1-q16-check-r1",
+        "seed": 431,
+        "sidecar_sha256": "efb8450d3a98346df33f53f7a79a426e06173a697af0c0f944500fd23467068e",
+        "wav_sha256": "a4ee1320cbd4ff7f19ac01224245e72d136a5ee23997794280e0a92bed7bc2df"
+      },
+      "32": {
+        "claim_order": 1,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 21,
+        "pcm_sha256": "17e4e3ac206443bc4d6b150cea6fcb4f0837065b97752c913202827dd66556b3",
+        "run": "current-seed1-q32-check-r1",
+        "seed": 431,
+        "sidecar_sha256": "e726e5ff4bf46a58ca86db87fc445de38a6e60887b8053dea8a36c97c6a91416",
+        "wav_sha256": "58440e2317ca48ada8437b93411ef65985557f3986064b5554fc6770e334817b"
+      },
+      "48": {
+        "claim_order": 1,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 21,
+        "pcm_sha256": "17e4e3ac206443bc4d6b150cea6fcb4f0837065b97752c913202827dd66556b3",
+        "run": "current-seed1-q48-check-r1",
+        "seed": 431,
+        "sidecar_sha256": "6b6c4cadf3382f6e142c5a347887decc3de78a846de1d5acb7db70d1d048a10d",
+        "wav_sha256": "3ce467420bbf7a42b569b0811634f1fc47c402a34471d734b7be6f4e397a3a1d"
+      },
+      "64": {
+        "claim_order": 1,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 21,
+        "pcm_sha256": "17e4e3ac206443bc4d6b150cea6fcb4f0837065b97752c913202827dd66556b3",
+        "run": "current-seed1-q64-check-r1",
+        "seed": 431,
+        "sidecar_sha256": "280756cc1be825bd4b3802baa03e288f00ee6afff6864b5e7018b2b782fa7fd6",
+        "wav_sha256": "7cbb7e109c9148749438f51cd4a2e1fb7116b0344ad73e16395e7df6a98b0e59"
+      }
+    },
+    "dev-02-design-a": {
+      "16": {
+        "claim_order": 3,
+        "execution_sha256": "6bbb3a1d0545e7ca411d7e229c20170754b7f7d98adbb3ed77eb7596ad251f6e",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 21,
+        "pcm_sha256": "41032b71a569105e778c515335ccbfc41d0aab2caa3728c8fe6ad457d174bbef",
+        "run": "current-seed1-q16-check-r1",
+        "seed": 431,
+        "sidecar_sha256": "70c16bf6db69d490f59d79d6dcbe2a6dc86ee99e8b71b68db6168d8cd1223911",
+        "wav_sha256": "0484e714fe5b243d9054da7756f5665faa0ad4d108bf1fd7d9c0ed41c0a35ec9"
+      },
+      "32": {
+        "claim_order": 3,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 21,
+        "pcm_sha256": "41032b71a569105e778c515335ccbfc41d0aab2caa3728c8fe6ad457d174bbef",
+        "run": "current-seed1-q32-check-r1",
+        "seed": 431,
+        "sidecar_sha256": "84e8124ceae8ea7e7960382689580ea5575883da56ad09b8e731942e8c29a6ec",
+        "wav_sha256": "a31f0826a62485494e863fb21520bd0fbec43e932ff7c9b81f18f7ae74653250"
+      },
+      "48": {
+        "claim_order": 3,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 21,
+        "pcm_sha256": "41032b71a569105e778c515335ccbfc41d0aab2caa3728c8fe6ad457d174bbef",
+        "run": "current-seed1-q48-check-r1",
+        "seed": 431,
+        "sidecar_sha256": "b2f26a05563b54e17662100edf30ee35cd4246763f1c2c757c160ceb1daac52a",
+        "wav_sha256": "27a3c57088bacbe93b59b1509588a66ebd083c96386d8275b7fb08f82aef6a77"
+      },
+      "64": {
+        "claim_order": 3,
+        "execution_sha256": "4c1ccbe0a03e7c7d766972988d36c247468eb4f858998477b19c42cd1b2c3395",
+        "official_sha256": "9c4f1e08495e727ce339e5da93347237b81f386398a783b79c66eb206c3397f6",
+        "patches": 21,
+        "pcm_sha256": "41032b71a569105e778c515335ccbfc41d0aab2caa3728c8fe6ad457d174bbef",
+        "run": "current-seed1-q64-check-r1",
+        "seed": 431,
+        "sidecar_sha256": "a368301660bf2ae3d76e6ff9e126ffc20eab1b3e248c7d89ef484ad6bda46ad3",
+        "wav_sha256": "6239e86f9506a4cd6637ee93804ee1a61bf023dc41ceb968f8c2a308993b25dd"
+      }
+    }
+  },
+  "workstream": "A4",
+  "zero_matches_saved_off": 16
+}
