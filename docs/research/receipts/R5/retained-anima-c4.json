@@ -1,16 +1,24 @@
 {
   "check": "c4",
-  "command": "/tmp/pr411-r5/main-env/bin/python research/toys/R5/retained/audit.py anima --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R5/anima-particle-sliders --output docs/research/receipts/R5",
+  "command": "/tmp/pr411-r5/main-env/bin/python research/toys/R5/retained/audit.py anima --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R5/anima-particle-sliders --output /tmp/pr411-r5/review-retained",
   "env": {
     "device": "cpu",
     "host": "pop-os",
     "python": "3.11.17"
   },
   "exit_code": 0,
+  "inventory": "retained-anima-inventory.json",
   "inventory_commit": "9f0e1879d6645ca1afdbb56704a156ffa4939dca",
   "junit": null,
   "kind": "retained",
-  "log_sha256": "e11785e32682b483d5370a633b2ab0a50f2c0629e1af828853af5b6575b94608",
+  "log_sha256": "e5da0f50ba7dca0dea3af97556e0d0450a68659eb57d7e78d8d390784b806a2a",
+  "log_tail": [
+    "anima inventory 9c59387a3a8a41201a407f7613b4b31b08d2d1cbe858d01a3bcd1c457ad2449f",
+    "anima c1 8dccfd2ca6a6e465be637f42a3dcd5c4659a27399595ada1ae4391b4d80e6937",
+    "anima c2 796535f891f9778d602ab796e94956bbc764b82024c5528606f92d5322ab7b2c",
+    "anima c3 bf232a6bdd8925f6bc38254b928817d67abe5f10d9f5501163b80d2224954adc",
+    "anima c4 e11785e32682b483d5370a633b2ab0a50f2c0629e1af828853af5b6575b94608"
+  ],
   "metrics": {
     "mage-base": {
       "frames": {
@@ -282,13 +290,15 @@
       "status": "measured"
     }
   },
-  "notes": "Log digest covers canonical sorted JSON of metrics. Runtime-manifest digests identify the retained data independently of the inventory checkout.",
+  "metrics_sha256": "e11785e32682b483d5370a633b2ab0a50f2c0629e1af828853af5b6575b94608",
+  "notes": "Runtime data are identified by the inventory's manifest and media digests. The inventory_commit identifies the separate scanned product checkout.",
   "pr": null,
   "pr_head_sha": null,
   "product_repo": "HyperGAN/anima-particle-sliders",
-  "repo_sha": "44321b173522d470ff3c13557850a16d5f233c7f",
+  "repo_sha": "f163073458b9bbe748ef13798e81b965283f6833",
   "seeds": [],
-  "started_at": "2026-12-01T15:45:03.787937+00:00",
+  "started_at": "2026-12-01T16:40:10.824602+00:00",
   "test_file": null,
+  "wall_seconds": 44.568,
   "workstream": "R5"
 }

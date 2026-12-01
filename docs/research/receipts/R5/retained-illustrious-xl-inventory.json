@@ -1,16 +1,24 @@
 {
   "check": "inventory",
-  "command": "/tmp/pr411-r5/main-env/bin/python research/toys/R5/retained/audit.py illustrious-xl --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R5/illustrious-xl-particle-sliders --output docs/research/receipts/R5",
+  "command": "/tmp/pr411-r5/main-env/bin/python research/toys/R5/retained/audit.py illustrious-xl --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R5/illustrious-xl-particle-sliders --output /tmp/pr411-r5/review-retained",
   "env": {
     "device": "cpu",
     "host": "pop-os",
     "python": "3.11.17"
   },
   "exit_code": 0,
+  "inventory": "retained-illustrious-xl-inventory.json",
   "inventory_commit": "636b10fe050aaefba789b56cbdc1ead124c94576",
   "junit": null,
   "kind": "retained",
-  "log_sha256": "3b9842dd4831003e1771fe538ba9526a93b9441545086da7797f17fe37b7b89a",
+  "log_sha256": "db15a60627ece9b5872eec71727776683554e83e26d98e7291c0d7eac38fb1ee",
+  "log_tail": [
+    "illustrious-xl inventory 3b9842dd4831003e1771fe538ba9526a93b9441545086da7797f17fe37b7b89a",
+    "illustrious-xl c1 e90148016551eb9c6d83b5985823d1f83f223bffef75028e54c77bb67f893bf4",
+    "illustrious-xl c2 b1155b0e33c9136bd629b045e4bda876b6aab6cb605dcb63b00f418df6061d2a",
+    "illustrious-xl c3 e789ad8a13d1411d0daad5a8593cdc982b535373c2a9c0e9d971ff1d8d381293",
+    "illustrious-xl c4 59ecfc28674b4420506d687c1e9d7c24e2e2c3cddc51dfdd75888595566325b3"
+  ],
   "metrics": {
     "retained_manifest_count": 1,
     "runs": {
@@ -151,13 +159,15 @@
     "tracked_collection_files": [],
     "tracked_json_count": 3
   },
-  "notes": "Log digest covers canonical sorted JSON of metrics. Runtime-manifest digests identify the retained data independently of the inventory checkout.",
+  "metrics_sha256": "3b9842dd4831003e1771fe538ba9526a93b9441545086da7797f17fe37b7b89a",
+  "notes": "Runtime data are identified by the inventory's manifest and media digests. The inventory_commit identifies the separate scanned product checkout.",
   "pr": null,
   "pr_head_sha": null,
   "product_repo": "HyperGAN/illustrious-xl-particle-sliders",
-  "repo_sha": "44321b173522d470ff3c13557850a16d5f233c7f",
+  "repo_sha": "f163073458b9bbe748ef13798e81b965283f6833",
   "seeds": [],
-  "started_at": "2026-12-01T15:44:22.275526+00:00",
+  "started_at": "2026-12-01T16:39:49.599823+00:00",
   "test_file": null,
+  "wall_seconds": 19.277,
   "workstream": "R5"
 }
