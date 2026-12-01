@@ -74,6 +74,22 @@ class LedgerTests(unittest.TestCase):
         self.dump(self.path, self.entry)
         self.assertIn("skip-only", self.call("validate").stderr)
 
+    def test_unvalidated_claim_can_have_a_measured_surrogate(self):
+        self.entry.update(verdict="not_validated", notes="The simulator ran; native ranking remains unmeasured.")
+        run = self.entry["reproduced"]
+        main = "docs/research/receipts/R1/12-main.json"
+        run.update(on_main="pass", receipts={"head": run["receipt"], "main": main})
+        self.dump(self.root / main, {"junit": {"tests": 1, "skipped": 0}})
+        self.dump(self.path, self.entry)
+        self.assertEqual(self.call("validate").returncode, 0)
+        self.entry["notes"] = ""
+        self.dump(self.path, self.entry)
+        self.assertIn("written reason", self.call("validate").stderr)
+        self.entry["notes"] = "Native ranking remains unmeasured."
+        del run["receipts"]["main"]
+        self.dump(self.path, self.entry)
+        self.assertIn("missing receipt", self.call("validate").stderr)
+
     def test_in_flight_pr_can_be_previewed_before_completion(self):
         self.entry.update(pr_action="keep_open", verdict="not_validated", notes="Replay pending.")
         self.entry["reproduced"].update(at_head="not_run", receipt=None)

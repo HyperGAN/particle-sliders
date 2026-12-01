@@ -93,13 +93,13 @@ def check_runs(entry, path, incoming):
     require(isinstance(run.get("seeds"), list) and all(type(s) is int for s in run["seeds"]),
             "seeds must be an array of integers")
     require(isinstance(run.get("values"), dict), "values must be an object")
-    if incoming or entry["verdict"] != "not_validated":
+    ran = [key for key, status in (("head", run["at_head"]), ("main", run["on_main"]))
+           if status in ("pass", "fail")]
+    if ran or incoming or entry["verdict"] != "not_validated":
         require(words(run.get("threshold")), "missing threshold")
         require(words(run.get("metric")), "missing metric")
-    if entry["verdict"] == "not_validated":
-        require(run["at_head"] == "not_run", "not_validated requires at_head not_run")
-        if entry["pr"] is not None:
-            require(words(entry.get("notes")), "not_validated needs a written reason")
+    if entry["verdict"] == "not_validated" and entry["pr"] is not None:
+        require(words(entry.get("notes")), "not_validated needs a written reason")
     primary = run.get("receipt")
     if primary is not None or entry["verdict"] != "not_validated" or incoming:
         check_receipt(primary, path, incoming)
@@ -110,8 +110,6 @@ def check_runs(entry, path, incoming):
             continue
         for ref in value if isinstance(value, list) else [value]:
             check_receipt(ref, path, incoming)
-    ran = [key for key, status in (("head", run["at_head"]), ("main", run["on_main"]))
-           if status in ("pass", "fail")]
     paths = []
     for name in ran:
         value = receipts.get(name) or (primary if len(ran) == 1 else None)
