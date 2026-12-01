@@ -1,0 +1,56 @@
+## Scope
+
+Music3 Crisp Piano and whole-mix brightness. The development and held-out panels contain eight sung captions per concept each. Training seeds are 1, 2 and 3. YuE2 is the secondary transfer product. All runs use RAW weights and explicit `ema_decay=None`.
+
+## Baseline
+
+The documented Crisp Piano selection is cell6, G 1e-6, D 0.018000000000000002 and bank 0.029999999999999995, batch two and 32 updates on a 128-update horizon. Its original session used seed 7 and ParticleGAN 0.9.5. Music3 main pins core 0.15.2 and ParticleGAN 0.11.1. A change of cohort requires its own native measurements. [Released rate decision](https://github.com/HyperGAN/music3-particle-sliders/blob/c6b57616186cc4f9d324f264cd6ac79e482d86d6/LEARNING-RATES.md)
+
+| Panel | Caption | Render seed | Piano gain, constant 1 minus OFF |
+| --- | --- | ---: | ---: |
+| Historical development | dev0 | 27101 | +0.279365 |
+| Historical development | dev0 | 27103 | +0.065866 |
+| Historical development | dev1 | 27101 | −0.017876 |
+| Historical development | dev1 | 27103 | +0.030124 |
+
+The equal-case mean is **+0.08936980775216061**. The instrument separates a piano estimate with HTDemucs 6-source and measures each local 20%–90% attack rise. Leakage from other instruments can move this score. The four cases share one trained adapter. Both concepts' three-seed `sd_base` and held-out means are unmeasured.
+
+## Recommended recipe
+
+In completed comparisons, **nothing beat the default**. The eight-rate historical comparison establishes a selected rate for that saved collection. No A3 combination has finished held-out confirmation. Keep the existing selection pending evidence.
+
+## Native receipts
+
+| Panel | Arm | Training seed | Strength | Finished proxy | LM veto |
+| --- | --- | ---: | --- | --- | --- |
+| Historical development | A3-native-retained-music3-cell6 | 7 | constant 0, 1 | +0.089370 | Unmeasured |
+| A3 development | Scoped default, Crisp Piano and brightness | 1–3 planned | 0–1 | Unmeasured | Unmeasured |
+| A3 held-out | New recipe vs default | 1–3 planned | Unfrozen | Unmeasured | Unmeasured |
+
+Selected historical RAW SHA-256 `c5dfba5b751a3047c9dac8156408c6df5d41e353889eea40d108738f377da00e`. The original teacher tensor fingerprint is `2855fa3cb16bd6e507a5df5c1c84f8eae2537d136f685373828e64a75767bd6d`. The [retained audit](../receipts/A3/retained-piano.json) binds every selected OFF and ON waveform and all eight rate means.
+
+### Listening
+
+Held-out listening has zero trials. Direction, damage and recipe preference are unmeasured. The registered preference threshold is 15/20. The direction threshold is 10/12 per supported side, with at most one additional damage flag over baseline. Music3's released native gain range is [0,1]. A negative-side direction trial is unsupported.
+
+## Interaction check
+
+verdict: n/a (no winner)
+
+Component and combined gains require a surviving recipe and held-out native outputs.
+
+## OFF and strength
+
+Historical development used matched constant 0 and 1. One shared OFF WAV per case is present. A detached-base repeat, a half-strength rung and a timed schedule on this cell6 RAW remain unmeasured. ARM-to-ARM reuse of the same OFF WAV gives no independent waveform-equality test. On a separate RAW64 cohort the equal-dose constant/early/late comparison remains incomplete. Its archived constant-1 score uses a different bank and is excluded from the RAW32 result.
+
+## Secondary and transfer
+
+YuE2 main `b636ecd4fd909a7e0b06a77549706d21a7a5a3eb` also pins core 0.15.2 / PG0.11.1. Its published examples include Metal, Female and House, with a calculated 92 GiB full-length pipeline budget. The staged transfer needs a qualified primary winner. [YuE2 product](https://github.com/HyperGAN/yue2-particle-sliders/blob/b636ecd4fd909a7e0b06a77549706d21a7a5a3eb/README.md)
+
+## Tried and rejected
+
+The historical eight-rate bank contains 35 WAVs and one recorded native zero outcome. Keeping that outcome and every negative case reproduces cell6 in first place. The closest historical rate was cell5 at +0.053464. No new candidate was rejected by listening. The legacy LM trainer's five retained sidecar verdicts do not measure the two prospective Music3 concepts.
+
+## Open questions
+
+The next scientific result is the current scoped default on three training seeds, followed by the frozen LM no-harm veto, a same-RAW strength comparison and held-out listening. The product's release CLI and separate scoped library use different RAW formats. A research export must pass exact state and action parity before it can supply any release-loader comparison. See the [workstream journal](../journal/A3.md) for admission and validation evidence.
