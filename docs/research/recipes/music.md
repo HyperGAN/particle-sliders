@@ -31,7 +31,7 @@ Selected historical RAW SHA-256 `c5dfba5b751a3047c9dac8156408c6df5d41e353889eea4
 
 The original teacher tensor fingerprint is `2855fa3cb16bd6e507a5df5c1c84f8eae2537d136f685373828e64a75767bd6d`. The [retained audit](../receipts/A3/retained-piano.json) binds every selected OFF and ON waveform and all eight rate means. The frozen LM scorer skipped all four historical ladders for missing matched positive-caption reference clips. It exited zero and wrote zero verdicts. [LM coverage](../receipts/A3/retained-lm.json)
 
-The current GPU0 collector completed both registered piano training rows. Each contains a neutral and a target hidden response with 4,096 values. A host-floor stop interrupted cache finalization. [Collection receipt](../receipts/A3/native-s0-music3-piano-s1-attempt5.json)
+The current GPU0 collector completed both registered piano training rows. Each contains a neutral and a target hidden response with 4,096 values. A host-floor stop interrupted cache finalization. Recovery verified every pretrained parameter and sealed the rows in a cache accepted by the product’s restricted reader. [Collection receipt](../receipts/A3/native-s0-music3-piano-s1-attempt5.json)
 
 ### Listening
 
