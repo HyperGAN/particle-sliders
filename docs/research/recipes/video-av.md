@@ -39,7 +39,7 @@ The actual installed console refused the one-update request before reading a con
 
 A2 withdrew its unacquired two-GPU lease request to give A3 its turn; under the missing-runner stop condition, no GPU execution followed. [Console refusal](../receipts/A2/shipped-refusal.json) · [Lease record](../receipts/A2/lease-yield.json)
 
-The GPU estimates for the LTX BF16 training split are 48/80 GiB, and sampling is 48/48 GiB. Each installed card has 49,140 MiB total. A pre-entry sample showed 28,660 and 20,927 MiB free; loads can change. A size estimate and an admission refusal cannot establish an allocator peak or OOM. [LTX memory profile](https://github.com/HyperGAN/ltx25-particle-sliders/blob/4afeef0573e68655cb50f12df6b1834ea120ee21/MEMORY.md)
+The GPU estimates for the LTX BF16 training split are 48/80 GiB, and sampling is 48/48 GiB. Each installed card has 49,140 MiB total. A read-only query at 15:57 UTC showed 39,721 and 39,909 MiB free. [Host snapshot](../receipts/A2/capacity-snapshot.json) A size estimate and an admission refusal cannot establish an allocator peak or OOM. [LTX memory profile](https://github.com/HyperGAN/ltx25-particle-sliders/blob/4afeef0573e68655cb50f12df6b1834ea120ee21/MEMORY.md)
 
 ## Interaction check
 
