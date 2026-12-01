@@ -150,6 +150,7 @@ def read_entries(paths, in_flight=False):
     result, errors, seen = [], [], set()
     for path in paths:
         try:
+            require(not path.is_symlink(), "entry must be a regular file")
             resolved = path.resolve()
             if path.suffix == ".jsonl":
                 rows = enumerate(path.read_text(encoding="utf-8").splitlines(), 1)

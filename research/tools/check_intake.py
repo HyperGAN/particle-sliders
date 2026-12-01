@@ -2,7 +2,7 @@
 import argparse
 from datetime import date
 import json
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 import re
 import subprocess
 import sys
@@ -12,11 +12,13 @@ def output(*args):
     return subprocess.check_output(args, text=True)
 
 
-def check(pr, target):
-    repo = "HyperGAN/particle-sliders"
-    info = json.loads(output("gh", "api", f"repos/{repo}/pulls/{pr}"))
+def check(pr, target, info):
+    if info["number"] != pr:
+        raise ValueError("PR number does not match retained metadata")
     head = info["head"]["sha"]
     base = info["base"]["sha"]
+    if not all(re.fullmatch(r"[0-9a-f]{40}", sha) for sha in (head, base)):
+        raise ValueError("expected full Git object IDs")
     merge_base = output("git", "merge-base", base, head).strip()
     diff = output("git", "diff", "--name-status", "-z", "--no-renames", merge_base, head)
     fields = iter(diff.rstrip("\0").split("\0") if diff else [])
@@ -41,6 +43,9 @@ def check(pr, target):
         except ValueError:
             errors.append(f"invalid submission date: {path.parent.name}")
         dirs.add((path.parent, match[2]))
+        mode = output("git", "ls-tree", head, "--", name).split(maxsplit=1)
+        if mode[:1] not in (["100644"], ["100755"]):
+            errors.append(f"expected a regular file: {name}")
         if status != "A":
             errors.append(f"expected new file: {name} ({status})")
         if not re.fullmatch(r"receipt[^/]*\.json", path.name) and path.name not in (
@@ -66,7 +71,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pr", type=int)
     parser.add_argument("--target", default="develop")
+    parser.add_argument("--receipt", type=Path, help="replay the structural check with recorded PR metadata")
     args = parser.parse_args()
-    result = check(args.pr, args.target)
+    if args.receipt:
+        metadata = json.loads(args.receipt.read_text())["submission"]
+    else:
+        metadata = json.loads(output("gh", "api", f"repos/HyperGAN/particle-sliders/pulls/{args.pr}"))
+    result = check(args.pr, args.target, metadata)
     print(json.dumps(result, indent=2, ensure_ascii=False))
     sys.exit(1 if result["errors"] else 0)
