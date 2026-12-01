@@ -30,7 +30,7 @@ Across the three training seeds, the mean gain was +0.143590 for piano (sample S
 
 ## Recommended recipe
 
-In completed comparisons, **nothing beat the default**. The eight-rate historical comparison establishes a selected rate for that saved collection. No A3 combination has finished held-out confirmation. Keep the existing selection pending evidence.
+For the tested Music3 strength settings, **nothing beat the default**. Keep the existing cell6 recipe and stock constant strength 1. On both first-stage training seeds, the best qualifying setting improved over the same-RAW default by 0.000000 for each concept. The required improvements were +0.060178 for Crisp Piano and +0.010000 for brightness. No setting advanced to the factorial or held-out stages. Neither third-seed baseline had an eligible caption for a paired comparison. [Piano decision](../receipts/A3/development-strength-piano.json) · [Brightness decision](../receipts/A3/development-strength-brightness.json)
 
 ## Native receipts
 
@@ -43,7 +43,9 @@ In completed comparisons, **nothing beat the default**. The eight-rate historica
 | A3 development | Whole-mix brightness current default | 1 | constant 0, 1 | +0.016106 | 1/8 pass |
 | A3 development | Whole-mix brightness current default | 2 | constant 0, 1 | -0.008331 | 3/8 pass |
 | A3 development | Whole-mix brightness current default | 3 | constant 0, 1 | -0.005389 | 0/8 pass |
-| A3 held-out | New recipe vs default | 1–3 planned | Unfrozen | Unmeasured | Unmeasured |
+| A3 development | A3-native-s2-music3-piano-strength | 1, 2 | positive stock grid and nominal-half timing | 0 gain over default on each seed | All tested alternatives vetoed |
+| A3 development | A3-native-s2-music3-brightness-strength | 1, 2 | positive stock grid and nominal-half timing | 0 gain over default on each seed | All tested alternatives vetoed |
+| A3 held-out | New recipe vs default | No survivor | — | Unmeasured | Unmeasured |
 
 Selected historical RAW SHA-256 `c5dfba5b751a3047c9dac8156408c6df5d41e353889eea40d108738f377da00e`. A clean replay through the pinned separator and descriptor returned exactly 0.6034013605442177 on the first historical OFF WAV. [Instrument replay](../receipts/A3/piano-instrument-replay.json)
 
@@ -82,13 +84,13 @@ Brightness seed 3 averaged −0.005389, and all eight captions failed the frozen
 
 ### Listening
 
-Held-out listening has zero trials. Direction, damage and recipe preference are unmeasured. The registered preference threshold is 15/20. The direction threshold is 10/12 per supported side, with at most one additional damage flag over baseline. Music3's released native gain range is [0,1]. Prespecify 12 trials with positive ON on the left and 12 with ON on the right per concept, and report the two orders separately. Negative native strength is unsupported.
+No candidate qualified for listening. There were zero direction trials, zero damage assessments and zero recipe-preference trials. The registered thresholds were 10/12 direction choices in each presentation order, at most one more damage flag than the baseline, and 15/20 recipe preferences.
 
 ## Interaction check
 
 verdict: n/a (no winner)
 
-Component and combined gains require a surviving recipe and held-out native outputs.
+Both first-stage strength searches stopped at zero gain over default. The factorial had no surviving component to combine.
 
 ## OFF and strength
 
@@ -113,9 +115,13 @@ Piano seed 2 gave the same stock choice. All three lower settings failed same-so
 
 On brightness seed 1, all three lower stock settings failed the frozen checks on the single eligible caption. This caption did provide an equal-dose timing comparison. With zero prefill, both paths applied 125 units across 250 cached predictions. The alternating schedule raised high-frequency power by 3.97 percentage points over OFF, while constant 0.5 lowered it by 1.35 points. The difference was +5.32 points at equal dose. Both outputs failed same-song continuity. Constant strength 1 remained the only qualifying stock setting. [Brightness seed 1 strength and applied gains](../receipts/A3/native-s2-music3-brightness-strength-s1.json)
 
+On brightness seed 2 the first eligible caption ruled out all three lower stock strengths and both scheduled paths. That timing pair had unequal totals, 84.5 and 125. The next eligible caption supplied the registered equal-dose follow-up. Both paths applied 125 units over 250 cached predictions. Alternating minus cached-constant high-frequency power was +1.69 percentage points, and both failed same-song continuity. With the timing question measured and both paths already disqualified, the third eligible caption required no alternate render. [Brightness seed 2 strength and traces](../receipts/A3/native-s2-music3-brightness-strength-s2.json)
+
+In total, 12 lower-stock outputs and 14 half-strength outputs from seven timing pairs reached finished native audio. All 26 failed at least one frozen check. Two brightness pairs realized equal timing budgets. None of the four piano pairs did. On the first eligible caption of each of the four RAWs tested at intermediate strengths, the 0, 0.5, 1 proxy sequence was nonmonotone. Three-seed monotonicity on a qualifying alternative remains unmeasured. [Piano screen](../receipts/A3/development-strength-piano.json) · [Brightness screen](../receipts/A3/development-strength-brightness.json)
+
 ## Secondary and transfer
 
-YuE2 main `b636ecd4fd909a7e0b06a77549706d21a7a5a3eb` also pins core 0.15.2 / PG0.11.1. Its published examples include Metal, Female and House, with a calculated 92 GiB full-length pipeline budget. I verified all 16 archived YuE2 FLACs across three rates and recomputed its historical four-case Crisp Piano comparison. Cell1 G1e-5 RAW64 led at +0.014078 on training seed 7. That session had weight EMA configured at 0.9 and exported RAW weights. It belongs to the historical comparison. No A3 transfer candidate has qualified. [YuE2 audit](../receipts/A3/retained-yue2.json) [YuE2 product](https://github.com/HyperGAN/yue2-particle-sliders/blob/b636ecd4fd909a7e0b06a77549706d21a7a5a3eb/README.md)
+YuE2 main `b636ecd4fd909a7e0b06a77549706d21a7a5a3eb` also pins core 0.15.2 / PG0.11.1. Its published examples include Metal, Female and House, with a calculated 92 GiB full-length pipeline budget. I verified all 16 archived YuE2 FLACs across three rates and recomputed its historical four-case Crisp Piano comparison. Cell1 G1e-5 RAW64 led at +0.014078 on training seed 7. That session had weight EMA configured at 0.9 and exported RAW weights. It belongs to the historical comparison. The development screen produced no winner for a new YuE2 transfer. [YuE2 audit](../receipts/A3/retained-yue2.json) [YuE2 product](https://github.com/HyperGAN/yue2-particle-sliders/blob/b636ecd4fd909a7e0b06a77549706d21a7a5a3eb/README.md)
 
 ## Tried and rejected
 
@@ -127,7 +133,7 @@ The legacy LM trainer's five retained sidecar verdicts do not measure the two pr
 
 The fresh one-factor tests changed **sampling strength on saved RAW32 adapters**. The stock sampler used constant strengths 0, 0.25, 0.5, 0.75 and 1. A separate timing test held prefill at zero and compared constant 0.5 on cached predictions with alternating 1 and 0. We recorded the actual length and sum of both traces before interpreting a timing difference. Every candidate used the same original decoder, caption, render seed and adapter as its comparator. A lower stock strength stopped on its first disqualifying caption. A passing setting required every baseline-eligible caption for that RAW.
 
-The 101 upstream ledger entries were screened for admissibility and relevance. The index identifies each proposal, branch, revision and producer verdict. The following counts describe that screening pool. [Candidate index](../receipts/A3/candidate-screen-development.json)
+The 101 upstream ledger entries were screened for admissibility and relevance. The index identifies each proposal, branch, revision and producer verdict. A final branch recheck found the same external entries and verdicts. [Candidate index](../receipts/A3/candidate-screen-development.json) · [Final branch and seat counts](../receipts/A3/candidate-screen-final.json)
 
 | Upstream seats | Entries | A3 evidence and remaining scope |
 | --- | ---: | --- |
@@ -140,4 +146,4 @@ Within each concept the strength arms reused the same frozen teacher cache, rank
 
 ## Open questions
 
-Both three-seed defaults are measured. Native strength comparisons continue on the first two seeds’ eligible captions. Held-out audio and listening require a qualifying candidate. The product's release CLI and separate scoped library use different RAW formats. The source RAW-v2 loader refused the scoped format. The research exporter preserved all 2,593 trainable tensors and 144 fixed alpha buffers on the pretrained host. On one 41-token native context, the released loader and scoped owner gave bitwise-identical hidden responses at strengths 0, 0.5 and 1. OFF matched the detached base, and ON changed the response. Waveform OFF equality is measured on each scored development caption. [Pretrained export](../receipts/A3/native-s0-music3-piano-s1-export.json) [Software and preflight evidence](../receipts/A3/scoped-software.json) See the [workstream journal](../journal/A3.md) for admission and validation evidence.
+The sparse baseline certificate leaves a three-seed paired strength estimate unavailable. The two equal-dose brightness gains occurred on outputs that failed same-song continuity. Whether either timing effect carries through to an acceptable song or a listener preference remains open. Alternative training recipes listed above have no native comparison in this cohort. [Research journal](../journal/A3.md)
