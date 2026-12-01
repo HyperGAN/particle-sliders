@@ -102,6 +102,16 @@ def main():
             for entry in entries:
                 if args.pr and entry["pr"] not in args.pr:
                     continue
+                if reference := entry.get("external_replay"):
+                    # Reassigned PRs retain the receiving owner's exact receipt bytes.
+                    # Their main receipts also bind a second independent execution.
+                    for path in entry["reproduced"]["receipts"].values():
+                        mirror = repo / path
+                        src = f"docs/research/receipts/{reference['workstream']}/{mirror.name}"
+                        blob = subprocess.check_output(["git", "show", f"{reference['commit']}:{src}"], cwd=repo)
+                        if mirror.read_bytes() != blob:
+                            raise ValueError(f"Receiving owner's receipt differs: {mirror.name}")
+                    continue
                 for tag in ("head", "main", "main-repeat", "main-5seed"):
                     if tag.split("-")[0] != side or tag.replace("-", "_") not in entry["reproduced"]["receipts"]:
                         continue
