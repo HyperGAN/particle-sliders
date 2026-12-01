@@ -7,3 +7,8 @@ See [the intake contract](intake/CONTRACT.md) to submit a new toy and [the routi
 Run `python scripts/research_ledger.py validate` at the repository root. After integrating ledger or journal changes, run `python scripts/research_ledger.py render` to regenerate the index.
 
 During parallel replays, use `python scripts/research_ledger.py validate --in-flight` to check partial ledgers. The renderer includes these records with their recorded verdict. The default validator and CI enforce the completion rule that every source PR has a final action.
+
+## Audits and protocols
+
+- Compare correct abstentions on missing evidence with unnecessary abstentions on answerable or altered prompts at two strengths of the same RAW adapter. [Tiny Aya paired abstention](tiny-aya-grounding-abstention.md)
+- Plan matched native teacher and student runs for measuring token overlap and rollout effects. [Native distillation comparisons](native-distillation-protocol.md)
