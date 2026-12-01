@@ -14,7 +14,7 @@ The prospective whispered-delivery proxy is one minus median normalized frame pe
 
 The Sleepy timing reference is one DiT-only, rank-8 RAW at update 64 of a 256-update horizon, seed 7, G 0.012, D 0.009000000000000001 and bank 0.03. Its original core is `52102e88c89056d7da44bf5df1b7d3ac28fe3ea9` with ParticleGAN 0.10.1. Its frozen cache SHA-256 is `db2ff2bda521f8d21a1695edf71b4ea3c73c19cb4994a78c2612468f671c0696`. Its RAW SHA-256 is `2f43ce750c03503a90a01423aa850d9b3c97edd6ca5e8ae515170546d655903e`. The current product uses core `b1f780decc516808cfd3019d5e5b674457161f86` and ParticleGAN 0.11.1. The historical eight learning-rate settings and the older RAW32 zero tie retain their original budgets and cohorts.
 
-The original four-utterance confirmation supplies A4 development evidence. It used one reference voice. The mean shifted-profile gain was +0.030016. Between-training-seed `sd_base` and the A4 held-out score remain unmeasured.
+The original four-utterance confirmation supplies A4 development evidence. It used one reference voice. The mean shifted-profile gain was +0.030016. On these four utterances, a second OFF render seed changed pacing by +0.07326 on average (mean absolute change 0.09231), the whisper proxy by −0.00284 (mean absolute change 0.04205) and WER by +0.02083. All sixteen fresh transcripts passed the 0.80 integrity line. Between-training-seed `sd_base` and the A4 held-out score remain unmeasured. [A4-native-s0-vox-asr](../receipts/A4/native-s0-vox-asr-s7.json)
 
 ## Recommended recipe
 
@@ -44,13 +44,15 @@ verdict: n/a (no winner)
 
 ## OFF and strength
 
-The original per-patch sidecars bind the two shifted schedules and constant to the same RAW. On the four development utterances, a new all-zero schedule reproduced every sample in the archived native OFF streams. The WAV containers differ only in the four-byte PEAK timestamp field. Sixteen fresh outputs reached native EOS, including the all-zero schedule, second-seed OFF, half strength and whispered stock-voice controls. [A4-native-s0-vox-controls](../receipts/A4/native-s0-vox-controls-s7.json) Four render seeds across different utterances do not estimate variation across training seeds.
+The original per-patch sidecars bind the two shifted schedules and constant to the same RAW. On the four development utterances, a new all-zero schedule reproduced every sample in the archived native OFF streams. The WAV containers differ only in the four-byte PEAK timestamp field. Sixteen fresh outputs reached native EOS, including the all-zero schedule, second-seed OFF, half strength and whispered stock-voice controls. [A4-native-s0-vox-controls](../receipts/A4/native-s0-vox-controls-s7.json) At zero, half and full strength the mean pacing changes were 0, +0.03808 and +0.03002. The aggregate ordering therefore failed the monotonicity check for this one trained RAW. The original full-strength effect also fell inside the observed absolute OFF seed variation. The whispered teacher increased the periodicity-based proxy on all four development utterances, with mean +0.17929 and mean WER increase +0.04167. Its instruction names the delivery, and its same-seed controls hold the speaker reference and words fixed. These are teacher measurements. [ASR, WAV hashes and per-case scores](../receipts/A4/native-s0-vox-asr-s7.json)
 
 ## Secondary and transfer
 
 Sophon requires its 32/32 physical placement and a live execution owner. Its captured RAW32 laughter comparison used a single utterance and an unqualified trait observer. The A4 two-GPU entry is separate from those earlier results. VoxCPM2 whispered delivery provides the second concept.
 
 ## Tried and rejected
+
+Five-seed CPU screens reproduced the synthetic strength frontier and target-deflation results. The strength toy missed an unmeasured protected direction. The target toy evaluated removing a prescribed nuisance direction from a synthetic teacher. Neither treatment has qualified on held-out speech. [Toy measurements](../receipts/A4/s1-promoted-toys.json)
 
 The archived constant and reversed schedules fell below the shifted reference on the four-utterance mean. The native cached-prefix CFP and CLABS gates had negative signed pacing gain against OFF in their own four-utterance study. Fitted S-PSR editing at RAW strength zero is outside A4's trained-slider route. [Product comparison](https://github.com/HyperGAN/voxcpm2-particle-sliders/blob/c117ec870f1b9d4faa06c22b6be6d59483ce977c/docs/sleepy-raw64-cached-prefix-heldout.json)
 
