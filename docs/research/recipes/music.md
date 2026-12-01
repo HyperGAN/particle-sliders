@@ -13,7 +13,7 @@ The documented Crisp Piano selection is cell6, G 1e-6, D 0.018000000000000002 an
 | Historical development | dev1 | 27101 | −0.017876 |
 | Historical development | dev1 | 27103 | +0.030124 |
 
-The equal-case mean is **+0.08936980775216061**. The instrument separates a piano estimate with HTDemucs 6-source and measures each local 20%–90% attack rise. Leakage from other instruments can move this score. The four cases share one trained adapter. Both concepts' three-seed `sd_base` and held-out means are unmeasured.
+The equal-case mean is **+0.08936980775216061**. The instrument separates a piano estimate with HTDemucs 6-source and measures each local 20%–90% attack rise. Leakage from other instruments can move this score. The four cases share one trained adapter. Both concepts' three-seed `sd_base` and held-out means are unmeasured. Applied to these same piano clips, the preregistered whole-mix brightness proxy changed by −0.036884, −0.017650, −0.002295 and +0.219081, respectively. The +0.040563 average is driven by the fourth case. This quantifies brightness spillover from Crisp Piano on the old panel. [Diagnostic receipt](../receipts/A3/retained-brightness.json)
 
 ## Recommended recipe
 
@@ -27,11 +27,11 @@ In completed comparisons, **nothing beat the default**. The eight-rate historica
 | A3 development | Scoped default, Crisp Piano and brightness | 1–3 planned | 0–1 | Unmeasured | Unmeasured |
 | A3 held-out | New recipe vs default | 1–3 planned | Unfrozen | Unmeasured | Unmeasured |
 
-Selected historical RAW SHA-256 `c5dfba5b751a3047c9dac8156408c6df5d41e353889eea40d108738f377da00e`. The original teacher tensor fingerprint is `2855fa3cb16bd6e507a5df5c1c84f8eae2537d136f685373828e64a75767bd6d`. The [retained audit](../receipts/A3/retained-piano.json) binds every selected OFF and ON waveform and all eight rate means.
+Selected historical RAW SHA-256 `c5dfba5b751a3047c9dac8156408c6df5d41e353889eea40d108738f377da00e`. The original teacher tensor fingerprint is `2855fa3cb16bd6e507a5df5c1c84f8eae2537d136f685373828e64a75767bd6d`. The [retained audit](../receipts/A3/retained-piano.json) binds every selected OFF and ON waveform and all eight rate means. The frozen LM scorer skipped all four historical ladders for missing matched positive-caption reference clips. It exited zero and wrote zero verdicts. [LM coverage](../receipts/A3/retained-lm.json)
 
 ### Listening
 
-Held-out listening has zero trials. Direction, damage and recipe preference are unmeasured. The registered preference threshold is 15/20. The direction threshold is 10/12 per supported side, with at most one additional damage flag over baseline. Music3's released native gain range is [0,1]. A negative-side direction trial is unsupported.
+Held-out listening has zero trials. Direction, damage and recipe preference are unmeasured. The registered preference threshold is 15/20. The direction threshold is 10/12 per supported side, with at most one additional damage flag over baseline. Music3's released native gain range is [0,1]. Prespecify 12 trials with positive ON on the left and 12 with ON on the right per concept, and report the two orders separately. Negative native strength is unsupported.
 
 ## Interaction check
 
@@ -53,4 +53,4 @@ The historical eight-rate bank contains 35 WAVs and one recorded native zero out
 
 ## Open questions
 
-The next scientific result is the current scoped default on three training seeds, followed by the frozen LM no-harm veto, a same-RAW strength comparison and held-out listening. The product's release CLI and separate scoped library use different RAW formats. A research export must pass exact state and action parity before it can supply any release-loader comparison. See the [workstream journal](../journal/A3.md) for admission and validation evidence.
+The next scientific result is the current scoped default on three training seeds, followed by the frozen LM no-harm veto, a same-RAW strength comparison and held-out listening. The product's release CLI and separate scoped library use different RAW formats. The research export passed exact state and hidden-action parity on a one-update CPU fixture. The source RAW-v2 loader refused the scoped format. A pretrained action and waveform comparison are still required. [Software and preflight evidence](../receipts/A3/scoped-software.json) See the [workstream journal](../journal/A3.md) for admission and validation evidence.
