@@ -17,7 +17,7 @@ None.
 
 ## Counts
 
-2 entries across 1 workstreams.
+2 entries across 1 workstream.
 
 | Verdict | Entries |
 |---|---:|

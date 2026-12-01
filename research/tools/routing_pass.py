@@ -39,6 +39,11 @@ def open_prs():
         page += 1
 
 
+def fingerprint(pr):
+    opening = [line.strip() for line in (pr["body"] or "").splitlines() if line.strip()][:4]
+    return pr["head"]["sha"], pr["base"]["ref"], pr["base"]["sha"], opening
+
+
 def candidates(prs, inventory, rows, checked):
     routed = {int(r["pr"]) for r in rows}
     pending, recheck = [], []
@@ -48,7 +53,7 @@ def candidates(prs, inventory, rows, checked):
             continue
         if n not in routed:
             pending.append(n)
-        elif checked.get(n) != head["sha"]:
+        elif checked.get(n) != fingerprint(pr):
             recheck.append(n)
     return sorted(pending), sorted(recheck)
 
@@ -110,7 +115,11 @@ def main():
     inventory = {int(r["pr"]): r["owner"] for r in csv.DictReader(lines, delimiter="\t")}
     with LOG.open() as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
-    checked = {e["pr"]: e["head_sha"] for e in map(json.loads, W2.read_text().splitlines())}
+    checked = {}
+    for e in map(json.loads, W2.read_text().splitlines()):
+        receipt = json.loads(Path(e["reproduced"]["receipt"]).read_text())
+        if receipt.get("submission"):
+            checked[e["pr"]] = fingerprint(receipt["submission"])
     prs = list(open_prs())
     pending, recheck = candidates(prs, inventory, rows, checked)
     overrides = dict(ref.split("=", 1) for ref in args.owner_ref)
@@ -122,7 +131,7 @@ def main():
             writer.writerows((*row, now) for row in changes)
     summary = {"open_prs": len(prs), "inventory": len(inventory),
                "handoff_exception": HANDOFF_PR, "unrouted": pending,
-               "recheck_heads": recheck, "reassignments": changes}
+               "recheck_submissions": recheck, "reassignments": changes}
     print(json.dumps(summary, indent=2))
     return int(bool(pending or recheck or (changes and not args.apply_reassignments)))
 

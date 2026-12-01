@@ -226,7 +226,9 @@ def render(entries):
     lines.extend(f"- {e['id']} — {cell(questions(e))}" for e in sorted(pending, key=lambda e: e["id"]))
     if not pending:
         lines.append("None.")
-    lines.extend(["", "## Counts", "", f"{len(entries)} entries across {len(grouped)} workstreams.",
+    entry_label = "entry" if len(entries) == 1 else "entries"
+    group_label = "workstream" if len(grouped) == 1 else "workstreams"
+    lines.extend(["", "## Counts", "", f"{len(entries)} {entry_label} across {len(grouped)} {group_label}.",
                   "", "| Verdict | Entries |", "|---|---:|"])
     counts = Counter(e["verdict"] for e in entries)
     lines.extend(f"| {v} | {counts[v]} |" for v in VERDICTS)

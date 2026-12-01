@@ -1,10 +1,11 @@
 import unittest
 
-from routing_pass import candidates, transfers
+from routing_pass import candidates, fingerprint, transfers
 
 
-def pull(number, ref, sha="a"):
-    return {"number": number, "head": {"ref": ref, "sha": sha}}
+def pull(number, ref, sha="a", body="", base="develop"):
+    return {"number": number, "head": {"ref": ref, "sha": sha},
+            "base": {"ref": base, "sha": "c"}, "body": body}
 
 
 class RoutingTests(unittest.TestCase):
@@ -12,7 +13,10 @@ class RoutingTests(unittest.TestCase):
         prs = [pull(407, "old"), pull(409, "reviewed"), pull(410, "new-head"), pull(411, "handoff"),
                pull(413, "goal/coordinator"), pull(414, "new"), pull(415, "inventoried")]
         rows = [dict(pr="409"), dict(pr="410")]
-        self.assertEqual(candidates(prs, {415: "R1"}, rows, {409: "a", 410: "b"}), ([414], [410]))
+        saved = {409: fingerprint(prs[1]), 410: fingerprint(pull(410, "new-head", "b"))}
+        self.assertEqual(candidates(prs, {415: "R1"}, rows, saved), ([414], [410]))
+        changed = [pull(409, "reviewed", body="edited header"), pull(410, "new-head", "b", base="main")]
+        self.assertEqual(candidates(changed, {}, rows, saved), ([], [409, 410]))
 
     def test_last_owner_and_duplicate_decisions(self):
         def source(owner, target):
