@@ -91,7 +91,8 @@ def seed_metrics(toy, pr, seed):
                 for key, value in metrics.items()}
     if pr == 393:
         return {f"cos{cos}_{world}_{key}": arm[key] for cos in toy.COSS
-                for world, arm in toy._gate(seed, cos).items() for key in ("abs_stat", "ref_stat")}
+                for world, arm in toy._gate(seed, cos).items() if isinstance(arm, dict)
+                for key in ("abs_stat", "ref_stat")}
     if pr == 400:
         return {f"rank{r}_{key}": value for r in toy.RANKS for key, value in toy._cell(seed, r).items()}
 
