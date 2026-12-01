@@ -1,0 +1,115 @@
+"""CLI checks on isolated ledgers and incoming submissions. Uses the standard library."""
+import copy
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+SCRIPT = Path(__file__).resolve().parents[2] / "scripts/research_ledger.py"
+
+
+class LedgerTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.path = self.root / "docs/research/ledger/R1.jsonl"
+        self.path.parent.mkdir(parents=True)
+        receipt = "docs/research/receipts/R1/12-head.json"
+        self.dump(self.root / receipt, {"junit": {"tests": 1, "skipped": 0}})
+        self.entry = {
+            "id": "R1-12", "workstream": "R1", "pr": 12, "head_sha": "a" * 40,
+            "claim": "The planted ordering holds.", "verdict": "proven", "seat": "collection",
+            "admissibility": "admissible", "applications": ["image"], "disposition": "ledger_only",
+            "pr_action": "close", "reproduced": {"at_head": "pass", "on_main": "not_run",
+                "seeds": [0, 1, 2, 3, 4], "metric": "paired gap", "threshold": "positive on all seeds",
+                "values": {"gap": [1] * 5}, "receipt": receipt}
+        }
+        self.dump(self.path, self.entry)
+
+    @staticmethod
+    def dump(path, obj):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(obj) + "\n")
+
+    def call(self, *args):
+        return subprocess.run([sys.executable, str(SCRIPT), *args], cwd=self.root,
+                              capture_output=True, text=True)
+
+    def test_valid(self):
+        run = self.call("validate")
+        self.assertEqual(run.returncode, 0, run.stderr)
+
+    def test_invalid_fields_and_evidence(self):
+        for field, invalid in (("claim", None), ("seat", "bad"), ("admissibility", "bad"),
+                               ("verdict", "yes"), ("applications", ["film"]), ("disposition", "keep"),
+                               ("pr_action", "keep_open"), ("reproduced.receipt", "missing.json"),
+                               ("workstream", "R2"), ("head_sha", "abc"), ("id", "incoming-20260101-toy")):
+            with self.subTest(field=field):
+                value = copy.deepcopy(self.entry)
+                if field == "claim":
+                    del value[field]
+                elif field == "reproduced.receipt":
+                    value["reproduced"]["receipt"] = invalid
+                else:
+                    value[field] = invalid
+                self.path.write_text(json.dumps(self.entry) + "\n" + json.dumps(value) + "\n")
+                run = self.call("validate")
+                self.assertEqual(run.returncode, 1)
+                self.assertIn("R1.jsonl:2:", run.stderr)
+                self.assertNotIn("duplicate id", run.stderr)
+
+    def test_distinct_run_receipts(self):
+        r = self.entry["reproduced"]
+        r.update(on_main="pass", receipts={"head": r["receipt"], "main": r["receipt"]})
+        self.dump(self.path, self.entry)
+        self.assertIn("distinct receipts", self.call("validate").stderr)
+        r["receipts"]["main"] = r["receipt"].replace("head", "main")
+        self.dump(self.root / r["receipts"]["main"], {"junit": {"tests": 1, "skipped": 1}})
+        self.dump(self.path, self.entry)
+        self.assertIn("skip-only", self.call("validate").stderr)
+
+    def test_duplicate_id(self):
+        with self.path.open("a") as f:
+            print(json.dumps(self.entry), file=f)
+        self.assertIn("R1.jsonl:2: duplicate id", self.call("validate").stderr)
+
+    def test_incoming_receipt_and_location(self):
+        folder = self.root / "research/incoming/20261201-toy"
+        entry = folder / "entry.json"
+        self.entry.update(workstream="incoming", id="incoming-20261201-toy", pr=None, head_sha=None,
+                          pr_action="none")
+        self.entry["reproduced"]["receipt"] = "receipt-head.json"
+        self.dump(folder / "receipt-head.json", {"junit": {"tests": 1, "skipped": 0}})
+        self.dump(entry, self.entry)
+        run = self.call("validate", str(entry))
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.dump(self.path, self.entry)
+        self.assertEqual(self.call("validate", str(self.path)).returncode, 1)
+        self.entry["reproduced"]["receipt"] = "docs/research/receipts/R1/12-head.json"
+        self.dump(entry, self.entry)
+        self.assertIn("receipt", self.call("validate", str(entry)).stderr)
+
+    def test_render_counts_once_and_reads_boundary_question(self):
+        e = copy.deepcopy(self.entry)
+        e.update(id="R2-13", pr=13, workstream="R2", seat="judge", admissibility="needs_mikkel")
+        self.dump(self.path.with_name("R2.jsonl"), e)
+        journal = self.root / "docs/research/journal/R2.md"
+        journal.parent.mkdir()
+        journal.write_text("# R2\n\nasks:\n- R2-13 Can this audit change the critic shape?\n\n## Log\n")
+        run = self.call("render")
+        self.assertEqual(run.returncode, 0, run.stderr)
+        first = self.path.with_name("README.md").read_text()
+        self.assertEqual(first.count("| R1-12 |"), 1)
+        self.assertEqual(first.count("| R2-13 |"), 1)
+        self.assertIn("2 entries across 2 workstreams", first)
+        self.assertIn("Can this audit change the critic shape?", first)
+        self.assertEqual(self.call("render").returncode, 0)
+        self.assertEqual(self.path.with_name("README.md").read_text(), first)
+
+
+if __name__ == "__main__":
+    unittest.main()
