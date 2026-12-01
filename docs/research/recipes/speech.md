@@ -34,7 +34,7 @@ Every row below is development on historical RAW64 at seed 7. Each mean gives fo
 | Development | Second OFF render seed | +0.073263 | 4/4 | 0.020833 | 0.95762 |
 | Development | Whispered teacher with slider OFF | +0.072586 | 4/4 | 0.041667 | 0.93858 |
 
-The same-seed whispered teacher decreased average speaker cosine by 0.01904 relative to the second-seed OFF comparison. Calibration on independent speakers is still needed to interpret this difference. [A4-native-s0-vox-speaker](../receipts/A4/native-s0-vox-speaker-s7.json)
+The same-seed whispered teacher decreased average speaker cosine by 0.01904 relative to the second-seed OFF comparison. All four teacher pairs exceeded the separately calibrated speaker line of 0.67452. Their minimum cosine was 0.93055. [A4-native-s0-vox-speaker](../receipts/A4/native-s0-vox-speaker-s7.json)
 
 Two historical training seeds have RAW64 results on the same earlier development utterances at constant strength 1.0. Mean pacing gain was +0.01563 at seed 7 and zero at seed 11723, with identical OFF audio. The sample SD of 0.01105 describes those two unit-strength results. The three-seed spread of the shifted default remains open. [A4-native-s0-vox-retained-unit64-two-seeds](../receipts/A4/retained-s0-vox-unit64-two-seeds.json)
 
@@ -60,7 +60,7 @@ The original per-patch sidecars bind the two shifted schedules and constant to t
 
 ## Secondary and transfer
 
-Sophon requires its 32/32 physical placement and a live execution owner. Its captured RAW32 laughter comparison used a single utterance and an unqualified trait observer. At an actual A4 admission under ordered leases on both cards, free memory was 46,563 and 39,909 MiB. The mandatory weights alone require at least 34,915 and 35,959 MiB. Keeping the live free floor of 5,120 MiB left GPU1 short by 1,170 MiB before any workspace or KV cache. Sophon was infeasible in this window. No waveform was generated. VoxCPM2 whispered delivery provides the alternate transfer concept. [A4-native-s0-sophon-twogpu](../receipts/A4/native-s0-sophon-twogpu.json)
+Sophon requires its 32/32 physical placement and a live execution owner. Its captured RAW32 laughter comparison used a single utterance and an unqualified trait observer. At an actual A4 admission under ordered leases on both cards, free memory was 46,563 and 39,909 MiB. The mandatory weights alone require at least 34,915 and 35,959 MiB. Keeping the live free floor of 5,120 MiB left GPU1 short by 1,170 MiB before any workspace or KV cache. Sophon was infeasible in this window. No waveform was generated. VoxCPM2 whispered delivery provides the alternate transfer concept. Two native training rows fix the utterance, noise seed and bundled speaker within each neutral/whisper pair. The positive instruction is ‘whispered, breathy voice’. [Matched teacher registration](https://github.com/HyperGAN/voxcpm2-particle-sliders/blob/a5e2d9a3e8a3f4c2c05ed2b646fe6215d5f8e07e/research/goal-A4/panels/whisper-targets.json) [A4-native-s0-sophon-twogpu](../receipts/A4/native-s0-sophon-twogpu.json)
 
 ## Tried and rejected
 
