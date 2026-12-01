@@ -1230,7 +1230,7 @@
       }
     }
   },
-  "notes": "The four comparisons use training seed 7 and matched utterances. A different render seed measures noise. WER is an absolute fraction. The whisper-teacher row changes the text delivery instruction with the same bundled speaker, expected words, RAW OFF and noise. It measures the teacher, not a trained whispered slider. Speaker cosines remain unmeasured in this receipt.",
+  "notes": "The four comparisons use training seed 7 and matched utterances. A different render seed measures noise. WER is an absolute fraction. The whisper-teacher row changes the text delivery instruction with the same bundled speaker, expected words, RAW OFF and noise. It measures the delivery of the teacher. Speaker cosines remain unmeasured in this receipt.",
   "observer_file_sha256": "12532170155ed4b4285dbfc04d3e8f2b77089182df711cbb8d6d7fb42af32b51",
   "observer_peaks": {
     "nvml_mib": 586,
