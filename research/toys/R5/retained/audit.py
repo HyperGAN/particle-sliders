@@ -11,6 +11,7 @@ import re
 import shlex
 import subprocess
 import sys
+import time
 
 import numpy as np
 from scipy.stats import spearmanr
@@ -85,7 +86,8 @@ def summary(source, vibe, rows, details):
                 lo, hi = np.quantile(samples, (0.025, 0.975))
                 flag = feature not in exempt and (lo > 0 or hi < 0)
                 c2[feature][arm] = dict(mean=estimate, interval95=[lo, hi],
-                                        scenes=counts, flag=bool(flag))
+                                        scenes=counts, contributing_scored_options=(within_count if arm == "chosen_minus_other" else candidates),
+                                        flag=bool(flag))
                 if flag:
                     directions.add(1 if estimate > 0 else -1)
         for direction in sorted(directions):
@@ -190,23 +192,32 @@ def main():
                 repo_sha=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
                 pr_head_sha=None, test_file=None, seeds=[], junit=None, exit_code=0,
                 started_at=STARTED, env=dict(python=platform.python_version(), device="cpu",host=platform.node()))
-    def save(check, measurements):
-        log = json.dumps(measurements, sort_keys=True, allow_nan=False)
-        result = base | dict(check=check, metrics=measurements,
-                             log_sha256=sha256(log.encode()).hexdigest(),
-                             notes="Log digest covers canonical sorted JSON of metrics. Runtime-manifest digests identify the retained data independently of the inventory checkout.")
+    reports = {"inventory": dict(
+        tracked_json_count=len(tracked), tracked_collection_files=progress,
+        tracked_collection_count=len(progress), tracked_bound_judgments=judgments,
+        retained_manifest_count=len(all_runs),
+        runs={s: {k: v for k, v in x.items() if k not in ("c1", "c2", "c3", "c4")}
+              for s, x in all_runs.items()})}
+    for check in ("c1", "c2", "c3", "c4"):
+        reports[check] = {s: x[check] for s, x in all_runs.items()}
+    hashes = {k: sha256(json.dumps(v, sort_keys=True, allow_nan=False).encode()).hexdigest()
+              for k, v in reports.items()}
+    # Each inventory/check receipt below describes the same read-only command.
+    # This is the command's entire stdout log, including its final newline.
+    log = [f"{product} {check} {value}" for check, value in hashes.items()]
+    stdout = "\n".join(log) + "\n"
+    print(stdout, end="")
+    seconds = round(time.monotonic() - START_TIME, 3)
+    for check, measurements in reports.items():
+        result = base | dict(check=check, metrics=measurements, metrics_sha256=hashes[check],
+                             log_sha256=sha256(stdout.encode()).hexdigest(), log_tail=log,
+                             wall_seconds=seconds, inventory=f"retained-{product}-inventory.json",
+                             notes="Runtime data are identified by the inventory's manifest and media digests. The inventory_commit identifies the separate scanned product checkout.")
         file = args.output / f"retained-{product}-{check}.json"
-        file.write_text(json.dumps(result, sort_keys=True, indent=2, allow_nan=False)+"\n")
-    save("inventory",dict(tracked_json_count=len(tracked),tracked_collection_files=progress,
-                          tracked_collection_count=len(progress),tracked_bound_judgments=judgments,
-                          retained_manifest_count=len(all_runs),
-                          runs={s:{k:v for k,v in x.items() if k not in ("c1","c2","c3","c4")}
-                                for s,x in all_runs.items()}))
-    for check in ("c1","c2","c3","c4"):
-        save(check, {s:x[check] for s,x in all_runs.items()})
-    print(product, {s:(x["admitted"],x["scored_options"]) for s,x in all_runs.items()})
+        file.write_text(json.dumps(result, sort_keys=True, indent=2, allow_nan=False) + "\n")
 
 
 if __name__ == "__main__":
+    START_TIME = time.monotonic()
     STARTED = datetime.now(timezone.utc).isoformat()
     main()
