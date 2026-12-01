@@ -70,7 +70,8 @@ def check_runs(entry, path, incoming):
     require(isinstance(run.get("seeds"), list) and all(type(s) is int for s in run["seeds"]),
             "seeds must be an array of integers")
     require(isinstance(run.get("values"), dict), "values must be an object")
-    require(words(run.get("threshold")), "missing threshold")
+    if incoming or entry["verdict"] != "not_validated":
+        require(words(run.get("threshold")), "missing threshold")
     if entry["verdict"] == "not_validated":
         require(run["at_head"] == "not_run", "not_validated requires at_head not_run")
         if entry["pr"] is not None:
@@ -97,7 +98,7 @@ def check_runs(entry, path, incoming):
                 "incoming entry needs its own run, per-seed values and at least five seeds")
 
 
-def validate_entry(entry, path):
+def validate_entry(entry, path, in_flight):
     require(isinstance(entry, dict), "expected a JSON object")
     missing = REQUIRED.difference(entry)
     require(not missing, "missing fields: " + ", ".join(sorted(missing)))
@@ -126,7 +127,8 @@ def validate_entry(entry, path):
                     "invalid non-PR head_sha")
     require(words(entry["claim"]), "empty claim")
     for key, choices in (("seat", SEATS), ("admissibility", ADMISSIBILITY), ("verdict", VERDICTS),
-                         ("disposition", DISPOSITIONS), ("pr_action", ACTIONS)):
+                         ("disposition", DISPOSITIONS),
+                         ("pr_action", ACTIONS + (["keep_open"] if in_flight and not incoming else []))):
         member(entry[key], choices, key)
     apps = entry["applications"]
     require(isinstance(apps, list) and all(a in APPLICATIONS for a in apps), "invalid applications")
@@ -144,7 +146,7 @@ def validate_entry(entry, path):
     check_runs(entry, path, incoming)
 
 
-def read_entries(paths):
+def read_entries(paths, in_flight=False):
     result, errors, seen = [], [], set()
     for path in paths:
         try:
@@ -158,7 +160,7 @@ def read_entries(paths):
             for number, row in rows:
                 try:
                     entry = json.loads(row)
-                    validate_entry(entry, resolved)
+                    validate_entry(entry, resolved, in_flight)
                     require(entry["id"] not in seen, f"duplicate id: {entry['id']}")
                     seen.add(entry["id"])
                     result.append(entry)
@@ -233,13 +235,16 @@ def render(entries):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
-    actions.add_parser("validate").add_argument("paths", nargs="*", type=Path)
+    validate = actions.add_parser("validate")
+    validate.add_argument("paths", nargs="*", type=Path)
+    validate.add_argument("--in-flight", action="store_true",
+                          help="allow open source PRs during a workstream replay")
     actions.add_parser("render")
     args = parser.parse_args()
     paths = sorted(LEDGER.glob("*.jsonl"))
     if args.action == "validate":
         paths = args.paths or paths + sorted(INCOMING.glob("*/entry.json"))
-    entries, errors = read_entries(paths)
+    entries, errors = read_entries(paths, args.action == "render" or args.in_flight)
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1

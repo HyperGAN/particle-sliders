@@ -72,6 +72,14 @@ class LedgerTests(unittest.TestCase):
         self.dump(self.path, self.entry)
         self.assertIn("skip-only", self.call("validate").stderr)
 
+    def test_in_flight_pr_can_be_previewed_before_completion(self):
+        self.entry.update(pr_action="keep_open", verdict="not_validated", notes="Replay pending.")
+        self.entry["reproduced"].update(at_head="not_run", receipt=None)
+        self.dump(self.path, self.entry)
+        self.assertEqual(self.call("validate").returncode, 1)
+        self.assertEqual(self.call("validate", "--in-flight").returncode, 0)
+        self.assertEqual(self.call("render").returncode, 0)
+
     def test_duplicate_id(self):
         with self.path.open("a") as f:
             print(json.dumps(self.entry), file=f)

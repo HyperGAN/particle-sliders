@@ -1,6 +1,6 @@
 # Submit a paper test
 
-Open one pull request against `develop` for one claim. The branch policy for this batch is to retain `develop`. See the [W0 policy entry](../ledger/W0.jsonl) when the workstreams land.
+Open one pull request against `develop` for one claim. The branch policy for this batch is to retain `develop`. The [W0 policy entry](https://github.com/HyperGAN/particle-sliders/blob/331e606e163e5ae13560fb176bb06ed201d1957a/docs/research/ledger/W0.jsonl) records the decision and the conditions for any future retirement.
 
 Start the PR body with four lines giving the claim in one sentence, verdict, landing seat and admissibility. Put the evidence and discussion below. [Paper-test PR template](../../../.github/PULL_REQUEST_TEMPLATE/paper-test.md).
 
@@ -21,3 +21,9 @@ From the repository root run `python scripts/research_ledger.py validate researc
 W2 reviews the base, directory, added files, PR opening lines, ledger, formulation boundary and, for eligible submissions, the repeat and mutation checks. W2 records the outcome at the reviewed head and assigns one workstream in [routing.tsv](routing.tsv). That owner evaluates the scientific finding. A failed intake check leaves the original PR open. Inventory reassignments append another routing row, with the last row determining the owner.
 
 Central `goal/<ID>-*` and product `research/goal-<ID>-*` PRs belong to their workstream and are exempt. The original handoff #411 and its integration PR #413 are coordination documents.
+
+## Run a routing pass
+
+Fetch the base and the workstreams' `goal/*-ledger` refs, then run `python research/tools/routing_pass.py`. During this batch use `--inventory-ref abffb064f9263393e908577e3cdc576916cfff4e` for the handoff snapshot. The command paginates open PRs, compares live heads with intake receipts, and reads each owner's ledger. Review its proposed transfers and apply them with `--apply-reassignments`. For a simultaneous workstream with a verified local commit, `--owner-ref ID=REF` pins its source for the pass.
+
+For each new paper or changed head, fetch its PR head and base. Run `python research/tools/check_intake.py NUMBER --target develop` and keep its output with the reviewed SHA. Inspect the opening fields against the entry, run the ledger validator at the PR checkout, and run the eligible toy twice with the mutation check as described above. Rewrite `W2-NUMBER` on recheck. Commit routing, evidence, journal and regenerated index on W2's branch and submit updates through a develop-targeted PR. Record the UTC time of each four-hour pass in the W2 journal.
