@@ -117,6 +117,7 @@ def trial(e, root, compare, outputs, admissions, attempts):
     if "admission" in progress:
         raise ValueError("this adapter is scoped to the fixed-cutoff 2026-11-27 runs")
     chosen = set()
+    conflicting_outputs = set()
 
     def join(row, scene, run):
         before, on = (e.verify(row[k]) for k in ("off", "on"))
@@ -130,7 +131,12 @@ def trial(e, root, compare, outputs, admissions, attempts):
             compare.add(run, role, e.matches(ids, role, value))
         compare.add(run, "broken_drawing (tile aggregation)", ())
         if before != on and len(e.matches((before, on), "effect", row["effect"])) == 1:
-            outputs[on] = {"effect": row["effect"], "group": scene}
+            point = {"effect": row["effect"], "group": scene, "reference": row["case"]}
+            if on in outputs and outputs[on] != point:
+                conflicting_outputs.add(on)
+                del outputs[on]
+            if on not in conflicting_outputs:
+                outputs[on] = point
         return before, on
 
     for record in progress["attempts"]:
@@ -200,6 +206,7 @@ def trial(e, root, compare, outputs, admissions, attempts):
         "attempts": len(progress["attempts"]),
         "kept": len(chosen),
         "historical_cutoff": 0.35,
+        "conflicting_output_references_excluded": len(conflicting_outputs),
         "cutoff_source": "21c16926d13d99966f530188508fffc5870d48d0 image_workflow.py (local launch source)",
     }
 

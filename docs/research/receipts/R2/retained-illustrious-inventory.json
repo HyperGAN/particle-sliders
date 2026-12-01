@@ -7,6 +7,7 @@
     "collections": [],
     "image_trial": {
       "attempts": 56,
+      "conflicting_output_references_excluded": 0,
       "cutoff_source": "21c16926d13d99966f530188508fffc5870d48d0 image_workflow.py (local launch source)",
       "historical_cutoff": 0.35,
       "kept": 17
@@ -14,12 +15,13 @@
   },
   "junit": null,
   "kind": "retained",
-  "log_sha256": "fc138622719ee60a7e09efd9d75c8b95c1937b5069ed7fa54e1fc8ba157af2fe",
+  "log_sha256": "b73ea08ff9fe4e5adf401c6037fcd40322adb11de3a34375fe9624312c7c5af1",
   "metrics": {
     "details": {
       "collections": [],
       "image_trial": {
         "attempts": 56,
+        "conflicting_output_references_excluded": 0,
         "cutoff_source": "21c16926d13d99966f530188508fffc5870d48d0 image_workflow.py (local launch source)",
         "historical_cutoff": 0.35,
         "kept": 17

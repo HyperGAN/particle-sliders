@@ -7,6 +7,7 @@
     "collections": [],
     "image_trial": {
       "attempts": 24,
+      "conflicting_output_references_excluded": 0,
       "cutoff_source": "21c16926d13d99966f530188508fffc5870d48d0 image_workflow.py (local launch source)",
       "historical_cutoff": 0.35,
       "kept": 24
@@ -14,9 +15,15 @@
   },
   "junit": null,
   "kind": "retained",
-  "log_sha256": "a14cb9b839a6b49c607a49e91fe13d80adab627dd7fc973285472ca809b86a53",
+  "log_sha256": "3b890aef86f59940b5c3c730b2cf1a10b2058809dee67b3acd5b80cbbc1a377b",
   "metrics": {
-    "correction": null,
+    "correction": {
+      "gain": 0.09065652188403522,
+      "reference": "retained per-case product score (includes effect)",
+      "rho_corrected": 0.5593889641121429,
+      "rho_raw": 0.46873244222810767,
+      "validation": "leave-one-scene-out"
+    },
     "factors": [
       {
         "bootstrap95": [
