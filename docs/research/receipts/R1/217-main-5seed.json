@@ -1,0 +1,95 @@
+{
+  "body_version": "0.10.1",
+  "command": "cd /tmp/ps411-r1/wmain && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R1/research/toys/R1 R1_METRICS=/tmp/ps411-r1/run/217-main-5seed.metrics nice -n 10 timeout 1800 /tmp/ps411-r1/main/bin/python -m pytest -q -s packages/particle-sliders-core/tests/test_opsd_no_privilege_control.py -p no:cacheprovider -p replay_observer --junitxml=/tmp/ps411-r1/run/217.xml",
+  "env": {
+    "core": "0.15.5",
+    "device": "cpu",
+    "head_pin": "0.9.5",
+    "host": "pop-os",
+    "particlegan": "0.12.0",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "exit_code": 0,
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "kind": "main",
+  "log_sha256": "cca66c1f5708f5d5215c018e9c9d5826b224fdbba36bbd6a627e20ebee9e9bd6",
+  "log_tail": ".\n1 passed in 538.64s (0:08:58)",
+  "metrics": {
+    "no_privilege": [
+      0.5773333333333333,
+      0.605,
+      0.5063333333333333,
+      0.6346666666666667,
+      0.5633333333333334
+    ],
+    "privileged": [
+      0.8873333333333333,
+      0.7726666666666666,
+      0.6916666666666667,
+      0.879,
+      0.883
+    ],
+    "recovered": [
+      0.18918918918918898,
+      0.36649874055415615,
+      0.008912655971479704,
+      0.37189374464438746,
+      0.1103896103896103
+    ],
+    "reversed": [
+      0.20266666666666666,
+      0.21866666666666668,
+      0.26866666666666666,
+      0.21666666666666667,
+      0.202
+    ],
+    "shuffled": [
+      0.6846666666666666,
+      0.48933333333333334,
+      0.5666666666666667,
+      0.5153333333333333,
+      0.5073333333333333
+    ],
+    "unsteered": [
+      0.505,
+      0.508,
+      0.5046666666666666,
+      0.49,
+      0.5236666666666667
+    ]
+  },
+  "metrics_layout": "Each array is in observed_seeds order. Slash-separated keys address the historical return object; tuple indices follow the pinned source.",
+  "observations_sha256": "c15be1c202e4ae29dad845a99b8b1e231e28756875369a6ba54d36fc5e69bc18",
+  "observed_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "observer_sha256": "dcb2710e822882e397cb91376712339e086185614609f054f907ffc1b88af026",
+  "pr": 217,
+  "pr_head_sha": "e1555859e07944c21ff0b4ccc04b1374cd4288ff",
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "run": "main-5seed",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "seeds_widened_from": 3,
+  "source_sha256": "d79de68259a8ac0abf28ff85247d17a6fba794415be58658281f3bc7bb6596fe",
+  "started_at": "2026-12-01T15:31:53.132232+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_opsd_no_privilege_control.py",
+  "wall_seconds": 830.577,
+  "widening": "Only change the literal for seed in (0, 1, 2) or for seed in range(3) to for seed in range(5); for #317 change SEEDS = range(4) to SEEDS = range(5).",
+  "workstream": "R1"
+}
