@@ -77,9 +77,17 @@ def main():
                     trace = trace.tb_next
                 line = args.test_file.read_text().splitlines()[trace.tb_lineno - 1]
                 failures[test] = str(exc) or line.strip()
-        results[str(seed)] = {"tested": len(tests), "failed": failures}
-    args.output.write_text(json.dumps(results, indent=2, sort_keys=True) + "\n")
-    print(json.dumps(results, sort_keys=True))
+        # These three extensions expose all asserted measurements through a single seed-only function.
+        experiment = scope.get("run_pair") or scope.get("run_seed")
+        raw = experiment(scope["selected_seed"])
+        results[str(seed)] = {"tested": len(tests), "failed": failures, "readout": raw}
+    args.output.write_text(
+        json.dumps(
+            results, indent=2, sort_keys=True, default=lambda value: value.tolist()
+        )
+        + "\n"
+    )
+    print(json.dumps(results, sort_keys=True, default=lambda value: value.tolist()))
 
 
 if __name__ == "__main__":

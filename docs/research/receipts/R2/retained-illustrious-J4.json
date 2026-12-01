@@ -1,0 +1,42 @@
+{
+  "check": "J4",
+  "command": "python research/toys/R2/retained/audit.py illustrious --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R2/illustrious-xl-particle-sliders --output docs/research/receipts/R2",
+  "exit_code": 0,
+  "files_read": 4902,
+  "input_scope": {
+    "collections": [],
+    "image_trial": {
+      "attempts": 56,
+      "cutoff_source": "21c16926d13d99966f530188508fffc5870d48d0 image_workflow.py (local launch source)",
+      "historical_cutoff": 0.35,
+      "kept": 17
+    }
+  },
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "7889e92811de6c299e9bc9d2fa3b605cbea9fecfa01175f707607363301e3941",
+  "metrics": {
+    "measured_comparison": false,
+    "model": "iid draws from empirical OFF readings; proxy for case null",
+    "observed_k_ratios": [],
+    "passes": false,
+    "settings": [
+      {
+        "attempts": 56,
+        "cutoff": 0.35,
+        "distinct_off": 56,
+        "k": 3,
+        "null_tail": 0.0,
+        "relaxed": false
+      }
+    ]
+  },
+  "notes": "Product commit identifies inspected checkout. Historical runs bind by their own hashed inputs. No network or model calls.",
+  "pr": null,
+  "product_commit": "636b10fe050aaefba789b56cbdc1ead124c94576",
+  "product_repo": "https://github.com/HyperGAN/illustrious-xl-particle-sliders.git",
+  "relative_paths_and_file_bytes_manifest_sha256": "382de9d79df77ca7a27797605a19e9f107ceebb54d871dd93f56899fda6bd827",
+  "repo_sha": "636b10fe050aaefba789b56cbdc1ead124c94576",
+  "verified_media_set_sha256": "01fadc0d91c9229e5271f15fca89dda035415ceca1fd94cda8dae56c3dbf8f56",
+  "workstream": "R2"
+}
