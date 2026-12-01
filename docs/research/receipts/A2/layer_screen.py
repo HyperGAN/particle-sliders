@@ -5,6 +5,7 @@ import json
 import os
 import subprocess
 import tempfile
+from xml.etree import ElementTree as ET
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -54,7 +55,6 @@ def toys(interpreter):
                 dst.write_bytes(subprocess.check_output(["git", "show", commit + ":" + path]))
             metrics = root / "metrics"
             metrics.mkdir()
-            import xml.etree.ElementTree as ET
             junit = root / "junit.xml"
             cmd = [interpreter, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-o",
                    "addopts=", "-o", "markers=research: optional research", "--junitxml", str(junit),
