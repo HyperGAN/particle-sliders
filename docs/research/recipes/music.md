@@ -123,6 +123,21 @@ The historical eight-rate bank contains 35 WAVs and one recorded native zero out
 
 The legacy LM trainer's five retained sidecar verdicts do not measure the two prospective Music3 concepts.
 
+### What reached native audio
+
+The fresh one-factor tests changed **sampling strength on saved RAW32 adapters**. The stock sampler used constant strengths 0, 0.25, 0.5, 0.75 and 1. A separate timing test held prefill at zero and compared constant 0.5 on cached predictions with alternating 1 and 0. We recorded the actual length and sum of both traces before interpreting a timing difference. Every candidate used the same original decoder, caption, render seed and adapter as its comparator. A lower stock strength stopped on its first disqualifying caption. A passing setting required every baseline-eligible caption for that RAW.
+
+The 101 upstream ledger entries were screened for admissibility and relevance. The index identifies each proposal, branch, revision and producer verdict. The following counts describe that screening pool. [Candidate index](../receipts/A3/candidate-screen-development.json)
+
+| Upstream seats | Entries | A3 evidence and remaining scope |
+| --- | ---: | --- |
+| Collection, targets, architecture, LR and budget | 33 + 12 + 10 + 1 | The fresh runs used fixed teachers, target construction, rank-8 initialization, rates and update budget. Alternative training recipes remain unmeasured on these panels. The eight-rate historical audit used a different seed and ParticleGAN version. |
+| Gate, judge, removal | 21 + 11 + 1 | The previously frozen lyric and same-song checks ran on finished audio. Alternative gates, judges and removal methods remain unmeasured. |
+| Merge, export | 7 + 3 | All six single adapters passed loader equivalence. Comparative effects of rack merging or alternate exports remain unmeasured. |
+| Strength | 2 | A strength-frontier toy was rerun on five CPU seeds. A YuE2 strength entry was screened and historical YuE2 audio was audited. The native Music3 measurements above test the product's stock and timed settings. Neither upstream proposal has a confirmed three-seed Music3 effect. |
+
+Within each concept the strength arms reused the same frozen teacher cache, rank and adapted layers. Activation-dependent steering remains unmeasured. The registered search advances surviving settings to a factorial and sends a winner to held-out audio, blind listening and YuE2 transfer. The first two seeds must gain at least half the full development threshold on average, with neither seed more than the full threshold below its baseline. A missing eligible caption supplies no paired improvement. All three training seeds are required for adoption.
+
 ## Open questions
 
 Both three-seed defaults are measured. Native strength comparisons continue on the first two seeds’ eligible captions. Held-out audio and listening require a qualifying candidate. The product's release CLI and separate scoped library use different RAW formats. The source RAW-v2 loader refused the scoped format. The research exporter preserved all 2,593 trainable tensors and 144 fixed alpha buffers on the pretrained host. On one 41-token native context, the released loader and scoped owner gave bitwise-identical hidden responses at strengths 0, 0.5 and 1. OFF matched the detached base, and ON changed the response. Waveform OFF equality is measured on each scored development caption. [Pretrained export](../receipts/A3/native-s0-music3-piano-s1-export.json) [Software and preflight evidence](../receipts/A3/scoped-software.json) See the [workstream journal](../journal/A3.md) for admission and validation evidence.
