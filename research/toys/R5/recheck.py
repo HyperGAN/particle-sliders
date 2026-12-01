@@ -68,7 +68,7 @@ def compare(repo, checkout, python, output, entry, tag):
             test.unlink()
     stdout = log.read_bytes()
     measurements = [json.loads(match[1]) for match in
-                    re.finditer(rb"^\.*R5-METRIC (\{.*\})$", stdout, flags=re.MULTILINE)]
+                    re.finditer(rb"^[.FEsxXP]*R5-METRIC (\{.*\})$", stdout, flags=re.MULTILINE)]
     suite = ElementTree.parse(xml).find(".//testsuite")
     counts = {k: int(suite.attrib[k]) for k in ("tests", "errors", "failures", "skipped")}
     same = (proc.returncode == original["exit_code"] and counts == original["junit"]
