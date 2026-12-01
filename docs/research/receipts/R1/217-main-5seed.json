@@ -76,6 +76,7 @@
   "observer_sha256": "dcb2710e822882e397cb91376712339e086185614609f054f907ffc1b88af026",
   "pr": 217,
   "pr_head_sha": "e1555859e07944c21ff0b4ccc04b1374cd4288ff",
+  "pytest_seconds": 538.64,
   "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
   "run": "main-5seed",
   "seeds": [
@@ -89,6 +90,7 @@
   "source_sha256": "d79de68259a8ac0abf28ff85247d17a6fba794415be58658281f3bc7bb6596fe",
   "started_at": "2026-12-01T15:31:53.132232+00:00",
   "test_file": "packages/particle-sliders-core/tests/test_opsd_no_privilege_control.py",
+  "timing_notes": "wall_seconds includes the interval before this worker reaped the completed child during a serial queue insertion. pytest_seconds measures the historical pytest session itself.",
   "wall_seconds": 830.577,
   "widening": "Only change the literal for seed in (0, 1, 2) or for seed in range(3) to for seed in range(5); for #317 change SEEDS = range(4) to SEEDS = range(5).",
   "workstream": "R1"
