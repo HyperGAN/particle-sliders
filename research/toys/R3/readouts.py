@@ -22,7 +22,7 @@ def panel_min(stats, eps=None, *, disparity=None):
     statistic = demeaned_category_diff(largest_diffs, 0)
     if eps is None:
         return statistic, None
-    eps = np.asarray(eps)
+    eps = np.atleast_1d(eps)
     if eps.shape[-1] != stats.shape[-2] or not np.all((eps >= 0) & (eps <= 1)):
         raise ValueError("Each reference needs a contamination fraction between zero and one")
     if disparity is None:
@@ -44,8 +44,14 @@ def _cosine(a, b):
 
 
 def pooled_coherence(update_vectors, gold):
-    """R3-384/396/397. Cosine of the pooled update and pooled matched gold vectors."""
-    return _cosine(np.mean(update_vectors, axis=0), np.mean(gold, axis=0))
+    """R3-384/396/397. Compare the pooled update to a fixed or per-state gold vector."""
+    updates = np.asarray(update_vectors)
+    gold = np.asarray(gold)
+    if gold.shape == updates.shape:
+        gold = gold.mean(axis=0)
+    if gold.shape != updates.shape[1:]:
+        raise ValueError("Gold must match one update or the full batch of updates")
+    return _cosine(updates.mean(axis=0), gold)
 
 
 def cross_state_alignment(update_vectors):
