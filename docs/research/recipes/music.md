@@ -20,6 +20,7 @@ The equal-case mean is **+0.08936980775216061**. The instrument separates a pian
 | Concept | Training seed | Mean OFF | Mean ON | Mean gain | LM pass | Exact waveform OFF |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Crisp Piano | [1](../receipts/A3/native-s0-music3-piano-s1-development.json) | 0.656042 | 0.666437 | +0.010394 | 2/8 | 8/8 |
+| Crisp Piano | [2](../receipts/A3/native-s0-music3-piano-s2-development.json) | 0.656042 | 0.831881 | +0.175839 | 2/8 | 8/8 |
 
 The three-seed standard deviations remain unmeasured.
 
@@ -33,6 +34,7 @@ In completed comparisons, **nothing beat the default**. The eight-rate historica
 | --- | --- | ---: | --- | --- | --- |
 | Historical development | A3-native-retained-music3-cell6 | 7 | constant 0, 1 | +0.089370 | Unmeasured |
 | A3 development | Crisp Piano current default | 1 | constant 0, 1 | +0.010394 | 2/8 pass |
+| A3 development | Crisp Piano current default | 2 | constant 0, 1 | +0.175839 | 2/8 pass |
 | A3 held-out | New recipe vs default | 1–3 planned | Unfrozen | Unmeasured | Unmeasured |
 
 Selected historical RAW SHA-256 `c5dfba5b751a3047c9dac8156408c6df5d41e353889eea40d108738f377da00e`. A clean replay through the pinned separator and descriptor returned exactly 0.6034013605442177 on the first historical OFF WAV. [Instrument replay](../receipts/A3/piano-instrument-replay.json)
@@ -58,7 +60,9 @@ All six registered baselines completed 32 updates. The released loader matched t
 
 On the first new caption, the separated-piano score rose from 0.837868 to 0.941383. Both clips contained 440,832 stereo frames at 44.1 kHz. The attached-zero WAV and MP3 exactly matched the independently rendered detached base. Whisper recovered zero requested lyric words at OFF, ON and the positive-caption reference. The frozen scorer failed lyric hold and same-song continuity. This case stays in baseline reporting and is ineligible for candidate comparisons. [Four-render case receipt](../receipts/A3/native-s0-music3-piano-s1-dev1.json)
 
-Across the eight new captions, the piano proxy increased on three, decreased on three and gave zero gain on two. The second caption lost all requested words at strength 1 after full lyric recall on the detached reference and at OFF. The sixth improved lyric recall but failed same-song continuity. The third and eighth captions passed the complete frozen check, with gains of +0.073167 and 0.000000. The other six remain in the baseline mean and are excluded from candidate comparisons. All cases requested 10 seconds. The native sampler ended earlier on two captions. On the third, OFF and ON ran for 3.796 and 3.750 seconds. On the sixth, they ran for 6.792 and 7.872 seconds. The descriptor measured each complete decoded waveform. The remaining six pairs ran for 9.996 seconds. All eight attached-zero WAVs and MP3s exactly matched their independently rendered detached bases. [Per-caption results](../receipts/A3/native-s0-music3-piano-s1-development.json)
+Across the eight piano seed-1 captions, the proxy increased on three, decreased on three and gave zero gain on two. The second caption lost all requested words at strength 1 after full lyric recall on the detached reference and at OFF. The sixth improved lyric recall but failed same-song continuity. The third and eighth captions passed the complete frozen check, with gains of +0.073167 and 0.000000. The other six remain in the baseline mean and are excluded from candidate comparisons. All cases requested 10 seconds. The native sampler ended earlier on two captions. On the third, OFF and ON ran for 3.796 and 3.750 seconds. On the sixth, they ran for 6.792 and 7.872 seconds. The descriptor measured each complete decoded waveform. The remaining six pairs ran for 9.996 seconds. All eight attached-zero WAVs and MP3s exactly matched their independently rendered detached bases. [Per-caption results](../receipts/A3/native-s0-music3-piano-s1-development.json)
+
+Piano seed 2 gained +0.175839 across all eight captions. The two largest gains, +0.862812 and +0.557672, both failed the lyric check. The second and sixth captions passed, with gains of −0.063767 and +0.023803. Their mean was −0.019982. All eight attached-zero waveforms again matched the detached originals. [Seed 2 development evidence](../receipts/A3/native-s0-music3-piano-s2-development.json)
 
 ### Listening
 
