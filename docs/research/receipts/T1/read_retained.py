@@ -68,7 +68,8 @@ def stability(board):
 def listening(study, session):
     assert "rows 2/3" in study and "seeds 1709/2903" in study
     assert "Same lyrics and same seed." in session and "seed: 7" in session
-    clips = re.findall(r"`([^`]+\.wav)`", session)
+    table = "\n".join(line for line in session.splitlines() if line.startswith("|"))
+    clips = re.findall(r"`([^`]+\.wav)`", table)
     assert len(clips) == 7 and len(set(clips)) == 7
     return {"separate_records": True, "release_audit_rows": [2, 3],
             "release_audit_seeds": [1709, 2903], "energy_lm_v3_session_seed": 7,
