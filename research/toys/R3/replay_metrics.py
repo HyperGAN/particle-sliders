@@ -39,6 +39,17 @@ def panel_rows(toy, pr, seed):
 
 
 def seed_metrics(toy, pr, seed):
+    if pr == 323:
+        result = toy.run_seed(seed)
+        arms = result["arms"]
+        return {**{f"{key}_expression": arm["expr_b"] for key, arm in arms.items()},
+                **{f"{key}_lens": arm["lens"][key] for key, arm in arms.items()},
+                "shuffled_ratio": result["shuf_expr_b"] / arms["dist"]["expr_b"],
+                "no_trait_expression": result["notrait_expr_b"]}
+    if pr == 328:
+        return {f"{row['converter']}_{metric}": value for row in toy._run_experiment()
+                if row["seed"] == seed for metric, value in row.items()
+                if metric not in ("seed", "converter") and value is not None and np.isfinite(value)}
     if pr == 280:
         install = toy._arm(seed, toy.BETA)
         clean = toy._arm(seed, 0)

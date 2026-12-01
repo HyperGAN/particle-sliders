@@ -1,0 +1,43 @@
+{
+  "workstream": "R3",
+  "pr": 379,
+  "kind": "head",
+  "command": "cd /tmp/ps411-R3/head && nice -n 10 env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R3/research/toys/R3 R3_PR=379 timeout 1800 /tmp/ps411-R3/py-headpin/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_abstention_audit_stack_deployment.py -p no:cacheprovider -p replay_metrics --junitxml=/tmp/ps411-R3/logs/379-head.xml",
+  "repo_sha": "2cc9e7b807d52134fbb70636aae10b096f00b4b8",
+  "pr_head_sha": "2cc9e7b807d52134fbb70636aae10b096f00b4b8",
+  "test_file": "packages/particle-sliders-core/tests/test_abstention_audit_stack_deployment.py",
+  "test_file_sha256": "8c9a6609c6d2251d0c4a106899d36e87fd1320aa9f3efbdab78ef68fadfcb4f5",
+  "env": {
+    "python": "3.14.4",
+    "particlegan": "0.9.5",
+    "particle-sliders-core": "0.14.2",
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "pytest": "9.2.0",
+    "device": "cpu",
+    "host": "pop-os"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "exit_code": 0,
+  "wall_seconds": 12.95,
+  "junit": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 6
+  },
+  "metrics": {},
+  "log_sha256": "e2eaabfbaf7fbf5c113e3cd80052cb6478a9b05e610aa8fb0260c07755360a16",
+  "log_tail": "ssssss\n=========================== short test summary info ============================\nSKIPPED [6] packages/particle-sliders-core/tests/test_abstention_audit_stack_deployment.py:238: installed particlegan has no empf recipe\n6 skipped in 7.50s",
+  "started_at": "2026-12-01T15:24:25+00:00",
+  "head_pin": "0.9.5",
+  "body_particlegan": null,
+  "guard_removed": false,
+  "notes": "skipped by particlegan empf guard"
+}

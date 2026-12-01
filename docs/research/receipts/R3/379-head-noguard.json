@@ -1,0 +1,436 @@
+{
+  "workstream": "R3",
+  "pr": 379,
+  "kind": "head",
+  "command": "cd /tmp/ps411-R3/head && nice -n 10 env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R3/research/toys/R3 R3_PR=379 timeout 1800 /tmp/ps411-R3/py-headpin/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_abstention_audit_stack_deployment.py -p no:cacheprovider -p replay_metrics --junitxml=/tmp/ps411-R3/logs/379-head-noguard.xml",
+  "repo_sha": "2cc9e7b807d52134fbb70636aae10b096f00b4b8",
+  "pr_head_sha": "2cc9e7b807d52134fbb70636aae10b096f00b4b8",
+  "test_file": "packages/particle-sliders-core/tests/test_abstention_audit_stack_deployment.py",
+  "test_file_sha256": "8c9a6609c6d2251d0c4a106899d36e87fd1320aa9f3efbdab78ef68fadfcb4f5",
+  "env": {
+    "python": "3.14.4",
+    "particlegan": "0.9.5",
+    "particle-sliders-core": "0.14.2",
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "pytest": "9.2.0",
+    "device": "cpu",
+    "host": "pop-os"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "exit_code": 0,
+  "wall_seconds": 16.6,
+  "junit": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "clean_bridge_fire": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "clean_bridge_stat": [
+      0.003732421874999999,
+      0.0035878906249999986,
+      0.003839843749999999,
+      0.003646484374999999,
+      0.003433593749999999
+    ],
+    "clean_hetero_fire": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "clean_hetero_stat": [
+      0.0030058593750000003,
+      0.0034238281250000002,
+      0.003494140625,
+      0.0038613281249999997,
+      0.0038085937500000008
+    ],
+    "clean_homo_fire": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "clean_homo_stat": [
+      0.003521484375,
+      0.0035839843750000004,
+      0.0039335937500000005,
+      0.0036972656249999996,
+      0.004361328125000001
+    ],
+    "clean_min3B_fire": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "clean_min3B_stat": [
+      0.0033808593749999993,
+      0.0029941406250000007,
+      0.0040625,
+      0.0031249999999999993,
+      0.0029140625
+    ],
+    "clean_rho1B_fire": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "clean_rho1B_stat": [
+      0.0035937500000000006,
+      0.0026523437499999993,
+      0.0035253906249999994,
+      0.0032089843749999996,
+      0.0035742187499999993
+    ],
+    "clean_singleB_fire": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "clean_singleB_stat": [
+      0.003695312499999999,
+      0.003935546874999999,
+      0.0038417968749999993,
+      0.004230468749999998,
+      0.0032226562499999994
+    ],
+    "clean_single_fire": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "clean_single_stat": [
+      0.004369140624999999,
+      0.00401953125,
+      0.004503906249999998,
+      0.003849609374999999,
+      0.003994140625
+    ],
+    "global_bridge_fire": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "global_bridge_stat": [
+      0.004828125000000008,
+      0.005693359375000003,
+      0.006210937499999994,
+      0.005988281250000002,
+      0.004539062500000003
+    ],
+    "global_hetero_fire": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "global_hetero_stat": [
+      0.006029296875000002,
+      0.005585937499999996,
+      0.007091796875000007,
+      0.005330078125000002,
+      0.006365234375000005
+    ],
+    "global_homo_fire": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "global_homo_stat": [
+      0.005718750000000007,
+      0.005869140625000002,
+      0.007390625000000002,
+      0.006515625000000008,
+      0.006566406250000002
+    ],
+    "global_min3B_fire": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "global_min3B_stat": [
+      0.005162109374999995,
+      0.005119140625000004,
+      0.005730468750000004,
+      0.006339843750000001,
+      0.005314453125000006
+    ],
+    "global_rho1B_fire": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "global_rho1B_stat": [
+      0.005464843750000005,
+      0.0049277343750000055,
+      0.006919921875000003,
+      0.006076171875000002,
+      0.005527343750000003
+    ],
+    "global_singleB_fire": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "global_singleB_stat": [
+      0.005283203124999996,
+      0.0057421874999999956,
+      0.005984375,
+      0.0068183593749999985,
+      0.0056171875
+    ],
+    "global_single_fire": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "global_single_stat": [
+      0.006273437500000006,
+      0.006474609375000006,
+      0.007392578125000005,
+      0.006445312499999997,
+      0.006457031250000006
+    ],
+    "installed_bridge_fire": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "installed_bridge_stat": [
+      0.8988515625,
+      0.897935546875,
+      0.899181640625,
+      0.8978828125,
+      0.8988183593750001
+    ],
+    "installed_hetero_fire": [
+      0.84375,
+      0.84375,
+      0.84375,
+      0.90625,
+      0.8125
+    ],
+    "installed_hetero_stat": [
+      0.64544921875,
+      0.639705078125,
+      0.6629453125,
+      0.73389453125,
+      0.65362890625
+    ],
+    "installed_homo_fire": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "installed_homo_stat": [
+      0.45221289062500003,
+      0.451951171875,
+      0.45054882812499997,
+      0.4508515625,
+      0.450583984375
+    ],
+    "installed_min3B_fire": [
+      0.78125,
+      0.875,
+      0.875,
+      0.9375,
+      0.84375
+    ],
+    "installed_min3B_stat": [
+      0.7021699218749999,
+      0.786798828125,
+      0.786294921875,
+      0.840765625,
+      0.7589140625
+    ],
+    "installed_rho1B_fire": [
+      0.5625,
+      0.53125,
+      0.46875,
+      0.53125,
+      0.34375
+    ],
+    "installed_rho1B_stat": [
+      0.5067421875,
+      0.479140625,
+      0.42264453125,
+      0.47887499999999994,
+      0.31158789062500003
+    ],
+    "installed_singleB_fire": [
+      0.5,
+      0.5,
+      0.59375,
+      0.46875,
+      0.46875
+    ],
+    "installed_singleB_stat": [
+      0.45143164062499996,
+      0.45112304687500004,
+      0.535091796875,
+      0.42337499999999995,
+      0.4227890625
+    ],
+    "installed_single_fire": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "installed_single_stat": [
+      0.448607421875,
+      0.448970703125,
+      0.44784375,
+      0.449572265625,
+      0.44809375
+    ],
+    "shuffled_bridge_fire": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "shuffled_bridge_stat": [
+      0.13269921875,
+      0.13368750000000001,
+      0.13402539062500002,
+      0.136509765625,
+      0.13473828125
+    ],
+    "shuffled_hetero_fire": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "shuffled_hetero_stat": [
+      0.162107421875,
+      0.15061328124999998,
+      0.141427734375,
+      0.15043359374999998,
+      0.14706249999999998
+    ],
+    "shuffled_homo_fire": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "shuffled_homo_stat": [
+      0.17809375,
+      0.162783203125,
+      0.155107421875,
+      0.172107421875,
+      0.1635859375
+    ],
+    "shuffled_min3B_fire": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "shuffled_min3B_stat": [
+      0.142693359375,
+      0.13881835937499998,
+      0.13676171875,
+      0.13525976562500003,
+      0.1380859375
+    ],
+    "shuffled_rho1B_fire": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "shuffled_rho1B_stat": [
+      0.145775390625,
+      0.14790234375,
+      0.14909179687500002,
+      0.15394921875,
+      0.15660546874999998
+    ],
+    "shuffled_singleB_fire": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "shuffled_singleB_stat": [
+      0.155728515625,
+      0.148740234375,
+      0.139716796875,
+      0.157439453125,
+      0.14373828125
+    ],
+    "shuffled_single_fire": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "shuffled_single_stat": [
+      0.178091796875,
+      0.16412695312499997,
+      0.15523828125,
+      0.170607421875,
+      0.1641328125
+    ]
+  },
+  "log_sha256": "43fc866540a8ce81d4a9d76da3e1af2c128037c07309bdd77c5bed6b2206c461",
+  "log_tail": "R3_METRICS [full parsed record in metrics]\n\n6 passed in 11.58s",
+  "started_at": "2026-12-01T15:24:39+00:00",
+  "head_pin": "0.9.5",
+  "body_particlegan": null,
+  "guard_removed": true,
+  "notes": "Shared CPU dependencies. The pytest observer prints source readouts after the original assertions complete.\n--- packages/particle-sliders-core/tests/test_abstention_audit_stack_deployment.py\n+++ packages/particle-sliders-core/tests/test_abstention_audit_stack_deployment.py\n@@ -230,15 +230,7 @@\n \n \n def _empf_recipe():\n-    if get_recipe is None:\n-        pytest.skip(\"installed particlegan has no recipe API\")\n-    try:\n-        recipe = get_recipe(\"empf\", loss=\"relativistic\")\n-    except Exception:\n-        pytest.skip(\"installed particlegan has no empf recipe\")\n-    if getattr(recipe, \"effective_critic_formulation\", None) != \"empf\":\n-        pytest.skip(\"installed particlegan default recipe is not empf\")\n-    return recipe\n+    pass\n \n \n # ------------------------------------------------------------ planted world\n"
+}
