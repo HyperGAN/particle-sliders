@@ -13,7 +13,15 @@ The documented Crisp Piano selection is cell6, G 1e-6, D 0.018000000000000002 an
 | Historical development | dev1 | 27101 | −0.017876 |
 | Historical development | dev1 | 27103 | +0.030124 |
 
-The equal-case mean is **+0.08936980775216061**. The instrument separates a piano estimate with HTDemucs 6-source and measures each local 20%–90% attack rise. Leakage from other instruments can move this score. The four cases share one trained adapter. Both concepts' three-seed `sd_base` and held-out means are unmeasured. Applied to these same piano clips, the preregistered whole-mix brightness proxy changed by −0.036884, −0.017650, −0.002295 and +0.219081, respectively. The +0.040563 average is driven by the fourth case. This quantifies brightness spillover from Crisp Piano on the old panel. [Diagnostic receipt](../receipts/A3/retained-brightness.json)
+The equal-case mean is **+0.08936980775216061**. The instrument separates a piano estimate with HTDemucs 6-source and measures each local 20%–90% attack rise. Leakage from other instruments can move this score. The four cases share one trained adapter. Fresh training-seed results are listed below. Applied to these same piano clips, the preregistered whole-mix brightness proxy changed by −0.036884, −0.017650, −0.002295 and +0.219081, respectively. The +0.040563 average is driven by the fourth case. This quantifies brightness spillover from Crisp Piano on the old panel. [Diagnostic receipt](../receipts/A3/retained-brightness.json)
+
+### Current default development panels
+
+| Concept | Training seed | Mean OFF | Mean ON | Mean gain | LM pass | Exact waveform OFF |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Crisp Piano | [1](../receipts/A3/native-s0-music3-piano-s1-development.json) | 0.656042 | 0.666437 | +0.010394 | 2/8 | 8/8 |
+
+The three-seed standard deviations remain unmeasured.
 
 ## Recommended recipe
 
@@ -24,8 +32,7 @@ In completed comparisons, **nothing beat the default**. The eight-rate historica
 | Panel | Arm | Training seed | Strength | Finished proxy | LM veto |
 | --- | --- | ---: | --- | --- | --- |
 | Historical development | A3-native-retained-music3-cell6 | 7 | constant 0, 1 | +0.089370 | Unmeasured |
-| A3 development, six of eight captions | Scoped Crisp Piano default, RAW32 | 1 | constant 0, 1 | Three positive, one zero, two negative | 1 pass, 5 fail |
-| A3 development | Other Crisp Piano seeds and brightness default | Planned | 0–1 | Unmeasured | Unmeasured |
+| A3 development | Crisp Piano current default | 1 | constant 0, 1 | +0.010394 | 2/8 pass |
 | A3 held-out | New recipe vs default | 1–3 planned | Unfrozen | Unmeasured | Unmeasured |
 
 Selected historical RAW SHA-256 `c5dfba5b751a3047c9dac8156408c6df5d41e353889eea40d108738f377da00e`. A clean replay through the pinned separator and descriptor returned exactly 0.6034013605442177 on the first historical OFF WAV. [Instrument replay](../receipts/A3/piano-instrument-replay.json)
@@ -36,7 +43,7 @@ The current GPU0 collector completed both registered piano training rows. Each c
 
 On the first new caption, the separated-piano score rose from 0.837868 to 0.941383. Both clips contained 440,832 stereo frames at 44.1 kHz. The attached-zero WAV and MP3 exactly matched the independently rendered detached base. Whisper recovered zero requested lyric words at OFF, ON and the positive-caption reference. The frozen scorer failed lyric hold and same-song continuity. This case stays in baseline reporting and is ineligible for candidate comparisons. [Four-render case receipt](../receipts/A3/native-s0-music3-piano-s1-dev1.json)
 
-The second caption gained +0.030247 on the piano proxy. Whisper recovered all requested words at OFF and on the positive-caption reference, then recovered none at strength 1. Both lyric hold and same-song continuity failed. The third caption gained +0.073167, with lyric recall rising from 0.8 to 1.0. It passed every veto and is the first eligible development caption for same-RAW strength comparisons. The fourth caption had no detected piano attack at either strength. The fifth and sixth gains were −0.037300 and −0.064479. The sixth retained the lyric and failed same-song continuity. All six attached-zero waveforms exactly match their separately rendered detached bases. [Per-caption results](../receipts/A3/native-s0-music3-piano-s1-development.json)
+Across the eight new captions, the piano proxy increased on three, decreased on three and gave zero gain on two. The second caption lost all requested words at strength 1 after full lyric recall on the detached reference and at OFF. The sixth improved lyric recall but failed same-song continuity. The third and eighth captions passed the complete frozen check, with gains of +0.073167 and 0.000000. The other six remain in the baseline mean and are excluded from candidate comparisons. All eight attached-zero WAVs and MP3s exactly matched their independently rendered detached bases. [Per-caption results](../receipts/A3/native-s0-music3-piano-s1-development.json)
 
 ### Listening
 
@@ -50,7 +57,7 @@ Component and combined gains require a surviving recipe and held-out native outp
 
 ## OFF and strength
 
-Historical development used matched constant 0 and 1. One shared OFF WAV per case is present. A detached-base repeat, a half-strength rung and a timed schedule on this cell6 RAW remain unmeasured. ARM-to-ARM reuse of the same OFF WAV gives no independent waveform-equality test. On a separate RAW64 cohort the equal-dose constant/early/late comparison remains incomplete. Its archived constant-1 score uses a different bank and is excluded from the RAW32 result.
+Historical development used matched constant 0 and 1. One shared OFF WAV per case is present. A detached-base repeat, a half-strength rung and a timed schedule on this cell6 RAW remain unmeasured. ARM-to-ARM reuse of the same OFF WAV gives no independent waveform-equality test. On a separate historical RAW64 cohort the equal-dose constant/early/late comparison remains incomplete. Its archived constant-1 score uses a different bank and is excluded from the RAW32 result.
 
 ## Secondary and transfer
 

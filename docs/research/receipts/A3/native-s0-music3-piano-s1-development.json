@@ -5,7 +5,7 @@
   "test_file": null,
   "junit": null,
   "kind": "native",
-  "repo_sha": "5911e9812822c70ad23039b52229623aa3039fe2",
+  "repo_sha": "05a3adc4cd18744e09200f70a5f6b5666a39b73c",
   "product_repo": "HyperGAN/music3-particle-sliders",
   "product_commit": "c6b57616186cc4f9d324f264cd6ac79e482d86d6",
   "reader_commit": "31372094514373bf7e24477c6cf082b0c5b6a31d",
@@ -24,7 +24,7 @@
   "stage": "development",
   "completed_steps": 32,
   "ema_decay": null,
-  "case_count": 6,
+  "case_count": 8,
   "registered_count": 8,
   "strength_schedule": {
     "kind": "constant",
@@ -33,12 +33,19 @@
   },
   "score": {
     "name": "piano ON minus OFF",
-    "off": [],
-    "on": [],
-    "per_seed": []
+    "off": [
+      0.6560423332305418
+    ],
+    "on": [
+      0.6664367837435978
+    ],
+    "per_seed": [
+      0.01039445051305593
+    ]
   },
   "eligible_cases": [
-    "piano-dev-3"
+    "piano-dev-3",
+    "piano-dev-8"
   ],
   "metrics": {
     "piano-dev-1": {
@@ -318,6 +325,98 @@
       "reference_lyric_recall": 0.7143,
       "same_song_distance": 0.0870422163507758,
       "same_song_limit": 0.07719947238205403
+    },
+    "piano-dev-7": {
+      "case": {
+        "id": "piano-dev-7",
+        "split": "development",
+        "concept": "piano",
+        "caption": "Folk singer at a grand piano with a soft cello.",
+        "reference_caption": "Folk singer at a grand piano with a soft cello, with crisp, sharply percussive piano note attacks.",
+        "lyrics": "The candle flickers by the stairs",
+        "render_seed": 27111,
+        "seconds": 10
+      },
+      "raw_sha256": "5c049ded7f9d767e1537152cb7847d54eee76a0a247be34f19275ba972ce0b7d",
+      "on_strength": 1.0,
+      "schedule": "constant",
+      "step_trace": null,
+      "off": 0.8690813262241834,
+      "on": 0.8470866607512569,
+      "proxy_delta": -0.0219946654729265,
+      "lm_score": "FAIL",
+      "lm_file_sha256": "4b979d49e40c770bc7f5bbbc221164e5c5b3097f6b8edc69f98ed0b118def8a1",
+      "scorer_sha256": "57b4741162e4415e2ef46a2fd23238c198a668258391cf21885026d36920fc13",
+      "waveform_off_exact": true,
+      "clip_sha256": {
+        "zero": "52683154dd8b4500e6a65ec12dbd868d6b39584b30ae373e638d143b6bedea2a",
+        "on": "d0f70688f543188c6a986383606a15537202ea0fe5ebd0455279036d30cac4e4",
+        "detached": "52683154dd8b4500e6a65ec12dbd868d6b39584b30ae373e638d143b6bedea2a",
+        "reference": "4e5429561c95e1a430624232cc71d1538775e16cf502d446ccaaa67b77d83d7d"
+      },
+      "mp3_sha256": {
+        "zero": "b023d1cc71c29e8940bbe86b95aab0a0eb8ef271d1b60717e8ff285abea01cb4",
+        "on": "bc9b749a46e12a9ad96d1afb579def884b1327b8302edf6579052a6521141f58",
+        "reference": "fff927127908807ea6ce076aae36fff65a4b5c89394a841afc2910fe6d33b819",
+        "detached": "b023d1cc71c29e8940bbe86b95aab0a0eb8ef271d1b60717e8ff285abea01cb4"
+      },
+      "mp3_off_exact": true,
+      "failed_lm_gates": [
+        "U2_lyric_hold"
+      ],
+      "lm_warnings": [
+        "U5_ending"
+      ],
+      "off_lyric_recall": 0.0,
+      "on_lyric_recall": 0.0,
+      "reference_lyric_recall": 0.8333,
+      "same_song_distance": 0.06127947814589185,
+      "same_song_limit": 0.07719947238205403
+    },
+    "piano-dev-8": {
+      "case": {
+        "id": "piano-dev-8",
+        "split": "development",
+        "concept": "piano",
+        "caption": "Gospel piano chorus in a narrow hallway.",
+        "reference_caption": "Gospel piano chorus in a narrow hallway, with crisp, sharply percussive piano note attacks.",
+        "lyrics": "I hear the quiet clock below",
+        "render_seed": 27111,
+        "seconds": 10
+      },
+      "raw_sha256": "5c049ded7f9d767e1537152cb7847d54eee76a0a247be34f19275ba972ce0b7d",
+      "on_strength": 1.0,
+      "schedule": "constant",
+      "step_trace": null,
+      "off": 0.0,
+      "on": 0.0,
+      "proxy_delta": 0.0,
+      "lm_score": "PASS",
+      "lm_file_sha256": "a33b4471d13acae50c8b274e9520502f189aab2f77b7953f9e584d7a11b66a8d",
+      "scorer_sha256": "57b4741162e4415e2ef46a2fd23238c198a668258391cf21885026d36920fc13",
+      "waveform_off_exact": true,
+      "clip_sha256": {
+        "zero": "24f7758e3274766b54bdf1083ec143bd7a8b3e5c22f8806fd7bcc6864ce07ee4",
+        "on": "90c3749b1a88c527b8b20f866b83a15e3f5a400448a271c2143d8ccd9942304c",
+        "detached": "24f7758e3274766b54bdf1083ec143bd7a8b3e5c22f8806fd7bcc6864ce07ee4",
+        "reference": "4ea940913b2fc7232bf424a9b6f7d0aa9ba02a3094f0a47b80148d54a7460d5b"
+      },
+      "mp3_sha256": {
+        "zero": "ff643afa21b861b7ba717c65b6bafd931b1b0a5ff752b86edfdf6ed8a5a90f90",
+        "on": "e3ef702fde234eace029cc6f471e227d7db7b8e30e0da5854a68cf554d8fa5f7",
+        "reference": "f8ecd3649b8280fd34b44af2c7c5bdb89f32563986476938658cb22ede0365db",
+        "detached": "ff643afa21b861b7ba717c65b6bafd931b1b0a5ff752b86edfdf6ed8a5a90f90"
+      },
+      "mp3_off_exact": true,
+      "failed_lm_gates": [],
+      "lm_warnings": [
+        "U5_ending"
+      ],
+      "off_lyric_recall": 0.5,
+      "on_lyric_recall": 0.5,
+      "reference_lyric_recall": 0.0,
+      "same_song_distance": 0.0758156025741944,
+      "same_song_limit": 0.07719947238205403
     }
   },
   "clip_sha256": {
@@ -356,6 +455,18 @@
       "on": "20fbcf1d628a347b936767867e0425ee45941e27c08b24c340f862361e21bd3c",
       "detached": "c18ac48150b5f45ebd662f2bfacd4b009c3899597e81dcdbb2858ac8fe642195",
       "reference": "b748c38a5594bc2e5aa1f07390068287fc089bf5cb5da13d6c8a1bb2a51886d4"
+    },
+    "piano-dev-7": {
+      "zero": "52683154dd8b4500e6a65ec12dbd868d6b39584b30ae373e638d143b6bedea2a",
+      "on": "d0f70688f543188c6a986383606a15537202ea0fe5ebd0455279036d30cac4e4",
+      "detached": "52683154dd8b4500e6a65ec12dbd868d6b39584b30ae373e638d143b6bedea2a",
+      "reference": "4e5429561c95e1a430624232cc71d1538775e16cf502d446ccaaa67b77d83d7d"
+    },
+    "piano-dev-8": {
+      "zero": "24f7758e3274766b54bdf1083ec143bd7a8b3e5c22f8806fd7bcc6864ce07ee4",
+      "on": "90c3749b1a88c527b8b20f866b83a15e3f5a400448a271c2143d8ccd9942304c",
+      "detached": "24f7758e3274766b54bdf1083ec143bd7a8b3e5c22f8806fd7bcc6864ce07ee4",
+      "reference": "4ea940913b2fc7232bf424a9b6f7d0aa9ba02a3094f0a47b80148d54a7460d5b"
     }
   },
   "gpus": [
@@ -367,11 +478,11 @@
     "device": "physical GPU0",
     "frozen_piano": "HTDemucs6S-PianoEstimate-Local20to90Rise-v1"
   },
-  "command": "Read verified score_case.py JSON for completed captions",
+  "command": "parse_run.py PRODUCT_RUNTIME --native EVALUATION_FOLDER --split development",
   "started_at": "2026-12-01T16:58:55.031232+00:00",
-  "ended_at": "2026-12-01T17:41:16.552853+00:00",
-  "wall_seconds": 2541.521621,
-  "exit_code": null,
+  "ended_at": "2026-12-01T18:12:14.250189+00:00",
+  "wall_seconds": 4399.218957,
+  "exit_code": 0,
   "resource_observations": {
     "piano-s1-dev1-zero1": {
       "started_at": "2026-12-01T17:02:39.132378+00:00",
@@ -732,13 +843,133 @@
       "wall_seconds": 61.128,
       "ended_at": "2026-12-01T17:41:16.552853+00:00",
       "log_sha256": "06644b5ba58e6d960038e16d4a6896455e237c6d1b4972b2fd76f2ab73384ec7"
+    },
+    "piano-s1-dev7-zero-panel1": {
+      "started_at": "2026-12-01T17:41:17.127044+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.27926254272461,
+      "peak_sampled_owned_GPU_GiB": 17.8828125,
+      "samples": 296,
+      "exit_code": 0,
+      "wall_seconds": 365.106,
+      "ended_at": "2026-12-01T17:47:22.232730+00:00",
+      "log_sha256": "7619915c20c243b67763a8735d1dcde5e184841fafd5298dd7ed5a4bc605b5a1"
+    },
+    "piano-s1-dev7-on-panel1": {
+      "started_at": "2026-12-01T17:47:22.863635+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.795989990234375,
+      "peak_sampled_owned_GPU_GiB": 17.896484375,
+      "samples": 443,
+      "exit_code": 0,
+      "wall_seconds": 586.73,
+      "ended_at": "2026-12-01T17:57:09.593582+00:00",
+      "log_sha256": "eb330fd99de28d7b29c79766e1f58e93356204c6ef110346822ffa91b4bf783a"
+    },
+    "piano-s1-dev7-reference-panel1": {
+      "started_at": "2026-12-01T18:00:56.501562+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.658714294433594,
+      "peak_sampled_owned_GPU_GiB": 17.86328125,
+      "samples": 125,
+      "exit_code": 0,
+      "wall_seconds": 135.554,
+      "ended_at": "2026-12-01T18:03:12.055838+00:00",
+      "log_sha256": "1b9dec419644857103eb13bcdc9881cc92052252455b599fac35bd3b7d2513f4"
+    },
+    "piano-s1-dev7-detached-panel1": {
+      "started_at": "2026-12-01T17:57:09.958991+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.769084930419922,
+      "peak_sampled_owned_GPU_GiB": 17.861328125,
+      "samples": 197,
+      "exit_code": 0,
+      "wall_seconds": 226.37,
+      "ended_at": "2026-12-01T18:00:56.328840+00:00",
+      "log_sha256": "5107fd56ac0dff51b05366f506a1e3defcb4d57c56f1e0af5d0b87c7c2248b48"
+    },
+    "piano-s1-dev7-lm-panel1": {
+      "started_at": "2026-12-01T18:03:54.566011+00:00",
+      "stage": "model",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 1.9502067565917969,
+      "peak_sampled_owned_GPU_GiB": 2.0859375,
+      "samples": 22,
+      "exit_code": 1,
+      "wall_seconds": 23.612,
+      "ended_at": "2026-12-01T18:04:18.177764+00:00",
+      "log_sha256": "ad2cd46374f55a4af4e0d46d282634cb0dc8f0875ed10b9b0721f66dc77b4006"
+    },
+    "piano-s1-dev8-zero-panel1": {
+      "started_at": "2026-12-01T18:04:18.326049+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.261798858642578,
+      "peak_sampled_owned_GPU_GiB": 17.8828125,
+      "samples": 85,
+      "exit_code": 0,
+      "wall_seconds": 91.761,
+      "ended_at": "2026-12-01T18:05:50.087252+00:00",
+      "log_sha256": "3907df2834a5434768fe59111b4b05a56f2ac1fc28455cfb56a4d01cf06fee77"
+    },
+    "piano-s1-dev8-on-panel1": {
+      "started_at": "2026-12-01T18:05:50.219666+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.481948852539062,
+      "peak_sampled_owned_GPU_GiB": 17.8828125,
+      "samples": 153,
+      "exit_code": 0,
+      "wall_seconds": 163.297,
+      "ended_at": "2026-12-01T18:08:33.516915+00:00",
+      "log_sha256": "e81f2a4bed1b693c1e9b8ce8e130f08e41a2c94a1c3f35abc0cf3bec81d293b2"
+    },
+    "piano-s1-dev8-reference-panel1": {
+      "started_at": "2026-12-01T18:10:13.584576+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 9.996623992919922,
+      "peak_sampled_owned_GPU_GiB": 17.84765625,
+      "samples": 66,
+      "exit_code": 0,
+      "wall_seconds": 69.884,
+      "ended_at": "2026-12-01T18:11:23.468487+00:00",
+      "log_sha256": "fe72086f9e383f5f8c509c661414e75125c6a80feac06d95b635acbe90590384"
+    },
+    "piano-s1-dev8-detached-panel1": {
+      "started_at": "2026-12-01T18:08:33.678463+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.771682739257812,
+      "peak_sampled_owned_GPU_GiB": 17.853515625,
+      "samples": 94,
+      "exit_code": 0,
+      "wall_seconds": 99.782,
+      "ended_at": "2026-12-01T18:10:13.460208+00:00",
+      "log_sha256": "89d1aede60a0b8dcd22abb5fd0004f1b1686e5f6afb80e49b22aa10f04c9f400"
+    },
+    "piano-s1-dev8-lm-panel1": {
+      "started_at": "2026-12-01T18:11:56.314348+00:00",
+      "stage": "model",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 2.0703697204589844,
+      "peak_sampled_owned_GPU_GiB": 2.0859375,
+      "samples": 17,
+      "exit_code": 0,
+      "wall_seconds": 17.936,
+      "ended_at": "2026-12-01T18:12:14.250189+00:00",
+      "log_sha256": "c5b536c891c6e69def7a251695a004d8e07d3624da24e7cde7d0897f28e1e092"
     }
   },
-  "log_sha256": "06644b5ba58e6d960038e16d4a6896455e237c6d1b4972b2fd76f2ab73384ec7",
+  "log_sha256": "c5b536c891c6e69def7a251695a004d8e07d3624da24e7cde7d0897f28e1e092",
   "log_tail": [
-    "piano-dev-6                  FAIL        rec0=0.71 recU+=0.86 recREF+=0.71 proj+=+0.470 dsp+=-0.029 dsp-=   nan songfrac=1.015 E= -0.03 Esq= 0.00 U4_same_song",
-    "wrote board -> /home/mikkel/runs/A3/piano-s1-eval-strength1/scores/development/piano-dev-6/board.tsv"
+    "piano-dev-8                  PASS        rec0=0.50 recU+=0.50 recREF+=0.00 proj+=+0.223 dsp+=+1.220 dsp-=   nan songfrac=0.884 E=  1.22 Esq= 0.38 - WARN:U5_ending",
+    "wrote board -> /home/mikkel/runs/A3/piano-s1-eval-strength1/scores/development/piano-dev-8/board.tsv"
   ],
-  "last_log": "piano-s1-dev6-lm-panel1.log",
+  "last_log": "piano-s1-dev8-lm-panel1.log",
   "notes": "Individual LM exit codes are preserved. Report every registered baseline caption. Candidate comparisons use passing baseline captions only. A complete mean requires all eight captions."
 }
