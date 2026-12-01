@@ -8,7 +8,7 @@ VoxCPM2 Sleepy changes delivery while preserving the spoken words and speaker. T
 
 Pacing is the natural log of active seconds. The instrument measures 20 ms blocks above −30 dB relative to their 90th-percentile nonzero power. Compare matched ON minus OFF only at equal ASR word count. Integrity uses ordered word coverage ≥0.80. WER uses word-level edit distance divided by reference words. Equal word counts do not guarantee a correct transcription.
 
-The prospective whispered-delivery proxy is one minus median normalized frame periodicity over active speech in the 90–400 Hz lag range. Stage 4 requires listening. WavLM Base Plus SV is pinned at `feb593a6c23c1cc3d9510425c29b0a14d2b07b1e`. On the 16 preregistered development calibration pairs, mean cosine was 0.95455 for the same speaker and 0.39450 for different speakers. The midpoint, 0.67452, was below the 0.85 cap and classified all 16 pairs correctly. The required count was 14. Calibration uses the bundled reference and one independently designed voice. Naturalness is unmeasured. [Scoring and panels](https://github.com/HyperGAN/voxcpm2-particle-sliders/tree/c355cd9870eb650fd4831d2fd1686e512118e517/research/goal-A4)
+The frozen whispered-delivery proxy is one minus median normalized frame periodicity over active speech in the 90–400 Hz lag range. Stage 4 requires listening. WavLM Base Plus SV is pinned at `feb593a6c23c1cc3d9510425c29b0a14d2b07b1e`. On the 16 preregistered development calibration pairs, mean cosine was 0.95455 for the same speaker and 0.39450 for different speakers. The midpoint, 0.67452, was below the 0.85 cap and classified all 16 pairs correctly. The required count was 14. Calibration uses the bundled reference and one independently designed voice. Naturalness is unmeasured. [Scoring and panels](https://github.com/HyperGAN/voxcpm2-particle-sliders/tree/c355cd9870eb650fd4831d2fd1686e512118e517/research/goal-A4)
 
 ## Baseline
 
@@ -44,7 +44,7 @@ At this checkpoint, **nothing beat the default** under A4's three-training-seed,
 
 ## Native receipts
 
-Every row below is development on historical RAW64 at seed 7. Each mean gives four utterances equal weight. All 16 WAVs, native sidecars, archived independent ASR firsts, adapter and cache passed SHA-256 verification. The shared OFF mean WER was 0. The WavLM column gives matched ON/OFF cosine for the four historical utterances. The separate eight-utterance, two-voice development run completed all 48 planned WAVs. [A4-native-s0-vox-voices-cuda](../receipts/A4/native-s0-vox-voices-cuda-s7.json) [A4-native-s0-vox-retained-raw64-timing](../receipts/A4/retained-s0-vox-raw64.json)
+The first table reports development measurements on the historical seed-7 RAW64. Each mean gives four utterances equal weight. All 16 WAVs, native sidecars, archived independent ASR firsts, adapter and cache passed SHA-256 verification. The shared OFF mean WER was 0. The WavLM column gives matched ON/OFF cosine for the four historical utterances. The separate eight-utterance, two-voice development run completed all 48 planned WAVs. [A4-native-s0-vox-voices-cuda](../receipts/A4/native-s0-vox-voices-cuda-s7.json) [A4-native-s0-vox-retained-raw64-timing](../receipts/A4/retained-s0-vox-raw64.json)
 
 | Split | Patch profile | Mean pacing gain | Speech integrity | Mean WER | Mean speaker cosine |
 |---|---|---:|---|---:|---:|
@@ -58,7 +58,7 @@ Every row below is development on historical RAW64 at seed 7. Each mean gives fo
 
 The same-seed whispered teacher decreased average speaker cosine by 0.01904 relative to the second-seed OFF comparison. All four teacher pairs exceeded the separately calibrated speaker line of 0.67452. Their minimum cosine was 0.93055. [A4-native-s0-vox-speaker](../receipts/A4/native-s0-vox-speaker-s7.json)
 
-Two historical training seeds have RAW64 results on the same earlier development utterances at constant strength 1.0. Mean pacing gain was +0.01563 at seed 7 and zero at seed 11723, with identical OFF audio. The sample SD of 0.01105 describes those two unit-strength results. The three-seed spread of the shifted default remains open. [A4-native-s0-vox-retained-unit64-two-seeds](../receipts/A4/retained-s0-vox-unit64-two-seeds.json)
+Two historical training seeds have RAW64 results on the same earlier development utterances at constant strength 1.0. Mean pacing gain was +0.01563 at seed 7 and zero at seed 11723, with identical OFF audio. The sample SD of 0.01105 describes those two unit-strength results. The current three-seed shifted baseline has a separately measured SD of 0.01140. [A4-native-s0-vox-retained-unit64-two-seeds](../receipts/A4/retained-s0-vox-unit64-two-seeds.json)
 
 On the registered **two-voice development panel**, OFF passed on 15 of 16 cases. The bundled speaker on utterance 7 missed the integrity threshold and was excluded across all arms. The shifted profile preserved integrity on the 15 eligible cases and had mean pacing change −0.00630, mean WER 0.07771 versus 0.09104 for OFF, and mean speaker cosine 0.98662 (minimum 0.94594). All 15 cosines exceeded the calibrated line. Changing only the OFF render seed yielded mean pacing −0.00021 over 13 equal-word-count pairs, with mean absolute change 0.07410. The old four-utterance pacing gain did not repeat on this broader development panel. This is one training seed. [A4-native-s0-vox-development-score](../receipts/A4/native-s0-vox-development-score-s7.json)
 
@@ -106,6 +106,8 @@ Each trained RAW uses the same 16 development cases. Mean pacing is the signed c
 
 ### Whispered delivery training quarters
 
+Two host-memory stops interrupted seed 1 between its update-32 and update-48 checks. The first attempt sealed FULL43, and its continuation sealed FULL44 before the second stop. Each retry preserved the interrupted claim, authenticated the model and all 873 optimizer-state counts, and resumed from the last saved FULL. Updates 45–48 completed in the third attempt. [FULL43 and first guard](../receipts/A4/native-s2-vox-whispered-host-stop-s1-43.json) · [FULL44 and second guard](../receipts/A4/native-s2-vox-whispered-host-stop-s1-44.json)
+
 Both fixed development sentinels receive OFF and shifted ON. The delivery proxy is one minus median normalized periodicity over active speech frames.
 
 | Seed | Update | Integrity | Paired whisper proxy | ON WER | Peak training GPU / host RSS | RAW SHA-256 | Receipt |
@@ -142,7 +144,7 @@ verdict: n/a (no winner)
 
 On current RAW64 at seed 1, all-zero gains reproduced 15 of 16 OFF waveforms sample for sample. The bundled voice on utterance 1 had the same 21 patches and unchanged WER. Its waveform RMSE against its matched OFF was 0.06608, compared with 0.09881 between the two OFF seeds. All 16 zero-strength results were within their own matched OFF-to-OFF RMSE. Over 14 common equal-word-count cases, mean pacing was non-decreasing at zero, half and full shifted strength. [Current OFF waveform measurements](../receipts/A4/off-waveform-sleepy-s1.json)
 
-The mismatching OFF was reused from the update-64 check. It was the first generation after opening the model, and the same first-call PCM recurred at updates 16, 32, 48 and 64. The new scheduled-zero clip was the second generation in its session and exactly matched the earlier unscheduled OFF for that utterance and speaker, generated eighth in its session. Across the full panel, current scheduled zero matched all 16 earlier unscheduled OFF streams. The two current calls used the same RAW, text, reference, seed 431, native implementation and 21 patches. The saved outputs establish a difference by execution context. They do not isolate which internal state caused it. [Generation order and PCM hashes](../receipts/A4/off-execution-order-sleepy-s1.json)
+The mismatching OFF was reused from the update-64 check. It was the first generation after opening the model, and the same first-call PCM recurred at updates 16, 32, 48 and 64. The new scheduled-zero clip was the second generation in its session and exactly matched the earlier unscheduled OFF for that utterance and speaker, generated eighth in its session. Across the full panel, current scheduled zero matched all 16 earlier unscheduled OFF streams. The two current calls used the same RAW, text, reference, seed 431, native implementation and 21 patches. The saved outputs establish a difference by execution context. The internal cause remains unmeasured. [Generation order and PCM hashes](../receipts/A4/off-execution-order-sleepy-s1.json)
 
 Seed 2 repeated the same waveform result. Fifteen zero-strength streams matched their current OFF, and all sixteen matched the earlier unscheduled OFF. The one current difference again occurred on the bundled voice's first utterance and lay within that utterance's OFF-seed waveform variation. On 13 common clips, mean pacing changes at zero, half and full strength were −0.00113, +0.03050 and +0.02264. Half exceeded full, so the first two training seeds give opposite monotonicity outcomes. [Seed 2 waveforms and execution order](../receipts/A4/off-variation-sleepy-s2.json)
 
@@ -161,8 +163,6 @@ The captured caches confirm the intended pairing. For both training sentences, t
 Five-seed CPU screens reproduced the synthetic strength frontier and target-deflation results. The strength toy missed an unmeasured protected direction. The target toy evaluated removing a prescribed nuisance direction from a synthetic teacher. Neither treatment has qualified on held-out speech. [Toy measurements](../receipts/A4/s1-promoted-toys.json)
 
 The archived constant and reversed schedules fell below the shifted reference on the four-utterance mean. The native cached-prefix CFP and CLABS gates had negative signed pacing gain against OFF in their own four-utterance study. Fitted S-PSR editing at RAW strength zero is outside A4's trained-slider route. [Product comparison](https://github.com/HyperGAN/voxcpm2-particle-sliders/blob/c117ec870f1b9d4faa06c22b6be6d59483ce977c/docs/sleepy-raw64-cached-prefix-heldout.json)
-
-Whispered seed 1 also exercised exact recovery. Its training worker hit the 47 GiB live host floor after sealing FULL43. It had claimed step 44, with no saved result for that step. The continuation uses the verified optimizer and model state from FULL43. [Interrupted update and original guard](../receipts/A4/native-s2-vox-whispered-host-stop-s1-43.json)
 
 ## Open questions
 
