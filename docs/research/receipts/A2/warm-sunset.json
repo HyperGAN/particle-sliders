@@ -1,0 +1,106 @@
+{
+  "workstream": "A2",
+  "pr": null,
+  "pr_head_sha": null,
+  "test_file": null,
+  "kind": "retained",
+  "command": "python -B research/goal-A2/retained.py",
+  "working_directory": "/home/mikkel/goal-clones/A2/ltx25-particle-sliders",
+  "repo_sha": "c56e046e7a5b3f7b604a39b90883e97bddd0002c",
+  "product_repo": "HyperGAN/ltx25-particle-sliders",
+  "product_commit": "f893552067e8ba811e5dbc01137c2eecf5b7cd0c",
+  "core_commit": "ec1161f5d74481be3540cb0dfa63d0e8f8b54e90",
+  "particlegan": "0.11.1",
+  "started_at": "2026-12-01T15:36:35.485981+00:00",
+  "wall_seconds": 1.511,
+  "exit_code": 0,
+  "env": {
+    "host": "pop-os",
+    "device": "cpu"
+  },
+  "seeds": [],
+  "junit": null,
+  "log_sha256": "07878765b3130a836d53aa51162f0dcc054a3dabae057d78d441fdeb563a3ec7",
+  "log_tail": [
+    "{\"archived_fixed_schedule\": {\"earlier_unresolved\": 19, \"raw_sha256\": \"e86105f64beb173a376692c066434c25a27f32bed126f81329325cc2639989d4\", \"schedule_gains\": {\"constant\": {\"mean\": 0.001095776366445362, \"seed2307\": 0.0005276550083361418, \"seed7\": 0.0016638977245545825, \"strengths\": [0.6666666666666666, 0.6666666666666666, 0.6666666666666666, 0.6666666666666666, 0.6666666666666666, 0.6666666666666666, 0.6666666666666666, 0.6666666666666666]}, \"early\": {\"mean\": 0.0019708417604708444, \"seed2307\": 0.001010298046114131, \"seed7\": 0.0029313854748275582, \"strengths\": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.8281787076724305, 0.3333333333333333]}, \"late\": {\"mean\": 0.00034061603950774155, \"seed2307\": 0.0003914442712264817, \"seed7\": 0.0002897878077890014, \"strengths\": [0.3333333333333333, 0.3333333333333333, 0.3333333333333333, 0.3333333333333333, 0.3333333333333333, 0.3333333333333333, 0.5051546256609027, 1.0]}}, \"sigmas\": [1.0, 0.9937499761581421, 0.987500011920929, 0.981249988079071, 0.9750000238418579, 0.909375011920929, 0.7250000238418579, 0.421875, 0.0]}, \"archived_rate_comparison\": {\"fixed_actual_D\": 0.018000000000000002, \"gains\": {\"G001\": 0.08823529411764708, \"G012\": 0.08823529411764708}, \"number_of_cases\": 1, \"profile\": \"0.9.5+convnd.1\", \"raw_update\": 32, \"saved_horizon\": 128, \"selected_rate\": null, \"shared_OFF\": 0.4117647058823529}, \"source\": \"ffc51b2df3c0644c6cd763fda8cb43f55c59436b\"}"
+  ],
+  "notes": "Arithmetic on prior finished native output evidence from pinned product commits, no regeneration or rejudging. Numbered seeds are render seeds.",
+  "metrics": {
+    "archived_fixed_schedule": {
+      "earlier_unresolved": 19,
+      "raw_sha256": "e86105f64beb173a376692c066434c25a27f32bed126f81329325cc2639989d4",
+      "schedule_gains": {
+        "constant": {
+          "mean": 0.001095776366445362,
+          "seed2307": 0.0005276550083361418,
+          "seed7": 0.0016638977245545825,
+          "strengths": [
+            0.6666666666666666,
+            0.6666666666666666,
+            0.6666666666666666,
+            0.6666666666666666,
+            0.6666666666666666,
+            0.6666666666666666,
+            0.6666666666666666,
+            0.6666666666666666
+          ]
+        },
+        "early": {
+          "mean": 0.0019708417604708444,
+          "seed2307": 0.001010298046114131,
+          "seed7": 0.0029313854748275582,
+          "strengths": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.8281787076724305,
+            0.3333333333333333
+          ]
+        },
+        "late": {
+          "mean": 0.00034061603950774155,
+          "seed2307": 0.0003914442712264817,
+          "seed7": 0.0002897878077890014,
+          "strengths": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333,
+            0.5051546256609027,
+            1.0
+          ]
+        }
+      },
+      "sigmas": [
+        1.0,
+        0.9937499761581421,
+        0.987500011920929,
+        0.981249988079071,
+        0.9750000238418579,
+        0.909375011920929,
+        0.7250000238418579,
+        0.421875,
+        0.0
+      ]
+    },
+    "archived_rate_comparison": {
+      "fixed_actual_D": 0.018000000000000002,
+      "gains": {
+        "G001": 0.08823529411764708,
+        "G012": 0.08823529411764708
+      },
+      "number_of_cases": 1,
+      "profile": "0.9.5+convnd.1",
+      "raw_update": 32,
+      "saved_horizon": 128,
+      "selected_rate": null,
+      "shared_OFF": 0.4117647058823529
+    },
+    "source": "ffc51b2df3c0644c6cd763fda8cb43f55c59436b"
+  }
+}

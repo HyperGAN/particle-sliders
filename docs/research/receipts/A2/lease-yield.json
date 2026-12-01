@@ -1,0 +1,42 @@
+{
+  "workstream": "A2",
+  "pr": null,
+  "pr_head_sha": null,
+  "test_file": null,
+  "kind": "lease",
+  "command": "flock -w 14400 \"$HOME/.cache/particle-sliders/gpu0.lock\" flock -w 14400 \"$HOME/.cache/particle-sliders/gpu1.lock\" env CUDA_VISIBLE_DEVICES=0,1 timeout 7200 bash -c 'nvidia-smi --query-gpu=index,name,memory.total,memory.free --format=csv && awk \"/MemAvailable/ {print}\" /proc/meminfo && exec \"$HOME/runs/A2/software-env/bin/python\" -B research/goal-A2/run_arm.py --arm s0-ltx-baseline --seed 1 --out \"$HOME/runs/A2/pilot-s1\" --stop-after 1'",
+  "working_directory": "/home/mikkel/goal-clones/A2/ltx25-particle-sliders",
+  "repo_sha": "c56e046e7a5b3f7b604a39b90883e97bddd0002c",
+  "product_repo": "HyperGAN/ltx25-particle-sliders",
+  "product_commit": "f893552067e8ba811e5dbc01137c2eecf5b7cd0c",
+  "core_commit": "ec1161f5d74481be3540cb0dfa63d0e8f8b54e90",
+  "particlegan": "0.11.1",
+  "started_at": "2026-12-01T15:33:46.279226+00:00",
+  "wall_seconds": 187.317,
+  "exit_code": -15,
+  "env": {
+    "host": "pop-os",
+    "device": "ordered two-device admission; no CUDA model computation"
+  },
+  "seeds": [],
+  "junit": null,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "log_tail": [],
+  "notes": "A2 withdrew its waiting flock before acquiring GPU0 so A3 could have its requested first single-card collection. No admission or pilot was executed.",
+  "gpus": [],
+  "training_seeds": [],
+  "arm": null,
+  "teacher_cache_sha256": null,
+  "raw_sha256": null,
+  "score": {
+    "name": "effect",
+    "per_seed": [],
+    "off": [],
+    "on": []
+  },
+  "clip_sha256": null,
+  "strength_schedule": null,
+  "metrics": {},
+  "requested_training_seed": 1,
+  "completed_updates": 0
+}

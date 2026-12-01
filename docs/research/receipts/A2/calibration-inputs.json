@@ -1,0 +1,39 @@
+{
+  "workstream": "A2",
+  "pr": null,
+  "pr_head_sha": null,
+  "test_file": null,
+  "kind": "retained",
+  "command": "root=$(mktemp -d); trap 'rm -rf -- \"$root\"' EXIT; CUDA_VISIBLE_DEVICES=\"\" nice -n 10 python -B research/goal-A2/score/calibration.py prepare \"$root/panel\" /mnt/nvme/sliders/experiments/empf-all-inventory-lr8-20261117/ltx25",
+  "working_directory": "/home/mikkel/goal-clones/A2/ltx25-particle-sliders",
+  "repo_sha": "c56e046e7a5b3f7b604a39b90883e97bddd0002c",
+  "product_repo": "HyperGAN/ltx25-particle-sliders",
+  "product_commit": "f893552067e8ba811e5dbc01137c2eecf5b7cd0c",
+  "core_commit": "ec1161f5d74481be3540cb0dfa63d0e8f8b54e90",
+  "particlegan": "0.11.1",
+  "started_at": "2026-12-01T15:36:37.346411+00:00",
+  "wall_seconds": 59.653,
+  "exit_code": 0,
+  "env": {
+    "host": "pop-os",
+    "device": "cpu"
+  },
+  "seeds": [],
+  "junit": null,
+  "log_sha256": "c30e7c68e9055b83cdbd9432d8fb2b1aacd8eb5c766daf8507947a31a18f8ef9",
+  "log_tail": [
+    "{\"source_clips\": 6, \"blinded_decisions\": 24, \"source_seeds\": [7, 2307], \"key_sha256\": \"26828c99bc969ae0b49cae6a5e2553f45373daf8acfa2efc09befdaf8d5b3924\", \"blind_sha256\": \"23d096291cf5bf49444daa703315d771f48eafc0c75f951e93884371e119bc78\", \"observed_decisions\": 0}"
+  ],
+  "notes": "Blinded inputs reconstructed from six hash-verified native media, no semantic readings. Keep persistent copies in the owner-local runs directory.",
+  "metrics": {
+    "source_clips": 6,
+    "blinded_decisions": 24,
+    "source_seeds": [
+      7,
+      2307
+    ],
+    "key_sha256": "26828c99bc969ae0b49cae6a5e2553f45373daf8acfa2efc09befdaf8d5b3924",
+    "blind_sha256": "23d096291cf5bf49444daa703315d771f48eafc0c75f951e93884371e119bc78",
+    "observed_decisions": 0
+  }
+}
