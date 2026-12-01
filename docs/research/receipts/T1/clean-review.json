@@ -1,0 +1,90 @@
+{
+  "workstream": "T1",
+  "repo_sha": "6fa8b1188ebd0760cf4a193c79e1c25a57ac5c13",
+  "main_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "historical_sha": "285180ed9813f12e912bb6bce6bada00496fd19a",
+  "receipts_verified": 27,
+  "files": 690,
+  "tests": 130,
+  "entries": 19,
+  "delete_count": 0,
+  "proposal": 369,
+  "checks": {
+    "guard": "GUARD OK",
+    "validator": {
+      "version": "e7e0d0b0b175a9b3b7391b09488f52356eacb98c",
+      "sha256": "89f895829bad5ec98105a39ac769dc543cc9f5fee2c4ec1c527954c6309bc7b9",
+      "result": "Valid entries: 19"
+    },
+    "archive": {
+      "command": "/tmp/pr411-T1/venv-main/bin/python docs/research/receipts/T1/check_archive.py",
+      "exit_code": 0,
+      "log_sha256": "fd53596598f2d82a2b0a87c1b0153d81779310a0afb7e40b7c9725772bb4e828"
+    },
+    "collection_main": {
+      "command": "/tmp/pr411-T1/venv-main/bin/python /tmp/pr411-T1/grouped-census.py /tmp/pr411-T1/review /tmp/pr411-T1/review-main-collect.json",
+      "exit_code": 0,
+      "log_sha256": "7d43499834a884c8c1c0ce71d7d29ba09051603b52dcc57c398d19afc8d33c27",
+      "isolated_rechecks": {
+        "tests/test_cli_no_ema_defaults.py": 0
+      },
+      "matching_files": 23,
+      "paths_checked": 130
+    },
+    "family_main": {
+      "command": "/tmp/pr411-T1/venv-main/bin/python -m pytest -q -p no:cacheprovider tests/test_music3_sweep_owner.py::test_incomplete_attempt_is_retained_and_not_relaunched tests/test_mmd_families.py::test_non_mmd_win_does_not_claim_mmd_record tests/test_lm_score.py::test_silence_fires_level --junitxml=/tmp/pr411-T1/review-family-main.xml",
+      "exit_code": 0,
+      "log_sha256": "d07a1be384f84d9d95b6d48bfc797264bdf209a84dca560c1775e944c8887ef5",
+      "junit": {
+        "tests": 4,
+        "errors": 0,
+        "skipped": 0,
+        "failures": 0
+      }
+    },
+    "collection_hist": {
+      "command": "/tmp/pr411-T1/venv-hist/bin/python /tmp/pr411-T1/grouped-census.py /tmp/pr411-T1/clean-hist /tmp/pr411-T1/review-hist-collect.json",
+      "exit_code": 0,
+      "log_sha256": "65155476cbf574709700079a1c644cddcd944b659c1c046675a019d42e293d06",
+      "isolated_rechecks": {},
+      "matching_files": 121,
+      "paths_checked": 130
+    },
+    "family_hist": {
+      "command": "/tmp/pr411-T1/venv-hist/bin/python -m pytest -q -p no:cacheprovider tests/test_seed_isolation.py::test_isolated_rng_restores_global_state_and_on_exception tests/test_2d_slider_geometry.py::test_axes_orthonormal tests/test_lm_hold_overlap.py::test_leak_axis_overlap_is_e_dot_u tests/test_anima_slider.py::test_cfg_delta_is_v_cond_minus_v_empty tests/test_attempt_archive_commit.py::test_archive_failure_remains_pending_without_repeating_evaluation tests/test_music_arm_b_yaml_lint.py::test_lint_is_marked_propose_only tests/test_reward_game_confirmation.py::test_uncertainty_resamples_whole_families tests/test_gan_paired_fast.py::test_duplicate_seed_is_not_two_observations tests/test_tf_leak.py::test_energy_tempo_bow_cosine_is_zero tests/test_tf_leak.py::test_energy_tf_moves_bpm_like_tempo tests/test_formulation_leaderboard.py::test_unipolar_hit_never_requires_antipodal_collapse tests/test_unipolar_gan_sweep.py::test_committed_scoreboard_schema tests/test_yue2_canary_eval.py::test_heldout_geometry_keeps_zero_exact_and_minus_unscored --junitxml=/tmp/pr411-T1/review-family-hist.xml",
+      "exit_code": 0,
+      "log_sha256": "7626c35fc33b35cc84dd8d729aef46b7fd7e71bcbd448e81609037a8cd7b8de0",
+      "junit": {
+        "tests": 24,
+        "errors": 0,
+        "skipped": 0,
+        "failures": 0
+      }
+    },
+    "toys": {
+      "command": "/tmp/pr411-T1/venv-main/bin/python -m pytest -q research/toys/T1",
+      "exit_code": 0,
+      "log_sha256": "922f37b42035f572c4d2d5b58467f7a353023bd47a4847a2fc3a0c33402bb5d3"
+    },
+    "mutation_goodhart": {
+      "command": "/tmp/pr411-T1/venv-main/bin/python -m pytest -q research/toys/T1/test_goodhart.py --junitxml=/tmp/pr411-T1/review-goodhart-mut.xml",
+      "exit_code": 1,
+      "log_sha256": "d687d819907afcaa95a6041f5ef0fc5089e3e252edfbc9f4c1cb624665c6d522"
+    },
+    "mutation_blindspots": {
+      "command": "/tmp/pr411-T1/venv-main/bin/python -m pytest -q research/toys/T1/test_blindspots.py --junitxml=/tmp/pr411-T1/review-blindspots-mut.xml",
+      "exit_code": 1,
+      "log_sha256": "537694831ff61bf25cb196682a93bd0658a48cb06152fdf8917ebb40d740542a"
+    },
+    "mutation_leakage": {
+      "command": "/tmp/pr411-T1/venv-main/bin/python -m pytest -q research/toys/T1/test_leakage.py --junitxml=/tmp/pr411-T1/review-leakage-mut.xml",
+      "exit_code": 1,
+      "log_sha256": "420d84de1014e8943d80c9a5a67a19a6b4927eb8f5b6f836af2ad58b7f686400"
+    }
+  },
+  "census_driver": {
+    "sha256": "8f4b0f1b9bb79248654f6da9ac22b1254f83668875961ab63b6644bcc6c36da1",
+    "source": "import json, os, sys\nfrom pathlib import Path\nimport pytest\nroot=Path(sys.argv[1]).resolve()\nos.chdir(root)\nsys.path.insert(0,str(root))\nclass Observe:\n    def pytest_collection_finish(self,session):\n        files={str(Path(item.path).relative_to(root)) for item in session.items}\n        Path(sys.argv[2]).write_text(json.dumps(sorted(files)))\npytest.main(['--collect-only','--continue-on-collection-errors','-q','-p','no:cacheprovider',\n             *sorted(str(p) for p in Path('tests').glob('*.py'))],plugins=[Observe()])\n",
+    "arguments": "CHECKOUT OUTPUT_JSON; compare its explicit node-bearing files with the single-file census. Recheck discrepancies using python -m pytest --collect-only -q on the file alone."
+  }
+}
