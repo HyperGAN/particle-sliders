@@ -134,5 +134,23 @@
     ],
     "comparison": "All five selected strengths and OFF equalities match. Each gain, held-out loss and random control agrees with the independently recorded producer receipt to 1e-6."
   },
-  "notes": "Protocol 2/2, installed scoped owner 8/8, genuine one-update fixture RAW export and the promoted CPU toy passed. Both retained proxy results reproduced. The retained LM scorer correctly refused all four ladders. No finished native audio qualification comes from these checks."
+  "notes": "Protocol 2/2, installed scoped owner 8/8, genuine one-update fixture RAW export and the promoted CPU toy passed. Both retained proxy results reproduced. The retained LM scorer correctly refused all four ladders. No finished native audio qualification comes from these checks.",
+  "own_default_suite": {
+    "branch_commit": "9aab91d49e0bfad0abf7edf6dcfc279bf86f0a58",
+    "core_tree": "b116341cc69c341a099f1c0818c3997a043e5542",
+    "command": "CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m pytest -q packages/particle-sliders-core/tests -p no:cacheprovider -rfE --junitxml=\"$OUT/core-suite.xml\"",
+    "exit_code": 0,
+    "junit": {
+      "tests": 1048,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 61
+    },
+    "passed": 987,
+    "junit_sha256": "bbd69e03689f6b644e07f6ec492c15eeb1096d88067482c464a27006b7c12f67",
+    "log_sha256": "25e18c5057d0dfead725350923c2d7fbd13007b5ddef444a6ed43b0b3b0c433a",
+    "all_case_outcomes_equal_to_scientific_main": true,
+    "wall_seconds_reported": 4331.778,
+    "notes": "The low-priority branch run was paused during private native GPU units. The long elapsed time includes those pauses."
+  }
 }
