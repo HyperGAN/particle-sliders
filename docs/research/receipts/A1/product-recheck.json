@@ -1,0 +1,41 @@
+{
+ "workstream": "A1",
+ "kind": "recheck",
+ "product_commit": "eac7ed11fa310539402830fd1c2ce5389f2b2f12",
+ "env": "Pinned product core and Python. Offline, one CPU affinity.",
+ "command": "Run each named receipt command with its original arguments from the clean product checkout, with taskset -c 8 nice -n 10.",
+ "checks": [
+  {
+   "receipt": "retained-anime.json",
+   "same_metrics": true,
+   "same_stdout_digest": true,
+   "log_sha256": "2efa499552146687e3301ace00dd39ef515d2d647beee9432a7f51987524b65e",
+   "wall_seconds": 1.716,
+   "exit_code": 0
+  },
+  {
+   "receipt": "retained-cohort.json",
+   "same_metrics": true,
+   "same_stdout_digest": true,
+   "log_sha256": "0a56497234ad38fcf39c6c0b43e4b93d3505d368c428194452478b0e28da31ff",
+   "wall_seconds": 4.911,
+   "exit_code": 0
+  },
+  {
+   "receipt": "retained-boss.json",
+   "same_metrics": true,
+   "same_stdout_digest": true,
+   "log_sha256": "4c06f761a5ecb2f1bfbf780d7fc0a7ad4be9d0b140d71a1873cac817e77e042d",
+   "wall_seconds": 135.291,
+   "exit_code": 0
+  },
+  {
+   "receipt": "entry-preflight.json",
+   "same_metrics": true,
+   "same_stdout_digest": true,
+   "log_sha256": "a62b95072c07228d0f0c6f8df68257e44acb227a933672527e92985cd8ce86b3",
+   "wall_seconds": 81.842,
+   "exit_code": 0
+  }
+ ]
+}

@@ -5,7 +5,7 @@
   "verdict": "proven",
   "admissibility": "admissible",
   "variant": null,
-  "source": "8908fd5f78580eae395e526d039310fa6c99e725",
+  "source": "262d2fa81bbac99eb10869928554bb062f7e57bf",
   "branch": "origin/goal/A1-ledger",
   "receipt": "docs/research/receipts/A1/378-main.json"
  },
@@ -15,9 +15,19 @@
   "verdict": "proven",
   "admissibility": "admissible",
   "variant": null,
-  "source": "8908fd5f78580eae395e526d039310fa6c99e725",
+  "source": "262d2fa81bbac99eb10869928554bb062f7e57bf",
   "branch": "origin/goal/A1-ledger",
   "receipt": "docs/research/receipts/A1/383-main.json"
+ },
+ {
+  "id": "A1-387",
+  "seat": "targets",
+  "verdict": "proven",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "262d2fa81bbac99eb10869928554bb062f7e57bf",
+  "branch": "origin/goal/A1-ledger",
+  "receipt": "docs/research/receipts/A1/387-main.json"
  },
  {
   "id": "R1-218",
@@ -35,7 +45,7 @@
   "verdict": "proven",
   "admissibility": "admissible",
   "variant": null,
-  "source": "153f1bb5cfe5ca418cb1d1f167046b0ac03eaf44",
+  "source": "bc527fb19a2054fe3b22b8b73c992bcc5ab6c757",
   "branch": "origin/goal/R2-ledger",
   "receipt": "docs/research/receipts/R2/252-main-5seed.json"
  },
@@ -45,7 +55,7 @@
   "verdict": "proven",
   "admissibility": "admissible",
   "variant": null,
-  "source": "153f1bb5cfe5ca418cb1d1f167046b0ac03eaf44",
+  "source": "bc527fb19a2054fe3b22b8b73c992bcc5ab6c757",
   "branch": "origin/goal/R2-ledger",
   "receipt": "docs/research/receipts/R2/259-main-5seed.json"
  },
@@ -55,7 +65,7 @@
   "verdict": "proven",
   "admissibility": "admissible",
   "variant": null,
-  "source": "153f1bb5cfe5ca418cb1d1f167046b0ac03eaf44",
+  "source": "bc527fb19a2054fe3b22b8b73c992bcc5ab6c757",
   "branch": "origin/goal/R2-ledger",
   "receipt": "docs/research/receipts/R2/260-main-5seed.json"
  },
@@ -65,7 +75,7 @@
   "verdict": "proven",
   "admissibility": "admissible",
   "variant": null,
-  "source": "153f1bb5cfe5ca418cb1d1f167046b0ac03eaf44",
+  "source": "bc527fb19a2054fe3b22b8b73c992bcc5ab6c757",
   "branch": "origin/goal/R2-ledger",
   "receipt": "docs/research/receipts/R2/270-main-5seed.json"
  },
@@ -75,7 +85,7 @@
   "verdict": "partial",
   "admissibility": "admissible",
   "variant": null,
-  "source": "153f1bb5cfe5ca418cb1d1f167046b0ac03eaf44",
+  "source": "bc527fb19a2054fe3b22b8b73c992bcc5ab6c757",
   "branch": "origin/goal/R2-ledger",
   "receipt": "docs/research/receipts/R2/271-main-5seed.json",
   "scope": "call site: packages/particle-sliders-vibe/src/particle_sliders_vibe/image_judge.py | The score movement among unchanged selections is a separate estimand from #255 calibration. The exact widened run failed; see the JUnit/log and per-seed values."
@@ -86,7 +96,7 @@
   "verdict": "proven",
   "admissibility": "admissible",
   "variant": null,
-  "source": "153f1bb5cfe5ca418cb1d1f167046b0ac03eaf44",
+  "source": "bc527fb19a2054fe3b22b8b73c992bcc5ab6c757",
   "branch": "origin/goal/R2-ledger",
   "receipt": "docs/research/receipts/R2/274-main-5seed.json"
  },
@@ -96,7 +106,7 @@
   "verdict": "proven",
   "admissibility": "admissible",
   "variant": null,
-  "source": "153f1bb5cfe5ca418cb1d1f167046b0ac03eaf44",
+  "source": "bc527fb19a2054fe3b22b8b73c992bcc5ab6c757",
   "branch": "origin/goal/R2-ledger",
   "receipt": "docs/research/receipts/R2/294-main-5seed.json"
  },
@@ -106,7 +116,7 @@
   "verdict": "proven",
   "admissibility": "admissible",
   "variant": null,
-  "source": "153f1bb5cfe5ca418cb1d1f167046b0ac03eaf44",
+  "source": "bc527fb19a2054fe3b22b8b73c992bcc5ab6c757",
   "branch": "origin/goal/R2-ledger",
   "receipt": "docs/research/receipts/R2/300-main.json"
  },
@@ -116,19 +126,19 @@
   "verdict": "proven",
   "admissibility": "admissible",
   "variant": null,
-  "source": "153f1bb5cfe5ca418cb1d1f167046b0ac03eaf44",
+  "source": "bc527fb19a2054fe3b22b8b73c992bcc5ab6c757",
   "branch": "origin/goal/R2-ledger",
   "receipt": "docs/research/receipts/R2/325-main.json"
  },
  {
-  "id": "R2-328",
-  "seat": "export",
+  "id": "R2-409",
+  "seat": "judge",
   "verdict": "proven",
   "admissibility": "admissible",
   "variant": null,
-  "source": "153f1bb5cfe5ca418cb1d1f167046b0ac03eaf44",
+  "source": "bc527fb19a2054fe3b22b8b73c992bcc5ab6c757",
   "branch": "origin/goal/R2-ledger",
-  "receipt": "docs/research/receipts/R2/328-main.json"
+  "receipt": "docs/research/receipts/R2/409-main.json"
  },
  {
   "id": "R3-280",
@@ -136,7 +146,7 @@
   "verdict": "proven",
   "admissibility": "admissible",
   "variant": null,
-  "source": "a66d4bc549adff21e29a4b8f3385154944601080",
+  "source": "46c7054eaa85a9ed91c67f48741e0c83fd85d3bf",
   "branch": "origin/goal/R3-ledger",
   "receipt": "docs/research/receipts/R3/280-main.json"
  },
@@ -146,7 +156,7 @@
   "verdict": "proven",
   "admissibility": "admissible",
   "variant": null,
-  "source": "a66d4bc549adff21e29a4b8f3385154944601080",
+  "source": "46c7054eaa85a9ed91c67f48741e0c83fd85d3bf",
   "branch": "origin/goal/R3-ledger",
   "receipt": "docs/research/receipts/R3/287-main.json"
  },
@@ -155,8 +165,8 @@
   "seat": "gate",
   "verdict": "proven",
   "admissibility": "admissible",
-  "variant": "Measure category-stratified refusal and Jev acceptance against sighted held-out labels.",
-  "source": "a66d4bc549adff21e29a4b8f3385154944601080",
+  "variant": null,
+  "source": "46c7054eaa85a9ed91c67f48741e0c83fd85d3bf",
   "branch": "origin/goal/R3-ledger",
   "receipt": "docs/research/receipts/R3/320-main.json"
  },
@@ -166,19 +176,9 @@
   "verdict": "proven",
   "admissibility": "admissible",
   "variant": null,
-  "source": "a66d4bc549adff21e29a4b8f3385154944601080",
+  "source": "46c7054eaa85a9ed91c67f48741e0c83fd85d3bf",
   "branch": "origin/goal/R3-ledger",
   "receipt": "docs/research/receipts/R3/328-main.json"
- },
- {
-  "id": "R3-400",
-  "seat": "removal",
-  "verdict": "proven",
-  "admissibility": "admissible",
-  "variant": null,
-  "source": "a66d4bc549adff21e29a4b8f3385154944601080",
-  "branch": "origin/goal/R3-ledger",
-  "receipt": "docs/research/receipts/R3/400-head-noguard.json"
  },
  {
   "id": "R4-286",
@@ -186,7 +186,7 @@
   "verdict": "proven",
   "admissibility": "admissible",
   "variant": null,
-  "source": "9616809d1a416f3810f812b3813517c6e8061ef4",
+  "source": "212204e5106a7170def43c1c84f777fa533c02b2",
   "branch": "origin/goal/R4-ledger",
   "receipt": "docs/research/receipts/R4/286-main.json"
  },
@@ -196,7 +196,7 @@
   "verdict": "proven",
   "admissibility": "admissible_variant",
   "variant": "Compute the reversed response from two frozen teacher outputs per context and train a ParticleGAN adapter on that fixed target. This variant still needs native validation.",
-  "source": "9616809d1a416f3810f812b3813517c6e8061ef4",
+  "source": "212204e5106a7170def43c1c84f777fa533c02b2",
   "branch": "origin/goal/R4-ledger",
   "receipt": "docs/research/receipts/R4/334-main.json"
  },
@@ -206,7 +206,7 @@
   "verdict": "proven",
   "admissibility": "admissible",
   "variant": null,
-  "source": "9616809d1a416f3810f812b3813517c6e8061ef4",
+  "source": "212204e5106a7170def43c1c84f777fa533c02b2",
   "branch": "origin/goal/R4-ledger",
   "receipt": "docs/research/receipts/R4/344-main.json"
  },
@@ -216,7 +216,7 @@
   "verdict": "proven",
   "admissibility": "admissible",
   "variant": null,
-  "source": "9616809d1a416f3810f812b3813517c6e8061ef4",
+  "source": "212204e5106a7170def43c1c84f777fa533c02b2",
   "branch": "origin/goal/R4-ledger",
   "receipt": "docs/research/receipts/R4/346-main.json"
  },
@@ -226,7 +226,7 @@
   "verdict": "proven",
   "admissibility": "admissible",
   "variant": null,
-  "source": "9616809d1a416f3810f812b3813517c6e8061ef4",
+  "source": "212204e5106a7170def43c1c84f777fa533c02b2",
   "branch": "origin/goal/R4-ledger",
   "receipt": "docs/research/receipts/R4/350-head-noguard.json"
  },
@@ -236,7 +236,7 @@
   "verdict": "partial",
   "admissibility": "admissible_variant",
   "variant": "Audit each adapter rank with the same paired prompts.",
-  "source": "2835dcfc4cec26bab39a09358fcbf57624c93e98",
+  "source": "d2a8ff6820d87780a3d992e812eb71f0cd616054",
   "branch": "origin/goal/R5-ledger",
   "receipt": "docs/research/receipts/R5/250-main-5seed.json",
   "scope": "Audit each adapter rank with the same paired prompts. Five-seed extension misses the source data-volume margin on seed 3; rank and penalty arms are distinct. Only rank choice is in scope."
@@ -247,7 +247,7 @@
   "verdict": "partial",
   "admissibility": "admissible_variant",
   "variant": "Audit frozen-cache position or row admission before considering a mask.",
-  "source": "2835dcfc4cec26bab39a09358fcbf57624c93e98",
+  "source": "d2a8ff6820d87780a3d992e812eb71f0cd616054",
   "branch": "origin/goal/R5-ledger",
   "receipt": "docs/research/receipts/R5/275-main-5seed.json",
   "scope": "Audit frozen-cache position or row admission before considering a mask. The broader seed set includes a missed masking margin. Original tests short-circuit on assertions. The receipt lists only observed seeds."
@@ -258,7 +258,7 @@
   "verdict": "proven",
   "admissibility": "admissible",
   "variant": null,
-  "source": "2835dcfc4cec26bab39a09358fcbf57624c93e98",
+  "source": "d2a8ff6820d87780a3d992e812eb71f0cd616054",
   "branch": "origin/goal/R5-ledger",
   "receipt": "docs/research/receipts/R5/276-main-5seed.json"
  },
@@ -268,7 +268,7 @@
   "verdict": "partial",
   "admissibility": "admissible",
   "variant": null,
-  "source": "2835dcfc4cec26bab39a09358fcbf57624c93e98",
+  "source": "d2a8ff6820d87780a3d992e812eb71f0cd616054",
   "branch": "origin/goal/R5-ledger",
   "receipt": "docs/research/receipts/R5/278-main-5seed.json",
   "scope": "Report admitted source proportions and matched target changes. The relative scaling assertion fails on seed 3 at 25% clean. The promoted check uses the preregistered absolute response scale and a four-of-five criterion. The promoted CPU check passed its preregistered threshold and failed after the mechanism was removed."
@@ -279,7 +279,7 @@
   "verdict": "proven",
   "admissibility": "admissible_variant",
   "variant": "Before freezing, compare content agreed across separately sourced cues.",
-  "source": "2835dcfc4cec26bab39a09358fcbf57624c93e98",
+  "source": "d2a8ff6820d87780a3d992e812eb71f0cd616054",
   "branch": "origin/goal/R5-ledger",
   "receipt": "docs/research/receipts/R5/285-main.json"
  },
@@ -289,7 +289,7 @@
   "verdict": "partial",
   "admissibility": "admissible",
   "variant": null,
-  "source": "2835dcfc4cec26bab39a09358fcbf57624c93e98",
+  "source": "d2a8ff6820d87780a3d992e812eb71f0cd616054",
   "branch": "origin/goal/R5-ledger",
   "receipt": "docs/research/receipts/R5/288-main.json",
   "scope": "Audit cue authors across output formats. The toy assumes conservation. Conservation of total feature loading is built into the categorical teacher. Redistribution is conditional on that assumption."
@@ -300,9 +300,40 @@
   "verdict": "proven",
   "admissibility": "admissible",
   "variant": null,
-  "source": "2835dcfc4cec26bab39a09358fcbf57624c93e98",
+  "source": "d2a8ff6820d87780a3d992e812eb71f0cd616054",
   "branch": "origin/goal/R5-ledger",
   "receipt": "docs/research/receipts/R5/295-main.json"
+ },
+ {
+  "id": "R5-302",
+  "seat": "collection",
+  "verdict": "proven",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "d2a8ff6820d87780a3d992e812eb71f0cd616054",
+  "branch": "origin/goal/R5-ledger",
+  "receipt": "docs/research/receipts/R5/302-main.json"
+ },
+ {
+  "id": "R5-305",
+  "seat": "collection",
+  "verdict": "proven",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "d2a8ff6820d87780a3d992e812eb71f0cd616054",
+  "branch": "origin/goal/R5-ledger",
+  "receipt": "docs/research/receipts/R5/305-main.json"
+ },
+ {
+  "id": "R5-309",
+  "seat": "collection",
+  "verdict": "partial",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "d2a8ff6820d87780a3d992e812eb71f0cd616054",
+  "branch": "origin/goal/R5-ledger",
+  "receipt": "docs/research/receipts/R5/309-main.json",
+  "scope": "Do not infer independence from a cluster count alone. The capped-vote recovery claim fails; its boundary and control comparisons are narrower than a successful repair."
  },
  {
   "id": "R5-315",
@@ -310,19 +341,9 @@
   "verdict": "proven",
   "admissibility": "admissible",
   "variant": null,
-  "source": "2835dcfc4cec26bab39a09358fcbf57624c93e98",
+  "source": "d2a8ff6820d87780a3d992e812eb71f0cd616054",
   "branch": "origin/goal/R5-ledger",
   "receipt": "docs/research/receipts/R5/315-main.json"
- },
- {
-  "id": "R5-323",
-  "seat": "gate",
-  "verdict": "proven",
-  "admissibility": "admissible",
-  "variant": null,
-  "source": "2835dcfc4cec26bab39a09358fcbf57624c93e98",
-  "branch": "origin/goal/R5-ledger",
-  "receipt": "docs/research/receipts/R5/323-main.json"
  },
  {
   "id": "R6-282",
@@ -330,7 +351,7 @@
   "verdict": "partial",
   "admissibility": "admissible",
   "variant": null,
-  "source": "bfa0aa4da75947b4699c689159e7e265d6ee7bd5",
+  "source": "d5bf7eed0eb698120611fcdba063e0a87b387424",
   "branch": "origin/goal/R6-ledger",
   "receipt": "docs/research/receipts/R6/282-main-5seed.json",
   "scope": "The historical test forecasts a local JVP. The shipped fixture applies the receiver-anchoring principle to a different measurement: solver.fit_branch downstream retention. Anima already collects active-rack probes. Widened pytest exit 1: AssertionError: seed-mean base |cos| 0.308."
@@ -341,7 +362,7 @@
   "verdict": "partial",
   "admissibility": "admissible",
   "variant": null,
-  "source": "bfa0aa4da75947b4699c689159e7e265d6ee7bd5",
+  "source": "d5bf7eed0eb698120611fcdba063e0a87b387424",
   "branch": "origin/goal/R6-ledger",
   "receipt": "docs/research/receipts/R6/307-main-5seed.json",
   "scope": "The historical trim_only, sign_only, shuffled sign and receiver-retention readouts exceed #311's controls. TIES transforms coordinates before lora.merge; no edit to union/routed_union can preserve exact source replay and apply this transformation. Widened pytest exit 1: AssertionError: seed 4: valid solo gains [3, 2, 3]."
@@ -352,7 +373,7 @@
   "verdict": "partial",
   "admissibility": "admissible",
   "variant": null,
-  "source": "bfa0aa4da75947b4699c689159e7e265d6ee7bd5",
+  "source": "d5bf7eed0eb698120611fcdba063e0a87b387424",
   "branch": "origin/goal/R6-ledger",
   "receipt": "docs/research/receipts/R6/308-main-5seed.json",
   "scope": "Only #308 tests single-delta rescaling, dropout probabilities, and unrescaled sum controls. DARE transforms factors before lora.merge. Exact union/routed_union has no per-coordinate dropout seat. Widened pytest exit 1: AssertionError: seed 4: valid solo gains [3, 2, 3] / AssertionError: seed 4: |dare_avg50 - avg| 0.151."
@@ -363,7 +384,7 @@
   "verdict": "partial",
   "admissibility": "admissible",
   "variant": null,
-  "source": "bfa0aa4da75947b4699c689159e7e265d6ee7bd5",
+  "source": "d5bf7eed0eb698120611fcdba063e0a87b387424",
   "branch": "origin/goal/R6-ledger",
   "receipt": "docs/research/receipts/R6/311-main-5seed.json",
   "scope": "The historical calibration arms shared with later work do not subsume #307's sign-only/trim-only ablations or #308's drop/rescale controls. Shipped lora.merge qualifies a rack-wide scale on a planted receiver. Widened pytest exit 1: AssertionError: seed 4 grp 1: valid solo gains 2 / AssertionError: seed 3 grp 1: lossret(3) 0.492 vs peak 0.667."
@@ -374,7 +395,7 @@
   "verdict": "partial",
   "admissibility": "admissible",
   "variant": null,
-  "source": "bfa0aa4da75947b4699c689159e7e265d6ee7bd5",
+  "source": "d5bf7eed0eb698120611fcdba063e0a87b387424",
   "branch": "origin/goal/R6-ledger",
   "receipt": "docs/research/receipts/R6/324-main-5seed.json",
   "scope": "Synthetic multi-teacher consolidation compares trained recovery with a static averaged delta. lora.merge supplies the static comparator; training would use R1's future collection loop. No accepted native slider was trained further. Widened pytest exit 1: E           AssertionError: seed 3: merge L1->L3 0.492 -> 0.491."
@@ -385,10 +406,21 @@
   "verdict": "partial",
   "admissibility": "admissible",
   "variant": null,
-  "source": "bfa0aa4da75947b4699c689159e7e265d6ee7bd5",
+  "source": "d5bf7eed0eb698120611fcdba063e0a87b387424",
   "branch": "origin/goal/R6-ledger",
   "receipt": "docs/research/receipts/R6/341-main.json",
   "scope": "Per-layer regrouping changes partners with depth; union/routed_union and lora.merge use one source set per artifact. Mean advantage over similarity grouping was not the robust readout. Worst-task protection was. #403 measures covariance overlap, not this intervention."
+ },
+ {
+  "id": "R6-342",
+  "seat": "architecture",
+  "verdict": "partial",
+  "admissibility": "admissible",
+  "variant": null,
+  "source": "d5bf7eed0eb698120611fcdba063e0a87b387424",
+  "branch": "origin/goal/R6-ledger",
+  "receipt": "docs/research/receipts/R6/342-main.json",
+  "scope": "A new student initialized from a uniform merge recovers slightly more at the same budget. #348 lacks the best-single initialization comparator and does not subsume #342. lora.merge can form a static additive input to a future R1 consolidation study."
  },
  {
   "id": "R7-215",

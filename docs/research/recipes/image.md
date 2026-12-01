@@ -51,14 +51,14 @@ Held-out winner gain and the component-alone gains are unmeasured. The CPU matte
 
 ## OFF and strength
 
-The historical working-score alphas in the table apply the listed scalar on all ten steps of their own RAW. A fresh native GPU replay of the released RAW192 reproduced the certified reference ON image and both stored OFF PNGs (ranger 552242 and smith 552243) byte for byte. All ten effective gains were zero. See docs/research/receipts/A1/native-s0-anima-released-off.json. The historical RAW512 fork separately records eight exact OFF images. A1-native-s0-anima-released-off records this development check. The search trace on the anime RAW contains the half and full reference strengths on the same four cases. Boss half-strength is absent from the archived scalar grid; neighboring scalar values are not substitutes. The three-seed monotonicity check remains unmeasured.
+The historical working-score alphas in the table apply the listed scalar on all ten steps of their own RAW. A fresh native GPU replay of the released RAW192 reproduced the certified reference ON image and both stored OFF PNGs (ranger 552242 and smith 552243) byte for byte. All ten effective gains were zero. See docs/research/receipts/A1/native-s0-anima-released-off.json. The historical RAW512 fork separately records eight exact OFF images. A1-native-s0-anima-released-off records this development check. The search trace on the anime RAW contains the half and full reference strengths on the same four cases. The archived 22-point Boss search omits the exact half-strength. See docs/research/receipts/A1/retained-boss-strength.json. The three-seed monotonicity check remains unmeasured.
 
 | Historical development strength | α 0 | Half reference α | Full reference α |
 | --- | --- | --- | --- |
 | Final Boss, selected working score | 2/2 fresh GPU renders match archived OFF | 0.69140625 unmeasured | 1.3828125, search 28.0967/100 |
 | 1990s anime, mean matched gain | no separate scored α0 probe | 0.75, +0.1475 | 1.5, +0.2150 |
 
-All three nonzero anime search observations (including α 2.25 at +0.2400) passed the stored integrity check. Search and independent confirmation means use different cases. See docs/research/receipts/A1/retained-anime.json.
+All three nonzero anime search observations (including α 2.25 at +0.2400) passed the stored integrity check. On the same RAW and four search cases, the original nine-arm timed comparison found a best early gain of +0.21083 at α 1.0 and best late gain of +0.17500 at α 1.5. Constant α 1.5 scored +0.21500 and was selected. All nine settings passed the recorded structural checks. Each measured ten-step schedule and matched case gain is in docs/research/receipts/A1/retained-anime-schedules.json. Search and independent confirmation means use different cases. See docs/research/receipts/A1/retained-anime.json.
 
 ## Secondary and transfer
 
@@ -66,8 +66,8 @@ Klein at cc1aead2140fa9c48d6068b95604bf5a621bd948 provides native training and f
 
 ## Tried and rejected
 
-A1-321 tests whether the surrogate reproduces the existing Final Boss ranking. It cannot select a product recipe. A1-378, A1-383 and A1-387 test foreground weighting in a seeded MLP, without finished images. The 48-update native control failed structure on one character and reports zero. The higher-scoring later continuations have different budgets or targets, unresolved drawings and one training seed. None earns an A1 adoption.
+A1-321 misses the existing Final Boss ordering. FG45 ranks fourth early, and the cue blend ranks fifth at constant strength. A1-378, A1-383 and A1-387 test foreground weighting in a seeded MLP, without finished images. The 48-update native control failed structure on one character and reports zero. The higher-scoring later continuations have different budgets or targets, unresolved drawings and one training seed. None earns an A1 adoption.
 
 ## Open questions
 
-The remaining scientific question is whether a target-floor and rank combination improves both the pre-registered held-out score and the damage checks. The two held-out panels are frozen on the product research branch. The current Anima trainer binds both the teacher instructions and the runtime identity. Seven unique Boss/anime teacher manifests recovered from the two campaign archives use a prior runtime. The two baseline manifests match the current teacher instructions. Both detector calibration cases passed. Offline admission recovered 12/12 eligible anime development OFF images and 8/12 Boss images, with four missing Jev responses. See docs/research/receipts/A1/entry-preflight.json. New paid judging and actual spend are $0.
+The remaining scientific question is whether a target-floor and rank combination improves both the pre-registered held-out score and the damage checks. The two held-out panels are frozen on the product research branch. The current Anima trainer binds both the teacher instructions and the runtime identity. Seven unique Boss/anime teacher manifests recovered from the two campaign archives use a prior runtime. The two baseline manifests match the current teacher instructions. For each concept the stock detector passed all three calibration cases (intact, broken and split). Offline admission recovered 12/12 eligible anime development OFF images and 8/12 Boss images, with four missing Jev responses. See docs/research/receipts/A1/entry-preflight.json. New paid judging and actual spend are $0.
