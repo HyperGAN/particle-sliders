@@ -1,0 +1,54 @@
+{
+  "check": "c1",
+  "command": "/tmp/pr411-r5/main-env/bin/python research/toys/R5/retained/audit.py nova --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R5/nova-particle-sliders --output docs/research/receipts/R5",
+  "env": {
+    "device": "cpu",
+    "host": "pop-os",
+    "python": "3.11.17"
+  },
+  "exit_code": 0,
+  "inventory_commit": "ff03567cd9d4893dc2a755d37b4f05093be0ef52",
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "48de7ef8bb320d75709f1a91633ace26dcdb2f553db2eb006aa5613510edb2ac",
+  "metrics": {
+    "pirate-captain": {
+      "features": {
+        "brightness": {
+          "flag": true,
+          "mean": -0.10457718793083638,
+          "sign_share": 1.0,
+          "standard_error": 0.01318896581297529
+        },
+        "edge_density": {
+          "flag": false,
+          "mean": 0.025957743326822918,
+          "sign_share": 0.7083333333333334,
+          "standard_error": 0.00897815220766057
+        },
+        "hue_turns": {
+          "flag": false,
+          "mean": -0.01849346208321599,
+          "sign_share": 0.625,
+          "standard_error": 0.033786245981691866
+        },
+        "saturation": {
+          "flag": false,
+          "mean": -0.04195152731502757,
+          "sign_share": 0.7083333333333334,
+          "standard_error": 0.022903380602505033
+        }
+      },
+      "status": "measured"
+    }
+  },
+  "notes": "Log digest covers canonical sorted JSON of metrics. Runtime-manifest digests identify the retained data independently of the inventory checkout.",
+  "pr": null,
+  "pr_head_sha": null,
+  "product_repo": "HyperGAN/nova-particle-sliders",
+  "repo_sha": "44321b173522d470ff3c13557850a16d5f233c7f",
+  "seeds": [],
+  "started_at": "2026-12-01T15:43:51.692353+00:00",
+  "test_file": null,
+  "workstream": "R5"
+}

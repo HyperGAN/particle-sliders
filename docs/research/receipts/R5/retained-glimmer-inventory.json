@@ -1,0 +1,72 @@
+{
+  "check": "inventory",
+  "command": "/tmp/pr411-r5/main-env/bin/python research/toys/R5/retained/audit.py glimmer --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R5/glimmer-particle-sliders --output docs/research/receipts/R5",
+  "env": {
+    "device": "cpu",
+    "host": "pop-os",
+    "python": "3.11.17"
+  },
+  "exit_code": 0,
+  "inventory_commit": "fa55087338bc3f7c6c024f05987c0d70d39a3113",
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "12cea034791afc33f9e50580b9adc62465726f6c17a0eda98e1e411b8bbdc79a",
+  "metrics": {
+    "retained_manifest_count": 2,
+    "runs": {
+      "glimmer-native-vibe-v1-glimmer": {
+        "admitted": 2,
+        "attempts": 2,
+        "details": {
+          "declared_selected": 2
+        },
+        "exempt_features": [
+          "appreciative",
+          "descriptions"
+        ],
+        "feature_count": 38,
+        "manifests": {
+          "vibe-validation-20261117/glimmer-native-vibe-v1/glimmer/collection/collection.json": "55714b1026013efa0cfb1f11a09d76ca710de1ba475611da4c496d508e756336"
+        },
+        "scored_options": 2,
+        "unique_scenes": 2,
+        "verified_media_count": 4,
+        "verified_media_set_sha256": "8aa6a6c4ae8a349083834cd20538f990c6a2e6a23fe7b395ad653b7181b62205",
+        "vibe": "Appreciative descriptions"
+      },
+      "glimmer-native-vibe-v1-meta-glimmer": {
+        "admitted": 0,
+        "attempts": 0,
+        "details": {
+          "declared_selected": 0
+        },
+        "exempt_features": [
+          "appreciative",
+          "descriptions"
+        ],
+        "feature_count": 0,
+        "manifests": {
+          "vibe-validation-20261117/glimmer-native-vibe-v1/meta-glimmer/collection/collection.json": "8a2533a5762441423bb0495b86410b1b9e51bab161da68bd067709088a7fa403"
+        },
+        "scored_options": 0,
+        "unique_scenes": 0,
+        "verified_media_count": 0,
+        "verified_media_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "vibe": "Appreciative descriptions"
+      }
+    },
+    "tracked_bound_judgments": [],
+    "tracked_collection_count": 0,
+    "tracked_collection_files": [],
+    "tracked_json_count": 17
+  },
+  "notes": "Log digest covers canonical sorted JSON of metrics. Runtime-manifest digests identify the retained data independently of the inventory checkout.",
+  "pr": null,
+  "pr_head_sha": null,
+  "product_repo": "HyperGAN/glimmer-particle-sliders",
+  "repo_sha": "44321b173522d470ff3c13557850a16d5f233c7f",
+  "seeds": [],
+  "started_at": "2026-12-01T15:43:42.080388+00:00",
+  "test_file": null,
+  "workstream": "R5"
+}

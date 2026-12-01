@@ -1,0 +1,130 @@
+{
+  "check": "c2",
+  "command": "/tmp/pr411-r5/main-env/bin/python research/toys/R5/retained/audit.py illustrious-xl --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R5/illustrious-xl-particle-sliders --output docs/research/receipts/R5",
+  "env": {
+    "device": "cpu",
+    "host": "pop-os",
+    "python": "3.11.17"
+  },
+  "exit_code": 0,
+  "inventory_commit": "636b10fe050aaefba789b56cbdc1ead124c94576",
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "0956236864e01d4d5c72b7e0a1ca3827ddbf86bf0617ee2be8643e98a20a0482",
+  "metrics": {
+    "pirate-captain": {
+      "features": {
+        "brightness": {
+          "admitted_minus_rejected": {
+            "flag": false,
+            "interval95": [
+              -0.031059664590087955,
+              0.03367497914294139
+            ],
+            "mean": 0.0007146573045323235,
+            "scenes": [
+              17,
+              7
+            ]
+          },
+          "chosen_minus_other": {
+            "flag": false,
+            "interval95": [
+              -0.019873802070661653,
+              0.003167639603664322
+            ],
+            "mean": -0.008211664290026661,
+            "scenes": [
+              17
+            ]
+          }
+        },
+        "edge_density": {
+          "admitted_minus_rejected": {
+            "flag": false,
+            "interval95": [
+              -0.0336749549673385,
+              0.07617439462357205
+            ],
+            "mean": 0.018131259665324466,
+            "scenes": [
+              17,
+              7
+            ]
+          },
+          "chosen_minus_other": {
+            "flag": false,
+            "interval95": [
+              -0.017585395364200368,
+              0.011281585693359372
+            ],
+            "mean": -0.003565171185661765,
+            "scenes": [
+              17
+            ]
+          }
+        },
+        "hue_turns": {
+          "admitted_minus_rejected": {
+            "flag": false,
+            "interval95": [
+              -0.023631024077540367,
+              0.06439973313173117
+            ],
+            "mean": 0.013645910052461978,
+            "scenes": [
+              17,
+              7
+            ]
+          },
+          "chosen_minus_other": {
+            "flag": false,
+            "interval95": [
+              -0.030057349191305295,
+              0.00785934866736569
+            ],
+            "mean": -0.008550503334882371,
+            "scenes": [
+              17
+            ]
+          }
+        },
+        "saturation": {
+          "admitted_minus_rejected": {
+            "flag": false,
+            "interval95": [
+              -0.06320497754287067,
+              0.04049608134596582
+            ],
+            "mean": -0.010862090891810141,
+            "scenes": [
+              17,
+              7
+            ]
+          },
+          "chosen_minus_other": {
+            "flag": true,
+            "interval95": [
+              -0.029432040415833163,
+              -0.003531802660316189
+            ],
+            "mean": -0.01668179521923659,
+            "scenes": [
+              17
+            ]
+          }
+        }
+      },
+      "status": "measured"
+    }
+  },
+  "notes": "Log digest covers canonical sorted JSON of metrics. Runtime-manifest digests identify the retained data independently of the inventory checkout.",
+  "pr": null,
+  "pr_head_sha": null,
+  "product_repo": "HyperGAN/illustrious-xl-particle-sliders",
+  "repo_sha": "44321b173522d470ff3c13557850a16d5f233c7f",
+  "seeds": [],
+  "started_at": "2026-12-01T15:44:22.275526+00:00",
+  "test_file": null,
+  "workstream": "R5"
+}

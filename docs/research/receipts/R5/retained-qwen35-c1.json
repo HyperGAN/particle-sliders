@@ -1,0 +1,37 @@
+{
+  "check": "c1",
+  "command": "/tmp/pr411-r5/main-env/bin/python research/toys/R5/retained/audit.py qwen35 --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R5/qwen35-particle-sliders --output docs/research/receipts/R5",
+  "env": {
+    "device": "cpu",
+    "host": "pop-os",
+    "python": "3.11.17"
+  },
+  "exit_code": 0,
+  "inventory_commit": "2e93dfd3f3e46f824ebb5efbfb9c7f00d9f1dc2a",
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "04071fb399cd36bf1ab65cbbd01fff49ccdd97b03bcd11ee0cb09b9bbaab9a14",
+  "metrics": {
+    "qwen35-native-vibe-v1": {
+      "features": {},
+      "status": "fewer than 12 admissions"
+    },
+    "qwen35-native-vibe-v2": {
+      "features": {},
+      "status": "fewer than 12 admissions"
+    },
+    "qwen35-native-vibe-v3": {
+      "features": {},
+      "status": "fewer than 12 admissions"
+    }
+  },
+  "notes": "Log digest covers canonical sorted JSON of metrics. Runtime-manifest digests identify the retained data independently of the inventory checkout.",
+  "pr": null,
+  "pr_head_sha": null,
+  "product_repo": "HyperGAN/qwen35-particle-sliders",
+  "repo_sha": "44321b173522d470ff3c13557850a16d5f233c7f",
+  "seeds": [],
+  "started_at": "2026-12-01T15:43:30.748297+00:00",
+  "test_file": null,
+  "workstream": "R5"
+}

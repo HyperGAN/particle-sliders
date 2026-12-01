@@ -1,0 +1,294 @@
+{
+  "check": "c4",
+  "command": "/tmp/pr411-r5/main-env/bin/python research/toys/R5/retained/audit.py anima --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R5/anima-particle-sliders --output docs/research/receipts/R5",
+  "env": {
+    "device": "cpu",
+    "host": "pop-os",
+    "python": "3.11.17"
+  },
+  "exit_code": 0,
+  "inventory_commit": "9f0e1879d6645ca1afdbb56704a156ffa4939dca",
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "e11785e32682b483d5370a633b2ab0a50f2c0629e1af828853af5b6575b94608",
+  "metrics": {
+    "mage-base": {
+      "frames": {
+        "chest-up": {
+          "admitted_share": 0.1875,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "full-length": {
+          "admitted_share": 0.1875,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "half-body": {
+          "admitted_share": 0.25,
+          "candidate_share": 0.22727272727272727,
+          "flag": false
+        },
+        "seated": {
+          "admitted_share": 0.125,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "waist-up": {
+          "admitted_share": 0.25,
+          "candidate_share": 0.22727272727272727,
+          "flag": false
+        }
+      },
+      "status": "measured"
+    },
+    "mage-guided": {
+      "frames": {
+        "chest-up": {
+          "admitted_share": 0.1875,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "full-length": {
+          "admitted_share": 0.1875,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "half-body": {
+          "admitted_share": 0.25,
+          "candidate_share": 0.22727272727272727,
+          "flag": false
+        },
+        "seated": {
+          "admitted_share": 0.125,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "waist-up": {
+          "admitted_share": 0.25,
+          "candidate_share": 0.22727272727272727,
+          "flag": false
+        }
+      },
+      "status": "measured"
+    },
+    "mage-guided-double": {
+      "frames": {
+        "chest-up": {
+          "admitted_share": 0.1875,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "full-length": {
+          "admitted_share": 0.1875,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "half-body": {
+          "admitted_share": 0.25,
+          "candidate_share": 0.22727272727272727,
+          "flag": false
+        },
+        "seated": {
+          "admitted_share": 0.125,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "waist-up": {
+          "admitted_share": 0.25,
+          "candidate_share": 0.22727272727272727,
+          "flag": false
+        }
+      },
+      "status": "measured"
+    },
+    "mage-guided-half": {
+      "frames": {
+        "chest-up": {
+          "admitted_share": 0.1875,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "full-length": {
+          "admitted_share": 0.1875,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "half-body": {
+          "admitted_share": 0.25,
+          "candidate_share": 0.22727272727272727,
+          "flag": false
+        },
+        "seated": {
+          "admitted_share": 0.125,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "waist-up": {
+          "admitted_share": 0.25,
+          "candidate_share": 0.22727272727272727,
+          "flag": false
+        }
+      },
+      "status": "measured"
+    },
+    "mage-half": {
+      "frames": {
+        "chest-up": {
+          "admitted_share": 0.1875,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "full-length": {
+          "admitted_share": 0.1875,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "half-body": {
+          "admitted_share": 0.25,
+          "candidate_share": 0.22727272727272727,
+          "flag": false
+        },
+        "seated": {
+          "admitted_share": 0.125,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "waist-up": {
+          "admitted_share": 0.25,
+          "candidate_share": 0.22727272727272727,
+          "flag": false
+        }
+      },
+      "status": "measured"
+    },
+    "native-live-collection-v1": {
+      "frames": {},
+      "status": "missing recorded frames or empty pool"
+    },
+    "pirate-captain-2": {
+      "frames": {
+        "chest-up": {
+          "admitted_share": 0.20833333333333334,
+          "candidate_share": 0.20833333333333334,
+          "flag": false
+        },
+        "full-length": {
+          "admitted_share": 0.20833333333333334,
+          "candidate_share": 0.20833333333333334,
+          "flag": false
+        },
+        "half-body": {
+          "admitted_share": 0.20833333333333334,
+          "candidate_share": 0.20833333333333334,
+          "flag": false
+        },
+        "seated": {
+          "admitted_share": 0.16666666666666666,
+          "candidate_share": 0.16666666666666666,
+          "flag": false
+        },
+        "waist-up": {
+          "admitted_share": 0.20833333333333334,
+          "candidate_share": 0.20833333333333334,
+          "flag": false
+        }
+      },
+      "status": "measured"
+    },
+    "pirate-captain-default": {
+      "frames": {
+        "chest-up": {
+          "admitted_share": 0.20833333333333334,
+          "candidate_share": 0.20833333333333334,
+          "flag": false
+        },
+        "full-length": {
+          "admitted_share": 0.20833333333333334,
+          "candidate_share": 0.20833333333333334,
+          "flag": false
+        },
+        "half-body": {
+          "admitted_share": 0.20833333333333334,
+          "candidate_share": 0.20833333333333334,
+          "flag": false
+        },
+        "seated": {
+          "admitted_share": 0.16666666666666666,
+          "candidate_share": 0.16666666666666666,
+          "flag": false
+        },
+        "waist-up": {
+          "admitted_share": 0.20833333333333334,
+          "candidate_share": 0.20833333333333334,
+          "flag": false
+        }
+      },
+      "status": "measured"
+    },
+    "portraits-original": {
+      "frames": {
+        "added portrait": {
+          "admitted_share": 0.4,
+          "candidate_share": 0.4,
+          "flag": false
+        },
+        "parent scene": {
+          "admitted_share": 0.6,
+          "candidate_share": 0.6,
+          "flag": false
+        }
+      },
+      "status": "measured"
+    },
+    "portraits2-original": {
+      "frames": {
+        "added portrait": {
+          "admitted_share": 0.4,
+          "candidate_share": 0.4,
+          "flag": false
+        },
+        "parent scene": {
+          "admitted_share": 0.6,
+          "candidate_share": 0.6,
+          "flag": false
+        }
+      },
+      "status": "measured"
+    },
+    "portraits24-original": {
+      "frames": {
+        "added portrait": {
+          "admitted_share": 0.6666666666666666,
+          "candidate_share": 0.6666666666666666,
+          "flag": false
+        },
+        "parent scene": {
+          "admitted_share": 0.3333333333333333,
+          "candidate_share": 0.3333333333333333,
+          "flag": false
+        }
+      },
+      "status": "measured"
+    },
+    "working": {
+      "frames": {
+        "parent scene": {
+          "admitted_share": 1.0,
+          "candidate_share": 1.0,
+          "flag": false
+        }
+      },
+      "status": "measured"
+    }
+  },
+  "notes": "Log digest covers canonical sorted JSON of metrics. Runtime-manifest digests identify the retained data independently of the inventory checkout.",
+  "pr": null,
+  "pr_head_sha": null,
+  "product_repo": "HyperGAN/anima-particle-sliders",
+  "repo_sha": "44321b173522d470ff3c13557850a16d5f233c7f",
+  "seeds": [],
+  "started_at": "2026-12-01T15:45:03.787937+00:00",
+  "test_file": null,
+  "workstream": "R5"
+}

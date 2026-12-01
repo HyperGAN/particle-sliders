@@ -1,0 +1,84 @@
+{
+ "workstream": "R5",
+ "pr": 278,
+ "kind": "main",
+ "variant": "promoted-repeat",
+ "command": "RESEARCH_METRICS_DIR=/tmp/pr411-r5/metrics-278-promoted-repeat CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 nice -n 10 timeout 120 /tmp/pr411-r5/main-env/bin/python -m pytest -q research/toys/R5/test_pool_dilution.py -p no:cacheprovider --junitxml=/tmp/pr411-r5/metrics-278-promoted-repeat/junit.xml",
+ "repo_sha": "44321b173522d470ff3c13557850a16d5f233c7f",
+ "pr_head_sha": "52add9e0450add25492fcdc94ec676f028f1cf4b",
+ "test_file": "research/toys/R5/test_pool_dilution.py",
+ "env": {
+  "python": "3.11.17",
+  "numpy": "1.26.4",
+  "torch": "2.14.1+cu130",
+  "particlegan": "0.12.0",
+  "vibe": "0.3.3",
+  "device": "cpu",
+  "host": "pop-os"
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "exit_code": 0,
+ "wall_seconds": 3.611,
+ "junit": {
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "metrics": {
+  "0": [
+   0.7098630927660213,
+   0.3646772596757706,
+   0.6282455797955869,
+   0.6117832452660513,
+   0.5603959868852391
+  ],
+  "0.1": [
+   0.6457981267016696,
+   0.33305271892481847,
+   0.5508818625829669,
+   0.5357071543318912,
+   0.4912851370074845
+  ],
+  "0.25": [
+   0.5214257521012607,
+   0.28110962789157357,
+   0.4751086631957364,
+   0.37419680127106514,
+   0.4319488910533683
+  ],
+  "0.5": [
+   0.36406288965319367,
+   0.21771338863999384,
+   0.30206833687248613,
+   0.19349402521280373,
+   0.2953743697355904
+  ],
+  "1": [
+   -0.03406650348183063,
+   0.0759440612223536,
+   0.03685059657213362,
+   -0.025382107731036233,
+   0.016062444774537776
+  ]
+ },
+ "log_sha256": "de022f74e70395b325466cd35a49dc78538d790c996f7ec0c410fc9ab79e07fe",
+ "log_tail": [
+  ".                                                                        [100%]",
+  "=============================== warnings summary ===============================",
+  "research/toys/R5/test_pool_dilution.py:14",
+  "  /tmp/pr411-r5/promote-clean/research/toys/R5/test_pool_dilution.py:14: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html",
+  "    pytestmark = pytest.mark.research",
+  "",
+  "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+  "1 passed, 1 warning in 0.98s"
+ ],
+ "started_at": "2026-12-01T15:43:16.371544+00:00",
+ "notes": "Unmodified promoted benchmark."
+}

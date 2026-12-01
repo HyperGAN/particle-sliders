@@ -1,0 +1,82 @@
+{
+  "check": "c2",
+  "command": "/tmp/pr411-r5/main-env/bin/python research/toys/R5/retained/audit.py nova --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R5/nova-particle-sliders --output docs/research/receipts/R5",
+  "env": {
+    "device": "cpu",
+    "host": "pop-os",
+    "python": "3.11.17"
+  },
+  "exit_code": 0,
+  "inventory_commit": "ff03567cd9d4893dc2a755d37b4f05093be0ef52",
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "d5084ee7e017b57c762d37c2c9101df6704de0738332a9993be6322c5aa920d8",
+  "metrics": {
+    "pirate-captain": {
+      "features": {
+        "brightness": {
+          "chosen_minus_other": {
+            "flag": false,
+            "interval95": [
+              -0.017327383951423997,
+              0.003145434061686197
+            ],
+            "mean": -0.007015293096405234,
+            "scenes": [
+              24
+            ]
+          }
+        },
+        "edge_density": {
+          "chosen_minus_other": {
+            "flag": false,
+            "interval95": [
+              -0.017197354634602865,
+              0.009686056772867832
+            ],
+            "mean": -0.003910064697265625,
+            "scenes": [
+              24
+            ]
+          }
+        },
+        "hue_turns": {
+          "chosen_minus_other": {
+            "flag": false,
+            "interval95": [
+              -0.11746149247183207,
+              0.026431983479289798
+            ],
+            "mean": -0.0290978409335225,
+            "scenes": [
+              24
+            ]
+          }
+        },
+        "saturation": {
+          "chosen_minus_other": {
+            "flag": false,
+            "interval95": [
+              -0.02349763670777964,
+              0.005000722423877603
+            ],
+            "mean": -0.008946567111545144,
+            "scenes": [
+              24
+            ]
+          }
+        }
+      },
+      "status": "measured"
+    }
+  },
+  "notes": "Log digest covers canonical sorted JSON of metrics. Runtime-manifest digests identify the retained data independently of the inventory checkout.",
+  "pr": null,
+  "pr_head_sha": null,
+  "product_repo": "HyperGAN/nova-particle-sliders",
+  "repo_sha": "44321b173522d470ff3c13557850a16d5f233c7f",
+  "seeds": [],
+  "started_at": "2026-12-01T15:43:51.692353+00:00",
+  "test_file": null,
+  "workstream": "R5"
+}

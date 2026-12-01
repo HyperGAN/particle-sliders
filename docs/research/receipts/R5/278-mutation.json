@@ -1,0 +1,98 @@
+{
+ "workstream": "R5",
+ "pr": 278,
+ "kind": "mutation",
+ "variant": "mutation",
+ "command": "RESEARCH_METRICS_DIR=/tmp/pr411-r5/metrics-278-mutation CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 nice -n 10 timeout 120 /tmp/pr411-r5/main-env/bin/python -m pytest -q research/toys/R5/test_pool_dilution.py -p no:cacheprovider --junitxml=/tmp/pr411-r5/metrics-278-mutation/junit.xml",
+ "repo_sha": "44321b173522d470ff3c13557850a16d5f233c7f",
+ "pr_head_sha": "52add9e0450add25492fcdc94ec676f028f1cf4b",
+ "test_file": "research/toys/R5/test_pool_dilution.py",
+ "env": {
+  "python": "3.11.17",
+  "numpy": "1.26.4",
+  "torch": "2.14.1+cu130",
+  "particlegan": "0.12.0",
+  "vibe": "0.3.3",
+  "device": "cpu",
+  "host": "pop-os"
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "exit_code": 1,
+ "wall_seconds": 2.854,
+ "junit": {
+  "tests": 1,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0
+ },
+ "metrics": {
+  "0": [
+   -0.03406650348183063,
+   0.0759440612223536,
+   0.03685059657213362,
+   -0.025382107731036233,
+   0.016062444774537776
+  ],
+  "0.1": [
+   -0.03406650348183063,
+   0.0759440612223536,
+   0.03685059657213362,
+   -0.025382107731036233,
+   0.016062444774537776
+  ],
+  "0.25": [
+   -0.03406650348183063,
+   0.0759440612223536,
+   0.03685059657213362,
+   -0.025382107731036233,
+   0.016062444774537776
+  ],
+  "0.5": [
+   -0.03406650348183063,
+   0.0759440612223536,
+   0.03685059657213362,
+   -0.025382107731036233,
+   0.016062444774537776
+  ],
+  "1": [
+   -0.03406650348183063,
+   0.0759440612223536,
+   0.03685059657213362,
+   -0.025382107731036233,
+   0.016062444774537776
+  ]
+ },
+ "log_sha256": "939aab17ef83d0645063438b78f60aa3f163bd5bcdcbc0469cf6d29adacd4906",
+ "log_tail": [
+  "            (Path(output) / \"R5-278.json\").write_text(json.dumps(metrics, sort_keys=True))",
+  "        values = np.vstack((data, data.mean(axis=0)))",
+  "        expected = values[:, :1] * (1 - np.array(FRACTIONS))",
+  "        # The all-clean arm is a null control. Check it separately from the fitted slope.",
+  "        success = ((values[:, 0] > 0.30) & (abs(values[:, -1]) < 0.10)",
+  "                   & (np.max(abs(values - expected), axis=1) <= MAX_DEVIATION))",
+  ">       assert success[:-1].sum() >= REQUIRED_SEEDS and success[-1], metrics",
+  "E       AssertionError: {'0': [-0.03406650348183063, 0.0759440612223536, 0.03685059657213362, -0.025382107731036233, 0.016062444774537776], '0....5': [-0.03406650348183063, 0.0759440612223536, 0.03685059657213362, -0.025382107731036233, 0.016062444774537776], ...}",
+  "E       assert (0 >= 4)",
+  "E        +  where 0 = <built-in method sum of numpy.ndarray object at 0x7b81941b14d0>()",
+  "E        +    where <built-in method sum of numpy.ndarray object at 0x7b81941b14d0> = array([False, False, False, False, False]).sum",
+  "",
+  "research/toys/R5/test_pool_dilution.py:63: AssertionError",
+  "=============================== warnings summary ===============================",
+  "research/toys/R5/test_pool_dilution.py:14",
+  "  /tmp/pr411-r5/promote-clean/research/toys/R5/test_pool_dilution.py:14: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html",
+  "    pytestmark = pytest.mark.research",
+  "",
+  "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+  "=========================== short test summary info ============================",
+  "FAILED research/toys/R5/test_pool_dilution.py::test_dilution - AssertionError...",
+  "1 failed, 1 warning in 1.60s"
+ ],
+ "started_at": "2026-12-01T15:43:19.983658+00:00",
+ "notes": "SHIFT = 2.0 replaced with SHIFT = 0.0 in a detached temporary checkout."
+}

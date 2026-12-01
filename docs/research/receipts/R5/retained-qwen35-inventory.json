@@ -1,0 +1,96 @@
+{
+  "check": "inventory",
+  "command": "/tmp/pr411-r5/main-env/bin/python research/toys/R5/retained/audit.py qwen35 --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R5/qwen35-particle-sliders --output docs/research/receipts/R5",
+  "env": {
+    "device": "cpu",
+    "host": "pop-os",
+    "python": "3.11.17"
+  },
+  "exit_code": 0,
+  "inventory_commit": "2e93dfd3f3e46f824ebb5efbfb9c7f00d9f1dc2a",
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "a6a82daabdf8e8195bc4c91a2b27f523b52cf86ca1c704ef74e83badbeaa6c7d",
+  "metrics": {
+    "retained_manifest_count": 3,
+    "runs": {
+      "qwen35-native-vibe-v1": {
+        "admitted": 0,
+        "attempts": 0,
+        "details": {
+          "declared_selected": 0
+        },
+        "exempt_features": [
+          "and",
+          "encouraging",
+          "warm"
+        ],
+        "feature_count": 0,
+        "manifests": {
+          "vibe-validation-20261117/qwen35-native-vibe-v1/collection/collection.json": "a091a7ddecae46f2490c5944a9690b7eaac91de3a090849d07901cd9e05cde02"
+        },
+        "scored_options": 0,
+        "unique_scenes": 0,
+        "verified_media_count": 0,
+        "verified_media_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "vibe": "Warm and encouraging"
+      },
+      "qwen35-native-vibe-v2": {
+        "admitted": 8,
+        "attempts": 8,
+        "details": {
+          "declared_selected": 8
+        },
+        "exempt_features": [
+          "and",
+          "encouraging",
+          "warm"
+        ],
+        "feature_count": 858,
+        "manifests": {
+          "vibe-validation-20261117/qwen35-native-vibe-v2/collection/collection.json": "79bea9182614d31db8022e7c466e4cf33e4708aad6ea33bffd7fa47f9eec14c2"
+        },
+        "scored_options": 16,
+        "unique_scenes": 5,
+        "verified_media_count": 32,
+        "verified_media_set_sha256": "921d53a7a2be23745d17514a2364ece5a433d34fb953c605f5916908fadcedaf",
+        "vibe": "Warm and encouraging"
+      },
+      "qwen35-native-vibe-v3": {
+        "admitted": 8,
+        "attempts": 8,
+        "details": {
+          "declared_selected": 8
+        },
+        "exempt_features": [
+          "and",
+          "encouraging",
+          "warm"
+        ],
+        "feature_count": 389,
+        "manifests": {
+          "judge-audit-receipts-20261121/vibe-qwen35-native-vibe-v3.json": "d598ca4d4ab455208336d7612aa304ef874235d25ddc04774a99bee45156e5dd",
+          "vibe-validation-20261117/qwen35-native-vibe-v3/collection/collection.json": "b0c5eaad196c7f7d15c8242d1cee1cf65a98d690395952492e4b5591d6da207c"
+        },
+        "scored_options": 16,
+        "unique_scenes": 5,
+        "verified_media_count": 32,
+        "verified_media_set_sha256": "b95c44f08297e00da5801b8436b3b14dc5cf4a379dcf68f7390197b71ff7cd38",
+        "vibe": "Warm and encouraging"
+      }
+    },
+    "tracked_bound_judgments": [],
+    "tracked_collection_count": 0,
+    "tracked_collection_files": [],
+    "tracked_json_count": 13
+  },
+  "notes": "Log digest covers canonical sorted JSON of metrics. Runtime-manifest digests identify the retained data independently of the inventory checkout.",
+  "pr": null,
+  "pr_head_sha": null,
+  "product_repo": "HyperGAN/qwen35-particle-sliders",
+  "repo_sha": "44321b173522d470ff3c13557850a16d5f233c7f",
+  "seeds": [],
+  "started_at": "2026-12-01T15:43:30.748297+00:00",
+  "test_file": null,
+  "workstream": "R5"
+}

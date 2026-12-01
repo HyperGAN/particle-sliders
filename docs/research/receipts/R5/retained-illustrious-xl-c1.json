@@ -1,0 +1,54 @@
+{
+  "check": "c1",
+  "command": "/tmp/pr411-r5/main-env/bin/python research/toys/R5/retained/audit.py illustrious-xl --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R5/illustrious-xl-particle-sliders --output docs/research/receipts/R5",
+  "env": {
+    "device": "cpu",
+    "host": "pop-os",
+    "python": "3.11.17"
+  },
+  "exit_code": 0,
+  "inventory_commit": "636b10fe050aaefba789b56cbdc1ead124c94576",
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "e90148016551eb9c6d83b5985823d1f83f223bffef75028e54c77bb67f893bf4",
+  "metrics": {
+    "pirate-captain": {
+      "features": {
+        "brightness": {
+          "flag": true,
+          "mean": -0.044209361708837935,
+          "sign_share": 0.8235294117647058,
+          "standard_error": 0.014432048621641606
+        },
+        "edge_density": {
+          "flag": false,
+          "mean": 0.018087948069852942,
+          "sign_share": 0.5882352941176471,
+          "standard_error": 0.01430950842660981
+        },
+        "hue_turns": {
+          "flag": false,
+          "mean": -0.002406125929047062,
+          "sign_share": 0.6470588235294118,
+          "standard_error": 0.027540806218804774
+        },
+        "saturation": {
+          "flag": false,
+          "mean": 0.01568012171550607,
+          "sign_share": 0.7647058823529411,
+          "standard_error": 0.012312775762432724
+        }
+      },
+      "status": "measured"
+    }
+  },
+  "notes": "Log digest covers canonical sorted JSON of metrics. Runtime-manifest digests identify the retained data independently of the inventory checkout.",
+  "pr": null,
+  "pr_head_sha": null,
+  "product_repo": "HyperGAN/illustrious-xl-particle-sliders",
+  "repo_sha": "44321b173522d470ff3c13557850a16d5f233c7f",
+  "seeds": [],
+  "started_at": "2026-12-01T15:44:22.275526+00:00",
+  "test_file": null,
+  "workstream": "R5"
+}

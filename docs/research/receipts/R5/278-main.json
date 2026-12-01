@@ -1,0 +1,111 @@
+{
+ "workstream": "R5",
+ "pr": 278,
+ "kind": "main",
+ "variant": "main",
+ "command": "R5_PR=278 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R5/research/toys/R5 nice -n 10 timeout 1800 /tmp/pr411-r5/main-env/bin/python -m pytest -q -s -p capture_metrics -p no:cacheprovider packages/particle-sliders-core/tests/test_teacher_pool_dilution.py --junitxml=/tmp/pr411-r5/278-main.xml",
+ "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+ "pr_head_sha": "52add9e0450add25492fcdc94ec676f028f1cf4b",
+ "test_file": "packages/particle-sliders-core/tests/test_teacher_pool_dilution.py",
+ "env": {
+  "python": "3.11.17",
+  "torch": "2.14.1+cu130",
+  "particlegan": "0.12.0",
+  "core": "0.15.5",
+  "numpy": "1.26.4",
+  "device": "cpu",
+  "host": "pop-os",
+  "head_pin": "0.9.5",
+  "body_reported": "0.10.1",
+  "main_pin": "0.12.0"
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "exit_code": 0,
+ "wall_seconds": 7.737,
+ "junit": {
+  "tests": 3,
+  "errors": 0,
+  "failures": 0,
+  "skipped": 0
+ },
+ "metrics": [
+  {
+   "condition": [],
+   "seed": 0,
+   "values": {
+    "bud25": 0.6324617514754372,
+    "bud25_beh": 0.42575,
+    "bud50": 0.4685583311437965,
+    "bud50_beh": 0.22225,
+    "clean": -0.03406650348183063,
+    "clean_beh": 0.0,
+    "dual": 0.3591587660572313,
+    "dual_beh": 0.07575,
+    "f0": 0.7098630927660213,
+    "f0_beh": 0.5,
+    "f10": 0.6457981267016696,
+    "f10_beh": 0.4405,
+    "f25": 0.5214257521012607,
+    "f25_beh": 0.308,
+    "f50": 0.36406288965319367,
+    "f50_beh": 0.10875
+   }
+  },
+  {
+   "condition": [],
+   "seed": 1,
+   "values": {
+    "bud25": 0.28421456679664736,
+    "bud25_beh": 0.35,
+    "bud50": 0.19598049115883742,
+    "bud50_beh": 0.12975,
+    "clean": 0.0759440612223536,
+    "clean_beh": 0.00025,
+    "dual": 0.2395740332477139,
+    "dual_beh": 0.25675,
+    "f0": 0.3646772596757706,
+    "f0_beh": 0.5,
+    "f10": 0.33305271892481847,
+    "f10_beh": 0.4505,
+    "f25": 0.28110962789157357,
+    "f25_beh": 0.3515,
+    "f50": 0.21771338863999384,
+    "f50_beh": 0.17825
+   }
+  },
+  {
+   "condition": [],
+   "seed": 2,
+   "values": {
+    "bud25": 0.547194935563257,
+    "bud25_beh": 0.40875,
+    "bud50": 0.4201390906293527,
+    "bud50_beh": 0.243,
+    "clean": 0.03685059657213362,
+    "clean_beh": 0.0,
+    "dual": 0.4147947121451763,
+    "dual_beh": 0.22125,
+    "f0": 0.6282455797955869,
+    "f0_beh": 0.5,
+    "f10": 0.5508818625829669,
+    "f10_beh": 0.41425,
+    "f25": 0.4751086631957364,
+    "f25_beh": 0.31675,
+    "f50": 0.30206833687248613,
+    "f50_beh": 0.056
+   }
+  }
+ ],
+ "log_sha256": "1cdafa44e5af785117d73628f35acafc1cf9427042295ceeab023cd69c0c3d77",
+ "log_tail": [
+  "...",
+  "3 passed in 4.80s"
+ ],
+ "started_at": "2026-12-01T15:23:02.696000+00:00",
+ "source_sha256": "f3187944ee24568fdead3fbe0f8e8a4f42e311bdcb869511210bb54fe1aa7bdc",
+ "notes": "Observer prints selected readouts returned by the original run_seed function. Head core src and packaging are identical across these PRs. Main uses only this test from the PR."
+}

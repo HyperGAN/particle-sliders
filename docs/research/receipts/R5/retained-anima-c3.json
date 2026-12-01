@@ -1,0 +1,119 @@
+{
+  "check": "c3",
+  "command": "/tmp/pr411-r5/main-env/bin/python research/toys/R5/retained/audit.py anima --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R5/anima-particle-sliders --output docs/research/receipts/R5",
+  "env": {
+    "device": "cpu",
+    "host": "pop-os",
+    "python": "3.11.17"
+  },
+  "exit_code": 0,
+  "inventory_commit": "9f0e1879d6645ca1afdbb56704a156ffa4939dca",
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "bf232a6bdd8925f6bc38254b928817d67abe5f10d9f5501163b80d2224954adc",
+  "metrics": {
+    "mage-base": {
+      "features": {},
+      "status": "insufficient flagged features or distinct measured rounds"
+    },
+    "mage-guided": {
+      "features": {},
+      "status": "insufficient flagged features or distinct measured rounds"
+    },
+    "mage-guided-double": {
+      "features": {},
+      "status": "insufficient flagged features or distinct measured rounds"
+    },
+    "mage-guided-half": {
+      "features": {},
+      "status": "insufficient flagged features or distinct measured rounds"
+    },
+    "mage-half": {
+      "features": {},
+      "status": "insufficient flagged features or distinct measured rounds"
+    },
+    "native-live-collection-v1": {
+      "features": {},
+      "status": "insufficient flagged features or distinct measured rounds"
+    },
+    "pirate-captain-2": {
+      "features": {
+        "brightness_decrease": {
+          "counts": {
+            "0": 24
+          },
+          "flag": null,
+          "rho": null,
+          "round_shares": {
+            "0": 1.0
+          }
+        }
+      },
+      "status": "insufficient flagged features or distinct measured rounds"
+    },
+    "pirate-captain-default": {
+      "features": {
+        "brightness_decrease": {
+          "counts": {
+            "0": 24
+          },
+          "flag": null,
+          "rho": null,
+          "round_shares": {
+            "0": 0.9583333333333334
+          }
+        },
+        "hue_turns_increase": {
+          "counts": {
+            "0": 24
+          },
+          "flag": null,
+          "rho": null,
+          "round_shares": {
+            "0": 0.25
+          }
+        }
+      },
+      "status": "insufficient flagged features or distinct measured rounds"
+    },
+    "portraits-original": {
+      "features": {
+        "brightness_decrease": {
+          "counts": {},
+          "flag": null,
+          "rho": null,
+          "round_shares": {}
+        }
+      },
+      "status": "insufficient flagged features or distinct measured rounds"
+    },
+    "portraits2-original": {
+      "features": {
+        "brightness_decrease": {
+          "counts": {},
+          "flag": null,
+          "rho": null,
+          "round_shares": {}
+        }
+      },
+      "status": "insufficient flagged features or distinct measured rounds"
+    },
+    "portraits24-original": {
+      "features": {},
+      "status": "insufficient flagged features or distinct measured rounds"
+    },
+    "working": {
+      "features": {},
+      "status": "insufficient flagged features or distinct measured rounds"
+    }
+  },
+  "notes": "Log digest covers canonical sorted JSON of metrics. Runtime-manifest digests identify the retained data independently of the inventory checkout.",
+  "pr": null,
+  "pr_head_sha": null,
+  "product_repo": "HyperGAN/anima-particle-sliders",
+  "repo_sha": "44321b173522d470ff3c13557850a16d5f233c7f",
+  "seeds": [],
+  "started_at": "2026-12-01T15:45:03.787937+00:00",
+  "test_file": null,
+  "workstream": "R5"
+}

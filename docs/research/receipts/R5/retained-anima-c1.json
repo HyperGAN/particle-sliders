@@ -1,0 +1,348 @@
+{
+  "check": "c1",
+  "command": "/tmp/pr411-r5/main-env/bin/python research/toys/R5/retained/audit.py anima --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R5/anima-particle-sliders --output docs/research/receipts/R5",
+  "env": {
+    "device": "cpu",
+    "host": "pop-os",
+    "python": "3.11.17"
+  },
+  "exit_code": 0,
+  "inventory_commit": "9f0e1879d6645ca1afdbb56704a156ffa4939dca",
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "8dccfd2ca6a6e465be637f42a3dcd5c4659a27399595ada1ae4391b4d80e6937",
+  "metrics": {
+    "mage-base": {
+      "features": {
+        "brightness": {
+          "flag": false,
+          "mean": -0.03777045455633425,
+          "sign_share": 0.6875,
+          "standard_error": 0.021011281508533153
+        },
+        "edge_density": {
+          "flag": false,
+          "mean": -0.0016937255859375,
+          "sign_share": 0.4375,
+          "standard_error": 0.005773480312806389
+        },
+        "hue_turns": {
+          "flag": false,
+          "mean": 0.022107909001821312,
+          "sign_share": 0.4375,
+          "standard_error": 0.01668446653292159
+        },
+        "saturation": {
+          "flag": false,
+          "mean": -0.043068336038028475,
+          "sign_share": 0.6875,
+          "standard_error": 0.02141872127781198
+        }
+      },
+      "status": "measured"
+    },
+    "mage-guided": {
+      "features": {
+        "brightness": {
+          "flag": false,
+          "mean": -0.03777045455633425,
+          "sign_share": 0.6875,
+          "standard_error": 0.021011281508533153
+        },
+        "edge_density": {
+          "flag": false,
+          "mean": -0.0016937255859375,
+          "sign_share": 0.4375,
+          "standard_error": 0.005773480312806389
+        },
+        "hue_turns": {
+          "flag": false,
+          "mean": 0.022107909001821312,
+          "sign_share": 0.4375,
+          "standard_error": 0.01668446653292159
+        },
+        "saturation": {
+          "flag": false,
+          "mean": -0.043068336038028475,
+          "sign_share": 0.6875,
+          "standard_error": 0.02141872127781198
+        }
+      },
+      "status": "measured"
+    },
+    "mage-guided-double": {
+      "features": {
+        "brightness": {
+          "flag": false,
+          "mean": -0.03777045455633425,
+          "sign_share": 0.6875,
+          "standard_error": 0.021011281508533153
+        },
+        "edge_density": {
+          "flag": false,
+          "mean": -0.0016937255859375,
+          "sign_share": 0.4375,
+          "standard_error": 0.005773480312806389
+        },
+        "hue_turns": {
+          "flag": false,
+          "mean": 0.022107909001821312,
+          "sign_share": 0.4375,
+          "standard_error": 0.01668446653292159
+        },
+        "saturation": {
+          "flag": false,
+          "mean": -0.043068336038028475,
+          "sign_share": 0.6875,
+          "standard_error": 0.02141872127781198
+        }
+      },
+      "status": "measured"
+    },
+    "mage-guided-half": {
+      "features": {
+        "brightness": {
+          "flag": false,
+          "mean": -0.03777045455633425,
+          "sign_share": 0.6875,
+          "standard_error": 0.021011281508533153
+        },
+        "edge_density": {
+          "flag": false,
+          "mean": -0.0016937255859375,
+          "sign_share": 0.4375,
+          "standard_error": 0.005773480312806389
+        },
+        "hue_turns": {
+          "flag": false,
+          "mean": 0.022107909001821312,
+          "sign_share": 0.4375,
+          "standard_error": 0.01668446653292159
+        },
+        "saturation": {
+          "flag": false,
+          "mean": -0.043068336038028475,
+          "sign_share": 0.6875,
+          "standard_error": 0.02141872127781198
+        }
+      },
+      "status": "measured"
+    },
+    "mage-half": {
+      "features": {
+        "brightness": {
+          "flag": false,
+          "mean": -0.03777045455633425,
+          "sign_share": 0.6875,
+          "standard_error": 0.021011281508533153
+        },
+        "edge_density": {
+          "flag": false,
+          "mean": -0.0016937255859375,
+          "sign_share": 0.4375,
+          "standard_error": 0.005773480312806389
+        },
+        "hue_turns": {
+          "flag": false,
+          "mean": 0.022107909001821312,
+          "sign_share": 0.4375,
+          "standard_error": 0.01668446653292159
+        },
+        "saturation": {
+          "flag": false,
+          "mean": -0.043068336038028475,
+          "sign_share": 0.6875,
+          "standard_error": 0.02141872127781198
+        }
+      },
+      "status": "measured"
+    },
+    "native-live-collection-v1": {
+      "features": {},
+      "status": "fewer than 12 admissions"
+    },
+    "pirate-captain-2": {
+      "features": {
+        "brightness": {
+          "flag": true,
+          "mean": -0.08130822275199141,
+          "sign_share": 1.0,
+          "standard_error": 0.012734716283575583
+        },
+        "edge_density": {
+          "flag": false,
+          "mean": 0.018585205078125,
+          "sign_share": 0.75,
+          "standard_error": 0.008306587445539583
+        },
+        "hue_turns": {
+          "flag": false,
+          "mean": -0.006117306581139158,
+          "sign_share": 0.7916666666666666,
+          "standard_error": 0.024356904824816648
+        },
+        "saturation": {
+          "flag": false,
+          "mean": -0.0019787059110753847,
+          "sign_share": 0.5416666666666666,
+          "standard_error": 0.01373388780867472
+        }
+      },
+      "status": "measured"
+    },
+    "pirate-captain-default": {
+      "features": {
+        "brightness": {
+          "flag": true,
+          "mean": -0.07908319211473652,
+          "sign_share": 0.9583333333333334,
+          "standard_error": 0.013278264104677806
+        },
+        "edge_density": {
+          "flag": false,
+          "mean": 0.016377766927083332,
+          "sign_share": 0.75,
+          "standard_error": 0.008687434344662905
+        },
+        "hue_turns": {
+          "flag": false,
+          "mean": -0.0029252297729553977,
+          "sign_share": 0.75,
+          "standard_error": 0.024136585460117987
+        },
+        "saturation": {
+          "flag": false,
+          "mean": -0.009333811242596015,
+          "sign_share": 0.625,
+          "standard_error": 0.013667826041520472
+        }
+      },
+      "status": "measured"
+    },
+    "portraits-original": {
+      "features": {
+        "brightness": {
+          "flag": true,
+          "mean": -0.05980625526577822,
+          "sign_share": 0.85,
+          "standard_error": 0.024886617798608134
+        },
+        "edge_density": {
+          "flag": false,
+          "mean": -0.0250335693359375,
+          "sign_share": 0.7,
+          "standard_error": 0.013388587267942707
+        },
+        "hue_turns": {
+          "flag": false,
+          "mean": -0.014059915851474791,
+          "sign_share": 0.55,
+          "standard_error": 0.051630987648034046
+        },
+        "saturation": {
+          "flag": false,
+          "mean": 0.030122991823682603,
+          "sign_share": 0.6,
+          "standard_error": 0.024903400049281193
+        }
+      },
+      "status": "measured"
+    },
+    "portraits2-original": {
+      "features": {
+        "brightness": {
+          "flag": true,
+          "mean": -0.05867378982843141,
+          "sign_share": 0.85,
+          "standard_error": 0.024859375954070718
+        },
+        "edge_density": {
+          "flag": false,
+          "mean": -0.02156982421875,
+          "sign_share": 0.65,
+          "standard_error": 0.014138999267593285
+        },
+        "hue_turns": {
+          "flag": false,
+          "mean": -0.01590499340985372,
+          "sign_share": 0.6,
+          "standard_error": 0.051610231029972226
+        },
+        "saturation": {
+          "flag": false,
+          "mean": 0.033126472024356625,
+          "sign_share": 0.65,
+          "standard_error": 0.024852783131261585
+        }
+      },
+      "status": "measured"
+    },
+    "portraits24-original": {
+      "features": {
+        "brightness": {
+          "flag": false,
+          "mean": -0.03715790393305762,
+          "sign_share": 0.6944444444444444,
+          "standard_error": 0.017712045683763885
+        },
+        "edge_density": {
+          "flag": false,
+          "mean": -0.008076985677083334,
+          "sign_share": 0.5277777777777778,
+          "standard_error": 0.008943471604787423
+        },
+        "hue_turns": {
+          "flag": false,
+          "mean": -0.0173121900238011,
+          "sign_share": 0.5555555555555556,
+          "standard_error": 0.02915608370870909
+        },
+        "saturation": {
+          "flag": false,
+          "mean": 0.026584420796313322,
+          "sign_share": 0.6388888888888888,
+          "standard_error": 0.015774101243557822
+        }
+      },
+      "status": "measured"
+    },
+    "working": {
+      "features": {
+        "brightness": {
+          "flag": false,
+          "mean": 0.021032535328584543,
+          "sign_share": 0.3333333333333333,
+          "standard_error": 0.03525052227925592
+        },
+        "edge_density": {
+          "flag": false,
+          "mean": -0.020970662434895832,
+          "sign_share": 0.5833333333333334,
+          "standard_error": 0.015821675732317735
+        },
+        "hue_turns": {
+          "flag": false,
+          "mean": -0.005746795403666479,
+          "sign_share": 0.5,
+          "standard_error": 0.07176286905104613
+        },
+        "saturation": {
+          "flag": false,
+          "mean": -0.015741565180759805,
+          "sign_share": 0.5833333333333334,
+          "standard_error": 0.033151397354771406
+        }
+      },
+      "status": "measured"
+    }
+  },
+  "notes": "Log digest covers canonical sorted JSON of metrics. Runtime-manifest digests identify the retained data independently of the inventory checkout.",
+  "pr": null,
+  "pr_head_sha": null,
+  "product_repo": "HyperGAN/anima-particle-sliders",
+  "repo_sha": "44321b173522d470ff3c13557850a16d5f233c7f",
+  "seeds": [],
+  "started_at": "2026-12-01T15:45:03.787937+00:00",
+  "test_file": null,
+  "workstream": "R5"
+}

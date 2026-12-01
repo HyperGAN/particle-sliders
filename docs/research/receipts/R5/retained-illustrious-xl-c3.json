@@ -1,0 +1,58 @@
+{
+  "check": "c3",
+  "command": "/tmp/pr411-r5/main-env/bin/python research/toys/R5/retained/audit.py illustrious-xl --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R5/illustrious-xl-particle-sliders --output docs/research/receipts/R5",
+  "env": {
+    "device": "cpu",
+    "host": "pop-os",
+    "python": "3.11.17"
+  },
+  "exit_code": 0,
+  "inventory_commit": "636b10fe050aaefba789b56cbdc1ead124c94576",
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "e789ad8a13d1411d0daad5a8593cdc982b535373c2a9c0e9d971ff1d8d381293",
+  "metrics": {
+    "pirate-captain": {
+      "features": {
+        "brightness_decrease": {
+          "counts": {
+            "0": 5,
+            "1": 6,
+            "2": 6
+          },
+          "flag": true,
+          "rho": 0.5,
+          "round_shares": {
+            "0": 0.6,
+            "1": 1.0,
+            "2": 0.8333333333333334
+          }
+        },
+        "saturation_decrease": {
+          "counts": {
+            "0": 5,
+            "1": 6,
+            "2": 6
+          },
+          "flag": true,
+          "rho": 0.5,
+          "round_shares": {
+            "0": 0.2,
+            "1": 0.0,
+            "2": 0.5
+          }
+        }
+      },
+      "status": "measured"
+    }
+  },
+  "notes": "Log digest covers canonical sorted JSON of metrics. Runtime-manifest digests identify the retained data independently of the inventory checkout.",
+  "pr": null,
+  "pr_head_sha": null,
+  "product_repo": "HyperGAN/illustrious-xl-particle-sliders",
+  "repo_sha": "44321b173522d470ff3c13557850a16d5f233c7f",
+  "seeds": [],
+  "started_at": "2026-12-01T15:44:22.275526+00:00",
+  "test_file": null,
+  "workstream": "R5"
+}
