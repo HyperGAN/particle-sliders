@@ -1,0 +1,40 @@
+{
+  "workstream": "W1",
+  "pr": 225,
+  "kind": "mutation",
+  "command": "git apply - <<'PATCH'\ndiff --git i/packages/particle-sliders-core/src/particle_sliders/reference.py w/packages/particle-sliders-core/src/particle_sliders/reference.py\nindex e98048f..03415b8 100644\n--- i/packages/particle-sliders-core/src/particle_sliders/reference.py\n+++ w/packages/particle-sliders-core/src/particle_sliders/reference.py\n@@ -164,7 +164,7 @@ class RoutedMLP(nn.Module):\n         self.net = mlp(inputs + z_dim, outputs, width)\n \n     def forward(self, x, particles):\n-        q = self.router(x)\n+        q = torch.zeros_like(self.router(x))\n         weights = (q @ particles.T / math.sqrt(particles.shape[1])).softmax(-1)\n         z = weights @ particles\n         return self.net(torch.cat((x, z), dim=-1))\nPATCH\nenv -u PYTHONPATH PATH=/tmp/pr411-w1/env-225/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1200 /tmp/pr411-w1/env-225/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --junitxml=/tmp/pr411-w1/225-mutation.xml packages/particle-sliders-core/tests/test_input_dependent_steering.py::test_routed_projection_distinguishes_varying_destinations_from_a_shared_destination",
+  "repo_sha": "ad304bbdea2a53a683a5907bbe8b700ed1161297",
+  "pr_head_sha": "a1d908fb9ffa318f9021c856eaca7699a2ea7c3a",
+  "test_file": "packages/particle-sliders-core/tests/test_input_dependent_steering.py::test_routed_projection_distinguishes_varying_destinations_from_a_shared_destination",
+  "env": {
+    "python": "3.11.17",
+    "host": "pop-os",
+    "device": "cpu",
+    "core_file": "/tmp/pr411-w1/candidate-225/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+    "venv": "/tmp/pr411-w1/env-225",
+    "torch": "2.14.1+cu130",
+    "pytest": "9.1.1",
+    "particlegan": "0.12.0",
+    "peft": "0.17.1",
+    "setuptools": "84.2.1",
+    "particle-slider-merging": "0.2.0"
+  },
+  "seeds": [],
+  "exit_code": 1,
+  "wall_seconds": 35.206,
+  "junit": {
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "failed_nodeids": [
+      "packages/particle-sliders-core/tests/test_input_dependent_steering.py::test_routed_projection_distinguishes_varying_destinations_from_a_shared_destination"
+    ]
+  },
+  "log_sha256": "1d700eb035321b776b536c81ae83f61b3181da593707a7d586765f421c5cb5a7",
+  "log_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_ test_routed_projection_distinguishes_varying_destinations_from_a_shared_destination _\npackages/particle-sliders-core/tests/test_input_dependent_steering.py:38: in test_routed_projection_distinguishes_varying_destinations_from_a_shared_destination\n    torch.testing.assert_close(on, expected)\nE   AssertionError: Tensor-likes are not close!\nE   \nE   Mismatched elements: 3 / 6 (50.0%)\nE   Greatest absolute difference: 0.7615938186645508 at index (0, 2, 1) (up to 1e-05 allowed)\nE   Greatest relative difference: 0.13218457996845245 at index (0, 2, 1) (up to 1.3e-06 allowed)\n=========================== short test summary info ============================\nFAILED packages/particle-sliders-core/tests/test_input_dependent_steering.py::test_routed_projection_distinguishes_varying_destinations_from_a_shared_destination\n1 failed in 27.55s",
+  "started_at": "2026-12-01T15:42:37Z",
+  "mutation_patch": "diff --git i/packages/particle-sliders-core/src/particle_sliders/reference.py w/packages/particle-sliders-core/src/particle_sliders/reference.py\nindex e98048f..03415b8 100644\n--- i/packages/particle-sliders-core/src/particle_sliders/reference.py\n+++ w/packages/particle-sliders-core/src/particle_sliders/reference.py\n@@ -164,7 +164,7 @@ class RoutedMLP(nn.Module):\n         self.net = mlp(inputs + z_dim, outputs, width)\n \n     def forward(self, x, particles):\n-        q = self.router(x)\n+        q = torch.zeros_like(self.router(x))\n         weights = (q @ particles.T / math.sqrt(particles.shape[1])).softmax(-1)\n         z = weights @ particles\n         return self.net(torch.cat((x, z), dim=-1))\n"
+}
