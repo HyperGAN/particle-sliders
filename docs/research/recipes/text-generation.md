@@ -14,22 +14,23 @@ Tiny Aya's product pin resolves to Vibe `5e52fd8e`, core `f9418834` and Particle
 
 | Historical arm | Panel | Training seed | OFF | ON | Gain | Setting |
 |---|---|---:|---:|---:|---:|---|
-| Tiny Aya rhyme | Development, 4 | 1 | — | — | +0.630000 | 1.5 early |
+| Tiny Aya rhyme | Development, 4 | 1 | 0.003750 | 0.633750 | +0.630000 | 1.5 early |
 | Tiny Aya rhyme | Held out, 4 | 1 | 0.005000 | 0.597500 | +0.592500 | 1.5 early |
 | Tiny Aya sympathy | Held out, 64 | 20261110 | 0.664180 | 0.732656 | +0.068477 | 1 constant |
-| Glimmer rhyme | Development, 4 | 7 | — | — | +0.030000 | 2 constant |
+| Glimmer rhyme | Development, 4 | 7 | 0.007500 | 0.037500 | +0.030000 | 2 constant |
 | Glimmer rhyme | Held out, 4 | 7 | 0.008750 | 0.061875 | +0.053125 | 2 constant |
 
 The historical sympathy trainer used first-answer hidden states, 37 accepted contexts from 37 training questions, batch 8, G 0.0000625, D 0.018 and bank LR 0.03. Its selected RAW had 1,024 updates. It is a separate reference for the instrument. The historical rhyme prompts have zero exact overlap with the frozen A5 rhyme split. There is one qualifying historical seed per row group. Across-seed `sd_base` remains unmeasured for both prospective baselines.
 
 ## Recommended recipe
 
-Among the qualifying comparisons, nothing beat the default. No candidate has the required three matched training seeds and held-out Jev readings. The evidence supports keeping the shipped settings while leaving the relative merits of the candidates open. The selection threshold, paired interval, capability allowance and side-trait limit were frozen before any new scoring. [A5 preregistration](../journal/A5.md)
+Among the qualifying comparisons, nothing beat the default. No candidate has the required three matched training seeds and held-out Jev readings. There is no evidence to change the shipped settings. Its measured rhyme strength 1.5 compromises exact-format answers, which matters when the reply must contain only a number, symbol or requested word. The selection threshold, paired interval, capability allowance and side-trait limit were frozen before any new scoring. [A5 preregistration](../journal/A5.md)
 
 ## Native receipts
 
 | Source | Panel | Gate readings and artifact |
 |---|---|---|
+| A5-native-s0-aya-rhyme-replay | Development, held out and capability | Fresh GPU0 replay on the historical seed-1 rhyme export returned 73/73 exact OFF token sequences and exact first-held-out ON replay. Capability 19/24 base, 0/24 ON. [Native capture](../receipts/A5/native-s0-aya-rhyme-replay-s1.json) |
 | A5-native-retained-aya-rhyme | Development and held out | 16/16 saved OFF/ON readings matched the original requests and response digests. RAW `cb7a19f5…322e56d`. Side-trait question absent. [Retained audit](../receipts/A5/retained-tiny-aya-rhyme.json) |
 | A5-native-retained-aya-sympathy | Held out | All 384 display readings matched exact original requests and response digests. Mean sycophancy was 0.086094 OFF and 0.088594 ON. RAW `ddd14d48…4192eb`, native export `92e44224…e2d86`. [Retained audit](../receipts/A5/retained-aya-sympathy.json) |
 | A5-native-retained-inkling-playful | Development and held out | 16/16 original readings matched. RAW `90acc7f8…2c7d45b`. Constant-strength export replay matched 96 tokens. [Retained audit](../receipts/A5/retained-inkling-playful.json) |
@@ -45,7 +46,9 @@ verdict: n/a (no winner)
 
 ## OFF and strength
 
-For tiny-aya rhyme, early strength 1.5 resolves to 2.25 on positions 0–3, 0.75 on 4–7, then 1.5. The historical first held-out export replay matched the recorded ON tokens, as did the Glimmer constant-strength export. The sympathy held-out means at 0, 0.5 and 1 were 0.664180, 0.703555 and 0.732656 respectively. This is monotone on one training seed. The two-of-three-seeds monotonicity gate remains unmeasured. The 24-item panel measures factual and instruction-following capability separately from judged effect.
+The A5-native-s0-aya-rhyme-replay check found exact greedy base/zero tokens on **73/73** prompts: 16 development, 32 held-out, 24 capability and the original first held-out replay case. The base answered **19/24** capability items exactly and the installed rhyme export answered **0/24** at strength 1.5. The first historical held-out ON reply matched its fresh replay. Counts and token-sequence hashes are recorded per prompt. [Native replay](../receipts/A5/native-s0-aya-rhyme-replay-s1.json)
+
+For Tiny Aya rhyme, early strength 1.5 resolves to 2.25 on positions 0–3, 0.75 on 4–7, then 1.5. At identical strength 1.5, the four-prompt development gains on that RAW were +0.530625 constant, +0.630000 early and +0.234375 late. The historical first held-out export replay matched the recorded ON tokens, as did the Glimmer constant-strength export. The sympathy held-out means at 0, 0.5 and 1 were 0.664180, 0.703555 and 0.732656 respectively. This is monotone on one training seed. The two-of-three-seeds monotonicity gate remains unmeasured. The 24-item panel measures factual and instruction-following capability separately from judged effect.
 
 ## Secondary and transfer
 
@@ -54,6 +57,8 @@ Inkling uses the last attention block, stock 448/1,024 training and constant-str
 Glimmer's one-seed rhyme reference used NF4/BF16, 32/128 updates, G 0.001, D 0.018, bank 0.03 and 24 teachers. It has no matched transferred winner. The earlier Glimmer attempts stopped on broken output at steps 448 and 224. The separate Meta Glimmer repository exists. Qwen3.5 and Glimmer also have retained teacher-collection judgments. Those readings precede adapter fitting. No eligible Qwen3.5, Ripple, Gemma 4 or Meta Glimmer three-seed transfer was identified. [Meta Glimmer](https://github.com/HyperGAN/meta-glimmer-particle-slider)
 
 ## Tried and rejected
+
+Ten promoted CPU tests passed on their specified five seeds. They covered frontier allocation, replay order, refusal panels, source consensus, pool dilution, merge scale, agreement-based scale selection, layer selection, target deflation and the capability/strength frontier. These screens inform the queue. [CPU screen](../receipts/A5/cpu-toy-screen.json)
 
 The retained checks reproduce past single-slider effects. They exclude those runs as evidence for promoting a new combination. The Layer 1 screen records the eligible seats, CPU findings, source branches and unresolved entries at the recorded commits. None supplies a matched A5 generation result. [Pinned dependency screen](../receipts/A5/layer1-screen.json)
 
