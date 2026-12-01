@@ -25,7 +25,7 @@
     4
   ],
   "exit_code": 0,
-  "wall_seconds": 20.118,
+  "wall_seconds": 45.658,
   "junit": {
     "tests": 6,
     "failures": 0,
@@ -33,9 +33,9 @@
     "skipped": 6
   },
   "metrics": {},
-  "log_sha256": "ee9bbd5b5e931ac8eb9b829b37b71abf38e0b064270e753fcdb3ebd9308fd341",
-  "log_tail": "ssssss\n=========================== short test summary info ============================\nSKIPPED [6] packages/particle-sliders-core/tests/test_refusal_diff_reference_diversification.py:239: installed particlegan has no empf recipe\n6 skipped in 13.36s",
-  "started_at": "2026-12-01T15:30:31+00:00",
+  "log_sha256": "0fd01edd03bec219035fd0a9e93f8b664b4545a77a34f2619afbb314ef722118",
+  "log_tail": "ssssss\n=========================== short test summary info ============================\nSKIPPED [6] packages/particle-sliders-core/tests/test_refusal_diff_reference_diversification.py:239: installed particlegan has no empf recipe\n6 skipped in 21.42s",
+  "started_at": "2026-12-01T16:00:20+00:00",
   "head_pin": "0.9.5",
   "body_particlegan": null,
   "guard_removed": false,
