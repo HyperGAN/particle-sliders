@@ -132,6 +132,11 @@ Each trained RAW uses the same 16 development cases. Mean whisper proxy is the s
 | 1 | constant | -0.00560 | 14 | 15/15 | 0.09710 | 0.98456 | [Evidence](../receipts/A4/native-s2-vox-whispered-constant-s1.json) |
 | 1 | zero | -0.00001 | 15 | 15/15 | 0.09104 | 0.99954 | [Evidence](../receipts/A4/native-s2-vox-whispered-zero-s1.json) |
 | 1 | second-off | +0.06700 | 13 | 14/15 | 0.08559 | 0.96106 | [Evidence](../receipts/A4/native-s2-vox-whispered-second-off-s1.json) |
+| 2 | early | +0.01094 | 13 | 13/15 | 0.11650 | 0.97967 | [Evidence](../receipts/A4/native-s2-vox-whispered-early-s2.json) |
+| 2 | half | -0.01353 | 14 | 14/15 | 0.11044 | 0.98075 | [Evidence](../receipts/A4/native-s2-vox-whispered-half-s2.json) |
+| 2 | constant | +0.00336 | 13 | 13/15 | 0.11650 | 0.97786 | [Evidence](../receipts/A4/native-s2-vox-whispered-constant-s2.json) |
+| 2 | zero | -0.00001 | 15 | 15/15 | 0.09104 | 0.99954 | [Evidence](../receipts/A4/native-s2-vox-whispered-zero-s2.json) |
+| 2 | second-off | +0.06700 | 13 | 14/15 | 0.08559 | 0.96106 | [Evidence](../receipts/A4/native-s2-vox-whispered-second-off-s2.json) |
 
 ### Listening
 
