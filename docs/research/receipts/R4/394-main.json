@@ -1,0 +1,78 @@
+{
+  "workstream": "R4",
+  "pr": 394,
+  "kind": "main",
+  "command": "cd /tmp/r4-411/trees/main && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R4/docs/research/receipts/R4 R4_PR=394 nice -n 10 timeout 1800 /tmp/r4-411/env/main/bin/python -m pytest -q -s -p no:cacheprovider -p read_r4_metrics packages/particle-sliders-core/tests/test_amplification_resurrects_removed_trait.py --junitxml=/tmp/r4-411/logs/394-main.xml",
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "pr_head_sha": "eaa369f14f92bc2e147d5f1f0557d0998345acdf",
+  "test_file": "packages/particle-sliders-core/tests/test_amplification_resurrects_removed_trait.py",
+  "env": {
+    "particlegan": "0.12.0",
+    "torch": "2.14.1+cu130",
+    "numpy": "1.26.4",
+    "pytest": "9.1.1",
+    "particle-sliders-core": "0.15.5",
+    "python": "3.11.17",
+    "host": "pop-os",
+    "device": "cpu",
+    "head_pin": "0.9.5",
+    "pr_body_particlegan": null,
+    "main_pin": "0.12.0"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "exit_code": 0,
+  "wall_seconds": 24.601,
+  "junit": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "control_held_out": [
+      0.1448062284495642,
+      0.14433665978800442,
+      0.14425764674111552,
+      0.14188004264545273,
+      0.14375553928093754
+    ],
+    "held_out": [
+      0.00039259811019254153,
+      0.00040389058391454336,
+      0.00039127071193112526,
+      0.0003928175868971468,
+      0.000392586695680774
+    ],
+    "s10": [
+      84,
+      79,
+      84,
+      79,
+      84
+    ],
+    "train": [
+      0.4997715190988028,
+      0.4997767978673688,
+      0.4997704103743542,
+      0.4997758379459583,
+      0.49977098891942406
+    ],
+    "zero_correlation": [
+      8.872472419676514e-05,
+      8.997684548605619e-05,
+      8.852407913042756e-05,
+      8.974449572142501e-05,
+      8.843486473716894e-05
+    ]
+  },
+  "log_sha256": "eca94fc50dbb530d63407377c4167cf359d5d02e84acba933f3ba82991d5e041",
+  "log_tail": "\n6 passed in 21.26s",
+  "started_at": "2026-12-01T16:40:44Z",
+  "test_sha256": "a05a8e0de0ef5a6ac0b05917745a120aa9828aa805d6dd9fe6bc736e0d92dcd1"
+}

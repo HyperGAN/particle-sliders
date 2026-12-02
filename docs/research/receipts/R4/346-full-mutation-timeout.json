@@ -1,0 +1,27 @@
+{
+  "workstream": "R4",
+  "pr": 346,
+  "kind": "mutation",
+  "repo_sha": "6ea3acfb33e919c1f7629535fc1af55b76bbb6c9",
+  "pr_head_sha": "0bcef7f949adf2ec99ce8ed1eb19fad8e924ed42",
+  "test_file": "research/toys/R4/test_removal_relearn.py",
+  "env": {
+    "python": "3.11.17",
+    "device": "cpu",
+    "torch": "2.14.1+cu130",
+    "particlegan": "0.12.0",
+    "host": "pop-os"
+  },
+  "command": "cd /ml2/particlesliders-working/pr411-goals/R4 && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 RESEARCH_METRICS_DIR=/tmp/r4-411/logs/initial-mutation nice -n 10 /usr/bin/time -v timeout 120 /tmp/r4-411/env/main/bin/python -m pytest -q -p no:cacheprovider research/toys/R4/test_removal_relearn.py --junitxml=/tmp/r4-411/logs/initial-mutation.xml",
+  "started_at": "2026-12-01T15:49:53+00:00",
+  "exit_code": 124,
+  "wall_seconds": 122.816,
+  "junit": null,
+  "metrics": {
+    "per_seed": []
+  },
+  "seeds": [],
+  "log_sha256": "c011a889234d831c964c274bc52a4521e119117d20250952c0ac55cf68a265bd",
+  "log_tail": "Command exited with non-zero status 124\n\tCommand being timed: \"timeout 120 /tmp/r4-411/env/main/bin/python -m pytest -q -p no:cacheprovider research/toys/R4/test_removal_relearn.py --junitxml=/tmp/r4-411/logs/initial-mutation.xml\"\n\tUser time (seconds): 19.10\n\tSystem time (seconds): 0.89\n\tPercent of CPU this job got: 16%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 2:02.63\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 704796\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 111986\n\tVoluntary context switches: 108\n\tInvoluntary context switches: 18151\n\tSwaps: 0\n\tFile system inputs: 1944\n\tFile system outputs: 8\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 124",
+  "notes": "Local single-line mutation: installed = deepcopy(reference) -> installed = deepcopy(base). Fresh-clock reference still trains to the same threshold. Untrimmed R4 benchmark draft, 800 training and 400 evaluation contexts per rule."
+}

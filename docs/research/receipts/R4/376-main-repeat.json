@@ -1,0 +1,64 @@
+{
+  "workstream": "R4",
+  "pr": 376,
+  "kind": "main",
+  "command": "cd /tmp/r4-411/trees/main && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R4/docs/research/receipts/R4 R4_PR=376 nice -n 10 timeout 1800 /tmp/r4-411/env/main/bin/python -m pytest -q -s -p no:cacheprovider -p read_r4_metrics packages/particle-sliders-core/tests/test_displacement_targeted_removal.py --junitxml=/tmp/r4-411/logs/376-main-repeat.xml",
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "pr_head_sha": "d04199264e3ddfcaf2da48b08a365b4028e48fc4",
+  "test_file": "packages/particle-sliders-core/tests/test_displacement_targeted_removal.py",
+  "env": {
+    "particlegan": "0.12.0",
+    "torch": "2.14.1+cu130",
+    "numpy": "1.26.4",
+    "pytest": "9.1.1",
+    "particle-sliders-core": "0.15.5",
+    "python": "3.11.17",
+    "host": "pop-os",
+    "device": "cpu",
+    "head_pin": "0.9.5",
+    "pr_body_particlegan": null,
+    "main_pin": "0.12.0"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "exit_code": 0,
+  "wall_seconds": 82.501,
+  "junit": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "beh_clock": [
+      23,
+      21,
+      20,
+      28,
+      26
+    ],
+    "tgt_clock": [
+      23,
+      21,
+      20,
+      28,
+      26
+    ],
+    "tgt_cos": [
+      -5.2387294999789447e-05,
+      -1.82400817720918e-05,
+      3.277169162174687e-05,
+      -0.00010090228170156479,
+      3.305729478597641e-05
+    ]
+  },
+  "log_sha256": "76b3e0900c456d789688ad8be1f40d00816fc503cfa72f6bdf14e5221c0aba58",
+  "log_tail": "\n4 passed in 73.74s (0:01:13)",
+  "started_at": "2026-12-01T16:26:02Z",
+  "test_sha256": "26a80575759c6344aeaf2b315dcb9d975b44656476646caad516c254bd61bafa"
+}

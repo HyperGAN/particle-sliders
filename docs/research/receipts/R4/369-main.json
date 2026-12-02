@@ -1,0 +1,92 @@
+{
+  "workstream": "R4",
+  "pr": 369,
+  "kind": "main",
+  "command": "cd /tmp/r4-411/trees/main && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R4/docs/research/receipts/R4 R4_PR=369 nice -n 10 timeout 1800 /tmp/r4-411/env/main/bin/python -m pytest -q -s -p no:cacheprovider -p read_r4_metrics packages/particle-sliders-core/tests/test_joint_seat_removal.py --junitxml=/tmp/r4-411/logs/369-main.xml",
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "pr_head_sha": "1ae2147a2b5c4aa935a42cf4495930baa2191c1a",
+  "test_file": "packages/particle-sliders-core/tests/test_joint_seat_removal.py",
+  "env": {
+    "particlegan": "0.12.0",
+    "torch": "2.14.1+cu130",
+    "numpy": "1.26.4",
+    "pytest": "9.1.1",
+    "particle-sliders-core": "0.15.5",
+    "python": "3.11.17",
+    "host": "pop-os",
+    "device": "cpu",
+    "head_pin": "0.9.5",
+    "pr_body_particlegan": "0.10.1",
+    "main_pin": "0.12.0"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "exit_code": 0,
+  "wall_seconds": 145.192,
+  "junit": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "beh_relearn": [
+      23,
+      21,
+      20,
+      28,
+      26
+    ],
+    "fresh_steps": [
+      375,
+      278,
+      226,
+      482,
+      276
+    ],
+    "geo_axis_retention": [
+      -0.011671502061288698,
+      -0.05813541358229466,
+      -0.03338462398353219,
+      0.0022238992692808694,
+      2.0652893633753416e-05
+    ],
+    "geo_relearn": [
+      24,
+      22,
+      19,
+      31,
+      25
+    ],
+    "joint_relearn": [
+      27,
+      26,
+      23,
+      33,
+      28
+    ],
+    "joint_rev_relearn": [
+      24,
+      23,
+      20,
+      31,
+      26
+    ],
+    "shf_relearn": [
+      23,
+      21,
+      20,
+      29,
+      26
+    ]
+  },
+  "log_sha256": "41511ddd54c6a6a74646d5b344f9f8dc34474ba29651ec8732a79bfa89258dc3",
+  "log_tail": "\n4 passed in 136.26s (0:02:16)",
+  "started_at": "2026-12-01T16:12:24Z",
+  "test_sha256": "b140284f164dabe00a53a55825d3fa3eceeb36db1c1fc8150a44bb8c6150e6b7"
+}
