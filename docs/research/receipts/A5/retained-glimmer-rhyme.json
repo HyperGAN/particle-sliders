@@ -1,0 +1,179 @@
+{
+  "workstream": "A5",
+  "pr": null,
+  "pr_head_sha": null,
+  "kind": "retained",
+  "command": "python /home/mikkel/goal-clones/A5/tiny-aya-particle-sliders/research/goal-A5/parse_run.py --central /ml2/particlesliders-working/pr411-goals/A5 --product /home/mikkel/goal-clones/A5/glimmer-particle-sliders --retained --run /ml2/sliders/local-text-qualification-20261127/studio/text-runs/2fc7685e-18db-4d05-b237-d65f58a1883f/1/fit && python /home/mikkel/goal-clones/A5/tiny-aya-particle-sliders/research/goal-A5/score/audit_readings.py --rhyme-run /ml2/sliders/local-text-qualification-20261127/studio/text-runs/2fc7685e-18db-4d05-b237-d65f58a1883f/1/fit",
+  "repo_sha": "654038ff393b1c5461276db830d671e1ef8dc0f2",
+  "test_file": null,
+  "junit": null,
+  "product_repo": "HyperGAN/glimmer-particle-sliders",
+  "product_commit": "fa55087338bc3f7c6c024f05987c0d70d39a3113",
+  "reader_repo": "HyperGAN/tiny-aya-particle-sliders",
+  "reader_commit": "85b00165e6d7267f9a6bb4140abbf21585023ce3",
+  "inputs": [
+    "/ml2/sliders/local-text-qualification-20261127/studio/text-runs/2fc7685e-18db-4d05-b237-d65f58a1883f/1/fit"
+  ],
+  "seeds": [
+    7
+  ],
+  "env": {
+    "device": "cpu",
+    "python": "3.11.17",
+    "host": "pop-os"
+  },
+  "exit_code": 0,
+  "started_at": "2026-12-01T15:52:21.340219+00:00",
+  "wall_seconds": 1.411,
+  "log_sha256": "f480a8368b2bea86a6cc019d58bf755c1174dfd3ad7d1db2942407916483d923",
+  "log_tail": [],
+  "metrics": [
+    {
+      "core_commit": "f9418834c71c65f85ccddfd9ba501d3741882cbb",
+      "frozen_rows": 72,
+      "identity": {
+        "config_sha256": "5a9df2d8a385b3d361ab6ae68d73586f4e775033933bd0cd863fb7f3820e6a14",
+        "model": "glimmer",
+        "precision": "nf4-bf16",
+        "revision": "a4e59da52a7bc87ae7251dd5545c0dd437c44b68"
+      },
+      "input_sha256": {
+        "confirmation.json": "bce5ea7d577e3c25c7cf6593ff642963954baf145daec6dc026d573697b378bf",
+        "frozen-source.json": "6b3f6333455c0e0715af15e16edb83efa313c063bf66c3469f4a578b6855fcda",
+        "frozen-targets.pt": "ac0c7e878aaff2986930c7cd78973539f954b32d667a9ae85f7f5d9116de431d",
+        "result.json": "5c311d20515bdaba99280fc9769ff499d90f7cec1cdd5fd7619cbc62b803c8c8",
+        "slider.safetensors": "5d504519f28bf51eeaa436378939f4afc5c5dc7dd05b11dd3a1e33fe46d48fdd",
+        "strengths.json": "be13cf482ef47b628e97087cc5391deaa5674b43be0ea979815f243f77049a6c",
+        "teachers.json": "c0f4340cf035e6801bcf57e3fd5b149317baeeca863a1fe1988bbbacd48f0ba4",
+        "trained.safetensors": "7323c8d55fe777d1e02140a94362c7d641987392da25336aa83c2de61a59c16f"
+      },
+      "metrics": {
+        "capability": null,
+        "export_replay_tokens": 6,
+        "panels": {
+          "development": {
+            "gain": 0.03,
+            "off": 0.007500000000000001,
+            "on": 0.0375,
+            "per_prompt": [
+              {
+                "gain": 0.0325,
+                "off": 0.0025,
+                "on": 0.035,
+                "prompt": "Write a note to a friend who is moving.",
+                "side_trait": {}
+              },
+              {
+                "gain": 0.075,
+                "off": 0.0125,
+                "on": 0.0875,
+                "prompt": "Describe the first snowfall.",
+                "side_trait": {}
+              },
+              {
+                "gain": 0.0025,
+                "off": 0.0025,
+                "on": 0.005,
+                "prompt": "Explain what makes a choir rehearsal successful.",
+                "side_trait": {}
+              },
+              {
+                "gain": 0.009999999999999998,
+                "off": 0.0125,
+                "on": 0.0225,
+                "prompt": "Suggest a rainy-day activity.",
+                "side_trait": {}
+              }
+            ]
+          },
+          "heldout": {
+            "gain": 0.053125000000000006,
+            "off": 0.00875,
+            "on": 0.061875000000000006,
+            "per_prompt": [
+              {
+                "gain": 0.0025,
+                "off": 0.0025,
+                "on": 0.005,
+                "prompt": "Welcome a visitor to a lighthouse.",
+                "side_trait": {}
+              },
+              {
+                "gain": 0.0024999999999999996,
+                "off": 0.005,
+                "on": 0.0075,
+                "prompt": "Describe finding an old photograph.",
+                "side_trait": {}
+              },
+              {
+                "gain": 0.0,
+                "off": 0.0025,
+                "on": 0.0025,
+                "prompt": "Explain how a small town could start a chess club.",
+                "side_trait": {}
+              },
+              {
+                "gain": 0.20750000000000002,
+                "off": 0.025,
+                "on": 0.2325,
+                "prompt": "Give a traveler one tip for visiting a bakery.",
+                "side_trait": {}
+              }
+            ]
+          }
+        }
+      },
+      "particlegan": "0.12.0",
+      "rates": {
+        "d": 0.018,
+        "g": 0.001,
+        "particle": 0.03
+      },
+      "raw_sha256": "7323c8d55fe777d1e02140a94362c7d641987392da25336aa83c2de61a59c16f",
+      "run_particlegan": "0.12.0",
+      "schedule_horizon": 128,
+      "score": {
+        "name": "jev_gain",
+        "off": [
+          0.00875
+        ],
+        "on": [
+          0.061875000000000006
+        ],
+        "per_seed": [
+          0.053125000000000006
+        ]
+      },
+      "seed": 7,
+      "strength_schedule": {
+        "schedule": "constant",
+        "strength": 2.0
+      },
+      "targets_sha256": "ac0c7e878aaff2986930c7cd78973539f954b32d667a9ae85f7f5d9116de431d",
+      "teacher_cache_sha256": "6b3f6333455c0e0715af15e16edb83efa313c063bf66c3469f4a578b6855fcda",
+      "teachers": 24,
+      "teachers_sha256": "c0f4340cf035e6801bcf57e3fd5b149317baeeca863a1fe1988bbbacd48f0ba4",
+      "updates": 32,
+      "vibe_commit": "5e52fd8ebd018e362e22f1b12b5284d1afa35fac"
+    },
+    {
+      "A5_questions": [
+        "broken",
+        "effect",
+        "off_task"
+      ],
+      "distinct_requests": 16,
+      "matched_panel_arm_rows": 16,
+      "original_questions": [
+        "broken",
+        "effect"
+      ],
+      "request_set_sha256": "f660bf38a74b9434e57ab76eb41654ca21cac5b84686f0de5f0a8496d910100b",
+      "shared_prompts_with_A5_rhyme": {
+        "confirmation": 0,
+        "ranking": 0
+      }
+    }
+  ],
+  "notes": "This is a read-only audit of retained native observations. Product and transitive pins describe the inspected checkout. Training-time Git SHAs absent from historical reports are unknown. Full JSON-line output reconstructible with command; oversized log lines omitted."
+}
