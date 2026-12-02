@@ -1,0 +1,29 @@
+{
+  "workstream": "T1",
+  "kind": "removal_footprint",
+  "branch": "goal/T1-removal",
+  "pr": 445,
+  "head_sha": "503c3c418d54689675465f21fce33b3b20f86ee8",
+  "base_sha": "abffb064f9263393e908577e3cdc576916cfff4e",
+  "source_sha": "9c43637873c36b17a7628896533237c5ef0f05a6",
+  "manifest_commit": "64c2c46609d7bc4659b9b90180c7cb8bac6059d2",
+  "manifest_sha256": "7efe383c1c46b223519d42eebed6c04bedb3f5e9be179a23808febeb6d07947d",
+  "approved_count": 369,
+  "deleted_paths": 369,
+  "unchanged_retained_blobs": 321,
+  "remaining_tree_entries": 1373,
+  "other_additions_or_modifications": 0,
+  "deleted_by_directory": {
+    "tests": 86,
+    "analysis": 243,
+    "docs": 39,
+    "scratchpad": 1
+  },
+  "commands": [
+    "git ls-tree -r 9c43637873c36b17a7628896533237c5ef0f05a6",
+    "git ls-tree -r abffb064f9263393e908577e3cdc576916cfff4e",
+    "git ls-tree -r 503c3c418d54689675465f21fce33b3b20f86ee8",
+    "git diff --no-renames --name-status abffb064f9263393e908577e3cdc576916cfff4e 503c3c418d54689675465f21fce33b3b20f86ee8"
+  ],
+  "verification": "The complete final tree equals the base path-to-(mode,type,blob) mapping minus exactly the approved paths. Every retained blob also equals its snapshot blob. Working-tree existence was checked separately."
+}
