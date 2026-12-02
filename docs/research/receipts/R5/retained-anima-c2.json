@@ -1,0 +1,512 @@
+{
+  "check": "c2",
+  "command": "/tmp/pr411-r5/main-env/bin/python research/toys/R5/retained/audit.py anima --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R5/anima-particle-sliders --output /tmp/pr411-r5/review-retained",
+  "env": {
+    "device": "cpu",
+    "host": "pop-os",
+    "python": "3.11.17"
+  },
+  "exit_code": 0,
+  "inventory": "retained-anima-inventory.json",
+  "inventory_commit": "9f0e1879d6645ca1afdbb56704a156ffa4939dca",
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "e5da0f50ba7dca0dea3af97556e0d0450a68659eb57d7e78d8d390784b806a2a",
+  "log_tail": [
+    "anima inventory 9c59387a3a8a41201a407f7613b4b31b08d2d1cbe858d01a3bcd1c457ad2449f",
+    "anima c1 8dccfd2ca6a6e465be637f42a3dcd5c4659a27399595ada1ae4391b4d80e6937",
+    "anima c2 796535f891f9778d602ab796e94956bbc764b82024c5528606f92d5322ab7b2c",
+    "anima c3 bf232a6bdd8925f6bc38254b928817d67abe5f10d9f5501163b80d2224954adc",
+    "anima c4 e11785e32682b483d5370a633b2ab0a50f2c0629e1af828853af5b6575b94608"
+  ],
+  "metrics": {
+    "mage-base": {
+      "features": {
+        "brightness": {
+          "admitted_minus_rejected": {
+            "contributing_scored_options": 54,
+            "flag": false,
+            "interval95": [
+              -0.07222881703594938,
+              0.06009854372809914
+            ],
+            "mean": -0.0050902821659263055,
+            "scenes": [
+              16,
+              2
+            ]
+          }
+        },
+        "edge_density": {
+          "admitted_minus_rejected": {
+            "contributing_scored_options": 54,
+            "flag": false,
+            "interval95": [
+              -0.012972609202067055,
+              0.040277417500813796
+            ],
+            "mean": 0.013547261555989584,
+            "scenes": [
+              16,
+              2
+            ]
+          }
+        },
+        "hue_turns": {
+          "admitted_minus_rejected": {
+            "contributing_scored_options": 54,
+            "flag": false,
+            "interval95": [
+              -0.00819429494622484,
+              0.06671062412472333
+            ],
+            "mean": 0.025890763200402477,
+            "scenes": [
+              16,
+              2
+            ]
+          }
+        },
+        "saturation": {
+          "admitted_minus_rejected": {
+            "contributing_scored_options": 54,
+            "flag": false,
+            "interval95": [
+              -0.09485435086917253,
+              0.037339442633335926
+            ],
+            "mean": -0.03037931654188365,
+            "scenes": [
+              16,
+              2
+            ]
+          }
+        }
+      },
+      "status": "measured"
+    },
+    "mage-guided": {
+      "features": {
+        "brightness": {
+          "admitted_minus_rejected": {
+            "contributing_scored_options": 54,
+            "flag": false,
+            "interval95": [
+              -0.07222881703594938,
+              0.06009854372809914
+            ],
+            "mean": -0.0050902821659263055,
+            "scenes": [
+              16,
+              2
+            ]
+          }
+        },
+        "edge_density": {
+          "admitted_minus_rejected": {
+            "contributing_scored_options": 54,
+            "flag": false,
+            "interval95": [
+              -0.012972609202067055,
+              0.040277417500813796
+            ],
+            "mean": 0.013547261555989584,
+            "scenes": [
+              16,
+              2
+            ]
+          }
+        },
+        "hue_turns": {
+          "admitted_minus_rejected": {
+            "contributing_scored_options": 54,
+            "flag": false,
+            "interval95": [
+              -0.00819429494622484,
+              0.06671062412472333
+            ],
+            "mean": 0.025890763200402477,
+            "scenes": [
+              16,
+              2
+            ]
+          }
+        },
+        "saturation": {
+          "admitted_minus_rejected": {
+            "contributing_scored_options": 54,
+            "flag": false,
+            "interval95": [
+              -0.09485435086917253,
+              0.037339442633335926
+            ],
+            "mean": -0.03037931654188365,
+            "scenes": [
+              16,
+              2
+            ]
+          }
+        }
+      },
+      "status": "measured"
+    },
+    "mage-guided-double": {
+      "features": {
+        "brightness": {
+          "admitted_minus_rejected": {
+            "contributing_scored_options": 54,
+            "flag": false,
+            "interval95": [
+              -0.07222881703594938,
+              0.06009854372809914
+            ],
+            "mean": -0.0050902821659263055,
+            "scenes": [
+              16,
+              2
+            ]
+          }
+        },
+        "edge_density": {
+          "admitted_minus_rejected": {
+            "contributing_scored_options": 54,
+            "flag": false,
+            "interval95": [
+              -0.012972609202067055,
+              0.040277417500813796
+            ],
+            "mean": 0.013547261555989584,
+            "scenes": [
+              16,
+              2
+            ]
+          }
+        },
+        "hue_turns": {
+          "admitted_minus_rejected": {
+            "contributing_scored_options": 54,
+            "flag": false,
+            "interval95": [
+              -0.00819429494622484,
+              0.06671062412472333
+            ],
+            "mean": 0.025890763200402477,
+            "scenes": [
+              16,
+              2
+            ]
+          }
+        },
+        "saturation": {
+          "admitted_minus_rejected": {
+            "contributing_scored_options": 54,
+            "flag": false,
+            "interval95": [
+              -0.09485435086917253,
+              0.037339442633335926
+            ],
+            "mean": -0.03037931654188365,
+            "scenes": [
+              16,
+              2
+            ]
+          }
+        }
+      },
+      "status": "measured"
+    },
+    "mage-guided-half": {
+      "features": {
+        "brightness": {
+          "admitted_minus_rejected": {
+            "contributing_scored_options": 54,
+            "flag": false,
+            "interval95": [
+              -0.07222881703594938,
+              0.06009854372809914
+            ],
+            "mean": -0.0050902821659263055,
+            "scenes": [
+              16,
+              2
+            ]
+          }
+        },
+        "edge_density": {
+          "admitted_minus_rejected": {
+            "contributing_scored_options": 54,
+            "flag": false,
+            "interval95": [
+              -0.012972609202067055,
+              0.040277417500813796
+            ],
+            "mean": 0.013547261555989584,
+            "scenes": [
+              16,
+              2
+            ]
+          }
+        },
+        "hue_turns": {
+          "admitted_minus_rejected": {
+            "contributing_scored_options": 54,
+            "flag": false,
+            "interval95": [
+              -0.00819429494622484,
+              0.06671062412472333
+            ],
+            "mean": 0.025890763200402477,
+            "scenes": [
+              16,
+              2
+            ]
+          }
+        },
+        "saturation": {
+          "admitted_minus_rejected": {
+            "contributing_scored_options": 54,
+            "flag": false,
+            "interval95": [
+              -0.09485435086917253,
+              0.037339442633335926
+            ],
+            "mean": -0.03037931654188365,
+            "scenes": [
+              16,
+              2
+            ]
+          }
+        }
+      },
+      "status": "measured"
+    },
+    "mage-half": {
+      "features": {
+        "brightness": {
+          "admitted_minus_rejected": {
+            "contributing_scored_options": 54,
+            "flag": false,
+            "interval95": [
+              -0.07222881703594938,
+              0.06009854372809914
+            ],
+            "mean": -0.0050902821659263055,
+            "scenes": [
+              16,
+              2
+            ]
+          }
+        },
+        "edge_density": {
+          "admitted_minus_rejected": {
+            "contributing_scored_options": 54,
+            "flag": false,
+            "interval95": [
+              -0.012972609202067055,
+              0.040277417500813796
+            ],
+            "mean": 0.013547261555989584,
+            "scenes": [
+              16,
+              2
+            ]
+          }
+        },
+        "hue_turns": {
+          "admitted_minus_rejected": {
+            "contributing_scored_options": 54,
+            "flag": false,
+            "interval95": [
+              -0.00819429494622484,
+              0.06671062412472333
+            ],
+            "mean": 0.025890763200402477,
+            "scenes": [
+              16,
+              2
+            ]
+          }
+        },
+        "saturation": {
+          "admitted_minus_rejected": {
+            "contributing_scored_options": 54,
+            "flag": false,
+            "interval95": [
+              -0.09485435086917253,
+              0.037339442633335926
+            ],
+            "mean": -0.03037931654188365,
+            "scenes": [
+              16,
+              2
+            ]
+          }
+        }
+      },
+      "status": "measured"
+    },
+    "native-live-collection-v1": {
+      "features": {},
+      "status": "insufficient scored options or contrast groups"
+    },
+    "pirate-captain-2": {
+      "features": {
+        "brightness": {
+          "chosen_minus_other": {
+            "contributing_scored_options": 72,
+            "flag": false,
+            "interval95": [
+              -0.005813809937121791,
+              0.00849920821345709
+            ],
+            "mean": 0.0008425294963362995,
+            "scenes": [
+              24
+            ]
+          }
+        },
+        "edge_density": {
+          "chosen_minus_other": {
+            "contributing_scored_options": 72,
+            "flag": false,
+            "interval95": [
+              -0.005169137318929037,
+              0.013136895497639973
+            ],
+            "mean": 0.004011789957682292,
+            "scenes": [
+              24
+            ]
+          }
+        },
+        "hue_turns": {
+          "chosen_minus_other": {
+            "contributing_scored_options": 72,
+            "flag": false,
+            "interval95": [
+              -0.0029601345205175545,
+              0.08153280172002222
+            ],
+            "mean": 0.03096091675185653,
+            "scenes": [
+              24
+            ]
+          }
+        },
+        "saturation": {
+          "chosen_minus_other": {
+            "contributing_scored_options": 72,
+            "flag": false,
+            "interval95": [
+              -0.0018774952607996372,
+              0.018569796194438045
+            ],
+            "mean": 0.00792763404596865,
+            "scenes": [
+              24
+            ]
+          }
+        }
+      },
+      "status": "measured"
+    },
+    "pirate-captain-default": {
+      "features": {
+        "brightness": {
+          "chosen_minus_other": {
+            "contributing_scored_options": 71,
+            "flag": false,
+            "interval95": [
+              -0.0027396478839949085,
+              0.012133032231549027
+            ],
+            "mean": 0.004655242122076688,
+            "scenes": [
+              24
+            ]
+          }
+        },
+        "edge_density": {
+          "chosen_minus_other": {
+            "contributing_scored_options": 71,
+            "flag": false,
+            "interval95": [
+              -0.01109463373819987,
+              0.012120882670084635
+            ],
+            "mean": 0.0011227925618489583,
+            "scenes": [
+              24
+            ]
+          }
+        },
+        "hue_turns": {
+          "chosen_minus_other": {
+            "contributing_scored_options": 71,
+            "flag": true,
+            "interval95": [
+              0.003440732432944777,
+              0.08682957447159649
+            ],
+            "mean": 0.03572306887840996,
+            "scenes": [
+              24
+            ]
+          }
+        },
+        "saturation": {
+          "chosen_minus_other": {
+            "contributing_scored_options": 71,
+            "flag": false,
+            "interval95": [
+              -0.011338870478611367,
+              0.006486269134322022
+            ],
+            "mean": -0.002631787069482744,
+            "scenes": [
+              24
+            ]
+          }
+        }
+      },
+      "status": "measured"
+    },
+    "portraits-original": {
+      "features": {},
+      "status": "insufficient scored options or contrast groups"
+    },
+    "portraits2-original": {
+      "features": {
+        "brightness": {},
+        "edge_density": {},
+        "hue_turns": {},
+        "saturation": {}
+      },
+      "status": "insufficient scored options or contrast groups"
+    },
+    "portraits24-original": {
+      "features": {
+        "brightness": {},
+        "edge_density": {},
+        "hue_turns": {},
+        "saturation": {}
+      },
+      "status": "insufficient scored options or contrast groups"
+    },
+    "working": {
+      "features": {},
+      "status": "insufficient scored options or contrast groups"
+    }
+  },
+  "metrics_sha256": "796535f891f9778d602ab796e94956bbc764b82024c5528606f92d5322ab7b2c",
+  "notes": "Runtime data are identified by the inventory's manifest and media digests. The inventory_commit identifies the separate scanned product checkout.",
+  "pr": null,
+  "pr_head_sha": null,
+  "product_repo": "HyperGAN/anima-particle-sliders",
+  "repo_sha": "f163073458b9bbe748ef13798e81b965283f6833",
+  "seeds": [],
+  "started_at": "2026-12-01T16:40:10.824602+00:00",
+  "test_file": null,
+  "wall_seconds": 44.568,
+  "workstream": "R5"
+}

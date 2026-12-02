@@ -1,0 +1,287 @@
+{
+ "workstream": "R5",
+ "pr": 309,
+ "kind": "main",
+ "variant": "main-repeat",
+ "command": "R5_PR=309 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R5/research/toys/R5 nice -n 10 timeout 1800 /tmp/pr411-r5/main-env/bin/python -m pytest -q -s -p capture_metrics -p no:cacheprovider packages/particle-sliders-core/tests/test_mscd_consensus_cluster_cap.py --junitxml=/tmp/pr411-r5/309-main-repeat.xml",
+ "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+ "pr_head_sha": "94a4cb79282f7b980a1f5f8a15931e78f611be96",
+ "test_file": "packages/particle-sliders-core/tests/test_mscd_consensus_cluster_cap.py",
+ "env": {
+  "python": "3.11.17",
+  "torch": "2.14.1+cu130",
+  "particlegan": "0.12.0",
+  "core": "0.15.5",
+  "numpy": "1.26.4",
+  "device": "cpu",
+  "host": "pop-os",
+  "head_pin": "0.9.5",
+  "body_reported": "0.10.1",
+  "main_pin": "0.12.0"
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "exit_code": 0,
+ "wall_seconds": 83.673,
+ "junit": {
+  "tests": 6,
+  "errors": 0,
+  "failures": 0,
+  "skipped": 0
+ },
+ "metrics": [
+  {
+   "condition": [
+    0.0
+   ],
+   "seed": 0,
+   "values": {
+    "cap_delta": 0.00043261598400223464,
+    "cap_min": -5.574275287899971e-05,
+    "mscd_delta": 0.0004310132626404242,
+    "mscd_min": -0.0008821752416160872,
+    "rnd_delta": -5.1981908137202146e-05,
+    "rnd_min": -0.0014942310671573564,
+    "single": 0.05742774814939918,
+    "union": 0.007589705706175041
+   }
+  },
+  {
+   "condition": [
+    0.0
+   ],
+   "seed": 1,
+   "values": {
+    "cap_delta": 0.00047069230755369604,
+    "cap_min": 0.0006586408408800724,
+    "mscd_delta": 0.00019129448258950119,
+    "mscd_min": -0.00023019485301259066,
+    "rnd_delta": 0.00042023813346605925,
+    "rnd_min": 0.0009329551400788609,
+    "single": 0.02521601112360767,
+    "union": 0.003802237947162052
+   }
+  },
+  {
+   "condition": [
+    0.0
+   ],
+   "seed": 2,
+   "values": {
+    "cap_delta": 0.0004973857703944699,
+    "cap_min": 0.001243322644640157,
+    "mscd_delta": 0.0005443803187305373,
+    "mscd_min": 0.0007283149717519765,
+    "rnd_delta": 0.0009724862383121164,
+    "rnd_min": 0.0016381854654042884,
+    "single": 0.06932266401996416,
+    "union": 0.010818942206695076
+   }
+  },
+  {
+   "condition": [
+    0.0
+   ],
+   "seed": 3,
+   "values": {
+    "cap_delta": 0.00011442906824120358,
+    "cap_min": -0.0009104351698676488,
+    "mscd_delta": -0.0006405650660436558,
+    "mscd_min": -0.0024407105362956195,
+    "rnd_delta": 0.0011360250506057441,
+    "rnd_min": -0.0032634006753209793,
+    "single": 0.11331520013087529,
+    "union": 0.02214932879332132
+   }
+  },
+  {
+   "condition": [
+    0.0
+   ],
+   "seed": 4,
+   "values": {
+    "cap_delta": 0.000681119624540108,
+    "cap_min": 0.00011297534078438809,
+    "mscd_delta": 0.001277199929251991,
+    "mscd_min": -0.0003020320143854154,
+    "rnd_delta": 0.0006602730001155389,
+    "rnd_min": -0.0002356359808192536,
+    "single": 0.06152216104896161,
+    "union": 0.00932671668634536
+   }
+  },
+  {
+   "condition": [
+    1.0
+   ],
+   "seed": 0,
+   "values": {
+    "cap_delta": 0.05315579813761493,
+    "cap_min": 0.05451337280432219,
+    "mscd_delta": 0.035480686606892194,
+    "mscd_min": 0.05251883579089509,
+    "rnd_delta": 0.05554258908676219,
+    "rnd_min": 0.05710248225081805,
+    "single": 0.05742774814939918,
+    "union": 0.05212752181487893
+   }
+  },
+  {
+   "condition": [
+    1.0
+   ],
+   "seed": 1,
+   "values": {
+    "cap_delta": 0.027639814051561754,
+    "cap_min": 0.04571652782286304,
+    "mscd_delta": 0.024971887680487463,
+    "mscd_min": 0.0541180214151565,
+    "rnd_delta": 0.024745787424959247,
+    "rnd_min": 0.05091672098736166,
+    "single": 0.02521601112360767,
+    "union": 0.03590541608736724
+   }
+  },
+  {
+   "condition": [
+    1.0
+   ],
+   "seed": 2,
+   "values": {
+    "cap_delta": 0.06820600170453724,
+    "cap_min": 0.06347041609930357,
+    "mscd_delta": 0.058140508582376016,
+    "mscd_min": 0.07762019928844381,
+    "rnd_delta": 0.06552907631658507,
+    "rnd_min": 0.06462107851512743,
+    "single": 0.06932266401996416,
+    "union": 0.06270178073840858
+   }
+  },
+  {
+   "condition": [
+    1.0
+   ],
+   "seed": 3,
+   "values": {
+    "cap_delta": 0.08782140390891541,
+    "cap_min": 0.09010945677132323,
+    "mscd_delta": 0.07083625968196511,
+    "mscd_min": 0.09156225709307939,
+    "rnd_delta": 0.09614837988889341,
+    "rnd_min": 0.09222481706553357,
+    "single": 0.11331520013087529,
+    "union": 0.0940970105155253
+   }
+  },
+  {
+   "condition": [
+    1.0
+   ],
+   "seed": 4,
+   "values": {
+    "cap_delta": 0.04649235508584031,
+    "cap_min": 0.06652237748862334,
+    "mscd_delta": 0.03822592385809672,
+    "mscd_min": 0.05974429125194634,
+    "rnd_delta": 0.04639572567134792,
+    "rnd_min": 0.05618994015101197,
+    "single": 0.06152216104896161,
+    "union": 0.047404473871353325
+   }
+  },
+  {
+   "condition": [
+    0.5
+   ],
+   "seed": 0,
+   "values": {
+    "cap_delta": 0.008628170258427104,
+    "cap_min": 0.011314532094995292,
+    "mscd_delta": 0.003076610741746975,
+    "mscd_min": 0.007509314252641838,
+    "rnd_delta": 0.0044156401400792765,
+    "rnd_min": 0.007014212250439425,
+    "single": 0.05742774814939918,
+    "union": 0.01721467832563355
+   }
+  },
+  {
+   "condition": [
+    0.5
+   ],
+   "seed": 1,
+   "values": {
+    "cap_delta": 0.008423359719467694,
+    "cap_min": 0.016477491849789833,
+    "mscd_delta": 0.002838331204603469,
+    "mscd_min": 0.009301785581971358,
+    "rnd_delta": 0.008070856284105943,
+    "rnd_min": 0.01689454518664882,
+    "single": 0.02521601112360767,
+    "union": 0.009978884542197647
+   }
+  },
+  {
+   "condition": [
+    0.5
+   ],
+   "seed": 2,
+   "values": {
+    "cap_delta": 0.022229611154048704,
+    "cap_min": 0.023086684304323587,
+    "mscd_delta": 0.010394352973789302,
+    "mscd_min": 0.014752937513775773,
+    "rnd_delta": 0.023259455355974876,
+    "rnd_min": 0.02350681598167199,
+    "single": 0.06932266401996416,
+    "union": 0.022296416463662008
+   }
+  },
+  {
+   "condition": [
+    0.5
+   ],
+   "seed": 3,
+   "values": {
+    "cap_delta": 0.016498295326691323,
+    "cap_min": 0.023110578019762122,
+    "mscd_delta": 0.012414274317928992,
+    "mscd_min": 0.017677497881285746,
+    "rnd_delta": 0.013150379917844054,
+    "rnd_min": 0.014033261799974297,
+    "single": 0.11331520013087529,
+    "union": 0.04121551576988872
+   }
+  },
+  {
+   "condition": [
+    0.5
+   ],
+   "seed": 4,
+   "values": {
+    "cap_delta": 0.008134266080089226,
+    "cap_min": 0.01238172035734549,
+    "mscd_delta": 0.005660438130781084,
+    "mscd_min": 0.010369019819006014,
+    "rnd_delta": 0.008557255099077904,
+    "rnd_min": 0.009495354527005036,
+    "single": 0.06152216104896161,
+    "union": 0.01759145256768182
+   }
+  }
+ ],
+ "log_sha256": "04297f17c15f13833b2e1b64bef305245252fb8430f4db0f140c5fa6d85b45c1",
+ "log_tail": [
+  "...",
+  "6 passed in 68.06s (0:01:08)"
+ ],
+ "started_at": "2026-12-01T16:15:18.548838+00:00",
+ "source_sha256": "53722f61d7b7a32f66b31e5b7ed3ac390abb40845252e80a04ab6d109b5b8d1c",
+ "notes": "Observer prints selected readouts returned by the original run_seed function. Head core src and packaging are identical across these PRs. Main uses only this test from the PR."
+}

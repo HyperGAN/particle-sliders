@@ -1,0 +1,304 @@
+{
+  "check": "c4",
+  "command": "/tmp/pr411-r5/main-env/bin/python research/toys/R5/retained/audit.py anima --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R5/anima-particle-sliders --output /tmp/pr411-r5/review-retained",
+  "env": {
+    "device": "cpu",
+    "host": "pop-os",
+    "python": "3.11.17"
+  },
+  "exit_code": 0,
+  "inventory": "retained-anima-inventory.json",
+  "inventory_commit": "9f0e1879d6645ca1afdbb56704a156ffa4939dca",
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "e5da0f50ba7dca0dea3af97556e0d0450a68659eb57d7e78d8d390784b806a2a",
+  "log_tail": [
+    "anima inventory 9c59387a3a8a41201a407f7613b4b31b08d2d1cbe858d01a3bcd1c457ad2449f",
+    "anima c1 8dccfd2ca6a6e465be637f42a3dcd5c4659a27399595ada1ae4391b4d80e6937",
+    "anima c2 796535f891f9778d602ab796e94956bbc764b82024c5528606f92d5322ab7b2c",
+    "anima c3 bf232a6bdd8925f6bc38254b928817d67abe5f10d9f5501163b80d2224954adc",
+    "anima c4 e11785e32682b483d5370a633b2ab0a50f2c0629e1af828853af5b6575b94608"
+  ],
+  "metrics": {
+    "mage-base": {
+      "frames": {
+        "chest-up": {
+          "admitted_share": 0.1875,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "full-length": {
+          "admitted_share": 0.1875,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "half-body": {
+          "admitted_share": 0.25,
+          "candidate_share": 0.22727272727272727,
+          "flag": false
+        },
+        "seated": {
+          "admitted_share": 0.125,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "waist-up": {
+          "admitted_share": 0.25,
+          "candidate_share": 0.22727272727272727,
+          "flag": false
+        }
+      },
+      "status": "measured"
+    },
+    "mage-guided": {
+      "frames": {
+        "chest-up": {
+          "admitted_share": 0.1875,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "full-length": {
+          "admitted_share": 0.1875,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "half-body": {
+          "admitted_share": 0.25,
+          "candidate_share": 0.22727272727272727,
+          "flag": false
+        },
+        "seated": {
+          "admitted_share": 0.125,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "waist-up": {
+          "admitted_share": 0.25,
+          "candidate_share": 0.22727272727272727,
+          "flag": false
+        }
+      },
+      "status": "measured"
+    },
+    "mage-guided-double": {
+      "frames": {
+        "chest-up": {
+          "admitted_share": 0.1875,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "full-length": {
+          "admitted_share": 0.1875,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "half-body": {
+          "admitted_share": 0.25,
+          "candidate_share": 0.22727272727272727,
+          "flag": false
+        },
+        "seated": {
+          "admitted_share": 0.125,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "waist-up": {
+          "admitted_share": 0.25,
+          "candidate_share": 0.22727272727272727,
+          "flag": false
+        }
+      },
+      "status": "measured"
+    },
+    "mage-guided-half": {
+      "frames": {
+        "chest-up": {
+          "admitted_share": 0.1875,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "full-length": {
+          "admitted_share": 0.1875,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "half-body": {
+          "admitted_share": 0.25,
+          "candidate_share": 0.22727272727272727,
+          "flag": false
+        },
+        "seated": {
+          "admitted_share": 0.125,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "waist-up": {
+          "admitted_share": 0.25,
+          "candidate_share": 0.22727272727272727,
+          "flag": false
+        }
+      },
+      "status": "measured"
+    },
+    "mage-half": {
+      "frames": {
+        "chest-up": {
+          "admitted_share": 0.1875,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "full-length": {
+          "admitted_share": 0.1875,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "half-body": {
+          "admitted_share": 0.25,
+          "candidate_share": 0.22727272727272727,
+          "flag": false
+        },
+        "seated": {
+          "admitted_share": 0.125,
+          "candidate_share": 0.18181818181818182,
+          "flag": false
+        },
+        "waist-up": {
+          "admitted_share": 0.25,
+          "candidate_share": 0.22727272727272727,
+          "flag": false
+        }
+      },
+      "status": "measured"
+    },
+    "native-live-collection-v1": {
+      "frames": {},
+      "status": "missing recorded frames or empty pool"
+    },
+    "pirate-captain-2": {
+      "frames": {
+        "chest-up": {
+          "admitted_share": 0.20833333333333334,
+          "candidate_share": 0.20833333333333334,
+          "flag": false
+        },
+        "full-length": {
+          "admitted_share": 0.20833333333333334,
+          "candidate_share": 0.20833333333333334,
+          "flag": false
+        },
+        "half-body": {
+          "admitted_share": 0.20833333333333334,
+          "candidate_share": 0.20833333333333334,
+          "flag": false
+        },
+        "seated": {
+          "admitted_share": 0.16666666666666666,
+          "candidate_share": 0.16666666666666666,
+          "flag": false
+        },
+        "waist-up": {
+          "admitted_share": 0.20833333333333334,
+          "candidate_share": 0.20833333333333334,
+          "flag": false
+        }
+      },
+      "status": "measured"
+    },
+    "pirate-captain-default": {
+      "frames": {
+        "chest-up": {
+          "admitted_share": 0.20833333333333334,
+          "candidate_share": 0.20833333333333334,
+          "flag": false
+        },
+        "full-length": {
+          "admitted_share": 0.20833333333333334,
+          "candidate_share": 0.20833333333333334,
+          "flag": false
+        },
+        "half-body": {
+          "admitted_share": 0.20833333333333334,
+          "candidate_share": 0.20833333333333334,
+          "flag": false
+        },
+        "seated": {
+          "admitted_share": 0.16666666666666666,
+          "candidate_share": 0.16666666666666666,
+          "flag": false
+        },
+        "waist-up": {
+          "admitted_share": 0.20833333333333334,
+          "candidate_share": 0.20833333333333334,
+          "flag": false
+        }
+      },
+      "status": "measured"
+    },
+    "portraits-original": {
+      "frames": {
+        "added portrait": {
+          "admitted_share": 0.4,
+          "candidate_share": 0.4,
+          "flag": false
+        },
+        "parent scene": {
+          "admitted_share": 0.6,
+          "candidate_share": 0.6,
+          "flag": false
+        }
+      },
+      "status": "measured"
+    },
+    "portraits2-original": {
+      "frames": {
+        "added portrait": {
+          "admitted_share": 0.4,
+          "candidate_share": 0.4,
+          "flag": false
+        },
+        "parent scene": {
+          "admitted_share": 0.6,
+          "candidate_share": 0.6,
+          "flag": false
+        }
+      },
+      "status": "measured"
+    },
+    "portraits24-original": {
+      "frames": {
+        "added portrait": {
+          "admitted_share": 0.6666666666666666,
+          "candidate_share": 0.6666666666666666,
+          "flag": false
+        },
+        "parent scene": {
+          "admitted_share": 0.3333333333333333,
+          "candidate_share": 0.3333333333333333,
+          "flag": false
+        }
+      },
+      "status": "measured"
+    },
+    "working": {
+      "frames": {
+        "parent scene": {
+          "admitted_share": 1.0,
+          "candidate_share": 1.0,
+          "flag": false
+        }
+      },
+      "status": "measured"
+    }
+  },
+  "metrics_sha256": "e11785e32682b483d5370a633b2ab0a50f2c0629e1af828853af5b6575b94608",
+  "notes": "Runtime data are identified by the inventory's manifest and media digests. The inventory_commit identifies the separate scanned product checkout.",
+  "pr": null,
+  "pr_head_sha": null,
+  "product_repo": "HyperGAN/anima-particle-sliders",
+  "repo_sha": "f163073458b9bbe748ef13798e81b965283f6833",
+  "seeds": [],
+  "started_at": "2026-12-01T16:40:10.824602+00:00",
+  "test_file": null,
+  "wall_seconds": 44.568,
+  "workstream": "R5"
+}

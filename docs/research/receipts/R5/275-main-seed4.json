@@ -1,0 +1,89 @@
+{
+  "workstream": "R5",
+  "pr": 275,
+  "kind": "main",
+  "variant": "main-seed4",
+  "command": "R5_PR=275 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=\"\" PYTHONPATH=/tmp/pr411-r5/review/research/toys/R5 nice -n 10 timeout 1800 /tmp/pr411-r5/main-env/bin/python -m pytest -q -s -p capture_metrics -p no:cacheprovider packages/particle-sliders-core/tests/test_divergence_token_supervision.py --junitxml=/tmp/pr411-r5/review-275-seed4-1.xml",
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "pr_head_sha": "fdb5678462dbc6cfab904a04fbcffb133a616544",
+  "test_file": "packages/particle-sliders-core/tests/test_divergence_token_supervision.py",
+  "env": {
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130",
+    "particlegan": "0.12.0",
+    "core": "0.15.5",
+    "numpy": "1.26.4",
+    "device": "cpu",
+    "host": "pop-os",
+    "head_pin": "0.9.5",
+    "body_reported": "0.10.1",
+    "main_pin": "0.12.0"
+  },
+  "seeds": [
+    4
+  ],
+  "exit_code": 0,
+  "wall_seconds": 10.76,
+  "junit": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": [
+    {
+      "condition": [],
+      "seed": 4,
+      "values": {
+        "all": 0.5383933238283389,
+        "all_cos": 0.935050191337628,
+        "clean": -0.06007467308660238,
+        "clean_cos": -0.4272691539842006,
+        "div": 0.6443850167398748,
+        "div_cos": 0.8975423566257874,
+        "nondiv": 0.06814713644990134,
+        "nondiv_cos": 0.9312886540136425,
+        "rand": -0.005367157544133387,
+        "rand_cos": -0.10288195182745002
+      }
+    }
+  ],
+  "log_sha256": "b7de727d808645b0e97402786fb0d9590c2ae8f88987d4cf70cb3aa5c3f801a4",
+  "log_tail": [
+    ".R5-METRIC {\"condition\": [], \"seed\": 4, \"values\": {\"all\": 0.5383933238283389, \"all_cos\": 0.935050191337628, \"clean\": -0.06007467308660238, \"clean_cos\": -0.4272691539842006, \"div\": 0.6443850167398748, \"div_cos\": 0.8975423566257874, \"nondiv\": 0.06814713644990134, \"nondiv_cos\": 0.9312886540136425, \"rand\": -0.005367157544133387, \"rand_cos\": -0.10288195182745002}}",
+    "..",
+    "3 passed in 7.41s"
+  ],
+  "started_at": "2026-12-01T16:27:14.613334+00:00",
+  "source_sha256": "c9f5cfbb71515412b39d8ec38aee91a4162fb1a1c2d23b297b4d5228e0ef76c6",
+  "notes": "Only the original per-test seed-loop tuple was changed to (4,).",
+  "repeat": {
+    "command": "R5_PR=275 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=\"\" PYTHONPATH=/tmp/pr411-r5/review/research/toys/R5 nice -n 10 timeout 1800 /tmp/pr411-r5/main-env/bin/python -m pytest -q -s -p capture_metrics -p no:cacheprovider packages/particle-sliders-core/tests/test_divergence_token_supervision.py --junitxml=/tmp/pr411-r5/review-275-seed4-2.xml",
+    "log_sha256": "b0671946583d33479878ded4b19172ba5f03c40aab7ae208ca9ebab926abc2d3",
+    "junit": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "exit_code": 0,
+    "metrics": [
+      {
+        "condition": [],
+        "seed": 4,
+        "values": {
+          "all": 0.5383933238283389,
+          "all_cos": 0.935050191337628,
+          "clean": -0.06007467308660238,
+          "clean_cos": -0.4272691539842006,
+          "div": 0.6443850167398748,
+          "div_cos": 0.8975423566257874,
+          "nondiv": 0.06814713644990134,
+          "nondiv_cos": 0.9312886540136425,
+          "rand": -0.005367157544133387,
+          "rand_cos": -0.10288195182745002
+        }
+      }
+    ]
+  }
+}
