@@ -207,6 +207,18 @@ class TextModel:
         ).last_hidden_state
         return hidden[:, -1, :].float()
 
+    def next_token_logits(self, hidden):
+        """Project a final hidden state exactly as the native causal-LM forward does."""
+        head = self.model.lm_head
+        logits = head(hidden.to(head.weight.dtype))
+        if self.identity["model"] == "inkling-2-mini":
+            return self.model.logit_softcap(logits.float())
+        if self.identity["model"] == "tiny-aya":
+            return (logits * self.model.logit_scale).float()
+        config = self.model.config.text_config  # Muse Glimmer
+        cap = config.final_logit_softcapping
+        return (((logits * config.output_multiplier / cap).tanh()) * cap).float()
+
     @torch.no_grad()
     def reply(self, prompt, *, cue="", strengths=None, max_tokens=96, profiles=None):
         ids = self.encode(prompt, cue)
@@ -328,6 +340,40 @@ def freeze_rows(host, pairs):
     return rows
 
 
+class TeacherProbe:
+    """Compare RAW strength one to the cued teacher at fixed, matched continuation positions."""
+
+    @torch.no_grad()
+    def __init__(self, host, rows):
+        self.host = host
+        self.rows = rows if len(rows) <= 8 else [rows[i * (len(rows) - 1) // 7] for i in range(8)]
+        self.hidden = torch.cat([r.target for r in self.rows]).to(host.device)
+        self.logits = host.next_token_logits(self.hidden).float()
+        self.log_probs = self.logits.log_softmax(dim=-1)
+
+    @torch.no_grad()
+    def measure(self, *, baseline=False):
+        if baseline:
+            hidden = torch.cat([r.neutral for r in self.rows]).to(self.host.device)
+        else:
+            measured = []
+            for row in self.rows:
+                check_resources()
+                measured.append(self.host.response(row.row.neutral.to(self.host.device)))
+            hidden = torch.cat(measured)
+        logits = self.host.next_token_logits(hidden).float()
+        kl = torch.nn.functional.kl_div(
+            logits.log_softmax(dim=-1), self.log_probs, reduction="batchmean", log_target=True
+        )
+        return dict(
+            teacher_probe_rows=len(self.rows),
+            teacher_hidden_mse=(hidden - self.hidden).float().square().mean().item(),
+            teacher_logit_mse=(logits - self.logits).square().mean().item(),
+            kl_to_teacher=kl.clamp_min(0).item(),
+            teacher_top1_pct=100 * (logits.argmax(-1) == self.logits.argmax(-1)).float().mean().item(),
+        )
+
+
 def fit(
     host,
     rows,
@@ -432,6 +478,8 @@ def fit(
         stack.enter_context(host.mixer.scales({"training": 1.0}))
         path = Path(destination)
         metrics = stack.enter_context(path.with_name("metrics.jsonl").open("w", encoding="utf-8"))
+        probe = TeacherProbe(host, rows)
+        print(json.dumps(dict(step=0, **probe.measure(baseline=True)), allow_nan=False), file=metrics, flush=True)
         for step in range(1, steps + 1):
             check_resources()
             started = perf_counter()
@@ -439,21 +487,19 @@ def fit(
             seconds = perf_counter() - started
             if seconds > 0:
                 row.update(seconds=seconds, steps_per_second=1 / seconds)
-            metrics.write(json.dumps(row, allow_nan=False) + "\n")
-            metrics.flush()
-            progress(step, steps)
-            if step % max(1, steps // 4) == 0 or step == steps:
-                checkpoint = (
-                    path if step == steps else path.with_name(f"raw-{step}.safetensors")
-                )
-                meta = save_raw(checkpoint)
-                if check_output is not None:
-                    with ExitStack() as inference:
-                        for block in host.tower.layers:
-                            inference.callback(
-                                setattr, block, "training", block.training
-                            )
-                            block.training = False
+            checkpoint_due = step % max(1, steps // 4) == 0 or step == steps
+            with ExitStack() as inference:
+                if step == 1 or step % 16 == 0 or checkpoint_due:
+                    for block in host.tower.layers:
+                        inference.callback(setattr, block, "training", block.training)
+                        block.training = False
+                    row.update(probe.measure())
+                print(json.dumps(row, allow_nan=False), file=metrics, flush=True)
+                progress(step, steps)
+                if checkpoint_due:
+                    checkpoint = path if step == steps else path.with_name(f"raw-{step}.safetensors")
+                    meta = save_raw(checkpoint)
+                    if check_output is not None:
                         check_output(step)
     if game.completed_steps != steps:
         raise RuntimeError("Optimizer update count differs from the budget")

@@ -26,6 +26,7 @@ def test_text_fit_flushes_optimizer_metrics_before_each_progress_update(tmp_path
         tower=SimpleNamespace(layers=[], gradient_checkpointing_enable=lambda **kw: None,
                               gradient_checkpointing_disable=lambda: None),
         response=lambda value: adapter(value) + adapter.particles.mean(0),
+        next_token_logits=lambda hidden: hidden,
     )
     rows = []
     for value in torch.eye(4).split(1):
@@ -36,7 +37,7 @@ def test_text_fit_flushes_optimizer_metrics_before_each_progress_update(tmp_path
 
     def progress(step, total):
         history = [json.loads(line) for line in (tmp_path / "metrics.jsonl").read_text().splitlines()]
-        assert [row["step"] for row in history] == list(range(1, step + 1))
+        assert [row["step"] for row in history] == list(range(step + 1))
         latest = history[-1]
         assert all(isinstance(latest[k], float) for k in ("g_loss", "d_loss", "d_pen"))
         assert latest["seconds"] * latest["steps_per_second"] == pytest.approx(1)
@@ -47,6 +48,54 @@ def test_text_fit_flushes_optimizer_metrics_before_each_progress_update(tmp_path
                    progress=progress, check_output=checkpoints.append)
     assert updates == list(range(1, 9))
     assert checkpoints == [2, 4, 6, 8]
+    history = [json.loads(line) for line in (tmp_path / "metrics.jsonl").read_text().splitlines()]
+    assert [r["step"] for r in history if "kl_to_teacher" in r] == [0, 1, 2, 4, 6, 8]
+    assert "g_loss" not in history[0]
+
+
+def test_teacher_probe_matches_forward_kl_and_uses_the_frozen_baseline():
+    import math
+    import torch
+    from particle_sliders_vibe.text_model import TeacherProbe
+
+    # p_teacher = [1/4, 3/4], p_off = [1/2, 1/2]; the ON response matches the teacher.
+    target = torch.tensor([[0., math.log(3)]])
+    rows = [SimpleNamespace(target=target, neutral=torch.zeros_like(target),
+                            row=SimpleNamespace(neutral=torch.tensor([i]))) for i in range(20)]
+    seen = []
+    def respond(ids):
+        assert not torch.is_grad_enabled()
+        seen.append(ids.item())
+        return target
+    host = SimpleNamespace(device="cpu", next_token_logits=lambda h: h, response=respond)
+    probe = TeacherProbe(host, rows)
+    off = probe.measure(baseline=True)
+    assert seen == []
+    assert off["teacher_hidden_mse"] == pytest.approx(math.log(3) ** 2 / 2)
+    assert off["teacher_logit_mse"] == off["teacher_hidden_mse"]
+    assert off["kl_to_teacher"] == pytest.approx(.25 * math.log(.5) + .75 * math.log(1.5))
+    assert off["teacher_top1_pct"] == 0
+    on = probe.measure()
+    assert seen == [0, 2, 5, 8, 10, 13, 16, 19]
+    assert on == {"teacher_probe_rows": 8, "teacher_hidden_mse": 0., "teacher_logit_mse": 0.,
+                  "kl_to_teacher": 0., "teacher_top1_pct": 100.}
+
+
+@pytest.mark.parametrize("model", ["tiny-aya", "inkling-2-mini", "glimmer"])
+def test_teacher_logits_include_native_output_scaling(model):
+    import torch
+    from particle_sliders_vibe.text_model import TextModel
+
+    head = torch.nn.Linear(2, 2, bias=False, dtype=torch.bfloat16)
+    head.weight.data.copy_(torch.eye(2))
+    native = SimpleNamespace(lm_head=head, logit_scale=.5, logit_softcap=lambda x: 3 * (x / 3).tanh(),
+                             config=SimpleNamespace(text_config=SimpleNamespace(output_multiplier=2.,
+                                                                                final_logit_softcapping=4.)))
+    host = SimpleNamespace(model=native, identity={"model": model})
+    hidden = torch.tensor([[.5, 8.]])
+    expected = {"tiny-aya": hidden / 2, "inkling-2-mini": native.logit_softcap(hidden),
+                "glimmer": (4 * (hidden.bfloat16() / 2).tanh()).float()}
+    torch.testing.assert_close(TextModel.next_token_logits(host, hidden), expected[model])
 
 
 def test_qualification_retries_missing_slots_and_requires_intact_replies(
