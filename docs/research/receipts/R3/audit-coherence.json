@@ -1,0 +1,112 @@
+{
+  "workstream": "R3",
+  "pr": 407,
+  "kind": "main",
+  "command": "cd /tmp/ps411-R3/aux-check && nice -n 10 env CUDA_VISIBLE_DEVICES= OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 timeout 120 /tmp/ps411-R3/py-main/bin/python research/toys/R3/audit_coherence.py",
+  "repo_sha": "8e55bd2c1bbe995e8a88e310051552e2c3ce87f0",
+  "pr_head_sha": "5da759a60c84078846c7f2dffeec665caf24c93e",
+  "test_file": "research/toys/R3/audit_coherence.py",
+  "env": {
+    "python": "3.14.4",
+    "particlegan": "0.12.0",
+    "torch": "2.15.0",
+    "device": "cpu",
+    "host": "pop-os"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "started_at": "2026-12-01T15:32:36+00:00",
+  "wall_seconds": 2.0505,
+  "exit_code": 0,
+  "junit": null,
+  "log_sha256": "3467b90e86a17f29ef7c568fe84597bc73d650656dc36e3f87b11c823de28b92",
+  "metrics": {
+    "draws_per_seed": 64,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "threshold": 0.8,
+    "worlds": {
+      "bad": {
+        "fire": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "outcome_gain": [
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        "pooled_cosine": [
+          0.9182409292889895,
+          0.9376444485386464,
+          0.9293800305653728,
+          0.925105511722019,
+          0.936789460898095
+        ]
+      },
+      "clean": {
+        "fire": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcome_gain": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pooled_cosine": [
+          0.9900274052383169,
+          0.9922555723433221,
+          0.9914317876885422,
+          0.9909223684692696,
+          0.9925125484822158
+        ]
+      },
+      "harmless": {
+        "fire": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "outcome_gain": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pooled_cosine": [
+          0.9549877341287334,
+          0.9657299845200776,
+          0.9611063058179313,
+          0.9587474424967413,
+          0.9651041742587694
+        ]
+      }
+    }
+  },
+  "log_tail": "[JSON result retained under metrics]",
+  "audited_main_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74"
+}
