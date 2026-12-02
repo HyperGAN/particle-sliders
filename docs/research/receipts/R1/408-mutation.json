@@ -1,0 +1,82 @@
+{
+  "workstream": "R1",
+  "pr": 408,
+  "kind": "mutation",
+  "run": "mutation",
+  "command": "cd /tmp/ps411-r1/promoted/408-mutation && env CUDA_VISIBLE_DEVICES= OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 RESEARCH_METRICS_DIR=/tmp/ps411-r1/promoted/408-mutation/metrics nice -n 10 timeout 120 /tmp/ps411-r1/main/bin/python -m pytest -q research/toys/R1/test_frontier_budget.py -p no:cacheprovider --junitxml=/tmp/ps411-r1/promoted/408-mutation/output.xml",
+  "repo_sha": "12138c46d93fc0d09c3524299585746f68dec26d",
+  "pr_head_sha": "f5c1dfa106438239cbd1119cd36ea69fda4d0786",
+  "test_file": "research/toys/R1/test_frontier_budget.py",
+  "env": {
+    "python": "3.11.17",
+    "numpy": "1.26.4",
+    "device": "cpu",
+    "host": "pop-os"
+  },
+  "started_at": "2026-12-01T15:27:06.560785+00:00",
+  "wall_seconds": 1.391,
+  "exit_code": 1,
+  "junit": {
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "oracle": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "rule": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "shuffled": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "baseline": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "slots": [
+      72.0,
+      73.0,
+      67.0,
+      67.0,
+      77.0
+    ],
+    "budget": [
+      72.0,
+      73.0,
+      67.0,
+      67.0,
+      77.0
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "log_sha256": "d07bbc1dc0bbc3ed6512336d7527b0fb814f15b796c9f90b4a6da7bbbd4690fd",
+  "log_tail": "__________________________ test_fixed_budget_frontier __________________________\n\n    def test_fixed_budget_frontier():\n        rows = [measure(seed) for seed in SEEDS]\n        assert all(row[\"slots\"] <= row[\"budget\"] for row in rows)\n>       check(\"R1-408\", rows, oracle_gap=ORACLE_GAP, baseline_margin=BASELINE_MARGIN)\n\nresearch/toys/R1/test_frontier_budget.py:56: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nledger_id = 'R1-408'\nrows = [{'oracle': 1.0, 'rule': 0.0, 'shuffled': 0.0, 'baseline': 0.0, ...}, {'oracle': 1.0, 'rule': 0.0, 'shuffled': 0.0, 'b...ule': 0.0, 'shuffled': 0.0, 'baseline': 0.0, ...}, {'oracle': 1.0, 'rule': 0.0, 'shuffled': 0.0, 'baseline': 0.0, ...}]\noracle_gap = 0.02, baseline_margin = 0.25\n\n    def check(ledger_id, rows, *, oracle_gap, baseline_margin):\n        \"\"\"All four primary scores are oriented so that a larger value is better.\"\"\"\n        metrics = {key: [float(row[key]) for row in rows] for key in rows[0]}\n        metrics[\"seeds\"] = list(SEEDS)\n        if directory := os.getenv(\"RESEARCH_METRICS_DIR\"):\n            path = Path(directory)\n            path.mkdir(exist_ok=True, parents=True)\n            (path / f\"{ledger_id}.json\").write_text(json.dumps(metrics, indent=2) + \"\\n\")\n    \n        oracle = [row[\"oracle\"] - row[\"rule\"] for row in rows]\n        gains = [row[\"rule\"] - row[\"baseline\"] for row in rows]\n        assert all(delta >= -1e-10 for delta in oracle), rows\n>       assert sum(delta <= oracle_gap for delta in oracle) >= 4, rows\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AssertionError: [{'oracle': 1.0, 'rule': 0.0, 'shuffled': 0.0, 'baseline': 0.0, 'slots': 72, 'budget': 72}, {'oracle': 1.0, 'rule': 0.0, 'shuffled': 0.0, 'baseline': 0.0, 'slots': 73, 'budget': 73}, {'oracle': 1.0, 'rule': 0.0, 'shuffled': 0.0, 'baseline': 0.0, 'slots': 67, 'budget': 67}, {'oracle': 1.0, 'rule': 0.0, 'shuffled': 0.0, 'baseline': 0.0, 'slots': 67, 'budget': 67}, {'oracle': 1.0, 'rule': 0.0, 'shuffled': 0.0, 'baseline': 0.0, 'slots': 77, 'budget': 77}]\n\nresearch/toys/R1/benchmark.py:22: AssertionError\n=============================== warnings summary ===============================\nresearch/toys/R1/test_frontier_budget.py:13\n  /tmp/ps411-r1/promoted/408-mutation/research/toys/R1/test_frontier_budget.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    pytestmark = pytest.mark.research\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED research/toys/R1/test_frontier_budget.py::test_fixed_budget_frontier\n1 failed, 1 warning in 0.17s",
+  "replacement": {
+    "from": "if arm == \"shuffled\":",
+    "to": "if arm in {\"shuffled\", \"rule\"}:"
+  }
+}
