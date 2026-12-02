@@ -1,0 +1,50 @@
+{
+ "workstream": "A1",
+ "pr": null,
+ "kind": "main",
+ "pr_head_sha": null,
+ "command": "cd /tmp/pr411-a1/review && env PATH=/ml2/particlesliders-working/pr411-goals/baseline/env/bin:/home/mikkel/.cargo/bin:/home/mikkel/.rbenv/bin:/home/mikkel/.rbenv/shims:/ml2/codex-storage/packages/app-server-daemon/releases/local-4a6a24a71b09e43e64013547aa8aacfb679522dfaf3347aadf6dd3e6efaee7b7-x86_64-unknown-linux-musl/codex-path:/home/mikkel/.codex/tmp/arg0-linux/codex-arg0KCJWf6:/home/mikkel/.codex/tmp/arg0-linux/codex-arg0Q3OUG8:/ml2/codex-storage/packages/standalone/releases/0.169.0-x86_64-unknown-linux-musl/codex-path:/home/mikkel/.local/share/agent-babel/bin:/home/mikkel/.opencode/bin:/home/mikkel/.grok/bin:/home/mikkel/.asdf/shims:/home/mikkel/.asdf/bin:/usr/local/cuda/bin:/home/mikkel/.nvm/versions/node/v22.23.4/bin:/home/mikkel/.autojump/bin:/mnt/nvme/ai/conda/anaconda3/bin:/home/mikkel/.nodenv/shims:/home/mikkelml/.nodenv/bin:/home/mikkel/.rbenv/shims:/usr/local/php5/bin:/home/mikkel/.rbenv/shims:/usr/local/mysql/bin:/home/mikkel/.rbenv/bin:/home/mikkel/.local/opt/vim/bin:/opt/local/bin:/opt/local/sbin:/bin:/usr/sbin:/sbin:/usr/local/bin:/usr/bin:/usr/X11/bin:/usr/local/git/bin:/usr/local/share/npm/bin:/usr/local/sbin:/home/mikkel/.local/bin:/home/mikkel/bin:/snap/bin CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 RESEARCH_METRICS_DIR=/tmp/pr411-a1/metrics-default-suite taskset -c 11 nice -n 10 /ml2/particlesliders-working/pr411-goals/baseline/env/bin/python -m pytest -q -rfE packages/particle-sliders-core/tests -p no:cacheprovider --junitxml=/tmp/pr411-a1/default-suite.xml",
+ "repo_sha": "8908fd5f78580eae395e526d039310fa6c99e725",
+ "test_file": "packages/particle-sliders-core/tests",
+ "seeds": [],
+ "env": {
+  "host": "pop-os",
+  "python": "3.11.17",
+  "device": "cpu",
+  "particlegan": "0.12.0",
+  "cpu": 11
+ },
+ "exit_code": 0,
+ "started_at": "2026-12-01T15:58:27.407924+00:00",
+ "wall_seconds": 912.95,
+ "junit": {
+  "tests": 1048,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 61
+ },
+ "log_sha256": "a6d36e6a309306bef544d91529b2655ae47892580a8ab95034ee8bc13f43a656",
+ "log_tail": [
+  "..................................................................ssss.. [  6%]",
+  ".......s................................................................ [ 13%]",
+  "........................s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.ss.ss.ss.ss.ss [ 20%]",
+  ".ss.ss.ss.ss.ss......................................................... [ 27%]",
+  "........................................................................ [ 34%]",
+  "........................................................................ [ 41%]",
+  "........................................................................ [ 48%]",
+  "........................................................................ [ 55%]",
+  "........................................................................ [ 61%]",
+  "........................................................................ [ 68%]",
+  "....................ssssssssssssssss.s.................................. [ 75%]",
+  "........................................................................ [ 82%]",
+  "........................................................................ [ 89%]",
+  "........................................................................ [ 96%]",
+  "......................................s                                  [100%]",
+  "987 passed, 61 skipped in 899.78s (0:14:59)"
+ ],
+ "metrics": {
+  "same_nonpassing": true,
+  "baseline_commit": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "baseline_junit_sha256": "32cf8581f68b2b17765c91d4ea9a8c5e2e6f8ab72e54a30a3bbe91a1afb1ca94"
+ }
+}
