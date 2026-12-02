@@ -9,5 +9,20 @@
     "changed_files": ["packages/particle-sliders-vibe/pyproject.toml"],
     "reason": "Dependency maintenance. The only edit changes the Vibe text-engine Accelerate pin from 1.14.0 to 1.16.0.",
     "reviewed_at": "2026-12-01T17:45:00Z"
+  },
+  {
+    "pr": 449,
+    "title": "Record the blinded A2 Jev temporal calibration",
+    "url": "https://github.com/HyperGAN/particle-sliders/pull/449",
+    "head_sha": "c766d3211bb06aa6778eaf18d12c581377cf5f62",
+    "base_ref": "develop",
+    "merge_base": "9ef450d3eb8a5f530472ce30e5972661dbee1258",
+    "changed_files": [
+      "docs/research/receipts/A2/temporal-calibration-20261202.json",
+      "docs/research/receipts/A2/verify_temporal_calibration.py"
+    ],
+    "reason": "A2 calibration follow-up. Both additions copy the LTX product’s retained temporal-calibration receipt and its offline verifier byte-for-byte.",
+    "source_commit": "https://github.com/HyperGAN/ltx25-particle-sliders/commit/e8dfbf4d65165ba9e9ddb8ce7489049003c9bd28",
+    "reviewed_at": "2026-12-02T03:24:40Z"
   }
 ]
