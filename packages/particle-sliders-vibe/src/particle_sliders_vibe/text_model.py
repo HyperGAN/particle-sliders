@@ -432,13 +432,13 @@ def fit(
         for step in range(1, steps + 1):
             check_resources()
             game.step()
+            progress(step, steps)
             if step % max(1, steps // 4) == 0 or step == steps:
                 path = Path(destination)
                 checkpoint = (
                     path if step == steps else path.with_name(f"raw-{step}.safetensors")
                 )
                 meta = save_raw(checkpoint)
-                progress(step, steps)
                 if check_output is not None:
                     with ExitStack() as inference:
                         for block in host.tower.layers:
