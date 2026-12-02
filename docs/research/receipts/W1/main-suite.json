@@ -1,0 +1,37 @@
+{
+  "workstream": "W1",
+  "pr": 244,
+  "kind": "main",
+  "command": "#!/bin/bash\nset -u\nb=$(cd \"$(dirname \"$0\")\" && pwd)\ncd \"$b/main\" || exit 2\nexport CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1\nexport PATH=\"$b/env/bin:$PATH\"\nnice -n 10 \"$b/env/bin/python\" -m pytest -q packages/particle-sliders-core/tests -p no:cacheprovider -rfE --junitxml=\"$b/junit.xml\" > \"$b/pytest.log\" 2>&1\necho \"$?\" > \"$b/pytest.exit\"\n",
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "pr_head_sha": "18b114f1366fdaa823ea56a975b36c4d0fc0562d",
+  "test_file": "packages/particle-sliders-core/tests",
+  "env": {
+    "python": "3.11.17",
+    "host": "pop-os",
+    "device": "cpu",
+    "executable": "/ml2/particlesliders-working/pr411-goals/baseline/env/bin/python",
+    "particle-slider-merging": "0.2.0",
+    "particlegan": "0.12.0",
+    "peft": "0.3.0.dev0",
+    "pytest": "9.1.1",
+    "setuptools": "84.2.1",
+    "torch": "2.14.1+cu130"
+  },
+  "seeds": [],
+  "junit": {
+    "tests": 1048,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 61
+  },
+  "started_at": "2026-12-01T15:20:07.895091+00:00",
+  "exit_code": 0,
+  "wall_seconds": 327.108,
+  "metrics": {
+    "failed_nodeids": []
+  },
+  "log_sha256": "2c7d069d6ba6933eba3a4875179a9b88bad302bb8036e3304926adb619a3c7b5",
+  "log_tail": "    warnings.warn(\n\ntests/test_namespace_installation.py::test_coinstall_order_and_both_uninstalls[False]\n  /ml2/particlesliders-working/pr411-goals/baseline/env/lib/python3.11/site-packages/_distutils_hack/__init__.py:30: UserWarning: Setuptools is replacing distutils. Support for replacing an already imported distutils is deprecated. In the future, this condition will fail. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n987 passed, 61 skipped, 2 warnings in 327.36s (0:05:27)",
+  "notes": "Parent ran the clean reference in a regular-wheel environment before publication of any W1 code. The matched review re-runs the core suite in an independent main checkout. Supplemental full-suite counts include optional skips. The focused #244 checks use separate strict editable installations."
+}

@@ -1,0 +1,48 @@
+{
+  "workstream": "W1",
+  "pr": 244,
+  "kind": "main",
+  "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/same-deps-244/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1 nice -n 10 /tmp/pr411-w1/same-deps-244/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --junitxml=/tmp/pr411-w1/244-suite.xml packages/particle-sliders-core/tests",
+  "repo_sha": "9379f1f399d73d1c164b3e5d7a59fda845e88dd7",
+  "pr_head_sha": "18b114f1366fdaa823ea56a975b36c4d0fc0562d",
+  "test_file": "packages/particle-sliders-core/tests",
+  "env": {
+    "python": "3.11.17",
+    "host": "pop-os",
+    "device": "cpu",
+    "core_file": "/tmp/pr411-w1/candidate-244/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+    "venv": "/tmp/pr411-w1/same-deps-244",
+    "torch": "2.14.1+cu130",
+    "pytest": "9.1.1",
+    "particlegan": "0.12.0",
+    "peft": "0.3.0.dev0",
+    "setuptools": "84.2.1",
+    "particle-slider-merging": "0.2.0"
+  },
+  "seeds": [],
+  "exit_code": 0,
+  "wall_seconds": 1772.104,
+  "junit": {
+    "tests": 1049,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 61
+  },
+  "metrics": {
+    "failed_nodeids": [],
+    "existing_case_statuses_identical": 1048,
+    "extra": [
+      "test_distributed_lora_targets_own_envelope_and_restore_nested_scale"
+    ],
+    "passed": 988,
+    "skipped": 61,
+    "junit_sha256": "ce6ffb5d16cefbd29e7e5084138a87427d7f4dd7a61dd436096c5358f0176e98",
+    "existing_outcome_digest_sha256": "e693a81f5526207c6c730e50b152baf1123b14e472f37d4eaa798e77c194d937",
+    "baseline_outcome_digest_sha256": "e693a81f5526207c6c730e50b152baf1123b14e472f37d4eaa798e77c194d937"
+  },
+  "log_sha256": "8dceedb058fa947a039e29b2547c1ed7f1cb36fa953018448388d547ac4d46bf",
+  "log_tail": "..................................................................ssss.. [  6%]\n.......s................................................................ [ 13%]\n........................s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.ss.ss.ss.ss.ss [ 20%]\n.ss.ss.ss.ss.ss......................................................... [ 27%]\n........................................................................ [ 34%]\n........................................................................ [ 41%]\n........................................................................ [ 48%]\n........................................................................ [ 54%]\n........................................................................ [ 61%]\n........................................................................ [ 68%]\n.....................ssssssssssssssss.s................................. [ 75%]\n........................................................................ [ 82%]\n........................................................................ [ 89%]\n........................................................................ [ 96%]\n.......................................s                                 [100%]\n988 passed, 61 skipped in 1752.73s (0:29:12)",
+  "started_at": "2026-12-01T15:47:58Z",
+  "comparison": "Fresh strict-editable core from this checkout. Same shared Conda packages and private pip/setuptools/backports, ParticleGAN and merge dependency as parent baseline. Optional real PEFT coverage is recorded separately.",
+  "notes": "Case outcomes are compared by (JUnit classname, name, status). The digest is SHA-256 of sorted triples serialized using compact JSON. Elapsed time includes a 93.45-second pause to validate the restored #229 commit with a single active CPU job."
+}

@@ -1,0 +1,115 @@
+{
+  "workstream": "W1",
+  "pr": 251,
+  "kind": "main",
+  "command": "env -u PYTHONPATH CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 nice -n 10 /tmp/pr411-w1/env-candidate-251/bin/python - <<'PY'\nfrom pathlib import Path\nimport hashlib,json,sys,subprocess\nfrom particle_sliders_vibe.audit import audit_collection\nroot=Path('/ml2/particlesliders-working/vibe-validation-20261117')\nfor name in ['native-live-collection-v1','qwen35-native-vibe-v3']:\n f=root/name/'collection/collection.json'; d=json.loads(f.read_text())\n report=audit_collection(d,verify_media=True)\n historical=json.loads((root.parent/'judge-audit-receipts-20261121'/('vibe-'+name+'.json')).read_text())\n assert report==historical\n print(name,'collection',report['collection_sha256'],'raw_file',hashlib.sha256(f.read_bytes()).hexdigest(),'all',report['all_matched_cases'],'selected',report['best_of_n_contexts'],'media',report['media_files_checked'])\n\nPY",
+  "repo_sha": "f78f0f1361368e00ea2a8e6e8e14d04c3439d6e1",
+  "pr_head_sha": "33db995ca1ebae05468e2c19f1d8c78615a0af54",
+  "test_file": "packages/particle-sliders-vibe/src/particle_sliders_vibe/audit.py",
+  "env": {
+    "python": "3.11.17",
+    "device": "cpu",
+    "host": "pop-os",
+    "torch": null,
+    "particlegan": null
+  },
+  "seeds": [],
+  "exit_code": 0,
+  "wall_seconds": 0.525,
+  "junit": null,
+  "metrics": {},
+  "log_sha256": "19e7c5afeef601504d345345a5e91f870cd69e0a3df4faa5336cd2424e38b5e7",
+  "log_tail": "native-live-collection-v1 collection 08e72c548b13d8f04262fb4b16bf80ef58cc95d9d26b5a7b1a45c30dc36b0372 raw_file fb49b3f61ce2cf9d3995ce393ce293713576bb88bb0d1327cd9d44b3b05f07bc all {'pairs': 16, 'mean_gain': 0.43833333333333335} selected {'pairs': 8, 'mean_gain': 0.5033333333333333} media 32\nqwen35-native-vibe-v3 collection 12a71591fc980706f46a980ac384a5593bd87c1b28be1f46cb0f0bc4cd510c01 raw_file b0c5eaad196c7f7d15c8242d1cee1cf65a98d690395952492e4b5591d6da207c all {'pairs': 16, 'mean_gain': 0.13062500000000005} selected {'pairs': 8, 'mean_gain': 0.1966666666666667} media 32",
+  "started_at": "2026-12-01T15:28:10Z",
+  "product_repos": [
+    "HyperGAN/anima-particle-sliders",
+    "HyperGAN/qwen35-particle-sliders"
+  ],
+  "product_revisions": {
+    "Anima": "c405d81b22493d7175eac5d4d02255d543d6b648",
+    "Qwen3.5": "Private collection scripts bound by per-file SHA-256 in collection.identity.product.source. No single producer Git revision is declared."
+  },
+  "inputs": {
+    "native-live-collection-v1": {
+      "schema": "particle-slider-vibe-receipt-audit-v1",
+      "collection_sha256": "08e72c548b13d8f04262fb4b16bf80ef58cc95d9d26b5a7b1a45c30dc36b0372",
+      "rounds": [
+        {
+          "round": 0,
+          "candidates": 2,
+          "top_effect_gain": 0.24333333333333335,
+          "tied_top_candidates": 1
+        },
+        {
+          "round": 1,
+          "candidates": 2,
+          "top_effect_gain": 0.48500000000000004,
+          "tied_top_candidates": 1
+        },
+        {
+          "round": 2,
+          "candidates": 2,
+          "top_effect_gain": 0.6583333333333333,
+          "tied_top_candidates": 1
+        },
+        {
+          "round": 3,
+          "candidates": 2,
+          "top_effect_gain": 0.6816666666666666,
+          "tied_top_candidates": 1
+        }
+      ],
+      "all_matched_cases": {
+        "pairs": 16,
+        "mean_gain": 0.43833333333333335
+      },
+      "best_of_n_contexts": {
+        "pairs": 8,
+        "mean_gain": 0.5033333333333333
+      },
+      "media_files_checked": 32,
+      "scope": "descriptive curation audit of saved intended-effect scores"
+    },
+    "qwen35-native-vibe-v3": {
+      "schema": "particle-slider-vibe-receipt-audit-v1",
+      "collection_sha256": "12a71591fc980706f46a980ac384a5593bd87c1b28be1f46cb0f0bc4cd510c01",
+      "rounds": [
+        {
+          "round": 0,
+          "candidates": 2,
+          "top_effect_gain": 0.11500000000000005,
+          "tied_top_candidates": 1
+        },
+        {
+          "round": 1,
+          "candidates": 2,
+          "top_effect_gain": 0.13666666666666671,
+          "tied_top_candidates": 1
+        },
+        {
+          "round": 2,
+          "candidates": 2,
+          "top_effect_gain": 0.10000000000000009,
+          "tied_top_candidates": 1
+        },
+        {
+          "round": 3,
+          "candidates": 2,
+          "top_effect_gain": 0.4050000000000001,
+          "tied_top_candidates": 1
+        }
+      ],
+      "all_matched_cases": {
+        "pairs": 16,
+        "mean_gain": 0.13062500000000005
+      },
+      "best_of_n_contexts": {
+        "pairs": 8,
+        "mean_gain": 0.1966666666666667
+      },
+      "media_files_checked": 32,
+      "scope": "descriptive curation audit of saved intended-effect scores"
+    }
+  },
+  "formulation_guard": "GUARD OK"
+}

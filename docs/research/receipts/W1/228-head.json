@@ -1,0 +1,39 @@
+{
+  "workstream": "W1",
+  "pr": 228,
+  "kind": "head",
+  "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/env-head-228/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-head-228/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/228-head-tmp --junitxml=/tmp/pr411-w1/228-head.xml packages/particle-sliders-core/tests/test_hidden_state_reelicitation.py",
+  "repo_sha": "45a5d3ac9eee73aa2a6797137cb4a1552de7d0af",
+  "pr_head_sha": "45a5d3ac9eee73aa2a6797137cb4a1552de7d0af",
+  "test_file": "packages/particle-sliders-core/tests/test_hidden_state_reelicitation.py",
+  "env": {
+    "python": "3.11.17",
+    "host": "pop-os",
+    "device": "cpu",
+    "core_file": "/tmp/pr411-w1/head-228/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.1-py3-none-any/particle_sliders/__init__.py",
+    "venv": "/tmp/pr411-w1/env-head-228",
+    "torch": "2.14.1+cu130",
+    "pytest": "9.1.1",
+    "particlegan": "0.11.0",
+    "peft": "0.17.1",
+    "setuptools": "84.2.1",
+    "particle-slider-merging": "0.2.0"
+  },
+  "seeds": [
+    1729
+  ],
+  "exit_code": 0,
+  "wall_seconds": 30.016,
+  "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "failed_nodeids": []
+  },
+  "log_sha256": "9e9a3b87509babcc53b0f7fde0b577512b56a8d6f7bd70bbf777075383a360a9",
+  "log_tail": ".                                                                        [100%]\n1 passed in 18.20s",
+  "started_at": "2026-12-01T16:22:25Z"
+}

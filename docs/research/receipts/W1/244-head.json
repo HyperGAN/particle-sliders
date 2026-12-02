@@ -1,0 +1,37 @@
+{
+  "workstream": "W1",
+  "pr": 244,
+  "kind": "head",
+  "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/env-head-244/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-head-244/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/244-head-tmp --junitxml=/tmp/pr411-w1/244-head.xml packages/particle-sliders-core/tests/test_depth_aware_steering.py",
+  "repo_sha": "18b114f1366fdaa823ea56a975b36c4d0fc0562d",
+  "pr_head_sha": "18b114f1366fdaa823ea56a975b36c4d0fc0562d",
+  "test_file": "packages/particle-sliders-core/tests/test_depth_aware_steering.py",
+  "env": {
+    "python": "3.11.17",
+    "host": "pop-os",
+    "device": "cpu",
+    "core_file": "/tmp/pr411-w1/head-244/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.1-py3-none-any/particle_sliders/__init__.py",
+    "venv": "/tmp/pr411-w1/env-head-244",
+    "torch": "2.14.1+cu130",
+    "pytest": "9.1.1",
+    "particlegan": "0.11.0",
+    "peft": "0.17.1",
+    "setuptools": "84.2.1",
+    "particle-slider-merging": "0.2.0"
+  },
+  "seeds": [],
+  "exit_code": 0,
+  "wall_seconds": 17.649,
+  "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "failed_nodeids": []
+  },
+  "log_sha256": "3acf91844739f93814e44c780cfe849ef0313b8ebe1ca9475730c27efbeb93fd",
+  "log_tail": ".                                                                        [100%]\n1 passed in 9.87s",
+  "started_at": "2026-12-01T16:17:50Z"
+}

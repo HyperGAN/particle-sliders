@@ -1,0 +1,1246 @@
+{
+  "workstream": "W1",
+  "check": "Clean-checkout review of all W1 evidence and PR destinations",
+  "baseline": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "inventory_base": "abffb064f9263393e908577e3cdc576916cfff4e",
+  "timestamp": "2026-12-01T17:01:02Z",
+  "outcomes": [
+    {
+      "run": "244-unfixed",
+      "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+      "log_sha256": "5b40e9aafa526434d53db78c887eea88d88a4841dd04ec6e5ca395171d618a4b",
+      "junit": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 1,
+      "started_at": "2026-12-01T16:24:03Z",
+      "wall_seconds": 15.836,
+      "command": "git show 18b114f1366fdaa823ea56a975b36c4d0fc0562d:packages/particle-sliders-core/tests/test_depth_aware_steering.py > packages/particle-sliders-core/tests/test_depth_aware_steering.py && env -u PYTHONPATH PATH=/tmp/pr411-w1/env-review-main/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-review-main/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/244-unfixed-review-tmp --junitxml=/tmp/pr411-w1/244-unfixed-review.xml packages/particle-sliders-core/tests/test_depth_aware_steering.py",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/review-main/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/env-review-main",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.12.0",
+        "peft": "0.17.1",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    },
+    {
+      "run": "244-merge",
+      "repo_sha": "9379f1f399d73d1c164b3e5d7a59fda845e88dd7",
+      "log_sha256": "43fed8850c569b7431f344154ea7171c1d62ba89d0757b56b40ba23155fd743a",
+      "junit": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "started_at": "2026-12-01T16:24:26Z",
+      "wall_seconds": 8.659,
+      "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/env-review-244/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-review-244/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/244-merge-review-tmp --junitxml=/tmp/pr411-w1/244-merge-review.xml packages/particle-sliders-core/tests/test_depth_aware_steering.py",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/review-244/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/env-review-244",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.12.0",
+        "peft": "0.17.1",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    },
+    {
+      "run": "229-merge",
+      "repo_sha": "3d4d1dadbe39abda2a0026058c590ed1c8ee2342",
+      "log_sha256": "ecbb7d8d4b349baeb9575310827e654e409b77aba056df353688171f951c932b",
+      "junit": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "started_at": "2026-12-01T16:24:40Z",
+      "wall_seconds": 49.405,
+      "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/env-review-229/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-review-229/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/229-merge-review-tmp --junitxml=/tmp/pr411-w1/229-merge-review.xml packages/particle-sliders-core/tests/test_response_lifecycle.py",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/review-229/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/env-review-229",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.12.0",
+        "peft": "0.17.1",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    },
+    {
+      "run": "229-mutation",
+      "repo_sha": "3d4d1dadbe39abda2a0026058c590ed1c8ee2342",
+      "log_sha256": "656b0c4025f032c0169149a73396694771267cb6f848cf082280ca7ad79b3037",
+      "junit": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 1,
+      "started_at": "2026-12-01T16:25:31Z",
+      "wall_seconds": 31.866,
+      "command": "git apply - <<'PATCH'\ndiff --git i/packages/particle-sliders-core/src/particle_sliders/lifecycle.py w/packages/particle-sliders-core/src/particle_sliders/lifecycle.py\nindex f6acbb0..75b0e27 100644\n--- i/packages/particle-sliders-core/src/particle_sliders/lifecycle.py\n+++ w/packages/particle-sliders-core/src/particle_sliders/lifecycle.py\n@@ -543,7 +543,7 @@ class SliderSession:\n     def _validate(self, packet, schema):\n         self._open()\n         _check_packet(packet)\n-        if packet['schema'] != schema or packet['manifest'] != self.manifest:\n+        if packet['schema'] != schema:\n             raise CheckpointError('packet kind, source, capabilities or cohort differs; no implicit rebinding')\n         return packet['payload']\nPATCH\nenv -u PYTHONPATH PATH=/tmp/pr411-w1/env-review-229/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-review-229/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/229-mutation-review-tmp --junitxml=/tmp/pr411-w1/229-mutation-review.xml packages/particle-sliders-core/tests/test_response_lifecycle.py::test_full_resume_refuses_recaptured_teacher_tensor_changes",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/review-229/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/env-review-229",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.12.0",
+        "peft": "0.17.1",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    },
+    {
+      "run": "230-merge",
+      "repo_sha": "90dad86ac1f1cd36c9ffebe6d5208892d5d4f711",
+      "log_sha256": "5be6d78fbd5b5edb553e172d49430b650e5bcf5ea045c13ddd30d74d732a2edc",
+      "junit": {
+        "tests": 44,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "started_at": "2026-12-01T16:26:12Z",
+      "wall_seconds": 57.191,
+      "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/env-review-230/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-review-230/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/230-merge-review-tmp --junitxml=/tmp/pr411-w1/230-merge-review.xml packages/particle-sliders-core/tests/test_peft_scaling.py",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/review-230/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/env-review-230",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.12.0",
+        "peft": "0.17.1",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    },
+    {
+      "run": "230-mutation",
+      "repo_sha": "90dad86ac1f1cd36c9ffebe6d5208892d5d4f711",
+      "log_sha256": "a229ffb8d4d25be7e363c55b8525a6c97b06f1388d4920630685856ba2b5a0d7",
+      "junit": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 1,
+      "started_at": "2026-12-01T16:27:10Z",
+      "wall_seconds": 38.508,
+      "command": "git apply - <<'PATCH'\ndiff --git i/packages/particle-sliders-core/src/particle_sliders/peft_scaling.py w/packages/particle-sliders-core/src/particle_sliders/peft_scaling.py\nindex ed25dca..8ddba8f 100644\n--- i/packages/particle-sliders-core/src/particle_sliders/peft_scaling.py\n+++ w/packages/particle-sliders-core/src/particle_sliders/peft_scaling.py\n@@ -44,7 +44,7 @@ class _PEFTScaleContext:\n         self._layer_type, self._linear_type = layer_type, linear_type\n         self._inventory = self._discover()\n         self._plan = []\n-        if not self._inventory:\n+        if self._inventory is None:\n             raise ValueError('selected PEFT adapters have no supported leaves')\n         for path, layer in self._inventory:\n             schema = self._inspect(path, layer)\nPATCH\nenv -u PYTHONPATH PATH=/tmp/pr411-w1/env-review-230/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-review-230/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/230-mutation-review-tmp --junitxml=/tmp/pr411-w1/230-mutation-review.xml packages/particle-sliders-core/tests/test_peft_scaling.py::test_fused_native_export_cannot_receive_the_same_named_edit_again",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/review-230/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/env-review-230",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.12.0",
+        "peft": "0.17.1",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    },
+    {
+      "run": "240-merge",
+      "repo_sha": "70faaae28409de4f1a64fa06753b7e8ee29c3546",
+      "log_sha256": "4db9d8af119d485f1361db0175ff61928d66088724a6c1899928191e4b193f58",
+      "junit": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "started_at": "2026-12-01T16:27:56Z",
+      "wall_seconds": 15.952,
+      "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/env-review-240/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-review-240/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/240-merge-review-tmp --junitxml=/tmp/pr411-w1/240-merge-review.xml packages/particle-sliders-core/tests/test_routed_distillation_export.py",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/review-240/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/env-review-240",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.12.0",
+        "peft": "0.17.1",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    },
+    {
+      "run": "240-mutation",
+      "repo_sha": "70faaae28409de4f1a64fa06753b7e8ee29c3546",
+      "log_sha256": "53b1e8867420f711e60e98a2b685029f60255f3f4f970f2e19b0b6181c31e016",
+      "junit": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 1,
+      "started_at": "2026-12-01T16:28:13Z",
+      "wall_seconds": 12.563,
+      "command": "git apply - <<'PATCH'\ndiff --git i/packages/particle-sliders-core/src/particle_sliders/distillation.py w/packages/particle-sliders-core/src/particle_sliders/distillation.py\nindex b1dcaa1..4149c2f 100644\n--- i/packages/particle-sliders-core/src/particle_sliders/distillation.py\n+++ w/packages/particle-sliders-core/src/particle_sliders/distillation.py\n@@ -33,4 +33,4 @@ def fit_routed_down(x, routed_targets, *, ridge_fraction=0.01):\n     down = torch.linalg.solve(gram, routed_targets).T @ x\n     if not torch.isfinite(down).all():\n         raise FloatingPointError(\"Non-finite fitted projection\")\n-    return down, ridge\n+    return -down, ridge\nPATCH\nenv -u PYTHONPATH PATH=/tmp/pr411-w1/env-review-240/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-review-240/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/240-mutation-review-tmp --junitxml=/tmp/pr411-w1/240-mutation-review.xml packages/particle-sliders-core/tests/test_routed_distillation_export.py::test_captured_routed_features_roundtrip_as_a_raw_ordinary_adapter",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/review-240/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/env-review-240",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.12.0",
+        "peft": "0.17.1",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    },
+    {
+      "run": "253-merge",
+      "repo_sha": "33e45c77a5b4b42fe8eb56df53c3e7e6a9e1d3ab",
+      "log_sha256": "6fcfffb216f8b4ae54a400b17e4a7ec00739f30e678e22bf9e6c45c126b78604",
+      "junit": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "started_at": "2026-12-01T16:28:33Z",
+      "wall_seconds": 14.486,
+      "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/env-review-253/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-review-253/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/253-merge-review-tmp --junitxml=/tmp/pr411-w1/253-merge-review.xml packages/particle-sliders-core/tests/test_native_lora_initialization_geometry.py",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/review-253/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/env-review-253",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.12.0",
+        "peft": "0.17.1",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    },
+    {
+      "run": "253-mutation",
+      "repo_sha": "33e45c77a5b4b42fe8eb56df53c3e7e6a9e1d3ab",
+      "log_sha256": "e99a44a82ccfcbe67daeed43be14e1263a3aaa03afeec4ba13e155ca9091cbcb",
+      "junit": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 1,
+      "started_at": "2026-12-01T16:28:48Z",
+      "wall_seconds": 12.499,
+      "command": "git apply - <<'PATCH'\ndiff --git i/packages/particle-sliders-core/src/particle_sliders/initialization.py w/packages/particle-sliders-core/src/particle_sliders/initialization.py\nindex 17e57a8..5760b52 100644\n--- i/packages/particle-sliders-core/src/particle_sliders/initialization.py\n+++ w/packages/particle-sliders-core/src/particle_sliders/initialization.py\n@@ -250,7 +250,7 @@ def initialize_fresh_components(\n             holder = _DeclaredParameters(cpu_parameters, {f\"p{i}\": specs[n] for i, n in enumerate(originals)})\n         if method == \"deterministic_orthogonal\":\n             pg_init.deterministic_orthogonal_(holder, strict=True,\n-                parameter_seeds={f\"p{i}\": policy.parameter_seeds[n] for i, n in enumerate(originals) if cpu_parameters[f\"p{i}\"].requires_grad})\n+                parameter_seeds={f\"p{i}\": 0 for i, n in enumerate(originals) if cpu_parameters[f\"p{i}\"].requires_grad})\n         else:\n             pg_init.initialize_(holder, method=method, parameter_generators=generators,\n                                 gain=policy.gain, strict=True)\nPATCH\nenv -u PYTHONPATH PATH=/tmp/pr411-w1/env-review-253/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-review-253/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/253-mutation-review-tmp --junitxml=/tmp/pr411-w1/253-mutation-review.xml packages/particle-sliders-core/tests/test_native_lora_initialization_geometry.py::test_fresh_projection_direction_changes_the_first_gradient_at_equal_host_scale",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/review-253/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/env-review-253",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.12.0",
+        "peft": "0.17.1",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    },
+    {
+      "run": "225-merge",
+      "repo_sha": "ad304bbdea2a53a683a5907bbe8b700ed1161297",
+      "log_sha256": "e6d816a7ccde803d2bd48ef6937c5c896883d80f13ea14b4dc764514ca236b27",
+      "junit": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "started_at": "2026-12-01T16:29:07Z",
+      "wall_seconds": 10.817,
+      "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/env-review-225/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-review-225/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/225-merge-review-tmp --junitxml=/tmp/pr411-w1/225-merge-review.xml packages/particle-sliders-core/tests/test_input_dependent_steering.py",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/review-225/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/env-review-225",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.12.0",
+        "peft": "0.17.1",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    },
+    {
+      "run": "225-mutation",
+      "repo_sha": "ad304bbdea2a53a683a5907bbe8b700ed1161297",
+      "log_sha256": "e73dc416313d0ba0c4cd7860c0b76b80e16bd1c1119116f834a564c62a0e7d01",
+      "junit": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 1,
+      "started_at": "2026-12-01T16:29:18Z",
+      "wall_seconds": 13.099,
+      "command": "git apply - <<'PATCH'\ndiff --git i/packages/particle-sliders-core/src/particle_sliders/reference.py w/packages/particle-sliders-core/src/particle_sliders/reference.py\nindex e98048f..03415b8 100644\n--- i/packages/particle-sliders-core/src/particle_sliders/reference.py\n+++ w/packages/particle-sliders-core/src/particle_sliders/reference.py\n@@ -164,7 +164,7 @@ class RoutedMLP(nn.Module):\n         self.net = mlp(inputs + z_dim, outputs, width)\n \n     def forward(self, x, particles):\n-        q = self.router(x)\n+        q = torch.zeros_like(self.router(x))\n         weights = (q @ particles.T / math.sqrt(particles.shape[1])).softmax(-1)\n         z = weights @ particles\n         return self.net(torch.cat((x, z), dim=-1))\nPATCH\nenv -u PYTHONPATH PATH=/tmp/pr411-w1/env-review-225/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-review-225/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/225-mutation-review-tmp --junitxml=/tmp/pr411-w1/225-mutation-review.xml packages/particle-sliders-core/tests/test_input_dependent_steering.py::test_routed_projection_distinguishes_varying_destinations_from_a_shared_destination",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/review-225/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/env-review-225",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.12.0",
+        "peft": "0.17.1",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    },
+    {
+      "run": "228-merge",
+      "repo_sha": "443791b521dc76e46a782a305a767a969d19c7cb",
+      "log_sha256": "667c758fe00458a2d32ccfd83b036b4a418996151a459476466b86f0af48b78e",
+      "junit": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "started_at": "2026-12-01T16:29:36Z",
+      "wall_seconds": 15.429,
+      "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/env-review-228/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-review-228/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/228-merge-review-tmp --junitxml=/tmp/pr411-w1/228-merge-review.xml packages/particle-sliders-core/tests/test_hidden_state_reelicitation.py",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/review-228/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/env-review-228",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.12.0",
+        "peft": "0.17.1",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    },
+    {
+      "run": "228-mutation",
+      "repo_sha": "443791b521dc76e46a782a305a767a969d19c7cb",
+      "log_sha256": "3ce691457e984c4150ab1b12657849edcd08dca6badd94ed9ada2a300eeb20ec",
+      "junit": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 1,
+      "started_at": "2026-12-01T16:29:52Z",
+      "wall_seconds": 15.522,
+      "command": "git apply - <<'PATCH'\ndiff --git i/packages/particle-sliders-core/src/particle_sliders/audio.py w/packages/particle-sliders-core/src/particle_sliders/audio.py\nindex 0bc07e7..de69e39 100644\n--- i/packages/particle-sliders-core/src/particle_sliders/audio.py\n+++ w/packages/particle-sliders-core/src/particle_sliders/audio.py\n@@ -146,7 +146,7 @@ class ARLastHiddenResponseAdapter:\n             raise ValueError('teacher and student must share the same continuation history')\n         with torch.no_grad():\n             neutral = self._response(row.neutral_ids, scale=0.).detach().clone()\n-            target = self._response(row.positive_ids, scale=0.).detach().clone()\n+            target = self._response(row.neutral_ids, scale=0.).detach().clone()\n         return PreparedAudioResponse(row, target, neutral)\n \n     def generated(self, prepared):\nPATCH\nenv -u PYTHONPATH PATH=/tmp/pr411-w1/env-review-228/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-review-228/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/228-mutation-review-tmp --junitxml=/tmp/pr411-w1/228-mutation-review.xml packages/particle-sliders-core/tests/test_hidden_state_reelicitation.py::test_same_continuation_keeps_distinct_native_prefix_conditioning",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/review-228/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/env-review-228",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.12.0",
+        "peft": "0.17.1",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    },
+    {
+      "run": "245-merge",
+      "repo_sha": "c03c35fed4079e2c107601f3d553260d86c9ef3d",
+      "log_sha256": "afea4defcfc24c7d55612fd30a884b2da8c9c5f12b011ce52f2565807a307fb1",
+      "junit": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "started_at": "2026-12-01T16:30:13Z",
+      "wall_seconds": 14.446,
+      "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/env-review-245/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-review-245/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/245-merge-review-tmp --junitxml=/tmp/pr411-w1/245-merge-review.xml packages/particle-sliders-core/tests/test_probe_transfer_rotation.py",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/review-245/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/env-review-245",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.12.0",
+        "peft": "0.17.1",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    },
+    {
+      "run": "245-mutation",
+      "repo_sha": "c03c35fed4079e2c107601f3d553260d86c9ef3d",
+      "log_sha256": "1046961f6a25851848f94f1c56db52c83f10911d4faa84db72318f1b01edc470",
+      "junit": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 1,
+      "started_at": "2026-12-01T16:30:29Z",
+      "wall_seconds": 12.699,
+      "command": "git apply - <<'PATCH'\ndiff --git i/packages/particle-sliders-core/src/particle_sliders/distillation.py w/packages/particle-sliders-core/src/particle_sliders/distillation.py\nindex b1dcaa1..7da7d74 100644\n--- i/packages/particle-sliders-core/src/particle_sliders/distillation.py\n+++ w/packages/particle-sliders-core/src/particle_sliders/distillation.py\n@@ -33,4 +33,4 @@ def fit_routed_down(x, routed_targets, *, ridge_fraction=0.01):\n     down = torch.linalg.solve(gram, routed_targets).T @ x\n     if not torch.isfinite(down).all():\n         raise FloatingPointError(\"Non-finite fitted projection\")\n-    return down, ridge\n+    return down.flip(-1), ridge\nPATCH\nenv -u PYTHONPATH PATH=/tmp/pr411-w1/env-review-245/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-review-245/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/245-mutation-review-tmp --junitxml=/tmp/pr411-w1/245-mutation-review.xml packages/particle-sliders-core/tests/test_probe_transfer_rotation.py::test_routed_distillation_preserves_heldout_readout_across_aligned_rotation",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/review-245/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/env-review-245",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.12.0",
+        "peft": "0.17.1",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    },
+    {
+      "run": "220-merge",
+      "repo_sha": "248babef12b9279ba79b4423850fa250bb518db2",
+      "log_sha256": "42b9a2498af5fc76040236304700ec1fad227383e5803bb29dc1b957b7b2eb5e",
+      "junit": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "started_at": "2026-12-01T16:30:47Z",
+      "wall_seconds": 15.817,
+      "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/env-review-220/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-review-220/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/220-merge-review-tmp --junitxml=/tmp/pr411-w1/220-merge-review.xml packages/particle-sliders-core/tests/test_discourse_complementary_correction.py",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/review-220/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/env-review-220",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.12.0",
+        "peft": "0.17.1",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    },
+    {
+      "run": "220-mutation",
+      "repo_sha": "248babef12b9279ba79b4423850fa250bb518db2",
+      "log_sha256": "f01643f29be2da6a03ca145ac28258bce0906494bcee30a3fce23634b17d01c9",
+      "junit": {
+        "tests": 2,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 1,
+      "started_at": "2026-12-01T16:31:03Z",
+      "wall_seconds": 9.55,
+      "command": "git apply - <<'PATCH'\ndiff --git i/packages/particle-sliders-core/src/particle_sliders/teachers.py w/packages/particle-sliders-core/src/particle_sliders/teachers.py\nindex 7d78567..2e5ece7 100644\n--- i/packages/particle-sliders-core/src/particle_sliders/teachers.py\n+++ w/packages/particle-sliders-core/src/particle_sliders/teachers.py\n@@ -34,7 +34,7 @@ def lm_hold_dir(\n             out = axis\n         else:\n             unit = lm_unit(slider_dir)\n-            out = axis - (axis @ unit) * unit\n+            out = axis\n     elif kind in (\"odd\", \"pair_odd\", \"teacher\"):\n         if odd_dir is None:\n             out = axis\nPATCH\nenv -u PYTHONPATH PATH=/tmp/pr411-w1/env-review-220/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-review-220/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/220-mutation-review-tmp --junitxml=/tmp/pr411-w1/220-mutation-review.xml packages/particle-sliders-core/tests/test_discourse_complementary_correction.py",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/review-220/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/env-review-220",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.12.0",
+        "peft": "0.17.1",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    },
+    {
+      "run": "244-head",
+      "repo_sha": "18b114f1366fdaa823ea56a975b36c4d0fc0562d",
+      "log_sha256": "bb80a7ec276c43aa4a2dcb73146ecb26e6719ea60b2cd73559d8aa72deb94799",
+      "junit": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "started_at": "2026-12-01T16:33:22Z",
+      "wall_seconds": 8.722,
+      "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/env-head-review-244/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-head-review-244/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/244-head-review-tmp --junitxml=/tmp/pr411-w1/244-head-review.xml packages/particle-sliders-core/tests/test_depth_aware_steering.py",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/head-review-244/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.1-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/env-head-review-244",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.11.0",
+        "peft": "0.17.1",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    },
+    {
+      "run": "229-head",
+      "repo_sha": "a407b466eddd8e9e42576ac9af2f0c171f27ebba",
+      "log_sha256": "20630761a59a3ce2c4503433c345b09460f8c35ad2c6952dda9e28d1a8abd7f8",
+      "junit": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "started_at": "2026-12-01T16:33:35Z",
+      "wall_seconds": 28.956,
+      "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/env-head-review-229/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-head-review-229/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/229-head-review-tmp --junitxml=/tmp/pr411-w1/229-head-review.xml packages/particle-sliders-core/tests/test_response_lifecycle.py",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/head-review-229/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.1-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/env-head-review-229",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.11.0",
+        "peft": "0.17.1",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    },
+    {
+      "run": "230-head",
+      "repo_sha": "347b19c3877ad740f23f14d77e244f5aed9ac829",
+      "log_sha256": "ebec409419c24906ec75365855aefe4e2e056ab4f8a7769e16df1be9c056ac3f",
+      "junit": {
+        "tests": 44,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "started_at": "2026-12-01T16:34:11Z",
+      "wall_seconds": 36.612,
+      "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/env-head-review-230/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-head-review-230/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/230-head-review-tmp --junitxml=/tmp/pr411-w1/230-head-review.xml packages/particle-sliders-core/tests/test_peft_scaling.py",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/head-review-230/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.1-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/env-head-review-230",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.11.0",
+        "peft": "0.17.1",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    },
+    {
+      "run": "240-head",
+      "repo_sha": "a3d386a549c592da5607ee9e12ac3c10b6bee82e",
+      "log_sha256": "c49186d773b5bd28ba1cfec5a67f3c84be49f86b875fe7f5ae26aca17d96eb3f",
+      "junit": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "started_at": "2026-12-01T16:34:54Z",
+      "wall_seconds": 16.302,
+      "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/env-head-review-240/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-head-review-240/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/240-head-review-tmp --junitxml=/tmp/pr411-w1/240-head-review.xml packages/particle-sliders-core/tests/test_routed_distillation_export.py",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/head-review-240/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.1-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/env-head-review-240",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.11.0",
+        "peft": "0.17.1",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    },
+    {
+      "run": "253-head",
+      "repo_sha": "85807feed562cca71a2593e4edb22b77c682316f",
+      "log_sha256": "f0aa6983aa6ef7cda778aedb9445ff6594b411bf3a29de55662b7cf930d05b99",
+      "junit": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "started_at": "2026-12-01T16:35:15Z",
+      "wall_seconds": 10.45,
+      "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/env-head-review-253/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-head-review-253/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/253-head-review-tmp --junitxml=/tmp/pr411-w1/253-head-review.xml packages/particle-sliders-core/tests/test_native_lora_initialization_geometry.py",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/head-review-253/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.1-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/env-head-review-253",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.11.0",
+        "peft": "0.17.1",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    },
+    {
+      "run": "225-head",
+      "repo_sha": "a1d908fb9ffa318f9021c856eaca7699a2ea7c3a",
+      "log_sha256": "0d56238764d6c7d4246c6337f680a9bbd6bb274512b4a068f55316b1339de8ed",
+      "junit": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "started_at": "2026-12-01T16:35:30Z",
+      "wall_seconds": 9.083,
+      "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/env-head-review-225/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-head-review-225/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/225-head-review-tmp --junitxml=/tmp/pr411-w1/225-head-review.xml packages/particle-sliders-core/tests/test_input_dependent_steering.py",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/head-review-225/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.1-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/env-head-review-225",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.11.0",
+        "peft": "0.17.1",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    },
+    {
+      "run": "228-head",
+      "repo_sha": "45a5d3ac9eee73aa2a6797137cb4a1552de7d0af",
+      "log_sha256": "9a78920f1b887894501c0e3832e3fb3db901ba1c9e81179dd8447c55cbbae8d5",
+      "junit": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "started_at": "2026-12-01T16:35:44Z",
+      "wall_seconds": 13.088,
+      "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/env-head-review-228/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-head-review-228/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/228-head-review-tmp --junitxml=/tmp/pr411-w1/228-head-review.xml packages/particle-sliders-core/tests/test_hidden_state_reelicitation.py",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/head-review-228/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.1-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/env-head-review-228",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.11.0",
+        "peft": "0.17.1",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    },
+    {
+      "run": "245-head",
+      "repo_sha": "69151cdc908a0f0d0f3fbe65cd0def1ce2db57e6",
+      "log_sha256": "c2bc37f1131ec7af5ca02ba7e936d977d73162a58cae9b3e2b5d9ddbb7321d99",
+      "junit": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "started_at": "2026-12-01T16:36:02Z",
+      "wall_seconds": 12.568,
+      "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/env-head-review-245/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-head-review-245/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/245-head-review-tmp --junitxml=/tmp/pr411-w1/245-head-review.xml packages/particle-sliders-core/tests/test_probe_transfer_rotation.py",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/head-review-245/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.1-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/env-head-review-245",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.11.0",
+        "peft": "0.17.1",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    },
+    {
+      "run": "220-head",
+      "repo_sha": "9ee331cf9c6f2813cd111c2ff570c6182a5e98aa",
+      "log_sha256": "6339a3a39614c41a30b65e62b0dab256a881400e2731d542c0f7f51058ba78c7",
+      "junit": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "started_at": "2026-12-01T16:36:20Z",
+      "wall_seconds": 11.386,
+      "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/env-head-review-220/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-head-review-220/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/220-head-review-tmp --junitxml=/tmp/pr411-w1/220-head-review.xml packages/particle-sliders-core/tests/test_discourse_complementary_correction.py",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/head-review-220/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.1-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/env-head-review-220",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.11.0",
+        "peft": "0.17.1",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    },
+    {
+      "run": "235-merge",
+      "repo_sha": "db8b25a09807f5cce047d10eac11c02e4ca9e919",
+      "log_sha256": "544086f7b7bcd8f020e6916d400d1b71765e504f2775c1bc25d8685b61ce3f14",
+      "junit": null,
+      "exit_code": 0,
+      "started_at": "2026-12-01T15:28:13Z",
+      "wall_seconds": 3.047,
+      "env": {
+        "python": "3.11.17",
+        "device": "cpu",
+        "host": "pop-os",
+        "torch": null,
+        "particlegan": null
+      }
+    },
+    {
+      "run": "246-merge",
+      "repo_sha": "5a74a45cb0556ef018fc1e01973a1d9ba5ed6954",
+      "log_sha256": "0abaa88a209f4e0abb29f095d137fcdf12e246989f8451c678fb65a1bb06e622",
+      "junit": null,
+      "exit_code": 0,
+      "started_at": "2026-12-01T15:28:17Z",
+      "wall_seconds": 0.108,
+      "env": {
+        "python": "3.11.17",
+        "device": "cpu",
+        "host": "pop-os",
+        "torch": null,
+        "particlegan": null
+      }
+    },
+    {
+      "run": "251-merge",
+      "repo_sha": "f78f0f1361368e00ea2a8e6e8e14d04c3439d6e1",
+      "log_sha256": "19e7c5afeef601504d345345a5e91f870cd69e0a3df4faa5336cd2424e38b5e7",
+      "junit": null,
+      "exit_code": 0,
+      "started_at": "2026-12-01T15:28:34Z",
+      "wall_seconds": 4.477,
+      "env": {
+        "python": "3.11.17",
+        "device": "cpu",
+        "host": "pop-os",
+        "torch": null,
+        "particlegan": null
+      }
+    },
+    {
+      "run": "251-retained",
+      "repo_sha": "33db995ca1ebae05468e2c19f1d8c78615a0af54",
+      "log_sha256": "19e7c5afeef601504d345345a5e91f870cd69e0a3df4faa5336cd2424e38b5e7",
+      "junit": null,
+      "exit_code": 0,
+      "started_at": "2026-12-01T15:28:25Z",
+      "wall_seconds": 0.36,
+      "env": {
+        "python": "3.11.17",
+        "device": "cpu",
+        "host": "pop-os",
+        "torch": null,
+        "particlegan": null
+      }
+    },
+    {
+      "run": "251-file-comparison",
+      "repo_sha": "f78f0f1361368e00ea2a8e6e8e14d04c3439d6e1",
+      "log_sha256": "bb4b86ebc0927f1224ec01b16d7b8208a093f9a1e862df948ce1a61e5994510e",
+      "junit": null,
+      "exit_code": 0,
+      "started_at": "2026-12-01T15:41:57Z",
+      "wall_seconds": 1.934,
+      "env": {
+        "python": "3.11.17",
+        "device": "cpu",
+        "host": "pop-os",
+        "torch": null,
+        "particlegan": null
+      }
+    },
+    {
+      "run": "251-head",
+      "repo_sha": "33db995ca1ebae05468e2c19f1d8c78615a0af54",
+      "log_sha256": "c0a9d0c1d5ed6b94fc9dd51f9d456650b129b2612f8f5d4bf9380295c85e4b26",
+      "junit": {
+        "tests": 27,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "started_at": "2026-12-01T16:31:13Z",
+      "wall_seconds": 27.788,
+      "command": "env -u PYTHONPATH -u NANOGPT_API_KEY CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 /tmp/pr411-w1/env-review-source251/bin/python -m pytest -q -p no:cacheprovider --junitxml=/tmp/pr411-w1/251-head-review.xml /tmp/pr411-w1/review-source-251/packages/particle-sliders-vibe/tests/test_audit.py /tmp/pr411-w1/review-source-251/packages/particle-sliders-vibe/tests/test_nanoodle.py /tmp/pr411-w1/review-source-251/packages/particle-sliders-vibe/tests/test_vibe.py",
+      "env": {
+        "host": "pop-os",
+        "python": "3.11.17",
+        "device": "cpu",
+        "nanoodle": "0.7.0",
+        "addon_file": "/tmp/pr411-w1/review-source-251/packages/particle-sliders-vibe/src/particle_sliders_vibe/__init__.py",
+        "torch": null,
+        "particlegan": null
+      }
+    },
+    {
+      "run": "251-original-tests",
+      "repo_sha": "f78f0f1361368e00ea2a8e6e8e14d04c3439d6e1",
+      "log_sha256": "2f4580091a5e78c8ba7f67c0fee1838dfa46d123109104a3d24977a9570b4b40",
+      "junit": {
+        "tests": 27,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "started_at": "2026-12-01T16:31:41Z",
+      "wall_seconds": 26.738,
+      "command": "env -u PYTHONPATH -u NANOGPT_API_KEY CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 /tmp/pr411-w1/env-review-vibe251/bin/python -m pytest -q -p no:cacheprovider --junitxml=/tmp/pr411-w1/251-original-tests-review.xml /tmp/pr411-w1/review-source-251/packages/particle-sliders-vibe/tests/test_audit.py /tmp/pr411-w1/review-source-251/packages/particle-sliders-vibe/tests/test_nanoodle.py /tmp/pr411-w1/review-source-251/packages/particle-sliders-vibe/tests/test_vibe.py",
+      "env": {
+        "host": "pop-os",
+        "python": "3.11.17",
+        "device": "cpu",
+        "nanoodle": "0.7.0",
+        "addon_file": "/tmp/pr411-w1/review-251/packages/particle-sliders-vibe/src/particle_sliders_vibe/__init__.py",
+        "torch": null,
+        "particlegan": null
+      }
+    },
+    {
+      "run": "251-current-tests",
+      "repo_sha": "f78f0f1361368e00ea2a8e6e8e14d04c3439d6e1",
+      "log_sha256": "d6af8b8b7a29d42bf328496a99e35f8f41ca7c7e6381c749b0ffa629f5aab85b",
+      "junit": {
+        "tests": 39,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "exit_code": 0,
+      "started_at": "2026-12-01T16:32:08Z",
+      "wall_seconds": 68.5,
+      "command": "env -u PYTHONPATH -u NANOGPT_API_KEY CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 /tmp/pr411-w1/env-review-vibe251/bin/python -m pytest -q -p no:cacheprovider --junitxml=/tmp/pr411-w1/251-current-tests-review.xml /tmp/pr411-w1/review-251/packages/particle-sliders-vibe/tests/test_audit.py /tmp/pr411-w1/review-251/packages/particle-sliders-vibe/tests/test_nanoodle.py /tmp/pr411-w1/review-251/packages/particle-sliders-vibe/tests/test_vibe.py",
+      "env": {
+        "host": "pop-os",
+        "python": "3.11.17",
+        "device": "cpu",
+        "nanoodle": "0.7.0",
+        "addon_file": "/tmp/pr411-w1/review-251/packages/particle-sliders-vibe/src/particle_sliders_vibe/__init__.py",
+        "torch": null,
+        "particlegan": null
+      }
+    },
+    {
+      "run": "244-suite",
+      "repo_sha": "9379f1f399d73d1c164b3e5d7a59fda845e88dd7",
+      "log_sha256": "0d2283f9f163651e04e0f5499631612b575a1f3ce941812099890df3b45fcfd5",
+      "junit": {
+        "tests": 1049,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 61
+      },
+      "exit_code": 0,
+      "started_at": "2026-12-01T16:42:53Z",
+      "wall_seconds": 392.701,
+      "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/same-deps-review-244/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1 nice -n 10 /tmp/pr411-w1/same-deps-review-244/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/244-suite-review-tmp --junitxml=/tmp/pr411-w1/244-suite-review.xml packages/particle-sliders-core/tests",
+      "env": {
+        "python": "3.11.17",
+        "host": "pop-os",
+        "device": "cpu",
+        "core_file": "/tmp/pr411-w1/review-244/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+        "venv": "/tmp/pr411-w1/same-deps-review-244",
+        "torch": "2.14.1+cu130",
+        "pytest": "9.1.1",
+        "particlegan": "0.12.0",
+        "peft": "0.3.0.dev0",
+        "setuptools": "84.2.1",
+        "particle-slider-merging": "0.2.0"
+      }
+    }
+  ],
+  "source_and_candidate_prs": {
+    "244": {
+      "source_head": "18b114f1366fdaa823ea56a975b36c4d0fc0562d",
+      "source_state": "OPEN",
+      "source_draft": false,
+      "source_last_updated": "2026-11-21T01:58:41Z",
+      "source_comments": 0,
+      "source_reviews": 0,
+      "source_review_threads": 0,
+      "source_merged_at": null,
+      "source_comments_or_updates_during_review": false,
+      "draft": 446,
+      "candidate_head": "9379f1f399d73d1c164b3e5d7a59fda845e88dd7",
+      "target": "develop",
+      "mergeable": "MERGEABLE",
+      "hosted_check_rollup": {
+        "state": "SUCCESS"
+      },
+      "formulation_guard": "GUARD OK"
+    },
+    "229": {
+      "source_head": "a407b466eddd8e9e42576ac9af2f0c171f27ebba",
+      "source_state": "OPEN",
+      "source_draft": false,
+      "source_last_updated": "2026-11-21T01:58:32Z",
+      "source_comments": 0,
+      "source_reviews": 0,
+      "source_review_threads": 0,
+      "source_merged_at": null,
+      "source_comments_or_updates_during_review": false,
+      "draft": 423,
+      "candidate_head": "3d4d1dadbe39abda2a0026058c590ed1c8ee2342",
+      "target": "develop",
+      "mergeable": "MERGEABLE",
+      "hosted_check_rollup": {
+        "state": "SUCCESS"
+      },
+      "formulation_guard": "GUARD OK"
+    },
+    "230": {
+      "source_head": "347b19c3877ad740f23f14d77e244f5aed9ac829",
+      "source_state": "OPEN",
+      "source_draft": false,
+      "source_last_updated": "2026-11-21T01:58:33Z",
+      "source_comments": 0,
+      "source_reviews": 0,
+      "source_review_threads": 0,
+      "source_merged_at": null,
+      "source_comments_or_updates_during_review": false,
+      "draft": 424,
+      "candidate_head": "90dad86ac1f1cd36c9ffebe6d5208892d5d4f711",
+      "target": "develop",
+      "mergeable": "MERGEABLE",
+      "hosted_check_rollup": {
+        "state": "SUCCESS"
+      },
+      "formulation_guard": "GUARD OK"
+    },
+    "240": {
+      "source_head": "a3d386a549c592da5607ee9e12ac3c10b6bee82e",
+      "source_state": "OPEN",
+      "source_draft": false,
+      "source_last_updated": "2026-11-21T01:58:38Z",
+      "source_comments": 0,
+      "source_reviews": 0,
+      "source_review_threads": 0,
+      "source_merged_at": null,
+      "source_comments_or_updates_during_review": false,
+      "draft": 425,
+      "candidate_head": "70faaae28409de4f1a64fa06753b7e8ee29c3546",
+      "target": "develop",
+      "mergeable": "MERGEABLE",
+      "hosted_check_rollup": {
+        "state": "SUCCESS"
+      },
+      "formulation_guard": "GUARD OK"
+    },
+    "253": {
+      "source_head": "85807feed562cca71a2593e4edb22b77c682316f",
+      "source_state": "OPEN",
+      "source_draft": false,
+      "source_last_updated": "2026-11-21T01:58:47Z",
+      "source_comments": 0,
+      "source_reviews": 0,
+      "source_review_threads": 0,
+      "source_merged_at": null,
+      "source_comments_or_updates_during_review": false,
+      "draft": 434,
+      "candidate_head": "33e45c77a5b4b42fe8eb56df53c3e7e6a9e1d3ab",
+      "target": "develop",
+      "mergeable": "MERGEABLE",
+      "hosted_check_rollup": {
+        "state": "SUCCESS"
+      },
+      "formulation_guard": "GUARD OK"
+    },
+    "225": {
+      "source_head": "a1d908fb9ffa318f9021c856eaca7699a2ea7c3a",
+      "source_state": "OPEN",
+      "source_draft": false,
+      "source_last_updated": "2026-11-21T01:58:29Z",
+      "source_comments": 0,
+      "source_reviews": 0,
+      "source_review_threads": 0,
+      "source_merged_at": null,
+      "source_comments_or_updates_during_review": false,
+      "draft": 435,
+      "candidate_head": "ad304bbdea2a53a683a5907bbe8b700ed1161297",
+      "target": "develop",
+      "mergeable": "MERGEABLE",
+      "hosted_check_rollup": {
+        "state": "SUCCESS"
+      },
+      "formulation_guard": "GUARD OK"
+    },
+    "228": {
+      "source_head": "45a5d3ac9eee73aa2a6797137cb4a1552de7d0af",
+      "source_state": "OPEN",
+      "source_draft": false,
+      "source_last_updated": "2026-11-21T01:58:30Z",
+      "source_comments": 0,
+      "source_reviews": 0,
+      "source_review_threads": 0,
+      "source_merged_at": null,
+      "source_comments_or_updates_during_review": false,
+      "draft": 441,
+      "candidate_head": "443791b521dc76e46a782a305a767a969d19c7cb",
+      "target": "develop",
+      "mergeable": "MERGEABLE",
+      "hosted_check_rollup": {
+        "state": "SUCCESS"
+      },
+      "formulation_guard": "GUARD OK"
+    },
+    "245": {
+      "source_head": "69151cdc908a0f0d0f3fbe65cd0def1ce2db57e6",
+      "source_state": "OPEN",
+      "source_draft": false,
+      "source_last_updated": "2026-11-21T01:58:43Z",
+      "source_comments": 0,
+      "source_reviews": 0,
+      "source_review_threads": 0,
+      "source_merged_at": null,
+      "source_comments_or_updates_during_review": false,
+      "draft": 442,
+      "candidate_head": "c03c35fed4079e2c107601f3d553260d86c9ef3d",
+      "target": "develop",
+      "mergeable": "MERGEABLE",
+      "hosted_check_rollup": {
+        "state": "SUCCESS"
+      },
+      "formulation_guard": "GUARD OK"
+    },
+    "220": {
+      "source_head": "9ee331cf9c6f2813cd111c2ff570c6182a5e98aa",
+      "source_state": "OPEN",
+      "source_draft": false,
+      "source_last_updated": "2026-11-21T01:58:24Z",
+      "source_comments": 0,
+      "source_reviews": 0,
+      "source_review_threads": 0,
+      "source_merged_at": null,
+      "source_comments_or_updates_during_review": false,
+      "draft": 443,
+      "candidate_head": "248babef12b9279ba79b4423850fa250bb518db2",
+      "target": "develop",
+      "mergeable": "MERGEABLE",
+      "hosted_check_rollup": {
+        "state": "SUCCESS"
+      },
+      "formulation_guard": "GUARD OK"
+    },
+    "235": {
+      "source_head": "7b71fad268e02d6c677f6229fb249f622a38ff56",
+      "source_state": "OPEN",
+      "source_draft": false,
+      "source_last_updated": "2026-11-21T01:58:37Z",
+      "source_comments": 0,
+      "source_reviews": 0,
+      "source_review_threads": 0,
+      "source_merged_at": null,
+      "source_comments_or_updates_during_review": false,
+      "draft": 426,
+      "candidate_head": "db8b25a09807f5cce047d10eac11c02e4ca9e919",
+      "target": "develop",
+      "mergeable": "MERGEABLE",
+      "hosted_check_rollup": {
+        "state": "SUCCESS"
+      },
+      "formulation_guard": "GUARD OK"
+    },
+    "246": {
+      "source_head": "26f86c44aff30c62082add6470710bc2876a7d9f",
+      "source_state": "OPEN",
+      "source_draft": false,
+      "source_last_updated": "2026-11-21T02:09:12Z",
+      "source_comments": 0,
+      "source_reviews": 0,
+      "source_review_threads": 0,
+      "source_merged_at": null,
+      "source_comments_or_updates_during_review": false,
+      "draft": 427,
+      "candidate_head": "5a74a45cb0556ef018fc1e01973a1d9ba5ed6954",
+      "target": "develop",
+      "mergeable": "MERGEABLE",
+      "hosted_check_rollup": {
+        "state": "SUCCESS"
+      },
+      "formulation_guard": "GUARD OK"
+    },
+    "251": {
+      "source_head": "33db995ca1ebae05468e2c19f1d8c78615a0af54",
+      "source_state": "OPEN",
+      "source_draft": false,
+      "source_last_updated": "2026-11-21T01:58:47Z",
+      "source_comments": 0,
+      "source_reviews": 0,
+      "source_review_threads": 0,
+      "source_merged_at": null,
+      "source_comments_or_updates_during_review": false,
+      "draft": 431,
+      "candidate_head": "f78f0f1361368e00ea2a8e6e8e14d04c3439d6e1",
+      "target": "develop",
+      "mergeable": "MERGEABLE",
+      "hosted_check_rollup": {
+        "state": "SUCCESS"
+      },
+      "formulation_guard": "GUARD OK"
+    }
+  },
+  "full_suites": {
+    "primary_244": {
+      "existing_case_statuses_identical": 1048,
+      "extra": [
+        "test_distributed_lora_targets_own_envelope_and_restore_nested_scale"
+      ],
+      "passed": 988,
+      "skipped": 61,
+      "junit_sha256": "ce6ffb5d16cefbd29e7e5084138a87427d7f4dd7a61dd436096c5358f0176e98"
+    },
+    "review_244": {
+      "existing_case_statuses_identical": 1048,
+      "extra": [
+        "test_distributed_lora_targets_own_envelope_and_restore_nested_scale"
+      ],
+      "passed": 988,
+      "skipped": 61,
+      "junit_sha256": "be75f641eb1f3f408f0da43cd867b08ed47d57ccf1019a731282e01fcb952551"
+    },
+    "ledger": {
+      "existing_case_statuses_identical": 1048,
+      "extra": [],
+      "passed": 987,
+      "skipped": 61,
+      "junit_sha256": "a561b62202599bdfaaf26550f40b3fa58c26f1c920cec6d889630bf91566dbb0"
+    },
+    "reference": "main-suite.json",
+    "independent_reference": "https://github.com/HyperGAN/particle-sliders/blob/951d19237406e07463ef7578c903f35cf0384134/docs/research/receipts/W0/core-suite.json",
+    "ledger_complete_receipt": "ledger-suite.json",
+    "ledger_core_package_tree": "b116341cc69c341a099f1c0818c3997a043e5542",
+    "common_existing_cases_sha256": "e693a81f5526207c6c730e50b152baf1123b14e472f37d4eaa798e77c194d937",
+    "w0_independent_junit": {
+      "tests": 1048,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 61
+    },
+    "ledger_first_attempt": {
+      "receipt": "ledger-suite-first-attempt.json",
+      "junit": {
+        "tests": 1048,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 61
+      },
+      "status_changes": [
+        {
+          "classname": "tests.execution.test_dispatch",
+          "test": "test_sigterm_records_cancelled_receipt_and_reaps_worker[True]",
+          "reference": "passed",
+          "observed": "failure"
+        }
+      ],
+      "retry_exit": 0
+    }
+  },
+  "routing_snapshot": "ebbe3041702d86a25d0e22fbce29102362167438",
+  "notes": "Each clean detached checkout used its own installed package where applicable. Focused mutation failures are expected. Products were re-audited without model or judge calls. The main default-suite baseline was independently repeated by W0. The fresh #229 commit has the same complete tree as the original candidate.",
+  "integration_evidence": {
+    "ledger_target": "develop",
+    "scientific_baseline": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+    "current_main": "4f3ffe1edac4c20fbcc8fd1fd1cf553cc869e358",
+    "current_develop": "61878caddeb626fbe77def072051276b7b1f92a1",
+    "all_source_metadata_unchanged": true,
+    "all_drafts_cleanly_mergeable": true,
+    "all_candidate_hosted_checks": "SUCCESS",
+    "ordered_patches_apply_without_conflicts_on_scientific_baseline": true,
+    "stacked_candidate_tree": "748e6ec2dda56365a9bf91b4688e6c6c7d90d2d8",
+    "distinct_modified_files": 15,
+    "ledger_snapshot_before_this_receipt": "f1b2ea2fd0a54be276ce1f0658efdf4c716a5cc6"
+  }
+}

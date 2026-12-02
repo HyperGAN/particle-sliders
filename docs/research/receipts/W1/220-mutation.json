@@ -1,0 +1,41 @@
+{
+  "workstream": "W1",
+  "pr": 220,
+  "kind": "mutation",
+  "command": "git apply - <<'PATCH'\ndiff --git i/packages/particle-sliders-core/src/particle_sliders/teachers.py w/packages/particle-sliders-core/src/particle_sliders/teachers.py\nindex 7d78567..2e5ece7 100644\n--- i/packages/particle-sliders-core/src/particle_sliders/teachers.py\n+++ w/packages/particle-sliders-core/src/particle_sliders/teachers.py\n@@ -34,7 +34,7 @@ def lm_hold_dir(\n             out = axis\n         else:\n             unit = lm_unit(slider_dir)\n-            out = axis - (axis @ unit) * unit\n+            out = axis\n     elif kind in (\"odd\", \"pair_odd\", \"teacher\"):\n         if odd_dir is None:\n             out = axis\nPATCH\nenv -u PYTHONPATH PATH=/tmp/pr411-w1/env-220/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1200 /tmp/pr411-w1/env-220/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --junitxml=/tmp/pr411-w1/220-mutation.xml packages/particle-sliders-core/tests/test_discourse_complementary_correction.py",
+  "repo_sha": "248babef12b9279ba79b4423850fa250bb518db2",
+  "pr_head_sha": "9ee331cf9c6f2813cd111c2ff570c6182a5e98aa",
+  "test_file": "packages/particle-sliders-core/tests/test_discourse_complementary_correction.py",
+  "env": {
+    "python": "3.11.17",
+    "host": "pop-os",
+    "device": "cpu",
+    "core_file": "/tmp/pr411-w1/candidate-220/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+    "venv": "/tmp/pr411-w1/env-220",
+    "torch": "2.14.1+cu130",
+    "pytest": "9.1.1",
+    "particlegan": "0.12.0",
+    "peft": "0.17.1",
+    "setuptools": "84.2.1",
+    "particle-slider-merging": "0.2.0"
+  },
+  "seeds": [],
+  "exit_code": 1,
+  "wall_seconds": 33.141,
+  "junit": {
+    "tests": 2,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "failed_nodeids": [
+      "packages/particle-sliders-core/tests/test_discourse_complementary_correction.py::test_teacher_keeps_original_poles_when_correction_would_erase_the_contrast",
+      "packages/particle-sliders-core/tests/test_discourse_complementary_correction.py::test_teacher_removes_overlapping_nuisance_without_moving_the_pole_midpoint"
+    ]
+  },
+  "log_sha256": "eff57e2b1b509c71914c4731b07f40972b1189ea5c4728ab39a107a24d6dd5d3",
+  "log_tail": "FF                                                                       [100%]\n=================================== FAILURES ===================================\n__ test_teacher_removes_overlapping_nuisance_without_moving_the_pole_midpoint __\npackages/particle-sliders-core/tests/test_discourse_complementary_correction.py:21: in test_teacher_removes_overlapping_nuisance_without_moving_the_pole_midpoint\n    assert mode == 'guard_admitted'\nE   AssertionError: assert 'guard_fallback_raw_poles' == 'guard_admitted'\nE     \nE     - guard_admitted\nE     + guard_fallback_raw_poles\n__ test_teacher_keeps_original_poles_when_correction_would_erase_the_contrast __\npackages/particle-sliders-core/tests/test_discourse_complementary_correction.py:37: in test_teacher_keeps_original_poles_when_correction_would_erase_the_contrast\n    assert mode == 'guard_fallback_raw_poles'\nE   AssertionError: assert 'guard_admitted' == 'guard_fallback_raw_poles'\nE     \nE     - guard_fallback_raw_poles\nE     + guard_admitted\n=========================== short test summary info ============================\nFAILED packages/particle-sliders-core/tests/test_discourse_complementary_correction.py::test_teacher_removes_overlapping_nuisance_without_moving_the_pole_midpoint\nFAILED packages/particle-sliders-core/tests/test_discourse_complementary_correction.py::test_teacher_keeps_original_poles_when_correction_would_erase_the_contrast\n2 failed in 17.81s",
+  "started_at": "2026-12-01T15:47:06Z",
+  "mutation_patch": "diff --git i/packages/particle-sliders-core/src/particle_sliders/teachers.py w/packages/particle-sliders-core/src/particle_sliders/teachers.py\nindex 7d78567..2e5ece7 100644\n--- i/packages/particle-sliders-core/src/particle_sliders/teachers.py\n+++ w/packages/particle-sliders-core/src/particle_sliders/teachers.py\n@@ -34,7 +34,7 @@ def lm_hold_dir(\n             out = axis\n         else:\n             unit = lm_unit(slider_dir)\n-            out = axis - (axis @ unit) * unit\n+            out = axis\n     elif kind in (\"odd\", \"pair_odd\", \"teacher\"):\n         if odd_dir is None:\n             out = axis\n"
+}

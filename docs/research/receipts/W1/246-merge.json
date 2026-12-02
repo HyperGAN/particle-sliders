@@ -1,0 +1,43 @@
+{
+  "workstream": "W1",
+  "pr": 246,
+  "kind": "main",
+  "command": "env -u PYTHONPATH CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 nice -n 10 /mnt/nvme/ai/conda/anaconda3/bin/python - <<'PY'\nfrom pathlib import Path\nimport json, subprocess, re, hashlib\nq=Path('/ml2/particlesliders-working/lr-work/pg0101-inventory-rollout-20261118/checkouts/qwen35-particle-sliders')\nref='aea38ab88505558c2165193ecdba6dc4cc13beef'\ne=json.loads(subprocess.check_output(['git','-C',str(q),'show',ref+':evidence/final-experiment.json']))\np=e['teacher_student_math_probe']; assert p['examples']==4 and p['all_truncated']\nrows={}\nfor arm,key in [('particle-teacher',None),('particle','particle'),('base','parent')]:\n f=Path('/ml2/deltaleague/runs/eval')/(arm+'-math-v1.generations.jsonl')\n r=[json.loads(l) for l in f.read_text().splitlines()]\n assert len(r)==(16 if key else 4)\n assert all(isinstance(x['text'],str) and isinstance(x['tokens'],int) and x['truncated'] for x in r)\n assert all(set(x)=={'benchmark','example_index','sample','score','text','tokens','truncated','generation_seconds'} for x in r)\n assert [x['example_index'] for x in r[:4]]==p['example_indices']\n score=sum(x['score'] for x in r)/len(r)\n if key:assert e['quality'][key]['math_count']==len(r) and e['quality'][key]['math_truncation']==1 and e['quality'][key]['math']==100*score\n if arm in ['particle','particle-teacher']: assert 100*sum(x['score'] for x in r[:4])/4==p['teacher_score' if key is None else 'student_score']\n rows[arm]=r\n print(arm,len(r),'truncated',sum(x['truncated'] for x in r),'source_sha256',hashlib.sha256(f.read_bytes()).hexdigest())\nassert [x['example_index'] for x in rows['particle']]==[x['example_index'] for x in rows['base']]\ndoc=Path('docs/research/native-distillation-protocol.md')\nfor target in re.findall(r'\\]\\(([^)]+)\\)',doc.read_text()):\n if not target.startswith('https:'):\n  assert (doc.parent/target).is_file()\n  print('link',target)\nglimmer=Path('/home/mikkel/goal-clones/R2/glimmer-particle-sliders')\nsource=subprocess.check_output(['git','-C',str(glimmer),'show','fa55087338bc3f7c6c024f05987c0d70d39a3113:src/glimmer_modern/native.py'],text=True)\nassert 'class GlimmerResponse(ARLastHiddenResponseAdapter)' in source and 'return output.hidden_states[-1][:, -1]' in source\nprint('Glimmer final hidden state confirmed')\n\nPY",
+  "repo_sha": "5a74a45cb0556ef018fc1e01973a1d9ba5ed6954",
+  "pr_head_sha": "26f86c44aff30c62082add6470710bc2876a7d9f",
+  "test_file": "docs/research/native-distillation-protocol.md",
+  "env": {
+    "python": "3.11.17",
+    "device": "cpu",
+    "host": "pop-os",
+    "torch": null,
+    "particlegan": null
+  },
+  "seeds": [],
+  "exit_code": 0,
+  "wall_seconds": 2.89,
+  "junit": null,
+  "metrics": {
+    "matched_teacher_student_indices": [
+      3,
+      25,
+      28,
+      99
+    ],
+    "teacher_truncated": 4,
+    "base_truncated": 16,
+    "distilled_student_truncated": 16,
+    "paired_emitted_token_ids": false,
+    "aligned_logits": false
+  },
+  "log_sha256": "0abaa88a209f4e0abb29f095d137fcdf12e246989f8451c678fb65a1bb06e622",
+  "log_tail": "particle-teacher 4 truncated 4 source_sha256 7a001e505f2d5195e551f4f0fb9e0c18e16ffe0e452d9664b50f1829ff46c1fd\nparticle 16 truncated 16 source_sha256 0b3fd8d22c3ce15bd94a1bc15a33830b65f44e0f291a601fd3f8870402fcf5cb\nbase 16 truncated 16 source_sha256 6f69a1e6f3e7169f4f8cbac8976180f5fadfd4ae9c015d90f43cf4acc09a3a22\nlink ../../packages/particle-sliders-core/src/particle_sliders/response.py\nlink ../../packages/particle-sliders-core/src/particle_sliders/audio.py\nlink ../../packages/particle-sliders-core/src/particle_sliders/distillation.py\nlink ../../packages/particle-sliders-core/src/particle_sliders/native_lora.py\nlink ../../packages/particle-sliders-core/src/particle_sliders/peft_scaling.py\nGlimmer final hidden state confirmed",
+  "started_at": "2026-12-01T15:28:06Z",
+  "manual_source_checks": [
+    "response.py dispatches native sessions; lifecycle.py binds full checkpoint identity.",
+    "audio.py verifies identical continuation and captures separate positive and neutral responses. Glimmer reads the final-layer last-token hidden state.",
+    "distillation.py solves the routed ridge fit. native_lora.py loads ordinary LoRA factors. peft_scaling.py requires unmerged supported leaves.",
+    "The proposed product comparisons and their controls are future protocols. Changing the ParticleGAN objective or delivering a steering vector as a slider is outside the admitted route."
+  ],
+  "formulation_guard": "GUARD OK"
+}
