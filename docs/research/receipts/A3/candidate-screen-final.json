@@ -1,0 +1,83 @@
+{
+  "workstream": "A3",
+  "kind": "retained",
+  "pr": null,
+  "command": "Run the A3 stage-0 music ledger filter across origin/main and every origin/goal/*-ledger after fetching current tips.",
+  "reader_sha256": "6067477eac0e1cc10048eb6fe457eac267d2e096b0d3fd5a5768c9f8c9595c33",
+  "prior": "docs/research/receipts/A3/candidate-screen-development.json",
+  "prior_sha256": "77cd3d40b7d9fe0812804b70a71ad6d3772572b31d59e27e05c9b2d9c73df26a",
+  "as_of": "2026-12-01T23:04:26.288699+00:00",
+  "producer_refs": {
+    "origin/main": "4f3ffe1edac4c20fbcc8fd1fd1cf553cc869e358",
+    "origin/goal/A1-ledger": "ca077bc7db67cc40323a3b7f5fcf315d2c141e9e",
+    "origin/goal/A2-ledger": "770f776054a5124e69ec98e28385728a83b63a79",
+    "origin/goal/A3-ledger": "23f9a2efbc0077c3de212683da26b6fd03bf8003",
+    "origin/goal/A4-ledger": "42c5a7fd0bfd3dfd68dcc08f1ac87caa3cce54cc",
+    "origin/goal/A5-ledger": "90ee079ad291b85df508121e8f5cbf4a3fe9d3e1",
+    "origin/goal/A6-ledger": "7421f771f8351e6557d3d43c68ab9f915a48bbeb",
+    "origin/goal/R1-ledger": "90513fadac13d8be038900fc99d72076bdeb3698",
+    "origin/goal/R2-ledger": "26fd93eaf1c8ea0037bb94252f243c91a9c9b829",
+    "origin/goal/R3-ledger": "7f2e39ab76540313c3f212db68c642225d8d79fb",
+    "origin/goal/R4-ledger": "926771043062ab1604dfb71ab5f6db6bfa986b51",
+    "origin/goal/R5-ledger": "9f67e135a7f3942b10db55a92024c391379f2872",
+    "origin/goal/R6-ledger": "bab2002d6a3733ace269749b0f25419cd00b0795",
+    "origin/goal/R7-ledger": "5997b96d830a1401609b2d19696872483d5d3a04",
+    "origin/goal/T1-ledger": "c0118e6707fb743e75cdfe7229d8aa9162f73280",
+    "origin/goal/W0-ledger": "951d19237406e07463ef7578c903f35cf0384134",
+    "origin/goal/W1-ledger": "727921f0535ccb98fef423b39ded42b1bd518e99",
+    "origin/goal/W2-ledger": "69760a45edd1c8dc902bdaf6119255a4fa0bced6"
+  },
+  "external_count": 101,
+  "unchanged_external_ids": 101,
+  "added": {},
+  "removed": [],
+  "changed": {},
+  "external_seat_counts": {
+    "architecture": 10,
+    "collection": 33,
+    "export": 3,
+    "gate": 21,
+    "judge": 11,
+    "lr_budget": 1,
+    "merge": 7,
+    "removal": 1,
+    "strength": 2,
+    "targets": 12
+  },
+  "own_entries": [
+    "A3-native-retained-music3-cell6",
+    "A3-native-s0-music3-brightness-baseline",
+    "A3-native-s0-music3-piano-baseline",
+    "A3-native-s2-music3-brightness-strength",
+    "A3-native-s2-music3-piano-strength",
+    "A3-native-s2-music3-strength-sentinel"
+  ],
+  "external_main_ids": [],
+  "r6_r7": {
+    "R6": {
+      "revision": "bab2002d6a3733ace269749b0f25419cd00b0795",
+      "path": "docs/research/synthesis/R6-rules.json",
+      "sha256": "fe5ca1554b64198b7a63f89251fb0df146e706e38d2f2f1ea6461e9b4d02124d",
+      "counts": {
+        "solver": 4,
+        "toy": 3,
+        "rejected": 1
+      },
+      "adopt": []
+    },
+    "R7": {
+      "revision": "5997b96d830a1401609b2d19696872483d5d3a04",
+      "path": "docs/research/synthesis/R7-rules.json",
+      "sha256": "7690c5f2721898ac6aaea774959218b5002cbc08f620340f27bd08410f213d8a",
+      "counts": {
+        "candidate": 3,
+        "rejected": 1,
+        "toy": 4
+      },
+      "adopt": []
+    }
+  },
+  "scientific_main_tree": "1e3c190d84ae7b980984188ad47212a69176dc2e",
+  "current_main_tree": "1e3c190d84ae7b980984188ad47212a69176dc2e",
+  "notes": "Counts distinguish external candidate records from this workstream\u2019s own experimental receipts. No upstream branch verdict by itself credits a native music effect."
+}

@@ -1,0 +1,81 @@
+{
+  "workstream": "A3",
+  "pr": null,
+  "pr_head_sha": null,
+  "test_file": null,
+  "junit": null,
+  "kind": "native",
+  "stage": "development",
+  "arm": "s2-music3-brightness-strength",
+  "case": "brightness-dev-3",
+  "seeds": [
+    1
+  ],
+  "training_seeds": [
+    1
+  ],
+  "repo_sha": "bb2b1f59c039b282f033e3276b3508755e726f15",
+  "product_repo": "HyperGAN/music3-particle-sliders",
+  "product_commit": "c6b57616186cc4f9d324f264cd6ac79e482d86d6",
+  "reader_commit": "31372094514373bf7e24477c6cf082b0c5b6a31d",
+  "core_commit": "ec1161f5d74481be3540cb0dfa63d0e8f8b54e90",
+  "particlegan": "0.11.1",
+  "teacher_cache_sha256": "36f478906ec52332e9a8e9ad42ff5bf2210fc2345234711ca0d607dddd26d879",
+  "raw_sha256": "20b4f6f4bd6a06418ba7fe69a43388606b4eb350112e47ce150bd187651bad21",
+  "score": {
+    "name": "brightness ON minus OFF",
+    "off": [],
+    "on": [],
+    "per_seed": []
+  },
+  "clip_sha256": null,
+  "strength_schedule": {
+    "kind": "cached-constant",
+    "strength": 0.0
+  },
+  "command": "render_case.py brightness-dev-3",
+  "gpus": [
+    0
+  ],
+  "env": {
+    "device": "GPU 0",
+    "host_floor_GiB": 47
+  },
+  "guard_sha256": "454e0be8b7484ee95d9f3753b2d1477b301ea78d765c7735e5a462d1d4275a95",
+  "entry": {
+    "output_free_GiB": 59.77,
+    "output_device": 2065,
+    "host_avail_GiB": 79.28,
+    "gpu_free_GiB": 37.06,
+    "own_RSS_GiB": 0,
+    "own_gpu_GiB": 0
+  },
+  "stop": {
+    "output_free_GiB": 59.77,
+    "output_device": 2065,
+    "host_avail_GiB": 46.16,
+    "gpu_free_GiB": 25.83,
+    "own_RSS_GiB": 2.56,
+    "own_gpu_GiB": 11.27
+  },
+  "resource_observation": {
+    "started_at": "2026-12-01T22:37:33.422902+00:00",
+    "stage": "render",
+    "gpu": 0,
+    "peak_sampled_owned_RSS_GiB": 5.257289886474609,
+    "peak_sampled_owned_GPU_GiB": 10.72265625,
+    "samples": 24,
+    "exit_code": 1,
+    "wall_seconds": 25.195,
+    "ended_at": "2026-12-01T22:37:58.617980+00:00"
+  },
+  "log_sha256": "60d2c1ad9963602f87ad37c829d595388c682842f5d423b8ecb56383df4cc4b3",
+  "log_tail": [
+    "RuntimeError: bounded admission stopped {\"output_free_GiB\": 59.77, \"output_device\": 2065, \"host_avail_GiB\": 46.16, \"gpu_free_GiB\": 25.83, \"own_RSS_GiB\": 2.56, \"own_gpu_GiB\": 11.27}"
+  ],
+  "started_at": "2026-12-01T22:37:33.422902+00:00",
+  "ended_at": "2026-12-01T22:37:58.617980+00:00",
+  "wall_seconds": 25.195,
+  "exit_code": 1,
+  "notes": "Technical stop at the original host floor. This attempt produced no finished score. Successful native work remains reusable."
+}

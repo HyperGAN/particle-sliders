@@ -1,0 +1,73 @@
+{
+  "workstream": "A3",
+  "pr": null,
+  "pr_head_sha": null,
+  "test_file": null,
+  "junit": null,
+  "repo_sha": "40e67699cee537ec782c355903b4baba96882461",
+  "kind": "retained",
+  "product_repo": "HyperGAN/yue2-particle-sliders",
+  "product_commit": "b636ecd4fd909a7e0b06a77549706d21a7a5a3eb",
+  "command": "python check-secondary.py \"$YUE2_PRODUCT\" \"$ORIGINAL_YUE2_BANK\"",
+  "replay_source": "\"\"\"Audit the unchanged YuE2 decision and first instrument measurements in its original materialized bank.\"\"\"\nimport hashlib\nimport json\nimport math\nimport statistics\nimport sys\nfrom pathlib import Path\n\nproduct, archive = map(Path, sys.argv[1:])\n\ndef checked(record, path=None):\n    path = Path(path or record[\"path\"])\n    assert path.stat().st_size == record[\"bytes\"]\n    with path.open(\"rb\") as source:\n        assert hashlib.file_digest(source, \"sha256\").hexdigest() == record[\"sha256\"]\n    return path\n\ndef read(path):\n    return json.loads(path.read_bytes())\n\npublic = read(product/\"docs/finished-output-lr-decision.json\")\npins = public[\"evidence\"]\ndecision = read(checked(pins[\"decision\"],archive/pins[\"decision\"][\"artifact_id\"]))\nresult = read(checked(pins[\"result\"],archive/pins[\"result\"][\"artifact_id\"]))\nfor key in (\"RAW\", \"Root_terminal\"):\n    checked(pins[key], checked(decision[key]))\nsession = read(checked(decision[\"original_session\"]))\nnative = read(Path(decision[\"RAW\"][\"path\"]).with_name(\"result.json\"))\nbank = read(checked(decision[\"bank_manifest\"]))\nmeasurements = {}\nfor row in result[\"measurements\"]:\n    if \"file\" in row:\n        checked(row[\"file\"])\n    else:\n        assert row[\"native_zero_outcome\"] and row[\"intensity\"] == 0\n        checked(row[\"Root_outcome_authority\"])\n    assert row[\"id\"] not in measurements\n    measurements[row[\"id\"]] = row\ncells = {}\nwavs = {}\nfor pair in result[\"matched_pairs\"]:\n    cell, case = pair[\"arm_id\"], pair[\"case_id\"]\n    off, on = (measurements[pair[key]] for key in (\"OFF_id\", \"ON_id\"))\n    values = cells.setdefault(cell, {})\n    assert case not in values\n    values[case] = on[\"intensity\"] - off[\"intensity\"]\n    assert values[case] == pair[\"gain\"]\n    if cell == public[\"best_tested_control_id\"]:\n        wavs[case] = [off[\"file\"][\"sha256\"], on[\"file\"][\"sha256\"]]\nassert all(set(cases) == set(bank[\"cases\"]) for cases in cells.values())\nmeans = {cell:statistics.mean(cases.values()) for cell,cases in cells.items()}\nfor row in public[\"all_candidate_means\"]:\n    assert math.isclose(row[\"mean_gain\"],means[row[\"control_id\"]],rel_tol=0,abs_tol=1e-15)\nbest = max(means,key=means.get)\nassert best == public[\"best_tested_control_id\"] and cells[best] == public[\"per_case_gains\"]\nassert native[\"raw_v2_sha256\"] == decision[\"RAW\"][\"sha256\"] and native[\"completed_steps\"] == 64\nassert session[\"options\"][\"ema_decay\"] == decision[\"historical_training_ema_decay\"]\nprint(json.dumps(dict(best=best, case_gains=cells[best], clip_hashes=wavs, means=means,\n                      mean_reported=public[\"mean_effect_gain\"], training_seed=session[\"options\"][\"seed\"],\n                      actual_steps=native[\"completed_steps\"], historical_ema_decay=session[\"options\"][\"ema_decay\"],\n                      raw_sha256=native[\"raw_v2_sha256\"], decision_sha256=pins[\"decision\"][\"sha256\"],\n                      result_sha256=pins[\"result\"][\"sha256\"], instrument=result[\"instrument_id\"],\n                      files=sum(\"file\" in r for r in measurements.values()),\n                      native_zeros=sum(bool(r.get(\"native_zero_outcome\")) for r in measurements.values())),\n                 sort_keys=True, indent=2))\n",
+  "started_at": "2026-12-01T16:18:44.603868+00:00",
+  "wall_seconds": 0.816,
+  "log_sha256": "7d4250aed52d6ca12133b134fa1e1bc6e6bf913ad1f01f4055574ca9c27e01b6",
+  "exit_code": 0,
+  "log_tail": [
+    "  \"raw_sha256\": \"8b05953b665e384bff6be8bb9391f8a0f2ab396022f9a51103d8a3cd30a3ab0b\",",
+    "  \"result_sha256\": \"f0b20dd1651bc4fbe057e63c59e64f6b8354e0761de9ad12f4e04814f0cf5526\",",
+    "  \"training_seed\": 7",
+    "}"
+  ],
+  "env": {
+    "python": "3.11",
+    "device": "CPU archive read"
+  },
+  "metrics": {
+    "actual_steps": 64,
+    "best": "cell1",
+    "case_gains": {
+      "dev0-seed42": 0.0011001460193804657,
+      "dev0-seed43": 0.010706288613985149,
+      "dev1-seed42": 0.04213708875363009,
+      "dev1-seed43": 0.002367206857002646
+    },
+    "clip_hashes": {
+      "dev0-seed42": [
+        "1a10b55bdd82603457693a787de46d1f1f5c3ae11b9247847e412db66b403e32",
+        "dbaacdfd176021a4097d341793e2684aba547854c342bd87e9b7e5000f5cf68d"
+      ],
+      "dev0-seed43": [
+        "1405a8928160e06d980ed19c607498bdebdb3874c4b828171809f9de566c3aea",
+        "03989f12452ad910f01312fe4e3129153d476e33deb09ab54a28abf2bf487649"
+      ],
+      "dev1-seed42": [
+        "f683dd0d1b037a4985e08d355e7fae1b1d03f26022b842d8dcb775e72eb61f1a",
+        "9511ebf7f83a4ec7d9d2e8fb7ec903fcdb28485bd0371ef4ceac1755f634abed"
+      ],
+      "dev1-seed43": [
+        "c4b24d35df38dd1cd868c4fadc56908667dc1e3bb6c8035ffdcf06c146182836",
+        "676899e26d1a9f940238289e1d8a493e0fa6f583c90ddb2067c20796c7239e2b"
+      ]
+    },
+    "decision_sha256": "da27ff73e9b27bb3cddabd90b5fd886f1ffe082416367589ec5e7a6d45678fcf",
+    "files": 16,
+    "historical_ema_decay": 0.9,
+    "instrument": "HTDemucs6S-PianoEstimate-Local20to90Rise-v1",
+    "mean_reported": 0.014077682560999588,
+    "means": {
+      "cell0": -0.0006603240009776523,
+      "cell1": 0.014077682560999588,
+      "cell2": -0.011665111312551407
+    },
+    "native_zeros": 0,
+    "raw_sha256": "8b05953b665e384bff6be8bb9391f8a0f2ab396022f9a51103d8a3cd30a3ab0b",
+    "result_sha256": "f0b20dd1651bc4fbe057e63c59e64f6b8354e0761de9ad12f4e04814f0cf5526",
+    "training_seed": 7
+  },
+  "seeds": [
+    7
+  ],
+  "notes": "Previously rendered YuE2 RAW64 bank, historical EMA setting 0.9 and raw export. Kept distinct from A3 no-EMA cohorts and transfer qualification."
+}

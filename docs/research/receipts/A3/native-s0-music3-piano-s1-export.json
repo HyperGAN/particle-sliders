@@ -1,0 +1,70 @@
+{
+  "workstream": "A3",
+  "pr": null,
+  "pr_head_sha": null,
+  "test_file": null,
+  "junit": null,
+  "kind": "native",
+  "product_repo": "HyperGAN/music3-particle-sliders",
+  "product_commit": "c6b57616186cc4f9d324f264cd6ac79e482d86d6",
+  "core_commit": "ec1161f5d74481be3540cb0dfa63d0e8f8b54e90",
+  "particlegan": "0.11.1",
+  "env": {
+    "python": "3.12",
+    "torch": "2.9.1+cu128",
+    "gpu": 0
+  },
+  "gpus": [
+    0
+  ],
+  "teacher_cache_sha256": "015fc10d57cdb5f88b78b1711a7f59606eabb91e8956d039a6cf75a3f946749f",
+  "raw_sha256": "5c049ded7f9d767e1537152cb7847d54eee76a0a247be34f19275ba972ce0b7d",
+  "seeds": [
+    1
+  ],
+  "score": {
+    "name": "piano ON minus OFF",
+    "per_seed": [],
+    "on": [],
+    "off": []
+  },
+  "repo_sha": "33019c6eff0b3401564c4510454bc8c8e884548e",
+  "reader_commit": "f91c529aefe2fd71090b4a14cfd4438376e29545",
+  "command": "python \"$GUARD\" 0 \"$NATIVE_PYTHON\" \"$RESEARCH/research/goal-A3/export_native.py\" --raw \"$ARM/RAW32.pt\" --raw-sha256 5c049ded7f9d767e1537152cb7847d54eee76a0a247be34f19275ba972ce0b7d --cache \"$ARM\" --out \"$NEW_EXPORT\"",
+  "metrics": {
+    "scoped_raw_sha256": "5c049ded7f9d767e1537152cb7847d54eee76a0a247be34f19275ba972ce0b7d",
+    "safetensors_sha256": "aa8fe263c52ba68539547c15fbbfacbbc46d2cbb9afc97ecec6305004a8fa769",
+    "tensors_checked": 2593,
+    "lane": "native4096",
+    "checked_strengths": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "complete_tensor_state_equal": true,
+    "base_hidden_equals_zero": true,
+    "on_hidden_changed": true,
+    "waveform_parity": null,
+    "mapping_sha256": "c183794acef3b8accfe5be018e94080ce53d6d9371b1442cfcabf77e8b4c6e02",
+    "fixed_alpha_buffers": 144
+  },
+  "started_at": "2026-12-01T16:54:49.451671+00:00",
+  "wall_seconds": 177.642,
+  "exit_code": 0,
+  "log_sha256": "782e873601e44276a3a715a2da63f945a22944cb213af34b5dbd0c607ab0253c",
+  "log_tail": [
+    "{\"base_hidden_equals_zero\": true, \"checked_strengths\": [0.0, 0.5, 1.0], \"complete_tensor_state_equal\": true, \"fixed_alpha_buffers\": 144, \"lane\": \"native4096\", \"mapping_sha256\": \"c183794acef3b8accfe5be018e94080ce53d6d9371b1442cfcabf77e8b4c6e02\", \"on_hidden_changed\": true, \"safetensors_sha256\": \"aa8fe263c52ba68539547c15fbbfacbbc46d2cbb9afc97ecec6305004a8fa769\", \"scoped_raw_sha256\": \"5c049ded7f9d767e1537152cb7847d54eee76a0a247be34f19275ba972ce0b7d\", \"tensors_checked\": 2593, \"waveform_parity\": null}"
+  ],
+  "resource_observation": {
+    "started_at": "2026-12-01T16:54:49.451671+00:00",
+    "stage": "model",
+    "gpu": 0,
+    "peak_sampled_owned_RSS_GiB": 5.5734100341796875,
+    "peak_sampled_owned_GPU_GiB": 16.576171875,
+    "samples": 160,
+    "exit_code": 0,
+    "wall_seconds": 177.642,
+    "ended_at": "2026-12-01T16:57:47.093848+00:00"
+  },
+  "notes": "Genuine pretrained Music3 host, identical original 41-token context and exact scoped-to-released action comparison at all three strengths. A changing hidden response is distinct from an intended effect in decoded audio."
+}

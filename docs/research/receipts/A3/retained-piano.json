@@ -1,0 +1,137 @@
+{
+  "workstream": "A3",
+  "pr": null,
+  "pr_head_sha": null,
+  "kind": "retained",
+  "test_file": null,
+  "junit": null,
+  "command": "python \"$RESEARCH/research/goal-A3/parse_run.py\" \"$PRODUCT\" --retained \"$ARCHIVE\"",
+  "repo_sha": "95df8bf81fa7a7c49d229b10fd10b1125d86ca00",
+  "product_repo": "HyperGAN/music3-particle-sliders",
+  "product_commit": "c6b57616186cc4f9d324f264cd6ac79e482d86d6",
+  "reader_commit": "6df7d9b3ca47f5ee4afdc996973cabc0ff3ef4c7",
+  "source_files": [
+    "docs/finished-output-lr-decision.json",
+    "result.json",
+    "root-existing-fourcase-audio-LR-selection-v1.json",
+    "session.json",
+    "source-runtime.json",
+    "raw-v2.pt"
+  ],
+  "started_at": "2026-12-01T15:43:20.928741+00:00",
+  "wall_seconds": 1.322,
+  "env": {
+    "python": "3.11.17",
+    "host": "pop-os",
+    "device": "CPU archive read"
+  },
+  "seeds": [
+    7
+  ],
+  "exit_code": 0,
+  "log_sha256": "e7f702b533752e54a1a007bf778bc235dc236c066df22d51638a7d51cdfa7263",
+  "log_tail": [
+    "  \"strengths\": [",
+    "    0.0,",
+    "    1.0",
+    "  ],",
+    "  \"teacher_cache_sha256\": \"2855fa3cb16bd6e507a5df5c1c84f8eae2537d136f685373828e64a75767bd6d\",",
+    "  \"training_record_sha256\": \"5d69701cc2bd492438153a6b810626787904e6aa543755f8b383224ff636634b\",",
+    "  \"training_seed\": 7,",
+    "  \"unique_wavs\": 35,",
+    "  \"waveform_off_exactness\": null",
+    "}"
+  ],
+  "metrics": {
+    "arm": "cell6",
+    "batch": 2,
+    "cases": [
+      {
+        "case": "dev0-seed27101",
+        "gain": 0.27936507936507937,
+        "off": 0.6034013605442177,
+        "off_sha256": "ed0edde0681a68d5fdbc4aabcc964b742726167814ec63f3a922ad60a8f074b1",
+        "on": 0.882766439909297,
+        "on_sha256": "7045fc1fe29a6867596e90d7f7e3816f9dc126a33ef9b276a3cf0767b5070c56",
+        "render_seed": 27101
+      },
+      {
+        "case": "dev0-seed27103",
+        "gain": 0.06586634653861534,
+        "off": 0.8842470321461919,
+        "off_sha256": "9ab40f10e0460bddb7d0d3fa618955bfd9b568fc028479a45832582814fe7b36",
+        "on": 0.9501133786848073,
+        "on_sha256": "bd5f909d1eeb0d1a8697dd7c7e8434d16745615d33eb053c830136aa4179e6b8",
+        "render_seed": 27103
+      },
+      {
+        "case": "dev1-seed27101",
+        "gain": -0.017876039304610902,
+        "off": 0.8553287981859411,
+        "off_sha256": "71d8af5b4f220c1e5f2a4cac71b825f6a101d2b183920d920f422cbe5c57cab1",
+        "on": 0.8374527588813302,
+        "on_sha256": "ec6579c8d5d8bd04cf594bb54648bc712f29b956e52dac994b7f79ea05fd68cf",
+        "render_seed": 27101
+      },
+      {
+        "case": "dev1-seed27103",
+        "gain": 0.03012384440955862,
+        "off": 0.8628117913832201,
+        "off_sha256": "d6c4250222c8f9c6eb3bd6ffdbbe3e1247c540a088e6ab9cf0c17ed213f3795e",
+        "on": 0.8929356357927787,
+        "on_sha256": "2a3811ae19d5511a705f8f8051fc910e94fc3f31425ea8a38f9367540f8f6b75",
+        "render_seed": 27103
+      }
+    ],
+    "checkpointing": true,
+    "completed_steps": 32,
+    "core_commit": "3dd672a7f9b8c169daef90fd63e4bb42b9ddc423",
+    "current_product_pin": {
+      "core_commit": "ec1161f5d74481be3540cb0dfa63d0e8f8b54e90",
+      "particlegan": "0.11.1"
+    },
+    "descriptor_sha256": "a562e4efc2982a9b227f3a3af491c597aa80a8201a86ebcf93b4f29aaeb29fa6",
+    "eight_rate_means": {
+      "cell0": -0.12284747232226226,
+      "cell1": -0.179655862344938,
+      "cell2": -0.25590189409096975,
+      "cell3": -0.25610836927363545,
+      "cell4": -0.09915132719754574,
+      "cell5": 0.05346394113200825,
+      "cell6": 0.08936980775216061,
+      "cell7": -0.4009937308256637
+    },
+    "ema_decay": null,
+    "historical_mean": 0.08936980775216061,
+    "historical_options": {
+      "d_lr_mult": 18000.000000000004,
+      "ema_decay": null,
+      "lr": 1e-06,
+      "prior_lr_mult": 29999.999999999996
+    },
+    "historical_product_commit": "8d4e5d1e9fee333256afc52beaececef0217198e",
+    "horizon": 128,
+    "instrument": "HTDemucs6S-PianoEstimate-Local20to90Rise-v1",
+    "lm_score": null,
+    "native_zero_outcomes": 1,
+    "original_session_sha256": "827deaceb4da8f3357a0fe85701e8326c2a48ed430eb819aad228e2018e010b7",
+    "particlegan": "0.9.5",
+    "raw_sha256": "c5dfba5b751a3047c9dac8156408c6df5d41e353889eea40d108738f377da00e",
+    "request_seconds": 6.0,
+    "result_sha256": "1bf9f1388481d320f8f0a4199fe77686a78763886401b8abd89b4edea3e8a645",
+    "schedule": "constant",
+    "sd_base": null,
+    "separator_revision": "e976d93ecc3865e5757426930257e200846a520a",
+    "source_map_sha256": "e95468dbbc8c7fc41fa3c8186781578b7f582b1fac006ad31e9776347a038d38",
+    "strengths": [
+      0.0,
+      1.0
+    ],
+    "teacher_cache_sha256": "2855fa3cb16bd6e507a5df5c1c84f8eae2537d136f685373828e64a75767bd6d",
+    "training_record_sha256": "5d69701cc2bd492438153a6b810626787904e6aa543755f8b383224ff636634b",
+    "training_seed": 7,
+    "unique_wavs": 35,
+    "waveform_off_exactness": null
+  },
+  "notes": "Read the archive containing result.json pinned by the public decision and original on-host paths. SHA check on all 35 WAVs, the native-zero decision, selected RAW, original session and retained result. No new generation, separation, listener or ranking. The output contains historical training/source identities separately from the current product pin."
+}
