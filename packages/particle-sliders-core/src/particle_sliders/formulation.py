@@ -379,8 +379,8 @@ def locked_shared_recipe():
 def particlegan_locked_shared():
     """Historical frozen stamp fields plus upstream fixed cap/RpGAN builders.
 
-    The retired upstream stamp is metadata, not a PG0.9.1 training profile.
-    No legacy checkpoint is migrated by calling this helper.
+    The retired upstream stamp records metadata. Restore legacy checkpoints
+    with their original runtime.
     """
     from particlegan import GANLoss
     from .legacy_compat import LEGACY_LOCKED_SHARED
@@ -393,7 +393,7 @@ def particlegan_locked_shared():
 
 
 def particlegan_get_recipe(name="gan", *, optimizer_dense_profile="auto", **overrides):
-    """Upstream Recipe with the same shared dense policy as ConditionalPG09.
+    """Upstream Recipe with the same shared dense policy as ConditionalParticleGAN.
 
     Explicit default retains the original upstream solver; auto changes only the
     dense profile where supported. Returned Recipe owns all optimizer builders.

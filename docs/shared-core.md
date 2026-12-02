@@ -1,6 +1,6 @@
 # Shared core API map
 
-Core 0.14.2 is model-independent. Products depend on core; core does not import
+Core 0.15.2 is model-independent. Products depend on core; core does not import
 products to discover or load models. For end-user usage, see the
 [product repositories](products.md).
 
@@ -17,13 +17,18 @@ Start with the [distribution boundary](../packages/particle-sliders-core/SHARED-
 Use [response sessions](../packages/particle-sliders-core/RESPONSE-SESSIONS.md) for
 numerical responses and [image sessions](../packages/particle-sliders-core/IMAGE-LIFECYCLE.md)
 when the product offers image operations. Both use the same
-[conditional engine](../packages/particle-sliders-core/CONDITIONAL-PG09-CONTRACT.md).
+[conditional engine](../packages/particle-sliders-core/CONDITIONAL-ENGINE-CONTRACT.md).
 
 A product factory owns model-specific construction and cleanup. A separate
 [native inference factory](../packages/particle-sliders-core/NATIVE-INFERENCE.md)
 builds only the resources needed to apply an exported adapter. Generic core code
 must not acquire product prompts, fixed model directories, class-name target
 selection, native schedulers, media decoders or campaign policy.
+
+For [scheduled slider strength](strength-schedules.md), core resolves the
+per-interval gains. Products choose which stage to steer, supply its native
+intervals, validate the effective strengths and apply them in the native
+generation loop.
 
 Full training checkpoints and adapter exports serve different purposes. Resume
 requires the full original training state and source identity; an export applies

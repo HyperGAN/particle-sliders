@@ -1,5 +1,10 @@
 # Particle Sliders
 
+**Memory:** controller-only planning needs a calculated **1 GiB host RAM / no GPU**.
+Numerical requirements depend on the model; see [MEMORY.md](MEMORY.md) for the
+engine ledger and the standard required in every product repository.
+The [combined memory index](docs/memory-requirements.md) covers all 28 existing inventory repos.
+
 Particle Sliders trains small adapters that give a frozen generative model a
 controllable edit: make an image shinier, change a musical style, or steer a
 language model's response. The adapter's strength is the slider.
@@ -36,6 +41,9 @@ requiring a rendered image, waveform, or generated text at every update.
 At inference, the product applies the learned adapter at a chosen strength.
 Strength scales the adapter branch; a complete generated output need not vary
 linearly, and the product defines supported strengths and OFF behavior.
+For multi-step generators, compare scheduled and constant strength with the
+same RAW adapter, then use the qualified schedule for the product and slider.
+See [scheduled slider strength](docs/strength-schedules.md).
 
 ## Math: a paired residual game
 
@@ -62,8 +70,8 @@ objective and the search metric.
 
 ## Shared core
 
-Current core **0.14.2** requires Python 3.11+, PyTorch 2.6–2.x and exact
-**`particlegan==0.9.5`**. Products pin reviewed source commits and retain their
+Current core **0.15.5** requires Python 3.11+, PyTorch 2.6–2.x and exact
+**`particlegan==0.12.0`**. Products pin reviewed source commits and retain their
 own compatible native environments.
 
 ```sh
@@ -74,10 +82,12 @@ python -m pip install './packages/particle-sliders-core[serialization]'
 | Integrating a product | Guide |
 |---|---|
 | Decide what belongs in core and what the product owns | [Distribution boundary](packages/particle-sliders-core/SHARED-CORE-BOUNDARY.md) |
-| Bind teacher/student responses and use the shared game | [Response sessions](packages/particle-sliders-core/RESPONSE-SESSIONS.md) · [Engine contract](packages/particle-sliders-core/CONDITIONAL-PG09-CONTRACT.md) |
+| Bind teacher/student responses and use the shared game | [Response sessions](packages/particle-sliders-core/RESPONSE-SESSIONS.md) · [Engine contract](packages/particle-sliders-core/CONDITIONAL-ENGINE-CONTRACT.md) |
 | Train, evaluate, resume and export an image adapter | [Image sessions](packages/particle-sliders-core/IMAGE-LIFECYCLE.md) |
 | Load an adapter without rebuilding training resources | [Native inference](packages/particle-sliders-core/NATIVE-INFERENCE.md) |
+| Merge a signed rack into one native adapter | [Merge command and model registration](packages/particle-sliders-core/MERGING.md) |
 | Plan and dispatch training in the product's environment | [Training command](packages/particle-sliders-core/TRAINING-COMMAND.md) |
+| Build a product slider from a vibe and publish the winning RAW and alpha | [Shared `--vibe` instructions and Anima worked example](docs/vibe.md) · [Collection API](packages/particle-sliders-core/VIBE-COLLECTION.md) |
 | Select rates from intended effect | [Evaluation and saved-output workflow](packages/particle-sliders-core/EVALUATION-AND-LR-SEARCH.md) · [Historical SSE runner](packages/particle-sliders-core/PARAMETER-SEARCH.md) |
 | Stop catastrophically failed candidates | [Qualified finished-output guard API](packages/particle-sliders-core/CATASTROPHIC-OUTPUT-GUARD.md) |
 | Build and test the core | [Development](docs/development.md) |

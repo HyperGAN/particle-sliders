@@ -1,0 +1,154 @@
+# Particle Sliders Vibe
+
+Persistent best-of-N training-data curation with model-specific workflows.
+Keep successful prompts, generate replacements for weaker ones, and retain
+every finished output and judgment as data accumulates.
+
+The base collector installs without Torch or a particular core version.
+It can coexist with a product's pinned Particle Sliders training runtime.
+The separate `particle_sliders_vibe` namespace leaves that core's source closure
+unchanged. Install `[nanoodle]` for the workflow adapters.
+
+Use `particle-slider-vibe --vibe ... --workflow product.module:factory --out ...`,
+or `particle-slider collect` in a core version with collection dispatch.
+Full protocol, persistence and scoring details are in
+[VIBE-COLLECTION.md](https://github.com/HyperGAN/particle-sliders/blob/main/packages/particle-sliders-core/VIBE-COLLECTION.md).
+Anima supplies the first product renderer and frozen-target manifest handoff. The [shared `--vibe` instructions](https://github.com/HyperGAN/particle-sliders/blob/main/docs/vibe.md) take a qualified collection through training, alpha selection and release.
+
+The collector stores its provider request namespace in `request-scope.json`. Keep
+this file with the collection when resuming or moving it. Each fresh collection
+has its own request IDs, including when two collections use the same settings.
+The `request_id` in each call receipt identifies the provider request. When an
+older collection resumes, recorded calls keep their original IDs and completed
+rounds keep their original identity.
+
+If the proposer returns an invalid batch, the collector saves a failed receipt
+and stops. Running the same command again requests a replacement batch under a
+fresh ID. Completed renders and scores are reused. A pending provider call still
+requires reconciliation before `--retry-pending` retries its original ID.
+
+
+Image products that implement a native `VibeHost` can call `image_cli.entry` to train a
+visual effect from a phrase. A prompt writer authors three matched treatments for each
+teaching scene and separate neutral scenes for training checks and held-out evaluation.
+Use `NANOGPT_API_KEY` for the default writer and judges, or pass the job's TrainingReader
+as `provider` to the entry point. The run records successful prompt batches and image
+judgments. Open `teachers.html` to see each scene, candidate and structural verdict.
+
+The trainer needs sixteen intact, positive-gain pairs in at most four rounds. It freezes
+the full scene on both sampler trajectories and checks for broken renders during fitting.
+After 448 updates it calibrates the final RAW against matched, vibe-neutral baselines.
+Publication requires positive gain and intact structure on separate ranking and confirmation
+panels. Use `--measure` to print the qualification summary. Earlier character-specific runs
+keep their original artifacts. Resuming their directory writes this protocol under `scene-v2/`.
+
+## Train and sample a text vibe
+
+Install the `text` extra in a CUDA environment. For Glimmer, install both
+`text` and `glimmer`. Set `CUDA_VISIBLE_DEVICES` to one GPU UUID and provide
+`NANOGPT_API_KEY` for Jev to score the teacher and evaluation replies.
+Generation from a saved slider needs only the local runtime and snapshot.
+The text extra pins PyTorch 2.13.0. Install its CUDA build for your driver
+first when using a platform-specific wheel index.
+
+```sh
+particle-text-vibe --model tiny-aya --snapshot "$AYA_SNAPSHOT" \
+  --vibe "playful explanations with an unexpected rhyme" --out ./rhyming-aya
+particle-text-vibe --model tiny-aya --snapshot "$AYA_SNAPSHOT" \
+  --adapter ./rhyming-aya/slider.safetensors --prompt "Explain why leaves change color."
+```
+
+Use `--model glimmer` for Muse Glimmer 30B. The supported snapshot revisions
+are `af89d219b53ed9b13b8a4645f9c8028973510324` for Tiny Aya Global and
+`a4e59da52a7bc87ae7251dd5545c0dd437c44b68` for Muse Glimmer. Supply the
+local Hugging Face snapshot directory named for that revision. Tiny Aya uses
+BF16 and Glimmer uses NF4 with BF16 compute. Glimmer generates in the ATEM
+user channel. Both use greedy decoding.
+
+Local text jobs reserve 2 GiB of available host memory by default. Set
+`PARTICLE_TEXT_HOST_RESERVE_GIB` to change that reserve. Admission also requires
+8 GiB available for loading Tiny Aya or Inkling, or 16 GiB for Glimmer, above
+the configured reserve.
+
+The trainer compares three prompt treatments per context and retries missing
+contexts with a new task. It requires 16 qualifying contexts. For each kept
+pair it freezes both final-layer hidden responses at matched continuation
+tokens. Both text products use Anima's rank-eight routed attention branches,
+128 × 4 particle bank, and the same `ConditionalParticleGAN` stock EMPF
+update from ParticleGAN 0.12.0. New DOWN matrices and the particle bank receive
+scoped initialization. The backbone stays frozen and all UP matrices start
+at zero. The critic operates on final-token hidden vectors. Tiny Aya takes 448 updates on a 1,024-step
+optimizer schedule with seed 1 and generator, critic and particle rates of
+0.00075, 0.009 and 0.03. Glimmer uses 32 updates on a 128-step schedule with
+seed 7 and rates of 0.001, 0.018 and 0.03. Both use batch two and disable
+model-weight EMA. On a rhyme qualification, three longer Glimmer candidates
+stopped for broken replies at updates 448, 224 and 336 respectively. Each quarter of the update budget saves RAW weights and
+records the integrity of a generated reply at strength one. The final RAW goes through calibration even if that diagnostic reply breaks.
+
+Use `--frozen-source PRIOR_RUN` with the same phrase and base revision to train a
+fresh candidate on identical teaching data. Its manifest binds the teacher
+manifest and targets by SHA-256. Set `--g-lr` to test a generator rate with the other rates fixed.
+The optional `--d-lr`, `--steps`, `--horizon`, and `--seed` flags reproduce
+a specific training recipe.
+
+The run directory contains the teacher verdicts, frozen targets, RAW weights,
+strength leaderboard and matched held-out replies. Calibration compares
+constant, early and late token schedules on a separate panel, with adaptive strength selection for each schedule. The numeric
+strength and schedule travel in the exported adapter. Qualification includes
+positive gains on both development and held-out panels, intact replies and exact token replay after reloading the export.
+`result.json` records the measured effect of a qualified slider.
+
+
+For “answer in short, clearly rhyming couplets,” both models qualified 24
+teaching contexts and froze 72 response rows. Each used four development
+prompts and four separate held-out prompts. The final Tiny Aya adapter
+measured +0.593 mean held-out effect at strength 1.5 with the early schedule.
+The Glimmer adapter measured +0.053 at constant strength 2.0. Three of its
+four held-out replies changed very little on the rhyme score. Both exports
+reproduced the first held-out reply token for token after reload.
+
+
+### Inkling 2 Mini
+
+Install the Inkling product’s separate `vibe` environment to use `inkling-vibe`.
+A NanoGPT language model writes neutral tasks, three different ways to express
+the phrase, and stronger training instructions for the 24 contexts. The initial
+plan is saved before GPU admission. A prompt-only retry reuses completed batches
+from `prompt-rewrites/`. Set `INKLING_PROMPT_MODEL` to override Gemini Flash.
+Inkling generates matched replies and Jev scores the original phrase. The winning
+treatment’s stronger instruction supplies the positive target for stock EMPF
+training on the final attention block. Inkling runs 448 updates on a 1,024-step
+optimizer schedule and uses the final RAW for Anima’s constant-strength search and verifies the full scalar trace before
+judging the reserved setting on separate held-out prompts. An intact, positive
+held-out gain and token replay are required for a successful run.
+
+### Merge text sliders
+
+Install the text runtime and the core merge command. Select the model used to
+train both exports. The weights below are the same signed strengths that the
+runtime receives when sampling a rack.
+
+```sh
+particle-slider merge --model tiny-aya --slider first.safetensors 1 --slider second.safetensors -0.5 --out blend.safetensors
+particle-text-vibe --model tiny-aya --snapshot "$MODEL_SNAPSHOT" --prompt "Name three colors in a garden." --adapter blend.safetensors --strength 1
+```
+
+The text-vibe provider supports Tiny Aya, Glimmer (`glimmer` or
+`glimmer-30b`) and Inkling 2 Mini (`inkling-2-mini`). A saved union retains
+each source's router, native tensor values and early, late or constant token
+schedule. The outer strength scales the entire blend. Reusing a saved union
+as a source preserves its signed contributions. The writer deduplicates
+identical tensors and applies lossless compression, including bytewise
+differences where adjacent blocks share initialization. Size depends on the
+source weights. The receipt measures serialized ensemble and individual
+source deltas on CPU probes for every target at token positions 0, 4 and 8.
+
+
+### Native teacher admission
+
+The native image and text trainers keep collecting distinct contexts until the
+teacher target is met. A batch with zero admissions lowers the intended-effect
+cutoff by five percentage points and reuses measured candidates. The native
+quality and gain checks apply at every cutoff. Set
+`SLIDERS_VIBE_TEACHER_BATCH_SIZE` to change the default of eight measured
+attempts. Teacher receipts record cutoff changes.

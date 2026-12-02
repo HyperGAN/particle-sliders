@@ -8,12 +8,14 @@ This repository documents the shared core and its integration contracts.
 - [Project overview](../README.md): what a slider is and how teacher/student training works.
 - [Math](math.md): paired responses, the conditional adversarial game, and search metrics.
 - [Core API map](shared-core.md): ownership boundaries and integration points.
+- [From a vibe to a released slider](vibe.md) covers teacher selection, target preparation, ParticleGAN training, alpha search and the sample leaderboard.
+- [Scheduled slider strength](strength-schedules.md) for qualifying and using a schedule across products.
 - [Development](development.md): install, build, test and contribute.
 
 ## Integration guides
 
 - [Core distribution boundary](../packages/particle-sliders-core/SHARED-CORE-BOUNDARY.md)
-- [Conditional engine](../packages/particle-sliders-core/CONDITIONAL-PG09-CONTRACT.md)
+- [Conditional engine](../packages/particle-sliders-core/CONDITIONAL-ENGINE-CONTRACT.md)
 - [Numerical response sessions](../packages/particle-sliders-core/RESPONSE-SESSIONS.md)
 - [Image sessions](../packages/particle-sliders-core/IMAGE-LIFECYCLE.md)
 - [Native inference](../packages/particle-sliders-core/NATIVE-INFERENCE.md)
@@ -25,7 +27,7 @@ This repository documents the shared core and its integration contracts.
 - [Selective PEFT scaling](../packages/particle-sliders-core/PEFT-SCALING.md)
 - [Conditioning cache identity](conditioning-cache-identity.md)
 - [Optional HyperGAN reporting](../packages/particle-sliders-core/HYPERGAN-REPORTING.md)
-- [Pinned ParticleGAN compatibility](../packages/particle-sliders-core/COMPATIBILITY-PG095.md)
+- [Pinned ParticleGAN compatibility](../packages/particle-sliders-core/COMPATIBILITY.md)
 
 ## Historical material
 

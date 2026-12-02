@@ -1,7 +1,7 @@
 # particle-sliders-core
 
 Shared infrastructure for training and applying small adapters on frozen
-models. Core 0.14.2 is model-independent and pins `particlegan==0.9.5`.
+models. Core 0.15.5 is model-independent and pins `particlegan==0.12.0`.
 
 For model installation, prompts, recipes and generation, use the
 [product repositories](../../docs/products.md). For a readable explanation of
@@ -11,10 +11,11 @@ teacher/student training, see the [project overview](../../README.md) and
 | Task | Contract |
 |---|---|
 | Understand core/product ownership and installed modules | [Distribution boundary](SHARED-CORE-BOUNDARY.md) |
-| Supply native paired responses | [Conditional engine](CONDITIONAL-PG09-CONTRACT.md) |
+| Supply native paired responses | [Conditional engine](CONDITIONAL-ENGINE-CONTRACT.md) |
 | Train numerical responses | [Response sessions](RESPONSE-SESSIONS.md) |
 | Use image operations | [Image sessions](IMAGE-LIFECYCLE.md) |
 | Apply an adapter without training resources | [Native inference](NATIVE-INFERENCE.md) |
+| Calibrate and apply activation-dependent strength | [CFP, CLABS and PSR](../../docs/strength-schedules.md#activation-dependent-steering) |
 | Dispatch training in a product runtime | [Training command](TRAINING-COMMAND.md) |
 | Select rates from intended effect | [Evaluation and saved-output workflow](EVALUATION-AND-LR-SEARCH.md) · [Historical SSE runner](PARAMETER-SEARCH.md) |
 | Manage rates and scaling | [Learning rates](LEARNING-RATE-CONTRACT.md) · [PEFT scaling](PEFT-SCALING.md) |

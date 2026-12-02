@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "particle-sliders-vibe"
+version = "0.3.3"
+description = "Persistent best-of-N finished-output curation and adaptive prompts for Particle Sliders"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.optional-dependencies]
+text-engine = [
+    "particle-sliders-core @ git+https://github.com/HyperGAN/particle-sliders.git@f9418834c71c65f85ccddfd9ba501d3741882cbb#subdirectory=packages/particle-sliders-core",
+    "torch==2.13.0", "pillow>=13,<14", "safetensors==0.8.0", "accelerate==1.14.0",
+]
+text = ["particle-sliders-vibe[text-engine]", "transformers==5.15.0"]
+glimmer = ["bitsandbytes==0.50.2"]
+image = ["pillow", "numpy", "opencv-python-headless"]
+nanoodle = ["nanoodle>=0.7.0,<1"]
+test = ["pytest>=8", "pillow>=13.0.0"]
+
+[project.scripts]
+particle-text-vibe = "particle_sliders_vibe.text_cli:main"
+particle-slider-vibe = "particle_sliders_vibe:main"
+
+[project.entry-points."particle_sliders.merge_backends"]
+inkling-2-mini = "particle_sliders_vibe.text_merge:merge"
+tiny-aya = "particle_sliders_vibe.text_merge:merge"
+glimmer = "particle_sliders_vibe.text_merge:merge"
+glimmer-30b = "particle_sliders_vibe.text_merge:merge"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["particle_sliders_vibe"]
+
+[tool.setuptools.package-data]
+particle_sliders_vibe = ["image_panel.json"]

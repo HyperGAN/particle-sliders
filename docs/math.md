@@ -47,6 +47,10 @@ output linear in $s$. Products declare strength ranges and their OFF semantics;
 in particular, numeric zero in stock PEFT still evaluates the branch and is not
 a universal bypass guarantee. See [PEFT scaling](../packages/particle-sliders-core/PEFT-SCALING.md).
 
+In a scheduled render, replace the scalar `s` above with the effective strength
+for the current native interval or position. The branch weights stay fixed
+during the render. [Scheduling and matched comparisons](strength-schedules.md)
+
 ## 2. Turn the response difference into a conditional game
 
 For a fixed positive response scale $a$, define
@@ -79,7 +83,7 @@ reconstruction, or distillation term in the training loss.
 
 ## 3. Alternate critic and adapter updates
 
-For the default `bispf_optimized` recipe, ParticleGAN 0.9.5 supplies a
+For the default `bispf_optimized` recipe, ParticleGAN 0.11.1 supplies a
 Sinkhorn-relativistic loss. Let $r_i=D_\phi(x_{r,i},c_i)$ and
 $f_j=D_\phi(x_{f,j},c_j)$ be the raw logits in a batch of size $B$.
 The upstream Sinkhorn coupling gives weights $\Pi_{ij}$. Its reported
@@ -111,8 +115,8 @@ $\mathcal R_P$ is the recipe's particle regularizer when a real bank participate
 an adapter-only game uses `particles=None`. A disconnected dummy bank is not a
 particle model. Core uses ParticleGAN's public loss, regularizer,
 constraint-geometry backward and optimizer APIs. It does not substitute a local
-optimizer formula. See the [engine contract](../packages/particle-sliders-core/CONDITIONAL-PG09-CONTRACT.md)
-and [pinned release](../packages/particle-sliders-core/COMPATIBILITY-PG095.md).
+optimizer formula. See the [engine contract](../packages/particle-sliders-core/CONDITIONAL-ENGINE-CONTRACT.md)
+and [pinned release](../packages/particle-sliders-core/COMPATIBILITY.md).
 
 Weight EMA is disabled for the adapter, critic and bank. Training, selection and
 exports use raw current weights. Upstream scalar optimizer statistics stay as
@@ -150,7 +154,7 @@ is better. Output-effect measurement is an **optional improvement**, not a
 prerequisite for using proxy search or its existing results. It does not require
 new training or confirmation. Do not mix the two metrics inside one ranking or
 relabel historical scores. The current [search runner](../packages/particle-sliders-core/PARAMETER-SEARCH.md)
-implements its declared relative-error protocol.
+implements its declared relative-error protocol. The [archived MOSS case study](https://github.com/HyperGAN/particle-sliders/blob/564dfc696bee3705cfbf36f9d2d4feab688bea41/docs/evidence/moss-teacher-student-20261103.json) records the exact earlier runtime and results.
 
 ## What the product must get right
 

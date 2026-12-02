@@ -6,13 +6,15 @@ from setuptools.command.build_py import build_py
 
 CORE_MODULES = frozenset({
     '__init__', '_restore_training', '_training',
-    'adapter_activation', 'adapter_attachment', 'adapter_loading', 'bispf_game', 'candidate_failure',
-    'distillation', 'endpoint_game', 'field_critic', 'formulation',
-    'formulation_game', 'grad_regularizers', 'inference', 'initialization', 'legacy_compat',
-    'lifecycle', 'native_lora', 'native_lora_compat', 'optimizer_policy', 'peft_scaling', 'pg09',
-    'pg093', 'pg094', 'pg095', 'pg09_audio', 'pg09_backends', 'pg09_hndl',
-    'pg09_readout_critic', 'recipe', 'reference', 'response',
-    'restoration', 'routed_projection', 'session_cli', 'teachers', 'weight_policy',
+    'adapter_activation', 'adapter_attachment', 'adapter_loading', 'adaptive_steering', 'alpha_search',
+    'alpha_tune', 'alpha_tune_jev', 'audio', 'backends',
+    'bispf_game', 'candidate_failure', 'distillation', 'endpoint_game', 'engine',
+    'field_critic', 'formulation', 'formulation_game', 'grad_regularizers', 'hndl_critic',
+    'inference', 'initialization', 'legacy_compat', 'lifecycle', 'native_lora',
+    'native_lora_compat', 'optimizer_policy', 'peft_scaling', 'prompt_steering', 'readout_critic', 'recipe',
+    'reference', 'response', 'restoration', 'routed_mixer', 'routed_projection', 'scalar_search', 'session_cli',
+    'strength_schedule', 'teachers',
+    'weight_policy',
 })
 
 
