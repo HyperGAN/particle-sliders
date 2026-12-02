@@ -38,9 +38,20 @@ Three independently initialized rank-8 Sleepy adapters completed 64 updates each
 
 On seeds 1 and 2, mean paired gain over the shifted schedule was -0.01044 for half strength and -0.00193 for constant strength. Neither reached the advancement margin. The first two seeds split on strength ordering, so seed 3 also measured half strength. Full shifted strength was monotone on 1/3 training seeds. [Seed 3 waveform verification](../receipts/A4/off-variation-sleepy-s3.json)
 
+### Whispered-delivery development screen
+
+Two independent RAW64 adapters trained on the matched whispered targets. Each entry gives the signed mean proxy change from OFF and its equal-word-count pair count. The last column gives the mean absolute change between OFF render seeds. The per-arm analysis also compared each effect and its OFF variation using exactly the same cases. All tested profiles stayed within that variation at both training seeds. [Whispered comparison and case lists](../receipts/A4/current-whispered-screen.json)
+
+| Training seed | Shifted | Half shifted | Constant | OFF variation |
+|---:|---:|---:|---:|---:|
+| 1 | -0.01129 (14) | +0.00101 (15) | -0.00560 (14) | 0.11669 (13) |
+| 2 | +0.01094 (13) | -0.01353 (14) | +0.00336 (13) | 0.11669 (13) |
+
+Against the shifted baseline, the two-seed mean paired gains were -0.00558 for half strength and -0.00094 for constant strength. Both fell below 0.005, half the minimum adoption margin. Independently, every tested profile's own ON−OFF change met the registered no-effect stop. No third whispered training seed was required, so its three-seed baseline SD is unmeasured. The 0.01140 SD above belongs to Sleepy. [Public decision scorer](https://github.com/HyperGAN/voxcpm2-particle-sliders/blob/9c1f932f6f4ad16205091ee5bbf99a10a8d2676c/research/goal-A4/score/whisper_screen.py)
+
 ## Recommended recipe
 
-At this checkpoint, **nothing beat the default** under A4's three-training-seed, speaker-preserving confirmation rule. Keep the existing replay setting for the tested Sleepy RAW64. For one call to `eos_patch_schedule`, pass `[0.75]*6 + [0.80]*6 + [0.70]*6 + [0.75]`. The final value repeats to native EOS. The source establishes this product-specific replay and makes no general release claim. [Product evidence](https://github.com/HyperGAN/voxcpm2-particle-sliders/blob/c117ec870f1b9d4faa06c22b6be6d59483ce977c/docs/sleepy-raw64-shifted-six-native-eos.json)
+On the two measured development voices, **nothing beat the default**. No tested profile produced a pacing or whispered-delivery effect beyond its matched OFF-render variation. The screen ended after Stage 2. Retain the existing setting for the historical Sleepy RAW64 replay. Pass `[0.75]*6 + [0.80]*6 + [0.70]*6 + [0.75]` to `eos_patch_schedule`. The final value repeats to native EOS. [Original replay setting](https://github.com/HyperGAN/voxcpm2-particle-sliders/blob/c117ec870f1b9d4faa06c22b6be6d59483ce977c/docs/sleepy-raw64-shifted-six-native-eos.json)
 
 ## Native receipts
 
@@ -63,6 +74,8 @@ Two historical training seeds have RAW64 results on the same earlier development
 On the registered **two-voice development panel**, OFF passed on 15 of 16 cases. The bundled speaker on utterance 7 missed the integrity threshold and was excluded across all arms. The shifted profile preserved integrity on the 15 eligible cases and had mean pacing change −0.00630, mean WER 0.07771 versus 0.09104 for OFF, and mean speaker cosine 0.98662 (minimum 0.94594). All 15 cosines exceeded the calibrated line. Changing only the OFF render seed yielded mean pacing −0.00021 over 13 equal-word-count pairs, with mean absolute change 0.07410. The old four-utterance pacing gain did not repeat on this broader development panel. This is one training seed. [A4-native-s0-vox-development-score](../receipts/A4/native-s0-vox-development-score-s7.json)
 
 Shifted early beat constant on two utterances, tied on one and fell on one. Its +0.005361 aggregate advantage is smaller than the minimum +0.01 required by A4. Its WER increase over constant also exceeds 0.02 absolute. Stage 2 compares candidates to shifted early. None of these rows qualifies a replacement. The legacy two-prompt clock/window panel excluded the clock across all arms because OFF missed the transcript threshold. The surviving window case tied across the three profiles.
+
+The initial current-pin training attempt stopped at the 47 GiB host-memory floor before its first update. With the 62 GiB host entry restored, the next attempt completed FULL1 and RAW1 at 11,552 MiB peak GPU use. Its exact continuation supplied Sleepy seed 1. [Stopped probe](../receipts/A4/native-s0-vox-current-one-update-r1.json) · [Verified update 1](../receipts/A4/native-s0-vox-current-one-update-r2.json)
 
 ### Current training quarters
 
@@ -140,11 +153,11 @@ Each trained RAW uses the same 16 development cases. Mean whisper proxy is the s
 
 ### Listening
 
-The held-out blind session requires 24 randomized same-seed comparisons with the intended clip in each position 12 times. A listener must identify the intended direction on ≥10/12 in each position. No stage-4 finalist or listening result exists.
+The frozen protocol requires 24 randomized comparisons, balanced by side, with at least 10 correct choices among the 12 trials on each side. The development stop left the held-out utterances and voices untouched. Listener preference and naturalness remain unmeasured.
 
 ## Interaction check
 
-Single-component gains and a factorial winner have not been measured on the held-out A4 panel.
+No candidate advanced to the factorial or held-out comparison. Component and interaction gains on held-out speech remain unmeasured.
 
 verdict: n/a (no winner)
 
@@ -160,13 +173,17 @@ On whispered-delivery seed 1, changing the training target preserved all 32 deve
 
 The original per-patch sidecars bind the two shifted schedules and constant to the same RAW. On the four development utterances, a new all-zero schedule reproduced every sample in the archived native OFF streams. The WAV containers differ only in the four-byte PEAK timestamp field. Sixteen fresh outputs reached native EOS, including the all-zero schedule, second-seed OFF, half strength and whispered stock-voice controls. [A4-native-s0-vox-controls](../receipts/A4/native-s0-vox-controls-s7.json) At zero, half and full strength the mean pacing changes were 0, +0.03808 and +0.03002. The aggregate ordering therefore failed the monotonicity check for this one trained RAW. The original full-strength effect also fell inside the observed absolute OFF seed variation. The whispered teacher increased the periodicity-based proxy on all four development utterances, with mean +0.17929 and mean WER increase +0.04167. Its instruction names the delivery, and its same-seed controls hold the speaker reference and words fixed. These are teacher measurements. [ASR, WAV hashes and per-case scores](../receipts/A4/native-s0-vox-asr-s7.json)
 
+All five independently trained Sleepy and whispered adapters reproduced the same 32 OFF PCM streams across both render seeds. The repeated outputs share one render-variation measurement per metric. [Whispered seed 2 OFF comparison](../receipts/A4/off-variation-whispered-s2.json)
+
 ## Secondary and transfer
 
-Sophon requires its 32/32 physical placement and a live execution owner. Its captured RAW32 laughter comparison used a single utterance and an unqualified trait observer. At an actual A4 admission under ordered leases on both cards, free memory was 46,563 and 39,909 MiB. The mandatory weights alone require at least 34,915 and 35,959 MiB. Keeping the live free floor of 5,120 MiB left GPU1 short by 1,170 MiB before any workspace or KV cache. Sophon was infeasible in this window. No waveform was generated. VoxCPM2 whispered delivery provides the alternate transfer concept. Two native training rows fix the utterance, noise seed and bundled speaker within each neutral/whisper pair. The positive instruction is ‘whispered, breathy voice’. [Matched teacher registration](https://github.com/HyperGAN/voxcpm2-particle-sliders/blob/a5e2d9a3e8a3f4c2c05ed2b646fe6215d5f8e07e/research/goal-A4/panels/whisper-targets.json) [A4-native-s0-sophon-twogpu](../receipts/A4/native-s0-sophon-twogpu.json)
+Sophon requires its 32/32 physical placement and a live execution owner. Its captured RAW32 laughter comparison used a single utterance and an unqualified trait observer. At an actual A4 admission under ordered leases on both cards, free memory was 46,563 and 39,909 MiB. The mandatory weights alone require at least 34,915 and 35,959 MiB. Keeping the live free floor of 5,120 MiB left GPU1 short by 1,170 MiB before any workspace or KV cache. Sophon was infeasible in this window. No waveform was generated. VoxCPM2 whispered delivery supplied the alternate development concept. The development screen yielded no winner for a Stage 4 transfer comparison. Two native training rows fix the utterance, noise seed and bundled speaker within each neutral/whisper pair. The positive instruction is ‘whispered, breathy voice’. [Matched teacher registration](https://github.com/HyperGAN/voxcpm2-particle-sliders/blob/a5e2d9a3e8a3f4c2c05ed2b646fe6215d5f8e07e/research/goal-A4/panels/whisper-targets.json) [A4-native-s0-sophon-twogpu](../receipts/A4/native-s0-sophon-twogpu.json)
 
 The captured caches confirm the intended pairing. For both training sentences, the Sleepy and whispered cohorts used identical noise tensors, neutral prefixes, neutral 30,720-sample waveforms and frozen conditions. Their positive targets had different waveform bytes. The two whispered pairs used the same speaker reference as their respective neutral examples. [Matched native teacher hashes](../receipts/A4/whispered-frozen-teachers.json)
 
 ## Tried and rejected
+
+The closing source review found 91 admissible speech or general entries across the research branches. The reviewed merge, strength and layer rules contained no adopted rule for the speech recommendation. The frozen candidate registration and its later source review remain available for comparison. [Source review](../receipts/A4/final-layer1-screen.json)
 
 Five-seed CPU screens reproduced the synthetic strength frontier and target-deflation results. The strength toy missed an unmeasured protected direction. The target toy evaluated removing a prescribed nuisance direction from a synthetic teacher. Neither treatment has qualified on held-out speech. [Toy measurements](../receipts/A4/s1-promoted-toys.json)
 
@@ -174,4 +191,6 @@ The archived constant and reversed schedules fell below the shifted reference on
 
 ## Open questions
 
-The pinned reference bundle contains one speaker. A separately identified panel uses independently synthesized voices, with distinct development and held-out identities. Published host budgets are 60 GiB on one GPU for current Vox training and 56/66 GiB on two for Sophon speech. The A4 host has two 49,140 MiB cards. Native inference on saved adapters can proceed under the existing owner when its live caps and floors admit it. A bounded current-pin training probe reached model loading and stopped at the 47 GiB live host floor before producing a teacher cache or an optimizer update. The retry used the historical 62 GiB host entry. It completed one current-pin update with a peak of 11,552 MiB on GPU and 10.542 GiB host RSS, then wrote and verified FULL1 and RAW1. The coordinator authorized exact FULL1 continuation toward update 64, with checks at 16/32/48/64 under the same caps. [A4-native-s0-vox-current-one-update-r2](../receipts/A4/native-s0-vox-current-one-update-r2.json) The original development-voice loader stopped during construction after entry at 59.39 GiB host availability. The GPU-construction variant then reproduced all four archived OFF PCMs exactly and generated all three registered synthetic reference voices. [Reference provenance](https://github.com/HyperGAN/voxcpm2-particle-sliders/blob/d1bfb837c741ca3645420d9f558412abc3af5a3c/research/goal-A4/panels/realized-speakers.json) The three-seed Sleepy development comparison is complete. Whispered-delivery screening is underway. Held-out confirmation and listening require a finalist. [Resource receipt](../receipts/A4/native-s0-vox-current-one-update-r1.json)
+The development panel used one bundled voice and one independently designed synthetic voice. Speech on the two reserved voices, real-world generalization and perceptual naturalness remain unmeasured. The three designed voice references were frozen before the development screen. [Voice provenance](https://github.com/HyperGAN/voxcpm2-particle-sliders/blob/d1bfb837c741ca3645420d9f558412abc3af5a3c/research/goal-A4/panels/realized-speakers.json)
+
+The original cause of the first-generation OFF discrepancy remains open. Every matched zero-strength waveform met the measured OFF-seed error bound. [Generation order and native hashes](../receipts/A4/off-execution-order-sleepy-s1.json)
