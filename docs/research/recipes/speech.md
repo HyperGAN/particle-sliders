@@ -55,6 +55,8 @@ On the two measured development voices, **nothing beat the default**. No tested 
 
 ## Native receipts
 
+Clean checkouts reproduced the 20 checkpoint checks, 24 development arm receipts and both selection decisions from the saved outputs. [Clean re-audit](../receipts/A4/final-clean-audit.json)
+
 The first table reports development measurements on the historical seed-7 RAW64. Each mean gives four utterances equal weight. All 16 WAVs, native sidecars, archived independent ASR firsts, adapter and cache passed SHA-256 verification. The shared OFF mean WER was 0. The WavLM column gives matched ON/OFF cosine for the four historical utterances. The separate eight-utterance, two-voice development run completed all 48 planned WAVs. [A4-native-s0-vox-voices-cuda](../receipts/A4/native-s0-vox-voices-cuda-s7.json) [A4-native-s0-vox-retained-raw64-timing](../receipts/A4/retained-s0-vox-raw64.json)
 
 | Split | Patch profile | Mean pacing gain | Speech integrity | Mean WER | Mean speaker cosine |
