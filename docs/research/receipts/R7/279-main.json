@@ -1,0 +1,97 @@
+{
+  "body_particlegan": "0.10.1",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=279 timeout 1800 /tmp/pr411-r7/env-main/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_corridor_regularization_drift.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/279-main.xml",
+  "env": {
+    "core": "0.15.5",
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particlegan": "0.12.0",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "executed_source_sha256": "f0111e139623fa9917f7d5503afbdd95e147eb0260d78fa6d1a2391536802ee2",
+  "executor": {
+    "cwd": "main",
+    "mode": "fresh child per call; standalone equivalent in command",
+    "script": "docs/research/receipts/R7/fork_pytest.py"
+  },
+  "exit_code": 0,
+  "head_pin": "0.9.5",
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 7
+  },
+  "kind": "main",
+  "log_sha256": "251645517c88acc8227b2ff43f78be2385fccc9eb66c1d5a642bc61704868570",
+  "log_tail": ".R7_METRIC {\"corridor_trait\": -1.3600232051658168e-15, \"plain_trait\": 1.455820578115309, \"seed\": 0}\nR7_METRIC {\"corridor_trait\": 1.2073675392798577e-15, \"plain_trait\": 0.8358577573789359, \"seed\": 1}\nR7_METRIC {\"corridor_trait\": 3.5388358909926865e-15, \"plain_trait\": 1.3880967340514248, \"seed\": 2}\nR7_METRIC {\"corridor_trait\": 2.3071822230491534e-16, \"plain_trait\": 0.9755673610677842, \"seed\": 3}\nR7_METRIC {\"corridor_trait\": 1.4988010832439613e-15, \"plain_trait\": 1.1645681675587134, \"seed\": 4}\n......\n7 passed in 1.04s",
+  "metrics": {
+    "corridor_trait": [
+      -1.3600232051658168e-15,
+      1.2073675392798577e-15,
+      3.5388358909926865e-15,
+      2.3071822230491534e-16,
+      1.4988010832439613e-15
+    ],
+    "plain_trait": [
+      1.455820578115309,
+      0.8358577573789359,
+      1.3880967340514248,
+      0.9755673610677842,
+      1.1645681675587134
+    ]
+  },
+  "pr": 279,
+  "pr_head_sha": "d8991e658b931f3755727047107c3f481c027b49",
+  "repeat": {
+    "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=279 timeout 1800 /tmp/pr411-r7/env-main/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_corridor_regularization_drift.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/279-main-repeat.xml",
+    "exit_code": 0,
+    "junit": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 7
+    },
+    "log_sha256": "fea035c8f1d6f398f2a4985f71cbaae96adaf9c7f5550e4ff2898e2e2c3fac04",
+    "metrics": {
+      "corridor_trait": [
+        -1.3600232051658168e-15,
+        1.2073675392798577e-15,
+        3.5388358909926865e-15,
+        2.3071822230491534e-16,
+        1.4988010832439613e-15
+      ],
+      "plain_trait": [
+        1.455820578115309,
+        0.8358577573789359,
+        1.3880967340514248,
+        0.9755673610677842,
+        1.1645681675587134
+      ]
+    },
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "started_at": "2026-12-01T15:51:49+00:00"
+  },
+  "repeat_equal": true,
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "source_sha256": "f0111e139623fa9917f7d5503afbdd95e147eb0260d78fa6d1a2391536802ee2",
+  "started_at": "2026-12-01T15:51:45+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_corridor_regularization_drift.py",
+  "wall_seconds": 4.107,
+  "workstream": "R7"
+}

@@ -1,0 +1,192 @@
+{
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1 RESEARCH_METRICS_DIR=/tmp/pr411-r7/metrics-254-mutation-first PATH=/ml2/particlesliders-working/pr411-goals/baseline/env/bin:\"$PATH\" /ml2/particlesliders-working/pr411-goals/baseline/env/bin/python -m pytest -q -s -p no:cacheprovider research/toys/R7/test_target_deflation.py --junitxml=/tmp/pr411-r7/254-mutation-first.xml",
+  "env": {
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particle-sliders-core": "0.15.5",
+    "particlegan": "0.12.0",
+    "pytest": "9.1.1",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "exit_code": 1,
+  "junit": {
+    "errors": 0,
+    "failures": 1,
+    "skipped": 0,
+    "tests": 1
+  },
+  "kind": "mutation",
+  "log_sha256": "6d56470f2394afb0fd974fffbf4365199517439b22458d6ff6127ccea1e848a0",
+  "log_tail": "    \"plain_gain\": 0.9999999999999997,\n    \"plain_leak\": 4.5102810375396984e-17,\n    \"random\": {\n      \"gain\": 0.9999999999999997,\n      \"leak\": 4.5102810375396984e-17,\n      \"null_max_error\": 1.0408340855860843e-17\n    },\n    \"seed\": 4,\n    \"sharp\": {\n      \"gain\": 0.9999999999999997,\n      \"leak\": 4.5102810375396984e-17,\n      \"null_max_error\": 6.938893903907228e-18\n    }\n  }\n]\n\nF\n=================================== FAILURES ===================================\n_________________________ test_teacher_only_deflation __________________________\n\nreport = <function report.<locals>.write at 0x78b5aadfa840>\n\n    def test_teacher_only_deflation(report):\n        rows = [experiment(s) for s in SEEDS]\n        report(\"R7-254\", rows)\n>       assert all(abs(r[\"plain_gain\"] - 1.0) <= NULL_TOLERANCE\n                   and abs(r[\"plain_leak\"] - 0.75) <= NULL_TOLERANCE for r in rows)\nE       assert False\nE        +  where False = all(<generator object test_teacher_only_deflation.<locals>.<genexpr> at 0x78b5aadf59a0>)\n\nresearch/toys/R7/test_target_deflation.py:79: AssertionError\n=============================== warnings summary ===============================\nresearch/toys/R7/test_target_deflation.py:10\n  /tmp/pr411-r7/toy-check/research/toys/R7/test_target_deflation.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    pytestmark = pytest.mark.research\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED research/toys/R7/test_target_deflation.py::test_teacher_only_deflation\n1 failed, 1 warning in 4.95s",
+  "metrics": {
+    "R7-254": [
+      {
+        "common_mean": {
+          "gain": 0.9999999999999997,
+          "leak": 3.642919299551295e-17,
+          "null_max_error": 1.1102230246251565e-16
+        },
+        "contrast_covariance": {
+          "gain": 0.9999999999999997,
+          "leak": 6.071532165918825e-17,
+          "null_max_error": 1.1102230246251565e-16
+        },
+        "diagnosed": {
+          "gain": 0.9999999999999997,
+          "leak": 5.377642775528102e-17,
+          "null_max_error": 1.1102230246251565e-16
+        },
+        "plain_gain": 0.9999999999999997,
+        "plain_leak": 5.377642775528102e-17,
+        "random": {
+          "gain": 0.9999999999999997,
+          "leak": 5.377642775528102e-17,
+          "null_max_error": 5.551115123125783e-17
+        },
+        "seed": 0,
+        "sharp": {
+          "gain": 0.9999999999999997,
+          "leak": 5.724587470723463e-17,
+          "null_max_error": 5.551115123125783e-17
+        }
+      },
+      {
+        "common_mean": {
+          "gain": 1.0000000000000002,
+          "leak": 1.3530843112619095e-16,
+          "null_max_error": 3.469446951953614e-18
+        },
+        "contrast_covariance": {
+          "gain": 1.0000000000000002,
+          "leak": 1.249000902703301e-16,
+          "null_max_error": 1.3877787807814457e-17
+        },
+        "diagnosed": {
+          "gain": 1.0000000000000002,
+          "leak": 1.3530843112619095e-16,
+          "null_max_error": 2.7755575615628914e-17
+        },
+        "plain_gain": 1.0000000000000002,
+        "plain_leak": 1.3530843112619095e-16,
+        "random": {
+          "gain": 1.0000000000000002,
+          "leak": 1.3183898417423734e-16,
+          "null_max_error": 2.7755575615628914e-17
+        },
+        "seed": 1,
+        "sharp": {
+          "gain": 1.0000000000000002,
+          "leak": 1.3183898417423734e-16,
+          "null_max_error": 1.3877787807814457e-17
+        }
+      },
+      {
+        "common_mean": {
+          "gain": 0.9999999999999996,
+          "leak": 6.938893903907228e-18,
+          "null_max_error": 1.3877787807814457e-17
+        },
+        "contrast_covariance": {
+          "gain": 0.9999999999999996,
+          "leak": 2.7755575615628914e-17,
+          "null_max_error": 3.469446951953614e-18
+        },
+        "diagnosed": {
+          "gain": 0.9999999999999996,
+          "leak": 2.7755575615628914e-17,
+          "null_max_error": 1.0408340855860843e-17
+        },
+        "plain_gain": 0.9999999999999996,
+        "plain_leak": 2.7755575615628914e-17,
+        "random": {
+          "gain": 0.9999999999999996,
+          "leak": 2.7755575615628914e-17,
+          "null_max_error": 1.0408340855860843e-17
+        },
+        "seed": 2,
+        "sharp": {
+          "gain": 0.9999999999999996,
+          "leak": 2.7755575615628914e-17,
+          "null_max_error": 6.938893903907228e-18
+        }
+      },
+      {
+        "common_mean": {
+          "gain": 0.9999999999999989,
+          "leak": 0.0,
+          "null_max_error": 2.7755575615628914e-17
+        },
+        "contrast_covariance": {
+          "gain": 0.9999999999999989,
+          "leak": 0.0,
+          "null_max_error": 4.163336342344337e-17
+        },
+        "diagnosed": {
+          "gain": 0.9999999999999989,
+          "leak": 6.938893903907228e-18,
+          "null_max_error": 2.7755575615628914e-17
+        },
+        "plain_gain": 0.9999999999999989,
+        "plain_leak": 6.938893903907228e-18,
+        "random": {
+          "gain": 0.9999999999999989,
+          "leak": 6.938893903907228e-18,
+          "null_max_error": 2.7755575615628914e-17
+        },
+        "seed": 3,
+        "sharp": {
+          "gain": 0.9999999999999989,
+          "leak": 6.938893903907228e-18,
+          "null_max_error": 6.938893903907228e-18
+        }
+      },
+      {
+        "common_mean": {
+          "gain": 0.9999999999999997,
+          "leak": 4.5102810375396984e-17,
+          "null_max_error": 8.673617379884035e-18
+        },
+        "contrast_covariance": {
+          "gain": 0.9999999999999997,
+          "leak": 4.5102810375396984e-17,
+          "null_max_error": 8.673617379884035e-18
+        },
+        "diagnosed": {
+          "gain": 0.9999999999999997,
+          "leak": 4.5102810375396984e-17,
+          "null_max_error": 6.938893903907228e-18
+        },
+        "plain_gain": 0.9999999999999997,
+        "plain_leak": 4.5102810375396984e-17,
+        "random": {
+          "gain": 0.9999999999999997,
+          "leak": 4.5102810375396984e-17,
+          "null_max_error": 1.0408340855860843e-17
+        },
+        "seed": 4,
+        "sharp": {
+          "gain": 0.9999999999999997,
+          "leak": 4.5102810375396984e-17,
+          "null_max_error": 6.938893903907228e-18
+        }
+      }
+    ]
+  },
+  "notes": "- dirty = clean + 0.75 * train * nuisance\n+ dirty = clean + 0.0 * train * nuisance",
+  "pr": 254,
+  "pr_head_sha": "34c356d6584596502c25dc91a569a82305d62562",
+  "repo_sha": "f327d169e558c561771c6f5111738f763f9b4a68",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "started_at": "2026-12-01T15:31:04+00:00",
+  "test_file": "research/toys/R7/test_target_deflation.py",
+  "wall_seconds": 48.688,
+  "workstream": "R7"
+}

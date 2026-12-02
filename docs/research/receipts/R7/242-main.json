@@ -1,0 +1,55 @@
+{
+  "body_particlegan": "0.10.1",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=242 timeout 1800 /tmp/pr411-r7/env-main/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_first_order_steering_translation.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/242-main.xml",
+  "env": {
+    "core": "0.15.5",
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particlegan": "0.12.0",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "executed_source_sha256": "520e1e1755cf156309363156b5e7793849195d105f075ed75a602eaa363aa12c",
+  "executor": {
+    "cwd": "main",
+    "mode": "fresh child per call; standalone equivalent in command",
+    "script": "docs/research/receipts/R7/fork_pytest.py"
+  },
+  "exit_code": 0,
+  "head_pin": "0.9.5",
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 3,
+    "tests": 3
+  },
+  "kind": "main",
+  "log_sha256": "4bae4bd65b2abea93423c868586050bcb9c0d1c9e70ff4b96577f539c660d6b7",
+  "log_tail": "sss\n=========================== short test summary info ============================\nSKIPPED [3] packages/particle-sliders-core/tests/test_first_order_steering_translation.py:130: particlegan 0.12.0 != 0.10.1\n3 skipped in 0.79s",
+  "metrics": {},
+  "pr": 242,
+  "pr_head_sha": "74b601d524350e930725113ec4d802dc322dbe75",
+  "repeat": {
+    "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=242 timeout 1800 /tmp/pr411-r7/env-main/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_first_order_steering_translation.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/242-main-repeat.xml",
+    "exit_code": 0,
+    "junit": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 3,
+      "tests": 3
+    },
+    "log_sha256": "700c2e42bb7a554b8e70fe3d374178cde074017d5845a38b9642e445e98aa3c8",
+    "metrics": {},
+    "seeds": [],
+    "started_at": "2026-12-01T15:40:43+00:00"
+  },
+  "repeat_equal": true,
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "seeds": [],
+  "source_sha256": "520e1e1755cf156309363156b5e7793849195d105f075ed75a602eaa363aa12c",
+  "started_at": "2026-12-01T15:40:39+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_first_order_steering_translation.py",
+  "wall_seconds": 4.036,
+  "workstream": "R7"
+}

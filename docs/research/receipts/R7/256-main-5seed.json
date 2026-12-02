@@ -1,0 +1,70 @@
+{
+  "body_particlegan": "0.10.1",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=256 timeout 1800 /tmp/pr411-r7/env-main/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_constant_steering_share.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/256-main-5seed.xml",
+  "env": {
+    "core": "0.15.5",
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particlegan": "0.12.0",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "executed_source_sha256": "555a2de2454c3e36d082a8ce864488e3917e8a41f33de81bff47882e5a8b865d",
+  "executor": {
+    "cwd": "main",
+    "mode": "fresh child per call; standalone equivalent in command",
+    "script": "docs/research/receipts/R7/fork_pytest.py"
+  },
+  "exit_code": 0,
+  "head_pin": "0.10.1",
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 3
+  },
+  "kind": "main",
+  "log_sha256": "c789a1873b190afab8d32917a6e06a32ffa076e4c864c1b5a30054c582e14414",
+  "log_tail": "R7_METRIC {\"constant\": 1.0, \"mixed\": 0.49789049545265923, \"seed\": 0, \"varying\": 0.0}\nR7_METRIC {\"constant\": 1.0, \"mixed\": 0.49976662489397944, \"seed\": 1, \"varying\": 0.0}\nR7_METRIC {\"constant\": 1.0, \"mixed\": 0.49898717121800745, \"seed\": 2, \"varying\": 0.0}\nR7_METRIC {\"constant\": 1.0, \"mixed\": 0.5087049878756913, \"seed\": 3, \"varying\": 0.0}\nR7_METRIC {\"constant\": 1.0, \"mixed\": 0.5048707558455092, \"seed\": 4, \"varying\": -1.7914040766150075e-16}\n...\n3 passed in 138.79s (0:02:18)",
+  "metrics": {
+    "constant": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mixed": [
+      0.49789049545265923,
+      0.49976662489397944,
+      0.49898717121800745,
+      0.5087049878756913,
+      0.5048707558455092
+    ],
+    "varying": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.7914040766150075e-16
+    ]
+  },
+  "notes": "--- \n+++ \n@@ -190 +190 @@\n-    for seed in (0, 1, 2):\n+    for seed in (0, 1, 2, 3, 4):\n@@ -224 +224 @@\n-    for seed in (0, 1, 2):\n+    for seed in (0, 1, 2, 3, 4):\n@@ -328 +328 @@\n-    for seed in (0, 1, 2):\n+    for seed in (0, 1, 2, 3, 4):",
+  "pr": 256,
+  "pr_head_sha": "2ff36ffb64aeba492cf6df5b80e3f6eac33c00d0",
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "seeds_widened_from": 3,
+  "source_sha256": "924418dc1b15a4b07e9f1d434fff62db9405c9a0a5bcb0e665f48e2892d2b944",
+  "started_at": "2026-12-01T15:48:53+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_constant_steering_share.py",
+  "wall_seconds": 141.522,
+  "workstream": "R7"
+}

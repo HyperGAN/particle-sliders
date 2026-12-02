@@ -1,0 +1,55 @@
+{
+  "body_particlegan": "0.10.1",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=221 timeout 1800 /tmp/pr411-r7/env-head/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_toposteer_layer_selection.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/221-head.xml",
+  "env": {
+    "core": "0.14.2",
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particlegan": "0.10.1",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "executed_source_sha256": "374a3dbe7d0ce7da180e53cdce164dfc0a29656831b7ec259fe25b34595bd52c",
+  "executor": {
+    "cwd": "head",
+    "mode": "fresh child per call; standalone equivalent in command",
+    "script": "docs/research/receipts/R7/fork_pytest.py"
+  },
+  "exit_code": 0,
+  "head_pin": "0.9.5",
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "kind": "head",
+  "log_sha256": "bd593ee9535bbee7b890803895efad77cee7395de5371486c17fde99fae95f60",
+  "log_tail": "R7_METRIC {\"extent_gain\": 0.9910058259795762, \"seed\": 0, \"separable_gain\": 0.12712492170369882}\nR7_METRIC {\"extent_gain\": 0.9923054395932112, \"seed\": 1, \"separable_gain\": 0.09977552138022344}\nR7_METRIC {\"extent_gain\": 0.9909216304942289, \"seed\": 2, \"separable_gain\": 0.099091526117679}\n.\n1 passed in 4.70s",
+  "metrics": {
+    "extent_gain": [
+      0.9910058259795762,
+      0.9923054395932112,
+      0.9909216304942289
+    ],
+    "separable_gain": [
+      0.12712492170369882,
+      0.09977552138022344,
+      0.099091526117679
+    ]
+  },
+  "pr": 221,
+  "pr_head_sha": "ef996268f9181c4986183807e8e7376ba0760b11",
+  "repo_sha": "ef996268f9181c4986183807e8e7376ba0760b11",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "source_sha256": "374a3dbe7d0ce7da180e53cdce164dfc0a29656831b7ec259fe25b34595bd52c",
+  "started_at": "2026-12-01T15:36:24+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_toposteer_layer_selection.py",
+  "wall_seconds": 6.801,
+  "workstream": "R7"
+}

@@ -1,0 +1,63 @@
+{
+  "body_particlegan": "0.10.1",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=232 timeout 1800 /tmp/pr411-r7/env-main/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_centered_direction_projection.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/232-main-5seed.xml",
+  "env": {
+    "core": "0.15.5",
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particlegan": "0.12.0",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "executed_source_sha256": "a38b7f608d3ba319c951b94cb2a8aa765c83145d76995247fb813f7d1695cf41",
+  "executor": {
+    "cwd": "main",
+    "mode": "fresh child per call; standalone equivalent in command",
+    "script": "docs/research/receipts/R7/fork_pytest.py"
+  },
+  "exit_code": 0,
+  "head_pin": "0.9.5",
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "kind": "main",
+  "log_sha256": "f1576d90061fa57b10972a200aed40f4d37f4a94e566ae8492cf507a494b4ee7",
+  "log_tail": "R7_METRIC {\"centered_auc\": 0.9440565, \"naive_auc\": 0.6953025, \"seed\": 0}\nR7_METRIC {\"centered_auc\": 0.94591225, \"naive_auc\": 0.71562125, \"seed\": 1}\nR7_METRIC {\"centered_auc\": 0.9410985, \"naive_auc\": 0.70277775, \"seed\": 2}\nR7_METRIC {\"centered_auc\": 0.946537, \"naive_auc\": 0.711806, \"seed\": 3}\nR7_METRIC {\"centered_auc\": 0.94470875, \"naive_auc\": 0.71901075, \"seed\": 4}\n.\n1 passed in 0.38s",
+  "metrics": {
+    "centered_auc": [
+      0.9440565,
+      0.94591225,
+      0.9410985,
+      0.946537,
+      0.94470875
+    ],
+    "naive_auc": [
+      0.6953025,
+      0.71562125,
+      0.70277775,
+      0.711806,
+      0.71901075
+    ]
+  },
+  "notes": "--- \n+++ \n@@ -175 +175 @@\n-    for seed in (0, 1, 2):\n+    for seed in (0, 1, 2, 3, 4):",
+  "pr": 232,
+  "pr_head_sha": "2107751c581e3af2e2d2e91a04a0e65b62539c83",
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "seeds_widened_from": 3,
+  "source_sha256": "99aa5e48aa02f64e00d863dd42920173ca691be0308804b00cb070f5eb8032ac",
+  "started_at": "2026-12-01T15:38:00+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_centered_direction_projection.py",
+  "wall_seconds": 3.912,
+  "workstream": "R7"
+}

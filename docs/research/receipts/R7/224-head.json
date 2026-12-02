@@ -1,0 +1,70 @@
+{
+  "body_particlegan": "0.10.1",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=224 timeout 1800 /tmp/pr411-r7/env-head/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_caa_behavior_capability_frontier.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/224-head.xml",
+  "env": {
+    "core": "0.14.2",
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particlegan": "0.10.1",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "executed_source_sha256": "03ca4eb3165d9daff8c7552b35ce7de324f9a7727ae101a9c9f6efdedb18bab5",
+  "executor": {
+    "cwd": "head",
+    "mode": "fresh child per call; standalone equivalent in command",
+    "script": "docs/research/receipts/R7/fork_pytest.py"
+  },
+  "exit_code": 0,
+  "head_pin": "0.9.5",
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "kind": "head",
+  "log_sha256": "6a8a6d0728de876aefb99c68ce3acf01000b4b96bdfa6d9afd23c6c2594e45dc",
+  "log_tail": "R7_METRIC {\"fixed\": 0.6590484173444361, \"picked\": 0.8911719091122573, \"protected\": 0.028938971294039415, \"seed\": 0, \"untested\": 0.14279536077118077}\nR7_METRIC {\"fixed\": 0.6653691323372325, \"picked\": 0.8946280589118486, \"protected\": 0.02994252540836295, \"seed\": 1, \"untested\": 0.2141229533295255}\nR7_METRIC {\"fixed\": 0.6151775044128438, \"picked\": 0.7953805966713497, \"protected\": 0.023505312405866216, \"seed\": 2, \"untested\": 0.12058722708330978}\nR7_METRIC {\"fixed\": 0.6602483467308206, \"picked\": 0.8333578949093102, \"protected\": 0.0203376377606523, \"seed\": 3, \"untested\": 0.14067614279057392}\n.\n1 passed in 0.09s",
+  "metrics": {
+    "fixed": [
+      0.6590484173444361,
+      0.6653691323372325,
+      0.6151775044128438,
+      0.6602483467308206
+    ],
+    "picked": [
+      0.8911719091122573,
+      0.8946280589118486,
+      0.7953805966713497,
+      0.8333578949093102
+    ],
+    "protected": [
+      0.028938971294039415,
+      0.02994252540836295,
+      0.023505312405866216,
+      0.0203376377606523
+    ],
+    "untested": [
+      0.14279536077118077,
+      0.2141229533295255,
+      0.12058722708330978,
+      0.14067614279057392
+    ]
+  },
+  "pr": 224,
+  "pr_head_sha": "1fd1231e265ef22ff7970bb0468b4035a3199cad",
+  "repo_sha": "1fd1231e265ef22ff7970bb0468b4035a3199cad",
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "source_sha256": "03ca4eb3165d9daff8c7552b35ce7de324f9a7727ae101a9c9f6efdedb18bab5",
+  "started_at": "2026-12-01T15:37:14+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_caa_behavior_capability_frontier.py",
+  "wall_seconds": 3.026,
+  "workstream": "R7"
+}
