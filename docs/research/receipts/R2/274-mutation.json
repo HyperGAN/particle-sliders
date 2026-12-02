@@ -1,0 +1,58 @@
+{
+ "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RESEARCH_METRICS_DIR=/tmp/pr411-R2-work/bench-274-mutation PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 nice -n 10 timeout 120 /tmp/pr411-R2-work/env-main/bin/python -m pytest -q -s -p no:cacheprovider /tmp/pr411-R2-work/bench-274-mutation/test_anchor_placement.py --junitxml=/tmp/pr411-R2-work/bench-274-mutation/junit.xml",
+ "env": {
+  "device": "cpu",
+  "host": "pop-os",
+  "particlegan": "0.12.0",
+  "python": "3.11.17"
+ },
+ "exit_code": 1,
+ "junit": {
+  "errors": 0,
+  "failures": 1,
+  "skipped": 0,
+  "tests": 1
+ },
+ "kind": "mutation",
+ "log_sha256": "bf7252aeba1e796ffbaaf76cc57f9a34f711668eae3b074cc6ba236f89a7d487",
+ "log_tail": "        rows = []\n        for seed in SEEDS:\n            rng = np.random.default_rng(11000 + seed)\n            signal = rng.normal(size=4000)\n            truth = signal < 0\n            # The neutral control has exchangeable readouts and equal channel weights.\n            shared = signal + rng.normal(0, 0.35, size=len(signal))\n            label = shared\n            definition = signal + rng.normal(0, 1.0, size=len(signal))\n    \n            def closures(weight, label, definition, truth=truth):\n                acc = lambda score: np.mean((score > 0) == truth)\n                before = acc(weight * label + (1 - weight) * definition)\n                label_acc = acc(-weight * label + (1 - weight) * definition)\n                def_acc = acc(weight * label - (1 - weight) * definition)\n                return float((label_acc - def_acc) / (1 - before))\n    \n            rows.append(\n                {\n                    \"gap\": closures(LABEL_WEIGHT, label, definition),\n                    \"neutral\": closures(\n                        0.5, shared, signal + rng.normal(0, 0.35, len(signal))\n                    ),\n                }\n            )\n        record(\"R2-274\", rows)\n>       assert sum(r[\"gap\"] > MIN_GAP for r in rows) >= MIN_SEEDS\nE       assert 0 >= 4\nE        +  where 0 = sum(<generator object test_anchor_placement.<locals>.<genexpr> at 0x702daeaab5e0>)\n\n/tmp/pr411-R2-work/bench-274-mutation/test_anchor_placement.py:44: AssertionError\n=============================== warnings summary ===============================\n../../../../tmp/pr411-R2-work/bench-274-mutation/test_anchor_placement.py:10\n  /tmp/pr411-R2-work/bench-274-mutation/test_anchor_placement.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    pytestmark = pytest.mark.research\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED ../../../../tmp/pr411-R2-work/bench-274-mutation/test_anchor_placement.py::test_anchor_placement\n1 failed, 1 warning in 0.23s",
+ "metrics": [
+  {
+   "gap": -0.4724556489262371,
+   "neutral": -0.0010764262648008023
+  },
+  {
+   "gap": -0.4815509693558474,
+   "neutral": 0.0032485110990795314
+  },
+  {
+   "gap": -0.4871150219987429,
+   "neutral": 0.02377093462992979
+  },
+  {
+   "gap": -0.488095238095238,
+   "neutral": -0.01575230852797388
+  },
+  {
+   "gap": -0.4867394695787831,
+   "neutral": -0.0016273393002441024
+  }
+ ],
+ "notes": "One replacement in a temporary copy: 'LABEL_WEIGHT = 0.75' -> 'LABEL_WEIGHT = 0.25'.",
+ "pr": 274,
+ "pr_head_sha": "410c93cea20f2887f5b69cd936c07940acae1757",
+ "repo_sha": "bc527fb19a2054fe3b22b8b73c992bcc5ab6c757",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "started_at": "2026-12-01T16:33:23.216728+00:00",
+ "test_file": "research/toys/R2/test_anchor_placement.py",
+ "test_file_sha256": "470a1f43b6c1aa84abd90e50a6cbac1cd03a69d78a312221151b0417a54e18d6",
+ "variant": "mutation",
+ "wall_seconds": 1.027,
+ "workstream": "R2"
+}

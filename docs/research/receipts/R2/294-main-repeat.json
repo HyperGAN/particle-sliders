@@ -1,0 +1,79 @@
+{
+ "command": "cd /tmp/pr411-R2-work/main && env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R2/research/toys/R2 nice -n 10 timeout 1800 /tmp/pr411-R2-work/env-main/bin/python -m pytest -q -s packages/particle-sliders-core/tests/test_visualjev_surface_audit.py -p no:cacheprovider -p replay_metrics --junitxml=/tmp/pr411-R2-work/294-main-repeat.xml --r2-metrics=/tmp/pr411-R2-work/294-main-repeat.metrics",
+ "env": {
+  "core": "0.15.5",
+  "device": "cpu",
+  "head_core_pin": "0.9.5",
+  "host": "pop-os",
+  "main_pin": "0.12.0",
+  "numpy": "1.26.4",
+  "particlegan": "0.12.0",
+  "pytest": "9.1.1",
+  "python": "3.11.17",
+  "reported_particlegan": "0.10.1",
+  "torch": "2.14.1+cu130"
+ },
+ "exit_code": 0,
+ "junit": {
+  "errors": 0,
+  "failures": 0,
+  "skipped": 0,
+  "tests": 3
+ },
+ "kind": "main",
+ "log_sha256": "9b226e568965ddc2aa442da7a50c4ceba983584a9fba1c3a1e416caebec529d1",
+ "log_tail": "...\n3 passed in 12.39s",
+ "metrics": {
+  "[\"run_seed\", [0], {}]": {
+   "a": 0.465178254586987,
+   "a_blind": 0.5821715668692634,
+   "b": 0.2492038826807833,
+   "blind": 0.0,
+   "rand": 0.1635,
+   "s_star": 2.0,
+   "specific": 0.6965,
+   "uni_dev": 0.368,
+   "uni_eval": 0.352,
+   "uni_xfer": 0.343
+  },
+  "[\"run_seed\", [1], {}]": {
+   "a": 0.468671091315179,
+   "a_blind": 0.5883594081886635,
+   "b": 0.25085708345341123,
+   "blind": 0.0,
+   "rand": 0.1615,
+   "s_star": 2.0,
+   "specific": 0.7135,
+   "uni_dev": 0.395,
+   "uni_eval": 0.3515,
+   "uni_xfer": 0.352
+  },
+  "[\"run_seed\", [2], {}]": {
+   "a": 0.471511246662078,
+   "a_blind": 0.5903693821067391,
+   "b": 0.2534794179196686,
+   "blind": 0.0,
+   "rand": 0.1535,
+   "s_star": 2.0,
+   "specific": 0.722,
+   "uni_dev": 0.358,
+   "uni_eval": 0.3595,
+   "uni_xfer": 0.3525
+  }
+ },
+ "notes": "",
+ "pr": 294,
+ "pr_head_sha": "822475387249c1806511ba8c99c8ddc0cc137282",
+ "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "started_at": "2026-12-01T15:54:20.581360+00:00",
+ "test_file": "packages/particle-sliders-core/tests/test_visualjev_surface_audit.py",
+ "test_file_sha256": "e5f3b74b8d90a87c6f21a3f6eac796e1fc492c51b615a6f9f8b4588564f03fb5",
+ "variant": "main-repeat",
+ "wall_seconds": 18.314,
+ "workstream": "R2"
+}

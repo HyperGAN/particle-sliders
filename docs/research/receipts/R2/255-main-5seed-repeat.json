@@ -1,0 +1,341 @@
+{
+ "command": "cd /tmp/pr411-R2-work/main && env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R2/research/toys/R2 nice -n 10 timeout 1800 /tmp/pr411-R2-work/env-main/bin/python -m pytest -q -s packages/particle-sliders-core/tests/test_calibrated_decision_rewards.py -p no:cacheprovider -p replay_metrics --junitxml=/tmp/pr411-R2-work/255-main-5seed-repeat.xml --r2-metrics=/tmp/pr411-R2-work/255-main-5seed-repeat.metrics",
+ "env": {
+  "core": "0.15.5",
+  "device": "cpu",
+  "head_core_pin": "0.10.1",
+  "host": "pop-os",
+  "main_pin": "0.12.0",
+  "numpy": "1.26.4",
+  "particlegan": "0.12.0",
+  "pytest": "9.1.1",
+  "python": "3.11.17",
+  "reported_particlegan": "0.10.1",
+  "torch": "2.14.1+cu130"
+ },
+ "exit_code": 1,
+ "junit": {
+  "errors": 0,
+  "failures": 2,
+  "skipped": 0,
+  "tests": 3
+ },
+ "kind": "main",
+ "log_sha256": "a9b266a6780ce0b7e2e26b01075bd781d4554dfdb375a6d001dad47ba6fdc18f",
+ "log_tail": "                e = r[dist][\"ece\"]\n                # Trap guard: the raw judge must be genuinely\n                # miscalibrated (paper: 0.141) on both pools.\n                assert e[\"raw\"] > 0.075, (\n                    f\"seed {seed} {dist}: raw ECE {e['raw']:.3f} -- \"\n                    f\"the planted distortion did not miscalibrate\")\n                # The paper's recipe roughly halves ECE (paper ratio\n                # 0.52); debiasing + calibration beats calibration\n                # alone and debiasing alone.\n>               assert e[\"full\"] < 0.65 * e[\"raw\"], (\n                    f\"seed {seed} {dist}: full ECE {e['full']:.3f} vs \"\n                    f\"raw {e['raw']:.3f}\")\nE               AssertionError: seed 3 in: full ECE 0.060 vs raw 0.087\nE               assert 0.05954525298574311 < (0.65 * 0.08677593727813741)\n\npackages/particle-sliders-core/tests/test_calibrated_decision_rewards.py:268: AssertionError\n_________ test_calibrated_judge_overconfident_where_base_mostly_fails __________\n\n    def test_calibrated_judge_overconfident_where_base_mostly_fails():\n        _empf_recipe()\n        for seed in (0, 1, 2, 3, 4):\n            r = run_seed(seed)\n            over_fail = r[\"fail\"][\"bias\"][\"full\"]\n            over_in = r[\"in\"][\"bias\"][\"full\"]\n            # Boundary (paper): on the mostly-fail slice the calibrated\n            # judge is materially overconfident, far more than on the\n            # mixed slice it was calibrated on -- the Platt map cannot\n            # remove the localised low-p* distortion.\n            assert r[\"fail\"][\"emp\"] < 0.2, (\n                f\"seed {seed}: fail-slice rate {r['fail']['emp']:.3f}\")\n>           assert over_fail > 0.07, (\n                f\"seed {seed}: fail overconfidence {over_fail:.3f}\")\nE           AssertionError: seed 3: fail overconfidence 0.052\nE           assert 0.05166491082941918 > 0.07\n\npackages/particle-sliders-core/tests/test_calibrated_decision_rewards.py:316: AssertionError\n=========================== short test summary info ============================\nFAILED packages/particle-sliders-core/tests/test_calibrated_decision_rewards.py::test_debiased_calibrated_judge_halves_ece\nFAILED packages/particle-sliders-core/tests/test_calibrated_decision_rewards.py::test_calibrated_judge_overconfident_where_base_mostly_fails\n2 failed, 1 passed in 8.55s",
+ "metrics": {
+  "[\"run_seed\", [0], {}]": {
+   "fail": {
+    "bias": {
+     "cal": 0.13612145053364777,
+     "deb": 0.027984059525143712,
+     "full": 0.09173225059104301,
+     "raw": 0.027957034252906354
+    },
+    "ece": {
+     "cal": 0.13763464214768387,
+     "deb": 0.045299695984141485,
+     "full": 0.09996737335837705,
+     "raw": 0.06305827685287607
+    },
+    "emp": 0.122,
+    "flip_cal": 0.00875,
+    "flip_full": 0.0,
+    "flip_raw": 0.00775,
+    "gap_raw": 0.13985669736083844
+   },
+   "in": {
+    "bias": {
+     "cal": 0.01537687145081168,
+     "deb": 0.005640376715130291,
+     "full": 0.008534913262057797,
+     "raw": 0.0049157829824578725
+    },
+    "ece": {
+     "cal": 0.030333106594584835,
+     "deb": 0.0850122422414619,
+     "full": 0.037629356056359295,
+     "raw": 0.09022706339008006
+    },
+    "emp": 0.50375,
+    "flip_cal": 0.11475,
+    "flip_full": 0.0,
+    "flip_raw": 0.11375,
+    "gap_raw": 0.13544652489478176
+   },
+   "shift": {
+    "bias": {
+     "cal": 0.017834542972598455,
+     "deb": 0.05777552245449791,
+     "full": 0.030747547940546238,
+     "raw": 0.05610433642309676
+    },
+    "ece": {
+     "cal": 0.021991636677460145,
+     "deb": 0.09291315741457001,
+     "full": 0.0489862757307629,
+     "raw": 0.09747674495745
+    },
+    "emp": 0.6485,
+    "flip_cal": 0.08975,
+    "flip_full": 0.0,
+    "flip_raw": 0.089,
+    "gap_raw": 0.12293193396859409
+   }
+  },
+  "[\"run_seed\", [1], {}]": {
+   "fail": {
+    "bias": {
+     "cal": 0.15799618962365425,
+     "deb": 0.022207155199044343,
+     "full": 0.10078989617151585,
+     "raw": 0.022828666813189513
+    },
+    "ece": {
+     "cal": 0.16407192329935696,
+     "deb": 0.03854602616018073,
+     "full": 0.10684017222187323,
+     "raw": 0.07229197488969685
+    },
+    "emp": 0.128,
+    "flip_cal": 0.004,
+    "flip_full": 0.0,
+    "flip_raw": 0.006,
+    "gap_raw": 0.14008461726879942
+   },
+   "in": {
+    "bias": {
+     "cal": -0.04411432579122815,
+     "deb": 0.002713567743543366,
+     "full": -0.05000076752621513,
+     "raw": 0.0036587693272450705
+    },
+    "ece": {
+     "cal": 0.06078773887765582,
+     "deb": 0.08578390640672089,
+     "full": 0.05399403395751238,
+     "raw": 0.0917679088233294
+    },
+    "emp": 0.51075,
+    "flip_cal": 0.1275,
+    "flip_full": 0.0,
+    "flip_raw": 0.123,
+    "gap_raw": 0.13525416316838443
+   },
+   "shift": {
+    "bias": {
+     "cal": -0.06994952816259359,
+     "deb": 0.06168617074878957,
+     "full": -0.04694272801056154,
+     "raw": 0.062117644889811974
+    },
+    "ece": {
+     "cal": 0.07269121391478565,
+     "deb": 0.09549143176126816,
+     "full": 0.04807723775447455,
+     "raw": 0.10394251620285584
+    },
+    "emp": 0.64575,
+    "flip_cal": 0.10125,
+    "flip_full": 0.0,
+    "flip_raw": 0.0905,
+    "gap_raw": 0.12288263673527305
+   }
+  },
+  "[\"run_seed\", [2], {}]": {
+   "fail": {
+    "bias": {
+     "cal": 0.1109363899799668,
+     "deb": 0.031101212523614502,
+     "full": 0.09734393286251886,
+     "raw": 0.03139831420301459
+    },
+    "ece": {
+     "cal": 0.11595217980766633,
+     "deb": 0.04339676950648828,
+     "full": 0.10354318937837736,
+     "raw": 0.06673786782574294
+    },
+    "emp": 0.12075,
+    "flip_cal": 0.00525,
+    "flip_full": 0.0,
+    "flip_raw": 0.0095,
+    "gap_raw": 0.13966919720090845
+   },
+   "in": {
+    "bias": {
+     "cal": -0.03806224022545707,
+     "deb": -0.006716951192196952,
+     "full": -0.043597394471756756,
+     "raw": -0.006329217144258048
+    },
+    "ece": {
+     "cal": 0.047212901119702666,
+     "deb": 0.09206958700514781,
+     "full": 0.04359739447175672,
+     "raw": 0.09657267452872652
+    },
+    "emp": 0.51175,
+    "flip_cal": 0.12475,
+    "flip_full": 0.0,
+    "flip_raw": 0.13025,
+    "gap_raw": 0.13592115429781976
+   },
+   "shift": {
+    "bias": {
+     "cal": -0.021062600366476558,
+     "deb": 0.06145656439312874,
+     "full": -0.020733751629392283,
+     "raw": 0.060876738528678254
+    },
+    "ece": {
+     "cal": 0.0427055505409541,
+     "deb": 0.08132164331503397,
+     "full": 0.02643843297597096,
+     "raw": 0.08166053485463619
+    },
+    "emp": 0.64025,
+    "flip_cal": 0.0975,
+    "flip_full": 0.0,
+    "flip_raw": 0.08725,
+    "gap_raw": 0.12364285944163478
+   }
+  },
+  "[\"run_seed\", [3], {}]": {
+   "fail": {
+    "bias": {
+     "cal": 0.09187378942866439,
+     "deb": 0.023135829853678208,
+     "full": 0.05166491082941918,
+     "raw": 0.024302667732739786
+    },
+    "ece": {
+     "cal": 0.09908464971640239,
+     "deb": 0.045099098351817565,
+     "full": 0.06495316993417984,
+     "raw": 0.0649663720838298
+    },
+    "emp": 0.1275,
+    "flip_cal": 0.004,
+    "flip_full": 0.0,
+    "flip_raw": 0.00575,
+    "gap_raw": 0.1396992809675641
+   },
+   "in": {
+    "bias": {
+     "cal": -0.010481077335683486,
+     "deb": -0.00032630580070125426,
+     "full": -0.010485195634524658,
+     "raw": 0.0005233606085570663
+    },
+    "ece": {
+     "cal": 0.040927515877083744,
+     "deb": 0.08406590302084452,
+     "full": 0.05954525298574311,
+     "raw": 0.08677593727813741
+    },
+    "emp": 0.51325,
+    "flip_cal": 0.1205,
+    "flip_full": 0.0,
+    "flip_raw": 0.123,
+    "gap_raw": 0.13522784633917803
+   },
+   "shift": {
+    "bias": {
+     "cal": 0.00824794137735485,
+     "deb": 0.05423359543620654,
+     "full": 0.02871959825127235,
+     "raw": 0.05403263614712972
+    },
+    "ece": {
+     "cal": 0.03809125697646212,
+     "deb": 0.09176654843006773,
+     "full": 0.06199206262571448,
+     "raw": 0.09582887768973226
+    },
+    "emp": 0.65575,
+    "flip_cal": 0.0825,
+    "flip_full": 0.0,
+    "flip_raw": 0.08375,
+    "gap_raw": 0.12324651936344301
+   }
+  },
+  "[\"run_seed\", [4], {}]": {
+   "fail": {
+    "bias": {
+     "cal": 0.217283468740612,
+     "deb": 0.02858413677938179,
+     "full": 0.18499424926219132,
+     "raw": 0.02830600595266833
+    },
+    "ece": {
+     "cal": 0.2175228615945589,
+     "deb": 0.04114150765007239,
+     "full": 0.18555477520808286,
+     "raw": 0.055807127425953854
+    },
+    "emp": 0.122,
+    "flip_cal": 0.0145,
+    "flip_full": 0.0,
+    "flip_raw": 0.00725,
+    "gap_raw": 0.13967836851111584
+   },
+   "in": {
+    "bias": {
+     "cal": 0.05815216780720489,
+     "deb": 0.01739631211786763,
+     "full": 0.053876731006011425,
+     "raw": 0.017774012214513912
+    },
+    "ece": {
+     "cal": 0.0637719848361573,
+     "deb": 0.07356018798265557,
+     "full": 0.05488713350829205,
+     "raw": 0.08099299812784015
+    },
+    "emp": 0.486,
+    "flip_cal": 0.128,
+    "flip_full": 0.0,
+    "flip_raw": 0.12275,
+    "gap_raw": 0.1350188182496153
+   },
+   "shift": {
+    "bias": {
+     "cal": 0.011592376221179923,
+     "deb": 0.05348303963323342,
+     "full": 0.02163719818261578,
+     "raw": 0.05386585739678684
+    },
+    "ece": {
+     "cal": 0.03407300333809307,
+     "deb": 0.09064647826647576,
+     "full": 0.04114296241883361,
+     "raw": 0.09535420262371701
+    },
+    "emp": 0.6565,
+    "flip_cal": 0.0695,
+    "flip_full": 0.0,
+    "flip_raw": 0.08325,
+    "gap_raw": 0.12256683092874988
+   }
+  }
+ },
+ "notes": "",
+ "pr": 255,
+ "pr_head_sha": "817215d2b67b4160818eaf7b77606666564ccdf5",
+ "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "seeds_widened_from": 3,
+ "started_at": "2026-12-01T15:23:44.625223+00:00",
+ "test_file": "packages/particle-sliders-core/tests/test_calibrated_decision_rewards.py",
+ "test_file_sha256": "57b0b21b709fce30b0a2f98405e2a72182bd70b56ba740ad7e9b51791fabc6c6",
+ "variant": "main-5seed-repeat",
+ "wall_seconds": 12.636,
+ "workstream": "R2"
+}

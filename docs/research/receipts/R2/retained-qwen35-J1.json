@@ -1,0 +1,44 @@
+{
+  "check": "J1",
+  "command": "python research/toys/R2/retained/audit.py qwen35 --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R2/qwen35-particle-sliders --output docs/research/receipts/R2",
+  "exit_code": 0,
+  "files_read": 3,
+  "input_scope": {
+    "collections": [
+      {
+        "canonical_sha256": "0b42bf699a7c83f365de74a224a9433338d39566f28f5f3df1ca8ece11949509",
+        "file": "vibe-validation-20261117/qwen35-native-vibe-v2/collection/collection.json",
+        "matches_251": false,
+        "rounds": 4,
+        "sides": {
+          "neutral": 16,
+          "positive": 16
+        }
+      },
+      {
+        "canonical_sha256": "12a71591fc980706f46a980ac384a5593bd87c1b28be1f46cb0f0bc4cd510c01",
+        "file": "vibe-validation-20261117/qwen35-native-vibe-v3/collection/collection.json",
+        "matches_251": true,
+        "rounds": 4,
+        "sides": {
+          "neutral": 16,
+          "positive": 16
+        }
+      }
+    ]
+  },
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "1b54c123142bf0da82524860d416cb86e2e9c9742688dd721be9c5d4b25e32c2",
+  "metrics": {
+    "groups": []
+  },
+  "notes": "Product commit identifies inspected checkout. Historical runs bind by their own hashed inputs. No network or model calls.",
+  "pr": null,
+  "product_commit": "2e93dfd3f3e46f824ebb5efbfb9c7f00d9f1dc2a",
+  "product_repo": "https://github.com/HyperGAN/qwen35-particle-sliders.git",
+  "relative_paths_and_file_bytes_manifest_sha256": "4844c7062ef4d642118bcfabb64190834728e23e9194d4108ff5b5e087accb54",
+  "repo_sha": "2e93dfd3f3e46f824ebb5efbfb9c7f00d9f1dc2a",
+  "verified_media_set_sha256": "2f1e366b9d1a22b059d7c9440e7f9ed0c6597db6bac66ad1f53741b85cf3e9cf",
+  "workstream": "R2"
+}

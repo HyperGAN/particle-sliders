@@ -1,0 +1,136 @@
+{
+ "command": "cd /tmp/pr411-R2-work/main && env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R2/research/toys/R2 nice -n 10 timeout 1800 /tmp/pr411-R2-work/env-main/bin/python -m pytest -q -s packages/particle-sliders-core/tests/test_scoring_topology.py -p no:cacheprovider -p replay_metrics --junitxml=/tmp/pr411-R2-work/259-main-5seed-repeat.xml --r2-metrics=/tmp/pr411-R2-work/259-main-5seed-repeat.metrics",
+ "env": {
+  "core": "0.15.5",
+  "device": "cpu",
+  "head_core_pin": "0.11.0",
+  "host": "pop-os",
+  "main_pin": "0.12.0",
+  "numpy": "1.26.4",
+  "particlegan": "0.12.0",
+  "pytest": "9.1.1",
+  "python": "3.11.17",
+  "reported_particlegan": "0.10.1",
+  "torch": "2.14.1+cu130"
+ },
+ "exit_code": 0,
+ "junit": {
+  "errors": 0,
+  "failures": 0,
+  "skipped": 0,
+  "tests": 4
+ },
+ "kind": "main",
+ "log_sha256": "387a44a313681984dbdc87577667c2b52c00cf4726ff4f864cb75a89998a5985",
+ "log_tail": "....\n4 passed in 8.82s",
+ "metrics": {
+  "[\"run_seed\", [0, 0.0], {}]": {
+   "coarse": 0.025577499999999996,
+   "coarse2": 0.050942499999999995,
+   "narrow": 0.019867500000000024,
+   "shifted": 2.5601482739334714e-17
+  },
+  "[\"run_seed\", [0, 0.25], {}]": {
+   "coarse": 0.02556749999999999,
+   "coarse2": 0.0509375,
+   "narrow": 0.06465749999999998,
+   "shifted": 0.027012499999999984
+  },
+  "[\"run_seed\", [0, 0.5], {}]": {
+   "coarse": 0.025714999999999995,
+   "coarse2": 0.05141,
+   "narrow": 0.12373000000000002,
+   "shifted": 0.054024999999999976
+  },
+  "[\"run_seed\", [1, 0.0], {}]": {
+   "coarse": 0.025534999999999995,
+   "coarse2": 0.052165,
+   "narrow": 0.01939500000000002,
+   "shifted": 2.6817523895994457e-17
+  },
+  "[\"run_seed\", [1, 0.25], {}]": {
+   "coarse": 0.02561749999999999,
+   "coarse2": 0.0521475,
+   "narrow": 0.06481999999999999,
+   "shifted": 0.026914999999999984
+  },
+  "[\"run_seed\", [1, 0.5], {}]": {
+   "coarse": 0.025472499999999995,
+   "coarse2": 0.0522175,
+   "narrow": 0.12363750000000001,
+   "shifted": 0.053812499999999985
+  },
+  "[\"run_seed\", [2, 0.0], {}]": {
+   "coarse": 0.025832499999999994,
+   "coarse2": 0.051832500000000004,
+   "narrow": 0.019510000000000027,
+   "shifted": 2.5712071360928233e-17
+  },
+  "[\"run_seed\", [2, 0.25], {}]": {
+   "coarse": 0.025794999999999995,
+   "coarse2": 0.051755,
+   "narrow": 0.06473249999999998,
+   "shifted": 0.02652749999999998
+  },
+  "[\"run_seed\", [2, 0.5], {}]": {
+   "coarse": 0.025759999999999995,
+   "coarse2": 0.05177000000000001,
+   "narrow": 0.12416250000000001,
+   "shifted": 0.05330249999999998
+  },
+  "[\"run_seed\", [3, 0.0], {}]": {
+   "coarse": 0.025432499999999997,
+   "coarse2": 0.0517475,
+   "narrow": 0.019717500000000023,
+   "shifted": 2.5841741940757503e-17
+  },
+  "[\"run_seed\", [3, 0.25], {}]": {
+   "coarse": 0.025904999999999994,
+   "coarse2": 0.051235,
+   "narrow": 0.06545249999999998,
+   "shifted": 0.028077499999999988
+  },
+  "[\"run_seed\", [3, 0.5], {}]": {
+   "coarse": 0.026044999999999995,
+   "coarse2": 0.050905,
+   "narrow": 0.12595250000000002,
+   "shifted": 0.05620249999999999
+  },
+  "[\"run_seed\", [4, 0.0], {}]": {
+   "coarse": 0.025659999999999995,
+   "coarse2": 0.051935,
+   "narrow": 0.02014250000000003,
+   "shifted": 2.5808348513844947e-17
+  },
+  "[\"run_seed\", [4, 0.25], {}]": {
+   "coarse": 0.025809999999999993,
+   "coarse2": 0.051949999999999996,
+   "narrow": 0.06565,
+   "shifted": 0.027264999999999987
+  },
+  "[\"run_seed\", [4, 0.5], {}]": {
+   "coarse": 0.025802499999999996,
+   "coarse2": 0.0516975,
+   "narrow": 0.12580500000000003,
+   "shifted": 0.05445499999999998
+  }
+ },
+ "notes": "",
+ "pr": 259,
+ "pr_head_sha": "4a670d19e37fa55f99dd97b53b0d2b15742d84c5",
+ "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "seeds_widened_from": 3,
+ "started_at": "2026-12-01T15:24:59.939819+00:00",
+ "test_file": "packages/particle-sliders-core/tests/test_scoring_topology.py",
+ "test_file_sha256": "4861746b52e68906656df0815ee14bba75d1a10bae884586953e28df832ad73e",
+ "variant": "main-5seed-repeat",
+ "wall_seconds": 17.347,
+ "workstream": "R2"
+}

@@ -1,0 +1,48 @@
+{
+  "check": "J1",
+  "command": "python research/toys/R2/retained/audit.py illustrious --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R2/illustrious-xl-particle-sliders --output docs/research/receipts/R2",
+  "exit_code": 0,
+  "files_read": 4902,
+  "input_scope": {
+    "collections": [],
+    "image_trial": {
+      "attempts": 56,
+      "conflicting_output_references_excluded": 0,
+      "cutoff_source": "21c16926d13d99966f530188508fffc5870d48d0 image_workflow.py (local launch source)",
+      "historical_cutoff": 0.35,
+      "kept": 17
+    }
+  },
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "799b4f03064fa4f6f1c1f002fbbadb28d3304049b1c626793e6a6b13c712fd3d",
+  "metrics": {
+    "groups": [
+      {
+        "ambiguous_pairs_excluded": 0,
+        "bootstrap95": [
+          0.019285395408163264,
+          0.02713105867346939
+        ],
+        "crossing_at_half": 0.0,
+        "endpoint_digest": "84ebbc0aa7d8dd1d5ab375acca5fc9b5c4c5250f58e3672fe7090033c8f73f9b",
+        "mean_gap": 0.02334183673469388,
+        "median_gap": 0.012500000000000002,
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 196,
+        "passes": false,
+        "question_digest": "139eb697130c9832b5cbc140db8527d4e7fda1ecd89ea0723db63e7bfa2f85d9",
+        "role": "repeat",
+        "state_digest": "324a6dcaa9cfe4575cadc75b3f3022bc07c20ec104738fec60106fda5fb88309"
+      }
+    ]
+  },
+  "notes": "Product commit identifies inspected checkout. Historical runs bind by their own hashed inputs. No network or model calls.",
+  "pr": null,
+  "product_commit": "636b10fe050aaefba789b56cbdc1ead124c94576",
+  "product_repo": "https://github.com/HyperGAN/illustrious-xl-particle-sliders.git",
+  "relative_paths_and_file_bytes_manifest_sha256": "382de9d79df77ca7a27797605a19e9f107ceebb54d871dd93f56899fda6bd827",
+  "repo_sha": "636b10fe050aaefba789b56cbdc1ead124c94576",
+  "verified_media_set_sha256": "01fadc0d91c9229e5271f15fca89dda035415ceca1fd94cda8dae56c3dbf8f56",
+  "workstream": "R2"
+}
