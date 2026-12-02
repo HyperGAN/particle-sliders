@@ -9,6 +9,46 @@ from particle_sliders_vibe import text_workflow as flow
 from particle_sliders_vibe.text_model import token_gain
 
 
+def test_text_fit_flushes_optimizer_metrics_before_each_progress_update(tmp_path):
+    import json
+    from contextlib import nullcontext
+
+    import torch
+    from particle_sliders_vibe import text_model
+    from particle_sliders.backends import PreparedResponse, ResponseRow
+
+    adapter = torch.nn.Linear(4, 4, bias=False)
+    adapter.particles = torch.nn.Parameter(torch.zeros(8, 4))
+    adapter.names = adapter.branches = ()
+    host = SimpleNamespace(
+        device="cpu", identity={"model": "inkling-2-mini"}, new_adapter=lambda _: adapter,
+        mixer=SimpleNamespace(scales=lambda _: nullcontext()),
+        tower=SimpleNamespace(layers=[], gradient_checkpointing_enable=lambda **kw: None,
+                              gradient_checkpointing_disable=lambda: None),
+        response=lambda value: adapter(value) + adapter.particles.mean(0),
+    )
+    rows = []
+    for value in torch.eye(4).split(1):
+        row = ResponseRow(value, value + .25, None, value)
+        rows.append(PreparedResponse(row, value + .25, value))
+
+    updates = []
+
+    def progress(step, total):
+        history = [json.loads(line) for line in (tmp_path / "metrics.jsonl").read_text().splitlines()]
+        assert [row["step"] for row in history] == list(range(1, step + 1))
+        latest = history[-1]
+        assert all(isinstance(latest[k], float) for k in ("g_loss", "d_loss", "d_pen"))
+        assert latest["seconds"] * latest["steps_per_second"] == pytest.approx(1)
+        updates.append(step)
+
+    checkpoints = []
+    text_model.fit(host, rows, tmp_path / "trained.safetensors", steps=8, horizon=8,
+                   progress=progress, check_output=checkpoints.append)
+    assert updates == list(range(1, 9))
+    assert checkpoints == [2, 4, 6, 8]
+
+
 def test_qualification_retries_missing_slots_and_requires_intact_replies(
     tmp_path, monkeypatch
 ):

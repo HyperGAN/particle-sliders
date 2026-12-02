@@ -7,6 +7,7 @@ from importlib.metadata import version
 import math
 import json
 from pathlib import Path
+from time import perf_counter
 
 import torch
 from torch import nn
@@ -429,16 +430,23 @@ def fit(
             stack.callback(setattr, block, "training", block.training)
             block.training = True
         stack.enter_context(host.mixer.scales({"training": 1.0}))
+        path = Path(destination)
+        metrics = stack.enter_context(path.with_name("metrics.jsonl").open("w", encoding="utf-8"))
         for step in range(1, steps + 1):
             check_resources()
-            game.step()
+            started = perf_counter()
+            row = game.step()
+            seconds = perf_counter() - started
+            if seconds > 0:
+                row.update(seconds=seconds, steps_per_second=1 / seconds)
+            metrics.write(json.dumps(row, allow_nan=False) + "\n")
+            metrics.flush()
+            progress(step, steps)
             if step % max(1, steps // 4) == 0 or step == steps:
-                path = Path(destination)
                 checkpoint = (
                     path if step == steps else path.with_name(f"raw-{step}.safetensors")
                 )
                 meta = save_raw(checkpoint)
-                progress(step, steps)
                 if check_output is not None:
                     with ExitStack() as inference:
                         for block in host.tower.layers:
