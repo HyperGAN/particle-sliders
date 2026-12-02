@@ -1,0 +1,45 @@
+{
+  "workstream": "W0",
+  "pr": 373,
+  "kind": "head",
+  "command": "python docs/research/receipts/W0/replay.py 373 --sync-head 4f3ffe1edac4c20fbcc8fd1fd1cf553cc869e358",
+  "repo_sha": "9d7402de8551f85f609f9baa9b5ea835fc07b1cb",
+  "pr_head_sha": "4f3ffe1edac4c20fbcc8fd1fd1cf553cc869e358",
+  "test_file": "docs/research/receipts/W0/replay.py",
+  "env": {
+    "python": "3.11.17",
+    "git": "git version 2.53.0",
+    "torch": null,
+    "particlegan": null,
+    "device": "cpu",
+    "host": "pop-os"
+  },
+  "seeds": [],
+  "exit_code": 0,
+  "wall_seconds": 21.817,
+  "junit": null,
+  "metrics": {
+    "a1": [
+      321,
+      378,
+      383,
+      387
+    ],
+    "ahead": 0,
+    "behind": 137,
+    "clean_prs": 119,
+    "develop_pins": [
+      "0.14.2",
+      "particlegan==0.9.5"
+    ],
+    "main_pins": [
+      "0.15.5",
+      "particlegan==0.12.0"
+    ],
+    "merge_tree": "1e3c190d84ae7b980984188ad47212a69176dc2e"
+  },
+  "log_sha256": "f847c4119c1356e9f09d1eecd5f8b87c22c9d11c64b06a9990e071a4a6626aee",
+  "log_tail": "{\"a1\": [321, 378, 383, 387], \"ahead\": 0, \"behind\": 137, \"clean_prs\": 119, \"develop_pins\": [\"0.14.2\", \"particlegan==0.9.5\"], \"main_pins\": [\"0.15.5\", \"particlegan==0.12.0\"], \"merge_tree\": \"1e3c190d84ae7b980984188ad47212a69176dc2e\"}",
+  "started_at": "2026-12-01T15:49:42Z",
+  "notes": "Final operational replay after the merge of #440 restored the entire pinned main tree. The original and intermediate measurements remain available. The scientific and default-suite reference stays at d15f2aee."
+}

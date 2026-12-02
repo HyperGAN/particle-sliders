@@ -1,0 +1,52 @@
+{
+  "workstream": "W0",
+  "pr": 335,
+  "kind": "head",
+  "command": "python docs/research/receipts/W0/replay.py 335",
+  "repo_sha": "bf14be5ded778175f9818b1bbec9b00f52a07068",
+  "pr_head_sha": "cc642acb55c3db5826222fd494539fe1944a4fa0",
+  "test_file": "docs/research/receipts/W0/replay.py",
+  "env": {
+    "python": "3.11.17",
+    "git": "git version 2.53.0",
+    "torch": null,
+    "particlegan": null,
+    "device": "cpu",
+    "host": "pop-os"
+  },
+  "seeds": [],
+  "exit_code": 0,
+  "wall_seconds": 0.76,
+  "junit": null,
+  "metrics": {
+    "adoption": "885e3c0074affa8de4ccd182a36c5a431459ea4f",
+    "base": "35de639882d8d27ab6b45f543b728be9e6681c28",
+    "base_pins": [
+      "0.15.2",
+      "particlegan==0.11.1"
+    ],
+    "conflicts": [
+      "packages/particle-sliders-core/COMPATIBILITY.md",
+      "packages/particle-sliders-core/CONDITIONAL-ENGINE-CONTRACT.md",
+      "packages/particle-sliders-core/README.md",
+      "packages/particle-sliders-core/SHARED-CORE-BOUNDARY.md",
+      "packages/particle-sliders-core/pyproject.toml",
+      "packages/particle-sliders-core/src/particle_sliders/__init__.py"
+    ],
+    "head_pins": [
+      "0.15.3",
+      "particlegan==0.12.0"
+    ],
+    "identical_at_adoption": 19,
+    "main_pins": [
+      "0.15.5",
+      "particlegan==0.12.0"
+    ],
+    "matches": {},
+    "products_scanned": 28
+  },
+  "log_sha256": "82a6d0eb317bffd9ef169150761959d792085d75f2a87bb4768238dcf3edbe8f",
+  "log_tail": "{\"adoption\": \"885e3c0074affa8de4ccd182a36c5a431459ea4f\", \"base\": \"35de639882d8d27ab6b45f543b728be9e6681c28\", \"base_pins\": [\"0.15.2\", \"particlegan==0.11.1\"], \"conflicts\": [\"packages/particle-sliders-core/COMPATIBILITY.md\", \"packages/particle-sliders-core/CONDITIONAL-ENGINE-CONTRACT.md\", \"packages/particle-sliders-core/README.md\", \"packages/particle-sliders-core/SHARED-CORE-BOUNDARY.md\", \"packages/particle-sliders-core/pyproject.toml\", \"packages/particle-sliders-core/src/particle_sliders/__init__.py\"], \"head_pins\": [\"0.15.3\", \"particlegan==0.12.0\"], \"identical_at_adoption\": 19, \"main_pins\": [\"0.15.5\", \"particlegan==0.12.0\"], \"matches\": {}, \"products_scanned\": 28}",
+  "started_at": "2026-12-01T15:22:39Z",
+  "notes": "Deterministic Git inspection at the recorded object IDs. The repo_sha contains the replay and both input tables. The PR head is the subject of the measurement. No model execution."
+}
