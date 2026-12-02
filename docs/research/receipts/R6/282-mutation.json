@@ -1,0 +1,105 @@
+{
+  "workstream": "R6",
+  "pr": 282,
+  "kind": "mutation",
+  "command": "cd /ml2/particlesliders-working/pr411-goals/R6 && cp -R /ml2/particlesliders-working/pr411-goals/R6/research/toys/R6 /tmp/goal-R6/solver-logs/282-mutation/fixture && python -c 'from pathlib import Path;p=Path('\"'\"'/tmp/goal-R6/solver-logs/282-mutation/fixture/test_receiver_anchor_fit.py'\"'\"');p.write_text(p.read_text().replace('\"'\"'edit = -2 * torch.outer'\"'\"','\"'\"'edit = 0 * torch.outer'\"'\"'))' && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 RESEARCH_METRICS_DIR=/tmp/goal-R6/solver-logs/282-mutation/metrics nice -n 10 taskset -c 5 timeout 120 /tmp/goal-R6/env-main/bin/python -m pytest -q -s /tmp/goal-R6/solver-logs/282-mutation/fixture/test_receiver_anchor_fit.py -p no:cacheprovider --junitxml=/tmp/goal-R6/solver-logs/282-mutation.xml",
+  "repo_sha": "7c4d79526944208c67132b8e81ab4d378adcf469",
+  "pr_head_sha": "d1f1396ca233d30a5f0df1ae9a8c2a35215801a5",
+  "test_file": "research/toys/R6/test_receiver_anchor_fit.py",
+  "env": {
+    "python": "3.11.17",
+    "device": "cpu",
+    "host": "pop-os",
+    "torch": "2.14.1+cu130",
+    "particlegan": "0.12.0",
+    "particle-sliders-core": "0.15.5",
+    "pytest": "9.1.1",
+    "numpy": "1.26.4",
+    "scipy": "1.16.0"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "exit_code": 1,
+  "wall_seconds": 24.855,
+  "junit": {
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "per_seed": [
+      {
+        "seed": 0,
+        "base": 0.6126359892742755,
+        "receiver": 0.6126359892742755,
+        "no_depth_difference": 0.0,
+        "untouched_difference": 0.0
+      },
+      {
+        "seed": 1,
+        "base": 0.8244760183918404,
+        "receiver": 0.8244760183918404,
+        "no_depth_difference": 0.0,
+        "untouched_difference": 0.0
+      },
+      {
+        "seed": 2,
+        "base": 0.30212778669847673,
+        "receiver": 0.30212778669847673,
+        "no_depth_difference": 0.0,
+        "untouched_difference": 0.0
+      },
+      {
+        "seed": 3,
+        "base": 0.7101587638772882,
+        "receiver": 0.7101587638772882,
+        "no_depth_difference": 0.0,
+        "untouched_difference": 0.0
+      },
+      {
+        "seed": 4,
+        "base": 0.8507525404334269,
+        "receiver": 0.8507525404334269,
+        "no_depth_difference": 0.0,
+        "untouched_difference": 0.0
+      }
+    ]
+  },
+  "log_sha256": "7863cd50e764289d0e0cbdceb3959581ef157b5ff823195a565ac8b540d4b51c",
+  "log_tail": [
+    "F",
+    "=================================== FAILURES ===================================",
+    "______________________________ test_receiver_fit _______________________________",
+    "",
+    "    def test_receiver_fit():",
+    "        rows = [compare(seed) for seed in SEEDS]",
+    "        record(\"R6-282\", rows)",
+    "        assert max(r[\"no_depth_difference\"] for r in rows) <= NO_DEPTH_TOLERANCE",
+    ">       assert sum(r[\"receiver\"] - r[\"base\"] >= MIN_IMPROVEMENT for r in rows) >= MIN_WINS",
+    "E       assert 0 >= 4",
+    "E        +  where 0 = sum(<generator object test_receiver_fit.<locals>.<genexpr> at 0x7d7db0f09620>)",
+    "",
+    "/tmp/goal-R6/solver-logs/282-mutation/fixture/test_receiver_anchor_fit.py:64: AssertionError",
+    "=============================== warnings summary ===============================",
+    "../../../../tmp/goal-R6/solver-logs/282-mutation/fixture/test_receiver_anchor_fit.py:9",
+    "  /tmp/goal-R6/solver-logs/282-mutation/fixture/test_receiver_anchor_fit.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html",
+    "    pytestmark = pytest.mark.research",
+    "",
+    "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+    "=========================== short test summary info ============================",
+    "FAILED ../../../../tmp/goal-R6/solver-logs/282-mutation/fixture/test_receiver_anchor_fit.py::test_receiver_fit",
+    "1 failed, 1 warning in 10.22s"
+  ],
+  "started_at": "2026-12-01T15:28:06.194280+00:00",
+  "mutation": {
+    "file": "test_receiver_anchor_fit.py",
+    "before": "edit = -2 * torch.outer",
+    "after": "edit = 0 * torch.outer"
+  }
+}
