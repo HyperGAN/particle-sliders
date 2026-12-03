@@ -195,6 +195,17 @@ def test_zero_gain_and_inconclusive_trials_never_select_a_strength(tmp_path, mon
     assert chosen == 2.0 and max(alpha for alpha, _ in trials) == 2.0
 
 
+def test_effect_only_qualification_keeps_integrity_separate(tmp_path):
+    reader = flow.Reader(tmp_path, "gold light", effect_only=True)
+    baseline = {"effect": .25, "broken": None, "structure": {"status": "pass"}}
+    reader.single = lambda _: {"effect": .2, "broken": None, "structure": {"status": "pass"}}
+    measured = reader.measure({}, {}, baseline)
+    assert measured["status"] == "pass" and measured["case"] == pytest.approx(-.05)
+    reader.single = lambda _: {"effect": .9, "broken": None, "structure": {"status": "fail"}}
+    broken = reader.measure({}, {}, baseline)
+    assert broken["status"] == "fail" and broken["case"] is None
+
+
 def test_scene_fields_mix_positive_and_explicit_even_when_they_cancel(tmp_path):
     import torch
     from particle_sliders_vibe.image_run import pin

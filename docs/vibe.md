@@ -51,6 +51,8 @@ Use the **same saved RAW** for every probe and keep the matched renders, judgmen
 
 An image host with `compare_schedules` enabled supplies the native interval widths in execution order. The image workflow measures constant, early, and late schedules on the same search cases, freezes the winning gains before held-out scoring, and saves the effective per-step strengths in `use.json`. A host can set `max_alpha` to bound the search to the strengths its sampler can apply.
 
+For fresh runs with `effect_only` enabled, the strength score is the equal-case mean of judged effect ON minus OFF. Structural failure remains a separate decision. The teacher collection retains its matched-scene and teacher admission checks.
+
 Anima's unattended Final Boss, 1990s Anime and Visually Appealing Character studies freeze each recipe's rates and RAW first, then search one constant alpha applied to all ten denoising steps. For 1990s Anime and Visually Appealing Character, select alpha by the mean matched gain in the intended effect. [Anima study protocol](https://github.com/HyperGAN/anima-particle-sliders/blob/main/VIBE.md#rate-and-checkpoint-selection)
 
 **Anima Final Boss.** Choose alpha and rank the board by the **working Boss score**. The goal is one intact final boss in the original scene. Once the character reads as a final boss, greater intensity earns no extra credit. Record signed Boss gain as a diagnostic and leave likeness to the original person out of the score.

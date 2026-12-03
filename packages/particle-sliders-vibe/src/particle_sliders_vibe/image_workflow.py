@@ -173,6 +173,7 @@ def sheet(examples, path, *, product, vibe, alpha):
 def panel_cases(run, reader, split, *, attempts=None, record=None):
     attempts = {} if attempts is None else attempts
     cases, off, baselines = {}, {}, {}
+    effect_only = getattr(reader, "effect_only", False)
     for scene in run.grid[split]:
         key = scene["id"]
         history = attempts.setdefault(key, {})
@@ -186,12 +187,12 @@ def panel_cases(run, reader, split, *, attempts=None, record=None):
             else:
                 ref = run.image(scene["neutral"], seed)
                 baseline = None
-            if baseline is None or _unmeasured_baseline(baseline):
+            if baseline is None or _unmeasured_baseline(baseline, effect_only=effect_only):
                 baseline = reader.single(ref)
                 history[slot] = dict(image=ref, reading=baseline)
                 if record is not None:
                     record(attempts)
-            if _unmeasured_baseline(baseline):
+            if _unmeasured_baseline(baseline, effect_only=effect_only):
                 raise RuntimeError(
                     f"Unmeasured {split} baseline for {key}; resume to retry its saved image"
                 )
@@ -199,8 +200,7 @@ def panel_cases(run, reader, split, *, attempts=None, record=None):
                 baseline["structure"]["status"] == "pass"
                 and baseline["effect"] is not None
                 and baseline["effect"] <= 0.5
-                and baseline["broken"] is not None
-                and baseline["broken"] < 0.5
+                and (effect_only or baseline["broken"] is not None and baseline["broken"] < 0.5)
             ):
                 cases[key] = dict(prompt=scene["neutral"], seed=seed)
                 off[key], baselines[key] = ref, baseline
@@ -210,10 +210,11 @@ def panel_cases(run, reader, split, *, attempts=None, record=None):
     return cases, off, baselines
 
 
-def _unmeasured_baseline(baseline):
+def _unmeasured_baseline(baseline, *, effect_only=False):
     structure = baseline["structure"]
+    missing = baseline.get("effect") is None or (not effect_only and baseline.get("broken") is None)
     return (structure["status"] == "unmeasured" and not ambiguous_structure(structure)
-            or structure["status"] == "pass" and None in (baseline["effect"], baseline["broken"]))
+            or structure["status"] == "pass" and missing)
 
 
 def search(run, reader, raw, cases, off, baselines, *, max_alpha=5.0, gains=None, allow_no_gain=False):
@@ -259,7 +260,7 @@ def finish(run, *, measure=True):
     teachers = collect(run)
     shards = [capture(run, s) for _, s in sorted(teachers["kept"].items())]
     write_json(run.root / "targets" / "index.json", dict(teachers=digest(teachers), shards=shards))
-    reader = Reader(run.root, run.vibe, run.provider)
+    reader = Reader(run.root, run.vibe, run.provider, effect_only=run.host.profile.get("effect_only", False))
     raw = train(run, shards, reader)
     torch.cuda.empty_cache()
     run.host.attach(raw["path"])
