@@ -54,11 +54,12 @@ def needs_panel_reading(row):
 
 
 class Reader:
-    def __init__(self, root, phrase, provider=None):
+    def __init__(self, root, phrase, provider=None, *, effect_only=False):
         self.root = Path(root) / "readings"
         self.root.mkdir(parents=True, exist_ok=True)
         self.asked = image_questions.build(phrase)
         self.provider = provider
+        self.effect_only = effect_only
 
     def decide(self, images, model, state, questions):
         if self.provider is not None:
@@ -143,7 +144,7 @@ class Reader:
         effect = self.ask([raw], "effect")
         integrity = check(self, raw)
         readings = []
-        if effect is not None and integrity["status"] == "pass":
+        if not self.effect_only and effect is not None and integrity["status"] == "pass":
             for pieces in ws.tiles(ref["path"]):
                 values = [self.decide([piece], ws.MODEL, ws.STATE, ws.QUESTIONS) for piece in pieces]
                 if any(v is None for v in values):
@@ -158,7 +159,10 @@ class Reader:
         broken, off_broken = candidate["broken"], baseline["broken"]
         status = "fail" if "fail" in states else "unmeasured"
         score = quality = None
-        if states == ["pass", "pass"] and None not in (before, after, broken, off_broken):
+        if self.effect_only and states == ["pass", "pass"] and None not in (before, after):
+            status = "pass"
+            score = after - before
+        elif not self.effect_only and states == ["pass", "pass"] and None not in (before, after, broken, off_broken):
             matched = self.ask([raw_image(off), raw_image(on)], "pair")
             if matched is not None:
                 quality = min(

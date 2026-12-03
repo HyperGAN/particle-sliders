@@ -47,9 +47,12 @@ class ImageRun:
             self.identity = dict(binding, grid=self.grid, grid_sha256=digest(self.grid))
             write_json(path, self.identity)
 
-    def image_request(self, prompt, seed, *, raw=None, strength=0.):
-        return dict(model=self.host.runtime.identity, profile=self.host.profile, prompt=prompt,
-                    seed=seed, raw=raw, strength=strength)
+    def image_request(self, prompt, seed, *, raw=None, strength=0., step_gains=None):
+        request = dict(model=self.host.runtime.identity, profile=self.host.profile, prompt=prompt,
+                       seed=seed, raw=raw, strength=strength)
+        if step_gains is not None:
+            request["step_gains"] = list(step_gains)
+        return request
 
     def verify_render(self, ref, request):
         path = self.root / "images" / (digest(request) + ".png")
@@ -58,8 +61,8 @@ class ImageRun:
                 or read_json(receipt) != dict(request=request, image=ref) or pin(path) != ref):
             raise ValueError("saved native image differs from its request or render receipt")
 
-    def image(self, prompt, seed, *, raw=None, strength=0.):
-        cfg = self.image_request(prompt, seed, raw=raw, strength=strength)
+    def image(self, prompt, seed, *, raw=None, strength=0., step_gains=None):
+        cfg = self.image_request(prompt, seed, raw=raw, strength=strength, step_gains=step_gains)
         path = self.root / "images" / (digest(cfg) + ".png")
         receipt = path.with_suffix(".json")
         if receipt.exists():
@@ -68,7 +71,7 @@ class ImageRun:
                 raise ValueError("cached native image differs from its receipt")
             return saved["image"]
         path.parent.mkdir(exist_ok=True)
-        image = self.host.render(prompt, seed, strength)
+        image = self.host.render(prompt, seed, strength, **({"gains": step_gains} if step_gains is not None else {}))
         temporary = path.with_suffix(f".{uuid4().hex}.pending")
         image.save(temporary, format="PNG")
         os.replace(temporary, path)
@@ -76,7 +79,15 @@ class ImageRun:
         write_json(receipt, dict(request=cfg, image=result))
         return result
 
+    def prepare_scenes(self, scenes):
+        prepare = getattr(self.host, "prepare_prompts", None)
+        if prepare is not None:
+            prompts = [scene["neutral"] for scene in scenes]
+            prompts.extend(t[key] for scene in scenes for t in scene["treatments"] for key in ("positive", "explicit"))
+            prepare(prompts)
+
     def candidates(self, scene, attempt):
+        self.prepare_scenes([scene])
         seed = scene["seed"] + 104729 * attempt
         return dict(scene=scene["id"], seed=seed, attempt=attempt,
                     neutral=self.image(scene["neutral"], seed),
