@@ -15,16 +15,16 @@ from test_conditional_engine import fixture, equal
 
 def test_explicit_release_manifest_and_public_export():
     import particle_sliders
-    assert PG_VERSION == '0.12.0'
-    assert PG_SOURCE_PROFILE == 'release-0.12.0'
+    assert PG_VERSION == '0.16.0'
+    assert PG_SOURCE_PROFILE == 'release-0.16.0'
     assert particle_sliders.ConditionalParticleGAN is ConditionalParticleGAN
-    assert engine._released_sources() == 'd7316460186c1f51feeebb6ce866ef7f2e6bd734465ca92ad6b0846083c38e28'
-    assert engine_options({'pg_version': '0.12.0'}) == dict(pg_source_profile=PG_SOURCE_PROFILE, penalty_input_domain='auto')
+    assert engine._released_sources() == 'd817b672d2978b6a3d5ef82f2decf4b987cabbe4bbd1566fe352579544468c13'
+    assert engine_options({'pg_version': '0.16.0'}) == dict(pg_source_profile=PG_SOURCE_PROFILE, penalty_input_domain='auto')
 
 
 def test_default_game_resolves_upstream_recipe_without_hidden_decay_or_ema(monkeypatch):
+    from particlegan.recipes import DEFAULT_RECIPE
     from particle_sliders.lifecycle import EMA
-    from particle_sliders.optimizer_policy import configure_dense_profile
 
     calls = []
     original = engine.get_recipe
@@ -34,11 +34,11 @@ def test_default_game_resolves_upstream_recipe_without_hidden_decay_or_ema(monke
         return original(name, **options)
 
     monkeypatch.setattr(engine, 'get_recipe', resolve)
-    game = fixture()
-    assert len(calls) == 1 and calls[0][0] == 'bispf_optimized'
+    game = fixture(use_default=True)
+    assert len(calls) == 1 and calls[0][0] == DEFAULT_RECIPE == 'unified_v17'
     name, options = calls[0]
-    resolved, _ = configure_dense_profile(original(name, **options))
-    assert asdict(game.recipe) == asdict(resolved)
+    assert options['ema_decay'] == 0.0
+    assert asdict(game.recipe) == asdict(original(name, **options))
     assert game.recipe.ema_decay == 0
     assert EMA(game.network).values is None
     rates = [[group['lr'] for group in optimizer.param_groups]
@@ -56,6 +56,7 @@ def test_default_game_resolves_upstream_recipe_without_hidden_decay_or_ema(monke
 @pytest.mark.parametrize('options', [
     dict(pg_version='0.11.0'), dict(pg_source_profile='release-0.11.0'),
     dict(pg_version='0.11.2'), dict(pg_source_profile='release'),
+    dict(pg_version='0.12.0'), dict(pg_source_profile='release-0.12.0'),
     dict(pg_source_profile='alz-continuous-v1'),
 ])
 def test_no_version_or_overlay_fallback_before_factory(options):
@@ -69,12 +70,12 @@ def test_no_version_or_overlay_fallback_before_factory(options):
         engine_options(options)
 
 
-@pytest.mark.parametrize('installed', ['0.11.0', '0.11.2'])
+@pytest.mark.parametrize('installed', ['0.11.0', '0.11.2', '0.12.0'])
 def test_installed_wrong_version_refused_before_factory(monkeypatch, installed):
     original = metadata.version
     monkeypatch.setattr(metadata, 'version', lambda name: installed if name == 'particlegan' else original(name))
     contract = Backend('cpu', Capabilities('adapter_gan', False), lambda options: pytest.fail('allocated'), lambda options: None)
-    with pytest.raises(BackendUnavailable, match='0.12.0'):
+    with pytest.raises(BackendUnavailable, match='0.16.0'):
         contract.open(SessionConfig('cpu', 'new093'))
 
 
@@ -82,7 +83,8 @@ def test_old_version_and_source_receipts_cannot_rebind():
     game = fixture()
     game.step()
     before = game.state_dict()
-    for key, wrong in [('pg_version', '0.11.0'), ('pg_source_profile', 'release'), ('pg_sources_sha256', 'other')]:
+    for key, wrong in [('pg_version', '0.12.0'), ('pg_source_profile', 'release-0.12.0'),
+                       ('pg_sources_sha256', 'other')]:
         packet = deepcopy(before)
         packet['config'][key] = wrong
         with pytest.raises(ValueError, match='mismatch'):

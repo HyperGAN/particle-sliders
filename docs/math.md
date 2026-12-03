@@ -83,8 +83,12 @@ reconstruction, or distillation term in the training loss.
 
 ## 3. Alternate critic and adapter updates
 
-For the default `bispf_optimized` recipe, ParticleGAN 0.11.1 supplies a
-Sinkhorn-relativistic loss. Let $r_i=D_\phi(x_{r,i},c_i)$ and
+Fresh conditional games use the upstream Unified v17 formulation.
+Its stock loss, critic penalty, prior regularizer and optimizer come from the
+[pinned ParticleGAN release](https://github.com/HyperGAN/ParticleGAN/releases/tag/v0.16.0).
+
+The explicit `bispf_optimized` preset uses a Sinkhorn-relativistic loss.
+Let $r_i=D_\phi(x_{r,i},c_i)$ and
 $f_j=D_\phi(x_{f,j},c_j)$ be the raw logits in a batch of size $B$.
 The upstream Sinkhorn coupling gives weights $\Pi_{ij}$. Its reported
 adversarial loss values are
