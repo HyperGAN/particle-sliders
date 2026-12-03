@@ -49,6 +49,42 @@ renders and reuses completed ones. Use `--measure` to print the qualification su
 Earlier character-specific runs keep their original artifacts. Resuming their
 directory writes this protocol under `scene-v2/`.
 
+## Train and replay a music vibe
+
+Install this add-on in a current native [Music3](https://github.com/HyperGAN/music3-particle-sliders)
+or [YuE2](https://github.com/HyperGAN/yue2-particle-sliders) runtime. Use the product's
+pinned checkpoint and waveform decoder. Put the local loader options in a JSON file
+and make FFmpeg and `NANOGPT_API_KEY` available.
+
+```sh
+particle-music-vibe train --model minimax-music3 --options music3.json \
+  --vibe 'Intimate piano with clearly articulated notes' --out runs/intimate-piano
+particle-music-vibe replay --model minimax-music3 --options music3.json \
+  --outcome runs/intimate-piano/outcome.json --out reference.mp3
+```
+
+The writer proposes new lyrics, a neutral caption and three treatments for each
+teaching song. The native sampler holds the lyrics, seed and duration fixed.
+Gemini 4 Argon judges the actual stereo excerpts for audible effect, severe
+damage and contradictory lyrics, then compares eligible treatments with their
+matched baseline. The winning caption, seed, audio hashes and readings bind the
+native responses. The product fits a RAW adapter with ParticleGAN 0.16.0 and
+compares its checkpoints at strength 1 on the same development songs.
+
+The trainer compares strengths within the native `[0, 1]` range and reserves one
+before rendering the confirmation panel. A confirmed result includes the RAW
+checkpoint, scalar strength, held-out OFF and ON MP3s, and a byte-verified native
+replay. `leaderboard.md` links the matched samples, and `outcome.json` binds them
+to the artifact. A weak effect, broken sample or missing reading keeps the run
+from producing a confirmed result. [Shared vibe protocol](../../docs/vibe.md)
+
+Rerun the same command and output directory to reuse its writer, render and
+judgment receipts and resume the last FULL checkpoint. An explicit provider
+failure can be retried with the same request ID. An interrupted provider call
+with an unknown outcome stays pending until reconciled. After reconciling it,
+pass `--retry-pending`. To extend collection, increase `--max-attempts` with the
+other settings fixed.
+
 ## Train and sample a text vibe
 
 Install the `text` extra in a CUDA environment. For Glimmer, install both
