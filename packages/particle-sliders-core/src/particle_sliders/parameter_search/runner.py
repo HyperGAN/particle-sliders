@@ -1,5 +1,5 @@
 """One-executor, resumable search. Evidence is published before any nomination."""
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from dataclasses import asdict
 import fcntl
 import hashlib
@@ -394,8 +394,16 @@ class Run:
             checkpoint = self.root / cp['path']
             if file_hash(checkpoint) != cp['sha256']:
                 raise ValueError('full checkpoint checksum differs before resume')
-        active = self.open_trial(parameters, seed, cohort, checkpoint=checkpoint)
-        try:
+        with self.trial_outcome(row), ExitStack() as owners:
+            def open_at(path):
+                owners.close()
+                if guard is not None:
+                    guard.require_resume()
+                trial = self.open_trial(parameters, seed, cohort, checkpoint=path)
+                owners.callback(trial.close)
+                return trial
+
+            active = open_at(checkpoint)
             self.verify(active, parameters)
             if checkpoint is not None and (active.completed_steps != int(row['latest']) or active.state_digest() != cp['state_sha256']):
                 raise ValueError('restored state/counter differs from retained full checkpoint')
@@ -413,11 +421,7 @@ class Run:
                     self._guarded_update(active, parameters, guard)
                     self.checkpoint(active, row, directory)
                 first = row['checkpoints']['1']
-                active.close()
-                if guard is not None:
-                    guard.require_resume()
-                active = self.open_trial(parameters, seed, cohort,
-                                           checkpoint=self.root / row['checkpoints']['0']['path'])
+                active = open_at(self.root / row['checkpoints']['0']['path'])
                 self._guarded_update(active, parameters, guard)
                 if active.state_digest() != first['state_sha256']:
                     raise ValueError('full checkpoint one-update exact replay failed')
@@ -430,11 +434,7 @@ class Run:
                 # Later rungs have already run: restore the requested common
                 # budget for cached evaluation, never compare different steps.
                 # Its checkpoint is probed/selected below before evaluation.
-                active.close()
-                if guard is not None:
-                    guard.require_resume()
-                active = self.open_trial(parameters, seed, cohort,
-                    checkpoint=self.root / row['checkpoints'][str(budget)]['path'])
+                active = open_at(self.root / row['checkpoints'][str(budget)]['path'])
             while active.completed_steps < budget:
                 self._guarded_update(active, parameters, guard)
                 if active.completed_steps % self.config['resources']['checkpoint_every'] == 0:
@@ -461,15 +461,19 @@ class Run:
                         raise ValueError('export advanced training/native/RNG state')
                     row['exports'][path.name] = dict(path=str(path.relative_to(self.root)), sha256=file_hash(path))
             self.resources()
-            row['outcome'] = 'completed'
-            row.pop('failure', None)
-            self.persist()
             return primary
+
+    @contextmanager
+    def trial_outcome(self, row):
+        """A rung is complete only after its exports and trial cleanup succeed."""
+        try:
+            yield
         except BaseException as exc:
             self.record_trial_failure(row, exc)
             raise
-        finally:
-            active.close()
+        row['outcome'] = 'completed'
+        row.pop('failure', None)
+        self.persist()
 
     def record_trial_failure(self, row, exc):
         if isinstance(exc, CandidateFailure):
