@@ -63,16 +63,15 @@ participates, its regularizer. The response error constructs the game;
 **training does not minimize a separately added MSE loss**.
 
 One update trains the critic, then trains the adapter through the frozen critic.
-The frozen native base and teacher are outside the optimizers. See
-[the math guide](docs/math.md) for the default Sinkhorn-relativistic loss,
-conditioning, optional particle bank, and the distinction between the training
-objective and the search metric.
+The frozen native base and teacher are outside the optimizers. The math guide
+describes the conditioned game, optional particle bank and finished-output
+evaluation. [Training equations](docs/math.md)
 
 ## Shared core
 
-Current core **0.15.5** requires Python 3.11+, PyTorch 2.6–2.x and exact
-**`particlegan==0.12.0`**. Products pin reviewed source commits and retain their
-own compatible native environments.
+Current core **0.16.0** requires Python 3.11+, PyTorch 2.13–2.x and exact
+**`particlegan==0.16.0`**. Fresh conditional training uses Unified v17.
+Products pin reviewed source commits and retain their own compatible native environments.
 
 ```sh
 # From this repository; product setup instructions live in the links above.

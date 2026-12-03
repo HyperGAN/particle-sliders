@@ -33,7 +33,7 @@ def cpu_only():
     torch.set_num_threads(before)
 
 
-def session(particles=True, render=True):
+def session(particles=True, render=True, **engine_options):
     with torch.random.fork_rng():
         torch.manual_seed(9)
         @contextmanager
@@ -49,7 +49,8 @@ def session(particles=True, render=True):
             torch.ones(1, 2, 10, 10), timestep=torch.tensor(500.))) for _ in range(4)]
         critic = FieldCritic(2, 3, width=4)
         game = ConditionalParticleGAN(response, rows, critic, conditions=torch.ones(4, 3),
-            particles=network.particles if particles else None, total_steps=4, batch_size=2)
+            particles=network.particles if particles else None, total_steps=4, batch_size=2,
+            **engine_options)
         closed = []
         def draw(**kwargs):
             return game.backend.generated(game.rows[0]).clone()

@@ -20,7 +20,7 @@ from particlegan import init as pg_init
 
 __all__ = ["ComponentInitialization", "InitializationReceipt", "initialize_fresh_components"]
 
-_ADMITTED_INIT_SHA256 = "3534ff23efa413cdf8b4125b91e0d30671d873b3e2958547d4e744b750454b9b"
+_ADMITTED_INIT_SHA256 = "251dd041951c579a82bcaa5f8c83ba1e465e89abb99a939a153f753c314dddfc"
 _MARKER = "_particle_sliders_fresh_initialization_sha256"
 _METHODS = {"keep", "deterministic_orthogonal", "sample_distributions_v1",
             "xavier_uniform_zero_bias_v1", "identity_linear_v1"}
@@ -140,8 +140,8 @@ def initialize_fresh_components(
         raise ValueError("components require nonempty names and ComponentInitialization values")
     version = metadata.version("particlegan")
     pg_source = _source(pg_init.__file__)
-    if version != "0.12.0" or pg_source["sha256"] != _ADMITTED_INIT_SHA256:
-        raise ValueError("this helper admits the recorded ParticleGAN 0.12.0 initializer source only")
+    if version != "0.16.0" or pg_source["sha256"] != _ADMITTED_INIT_SHA256:
+        raise ValueError("this helper admits the recorded ParticleGAN 0.16.0 initializer source only")
 
     # Validate ownership globally, including KEEP/frozen parameters and buffers.
     seen_modules, seen_parameters, storages, buffers = set(), set(), set(), set()

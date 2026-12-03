@@ -3,7 +3,7 @@
 # still needs its own runtime (see the product repositories linked in docs/products.md). Tests
 # that need the music workstation (its app package, pinned Music 3
 # Diffusers build or local campaign files) skip elsewhere.
-torch>=2.6,<3
+torch>=2.13,<3
 numpy
 scipy
 pyyaml

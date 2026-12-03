@@ -1,6 +1,6 @@
-"""Conditional native-response GAN using released ParticleGAN 0.12.0 components.
+"""Conditional native-response GAN using released ParticleGAN 0.16.0 components.
 
-This is the version-neutral shared engine of the core 0.15 line. It admits only
+This is the version-neutral shared engine of the core. It admits only
 the exact ParticleGAN release named by ``engine_release.json`` and refuses every
 other installed release or source profile.
 
@@ -23,14 +23,16 @@ import torch
 from torch import nn
 from particlegan import get_recipe, scale_learning_rates
 from particlegan.optim.constraint_geometry import constraint_geometry_backward
+from particlegan.recipes import DEFAULT_RECIPE
+from particlegan.training import bind_formulation_records
 from .optimizer_policy import configure_dense_profile, optimizer_diagnostics
 from .restoration import _RESTORATION_FAILED, _restore_all, native_cleanup, _rng_devices
 
-PG_VERSION = '0.12.0'
-PG_SOURCE_PROFILE = 'release-0.12.0'
+PG_VERSION = '0.16.0'
+PG_SOURCE_PROFILE = 'release-0.16.0'
 # Exact published wheel and immutable release-tag source identity.
-PG_WHEEL_SHA256 = '8ae6ea792d61f7d3e0a6d19b90cd403b50b7eba54d6c5bac48e09324eeac418d'
-PG_SOURCE_COMMIT = '3256a05867688ab7ec0e5b4f50354c14d6972e6f'
+PG_WHEEL_SHA256 = 'cd67048585fe310838982784bf3ef78a486d83038373927a01d37e2eeb3814e6'
+PG_SOURCE_COMMIT = '0ee34a042146c8cfda9e0200783870b6b33eee83'
 _DOMAIN_PAIRS = ((PG_SOURCE_PROFILE, 'auto'), (PG_SOURCE_PROFILE, 'continuous'))
 
 
@@ -56,7 +58,7 @@ def validate_engine_domain(response_shape, *, response_domain,
 
     This never installs a package, applies a patch or reshapes a response.
     Callers declare native geometry and pass this explicitly versioned profile
-    into ConditionalParticleGAN. Released PG0.12.0 accepts explicit continuous vectors
+    into ConditionalParticleGAN. Released PG0.16.0 accepts explicit continuous vectors
     of any width; automatic dispatch retains its shape gates.
     """
     if version('particlegan') != PG_VERSION:
@@ -74,7 +76,7 @@ def validate_engine_domain(response_shape, *, response_domain,
     elif response_domain == 'continuous_packed':
         if len(shape) != 3 or penalty_input_domain != 'auto':
             raise ValueError('continuous_packed requires genuine native rank3 shape on release auto profile')
-        # PG0.12.0 itself selects its rank>=3/image penalty branch. Preserve
+        # PG0.16.0 itself selects its rank>=3/image penalty branch. Preserve
         # that official law without recasting token axes as spatial geometry.
         resolved = 'image'
     elif response_domain == 'continuous_vector':
@@ -309,18 +311,23 @@ class ConditionalParticleGAN:
 
     def __init__(self, backend, prepared_rows, critic, *, conditions=None, particles=None,
                  response_domain='continuous_field', response_scale=1.0,
-                 preset='bispf_optimized', batch_size=2, seed=7, total_steps=100,
+                 preset=DEFAULT_RECIPE, batch_size=2, seed=7, total_steps=100,
                  sigma=1.0, recipe_overrides=None, sampling='balanced',
-                 optimizer_dense_profile='auto',
+                 optimizer_dense_profile=None,
                  pg_source_profile=PG_SOURCE_PROFILE, penalty_input_domain='auto'):
         if version('particlegan') != PG_VERSION:
             raise RuntimeError('ConditionalParticleGAN requires particlegan==' + PG_VERSION + ' with an exact admitted source profile')
         if (pg_source_profile, penalty_input_domain) not in _DOMAIN_PAIRS:
             raise ValueError('PG source profile and declared penalty domain must be an explicitly qualified pair')
-        if preset not in ('bispf_optimized', 'bispf', 'empf'):
-            raise ValueError('only explicitly selected public BISPF and EMPF presets are admitted')
-        if preset == 'empf' and optimizer_dense_profile != 'recipe':
-            raise ValueError('EMPF requires the stock recipe optimizer profile')
+        if preset not in (DEFAULT_RECIPE, 'bispf_optimized', 'bispf', 'empf'):
+            raise ValueError('select the upstream default or an explicit BISPF or EMPF preset')
+        if preset == DEFAULT_RECIPE and optimizer_dense_profile is None:
+            optimizer_dense_profile = 'recipe'
+        recipe_owned = preset in (DEFAULT_RECIPE, 'empf')
+        if recipe_owned and optimizer_dense_profile != 'recipe':
+            raise ValueError(f'{preset} requires the stock recipe optimizer profile')
+        if optimizer_dense_profile is None:
+            optimizer_dense_profile = 'auto'
         if type(batch_size) is not int or not 2 <= batch_size <= 512:
             raise ValueError('batch_size must be an integer in [2,512]')
         if type(total_steps) is not int or total_steps < 1:
@@ -367,7 +374,7 @@ class ConditionalParticleGAN:
             raise ValueError('conditions tensor or lazy provider.conditions(indices) is required')
         self.response_domain, self.response_scale = response_domain, float(response_scale)
         self.batch_size, self.sigma = batch_size, float(sigma)
-        # Preserve the authoritative PG0.12.0 research recipe's declared precision.
+        # Preserve the authoritative PG0.16.0 research recipe's declared precision.
         # This native host executes FP32 leaves without GANTrainer autocast; bind
         # that separately below instead of rewriting the public recipe.
         options = dict(batch_size=batch_size, total_steps=total_steps)
@@ -390,8 +397,9 @@ class ConditionalParticleGAN:
         if set(overrides) - allowed:
             raise ValueError('unsupported recipe overrides: ' + str(sorted(set(overrides) - allowed)))
         options.update(overrides)
-        self.recipe = get_recipe(preset, **options)
-        if preset == 'empf':
+        # The upstream Recipe uses numeric zero for disabled weight EMA.
+        self.recipe = get_recipe(preset, ema_decay=0.0, **options)
+        if recipe_owned:
             self.optimizer_policy = dict(requested='recipe', resolved=self.recipe.optimizer_dense_profile)
         else:
             self.recipe, self.optimizer_policy = configure_dense_profile(self.recipe, optimizer_dense_profile)
@@ -400,10 +408,8 @@ class ConditionalParticleGAN:
         penalty_options = {'input_domain': 'continuous'} if penalty_input_domain == 'continuous' else {}
         self.penalty = self.recipe.make_critic_penalty(self.opt_d, collect_stats=True, **penalty_options)
         self.spread = self.recipe.make_prior_regularizer(prior=self.prior) if self.prior else None
-        if preset == 'empf':
-            from particlegan.empf import bind_empf_record
-
-            bind_empf_record(self.opt_d.record, self.loss, self.spread)
+        if recipe_owned:
+            bind_formulation_records(self.recipe, self.opt_d, self.loss, self.spread, generator=self.network)
         self._check_optimizer_ownership(trainables, d_parameters)
         self.base_lrs = [[g['lr'] for g in opt.param_groups] for opt in (self.opt_g, self.opt_d)]
         self.streams = {name: torch.Generator().manual_seed(seed + offset)
@@ -563,7 +569,7 @@ class ConditionalParticleGAN:
             self.opt_d.zero_grad(set_to_none=True)
             self.critic.requires_grad_(False)
             g_fake = g_real + (generated - g_target) / self.response_scale
-            if self.recipe.effective_critic_formulation == 'empf':
+            if hasattr(self.opt_g, 'bind_origin_sample'):
                 self.opt_g.bind_origin_sample(g_fake)
             g_adv = self.loss.g_loss(self.critic(g_fake, g_condition), self.critic(g_real, g_condition))
             if not g_adv.requires_grad:

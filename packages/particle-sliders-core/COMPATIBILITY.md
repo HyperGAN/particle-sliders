@@ -1,11 +1,11 @@
 # ParticleGAN compatibility
 
-Core 0.15.5 runs on the published `particlegan==0.12.0` wheel. The shared
+Core 0.16.0 runs on the published `particlegan==0.16.0` wheel. The shared
 engine is `particle_sliders.engine` (`ConditionalParticleGAN`,
 `validate_engine_domain`, `engine_options`). Its `engine_release.json` manifest
 binds the installed ParticleGAN Python files to wheel SHA-256
-`8ae6ea792d61f7d3e0a6d19b90cd403b50b7eba54d6c5bac48e09324eeac418d` and
-release commit `3256a05867688ab7ec0e5b4f50354c14d6972e6f`. The engine checks
+`cd67048585fe310838982784bf3ef78a486d83038373927a01d37e2eeb3814e6` and
+release commit `0ee34a042146c8cfda9e0200783870b6b33eee83`. The engine checks
 the version, source profile and file hashes before opening a model. After
 installing PyTorch and NumPy, install the verified wheel with
 `pip install --no-deps --require-hashes -r requirements-engine.txt`.
@@ -19,21 +19,23 @@ reinterpreted as categorical. The default `auto` setting retains its width gates
 Image/field responses continue using `auto`. Old unreleased continuous overlays
 are not aliases for this release.
 
-The shared engine calls `get_recipe()` for fresh runs. ParticleGAN 0.12.0 rejects
+The shared engine calls `get_recipe()` for fresh runs. ParticleGAN 0.16.0 rejects
 bare/partial `Recipe(...)`; the existing optimizer-profile helper passes complete
 recipe fields through dataclass replacement. Public losses, penalties, prior
 regularizers and optimizer mathematics remain upstream.
 
-## ParticleGAN 0.12.0
+## ParticleGAN 0.16.0
 
-Upstream selects Unified v12 when a caller omits the recipe. The conditional
-slider engine selects its recipe explicitly. Use `bispf_optimized` for the
-existing default or `preset="empf", optimizer_dense_profile="recipe"` for stock EMPF.
-[ParticleGAN release](https://github.com/HyperGAN/ParticleGAN/releases/tag/v0.12.0)
+Fresh conditional training uses the upstream Unified v17 recipe and its own
+optimizer profile. The host supplies native paired responses and a routed bank
+when the product owns one. Session configuration keeps `ema_decay=None` and
+the upstream recipe receives its numeric disable value. Explicit BISPF and EMPF
+presets remain available for their named comparisons.
+[ParticleGAN release](https://github.com/HyperGAN/ParticleGAN/releases/tag/v0.16.0)
 
 ## Checkpoints and earlier core lines
 
-Core 0.15.x is a fresh training cohort. The engine checkpoint schema is
+Core 0.16.0 is a fresh training cohort. The engine checkpoint schema is
 `conditional-engine-v1` (adapter export: `conditional-engine-adapter-v1`), and
 the signature binds the source hash of `particle_sliders.engine`. Resume and
 load adapter exports with their original core source and ParticleGAN pins,
