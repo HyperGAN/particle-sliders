@@ -22,7 +22,8 @@ WRITER = "google/gemini-flash-latest"
 JUDGE = "google/gemini-4-argon"
 RATE = 16000
 CHANNELS = 2
-MAX_SECONDS = 6
+DEFAULT_SECONDS = 12
+MAX_SECONDS = 30
 
 EFFECT = (
     "Score from 0 to 4. 0 means absent or opposite to the requested effect. "
@@ -76,6 +77,10 @@ def wav_bytes(pcm):
     return output.getvalue()
 
 
+class ShortAudio(ValueError):
+    pass
+
+
 def pcm_audio(path, seconds):
     ffmpeg = which("ffmpeg")
     if not ffmpeg:
@@ -105,7 +110,7 @@ def pcm_audio(path, seconds):
         check=True,
     ).stdout
     if len(pcm) < RATE * CHANNELS * 2 * (seconds - 0.25):
-        raise ValueError("The native sample is shorter than the judging interval")
+        raise ShortAudio("The native sample is shorter than the judging interval")
     return pcm
 
 

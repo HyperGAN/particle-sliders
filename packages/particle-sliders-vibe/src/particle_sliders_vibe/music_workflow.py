@@ -18,10 +18,12 @@ from . import (
     write_json,
 )
 from .music_judge import (
+    DEFAULT_SECONDS,
     JUDGE,
     MAX_SECONDS,
     WRITER,
     MusicJudge,
+    ShortAudio,
     completion_json,
     nano_request,
     pcm_audio,
@@ -40,7 +42,10 @@ genres with cues distinct from the requested vibe. For example, a metal brief
 could start from chamber pop, soul, acoustic indie and a ballad, across different
 grooves and instrumentation. Do not accidentally include near versions of the
 effect in the neutral caption or call for the opposite in a way that prevents
-adding the requested treatment. The caption is a direct description
+adding the requested treatment. Where possible, ask for the effect from the
+opening bars. Later rounds receive the previous measured captions and effect
+scores. Use stronger and more distinct musical cues when a treatment scored
+poorly. Reuse useful patterns across new songs when they worked. The caption is a direct description
 of the sound, in under 35 words. No references to named artists or songs. Start from an
 ordinary caption that leaves headroom for the vibe. For each teacher scene, write
 exactly three independently usable full captions as strings in treatments, each
@@ -138,7 +143,7 @@ class MusicVibeRun:
         steps,
         teachers=12,
         panel_size=4,
-        seconds=MAX_SECONDS,
+        seconds=DEFAULT_SECONDS,
         minimum=0.75,
         writer=WRITER,
         judge=JUDGE,
@@ -232,7 +237,7 @@ class MusicVibeRun:
             os.rename(temporary, folder)
         return ref
 
-    def write_cases(self, split, start, count, seen):
+    def write_cases(self, split, start, count, seen, feedback=()):
         # Offset each split so its native samples also use disjoint seeds.
         offset = {"teachers": 0, "development": 300_000, "confirmation": 600_000}[split]
         ids = [f"{split}-{index + 1:03d}" for index in range(start, start + count)]
@@ -240,6 +245,7 @@ class MusicVibeRun:
             "split": split,
             "ids": ids,
             "seen": seen,
+            "previous_ratings": feedback,
             "vibe": self.vibe,
             "writer": self.spec["writer"],
         }
@@ -275,7 +281,14 @@ class MusicVibeRun:
         ]
 
     def read_clip(self, case, ref):
-        pcm = pcm_audio(ref_file(self.root, ref), self.seconds)
+        try:
+            pcm = pcm_audio(ref_file(self.root, ref), self.seconds)
+        except ShortAudio as exc:
+            return None, {
+                "scores": {"effect": None, "broken": 1.0, "words_changed": None},
+                "reason": str(exc),
+                "audio_sha256": ref["sha256"],
+            }
         return pcm, self.judge.clip(ref, pcm, case["lyrics"])
 
     def collect(self, max_attempts):
@@ -285,7 +298,21 @@ class MusicVibeRun:
         goal = self.spec["teachers"]
         for start in range(0, max_attempts, 4):
             # Keep batch boundaries stable when extending a run.
-            for case in self.write_cases("teachers", start, 4, seen):
+            feedback = [
+                {
+                    "baseline_caption": row["case"]["neutral"],
+                    "baseline": row["baseline"]["scores"],
+                    "treatments": [
+                        {
+                            "caption": item["caption"],
+                            "scores": item["reading"]["scores"],
+                        }
+                        for item in row["treatments"]
+                    ],
+                }
+                for row in attempts[-4:]
+            ]
+            for case in self.write_cases("teachers", start, 4, seen, feedback):
                 seen.append(lyric_key(case["lyrics"]))
                 neutral = self.render(case, case["neutral"])
                 off, baseline = self.read_clip(case, neutral)
@@ -332,7 +359,7 @@ class MusicVibeRun:
                             eligible.append(candidate)
                     return max(
                         eligible,
-                        key=lambda item: item["reading"]["scores"]["effect"],
+                        key=lambda treatment: treatment["reading"]["scores"]["effect"],
                         default=None,
                     )
 
@@ -420,10 +447,17 @@ class MusicVibeRun:
                         "on_reading": reading,
                     }
                 )
-            gain = fmean(
-                p["on_reading"]["scores"]["effect"]
-                - p["off_reading"]["scores"]["effect"]
+            effects = [
+                (
+                    p["off_reading"]["scores"]["effect"],
+                    p["on_reading"]["scores"]["effect"],
+                )
                 for p in pairs
+            ]
+            gain = (
+                fmean(on - off for off, on in effects)
+                if all(off is not None and on is not None for off, on in effects)
+                else None
             )
             passed = all(intact(p["on_reading"]["scores"]) for p in pairs)
             trials.append(
@@ -581,13 +615,19 @@ class MusicVibeRun:
         ]
         for trial in sorted(
             screens,
-            key=lambda trial: (trial["intact"], trial["mean_gain"]),
+            key=lambda trial: (
+                trial["intact"],
+                trial["mean_gain"] if trial["mean_gain"] is not None else float("-inf"),
+            ),
             reverse=True,
         ):
             integrity = "Pass" if trial["intact"] else "Fail"
-            rows.append(
-                f"| {trial['raw']['step']} | {trial['mean_gain']:+.3f} | {integrity} |"
+            gain = (
+                "Unmeasured"
+                if trial["mean_gain"] is None
+                else f"{trial['mean_gain']:+.3f}"
             )
+            rows.append(f"| {trial['raw']['step']} | {gain} | {integrity} |")
         rows.extend(
             [
                 "",
@@ -599,9 +639,12 @@ class MusicVibeRun:
         )
         for trial in trials:
             integrity = "Pass" if trial["intact"] else "Fail"
-            rows.append(
-                f"| {trial['strength']:g} | {trial['mean_gain']:+.3f} | {integrity} |"
+            gain = (
+                "Unmeasured"
+                if trial["mean_gain"] is None
+                else f"{trial['mean_gain']:+.3f}"
             )
+            rows.append(f"| {trial['strength']:g} | {gain} | {integrity} |")
         rows.extend(
             [
                 "",

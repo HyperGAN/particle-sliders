@@ -6,7 +6,7 @@ from importlib import import_module
 from pathlib import Path
 
 from . import read_json
-from .music_judge import JUDGE, WRITER
+from .music_judge import DEFAULT_SECONDS, JUDGE, WRITER
 from .music_workflow import MusicVibeRun, ref_file
 
 PRODUCTS = {"minimax-music3": "music3.vibe", "yue2-3b": "yue2_sliders.vibe"}
@@ -84,7 +84,7 @@ def main(argv=None):
     fit.add_argument("--teachers", type=int, default=12)
     fit.add_argument("--max-attempts", type=int, default=48)
     fit.add_argument("--panel-size", type=int, default=4)
-    fit.add_argument("--seconds", type=int, default=6)
+    fit.add_argument("--seconds", type=int, default=DEFAULT_SECONDS)
     fit.add_argument("--minimum", type=float, default=0.75)
     fit.add_argument("--writer", default=WRITER)
     fit.add_argument("--judge", default=JUDGE)
