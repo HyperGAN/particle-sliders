@@ -8,6 +8,7 @@ from importlib.metadata import entry_points
 from math import isfinite
 from pathlib import Path
 import re
+from tempfile import TemporaryDirectory
 
 from .alpha_search import matched_effect_mean, search_alpha
 from .alpha_tune_jev import JEV_MODEL, JevJudge
@@ -96,8 +97,40 @@ def _render(renderer, row, gains, target):
     return record
 
 
-def _evaluate(renderer, judge, root, cases, ids, alpha, profile, *, phase):
-    gains = interval_strengths(alpha, renderer.interval_widths, profile=profile)
+def _bind_grid(root, renderer, cases):
+    widths = [abs(float(delta)) for delta in renderer.interval_widths]
+    interval_strengths(0., widths)
+    path = root / "sampler-grid.json"
+    if path.exists():
+        if read_json(path) != widths:
+            raise ValueError("the native sampler intervals changed since rendering started")
+        return widths
+
+    # Older runs pinned the sampler metadata and the rendered bytes, but
+    # recorded the gains only after the whole panel had been judged.
+    render_dir = root / "renders"
+    for pin in render_dir.glob("*/*/*/render-pin.json"):
+        profile, alpha, key, _ = pin.relative_to(render_dir).parts
+        row = cases[key]
+        original = FileRecord(**read_json(pin))
+        gains = interval_strengths(float.fromhex(alpha), widths, profile=profile)
+        phase = pin.parents[1] / f"{row['split']}.json"
+        saved = read_json(phase) if phase.is_file() else {}
+        recorded = saved.get("cases", {}).get(key, {}).get("on")
+        if recorded == asdict(original):
+            if saved["effective_strengths"] != list(gains):
+                raise ValueError("the native sampler intervals disagree with a saved panel")
+        else:
+            with TemporaryDirectory(dir=pin.parent) as folder:
+                replay = _render(renderer, row, gains, Path(folder) / "image.png")
+                if (replay.bytes, replay.sha256) != (original.bytes, original.sha256):
+                    raise ValueError("the native sampler could not replay a legacy render with unrecorded gains")
+    atomic_json(path, widths)
+    return widths
+
+
+def _evaluate(renderer, judge, root, cases, ids, alpha, profile, widths, *, phase):
+    gains = interval_strengths(alpha, widths, profile=profile)
     folder = root / "renders" / profile / alpha.hex()
     evidence = {}
     observations = {}
@@ -163,9 +196,10 @@ def tune(path):
             if sampler_path.exists() and read_json(sampler_path) != sampler:
                 raise ValueError("the native sampler or renderer identity changed")
             atomic_json(sampler_path, sampler)
+            widths = _bind_grid(root, renderer, cases)
             for profile, grid in body["profiles"].items():
                 def evaluate(alpha):
-                    return _evaluate(renderer, judge, root, cases, screen, alpha, profile, phase="search")
+                    return _evaluate(renderer, judge, root, cases, screen, alpha, profile, widths, phase="search")
 
                 result = search_alpha(checkpoint=checkpoint, case_ids=screen, alphas=grid, evaluate=evaluate,
                                       refinement_rounds=body.get("refinement_rounds", 1))
@@ -177,14 +211,14 @@ def tune(path):
             for mean_gain, profile, alpha in sorted(candidates, key=lambda item: -item[0]):
                 if selected and mean_gain < selected[0]["search_gain"]:
                     break
-                assessment = _evaluate(renderer, judge, root, cases, reserved, alpha, profile,
+                assessment = _evaluate(renderer, judge, root, cases, reserved, alpha, profile, widths,
                                        phase="reserved") if reserved else {}
                 statuses = [item.integrity for item in assessment.values()]
                 status = "fail" if "fail" in statuses else "unmeasured" if "unmeasured" in statuses else "pass"
                 validation.append(dict(profile=profile, alpha=alpha, status=status))
                 atomic_json(root / "validation.json", validation)
                 if status == "pass":
-                    resolved = interval_strengths(alpha, renderer.interval_widths, profile=profile)
+                    resolved = interval_strengths(alpha, widths, profile=profile)
                     reserved_gain = None
                     if reserved:
                         reserved_gain = matched_effect_mean(
@@ -199,7 +233,8 @@ def tune(path):
         if not selected:
             raise ValueError("no measured alpha passed Jev on all declared cases")
         atomic_json(receipt, dict(schema="particle-slider-alpha-tuning-v1", judge="jev", judge_model=JEV_MODEL,
-                    definition=asdict(source), checkpoint=asdict(checkpoint), sampler=sampler, selected=selected))
+                    definition=asdict(source), checkpoint=asdict(checkpoint), sampler=sampler,
+                    interval_widths=widths, selected=selected))
         return receipt
 
 

@@ -6,6 +6,9 @@ interfaces; the product decides which ones it implements and which source pins
 it supports. Keep conflicting native dependencies in separate environments.
 
 Use the [shared `--vibe` instructions](vibe.md) when documenting a product’s route from matched teachers to a released RAW adapter and tuned strength.
+Use the [saved workflow transitions](vibe.md#resume-from-saved-evidence) to
+identify what the product can resume, from a judged treatment through verified
+replay of the published adapter.
 
 For multi-step generation, use the
 [scheduled strength guide](strength-schedules.md) to qualify the product's
