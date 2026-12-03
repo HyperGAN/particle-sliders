@@ -25,6 +25,16 @@ def main(argv=None, *, model=None):
         type=Path,
         help="Continue an interrupted teacher search into --out",
     )
+    source.add_argument(
+        "--resume-fit",
+        action="store_true",
+        help="Finish qualification or publication in the existing --out run",
+    )
+    source.add_argument(
+        "--fit-source",
+        type=Path,
+        help="Finish qualification or publication from an existing fit into a new --out",
+    )
     parser.add_argument(
         "--g-lr", type=float, help="Generator rate for a fresh training candidate"
     )
@@ -32,7 +42,7 @@ def main(argv=None, *, model=None):
     parser.add_argument("--steps", type=int, help="Number of training updates")
     parser.add_argument("--horizon", type=int, help="Optimizer schedule length")
     parser.add_argument("--seed", type=int, help="Training initialization seed")
-    parser.add_argument("--out", type=Path, help="New training directory")
+    parser.add_argument("--out", type=Path, help="Training directory")
     parser.add_argument("--adapter", type=Path, help="A saved text vibe adapter")
     parser.add_argument(
         "--strength", type=float, help="Override the adapter's fitted strength"
@@ -45,14 +55,16 @@ def main(argv=None, *, model=None):
         or args.strength is not None
     ):
         parser.error("--vibe requires a phrase and --out")
+    recipe_options = (args.g_lr, args.d_lr, args.steps, args.horizon, args.seed)
+    recovering_fit = args.resume_fit or args.fit_source is not None
+    if recovering_fit and any(value is not None for value in recipe_options):
+        parser.error("Fit recovery uses the committed fit recipe")
     if args.prompt is not None and (
         args.out
         or args.frozen_source
         or args.teacher_source
-        or any(
-            value is not None
-            for value in (args.g_lr, args.d_lr, args.steps, args.horizon, args.seed)
-        )
+        or recovering_fit
+        or any(value is not None for value in recipe_options)
         or not args.prompt.strip()
         or (args.strength is not None and not args.adapter)
     ):
@@ -67,6 +79,7 @@ def main(argv=None, *, model=None):
     if (
         args.model == "inkling-2-mini" and args.vibe
         and args.frozen_source is None and args.teacher_source is None
+        and not recovering_fit
     ):
         plan = prepare_inkling_prompts(args.out, args.vibe, progress)
     with text_host(args.model, args.snapshot) as host:
@@ -79,6 +92,8 @@ def main(argv=None, *, model=None):
                 frozen_source=args.frozen_source,
                 teacher_source=args.teacher_source,
                 require_teacher_binding=True,
+                resume_fit=args.resume_fit,
+                fit_source=args.fit_source,
                 generator_lr=args.g_lr,
                 critic_lr=args.d_lr,
                 steps=args.steps,

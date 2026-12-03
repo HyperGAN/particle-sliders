@@ -19,6 +19,7 @@ def test_text_fit_flushes_optimizer_metrics_before_each_progress_update(tmp_path
     from contextlib import nullcontext
 
     import torch
+    from safetensors import safe_open
     from particle_sliders_vibe import text_model
     from particle_sliders.backends import PreparedResponse, ResponseRow
 
@@ -49,8 +50,11 @@ def test_text_fit_flushes_optimizer_metrics_before_each_progress_update(tmp_path
         updates.append(step)
 
     checkpoints = []
-    text_model.fit(host, rows, tmp_path / "trained.safetensors", steps=8, horizon=8,
-                   progress=progress, check_output=checkpoints.append)
+    raw = tmp_path / "trained.safetensors"
+    config = text_model.fit(host, rows, raw, steps=8, horizon=8,
+                            progress=progress, check_output=checkpoints.append)
+    with safe_open(raw, framework="pt") as file:
+        assert json.loads(flow.canonical(config)) == json.loads(file.metadata()["text_vibe"])
     assert updates == list(range(1, 9))
     assert checkpoints == [2, 4, 6, 8]
     history = [json.loads(line) for line in (tmp_path / "metrics.jsonl").read_text().splitlines()]
@@ -281,6 +285,9 @@ def test_only_publish_a_replayed_positive_gain_at_calibrated_strength(
         with pytest.raises(ValueError, match="no positive vibe gain"):
             flow.train_vibe(Host(), "warmth", root, steps=1, progress=lambda *_: None)
         assert not (root / "slider.safetensors").exists()
+        judge.measure = lambda *_: pytest.fail("Rejudged a measured failure")
+        with pytest.raises(ValueError, match="no positive vibe gain"):
+            flow.train_vibe(Host(), "warmth", root, progress=lambda *_: None, resume_fit=True)
         return
     out, report = flow.train_vibe(Host(), "warmth", root, steps=1, progress=lambda *_: None)
     assert out.is_file()
@@ -288,6 +295,142 @@ def test_only_publish_a_replayed_positive_gain_at_calibrated_strength(
     assert report["confirmation"]["gain"] >= 0.96
     assert report["replay_tokens"] == report["confirmation"]["pairs"][0]["on"]["tokens"]
     assert flow.read_json(root / "fit-checks.json")[0]["score"]["broken"] == 1
+
+
+@pytest.mark.parametrize(
+    "model,interruption",
+    [
+        ("inkling-2-mini", "before-strength"),
+        ("glimmer", "held-out"),
+        ("tiny-aya", "publication"),
+    ],
+)
+def test_resumes_completed_fit_from_bound_evidence(monkeypatch, tmp_path, model, interruption):
+    import json
+    from dataclasses import dataclass
+    from safetensors import safe_open
+    from safetensors.torch import save_file
+    import torch
+
+    @dataclass
+    class Row:
+        target: int
+
+    calls = []
+    pending = True
+    root = tmp_path / "run"
+    recovered = tmp_path / "recovered"
+
+    class Host:
+        def __init__(self):
+            self.identity = {"model": model, "revision": "pinned"}
+            self.mixer = SimpleNamespace(close=lambda: None)
+
+        def reply(self, prompt, *, strengths=None, profiles=None):
+            mode = next(iter(strengths), "off") if strengths else "off"
+            calls.append(("render", mode, prompt))
+            return dict(text=mode, tokens=[0 if mode == "off" else 1])
+
+        def load_adapter(self, key, path):
+            with safe_open(path, framework="pt") as file:
+                return json.loads(file.metadata()["text_vibe"])
+
+    def measure(prompt, reply):
+        calls.append(("judge", reply["text"], prompt))
+        if interruption == "held-out" and pending and (prompt, reply["text"]) == (flow.CONFIRM[1], "training"):
+            return None
+        return dict(effect=reply["tokens"][0], broken=0)
+
+    def qualified(host, judge, root, vibe, progress, **kwargs):
+        pairs = [dict(prompt="candidate")]
+        flow.write_json(root / "teachers.json", dict(qualified=pairs))
+        return pairs
+
+    def fit(host, rows, path, *, steps, **options):
+        calls.append(("fit", steps, None))
+        meta = dict(identity=host.identity, updates=steps, weights="raw")
+        save_file(dict(a=torch.ones(1)), path, metadata={"text_vibe": json.dumps(meta)})
+        return meta
+
+    def load_plan(root, *args):
+        root.mkdir()
+        return {}
+
+    def progress(stage, *args):
+        if interruption == "before-strength" and pending and stage == "strength":
+            raise RuntimeError("interrupted before calibration")
+
+    write_json = flow.write_json
+
+    def write(path, value):
+        if interruption == "publication" and pending and path.name == "result.json":
+            raise RuntimeError("interrupted after artifact promotion")
+        write_json(path, value)
+
+    monkeypatch.setattr(flow, "prepare_inkling_prompts", load_plan)
+    monkeypatch.setattr(flow, "qualify", qualified)
+    monkeypatch.setattr(flow, "freeze_rows", lambda *args: [Row(1)])
+    monkeypatch.setattr(flow, "TextJudge", lambda *args: SimpleNamespace(measure=measure))
+    monkeypatch.setattr(flow, "fit", fit)
+    monkeypatch.setattr(flow, "write_json", write)
+
+    with pytest.raises((RuntimeError, ValueError), match="interrupted|unmeasured"):
+        flow.train_vibe(Host(), "warmth", root, steps=1, progress=progress)
+    raw = root / "trained.safetensors"
+    fit_receipt = flow.read_json(root / "fit-complete.json")
+    assert fit_receipt["raw_sha256"] == flow.file_digest(raw)
+    assert ("fit", 1, None) in calls
+    assert (root / "slider.safetensors").exists() == (interruption == "publication")
+
+    if interruption == "held-out":
+        old_calls = list(calls)
+        preserved = {file.relative_to(root): file.read_bytes() for file in root.rglob("*") if file.is_file()}
+        wrong_host = Host()
+        wrong_host.identity["revision"] = "other-runtime"
+        with pytest.raises(ValueError, match="different model"):
+            flow.train_vibe(wrong_host, "warmth", recovered, progress=progress, fit_source=root)
+        assert not recovered.exists() and calls == old_calls
+
+        original = raw.read_bytes()
+        raw.write_bytes(original + b"wrong candidate")
+        with pytest.raises(ValueError, match="committed RAW"):
+            flow.train_vibe(Host(), "warmth", recovered, progress=progress, fit_source=root)
+        assert not recovered.exists() and calls == old_calls
+        raw.write_bytes(original)
+        frozen = root / "frozen-targets.pt"
+        targets = frozen.read_bytes()
+        frozen.write_bytes(targets + b"wrong inputs")
+        with pytest.raises(ValueError, match="frozen teaching collection"):
+            flow.train_vibe(Host(), "warmth", recovered, progress=progress, fit_source=root)
+        assert not recovered.exists() and calls == old_calls
+        frozen.write_bytes(targets)
+        controls_file, = (root / "qualification").glob("*/ranking/off/selected.json")
+        controls = controls_file.read_bytes()
+        altered = flow.read_json(controls_file)
+        altered[0]["score"]["effect"] = 1.
+        flow.write_json(controls_file, altered)
+        calls.clear()
+        with pytest.raises(ValueError, match="original readings"):
+            flow.train_vibe(Host(), "warmth", root, progress=progress, resume_fit=True)
+        assert calls == []
+        controls_file.write_bytes(controls)
+    elif interruption == "publication":
+        before = (root / "slider.safetensors").read_bytes()
+
+    pending = False
+    calls.clear()
+    if interruption == "held-out":
+        out, report = flow.train_vibe(Host(), "warmth", recovered, progress=progress, fit_source=root)
+        assert out.parent == recovered
+        assert {file.relative_to(root): file.read_bytes() for file in root.rglob("*") if file.is_file()} == preserved
+        assert calls == [("judge", "training", flow.CONFIRM[1]), ("render", "replay", flow.CONFIRM[0])]
+    else:
+        out, report = flow.train_vibe(Host(), "warmth", root, progress=progress, resume_fit=True)
+    assert out.is_file() and report["raw_sha256"] == fit_receipt["raw_sha256"]
+    assert all(call[0] != "fit" for call in calls)
+    assert report == flow.read_json(out.with_name("result.json"))
+    if interruption == "publication":
+        assert calls == [] and out.read_bytes() == before
 
 
 def test_unusable_controls_are_replaced_before_measuring_steered_replies():
@@ -714,7 +857,7 @@ def test_bound_text_search_validation_precedes_output_claim(changed, tmp_path):
 
 
 @pytest.mark.parametrize("model", ["glimmer", "tiny-aya", "inkling-2-mini"])
-def test_cli_routes_the_two_sources_separately_without_starting_the_writer(model, tmp_path, monkeypatch):
+def test_cli_routes_recovery_sources_without_starting_the_writer(model, tmp_path, monkeypatch):
     from contextlib import nullcontext
     from particle_sliders_vibe import text_cli, text_device
 
@@ -733,8 +876,14 @@ def test_cli_routes_the_two_sources_separately_without_starting_the_writer(model
     source = tmp_path / "previous"
     text_cli.main([*args, "--teacher-source", str(source)], model=model)
     text_cli.main([*args, "--frozen-source", str(source)], model=model)
+    text_cli.main([*args, "--resume-fit"], model=model)
+    text_cli.main([*args, "--fit-source", str(source)], model=model)
     assert received[0]["teacher_source"] == source and received[0]["frozen_source"] is None
     assert received[0]["require_teacher_binding"]
     assert received[1]["teacher_source"] is None and received[1]["frozen_source"] == source
+    assert received[2]["resume_fit"] and received[2]["fit_source"] is None
+    assert not received[3]["resume_fit"] and received[3]["fit_source"] == source
     with pytest.raises(SystemExit):
         text_cli.main([*args, "--teacher-source", str(source), "--frozen-source", str(source)], model=model)
+    with pytest.raises(SystemExit):
+        text_cli.main([*args, "--resume-fit", "--steps", "1"], model=model)

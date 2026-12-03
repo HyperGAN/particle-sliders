@@ -6,6 +6,7 @@ from dataclasses import asdict
 from hashlib import sha256
 from pathlib import Path
 from statistics import fmean
+import fcntl
 import shutil
 import unicodedata
 
@@ -14,7 +15,7 @@ from safetensors.torch import load_file, save_file
 
 from particle_sliders.backends import PreparedResponse, ResponseRow
 
-from . import canonical, read_json, write_json
+from . import canonical, digest, file_digest, read_json, write_json
 from .image_judge import JEV, Reader
 from .image_score import URL as DEFAULT_JUDGE_ENDPOINT
 from .text_model import DEFAULT_REPLY_TOKENS, TEXT_RECIPES, fit, freeze_rows, token_gain
@@ -480,27 +481,69 @@ def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *
             raise RuntimeError("Text teacher round was unmeasured; check the judging provider")
 
 
-def baseline_panel(host, judge, primary, reserve):
+def panel_reply(host, judge, prompt, path, *, alpha=None, profile=None, sealed=False):
+    request = dict(prompt=prompt, alpha=alpha, schedule=profile)
+    if path is not None and path.is_file():
+        entry = read_json(path)
+        if entry["request"] != request:
+            raise ValueError("Text panel reply belongs to a different request")
+    else:
+        if sealed:
+            raise ValueError("Saved text panel has no reply for a reserved case")
+        if alpha is None:
+            reply = host.reply(prompt)
+        else:
+            reply = host.reply(prompt, strengths={"training": alpha}, profiles={"training": profile})
+        entry = dict(request=request, reply=reply, score=None)
+        if path is not None:
+            write_json(path, entry)
+    if entry["score"] is None and not sealed:
+        entry["score"] = judge.measure(prompt, entry["reply"])
+        if path is not None and entry["score"] is not None:
+            write_json(path, entry)
+    return entry["reply"], entry["score"]
+
+
+def baseline_panel(host, judge, primary, reserve, *, evidence=None):
+    selected = evidence / "selected.json" if evidence is not None else None
+    if selected is not None and selected.is_file():
+        rows = read_json(selected)
+        prompts = [row["prompt"] for row in rows]
+        pool = (*primary, *reserve)
+        if (len(prompts) != len(primary)
+                or prompts != [prompt for prompt in pool if prompt in prompts]):
+            raise ValueError("Saved text controls differ from the reserved case order")
+        controls = [
+            panel_reply(host, judge, prompt, evidence / f"{pool.index(prompt)}.json", sealed=True)
+            for prompt in prompts
+        ]
+        if controls != [(row["reply"], row["score"]) for row in rows]:
+            raise ValueError("Saved text controls differ from their original readings")
+        return prompts, controls
+
     prompts, controls = [], []
-    for prompt in (*primary, *reserve):
-        reply = host.reply(prompt)
-        score = judge.measure(prompt, reply)
+    for index, prompt in enumerate((*primary, *reserve)):
+        path = evidence / f"{index}.json" if evidence is not None else None
+        reply, score = panel_reply(host, judge, prompt, path)
         if score is None or score["broken"] >= 0.5:
             continue
         prompts.append(prompt)
         controls.append((reply, score))
         if len(prompts) == len(primary):
+            if selected is not None:
+                write_json(selected, [
+                    dict(prompt=prompt, reply=reply, score=score)
+                    for prompt, (reply, score) in zip(prompts, controls, strict=True)
+                ])
             return prompts, controls
     raise ValueError(f"Only {len(prompts)} of {len(primary)} intact measured baseline replies")
 
 
-def compare(host, judge, prompts, off, alpha, profile):
+def compare(host, judge, prompts, off, alpha, profile, *, evidence=None, sealed=False):
     pairs = []
-    for prompt, (baseline, baseline_score) in zip(prompts, off, strict=True):
-        reply = host.reply(
-            prompt, strengths={"training": alpha}, profiles={"training": profile}
-        )
-        score = judge.measure(prompt, reply)
+    for index, (prompt, (baseline, baseline_score)) in enumerate(zip(prompts, off, strict=True)):
+        path = evidence / f"{index}.json" if evidence is not None else None
+        reply, score = panel_reply(host, judge, prompt, path, alpha=alpha, profile=profile, sealed=sealed)
         intact = score is not None and score["broken"] < 0.5
         gain = score["effect"] - baseline_score["effect"] if intact else None
         pairs.append(
@@ -563,7 +606,8 @@ def load_frozen(source, root, identity, vibe):
 
 
 def tune_text_strength(
-    host, judge, root, raw, updates, off, progress, *, prompts=RANK, profiles=("constant",)
+    host, judge, root, raw, updates, off, progress, *, prompts=RANK, profiles=("constant",),
+    evidence=None, fit_sha256=None,
 ):
     """Tune each supported schedule against the same controls on the final RAW."""
     from particle_sliders.scalar_search import search_constant, verify_search
@@ -572,16 +616,41 @@ def tune_text_strength(
     config = host.load_adapter("training", raw)
     if config["updates"] != updates:
         raise ValueError("Final RAW update count differs from the fit budget")
-    digest = sha256(raw.read_bytes()).hexdigest()
-    write_json(
-        root / "training-selection.json",
-        dict(selected=raw.name, updates=updates, raw_sha256=digest),
-    )
+    raw_sha256 = file_digest(raw)
+    selection_path = root / "training-selection.json"
+    source = dict(selected=raw.name, updates=updates, raw_sha256=raw_sha256)
+    if evidence is not None and selection_path.is_file() and read_json(selection_path) != source:
+        raise ValueError("Saved strength search belongs to a different final RAW")
+    write_json(selection_path, source)
+    reservation = root / "confirmation-selection.json"
+    if evidence is not None and reservation.is_file():
+        selection = read_json(reservation)
+        winner = selection["ranking"]
+        if (
+            selection["fit_sha256"] != fit_sha256
+            or selection["raw_sha256"] != raw_sha256
+            or selection["alpha"] != winner["alpha"]
+            or selection["schedule"] != winner["schedule"]
+            or selection["schedule"] not in profiles
+            or selection["prompts"] != list(CONFIRM)
+            or selection["reserve"] != list(CONFIRM_RESERVE)
+            or [row["prompt"] for row in winner["pairs"]] != list(prompts)
+        ):
+            raise ValueError("Saved text confirmation selection changed")
+        verify_search(selection["trace"], selection["alpha"])
+        recorded = compare(
+            host, judge, prompts, off, winner["alpha"], winner["schedule"],
+            evidence=evidence / winner["schedule"] / winner["alpha"].hex(), sealed=True,
+        )
+        if recorded != winner:
+            raise ValueError("Saved text ranking differs from its original replies and readings")
+        return config, winner
     probes, traces = {}, {}
     winners = []
     for profile in profiles:
         def score(alpha, profile=profile):
-            row = compare(host, judge, prompts, off, alpha, profile)
+            options = {} if evidence is None else {"evidence": evidence / profile / alpha.hex()}
+            row = compare(host, judge, prompts, off, alpha, profile, **options)
             probes[profile, alpha] = row
             write_json(root / "strengths.json", list(probes.values()))
             progress("strength", len(probes), 0, f"Measured {profile} strength {alpha:g}")
@@ -599,16 +668,193 @@ def tune_text_strength(
         raise ValueError("No measured strength produced intact replies with positive vibe gain")
     winner = max(winners, key=lambda row: (row["gain"], -row["alpha"]))
     write_json(
-        root / "confirmation-selection.json",
-        dict(raw_sha256=digest, alpha=winner["alpha"], schedule=winner["schedule"],
+        reservation,
+        dict(fit_sha256=fit_sha256, raw_sha256=raw_sha256, alpha=winner["alpha"], schedule=winner["schedule"],
              trace=traces[winner["schedule"]], traces=traces,
-             prompts=CONFIRM, reserve=CONFIRM_RESERVE),
+             prompts=CONFIRM, reserve=CONFIRM_RESERVE, ranking=winner),
     )
     return config, winner
 
 
 def tune_constant_text(host, judge, root, raw, updates, off, progress):
     return tune_text_strength(host, judge, root, raw, updates, off, progress)
+
+
+def fit_inputs(root):
+    manifest = root / "frozen-source.json"
+    saved = read_json(manifest)
+    teachers = file_digest(root / "teachers.json")
+    targets = file_digest(root / "frozen-targets.pt")
+    if saved["teachers_sha256"] != teachers or saved["targets_sha256"] != targets:
+        raise ValueError("Saved text fit targets differ from the frozen teaching collection")
+    return dict(manifest_sha256=file_digest(manifest), teachers_sha256=teachers, targets_sha256=targets)
+
+
+def evaluation_plan(model, max_tokens):
+    profiles = ("constant",) if model == "inkling-2-mini" else ("constant", "early", "late")
+    return dict(
+        ranking=list(RANK),
+        rank_reserve=list(RANK_RESERVE),
+        confirmation=list(CONFIRM),
+        confirm_reserve=list(CONFIRM_RESERVE),
+        gains={profile: [token_gain(profile, i) for i in range(max_tokens)] for profile in profiles},
+    )
+
+
+def load_completed_fit(root, vibe, binding, plan):
+    path = root / "fit-complete.json"
+    if not path.is_file():
+        raise ValueError("This text run has no committed fit receipt to resume")
+    record = read_json(path)
+    raw = root / "trained.safetensors"
+    if (
+        record["format"] != "text-vibe-fit-v1"
+        or record["vibe"] != vibe
+        or record["binding"] != binding
+        or record["evaluation"] != plan
+    ):
+        raise ValueError("Saved text fit belongs to a different model, vibe, judge or evaluation plan")
+    if record["raw_sha256"] != file_digest(raw) or record["source"] != fit_inputs(root):
+        raise ValueError("Saved text fit differs from its committed RAW or frozen inputs")
+    return record
+
+
+def stage_completed_fit(source, root, vibe, binding, plan):
+    fit_path = source / "fit-complete.json"
+    if not fit_path.is_file():
+        raise ValueError("This text run has no committed fit receipt to resume")
+    with fit_path.open("rb") as lease:
+        fcntl.flock(lease, fcntl.LOCK_SH)
+        record = load_completed_fit(source, vibe, binding, plan)
+        root.mkdir(parents=True, exist_ok=False)
+        for name in ("trained.safetensors", "frozen-source.json", "teachers.json", "frozen-targets.pt"):
+            shutil.copyfile(source / name, root / name)
+        for name in ("training-selection.json", "strengths.json", "confirmation-selection.json", "confirmation.json"):
+            if (source / name).is_file():
+                shutil.copyfile(source / name, root / name)
+        evidence = Path("qualification") / digest(record)
+        if (source / evidence).is_dir():
+            shutil.copytree(source / evidence, root / evidence)
+        if (source / "publication.json").is_file():
+            for name in ("publication.json", "slider.partial.safetensors", "slider.safetensors", "result.json"):
+                if (source / name).is_file():
+                    shutil.copyfile(source / name, root / name)
+        write_json(root / "fit-complete.json", record)
+
+
+def publish_text_fit(root, publication, fit_sha256, *, report=None):
+    output = root / "slider.safetensors"
+    candidate = root / "slider.partial.safetensors"
+    result = root / "result.json"
+    if publication.is_file():
+        record = read_json(publication)
+        if record["fit_sha256"] != fit_sha256:
+            raise ValueError("Saved text publication belongs to a different fit")
+    else:
+        record = dict(fit_sha256=fit_sha256, adapter_sha256=file_digest(candidate), report=report)
+        write_json(publication, record)
+    if read_json(root / "confirmation.json") != record["report"]["confirmation"]:
+        raise ValueError("Saved text confirmation differs from the verified publication")
+    target = output if output.is_file() else candidate
+    if file_digest(target) != record["adapter_sha256"]:
+        raise ValueError("Published text adapter differs from the verified replay")
+    if result.is_file() and read_json(result) != record["report"]:
+        raise ValueError("Saved text result differs from the verified publication")
+    if target == candidate:
+        candidate.replace(output)
+    if not result.is_file():
+        write_json(result, record["report"])
+    return output, record["report"]
+
+
+def finish_text_fit(host, vibe, root, binding, plan, progress, provider):
+    with (root / "fit-complete.json").open("rb") as lease:
+        fcntl.flock(lease, fcntl.LOCK_EX)
+        record = load_completed_fit(root, vibe, binding, plan)
+        raw = root / "trained.safetensors"
+        fit_sha256 = digest(record)
+        publication = root / "publication.json"
+        if publication.is_file():
+            return publish_text_fit(root, publication, fit_sha256)
+
+        judge = TextJudge(root, vibe, provider) if provider is not None else TextJudge(root, vibe)
+        evidence = root / "qualification" / fit_sha256
+        host.mixer.close()
+        progress("strength", 0, 0, "Generating baseline replies for strength selection")
+        rank_prompts, controls = baseline_panel(
+            host, judge, RANK, RANK_RESERVE, evidence=evidence / "ranking" / "off",
+        )
+        config, winner = tune_text_strength(
+            host, judge, root, raw, record["fit"]["updates"], controls, progress,
+            prompts=rank_prompts, profiles=tuple(plan["gains"]), evidence=evidence / "ranking" / "on", fit_sha256=fit_sha256,
+        )
+        if config != record["fit"]:
+            raise ValueError("Final RAW metadata differs from the committed text fit")
+        progress("confirm", 0, 1, "Comparing held-out replies at the selected strength")
+        confirm_prompts, controls = baseline_panel(
+            host, judge, CONFIRM, CONFIRM_RESERVE, evidence=evidence / "confirmation" / "off",
+        )
+        check = root / "confirmation.json"
+        previous = read_json(check) if check.is_file() else None
+        if previous is not None and (
+            previous["fit_sha256"] != fit_sha256
+            or previous["alpha"] != winner["alpha"]
+            or previous["schedule"] != winner["schedule"]
+            or [row["prompt"] for row in previous["pairs"]] != confirm_prompts
+            or [(row["off"], row["off_score"]) for row in previous["pairs"]] != controls
+        ):
+            raise ValueError("Saved text verdict differs from its reserved held-out cases")
+        sealed = previous is not None and previous["status"] != "unmeasured"
+        selected = (host, judge, confirm_prompts, controls, winner["alpha"], winner["schedule"])
+        on_evidence = evidence / "confirmation" / "on"
+        if previous is not None:
+            observed = compare(*selected, evidence=on_evidence, sealed=True)
+            for expected, actual in zip(previous["pairs"], observed["pairs"], strict=True):
+                score = expected["on_score"]
+                if expected["on"] != actual["on"] or score is not None and score != actual["on_score"]:
+                    raise ValueError("Saved text verdict differs from its original replies and readings")
+        confirmation = observed if sealed else compare(*selected, evidence=on_evidence)
+        broken = any(
+            p["on_score"] is not None and p["on_score"]["broken"] >= 0.5
+            for p in confirmation["pairs"]
+        )
+        status = "failed" if broken else "measured" if confirmation["intact"] else "unmeasured"
+        confirmation.update(fit_sha256=fit_sha256, status=status)
+        if sealed:
+            if confirmation != previous:
+                raise ValueError("Saved text verdict differs from its original replies and readings")
+        else:
+            write_json(check, confirmation)
+        if confirmation["status"] == "unmeasured":
+            raise ValueError("The held-out text panel has unmeasured replies")
+        if not confirmation["intact"]:
+            raise ValueError("The selected text slider failed held-out response integrity")
+        if confirmation["gain"] <= 0:
+            raise ValueError("The held-out replies showed no positive vibe gain")
+
+        # Package calibration alongside the untouched RAW tensor values.
+        meta = dict(config, alpha=winner["alpha"], schedule=winner["schedule"])
+        candidate = root / "slider.partial.safetensors"
+        save_file(load_file(raw), candidate, metadata={"text_vibe": canonical(meta)})
+        progress("replay", 0, 1, "Reloading the export and checking the held-out tokens")
+        host.mixer.close()
+        host.load_adapter("replay", candidate)
+        probe = confirmation["pairs"][0]
+        replay = host.reply(probe["prompt"], strengths={"replay": winner["alpha"]})
+        if replay["tokens"] != probe["on"]["tokens"]:
+            raise ValueError("Reloaded text adapter failed the held-out token replay")
+        report = dict(
+            **meta,
+            vibe=vibe,
+            teachers=record["teachers"],
+            frozen_rows=record["frozen_rows"],
+            raw_sha256=record["raw_sha256"],
+            frozen_sha256=record["source"]["targets_sha256"],
+            ranking=winner,
+            confirmation=confirmation,
+            replay_tokens=replay["tokens"],
+        )
+        return publish_text_fit(root, publication, fit_sha256, report=report)
 
 
 def train_vibe(
@@ -627,15 +873,32 @@ def train_vibe(
     provider=None,
     teacher_source=None,
     require_teacher_binding=False,
+    resume_fit=False,
+    fit_source=None,
 ):
-    steps = TEXT_RECIPES[host.identity["model"]].steps if steps is None else steps
     root = Path(root)
+    binding = teacher_search_binding(host, vibe, provider)
+    plan = evaluation_plan(host.identity["model"], binding["max_tokens"])
+    if resume_fit or fit_source is not None:
+        if (resume_fit and fit_source is not None) or any(value is not None for value in (
+            steps, frozen_source, generator_lr, critic_lr, horizon,
+            seed, teaching_plan, teacher_source,
+        )):
+            raise ValueError("Resume the text fit with its saved recipe and teaching inputs")
+        if not binding["judge"]:
+            raise ValueError("Text fit recovery requires the recorded judge identity")
+        if fit_source is not None:
+            stage_completed_fit(Path(fit_source), root, vibe, binding, plan)
+        elif not (root / "fit-complete.json").is_file():
+            raise ValueError("This text run has no committed fit receipt to resume")
+        return finish_text_fit(host, vibe, root, binding, plan, progress, provider)
+    steps = TEXT_RECIPES[host.identity["model"]].steps if steps is None else steps
     saved_search = None
     if teacher_source is not None:
         if frozen_source is not None or teaching_plan is not None:
             raise ValueError("Use one teaching source: a saved search, frozen targets or a new plan")
         saved_search = load_teacher_search(
-            teacher_source, vibe, teacher_search_binding(host, vibe, provider),
+            teacher_source, vibe, binding,
             require_binding=require_teacher_binding,
         )
     if host.identity["model"] == "inkling-2-mini" and frozen_source is None and teacher_source is None:
@@ -685,7 +948,7 @@ def train_vibe(
         write_json(root / "fit-checks.json", checks)
 
     progress("fit", 0, steps, f"Training with ParticleGAN 0.12.0 for {steps} updates")
-    fit(
+    config = fit(
         host,
         rows,
         path,
@@ -700,45 +963,10 @@ def train_vibe(
         ),
     )
 
-    profiles = ("constant",) if host.identity["model"] == "inkling-2-mini" else ("constant", "early", "late")
-    progress("strength", 0, 0, "Generating baseline replies for strength selection")
-    rank_prompts, controls = baseline_panel(host, judge, RANK, RANK_RESERVE)
-    config, winner = tune_text_strength(
-        host, judge, root, path, steps, controls, progress, prompts=rank_prompts, profiles=profiles
+    write_json(
+        root / "fit-complete.json",
+        dict(format="text-vibe-fit-v1", vibe=vibe, binding=binding, evaluation=plan,
+             fit=config, raw_sha256=file_digest(path), source=fit_inputs(root),
+             teachers=len(pairs), frozen_rows=len(rows)),
     )
-    progress("confirm", 0, 1, "Comparing held-out replies at the selected strength")
-    confirm_prompts, controls = baseline_panel(host, judge, CONFIRM, CONFIRM_RESERVE)
-    confirmation = compare(
-        host, judge, confirm_prompts, controls, winner["alpha"], winner["schedule"]
-    )
-    write_json(root / "confirmation.json", confirmation)
-    if not confirmation["intact"]:
-        raise ValueError("The selected text slider failed held-out response integrity")
-    if confirmation["gain"] <= 0:
-        raise ValueError("The held-out replies showed no positive vibe gain")
-    # Package calibration alongside the untouched RAW tensor values.
-    meta = dict(config, alpha=winner["alpha"], schedule=winner["schedule"])
-    output = root / "slider.safetensors"
-    candidate = root / "slider.partial.safetensors"
-    save_file(load_file(path), candidate, metadata={"text_vibe": canonical(meta)})
-    progress("replay", 0, 1, "Reloading the export and checking the held-out tokens")
-    host.mixer.close()
-    host.load_adapter("replay", candidate)
-    probe = confirmation["pairs"][0]
-    replay = host.reply(probe["prompt"], strengths={"replay": winner["alpha"]})
-    if replay["tokens"] != probe["on"]["tokens"]:
-        raise ValueError("Reloaded text adapter failed the held-out token replay")
-    report = dict(
-        **meta,
-        vibe=vibe,
-        teachers=len(pairs),
-        frozen_rows=len(rows),
-        raw_sha256=sha256(path.read_bytes()).hexdigest(),
-        frozen_sha256=sha256(fields.read_bytes()).hexdigest(),
-        ranking=winner,
-        confirmation=confirmation,
-        replay_tokens=replay["tokens"],
-    )
-    candidate.replace(output)
-    write_json(root / "result.json", report)
-    return output, report
+    return finish_text_fit(host, vibe, root, binding, plan, progress, provider)

@@ -104,6 +104,16 @@ manifest and targets by SHA-256. Set `--g-lr` to test a generator rate with the 
 The optional `--d-lr`, `--steps`, `--horizon`, and `--seed` flags reproduce
 a specific training recipe.
 
+After the fit commits `fit-complete.json`, use the same model, snapshot,
+phrase and judge with `--resume-fit --out RUN` to finish the saved run.
+Use `--fit-source RUN --out NEW_RUN` to finish from the same evidence in a
+new directory. Both paths verify the final RAW, the frozen targets and the
+recorded fit settings before using them. The trainer retains the ordered
+evaluation cases, retries missing readings on the saved replies and restores
+the published result from the verified adapter after an interrupted export.
+Earlier runs with frozen targets can still supply `--frozen-source` for a
+fresh fit.
+
 The run directory contains the teacher verdicts, frozen targets, RAW weights,
 strength leaderboard and matched held-out replies. Calibration compares
 constant, early and late token schedules on a separate panel, with adaptive strength selection for each schedule. The numeric
