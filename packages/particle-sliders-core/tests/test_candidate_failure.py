@@ -617,11 +617,13 @@ class SearchTests(unittest.TestCase):
         run.root = h.root
         cp = h.file('committed.full', 'committed full fake state')
         run.config = dict(selection='raw')
+        run.progress = {}
+        run.persist = lambda: None
         run.failure_guard = lambda row: h.guard('no-media')
         active = SimpleNamespace(completed_steps=1,
             responses=lambda *a, **kw: self.fail('native vectors are not finished outputs'))
         with self.assertRaises(GuardUnmeasured):
-            run.check_finished_outputs(active, {}, dict(path='committed.full', sha256=cp.sha256))
+            run.check_finished_outputs(active, {'candidate': 'no-media'}, dict(path='committed.full', sha256=cp.sha256))
         self.assertEqual(h.calls, 0)
         self.assertEqual(json.loads(h.guard('no-media').path.read_text())['status'], 'unmeasured')
 

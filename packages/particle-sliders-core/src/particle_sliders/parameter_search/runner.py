@@ -16,7 +16,7 @@ from .backend import Capabilities, Parameter, resolve
 from .metric import METRIC, algebraic_controls, canonical, digest, file_hash, mean, score, write_raw
 from .space import Space
 from ..weight_policy import require_no_weight_ema, require_raw_selection
-from ..candidate_failure import CandidateFailure, GuardUnmeasured, FileRecord
+from ..candidate_failure import CandidateFailure, CandidateGuard, GuardUnmeasured, FileRecord
 
 SCHEMA = 'particle-sliders-raw-parameter-search-v2'
 
@@ -166,8 +166,19 @@ class Run:
                     raise ValueError('new search directory must be empty')
                 atomic_json(manifest, self.expected)
             progress = self.root / 'progress.json'
-            self.progress = read_json(progress) if progress.exists() else dict(
-                attempted_updates=0, completed_update_calls=0, elapsed_seconds=0., trials={}, initials={})
+            if progress.exists():
+                self.progress = read_json(progress)
+            elif (self.root / 'trials').exists():
+                raise ValueError('trial records exist without executor progress; restore progress.json before resume')
+            else:
+                self.progress = dict(attempted_updates=0, completed_update_calls=0, elapsed_seconds=0.,
+                                     trials={}, initials={}, guard_required=False)
+            # Eligibility belongs to the executor. It does not change the score
+            # or scientific receipt identity of a passing checkpoint.
+            if self.progress.get('guard_required') and self.failure_guard is None:
+                raise ValueError('resume requires the candidate failure guard')
+            if self.failure_guard is not None:
+                self.progress['guard_required'] = True
             # After an ungraceful stop the unaccounted phase (including unknown
             # downtime) is conservatively charged; SIGKILL cannot reset a cap.
             previous = self.progress.get('phase_started_utc')
@@ -253,10 +264,36 @@ class Run:
         self.check_finished_outputs(active, row, receipt)
         return receipt
 
+    def _trial_guard(self, row):
+        """Every seed and checkpoint of a candidate uses its original guard journal."""
+        if self.failure_guard is None:
+            return None
+        journals = self.progress.setdefault('guard_journals', {})
+        candidate = row['candidate']
+        saved = journals.get(candidate)
+        if saved is not None and not Path(saved).is_file():
+            # A new CandidateGuard would initialize a missing journal to pending.
+            raise ValueError('retained candidate guard journal is missing')
+        guard = self.failure_guard(row)
+        if guard is None:
+            raise ValueError('guarded search requires a failure guard for every candidate')
+        if isinstance(guard, CandidateGuard):
+            path = str(guard.path.resolve())
+            if saved is None:
+                if path in journals.values():
+                    raise ValueError('different candidates require separate guard journals')
+                journals[candidate] = path
+                self.persist()
+            elif saved != path:
+                raise ValueError('candidate guard journal changed on resume')
+        elif saved is not None:
+            raise ValueError('candidate guard journal required on resume')
+        return guard
+
     def check_finished_outputs(self, active, row, receipt):
         if self.failure_guard is None or active.completed_steps == 0:
             return
-        guard = self.failure_guard(row)
+        guard = self._trial_guard(row)
         checkpoint = FileRecord(str(self.root / receipt['path']),
                                 (self.root / receipt['path']).stat().st_size, receipt['sha256'])
         def probe():
@@ -332,10 +369,10 @@ class Run:
             self.persist()
         if row['parameters'] != parameters or row['confirmation'] != confirmation:
             raise ValueError('trial identity collision')
-        guard = self.failure_guard(row) if self.failure_guard is not None else None
         unassessed = None
-        if guard is not None:
-            try:
+        try:
+            guard = self._trial_guard(row)
+            if guard is not None:
                 guard.require_resume()  # Before checksum/model/open/restore.
                 if row['latest'] is not None and int(row['latest']) > 0:
                     cp = row['checkpoints'][row['latest']]
@@ -348,13 +385,9 @@ class Run:
                         # stayed unknown; probe this checkpoint before any update.
                         guard.require_resume()
                         unassessed = record
-            except (CandidateFailure, GuardUnmeasured) as exc:
-                row['outcome'] = 'failed' if isinstance(exc, CandidateFailure) else 'unmeasured'
-                row['failure'] = dict(error=type(exc).__name__, reason=str(exc),
-                    kind='catastrophic_output' if isinstance(exc, CandidateFailure) else
-                         'unmeasured_output_guard' if isinstance(exc, GuardUnmeasured) else 'technical')
-                self.persist()
-                raise
+        except (CandidateFailure, GuardUnmeasured) as exc:
+            self.record_trial_failure(row, exc)
+            raise
         checkpoint = None
         if row['latest'] is not None:
             cp = row['checkpoints'][row['latest']]
@@ -433,15 +466,22 @@ class Run:
             self.persist()
             return primary
         except BaseException as exc:
-            row['outcome'] = ('unmeasured' if isinstance(exc, GuardUnmeasured) else
-                              'interrupted' if isinstance(exc, (KeyboardInterrupt, ResourceLimit)) else 'failed')
-            row['failure'] = dict(error=type(exc).__name__, reason=str(exc),
-                    kind='catastrophic_output' if isinstance(exc, CandidateFailure) else
-                         'unmeasured_output_guard' if isinstance(exc, GuardUnmeasured) else 'technical')
-            self.persist()
+            self.record_trial_failure(row, exc)
             raise
         finally:
             active.close()
+
+    def record_trial_failure(self, row, exc):
+        if isinstance(exc, CandidateFailure):
+            outcome, kind = 'failed', 'catastrophic_output'
+        elif isinstance(exc, GuardUnmeasured):
+            outcome, kind = 'unmeasured', 'unmeasured_output_guard'
+        else:
+            outcome = 'interrupted' if isinstance(exc, (KeyboardInterrupt, ResourceLimit)) else 'failed'
+            kind = 'technical'
+        row['outcome'] = outcome
+        row['failure'] = dict(error=type(exc).__name__, reason=str(exc), kind=kind)
+        self.persist()
 
     def rank(self, candidates, budget):
         search = self.config['search']
@@ -685,6 +725,8 @@ def audit(directory):
         guard_outcomes = {'catastrophic_output': 'failed', 'unmeasured_output_guard': 'unmeasured'}
         def excluded(parameters, seeds, stage, message):
             candidate = digest(parameters)[:16]
+            if progress.get('guard_required') is False:
+                raise ValueError(f'{message}: an unguarded run cannot exclude a candidate through the guard')
             for seed in seeds:
                 row = progress['trials'].get(f'{candidate}-seed-{seed}')
                 failure = row.get('failure') if isinstance(row, dict) else None
