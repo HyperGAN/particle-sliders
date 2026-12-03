@@ -362,3 +362,90 @@ def test_refused_scene_resumes_with_same_seed_after_provider_recovers(tmp_path, 
     result = flow.collect(run)
     assert rounds == [0, 0]
     assert len(result["kept"]) == 16 and len(result["attempts"]) == 1
+
+
+def test_qualification_panels_search_four_seeds_and_retry_an_unmeasured_scene():
+    run = SimpleNamespace(grid={"confirmation": [{"id": "arch", "neutral": "archway", "seed": 7}]})
+    seeds = []
+    def image(prompt, seed):
+        seeds.append(seed)
+        return seed
+    run.image = image
+    expected = [7 + i * 104729 for i in range(4)]
+    def baseline(status):
+        return dict(structure={"status": status}, effect=0, broken=0)
+    reader = SimpleNamespace(single=lambda seed: baseline("unmeasured"))
+    with pytest.raises(RuntimeError, match="Unmeasured confirmation"):
+        flow.panel_cases(run, reader, "confirmation")
+    assert seeds == expected[:1]
+    reader.single = lambda seed: baseline("pass" if seed == expected[-1] else "fail")
+    cases, off, readings = flow.panel_cases(run, reader, "confirmation")
+    assert seeds[1:] == expected
+    assert cases == {"arch": {"prompt": "archway", "seed": expected[-1]}}
+    assert off == {"arch": expected[-1]} and readings == {"arch": baseline("pass")}
+
+
+@pytest.mark.parametrize("outcome", ["fail", "unmeasured", "legacy-unmeasured"])
+def test_screen_retries_only_an_inconclusive_stop(tmp_path, monkeypatch, outcome):
+    from particle_sliders_vibe import read_json, image_integrity, image_judge, image_training
+
+    calls = []
+    def image(prompt, seed, raw=None, strength=0):
+        calls.append(strength)
+        return {"strength": strength}
+    run = SimpleNamespace(root=tmp_path, grid={"watched": [{"neutral": "harbor", "seed": 7}]}, image=image)
+    monkeypatch.setattr(image_judge, "raw_image", lambda ref: ref["strength"])
+    def decision(reader, strength):
+        if strength == 0:
+            return {"status": "pass"}
+        return {"status": "unmeasured" if outcome != "fail" and strength == .25 else "fail"}
+    monkeypatch.setattr(image_integrity, "check", decision)
+    with pytest.raises(ValueError):
+        image_training.check_checkpoint(run, None, 112, "fit")
+    path = tmp_path / "fit" / "screens" / "112.json"
+    screen = read_json(path)
+    assert screen["status"] == ("failed" if outcome == "fail" else "unmeasured")
+    if outcome == "legacy-unmeasured":
+        write_json(path, {**screen, "status": "failed"})
+    calls.clear()
+    retried = []
+    def recovered(reader, strength):
+        retried.append(strength)
+        return {"status": "pass"}
+    monkeypatch.setattr(image_integrity, "check", recovered)
+    if outcome == "fail":
+        with pytest.raises(ValueError, match="No intact native render"):
+            image_training.check_checkpoint(run, None, 112, "fit")
+        assert calls == [] and read_json(path) == screen
+    else:
+        image_training.check_checkpoint(run, None, 112, "fit")
+        assert read_json(path)["status"] == "pass"
+        assert retried == [.25]
+
+
+def test_partial_screen_retries_on_original_matched_seed(tmp_path, monkeypatch):
+    from particle_sliders_vibe import read_json, image_integrity, image_judge, image_training
+
+    scene = {"neutral": "harbor", "seed": 7}
+    later = 7 + 104729
+    run = SimpleNamespace(root=tmp_path, grid={"watched": [scene]},
+                          image=lambda prompt, seed, raw=None, strength=0: dict(seed=seed, strength=strength))
+    monkeypatch.setattr(image_judge, "raw_image", lambda ref: (ref["seed"], ref["strength"]))
+    outcomes = {(7, 0): "unmeasured", (later, 0): "pass", (later, 1.): "fail",
+                (later, .25): "unmeasured", (later, 1/32): "fail"}
+    monkeypatch.setattr(image_integrity, "check", lambda _, image: {"status": outcomes[image]})
+    with pytest.raises(ValueError, match="Unmeasured native render"):
+        image_training.check_checkpoint(run, None, 112, "fit")
+    path = tmp_path / "fit/screens/112.json"
+    pending = read_json(path)
+    retried = []
+    def recovered(_, image):
+        retried.append(image)
+        return {"status": "pass"}
+    monkeypatch.setattr(image_integrity, "check", recovered)
+    image_training.check_checkpoint(run, None, 112, "fit")
+    assert retried == [(later, .25)]
+    saved = read_json(path)
+    assert saved["status"] == "pass"
+    assert saved["examples"][:3] == pending["examples"][:3]
+    assert saved["examples"][4:] == pending["examples"][4:]

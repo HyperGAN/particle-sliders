@@ -20,6 +20,7 @@ from .teacher_admission import TeacherAdmission
 
 MIN_TEACHERS = 16
 LEGACY_ROUNDS = 4
+PANEL_SEED_ATTEMPTS = 4
 
 
 def collect(run):
@@ -157,7 +158,7 @@ def sheet(examples, path, *, product, vibe, alpha):
 def panel_cases(run, reader, split):
     cases, off, baselines = {}, {}, {}
     for scene in run.grid[split]:
-        for attempt in range(MAX_TEACHER_ROUNDS):
+        for attempt in range(PANEL_SEED_ATTEMPTS):
             seed = scene["seed"] + 104729 * attempt
             ref = run.image(scene["neutral"], seed)
             baseline = reader.single(ref)

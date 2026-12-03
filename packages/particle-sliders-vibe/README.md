@@ -35,8 +35,10 @@ Use `NANOGPT_API_KEY` for the default writer and judges, or pass the job's Train
 as `provider` to the entry point. The run records successful prompt batches and image
 judgments. Open `teachers.html` to see each scene, candidate and structural verdict.
 
-The trainer needs sixteen intact, positive-gain pairs in at most four rounds. It freezes
-the full scene on both sampler trajectories and checks for broken renders during fitting.
+The trainer collects sixteen intact, positive-gain pairs, authoring new scenes as needed.
+It freezes the full scene on both sampler trajectories. At each training checkpoint,
+one intact steered render clears the structural screen. Measured failures at every
+tested strength stop that fit. An inconclusive screen can be retried from the saved checkpoint.
 After 448 updates it calibrates the final RAW against matched, vibe-neutral baselines.
 Publication requires positive gain and intact structure on separate ranking and confirmation
 panels. Use `--measure` to print the qualification summary. Earlier character-specific runs

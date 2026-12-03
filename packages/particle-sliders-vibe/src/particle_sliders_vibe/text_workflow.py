@@ -20,6 +20,7 @@ from .text_model import TEXT_RECIPES, fit, freeze_rows, token_gain
 
 from .teacher_admission import TeacherAdmission
 
+TEACHER_TARGET = 16
 TOPICS = (
     "a neighborhood library",
     "a school garden",
@@ -260,7 +261,7 @@ def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *
                 continue
             if select_candidate(host, judge, past, report, policy.minimum)["qualified"]:
                 retain(past)
-                if len(kept) >= 16:
+                if len(kept) >= TEACHER_TARGET:
                     return
 
     if teacher_source is not None:
@@ -280,8 +281,18 @@ def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *
                     raise ValueError("Saved text teachers contain a repeated or reserved context")
                 retain(record)
             used_prompts.add(key)
-        if {p["prompt"]: p for p in kept.values()} != {p["prompt"]: p for p in saved["qualified"]}:
+        # Reconsideration can admit an earlier attempt after newer teachers. The
+        # saved admission order determines the frozen training rows on continuation.
+        slot_for_prompt = {pair["prompt"]: slot for slot, pair in kept.items()}
+        ordered_kept = {}
+        for pair in saved["qualified"]:
+            slot = slot_for_prompt.get(pair["prompt"])
+            if slot not in kept or slot in ordered_kept or pair != kept[slot]:
+                raise ValueError("Saved text teachers do not match their recorded decisions")
+            ordered_kept[slot] = pair
+        if len(ordered_kept) != len(kept):
             raise ValueError("Saved text teachers do not match their recorded decisions")
+        kept = ordered_kept
         if saved.get("admission") is not None:
             policy = TeacherAdmission(.65, saved=saved["admission"])
         else:
@@ -294,11 +305,13 @@ def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *
         def resumed_progress(message):
             progress("teachers", len(kept), len(TOPICS), message)
 
-        resumed_progress(f"Reviewing saved teachers at effect cutoff {policy.minimum:.2f}")
         save()
+        if len(kept) >= TEACHER_TARGET:
+            return list(kept.values())
+        resumed_progress(f"Reviewing saved teachers at effect cutoff {policy.minimum:.2f}")
         reconsider(resumed_progress)
         save()
-        if len(kept) >= 16:
+        if len(kept) >= TEACHER_TARGET:
             return list(kept.values())
 
     for round_index in count(start_round):
@@ -368,7 +381,7 @@ def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *
                 else record.get("reason") or "Skipped the pair after scoring"
             )
             report(f"{decision} · {len(kept)} pairs kept")
-            if len(kept) >= 16:
+            if len(kept) >= TEACHER_TARGET:
                 return list(kept.values())
         if requested and not measured_round:
             raise RuntimeError("Text teacher round was unmeasured; check the judging provider")
@@ -450,7 +463,7 @@ def load_frozen(source, root, identity, vibe):
             root / "frozen-targets.pt", map_location="cpu", weights_only=True
         )
     ]
-    if len(pairs) < 16 or len(rows) < len(pairs):
+    if len(pairs) < TEACHER_TARGET or len(rows) < len(pairs):
         raise ValueError("Incomplete frozen text teaching collection")
     write_json(root / "frozen-source.json", manifest)
     return pairs, rows
