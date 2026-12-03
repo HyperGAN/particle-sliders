@@ -87,6 +87,12 @@ model-weight EMA. On a rhyme qualification, three longer Glimmer candidates
 stopped for broken replies at updates 448, 224 and 336 respectively. Each quarter of the update budget saves RAW weights and
 records the integrity of a generated reply at strength one. The final RAW goes through calibration even if that diagnostic reply breaks.
 
+Use `--teacher-source PRIOR_RUN` with the same phrase and a new `--out` directory
+to continue an interrupted Glimmer, Tiny Aya or Inkling teacher search. The
+trainer checks the saved model identity, reply token budget and judge rubric.
+It carries forward accepted pairs in their original order and retries missing
+judgments on saved replies before filling the remaining teaching contexts.
+
 Use `--frozen-source PRIOR_RUN` with the same phrase and base revision to train a
 fresh candidate on identical teaching data. Its manifest binds the teacher
 manifest and targets by SHA-256. Set `--g-lr` to test a generator rate with the other rates fixed.

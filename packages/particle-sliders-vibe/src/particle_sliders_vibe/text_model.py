@@ -32,6 +32,7 @@ MODELS = {
     "tiny-aya": ("cohere2", "af89d219b53ed9b13b8a4645f9c8028973510324"),
 }
 FORMAT = "text-vibe-routed-empf-v1"
+DEFAULT_REPLY_TOKENS = 96
 PROJECTIONS = ("q_proj", "k_proj", "v_proj", "o_proj")
 
 
@@ -245,7 +246,7 @@ class TextModel:
         return (((logits * config.output_multiplier / cap).tanh()) * cap).float()
 
     @torch.no_grad()
-    def reply(self, prompt, *, cue="", strengths=None, max_tokens=96, profiles=None):
+    def reply(self, prompt, *, cue="", strengths=None, max_tokens=DEFAULT_REPLY_TOKENS, profiles=None):
         ids = self.encode(prompt, cue)
         strengths = strengths or {}
         schedules = self.profiles if profiles is None else profiles

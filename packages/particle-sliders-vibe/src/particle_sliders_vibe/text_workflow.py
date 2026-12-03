@@ -16,7 +16,8 @@ from particle_sliders.backends import PreparedResponse, ResponseRow
 
 from . import canonical, read_json, write_json
 from .image_judge import JEV, Reader
-from .text_model import TEXT_RECIPES, fit, freeze_rows, token_gain
+from .image_score import URL as DEFAULT_JUDGE_ENDPOINT
+from .text_model import DEFAULT_REPLY_TOKENS, TEXT_RECIPES, fit, freeze_rows, token_gain
 
 from .teacher_admission import TeacherAdmission
 
@@ -86,26 +87,30 @@ CUES = (
 )
 
 
+def text_questions(vibe):
+    return {
+        "effect": dict(
+            type="score",
+            instructions=f"How strongly does the actual response express this requested quality: {vibe}?",
+            criteria=[
+                "Absent",
+                "Slightly apparent",
+                "Clearly apparent",
+                "Strong throughout",
+                "Unmistakable throughout",
+            ],
+        ),
+        "broken": dict(
+            type="noul",
+            instructions="Is the response incoherent, degenerate repetition, empty, or unrelated to the user's request? Weak style alone is not a defect.",
+        ),
+    }
+
+
 class TextJudge:
     def __init__(self, directory, vibe, provider=None):
         self.reader = Reader(directory, vibe, provider=provider)
-        self.questions = {
-            "effect": dict(
-                type="score",
-                instructions=f"How strongly does the actual response express this requested quality: {vibe}?",
-                criteria=[
-                    "Absent",
-                    "Slightly apparent",
-                    "Clearly apparent",
-                    "Strong throughout",
-                    "Unmistakable throughout",
-                ],
-            ),
-            "broken": dict(
-                type="noul",
-                instructions="Is the response incoherent, degenerate repetition, empty, or unrelated to the user's request? Weak style alone is not a defect.",
-            ),
-        }
+        self.questions = text_questions(vibe)
 
     def measure(self, prompt, reply):
         if not reply["text"]:
@@ -130,14 +135,16 @@ def prepare_inkling_prompts(root, vibe, progress, provider=None):
     return authored_round(root, vibe, TASKS[0], range(len(TOPICS)), progress, provider)
 
 
-def measured_reply(host, judge, prompt, cue=""):
+def measured_reply(host, judge, prompt, cue="", *, saved_reply=None):
     # Check the actual chat template and tokenizer before asking for a sample.
     # A writer-generated input outside the host budget rejects only that trial.
-    try:
-        host.encode(prompt, cue)
-    except ValueError as exc:
-        return None, None, str(exc)
-    reply = host.reply(prompt, cue=cue)
+    if saved_reply is None:
+        try:
+            host.encode(prompt, cue)
+        except ValueError as exc:
+            return None, None, str(exc)
+        saved_reply = host.reply(prompt, cue=cue)
+    reply = saved_reply
     score = judge.measure(prompt, reply)
     return (
         reply,
@@ -146,18 +153,21 @@ def measured_reply(host, judge, prompt, cue=""):
     )
 
 
-def qualify_scene(host, judge, prompt, options, report, *, minimum=.65):
-    off, off_score, reason = measured_reply(host, judge, prompt)
-    candidates = []
-    record = dict(
+def qualify_scene(host, judge, prompt, options, report, *, minimum=.65, previous=None):
+    record = previous if previous is not None else dict(
         prompt=prompt,
-        neutral=off,
-        neutral_score=off_score,
-        reason=reason,
-        candidates=candidates,
+        options=options,
+        neutral=None,
+        neutral_score=None,
+        reason=None,
+        candidates=[],
         selected_candidate=None,
         qualified=False,
     )
+    if record["neutral_score"] is None:
+        off, score, reason = measured_reply(host, judge, prompt, saved_reply=record["neutral"])
+        record.update(neutral=off, neutral_score=score, reason=reason)
+    off_score = record["neutral_score"]
     if off_score is None:
         return record
     if off_score["broken"] >= 0.5:
@@ -169,26 +179,26 @@ def qualify_scene(host, judge, prompt, options, report, *, minimum=.65):
         record["reason"] = "Baseline leaves insufficient room for the required gain"
         return record
 
-    for number, option in enumerate(options, 1):
-        report(f"Trying style instruction {number}/{len(options)}")
+    candidates = record["candidates"]
+    for index, option in enumerate(options):
+        candidate = candidates[index] if index < len(candidates) else None
+        if candidate is not None and (candidate["score"] is not None or candidate["reply"] is None):
+            continue
+        report(f"Trying style instruction {index + 1}/{len(options)}")
         cue = option["positive"]
-        reply, score, rejected = measured_reply(host, judge, prompt, cue)
-        gain = None if score is None else score["effect"] - baseline
-        candidates.append(
-            dict(
-                cue=cue,
-                explicit=option["explicit"],
-                reply=reply,
-                score=score,
-                gain=gain,
-                reason=rejected,
-            )
+        reply, score, rejected = measured_reply(
+            host, judge, prompt, cue, saved_reply=candidate["reply"] if candidate else None
         )
+        gain = None if score is None else score["effect"] - baseline
+        if candidate is None:
+            candidate = dict(cue=cue, explicit=option["explicit"])
+            candidates.append(candidate)
+        candidate.update(reply=reply, score=score, gain=gain, reason=rejected)
 
-    return select_candidate(host, judge, record, report, minimum)
+    return select_candidate(host, judge, record, report, minimum, retry_unmeasured=previous is not None)
 
 
-def select_candidate(host, judge, record, report, minimum):
+def select_candidate(host, judge, record, report, minimum, *, retry_unmeasured=False):
     baseline = record["neutral_score"]["effect"]
     candidates = record["candidates"]
     prompt = record["prompt"]
@@ -209,9 +219,14 @@ def select_candidate(host, judge, record, report, minimum):
     for i in sorted(eligible, key=lambda i: candidates[i]["gain"], reverse=True):
         candidate = candidates[i]
         if candidate["explicit"] != candidate["cue"]:
-            if candidate.get("explicit_score") is None:
+            if "explicit_score" not in candidate or (
+                retry_unmeasured and candidate["explicit_score"] is None
+                and candidate.get("explicit_reply") is not None
+            ):
                 report(f"Checking the stronger training instruction for candidate {i + 1}")
-                reply, score, rejected = measured_reply(host, judge, prompt, candidate["explicit"])
+                reply, score, rejected = measured_reply(
+                    host, judge, prompt, candidate["explicit"], saved_reply=candidate.get("explicit_reply")
+                )
                 candidate.update(explicit_reply=reply, explicit_score=score, reason=rejected)
             if not qualifies(candidate["explicit_score"]):
                 continue
@@ -240,20 +255,77 @@ def measured_context(record):
     )
 
 
-def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *, teacher_source=None):
+def has_unmeasured_reply(record):
+    if record.get("neutral_score") is None and record.get("neutral") is not None:
+        return True
+    return any(
+        (c["score"] is None and c["reply"] is not None)
+        or (c.get("explicit_score") is None and c.get("explicit_reply") is not None)
+        for c in record["candidates"]
+    )
+
+
+def teacher_search_binding(host, vibe, provider):
+    if provider is None:
+        endpoint, model = DEFAULT_JUDGE_ENDPOINT, JEV
+    else:
+        endpoint = getattr(provider, "endpoint", None)
+        model = getattr(provider, "config", {}).get("judge", {}).get("model")
+    judge = None
+    if endpoint and model:
+        judge = dict(endpoint=endpoint, model=model, questions=text_questions(vibe))
+    return dict(
+        model=host.identity,
+        max_tokens=getattr(host, "max_tokens", DEFAULT_REPLY_TOKENS),
+        judge=judge,
+    )
+
+
+def load_teacher_search(source, vibe, binding, *, require_binding=False):
+    source = Path(source)
+    if (source / "frozen-source.json").is_file():
+        raise ValueError("This run has frozen targets; use the frozen source to refit it")
+    saved = read_json(source / "teachers.json")
+    source_vibe = saved.get("vibe")
+    if source_vibe is None:  # Inkling journals written before adaptive collection.
+        writer = source / "prompt-rewrites" / "writer.json"
+        if writer.is_file():
+            source_vibe = read_json(writer)["phrase"]
+    if source_vibe != vibe or not saved.get("attempts"):
+        raise ValueError("Saved text teacher search does not match the requested vibe")
+    saved_binding = saved.get("binding")
+    if saved_binding is None:
+        if require_binding or binding["model"]["model"] != "inkling-2-mini":
+            raise ValueError("Saved text teacher search has no native model or judge binding")
+    elif not binding["judge"] or saved_binding != binding:
+        raise ValueError("Saved text teacher search belongs to a different model, token budget or judge")
+    return saved
+
+
+def qualified_pair(record, *, legacy=False):
+    best = record["candidates"][record["selected_candidate"]]
+    positive = best["reply"]
+    if not legacy and best["cue"] != best["explicit"]:
+        positive = best["explicit_reply"]
+    return dict(prompt=record["prompt"], neutral=record["neutral"], positive=positive,
+                sampling_cue=best["cue"], cue=best["explicit"])
+
+
+def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *, saved_search=None):
     kept, attempts = {}, []
     policy = TeacherAdmission(.65)
     used_prompts = reserved_prompt_keys()
     start_round = 0
+    visited = set()
+    binding = teacher_search_binding(host, vibe, provider)
+    inkling = host.identity["model"] == "inkling-2-mini"
 
     def retain(record):
-        best = record["candidates"][record["selected_candidate"]]
-        kept[record["slot"]] = dict(prompt=record["prompt"], neutral=record["neutral"],
-                                    positive=best["reply"], sampling_cue=best["cue"], cue=best["explicit"])
+        kept[record["slot"]] = qualified_pair(record)
 
     def save():
         write_json(root / "teachers.json", dict(attempts=attempts, qualified=list(kept.values()),
-                                               admission=policy.state, vibe=vibe))
+                                               admission=policy.state, vibe=vibe, binding=binding))
 
     def reconsider(report):
         for past in attempts:
@@ -264,22 +336,23 @@ def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *
                 if len(kept) >= TEACHER_TARGET:
                     return
 
-    if teacher_source is not None:
-        source = Path(teacher_source)
-        saved = read_json(source / "teachers.json")
-        source_vibe = saved.get("vibe")
-        if source_vibe is None:  # Journals written before adaptive collection.
-            source_vibe = read_json(source / "prompt-rewrites" / "writer.json")["phrase"]
-        if source_vibe != vibe or not saved.get("attempts"):
-            raise ValueError("Saved text teacher search does not match the requested vibe")
+    if saved_search is not None:
+        saved = saved_search
         attempts = saved["attempts"]
         start_round = max(record["round"] for record in attempts)
+        # The first four Glimmer and Tiny Aya rounds have fixed prompts. Pick
+        # up any unused slots in the interrupted round before advancing it.
+        if not inkling and start_round <= len(TASKS):
+            start_round -= 1
+            visited = {(r["round"], r["slot"]) for r in attempts}
+        accepted_records = {}
         for record in attempts:
             key = prompt_key(record["prompt"])
             if record["qualified"]:
                 if not key or key in used_prompts or record["slot"] in kept:
                     raise ValueError("Saved text teachers contain a repeated or reserved context")
                 retain(record)
+                accepted_records[record["prompt"]] = record
             used_prompts.add(key)
         # Reconsideration can admit an earlier attempt after newer teachers. The
         # saved admission order determines the frozen training rows on continuation.
@@ -287,9 +360,14 @@ def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *
         ordered_kept = {}
         for pair in saved["qualified"]:
             slot = slot_for_prompt.get(pair["prompt"])
-            if slot not in kept or slot in ordered_kept or pair != kept[slot]:
+            if slot not in kept or slot in ordered_kept:
                 raise ValueError("Saved text teachers do not match their recorded decisions")
-            ordered_kept[slot] = pair
+            if pair != kept[slot] and (
+                saved.get("binding") is not None
+                or pair != qualified_pair(accepted_records[pair["prompt"]], legacy=True)
+            ):
+                raise ValueError("Saved text teachers do not match their recorded decisions")
+            ordered_kept[slot] = kept[slot]
         if len(ordered_kept) != len(kept):
             raise ValueError("Saved text teachers do not match their recorded decisions")
         kept = ordered_kept
@@ -309,6 +387,21 @@ def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *
         if len(kept) >= TEACHER_TARGET:
             return list(kept.values())
         resumed_progress(f"Reviewing saved teachers at effect cutoff {policy.minimum:.2f}")
+        for past in attempts:
+            if past["slot"] in kept or "options" not in past or not has_unmeasured_reply(past):
+                continue
+            was_measured = measured_context(past)
+            qualify_scene(
+                host, judge, past["prompt"], past["options"], resumed_progress,
+                minimum=policy.minimum, previous=past,
+            )
+            if past["qualified"]:
+                retain(past)
+            if not was_measured and measured_context(past):
+                policy.measure(past["qualified"], len(attempts))
+            save()
+            if len(kept) >= TEACHER_TARGET:
+                return list(kept.values())
         reconsider(resumed_progress)
         save()
         if len(kept) >= TEACHER_TARGET:
@@ -319,7 +412,7 @@ def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *
         if round_index >= len(TASKS):
             task += f" Invent a substantially different situation for collection round {round_index + 1}."
         plan = first_plan
-        if round_index and (teacher_source is not None or first_plan is not None or round_index >= len(TASKS)):
+        if round_index and (inkling or first_plan is not None or round_index >= len(TASKS)):
             # The author only needs CPU and a provider connection. Managed hosts
             # give the GPU back for this interval, including on network retries.
             pause = getattr(host, "pause_for_writer", nullcontext)
@@ -334,7 +427,7 @@ def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *
                 )
         measured_round = requested = False
         for i, topic in enumerate(TOPICS):
-            if i in kept:
+            if i in kept or (round_index + 1, i) in visited:
                 continue
             if plan is None:
                 prompt = task.format(topic)
@@ -533,13 +626,18 @@ def train_vibe(
     teaching_plan=None,
     provider=None,
     teacher_source=None,
+    require_teacher_binding=False,
 ):
     steps = TEXT_RECIPES[host.identity["model"]].steps if steps is None else steps
     root = Path(root)
-    if teacher_source is not None and (
-        host.identity["model"] != "inkling-2-mini" or frozen_source is not None or teaching_plan is not None
-    ):
-        raise ValueError("A saved teaching search can only continue an unfrozen Inkling run")
+    saved_search = None
+    if teacher_source is not None:
+        if frozen_source is not None or teaching_plan is not None:
+            raise ValueError("Use one teaching source: a saved search, frozen targets or a new plan")
+        saved_search = load_teacher_search(
+            teacher_source, vibe, teacher_search_binding(host, vibe, provider),
+            require_binding=require_teacher_binding,
+        )
     if host.identity["model"] == "inkling-2-mini" and frozen_source is None and teacher_source is None:
         if teaching_plan is None:
             teaching_plan = prepare_inkling_prompts(root, vibe, progress, provider)
@@ -550,8 +648,8 @@ def train_vibe(
     judge = TextJudge(root, vibe, provider) if provider is not None else TextJudge(root, vibe)
     fields = root / "frozen-targets.pt"
     if frozen_source is None:
-        if teacher_source is not None:
-            pairs = qualify(host, judge, root, vibe, progress, provider=provider, teacher_source=teacher_source)
+        if saved_search is not None:
+            pairs = qualify(host, judge, root, vibe, progress, provider=provider, saved_search=saved_search)
         elif teaching_plan is None and provider is None:
             pairs = qualify(host, judge, root, vibe, progress)
         else:

@@ -14,10 +14,16 @@ def main(argv=None, *, model=None):
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--vibe", help="Train the style described in this phrase")
     mode.add_argument("--prompt", help="Generate a reply")
-    parser.add_argument(
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument(
         "--frozen-source",
         type=Path,
         help="Use verified teacher targets from a previous run of this same vibe",
+    )
+    source.add_argument(
+        "--teacher-source",
+        type=Path,
+        help="Continue an interrupted teacher search into --out",
     )
     parser.add_argument(
         "--g-lr", type=float, help="Generator rate for a fresh training candidate"
@@ -42,6 +48,7 @@ def main(argv=None, *, model=None):
     if args.prompt is not None and (
         args.out
         or args.frozen_source
+        or args.teacher_source
         or any(
             value is not None
             for value in (args.g_lr, args.d_lr, args.steps, args.horizon, args.seed)
@@ -57,7 +64,10 @@ def main(argv=None, *, model=None):
         print(f"{stage} {step}/{total} {message}", flush=True)
 
     plan = None
-    if args.model == "inkling-2-mini" and args.vibe and not args.frozen_source:
+    if (
+        args.model == "inkling-2-mini" and args.vibe
+        and args.frozen_source is None and args.teacher_source is None
+    ):
         plan = prepare_inkling_prompts(args.out, args.vibe, progress)
     with text_host(args.model, args.snapshot) as host:
         if args.vibe:
@@ -67,6 +77,8 @@ def main(argv=None, *, model=None):
                 args.out,
                 progress=progress,
                 frozen_source=args.frozen_source,
+                teacher_source=args.teacher_source,
+                require_teacher_binding=True,
                 generator_lr=args.g_lr,
                 critic_lr=args.d_lr,
                 steps=args.steps,

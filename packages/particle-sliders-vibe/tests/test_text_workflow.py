@@ -9,6 +9,11 @@ from particle_sliders_vibe import text_workflow as flow
 from particle_sliders_vibe.text_model import token_gain
 
 
+def collection_host(model="tiny-aya", **options):
+    return SimpleNamespace(identity={"model": model, "revision": "pinned"},
+                           encode=lambda *_: None, **options)
+
+
 def test_text_fit_flushes_optimizer_metrics_before_each_progress_update(tmp_path):
     import json
     from contextlib import nullcontext
@@ -117,7 +122,7 @@ def test_qualification_retries_missing_slots_and_requires_intact_replies(
 
     monkeypatch.setattr(flow, "TOPICS", flow.TOPICS[:16])
     pairs = flow.qualify(
-        SimpleNamespace(encode=lambda *_: None, reply=reply),
+        collection_host(reply=reply),
         SimpleNamespace(measure=measure),
         tmp_path,
         "warm",
@@ -143,7 +148,7 @@ def test_empty_text_batch_lowers_effect_cutoff_and_reuses_measured_replies(tmp_p
     def measure(prompt, reply):
         return {"effect": .61 if reply["text"] != "plain" else .05, "broken": 0}
 
-    pairs = flow.qualify(SimpleNamespace(encode=lambda *_: None, reply=reply),
+    pairs = flow.qualify(collection_host(reply=reply),
                          SimpleNamespace(measure=measure), tmp_path, "warmth", lambda *_: None)
     result = flow.read_json(tmp_path / "teachers.json")
     assert result["admission"]["changes"] == [{"after": 8, "previous": 65, "current": 60}]
@@ -185,9 +190,11 @@ def test_resume_fixed_search_keeps_pairs_and_measured_replies_then_writes_fresh_
         return reply if cue else plain
 
     monkeypatch.setattr(flow, "authored_round", author)
-    pairs = flow.qualify(SimpleNamespace(encode=lambda *_: None, reply=generate),
+    host = collection_host("inkling-2-mini", reply=generate)
+    saved = flow.load_teacher_search(historical, "warm", flow.teacher_search_binding(host, "warm", None))
+    pairs = flow.qualify(host,
                          SimpleNamespace(measure=lambda p, r: {"effect": .65 if r == reply else .05, "broken": 0}),
-                         output, "warm", lambda *_: None, teacher_source=historical)
+                         output, "warm", lambda *_: None, saved_search=saved)
     assert (historical / "teachers.json").read_bytes() == original
     assert len(pairs) == 16 and pairs[:4] == prior_pairs
     assert len(drafted) == 1 and "round 5" in drafted[0][0] and drafted[0][1] == [12, 13, 14, 15]
@@ -405,7 +412,7 @@ def test_authored_instructions_render_then_freeze_the_winning_explicit_cue(
         }
     )
     pairs = flow.qualify(
-        SimpleNamespace(encode=lambda *_: None, reply=reply),
+        collection_host("inkling-2-mini", reply=reply),
         judge,
         tmp_path,
         "warmth",
@@ -415,6 +422,7 @@ def test_authored_instructions_render_then_freeze_the_winning_explicit_cue(
     assert calls == ["", "render 0", "render 1", "render 2", "strong 2"] * 16
     assert len(pairs) == 16 and all(p["cue"] == "strong 2" for p in pairs)
     assert all(p["sampling_cue"] == "render 2" for p in pairs)
+    assert all(p["positive"]["text"] == "strong 2" for p in pairs)
 
 
 def test_unmeasured_and_already_styled_baselines_skip_candidate_requests():
@@ -505,7 +513,7 @@ def test_reauthoring_missing_slots_releases_host_and_keeps_teachers_stage(
 
     monkeypatch.setattr(flow, "authored_round", author)
     pairs = flow.qualify(
-        SimpleNamespace(encode=lambda *_: None, reply=reply, pause_for_writer=paused),
+        collection_host("inkling-2-mini", reply=reply, pause_for_writer=paused),
         SimpleNamespace(measure=score),
         tmp_path,
         "warm",
@@ -552,7 +560,7 @@ def test_qualification_replaces_repeated_and_reserved_contexts_without_sampling(
         measure=lambda p, r: {"effect": float(r["text"] == "cue"), "broken": 0}
     )
     pairs = flow.qualify(
-        SimpleNamespace(encode=lambda *_: None, reply=reply),
+        collection_host("inkling-2-mini", reply=reply),
         judge,
         tmp_path,
         "warmth",
@@ -607,8 +615,126 @@ def test_resume_preserves_completed_teacher_order_and_stops_at_target(tmp_path):
     # An earlier attempt cleared a relaxed cutoff after the other teachers.
     ordered = [dict(prompt=r["prompt"], neutral=reply, positive=styled,
                     sampling_cue="warm", cue="warm") for r in [*attempts[1:16], attempts[0]]]
-    flow.write_json(source / "teachers.json", dict(vibe="friendly", attempts=attempts, qualified=ordered))
-    restored = flow.qualify(None, None, destination, "friendly", lambda *_: None, teacher_source=source)
+    host = collection_host("inkling-2-mini")
+    binding = flow.teacher_search_binding(host, "friendly", None)
+    flow.write_json(source / "teachers.json", dict(vibe="friendly", attempts=attempts, qualified=ordered, binding=binding))
+    saved = flow.load_teacher_search(source, "friendly", binding, require_binding=True)
+    restored = flow.qualify(host, None, destination, "friendly", lambda *_: None, saved_search=saved)
     assert restored == ordered
     journal = flow.read_json(destination / "teachers.json")
     assert journal["qualified"] == ordered and journal["attempts"] == attempts
+
+
+@pytest.mark.parametrize("model", ["glimmer", "tiny-aya", "inkling-2-mini"])
+def test_resume_measures_the_saved_reply_without_regenerating_or_rejudging_other_rows(
+    model, tmp_path, monkeypatch,
+):
+    monkeypatch.setattr(flow, "TEACHER_TARGET", 1)
+    source = tmp_path / "source"
+    source.mkdir()
+    host = collection_host(model, reply=lambda p, cue: {"text": cue or "plain", "tokens": [len(cue)]})
+    cue = {"positive": "style", "explicit": "stronger style"}
+    unavailable = SimpleNamespace(measure=lambda p, r: {
+        "plain": {"effect": .0, "broken": 0}, "style": {"effect": .7, "broken": 0},
+    }.get(r["text"]))
+    record = flow.qualify_scene(host, unavailable, "Original prompt", [cue], lambda *_: None)
+    record.update(round=1, slot=0)
+    assert record["candidates"][0]["explicit_score"] is None
+    binding = flow.teacher_search_binding(host, "warm", None)
+    write = source / "teachers.json"
+    flow.write_json(write, dict(attempts=[record], qualified=[], vibe="warm", binding=binding))
+    original = write.read_bytes()
+
+    def restored_measure(prompt, reply):
+        assert prompt == "Original prompt"
+        assert reply == record["candidates"][0]["explicit_reply"]
+        return {"effect": .9, "broken": 0}
+
+    host.reply = lambda *a, **k: pytest.fail("The saved replies are already generated")
+    judge = SimpleNamespace(measure=restored_measure)
+    restored = flow.load_teacher_search(source, "warm", binding, require_binding=True)
+    result = flow.qualify(host, judge, tmp_path / "continue", "warm", lambda *_: None, saved_search=restored)
+    assert result[0]["cue"] == "stronger style"
+    assert result[0]["positive"]["text"] == "stronger style"
+    assert write.read_bytes() == original
+
+
+@pytest.mark.parametrize("model", ["glimmer", "tiny-aya"])
+def test_resume_uses_unvisited_slots_in_the_fixed_text_round(model, tmp_path, monkeypatch):
+    monkeypatch.setattr(flow, "TEACHER_TARGET", 2)
+    monkeypatch.setattr(flow, "TOPICS", flow.TOPICS[:2])
+    called = []
+
+    def reply(prompt, *, cue=""):
+        called.append(prompt)
+        return {"text": cue or "plain", "tokens": [len(cue)]}
+
+    host = collection_host(model, reply=reply)
+    judge = SimpleNamespace(measure=lambda p, r: {"effect": float(r["text"] != "plain"), "broken": 0})
+    source = tmp_path / "first"
+
+    def interrupt(stage, step, total, message):
+        if step == 1:
+            raise RuntimeError("interrupted after the first saved teacher")
+
+    with pytest.raises(RuntimeError, match="interrupted"):
+        flow.qualify(host, judge, source, "warm", interrupt)
+    binding = flow.teacher_search_binding(host, "warm", None)
+    saved = flow.load_teacher_search(source, "warm", binding, require_binding=True)
+    called.clear()
+    monkeypatch.setattr(flow, "authored_round", lambda *args: pytest.fail("Expected the fixed prompt round"))
+    result = flow.qualify(host, judge, tmp_path / "continued", "warm", lambda *_: None, saved_search=saved)
+    assert [r["prompt"] for r in result] == [flow.TASKS[0].format(topic) for topic in flow.TOPICS]
+    assert set(called) == {result[1]["prompt"]}
+
+
+@pytest.mark.parametrize("changed", ["model", "revision", "max_tokens", "judge", "vibe"])
+def test_bound_text_search_validation_precedes_output_claim(changed, tmp_path):
+    source = tmp_path / "saved"
+    output = tmp_path / "continued"
+    host = collection_host("glimmer", max_tokens=64)
+    provider = SimpleNamespace(endpoint="nano", config={"judge": {"model": "rubric-a"}})
+    binding = flow.teacher_search_binding(host, "warm", provider)
+    flow.write_json(source / "teachers.json", dict(attempts=[{}], vibe="warm", binding=binding))
+    vibe = "warm"
+    if changed == "model":
+        host.identity["model"] = "tiny-aya"
+    elif changed == "revision":
+        host.identity["revision"] = "other-snapshot"
+    elif changed == "max_tokens":
+        host.max_tokens = 65
+    elif changed == "judge":
+        provider.config["judge"]["model"] = "rubric-b"
+    else:
+        vibe = "different"
+
+    with pytest.raises(ValueError, match="Saved text teacher search"):
+        flow.train_vibe(host, vibe, output, teacher_source=source, provider=provider, progress=lambda *_: None)
+    assert not output.exists()
+
+
+@pytest.mark.parametrize("model", ["glimmer", "tiny-aya", "inkling-2-mini"])
+def test_cli_routes_the_two_sources_separately_without_starting_the_writer(model, tmp_path, monkeypatch):
+    from contextlib import nullcontext
+    from particle_sliders_vibe import text_cli, text_device
+
+    host = object()
+    monkeypatch.setattr(text_device, "text_host", lambda *_: nullcontext(host))
+    monkeypatch.setattr(flow, "prepare_inkling_prompts", lambda *args: pytest.fail("Unexpected new prompt plan"))
+    received = []
+
+    def train(current, vibe, out, **kwargs):
+        assert current is host and vibe == "warm" and out == tmp_path / "new"
+        received.append(kwargs)
+        return out / "slider.safetensors", {}
+
+    monkeypatch.setattr(flow, "train_vibe", train)
+    args = ["--snapshot", str(tmp_path / "model"), "--vibe", "warm", "--out", str(tmp_path / "new")]
+    source = tmp_path / "previous"
+    text_cli.main([*args, "--teacher-source", str(source)], model=model)
+    text_cli.main([*args, "--frozen-source", str(source)], model=model)
+    assert received[0]["teacher_source"] == source and received[0]["frozen_source"] is None
+    assert received[0]["require_teacher_binding"]
+    assert received[1]["teacher_source"] is None and received[1]["frozen_source"] == source
+    with pytest.raises(SystemExit):
+        text_cli.main([*args, "--teacher-source", str(source), "--frozen-source", str(source)], model=model)
