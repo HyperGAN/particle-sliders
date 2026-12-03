@@ -5,6 +5,7 @@ from unittest.mock import Mock
 import pytest
 
 torch = pytest.importorskip("torch")
+from particlegan import DEFAULT_RECIPE
 from particle_sliders_vibe import read_json, write_json
 from particle_sliders_vibe import image_training as training
 
@@ -41,7 +42,7 @@ def image_fit(tmp_path, monkeypatch):
             adapter.load_state_dict(initial["adapter"])
 
         class Game:
-            recipe = SimpleNamespace(reg_every=1, ema_decay=0.)
+            recipe = SimpleNamespace(effective_critic_formulation=DEFAULT_RECIPE, reg_every=1, ema_decay=0.)
             completed_steps = 0
 
             def evaluate(self, index):
@@ -49,6 +50,7 @@ def image_fit(tmp_path, monkeypatch):
 
             def step(self):
                 self.completed_steps += 1
+                self.opt_d.record.calls += 1
                 updates.append(self.completed_steps)
                 adapter.weight.add_(1)
                 return {}
@@ -58,9 +60,10 @@ def image_fit(tmp_path, monkeypatch):
 
             def load_state_dict(self, state):
                 self.completed_steps = state["cursor"]
+                self.opt_d.record.calls = self.completed_steps
 
         game = Game()
-        game.opt_d = SimpleNamespace(state_dict=lambda: {"regularizer": {"record": {"calls": game.completed_steps}}})
+        game.opt_d = SimpleNamespace(record=SimpleNamespace(calls=0))
         yield game, adapter, torch.nn.Identity(), {"seed": seed}
 
     host = SimpleNamespace(rates=(1., 1., 1.), rate_source="fixture", raw_profile="test",

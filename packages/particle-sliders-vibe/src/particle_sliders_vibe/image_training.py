@@ -129,12 +129,14 @@ def check_checkpoint(run, reader, step, fingerprint):
 
 
 def train(run, shards, reader):
+    from particlegan import DEFAULT_RECIPE
+
     host = run.host
     root = run.root / "fit"
     root.mkdir(exist_ok=True)
     g,d,bank = host.rates
     manifest = dict(model=host.runtime.identity, teacher_shards=[s["shard"]["sha256"] for s in shards],
-                    preset="empf", particlegan=version("particlegan"), updates=UPDATES, horizon=HORIZON,
+                    preset=DEFAULT_RECIPE, particlegan=version("particlegan"), updates=UPDATES, horizon=HORIZON,
                     seed=SEED, batch_size=2, g=g, d=d, bank=bank, rate_source=host.rate_source, ema_decay=None)
     fingerprint = digest(manifest)
     manifest_path = root/"manifest.json"
@@ -153,8 +155,9 @@ def train(run, shards, reader):
         raise ValueError("checkpoint belongs to a different training manifest")
     kwargs = dict(lr=g, d_lr_mult=d/g, prior_lr_mult=bank/g)
     with host.game(rows, rows.features(), initial, SEED, HORIZON, kwargs) as (game,adapter,critic,report):
-        if game.recipe.reg_every != 1 or game.recipe.ema_decay != 0.:
-            raise ValueError("expected stock EMPF regularization and live weights")
+        if (game.recipe.effective_critic_formulation != DEFAULT_RECIPE
+                or game.recipe.reg_every != 1 or game.recipe.ema_decay != 0.):
+            raise ValueError("expected stock ParticleGAN regularization and live weights")
         def checkpoint(metrics):
             step = game.completed_steps
             save_tensors(ckpt, dict(manifest=fingerprint,game=game.state_dict(),adapter=adapter.state_dict(),
@@ -181,7 +184,7 @@ def train(run, shards, reader):
             checkpoint({})
         while game.completed_steps < UPDATES:
             checkpoint(game.step())
-        calls = game.opt_d.state_dict()["regularizer"]["record"]["calls"]
+        calls = game.opt_d.record.calls
         if calls != UPDATES or game.completed_steps != UPDATES:
             raise RuntimeError("training update/regularizer accounting differs from declared budget")
         raw = export_raw(adapter, raw_path, model_identity=host.runtime.identity,

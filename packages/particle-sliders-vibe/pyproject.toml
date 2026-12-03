@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "particle-sliders-vibe"
-version = "0.3.5"
+version = "0.3.6"
 description = "Persistent best-of-N finished-output curation and adaptive prompts for Particle Sliders"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -14,7 +14,7 @@ dependencies = []
 
 [project.optional-dependencies]
 text-engine = [
-    "particle-sliders-core @ git+https://github.com/HyperGAN/particle-sliders.git@f9418834c71c65f85ccddfd9ba501d3741882cbb#subdirectory=packages/particle-sliders-core",
+    "particle-sliders-core @ git+https://github.com/HyperGAN/particle-sliders.git@317e0c1c1a234db5d440ab3fad97f50b62e0a04b#subdirectory=packages/particle-sliders-core",
     "torch==2.13.0", "pillow>=13,<14", "safetensors==0.8.0", "accelerate==1.16.0",
 ]
 text = ["particle-sliders-vibe[text-engine]", "transformers==5.15.0"]
