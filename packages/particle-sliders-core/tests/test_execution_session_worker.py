@@ -1,7 +1,7 @@
-"""Exercise actual existing lifecycle, including exact split-resume state."""
+"""Exercise the worker through an installed product's public session API."""
 import json
-from pathlib import Path
 
+import pytest
 import torch
 
 from particle_sliders import lifecycle
@@ -10,21 +10,69 @@ from particle_sliders.execution.session_worker import main
 from test_compact_inference import plugin
 
 
-def test_periodic_session_and_exact_resume(tmp_path, plugin, monkeypatch):
-    monkeypatch.setattr(lifecycle,'backend',lambda name:plugin.TRAINING)
-    config=SessionConfig('compact-fixture','periodic-new-source-cohort',
-        model_file=str(tmp_path/'model.pt'), training_file=str(tmp_path/'training.pt'),steps=4,ema_decay=None)
-    configfile=tmp_path/'config.json';configfile.write_text(json.dumps(config.as_dict()))
-    first=tmp_path/'first'
-    main(['--config',str(configfile),'--output',str(first),'--checkpoint-every','1','--stop-after','2'])
-    assert len(list((first/'checkpoints').iterdir()))==2
-    resumed=tmp_path/'resumed'
-    main(['--config',str(configfile),'--output',str(resumed),'--checkpoint-every','1',
-          '--resume',str(first/'checkpoints/step-000002')])
-    uninterrupted=tmp_path/'full'
-    main(['--config',str(configfile),'--output',str(uninterrupted),'--checkpoint-every','1'])
-    a=torch.load(resumed/'checkpoints/step-000004/training.pt',weights_only=True)
-    b=torch.load(uninterrupted/'checkpoints/step-000004/training.pt',weights_only=True)
-    assert a['sha256']==b['sha256']
-    result=json.loads((resumed/'result.json').read_text())
-    assert result['completed_steps']==4 and result['rendered_images']==0 and result['lr_search'] is False
+@pytest.fixture
+def worker(tmp_path, plugin, monkeypatch):
+    monkeypatch.setattr(lifecycle, 'backend', lambda name: plugin.TRAINING)
+    config = SessionConfig('compact-fixture', 'periodic-new-source-cohort', steps=4,
+                           model_file=str(tmp_path / 'model.pt'),
+                           training_file=str(tmp_path / 'training.pt'), ema_decay=None)
+    configfile = tmp_path / 'config.json'
+    configfile.write_text(json.dumps(config.as_dict()))
+
+    def run(name, *args):
+        output = tmp_path / name
+        main(['--config', str(configfile), '--output', str(output),
+              '--checkpoint-every', '1', *map(str, args)])
+        return output
+
+    return run
+
+
+def check_terminal(run, status, steps):
+    progress = json.loads((run / 'progress.json').read_text())
+    result = json.loads((run / 'result.json').read_text())
+    assert progress['status'] == result['status'] == status
+    assert progress['completed_steps'] == result['completed_steps'] == steps
+    assert progress['checkpoint'] == result['checkpoint']
+    assert result['rendered_images'] == 0 and result['lr_search'] is False
+
+
+def test_periodic_session_and_exact_resume(worker):
+    first = worker('first', '--stop-after', 2)
+    assert len(list((first / 'checkpoints').iterdir())) == 2
+    check_terminal(first, 'checkpointed', 2)
+    resumed = worker('resumed', '--resume', first / 'checkpoints/step-000002')
+    uninterrupted = worker('full')
+    checkpoint = 'checkpoints/step-000004/training.pt'
+    saved = torch.load(uninterrupted / checkpoint, weights_only=True)
+    assert torch.load(resumed / checkpoint, weights_only=True)['sha256'] == saved['sha256']
+    check_terminal(resumed, 'completed', 4)
+
+    exported = worker('exported', '--resume', resumed / checkpoint)
+    assert not (exported / 'metrics.jsonl').exists()
+    assert torch.load(exported / checkpoint, weights_only=True)['sha256'] == saved['sha256']
+    check_terminal(exported, 'completed', 4)
+
+
+@pytest.mark.parametrize('target', [0, 5])
+def test_invalid_boundary_precedes_updates_including_old_train_api(worker, monkeypatch, tmp_path, target):
+    def old_train(self, *, stop_after):
+        pytest.fail('invalid boundary reached the legacy update loop')
+
+    monkeypatch.setattr(lifecycle.SliderSession, 'train', old_train)
+    with pytest.raises(ValueError, match='fixed budget'):
+        worker('invalid', '--stop-after', target)
+    assert not (tmp_path / 'invalid').exists()
+
+
+def test_worker_only_reports_success_after_native_cleanup(worker, monkeypatch, tmp_path):
+    def close(self):
+        raise RuntimeError('native cleanup failed')
+
+    monkeypatch.setattr(lifecycle.SliderSession, 'close', close)
+    with pytest.raises(RuntimeError, match='native cleanup failed'):
+        worker('cleanup')
+    output = tmp_path / 'cleanup'
+    assert (output / 'checkpoints/step-000004/training.pt').is_file()
+    assert not (output / 'result.json').exists()
+    assert json.loads((output / 'progress.json').read_text())['status'] == 'training'
