@@ -2,6 +2,21 @@
 
 Use this template when writing the `--vibe` instructions for a `*-particle-sliders` product. The deliverable is a saved RAW adapter with a measured strength and matched examples showing what it does. Collection chooses what to teach, ParticleGAN learns the native response, and alpha selection chooses how strongly to apply the saved adapter. The product owns its renderer, teacher fields and finished-output rubric. [Collection interface](../packages/particle-sliders-core/VIBE-COLLECTION.md) · [Product entry points](products.md)
 
+## Resume from saved evidence
+
+Anima Turbo and non-Turbo share the transitions below. They prepare different native samplers. Keep the model revision, conditioning, seed, actual sampler steps and effective gains together in each replay. A strength or schedule measured on one checkpoint needs its own qualification on another. [Prepared Anima sampler replay](https://github.com/HyperGAN/anima-particle-sliders/pull/64) · [Anima recovery](https://github.com/HyperGAN/anima-particle-sliders/pull/67)
+
+| Transition | Evidence the next stage uses | What a retry does |
+| --- | --- | --- |
+| Proposed treatment → rendered treatment | Exact native request and the bytes it produced | Reuse the completed output. Resume the pending request with its original inputs. |
+| Rendered treatment → measured decision → admitted teacher | Finished OFF/ON outputs, judge and rubric, decision, exact winning treatment and seed | Complete missing readings. Append a measured attempt and apply its decision once. Freeze the treatment that actually won. |
+| Admitted teachers → frozen targets | Ordered, matched conditions and their captured responses, with model and data identity | Load the same ordered data. A new fit on those targets has a fresh optimizer and records its own recipe and seed. |
+| Fitting → committed checkpoint | Step, training state, optimizer and RNG for FULL, plus identified RAW weights for evaluation | Resume optimizer work from FULL. Evaluate a saved historical RAW at its recorded step. A stopped fit can be checkpointed with work left in its fixed budget. |
+| RAW → development screen → held-out verdict | Checkpoint hash, native sampler and applied gains, named cases, and paired outputs with their readings | Finish missing observations on the same cases. Keep conclusive decisions and use the setting reserved before held-out scoring. |
+| Held-out verdict → released adapter → verified replay | RAW, qualification and exact sampling settings, followed by files and checksums for the published release | Finish packaging from saved measurements. Reload the artifact through its native sampler and check a reference output. |
+
+Choose the native matched condition for the product. Diffusion pairs share their conditioning context and noise or solver state. Text pairs share a task and the appropriate prompt or continuation positions. Music and speech pairs share the input context such as lyrics or speaker and utterance. Video pairs share scene, seed and coupled sampler inputs. Preserve application stages that the adapter does not steer when rendering the finished comparison. For a single adapted readout, compare OFF and scalar ON.
+
 ## 1. Collect matched teachers
 
 Describe the intended change in the user's language. Say what should carry it and what should remain recognizable. For a character edit, change the character in a fixed scene. For a whole-frame style, let the whole frame change. For a voice treatment, vary speakers and utterances while holding the words and speaker fixed within each pair.
