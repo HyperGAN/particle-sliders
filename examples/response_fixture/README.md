@@ -1,6 +1,7 @@
 # Installed numerical response example (offline fixture)
 
-Synthetic adapter-only vector example for core 0.15.2 / ParticleGAN 0.11.1. No native model, token or audio renderer.
+Synthetic adapter-only vector example for core 0.16.0 and stock Unified v17
+from ParticleGAN 0.16.0. No native model, token or audio renderer.
 The fixture has installed CPU qualification; it makes no native media claim.
 Use a separate environment with this branch's exact core/ParticleGAN dependency.
 From this example directory, run `python -m pip install .` to install the plugin

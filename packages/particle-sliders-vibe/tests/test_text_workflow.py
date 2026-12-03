@@ -53,6 +53,9 @@ def test_text_fit_flushes_optimizer_metrics_before_each_progress_update(tmp_path
     raw = tmp_path / "trained.safetensors"
     config = text_model.fit(host, rows, raw, steps=8, horizon=8,
                             progress=progress, check_output=checkpoints.append)
+    assert config["preset"] == "unified_v17"
+    assert config["particlegan"] == "0.16.0"
+    assert config["ema_decay"] is None and config["weights"] == "raw"
     with safe_open(raw, framework="pt") as file:
         assert json.loads(flow.canonical(config)) == json.loads(file.metadata()["text_vibe"])
     assert updates == list(range(1, 9))

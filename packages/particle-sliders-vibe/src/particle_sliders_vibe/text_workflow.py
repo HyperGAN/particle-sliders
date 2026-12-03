@@ -1,4 +1,4 @@
-"""Phrase-only teaching, native EMPF fitting, strength selection and held-out replies."""
+"""Phrase-only teaching, native ParticleGAN fitting, strength selection and held-out replies."""
 
 from contextlib import nullcontext
 from itertools import count
@@ -18,7 +18,7 @@ from particle_sliders.backends import PreparedResponse, ResponseRow
 from . import canonical, digest, file_digest, read_json, write_json
 from .image_judge import JEV, Reader
 from .image_score import URL as DEFAULT_JUDGE_ENDPOINT
-from .text_model import DEFAULT_REPLY_TOKENS, TEXT_RECIPES, fit, freeze_rows, token_gain
+from .text_model import DEFAULT_REPLY_TOKENS, PG_VERSION, TEXT_RECIPES, fit, freeze_rows, token_gain
 
 from .teacher_admission import TeacherAdmission
 
@@ -947,7 +947,7 @@ def train_vibe(
         checks.append(dict(updates=step, prompt=prompt, reply=reply, score=score))
         write_json(root / "fit-checks.json", checks)
 
-    progress("fit", 0, steps, f"Training with ParticleGAN 0.12.0 for {steps} updates")
+    progress("fit", 0, steps, f"Training with ParticleGAN {PG_VERSION} for {steps} updates")
     config = fit(
         host,
         rows,
@@ -959,7 +959,7 @@ def train_vibe(
         seed=seed,
         check_output=check_output,
         progress=lambda n, total: progress(
-            "fit", n, total, f"{n} of {total} ParticleGAN 0.12.0 updates"
+            "fit", n, total, f"{n} of {total} ParticleGAN {PG_VERSION} updates"
         ),
     )
 

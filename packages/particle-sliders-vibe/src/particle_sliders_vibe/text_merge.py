@@ -15,7 +15,7 @@ from torch import nn
 from safetensors import safe_open
 from safetensors.torch import load, load_file, save, save_file
 
-from .text_model import Branch, FORMAT, PROJECTIONS, token_gain
+from .text_model import Branch, PROJECTIONS, raw_text_format, raw_weight_policy, token_gain
 
 
 UNION_FORMAT = "text-vibe-scheduled-union-v1"
@@ -50,12 +50,6 @@ def _geometry(names, model):
         raise ValueError("Unexpected text attention target order")
 
 
-def _raw_policy(meta):
-    if (meta.get("weights") != "raw" or meta.get("particlegan") != "0.12.0"
-            or meta.get("ema_decay", False) is not None):
-        raise ValueError("Incompatible RAW text particle formulation")
-
-
 def _read(path):
     """Read a native export, or flatten a previously saved union."""
     with safe_open(path, framework="pt", device="cpu") as src:
@@ -64,8 +58,9 @@ def _read(path):
     if not isinstance(identity, dict) or identity.get("model") not in MODELS:
         raise ValueError("Expected a supported text vibe model identity")
     _geometry(targets, identity["model"])
-    _raw_policy(meta)
-    if meta.get("format") == FORMAT:
+    if not raw_weight_policy(meta):
+        raise ValueError("Incompatible RAW text particle formulation")
+    if raw_text_format(meta):
         schedule = meta.get("schedule", "constant")
         token_gain(schedule, 0)
         return meta, [Block(load_file(path), 1.0, schedule)]
@@ -117,7 +112,7 @@ def _xor(value, reference):
     return (value.view(torch.uint8) ^ reference.view(torch.uint8)).view(value.dtype)
 
 
-def _write(path, identity, targets, blocks):
+def _write(path, identity, targets, blocks, version):
     entries, tensors, previous = [], {}, {}
     for i, block in enumerate(blocks):
         stored, shared = {}, {}
@@ -150,7 +145,7 @@ def _write(path, identity, targets, blocks):
                             xor_previous=xor_previous, uncompressed_bytes=len(raw),
                             payload_sha256=sha256(raw).hexdigest()))
     meta = dict(format=UNION_FORMAT, identity=identity, targets=targets, weights="raw",
-                ema_decay=None, particlegan="0.12.0", alpha=1.0, blocks=entries)
+                ema_decay=None, particlegan=version, alpha=1.0, blocks=entries)
     save_file(tensors, path, metadata={"text_vibe": json.dumps(meta, separators=(",", ":"))})
 
 
@@ -215,9 +210,13 @@ class TextUnion(nn.Module):
             self.branches.append(ScheduledBranch([_branch(b.state, prefix, x, y) for b in blocks]))
 
 
-def load_union(path, identity, tower):
+def load_union(path, identity, tower, *, accepts_identity=None):
     meta, blocks = _read(path)
-    if meta["identity"] != identity:
+    if accepts_identity is None:
+        matches = meta["identity"] == identity
+    else:
+        matches = accepts_identity(meta)
+    if not matches:
         raise ValueError("Incompatible text union base model")
     if any(not v.is_floating_point() or not torch.isfinite(v).all() for b in blocks for v in b.state.values()):
         raise ValueError("Invalid text union tensor")
@@ -280,6 +279,7 @@ def merge(request):
     output = Path(request["output"])
     template = None
     blocks = []
+    versions = set()
     for item in request["sources"]:
         scale = item["weight"]
         if isinstance(scale, bool) or not isinstance(scale, (int, float)) or not math.isfinite(scale):
@@ -291,6 +291,7 @@ def merge(request):
         if template is not None and template != identity:
             raise ValueError("Text sources require the same base model identity and attention targets")
         template = identity
+        versions.add(meta["particlegan"])
         for part in parts:
             part.weight *= scale
             if not math.isfinite(part.weight):
@@ -298,9 +299,11 @@ def merge(request):
             blocks.append(part)
     if len(blocks) > MAX_BLOCKS:
         raise ValueError("Too many nested text source blocks")
+    if len(versions) != 1:
+        raise ValueError("Text sources require the same ParticleGAN training release")
     with TemporaryDirectory(dir=output.parent) as scratch:
         candidate = Path(scratch) / "union.safetensors"
-        _write(candidate, *template, blocks)
+        _write(candidate, *template, blocks, versions.pop())
         scores = _verify(candidate, *template, blocks)
         os.link(candidate, output)
     return {"method": METHOD, "scores": scores}

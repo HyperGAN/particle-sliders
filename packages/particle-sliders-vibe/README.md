@@ -81,14 +81,15 @@ The trainer compares three prompt treatments per context and retries missing
 contexts with a new task. It requires 16 qualifying contexts. For each kept
 pair it freezes both final-layer hidden responses at matched continuation
 tokens. Both text products use Anima's rank-eight routed attention branches,
-128 × 4 particle bank, and the same `ConditionalParticleGAN` stock EMPF
-update from ParticleGAN 0.12.0. New DOWN matrices and the particle bank receive
+128 × 4 particle bank, and the stock Unified v17 formulation in ParticleGAN
+0.16.0 through `ConditionalParticleGAN`. New DOWN matrices and the particle bank receive
 scoped initialization. The backbone stays frozen and all UP matrices start
 at zero. The critic operates on final-token hidden vectors. Tiny Aya takes 448 updates on a 1,024-step
 optimizer schedule with seed 1 and generator, critic and particle rates of
 0.00075, 0.009 and 0.03. Glimmer uses 32 updates on a 128-step schedule with
 seed 7 and rates of 0.001, 0.018 and 0.03. Both use batch two and disable
-model-weight EMA. On a rhyme qualification, three longer Glimmer candidates
+model-weight EMA. These rates are starting settings for the new formulation.
+In earlier ParticleGAN 0.12.0 EMPF rhyme trials, three longer Glimmer candidates
 stopped for broken replies at updates 448, 224 and 336 respectively. Each quarter of the update budget saves RAW weights and
 records the integrity of a generated reply at strength one. The final RAW goes through calibration even if that diagnostic reply breaks.
 
@@ -122,7 +123,8 @@ positive gains on both development and held-out panels, intact replies and exact
 `result.json` records the measured effect of a qualified slider.
 
 
-For “answer in short, clearly rhyming couplets,” both models qualified 24
+In those ParticleGAN 0.12.0 trials for “answer in short, clearly rhyming couplets,”
+both models qualified 24
 teaching contexts and froze 72 response rows. Each used four development
 prompts and four separate held-out prompts. The final Tiny Aya adapter
 measured +0.593 mean held-out effect at strength 1.5 with the early schedule.
@@ -139,7 +141,7 @@ the phrase, and stronger training instructions for the 24 contexts. The initial
 plan is saved before GPU admission. A prompt-only retry reuses completed batches
 from `prompt-rewrites/`. Set `INKLING_PROMPT_MODEL` to override Gemini Flash.
 Inkling generates matched replies and Jev scores the original phrase. The winning
-treatment’s stronger instruction supplies the positive target for stock EMPF
+treatment’s stronger instruction supplies the positive target for stock Unified v17
 training on the final attention block. Inkling runs 448 updates on a 1,024-step
 optimizer schedule and uses the final RAW for Anima’s constant-strength search and verifies the full scalar trace before
 judging the reserved setting on separate held-out prompts. An intact, positive
@@ -160,7 +162,9 @@ The text-vibe provider supports Tiny Aya, Glimmer (`glimmer` or
 `glimmer-30b`) and Inkling 2 Mini (`inkling-2-mini`). A saved union retains
 each source's router, native tensor values and early, late or constant token
 schedule. The outer strength scales the entire blend. Reusing a saved union
-as a source preserves its signed contributions. The writer deduplicates
+as a source preserves its signed contributions. Sources in one union must share
+their training release. Both the ParticleGAN 0.12.0 and 0.16.0 RAW formats
+retain their recorded provenance. The writer deduplicates
 identical tensors and applies lossless compression, including bytewise
 differences where adjacent blocks share initialization. Size depends on the
 source weights. The receipt measures serialized ensemble and individual

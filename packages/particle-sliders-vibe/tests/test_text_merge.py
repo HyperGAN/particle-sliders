@@ -8,7 +8,9 @@ torch = pytest.importorskip("torch")
 pytest.importorskip("particlegan")
 from safetensors.torch import load_file, save_file
 from particle_sliders_vibe.text_merge import merge
-from particle_sliders_vibe.text_model import FORMAT, PROJECTIONS, TextAdapter, TextModel
+from particle_sliders_vibe.text_model import (
+    FORMAT, LEGACY_FORMAT, LEGACY_PG_VERSION, PG_VERSION, PROJECTIONS, TextAdapter, TextModel,
+)
 
 
 class Tower(torch.nn.Module):
@@ -35,14 +37,15 @@ class Host(TextModel):
         return torch.tensor([[1]])
 
 
-def native_path(folder, name, tower, seed, schedule):
+def native_path(folder, name, tower, seed, schedule, release=PG_VERSION):
     with torch.random.fork_rng(devices=[]):
         torch.manual_seed(seed)
         adapter = TextAdapter(tower)
         for b in adapter.branches:
             torch.nn.init.uniform_(b.up.weight)
-    meta = dict(format=FORMAT, identity={"model": "tiny-aya"}, targets=adapter.names,
-                weights="raw", ema_decay=None, particlegan="0.12.0", schedule=schedule, alpha=2.)
+    meta = dict(format=LEGACY_FORMAT if release == LEGACY_PG_VERSION else FORMAT,
+                identity={"model": "tiny-aya"}, targets=adapter.names,
+                weights="raw", ema_decay=None, particlegan=release, schedule=schedule, alpha=2.)
     path = folder / f"{name}.safetensors"
     save_file(adapter.state_dict(), path, metadata={"text_vibe": json.dumps(meta)})
     return path
@@ -56,10 +59,11 @@ def pack(tmp_path, name, pairs):
     return path
 
 
-def test_signed_token_schedules_and_nested_file_survive_source_removal(tmp_path):
+@pytest.mark.parametrize("release", [LEGACY_PG_VERSION, PG_VERSION])
+def test_signed_token_schedules_and_nested_file_survive_source_removal(tmp_path, release):
     tower = Tower()
-    first = native_path(tmp_path, "one", tower, 11, "early")
-    second = native_path(tmp_path, "two", tower, 12, "late")
+    first = native_path(tmp_path, "one", tower, 11, "early", release)
+    second = native_path(tmp_path, "two", tower, 12, "late", release)
     blend = pack(tmp_path, "blend", [(first, -1.), (second, .5)])
     nested = pack(tmp_path, "nested", [(blend, .5), (first, .25)])
     host = Host(tower, SimpleNamespace(pad_token_id=0, decode=lambda *_a, **_k:"pass"),
@@ -69,7 +73,9 @@ def test_signed_token_schedules_and_nested_file_survive_source_removal(tmp_path)
     first.unlink()
     second.unlink()
     blend.unlink()
-    assert host.load_adapter("saved", nested)["alpha"] == 1.
+    meta = host.load_adapter("saved", nested)
+    assert meta["alpha"] == 1.
+    assert meta["particlegan"] == release
     for strength in (0., 1., -.5, 2.):
         host.reply("test", strengths={"a":-.25*strength, "b":.25*strength}, max_tokens=10)
         original = tower.responses
@@ -77,6 +83,15 @@ def test_signed_token_schedules_and_nested_file_survive_source_removal(tmp_path)
         torch.testing.assert_close(original, tower.responses)
     assert not torch.allclose(original[0], original[4])
     assert not torch.allclose(original[4], original[8])
+
+
+def test_merge_rejects_sources_with_different_training_releases(tmp_path):
+    tower = Tower()
+    old = native_path(tmp_path, "old", tower, 11, "early", LEGACY_PG_VERSION)
+    new = native_path(tmp_path, "new", tower, 12, "late")
+    with pytest.raises(ValueError, match="same ParticleGAN training release"):
+        pack(tmp_path, "mixed", [(old, 1.), (new, 1.)])
+    assert not (tmp_path / "mixed.safetensors").exists()
 
 
 def test_reject_wrong_identity_and_damaged_block_before_attaching(tmp_path):

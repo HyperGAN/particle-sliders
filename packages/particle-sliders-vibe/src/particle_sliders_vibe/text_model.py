@@ -1,4 +1,4 @@
-"""Text-side binding for Anima's routed attention adapter and stock EMPF game."""
+"""Text-side binding for routed attention adapters and stock ParticleGAN."""
 
 from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
@@ -13,17 +13,11 @@ import torch
 from torch import nn
 from safetensors import safe_open
 from safetensors.torch import load_file, save_file
-try:
-    from particle_sliders.routed_mixer import Branch, Mixer
-except ModuleNotFoundError as exc:
-    if exc.name != "particle_sliders.routed_mixer":
-        raise
-    # Earlier 0.15.3 training environments carry the same native mixer in Anima.
-    from lumen_studio.particles import Branch, Mixer
+from particle_sliders.routed_mixer import Branch, Mixer
 from particle_sliders.weight_policy import require_no_weight_ema
 from particle_sliders.backends import PreparedResponse, ResponseRow
-from particle_sliders.engine import ConditionalParticleGAN
-from particlegan import init as pg_init
+from particle_sliders.engine import ConditionalParticleGAN, PG_VERSION
+from particlegan import DEFAULT_RECIPE, init as pg_init
 
 from .text_device import check_resources
 
@@ -31,7 +25,9 @@ MODELS = {
     "glimmer": ("muse_glimmer", "a4e59da52a7bc87ae7251dd5545c0dd437c44b68"),
     "tiny-aya": ("cohere2", "af89d219b53ed9b13b8a4645f9c8028973510324"),
 }
-FORMAT = "text-vibe-routed-empf-v1"
+FORMAT = "text-vibe-routed-v2"
+LEGACY_FORMAT = "text-vibe-routed-empf-v1"
+LEGACY_PG_VERSION = "0.12.0"
 DEFAULT_REPLY_TOKENS = 96
 PROJECTIONS = ("q_proj", "k_proj", "v_proj", "o_proj")
 
@@ -45,7 +41,7 @@ class TextRecipe:
     critic_lr: float
 
 
-# Qualified finished-output recipes, using the same stock batch-two EMPF game.
+# Product training budgets and starting rates for the stock batch-two game.
 TEXT_RECIPES = {
     "inkling-2-mini": TextRecipe(448, 1024, 1, 0.00075, 0.009),
     "tiny-aya": TextRecipe(448, 1024, 1, 0.00075, 0.009),
@@ -55,12 +51,27 @@ TEXT_RECIPES = {
 
 def require_formulation():
     if (
-        version("particlegan") != "0.12.0"
-        or version("particle-sliders-core") not in ("0.15.3", "0.15.4")
+        version("particlegan") != PG_VERSION
+        or version("particle-sliders-core") != "0.16.0"
     ):
         raise RuntimeError(
-            "Text vibes require ParticleGAN 0.12.0 and particle-sliders-core 0.15.3 or 0.15.4"
+            f"Text vibes require ParticleGAN {PG_VERSION} and particle-sliders-core 0.16.0"
         )
+
+
+def raw_weight_policy(meta):
+    return (
+        meta.get("particlegan") in (LEGACY_PG_VERSION, PG_VERSION)
+        and meta.get("weights") == "raw"
+        and meta.get("ema_decay", False) is None
+    )
+
+
+def raw_text_format(meta):
+    return (meta.get("particlegan"), meta.get("format")) in (
+        (LEGACY_PG_VERSION, LEGACY_FORMAT),
+        (PG_VERSION, FORMAT),
+    )
 
 
 def token_gain(schedule, position):
@@ -141,7 +152,7 @@ class _TextMixer(Mixer):
             raise
 
     def add(self, key, adapter):
-        # The pinned 0.15.3 mixer publishes a slot before installing its hooks.
+        # Roll back the slot if the mixer fails while installing its hooks.
         with self.attaching(key):
             super().add(key, adapter)
 
@@ -293,22 +304,23 @@ class TextModel:
         self.mixer.add(key, adapter)
         return adapter
 
+    def accepts_raw_identity(self, meta):
+        return meta.get("identity") == self.identity
+
     def load_adapter(self, key, path):
         with safe_open(path, framework="pt", device="cpu") as file:
             meta = json.loads((file.metadata() or {}).get("text_vibe", "{}"))
         from .text_merge import UNION_FORMAT, load_union
         if meta.get("format") == UNION_FORMAT:
-            adapter, meta = load_union(path, self.identity, self.tower)
+            adapter, meta = load_union(path, self.identity, self.tower,
+                                       accepts_identity=self.accepts_raw_identity)
             self.mixer.add(key, adapter.to(self.device))
             self.profiles[key] = "constant"
             return meta
         if (
-            meta.get("format") != FORMAT
-            or meta.get("identity") != self.identity
-            or meta.get("particlegan") != "0.12.0"
-            or meta.get("weights") != "raw"
-            or "ema_decay" not in meta
-            or meta["ema_decay"] is not None
+            not raw_text_format(meta)
+            or not raw_weight_policy(meta)
+            or not self.accepts_raw_identity(meta)
         ):
             raise ValueError("Incompatible text slider weights or base model")
         schedule = meta.get("schedule", "constant")
@@ -419,7 +431,7 @@ def fit(
     progress=lambda *_: None,
     check_output=None,
 ):
-    """Anima's stock batch-two EMPF update and schedule, with product training rates."""
+    """Fit with stock ParticleGAN, batch two and product training rates."""
     require_formulation()
     require_no_weight_ema(ema_decay)
     recipe = TEXT_RECIPES[host.identity["model"]]
@@ -447,14 +459,14 @@ def fit(
         prepare_prefixes(rows)
     conditions = torch.cat([row.neutral for row in rows])
     critic = ResponseCritic(conditions.shape[1]).to(host.device)
-    ratio = 0.00075 / g_lr
+    bank_lr = 0.03
     game = ConditionalParticleGAN(
         TextResponse(host, adapter),
         rows,
         critic,
         conditions=conditions,
         particles=adapter.particles,
-        preset="empf",
+        preset=DEFAULT_RECIPE,
         batch_size=2,
         total_steps=horizon,
         seed=seed,
@@ -463,16 +475,16 @@ def fit(
         optimizer_dense_profile="recipe",
         recipe_overrides=dict(
             lr=g_lr,
-            d_lr_mult=(12.0 if critic_lr == 0.009 else critic_lr / 0.00075) * ratio,
-            prior_lr_mult=40.0 * ratio,
+            d_lr_mult=critic_lr / g_lr,
+            prior_lr_mult=bank_lr / g_lr,
         ),
     )
     if (
-        game.recipe.effective_critic_formulation != "empf"
+        game.recipe.effective_critic_formulation != DEFAULT_RECIPE
         or game.recipe.reg_every != 1
         or game.recipe.ema_decay != 0.0
     ):
-        raise RuntimeError("The stock EMPF formulation or RAW weight policy changed")
+        raise RuntimeError("Expected the stock ParticleGAN formulation and live weights")
 
     def save_raw(path):
         meta = dict(
@@ -481,12 +493,12 @@ def fit(
             targets=adapter.names,
             weights="raw",
             ema_decay=None,
-            particlegan="0.12.0",
-            preset="empf",
+            particlegan=PG_VERSION,
+            preset=DEFAULT_RECIPE,
             updates=game.completed_steps,
             schedule_horizon=horizon,
             seed=seed,
-            rates=dict(g=g_lr, d=critic_lr, particle=0.03),
+            rates=dict(g=g_lr, d=critic_lr, particle=bank_lr),
         )
         temp = path.with_suffix(".partial")
         save_file(
