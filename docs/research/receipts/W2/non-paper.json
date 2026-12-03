@@ -24,5 +24,39 @@
     "reason": "A2 calibration follow-up. Both additions copy the LTX product’s retained temporal-calibration receipt and its offline verifier byte-for-byte.",
     "source_commit": "https://github.com/HyperGAN/ltx25-particle-sliders/commit/e8dfbf4d65165ba9e9ddb8ce7489049003c9bd28",
     "reviewed_at": "2026-12-02T03:24:40Z"
+  },
+  {
+    "pr": 462,
+    "title": "Qualify native image Vibe strength schedules",
+    "url": "https://github.com/HyperGAN/particle-sliders/pull/462",
+    "head_sha": "51c75accd9542eeaac0511293c6894cfd4e9a73a",
+    "base_ref": "main",
+    "merge_base": "652e7e097d14b21bb15164800e0c5ba0b1c0bc9f",
+    "changed_files": [
+      "docs/vibe.md",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/image_judge.py",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/image_run.py",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/image_workflow.py",
+      "packages/particle-sliders-vibe/tests/test_image_workflow.py"
+    ],
+    "reason": "Image Vibe product work. The patch qualifies native strength schedules, updates paired ON/OFF effect scoring, and extends the existing image workflow tests and documentation.",
+    "reviewed_at": "2026-12-03T19:23:25Z"
+  },
+  {
+    "pr": 463,
+    "title": "Adapt music vibe prompts to heard examples",
+    "url": "https://github.com/HyperGAN/particle-sliders/pull/463",
+    "head_sha": "a911d7f519a932b1dd1a9aea5db0ea2b685e4423",
+    "base_ref": "main",
+    "merge_base": "8d92133adff9661e18193197fff2f09edfdc6e31",
+    "changed_files": [
+      "docs/vibe.md",
+      "packages/particle-sliders-vibe/README.md",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/music_cli.py",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/music_judge.py",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/music_workflow.py"
+    ],
+    "reason": "Music Vibe product work. The patch changes the audio excerpt used for judging and supplies prior audio ratings to the prompt writer. It updates the native music workflow, CLI and documentation.",
+    "reviewed_at": "2026-12-03T19:23:25Z"
   }
 ]
