@@ -3,6 +3,7 @@
 import re
 import shutil
 from concurrent.futures import ThreadPoolExecutor
+from math import isfinite
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -11,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from . import digest, read_json, write_json
 from .image_gallery import teacher_gallery
-from .image_judge import Reader, read_candidates
+from .image_judge import Reader, ambiguous_structure, needs_panel_reading, panel_result, read_candidates
 from .image_run import pin
 from .image_targets import capture
 from .image_training import UPDATES, train
@@ -21,6 +22,8 @@ from .teacher_admission import TeacherAdmission
 MIN_TEACHERS = 16
 LEGACY_ROUNDS = 4
 PANEL_SEED_ATTEMPTS = 4
+PANEL_SEED_STRIDE = 104729
+HELD_OUT = ("ranking", "confirmation")
 
 
 def collect(run):
@@ -155,18 +158,30 @@ def sheet(examples, path, *, product, vibe, alpha):
     canvas.save(path, quality=88)
 
 
-def panel_cases(run, reader, split):
+def panel_cases(run, reader, split, *, attempts=None, record=None):
+    attempts = {} if attempts is None else attempts
     cases, off, baselines = {}, {}, {}
     for scene in run.grid[split]:
+        key = scene["id"]
+        history = attempts.setdefault(key, {})
         for attempt in range(PANEL_SEED_ATTEMPTS):
-            seed = scene["seed"] + 104729 * attempt
-            ref = run.image(scene["neutral"], seed)
-            baseline = reader.single(ref)
-            if baseline["structure"]["status"] == "unmeasured" or (
-                baseline["structure"]["status"] == "pass" and None in (baseline["effect"], baseline["broken"])
-            ):
+            seed = scene["seed"] + PANEL_SEED_STRIDE * attempt
+            slot = str(seed)
+            saved = history.get(slot)
+            if saved is not None:
+                ref, baseline = saved["image"], saved["reading"]
+                run.verify_render(ref, run.image_request(scene["neutral"], seed))
+            else:
+                ref = run.image(scene["neutral"], seed)
+                baseline = None
+            if baseline is None or _unmeasured_baseline(baseline):
+                baseline = reader.single(ref)
+                history[slot] = dict(image=ref, reading=baseline)
+                if record is not None:
+                    record(attempts)
+            if _unmeasured_baseline(baseline):
                 raise RuntimeError(
-                    f"Unmeasured {split} baseline for {scene['id']}; resume to retry its saved image"
+                    f"Unmeasured {split} baseline for {key}; resume to retry its saved image"
                 )
             if (
                 baseline["structure"]["status"] == "pass"
@@ -175,13 +190,18 @@ def panel_cases(run, reader, split):
                 and baseline["broken"] is not None
                 and baseline["broken"] < 0.5
             ):
-                key = scene["id"]
                 cases[key] = dict(prompt=scene["neutral"], seed=seed)
                 off[key], baselines[key] = ref, baseline
                 break
         else:
             raise ValueError(f"No intact, vibe-neutral baseline for {split} scene {scene['id']}")
     return cases, off, baselines
+
+
+def _unmeasured_baseline(baseline):
+    structure = baseline["structure"]
+    return (structure["status"] == "unmeasured" and not ambiguous_structure(structure)
+            or structure["status"] == "pass" and None in (baseline["effect"], baseline["broken"]))
 
 
 def search(run, reader, raw, cases, off, baselines):
@@ -231,26 +251,224 @@ def finish(run, *, measure=True):
         run.host.runtime.mixer.close()
 
 
+def _save_bound(path, binding, data):
+    write_json(path, dict(binding=binding, data=data, sha256=digest(data)))
+
+
+def _load_bound(path, binding):
+    saved = read_json(path)
+    if saved["binding"] != binding or saved["sha256"] != digest(saved["data"]):
+        raise ValueError(f"{path.name} differs from its reserved image qualification")
+    return saved["data"]
+
+
+def _ordered_cases(run, split, cases):
+    expected = [scene["id"] for scene in run.grid[split]]
+    if set(cases) != set(expected):
+        raise ValueError(f"{split} cases differ from the frozen image grid")
+    for scene in run.grid[split]:
+        case = cases[scene["id"]]
+        seeds = {scene["seed"] + PANEL_SEED_STRIDE * attempt for attempt in range(PANEL_SEED_ATTEMPTS)}
+        if case["prompt"] != scene["neutral"] or case["seed"] not in seeds:
+            raise ValueError(f"{split} input differs from the frozen image grid")
+    return expected
+
+
+def _verify_examples(run, split, panel, raw=None, alpha=None):
+    order = _ordered_cases(run, split, panel["cases"])
+    if (panel["order"] != order or any(set(panel[field]) != set(order)
+                                       for field in ("off", "on", "baselines") if field in panel)):
+        raise ValueError(f"{split} evidence differs from the reserved cases")
+    for key in order:
+        case = panel["cases"][key]
+        run.verify_render(panel["off"][key], run.image_request(**case))
+        if "on" in panel:
+            run.verify_render(panel["on"][key], run.image_request(**case, raw=raw, strength=alpha))
+    return order
+
+
+def _legacy_panels(run, raw):
+    """Recover an old selection from native render receipts, without rejudging it."""
+    panels, strengths = {}, set()
+    for split in HELD_OUT:
+        path = run.root / (split + ".json")
+        if not path.is_file():
+            continue
+        legacy = read_json(path)
+        if "binding" in legacy:
+            continue
+        off, on, cases, baselines = {}, {}, {}, {}
+        panel_strengths = set()
+        for key, row in legacy["rows"].items():
+            off[key], on[key] = row["off"], row["on"]
+            image_path = Path(on[key]["path"]).resolve()
+            if image_path.parent != run.root / "images":
+                raise ValueError("Held-out image is outside the reserved native run")
+            request = read_json(image_path.with_suffix(".json"))["request"]
+            strength = request["strength"]
+            if type(strength) not in (int, float) or not isfinite(strength) or strength <= 0:
+                raise ValueError("Invalid held-out strength in saved native image")
+            panel_strengths.add(strength)
+            cases[key] = dict(prompt=request["prompt"], seed=request["seed"])
+            baselines[key] = dict(effect=row["original"], broken=row["off_broken"],
+                                  structure={"status": "pass"})
+        if len(panel_strengths) != 1:
+            raise ValueError(f"Saved {split} panel does not bind one native strength")
+        strength = next(iter(panel_strengths))
+        strengths.add(strength)
+        panel = dict(order=_ordered_cases(run, split, cases), cases=cases, off=off,
+                     on=on, baselines=baselines)
+        _verify_examples(run, split, panel, raw["sha256"], strength)
+        panels[split] = panel
+    if len(strengths) > 1:
+        raise ValueError("Saved ranking and confirmation have different strengths")
+    return next(iter(strengths), None), panels
+
+
+def _legacy_search(run, raw, alpha):
+    trials = []
+    for path in sorted((run.root / "search").glob("*.json")):
+        trial = read_json(path)
+        binding = trial["binding"]
+        if binding["raw"] != raw["sha256"]:
+            continue
+        if path.stem != digest(binding):
+            raise ValueError("Saved alpha trial differs from its request")
+        trials.append(trial)
+    candidates = [trial for trial in trials
+                  if trial["binding"]["alpha"] == alpha and trial["status"] == "pass" and trial["score"] > 0]
+    # Completed releases can identify which search panel was used when more
+    # than one set was scored at the same alpha by an older run.
+    for name in ("result-measured.json", "result.json"):
+        path = run.root / name
+        if not path.is_file():
+            continue
+        result = read_json(path)
+        if result["alpha"] == alpha and result["raw"] == raw:
+            candidates = [trial for trial in candidates if all(
+                result["samples"]["off"].get(key) == row["off"]
+                and result["samples"]["on"].get(key) == row["on"]
+                for key, row in trial["rows"].items())]
+    if len(candidates) != 1:
+        raise ValueError("Cannot identify the saved search panel used for held-out qualification")
+    chosen = candidates[0]
+    binding = chosen["binding"]
+    cases = binding["cases"]
+    order = _ordered_cases(run, "search", cases)
+    off = {key: chosen["rows"][key]["off"] for key in order}
+    on = {key: chosen["rows"][key]["on"] for key in order}
+    scores = sorted((trial["binding"]["alpha"], trial["score"] if trial["status"] == "pass" else None)
+                    for trial in trials if trial["binding"]["cases"] == cases
+                    and trial["binding"]["baselines"] == binding["baselines"])
+    return dict(alpha=alpha, search=dict(trials=[list(pair) for pair in scores], score=chosen["score"]),
+                panel=dict(order=order, cases=cases, off=off, on=on))
+
+
+def _reserve_selection(run, raw, reader, path, binding, legacy_alpha):
+    if path.is_file():
+        selection = _load_bound(path, binding)
+    elif legacy_alpha is not None:
+        selection = _legacy_search(run, raw, legacy_alpha)
+    else:
+        cases, off, baselines = panel_cases(run, reader, "search")
+        alpha, trials = search(run, reader, raw, cases, off, baselines)
+        on = named_images(run, cases, alpha, raw["sha256"])
+        selection = dict(alpha=alpha, search=dict(trials=[list(pair) for pair in trials], score=dict(trials)[alpha]),
+                         panel=dict(order=list(cases), cases=cases, off=off, on=on))
+    if legacy_alpha is not None and selection["alpha"] != legacy_alpha:
+        raise ValueError("Reserved strength differs from the saved held-out images")
+    _verify_examples(run, "search", selection["panel"], raw["sha256"], selection["alpha"])
+    if not path.is_file():
+        _save_bound(path, binding, selection)
+    return selection
+
+
+def _qualify_panel(run, reader, split, raw, selection, binding, legacy=None):
+    alpha = selection["alpha"]
+    reservation = run.root / "qualification" / (split + "-cases.json")
+    path = run.root / (split + ".json")
+    if reservation.is_file():
+        panel = _load_bound(reservation, binding)
+    elif legacy is not None:
+        panel = legacy
+    else:
+        progress = reservation.with_name(split + "-off-progress.json")
+        attempts = _load_bound(progress, binding) if progress.is_file() else {}
+        cases, off, baselines = panel_cases(
+            run, reader, split, attempts=attempts,
+            record=lambda rows: _save_bound(progress, binding, rows),
+        )
+        panel = dict(order=list(cases), cases=cases, off=off, baselines=baselines)
+    order = _verify_examples(run, split, panel, raw["sha256"], alpha)
+    if not reservation.is_file():
+        _save_bound(reservation, binding, panel)
+    cases = {key: panel["cases"][key] for key in order}
+    off = {key: panel["off"][key] for key in order}
+    previous = read_json(path) if path.is_file() else {}
+    rows = previous.get("rows", {})
+    for key, row in rows.items():
+        if key not in off or row["off"] != off[key]:
+            raise ValueError(f"Saved {split} readings differ from the matched native renders")
+        run.verify_render(row["on"], run.image_request(**cases[key], raw=raw["sha256"], strength=alpha))
+    on = panel.get("on")
+    if on is None:
+        on = named_images(run, cases, alpha, raw["sha256"])
+    receipt_binding = digest(dict(selection=binding, cases=panel, on=on))
+    if previous and "binding" in previous:
+        if previous["binding"] != receipt_binding or previous["rows_sha256"] != digest(rows):
+            raise ValueError(f"Saved {split} readings differ from the qualification reservation")
+
+    def summarize(rows):
+        result = panel_result({key: rows[key] for key in order if key in rows}, len(order))
+        result["structure"] = {key: row["structure"] for key, row in result["rows"].items()}
+        result["pending"] = [key for key in order if key not in rows or needs_panel_reading(rows[key])]
+        result["inconclusive"] = [key for key in order if key in rows
+                                  and rows[key]["status"] == "unmeasured" and key not in result["pending"]]
+        return result
+
+    def record(rows):
+        nonlocal previous
+        result = summarize(rows)
+        document = dict(result, binding=receipt_binding, rows_sha256=digest(rows))
+        if document != previous:
+            write_json(path, document)
+            previous = document
+        return result
+
+    prior = summarize(rows)
+    if prior["status"] == "unmeasured" and prior["pending"]:
+        measured = reader.panel(off, on, panel["baselines"], previous=rows, record=record)
+        rows = measured["rows"]
+    measured = record(rows)
+    return measured, off, {key: on[key] for key in order}
+
+
 def evaluate(run, raw, teachers, reader, measure):
-    cases, off, baselines = panel_cases(run, reader, "search")
-    alpha, trials = search(run, reader, raw, cases, off, baselines)
-    on = named_images(run, cases, alpha, raw["sha256"])
+    if pin(raw["path"]) != raw:
+        raise ValueError("RAW adapter differs from the fitted checkpoint")
+    reservation = run.root / "qualification-selection.json"
+    binding = dict(run=digest(run.identity), raw=raw, teachers=digest(teachers), updates=UPDATES)
+    legacy_alpha, legacy = _legacy_panels(run, raw)
+    selection = _reserve_selection(run, raw, reader, reservation, binding, legacy_alpha)
+    selection_id = digest(dict(binding=binding, selection=selection))
+    alpha = selection["alpha"]
+    panel = selection["panel"]
+    off = {key: panel["off"][key] for key in panel["order"]}
+    on = {key: panel["on"][key] for key in panel["order"]}
     result = dict(
         vibe=run.vibe,
         teachers=len(teachers["kept"]),
         updates=UPDATES,
         raw=raw,
         alpha=alpha,
-        search=dict(trials=trials, score=dict(trials)[alpha]),
+        search=selection["search"],
     )
     statuses = []
-    for split in ("ranking", "confirmation"):
-        panel, originals, readings = panel_cases(run, reader, split)
-        edited = named_images(run, panel, alpha, raw["sha256"])
-        measured = reader.panel(originals, edited, readings)
-        measured["structure"] = {c: r["structure"] for c, r in measured["rows"].items()}
-        write_json(run.root / (split + ".json"), measured)
-        if measured["status"] != "pass" or measured["score"] <= 0:
+    for split in HELD_OUT:
+        measured, originals, edited = _qualify_panel(
+            run, reader, split, raw, selection, selection_id, legacy.get(split)
+        )
+        if measured["status"] != "pass" or measured["score"] is None or measured["score"] <= 0:
             raise ValueError(f"Image slider failed {split} qualification; see {split}.json")
         result[split] = measured
         statuses.extend(r["status"] for r in measured["structure"].values())

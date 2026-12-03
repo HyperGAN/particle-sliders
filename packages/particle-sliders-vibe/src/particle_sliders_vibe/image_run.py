@@ -47,9 +47,19 @@ class ImageRun:
             self.identity = dict(binding, grid=self.grid, grid_sha256=digest(self.grid))
             write_json(path, self.identity)
 
+    def image_request(self, prompt, seed, *, raw=None, strength=0.):
+        return dict(model=self.host.runtime.identity, profile=self.host.profile, prompt=prompt,
+                    seed=seed, raw=raw, strength=strength)
+
+    def verify_render(self, ref, request):
+        path = self.root / "images" / (digest(request) + ".png")
+        receipt = path.with_suffix(".json")
+        if (not receipt.is_file() or not path.is_file()
+                or read_json(receipt) != dict(request=request, image=ref) or pin(path) != ref):
+            raise ValueError("saved native image differs from its request or render receipt")
+
     def image(self, prompt, seed, *, raw=None, strength=0.):
-        cfg = dict(model=self.host.runtime.identity, profile=self.host.profile, prompt=prompt,
-                   seed=seed, raw=raw, strength=strength)
+        cfg = self.image_request(prompt, seed, raw=raw, strength=strength)
         path = self.root / "images" / (digest(cfg) + ".png")
         receipt = path.with_suffix(".json")
         if receipt.exists():
