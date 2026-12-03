@@ -102,3 +102,74 @@ def test_reject_wrong_identity_and_damaged_block_before_attaching(tmp_path):
     with pytest.raises((ValueError, RuntimeError)):
         host.load_adapter("saved", blend)
     assert not host.mixer.adapters and not host.mixer.handles
+
+
+@pytest.mark.parametrize("active", [False, True])
+def test_invalid_native_weights_leave_adapter_slot_reusable(tmp_path, active):
+    tower = Tower()
+    host = Host(tower, None, tower, {"model": "tiny-aya"})
+    good = native_path(tmp_path, "good", tower, 7, "early")
+    if active:
+        host.load_adapter("already-loaded", good)
+
+    original_adapters = host.mixer.adapters.copy()
+    original_handles = list(host.mixer.handles)
+    original_strengths = host.mixer.strengths.copy()
+    original_profiles = host.profiles.copy()
+    from safetensors import safe_open
+    with safe_open(good, framework="pt") as f:
+        meta = f.metadata()
+    invalid = load_file(good)
+    del invalid["particles"]
+    bad = tmp_path / "bad.safetensors"
+    save_file(invalid, bad, metadata=meta)
+    with pytest.raises(RuntimeError, match="Missing key"):
+        host.load_adapter("candidate", bad)
+    assert host.mixer.adapters == original_adapters
+    assert host.mixer.handles == original_handles
+    assert host.mixer.strengths == original_strengths
+    assert host.profiles == original_profiles
+    host.load_adapter("candidate", good)
+    assert host.profiles["candidate"] == "early"
+
+
+@pytest.mark.parametrize("load_from", ["new", "raw", "union"])
+def test_interrupted_text_hook_registration_restores_mixer(tmp_path, monkeypatch, load_from):
+    tower = Tower()
+    host = Host(tower, None, tower, {"model": "tiny-aya"})
+    adapter = native_path(tmp_path, "good", tower, 7, "early")
+    if load_from == "union":
+        adapter = pack(tmp_path, "blend", [(adapter, .5), (adapter, .5)])
+
+    def attach():
+        if load_from == "new":
+            host.new_adapter("slot")
+        else:
+            host.load_adapter("slot", adapter)
+
+    def interrupt(*args, **kwargs):
+        raise RuntimeError("interrupted hook registration")
+
+    # Fail after the first target already has a forward hook.
+    second = getattr(tower.layers[0].self_attn, PROJECTIONS[1])
+    with host.mixer.scales({"slot": .25, "other": 4.}):
+        with monkeypatch.context() as patch:
+            patch.setattr(second, "register_forward_hook", interrupt)
+            with pytest.raises(RuntimeError, match="interrupted hook"):
+                attach()
+        assert host.mixer.adapters == {}
+        assert host.mixer.strengths == {"slot": .25, "other": 4.}
+        assert host.mixer.handles == []
+        assert not any(m._forward_hooks for m in tower.modules())
+        assert host.profiles == {}
+        attach()
+        assert list(host.mixer.adapters) == ["slot"]
+        assert len(host.mixer.handles) == len(PROJECTIONS)
+        active = host.mixer.adapters["slot"]
+        handles = host.mixer.handles.copy()
+        with host.mixer.scales({"slot": .75}):
+            with pytest.raises(ValueError, match="Duplicate adapter"):
+                attach()
+            assert host.mixer.adapters == {"slot": active}
+            assert host.mixer.handles == handles
+            assert host.mixer.strengths == {"slot": .75}

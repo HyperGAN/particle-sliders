@@ -314,3 +314,73 @@ def test_cli_retains_resolved_interruption_receipt(tmp_path, monkeypatch, capsys
     assert list(out.glob('interruption*.json')) == resolved
     assert cli.main(['audit', '--out', str(out)]) == 0
     capsys.readouterr()
+
+
+def test_cli_cannot_resume_guarded_run_without_its_guard(tmp_path, harness, capsys):
+    value = config()
+    run = Run(value, tmp_path / 'run', failure_guard=harness.guard)
+    harness.judge = lambda info: .99
+    with run.lock(), pytest.raises(CandidateFailure):
+        run.trial(run.initial[0], 7, 2)
+    before = (run.root / 'progress.json').read_bytes()
+    path = tmp_path / 'config.json'
+    path.write_text(json.dumps(value))
+    assert cli.main(['run', '--config', str(path), '--out', str(run.root)]) == 2
+    assert 'guard' in capsys.readouterr().err
+    assert (run.root / 'progress.json').read_bytes() == before
+    assert not (run.root / 'results.json').exists()
+
+
+def test_guarded_sibling_seed_requires_the_original_journal(tmp_path, harness):
+    value = config(training_seeds=(7, 8))
+    run = Run(value, tmp_path / 'run', failure_guard=harness.guard)
+    harness.judge = lambda info: .99
+    with run.lock(), pytest.raises(CandidateFailure):
+        run.trial(run.initial[0], 7, 2)
+    calls = run.progress['attempted_updates']
+
+    replacement = Harness(tmp_path / 'different-guard')
+    resumed = Run(value, run.root, failure_guard=replacement.guard)
+    with resumed.lock(), pytest.raises(ValueError, match='journal'):
+        resumed.trial(run.initial[0], 8, 2)
+    assert resumed.progress['attempted_updates'] == calls
+
+    journal = harness.guard({'candidate': digest(run.initial[0])[:16]}).path
+    journal.rename(journal.with_suffix('.saved'))
+    with run.lock(), pytest.raises(ValueError, match='journal'):
+        run.trial(run.initial[0], 7, 2)
+    assert not journal.exists()
+    assert run.progress['attempted_updates'] == calls
+
+
+def test_guard_journal_belongs_to_one_candidate(tmp_path, harness):
+    value = config()
+    run = Run(value, tmp_path / 'run', failure_guard=lambda row: harness.guard({'candidate': 'same'}))
+    with run.lock():
+        run.trial(run.initial[0], 7, 2)
+        calls = run.progress['attempted_updates']
+        with pytest.raises(ValueError, match='separate guard journals'):
+            run.trial(run.initial[1], 7, 2)
+        assert run.progress['attempted_updates'] == calls
+
+
+def test_audit_refuses_guard_exclusion_in_unguarded_search(tmp_path):
+    _, report = execute(tmp_path, config())
+    group = next(iter(report['rungs'][0]['groups'].values()))
+    removed = group.pop()
+    atomic_json(tmp_path / 'results.json', report)
+    progress = read_json(tmp_path / 'progress.json')
+    row = progress['trials'][f"{removed['candidate']}-seed-7"]
+    row.update(outcome='failed', failure={'kind': 'catastrophic_output'})
+    atomic_json(tmp_path / 'progress.json', progress)
+    with pytest.raises(ValueError, match='unguarded run'):
+        audit(tmp_path)
+
+
+def test_lost_progress_cannot_restart_saved_trials(tmp_path):
+    run = Run(config(), tmp_path)
+    with run.lock():
+        run.trial(run.initial[0], 7, 2)
+    (tmp_path / 'progress.json').unlink()
+    with pytest.raises(ValueError, match='restore progress.json'), run.lock():
+        pytest.fail('must not resume without saved counters')

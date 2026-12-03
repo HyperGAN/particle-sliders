@@ -66,35 +66,66 @@ def check_checkpoint(run, reader, step, fingerprint):
 
     path = run.root / "fit" / "screens" / f"{step}.json"
     binding = dict(manifest=fingerprint, step=step)
+    failure = f"No intact native render for image training screen at step {step}"
+
+    def finish_screen(examples):
+        outcomes = [row["structure"]["status"] for row in examples if "on" in row]
+        if "pass" in outcomes:
+            status = "pass"
+        elif "unmeasured" in outcomes:
+            status = "unmeasured"
+        else:
+            status = "failed"
+        write_json(path, dict(binding=binding, status=status, examples=examples))
+        if status == "failed":
+            raise ValueError(failure)
+        if status == "unmeasured":
+            raise ValueError(f"Unmeasured native render for image training screen at step {step}")
+
+    measured_baselines = {}
     if path.is_file():
         saved = read_json(path)
         if saved["binding"] != binding:
             raise ValueError("Training screen belongs to another fit")
         if saved["status"] == "pass":
             return
-    # A damaged render at unit strength can still calibrate at a smaller alpha.
-    # Rotate the held-back scene at each quarter. Check the baseline at the same seed.
+        examples = saved["examples"]
+        trials = [row for row in examples if "on" in row]
+        if trials:
+            # The screen has a matched OFF and saved ON images. Their individual
+            # readings disambiguate old receipts that also called uncertainty "failed".
+            if all(row["structure"]["status"] == "fail" for row in trials):
+                raise ValueError(failure)
+            for row in trials:
+                if row["structure"]["status"] == "unmeasured":
+                    row["structure"] = check(reader, raw_image(row["on"]))
+                    if row["structure"]["status"] == "pass":
+                        break
+            return finish_screen(examples)
+        measured_baselines = {digest(row["off"]): row["baseline"] for row in examples
+                              if row["baseline"]["status"] == "fail"}
+
+    # Rotate the held-back scene each quarter and select an intact baseline.
     scene = run.grid["watched"][(step // (UPDATES // 4) - 1) % len(run.grid["watched"])]
     examples = []
     for attempt in range(4):
         seed = scene["seed"] + attempt * 104729
         off = run.image(scene["neutral"], seed)
-        baseline = check(reader, raw_image(off))
+        baseline = measured_baselines.get(digest(off)) or check(reader, raw_image(off))
         examples.append(dict(off=off, baseline=baseline))
         if baseline["status"] == "pass":
             break
     else:
         write_json(path, dict(binding=binding, status="unmeasured", examples=examples))
         raise ValueError(f"No intact baseline for image training screen at step {step}")
+    # A damaged render at unit strength can still calibrate at a smaller alpha.
     for strength in (1., .25, 1/32):
         ref = run.image(scene["neutral"], seed, raw=digest(binding), strength=strength)
         decision = check(reader, raw_image(ref))
         examples.append(dict(strength=strength, on=ref, structure=decision))
         if decision["status"] == "pass":
-            write_json(path, dict(binding=binding, status="pass", examples=examples))
-            return
-    write_json(path, dict(binding=binding, status="failed", examples=examples))
-    raise ValueError(f"No intact native render for image training screen at step {step}")
+            break
+    finish_screen(examples)
 
 
 def train(run, shards, reader):

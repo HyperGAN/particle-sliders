@@ -588,3 +588,27 @@ def test_frozen_refit_rejects_repeated_or_reserved_teacher(tmp_path, last):
     )
     with pytest.raises(ValueError, match="repeated or reserved prompt"):
         flow.load_frozen(source, target, {}, "warmth")
+
+
+def test_resume_preserves_completed_teacher_order_and_stops_at_target(tmp_path):
+    source = tmp_path / "source"
+    destination = tmp_path / "resumed"
+    reply = {"text": "plain", "tokens": [1]}
+    styled = {"text": "styled", "tokens": [2]}
+    candidate = dict(cue="warm", explicit="warm", reply=styled,
+                     score={"effect": .70, "broken": 0}, gain=.65)
+    attempts = [
+        dict(round=1, slot=i, prompt=f"Context {i}", neutral=reply,
+             neutral_score={"effect": .05, "broken": 0},
+             qualified=i < 16, selected_candidate=0 if i < 16 else None,
+             candidates=[candidate])
+        for i in range(17)
+    ]
+    # An earlier attempt cleared a relaxed cutoff after the other teachers.
+    ordered = [dict(prompt=r["prompt"], neutral=reply, positive=styled,
+                    sampling_cue="warm", cue="warm") for r in [*attempts[1:16], attempts[0]]]
+    flow.write_json(source / "teachers.json", dict(vibe="friendly", attempts=attempts, qualified=ordered))
+    restored = flow.qualify(None, None, destination, "friendly", lambda *_: None, teacher_source=source)
+    assert restored == ordered
+    journal = flow.read_json(destination / "teachers.json")
+    assert journal["qualified"] == ordered and journal["attempts"] == attempts

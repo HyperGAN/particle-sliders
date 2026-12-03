@@ -1,6 +1,6 @@
 """Text-side binding for Anima's routed attention adapter and stock EMPF game."""
 
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
 from hashlib import sha256
 from importlib.metadata import version
@@ -120,12 +120,37 @@ class ResponseCritic(nn.Module):
         ).flatten()
 
 
+class _TextMixer(Mixer):
+    @contextmanager
+    def attaching(self, key):
+        """Restore this slot and any new hooks if attachment or validation fails."""
+        if key in self.adapters:
+            raise ValueError(f"Duplicate adapter {key}")
+        handle_count = len(self.handles)
+        previous_strength = {key: self.strengths[key]} if key in self.strengths else {}
+        try:
+            yield
+        except BaseException:
+            for handle in self.handles[handle_count:]:
+                handle.remove()
+            del self.handles[handle_count:]
+            self.adapters.pop(key, None)
+            self.strengths.pop(key, None)
+            self.strengths.update(previous_strength)
+            raise
+
+    def add(self, key, adapter):
+        # The pinned 0.15.3 mixer publishes a slot before installing its hooks.
+        with self.attaching(key):
+            super().add(key, adapter)
+
+
 class TextModel:
     def __init__(self, model, tokenizer, tower, identity):
         self.model = model.eval().requires_grad_(False)
         self.tokenizer, self.tower, self.identity = tokenizer, tower, identity
         self.device = next(tower.parameters()).device
-        self.mixer = Mixer(tower)
+        self.mixer = _TextMixer(tower)
         self.profiles = {}
 
     @classmethod
@@ -285,15 +310,20 @@ class TextModel:
             or meta["ema_decay"] is not None
         ):
             raise ValueError("Incompatible text slider weights or base model")
-        adapter = self.new_adapter(key)
-        if meta.get("targets") != adapter.names:
-            raise ValueError("Text slider attention targets differ")
+        schedule = meta.get("schedule", "constant")
+        token_gain(schedule, 0)
         state = load_file(path)
         if any(not torch.isfinite(t.to(self.device)).all() for t in state.values()):
             raise ValueError("Text slider contains nonfinite weights")
-        adapter.load_state_dict(state, strict=True)
-        self.profiles[key] = meta.get("schedule", "constant")
-        token_gain(self.profiles[key], 0)
+
+        # Product-specific factories attach their adapter to the mixer. A rejected
+        # target list or tensor shape must leave the slot available for a retry.
+        with self.mixer.attaching(key):
+            adapter = self.new_adapter(key)
+            if meta.get("targets") != adapter.names:
+                raise ValueError("Text slider attention targets differ")
+            adapter.load_state_dict(state, strict=True)
+        self.profiles[key] = schedule
         return meta
 
 

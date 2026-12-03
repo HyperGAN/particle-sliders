@@ -17,12 +17,24 @@ from .process_identity import capture_process_identity
 from .request import materialize_training, validate_resolved, _target
 
 
-def atomic_json(path, value):
+def atomic_json(path, value, *, exclusive=False):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
+    contents = json.dumps(value, indent=2, allow_nan=False) + '\n'
     temp = path.with_name(path.name + '.partial')
-    temp.write_text(json.dumps(value, indent=2, allow_nan=False) + '\n')
-    os.replace(temp, path)
+    if exclusive:
+        # request.json is the run's ownership claim. A late contender can
+        # stage its own copy but cannot replace the published request.
+        with temp.open('x') as stream:
+            try:
+                stream.write(contents)
+                stream.flush()
+                os.link(temp, path)
+            finally:
+                temp.unlink()
+    else:
+        temp.write_text(contents)
+        os.replace(temp, path)
 
 
 
@@ -276,7 +288,7 @@ def _execute(request, *, on_checkpoint=None, on_progress=None):
     output.mkdir(parents=True, exist_ok=True)
     artifacts = output / 'artifacts'
     config = output / 'training.json'
-    atomic_json(output / 'request.json', request)
+    atomic_json(output / 'request.json', request, exclusive=True)
     atomic_json(config, materialize_training(request))
     command, cwd, env = command_for(request, config, artifacts)
     progress = dict(status='starting', profile=spec['name'], qualification=spec['status'],
