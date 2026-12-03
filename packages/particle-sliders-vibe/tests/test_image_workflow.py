@@ -1,12 +1,13 @@
 import json
 from io import BytesIO
+from pathlib import Path
 from types import SimpleNamespace
 from urllib.error import HTTPError
 
 import pytest
 
 pytest.importorskip("torch")
-from particle_sliders_vibe import digest, write_json
+from particle_sliders_vibe import digest, read_json, write_json
 from particle_sliders_vibe import image_workflow as flow
 
 
@@ -234,31 +235,83 @@ def test_scene_fields_mix_positive_and_explicit_even_when_they_cancel(tmp_path):
         assert row["target"].abs().max() < 1e-6
 
 
-def test_failed_heldout_stops_before_any_slider_is_published(tmp_path, monkeypatch):
-    run = SimpleNamespace(root=tmp_path, vibe="fog")
-    reader = SimpleNamespace(panel=lambda *args: {"status": "unmeasured", "score": None, "rows": {}})
-    monkeypatch.setattr(flow, "panel_cases", lambda *args: ({}, {}, {}))
-    monkeypatch.setattr(flow, "search", lambda *args: (0.25, [(0.25, 0.5)]))
+def render_request(ref):
+    return read_json(Path(ref["path"]).with_suffix(".json"))["request"]
+
+
+@pytest.fixture
+def qualification(tmp_path, monkeypatch):
+    from PIL import Image
+    from particle_sliders_vibe import image_run
+
+    rendered = []
+    judged = []
+    baselines = []
+    grid = {split: [dict(id=f"{label}-{split}", neutral=f"{label} {split}", seed=i)
+                    for i, label in enumerate(("z", "a"), 1)]
+            for split in ("search", "ranking", "confirmation")}
+    monkeypatch.setattr(image_run, "author_grid", lambda *_: grid)
+
+    def render(prompt, seed, strength):
+        rendered.append((prompt, seed, strength))
+        return Image.new("RGB", (16, 16), (seed % 256, round(strength * 10), 12))
+
+    host = SimpleNamespace(runtime=SimpleNamespace(identity={"model": "fixture", "rev": "v2"}),
+                           profile={"product": "fixture", "steps": 2}, render=render)
+    run = image_run.ImageRun(tmp_path, host, "fog")
+    path = tmp_path / "RAW.safetensors"
+    for suffix in (".safetensors", ".engine.json", ".scoped.json"):
+        path.with_suffix(suffix).write_bytes(b"qualified contents")
+    raw = image_run.pin(path)
+    reader = flow.Reader(run.root, run.vibe)
+
+    def single(ref):
+        request = render_request(ref)
+        baselines.append((request["prompt"], request["seed"]))
+        return dict(structure={"status": "pass"}, effect=0., broken=0.)
+
+    def measure(off, on, baseline):
+        request = render_request(on)
+        judged.append((request["prompt"], request["seed"], request["strength"]))
+        score = 1. - abs(request["strength"] - .25)
+        return dict(off=off, on=on, original=baseline["effect"], off_broken=baseline["broken"],
+                    status="pass", case=score, structure={"status": "pass"})
+
+    reader.single = single
+    reader.measure = measure
+    return run, raw, reader, rendered, judged, baselines
+
+
+def test_failed_heldout_stops_before_any_slider_is_published(tmp_path, qualification):
+    run, raw, reader, _, judged, _ = qualification
+    measure = reader.measure
+
+    def fail(off, on, baseline):
+        result = measure(off, on, baseline)
+        if "ranking" in render_request(on)["prompt"]:
+            return dict(result, status="fail")
+        return result
+
+    reader.measure = fail
     with pytest.raises(ValueError, match="ranking qualification"):
-        flow.evaluate(run, {"sha256": "raw"}, {"kept": {}}, reader, False)
+        flow.evaluate(run, raw, {"kept": {}}, reader, False)
+    assert read_json(tmp_path / "ranking.json")["status"] == "fail"
+    previous = judged.copy()
+    reader.measure = measure
+    with pytest.raises(ValueError, match="ranking qualification"):
+        flow.evaluate(run, raw, {"kept": {}}, reader, False)
+    assert judged == previous
     assert (tmp_path / "ranking.json").is_file()
     assert not (tmp_path / "slider").exists()
 
 
-def test_interrupted_export_copy_preserves_previous_qualified_files(tmp_path, monkeypatch):
-    from particle_sliders_vibe.image_run import pin
+def test_interrupted_export_copy_preserves_previous_qualified_files(tmp_path, monkeypatch, qualification):
+    run, raw, reader, rendered, judged, baselines = qualification
 
-    run = SimpleNamespace(root=tmp_path, vibe="fog", host=SimpleNamespace(profile={"product": "test", "steps": 1}))
-    reader = SimpleNamespace(panel=lambda *args: {"status": "pass", "score": 1., "rows": {}})
-    monkeypatch.setattr(flow, "panel_cases", lambda *args: ({}, {}, {}))
-    monkeypatch.setattr(flow, "search", lambda *args: (0.25, [(0.25, 0.5)]))
-    path = tmp_path / "RAW.safetensors"
-    for suffix in (".safetensors", ".engine.json", ".scoped.json"):
-        path.with_suffix(suffix).write_bytes(b"qualified contents")
-    raw = pin(path)
     flow.evaluate(run, raw, {"kept": {}}, reader, False)
     dest = tmp_path / "slider"
     previous = {p.name: p.read_bytes() for p in dest.iterdir()}
+    prior_activity = (rendered.copy(), judged.copy(), baselines.copy())
 
     def interrupt(source, target):
         target.write_bytes(b"partial")
@@ -268,6 +321,145 @@ def test_interrupted_export_copy_preserves_previous_qualified_files(tmp_path, mo
     with pytest.raises(OSError, match="interrupted copy"):
         flow.evaluate(run, raw, {"kept": {}}, reader, False)
     assert {p.name: p.read_bytes() for p in dest.iterdir()} == previous
+    assert (rendered, judged, baselines) == prior_activity
+
+
+@pytest.mark.parametrize("legacy", [False, True])
+def test_partial_heldout_freezes_alpha_cases_and_measured_rows(tmp_path, monkeypatch, qualification, legacy):
+    run, raw, reader, rendered, judged, baselines = qualification
+    measure = reader.measure
+
+    def unavailable(off, on, baseline):
+        request = render_request(on)
+        split = request["prompt"].split()[-1]
+        if split in flow.HELD_OUT:
+            assert (tmp_path / "qualification-selection.json").is_file()
+            assert (tmp_path / "qualification" / (split + "-cases.json")).is_file()
+        result = measure(off, on, baseline)
+        if request["prompt"] == "a confirmation":
+            return dict(result, status="unmeasured", case=None)
+        return result
+
+    reader.measure = unavailable
+    with pytest.raises(ValueError, match="confirmation qualification"):
+        flow.evaluate(run, raw, {"kept": {}}, reader, False)
+    selection = tmp_path / "qualification-selection.json"
+    assert read_json(selection)["data"]["alpha"] == .25
+    if legacy:
+        selection.unlink()
+        for split in flow.HELD_OUT:
+            path = tmp_path / (split + ".json")
+            result = read_json(path)
+            del result["binding"], result["rows_sha256"]
+            write_json(path, result)
+            (tmp_path / "qualification" / (split + "-cases.json")).unlink()
+
+    def refuse(*args, **kwargs):
+        pytest.fail("retried a completed search")
+
+    monkeypatch.setattr(flow, "search", refuse)
+    reader.measure = measure
+    rendered.clear()
+    baselines.clear()
+    judged.clear()
+    result = flow.evaluate(run, raw, {"kept": {}}, reader, False)
+    assert result["alpha"] == .25
+    assert list(result["confirmation"]["rows"]) == ["z-confirmation", "a-confirmation"]
+    assert rendered == baselines == []
+    assert judged == [("a confirmation", 2, .25)]
+
+
+def test_interrupted_heldout_drains_completed_cases_before_resuming(tmp_path, qualification):
+    run, raw, reader, _, judged, _ = qualification
+    measure = reader.measure
+
+    def interrupt(off, on, baseline):
+        if render_request(on)["prompt"] == "z ranking":
+            raise InterruptedError("judge connection interrupted")
+        return measure(off, on, baseline)
+
+    reader.measure = interrupt
+    with pytest.raises(InterruptedError, match="judge connection interrupted"):
+        flow.evaluate(run, raw, {"kept": {}}, reader, False)
+    saved = read_json(tmp_path / "ranking.json")
+    assert saved["status"] == "unmeasured"
+    assert list(saved["rows"]) == ["a-ranking"]
+    reader.measure = measure
+    judged.clear()
+    flow.evaluate(run, raw, {"kept": {}}, reader, False)
+    assert {row[0] for row in judged} == {"z ranking", "a confirmation", "z confirmation"}
+
+
+def test_completed_structural_ambiguity_does_not_repeat_provider_calls(tmp_path, qualification):
+    run, raw, reader, _, judged, baselines = qualification
+    measure, single = reader.measure, reader.single
+    ambiguity = {"status": "unmeasured", "checks": {"split_or_duplication": .6}}
+
+    def ambiguous_off(ref):
+        result = single(ref)
+        if render_request(ref)["prompt"] == "z ranking" and render_request(ref)["seed"] == 1:
+            return dict(result, structure=ambiguity)
+        return result
+
+    def ambiguous_on(off, on, baseline):
+        result = measure(off, on, baseline)
+        if render_request(on)["prompt"] == "z ranking":
+            return dict(result, status="unmeasured", case=None, structure=ambiguity)
+        return result
+
+    reader.single, reader.measure = ambiguous_off, ambiguous_on
+    with pytest.raises(ValueError, match="ranking qualification"):
+        flow.evaluate(run, raw, {"kept": {}}, reader, False)
+    result = read_json(tmp_path / "ranking.json")
+    assert result["pending"] == []
+    assert result["inconclusive"] == ["z-ranking"]
+    assert ("z ranking", 1 + flow.PANEL_SEED_STRIDE) in baselines
+    assert ("z ranking", 1 + flow.PANEL_SEED_STRIDE, .25) in judged
+    judged.clear()
+    baselines.clear()
+    with pytest.raises(ValueError, match="ranking qualification"):
+        flow.evaluate(run, raw, {"kept": {}}, reader, False)
+    assert baselines == judged == []
+
+
+def test_interrupted_baseline_retries_only_its_reserved_image(tmp_path, qualification):
+    run, raw, reader, rendered, _, baselines = qualification
+    single = reader.single
+    pending_seed = 2 + flow.PANEL_SEED_STRIDE
+
+    def interrupted(ref):
+        baseline = single(ref)
+        request = render_request(ref)
+        if request["prompt"] == "a confirmation":
+            status = "fail" if request["seed"] == 2 else "unmeasured"
+            return dict(baseline, structure={"status": status})
+        return baseline
+
+    reader.single = interrupted
+    with pytest.raises(RuntimeError, match="Unmeasured confirmation baseline"):
+        flow.evaluate(run, raw, {"kept": {}}, reader, False)
+    assert not (tmp_path / "qualification" / "confirmation-cases.json").exists()
+    assert baselines[-3:] == [("z confirmation", 1), ("a confirmation", 2),
+                              ("a confirmation", pending_seed)]
+    reader.single = single
+    baselines.clear()
+    rendered.clear()
+    flow.evaluate(run, raw, {"kept": {}}, reader, False)
+    assert baselines == [("a confirmation", pending_seed)]
+    assert ("a confirmation", pending_seed, .25) in rendered
+    assert all(strength != 0. for _, _, strength in rendered)
+
+
+def test_partial_panel_rejects_substituted_saved_off(tmp_path, qualification):
+    run, raw, reader, _, _, _ = qualification
+    flow.evaluate(run, raw, {"kept": {}}, reader, False)
+    path = tmp_path / "qualification" / "ranking-cases.json"
+    saved = read_json(path)
+    saved["data"]["cases"]["z-ranking"]["seed"] += flow.PANEL_SEED_STRIDE
+    saved["sha256"] = digest(saved["data"])
+    write_json(path, saved)
+    with pytest.raises(ValueError, match="saved native image differs"):
+        flow.evaluate(run, raw, {"kept": {}}, reader, False)
 
 
 def test_image_grid_freezes_writer_and_rejects_cross_split_reuse(tmp_path, monkeypatch):

@@ -5,7 +5,7 @@ import fcntl
 import json
 import os
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from hashlib import sha256
 from http.client import HTTPException
 from pathlib import Path
@@ -42,6 +42,15 @@ def answers(body, questions):
             return None
         values[name] = value / bound
     return values
+
+
+def ambiguous_structure(structure):
+    checks = structure.get("checks")
+    return structure["status"] == "unmeasured" and bool(checks) and None not in checks.values()
+
+
+def needs_panel_reading(row):
+    return row["status"] == "unmeasured" and not ambiguous_structure(row["structure"])
 
 
 class Reader:
@@ -170,20 +179,40 @@ class Reader:
             structure=candidate["structure"],
         )
 
-    def panel(self, off, on, baselines):
+    def panel(self, off, on, baselines, *, previous=None, record=None):
+        rows = dict(previous or {})
+        errors = []
         with ThreadPoolExecutor(8) as pool:
-            futures = {c: pool.submit(self.measure, off[c], on[c], baselines[c]) for c in off}
-            rows = {c: f.result() for c, f in futures.items()}
-        states = [r["status"] for r in rows.values()]
-        status = "fail" if "fail" in states else "unmeasured" if "unmeasured" in states else "pass"
-        scores = [r["case"] for r in rows.values()]
-        score = fmean(scores) if None not in scores else None
-        return dict(
-            status=status,
-            score=score,
-            working=sum(r["status"] == "pass" and r["case"] > 0 for r in rows.values()),
-            rows=rows,
-        )
+            futures = {pool.submit(self.measure, off[c], on[c], baselines[c]): c for c in off
+                       if c not in rows or needs_panel_reading(rows[c])}
+            for future in as_completed(futures):
+                case = futures[future]
+                try:
+                    rows[case] = future.result()
+                except Exception as error:
+                    # Other requests may already have finished. Keep their
+                    # readings before reporting this failed provider call.
+                    errors.append(error)
+                    continue
+                if record is not None:
+                    record(rows)
+        if errors:
+            raise errors[0]
+        return panel_result({c: rows[c] for c in off}, len(off))
+
+
+def panel_result(rows, expected):
+    states = [row["status"] for row in rows.values()]
+    complete = len(rows) == expected
+    status = ("fail" if "fail" in states else
+              "unmeasured" if not complete or "unmeasured" in states else "pass")
+    scores = [row["case"] for row in rows.values()]
+    return dict(
+        status=status,
+        score=fmean(scores) if complete and scores and None not in scores else None,
+        working=sum(row["status"] == "pass" and row["case"] > 0 for row in rows.values()),
+        rows=rows,
+    )
 
 
 def read_candidates(root, reader, candidates):

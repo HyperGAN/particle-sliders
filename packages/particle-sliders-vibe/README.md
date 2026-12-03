@@ -41,8 +41,13 @@ one intact steered render clears the structural screen. Measured failures at eve
 tested strength stop that fit. An inconclusive screen can be retried from the saved checkpoint.
 After 448 updates it calibrates the final RAW against matched, vibe-neutral baselines.
 Publication requires positive gain and intact structure on separate ranking and confirmation
-panels. Use `--measure` to print the qualification summary. Earlier character-specific runs
-keep their original artifacts. Resuming their directory writes this protocol under `scene-v2/`.
+panels. The run saves `qualification-selection.json` with its RAW and selected
+strength before held-out evaluation. Each panel reserves its ordered scenes, effective
+seeds and OFF renders before generating ON. The panel receipt names pending readings
+and fully measured inconclusive cases. A retry fills in pending readings on the same
+renders and reuses completed ones. Use `--measure` to print the qualification summary.
+Earlier character-specific runs keep their original artifacts. Resuming their
+directory writes this protocol under `scene-v2/`.
 
 ## Train and sample a text vibe
 
