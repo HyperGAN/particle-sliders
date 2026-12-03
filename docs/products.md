@@ -19,6 +19,8 @@ guide for the schedule and RAW profile that have been measured together.
 | Modality | Product | Where to test strength |
 | --- | --- | --- |
 | Image | [Anima](https://github.com/HyperGAN/anima-particle-sliders) | Denoising intervals. Use early for the measured Candlelit RAW256 profile. |
+| Image | [Illustrious XL](https://github.com/HyperGAN/illustrious-xl-particle-sliders) | Native image denoising. The standalone phrase trainer uses the shared image Vibe workflow. |
+| Image | [Nova Reality AM and Orange AM](https://github.com/HyperGAN/nova-particle-sliders) | Native flow intervals for each model. Orange AM V6 implements the shared image Vibe workflow. |
 | Image | [Supra](https://github.com/HyperGAN/supra-particle-sliders) | Denoising intervals. |
 | Image | [Krea2](https://github.com/HyperGAN/krea2-particle-sliders) | Denoising intervals. |
 | Image/RGBA | [Ming](https://github.com/HyperGAN/ming-particle-sliders) | Native image or layer generation stage carrying the adapter. |
@@ -50,6 +52,8 @@ guide for the schedule and RAW profile that have been measured together.
 Meta Glimmer provides a separately maintained interface around Glimmer.
 The MOSS and Meta Glimmer names
 are exceptions to the usual `*-particle-sliders` naming pattern.
+
+The [DeLoop Inkling experiment](https://github.com/HyperGAN/deloop-inkling-particle-slider) verifies three-step teacher to one-step distillation and a held-out strength sweep with a CPU toy model. Inkling 2 Mini is the declared native target.
 
 A repository link is a route to its current documentation, not a claim of native
 training or generation support. Check the product's capabilities and source
