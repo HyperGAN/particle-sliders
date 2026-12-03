@@ -189,6 +189,10 @@ def test_zero_gain_and_inconclusive_trials_never_select_a_strength(tmp_path, mon
     run.root = tmp_path / "new"
     reader.panel = lambda off, on, baseline: {"score": 1 - abs(on - 0.125), "status": "pass"}
     assert flow.search(run, reader, raw, {}, {}, {})[0] == 0.125
+    run.root = tmp_path / "limited"
+    reader.panel = lambda off, on, baseline: {"score": on / 5., "status": "pass"}
+    chosen, trials = flow.search(run, reader, raw, {}, {}, {}, max_alpha=2.0)
+    assert chosen == 2.0 and max(alpha for alpha, _ in trials) == 2.0
 
 
 def test_scene_fields_mix_positive_and_explicit_even_when_they_cancel(tmp_path):
@@ -303,6 +307,49 @@ def test_failed_heldout_stops_before_any_slider_is_published(tmp_path, qualifica
     assert judged == previous
     assert (tmp_path / "ranking.json").is_file()
     assert not (tmp_path / "slider").exists()
+
+
+def test_calibrates_and_replays_native_timed_strengths(tmp_path, qualification):
+    from PIL import Image
+    from particle_sliders_vibe.image_run import ImageRun
+
+    old, raw, reader, _, _, _ = qualification
+    host = SimpleNamespace(runtime=old.host.runtime,
+                           profile=dict(old.host.profile, compare_schedules=True, max_alpha=2.),
+                           step_widths=lambda: (3., 1.))
+
+    def render(prompt, seed, strength, *, gains=None):
+        value = round(strength * (gains[0] if gains else 1.) * 25)
+        return Image.new("RGB", (16, 16), (seed % 256, value, 12))
+
+    host.render = render
+    run = ImageRun(tmp_path / "scheduled", host, "soft fog")
+    measure = reader.measure
+
+    def score(off, on, baseline):
+        result = measure(off, on, baseline)
+        request = render_request(on)
+        gain = request["step_gains"][0]
+        return dict(result, case=(1. if gain > 1. else .5) - abs(request["strength"] - .25) / 10)
+
+    reader.measure = score
+    result = flow.evaluate(run, raw, {"kept": {}}, reader, True)
+    assert result["alpha"] == .25
+    assert result["schedule"] == "early"
+    assert result["step_gains"] == pytest.approx([7 / 6, .5])
+    reservation = read_json(run.root / "qualification-selection.json")["data"]
+    assert set(reservation["search"]["profiles"]) == {"constant", "early", "late"}
+    assert all(render_request(row["on"])["step_gains"] == result["step_gains"]
+               for split in flow.HELD_OUT for row in result[split]["rows"].values())
+    assert read_json(run.root / "slider" / "use.json")["step_strengths"] == pytest.approx([.25 * 7 / 6, .125])
+
+
+def test_long_multiline_prompts_have_distinct_bounded_export_names(tmp_path):
+    phrase = ("濡れた石とランタン\n" * 180) + "spring"
+    filename = flow.output_name(phrase)
+    assert filename != flow.output_name(phrase + " summer")
+    assert len(filename.encode()) <= 220
+    (tmp_path / filename).write_bytes(b"weights")
 
 
 def test_interrupted_export_copy_preserves_previous_qualified_files(tmp_path, monkeypatch, qualification):

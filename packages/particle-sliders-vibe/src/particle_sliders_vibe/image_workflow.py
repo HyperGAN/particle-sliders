@@ -95,7 +95,11 @@ def collect(run):
                 write_json(authored, extras)
                 pending = [(scene, 0) for scene in new]
             jobs = []
-            for scene, attempt in pending[:policy.remaining]:
+            batch = pending[:policy.remaining]
+            prepare = getattr(run, "prepare_scenes", None)
+            if prepare is not None:
+                prepare([scene for scene, _ in batch])
+            for scene, attempt in batch:
                 candidates = run.candidates(scene, attempt)
                 write_json(run.root / "candidates" / f"{scene['id']}-{attempt}.json", candidates)
                 jobs.append((scene, candidates, pool.submit(read_candidates, run.root, reader, candidates)))
@@ -129,8 +133,13 @@ def collect(run):
     return result
 
 
-def named_images(run, cases, alpha=0.0, raw=None):
-    return {c: run.image(v["prompt"], v["seed"], strength=alpha, raw=raw) for c, v in cases.items()}
+def schedule_request(gains):
+    return {"step_gains": gains} if gains is not None else {}
+
+
+def named_images(run, cases, alpha=0.0, raw=None, *, step_gains=None):
+    return {c: run.image(v["prompt"], v["seed"], strength=alpha, raw=raw, **schedule_request(step_gains))
+            for c, v in cases.items()}
 
 
 def sheet(examples, path, *, product, vibe, alpha):
@@ -144,7 +153,10 @@ def sheet(examples, path, *, product, vibe, alpha):
         font = ImageFont.load_default(size=16)
     except TypeError:  # Older Pillow releases offer only the fixed-size default.
         font = ImageFont.load_default()
-    draw.text((8, 8), f"{product} | {vibe} | strength {alpha:g}", fill="white", font=font)
+    title = " ".join(vibe.split())
+    if len(title) > 90:
+        title = title[:87].rstrip() + "..."
+    draw.text((8, 8), f"{product} | {title} | strength {alpha:g}", fill="white", font=font)
     for i, (name, off, on) in enumerate(examples):
         x = (i % columns) * width
         top = heading + (i // columns) * 2 * tile_height
@@ -204,9 +216,12 @@ def _unmeasured_baseline(baseline):
             or structure["status"] == "pass" and None in (baseline["effect"], baseline["broken"]))
 
 
-def search(run, reader, raw, cases, off, baselines):
+def search(run, reader, raw, cases, off, baselines, *, max_alpha=5.0, gains=None, allow_no_gain=False):
+    if not isfinite(max_alpha) or not 1 / 32 <= max_alpha <= 5.0:
+        raise ValueError("Expected a maximum image strength between 1/32 and 5")
+
     def trial(alpha):
-        binding = dict(raw=raw["sha256"], alpha=alpha, cases=cases, baselines=baselines)
+        binding = dict(raw=raw["sha256"], alpha=alpha, cases=cases, baselines=baselines, **schedule_request(gains))
         path = run.root / "search" / (digest(binding) + ".json")
         if path.exists():
             cached = read_json(path)
@@ -214,12 +229,13 @@ def search(run, reader, raw, cases, off, baselines):
                 raise ValueError("alpha trial belongs to a different RAW or panel")
             if cached["status"] != "unmeasured":
                 return cached["score"] if cached["status"] == "pass" else None
-        on = named_images(run, cases, alpha, raw["sha256"])
+        on = named_images(run, cases, alpha, raw["sha256"], **schedule_request(gains))
         result = reader.panel(off, on, baselines)
         write_json(path, dict(binding=binding, **result))
         return result["score"] if result["status"] == "pass" else None
 
-    scores = {a: trial(a) for a in (1 / 32, 0.125, 0.25, 0.5, 1.0, 1.5, 2.0, 3.0, 5.0)}
+    initial = (1 / 32, 0.125, 0.25, 0.5, 1.0, 1.5, 2.0, 3.0, max_alpha)
+    scores = {a: trial(a) for a in dict.fromkeys(initial) if a <= max_alpha}
     for _ in range(3):
         passing = [a for a in scores if scores[a] is not None and scores[a] > 0]
         if not passing:
@@ -233,6 +249,8 @@ def search(run, reader, raw, cases, off, baselines):
                 scores[midpoint] = trial(midpoint)
     passing = [a for a in scores if scores[a] is not None and scores[a] > 0]
     if not passing:
+        if allow_no_gain:
+            return None, list(scores.items())
         raise ValueError("No intact strength improved on its measured OFF images")
     return max(passing, key=lambda a: (scores[a], -a)), list(scores.items())
 
@@ -274,7 +292,7 @@ def _ordered_cases(run, split, cases):
     return expected
 
 
-def _verify_examples(run, split, panel, raw=None, alpha=None):
+def _verify_examples(run, split, panel, raw=None, alpha=None, gains=None):
     order = _ordered_cases(run, split, panel["cases"])
     if (panel["order"] != order or any(set(panel[field]) != set(order)
                                        for field in ("off", "on", "baselines") if field in panel)):
@@ -283,7 +301,7 @@ def _verify_examples(run, split, panel, raw=None, alpha=None):
         case = panel["cases"][key]
         run.verify_render(panel["off"][key], run.image_request(**case))
         if "on" in panel:
-            run.verify_render(panel["on"][key], run.image_request(**case, raw=raw, strength=alpha))
+            run.verify_render(panel["on"][key], run.image_request(**case, raw=raw, strength=alpha, **schedule_request(gains)))
     return order
 
 
@@ -364,6 +382,28 @@ def _legacy_search(run, raw, alpha):
                 panel=dict(order=order, cases=cases, off=off, on=on))
 
 
+def _search_schedules(run, reader, raw, cases, off, baselines, maximum):
+    from particle_sliders.strength_schedule import interval_strengths
+
+    widths = run.host.step_widths()
+    if len(widths) != run.host.profile["steps"]:
+        raise ValueError("Native step intervals differ from the image sampler profile")
+    profiles = {}
+    for name in ("constant", "early", "late"):
+        gains = list(interval_strengths(1., widths, profile=name))
+        alpha, trials = search(run, reader, raw, cases, off, baselines,
+                               max_alpha=maximum, gains=gains, allow_no_gain=True)
+        score = dict(trials).get(alpha)
+        profiles[name] = dict(alpha=alpha, trials=[list(pair) for pair in trials], score=score, step_gains=gains)
+    passing = [name for name, row in profiles.items() if row["score"] is not None]
+    if not passing:
+        raise ValueError("No intact scheduled strength improved on its measured OFF images")
+    chosen = max(passing, key=lambda name: (profiles[name]["score"], -profiles[name]["alpha"]))
+    row = profiles[chosen]
+    return dict(alpha=row["alpha"], schedule=chosen, step_gains=row["step_gains"],
+                search=dict(trials=row["trials"], score=row["score"], profiles=profiles, interval_widths=list(widths)))
+
+
 def _reserve_selection(run, raw, reader, path, binding, legacy_alpha):
     if path.is_file():
         selection = _load_bound(path, binding)
@@ -371,13 +411,20 @@ def _reserve_selection(run, raw, reader, path, binding, legacy_alpha):
         selection = _legacy_search(run, raw, legacy_alpha)
     else:
         cases, off, baselines = panel_cases(run, reader, "search")
-        alpha, trials = search(run, reader, raw, cases, off, baselines)
-        on = named_images(run, cases, alpha, raw["sha256"])
-        selection = dict(alpha=alpha, search=dict(trials=[list(pair) for pair in trials], score=dict(trials)[alpha]),
-                         panel=dict(order=list(cases), cases=cases, off=off, on=on))
+        maximum = run.host.profile.get("max_alpha", 5.0)
+        if run.host.profile.get("compare_schedules"):
+            selection = _search_schedules(run, reader, raw, cases, off, baselines, maximum)
+            on = named_images(run, cases, selection["alpha"], raw["sha256"], step_gains=selection["step_gains"])
+        else:
+            alpha, trials = search(run, reader, raw, cases, off, baselines, max_alpha=maximum)
+            selection = dict(alpha=alpha, search=dict(trials=[list(pair) for pair in trials], score=dict(trials)[alpha]))
+            on = named_images(run, cases, alpha, raw["sha256"])
+        selection["panel"] = dict(order=list(cases), cases=cases, off=off, on=on)
     if legacy_alpha is not None and selection["alpha"] != legacy_alpha:
         raise ValueError("Reserved strength differs from the saved held-out images")
-    _verify_examples(run, "search", selection["panel"], raw["sha256"], selection["alpha"])
+    if selection["alpha"] > run.host.profile.get("max_alpha", 5.0):
+        raise ValueError("Reserved strength exceeds this sampler's supported range")
+    _verify_examples(run, "search", selection["panel"], raw["sha256"], selection["alpha"], selection.get("step_gains"))
     if not path.is_file():
         _save_bound(path, binding, selection)
     return selection
@@ -385,6 +432,7 @@ def _reserve_selection(run, raw, reader, path, binding, legacy_alpha):
 
 def _qualify_panel(run, reader, split, raw, selection, binding, legacy=None):
     alpha = selection["alpha"]
+    gains = selection.get("step_gains")
     reservation = run.root / "qualification" / (split + "-cases.json")
     path = run.root / (split + ".json")
     if reservation.is_file():
@@ -399,7 +447,7 @@ def _qualify_panel(run, reader, split, raw, selection, binding, legacy=None):
             record=lambda rows: _save_bound(progress, binding, rows),
         )
         panel = dict(order=list(cases), cases=cases, off=off, baselines=baselines)
-    order = _verify_examples(run, split, panel, raw["sha256"], alpha)
+    order = _verify_examples(run, split, panel, raw["sha256"], alpha, gains)
     if not reservation.is_file():
         _save_bound(reservation, binding, panel)
     cases = {key: panel["cases"][key] for key in order}
@@ -409,10 +457,10 @@ def _qualify_panel(run, reader, split, raw, selection, binding, legacy=None):
     for key, row in rows.items():
         if key not in off or row["off"] != off[key]:
             raise ValueError(f"Saved {split} readings differ from the matched native renders")
-        run.verify_render(row["on"], run.image_request(**cases[key], raw=raw["sha256"], strength=alpha))
+        run.verify_render(row["on"], run.image_request(**cases[key], raw=raw["sha256"], strength=alpha, **schedule_request(gains)))
     on = panel.get("on")
     if on is None:
-        on = named_images(run, cases, alpha, raw["sha256"])
+        on = named_images(run, cases, alpha, raw["sha256"], **schedule_request(gains))
     receipt_binding = digest(dict(selection=binding, cases=panel, on=on))
     if previous and "binding" in previous:
         if previous["binding"] != receipt_binding or previous["rows_sha256"] != digest(rows):
@@ -441,6 +489,15 @@ def _qualify_panel(run, reader, split, raw, selection, binding, legacy=None):
         rows = measured["rows"]
     measured = record(rows)
     return measured, off, {key: on[key] for key in order}
+
+
+def output_name(vibe):
+    slug = re.sub(r"[^\w-]+", "-", vibe).strip("-") or "slider"
+    encoded = slug.encode("utf-8")
+    if len(encoded) > 200:
+        prefix = encoded[:180].decode("utf-8", errors="ignore").rstrip("-")
+        slug = f"{prefix}-{digest(vibe)[:12]}"
+    return slug + ".safetensors"
 
 
 def evaluate(run, raw, teachers, reader, measure):
@@ -476,10 +533,12 @@ def evaluate(run, raw, teachers, reader, measure):
             off.update(originals)
             on.update(edited)
     result["structure_summary"] = {s: statuses.count(s) for s in ("pass", "fail", "unmeasured")}
+    gains = selection.get("step_gains", [1.] * run.host.profile["steps"])
+    if "schedule" in selection:
+        result.update(schedule=selection["schedule"], step_gains=gains)
     dest = run.root / "slider"
     dest.mkdir(exist_ok=True)
-    slug = re.sub(r"[^\w-]+", "-", run.vibe).strip("-") or "slider"
-    target = dest / (slug + ".safetensors")
+    target = dest / output_name(run.vibe)
     # Stage the complete copies before replacing published files. A failed
     # write during a rerun must leave the preceding qualified export usable.
     with TemporaryDirectory(dir=dest, prefix=".export-") as directory:
@@ -503,7 +562,8 @@ def evaluate(run, raw, teachers, reader, measure):
             alpha=alpha,
             raw_sha256=raw["sha256"],
             sampler=run.host.profile,
-            step_strengths=[alpha] * run.host.profile["steps"],
+            schedule=selection.get("schedule", "constant"),
+            step_strengths=[alpha * gain for gain in gains],
         ),
     )
     result.update(slider=pin(target), samples=dict(sheet=pin(dest / "samples.jpg"), off=off, on=on))
