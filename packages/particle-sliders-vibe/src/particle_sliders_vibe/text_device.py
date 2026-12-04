@@ -42,15 +42,23 @@ def gpu_slot(model):
     import torch
 
     limits = GPU_LIMITS.get(model)
+    count = torch.cuda.device_count()
     if limits is None:
         backend = text_backend(model)
         if backend is None:
             raise ValueError(f"No text Vibe backend is installed for {model}")
-        limits = backend.gpu_limits
-    if torch.cuda.device_count() != 1:
-        raise RuntimeError("Select exactly one GPU with CUDA_VISIBLE_DEVICES")
-    props = torch.cuda.get_device_properties(0)
-    device = str(props.uuid)
+        if count == 1:
+            limits = backend.gpu_limits
+        elif count == 2:
+            limits = backend.dual_gpu_limits
+    elif count != 1:
+        limits = None
+    if limits is None:
+        raise RuntimeError(f"Select a supported GPU layout for {model} with CUDA_VISIBLE_DEVICES")
+    properties = [torch.cuda.get_device_properties(i) for i in range(count)]
+    # Every text worker locks by device UUID. A job with two GPUs takes its
+    # locks in a consistent order, independent of CUDA_VISIBLE_DEVICES.
+    devices = sorted(str(props.uuid) for props in properties)
     reserve = 5
     host_reserve = float(os.getenv("PARTICLE_TEXT_HOST_RESERVE_GIB", "2"))
     if not math.isfinite(host_reserve) or host_reserve <= 0:
@@ -58,23 +66,29 @@ def gpu_slot(model):
     directory = Path(tempfile.gettempdir()) / f"particle-sliders-text-{os.getuid()}"
     directory.mkdir(mode=0o700, exist_ok=True)
     parent = os.getppid()
-    with (directory / (device + ".lock")).open("a") as lock:
-        # Another admitted text job owns the device until its model is released.
-        # Start the memory admission timeout after that job has actually exited.
-        fcntl.flock(lock, fcntl.LOCK_EX)
+
+    def free_gpu_memory():
+        return [torch.cuda.mem_get_info(i)[0] / 2**30 for i in range(count)]
+
+    with ExitStack() as locks:
+        for device in devices:
+            lock = locks.enter_context((directory / (device + ".lock")).open("a"))
+            fcntl.flock(lock, fcntl.LOCK_EX)
         deadline = time.monotonic() + 90
         while True:
-            free = torch.cuda.mem_get_info(0)[0] / 2**30
+            free = free_gpu_memory()
             host = memory_gib("/proc/meminfo", "MemAvailable")
-            if free >= limits.min_gpu_gib + reserve and host >= host_reserve + limits.load_headroom_gib:
+            if min(free) >= limits.min_gpu_gib + reserve and host >= host_reserve + limits.load_headroom_gib:
                 break
             if time.monotonic() >= deadline:
                 raise RuntimeError(
-                    f"No shared GPU slot for {model} ({free:.1f} GiB GPU and {host:.1f} GiB host available)"
+                    f"No shared GPU slot for {model} ({min(free):.1f} GiB on the tightest GPU "
+                    f"and {host:.1f} GiB host available)"
                 )
             time.sleep(2)
-        cap = min(limits.max_gpu_gib, free - reserve)
-        torch.cuda.set_per_process_memory_fraction(cap * 2**30 / props.total_memory, 0)
+        for index, (free_gib, props) in enumerate(zip(free, properties, strict=True)):
+            cap = min(limits.max_gpu_gib, free_gib - reserve)
+            torch.cuda.set_per_process_memory_fraction(cap * 2**30 / props.total_memory, index)
         next_check = 0.0
 
         def check():
@@ -85,7 +99,7 @@ def gpu_slot(model):
             next_check = now + 0.5
             if os.getppid() != parent:
                 raise RuntimeError("The local text worker's parent exited")
-            free_gpu = torch.cuda.mem_get_info(0)[0] / 2**30
+            free_gpu = min(free_gpu_memory())
             available = memory_gib("/proc/meminfo", "MemAvailable")
             rss = memory_gib("/proc/self/status", "VmRSS")
             if free_gpu < reserve or available < host_reserve or rss > limits.max_rss_gib:

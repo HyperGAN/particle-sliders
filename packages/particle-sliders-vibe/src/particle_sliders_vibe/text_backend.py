@@ -38,6 +38,7 @@ class TextBackend:
     targets: tuple[str, ...]
     writer_target: str
     writer_model_env: str
+    dual_gpu_limits: TextGpuLimits | None = None
 
 
 def available_text_backends():
