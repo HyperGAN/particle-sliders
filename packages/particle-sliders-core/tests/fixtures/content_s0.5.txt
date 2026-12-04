@@ -1,0 +1,20 @@
+## Reasoning
+
+The key is parsing the phrase **"all but 9."**
+
+In English, "all but X" means "all except X." So "all but 9 ran away" means:
+
+> Every sheep ran away, **except** 9 of them.
+
+The number 9 is therefore *not* the number that left — it's the number that **stayed**.
+
+A common mistake is to compute 17 − 9 = 8, but that would be the answer to a different question: "9 sheep ran away." That's not what the sentence says. If 8 had remained, the sentence would have to read "all but 8 ran away."
+
+You can also check it by counting the two groups:
+- Ran away: 17 − 9 = 8 sheep
+- Did **not** run away: 9 sheep
+- Total: 8 + 9 = 17 ✓ — consistent with the original count.
+
+## Final answer
+
+**9 sheep are left.**
