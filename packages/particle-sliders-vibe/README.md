@@ -158,6 +158,20 @@ strength and schedule travel in the exported adapter. Qualification includes
 positive gains on both development and held-out panels, intact replies and exact token replay after reloading the export.
 `result.json` records the measured effect of a qualified slider.
 
+After qualification, text training also fits a regular LoRA to the native
+ParticleGAN activations. The `distillation` directory contains the PEFT
+adapter, its config and a receipt with held-out projection error. The
+regular weights include the selected teacher strength. Load them at strength
+one with the same base runtime recorded in the receipt. Use an explicitly
+loaded base for a local or packed snapshot.
+
+For an earlier completed run, build the regular adapter from its saved fit
+without requesting new teaching prompts or judgments.
+
+```sh
+particle-text-distill --model tiny-aya --snapshot "$AYA_SNAPSHOT" --run ./rhyming-aya
+```
+
 
 In those ParticleGAN 0.12.0 trials for “answer in short, clearly rhyming couplets,”
 both models qualified 24

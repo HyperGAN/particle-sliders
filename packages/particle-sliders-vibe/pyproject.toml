@@ -25,6 +25,7 @@ test = ["pytest>=8", "pillow>=13.0.0"]
 
 [project.scripts]
 particle-text-vibe = "particle_sliders_vibe.text_cli:main"
+particle-text-distill = "particle_sliders_vibe.text_distill:main"
 particle-music-vibe = "particle_sliders_vibe.music_cli:main"
 particle-slider-vibe = "particle_sliders_vibe:main"
 
