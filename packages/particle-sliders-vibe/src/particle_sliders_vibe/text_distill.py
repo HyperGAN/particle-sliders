@@ -121,35 +121,61 @@ def _completed(root, identity):
     return receipt
 
 
+def _teacher_report(run, source):
+    journal = run / "teachers.json"
+    publication_path = run / "publication.json"
+    if publication_path.is_file():
+        publication = read_json(publication_path)
+        if publication["adapter_sha256"] != file_digest(source):
+            raise ValueError("Text distillation requires the exact qualified ParticleGAN export")
+        fit = read_json(run / "fit-complete.json")
+        if publication["fit_sha256"] != digest(fit) or fit["source"]["teachers_sha256"] != file_digest(journal):
+            raise ValueError("Text distillation inputs differ from the completed fit")
+        return publication["report"], False
+
+    # Older native workers committed their frozen and final RAW files before
+    # writing the report with the exact replayed held-out tokens.
+    report = read_json(run / "result.json")
+    frozen = read_json(run / "frozen-source.json")
+    raw = run / "trained.safetensors"
+    if (frozen["format"] != "text-vibe-frozen-v1"
+            or frozen["identity"] != report["identity"]
+            or frozen["teachers_sha256"] != file_digest(journal)
+            or frozen["targets_sha256"] != report["frozen_sha256"]
+            or frozen["targets_sha256"] != file_digest(run / "frozen-targets.pt")
+            or report["raw_sha256"] != file_digest(raw)):
+        raise ValueError("Legacy text distillation inputs differ from the completed fit")
+    expected, released = load_file(raw), load_file(source)
+    if expected.keys() != released.keys() or any(
+        not torch.equal(tensor, released[name]) for name, tensor in expected.items()
+    ):
+        raise ValueError("The released legacy text adapter differs from the fitted RAW")
+    return report, True
+
+
 @torch.no_grad()
 def distill_text_vibe(host, run, *, output=None, progress=lambda *_: None):
     """Fit and verify a regular adapter after native confirmation and replay."""
     run = Path(run)
     root = Path(output) if output is not None else run / "distillation"
     source = run / "slider.safetensors"
-    publication = read_json(run / "publication.json")
-    if publication["adapter_sha256"] != file_digest(source):
-        raise ValueError("Text distillation requires the exact qualified ParticleGAN export")
-    fit = read_json(run / "fit-complete.json")
-    journal = run / "teachers.json"
-    if publication["fit_sha256"] != digest(fit) or fit["source"]["teachers_sha256"] != file_digest(journal):
-        raise ValueError("Text distillation inputs differ from the completed fit")
-    report = publication["report"]
+    report, legacy = _teacher_report(run, source)
     if report["identity"] != host.identity:
         raise ValueError("Text distillation requires the same base runtime used for training")
     confirmation = report["confirmation"]
-    if (confirmation != read_json(run / "confirmation.json") or confirmation["status"] != "measured"
+    status = confirmation.get("status", "measured" if legacy else None)
+    if (confirmation != read_json(run / "confirmation.json") or status != "measured"
             or not confirmation["intact"] or confirmation["gain"] <= 0):
         raise ValueError("Text distillation requires a qualified teacher")
     strength = report["alpha"]
     if not math.isfinite(strength) or strength <= 0:
         raise ValueError("Text distillation requires a positive teacher strength")
-    train = tuple(row["prompt"] for row in read_json(journal)["qualified"])
+    train = tuple(row["prompt"] for row in read_json(run / "teachers.json")["qualified"])
     held_out = tuple(row["prompt"] for row in confirmation["pairs"])
     if not train or not held_out or set(train) & set(held_out):
         raise ValueError("Text distillation requires separate calibration and held-out prompts")
     identity = dict(
-        format=FORMAT, base=host.identity, teacher_sha256=publication["adapter_sha256"],
+        format=FORMAT, base=host.identity, teacher_sha256=file_digest(source),
         strength=strength, schedule=report["schedule"], prompts_sha256=digest((train, held_out)),
         reply_tokens=REPLY_TOKENS, ridge_fraction=RIDGE_FRACTION,
     )
@@ -163,6 +189,14 @@ def distill_text_vibe(host, run, *, output=None, progress=lambda *_: None):
         try:
             host.load_adapter("distillation-teacher", source)
             adapter = host.mixer.adapters["distillation-teacher"]
+            if legacy:
+                original = confirmation["pairs"][0]["on"]["tokens"]
+                if not original or report["replay_tokens"] != original:
+                    raise ValueError("Saved legacy text confirmation did not verify token replay")
+                replay = host.reply(held_out[0], strengths={"distillation-teacher": strength},
+                                    max_tokens=max(96, len(original)))
+                if replay["tokens"] != original:
+                    raise ValueError("Reloaded legacy text teacher did not replay")
             measured = []
             for index, prompt in enumerate((*train, *held_out)):
                 check_resources()
