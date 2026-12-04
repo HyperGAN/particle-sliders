@@ -1,0 +1,81 @@
+{
+  "workstream": "W2",
+  "pr": 471,
+  "kind": "retained",
+  "command": "python research/tools/check_intake.py 471 --target develop",
+  "repo_sha": "65d7973b5dff77dd65ebd08ae6a1e7b281f75cdc",
+  "pr_head_sha": "0e0cf9a8da83d9eb6851f96fab12a832df68cd87",
+  "test_file": "packages/particle-sliders-core/tests/test_opsd_recentering.py",
+  "env": {
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130",
+    "particlegan": null,
+    "device": "cpu",
+    "host": "pop-os"
+  },
+  "seeds": [],
+  "exit_code": 1,
+  "wall_seconds": 0.733,
+  "junit": null,
+  "metrics": {
+    "static_errors": 6
+  },
+  "log_sha256": "c7eabd63aeb339f4f2d0659420c66befc105c4d3089dc23429f75b924d010025",
+  "log_tail": [
+    "{",
+    "  \"pr\": 471,",
+    "  \"pr_head_sha\": \"0e0cf9a8da83d9eb6851f96fab12a832df68cd87\",",
+    "  \"base\": \"develop\",",
+    "  \"base_sha\": \"a70f034dab0fd04f4202f070d1256f07d54ac7a0\",",
+    "  \"merge_base\": \"a70f034dab0fd04f4202f070d1256f07d54ac7a0\",",
+    "  \"title\": \"paper-test: OPSD recentering — shared-prefix offset removal (arXiv:2612.04920)\",",
+    "  \"files\": {",
+    "    \"packages/particle-sliders-core/tests/test_opsd_recentering.py\": \"A\"",
+    "  },",
+    "  \"errors\": [",
+    "    \"PR body line 1 must start with Claim and its value\",",
+    "    \"PR body line 2 must start with Verdict and its value\",",
+    "    \"PR body line 3 must start with Seat and its value\",",
+    "    \"PR body line 4 must start with Admissibility and its value\",",
+    "    \"outside an incoming submission: packages/particle-sliders-core/tests/test_opsd_recentering.py\",",
+    "    \"expected one submission directory, found 0\"",
+    "  ]",
+    "}"
+  ],
+  "started_at": "2026-12-04T23:23:40Z",
+  "checks": {
+    "pr": 471,
+    "pr_head_sha": "0e0cf9a8da83d9eb6851f96fab12a832df68cd87",
+    "base": "develop",
+    "base_sha": "a70f034dab0fd04f4202f070d1256f07d54ac7a0",
+    "merge_base": "a70f034dab0fd04f4202f070d1256f07d54ac7a0",
+    "title": "paper-test: OPSD recentering — shared-prefix offset removal (arXiv:2612.04920)",
+    "files": {
+      "packages/particle-sliders-core/tests/test_opsd_recentering.py": "A"
+    },
+    "errors": [
+      "PR body line 1 must start with Claim and its value",
+      "PR body line 2 must start with Verdict and its value",
+      "PR body line 3 must start with Seat and its value",
+      "PR body line 4 must start with Admissibility and its value",
+      "outside an incoming submission: packages/particle-sliders-core/tests/test_opsd_recentering.py",
+      "expected one submission directory, found 0"
+    ]
+  },
+  "submission": {
+    "number": 471,
+    "title": "paper-test: OPSD recentering — shared-prefix offset removal (arXiv:2612.04920)",
+    "head": {
+      "sha": "0e0cf9a8da83d9eb6851f96fab12a832df68cd87"
+    },
+    "base": {
+      "ref": "develop",
+      "sha": "a70f034dab0fd04f4202f070d1256f07d54ac7a0"
+    },
+    "body": "paper-test, cycle 53 — CPU toy gate for \"Shifted in Training, Recovered at Inference: Recentering Thinking Models in Privileged On-Policy Self-Distillation\" (arXiv:2612.04920). One new test file, nothing merged, base develop.\n**Verdict: PROVEN** on the offset/recentering claims (6 seeds, per-seed assertions); the reconsideration analogue is **partial** (direction every seed, magnitude below the paper's band) and is recorded as such in the test docstring.\nPaper claim: OPSD installs a per-layer, question-independent activation offset; subtracting an offset estimated from shared prefixes (held-out question + pre-written answer, base vs student span-averaged states) at inference recovers full-budget accuracy, retains 58–95% of the short-budget gain, cuts reference hallucination 56–75%, restores 35–63% of suppressed reconsideration.\nToy: Gaussian world (D=24, K=4), privileged teacher targets `c + mu_y + m` with one common mode shift `m`; student = affine map fit by one ridge solve (the lane's one-step stand-in for OPSD — cf. `distillation.py`'s own ridge fit). The regression optimum installs both halves: `A` amplifies the class span (gain), the free bias `b` absorbs `m` (offset). Recentering estimates the offset from 128 held-out shared prefixes only."
+  },
+  "offline_replay": {
+    "code_sha": "65d7973b5dff77dd65ebd08ae6a1e7b281f75cdc",
+    "command": "python research/tools/check_intake.py 471 --target develop --receipt docs/research/receipts/W2/471-intake.json"
+  }
+}
