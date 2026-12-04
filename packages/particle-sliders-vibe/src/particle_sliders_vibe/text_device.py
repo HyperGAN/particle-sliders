@@ -10,6 +10,15 @@ from contextlib import ExitStack, contextmanager
 from contextvars import ContextVar
 from pathlib import Path
 
+from .text_backend import TextGpuLimits, text_backend
+
+
+GPU_LIMITS = {
+    "glimmer": TextGpuLimits(26, 20, 72, 16),
+    "tiny-aya": TextGpuLimits(10, 9, 24, 8),
+    "inkling-2-mini": TextGpuLimits(20, 13, 40, 8),  # Packed experts with native mmap placement
+}
+
 
 def memory_gib(file, field):
     for line in Path(file).read_text().splitlines():
@@ -32,15 +41,16 @@ def check_resources():
 def gpu_slot(model):
     import torch
 
+    limits = GPU_LIMITS.get(model)
+    if limits is None:
+        backend = text_backend(model)
+        if backend is None:
+            raise ValueError(f"No text Vibe backend is installed for {model}")
+        limits = backend.gpu_limits
     if torch.cuda.device_count() != 1:
         raise RuntimeError("Select exactly one GPU with CUDA_VISIBLE_DEVICES")
     props = torch.cuda.get_device_properties(0)
     device = str(props.uuid)
-    max_cap, min_cap, rss_cap, load_headroom = {
-        "glimmer": (26, 20, 72, 16),
-        "tiny-aya": (10, 9, 24, 8),
-        "inkling-2-mini": (20, 13, 40, 8),  # Packed experts with native mmap placement
-    }[model]
     reserve = 5
     host_reserve = float(os.getenv("PARTICLE_TEXT_HOST_RESERVE_GIB", "2"))
     if not math.isfinite(host_reserve) or host_reserve <= 0:
@@ -56,14 +66,14 @@ def gpu_slot(model):
         while True:
             free = torch.cuda.mem_get_info(0)[0] / 2**30
             host = memory_gib("/proc/meminfo", "MemAvailable")
-            if free >= min_cap + reserve and host >= host_reserve + load_headroom:
+            if free >= limits.min_gpu_gib + reserve and host >= host_reserve + limits.load_headroom_gib:
                 break
             if time.monotonic() >= deadline:
                 raise RuntimeError(
                     f"No shared GPU slot for {model} ({free:.1f} GiB GPU and {host:.1f} GiB host available)"
                 )
             time.sleep(2)
-        cap = min(max_cap, free - reserve)
+        cap = min(limits.max_gpu_gib, free - reserve)
         torch.cuda.set_per_process_memory_fraction(cap * 2**30 / props.total_memory, 0)
         next_check = 0.0
 
@@ -78,11 +88,11 @@ def gpu_slot(model):
             free_gpu = torch.cuda.mem_get_info(0)[0] / 2**30
             available = memory_gib("/proc/meminfo", "MemAvailable")
             rss = memory_gib("/proc/self/status", "VmRSS")
-            if free_gpu < reserve or available < host_reserve or rss > rss_cap:
+            if free_gpu < reserve or available < host_reserve or rss > limits.max_rss_gib:
                 raise RuntimeError(
                     f"Local text worker reached its resource limit for {model}: "
                     f"{free_gpu:.1f} GiB GPU free, {available:.1f} GiB host free, "
-                    f"{rss:.1f} GiB RSS (limits {reserve}, {host_reserve:g}, {rss_cap} GiB)"
+                    f"{rss:.1f} GiB RSS (limits {reserve}, {host_reserve:g}, {limits.max_rss_gib} GiB)"
                 )
 
         token = _resource_check.set(check)

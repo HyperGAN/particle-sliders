@@ -3,11 +3,14 @@
 import argparse
 from pathlib import Path
 
+from .text_backend import available_text_backends, writes_text_prompts
+
 
 def main(argv=None, *, model=None):
     parser = argparse.ArgumentParser()
     if model is None:
-        parser.add_argument("--model", required=True, choices=("glimmer", "tiny-aya", "inkling-2-mini"))
+        choices = {"glimmer", "tiny-aya", "inkling-2-mini"} | available_text_backends()
+        parser.add_argument("--model", required=True, choices=sorted(choices))
     else:
         parser.set_defaults(model=model)
     parser.add_argument("--snapshot", type=Path, required=True)
@@ -70,18 +73,18 @@ def main(argv=None, *, model=None):
     ):
         parser.error("--prompt takes an optional --adapter and its --strength")
     from .text_device import text_host
-    from .text_workflow import prepare_inkling_prompts, train_vibe
+    from .text_workflow import prepare_text_prompts, train_vibe
 
     def progress(stage, step, total, message):
         print(f"{stage} {step}/{total} {message}", flush=True)
 
     plan = None
     if (
-        args.model == "inkling-2-mini" and args.vibe
+        args.vibe and writes_text_prompts(args.model)
         and args.frozen_source is None and args.teacher_source is None
         and not recovering_fit
     ):
-        plan = prepare_inkling_prompts(args.out, args.vibe, progress)
+        plan = prepare_text_prompts(args.model, args.out, args.vibe, progress)
     with text_host(args.model, args.snapshot) as host:
         if args.vibe:
             path, _ = train_vibe(

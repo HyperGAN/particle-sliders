@@ -1,7 +1,6 @@
 """Text-side binding for routed attention adapters and stock ParticleGAN."""
 
 from contextlib import ExitStack, contextmanager
-from dataclasses import dataclass
 from hashlib import sha256
 from importlib.metadata import version
 import math
@@ -19,6 +18,7 @@ from particle_sliders.backends import PreparedResponse, ResponseRow
 from particle_sliders.engine import ConditionalParticleGAN, PG_VERSION
 from particlegan import DEFAULT_RECIPE, init as pg_init
 
+from .text_backend import TextRecipe, text_backend
 from .text_device import check_resources
 
 MODELS = {
@@ -32,21 +32,22 @@ DEFAULT_REPLY_TOKENS = 96
 PROJECTIONS = ("q_proj", "k_proj", "v_proj", "o_proj")
 
 
-@dataclass(frozen=True)
-class TextRecipe:
-    steps: int
-    horizon: int
-    seed: int
-    generator_lr: float
-    critic_lr: float
-
-
 # Product training budgets and starting rates for the stock batch-two game.
 TEXT_RECIPES = {
     "inkling-2-mini": TextRecipe(448, 1024, 1, 0.00075, 0.009),
     "tiny-aya": TextRecipe(448, 1024, 1, 0.00075, 0.009),
     "glimmer": TextRecipe(32, 128, 7, 0.001, 0.018),
 }
+
+
+def text_recipe(model):
+    recipe = TEXT_RECIPES.get(model)
+    if recipe is not None:
+        return recipe
+    backend = text_backend(model)
+    if backend is None:
+        raise ValueError(f"No text Vibe backend is installed for {model}")
+    return backend.recipe
 
 
 def require_formulation():
@@ -167,8 +168,6 @@ class TextModel:
 
     @classmethod
     def load(cls, name, snapshot):
-        from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
-
         require_formulation()
         torch.backends.cuda.matmul.allow_tf32 = False
         snapshot = Path(snapshot).resolve(strict=True)
@@ -176,6 +175,14 @@ class TextModel:
             from inkling_vibe import load_model
 
             return load_model(snapshot)
+        if name not in MODELS:
+            backend = text_backend(name)
+            if backend is None:
+                raise ValueError(f"No text Vibe backend is installed for {name}")
+            return backend.load(snapshot)
+
+        from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
+
         kind, revision = MODELS[name]
         config = AutoConfig.from_pretrained(snapshot, local_files_only=True)
         if config.model_type != kind or snapshot.name != revision:
@@ -434,7 +441,7 @@ def fit(
     """Fit with stock ParticleGAN, batch two and product training rates."""
     require_formulation()
     require_no_weight_ema(ema_decay)
-    recipe = TEXT_RECIPES[host.identity["model"]]
+    recipe = text_recipe(host.identity["model"])
     steps = recipe.steps if steps is None else steps
     horizon = recipe.horizon if horizon is None else horizon
     seed = recipe.seed if seed is None else seed
