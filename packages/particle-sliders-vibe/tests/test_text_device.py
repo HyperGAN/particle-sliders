@@ -35,7 +35,8 @@ def test_16gib_host_admits_small_model_and_dynamic_pressure_unwinds(
         device.check_resources()
 
 
-def test_writer_pause_drops_slot_and_model_then_reloads(monkeypatch):
+@pytest.mark.parametrize("keep_gpu", [False, True])
+def test_writer_pause_follows_the_model_gpu_lifetime(monkeypatch, keep_gpu):
     torch = pytest.importorskip("torch")
     text_model = pytest.importorskip("particle_sliders_vibe.text_model")
 
@@ -52,18 +53,23 @@ def test_writer_pause_drops_slot_and_model_then_reloads(monkeypatch):
     def load(name, snapshot):
         events.append("load")
         return SimpleNamespace(
-            mixer=SimpleNamespace(close=lambda: events.append("close"))
+            mixer=SimpleNamespace(close=lambda: events.append("close")),
+            keep_gpu_during_prompt_writing=keep_gpu,
         )
 
     monkeypatch.setattr(device, "gpu_slot", slot)
     monkeypatch.setattr(text_model.TextModel, "load", load)
     monkeypatch.setattr(torch.cuda, "empty_cache", lambda: events.append("clear"))
     with device.text_host("inkling-2-mini", "snapshot") as host:
+        loaded = host.host
         with host.pause_for_writer():
-            assert host.host is None
+            assert host.host is (loaded if keep_gpu else None)
             events.append("write")
     admission = ["lock", "load", "close", "clear", "unlock"]
-    assert events == admission + ["write"] + admission
+    if keep_gpu:
+        assert events == admission[:2] + ["write"] + admission[2:]
+    else:
+        assert events == admission + ["write"] + admission
 
     events.clear()
     with pytest.raises(ValueError, match="writer"):

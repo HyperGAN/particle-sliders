@@ -159,6 +159,8 @@ class _TextMixer(Mixer):
 
 
 class TextModel:
+    keep_gpu_during_prompt_writing = False
+
     def __init__(self, model, tokenizer, tower, identity):
         self.model = model.eval().requires_grad_(False)
         self.tokenizer, self.tower, self.identity = tokenizer, tower, identity

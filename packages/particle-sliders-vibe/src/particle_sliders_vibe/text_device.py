@@ -149,6 +149,10 @@ class _TextHost:
 
     @contextmanager
     def pause_for_writer(self):
+        if self.host.keep_gpu_during_prompt_writing:
+            yield
+            check_resources()
+            return
         self.stack.close()
         yield
         self.load()
