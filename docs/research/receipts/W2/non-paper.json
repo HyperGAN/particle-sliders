@@ -58,5 +58,20 @@
     ],
     "reason": "Music Vibe product work. The patch changes the audio excerpt used for judging and supplies prior audio ratings to the prompt writer. It updates the native music workflow, CLI and documentation.",
     "reviewed_at": "2026-12-03T19:23:25Z"
+  },
+  {
+    "pr": 465,
+    "title": "Allow text backends to admit a pair of CUDA devices",
+    "url": "https://github.com/HyperGAN/particle-sliders/pull/465",
+    "head_sha": "5c50d8a2967eb5c7251786f168599668ade3ead5",
+    "base_ref": "main",
+    "merge_base": "16756a450cb2640dbbe21634d73fed2420d112ee",
+    "changed_files": [
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/text_backend.py",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/text_device.py",
+      "packages/particle-sliders-vibe/tests/test_text_device.py"
+    ],
+    "reason": "Text Vibe product work. The shared backend can request two CUDA devices. The device manager locks both devices and checks available memory. The patch extends the existing device tests to cover that layout.",
+    "reviewed_at": "2026-12-04T07:23:48Z"
   }
 ]
