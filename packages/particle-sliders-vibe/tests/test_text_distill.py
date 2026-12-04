@@ -42,7 +42,8 @@ class ToyText:
         scale = 1.0 if prompt.startswith("train") else 2.0
         inputs = torch.tensor([[[scale, 0.0], [0.0, scale], [1.0, -1.0]]])
         with self.mixer.scales(strengths or {}):
-            return {"tokens": self.tower(inputs).argmax(dim=-1).flatten().tolist()}
+            tokens = self.tower(inputs).argmax(dim=-1).flatten().tolist()
+            return {"tokens": tokens, "text": "".join(str(token) for token in tokens)}
 
 
 def test_completed_text_vibe_replays_a_bound_portable_lora(tmp_path):
@@ -64,6 +65,8 @@ def test_completed_text_vibe_replays_a_bound_portable_lora(tmp_path):
     assert receipt["identity"]["teacher_sha256"] == file_digest(teacher)
     assert receipt["calibration_cases"] == 2 and receipt["held_out_cases"] == 1
     assert receipt["replay_tokens"] == 3 and receipt["held_out_relative_sse"][0] < 0.001
+    assert receipt["sample"]["prompt"] == "held out"
+    assert all(len(receipt["sample"][role]) == 3 for role in ("off", "particle", "regular"))
     metadata = read_json(config)
     assert metadata["target_modules"] == ["layers.0"]
     assert metadata["base_model_name_or_path"] is None
@@ -75,6 +78,13 @@ def test_completed_text_vibe_replays_a_bound_portable_lora(tmp_path):
     calls = host.calls
     assert distill_text_vibe(host, tmp_path) == (weights, config, receipt)
     assert host.calls == calls
+    report = weights.with_name("distillation.json")
+    old = dict(receipt)
+    old.pop("sample")
+    write_json(report, old)
+    assert distill_text_vibe(host, tmp_path) == (weights, config, receipt)
+    assert host.calls == calls + 3
+    assert file_digest(weights) == receipt["files"][weights.name]
     config.write_text("{}")
     with pytest.raises(ValueError, match="artifact changed"):
         distill_text_vibe(host, tmp_path)

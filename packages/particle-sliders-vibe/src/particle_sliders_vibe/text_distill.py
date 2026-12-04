@@ -92,7 +92,7 @@ def _score(cases, paths, state):
 @contextmanager
 def _regular_lora(model, paths, state):
     with ExitStack() as hooks:
-        for path in paths.values():
+        for path in paths:
             layer = model.get_submodule(path)
             a, b = _keys(path)
             down, up = state[a].to(layer.weight.device), state[b].to(layer.weight.device)
@@ -106,6 +106,16 @@ def _regular_lora(model, paths, state):
             handle = layer.register_forward_hook(apply)
             hooks.callback(handle.remove)
         yield
+
+
+def _preview(host, source, prompt, strength, regular):
+    off = host.reply(prompt, max_tokens=REPLY_TOKENS)["text"]
+    try:
+        host.load_adapter("distillation-teacher", source)
+        particle = host.reply(prompt, strengths={"distillation-teacher": strength}, max_tokens=REPLY_TOKENS)["text"]
+    finally:
+        host.mixer.close()
+    return dict(prompt=prompt, off=off, particle=particle, regular=regular)
 
 
 def _completed(root, identity):
@@ -158,6 +168,12 @@ def distill_text_vibe(host, run, *, output=None, progress=lambda *_: None):
     with collection_lock(root):
         saved = _completed(root, identity)
         if saved is not None:
+            if "sample" not in saved:
+                host.mixer.close()
+                with _regular_lora(host.model, read_json(config)["target_modules"], load_file(weights)):
+                    regular = host.reply(held_out[0], max_tokens=REPLY_TOKENS)["text"]
+                saved["sample"] = _preview(host, source, held_out[0], strength, regular)
+                write_json(root / "distillation.json", saved)
             return weights, config, saved
         host.mixer.close()
         try:
@@ -188,20 +204,21 @@ def distill_text_vibe(host, run, *, output=None, progress=lambda *_: None):
         )
         temporary = weights.with_suffix(".partial")
         progress("distill", len(train) + len(held_out), len(train) + len(held_out), "Checking the reloaded regular LoRA")
-        with _regular_lora(host.model, paths, state):
+        with _regular_lora(host.model, paths.values(), state):
             expected = host.reply(held_out[0], max_tokens=REPLY_TOKENS)["tokens"]
         save_file({name: value.cpu() for name, value in state.items()}, temporary,
                   metadata={"format": "pt", "text_distillation": canonical(identity)})
         reloaded = load_file(temporary)
-        with _regular_lora(host.model, paths, reloaded):
-            actual = host.reply(held_out[0], max_tokens=REPLY_TOKENS)["tokens"]
-        if not expected or actual != expected:
+        with _regular_lora(host.model, paths.values(), reloaded):
+            actual = host.reply(held_out[0], max_tokens=REPLY_TOKENS)
+        if not expected or actual["tokens"] != expected:
             raise ValueError("Reloaded text distillation failed its native token replay")
+        sample = _preview(host, source, held_out[0], strength, actual["text"])
         temporary.replace(weights)
         write_json(config, adapter_config)
         receipt = dict(
             identity=identity, calibration_cases=len(train), held_out_cases=len(held_out),
-            held_out_relative_sse=ratios, rank=rank, replay_tokens=len(actual),
+            held_out_relative_sse=ratios, rank=rank, replay_tokens=len(expected), sample=sample,
             files={path.name: file_digest(path) for path in (weights, config)},
         )
         write_json(root / "distillation.json", receipt)
