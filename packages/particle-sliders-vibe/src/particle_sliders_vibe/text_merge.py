@@ -15,6 +15,7 @@ from torch import nn
 from safetensors import safe_open
 from safetensors.torch import load, load_file, save, save_file
 
+from .text_backend import available_text_backends, text_backend
 from .text_model import Branch, PROJECTIONS, raw_text_format, raw_weight_policy, token_gain
 
 
@@ -34,6 +35,11 @@ class Block:
 
 
 def _geometry(names, model):
+    if model not in MODELS:
+        backend = text_backend(model)
+        if backend is None or names != list(backend.targets):
+            raise ValueError("Unexpected text attention targets for the installed backend")
+        return
     if not isinstance(names, list) or not names or len(names) % 4 or len(names) > 512:
         raise ValueError("Invalid text attention targets")
     if model == "inkling-2-mini":
@@ -55,7 +61,7 @@ def _read(path):
     with safe_open(path, framework="pt", device="cpu") as src:
         meta = json.loads((src.metadata() or {}).get("text_vibe", "{}"))
     identity, targets = meta.get("identity"), meta.get("targets")
-    if not isinstance(identity, dict) or identity.get("model") not in MODELS:
+    if not isinstance(identity, dict) or identity.get("model") not in (MODELS | available_text_backends()):
         raise ValueError("Expected a supported text vibe model identity")
     _geometry(targets, identity["model"])
     if not raw_weight_policy(meta):
@@ -274,7 +280,7 @@ def _verify(output, identity, targets, originals):
 def merge(request):
     model = request["model"]
     model = "glimmer" if model == "glimmer-30b" else model
-    if model not in MODELS or len(request["sources"]) < 2:
+    if model not in (MODELS | available_text_backends()) or len(request["sources"]) < 2:
         raise ValueError("A text merge requires at least two native text sources")
     output = Path(request["output"])
     template = None

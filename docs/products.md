@@ -42,6 +42,7 @@ guide for the schedule and RAW profile that have been measured together.
 | Text | [Glimmer](https://github.com/HyperGAN/glimmer-particle-sliders) | Causal language-generation positions. |
 | Text | [Meta Glimmer](https://github.com/HyperGAN/meta-glimmer-particle-slider) | Causal language-generation positions. |
 | Text | [Qwen3.5](https://github.com/HyperGAN/qwen35-particle-sliders) | Causal generation positions. |
+| Text | [Qwen4-35B-A3B](https://github.com/HyperGAN/qwen4-particle-slider) | Native causal generation with the final text layer’s attention adapter. Uses the shared text Vibe workflow. Full-checkpoint GPU fitting and held-out quality remain unverified. |
 | Text | [Ripple](https://github.com/HyperGAN/ripple-particle-sliders) | Causal generation positions. |
 | Text | [Arete](https://github.com/HyperGAN/arete-particle-sliders) | Causal generation positions. |
 | Text | [Tiny Aya](https://github.com/HyperGAN/tiny-aya-particle-sliders) | Causal generation positions. |

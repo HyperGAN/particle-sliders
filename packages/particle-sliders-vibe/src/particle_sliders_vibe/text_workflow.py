@@ -1,6 +1,7 @@
 """Phrase-only teaching, native ParticleGAN fitting, strength selection and held-out replies."""
 
 from contextlib import nullcontext
+from functools import partial
 from itertools import count
 from dataclasses import asdict
 from hashlib import sha256
@@ -18,7 +19,8 @@ from particle_sliders.backends import PreparedResponse, ResponseRow
 from . import canonical, digest, file_digest, read_json, write_json
 from .image_judge import JEV, Reader
 from .image_score import URL as DEFAULT_JUDGE_ENDPOINT
-from .text_model import DEFAULT_REPLY_TOKENS, PG_VERSION, TEXT_RECIPES, fit, freeze_rows, token_gain
+from .text_backend import text_backend, writes_text_prompts
+from .text_model import DEFAULT_REPLY_TOKENS, PG_VERSION, fit, freeze_rows, text_recipe, token_gain
 
 from .teacher_admission import TeacherAdmission
 
@@ -122,18 +124,35 @@ class TextJudge:
         return self.reader.decide([], JEV, state, self.questions)
 
 
-def authored_round(root, vibe, task, slots, progress, provider=None):
+def authored_round(root, vibe, task, slots, progress, provider=None, *, backend=None):
     from .text_writer import write_plan
 
     anchors = [{"id": str(i), "topic": TOPICS[i]} for i in slots]
-    return write_plan(root, vibe, task, anchors, progress=progress, provider=provider)
+    settings = {} if backend is None else dict(
+        target=backend.writer_target, model_env=backend.writer_model_env,
+    )
+    return write_plan(root, vibe, task, anchors, progress=progress, provider=provider, **settings)
 
 
-def prepare_inkling_prompts(root, vibe, progress, provider=None):
+def _prepare_prompts(root, vibe, progress, provider, author):
     root = Path(root)
     if root.exists() and any(p.name != "prompt-rewrites" for p in root.iterdir()):
         raise FileExistsError("Use a new run directory or resume a prompt-only setup")
-    return authored_round(root, vibe, TASKS[0], range(len(TOPICS)), progress, provider)
+    return author(root, vibe, TASKS[0], range(len(TOPICS)), progress, provider)
+
+
+def prepare_inkling_prompts(root, vibe, progress, provider=None):
+    return _prepare_prompts(root, vibe, progress, provider, authored_round)
+
+
+def prepare_text_prompts(model, root, vibe, progress, provider=None):
+    if model == "inkling-2-mini":
+        return prepare_inkling_prompts(root, vibe, progress, provider)
+    backend = text_backend(model)
+    if backend is None:
+        raise ValueError(f"No text prompt writer is installed for {model}")
+    author = partial(authored_round, backend=backend)
+    return _prepare_prompts(root, vibe, progress, provider, author)
 
 
 def measured_reply(host, judge, prompt, cue="", *, saved_reply=None):
@@ -319,7 +338,11 @@ def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *
     start_round = 0
     visited = set()
     binding = teacher_search_binding(host, vibe, provider)
-    inkling = host.identity["model"] == "inkling-2-mini"
+    model = host.identity["model"]
+    uses_writer = writes_text_prompts(model)
+    author = authored_round
+    if uses_writer and model != "inkling-2-mini":
+        author = partial(authored_round, backend=text_backend(model))
 
     def retain(record):
         kept[record["slot"]] = qualified_pair(record)
@@ -343,7 +366,7 @@ def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *
         start_round = max(record["round"] for record in attempts)
         # The first four Glimmer and Tiny Aya rounds have fixed prompts. Pick
         # up any unused slots in the interrupted round before advancing it.
-        if not inkling and start_round <= len(TASKS):
+        if not uses_writer and start_round <= len(TASKS):
             start_round -= 1
             visited = {(r["round"], r["slot"]) for r in attempts}
         accepted_records = {}
@@ -413,7 +436,7 @@ def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *
         if round_index >= len(TASKS):
             task += f" Invent a substantially different situation for collection round {round_index + 1}."
         plan = first_plan
-        if round_index and (inkling or first_plan is not None or round_index >= len(TASKS)):
+        if round_index and (uses_writer or first_plan is not None or round_index >= len(TASKS)):
             # The author only needs CPU and a provider connection. Managed hosts
             # give the GPU back for this interval, including on network retries.
             pause = getattr(host, "pause_for_writer", nullcontext)
@@ -423,7 +446,7 @@ def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *
                 progress("teachers", len(kept), len(TOPICS), message)
 
             with pause():
-                plan = authored_round(
+                plan = author(
                     root, vibe, task, missing, writing_progress, provider
                 )
         measured_round = requested = False
@@ -691,7 +714,7 @@ def fit_inputs(root):
 
 
 def evaluation_plan(model, max_tokens):
-    profiles = ("constant",) if model == "inkling-2-mini" else ("constant", "early", "late")
+    profiles = ("constant",) if writes_text_prompts(model) else ("constant", "early", "late")
     return dict(
         ranking=list(RANK),
         rank_reserve=list(RANK_RESERVE),
@@ -892,7 +915,8 @@ def train_vibe(
         elif not (root / "fit-complete.json").is_file():
             raise ValueError("This text run has no committed fit receipt to resume")
         return finish_text_fit(host, vibe, root, binding, plan, progress, provider)
-    steps = TEXT_RECIPES[host.identity["model"]].steps if steps is None else steps
+    model = host.identity["model"]
+    steps = text_recipe(model).steps if steps is None else steps
     saved_search = None
     if teacher_source is not None:
         if frozen_source is not None or teaching_plan is not None:
@@ -901,9 +925,9 @@ def train_vibe(
             teacher_source, vibe, binding,
             require_binding=require_teacher_binding,
         )
-    if host.identity["model"] == "inkling-2-mini" and frozen_source is None and teacher_source is None:
+    if writes_text_prompts(model) and frozen_source is None and teacher_source is None:
         if teaching_plan is None:
-            teaching_plan = prepare_inkling_prompts(root, vibe, progress, provider)
+            teaching_plan = prepare_text_prompts(model, root, vibe, progress, provider)
         # Claim the fit separately from the resumable, locked prompt setup.
         (root / "readings").mkdir(exist_ok=False)
     else:
