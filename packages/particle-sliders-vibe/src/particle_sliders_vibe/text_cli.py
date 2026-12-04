@@ -87,6 +87,8 @@ def main(argv=None, *, model=None):
         plan = prepare_text_prompts(args.model, args.out, args.vibe, progress)
     with text_host(args.model, args.snapshot) as host:
         if args.vibe:
+            from .text_distill import distill_text_vibe
+
             path, _ = train_vibe(
                 host,
                 args.vibe,
@@ -104,6 +106,8 @@ def main(argv=None, *, model=None):
                 seed=args.seed,
                 teaching_plan=plan,
             )
+            regular, _, _ = distill_text_vibe(host, args.out, progress=progress)
+            print(regular)
             print(path)
         else:
             strengths = {}

@@ -862,12 +862,13 @@ def test_bound_text_search_validation_precedes_output_claim(changed, tmp_path):
 @pytest.mark.parametrize("model", ["glimmer", "tiny-aya", "inkling-2-mini"])
 def test_cli_routes_recovery_sources_without_starting_the_writer(model, tmp_path, monkeypatch):
     from contextlib import nullcontext
-    from particle_sliders_vibe import text_cli, text_device
+    from particle_sliders_vibe import text_cli, text_device, text_distill
 
     host = object()
     monkeypatch.setattr(text_device, "text_host", lambda *_: nullcontext(host))
     monkeypatch.setattr(flow, "prepare_inkling_prompts", lambda *args: pytest.fail("Unexpected new prompt plan"))
     received = []
+    distilled = []
 
     def train(current, vibe, out, **kwargs):
         assert current is host and vibe == "warm" and out == tmp_path / "new"
@@ -875,6 +876,13 @@ def test_cli_routes_recovery_sources_without_starting_the_writer(model, tmp_path
         return out / "slider.safetensors", {}
 
     monkeypatch.setattr(flow, "train_vibe", train)
+
+    def distill(current, out, *, progress):
+        assert current is host and out == tmp_path / "new"
+        distilled.append(len(received))
+        return out / "distillation" / "adapter_model.safetensors", None, {}
+
+    monkeypatch.setattr(text_distill, "distill_text_vibe", distill)
     args = ["--snapshot", str(tmp_path / "model"), "--vibe", "warm", "--out", str(tmp_path / "new")]
     source = tmp_path / "previous"
     text_cli.main([*args, "--teacher-source", str(source)], model=model)
@@ -886,6 +894,7 @@ def test_cli_routes_recovery_sources_without_starting_the_writer(model, tmp_path
     assert received[1]["teacher_source"] is None and received[1]["frozen_source"] == source
     assert received[2]["resume_fit"] and received[2]["fit_source"] is None
     assert not received[3]["resume_fit"] and received[3]["fit_source"] == source
+    assert distilled == [1, 2, 3, 4]
     with pytest.raises(SystemExit):
         text_cli.main([*args, "--teacher-source", str(source), "--frozen-source", str(source)], model=model)
     with pytest.raises(SystemExit):
