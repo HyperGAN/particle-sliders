@@ -91,3 +91,34 @@ def test_completed_text_vibe_replays_a_bound_portable_lora(tmp_path):
     journal.write_text("{}")
     with pytest.raises(ValueError, match="inputs differ from the completed fit"):
         distill_text_vibe(host, tmp_path)
+
+
+def test_legacy_text_run_checks_raw_and_replays_teacher_before_distillation(tmp_path):
+    host = ToyText(tmp_path)
+    state = {"up": torch.eye(2), "down": 0.5 * torch.eye(2)}
+    raw = tmp_path / "trained.safetensors"
+    teacher = tmp_path / "slider.safetensors"
+    save_file(state, raw)
+    save_file(state, teacher, metadata={"format": "qualified"})
+    journal = tmp_path / "teachers.json"
+    write_json(journal, {"qualified": [{"prompt": "train one"}]})
+    targets = tmp_path / "frozen-targets.pt"
+    targets.write_bytes(b"frozen response fixture")
+    write_json(tmp_path / "frozen-source.json", {
+        "format": "text-vibe-frozen-v1", "identity": host.identity,
+        "teachers_sha256": file_digest(journal), "targets_sha256": file_digest(targets),
+    })
+    host.load_adapter("original", teacher)
+    replay = host.reply("held out", strengths={"original": 1.25}, max_tokens=96)
+    confirmation = {"intact": True, "gain": 0.4, "pairs": [{"prompt": "held out", "on": replay}]}
+    write_json(tmp_path / "confirmation.json", confirmation)
+    write_json(tmp_path / "result.json", {
+        "identity": host.identity, "alpha": 1.25, "schedule": "constant",
+        "confirmation": confirmation, "replay_tokens": replay["tokens"],
+        "frozen_sha256": file_digest(targets), "raw_sha256": file_digest(raw),
+    })
+    _, _, receipt = distill_text_vibe(host, tmp_path)
+    assert receipt["identity"]["teacher_sha256"] == file_digest(teacher)
+    save_file({"up": 2 * torch.eye(2), "down": 0.5 * torch.eye(2)}, teacher)
+    with pytest.raises(ValueError, match="released legacy text adapter differs"):
+        distill_text_vibe(host, tmp_path)
