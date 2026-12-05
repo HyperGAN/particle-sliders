@@ -146,5 +146,80 @@
       72.38534291441181,
       63.692526433405554
     ]
+  },
+  "adversarial_component_swap": {
+    "scope": "evaluation-only oracle substitutions on the same trained CPU-replayed adapter; separate calibration dial for each case; no candidate credit",
+    "trained_by": "stock-unified_v17",
+    "native_gpu_score": 15.835345094510352,
+    "weights_sha256": "fb38c1eabfa00e4dee70af74f9bc652ad311fa560cdfbed242b358ce70f5c50e",
+    "seed": 22003,
+    "dials": {
+      "learned-edit+learned-mask": [
+        7.0
+      ],
+      "teacher-edit+learned-mask": [
+        2.0
+      ],
+      "learned-edit+teacher-mask": [
+        3.0
+      ],
+      "teacher-edit+teacher-mask": [
+        1.0
+      ]
+    },
+    "results": {
+      "training": {
+        "learned-edit+learned-mask": [
+          {
+            "dial": 7.0,
+            "score": 14.75326135471175
+          }
+        ],
+        "teacher-edit+learned-mask": [
+          {
+            "dial": 2.0,
+            "score": 23.435902134622467
+          }
+        ],
+        "learned-edit+teacher-mask": [
+          {
+            "dial": 3.0,
+            "score": 37.569463728691744
+          }
+        ],
+        "teacher-edit+teacher-mask": [
+          {
+            "dial": 1.0,
+            "score": 100.0
+          }
+        ]
+      },
+      "heldout": {
+        "learned-edit+learned-mask": [
+          {
+            "dial": 7.0,
+            "score": 15.558118464164531
+          }
+        ],
+        "teacher-edit+learned-mask": [
+          {
+            "dial": 2.0,
+            "score": 22.378228200644422
+          }
+        ],
+        "learned-edit+teacher-mask": [
+          {
+            "dial": 3.0,
+            "score": 36.00457269509171
+          }
+        ],
+        "teacher-edit+teacher-mask": [
+          {
+            "dial": 1.0,
+            "score": 100.0
+          }
+        ]
+      }
+    }
   }
 }
