@@ -51,7 +51,25 @@
           "uncanny-dev-02-29001": 0.1862,
           "uncanny-dev-06-29001": 0.2484,
           "uncanny-dev-10-29001": 0.41159999999999997
-        }
+        },
+        "effect_by_scene": {
+          "uncanny-dev-02-29001": {
+            "off": 0.05,
+            "on": 0.74,
+            "effect_gain_points": 69.0
+          },
+          "uncanny-dev-06-29001": {
+            "off": 0.06,
+            "on": 0.71,
+            "effect_gain_points": 65.0
+          },
+          "uncanny-dev-10-29001": {
+            "off": 0.05,
+            "on": 0.74,
+            "effect_gain_points": 69.0
+          }
+        },
+        "mean_effect_gain_points": 67.66666666666667
       },
       "ranking": {
         "score": 0.4834666666666667,
@@ -62,8 +80,27 @@
           "uncanny-dev-03-29001": 0.506,
           "uncanny-dev-07-29001": 0.34440000000000004,
           "uncanny-dev-11-29001": 0.6
-        }
-      }
+        },
+        "effect_by_scene": {
+          "uncanny-dev-03-29001": {
+            "off": 0.22,
+            "on": 0.71,
+            "effect_gain_points": 49.0
+          },
+          "uncanny-dev-07-29001": {
+            "off": 0.08,
+            "on": 0.66,
+            "effect_gain_points": 58.0
+          },
+          "uncanny-dev-11-29001": {
+            "off": 0.06,
+            "on": 0.76,
+            "effect_gain_points": 70.0
+          }
+        },
+        "mean_effect_gain_points": 59.0
+      },
+      "heldout_effect_gain_points": 63.333333333333336
     },
     {
       "architecture": "anima-v2",
@@ -112,7 +149,25 @@
           "uncanny-dev-02-29001": 0.08,
           "uncanny-dev-06-29001": 0.34,
           "uncanny-dev-10-29001": 0.22
-        }
+        },
+        "effect_by_scene": {
+          "uncanny-dev-02-29001": {
+            "off": 0.05,
+            "on": 0.75,
+            "effect_gain_points": 70.0
+          },
+          "uncanny-dev-06-29001": {
+            "off": 0.06,
+            "on": 0.78,
+            "effect_gain_points": 72.0
+          },
+          "uncanny-dev-10-29001": {
+            "off": 0.05,
+            "on": 0.8,
+            "effect_gain_points": 75.0
+          }
+        },
+        "mean_effect_gain_points": 72.33333333333333
       },
       "ranking": {
         "score": 0.5262203763988543,
@@ -123,11 +178,87 @@
           "uncanny-dev-03-29001": 0.67,
           "uncanny-dev-07-29001": 0.51,
           "uncanny-dev-11-29001": 0.39866112919656294
-        }
-      }
+        },
+        "effect_by_scene": {
+          "uncanny-dev-03-29001": {
+            "off": 0.22,
+            "on": 0.77,
+            "effect_gain_points": 55.0
+          },
+          "uncanny-dev-07-29001": {
+            "off": 0.08,
+            "on": 0.84,
+            "effect_gain_points": 76.0
+          },
+          "uncanny-dev-11-29001": {
+            "off": 0.06,
+            "on": 0.79,
+            "effect_gain_points": 73.0
+          }
+        },
+        "mean_effect_gain_points": 68.0
+      },
+      "heldout_effect_gain_points": 70.16666666666667
     }
   ],
   "trainer_revision": "b567df096957076c79369fec1547f2ed2f1902c0",
   "studio_revision": "e662ecc4c1a6f3df7da08223b27574ee04119270",
-  "fit_wall_definition": "Seconds from Studio recording the restart on frozen inputs to the final committed native update, including intermediate previews."
+  "fit_wall_definition": "Seconds from Studio recording the restart on frozen inputs to the final committed native update, including intermediate previews.",
+  "matched_strength_calibration": [
+    {
+      "alpha": 0.5,
+      "gmix_effect_gain_points": 8.33333,
+      "paired_effect_gain_points": 6.66667
+    },
+    {
+      "alpha": 0.75,
+      "gmix_effect_gain_points": 27.0,
+      "paired_effect_gain_points": 22.0
+    },
+    {
+      "alpha": 0.875,
+      "gmix_effect_gain_points": 30.0,
+      "paired_effect_gain_points": 23.0
+    },
+    {
+      "alpha": 1.0,
+      "gmix_effect_gain_points": 34.0,
+      "paired_effect_gain_points": 25.0
+    },
+    {
+      "alpha": 1.0625,
+      "gmix_effect_gain_points": 37.0,
+      "paired_effect_gain_points": 33.0
+    },
+    {
+      "alpha": 1.25,
+      "gmix_effect_gain_points": 57.33333,
+      "paired_effect_gain_points": 32.33333
+    },
+    {
+      "alpha": 1.34375,
+      "gmix_effect_gain_points": 60.0,
+      "paired_effect_gain_points": 33.66667
+    },
+    {
+      "alpha": 1.5,
+      "gmix_effect_gain_points": 59.66667,
+      "paired_effect_gain_points": 40.66667
+    },
+    {
+      "alpha": 1.625,
+      "gmix_effect_gain_points": 65.66667,
+      "paired_effect_gain_points": 45.66667
+    },
+    {
+      "alpha": 2.0,
+      "gmix_effect_gain_points": 59.0,
+      "paired_effect_gain_points": 56.66667
+    },
+    {
+      "alpha": 2.1875,
+      "gmix_effect_gain_points": 62.33333,
+      "paired_effect_gain_points": 57.0
+    }
+  ]
 }

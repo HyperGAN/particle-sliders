@@ -34,3 +34,14 @@ Both Studio jobs completed 448 updates using the same 16 admitted teachers. The 
 | Cycle28 with normalized paired critic | 2.3721 | 0.5262 | 0.2133 | 0/3 | 54.5 min |
 
 The combination gained **0.0428** on the reserved ranking panel and scored higher on 2 of its three scenes. Both arms met Studio’s working-slider criterion on two ranking scenes. The control scored higher on the separate confirmation panel. Studio requires two passing confirmation scenes and each arm had zero. The toy ranking therefore transferred on the designated ranking panel for this slider and seed. Both sliders failed product qualification. [Per-scene scores, RAW hashes and timings](formulation-leaderboard/anima-bad-intent-results.json)
+
+### Effect at the selected strength
+
+Each image has an independent rating of the requested effect with the slider OFF and ON. Their difference measures the change in Bad Intent. The following means give each held-out scene equal weight.
+
+| Arm | Ranking gain, points | Confirmation gain, points | All six scenes, points |
+|---|---:|---:|---:|
+| Pooled gmix | 59.0 | 67.7 | 63.3 |
+| Paired cycle28 | 68.0 | 72.3 | 70.2 |
+
+Paired cycle28 increased the requested effect more on all six held-out scenes at its tuned strength. On the three calibration scenes, gmix gave a larger mean effect increase at all eleven strengths both arms tried. At strength 1.0, the gains were 34 and 25 points for gmix and paired respectively. The held-out panels only cover each arm’s selected strength. [Per-scene OFF and ON ratings and matched-strength calibration](formulation-leaderboard/anima-bad-intent-results.json)
