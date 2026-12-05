@@ -18,3 +18,14 @@ These measurements come from the supervised diagnostic at its calibration-select
 | 9209 | 39.89 | 99.2% | 26.7% |
 
 The learned edit spread across the image on both seeds. These two fits establish what this optimization run achieved. The three-effect adversarial comparison is in progress.
+
+## Caption-order counterfactual
+
+Swapping two caption tokens while keeping the latent fixed moved the teacher's selected quadrant in most scenes. The original spatial-caption adapter attends over the token contents without a representation of their order. A new candidate supplies generic relative token positions and multiplies the attended content by a learned spatial gate. The null supplies the same position feature to every token. Every variant was tested with nonzero randomized weights. Its sensitivity below is the RMS change in its edit after the swap, divided by the corresponding RMS change in the teacher edit.
+
+| Frozen-model seed | Scenes switching quadrant | Original spatial adapter | Token-order candidate | Same-parameter null |
+|---:|---:|---:|---:|---:|
+| 10331 | 101/128 | 0.00019% | 8.91% | 0.00018% |
+| 10457 | 105/128 | 0.00030% | 17.60% | 0.00029% |
+
+This test establishes access to token order before training. The permutation is counterfactual and can change the distribution of token correlations. The learning comparison uses the original three effects and unchanged held-out score on new seeds. [Probe and generator implementation](https://github.com/HyperGAN/anima-particle-sliders/pull/76)
