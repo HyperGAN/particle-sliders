@@ -71,3 +71,24 @@ Each row trains separate constant, context-gated and quadrant-edit sliders on tw
 | Shuffled-neutral control | 76.46 | 68.26 | 50.09 | 64.94 | 39.96 |
 
 Neither architecture cleared the predeclared screen. Paired cycle28 remains the incumbent. The shuffled-neutral control changes only which neutral field the critic sees. The engine still pairs every generated response with its own teacher. [Per-run scores, settings, controls and decision](formulation-leaderboard/neon-three-effect-screen.json)
+
+## Quadrant effect and knob range
+
+Each experiment used two matched fresh screening seeds, 448 updates and the same calibration grid from 0.25 through 10. The primary score measures half and full dose on held-out scenes.
+
+| Screen | Arm | Selected-strength score ↑ | Unit-dial score ↑ | Selected gains |
+|---|---|---:|---:|---|
+| Gain ablation | baseline | 68.95 | 16.97 | 7, 6 |
+| Gain ablation | scale | 68.96 | 17.64 | 7, 5 |
+| Gain ablation | router | 68.82 | 16.79 | 7, 6 |
+| Gain ablation | edit | 69.45 | 15.93 | 7, 7 |
+| Time and routing | baseline | 67.62 | 17.88 | 5, 7 |
+| Time and routing | time | 67.61 | 17.03 | 6, 7 |
+| Time and routing | sequence | 67.12 | 17.84 | 6, 7 |
+| Time and routing | time-shuffle | 67.67 | 17.20 | 6, 7 |
+
+On the original two quadrant seeds, the combined normalized-router and alpha-16 generator’s mean advantage moved from +16.24 points at a maximum gain of 5 to -0.33 at a maximum of 10. The calibration scores at the original dial settings reproduced within 0.0000 points. Across five seeds the expanded-grid paired difference averaged +0.13.
+
+The final screen promoted no architecture. The separate four-seed neutral-shuffle repetitions changed the context-gated score by -0.10 points on average and the quadrant score by +0.16. [Per-seed results, controls and both decisions](formulation-leaderboard/anima-effect-ablation-results.json)
+
+A separate replication of eight recipes on eight fresh seeds of the original constant-shift toy gave width 128 a mean of 74.86 and width 512 a mean of 74.39. Width 512 won 3 of eight matched seeds. The result archive includes all 64 fits.
