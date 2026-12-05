@@ -67,6 +67,8 @@ The frozen native base and teacher are outside the optimizers. The math guide
 describes the conditioned game, optional particle bank and finished-output
 evaluation. [Training equations](docs/math.md)
 
+The paired-response leaderboard compares cycle28 with its pointwise critic and with the learned paired critic across matched seeds. [Results and normalization ablation](docs/FORMULATION_LEADERBOARD_PAIRED.md)
+
 ## Shared core
 
 Current core **0.16.0** requires Python 3.11+, PyTorch 2.13–2.x and exact
