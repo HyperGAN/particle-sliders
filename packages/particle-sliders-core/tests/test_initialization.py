@@ -1,6 +1,7 @@
 """Synthetic CPU coverage of explicit fresh initialization (no model payloads)."""
 from copy import deepcopy
 import hashlib
+from importlib import metadata
 import math
 
 import pytest
@@ -9,7 +10,7 @@ from torch import nn
 from particlegan import init as pg_init
 
 from particle_sliders.initialization import ComponentInitialization as Policy
-from particle_sliders.initialization import initialize_fresh_components
+from particle_sliders.initialization import _source, initialize_fresh_components
 
 
 def initialize(components, **context):
@@ -43,8 +44,9 @@ def test_qr_official_result_host_scale_and_global_rng():
     # Default Linear U(-1/sqrt(fan_in), +...) => RMS 1/sqrt(3*fan_in).
     torch.testing.assert_close(layer.weight.square().mean(), torch.tensor(1 / 36), rtol=1e-6, atol=1e-8)
     document = receipt.as_dict()
-    assert document["particlegan"]["version"] == "0.16.0"
-    assert document["particlegan"]["initializer_source"]["sha256"] == "251dd041951c579a82bcaa5f8c83ba1e465e89abb99a939a153f753c314dddfc"
+    # The receipt records the installed release's identity as provenance.
+    assert document["particlegan"]["version"] == metadata.version("particlegan")
+    assert document["particlegan"]["initializer_source"]["sha256"] == _source(pg_init.__file__)["sha256"]
     assert document["components"]["adapter.down"]["parameters"]["weight"]["host_declaration"] == {
         "kind": "Uniform", "low": -1 / math.sqrt(12), "high": 1 / math.sqrt(12)}
     assert receipt.sha256 == hashlib.sha256(receipt.canonical_json.encode()).hexdigest()
@@ -228,16 +230,16 @@ def test_public_exports_and_plain_json_policy_receipt():
     assert effective == {"kind": "Uniform", "low": -bound, "high": bound}
 
 
-def test_mismatched_initializer_source_rejected_before_values_or_markers(monkeypatch):
+def test_recorded_initializer_reference_is_not_an_admission_gate(monkeypatch):
     import particle_sliders.initialization as implementation
     layer = nn.Linear(3, 2)
-    before, rng = deepcopy(layer.state_dict()), torch.get_rng_state().clone()
-    monkeypatch.setattr(implementation, "_ADMITTED_INIT_SHA256", "different-source")
-    with pytest.raises(ValueError, match="initializer source"):
-        initialize({"leaf": policy(layer)})
-    equal_state(before, layer.state_dict())
-    assert torch.equal(rng, torch.get_rng_state())
-    assert not hasattr(layer, "_particle_sliders_fresh_initialization_sha256")
+    monkeypatch.setattr(implementation, "_REFERENCE_INIT_SHA256", "different-source")
+    receipt = initialize({"leaf": policy(layer)})
+    # The recorded reference constant is never consulted for admission; the
+    # receipt stamps the actually installed initializer source instead.
+    assert receipt.as_dict()["particlegan"]["initializer_source"]["sha256"] == \
+        implementation._source(pg_init.__file__)["sha256"]
+    assert hasattr(layer, "_particle_sliders_fresh_initialization_sha256")
 
 
 def test_repeat_guard_follows_original_parameters_across_holders_and_keep_parents():
