@@ -158,6 +158,8 @@ def write_uni_markdown(board: dict, path: Path) -> None:
         "the compiled bipolar board lives at "
         "[lm-2d-scoreboard.md](lm-2d-scoreboard.md) and is not updated here.",
         "",
+        "For matched-input response error and pair identification, see the [paired-response leaderboard](FORMULATION_LEADERBOARD_PAIRED.md).",
+        "",
         "## What this board asks",
         "",
         "Plus-oriented fit and eval without requiring bipolar antipodal "
@@ -271,6 +273,8 @@ def write_bi_markdown(board: dict, path: Path) -> None:
         "(FORMULATION_LEADERBOARD_UNIPOLAR.md); the compiled bipolar board "
         "lives at [lm-2d-scoreboard.md](lm-2d-scoreboard.md) and is not "
         "updated here.",
+        "",
+        "For matched-input response error and pair identification, see the [paired-response leaderboard](FORMULATION_LEADERBOARD_PAIRED.md).",
         "",
         "## What this board asks",
         "",
