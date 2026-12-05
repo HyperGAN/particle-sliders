@@ -92,3 +92,5 @@ On the original two quadrant seeds, the combined normalized-router and alpha-16 
 The final screen promoted no architecture. The separate four-seed neutral-shuffle repetitions changed the context-gated score by -0.10 points on average and the quadrant score by +0.16. [Per-seed results, controls and both decisions](formulation-leaderboard/anima-effect-ablation-results.json)
 
 A separate replication of eight recipes on eight fresh seeds of the original constant-shift toy gave width 128 a mean of 74.86 and width 512 a mean of 74.39. Width 512 won 3 of eight matched seeds. The result archive includes all 64 fits.
+
+The real Studio follow-up compares the paired reference, pooled gmix and width-512 paired critic on stained-glass sunlight, gravity reversal and Bad Intent. [Held-out dial settings and transfer protocol](formulation-leaderboard/anima-studio-dose-study.md)
