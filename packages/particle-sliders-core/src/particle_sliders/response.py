@@ -13,7 +13,7 @@ from .lifecycle import (
     Backend, BackendUnavailable, Capabilities, SliderSession, UnsupportedOperation,
     _open_registered,
 )
-from .engine import PG_VERSION, validate_engine_domain
+from .engine import validate_engine_domain
 
 API = 'particle-sliders-response-session-v1'
 TRAINING, INFERENCE = API + '-training', API + '-inference'
@@ -96,8 +96,6 @@ class ResponseBackend(Backend):
     def _check_pg(self, options, capabilities):
         if not isinstance(capabilities, ResponseCapabilities):
             raise TypeError('response registration requires ResponseCapabilities')
-        if capabilities.pg_version != PG_VERSION or options.get('pg_version', PG_VERSION) != PG_VERSION:
-            raise BackendUnavailable('response requires its exact core/PG version ' + PG_VERSION)
         profile = options.get('pg_source_profile', capabilities.pg_source_profile)
         domain = options.get('penalty_input_domain', capabilities.penalty_input_domain)
         if (profile, domain) != (capabilities.pg_source_profile, capabilities.penalty_input_domain):

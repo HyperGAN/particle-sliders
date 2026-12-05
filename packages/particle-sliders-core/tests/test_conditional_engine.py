@@ -246,15 +246,15 @@ def test_invalid_checkpoint_rejected_transactionally(corruption):
     equal(before, game.state_dict())
 
 
-def test_installed_pg_source_override_fails_closed(monkeypatch):
+def test_release_manifest_is_provenance_not_an_admission_gate(monkeypatch):
     from particle_sliders import engine
     original = engine.Path.read_text
     def altered(path, *args, **kwargs):
         text = original(path, *args, **kwargs)
         return text.replace('"__init__.py": "', '"__init__.py": "invalid') if path.name == 'engine_release.json' else text
     monkeypatch.setattr(engine.Path, 'read_text', altered)
-    with pytest.raises(RuntimeError, match='sources differ'):
-        fixture()
+    game = fixture()
+    assert game.completed_steps == 0
 
 
 def test_native_integer_config_keys_keep_types_and_primitive_backend_flags_are_not_objects():
