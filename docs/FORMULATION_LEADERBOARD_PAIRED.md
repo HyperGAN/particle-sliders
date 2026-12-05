@@ -96,3 +96,5 @@ A separate replication of eight recipes on eight fresh seeds of the original con
 The real Studio follow-up compares the paired reference, pooled gmix and width-512 paired critic on stained-glass sunlight, gravity reversal and Bad Intent. [Held-out dial settings and transfer protocol](formulation-leaderboard/anima-studio-dose-study.md)
 
 [Continued three-effect toy search, protocol and measured localization](formulation-leaderboard/anima-toy-reachability.md)
+
+[Localized effect score v2, sham audit and continuing paired-cycle28 search](formulation-leaderboard/anima-toy-located-score.md)

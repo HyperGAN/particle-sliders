@@ -1,0 +1,292 @@
+{
+  "scope": "evaluation-only teacher controls, three independent seeds for v2",
+  "v1": {
+    "diagnostic": "teacher edit without its spatial mask; positive text and gate privileged; zero training; never promotable",
+    "rows": [
+      {
+        "seed": 16139,
+        "effects": {
+          "constant": {
+            "dial": 1.0,
+            "score": 100.0,
+            "edit_energy_inside": 1.0
+          },
+          "context": {
+            "dial": 1.0,
+            "score": 100.0,
+            "edit_energy_inside": 1.0
+          },
+          "quadrant": {
+            "dial": 1.0,
+            "score": 89.22072997854315,
+            "edit_energy_inside": 0.23370103150560712
+          }
+        },
+        "score": 96.40690999284772
+      },
+      {
+        "seed": 16253,
+        "effects": {
+          "constant": {
+            "dial": 1.0,
+            "score": 100.0,
+            "edit_energy_inside": 1.0
+          },
+          "context": {
+            "dial": 1.0,
+            "score": 100.0,
+            "edit_energy_inside": 1.0
+          },
+          "quadrant": {
+            "dial": 1.0,
+            "score": 88.36403532273906,
+            "edit_energy_inside": 0.26125831135260447
+          }
+        },
+        "score": 96.12134510757967
+      }
+    ],
+    "mean": 96.26412755021369
+  },
+  "v2": {
+    "protocol": "located-effect-transition-v2",
+    "source": {
+      "located_score.py": "f0e3007c3f56ec364fc25ba88c343ca514b3cb5323c59b3aeb6f7be1fa44b9b3",
+      "located_shams.py": "4fd86733f5de60be7a0377450b511ed8aba9ca928e0d95b347532ab0204c1fbe",
+      "toy.py": "17f6a3a7f7b4336a7588281a45523d3a89b39f36270059b3ff2e26e179293f70",
+      "effect_trials.py": "69991356c127754e5c66c7fefd7f05ab63661e7ffa2b0b577ce606a68cff06b4"
+    },
+    "seeds": [
+      17027,
+      17137,
+      17257
+    ],
+    "solved_threshold": 95.0,
+    "rows": [
+      {
+        "seed": 17027,
+        "effects": {
+          "constant": {
+            "exact": 100.0,
+            "off": 0.0,
+            "twice": 0.0,
+            "missed_half": 66.66666666666667,
+            "orthogonal": 90.99999999999983,
+            "mixed_inside": 0.0,
+            "mixed_outside": 100.0,
+            "diffuse": [
+              {
+                "gain": 1.0,
+                "score": 100.0
+              }
+            ],
+            "wrong": [
+              {
+                "gain": 1.0,
+                "score": 100.0
+              }
+            ]
+          },
+          "context": {
+            "exact": 100.0,
+            "off": 0.0,
+            "twice": 0.0,
+            "missed_half": 66.66666666666667,
+            "orthogonal": 90.99999999999983,
+            "mixed_inside": 0.0,
+            "mixed_outside": 100.0,
+            "diffuse": [
+              {
+                "gain": 1.0,
+                "score": 100.0
+              }
+            ],
+            "wrong": [
+              {
+                "gain": 1.0,
+                "score": 100.0
+              }
+            ]
+          },
+          "quadrant": {
+            "exact": 100.0,
+            "off": 0.0,
+            "twice": 0.0,
+            "missed_half": 66.66666666666667,
+            "orthogonal": 90.9999999999998,
+            "mixed_inside": 0.0,
+            "mixed_outside": 0.0,
+            "diffuse": [
+              {
+                "gain": 0.5,
+                "score": 22.621558955618383
+              }
+            ],
+            "wrong": [
+              {
+                "gain": 0.25,
+                "score": 0.8473649426009067
+              }
+            ]
+          }
+        },
+        "sham_means": {
+          "diffuse": 74.20718631853946,
+          "wrong": 66.94912164753363
+        }
+      },
+      {
+        "seed": 17137,
+        "effects": {
+          "constant": {
+            "exact": 100.0,
+            "off": 0.0,
+            "twice": 0.0,
+            "missed_half": 66.66666666666667,
+            "orthogonal": 90.99999999999983,
+            "mixed_inside": 0.0,
+            "mixed_outside": 100.0,
+            "diffuse": [
+              {
+                "gain": 1.0,
+                "score": 100.0
+              }
+            ],
+            "wrong": [
+              {
+                "gain": 1.0,
+                "score": 100.0
+              }
+            ]
+          },
+          "context": {
+            "exact": 100.0,
+            "off": 0.0,
+            "twice": 0.0,
+            "missed_half": 66.66666666666667,
+            "orthogonal": 90.99999999999982,
+            "mixed_inside": 0.0,
+            "mixed_outside": 100.0,
+            "diffuse": [
+              {
+                "gain": 1.0,
+                "score": 100.0
+              }
+            ],
+            "wrong": [
+              {
+                "gain": 1.0,
+                "score": 100.0
+              }
+            ]
+          },
+          "quadrant": {
+            "exact": 100.0,
+            "off": 0.0,
+            "twice": 0.0,
+            "missed_half": 66.66666666666667,
+            "orthogonal": 90.99999999999979,
+            "mixed_inside": 0.0,
+            "mixed_outside": 0.0,
+            "diffuse": [
+              {
+                "gain": 0.5,
+                "score": 23.799964441091937
+              }
+            ],
+            "wrong": [
+              {
+                "gain": 0.25,
+                "score": 0.9477489336073424
+              }
+            ]
+          }
+        },
+        "sham_means": {
+          "diffuse": 74.59998814703064,
+          "wrong": 66.98258297786911
+        }
+      },
+      {
+        "seed": 17257,
+        "effects": {
+          "constant": {
+            "exact": 100.0,
+            "off": 0.0,
+            "twice": 0.0,
+            "missed_half": 66.66666666666667,
+            "orthogonal": 90.99999999999991,
+            "mixed_inside": 0.0,
+            "mixed_outside": 100.0,
+            "diffuse": [
+              {
+                "gain": 1.0,
+                "score": 100.0
+              }
+            ],
+            "wrong": [
+              {
+                "gain": 1.0,
+                "score": 100.0
+              }
+            ]
+          },
+          "context": {
+            "exact": 100.0,
+            "off": 0.0,
+            "twice": 0.0,
+            "missed_half": 66.66666666666667,
+            "orthogonal": 90.99999999999989,
+            "mixed_inside": 0.0,
+            "mixed_outside": 100.0,
+            "diffuse": [
+              {
+                "gain": 1.0,
+                "score": 100.0
+              }
+            ],
+            "wrong": [
+              {
+                "gain": 1.0,
+                "score": 100.0
+              }
+            ]
+          },
+          "quadrant": {
+            "exact": 100.0,
+            "off": 0.0,
+            "twice": 0.0,
+            "missed_half": 66.66666666666667,
+            "orthogonal": 90.99999999999989,
+            "mixed_inside": 0.0,
+            "mixed_outside": 0.0,
+            "diffuse": [
+              {
+                "gain": 0.5,
+                "score": 24.211683509258293
+              }
+            ],
+            "wrong": [
+              {
+                "gain": 0.25,
+                "score": 0.40287124577675393
+              }
+            ]
+          }
+        },
+        "sham_means": {
+          "diffuse": 74.73722783641944,
+          "wrong": 66.80095708192559
+        }
+      }
+    ]
+  },
+  "model_review": {
+    "model": "google/gemini-4-neon",
+    "question_sha256": "817d16f650c8768780314c55052d72f842b8a6337ff270cc4638cc0de938cae1",
+    "request_id": "chatcmpl-d77eb83e-051b-411c-ac2c-547e325b0df9",
+    "reported_model": "google/gemini-4-neon",
+    "finish_reason": "stop",
+    "answer_sha256": "342c36273ae6b8621490a9746e10ba2aaaf804ff5c89c0713e9dd07b2ff89708"
+  }
+}
