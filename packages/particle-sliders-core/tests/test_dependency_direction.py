@@ -50,4 +50,6 @@ def test_core_distribution_does_not_depend_on_products():
     forbidden = ('iris-particle', 'qwen-image-particle', 'krea2-particle',
                  'fibo-particle', 'moss-sliders', 'anima-particle', 'yue2-particle')
     assert not any(any(name in dependency.lower() for name in forbidden) for dependency in dependencies)
-    assert any(dependency.lower().startswith('particlegan==0.16.0') for dependency in dependencies)
+    # The upstream GAN dependency is a floor, not an exact pin: the core runs
+    # against any ParticleGAN release at or above the reviewed baseline.
+    assert any(dependency.lower().startswith('particlegan>=0.16.0') for dependency in dependencies)

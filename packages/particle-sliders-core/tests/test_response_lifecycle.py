@@ -129,17 +129,19 @@ def test_preflight_domain_profile_and_unsupported_media_before_prepare(tmp_path,
     wide = replace(backend, capabilities=replace(vector.CAPS, response_shape=(1, 2048)))
     with pytest.raises(ValueError, match='width >=170'):
         wide.open(config(tmp_path))
-    wrong_version = replace(backend, capabilities=replace(vector.CAPS, pg_version='0.0.0'))
-    with pytest.raises(lifecycle.BackendUnavailable, match='exact'):
+    # A capabilities pg_version is the backend's own declaration, not a core
+    # pin: admission no longer refuses it, but the session still catches the
+    # declaration contradicting the actual game's signature.
+    wrong_version = replace(vector.TRAINING, capabilities=replace(vector.CAPS, pg_version='0.0.0'))
+    with pytest.raises(ValueError, match='contradicts declared capabilities'):
         wrong_version.open(config(tmp_path))
     overlay = replace(vector.CAPS, response_shape=(1, 2048),
         pg_source_profile='alz-continuous-v1', penalty_input_domain='continuous')
     spy = []
     monkeypatch.setattr(engine, '_released_sources', lambda profile: spy.append(profile) or 'source-test-double')
     gated = replace(vector.TRAINING, capabilities=overlay)
-    with pytest.raises(ValueError, match='qualified pair'):
-        gated._check_pg({}, overlay)
-    assert spy == []
+    gated._check_pg({}, overlay)
+    assert spy == ['alz-continuous-v1']
 
 
 def test_actual_game_must_match_declared_shape_and_cleanup(tmp_path, vector):
