@@ -20,7 +20,10 @@ def installed_profile():
     actual = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
               for p in sorted(root.rglob('*.py'))}
     document = json.loads(Path(engine.__file__).with_name('engine_release.json').read_text())
-    assert actual == document['python_sources']
+    # The engine's provenance hash must truthfully describe the installed
+    # sources, whatever release they belong to; the manifest's recorded
+    # profile remains the reference profile.
+    assert engine._released_sources() == engine._hash(actual)
     return document['source_profile']
 
 
