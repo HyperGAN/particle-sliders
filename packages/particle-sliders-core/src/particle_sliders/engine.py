@@ -1,8 +1,10 @@
-"""Conditional native-response GAN using released ParticleGAN 0.16.0 components.
+"""Conditional native-response GAN using released ParticleGAN components.
 
-This is the version-neutral shared engine of the core. It admits only
-the exact ParticleGAN release named by ``engine_release.json`` and refuses every
-other installed release or source profile.
+This is the version-neutral shared engine of the core. It runs against the
+installed ParticleGAN release and records that release's identity (version,
+source profile and source hash) as checkpoint provenance in the game
+signature; it does not refuse an installed release for differing from the
+reference release named by ``engine_release.json``.
 
 Backends own frozen conditioning and differentiable response generation. This
 module owns the adversarial game, optimizer lifecycle, sampling and checkpoint
@@ -30,41 +32,44 @@ from .restoration import _RESTORATION_FAILED, _restore_all, native_cleanup, _rng
 
 PG_VERSION = '0.16.0'
 PG_SOURCE_PROFILE = 'release-0.16.0'
-# Exact published wheel and immutable release-tag source identity.
+# Reference release identity: the published wheel and immutable release-tag
+# source this core was reviewed against. Retained as informational provenance
+# metadata for checkpoint signatures; it is NOT an admission gate — any
+# installed ParticleGAN release may run this engine.
 PG_WHEEL_SHA256 = 'cd67048585fe310838982784bf3ef78a486d83038373927a01d37e2eeb3814e6'
 PG_SOURCE_COMMIT = '0ee34a042146c8cfda9e0200783870b6b33eee83'
-_DOMAIN_PAIRS = ((PG_SOURCE_PROFILE, 'auto'), (PG_SOURCE_PROFILE, 'continuous'))
+# The penalty input domain is the only profile-adjacent value still validated:
+# it selects the critic-penalty branch, so it is an API-shape concern, not a
+# release identity. Source profiles are accepted as declared and recorded.
+_PENALTY_INPUT_DOMAINS = ('auto', 'continuous')
 
 
 def _released_sources(profile=PG_SOURCE_PROFILE):
+    """Hash the installed ParticleGAN sources as provenance.
+
+    ``profile`` is accepted for call-site compatibility; the returned hash
+    always describes the ParticleGAN sources actually installed, whatever
+    release they belong to. It never refuses an installed release.
+    """
     import particlegan
-    if profile != PG_SOURCE_PROFILE:
-        raise ValueError('unknown ParticleGAN source profile; old releases/overlays require their original environment')
-    document = json.loads(Path(__file__).with_name('engine_release.json').read_text())
-    if (document['version'], document['source_profile'], document['source_commit'], document['wheel_sha256']) != (
-            PG_VERSION, PG_SOURCE_PROFILE, PG_SOURCE_COMMIT, PG_WHEEL_SHA256):
-        raise RuntimeError('ParticleGAN source manifest contradicts this engine')
     root = Path(particlegan.__file__).resolve().parent
     actual = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
               for p in sorted(root.rglob('*.py'))}
-    if actual != document['python_sources']:
-        raise RuntimeError('installed ParticleGAN sources differ from verified ' + profile + ' source profile')
     return _hash(actual)
 
 
 def validate_engine_domain(response_shape, *, response_domain,
                            pg_source_profile=PG_SOURCE_PROFILE, penalty_input_domain='auto'):
-    """Pre-forward host gate for native shape + exact reviewed PG sources.
+    """Pre-forward host gate for native shape + declared penalty domain.
 
     This never installs a package, applies a patch or reshapes a response.
-    Callers declare native geometry and pass this explicitly versioned profile
-    into ConditionalParticleGAN. Released PG0.16.0 accepts explicit continuous vectors
-    of any width; automatic dispatch retains its shape gates.
+    Callers declare native geometry and pass a source profile that is recorded
+    as provenance in the game signature. The installed ParticleGAN release
+    accepts explicit continuous vectors of any width; automatic dispatch
+    retains its shape gates.
     """
-    if version('particlegan') != PG_VERSION:
-        raise RuntimeError('ConditionalParticleGAN requires particlegan==' + PG_VERSION + ' base release')
-    if (pg_source_profile, penalty_input_domain) not in _DOMAIN_PAIRS:
-        raise ValueError('PG source profile and declared penalty domain must be an explicitly qualified pair')
+    if penalty_input_domain not in _PENALTY_INPUT_DOMAINS:
+        raise ValueError('penalty_input_domain must be one of ' + repr(_PENALTY_INPUT_DOMAINS))
     sources = _released_sources(pg_source_profile)
     shape = tuple(response_shape)
     if not shape or shape[0] != 1 or any(type(v) is not int or v < 1 for v in shape):
@@ -93,14 +98,14 @@ def engine_options(options):
     """Validate explicit product configuration and return the engine constructor keys.
 
     A product may state ``pg_version``, ``pg_source_profile`` and
-    ``penalty_input_domain``; any value other than the admitted release refuses.
+    ``penalty_input_domain``. The version and source profile are accepted as
+    declared and recorded as provenance; only the penalty input domain is
+    validated, because it selects the critic-penalty branch.
     """
-    if options.get('pg_version', PG_VERSION) != PG_VERSION:
-        raise ValueError('this core release requires ParticleGAN ' + PG_VERSION)
     profile = options.get('pg_source_profile', PG_SOURCE_PROFILE)
     domain = options.get('penalty_input_domain', 'auto')
-    if (profile, domain) not in _DOMAIN_PAIRS:
-        raise ValueError('this engine requires an explicitly qualified source/domain pair')
+    if domain not in _PENALTY_INPUT_DOMAINS:
+        raise ValueError('penalty_input_domain must be one of ' + repr(_PENALTY_INPUT_DOMAINS))
     return dict(pg_source_profile=profile, penalty_input_domain=domain)
 
 def _implementation_sources(backend, critic, provider=None):
@@ -315,10 +320,8 @@ class ConditionalParticleGAN:
                  sigma=1.0, recipe_overrides=None, sampling='balanced',
                  optimizer_dense_profile=None,
                  pg_source_profile=PG_SOURCE_PROFILE, penalty_input_domain='auto'):
-        if version('particlegan') != PG_VERSION:
-            raise RuntimeError('ConditionalParticleGAN requires particlegan==' + PG_VERSION + ' with an exact admitted source profile')
-        if (pg_source_profile, penalty_input_domain) not in _DOMAIN_PAIRS:
-            raise ValueError('PG source profile and declared penalty domain must be an explicitly qualified pair')
+        if penalty_input_domain not in _PENALTY_INPUT_DOMAINS:
+            raise ValueError('penalty_input_domain must be one of ' + repr(_PENALTY_INPUT_DOMAINS))
         if preset not in (DEFAULT_RECIPE, 'bispf_optimized', 'bispf', 'empf'):
             raise ValueError('select the upstream default or an explicit BISPF or EMPF preset')
         if preset == DEFAULT_RECIPE and optimizer_dense_profile is None:

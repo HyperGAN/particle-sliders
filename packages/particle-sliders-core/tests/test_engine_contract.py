@@ -1,4 +1,4 @@
-"""Explicit release/profile admission and same-version identity boundaries."""
+"""Release/profile provenance (not admission) and same-version identity boundaries."""
 from copy import deepcopy
 from dataclasses import asdict
 import importlib.metadata as metadata
@@ -59,24 +59,34 @@ def test_default_game_resolves_upstream_recipe_without_hidden_decay_or_ema(monke
     dict(pg_version='0.12.0'), dict(pg_source_profile='release-0.12.0'),
     dict(pg_source_profile='alz-continuous-v1'),
 ])
-def test_no_version_or_overlay_fallback_before_factory(options):
+def test_any_version_or_overlay_reaches_factory(options):
+    # Declared versions/profiles are provenance, not an admission gate: the
+    # open proceeds all the way to the product factory for every one of them.
     calls = []
-    contract = Backend('cpu', Capabilities('adapter_gan', False),
-                       lambda options: calls.append('allocate'), lambda options: None)
-    with pytest.raises(BackendUnavailable):
+    def factory(options):
+        calls.append('allocate')
+        raise RuntimeError('factory sentinel')
+    contract = Backend('cpu', Capabilities('adapter_gan', False), factory, lambda options: None)
+    with pytest.raises(RuntimeError, match='factory sentinel'):
         contract.open(SessionConfig('cpu', 'new093', **options))
-    assert calls == []
-    with pytest.raises(ValueError):
-        engine_options(options)
+    assert calls == ['allocate']
+    assert engine_options(options) == dict(
+        pg_source_profile=options.get('pg_source_profile', PG_SOURCE_PROFILE),
+        penalty_input_domain='auto')
 
 
 @pytest.mark.parametrize('installed', ['0.11.0', '0.11.2', '0.12.0'])
-def test_installed_wrong_version_refused_before_factory(monkeypatch, installed):
+def test_installed_version_is_not_an_admission_gate(monkeypatch, installed):
     original = metadata.version
     monkeypatch.setattr(metadata, 'version', lambda name: installed if name == 'particlegan' else original(name))
-    contract = Backend('cpu', Capabilities('adapter_gan', False), lambda options: pytest.fail('allocated'), lambda options: None)
-    with pytest.raises(BackendUnavailable, match='0.16.0'):
+    calls = []
+    def factory(options):
+        calls.append('allocate')
+        raise RuntimeError('factory sentinel')
+    contract = Backend('cpu', Capabilities('adapter_gan', False), factory, lambda options: None)
+    with pytest.raises(RuntimeError, match='factory sentinel'):
         contract.open(SessionConfig('cpu', 'new093'))
+    assert calls == ['allocate']
 
 
 def test_old_version_and_source_receipts_cannot_rebind():

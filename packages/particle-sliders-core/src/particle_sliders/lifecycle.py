@@ -199,12 +199,10 @@ class Backend:
         return SliderSession(config, capabilities, binding)
 
     def _check_pg(self, options, capabilities):
-        from .engine import _released_sources, PG_VERSION
-        from importlib.metadata import version
-        if version('particlegan') != PG_VERSION:
-            raise BackendUnavailable('install the exact released ParticleGAN ' + PG_VERSION)
-        if options.get('pg_version', PG_VERSION) != PG_VERSION:
-            raise BackendUnavailable('requested PG version differs from exact core release ' + PG_VERSION)
+        # The installed ParticleGAN version is not an admission gate: options
+        # are resolved (penalty domain validated) and the installed sources
+        # are hashed as provenance for the session record.
+        from .engine import _released_sources
         from .engine import engine_options
         try:
             profile = engine_options(options)['pg_source_profile']

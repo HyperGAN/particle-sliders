@@ -121,16 +121,16 @@ def test_release_wide_bank_updates_exact_resume_and_inference(width):
         torch.set_num_threads(before_threads)
 
 
-def test_old_overlay_and_release_options_do_not_rebind():
+def test_old_overlay_and_release_options_are_accepted_as_declared():
     from particle_sliders.engine import engine_options
     assert engine_options({'penalty_input_domain': 'continuous'}) == {
         'pg_source_profile': engine.PG_SOURCE_PROFILE, 'penalty_input_domain': 'continuous'}
     for old in ['release-0.11.0', 'release-unverified', 'source-801ae1e-continuous-v1']:
-        with pytest.raises(ValueError, match='qualified source/domain pair'):
-            engine_options({'pg_source_profile': old, 'penalty_input_domain': 'continuous'})
+        assert engine_options({'pg_source_profile': old, 'penalty_input_domain': 'continuous'}) == {
+            'pg_source_profile': old, 'penalty_input_domain': 'continuous'}
     for old in ['0.11.0', '0.11.2']:
-        with pytest.raises(ValueError, match='requires ParticleGAN 0.16.0'):
-            engine_options({'pg_version': old})
+        assert engine_options({'pg_version': old}) == {
+            'pg_source_profile': engine.PG_SOURCE_PROFILE, 'penalty_input_domain': 'auto'}
 
 
 def test_common_lifecycle_admits_declared_release_domain_before_factory():
