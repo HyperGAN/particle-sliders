@@ -1,4 +1,4 @@
-"""Exact release/build identities and preserved auto-dispatch domain boundaries."""
+"""Release/build identities as provenance and preserved auto-dispatch domain boundaries."""
 from copy import deepcopy
 from importlib.metadata import version
 import json
@@ -19,10 +19,12 @@ def test_native_wide_vectors_remain_refused(width):
 
 @pytest.mark.parametrize('profile,domain', [('release-0.11.0', 'auto'),
     ('release', 'auto'), ('alz-continuous-v1', 'continuous'), ('release-unverified', 'continuous')])
-def test_old_or_unqualified_profiles_never_become_a_version_override(profile, domain):
-    with pytest.raises(ValueError, match='qualified pair'):
-        engine.validate_engine_domain((1, 2048), response_domain='continuous_vector',
-            pg_source_profile=profile, penalty_input_domain=domain)
+def test_old_or_unqualified_profiles_are_recorded_not_refused(profile, domain):
+    result = engine.validate_engine_domain((1, 32), response_domain='continuous_vector',
+        pg_source_profile=profile, penalty_input_domain=domain)
+    assert result['pg_source_profile'] == profile
+    assert result['penalty_input_domain'] == domain
+    assert result['resolved_penalty_domain'] == 'continuous'
 
 
 @pytest.mark.parametrize('key,value', [('pg_version', '0.11.0'),
