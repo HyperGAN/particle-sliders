@@ -73,5 +73,18 @@
     ],
     "reason": "Text Vibe product work. The shared backend can request two CUDA devices. The device manager locks both devices and checks available memory. The patch extends the existing device tests to cover that layout.",
     "reviewed_at": "2026-12-04T07:23:48Z"
+  },
+  {
+    "pr": 483,
+    "title": "Report continuing three-effect toy measurements",
+    "url": "https://github.com/HyperGAN/particle-sliders/pull/483",
+    "head_sha": "d4c57ec4ac65dfef41f90118acd6ec41f5208f6f",
+    "base_ref": "main",
+    "merge_base": "d8fe8c37f134409333a4feb13bd478b264390d61",
+    "changed_files": [
+      "docs/formulation-leaderboard/anima-toy-reachability.md"
+    ],
+    "reason": "Anima product experiment documentation. The sole change reports how swapping two caption tokens affected the untrained generator and its controls on two seeds. It follows the existing three-effect toy study.",
+    "reviewed_at": "2026-12-05T23:23:17Z"
   }
 ]
