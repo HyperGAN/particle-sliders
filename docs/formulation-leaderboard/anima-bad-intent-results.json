@@ -1,0 +1,133 @@
+{
+  "slider": "Bad Intent",
+  "variation": "uncanny",
+  "model": "Anima Turbo v1.1",
+  "seed": 1,
+  "batch_size": 2,
+  "preset": "unified_v17",
+  "particlegan": "0.16.2",
+  "arms": [
+    {
+      "architecture": "gmix-base",
+      "studio_status": "completed",
+      "gpu": 0,
+      "updates": 448,
+      "target_fingerprint": "1101e755282cb69816efbb49112f0d4189a9fc79586d35b72f14cf64ab895307",
+      "inputs_sha256": "f7b676c4d61a994cfd1379d211479497a0c0ebfd0c7ff9420d1b03a1f3f809ff",
+      "teachers": 16,
+      "geometry": {
+        "branch_width": 48,
+        "critic_tokens": 8,
+        "critic_width": 48,
+        "particles": 128,
+        "per_position": false,
+        "rank": 8
+      },
+      "sigma": 1.0,
+      "rates": {
+        "g": 0.00075,
+        "particle": 0.03,
+        "d": 0.009
+      },
+      "sampled_rows_sha256": "738af97b2684c5d9f5d018d0a55584f31c83d1843730a18c8b9b4c557d1c4af9",
+      "final_raw_sha256": "2574ef4d1a31ff9a08cd65c69cb0d4d3d4f5ee1c9d41d04a8843c9f80939746b",
+      "response_scale": 1.0,
+      "final_g_loss": 17.888484954833984,
+      "final_d_loss": 1.1307518482208252,
+      "native_fit_wall_seconds": 3439,
+      "job_wall_seconds": 3968,
+      "qualification": {
+        "status": "failed",
+        "message": "The selected strength did not pass the held-out checks."
+      },
+      "selected_alpha": 1.59375,
+      "search": 0.4722,
+      "confirmation": {
+        "score": 0.28206666666666663,
+        "status": "fail",
+        "working": 0,
+        "required_working": 2,
+        "case_scores": {
+          "uncanny-dev-02-29001": 0.1862,
+          "uncanny-dev-06-29001": 0.2484,
+          "uncanny-dev-10-29001": 0.41159999999999997
+        }
+      },
+      "ranking": {
+        "score": 0.4834666666666667,
+        "status": "pass",
+        "working": 2,
+        "required_working": 1,
+        "case_scores": {
+          "uncanny-dev-03-29001": 0.506,
+          "uncanny-dev-07-29001": 0.34440000000000004,
+          "uncanny-dev-11-29001": 0.6
+        }
+      }
+    },
+    {
+      "architecture": "anima-v2",
+      "studio_status": "completed",
+      "gpu": 1,
+      "updates": 448,
+      "target_fingerprint": "1101e755282cb69816efbb49112f0d4189a9fc79586d35b72f14cf64ab895307",
+      "inputs_sha256": "f7b676c4d61a994cfd1379d211479497a0c0ebfd0c7ff9420d1b03a1f3f809ff",
+      "teachers": 16,
+      "geometry": {
+        "branch_width": 96,
+        "condition": "target-neutral",
+        "critic": "paired-form-mlp",
+        "critic_width": 128,
+        "hidden_layers": 2,
+        "particles": 256,
+        "per_position": true,
+        "rank": 16,
+        "spectral_norm": true
+      },
+      "sigma": 0.15,
+      "rates": {
+        "g": 0.00075,
+        "particle": 0.03,
+        "d": 0.009
+      },
+      "sampled_rows_sha256": "738af97b2684c5d9f5d018d0a55584f31c83d1843730a18c8b9b4c557d1c4af9",
+      "final_raw_sha256": "b01b097749f89a2322235e2cde362547c87bebbec98b254ec5f50a4823a5ffe5",
+      "response_scale": 1.0,
+      "final_g_loss": 3.3842251300811768,
+      "final_d_loss": 1.040175199508667,
+      "native_fit_wall_seconds": 3273,
+      "job_wall_seconds": 3937,
+      "qualification": {
+        "status": "failed",
+        "message": "The selected strength did not pass the held-out checks."
+      },
+      "selected_alpha": 2.3720703125,
+      "search": 0.4347666666666667,
+      "confirmation": {
+        "score": 0.21333333333333335,
+        "status": "fail",
+        "working": 0,
+        "required_working": 2,
+        "case_scores": {
+          "uncanny-dev-02-29001": 0.08,
+          "uncanny-dev-06-29001": 0.34,
+          "uncanny-dev-10-29001": 0.22
+        }
+      },
+      "ranking": {
+        "score": 0.5262203763988543,
+        "status": "pass",
+        "working": 2,
+        "required_working": 1,
+        "case_scores": {
+          "uncanny-dev-03-29001": 0.67,
+          "uncanny-dev-07-29001": 0.51,
+          "uncanny-dev-11-29001": 0.39866112919656294
+        }
+      }
+    }
+  ],
+  "trainer_revision": "b567df096957076c79369fec1547f2ed2f1902c0",
+  "studio_revision": "e662ecc4c1a6f3df7da08223b27574ee04119270",
+  "fit_wall_definition": "Seconds from Studio recording the restart on frozen inputs to the final committed native update, including intermediate previews."
+}
