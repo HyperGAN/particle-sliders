@@ -1,0 +1,150 @@
+{
+  "component_swap": {
+    "scope": "evaluation-only oracle substitutions on the same trained CPU-replayed adapter; separate calibration dial for each case; no candidate credit",
+    "trained_by": "supervised-diagnostic",
+    "native_gpu_score": 28.45598223665766,
+    "weights_sha256": "15d8123efb7de3aa379faaf5dc43662c4bfeb4181576981795679f2fef1bf5cd",
+    "seed": 22003,
+    "dials": {
+      "learned-edit+learned-mask": [
+        1.5
+      ],
+      "teacher-edit+learned-mask": [
+        2.5
+      ],
+      "learned-edit+teacher-mask": [
+        0.75
+      ],
+      "teacher-edit+teacher-mask": [
+        1.0
+      ]
+    },
+    "results": {
+      "training": {
+        "learned-edit+learned-mask": [
+          {
+            "dial": 1.5,
+            "score": 51.83855664343511
+          }
+        ],
+        "teacher-edit+learned-mask": [
+          {
+            "dial": 2.5,
+            "score": 58.59140609522067
+          }
+        ],
+        "learned-edit+teacher-mask": [
+          {
+            "dial": 0.75,
+            "score": 57.686423342252034
+          }
+        ],
+        "teacher-edit+teacher-mask": [
+          {
+            "dial": 1.0,
+            "score": 100.0
+          }
+        ]
+      },
+      "heldout": {
+        "learned-edit+learned-mask": [
+          {
+            "dial": 1.5,
+            "score": 28.426228705080383
+          }
+        ],
+        "teacher-edit+learned-mask": [
+          {
+            "dial": 2.5,
+            "score": 30.236067009461216
+          }
+        ],
+        "learned-edit+teacher-mask": [
+          {
+            "dial": 0.75,
+            "score": 67.47326016764939
+          }
+        ],
+        "teacher-edit+teacher-mask": [
+          {
+            "dial": 1.0,
+            "score": 100.0
+          }
+        ]
+      }
+    }
+  },
+  "critic_gradient": {
+    "scope": "evaluation-only frozen-weight score gradient; the complete adversarial loss also reweights examples and D learns over time",
+    "rows": [
+      {
+        "seed": 9103,
+        "rows": 64,
+        "stage": 650,
+        "field_teacher_edit_rms": 0.03050481082490365,
+        "noise_over_edit_rms": 4.8991372788076095,
+        "target_change_over_edit_rms": 1.4142135624235506,
+        "score_gradient_relative_change": 6.210731895746916e-08,
+        "average_gradient_cosine": 1.0,
+        "max_score_change": 0.00035647302865982056
+      },
+      {
+        "seed": 10331,
+        "rows": 64,
+        "stage": 650,
+        "field_teacher_edit_rms": 0.04629654673946111,
+        "noise_over_edit_rms": 3.196426094993243,
+        "target_change_over_edit_rms": 1.414213564541307,
+        "score_gradient_relative_change": 6.616183933255651e-08,
+        "average_gradient_cosine": 1.0,
+        "max_score_change": 0.00039319321513175964
+      }
+    ]
+  },
+  "legacy_W128_controls": {
+    "protocol": "v1, expanded dial; baseline W128 448",
+    "effects": {
+      "constant": {
+        "9103": 78.00305053493813,
+        "9209": 79.67194273673498,
+        "9323": 71.35601668074554,
+        "9421": 79.20762052000984,
+        "9533": 54.58691463122984,
+        "9643": 78.92025830380663,
+        "9767": 77.3878884138711,
+        "9883": 68.97715593642825
+      },
+      "context": {
+        "9103": 67.12885283947315,
+        "9209": 70.20109263570227,
+        "9323": 66.63635174770423,
+        "9421": 69.45155329637892,
+        "9533": 47.75984540460357,
+        "9643": 69.50309472050895,
+        "9767": 68.88863793798882,
+        "9883": 62.7455493879948
+      },
+      "quadrant": {
+        "9103": 70.16682005074856,
+        "9209": 66.12493889874395,
+        "9323": 65.16145310558247,
+        "9421": 67.68146059701341,
+        "9533": 33.5498055719951,
+        "9643": 66.17466194940485,
+        "9767": 70.87950239137552,
+        "9883": 59.354873975793595
+      }
+    },
+    "mean": 67.06330592786568,
+    "seed_means": [
+      71.76624114171995,
+      71.99932475706039,
+      67.71794051134408,
+      72.1135448044674,
+      45.2988552026095,
+      71.53267165790682,
+      72.38534291441181,
+      63.692526433405554
+    ]
+  }
+}
