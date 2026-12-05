@@ -58,3 +58,16 @@ Two development rounds compared 12 recipes on three matched seeds. The highest-s
 | width 512, sigma 0.15, absolute coordinates | 76.495 | 71.696 | 3/5 |
 
 The challenger missed the declared confirmation rule of positive mean gain and gains on at least four fresh seeds. Its mean paired change was -0.057 points. [All 46 runs](formulation-leaderboard/paired-effect-toy-results.json) · [Exact selection receipt](formulation-leaderboard/paired-effect-toy-decision.json)
+
+## Three-effect transfer screen
+
+Each row trains separate constant, context-gated and quadrant-edit sliders on two matched seeds. The primary score weights all three effects equally at their calibrated strengths. The unit-dial column applies the same numeric setting to every slider. The baseline is cycle28 with the width-128 spectrally normalized paired critic. [Protocol and confirmation rules](https://github.com/HyperGAN/anima-particle-sliders/blob/7a8b553/research/paired-transfer/NEON.md)
+
+| Recipe | Constant ↑ | Context-gated ↑ | Quadrant ↑ | Mean primary ↑ | Mean at unit dial ↑ |
+|---|---:|---:|---:|---:|---:|
+| Paired baseline | 76.06 | 68.22 | 50.90 | 65.06 | 40.48 |
+| Spatial critic | 76.62 | 68.57 | 49.63 | 64.94 | 40.38 |
+| Normalized router and alpha 16 | 75.61 | 67.83 | 67.14 | 70.20 | 48.40 |
+| Shuffled-neutral control | 76.46 | 68.26 | 50.09 | 64.94 | 39.96 |
+
+Neither architecture cleared the predeclared screen. Paired cycle28 remains the incumbent. The shuffled-neutral control changes only which neutral field the critic sees. The engine still pairs every generated response with its own teacher. [Per-run scores, settings, controls and decision](formulation-leaderboard/neon-three-effect-screen.json)
