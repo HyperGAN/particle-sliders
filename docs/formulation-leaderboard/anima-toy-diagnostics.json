@@ -361,5 +361,353 @@
         "raw.scoped.json": "6357cf99269f49d5a2060c1fefb6e903dab6321e21b51b999dd9315ec1668045"
       }
     }
-  }
+  },
+  "numeric_native_reach": {
+    "protocol": "located-effect-transition-v2",
+    "scope": "privileged, untrained numeric precision witness on native adapter entry; fixed dial 1",
+    "rows": [
+      {
+        "seed": 28123,
+        "effects": {
+          "constant": {
+            "dual-spatial": 94.90342320234686,
+            "dual-precast": 100.0,
+            "shared-disp-g": 100.0
+          },
+          "context": {
+            "dual-spatial": 92.97839978803854,
+            "dual-precast": 100.0,
+            "shared-disp-g": 100.0
+          },
+          "quadrant": {
+            "dual-spatial": 94.23934978024542,
+            "dual-precast": 100.0,
+            "shared-disp-g": 100.0
+          }
+        },
+        "means": {
+          "dual-spatial": 94.04039092354361,
+          "dual-precast": 100.0,
+          "shared-disp-g": 100.0
+        }
+      },
+      {
+        "seed": 28229,
+        "effects": {
+          "constant": {
+            "dual-spatial": 95.38906878895673,
+            "dual-precast": 100.0,
+            "shared-disp-g": 100.0
+          },
+          "context": {
+            "dual-spatial": 93.72195344313684,
+            "dual-precast": 100.0,
+            "shared-disp-g": 100.0
+          },
+          "quadrant": {
+            "dual-spatial": 95.31817814821159,
+            "dual-precast": 100.0,
+            "shared-disp-g": 100.0
+          }
+        },
+        "means": {
+          "dual-spatial": 94.80973346010171,
+          "dual-precast": 100.0,
+          "shared-disp-g": 100.0
+        }
+      },
+      {
+        "seed": 28349,
+        "effects": {
+          "constant": {
+            "dual-spatial": 94.13311738155615,
+            "dual-precast": 100.0,
+            "shared-disp-g": 100.0
+          },
+          "context": {
+            "dual-spatial": 92.48517955042344,
+            "dual-precast": 100.0,
+            "shared-disp-g": 100.0
+          },
+          "quadrant": {
+            "dual-spatial": 93.62117839632326,
+            "dual-precast": 100.0,
+            "shared-disp-g": 100.0
+          }
+        },
+        "means": {
+          "dual-spatial": 93.41315844276761,
+          "dual-precast": 100.0,
+          "shared-disp-g": 100.0
+        }
+      }
+    ]
+  },
+  "mask_diagnostic": {
+    "protocol": {
+      "primary": "located-effect-transition-v2",
+      "arms": [
+        "pos-sep-oracle",
+        "pos-sep-mean-oracle"
+      ],
+      "dev": [
+        22003
+      ],
+      "effects": [
+        "quadrant"
+      ],
+      "steps": 512,
+      "training": "supervised diagnostic only",
+      "external_dense_control": "07e5b65af8665fb0da6231e7c89c4643d61ef8111a8be9c0101b9235436465df",
+      "sham_audit_sha256": "292d60fbb45e32513c2755945298567edd15be3a49ff53b5c6d6876c1df62d3e",
+      "rule": "hold >=60; >=20 better than fixed-mean null; teacher-edit+learned-mask >=80; in-region energy >=.8; absolute train-hold gap <12; later GAN also needs passing critic diagnostic",
+      "source": {
+        "research/paired-transfer/effect_trials.py": "341c1d0e1b059b761d91a388efb8e899cf1e8f90ae3fa6e1cb9f9154e9852336",
+        "research/paired-transfer/mask_reachability.py": "09b0447c582334664bc55085ebd8fc190e9609b85e2d81de6e57a0c667a36fe6",
+        "research/paired-transfer/field_component_probe.py": "05a789da0dbc497b48468c82de2052b0c0a329c30f31cbc7dd39562a2536cad0",
+        "research/paired-transfer/located_score.py": "f0e3007c3f56ec364fc25ba88c343ca514b3cb5323c59b3aeb6f7be1fa44b9b3",
+        "research/paired-transfer/located_archive.py": "06ee4d04b84c869aafbbd64fca165bc759269e084bb5d03eadd98e56956e4c95",
+        "lumen_studio/comparison.py": "6e538d6b16491e8e7ffb4efe096697faad9f019648cdd46b8a5eefff69c59b38",
+        "lumen_studio/particles.py": "d8210280e2c4e709c08088dfa311bbe4682e22d2138162cf4763e390fa1f0b43",
+        "lumen_studio_scoped/training.py": "a39e3d5783e7d26ec9e42ee3b1ca8d8ad160b1fc35c6ec35501827b0d348ff91"
+      }
+    },
+    "decision": {
+      "diagnostic": {
+        "pos-sep-oracle": {
+          "score": 18.531881506391944,
+          "inside": 0.26314303809353934,
+          "train": 36.25985812459045,
+          "held": 18.532043928301515,
+          "exact_edit": 24.021958795462425,
+          "exact_mask": 55.81551021261719
+        },
+        "pos-sep-mean-oracle": {
+          "score": 16.641062481857787,
+          "inside": 0.24377803088087147,
+          "train": 33.00027568693573,
+          "held": 16.572946183699543,
+          "exact_edit": 22.51987488407712,
+          "exact_mask": 50.729190630942
+        },
+        "mlp": {
+          "score": 28.45598223665766,
+          "inside": 0.3841188170516181,
+          "train": 51.83855664343511,
+          "held": 28.426228705080383,
+          "exact_edit": 30.236067009461216,
+          "exact_mask": 67.47326016764939
+        }
+      },
+      "mask_eligible_for_adversarial": false,
+      "promoted": null,
+      "solved": false
+    },
+    "review": {
+      "model": "google/gemini-4-neon",
+      "question_sha256": "2276dcd4e0c8ab9adec3d8a4881a5110b4863a683af910ac8301a63a21d998e5",
+      "request_id": "chatcmpl-cd86be54-e5aa-4367-9661-d57cf9bae329",
+      "reported_model": "google/gemini-4-neon",
+      "finish_reason": "stop",
+      "answer_sha256": "512c7035d369c6f245748611e5e7c7b41acd23194304f84f316a0aca131ae9b5"
+    },
+    "swaps": {
+      "pos-sep-mean-oracle-components": {
+        "scope": "evaluation-only oracle substitutions on the same trained adapter replayed on a common device; separate calibration dial for each case; no candidate credit",
+        "device": "cpu",
+        "trained_by": "supervised-diagnostic",
+        "native_gpu_score": 16.641062481857787,
+        "weights_sha256": "54f0da39c099e941eb1c7f95881c4a2a12381fbee68e8b77edc344a26d90eb2e",
+        "seed": 22003,
+        "dials": {
+          "learned-edit+learned-mask": [
+            1.25
+          ],
+          "teacher-edit+learned-mask": [
+            2.0
+          ],
+          "learned-edit+teacher-mask": [
+            0.75
+          ],
+          "teacher-edit+teacher-mask": [
+            1.0
+          ]
+        },
+        "results": {
+          "training": {
+            "learned-edit+learned-mask": [
+              {
+                "dial": 1.25,
+                "score": 33.00027568693573
+              }
+            ],
+            "teacher-edit+learned-mask": [
+              {
+                "dial": 2.0,
+                "score": 23.64120933510177
+              }
+            ],
+            "learned-edit+teacher-mask": [
+              {
+                "dial": 0.75,
+                "score": 50.12957605777533
+              }
+            ],
+            "teacher-edit+teacher-mask": [
+              {
+                "dial": 1.0,
+                "score": 100.0
+              }
+            ]
+          },
+          "heldout": {
+            "learned-edit+learned-mask": [
+              {
+                "dial": 1.25,
+                "score": 16.572946183699543
+              }
+            ],
+            "teacher-edit+learned-mask": [
+              {
+                "dial": 2.0,
+                "score": 22.51987488407712
+              }
+            ],
+            "learned-edit+teacher-mask": [
+              {
+                "dial": 0.75,
+                "score": 50.729190630942
+              }
+            ],
+            "teacher-edit+teacher-mask": [
+              {
+                "dial": 1.0,
+                "score": 100.0
+              }
+            ]
+          }
+        }
+      },
+      "pos-sep-oracle-components": {
+        "scope": "evaluation-only oracle substitutions on the same trained adapter replayed on a common device; separate calibration dial for each case; no candidate credit",
+        "device": "cpu",
+        "trained_by": "supervised-diagnostic",
+        "native_gpu_score": 18.531881506391944,
+        "weights_sha256": "6e4c6d07befd93b8980d2008ea8cbdaabd577ba70fc08cd9485f87dd2fd505c4",
+        "seed": 22003,
+        "dials": {
+          "learned-edit+learned-mask": [
+            1.25
+          ],
+          "teacher-edit+learned-mask": [
+            2.0
+          ],
+          "learned-edit+teacher-mask": [
+            0.75
+          ],
+          "teacher-edit+teacher-mask": [
+            1.0
+          ]
+        },
+        "results": {
+          "training": {
+            "learned-edit+learned-mask": [
+              {
+                "dial": 1.25,
+                "score": 36.25985812459045
+              }
+            ],
+            "teacher-edit+learned-mask": [
+              {
+                "dial": 2.0,
+                "score": 27.58719169664618
+              }
+            ],
+            "learned-edit+teacher-mask": [
+              {
+                "dial": 0.75,
+                "score": 47.87825698149357
+              }
+            ],
+            "teacher-edit+teacher-mask": [
+              {
+                "dial": 1.0,
+                "score": 100.0
+              }
+            ]
+          },
+          "heldout": {
+            "learned-edit+learned-mask": [
+              {
+                "dial": 1.25,
+                "score": 18.532043928301515
+              }
+            ],
+            "teacher-edit+learned-mask": [
+              {
+                "dial": 2.0,
+                "score": 24.021958795462425
+              }
+            ],
+            "learned-edit+teacher-mask": [
+              {
+                "dial": 0.75,
+                "score": 55.81551021261719
+              }
+            ],
+            "teacher-edit+teacher-mask": [
+              {
+                "dial": 1.0,
+                "score": 100.0
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "v1_replay_parity": [
+    {
+      "seed": 9103,
+      "effect": "quadrant",
+      "recipe": "baseline",
+      "old_v1": 70.16682005074856,
+      "replay_v1": 70.16682005074856,
+      "v2": 21.083433461460473,
+      "old_dial": 6.0,
+      "replay_v1_dial": 6.0,
+      "v2_dial": 2.5,
+      "delta_v1": 0.0,
+      "data_sha256": "f5106f40fa0cca0769be1820977bcfb73e119726f80f41567ee873e418d6caad",
+      "replay_RAW": "830dfd47cecc37a8fe0b78635a724569a7d1a4e9fe85a58bf2cc1bdfb4bd9df5"
+    },
+    {
+      "seed": 9103,
+      "effect": "quadrant",
+      "recipe": "pos-seq",
+      "old_v1": 70.12156722906302,
+      "replay_v1": 70.12156722906302,
+      "v2": 21.106659564896084,
+      "old_dial": 6.0,
+      "replay_v1_dial": 6.0,
+      "v2_dial": 2.5,
+      "delta_v1": 0.0,
+      "data_sha256": "f5106f40fa0cca0769be1820977bcfb73e119726f80f41567ee873e418d6caad",
+      "replay_RAW": "69bdf1e20dc680e87b5ecf394ecd6c41930e24e1b538fb33ad1ec3835d641cc0"
+    },
+    {
+      "seed": 10331,
+      "effect": "quadrant",
+      "recipe": "baseline",
+      "old_v1": 67.76432816558619,
+      "replay_v1": 67.76432816558619,
+      "v2": 20.75528907019543,
+      "old_dial": 8.0,
+      "replay_v1_dial": 8.0,
+      "v2_dial": 3.0,
+      "delta_v1": 0.0,
+      "data_sha256": "b11b1f9c32024696af98c8a1f60d4bc6fd0ccf485bcab22d97721deb180f9492",
+      "replay_RAW": "5a5817ccae2e4d0d14c43695d57a87ef625668e54bf73d3c9502159087725728"
+    }
+  ]
 }
