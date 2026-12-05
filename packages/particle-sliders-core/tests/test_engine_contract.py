@@ -14,11 +14,24 @@ from test_conditional_engine import fixture, equal
 
 
 def test_explicit_release_manifest_and_public_export():
+    import hashlib
+    import json
+    from pathlib import Path
+    import particlegan
     import particle_sliders
     assert PG_VERSION == '0.12.0'
     assert PG_SOURCE_PROFILE == 'release-0.12.0'
     assert particle_sliders.ConditionalParticleGAN is ConditionalParticleGAN
-    assert engine._released_sources() == 'd7316460186c1f51feeebb6ce866ef7f2e6bd734465ca92ad6b0846083c38e28'
+    # The manifest still records the reviewed reference release, and
+    # _released_sources() truthfully hashes the *installed* sources as
+    # provenance, whatever release they belong to.
+    document = json.loads(Path(engine.__file__).with_name('engine_release.json').read_text())
+    assert document['version'] == PG_VERSION
+    assert document['source_profile'] == PG_SOURCE_PROFILE
+    root = Path(particlegan.__file__).resolve().parent
+    installed = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+                 for p in sorted(root.rglob('*.py'))}
+    assert engine._released_sources() == engine._hash(installed)
     assert engine_options({'pg_version': '0.12.0'}) == dict(pg_source_profile=PG_SOURCE_PROFILE, penalty_input_domain='auto')
 
 

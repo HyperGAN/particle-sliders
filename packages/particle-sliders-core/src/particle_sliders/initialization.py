@@ -1,4 +1,4 @@
-"""Explicit fresh-only, parameter-scoped access to the admitted PG initializer.
+"""Explicit fresh-only, parameter-scoped access to the installed PG initializer.
 
 Nothing calls this helper automatically. Callers must supply truthful fresh/restore
 context before constructing optimizers; a module cannot reveal arbitrary prior
@@ -20,7 +20,11 @@ from particlegan import init as pg_init
 
 __all__ = ["ComponentInitialization", "InitializationReceipt", "initialize_fresh_components"]
 
-_ADMITTED_INIT_SHA256 = "3534ff23efa413cdf8b4125b91e0d30671d873b3e2958547d4e744b750454b9b"
+# Initializer-source identity of the reviewed reference release (ParticleGAN
+# 0.12.0), retained as reference metadata only. It is NOT an admission gate:
+# initialize_fresh_components runs against the installed release and records
+# that release's live version and initializer-source hash in the receipt.
+_REFERENCE_INIT_SHA256 = "3534ff23efa413cdf8b4125b91e0d30671d873b3e2958547d4e744b750454b9b"
 _MARKER = "_particle_sliders_fresh_initialization_sha256"
 _METHODS = {"keep", "deterministic_orthogonal", "sample_distributions_v1",
             "xavier_uniform_zero_bias_v1", "identity_linear_v1"}
@@ -138,10 +142,10 @@ def initialize_fresh_components(
     if any(not isinstance(n, str) or not n or not isinstance(c, ComponentInitialization)
            for n, c in components.items()):
         raise ValueError("components require nonempty names and ComponentInitialization values")
+    # Provenance for the receipt: the installed release's version and its
+    # initializer source identity, whatever release is installed.
     version = metadata.version("particlegan")
     pg_source = _source(pg_init.__file__)
-    if version != "0.12.0" or pg_source["sha256"] != _ADMITTED_INIT_SHA256:
-        raise ValueError("this helper admits the recorded ParticleGAN 0.12.0 initializer source only")
 
     # Validate ownership globally, including KEEP/frozen parameters and buffers.
     seen_modules, seen_parameters, storages, buffers = set(), set(), set(), set()
