@@ -12,16 +12,25 @@ Does a frozen network plus a shared adapter reproduce each held-out input’s ow
 | Cycle28 with per-position gmix | 3 | 0.1121 ± 0.0054 | 0.9069 |
 | Cycle28 with paired MLP, normalization disabled | 3 | 0.3670 ± 0.0516 | 0.6204 |
 
-MSE is the mean ± sample standard deviation across seeds. The three-seed block uses 20261204 through 20261206. The nine-seed block extends it through 20261212. At nine seeds, the pointwise critic has the lower mean error and the paired critic has the higher mean pair ID. The normalized replay of the first seed is excluded from both means. [Per-seed measurements and run hashes](formulation-leaderboard/paired-form-results.json)
+MSE is the mean ± sample standard deviation across seeds. Each row in the three-seed block uses the same data seeds, 20261204 through 20261206. The nine-seed block extends it through 20261212. At nine seeds, the pointwise critic has the lower mean error and the paired critic has the higher mean pair ID. The normalized replay of the first seed is excluded from both means. [Per-seed measurements and run hashes](formulation-leaderboard/paired-form-results.json)
 
 ## What was trained
 
-Both generators use rank 16, a shared 256 × 4 particle bank, branch width 96 and alpha 8. The paired critic uses one shared per-position MLP with two width-128 GELU hidden layers. It averages the learned scores for the candidate paired with the neutral and subtracts the mean score for the target paired with the same neutral. The stock engine supplies the same noise to both branches, with sigma 0.15 and response scale 1. Each run used 3,000 updates, batch 32 and the unified_v17 recipe in ParticleGAN 0.16.2. [Anima implementation](https://github.com/HyperGAN/anima-particle-sliders/blob/b567df096957076c79369fec1547f2ed2f1902c0/lumen_studio/comparison.py)
+Both cycle28 variants use rank 16, a shared 256 × 4 particle bank, branch width 96 and alpha 8. The paired critic uses one shared per-position MLP with two width-128 GELU hidden layers. It averages the learned scores for the candidate paired with the neutral and subtracts the mean score for the target paired with the same neutral. The stock engine supplies the same noise to both branches, with sigma 0.15 and response scale 1. Each run used 3,000 updates, batch 32 and the unified_v17 recipe in ParticleGAN 0.16.2. [Anima implementation](https://github.com/HyperGAN/anima-particle-sliders/blob/b567df096957076c79369fec1547f2ed2f1902c0/lumen_studio/comparison.py)
 
 The normalization check used the same toy, seeds, initialized weights and RNG state. Disabling spectral normalization on all three linear layers increased paired MSE and reduced pair ID on each of the three matched seeds.
+
+The toy also has a direct comparison with the Studio control architecture on seed 20261204. The rank-8 pooled gmix control scored 0.2459 paired MSE and 0.7005 pair ID. The paired cycle28 combination scored 0.1036 and 0.9486 on the same held-out data. This is a single-seed comparison.
 
 ## Bad Intent on Anima Turbo v1.1
 
 The Studio comparison uses the same selected teachers, held-out scenes, batch size, seed, update budget and learning-rate screen in both arms. GPU 0 uses the pooled rank-8 gmix baseline. GPU 1 uses the paired rank-16 combination with spectral normalization. The transfer test uses Studio’s finished-image evaluation. [Studio experiment profile](https://github.com/255BITS/sliders.ntcai.xyz/blob/e662ecc4c1a6f3df7da08223b27574ee04119270/README.md#compare-the-paired-cycle28-generator-with-the-gmix-baseline)
 
-Both arms entered fitting on December 5, 2026. The held-out image ranking is pending.
+Both Studio jobs completed 448 updates using the same 16 admitted teachers. The saved update receipts show identical teacher row indices for every generator and critic batch. All 448 generator losses, critic losses and critic penalties were finite in both arms. Studio selected a strength for each RAW adapter on three search scenes and then scored two disjoint three-scene panels. Higher scores indicate better finished-image performance.
+
+| Studio arm | Selected strength | Held-out ranking ↑ | Confirmation ↑ | Confirmation cases passing | Fit wall time |
+|---|---:|---:|---:|---:|---:|
+| Pooled gmix control | 1.5938 | 0.4835 | 0.2821 | 0/3 | 57.3 min |
+| Cycle28 with normalized paired critic | 2.3721 | 0.5262 | 0.2133 | 0/3 | 54.5 min |
+
+The combination gained **0.0428** on the reserved ranking panel and scored higher on 2 of its three scenes. Both arms met Studio’s working-slider criterion on two ranking scenes. The control scored higher on the separate confirmation panel. Studio requires two passing confirmation scenes and each arm had zero. The toy ranking therefore transferred on the designated ranking panel for this slider and seed. Both sliders failed product qualification. [Per-scene scores, RAW hashes and timings](formulation-leaderboard/anima-bad-intent-results.json)
