@@ -265,6 +265,23 @@ Across the completed three-effect stock-adversarial comparisons available at sel
 
 On the real Anima Turbo v1.1 model, a two-update port check generated a nonzero iris edit. At the second update, the generator loss was 1.78290 and the critic loss was 1.03290. The observed noise standard deviation was 0.05902, and the native RAW export reproduced the edited field exactly after reloading. This verifies fitting and replay at the real caption width of 1024. Held-out slider quality requires the full Studio comparison. [Native two-update receipt](anima-real-response-noise-check.json) · [Anima implementation](https://github.com/HyperGAN/anima-particle-sliders/pull/117)
 
+## Do more uniform caption edits improve trained sliders?
+
+A transform estimated from neutral scenes made a fixed caption displacement produce more uniform changes in the output across caption directions. We then trained the same generator and critic from identical parameters and random states under each coordinate system. All eight fits used 50 stock ParticleGAN updates on the constant-effect task.
+
+| Backbone | Caption coordinates | Variation across directions | Cosine with the shared target edit | Held-out effect-transition score |
+| --- | --- | ---: | ---: | ---: |
+| 46301 | Original | 20.4% | 0.320 | 55.05 |
+| 46301 | Estimated from neutral scenes | 4.7% | 0.228 | 47.84 |
+| 46301 | Randomly rotated control | 20.9% | 0.212 | 53.77 |
+| 46301 | Diagonal control | 19.5% | 0.302 | 54.68 |
+| 46411 | Original | 13.8% | -0.038 | 34.80 |
+| 46411 | Estimated from neutral scenes | 4.4% | -0.080 | 26.75 |
+| 46411 | Randomly rotated control | 18.2% | -0.105 | 29.78 |
+| 46411 | Diagonal control | 11.5% | -0.067 | 35.18 |
+
+The neutral-scene transform reduced variation across directions on both backbones. After training, it lowered the held-out effect-transition score by 7.20 and 8.04 points compared with the original coordinates. It missed the prespecified alignment threshold on both backbones, so the 3,000-update follow-up did not run. [Physical measurements](https://github.com/HyperGAN/anima-particle-sliders/pull/115) · [Stock training experiment](https://github.com/HyperGAN/anima-particle-sliders/pull/118) · [Per-arm measurements and weight hashes](anima-toy-neutral-caption-stock.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
