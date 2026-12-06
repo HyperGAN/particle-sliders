@@ -660,6 +660,23 @@ On three conditional U-Net development backbones, fixed 2× scored 54.81, fixed 
 
 The training-only rule did not establish the registered preference over every fixed rate. [Assignments frozen before the fits](https://github.com/HyperGAN/anima-particle-sliders/commit/ecfc5c7) · [All paired scores and verified native receipts](anima-toy-training-field-rate.json)
 
+## What the dial adds between half and full strength
+
+The replay measures how much of the teacher’s additional change each slider generates when its strength doubles from half to full. A projected change of 100% matches the teacher in the requested direction. Relative error also counts off-direction changes. Both original half/full scores replayed from each RAW at both dial settings across five held-out backbones, three effects and 128 scenes per backbone and effect.
+
+| Dial | Effect | Base projected change | Single gain, 2× | Base scenes reaching half the teacher increment | Single gain, 2× |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Calibrated | Broad | 64.5% | 85.1% | 81.1% | 99.4% |
+| Calibrated | Caption-dependent | 64.0% | 75.7% | 69.1% | 89.1% |
+| Calibrated | Localized | 35.7% | 41.4% | 13.8% | 21.6% |
+| Calibrated | Overall | 54.7% | 67.4% | 54.6% | 70.0% |
+| Nominal | Broad | 43.7% | 72.0% | 32.2% | 95.8% |
+| Nominal | Caption-dependent | 45.5% | 70.1% | 34.7% | 80.9% |
+| Nominal | Localized | 14.2% | 20.8% | 0.2% | 0.0% |
+| Nominal | Overall | 34.5% | 54.3% | 22.3% | 58.9% |
+
+At calibrated strength, mean scene-relative error in the added change was 1.130 for the base and 0.980 for the scalar. The localized task remained the weakest for both. These are descriptive measurements on the previously reported toy endpoints. Scene counts within a shared backbone do not constitute independent training replications. [Per-scene replay](anima-toy-half-to-full-confirmation.json) · [Replay source](https://github.com/HyperGAN/anima-particle-sliders/pull/137)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
