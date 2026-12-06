@@ -86,5 +86,19 @@
     ],
     "reason": "Anima product experiment documentation. The sole change reports how swapping two caption tokens affected the untrained generator and its controls on two seeds. It follows the existing three-effect toy study.",
     "reviewed_at": "2026-12-05T23:23:17Z"
+  },
+  {
+    "pr": 516,
+    "title": "Report measured native Anima effect transitions",
+    "url": "https://github.com/HyperGAN/particle-sliders/pull/516",
+    "head_sha": "b37867391bcefd9bae718355a32a74a6c6cd45f2",
+    "base_ref": "main",
+    "merge_base": "91473b6ec9b6706bade6fae79c6fb90e773446a8",
+    "changed_files": [
+      "docs/formulation-leaderboard/anima-studio-dose-results.json",
+      "docs/formulation-leaderboard/anima-studio-dose-study.md"
+    ],
+    "reason": "Anima Studio product experiment documentation. The study and accompanying JSON compare the stained-glass slider at two model widths on 24 held-out scenes, at fixed and individually selected strengths.",
+    "reviewed_at": "2026-12-06T07:23:25Z"
   }
 ]
