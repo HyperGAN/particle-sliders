@@ -434,6 +434,19 @@ On the Stained-glass Irises Studio challenger, each replay replaces the learned 
 
 These readings quantify native field fidelity on training scenes. Studio evaluates visible effect transition on separate ranking and confirmation scenes. [Native replay implementation](https://github.com/HyperGAN/anima-particle-sliders/pull/125) · [Per-teacher measurements and checkpoint hashes](anima-real-iris-final-grid-replay.json)
 
+## Effect acquisition after 448 toy updates
+
+The base and caption challenger used the same fixtures and 1,024-update schedule across three effects and three toy backbones. The transition score uses a dial calibrated on separate scenes. Fixed-dial columns give the percentage of the full teacher edit recovered along its direction, averaged equally across the nine fits.
+
+| Updates | Recipe | Held-out transition score | Training half dial | Training full dial | Held-out half dial | Held-out full dial |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 48 | Paired base | 38.76 | 3.92% | 8.90% | 4.15% | 9.16% |
+| 48 | Caption challenger | 16.69 | 1.02% | 1.85% | 1.14% | 2.03% |
+| 448 | Paired base | 39.38 | 15.95% | 31.84% | 16.58% | 33.03% |
+| 448 | Caption challenger | 43.59 | 21.28% | 42.09% | 21.69% | 42.87% |
+
+Each fit supplied one field per scene for 16 training and 128 held-out scenes. The early toy ranking agrees with the real iris training fields at update 48. The real-slider verdict uses Studio's held-out dose evaluation. [Matched real measurements](https://github.com/HyperGAN/particle-sliders/pull/530) · [Toy replay code](https://github.com/HyperGAN/anima-particle-sliders/pull/126) · [Raw field statistics and weight hashes](anima-toy-effect-acquisition-448.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
