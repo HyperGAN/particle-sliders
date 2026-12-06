@@ -1746,6 +1746,35 @@ The pinned core writes a legacy 0.16.0 version string in its training checkpoint
 
 [Actual tensor shapes, core identity, source hashes and attempt intervals](anima-real-grid-free-native-weights.json)
 
+## Independent confirmation on Cosmos magnitude transitions
+
+The original four-cell screen left one interval crossing the one-point margin. Six fresh Cosmos models and scene panels tested that cell alone, with a signed comparison between ordinary and spectrally normalized critic matrices. Each arm used 448 adversarial updates and its first effective encoder weights matched its partner. The primary score measures the nominal half/full dial transition on 128 held-out scenes per new seed.
+
+| Fresh seed | Nominal SN | Nominal no SN | Difference | Calibrated SN | Calibrated no SN |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 731137 | 1.475 | 2.131 | +0.655 | 2.782 | 2.984 |
+| 732211 | 1.796 | 3.207 | +1.411 | 3.663 | 3.789 |
+| 733273 | 2.546 | 3.564 | +1.018 | 4.065 | 4.342 |
+| 734329 | 1.383 | 1.829 | +0.447 | 3.070 | 3.475 |
+| 735389 | 1.803 | 1.688 | -0.115 | 4.468 | 4.210 |
+| 736447 | 0.971 | 1.497 | +0.526 | 2.108 | 2.701 |
+
+The registered rule requires zero divergences, an above-floor mean (>1 point for at least one arm), four of six paired differences ≥−1, and a one-sided 95% lower bound above −1. Only these six new paired models enter that decision.
+
+The mean nominal score was 1.662 with SN and 2.319 without SN on the 0–100 scale. The paired mean difference was +0.657 (two-sided 95% interval [+0.110, +1.204]). The one-sided 95% lower bound was +0.228, and 6/6 differences met the one-point margin. The registered outcome was **confirmed**.
+
+| Secondary measure | SN | No SN |
+| --- | ---: | ---: |
+| Calibrated score | 3.359 | 3.583 |
+| Half-strength projected gain | 0.017 | 0.031 |
+| Full-strength projected gain | 0.010 | 0.016 |
+| Half-strength spill | 0.097 | 0.122 |
+| Full-strength spill | 0.062 | 0.092 |
+
+The original paired-MSE benchmark favored SN (0.1117 versus 0.3670). The local-effect studies use a different target, score, training data and budget. The production default retains spectral normalization.
+
+[Full-precision paired scores and RAW hashes](anima-cycle28-cosmos-magnitude-confirmation.json) · [Three-seed local-effect screen](#does-the-cycle28-paired-critic-still-need-spectral-normalization-for-local-edits) · [Original paired-MSE benchmark](../FORMULATION_LEADERBOARD_PAIRED.md#matched-seeds) · [Registered confirmation](https://github.com/HyperGAN/anima-particle-sliders/blob/8e4a54b/research/paired-transfer/confirm_local_spectral.py)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
