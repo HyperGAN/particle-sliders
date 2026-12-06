@@ -396,6 +396,17 @@ At 224 updates the challenger was replayed on the same 16 training latents. The 
 The uniform two-forward blend approximated the native field more closely at both strengths. Folding the gain into the caption changed the magnitude and direction of the trained response. The checkpoint replay measures fidelity to the current model. Image effects require the separate held-out panel.
 [Replay code](https://github.com/HyperGAN/anima-particle-sliders/pull/125) · [Matched fields, gain controls and RAW receipts](anima-iris-native-checkpoint-fields.json)
 
+## Effect acquisition after 48 toy updates
+
+The base and caption challenger used the same fixtures and 1,024-update schedule across three effects and three toy backbones. The transition score uses a dial calibrated on separate scenes. Fixed-dial columns give the percentage of the full teacher edit recovered along its direction, averaged equally across the nine fits.
+
+| Updates | Recipe | Held-out transition score | Training half dial | Training full dial | Held-out half dial | Held-out full dial |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 48 | Paired base | 38.76 | 3.92% | 8.90% | 4.15% | 9.16% |
+| 48 | Caption challenger | 16.69 | 1.02% | 1.85% | 1.14% | 2.03% |
+
+Each fit supplied one field per scene for 16 training and 128 held-out scenes. The early toy ranking agrees with the real iris training fields at update 48. The real-slider verdict uses Studio's held-out dose evaluation. [Matched real measurements](https://github.com/HyperGAN/particle-sliders/pull/530) · [Toy replay code](https://github.com/HyperGAN/anima-particle-sliders/pull/126) · [Raw field statistics and weight hashes](anima-toy-effect-acquisition-48.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
