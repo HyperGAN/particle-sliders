@@ -308,6 +308,18 @@ The current paired base uses noise standard deviation 0.15. The transferred reci
 
 The iris trial changes the noise by 2.7%. On Bad Intent the same rule would roughly double it. These are training-input measurements. Held-out slider improvement requires a matched training and rendering comparison. [Calculation used by Anima](https://github.com/HyperGAN/anima-particle-sliders/blob/5562d23c7a56eca7e6ffd3581f710fbe7ee9071a/lumen_studio/response_noise.py) · [Computed values and cache identities](anima-studio-training-edit-scales.json)
 
+## Repeating the transferred recipe on new toy backbones
+
+The full challenger fitted each of the three effects independently on three additional development backbones. All nine native fits completed 448 stock updates, and the score was 43.59 overall. The original two-backbone screen scored 44.48. The release qualification requires 95 on five fresh backbones.
+
+| Backbone | Constant | Caption-dependent strength | Localized | Mean |
+| --- | ---: | ---: | ---: | ---: |
+| 71109 | 57.70 | 50.95 | 22.30 | 43.65 |
+| 71221 | 59.22 | 52.86 | 21.59 | 44.55 |
+| 71333 | 56.40 | 49.92 | 21.36 | 42.56 |
+
+These absolute scores describe the transferred recipe on independent development data. The generator and critic crossover compares variants on precisely these same fields. [Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/119) · [Per-fit scores, selected strengths and RAW hashes](anima-toy-response-noise-repeat.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
