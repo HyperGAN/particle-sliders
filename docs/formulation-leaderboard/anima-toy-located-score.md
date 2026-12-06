@@ -80,6 +80,9 @@ Compare arms within a cycle using the listed split and seeds. Diagnostic rows us
 | Reference-conditioned critic | screen | dual-spatial (stock adversarial) | 1 | 33.65 | 31.84 | 15.97 | 27.15 |
 | Reference-conditioned critic | screen | dual-bilinear (stock adversarial) | 1 | 33.02 | 31.30 | 15.84 | 26.72 |
 | Reference-conditioned critic | screen | dual-bilinear-null (stock adversarial) | 1 | 33.37 | 31.38 | 15.88 | 26.88 |
+| Shared displacement before rounding | screen | shared-disp-g (stock adversarial) | 1 | 46.85 | 41.88 | 18.61 | 35.78 |
+| Shared displacement before rounding | screen | shared-disp-donor (stock adversarial) | 1 | 47.02 | 41.73 | 18.62 | 35.79 |
+| Shared displacement before rounding | screen | dual-precast (stock adversarial) | 1 | 42.47 | 37.48 | 17.09 | 32.34 |
 | Ordered caption spatial basis | diagnostic | token-basis-gate (supervised diagnostic) | 2 | 81.81 | 65.32 | 21.36 | 56.16 |
 | Ordered caption spatial basis | diagnostic | token-basis-mean (supervised diagnostic) | 2 | 80.92 | 65.85 | 18.22 | 54.99 |
 | Learned caption splits | diagnostic | leaf-route (supervised diagnostic) | 3 | — | — | 18.21 | 18.21 |
@@ -87,6 +90,7 @@ Compare arms within a cycle using the listed split and seeds. Diagnostic rows us
 
 Dual frozen field. The solution criterion remains unmet.
 Reference-conditioned critic. The solution criterion remains unmet.
+Shared displacement before rounding. The solution criterion remains unmet.
 Ordered caption spatial basis. The solution criterion remains unmet.
 Learned caption splits. The solution criterion remains unmet.
 
