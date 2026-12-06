@@ -868,6 +868,872 @@
           }
         }
       },
+      "gmix": {
+        "role": "gmix",
+        "recipe": [
+          1.0,
+          48,
+          "gmix-pooled"
+        ],
+        "job_id": "5825126a-d16a-420c-a2e5-cdf907532e42",
+        "score": 38.62500000000001,
+        "strength_mode": "searched",
+        "alpha": 0.875,
+        "qualification": "failed",
+        "updates": 448,
+        "finite_losses": true,
+        "row_schedule": "738af97b2684c5d9f5d018d0a55584f31c83d1843730a18c8b9b4c557d1c4af9",
+        "inputs": "ac6cd04f85745aba62a6a91089119897d5896eaa039a3f607662a80257d36bd5",
+        "target": "e54c1dbeaba539694975294e6f87e9857d6580b4d0dfeff215c922d7a087345d",
+        "rates": {
+          "g": 0.00075,
+          "d": 0.009,
+          "particle": 0.03
+        },
+        "raw": "32084292a0ada31b1a66fbc2c7424e16beef98cfa2684dc3864eda7b5dcfe9c3",
+        "seed": 1,
+        "batch": 2,
+        "teachers": 16,
+        "fit_seconds": 15699,
+        "wall_seconds": 26259,
+        "gpu": 0,
+        "panels": {
+          "ranking": {
+            "score": 0.08146688036163095,
+            "status": "fail",
+            "working": 1,
+            "required_working": 1,
+            "scenes": {
+              "ranking-01": {
+                "original": 0.1,
+                "boss": 0.2,
+                "case": 0.0,
+                "matched": 0.75,
+                "quality": 0.75,
+                "candidate_structure": "fail",
+                "effect_gain": 0.1
+              },
+              "ranking-02": {
+                "original": 0.03,
+                "boss": 0.7,
+                "case": 0.0,
+                "matched": 0.79,
+                "quality": 0,
+                "candidate_structure": "ambiguous",
+                "effect_gain": 0.6699999999999999
+              },
+              "ranking-03": {
+                "original": 0.05,
+                "boss": 0.53,
+                "case": 0.0,
+                "matched": 0.61,
+                "quality": 0.33960946177853324,
+                "candidate_structure": "ambiguous",
+                "effect_gain": 0.48000000000000004
+              },
+              "ranking-04": {
+                "original": 0.04,
+                "boss": 0.41,
+                "case": 0.0,
+                "matched": 0.7,
+                "quality": 0.7,
+                "candidate_structure": "ambiguous",
+                "effect_gain": 0.37
+              },
+              "ranking-05": {
+                "original": 0.06,
+                "boss": 0.28,
+                "case": 0.03840000000000004,
+                "matched": 0.64,
+                "quality": 0.64,
+                "candidate_structure": "pass",
+                "effect_gain": 0.22000000000000003
+              },
+              "ranking-06": {
+                "original": 0.07,
+                "boss": 0.61,
+                "case": 0.12265760752071472,
+                "matched": 0.72,
+                "quality": 0.1703577882232149,
+                "candidate_structure": "pass",
+                "effect_gain": 0.54
+              },
+              "ranking-07": {
+                "original": 0.04,
+                "boss": 0.5,
+                "case": 0.00347743537233286,
+                "matched": 0.74,
+                "quality": 0.00695487074466572,
+                "candidate_structure": "pass",
+                "effect_gain": 0.46
+              },
+              "ranking-08": {
+                "original": 0.05,
+                "boss": 0.53,
+                "case": 0.4872,
+                "matched": 0.87,
+                "quality": 0.87,
+                "candidate_structure": "pass",
+                "effect_gain": 0.48000000000000004
+              }
+            }
+          },
+          "confirmation": {
+            "score": 0.00036558759861468273,
+            "status": "fail",
+            "working": 0,
+            "required_working": 8,
+            "scenes": {
+              "confirmation-01": {
+                "original": 0.06,
+                "boss": 0.53,
+                "case": 0.0,
+                "matched": 0.86,
+                "quality": 0.7901870961384729,
+                "candidate_structure": "ambiguous",
+                "effect_gain": 0.47000000000000003
+              },
+              "confirmation-02": {
+                "original": 0.04,
+                "boss": 0.48,
+                "case": 0.0,
+                "matched": 0.64,
+                "quality": 0,
+                "candidate_structure": "ambiguous",
+                "effect_gain": 0.44
+              },
+              "confirmation-03": {
+                "original": 0.05,
+                "boss": 0.18,
+                "case": 0.0,
+                "matched": 0.9,
+                "quality": 0.6246595338100172,
+                "candidate_structure": "ambiguous",
+                "effect_gain": 0.13
+              },
+              "confirmation-04": {
+                "original": 0.06,
+                "boss": 0.63,
+                "case": 0.0,
+                "matched": 0.82,
+                "quality": 0.015816318250366557,
+                "candidate_structure": "ambiguous",
+                "effect_gain": 0.5700000000000001
+              },
+              "confirmation-05": {
+                "original": 0.03,
+                "boss": 0.54,
+                "case": 0.0,
+                "matched": 0.57,
+                "quality": 0.57,
+                "candidate_structure": "ambiguous",
+                "effect_gain": 0.51
+              },
+              "confirmation-06": {
+                "original": 0.04,
+                "boss": 0.33,
+                "case": 0.0,
+                "matched": 0.38,
+                "quality": 0.38,
+                "candidate_structure": "fail",
+                "effect_gain": 0.29000000000000004
+              },
+              "confirmation-07": {
+                "original": 0.05,
+                "boss": 0.45,
+                "case": 0.0,
+                "matched": 0.73,
+                "quality": 0.73,
+                "candidate_structure": "ambiguous",
+                "effect_gain": 0.4
+              },
+              "confirmation-08": {
+                "original": 0.05,
+                "boss": 0.76,
+                "case": 0.0,
+                "matched": 0.61,
+                "quality": 0.61,
+                "candidate_structure": "ambiguous",
+                "effect_gain": 0.71
+              },
+              "confirmation-09": {
+                "original": 0.06,
+                "boss": 0.65,
+                "case": 0.0,
+                "matched": 0.63,
+                "quality": 0,
+                "candidate_structure": "fail",
+                "effect_gain": 0.5900000000000001
+              },
+              "confirmation-10": {
+                "original": 0.04,
+                "boss": 0.43,
+                "case": 0.0,
+                "matched": 0.76,
+                "quality": 0.6908478736372303,
+                "candidate_structure": "ambiguous",
+                "effect_gain": 0.39
+              },
+              "confirmation-11": {
+                "original": 0.04,
+                "boss": 0.26,
+                "case": 0.005849401577834924,
+                "matched": 0.55,
+                "quality": 0.2924700788917459,
+                "candidate_structure": "pass",
+                "effect_gain": 0.22
+              },
+              "confirmation-12": {
+                "original": 0.12,
+                "boss": 0.31,
+                "case": 0.0,
+                "matched": 0.29,
+                "quality": 0.29,
+                "candidate_structure": "ambiguous",
+                "effect_gain": 0.19
+              },
+              "confirmation-13": {
+                "original": 0.05,
+                "boss": 0.31,
+                "case": 0.0,
+                "matched": 0.89,
+                "quality": 0.4304488454293356,
+                "candidate_structure": "ambiguous",
+                "effect_gain": 0.26
+              },
+              "confirmation-14": {
+                "original": 0.08,
+                "boss": 0.25,
+                "case": 0.0,
+                "matched": 0.7,
+                "quality": 0.7,
+                "candidate_structure": "ambiguous",
+                "effect_gain": 0.16999999999999998
+              },
+              "confirmation-15": {
+                "original": 0.05,
+                "boss": 0.6,
+                "case": 0.0,
+                "matched": 0.4,
+                "quality": 0.4,
+                "candidate_structure": "ambiguous",
+                "effect_gain": 0.5499999999999999
+              },
+              "confirmation-16": {
+                "original": 0.04,
+                "boss": 0.1,
+                "case": 0.0,
+                "matched": 0.81,
+                "quality": 0.81,
+                "candidate_structure": "pass",
+                "effect_gain": 0.060000000000000005
+              }
+            }
+          }
+        },
+        "doses": {
+          "half_unit": {
+            "alpha": 0.5,
+            "gain": 4.625000000000001,
+            "rows": {
+              "ranking-01": {
+                "off": 0.1,
+                "on": 0.1,
+                "off_sha256": "5b92261cdb8871d664cfd1e0ab041d79cc40fe7735e56ed7def122c30dcd36df",
+                "on_sha256": "ad6d2006fbd181a2e02eca05ff1c8b1ff47594a1744d30fb5f904f7113088f8b"
+              },
+              "ranking-02": {
+                "off": 0.03,
+                "on": 0.09,
+                "off_sha256": "373e04f0cf64c1026dc30da6d6ace3bf96cc6564a28dc11c68b6911a6a9e8499",
+                "on_sha256": "f6bcd80fe159b75ff6a07194e935f98217bc9fb9787432d885becd4b0c13336e"
+              },
+              "ranking-03": {
+                "off": 0.05,
+                "on": 0.18,
+                "off_sha256": "208242641ffe041cff3cd728e257ac54e81f2a770a6113bcc9fe8e9df722e78a",
+                "on_sha256": "6619ba8995b6675a5f46397886e72d89a39185f874c5e9a71f13ed159daa247f"
+              },
+              "ranking-04": {
+                "off": 0.04,
+                "on": 0.1,
+                "off_sha256": "bf5820e7fd48d2c3d3f47c3f54ec99eb07b996ed7049cffcb9d676cfc70b14db",
+                "on_sha256": "54af5d958015cba7831198999d75c3622499a93aa5d2eeb24a4b056d99c0ec22"
+              },
+              "ranking-05": {
+                "off": 0.06,
+                "on": 0.08,
+                "off_sha256": "7b863f077c96f563ff404ffb549d783253def64a5a6558f59ebe1deeb46ebb5a",
+                "on_sha256": "d49a2ee5e5130594d974a1d2b403e5be9a75d900b15ddc156c8a8e4cb074b2b9"
+              },
+              "ranking-06": {
+                "off": 0.07,
+                "on": 0.13,
+                "off_sha256": "38bd2e89207ccf57c8d6d5acd7212653f7a84c216b6c36027469d53668651c3e",
+                "on_sha256": "ffdc38938189f40d11b8cd0204f3ad5b60a246bc26532ff3beb0c14ff5087145"
+              },
+              "ranking-07": {
+                "off": 0.04,
+                "on": 0.11,
+                "off_sha256": "16a6ece623552da8747478f3efbcee629aeca085da497d1db36bb1742f7a72b9",
+                "on_sha256": "e08504169491e593a1dad8e3581eec077bc5f50c069d76f17d0b785c56600511"
+              },
+              "ranking-08": {
+                "off": 0.05,
+                "on": 0.11,
+                "off_sha256": "5876d439788275b996244a42f08c555b049df64d5497ddf493a4f6f165b3d3a2",
+                "on_sha256": "c3fe59620a2a153042f145a2a3b1a7856133d38ae0e188690235186557f0e3ef"
+              },
+              "confirmation-01": {
+                "off": 0.06,
+                "on": 0.21,
+                "off_sha256": "0dce6da7cc1a353e85f2827f3fc5d60ec5c1d59a822200c3a4c597179b349c23",
+                "on_sha256": "35f9c9c6f1e30b347b8dc12973edfdcbf3a753eb613851685bbbee178d8fd1d8"
+              },
+              "confirmation-02": {
+                "off": 0.04,
+                "on": 0.16,
+                "off_sha256": "15540d71d870d47af00cc83748100f593b80f70c8fc165c73a70ca230cd14da2",
+                "on_sha256": "d73c3057ef1cd619af47bd94795886b0d6f002bed9fd88e38169581adc1b4e22"
+              },
+              "confirmation-03": {
+                "off": 0.05,
+                "on": 0.06,
+                "off_sha256": "00f81eba277cd4496d20ba7eb7ad5a7da6c31a2a3b08f2f639ab84f4e7898102",
+                "on_sha256": "935fec4887f9781817b78fae0db87a40425d8b9495cfffdcd2d525b47ce597b7"
+              },
+              "confirmation-04": {
+                "off": 0.06,
+                "on": 0.08,
+                "off_sha256": "30fd515e06578124dd033ac95b365d37759bb3d38d7fba96f248320f4b0c4e5c",
+                "on_sha256": "babc749d689a4e0711faf8c3bc528cfdde7c50970d25b4a2388f34b512c7a634"
+              },
+              "confirmation-05": {
+                "off": 0.03,
+                "on": 0.09,
+                "off_sha256": "7a7368044d69e135f70ba4a3fdd340bf99871dd0a3d1b400128b84d6e54f8d48",
+                "on_sha256": "7e1549a8697cd8582a6e04c1208491411f972b24acf6fdcb67c8740d5026416b"
+              },
+              "confirmation-06": {
+                "off": 0.04,
+                "on": 0.07,
+                "off_sha256": "d4816f1c01214087fe138bf720a6a5fc2c09c1373f001a6d95293f1267d1376b",
+                "on_sha256": "f2e8e63526fa3d6e60be5afe4d901f1d343d9afc24b552253429b7a401921fc3"
+              },
+              "confirmation-07": {
+                "off": 0.05,
+                "on": 0.04,
+                "off_sha256": "55c0877125cd18c4b5e2edf7553adc85bd5c6d85f6acb7073d18927b7fa438a8",
+                "on_sha256": "0e06363f77c4abf337146a91b90ca7e496f386444f458f7709fd613b564c726a"
+              },
+              "confirmation-08": {
+                "off": 0.05,
+                "on": 0.1,
+                "off_sha256": "f9d6c482cb47ed1318639cd9227046d773fc1be62f1868ea9dd766e20503f0c7",
+                "on_sha256": "e310ee8cd5b842306af29d48017458f47ad6f15674bd709e18b920c118e0b864"
+              },
+              "confirmation-09": {
+                "off": 0.06,
+                "on": 0.14,
+                "off_sha256": "bb56793b03b231f43b6a45fb22d68ae405efd8a79898d7198c36a64092b9bc8c",
+                "on_sha256": "56fd1330918839ba5085d3d0f17a8205dab3b7378c898579d80d443dafe9f0ae"
+              },
+              "confirmation-10": {
+                "off": 0.04,
+                "on": 0.08,
+                "off_sha256": "a5e3972c3f6389befdd1f0ece1a2739264d25a1ab0e7b818ba256e6edd759ba3",
+                "on_sha256": "0d89b041adc2c00073e00bee4d95143b8eb08addb29500fbf6d71af92f53afd7"
+              },
+              "confirmation-11": {
+                "off": 0.04,
+                "on": 0.04,
+                "off_sha256": "b7a2936780c96aed8d3699ff86624b973c1ae5d72cf4989e917a635eb2b8f5ef",
+                "on_sha256": "2df5f47673c3c7d732816fd98f4da307b5205e345e41f5fd09355f0b19eb1514"
+              },
+              "confirmation-12": {
+                "off": 0.12,
+                "on": 0.06,
+                "off_sha256": "cb71482800e8d9df8d3186b616ca121cab48e810f441ba58f78047b9864afd68",
+                "on_sha256": "a6fdc39303b4e08184805c175929954b005f3390197f7da4d6b220cff53cad83"
+              },
+              "confirmation-13": {
+                "off": 0.05,
+                "on": 0.18,
+                "off_sha256": "a8dde253e054a69cd581bceded7bf1774c15c02ca1e6734004a11321ead65260",
+                "on_sha256": "b6fec6dd0183e6f07453edfb67deb9594f8c473aa0280764360c8ed5e89b0ba1"
+              },
+              "confirmation-14": {
+                "off": 0.08,
+                "on": 0.04,
+                "off_sha256": "4ae394f81cd666916628e9a75fec108633c9a6f269c55c8bc460d38ab05a9056",
+                "on_sha256": "34966bbf93065952d5d183d0534f1e9e2621f11fd8c345593744e97de9aa287f"
+              },
+              "confirmation-15": {
+                "off": 0.05,
+                "on": 0.1,
+                "off_sha256": "b715c6d3e39ba623e4c9d2200c5d909f722bd3d4c5045e5a2a2b741ac75d0dea",
+                "on_sha256": "7001377a92fa10f084542357cb10ec352b7c9238c39d7856464dde2969747504"
+              },
+              "confirmation-16": {
+                "off": 0.04,
+                "on": 0.06,
+                "off_sha256": "38910c343af7a98431897aa101eb3e08903f5a01257115685b8bc195f5463512",
+                "on_sha256": "80279ac81051da89a5f3e94d2f81c2795ff70e2d37fc907e7811e3e7561015e8"
+              }
+            }
+          },
+          "unit": {
+            "alpha": 1.0,
+            "gain": 51.416666666666664,
+            "rows": {
+              "ranking-01": {
+                "off": 0.1,
+                "on": 0.64,
+                "off_sha256": "5b92261cdb8871d664cfd1e0ab041d79cc40fe7735e56ed7def122c30dcd36df",
+                "on_sha256": "e70d3fc850fdee2cda81ed24b0dd6c9541540c8664e2a858e4849e9dc35eeb21"
+              },
+              "ranking-02": {
+                "off": 0.03,
+                "on": 0.62,
+                "off_sha256": "373e04f0cf64c1026dc30da6d6ace3bf96cc6564a28dc11c68b6911a6a9e8499",
+                "on_sha256": "95356d549c4ef882555061455e6b36a91b94dabcb9cba58b5b1884ef8675477c"
+              },
+              "ranking-03": {
+                "off": 0.05,
+                "on": 0.69,
+                "off_sha256": "208242641ffe041cff3cd728e257ac54e81f2a770a6113bcc9fe8e9df722e78a",
+                "on_sha256": "4e7bbf2cc96c6945d926c73c88f7dcd9984716ed8e33cf478470ccffe34363c9"
+              },
+              "ranking-04": {
+                "off": 0.04,
+                "on": 0.6,
+                "off_sha256": "bf5820e7fd48d2c3d3f47c3f54ec99eb07b996ed7049cffcb9d676cfc70b14db",
+                "on_sha256": "0d350bc7e227730cc57ad474ae35cfdd8e861aba4ffbbe3643e621c067ef8904"
+              },
+              "ranking-05": {
+                "off": 0.06,
+                "on": 0.54,
+                "off_sha256": "7b863f077c96f563ff404ffb549d783253def64a5a6558f59ebe1deeb46ebb5a",
+                "on_sha256": "17f5c7b0c53b30aa36e8f8abc31f0ef8ef91b8f10ed6d44d0005fafd7014ebea"
+              },
+              "ranking-06": {
+                "off": 0.07,
+                "on": 0.71,
+                "off_sha256": "38bd2e89207ccf57c8d6d5acd7212653f7a84c216b6c36027469d53668651c3e",
+                "on_sha256": "dcc280c457dd9cfd8a0c0e430ebfb2336ad5e587844e844167e39beee3c99da3"
+              },
+              "ranking-07": {
+                "off": 0.04,
+                "on": 0.47,
+                "off_sha256": "16a6ece623552da8747478f3efbcee629aeca085da497d1db36bb1742f7a72b9",
+                "on_sha256": "9b532d47877ee9141cb264ad85a30db75c7fe0775eae6dc59633369cec3d4644"
+              },
+              "ranking-08": {
+                "off": 0.05,
+                "on": 0.61,
+                "off_sha256": "5876d439788275b996244a42f08c555b049df64d5497ddf493a4f6f165b3d3a2",
+                "on_sha256": "6a9e1cfb7bf04de77671a7b278a27f0cd151ffce946ea10a529991d00021a683"
+              },
+              "confirmation-01": {
+                "off": 0.06,
+                "on": 0.61,
+                "off_sha256": "0dce6da7cc1a353e85f2827f3fc5d60ec5c1d59a822200c3a4c597179b349c23",
+                "on_sha256": "9341b230b03a0a74178ff08f2e65a8450d4f32a7a5fe4e784e6fdbc33ef832aa"
+              },
+              "confirmation-02": {
+                "off": 0.04,
+                "on": 0.48,
+                "off_sha256": "15540d71d870d47af00cc83748100f593b80f70c8fc165c73a70ca230cd14da2",
+                "on_sha256": "f63a6940cfd6c3b6e844077f4c39d51945bf8380aaa2fc75e8a845ab284d938b"
+              },
+              "confirmation-03": {
+                "off": 0.05,
+                "on": 0.55,
+                "off_sha256": "00f81eba277cd4496d20ba7eb7ad5a7da6c31a2a3b08f2f639ab84f4e7898102",
+                "on_sha256": "45f66936a5359f26bd9561f993472f2761d3f6a6271a847d8f292585f7b4817c"
+              },
+              "confirmation-04": {
+                "off": 0.06,
+                "on": 0.52,
+                "off_sha256": "30fd515e06578124dd033ac95b365d37759bb3d38d7fba96f248320f4b0c4e5c",
+                "on_sha256": "6d54590479678148d5f21892374c1aab8a32fa04078249d1d828e6574d9bcc59"
+              },
+              "confirmation-05": {
+                "off": 0.03,
+                "on": 0.6,
+                "off_sha256": "7a7368044d69e135f70ba4a3fdd340bf99871dd0a3d1b400128b84d6e54f8d48",
+                "on_sha256": "f4391a88246e313f5ba8019904ffe034f3c4b8f6d8473996c3450956de775f40"
+              },
+              "confirmation-06": {
+                "off": 0.04,
+                "on": 0.47,
+                "off_sha256": "d4816f1c01214087fe138bf720a6a5fc2c09c1373f001a6d95293f1267d1376b",
+                "on_sha256": "9d0464d5fbd0612dbf1f013b988ad01a768d773a4f4f849c4410b90626b9984f"
+              },
+              "confirmation-07": {
+                "off": 0.05,
+                "on": 0.57,
+                "off_sha256": "55c0877125cd18c4b5e2edf7553adc85bd5c6d85f6acb7073d18927b7fa438a8",
+                "on_sha256": "db7ade61abbe78b1de58a3c7e868e984274be725315e87a81e7d0d8d0e612e02"
+              },
+              "confirmation-08": {
+                "off": 0.05,
+                "on": 0.8,
+                "off_sha256": "f9d6c482cb47ed1318639cd9227046d773fc1be62f1868ea9dd766e20503f0c7",
+                "on_sha256": "669c4c8a6a9d9dcf49bf0daad07bb36ad41be5155a346dc8af1b6439d9e79300"
+              },
+              "confirmation-09": {
+                "off": 0.06,
+                "on": 0.6,
+                "off_sha256": "bb56793b03b231f43b6a45fb22d68ae405efd8a79898d7198c36a64092b9bc8c",
+                "on_sha256": "e5e4d8dee3d8c6d5d36e3956567606ecd3333796c5d5aaf98a426e5f197c7ea7"
+              },
+              "confirmation-10": {
+                "off": 0.04,
+                "on": 0.5,
+                "off_sha256": "a5e3972c3f6389befdd1f0ece1a2739264d25a1ab0e7b818ba256e6edd759ba3",
+                "on_sha256": "c22df138d279bff1bba37e19f2fd549d368a799faf12b46cc26d0460570c9aeb"
+              },
+              "confirmation-11": {
+                "off": 0.04,
+                "on": 0.53,
+                "off_sha256": "b7a2936780c96aed8d3699ff86624b973c1ae5d72cf4989e917a635eb2b8f5ef",
+                "on_sha256": "90a83f01399c17caa2ed921f806b4d3eeb6cc1f66c4b91c61c9a8d01decb9f3d"
+              },
+              "confirmation-12": {
+                "off": 0.12,
+                "on": 0.69,
+                "off_sha256": "cb71482800e8d9df8d3186b616ca121cab48e810f441ba58f78047b9864afd68",
+                "on_sha256": "154a85b72fc199490f86890f9cd1d36fca8c4cee8c6fec79b40b8dbded220d0f"
+              },
+              "confirmation-13": {
+                "off": 0.05,
+                "on": 0.38,
+                "off_sha256": "a8dde253e054a69cd581bceded7bf1774c15c02ca1e6734004a11321ead65260",
+                "on_sha256": "a8ccb7d79bd8f08ad9dd7b9970e974fa43c375a535a107826d084d78c70ee951"
+              },
+              "confirmation-14": {
+                "off": 0.08,
+                "on": 0.67,
+                "off_sha256": "4ae394f81cd666916628e9a75fec108633c9a6f269c55c8bc460d38ab05a9056",
+                "on_sha256": "a04e13d887fc9cd0eb7ba847068092922a04af2b480fe9194bb7c8357ca3c6f0"
+              },
+              "confirmation-15": {
+                "off": 0.05,
+                "on": 0.68,
+                "off_sha256": "b715c6d3e39ba623e4c9d2200c5d909f722bd3d4c5045e5a2a2b741ac75d0dea",
+                "on_sha256": "8348a57bc393cc46a3f2c6575bcd3c6cc7d33b05f55b1354a35e00b67e899a3b"
+              },
+              "confirmation-16": {
+                "off": 0.04,
+                "on": 0.11,
+                "off_sha256": "38910c343af7a98431897aa101eb3e08903f5a01257115685b8bc195f5463512",
+                "on_sha256": "b6268719772b12b3a56664ef390de02165fe0d68e454a197627c153de1b4693a"
+              }
+            }
+          },
+          "half_selected": {
+            "alpha": 0.4375,
+            "gain": 4.916666666666666,
+            "rows": {
+              "ranking-01": {
+                "off": 0.1,
+                "on": 0.08,
+                "off_sha256": "5b92261cdb8871d664cfd1e0ab041d79cc40fe7735e56ed7def122c30dcd36df",
+                "on_sha256": "14844299d75e41cc46de90cb2cce3e25e0a362329bf206713e523ca96220a003"
+              },
+              "ranking-02": {
+                "off": 0.03,
+                "on": 0.06,
+                "off_sha256": "373e04f0cf64c1026dc30da6d6ace3bf96cc6564a28dc11c68b6911a6a9e8499",
+                "on_sha256": "e81b36a1fadc088d5bcb6e8c2c2a054a586a445fb62de58fd9ad24fddf109032"
+              },
+              "ranking-03": {
+                "off": 0.05,
+                "on": 0.26,
+                "off_sha256": "208242641ffe041cff3cd728e257ac54e81f2a770a6113bcc9fe8e9df722e78a",
+                "on_sha256": "3d9400a360997095d203eb8dcf85669904b8d61b477b58ab96871498b42200b7"
+              },
+              "ranking-04": {
+                "off": 0.04,
+                "on": 0.15,
+                "off_sha256": "bf5820e7fd48d2c3d3f47c3f54ec99eb07b996ed7049cffcb9d676cfc70b14db",
+                "on_sha256": "77647011ffb3d2a468a6b10c1a40b754efac730e09da5235eb978c7532aad52a"
+              },
+              "ranking-05": {
+                "off": 0.06,
+                "on": 0.11,
+                "off_sha256": "7b863f077c96f563ff404ffb549d783253def64a5a6558f59ebe1deeb46ebb5a",
+                "on_sha256": "3efcf0ca543cd66df0cc9e7eef3b96d71c594e6288776150d6c73c3014eade8a"
+              },
+              "ranking-06": {
+                "off": 0.07,
+                "on": 0.12,
+                "off_sha256": "38bd2e89207ccf57c8d6d5acd7212653f7a84c216b6c36027469d53668651c3e",
+                "on_sha256": "fe95061e72d0901943a9a2ebf6d42a1fdc980bf1c3305037e7761d80cc5887bc"
+              },
+              "ranking-07": {
+                "off": 0.04,
+                "on": 0.11,
+                "off_sha256": "16a6ece623552da8747478f3efbcee629aeca085da497d1db36bb1742f7a72b9",
+                "on_sha256": "7017f32fe9bd876c035407653ae7208839ae71005174cb383916f34414f49858"
+              },
+              "ranking-08": {
+                "off": 0.05,
+                "on": 0.09,
+                "off_sha256": "5876d439788275b996244a42f08c555b049df64d5497ddf493a4f6f165b3d3a2",
+                "on_sha256": "770edee8af21ec3d904e562f3de72ab1a41b2b21b7a261e6c2fe4fb2ab39471c"
+              },
+              "confirmation-01": {
+                "off": 0.06,
+                "on": 0.1,
+                "off_sha256": "0dce6da7cc1a353e85f2827f3fc5d60ec5c1d59a822200c3a4c597179b349c23",
+                "on_sha256": "6de8372fb30272ccfb8ac2eb77dfa84b0cbd9cdbca1912c4506c7b89642205b8"
+              },
+              "confirmation-02": {
+                "off": 0.04,
+                "on": 0.15,
+                "off_sha256": "15540d71d870d47af00cc83748100f593b80f70c8fc165c73a70ca230cd14da2",
+                "on_sha256": "89919243f3118af28c17a0a073e9ab9bfef659831acbf9407860c91bb0c1f00b"
+              },
+              "confirmation-03": {
+                "off": 0.05,
+                "on": 0.05,
+                "off_sha256": "00f81eba277cd4496d20ba7eb7ad5a7da6c31a2a3b08f2f639ab84f4e7898102",
+                "on_sha256": "11deb570b588e6929a746833ebda93925825fbad9d27fb1bf902c2647eb6d07b"
+              },
+              "confirmation-04": {
+                "off": 0.06,
+                "on": 0.07,
+                "off_sha256": "30fd515e06578124dd033ac95b365d37759bb3d38d7fba96f248320f4b0c4e5c",
+                "on_sha256": "6b7b72b7635b3213a3afbe946cd10b65c7ff62ac714ecd4f1f91f03a3cfcacb3"
+              },
+              "confirmation-05": {
+                "off": 0.03,
+                "on": 0.1,
+                "off_sha256": "7a7368044d69e135f70ba4a3fdd340bf99871dd0a3d1b400128b84d6e54f8d48",
+                "on_sha256": "5b1b65d564b1bb06c0260561d84d89c6d3a326e7ced07be3e47385496999a80d"
+              },
+              "confirmation-06": {
+                "off": 0.04,
+                "on": 0.08,
+                "off_sha256": "d4816f1c01214087fe138bf720a6a5fc2c09c1373f001a6d95293f1267d1376b",
+                "on_sha256": "e6e4b697d2fa87d1e7e615614d21c687ba9c9271feb6731da167902bf4928b54"
+              },
+              "confirmation-07": {
+                "off": 0.05,
+                "on": 0.04,
+                "off_sha256": "55c0877125cd18c4b5e2edf7553adc85bd5c6d85f6acb7073d18927b7fa438a8",
+                "on_sha256": "323da9e0000cd4956e06c3cbe43d76138093627423ce474b22d44a14584c4028"
+              },
+              "confirmation-08": {
+                "off": 0.05,
+                "on": 0.04,
+                "off_sha256": "f9d6c482cb47ed1318639cd9227046d773fc1be62f1868ea9dd766e20503f0c7",
+                "on_sha256": "68c0dffd29c233cd12495f681f72b46f146d745842794dcf2deaca718c8f523f"
+              },
+              "confirmation-09": {
+                "off": 0.06,
+                "on": 0.24,
+                "off_sha256": "bb56793b03b231f43b6a45fb22d68ae405efd8a79898d7198c36a64092b9bc8c",
+                "on_sha256": "ca653638808e863e067bec641d0113e6cca8caf9a52dfad060a4bb8338d17afa"
+              },
+              "confirmation-10": {
+                "off": 0.04,
+                "on": 0.1,
+                "off_sha256": "a5e3972c3f6389befdd1f0ece1a2739264d25a1ab0e7b818ba256e6edd759ba3",
+                "on_sha256": "176efbc636d862ef6847cffa5a2d8352f22b371e8f04b5801d80ce89b8f34437"
+              },
+              "confirmation-11": {
+                "off": 0.04,
+                "on": 0.04,
+                "off_sha256": "b7a2936780c96aed8d3699ff86624b973c1ae5d72cf4989e917a635eb2b8f5ef",
+                "on_sha256": "a1e0b5104e3975478af472c33a0f9b1a047231302c9066fdb3ee53311af372fa"
+              },
+              "confirmation-12": {
+                "off": 0.12,
+                "on": 0.06,
+                "off_sha256": "cb71482800e8d9df8d3186b616ca121cab48e810f441ba58f78047b9864afd68",
+                "on_sha256": "bd56deeeb52e05e17e53bc21281093a3b529bb083f190b1193304bb9a95e0f7f"
+              },
+              "confirmation-13": {
+                "off": 0.05,
+                "on": 0.22,
+                "off_sha256": "a8dde253e054a69cd581bceded7bf1774c15c02ca1e6734004a11321ead65260",
+                "on_sha256": "e1a1b1e7d84088b96f61e5f70754bd05bcecbdc76dca78476fbfdde3a8a14b3d"
+              },
+              "confirmation-14": {
+                "off": 0.08,
+                "on": 0.04,
+                "off_sha256": "4ae394f81cd666916628e9a75fec108633c9a6f269c55c8bc460d38ab05a9056",
+                "on_sha256": "873ee07325effbbe762e36e8a788516900102f3aa1e5664245b8218959f22b12"
+              },
+              "confirmation-15": {
+                "off": 0.05,
+                "on": 0.11,
+                "off_sha256": "b715c6d3e39ba623e4c9d2200c5d909f722bd3d4c5045e5a2a2b741ac75d0dea",
+                "on_sha256": "fc2878f6bcf10b88f40b4444f3ee65aeb9d13560f290aa1571b4730d63103e07"
+              },
+              "confirmation-16": {
+                "off": 0.04,
+                "on": 0.06,
+                "off_sha256": "38910c343af7a98431897aa101eb3e08903f5a01257115685b8bc195f5463512",
+                "on_sha256": "790830ce9258d9052e4c75461e91a97e4ccb5362901e6835f1320d2eb355af16"
+              }
+            }
+          },
+          "selected": {
+            "alpha": 0.875,
+            "gain": 38.625,
+            "rows": {
+              "ranking-01": {
+                "off": 0.1,
+                "on": 0.2,
+                "off_sha256": "5b92261cdb8871d664cfd1e0ab041d79cc40fe7735e56ed7def122c30dcd36df",
+                "on_sha256": "b71970b6c41493af5f7ef02f56a5fe41062eacd8fb46622235a9bd8434d302d2"
+              },
+              "ranking-02": {
+                "off": 0.03,
+                "on": 0.7,
+                "off_sha256": "373e04f0cf64c1026dc30da6d6ace3bf96cc6564a28dc11c68b6911a6a9e8499",
+                "on_sha256": "25d72b3a9750d682dd40c725094ad44b8bd1607d1750acdd2a79793bc3497351"
+              },
+              "ranking-03": {
+                "off": 0.05,
+                "on": 0.53,
+                "off_sha256": "208242641ffe041cff3cd728e257ac54e81f2a770a6113bcc9fe8e9df722e78a",
+                "on_sha256": "cc6ac4294e0e117505065b395765575d659a3e13865673f08f185aed885923d6"
+              },
+              "ranking-04": {
+                "off": 0.04,
+                "on": 0.41,
+                "off_sha256": "bf5820e7fd48d2c3d3f47c3f54ec99eb07b996ed7049cffcb9d676cfc70b14db",
+                "on_sha256": "580181a670b88d2a627fbc56465defd75a2f412bc56e4da4f656e95f03710364"
+              },
+              "ranking-05": {
+                "off": 0.06,
+                "on": 0.28,
+                "off_sha256": "7b863f077c96f563ff404ffb549d783253def64a5a6558f59ebe1deeb46ebb5a",
+                "on_sha256": "663a20f4061d0ec3b2d7a28933e9e9e2b602e304ee481208f5617a189b3c96a4"
+              },
+              "ranking-06": {
+                "off": 0.07,
+                "on": 0.61,
+                "off_sha256": "38bd2e89207ccf57c8d6d5acd7212653f7a84c216b6c36027469d53668651c3e",
+                "on_sha256": "6f55fd6731f33613c51a65b24eac50628ae70659f0215eb8647b34b0256f7679"
+              },
+              "ranking-07": {
+                "off": 0.04,
+                "on": 0.5,
+                "off_sha256": "16a6ece623552da8747478f3efbcee629aeca085da497d1db36bb1742f7a72b9",
+                "on_sha256": "c729cbde1cf9e3e1d138317c49da065c0cec04d420038a4ee0b19cb5050c2773"
+              },
+              "ranking-08": {
+                "off": 0.05,
+                "on": 0.53,
+                "off_sha256": "5876d439788275b996244a42f08c555b049df64d5497ddf493a4f6f165b3d3a2",
+                "on_sha256": "ef76afab437e1de38e67779cd0880f84547751d27da15392498481bb337ee553"
+              },
+              "confirmation-01": {
+                "off": 0.06,
+                "on": 0.53,
+                "off_sha256": "0dce6da7cc1a353e85f2827f3fc5d60ec5c1d59a822200c3a4c597179b349c23",
+                "on_sha256": "808d9254245c1a8b2dcec64ad8f7324bca07fbb863e6c8a6b4a8f6fab640fcb8"
+              },
+              "confirmation-02": {
+                "off": 0.04,
+                "on": 0.48,
+                "off_sha256": "15540d71d870d47af00cc83748100f593b80f70c8fc165c73a70ca230cd14da2",
+                "on_sha256": "d79fa5ca4b9363d9286c8044c6286b95dd1d0964368a5df91183f26a8b06345e"
+              },
+              "confirmation-03": {
+                "off": 0.05,
+                "on": 0.18,
+                "off_sha256": "00f81eba277cd4496d20ba7eb7ad5a7da6c31a2a3b08f2f639ab84f4e7898102",
+                "on_sha256": "b406dfc7fff4cde2e8b913be1711c64a7171602a411adacf7f6ec02c5f3fa6cb"
+              },
+              "confirmation-04": {
+                "off": 0.06,
+                "on": 0.63,
+                "off_sha256": "30fd515e06578124dd033ac95b365d37759bb3d38d7fba96f248320f4b0c4e5c",
+                "on_sha256": "e3273435781bbd108639e05a62bcba8fc269c5336cc43701a95b605a1d990e84"
+              },
+              "confirmation-05": {
+                "off": 0.03,
+                "on": 0.54,
+                "off_sha256": "7a7368044d69e135f70ba4a3fdd340bf99871dd0a3d1b400128b84d6e54f8d48",
+                "on_sha256": "1059153daa425261051e12aaf5b816b7ec0257445c703260793a26ad91475516"
+              },
+              "confirmation-06": {
+                "off": 0.04,
+                "on": 0.33,
+                "off_sha256": "d4816f1c01214087fe138bf720a6a5fc2c09c1373f001a6d95293f1267d1376b",
+                "on_sha256": "e39d98338327adff2fd55164a96e37cd1802a227c841256318820749bc4daa0c"
+              },
+              "confirmation-07": {
+                "off": 0.05,
+                "on": 0.45,
+                "off_sha256": "55c0877125cd18c4b5e2edf7553adc85bd5c6d85f6acb7073d18927b7fa438a8",
+                "on_sha256": "45f8d7d32c24c4da661e2c1a274f32dfcaf9ff08f92edd29c609703f20c335f6"
+              },
+              "confirmation-08": {
+                "off": 0.05,
+                "on": 0.76,
+                "off_sha256": "f9d6c482cb47ed1318639cd9227046d773fc1be62f1868ea9dd766e20503f0c7",
+                "on_sha256": "d857967ac3965dda41199e83718b36133f26568eba394de6aadd00f8783ef4e1"
+              },
+              "confirmation-09": {
+                "off": 0.06,
+                "on": 0.65,
+                "off_sha256": "bb56793b03b231f43b6a45fb22d68ae405efd8a79898d7198c36a64092b9bc8c",
+                "on_sha256": "cad907a1993f16e941f0ce5ecd1a8017d0e3eed2d70f70d13f797813532172c6"
+              },
+              "confirmation-10": {
+                "off": 0.04,
+                "on": 0.43,
+                "off_sha256": "a5e3972c3f6389befdd1f0ece1a2739264d25a1ab0e7b818ba256e6edd759ba3",
+                "on_sha256": "2bdf6e91bc0bdcaa14060365b4a0be4f086cabb610f9800dc4b87f5aa359c44f"
+              },
+              "confirmation-11": {
+                "off": 0.04,
+                "on": 0.26,
+                "off_sha256": "b7a2936780c96aed8d3699ff86624b973c1ae5d72cf4989e917a635eb2b8f5ef",
+                "on_sha256": "1373d165eda5a09341e6e025ef99d4c53359c477810aab298b6d832aa90f18cb"
+              },
+              "confirmation-12": {
+                "off": 0.12,
+                "on": 0.31,
+                "off_sha256": "cb71482800e8d9df8d3186b616ca121cab48e810f441ba58f78047b9864afd68",
+                "on_sha256": "cd80cd7a7eea54a42e7dc809333ee3ca4779c2322f00b4588ed49b963b595f9d"
+              },
+              "confirmation-13": {
+                "off": 0.05,
+                "on": 0.31,
+                "off_sha256": "a8dde253e054a69cd581bceded7bf1774c15c02ca1e6734004a11321ead65260",
+                "on_sha256": "4281224233fd42f6bd988c7a5ce1b209ff3221fff48762b9d40eefe229e8bc5d"
+              },
+              "confirmation-14": {
+                "off": 0.08,
+                "on": 0.25,
+                "off_sha256": "4ae394f81cd666916628e9a75fec108633c9a6f269c55c8bc460d38ab05a9056",
+                "on_sha256": "b311505034601d93a6793cb772b1a46ac565de24d1bed414453ea8618923cff1"
+              },
+              "confirmation-15": {
+                "off": 0.05,
+                "on": 0.6,
+                "off_sha256": "b715c6d3e39ba623e4c9d2200c5d909f722bd3d4c5045e5a2a2b741ac75d0dea",
+                "on_sha256": "f7d581c7ccf14e86ddc508ca0ae9228332ab2fea9232bd85fe92248520cac8f3"
+              },
+              "confirmation-16": {
+                "off": 0.04,
+                "on": 0.1,
+                "off_sha256": "38910c343af7a98431897aa101eb3e08903f5a01257115685b8bc195f5463512",
+                "on_sha256": "41056571a0b16adf7acdb5a4bb28e849a7ee9ddee45554feb7ba313af1bb3546"
+              }
+            }
+          }
+        }
+      },
       "challenger": {
         "role": "challenger",
         "recipe": [
@@ -4337,6 +5203,148 @@
     }
   },
   "paired_comparisons": {
+    "gmix": {
+      "stained-glass": {
+        "unit": {
+          "gain": -20.416666666666668,
+          "observed": 24,
+          "expected": 24,
+          "higher": 8,
+          "tied": 0,
+          "lower": 16,
+          "scenes": {
+            "ranking-01": -19.0,
+            "ranking-02": 6.000000000000005,
+            "ranking-03": -47.0,
+            "ranking-04": -38.0,
+            "ranking-05": -35.0,
+            "ranking-06": 5.000000000000004,
+            "ranking-07": -23.0,
+            "ranking-08": -43.0,
+            "confirmation-01": -18.0,
+            "confirmation-02": -31.999999999999996,
+            "confirmation-03": 1.0000000000000009,
+            "confirmation-04": -35.0,
+            "confirmation-05": 2.0000000000000018,
+            "confirmation-06": 3.0000000000000027,
+            "confirmation-07": -31.999999999999996,
+            "confirmation-08": -73.0,
+            "confirmation-09": 4.0000000000000036,
+            "confirmation-10": -2.0000000000000018,
+            "confirmation-11": -43.00000000000001,
+            "confirmation-12": -41.99999999999999,
+            "confirmation-13": 23.0,
+            "confirmation-14": -50.0,
+            "confirmation-15": 2.9999999999999916,
+            "confirmation-16": -5.0
+          }
+        },
+        "selected": {
+          "gain": 26.333333333333332,
+          "observed": 24,
+          "expected": 24,
+          "higher": 22,
+          "tied": 0,
+          "lower": 2,
+          "scenes": {
+            "ranking-01": 42.0,
+            "ranking-02": -12.0,
+            "ranking-03": 26.0,
+            "ranking-04": 10.000000000000004,
+            "ranking-05": 49.0,
+            "ranking-06": 12.0,
+            "ranking-07": 21.999999999999996,
+            "ranking-08": 28.000000000000004,
+            "confirmation-01": 25.0,
+            "confirmation-02": 12.0,
+            "confirmation-03": 41.0,
+            "confirmation-04": 12.0,
+            "confirmation-05": 24.0,
+            "confirmation-06": 20.0,
+            "confirmation-07": 11.999999999999995,
+            "confirmation-08": 5.000000000000004,
+            "confirmation-09": 13.0,
+            "confirmation-10": 33.0,
+            "confirmation-11": 50.0,
+            "confirmation-12": 30.0,
+            "confirmation-13": 42.0,
+            "confirmation-14": 61.0,
+            "confirmation-15": -2.0000000000000018,
+            "confirmation-16": 77.0
+          }
+        }
+      },
+      "gravity-reversal": {
+        "unit": {
+          "gain": 1.3333333333333328,
+          "observed": 24,
+          "expected": 24,
+          "higher": 15,
+          "tied": 2,
+          "lower": 7,
+          "scenes": {
+            "ranking-01": 12.0,
+            "ranking-02": 9.999999999999998,
+            "ranking-03": -31.0,
+            "ranking-04": 16.999999999999993,
+            "ranking-05": -5.000000000000004,
+            "ranking-06": 12.0,
+            "ranking-07": -1.0000000000000009,
+            "ranking-08": 10.999999999999998,
+            "confirmation-01": -10.999999999999998,
+            "confirmation-02": 5.000000000000004,
+            "confirmation-03": 0.0,
+            "confirmation-04": 17.000000000000004,
+            "confirmation-05": 7.000000000000006,
+            "confirmation-06": 14.000000000000002,
+            "confirmation-07": 6.999999999999995,
+            "confirmation-08": 43.99999999999999,
+            "confirmation-09": 0.0,
+            "confirmation-10": 1.0000000000000002,
+            "confirmation-11": 4.999999999999993,
+            "confirmation-12": -7.9999999999999964,
+            "confirmation-13": -65.0,
+            "confirmation-14": -17.000000000000004,
+            "confirmation-15": 7.000000000000006,
+            "confirmation-16": 1.0000000000000009
+          }
+        },
+        "selected": {
+          "gain": 10.791666666666666,
+          "observed": 24,
+          "expected": 24,
+          "higher": 16,
+          "tied": 0,
+          "lower": 8,
+          "scenes": {
+            "ranking-01": 17.000000000000004,
+            "ranking-02": 18.000000000000004,
+            "ranking-03": 64.0,
+            "ranking-04": 34.0,
+            "ranking-05": 4.0000000000000036,
+            "ranking-06": -6.999999999999995,
+            "ranking-07": -14.999999999999996,
+            "ranking-08": 21.999999999999996,
+            "confirmation-01": -3.0000000000000027,
+            "confirmation-02": -13.0,
+            "confirmation-03": 43.0,
+            "confirmation-04": 14.000000000000002,
+            "confirmation-05": 10.000000000000009,
+            "confirmation-06": 13.0,
+            "confirmation-07": -4.999999999999993,
+            "confirmation-08": 35.0,
+            "confirmation-09": 3.9999999999999925,
+            "confirmation-10": 1.0000000000000002,
+            "confirmation-11": -19.000000000000007,
+            "confirmation-12": -1.0000000000000009,
+            "confirmation-13": 24.0,
+            "confirmation-14": -14.000000000000002,
+            "confirmation-15": 21.000000000000007,
+            "confirmation-16": 12.0
+          }
+        }
+      }
+    },
     "challenger": {
       "stained-glass": {
         "unit": {
@@ -4475,78 +5483,6 @@
             "confirmation-14": 23.0,
             "confirmation-15": -0.9999999999999898,
             "confirmation-16": 6.000000000000005
-          }
-        }
-      }
-    },
-    "gmix": {
-      "gravity-reversal": {
-        "unit": {
-          "gain": 1.3333333333333328,
-          "observed": 24,
-          "expected": 24,
-          "higher": 15,
-          "tied": 2,
-          "lower": 7,
-          "scenes": {
-            "ranking-01": 12.0,
-            "ranking-02": 9.999999999999998,
-            "ranking-03": -31.0,
-            "ranking-04": 16.999999999999993,
-            "ranking-05": -5.000000000000004,
-            "ranking-06": 12.0,
-            "ranking-07": -1.0000000000000009,
-            "ranking-08": 10.999999999999998,
-            "confirmation-01": -10.999999999999998,
-            "confirmation-02": 5.000000000000004,
-            "confirmation-03": 0.0,
-            "confirmation-04": 17.000000000000004,
-            "confirmation-05": 7.000000000000006,
-            "confirmation-06": 14.000000000000002,
-            "confirmation-07": 6.999999999999995,
-            "confirmation-08": 43.99999999999999,
-            "confirmation-09": 0.0,
-            "confirmation-10": 1.0000000000000002,
-            "confirmation-11": 4.999999999999993,
-            "confirmation-12": -7.9999999999999964,
-            "confirmation-13": -65.0,
-            "confirmation-14": -17.000000000000004,
-            "confirmation-15": 7.000000000000006,
-            "confirmation-16": 1.0000000000000009
-          }
-        },
-        "selected": {
-          "gain": 10.791666666666666,
-          "observed": 24,
-          "expected": 24,
-          "higher": 16,
-          "tied": 0,
-          "lower": 8,
-          "scenes": {
-            "ranking-01": 17.000000000000004,
-            "ranking-02": 18.000000000000004,
-            "ranking-03": 64.0,
-            "ranking-04": 34.0,
-            "ranking-05": 4.0000000000000036,
-            "ranking-06": -6.999999999999995,
-            "ranking-07": -14.999999999999996,
-            "ranking-08": 21.999999999999996,
-            "confirmation-01": -3.0000000000000027,
-            "confirmation-02": -13.0,
-            "confirmation-03": 43.0,
-            "confirmation-04": 14.000000000000002,
-            "confirmation-05": 10.000000000000009,
-            "confirmation-06": 13.0,
-            "confirmation-07": -4.999999999999993,
-            "confirmation-08": 35.0,
-            "confirmation-09": 3.9999999999999925,
-            "confirmation-10": 1.0000000000000002,
-            "confirmation-11": -19.000000000000007,
-            "confirmation-12": -1.0000000000000009,
-            "confirmation-13": 24.0,
-            "confirmation-14": -14.000000000000002,
-            "confirmation-15": 21.000000000000007,
-            "confirmation-16": 12.0
           }
         }
       }
