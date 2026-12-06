@@ -59,7 +59,7 @@
       "status": "failed",
       "reported_step": 0,
       "error_sha256": "aa7711d643937d0bd84599c73b7414d71f1da556673867fe61880720ef4268af",
-      "failure_class": "job_error",
+      "failure_class": "held_out_integrity_rejection",
       "raw_sha256": "d3a7bfdc069d1043c3737fd1b33bf9d0662f6a9ca09819a5f3303ee0404c199e",
       "fit_attempt": 1,
       "native_stability": {
@@ -74,8 +74,75 @@
           "challenger_arm_mean": null,
           "matched_effect_gain_difference": 0.30125,
           "matched_count": 4,
-          "matched_gains_count": 2
+          "matched_gains_count": 2,
+          "incumbent_prompt_count": 4,
+          "incumbent_intact_count": 4,
+          "incumbent_strength": 1.25,
+          "challenger_prompt_count": 4,
+          "challenger_intact_count": 2,
+          "challenger_strength": 3.03125
+        },
+        "fixed_strength_one": {
+          "incumbent_arm_mean": 0.018124999999999995,
+          "challenger_arm_mean": 0.27125,
+          "matched_effect_gain_difference": 0.25312500000000004,
+          "matched_count": 4,
+          "matched_gains_count": 4,
+          "incumbent_prompt_count": 4,
+          "incumbent_intact_count": 4,
+          "incumbent_strength": 1.0,
+          "challenger_prompt_count": 4,
+          "challenger_intact_count": 4,
+          "challenger_strength": 1.0
+        },
+        "selected_ranking": {
+          "incumbent_arm_mean": 0.07749999999999999,
+          "challenger_arm_mean": 0.67625,
+          "matched_effect_gain_difference": 0.59875,
+          "matched_count": 4,
+          "matched_gains_count": 4,
+          "incumbent_prompt_count": 4,
+          "incumbent_intact_count": 4,
+          "incumbent_strength": 1.25,
+          "challenger_prompt_count": 4,
+          "challenger_intact_count": 4,
+          "challenger_strength": 3.03125
+        },
+        "selected_confirmation": {
+          "incumbent_arm_mean": 0.11750000000000001,
+          "challenger_arm_mean": null,
+          "matched_effect_gain_difference": 0.30125,
+          "matched_count": 4,
+          "matched_gains_count": 2,
+          "incumbent_prompt_count": 4,
+          "incumbent_intact_count": 4,
+          "incumbent_strength": 1.25,
+          "challenger_prompt_count": 4,
+          "challenger_intact_count": 2,
+          "challenger_strength": 3.03125
         }
+      },
+      "initial_failure_class": "job_error",
+      "selected_confirmation_integrity": {
+        "challenger": {
+          "strength": 3.03125,
+          "prompts": 4,
+          "intact": 2,
+          "broken": 2,
+          "missing": 0,
+          "status": "failed",
+          "confirmation_sha256": "6db35950b07a36c1407f61e607183c04b8ccb1adaf4c92843452a4368992c4f5"
+        },
+        "incumbent": {
+          "strength": 1.25,
+          "prompts": 4,
+          "intact": 4,
+          "broken": 0,
+          "missing": 0,
+          "status": "measured",
+          "confirmation_sha256": "20514214dbcde042f6fb6cf3dbf03f793e2c3b89d31a09231673f025d412fa67"
+        },
+        "matched_prompts": 4
       }
     }
   ]
