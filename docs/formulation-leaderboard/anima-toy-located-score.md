@@ -1240,6 +1240,21 @@ Rates meeting the paired qualification under both seed settings in both model fa
 
 [Matched native receipts, registered criteria and all per-backbone scores](anima-ten-step-studio-fit-seed.json)
 
+## Learning which neutral caption tokens carry the effect
+
+A shared key with 16 trainable values lets the generator scale each caption token’s edit from its own neutral content. The control computes the same weights using unrelated neutral captions. The original caption gate, particle branch, two frozen forwards and single output gain are shared. All methods train adversarially at the Studio fit seed on the same 16 teacher trajectories.
+
+| Panel | Generator | New layout mean | New layouts at unit strength | Variable token | Original three effects |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Development, Cosmos | Fixed 2× | 67.06 | 62.47 | 48.29 | 48.00 |
+| Development, Cosmos | Fixed 4× | 64.51 | 61.87 | 36.94 | 49.85 |
+| Development, Cosmos | Own-caption token weights | 66.59 | 60.80 | 49.86 | 47.53 |
+| Development, Cosmos | Unrelated-caption token weights | 65.70 | 59.62 | 47.61 | 47.72 |
+
+Own-caption token weights fell short of the registered development threshold.
+
+[Fit receipts, neutral-only conditioner identities and held-out results](anima-content-dependent-token-weights.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
