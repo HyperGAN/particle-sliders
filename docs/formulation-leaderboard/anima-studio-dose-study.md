@@ -16,6 +16,9 @@ Scores are mean held-out ON minus OFF judge ratings in percentage points. Each r
 |---|---|---:|---:|---:|---:|---:|---|---:|---|---:|
 | Stained glass | Paired W128 | 1.83 | 31.00 | 14.42 | 64.96 | 1.65 | searched | 64.96 | unmeasured | 80.1 |
 | Stained glass | Paired W512 | 1.96 | 22.17 | 31.83 | 60.50 | 2.29 | searched | 60.50 | failed | 285.5 |
+| Gravity reversal | Paired W128 | 13.00 | 59.92 | 42.58 | 67.92 | 1.59 | searched | 67.92 | failed | 661.4 |
+| Gravity reversal | Pooled gmix | 27.79 | 58.58 | 21.92 | 57.12 | 0.88 | searched | 57.12 | unmeasured | 406.1 |
+| Gravity reversal | Paired W512 | 15.92 | 54.46 | 16.92 | 54.29 | 1.12 | searched | 54.29 | unmeasured | 339.9 |
 
 [Per-scene ratings, matched inputs, update schedules and weight hashes](anima-studio-dose-results.json)
 
@@ -27,7 +30,15 @@ A positive difference favors paired W128. The scene counts show how often its OF
 |---|---|---|---:|---:|---:|
 | Stained glass | Paired W512 | 1.0 | +8.83 | 24/24 | 19 / 1 / 4 |
 | Stained glass | Paired W512 | Selected | +4.46 | 24/24 | 17 / 0 / 7 |
+| Gravity reversal | Paired W512 | 1.0 | +5.46 | 24/24 | 13 / 3 / 8 |
+| Gravity reversal | Paired W512 | Selected | +13.62 | 24/24 | 16 / 0 / 8 |
+| Gravity reversal | Pooled gmix | 1.0 | +1.33 | 24/24 | 15 / 2 / 7 |
+| Gravity reversal | Pooled gmix | Selected | +10.79 | 24/24 | 16 / 0 / 8 |
 
-At dial 1.0, paired W128 minus Paired W512 averaged +8.83 points with equal weight per effect (1/3 effects scored). The mean excludes gravity reversal, bad intent because complete paired ratings are unavailable.
+At dial 1.0, paired W128 minus Paired W512 averaged +7.15 points with equal weight per effect (2/3 effects scored). The mean excludes bad intent because complete paired ratings are unavailable.
 
-At individually selected strengths, paired W128 minus Paired W512 averaged +4.46 points with equal weight per effect (1/3 effects scored). The mean excludes gravity reversal, bad intent because complete paired ratings are unavailable.
+At individually selected strengths, paired W128 minus Paired W512 averaged +9.04 points with equal weight per effect (2/3 effects scored). The mean excludes bad intent because complete paired ratings are unavailable.
+
+At dial 1.0, paired W128 minus Pooled gmix averaged +1.33 points with equal weight per effect (1/3 effects scored). The mean excludes stained glass, bad intent because complete paired ratings are unavailable.
+
+At individually selected strengths, paired W128 minus Pooled gmix averaged +10.79 points with equal weight per effect (1/3 effects scored). The mean excludes stained glass, bad intent because complete paired ratings are unavailable.
