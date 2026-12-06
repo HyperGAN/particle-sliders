@@ -1330,6 +1330,35 @@ The fresh models use new weights and new training and held-out scenes. The origi
 
 [Training-only choices, selected RAWs and input fingerprints](anima-caption-layout-rate-policy.json)
 
+## When the teacher changes the field directly
+
+Here the positive teacher receives the same neutral caption. It either adds a fixed bias at every location in the first velocity channel or blends the second velocity channel into the first. On the training scenes each operator was scaled to match the original broad caption edit’s endpoint RMS within 2.5%. Every arm saw the same 16 positive and neutral trajectories, used the same 448-update budget and fit seed, and selected a strength on separate calibration scenes.
+
+| Backbone | Teacher | Method | Held-out score | Nominal score | Gain over shipped | Paired model wins |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Cosmos | Broad caption edit | Shipped paired base | 52.65 | 46.01 | — | — |
+| Cosmos | Broad caption edit | Grid-free 2× | 67.01 | 60.56 | +14.36 | 5/5 |
+| Cosmos | Broad caption edit | Grid-free 4× | 71.15 | 66.02 | +18.50 | 5/5 |
+| Cosmos | Velocity bias | Shipped paired base | 61.03 | 61.03 | — | — |
+| Cosmos | Velocity bias | Grid-free 2× | 59.61 | 59.61 | -1.41 | 1/5 |
+| Cosmos | Velocity bias | Grid-free 4× | 59.60 | 59.60 | -1.42 | 1/5 |
+| Cosmos | Velocity channel mix | Shipped paired base | 15.37 | 6.35 | — | — |
+| Cosmos | Velocity channel mix | Grid-free 2× | 10.86 | 9.60 | -4.50 | 0/5 |
+| Cosmos | Velocity channel mix | Grid-free 4× | 21.79 | 19.30 | +6.42 | 4/5 |
+| Conditional U-Net | Broad caption edit | Shipped paired base | 57.42 | 46.76 | — | — |
+| Conditional U-Net | Broad caption edit | Grid-free 2× | 73.64 | 70.69 | +16.22 | 5/5 |
+| Conditional U-Net | Broad caption edit | Grid-free 4× | 79.36 | 76.06 | +21.94 | 5/5 |
+| Conditional U-Net | Velocity bias | Shipped paired base | 46.37 | 43.81 | — | — |
+| Conditional U-Net | Velocity bias | Grid-free 2× | 44.15 | 40.53 | -2.21 | 1/5 |
+| Conditional U-Net | Velocity bias | Grid-free 4× | 43.99 | 41.09 | -2.38 | 2/5 |
+| Conditional U-Net | Velocity channel mix | Shipped paired base | 8.94 | 9.13 | — | — |
+| Conditional U-Net | Velocity channel mix | Grid-free 2× | 9.44 | 8.63 | +0.50 | 4/5 |
+| Conditional U-Net | Velocity channel mix | Grid-free 4× | 9.19 | 8.32 | +0.25 | 4/5 |
+
+Neither rate beat the shipped base by the registered criterion on both direct-field effects in both network families.
+
+[Teacher definitions, training magnitudes, native RAWs and individual measurements](anima-off-caption-field-teachers.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
