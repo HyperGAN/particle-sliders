@@ -477,6 +477,20 @@ Neither crossed recipe cleared the advancement rule on the development backbones
 
 [Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/120) · [Per-fit measurements and initialization checks](anima-toy-portable-critic.json)
 
+## Can the effect transfer without a learned spatial mask?
+
+Three new development backbones received the same scenes, targets, 448 stock updates, and held-out dial evaluation. The three projection-adapter arms used the same paired MLP critic. The complete Anima challenger used a caption displacement, a spatial mask and a quadratic critic.
+
+| Configuration | Constant | Caption-dependent strength | Localized | Mean |
+| --- | ---: | ---: | ---: | ---: |
+| Projection adapter, fixed 0.15 | 51.54 | 46.21 | 20.38 | 39.38 |
+| Projection adapter, fixed low noise | 52.77 | 46.61 | 20.54 | 39.97 |
+| Projection adapter, noise from training edits | 52.83 | 46.55 | 20.34 | 39.91 |
+| Selected full challenger, noise from training edits | 57.77 | 51.24 | 21.75 | 43.59 |
+
+The mask-free arm did not meet the predeclared qualification rule. [Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/119) · [Individual readings and provenance](anima-mask-free-noise-comparison.json)
+
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
