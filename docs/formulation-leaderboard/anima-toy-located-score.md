@@ -146,6 +146,29 @@ Three archived W128 critics had already trained alongside their generators for 4
 
 The trained critic supplied a learnable location signal on two backbones. On the third, it did worse than the unrelated-reference control even though the field-MSE diagnostic recovered every held-out quadrant. This separates unreliable critic guidance on that backbone from a generator that fails to use available guidance on the other two. These frozen-model readouts measure the critic’s score gradient. Qualification still requires fresh adversarial training and the held-out slider transition score. [Diagnostic implementation](https://github.com/HyperGAN/anima-particle-sliders/pull/97) · [Results and verification hashes](anima-toy-mask-credit.json)
 
+## Do the critic and the generator use the same scale for the edit?
+
+Three fresh one-step fits use the same shared generator, quadratic critic, quadrant training batch and physical noise of 0.15 on seed 41009. Changing engine units preserves the physical candidates and initial critic scores within 1e-6. The gradient of the generator loss through the fake critic logits stays nearly unchanged in physical units. A separate gradient path grows as the response unit gets smaller. The final column measures the actual shared-displacement update against the parameter-space direction that would correct that batch.
+
+| Response unit | Through-logit gradient norm in physical units | Other gradient norm in physical units | Through-logit / total field gradient norm | Actual displacement update alignment |
+|---:|---:|---:|---:|---:|
+| 0.0329 | 0.00354 | 0.56645 | 0.006 | 0.470 |
+| 1.0000 | 0.00354 | 0.01862 | 0.180 | 0.523 |
+| 10.0000 | 0.00344 | 0.00186 | 0.805 | 0.599 |
+
+The through-logit / total column is a ratio of vector norms. The two components can point in different directions. Replaying the smallest and largest units without the loss observer reproduced every RAW generator and critic tensor and the held-out score exactly. These single-update measurements establish a change in the source of the gradient. The full fits test whether that change helps place the effect. [Matched response-unit experiment](https://github.com/HyperGAN/anima-particle-sliders/pull/100) · [High-unit comparison](https://github.com/HyperGAN/anima-particle-sliders/pull/103)
+
+## How much spatial edit can four neutral-caption probes express?
+
+Four fixed orthogonal perturbations of the neutral caption produce four native fields. A least-squares diagnostic measures the target edit energy those fields span on 64 calibration scenes, over eight native trajectory and timestep strata. Allowing coefficients to vary by site gave the following results on the quadrant task.
+
+| Backbone seed | Independent coefficients per site | Same coefficients across sites |
+|---:|---:|---:|
+| 53113 | 73.5% | 13.7% |
+| 53201 | 71.4% | 18.1% |
+
+The projection uses the calibration target to measure attainable energy. The fresh generator must learn coefficients from neutral captions through its adversarial updates. The full comparison keeps the four basis directions fixed and tests the location with matched spatially tied coefficients. [Diagnostic](https://github.com/HyperGAN/anima-particle-sliders/pull/101) · [Generator experiment](https://github.com/HyperGAN/anima-particle-sliders/pull/102) · [Measurements and verified receipts](anima-toy-native-units-and-basis.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
