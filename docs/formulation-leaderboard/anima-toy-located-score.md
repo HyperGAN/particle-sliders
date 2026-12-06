@@ -233,6 +233,19 @@ This diagnostic supplies the correct native caption edit, scene gain and spatial
 A separate physical multiplier gained 8.35 and 8.59 points on the quadrant effect, below the prespecified 15-point threshold for a dedicated adversarial run. On this grid, the two ideal-support witnesses both outperform the trained generator’s quadrant scores. Their privileged inputs make these reachability measurements. [Native witness code](https://github.com/HyperGAN/anima-particle-sliders/pull/109) · [Calibrated settings, held-out readings and proof hashes](anima-toy-mask-mass.json)
 
 
+## Do the strongest learned caption features carry the location signal?
+
+Each signed-caption generator trained for 448 stock adversarial updates. The ranked replay keeps a calibration-selected fraction of the spatial head’s learned feature influence. The caption edit and magnitude head stay fixed. The scale-only control keeps all features and calibrates temperature and dose. Five independent random rankings use the same support sizes and calibration budget. Each policy is scored on the same 128 held-out scenes per backbone.
+
+| Backbone | Trained | Scale and dose only | Ranked features | Random rankings, mean | Ranked features kept |
+|---:|---:|---:|---:|---:|---:|
+| 46301 | 30.00 | 31.26 | 33.84 | 31.26 | 2 |
+| 46411 | 28.74 | 31.55 | 32.91 | 31.55 | 2 |
+| 47101 | 33.01 | 34.22 | 35.19 | 34.22 | 3 |
+
+This frozen replay fell short of the three-backbone rule for a new adversarial training study. The rule requires a score of at least 60 and a margin of at least 15 over each control on every backbone. This is a development result on the quadrant effect. [Pruning and controls](https://github.com/HyperGAN/anima-particle-sliders/pull/110) · [Readouts, selections and hashes](anima-toy-location-feature-selection.json)
+
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
