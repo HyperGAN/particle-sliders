@@ -816,6 +816,16 @@ The requested effect is loose objects and droplets lifting upward in a suspended
 
 The calibrated difference (wide paired minus gmix) was -2.83 points, with a stratified paired scene interval of [-12.21, +5.67]. In four scenes chosen independently of these scores, both recipes produced visibly airborne objects in several full-strength images. One seated reading scene showed little levitation, and some stronger settings also removed the room or changed the table. A single still can leave the direction of movement ambiguous. [Paired evidence, dose curves and visual notes](anima-real-gravity-gmix-and-wide-paired.json)
 
+## Does a separate gain for each output channel improve the grid-free slider?
+
+Both generators have one global output-field gain. The challenger learns a separate relative gain for each native output channel. Each gain applies uniformly across all sites and frames. The paired quadratic critic, native noise and 2× generator learning rate are shared. All common RAW generator and critic tensors were identical after the first update.
+
+| Backbones | Single gain | Output channel gains | Calibrated difference | Nominal difference | Backbone wins for channel gains |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 3 development | 51.75 | 51.77 | +0.02 | -0.20 | 2/3 |
+
+The registered comparison retained the single-gain toy contender. [Source receipts and effect-specific changes](anima-output-channel-gain-comparison.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
