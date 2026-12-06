@@ -447,6 +447,18 @@ The base and caption challenger used the same fixtures and 1,024-update schedule
 
 Each fit supplied one field per scene for 16 training and 128 held-out scenes. The early toy ranking agrees with the real iris training fields at update 48. The real-slider verdict uses Studio's held-out dose evaluation. [Matched real measurements](https://github.com/HyperGAN/particle-sliders/pull/530) · [Toy replay code](https://github.com/HyperGAN/anima-particle-sliders/pull/126) · [Raw field statistics and weight hashes](anima-toy-effect-acquisition-448.json)
 
+## How does the mixed spatial contender rank with matched training exposure?
+
+All three arms used batch 2 and 448 stock adversarial updates on the same scenes and fields. The mixed spatial arm and full challenger also shared the training-derived noise. The paired product base retained its fixed 0.15. The earlier mixed spatial result used batch 8.
+
+| Split | Recipe | Constant | Caption-dependent strength | Localized | Mean |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Development | Mixed spatial | 51.87 | 46.71 | 20.12 | 39.57 |
+| Development | Transferred challenger | 57.77 | 51.24 | 21.75 | 43.59 |
+| Development | Paired base | 51.54 | 46.21 | 20.38 | 39.38 |
+
+The mixed spatial recipe did not meet the five-backbone toy qualification requirement. [Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/121) · [Per-fit readings and weight hashes](anima-toy-matched-spatial-contender.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
