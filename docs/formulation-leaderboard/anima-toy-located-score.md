@@ -1775,6 +1775,36 @@ The original paired-MSE benchmark favored SN (0.1117 versus 0.3670). The local-e
 
 [Full-precision paired scores and RAW hashes](anima-cycle28-cosmos-magnitude-confirmation.json) · [Three-seed local-effect screen](#does-the-cycle28-paired-critic-still-need-spectral-normalization-for-local-edits) · [Original paired-MSE benchmark](../FORMULATION_LEADERBOARD_PAIRED.md#matched-seeds) · [Registered confirmation](https://github.com/HyperGAN/anima-particle-sliders/blob/8e4a54b/research/paired-transfer/confirm_local_spectral.py)
 
+## Does an even generator feature recover magnitude-only edits?
+
+The previous affine neutral-response head learned signed saturation and gained less than one calibrated point over the scalar caption head on unsigned magnitude. Here all three arms use the same caption adapter, stock adversarial trainer and site-local affine readout. The candidate adds a zero-initialized matrix that mixes an even feature of each neutral output channel. The control adds the same number of coefficients with identical absolute feature values at every site and makes the extra feature odd. Both readouts use only the native neutral response.
+
+Each point is a half/full effect transition measured on 128 held-out scenes after a separate 64-scene panel chooses the dial. Each row averages three fresh frozen-model seeds after 448 stock updates per fit. The half/full transition has twice as much weight on full dose. Orthogonal scene integrity contributes up to ten percent. These all-region operators do not test localization.
+
+| Backbone | Synthetic edit | Affine | Extra odd feature | Extra even feature | Even minus odd, paired 95% interval |
+|---|---|---:|---:|---:|---:|
+| Cosmos DiT | Unsigned magnitude | 2.77 | 6.42 | 28.72 | +22.30 [+7.47, +37.12] |
+| Cosmos DiT | Signed saturation | 60.40 | 60.91 | 61.71 | +0.80 [-3.88, +5.48] |
+| Cosmos DiT | Cross-channel product | 17.64 | 20.51 | 41.00 | +20.49 [-18.98, +59.95] |
+| Conditional U-Net | Unsigned magnitude | 3.44 | 6.33 | 11.87 | +5.54 [-1.10, +12.17] |
+| Conditional U-Net | Signed saturation | 57.02 | 54.28 | 56.92 | +2.64 [-0.66, +5.95] |
+| Conditional U-Net | Cross-channel product | 11.10 | 11.64 | 15.20 | +3.56 [-8.99, +16.10] |
+
+For the primary magnitude edit, the split below shows how closely the requested effect tracks half and full dose and how much orthogonal scene structure is preserved. Each quantity ranges from zero to one. A nominal score uses dial 1 throughout.
+
+| Backbone | Head | Half transition | Full transition | Full integrity | Nominal score |
+|---|---|---:|---:|---:|---:|
+| Cosmos DiT | Affine | 0.036 | 0.024 | 0.930 | 2.35 |
+| Cosmos DiT | Odd | 0.074 | 0.060 | 0.932 | 6.15 |
+| Cosmos DiT | Even | 0.294 | 0.288 | 0.923 | 28.16 |
+| Conditional U-Net | Affine | 0.044 | 0.030 | 0.916 | 3.03 |
+| Conditional U-Net | Odd | 0.074 | 0.059 | 0.925 | 5.74 |
+| Conditional U-Net | Even | 0.130 | 0.115 | 0.927 | 11.61 |
+
+The even head **passed** the predeclared unsigned-magnitude test, which requires at least five mean points over both controls on each backbone and positive differences on every seed. It **passed** the signed retention threshold of at most two points below the affine mean on each backbone. It **missed** the same five-point gain criterion on the held-out cross-channel product. That third teacher multiplies responses from two channels and was frozen before the pilot. Each operator was independently fitted.
+
+54 of 54 registered confirmatory fits returned a calibrated score and reproduced their frozen zero-gain trajectories exactly. With three independent model seeds the paired t intervals are descriptive, and even three same-direction differences yield a two-sided exact sign-test p of 0.25. The native Anima and other product defaults were outside this study. The results file includes nominal-dial scores, half/full effect and integrity, registered sources, and the native RAW digest for every completed fit. [Measurements and native receipts](anima-even-neutral-generator.json) · [Registered design](https://github.com/HyperGAN/anima-particle-sliders/blob/38a3e1c049dc5137a5209b360a96602ff4c9f92f/research/paired-transfer/EVEN_NEUTRAL_HEAD.md)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
