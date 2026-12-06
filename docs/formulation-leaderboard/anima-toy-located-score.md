@@ -1529,6 +1529,29 @@ The frozen selector missed the registered cross-family criterion on these mixtur
 
 [Training-only decisions, component energy calibration, native fit identities and paired results](anima-mixed-caption-field-teachers.json)
 
+## Predicting which kind of slider can produce an edit
+
+Two small regressions used exactly the same 64 velocity targets from the sixteen Studio-style training scenes. One predicted the edit from how the frozen backbone responds to small changes in its caption. The other predicted it from the neutral output channels. Each fit on eight scenes and predicted the other eight. The better predictor selected a stock training recipe, and its regression weights were discarded.
+
+| Frozen backbone | Recipe or choice | Broad caption | Moving caption cue | Direct shear | 25% shear | 75% shear | Overall | Nominal |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Cosmos | Shipped base | 52.43 | 51.53 | 20.89 | 54.47 | 26.17 | 41.10 | 36.21 |
+| Cosmos | Grid-free 2× | 69.60 | 50.16 | 19.13 | 67.29 | 26.19 | 46.47 | 41.09 |
+| Cosmos | Grid-free 4× | 68.59 | 41.28 | 25.71 | 64.95 | 28.36 | 45.78 | 42.10 |
+| Cosmos | Affine head | 62.68 | 39.80 | 87.94 | 67.99 | 82.06 | 68.09 | 66.80 |
+| Cosmos | Compare both predictions | 69.60 | 43.78 | 87.94 | 67.29 | 82.06 | 70.13 | 66.58 |
+| Cosmos | Earlier 50% threshold | 66.90 | 50.16 | 87.94 | 68.48 | 82.06 | 71.11 | 66.99 |
+| U-Net | Shipped base | 67.78 | 65.90 | 10.69 | 64.32 | 21.85 | 46.11 | 39.79 |
+| U-Net | Grid-free 2× | 76.57 | 69.99 | 10.63 | 72.38 | 23.81 | 50.68 | 47.03 |
+| U-Net | Grid-free 4× | 80.40 | 69.71 | 9.47 | 73.69 | 20.88 | 50.83 | 47.58 |
+| U-Net | Affine head | 76.19 | 67.64 | 88.09 | 77.21 | 85.98 | 79.02 | 77.37 |
+| U-Net | Compare both predictions | 76.57 | 69.99 | 88.09 | 72.38 | 85.98 | 78.60 | 76.51 |
+| U-Net | Earlier 50% threshold | 76.57 | 69.99 | 88.09 | 75.37 | 85.98 | 79.20 | 77.65 |
+
+The selector fell short of the registered comparison across the two families. Each family included three independently seeded models. All five tasks received equal weight.
+
+[Frozen training decisions, per-model results and native fit receipts](anima-caption-field-prediction-choice.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
