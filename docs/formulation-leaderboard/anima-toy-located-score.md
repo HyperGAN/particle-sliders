@@ -521,6 +521,21 @@ The single-gain arms used generator learning rates of 0.00075, 0.0015 and 0.003.
 
 Single gain, 2× advanced to the fresh five-backbone comparison. [Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/127) · [Native receipts and qualification rules](anima-toy-grid-free-generator-rates-development.json)
 
+## Compare both generator rates with and without the spatial grid on 3 development backbones
+
+The 448-update fits shared the same scenes, frozen teacher fields, noise rule across the caption arms, stock optimizer schedule and batch size. Each backbone contributed three equally weighted effects to the primary score. Each rate factor applies only to the generator.
+
+| Recipe | Constant | Caption-dependent strength | Localized | Mean effect-transition score |
+| --- | ---: | ---: | ---: | ---: |
+| Learned grid, 2× | 71.42 | 60.92 | 23.45 | 51.93 |
+| Learned grid, 4× | 73.39 | 60.70 | 20.00 | 51.37 |
+| Single gain, 2× | 71.23 | 60.68 | 23.33 | 51.75 |
+| Single gain, 4× | 74.14 | 60.38 | 19.08 | 51.20 |
+| Learned grid, 1× | 57.77 | 51.24 | 21.75 | 43.59 |
+| Paired product base | 51.54 | 46.21 | 20.38 | 39.38 |
+
+The same factorial comparison continues on five fresh backbones. [Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/129) · [All native receipts and per-backbone scores](anima-toy-shape-rate-development.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
