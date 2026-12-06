@@ -187,6 +187,7 @@ At fixed physical noise of 0.15, the following matched 448-update quadrant fits 
 | Backbone | Unit 1, aligned | Unit 1, shuffled | Unit 10, aligned | Unit 10, shuffled |
 |---:|---:|---:|---:|---:|
 | 41009 | 21.41 | 21.27 | 21.88 | 21.37 |
+| 41017 | 22.62 | 22.64 | 22.78 | 22.64 |
 
 These are development-backbone results on the quadrant component. Qualification uses the mean of all three effect transitions on five fresh backbones. [High-unit experiment](https://github.com/HyperGAN/anima-particle-sliders/pull/103) · [Verified fit and replay records](anima-toy-spatial-followup.json)
 
