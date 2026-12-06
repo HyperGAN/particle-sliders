@@ -205,6 +205,18 @@ On the same quadrant fixture, we measured the stock generator loss during traini
 
 The edit-coordinate head passed the 64-step gate comparing its mean signed logit-gradient projection toward the field error with the site-shuffled control. Instrumented and plain runs gave identical RAW generator and critic tensors and identical held-out scores at every reported horizon. A cosine of one indicates the same direction. The direct share divides the residual norm by the sum of the residual and logit norms. The two components can have different directions. [Experiment and parity checks](https://github.com/HyperGAN/anima-particle-sliders/pull/99) · [Per-update observations and verified archives](anima-toy-live-loss.json)
 
+## Edit placement and strength on two held-out backbones
+
+Each signed-caption generator trained for 448 adversarial updates. The location intervention places its learned mask mass in the true quadrant, keeps its learned caption edit and selects a new dose on 64 independent calibration scenes. The direction intervention substitutes the true caption direction at the learned edit norm, keeps the learned mask and also recalibrates. Scores use the same 128 held-out scenes per backbone and the original half/full-dose metric.
+
+| Backbone | Learned quadrant correct | Trained slider | Reassigned masks | True location and recalibrated dose | True direction and recalibrated dose | Exact teacher |
+|---:|---:|---:|---:|---:|---:|---:|
+| 46301 | 98/128 | 30.00 | 19.93 | 61.18 | 31.71 | 100.00 |
+| 46411 | 107/128 | 28.74 | 21.19 | 56.58 | 31.37 | 100.00 |
+
+On both backbones the trained mask placed its largest share in the correct quadrant on most scenes, but only about 42% of the actual edit energy landed there. Correcting placement and recalibrating gained 31.18 and 27.84 points. These interventions use known teacher information and count as diagnostics. Qualification requires ordinary adversarial fits to average at least 95 across the three effects on five fresh backbones and beat matched controls. [Frozen replay code](https://github.com/HyperGAN/anima-particle-sliders/pull/106) · [Eight interventions, dials and artifact hashes](anima-toy-native-edit-components.json)
+
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
