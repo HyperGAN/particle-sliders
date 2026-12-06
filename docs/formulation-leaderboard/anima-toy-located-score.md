@@ -286,6 +286,9 @@ Compare arms within a cycle using the listed split and seeds. Diagnostic rows us
 | Neutral-centered quadratic critic | screen | absolute-quadratic (stock adversarial) | 1 | 44.69 | 39.75 | 18.31 | 34.25 |
 | Neutral-centered quadratic critic | screen | permuted-quadratic (stock adversarial) | 1 | 42.00 | 37.37 | 17.85 | 32.41 |
 | Neutral-centered quadratic critic | screen | shared-bilinear (stock adversarial) | 1 | 43.43 | 38.88 | 18.16 | 33.49 |
+| Uniform and competing spatial mask shares | screen | simplex-mix (stock adversarial) | 2 | — | — | 36.78 | 36.78 |
+| Uniform and competing spatial mask shares | screen | simplex-uniform (stock adversarial) | 2 | — | — | 18.98 | 18.98 |
+| Uniform and competing spatial mask shares | screen | factor-linear (stock adversarial) | 2 | — | — | 29.37 | 29.37 |
 | Generator learning rate | screen | step-control (stock adversarial) | 1 | 46.48 | — | — | 46.48 |
 | Generator learning rate | screen | step-g4 (stock adversarial) | 1 | 47.46 | — | — | 47.46 |
 
@@ -300,6 +303,8 @@ Noise and aligned reference. The solution criterion remains unmet.
 Sparse neutral-caption probes. The solution criterion remains unmet.
 Learned even and odd comparisons at low noise. The solution criterion remains unmet.
 Neutral-centered quadratic critic. The solution criterion remains unmet.
+Uniform and competing spatial mask shares. Both uniform controls initially failed the connectivity check before an optimizer update. The reruns removed inactive spatial parameters. Initial and corrected source hashes are in the records.
+Uniform and competing spatial mask shares. The solution criterion remains unmet.
 Generator learning rate. The solution criterion remains unmet.
 
 [All versioned scores, seed receipts, model hashes and decision rules](anima-toy-located-results.json)
