@@ -1182,6 +1182,21 @@ The shared neutral-conditioned pair score fell short of the registered developme
 
 [Registered comparisons, native weight identities and per-model scores](anima-relativistic-quadratic.json)
 
+## Relative size of the two learned caption edits
+
+The portable generator adds a directly learned caption displacement to the output of its constant-query particle branch. These fits changed the branch alpha from its original 8 to 2 or 32. Both terms participated in every trained slider. An initial direct-only pilot disconnected the particle bank and the stock trainer rejected it before the first update.
+
+| Panel | Recipe | Calibrated score | Nominal score | Routed / direct norm |
+| --- | --- | ---: | ---: | ---: |
+| Development, Cosmos | Original 2×, alpha 8 | 51.52 | 47.46 | 3.93 |
+| Development, Cosmos | Original 4×, alpha 8 | 50.23 | 49.04 | 4.58 |
+| Development, Cosmos | 2×, alpha 2 | 47.59 | 41.48 | 1.82 |
+| Development, Cosmos | 2×, alpha 32 | 50.79 | 49.63 | 8.81 |
+
+Neither scale reached the development threshold.
+
+[Registered scores, paired weights and measured component norms](anima-caption-routed-scale.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
