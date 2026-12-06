@@ -1027,6 +1027,21 @@ The score measures the requested OFF-to-half and OFF-to-full transition. A confi
 
 [Registration, native replay checks, run receipts and individual results](anima-studio-trajectory-toy.json)
 
+## Local gain from the network’s own predicted edit
+
+This diagnostic used the same frozen 2× slider for each of nine backbone–effect combinations. A local multiplier used the channel-averaged energy of the change between the neutral and edited predictions. Two parameters were fitted to the original sixteen training scenes. Each method’s dial was calibrated on separate scenes. The shifted control moved the same feature to different sites.
+
+| Output multiplier | Calibrated score | Nominal score | Broad | Context-dependent | Localized |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original RAW | 51.52 | 47.46 | 72.12 | 60.19 | 22.24 |
+| Fitted constant | 51.60 | 48.05 | 72.33 | 60.61 | 21.86 |
+| Generated magnitude | 51.12 | 47.49 | 71.82 | 60.11 | 21.42 |
+| Shifted magnitude | 51.37 | 47.84 | 72.22 | 60.31 | 21.59 |
+
+The readout fell short of the registered threshold for testing an adversarially trained version.
+
+[Registered criteria, training-field fits, RAW receipts and calibrated scores](anima-generated-magnitude-headroom.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
