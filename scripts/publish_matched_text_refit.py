@@ -22,6 +22,11 @@ STATUS = {"completed", "failed", "cancelled", "diverged"}
 ARMS = ("incumbent", "challenger")
 WORKER_SIGTERM = "Local worker exited signal: 15 (SIGTERM) without a result"
 WORKER_SIGTERM_SHA256 = hashlib.sha256(WORKER_SIGTERM.encode()).hexdigest()
+INTEGRITY_REJECTION = "The selected text slider failed held-out response integrity"
+FAILURE_HASHES = {
+    "service_interrupted": WORKER_SIGTERM_SHA256,
+    "held_out_integrity_rejection": hashlib.sha256(INTEGRITY_REJECTION.encode()).hexdigest(),
+}
 
 
 def require(condition, message):
@@ -105,6 +110,38 @@ def checked_fit(root, plan):
     return raw_sha
 
 
+def confirmation_counts(root, raw):
+    """Bind the selected held-out readings to this RAW and its native fit receipt."""
+    result = read(root / "confirmation.json")
+    selected = read(root / "confirmation-selection.json")
+    fit = read(root / "fit-complete.json")
+    encoded = json.dumps(fit, sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode()
+    require(fit["raw_sha256"] == selected["raw_sha256"] == raw and
+            selected["fit_sha256"] == result["fit_sha256"] == hashlib.sha256(encoded).hexdigest() and
+            number(result["alpha"]) and result["alpha"] == selected["alpha"] and
+            result["schedule"] == selected["schedule"], "Confirmation belongs to a different fit or selection")
+    rows = result["pairs"]
+    prompts = {row["prompt"] for row in rows}
+    require(len(prompts) == len(rows) == len(selected["prompts"]) > 0 and
+            prompts <= set(selected["prompts"] + selected["reserve"]), "Invalid native confirmation membership")
+    counts = {"strength": result["alpha"], "prompts": len(rows), "intact": 0, "broken": 0, "missing": 0}
+    for row in rows:
+        score = row["on_score"]
+        if score is None:
+            counts["missing"] += 1
+            require(row["intact"] is False, "Missing held-out reading labeled intact")
+        else:
+            broken = score["broken"]
+            require(number(broken) and 0 <= broken <= 1 and row["intact"] is (broken < 0.5),
+                    "Inconsistent measured integrity reading")
+            counts["broken" if broken >= 0.5 else "intact"] += 1
+    status = "failed" if counts["broken"] else "unmeasured" if counts["missing"] else "measured"
+    require(result["status"] == status and result["intact"] is (status == "measured"),
+            "Held-out confirmation status disagrees with its readings")
+    counts.update(status=status, confirmation_sha256=digest(root / "confirmation.json"))
+    return counts, prompts
+
+
 def app_panels(source):
     """Studio ranking and confirmation stay separate from the independently frozen panel."""
     result = {}
@@ -117,6 +154,16 @@ def app_panels(source):
                 count(row["matched_count"]) and count(row["matched_gains_count"]) and
                 row["matched_gains_count"] <= row["matched_count"], "Invalid Studio comparison summary")
         result[key] = {k: row[k] for k in (*sums, "matched_count", "matched_gains_count")}
+        for arm in ARMS:
+            total, intact, strength = (f"{arm}_{field}" for field in ("prompt_count", "intact_count", "strength"))
+            if total in row or intact in row:
+                require(count(row.get(total)) and count(row.get(intact)) and
+                        row["matched_count"] <= row[total] and row["matched_gains_count"] <= row[intact] <= row[total],
+                        "Invalid Studio intact/prompt counts")
+                result[key].update({total: row[total], intact: row[intact]})
+            if strength in row:
+                require(number(row[strength]), "Invalid Studio comparison strength")
+                result[key][strength] = row[strength]
     require(result, "Studio comparison has no publishable matched panel")
     return result
 
@@ -181,17 +228,30 @@ def terminal_record(registration, args):
                                         "out_of_memory" if "out of memory" in error.lower() else
                                         "nonfinite" if re.search("non.?finite|diverg|\\bnan\\b", error, re.I) else
                                         "job_error")
-    if (job["status"] != "completed" or "terminal_fit_issue" in outcome) and not (
-            args.panel or args.app_comparison or args.fit_dir):
-        return outcome
     # A resumed Studio attempt may select and publish a fit saved by an earlier attempt.
     fit_dir = args.fit_dir or RUNS / job_id / str(attempt) / "fit"
+    check_rejection = (job["status"] == "failed" and job.get("error") == INTEGRITY_REJECTION and
+                       "terminal_fit_issue" not in outcome and (fit_dir / "confirmation.json").is_file() and
+                       (fit_dir / "confirmation-selection.json").is_file() and (fit_dir / "fit-complete.json").is_file())
+    if (job["status"] != "completed" or "terminal_fit_issue" in outcome) and not (
+            args.panel or args.app_comparison or args.fit_dir or check_rejection):
+        return outcome
     fit_attempt = attempt
     if fit_dir.name == "fit" and fit_dir.parent.name.isdecimal():
         fit_attempt = int(fit_dir.parent.name)
         require(fit_dir.parent.parent.name == job_id and 0 < fit_attempt <= attempt, "Wrong native fit lineage")
     raw = checked_fit(fit_dir, registration)
     outcome.update(raw_sha256=raw, fit_attempt=fit_attempt)
+    if check_rejection:
+        challenger, prompts = confirmation_counts(fit_dir, raw)
+        if challenger["broken"]:
+            outcome["failure_class"] = "held_out_integrity_rejection"
+            evidence = {"challenger": challenger}
+            incumbent_dir = RUNS / registration["source_job"] / str(registration["source_attempt"]) / "fit"
+            if (incumbent_dir / "confirmation.json").is_file():
+                incumbent, original_prompts = confirmation_counts(incumbent_dir, registration["source_raw_sha256"])
+                evidence.update(incumbent=incumbent, matched_prompts=len(original_prompts & prompts))
+            outcome["selected_confirmation_integrity"] = evidence
     if args.panel:
         outcome["independent_panel"] = public_panel(read(args.panel), registration, raw, job_id=job_id, attempt=fit_attempt)
     if args.app_comparison:
@@ -216,10 +276,29 @@ def add_outcome(report, entry):
     else:
         for key, value in entry.items():
             if key in old and old[key] != value:
-                if key == "failure_class" and old[key] == "job_error" and value == "service_interrupted":
-                    require(old.get("error_sha256") == entry.get("error_sha256") == WORKER_SIGTERM_SHA256,
+                if key == "failure_class" and "job_error" in (old[key], value):
+                    refined = value if old[key] == "job_error" else old[key]
+                    require(refined in FAILURE_HASHES and
+                            old.get("error_sha256") == entry.get("error_sha256") == FAILURE_HASHES[refined],
                             "Terminal error identity changed")
+                    if value == "job_error":
+                        continue
+                    if refined == "held_out_integrity_rejection":
+                        require(entry.get("selected_confirmation_integrity", {}).get("challenger", {}).get("broken", 0) > 0,
+                                "No measured broken held-out reading")
                     old["initial_failure_class"] = old[key]
+                elif key == "selected_confirmation_integrity":
+                    require(all(old[key][field] == v for field, v in value.items() if field in old[key]),
+                            "Existing held-out integrity readings changed")
+                    old[key].update(value)
+                    continue
+                elif key == "studio_panels":
+                    for panel, fields in value.items():
+                        saved = old[key].setdefault(panel, {})
+                        require(all(saved[field] == v for field, v in fields.items() if field in saved),
+                                "Existing Studio panel measurements changed")
+                        saved.update(fields)
+                    continue
                 else:
                     require(key == "independent_panel" and old[key]["status"] == "unmeasured",
                             f"Existing terminal evidence changed in {key}")
