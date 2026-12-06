@@ -28,8 +28,10 @@ def test_image_fit_dispatches_persisted_profile_and_native_pairs(tmp_path, monke
         if old:
             assert formulation is None
             assert conditions.tolist() == [[0], [1]]
+            assert opts == dict(lr=.5, d_lr_mult=3., prior_lr_mult=5.)
         else:
             assert formulation == PROFILE and conditions is None
+            assert opts == dict(lr=1., d_lr_mult=2., prior_lr_mult=3.)
             pairs = rows.conditions(torch.tensor([1, 0, 1]))
             target, neutral = pairs.chunk(2, dim=1)
             torch.testing.assert_close(neutral, torch.cat([data[i].flatten(1) for i in (1, 0, 1)]))
@@ -37,7 +39,7 @@ def test_image_fit_dispatches_persisted_profile_and_native_pairs(tmp_path, monke
         raise InterruptedError("captured game handoff")
         yield
 
-    host = SimpleNamespace(training_row=row, game=enter, rates=(1., 2., 3.), training_formulation=PROFILE,
+    host = SimpleNamespace(training_row=row, game=enter, legacy_rates=(.5, 1.5, 2.5), rates=(1., 2., 3.), training_formulation=PROFILE,
                            runtime=SimpleNamespace(identity="pinned"), rate_source="new", legacy_rate_source="old")
     run = SimpleNamespace(host=host, root=tmp_path)
     monkeypatch.setattr(image_training, "version", lambda _: "0.16.2")

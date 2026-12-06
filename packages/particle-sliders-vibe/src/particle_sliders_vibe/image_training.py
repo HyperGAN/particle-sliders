@@ -137,10 +137,9 @@ def train(run, shards, reader, *, formulation=_HOST_DEFAULT):
     host = run.host
     root = run.root / "fit"
     root.mkdir(exist_ok=True)
-    g,d,bank = host.rates
     manifest = dict(model=host.runtime.identity, teacher_shards=[s["shard"]["sha256"] for s in shards],
                     preset=DEFAULT_RECIPE, particlegan=version("particlegan"), updates=UPDATES, horizon=HORIZON,
-                    seed=SEED, batch_size=2, g=g, d=d, bank=bank, rate_source=host.rate_source, ema_decay=None)
+                    seed=SEED, batch_size=2, ema_decay=None)
     from particle_sliders.anima_v2 import PROFILE, Cycle28Branch, PairedFormCritic, geometry
     manifest_path = root/"manifest.json"
     capable = getattr(host, "training_formulation", None)
@@ -156,9 +155,12 @@ def train(run, shards, reader, *, formulation=_HOST_DEFAULT):
             raise ValueError("Image host does not implement the requested formulation")
         if manifest["particlegan"] != "0.16.2" or manifest["preset"] != "unified_v17":
             raise ValueError("Expected the native anima-2b-v2 ParticleGAN 0.16.2 unified_v17 recipe")
-        manifest.update(formulation=formulation, geometry=geometry())
+        g, d, bank = host.rates
+        manifest.update(formulation=formulation, geometry=geometry(), rate_source=host.rate_source)
     else:
+        g, d, bank = getattr(host, "legacy_rates", host.rates)
         manifest["rate_source"] = getattr(host, "legacy_rate_source", host.rate_source)
+    manifest.update(g=g, d=d, bank=bank)
     fingerprint = digest(manifest)
     if manifest_path.exists() and read_json(manifest_path) != manifest:
         raise ValueError("training inputs or recipe changed")
