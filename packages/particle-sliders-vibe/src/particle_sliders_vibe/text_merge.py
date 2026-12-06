@@ -37,24 +37,30 @@ class Block:
     formulation: str | None = None
 
 
-def _geometry(names, model, formulation):
+def _geometry(names, identity, formulation):
+    model = identity["model"]
     if model not in MODELS:
         backend = text_backend(model)
         if backend is None or names != list((backend.formulation_targets or ()) if formulation else backend.targets):
             raise ValueError("Unexpected text attention targets for the installed backend")
         return
-    if not isinstance(names, list) or not names or len(names) % 4 or len(names) > 512:
+    if not isinstance(names, list) or not names or len(names) > 512:
         raise ValueError("Invalid text attention targets")
+    projections = PROJECTIONS
     if model == "inkling-2-mini":
         first = re.fullmatch(r"layers\.(\d+)\.self_attn\.q_proj\.linear", names[0])
         if not first:
             raise ValueError("Expected Inkling last-block attention targets")
-        layers = range(len(names) // 4) if formulation else [int(first[1])]
+        if not formulation and identity.get("protocol") == "all-layers-qo-v2":
+            projections = ("q_proj", "o_proj")
+            layers = range(len(names) // len(projections))
+        else:
+            layers = range(len(names) // 4) if formulation else [int(first[1])]
         suffix = ".linear"
     else:
         layers = range(len(names) // 4)
         suffix = ""
-    expected = [f"layers.{i}.self_attn.{n}{suffix}" for i in layers for n in PROJECTIONS]
+    expected = [f"layers.{i}.self_attn.{n}{suffix}" for i in layers for n in projections]
     if names != expected:
         raise ValueError("Unexpected text attention target order")
 
@@ -71,7 +77,7 @@ def _read(path):
         raise ValueError("Unsupported text formulation or geometry")
     if (meta.get("particlegan") == "0.16.2") != (formulation == PROFILE):
         raise ValueError("Text formulation differs from training release")
-    _geometry(targets, identity["model"], formulation)
+    _geometry(targets, identity, formulation)
     if not raw_weight_policy(meta):
         raise ValueError("Incompatible RAW text particle formulation")
     if raw_text_format(meta):

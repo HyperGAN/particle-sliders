@@ -488,6 +488,17 @@ def test_reusing_frozen_targets_binds_the_vibe_model_and_hashes(tmp_path):
     destination.mkdir()
     kept, rows = flow.load_frozen(src, destination, identity, "warm")
     assert kept == pairs
+    newer = dict(identity, placement="full")
+    accepts_old = lambda old: old == identity
+    kept, rows = flow.load_frozen(src, destination, newer, "warm", matches_frozen_identity=accepts_old)
+    assert kept == pairs
+    assert flow.read_json(destination / "frozen-source.json")["identity"] == identity
+    saved = dict(model=identity, judge="pinned", max_tokens=24)
+    current = dict(saved, model=newer)
+    assert flow.matches_binding(saved, current, accepts_old)
+    assert not flow.matches_binding(saved, current, None)
+    assert not flow.matches_binding(saved, dict(current, max_tokens=12), accepts_old)
+    assert not flow.matches_binding(saved, dict(current, judge="different"), accepts_old)
     assert torch.equal(rows[0].target, row.target)
     with pytest.raises(ValueError, match="different base model or vibe"):
         flow.load_frozen(src, destination, {"model": "tiny-aya"}, "warm")

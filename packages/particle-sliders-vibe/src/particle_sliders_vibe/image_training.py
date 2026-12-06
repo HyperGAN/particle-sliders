@@ -140,7 +140,6 @@ def train(run, shards, reader, *, formulation=_HOST_DEFAULT):
     manifest = dict(model=host.runtime.identity, teacher_shards=[s["shard"]["sha256"] for s in shards],
                     preset=DEFAULT_RECIPE, particlegan=version("particlegan"), updates=UPDATES, horizon=HORIZON,
                     seed=SEED, batch_size=2, ema_decay=None)
-    from particle_sliders.anima_v2 import PROFILE, Cycle28Branch, PairedFormCritic, geometry
     manifest_path = root/"manifest.json"
     capable = getattr(host, "training_formulation", None)
     if manifest_path.exists():
@@ -151,6 +150,7 @@ def train(run, shards, reader, *, formulation=_HOST_DEFAULT):
     elif formulation is _HOST_DEFAULT:
         formulation = capable
     if formulation is not None:
+        from particle_sliders.anima_v2 import PROFILE, geometry
         if formulation != PROFILE or capable != formulation:
             raise ValueError("Image host does not implement the requested formulation")
         if manifest["particlegan"] != "0.16.2" or manifest["preset"] != "unified_v17":
@@ -176,14 +176,13 @@ def train(run, shards, reader, *, formulation=_HOST_DEFAULT):
     if initial and initial["manifest"] != fingerprint:
         raise ValueError("checkpoint belongs to a different training manifest")
     kwargs = dict(lr=g, d_lr_mult=d/g, prior_lr_mult=bank/g)
-    native = host.game(rows, None if formulation == PROFILE else rows.features(), initial, SEED, HORIZON, kwargs,
+    native = host.game(rows, None if formulation else rows.features(), initial, SEED, HORIZON, kwargs,
                        **({"formulation": formulation} if hasattr(host, "training_formulation") else {}))
     with native as (game,adapter,critic,report):
-        if formulation == PROFILE and (not isinstance(critic, PairedFormCritic)
-                or game.signature.get("pg_version") != "0.16.2" or game.critic is not critic or game.sigma != .15 or game.response_scale != 1.
-                or tuple(adapter.particles.shape) != (256, 4)
-                or not any(isinstance(m, Cycle28Branch) for m in adapter.modules())):
-            raise ValueError("Image game does not match the paired formulation in its manifest")
+        if formulation:
+            from particle_sliders.anima_v2_game import AnimaV2Game
+            if not isinstance(game, AnimaV2Game) or game.critic is not critic:
+                raise ValueError("Image game does not match the paired formulation in its manifest")
         if (game.recipe.effective_critic_formulation != DEFAULT_RECIPE
                 or game.recipe.reg_every != 1 or game.recipe.ema_decay != 0.):
             raise ValueError("expected stock ParticleGAN regularization and live weights")

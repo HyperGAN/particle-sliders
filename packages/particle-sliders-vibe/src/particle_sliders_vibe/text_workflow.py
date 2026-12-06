@@ -302,7 +302,15 @@ def teacher_search_binding(host, vibe, provider):
     )
 
 
-def load_teacher_search(source, vibe, binding, *, require_binding=False):
+def matches_binding(saved, current, matches_frozen_identity):
+    if saved == current:
+        return True
+    if matches_frozen_identity is None or not isinstance(saved, dict) or "model" not in saved:
+        return False
+    return saved == dict(current, model=saved["model"]) and matches_frozen_identity(saved["model"])
+
+
+def load_teacher_search(source, vibe, binding, *, require_binding=False, matches_frozen_identity=None):
     source = Path(source)
     if (source / "frozen-source.json").is_file():
         raise ValueError("This run has frozen targets; use the frozen source to refit it")
@@ -318,7 +326,7 @@ def load_teacher_search(source, vibe, binding, *, require_binding=False):
     if saved_binding is None:
         if require_binding or binding["model"]["model"] != "inkling-2-mini":
             raise ValueError("Saved text teacher search has no native model or judge binding")
-    elif not binding["judge"] or saved_binding != binding:
+    elif not binding["judge"] or not matches_binding(saved_binding, binding, matches_frozen_identity):
         raise ValueError("Saved text teacher search belongs to a different model, token budget or judge")
     return saved
 
@@ -594,11 +602,13 @@ def compare(host, judge, prompts, off, alpha, profile, *, evidence=None, sealed=
     )
 
 
-def load_frozen(source, root, identity, vibe):
+def load_frozen(source, root, identity, vibe, *, matches_frozen_identity=None):
     manifest = read_json(source / "frozen-source.json")
+    previous = manifest.get("identity")
+    matches = previous == identity or (matches_frozen_identity and matches_frozen_identity(previous))
     if (
         manifest.get("format") != "text-vibe-frozen-v1"
-        or manifest.get("identity") != identity
+        or not matches
         or manifest.get("vibe") != vibe
     ):
         raise ValueError("Frozen targets belong to a different base model or vibe")
@@ -725,7 +735,7 @@ def evaluation_plan(model, max_tokens):
     )
 
 
-def load_completed_fit(root, vibe, binding, plan):
+def load_completed_fit(root, vibe, binding, plan, *, matches_frozen_identity=None):
     path = root / "fit-complete.json"
     if not path.is_file():
         raise ValueError("This text run has no committed fit receipt to resume")
@@ -734,7 +744,7 @@ def load_completed_fit(root, vibe, binding, plan):
     if (
         record["format"] != "text-vibe-fit-v1"
         or record["vibe"] != vibe
-        or record["binding"] != binding
+        or not matches_binding(record["binding"], binding, matches_frozen_identity)
         or record["evaluation"] != plan
     ):
         raise ValueError("Saved text fit belongs to a different model, vibe, judge or evaluation plan")
@@ -743,13 +753,13 @@ def load_completed_fit(root, vibe, binding, plan):
     return record
 
 
-def stage_completed_fit(source, root, vibe, binding, plan):
+def stage_completed_fit(source, root, vibe, binding, plan, *, matches_frozen_identity=None):
     fit_path = source / "fit-complete.json"
     if not fit_path.is_file():
         raise ValueError("This text run has no committed fit receipt to resume")
     with fit_path.open("rb") as lease:
         fcntl.flock(lease, fcntl.LOCK_SH)
-        record = load_completed_fit(source, vibe, binding, plan)
+        record = load_completed_fit(source, vibe, binding, plan, matches_frozen_identity=matches_frozen_identity)
         root.mkdir(parents=True, exist_ok=False)
         for name in ("trained.safetensors", "frozen-source.json", "teachers.json", "frozen-targets.pt"):
             shutil.copyfile(source / name, root / name)
@@ -794,7 +804,8 @@ def publish_text_fit(root, publication, fit_sha256, *, report=None):
 def finish_text_fit(host, vibe, root, binding, plan, progress, provider):
     with (root / "fit-complete.json").open("rb") as lease:
         fcntl.flock(lease, fcntl.LOCK_EX)
-        record = load_completed_fit(root, vibe, binding, plan)
+        record = load_completed_fit(root, vibe, binding, plan,
+                                    matches_frozen_identity=getattr(host, "matches_frozen_identity", None))
         raw = root / "trained.safetensors"
         fit_sha256 = digest(record)
         publication = root / "publication.json"
@@ -913,7 +924,8 @@ def train_vibe(
         if not binding["judge"]:
             raise ValueError("Text fit recovery requires the recorded judge identity")
         if fit_source is not None:
-            stage_completed_fit(Path(fit_source), root, vibe, binding, plan)
+            stage_completed_fit(Path(fit_source), root, vibe, binding, plan,
+                                matches_frozen_identity=getattr(host, "matches_frozen_identity", None))
         elif not (root / "fit-complete.json").is_file():
             raise ValueError("This text run has no committed fit receipt to resume")
         return finish_text_fit(host, vibe, root, binding, plan, progress, provider)
@@ -925,7 +937,7 @@ def train_vibe(
             raise ValueError("Use one teaching source: a saved search, frozen targets or a new plan")
         saved_search = load_teacher_search(
             teacher_source, vibe, binding,
-            require_binding=require_teacher_binding,
+            require_binding=require_teacher_binding, matches_frozen_identity=getattr(host, "matches_frozen_identity", None),
         )
     if writes_text_prompts(model) and frozen_source is None and teacher_source is None:
         if teaching_plan is None:
@@ -960,7 +972,8 @@ def train_vibe(
         )
     else:
         progress("freeze", 0, 1, "Verifying the saved teaching collection")
-        pairs, rows = load_frozen(Path(frozen_source), root, host.identity, vibe)
+        pairs, rows = load_frozen(Path(frozen_source), root, host.identity, vibe,
+                                 matches_frozen_identity=getattr(host, "matches_frozen_identity", None))
     path = root / "trained.safetensors"
     checks = []
 
