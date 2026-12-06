@@ -502,6 +502,25 @@ Studio trained the overall-score caption challenger for 448 updates. The search 
 
 At full strength 13 of 16 confirmation scenes improved. The native fit took 76.9 minutes on GPU 0. The first job saved its native weights and all dose measurements before Studio rejected the incomplete ordinary-LoRA package. The repaired export achieved a relative velocity MSE of 0.519 against the trained adapter on four separate distillation scenes. [Studio export fix](https://github.com/255BITS/sliders.ntcai.xyz/pull/354) · [Matched scene measurements, fit and export receipts](anima-real-iris-challenger-panels.json)
 
+## Generator learning rate on the grid-free slider (448 development updates)
+
+The single-gain arms used generator learning rates of 0.00075, 0.0015 and 0.003. Each native optimizer used 0.009 for the critic and 0.03 for the particle prior. The comparison holds the training fields, initialization, schedule and batch size fixed across the three rates.
+
+| Split | Recipe | Mean held-out effect-transition score |
+| --- | --- | ---: |
+| 48 development updates | Single gain, 1× | 16.65 |
+| 48 development updates | Single gain, 2× | 30.00 |
+| 48 development updates | Single gain, 4× | 38.16 |
+| 48 development updates | Caption with grid | 16.69 |
+| 48 development updates | Paired product base | 38.76 |
+| 448 development updates | Single gain, 1× | 43.47 |
+| 448 development updates | Single gain, 2× | 51.75 |
+| 448 development updates | Single gain, 4× | 51.20 |
+| 448 development updates | Caption with grid | 43.59 |
+| 448 development updates | Paired product base | 39.38 |
+
+Single gain, 2× advanced to the fresh five-backbone comparison. [Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/127) · [Native receipts and qualification rules](anima-toy-grid-free-generator-rates-development.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
