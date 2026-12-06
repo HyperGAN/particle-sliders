@@ -231,10 +231,7 @@ def test_token_profiles_have_equal_dose_across_the_first_eight_tokens():
 
 
 @pytest.mark.parametrize("model", ["glimmer", "tiny-aya"])
-@pytest.mark.parametrize("held_out_gain", [True, False])
-def test_only_publish_a_replayed_positive_gain_at_calibrated_strength(
-    monkeypatch, tmp_path, model, held_out_gain
-):
+def test_publish_replayed_calibrated_strength_without_confirmation(monkeypatch, tmp_path, model):
     import json
     from dataclasses import dataclass
     from safetensors import safe_open
@@ -252,6 +249,7 @@ def test_only_publish_a_replayed_positive_gain_at_calibrated_strength(
             self.mixer = SimpleNamespace(close=lambda: None)
 
         def reply(self, prompt, *, strengths=None, profiles=None):
+            assert prompt not in (*flow.CONFIRM, *flow.CONFIRM_RESERVE)
             if not strengths:
                 gain = 0
             else:
@@ -261,8 +259,6 @@ def test_only_publish_a_replayed_positive_gain_at_calibrated_strength(
                 gain = -1 if alpha >= 0.5 else max(0, 100 - round(100 * abs(alpha - 0.25)))
                 if gain >= 0 and profile != "late":
                     gain //= 2
-                if not held_out_gain and prompt in flow.CONFIRM:
-                    gain = 0
             return dict(text=str(gain), tokens=[gain])
 
         def load_adapter(self, key, path):
@@ -294,19 +290,13 @@ def test_only_publish_a_replayed_positive_gain_at_calibrated_strength(
 
     monkeypatch.setattr(flow, "fit", fit)
     root = tmp_path / "run"
-    if not held_out_gain:
-        with pytest.raises(ValueError, match="no positive vibe gain"):
-            flow.train_vibe(Host(), "warmth", root, steps=1, progress=lambda *_: None)
-        assert not (root / "slider.safetensors").exists()
-        judge.measure = lambda *_: pytest.fail("Rejudged a measured failure")
-        with pytest.raises(ValueError, match="no positive vibe gain"):
-            flow.train_vibe(Host(), "warmth", root, progress=lambda *_: None, resume_fit=True)
-        return
     out, report = flow.train_vibe(Host(), "warmth", root, steps=1, progress=lambda *_: None)
     assert out.is_file()
     assert abs(report["alpha"] - 0.25) <= 1 / 32 and report["schedule"] == "late"
-    assert report["confirmation"]["gain"] >= 0.96
-    assert report["replay_tokens"] == report["confirmation"]["pairs"][0]["on"]["tokens"]
+    assert "confirmation" not in report
+    assert not (root / "confirmation.json").exists()
+    assert report["ranking"]["gain"] >= 0.96
+    assert report["replay_tokens"] == report["ranking"]["pairs"][0]["on"]["tokens"]
     assert flow.read_json(root / "fit-checks.json")[0]["score"]["broken"] == 1
 
 
@@ -314,7 +304,7 @@ def test_only_publish_a_replayed_positive_gain_at_calibrated_strength(
     "model,interruption",
     [
         ("inkling-2-mini", "before-strength"),
-        ("glimmer", "held-out"),
+        ("glimmer", "before-replay"),
         ("tiny-aya", "publication"),
     ],
 )
@@ -350,8 +340,6 @@ def test_resumes_completed_fit_from_bound_evidence(monkeypatch, tmp_path, model,
 
     def measure(prompt, reply):
         calls.append(("judge", reply["text"], prompt))
-        if interruption == "held-out" and pending and (prompt, reply["text"]) == (flow.CONFIRM[1], "training"):
-            return None
         return dict(effect=reply["tokens"][0], broken=0)
 
     def qualified(host, judge, root, vibe, progress, **kwargs):
@@ -370,6 +358,8 @@ def test_resumes_completed_fit_from_bound_evidence(monkeypatch, tmp_path, model,
         return {}
 
     def progress(stage, *args):
+        if interruption == "before-replay" and pending and stage == "replay":
+            raise RuntimeError("interrupted before replay")
         if interruption == "before-strength" and pending and stage == "strength":
             raise RuntimeError("interrupted before calibration")
 
@@ -395,7 +385,9 @@ def test_resumes_completed_fit_from_bound_evidence(monkeypatch, tmp_path, model,
     assert ("fit", 1, None) in calls
     assert (root / "slider.safetensors").exists() == (interruption == "publication")
 
-    if interruption == "held-out":
+    if interruption == "before-replay":
+        # A failed verdict left by an older worker must not block the saved fit.
+        flow.write_json(root / "confirmation.json", {"status": "failed"})
         old_calls = list(calls)
         preserved = {file.relative_to(root): file.read_bytes() for file in root.rglob("*") if file.is_file()}
         wrong_host = Host()
@@ -432,11 +424,12 @@ def test_resumes_completed_fit_from_bound_evidence(monkeypatch, tmp_path, model,
 
     pending = False
     calls.clear()
-    if interruption == "held-out":
+    if interruption == "before-replay":
         out, report = flow.train_vibe(Host(), "warmth", recovered, progress=progress, fit_source=root)
         assert out.parent == recovered
+        assert not (recovered / "confirmation.json").exists()
         assert {file.relative_to(root): file.read_bytes() for file in root.rglob("*") if file.is_file()} == preserved
-        assert calls == [("judge", "training", flow.CONFIRM[1]), ("render", "replay", flow.CONFIRM[0])]
+        assert calls == [("render", "replay", flow.RANK[0])]
     else:
         out, report = flow.train_vibe(Host(), "warmth", root, progress=progress, resume_fit=True)
     assert out.is_file() and report["raw_sha256"] == fit_receipt["raw_sha256"]

@@ -46,7 +46,8 @@ class ToyText:
             return {"tokens": tokens, "text": "".join(str(token) for token in tokens)}
 
 
-def test_completed_text_vibe_replays_a_bound_portable_lora(tmp_path):
+@pytest.mark.parametrize("panel", ["ranking", "confirmation"])
+def test_completed_text_vibe_replays_a_bound_portable_lora(tmp_path, panel):
     host = ToyText(tmp_path)
     teacher = tmp_path / "slider.safetensors"
     save_file({"up": torch.eye(2), "down": 0.5 * torch.eye(2)}, teacher)
@@ -55,10 +56,11 @@ def test_completed_text_vibe_replays_a_bound_portable_lora(tmp_path):
     fit = {"source": {"teachers_sha256": file_digest(journal)}}
     write_json(tmp_path / "fit-complete.json", fit)
     confirmation = {"status": "measured", "intact": True, "gain": 0.4, "pairs": [{"prompt": "held out"}]}
-    write_json(tmp_path / "confirmation.json", confirmation)
+    if panel == "confirmation":
+        write_json(tmp_path / "confirmation.json", confirmation)
     write_json(tmp_path / "publication.json", {
         "adapter_sha256": file_digest(teacher), "fit_sha256": digest(fit),
-        "report": {"identity": host.identity, "alpha": 1.25, "schedule": "constant", "confirmation": confirmation},
+        "report": {"identity": host.identity, "alpha": 1.25, "schedule": "constant", panel: confirmation},
     })
 
     weights, config, receipt = distill_text_vibe(host, tmp_path)

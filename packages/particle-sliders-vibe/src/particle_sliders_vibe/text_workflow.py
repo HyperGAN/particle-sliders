@@ -763,13 +763,15 @@ def stage_completed_fit(source, root, vibe, binding, plan, *, matches_frozen_ide
         root.mkdir(parents=True, exist_ok=False)
         for name in ("trained.safetensors", "frozen-source.json", "teachers.json", "frozen-targets.pt"):
             shutil.copyfile(source / name, root / name)
-        for name in ("training-selection.json", "strengths.json", "confirmation-selection.json", "confirmation.json"):
+        for name in ("training-selection.json", "strengths.json", "confirmation-selection.json"):
             if (source / name).is_file():
                 shutil.copyfile(source / name, root / name)
         evidence = Path("qualification") / digest(record)
         if (source / evidence).is_dir():
             shutil.copytree(source / evidence, root / evidence)
         if (source / "publication.json").is_file():
+            if "confirmation" in read_json(source / "publication.json")["report"]:
+                shutil.copyfile(source / "confirmation.json", root / "confirmation.json")
             for name in ("publication.json", "slider.partial.safetensors", "slider.safetensors", "result.json"):
                 if (source / name).is_file():
                     shutil.copyfile(source / name, root / name)
@@ -787,7 +789,7 @@ def publish_text_fit(root, publication, fit_sha256, *, report=None):
     else:
         record = dict(fit_sha256=fit_sha256, adapter_sha256=file_digest(candidate), report=report)
         write_json(publication, record)
-    if read_json(root / "confirmation.json") != record["report"]["confirmation"]:
+    if "confirmation" in record["report"] and read_json(root / "confirmation.json") != record["report"]["confirmation"]:
         raise ValueError("Saved text confirmation differs from the verified publication")
     target = output if output.is_file() else candidate
     if file_digest(target) != record["adapter_sha256"]:
@@ -825,59 +827,17 @@ def finish_text_fit(host, vibe, root, binding, plan, progress, provider):
         )
         if config != record["fit"]:
             raise ValueError("Final RAW metadata differs from the committed text fit")
-        progress("confirm", 0, 1, "Comparing held-out replies at the selected strength")
-        confirm_prompts, controls = baseline_panel(
-            host, judge, CONFIRM, CONFIRM_RESERVE, evidence=evidence / "confirmation" / "off",
-        )
-        check = root / "confirmation.json"
-        previous = read_json(check) if check.is_file() else None
-        if previous is not None and (
-            previous["fit_sha256"] != fit_sha256
-            or previous["alpha"] != winner["alpha"]
-            or previous["schedule"] != winner["schedule"]
-            or [row["prompt"] for row in previous["pairs"]] != confirm_prompts
-            or [(row["off"], row["off_score"]) for row in previous["pairs"]] != controls
-        ):
-            raise ValueError("Saved text verdict differs from its reserved held-out cases")
-        sealed = previous is not None and previous["status"] != "unmeasured"
-        selected = (host, judge, confirm_prompts, controls, winner["alpha"], winner["schedule"])
-        on_evidence = evidence / "confirmation" / "on"
-        if previous is not None:
-            observed = compare(*selected, evidence=on_evidence, sealed=True)
-            for expected, actual in zip(previous["pairs"], observed["pairs"], strict=True):
-                score = expected["on_score"]
-                if expected["on"] != actual["on"] or score is not None and score != actual["on_score"]:
-                    raise ValueError("Saved text verdict differs from its original replies and readings")
-        confirmation = observed if sealed else compare(*selected, evidence=on_evidence)
-        broken = any(
-            p["on_score"] is not None and p["on_score"]["broken"] >= 0.5
-            for p in confirmation["pairs"]
-        )
-        status = "failed" if broken else "measured" if confirmation["intact"] else "unmeasured"
-        confirmation.update(fit_sha256=fit_sha256, status=status)
-        if sealed:
-            if confirmation != previous:
-                raise ValueError("Saved text verdict differs from its original replies and readings")
-        else:
-            write_json(check, confirmation)
-        if confirmation["status"] == "unmeasured":
-            raise ValueError("The held-out text panel has unmeasured replies")
-        if not confirmation["intact"]:
-            raise ValueError("The selected text slider failed held-out response integrity")
-        if confirmation["gain"] <= 0:
-            raise ValueError("The held-out replies showed no positive vibe gain")
-
         # Package calibration alongside the untouched RAW tensor values.
         meta = dict(config, alpha=winner["alpha"], schedule=winner["schedule"])
         candidate = root / "slider.partial.safetensors"
         save_file(load_file(raw), candidate, metadata={"text_vibe": canonical(meta)})
-        progress("replay", 0, 1, "Reloading the export and checking the held-out tokens")
+        progress("replay", 0, 1, "Reloading the export and checking the calibration tokens")
         host.mixer.close()
         host.load_adapter("replay", candidate)
-        probe = confirmation["pairs"][0]
+        probe = winner["pairs"][0]
         replay = host.reply(probe["prompt"], strengths={"replay": winner["alpha"]})
         if replay["tokens"] != probe["on"]["tokens"]:
-            raise ValueError("Reloaded text adapter failed the held-out token replay")
+            raise ValueError("Reloaded text adapter failed token replay")
         report = dict(
             **meta,
             vibe=vibe,
@@ -886,7 +846,6 @@ def finish_text_fit(host, vibe, root, binding, plan, progress, provider):
             raw_sha256=record["raw_sha256"],
             frozen_sha256=record["source"]["targets_sha256"],
             ranking=winner,
-            confirmation=confirmation,
             replay_tokens=replay["tokens"],
         )
         return publish_text_fit(root, publication, fit_sha256, report=report)

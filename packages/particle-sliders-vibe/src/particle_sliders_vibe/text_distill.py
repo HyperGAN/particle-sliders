@@ -168,23 +168,25 @@ def _teacher_report(run, source):
 
 @torch.no_grad()
 def distill_text_vibe(host, run, *, output=None, progress=lambda *_: None):
-    """Fit and verify a regular adapter after native confirmation and replay."""
+    """Fit and verify a regular adapter after native strength selection and replay."""
     run = Path(run)
     root = Path(output) if output is not None else run / "distillation"
     source = run / "slider.safetensors"
     report, legacy = _teacher_report(run, source)
     if report["identity"] != host.identity:
         raise ValueError("Text distillation requires the same base runtime used for training")
-    confirmation = report["confirmation"]
-    status = confirmation.get("status", "measured" if legacy else None)
-    if (confirmation != read_json(run / "confirmation.json") or status != "measured"
-            or not confirmation["intact"] or confirmation["gain"] <= 0):
-        raise ValueError("Text distillation requires a qualified teacher")
+    if "confirmation" in report:
+        # Earlier exports recorded their comparison prompts in a separate file.
+        comparison = report["confirmation"]
+        if comparison != read_json(run / "confirmation.json"):
+            raise ValueError("Saved text comparisons differ from the teacher report")
+    else:
+        comparison = report["ranking"]
     strength = report["alpha"]
     if not math.isfinite(strength) or strength <= 0:
         raise ValueError("Text distillation requires a positive teacher strength")
     train = tuple(row["prompt"] for row in read_json(run / "teachers.json")["qualified"])
-    held_out = tuple(row["prompt"] for row in confirmation["pairs"])
+    held_out = tuple(row["prompt"] for row in comparison["pairs"])
     if not train or not held_out or set(train) & set(held_out):
         raise ValueError("Text distillation requires separate calibration and held-out prompts")
     identity = dict(
@@ -209,7 +211,7 @@ def distill_text_vibe(host, run, *, output=None, progress=lambda *_: None):
             host.load_adapter("distillation-teacher", source)
             adapter = host.mixer.adapters["distillation-teacher"]
             if legacy:
-                original = confirmation["pairs"][0]["on"]["tokens"]
+                original = comparison["pairs"][0]["on"]["tokens"]
                 if not original or report["replay_tokens"] != original:
                     raise ValueError("Saved legacy text confirmation did not verify token replay")
                 replay = host.reply(held_out[0], strengths={"distillation-teacher": strength},

@@ -157,10 +157,9 @@ Earlier runs with frozen targets can still supply `--frozen-source` for a
 fresh fit.
 
 The run directory contains the teacher verdicts, frozen targets, RAW weights,
-strength leaderboard and matched held-out replies. Calibration compares
+strength leaderboard and matched calibration replies. Calibration compares
 constant, early and late token schedules on a separate panel, with adaptive strength selection for each schedule. The numeric
-strength and schedule travel in the exported adapter. Qualification includes
-positive gains on both development and held-out panels, intact replies and exact token replay after reloading the export.
+strength and schedule travel in the exported adapter. The trainer selects a strength with intact replies and positive style gain on the calibration panel, then checks exact token replay after reloading the export.
 `result.json` records the measured effect of a qualified slider.
 
 After qualification, text training also fits a regular LoRA to the native
