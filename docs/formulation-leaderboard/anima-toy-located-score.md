@@ -1217,6 +1217,29 @@ Each paired interval resamples the three scenes within each panel. With six prom
 
 [Native receipts, all 18 matched triplets, per-dose ratings, and the blinded teacher audit](anima-bad-intent-three-recipes.json)
 
+## Repeating the ten-step finalists with Studio's fit seed
+
+Studio initializes every compared trainer with seed 1. The model-specific toy fits used each frozen model's own seed. Both settings below use the same models, sixteen teacher scenes, calibration scenes, held-out scenes and 448-update stock training budget. Each family contains five frozen networks. The seed changes adapter initialization, sampling and training noise together.
+
+| Frozen model | Fit seed | Recipe | Calibrated score | Unit dial | Wins over paired base |
+| --- | --- | --- | ---: | ---: | ---: |
+| Cosmos | Per model | Shipped paired base | 39.91 | 34.86 | — |
+| Cosmos | Per model | Grid-free 2× | 49.44 | 44.77 | 5/5 |
+| Cosmos | Per model | Grid-free 4× | 48.57 | 46.12 | 5/5 |
+| Cosmos | Studio seed 1 | Shipped paired base | 40.15 | 34.73 | — |
+| Cosmos | Studio seed 1 | Grid-free 2× | 49.22 | 44.24 | 5/5 |
+| Cosmos | Studio seed 1 | Grid-free 4× | 49.40 | 46.80 | 5/5 |
+| Conditional U-Net | Per model | Shipped paired base | 42.24 | 34.82 | — |
+| Conditional U-Net | Per model | Grid-free 2× | 52.55 | 50.35 | 5/5 |
+| Conditional U-Net | Per model | Grid-free 4× | 55.52 | 54.23 | 5/5 |
+| Conditional U-Net | Studio seed 1 | Shipped paired base | 42.12 | 34.98 | — |
+| Conditional U-Net | Studio seed 1 | Grid-free 2× | 52.47 | 49.92 | 5/5 |
+| Conditional U-Net | Studio seed 1 | Grid-free 4× | 55.15 | 53.42 | 5/5 |
+
+Rates meeting the paired qualification under both seed settings in both model families were 2×, 4×.
+
+[Matched native receipts, registered criteria and all per-backbone scores](anima-ten-step-studio-fit-seed.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
