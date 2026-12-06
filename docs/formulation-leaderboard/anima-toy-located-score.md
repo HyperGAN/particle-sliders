@@ -390,6 +390,9 @@ Compare arms within a cycle using the listed split and seeds. Diagnostic rows us
 | Signed gate with aligned or permuted quadratic critic | screen | linear-edit-quadratic (stock adversarial) | 2 | 63.53 | 50.60 | 27.77 | 47.30 |
 | Signed gate with aligned or permuted quadratic critic | screen | linear-permuted-quadratic (stock adversarial) | 2 | 46.70 | 40.35 | 5.41 | 30.82 |
 | Signed gate with aligned or permuted quadratic critic | screen | factor-linear (stock adversarial) | 2 | 51.45 | 45.06 | 24.00 | 40.17 |
+| Matched row-column conjunction at 1024 updates | screen | conjunction (stock adversarial) | 3 | — | — | 28.24 | 28.24 |
+| Matched row-column conjunction at 1024 updates | screen | factor-linear (stock adversarial) | 3 | — | — | 25.69 | 25.69 |
+| Matched row-column conjunction at 1024 updates | screen | conjunction-permuted (stock adversarial) | 3 | — | — | 19.43 | 19.43 |
 | Uniform and competing spatial mask shares | screen | simplex-mix (stock adversarial) | 2 | — | — | 36.78 | 36.78 |
 | Uniform and competing spatial mask shares | screen | simplex-uniform (stock adversarial) | 2 | — | — | 18.98 | 18.98 |
 | Uniform and competing spatial mask shares | screen | factor-linear (stock adversarial) | 2 | — | — | 29.37 | 29.37 |
@@ -424,6 +427,7 @@ Sparse neutral-caption probes. The solution criterion remains unmet.
 Learned even and odd comparisons at low noise. The solution criterion remains unmet.
 Neutral-centered quadratic critic. The solution criterion remains unmet.
 Signed gate with aligned or permuted quadratic critic. The solution criterion remains unmet.
+Matched row-column conjunction at 1024 updates. The solution criterion remains unmet.
 Uniform and competing spatial mask shares. Both uniform controls initially failed the connectivity check before an optimizer update. The reruns removed inactive spatial parameters. Initial and corrected source hashes are in the records.
 Uniform and competing spatial mask shares. The solution criterion remains unmet.
 Four frozen caption directions and learned spatial coefficients. The solution criterion remains unmet.
