@@ -1592,6 +1592,22 @@ The app chose later probes adaptively. A new three-prompt search could visit oth
 
 [Per-prompt choices and native fit identities](anima-search-prompt-influence.json)
 
+## Moonprint cyanotype in the selected teachers and held-out images
+
+A single AI reader scored all 32 teacher images in random order before learning their roles. Of 16 positive examples, 7 showed the requested effect clearly and 9 partly. The effect was absent in 16 of the 16 neutral examples. The positive received a higher grade in 16/16 pairs.
+
+The same reader separately graded all 48 confirmation triplets with each triplet’s recipe and individual judge scores hidden until the readings were locked. Each row uses the same sixteen prompts and native OFF images. The midpoint is half of the strength selected on separate search prompts. The reviewer also kept all aggregate Moonprint held-out scores hidden until locking these readings.
+
+| Studio recipe | Full clear | Newly clear from OFF | Stronger from half to full | Weaker from half to full | Unreadable at full | Studio newly clear |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Shipped paired base | 10/16 | 10/16 | 12/16 | 0/16 | 0/16 | 13/16 |
+| Grid-free 2× | 0/16 | 0/16 | 6/16 | 0/16 | 0/16 | 0/16 |
+| Grid-free 4× | 0/16 | 0/16 | 12/16 | 0/16 | 0/16 | 0/16 |
+
+The columns distinguish a visible effect at the endpoint from an effect that gets stronger over the upper half of the dial. The full native ranking and confirmation panel scores retain their registered role in the two-slider decision.
+
+[Blinded notes, image identities, paired comparisons and native weight receipts](anima-moonprint-cyanotype-blind-effect-reading.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
