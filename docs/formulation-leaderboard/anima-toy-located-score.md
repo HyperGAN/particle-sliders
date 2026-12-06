@@ -421,6 +421,19 @@ The single-gain arms used generator learning rates of 0.00075, 0.0015 and 0.003.
 
 The 48-update score measures acquisition speed. Selection uses the 448-update development comparison. [Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/127) · [Native receipts and qualification rules](anima-toy-grid-free-generator-rates-early.json)
 
+## How much does the learned grid change the final iris edit?
+
+On the Stained-glass Irises Studio challenger, each replay replaces the learned 4×4 grid with that caption’s mean gain. The caption displacement, trained weights, two backbone evaluations and requested dial stay fixed. Each measurement uses one cached field from each of 16 training teachers. Independent reconstruction reproduced the native edit exactly before substitution.
+
+| Studio update | Dial | RMS difference as a percentage of native edit | Alignment with native edit | Native progress toward teacher | Uniform-gain progress toward teacher |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 224 | 0.5 | 1.59% | 0.99988 | 9.91% | 9.85% |
+| 224 | 1 | 1.46% | 0.99990 | 14.74% | 14.65% |
+| 448 | 0.5 | 3.28% | 0.99953 | 18.52% | 18.11% |
+| 448 | 1 | 3.25% | 0.99953 | 22.63% | 21.94% |
+
+These readings quantify native field fidelity on training scenes. Studio evaluates visible effect transition on separate ranking and confirmation scenes. [Native replay implementation](https://github.com/HyperGAN/anima-particle-sliders/pull/125) · [Per-teacher measurements and checkpoint hashes](anima-real-iris-final-grid-replay.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
