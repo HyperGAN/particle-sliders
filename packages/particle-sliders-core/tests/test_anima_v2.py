@@ -50,7 +50,7 @@ class Backend:
         return row.neutral + delta
 
 
-def fixture(**options):
+def fixture(*, indirect_owner=False, **options):
     if version("particlegan") != "0.16.2":
         pytest.skip("The fresh Anima V2 integration uses ParticleGAN 0.16.2")
     with torch.random.fork_rng(devices=[]):
@@ -63,7 +63,11 @@ def fixture(**options):
         targets = x + .2 * x.sin() + .3
         rows = [Row({"x":a}, t, a) for a, t in zip(x.split(1), targets.split(1))]
         cond = pair_condition(targets, x)
-        game = AnimaV2Game(backend, rows, critic, conditions=cond, particles=backend.network.particles,
+        particles = backend.network.particles
+        if indirect_owner:
+            backend.slider = backend.network
+            backend.network = nn.ParameterList(backend.slider.parameters())
+        game = AnimaV2Game(backend, rows, critic, conditions=cond, particles=particles,
             seed=1, batch_size=2, total_steps=8, **options,
             recipe_overrides={"lr":.00075, "d_lr_mult":12., "prior_lr_mult":40.})
     return game, receipt
@@ -164,3 +168,12 @@ def test_initialization_refuses_nonfresh_and_reused_parameters():
 def test_fresh_profile_rejects_a_different_noise_law():
     with pytest.raises(ValueError, match="sigma"):
         fixture(sigma=0.25)
+
+
+def test_separate_native_slider_and_optimizer_parameter_owner():
+    game, _ = fixture(indirect_owner=True)
+    assert game.prior.z is game.backend.slider.particles
+    assert isinstance(game.network, nn.ParameterList)
+    game.network.append(nn.Parameter(torch.ones(1)))
+    with pytest.raises(ValueError, match="optimizer owner"):
+        AnimaV2Game(game.backend, game.rows, game.critic, particles=game.prior.z)
