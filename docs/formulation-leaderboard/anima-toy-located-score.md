@@ -333,6 +333,19 @@ Nine trained RAW sliders on three development backbones were replayed on their o
 
 Removing spatial variation at inference cost 0.018 points on average. Replacing the whole head with one training-set constant cost 0.021. The native generator still uses a caption-dependent displacement. These figures measure the incremental value of the output map in trained toy adapters. A fresh scalar-only fit and a separate backbone family are needed to establish training and cross-family transfer. [Per-fit weights, dials and measurements](anima-toy-grid-replay.json)
 
+## Frozen cross-backbone transfer for the selected caption slider
+
+Nine trained Cosmos generators supplied their caption displacement and field gain to a separately frozen conditional U-Net. Both backbones used the same synthetic caption coordinates and 128 held-out latent scenes per fit. The primary transfer used the original calibration dial. Secondary controls reversed that dial or selected its strength on 64 independent target-backbone calibration scenes. The target received zero optimizer updates.
+
+| Weight and dial setting | Constant | Context-dependent | Localized | Mean |
+| --- | ---: | ---: | ---: | ---: |
+| Original Cosmos | 57.77 | 51.24 | 21.75 | 43.59 |
+| U-Net, source dial | 26.82 | 25.53 | 11.26 | 21.20 |
+| U-Net, recalibrated dial | 41.80 | 35.89 | 17.14 | 31.61 |
+| U-Net, reversed source dial | 0.33 | 0.53 | 0.33 | 0.40 |
+
+Higher scores mean the measured effect followed the requested half and full transitions. Both frozen networks are miniatures. The separate from-scratch U-Net fits test the training recipe. [Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/123) · [Weights and dial measurements](anima-toy-unet-frozen-full.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
