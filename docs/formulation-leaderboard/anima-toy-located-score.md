@@ -359,6 +359,19 @@ Nine Cosmos RAW checkpoints were replayed on the same 128 held-out scenes per fi
 
 A hook on the frozen model counted one active forward for the direct edit and two for the output blend on Cosmos and U-Net. The fit comparison measures fresh training separately. [Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/124) · [Dials, checkpoints and scores](anima-toy-single-forward-replay.json)
 
+## Frozen cross-backbone transfer for the single-gain caption slider
+
+Nine trained Cosmos generators supplied their caption displacement and field gain to a separately frozen conditional U-Net. Both backbones used the same synthetic caption coordinates and 128 held-out latent scenes per fit. The primary transfer used the original calibration dial. Secondary controls reversed that dial or selected its strength on 64 independent target-backbone calibration scenes. The target received zero optimizer updates.
+
+| Weight and dial setting | Constant | Context-dependent | Localized | Mean |
+| --- | ---: | ---: | ---: | ---: |
+| Original Cosmos | 57.47 | 51.17 | 21.77 | 43.47 |
+| U-Net, source dial | 26.85 | 25.60 | 10.71 | 21.05 |
+| U-Net, recalibrated dial | 41.74 | 35.80 | 16.92 | 31.49 |
+| U-Net, reversed source dial | 0.33 | 0.49 | 0.33 | 0.39 |
+
+Higher scores mean the measured effect followed the requested half and full transitions. Both frozen networks are miniatures. The separate from-scratch U-Net fits test the training recipe. [Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/123) · [Weights and dial measurements](anima-toy-unet-frozen-scalar.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
