@@ -422,6 +422,11 @@ Compare arms within a cycle using the listed split and seeds. Diagnostic rows us
 | Uniform and competing spatial mask shares | screen | simplex-mix (stock adversarial) | 2 | — | — | 36.78 | 36.78 |
 | Uniform and competing spatial mask shares | screen | simplex-uniform (stock adversarial) | 2 | — | — | 18.98 | 18.98 |
 | Uniform and competing spatial mask shares | screen | factor-linear (stock adversarial) | 2 | — | — | 29.37 | 29.37 |
+| Independent caption features for edit strength and location | screen | factor-split (stock adversarial) | 2 | 50.49 | 45.84 | 27.34 | 41.22 |
+| Independent caption features for edit strength and location | screen | factor-linear (stock adversarial) | 2 | 63.29 | 52.53 | 31.81 | 49.21 |
+| Independent caption features for edit strength and location | screen | factor-sparse (stock adversarial) | 2 | 47.32 | 45.05 | 21.43 | 37.93 |
+| Independent caption features for edit strength and location | screen | factor-reverse (stock adversarial) | 2 | 62.88 | 52.74 | 28.11 | 47.91 |
+| Independent caption features for edit strength and location | screen | factor-split-donor (stock adversarial) | 2 | 58.71 | 46.69 | 15.89 | 40.43 |
 | Four frozen caption directions and learned spatial coefficients | screen | tangent-spatial (stock adversarial) | 2 | 42.43 | 39.08 | 17.39 | 32.96 |
 | Four frozen caption directions and learned spatial coefficients | screen | tangent-tied (stock adversarial) | 2 | 42.35 | 39.11 | 17.39 | 32.95 |
 | Four frozen caption directions and learned spatial coefficients | screen | shared-bilinear (stock adversarial) | 2 | 42.14 | 39.12 | 17.27 | 32.84 |
@@ -456,6 +461,7 @@ Signed gate with aligned or permuted quadratic critic. The solution criterion re
 Matched row-column conjunction at 1024 updates. The solution criterion remains unmet.
 Uniform and competing spatial mask shares. Both uniform controls initially failed the connectivity check before an optimizer update. The reruns removed inactive spatial parameters. Initial and corrected source hashes are in the records.
 Uniform and competing spatial mask shares. The solution criterion remains unmet.
+Independent caption features for edit strength and location. The solution criterion remains unmet.
 Four frozen caption directions and learned spatial coefficients. The solution criterion remains unmet.
 Native response scale at matched physical noise. The solution criterion remains unmet.
 Batch size and generator learning rate. The solution criterion remains unmet.
