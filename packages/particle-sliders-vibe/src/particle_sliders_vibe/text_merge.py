@@ -15,6 +15,8 @@ from torch import nn
 from safetensors import safe_open
 from safetensors.torch import load, load_file, save, save_file
 
+from particle_sliders.anima_v2 import PROFILE, Cycle28Branch, geometry
+
 from .text_backend import available_text_backends, text_backend
 from .text_model import Branch, PROJECTIONS, raw_text_format, raw_weight_policy, token_gain
 
@@ -32,12 +34,13 @@ class Block:
     state: dict
     weight: float
     schedule: str
+    formulation: str | None = None
 
 
-def _geometry(names, model):
+def _geometry(names, model, formulation):
     if model not in MODELS:
         backend = text_backend(model)
-        if backend is None or names != list(backend.targets):
+        if backend is None or names != list((backend.formulation_targets or ()) if formulation else backend.targets):
             raise ValueError("Unexpected text attention targets for the installed backend")
         return
     if not isinstance(names, list) or not names or len(names) % 4 or len(names) > 512:
@@ -46,7 +49,7 @@ def _geometry(names, model):
         first = re.fullmatch(r"layers\.(\d+)\.self_attn\.q_proj\.linear", names[0])
         if not first:
             raise ValueError("Expected Inkling last-block attention targets")
-        layers = [int(first[1])]
+        layers = range(len(names) // 4) if formulation else [int(first[1])]
         suffix = ".linear"
     else:
         layers = range(len(names) // 4)
@@ -63,13 +66,18 @@ def _read(path):
     identity, targets = meta.get("identity"), meta.get("targets")
     if not isinstance(identity, dict) or identity.get("model") not in (MODELS | available_text_backends()):
         raise ValueError("Expected a supported text vibe model identity")
-    _geometry(targets, identity["model"])
+    formulation = meta.get("formulation")
+    if formulation not in (None, PROFILE) or (formulation and meta.get("geometry") != geometry()):
+        raise ValueError("Unsupported text formulation or geometry")
+    if (meta.get("particlegan") == "0.16.2") != (formulation == PROFILE):
+        raise ValueError("Text formulation differs from training release")
+    _geometry(targets, identity["model"], formulation)
     if not raw_weight_policy(meta):
         raise ValueError("Incompatible RAW text particle formulation")
     if raw_text_format(meta):
         schedule = meta.get("schedule", "constant")
         token_gain(schedule, 0)
-        return meta, [Block(load_file(path), 1.0, schedule)]
+        return meta, [Block(load_file(path), 1.0, schedule, formulation)]
     if meta.get("format") != UNION_FORMAT:
         raise ValueError("Unsupported text particle format")
     entries = meta.get("blocks")
@@ -108,7 +116,7 @@ def _read(path):
                 if name in state or type(prior) is not int or not 0 <= prior < i:
                     raise ValueError("Invalid shared text union tensor")
                 state[name] = states[prior].state[name]
-            states.append(Block(state, weight, schedule))
+            states.append(Block(state, weight, schedule, formulation))
     return meta, states
 
 
@@ -152,6 +160,8 @@ def _write(path, identity, targets, blocks, version):
                             payload_sha256=sha256(raw).hexdigest()))
     meta = dict(format=UNION_FORMAT, identity=identity, targets=targets, weights="raw",
                 ema_decay=None, particlegan=version, alpha=1.0, blocks=entries)
+    if blocks[0].formulation:
+        meta.update(formulation=PROFILE, geometry=geometry())
     save_file(tensors, path, metadata={"text_vibe": json.dumps(meta, separators=(",", ":"))})
 
 
@@ -178,8 +188,8 @@ class ScheduledBranch(nn.Module):
         return sum(parts[1:], parts[0])
 
 
-def _branch(state, prefix, input_width, output_width):
-    branch = Branch(input_width, output_width)
+def _branch(state, prefix, input_width, output_width, formulation):
+    branch = (Cycle28Branch if formulation else Branch)(input_width, output_width)
     weights = {k: state[prefix + k] for k in branch.state_dict()}
     branch.load_state_dict(weights, strict=True)
     return branch.requires_grad_(False)
@@ -191,11 +201,14 @@ class TextUnion(nn.Module):
         self.names = targets
         self.particles = Clouds(blocks)
         self.branches = nn.ModuleList()
-        if any(b.state["particles"].shape != (128, 4) for b in blocks):
+        formulation = blocks[0].formulation
+        branch_type = Cycle28Branch if formulation else Branch
+        rank, bank_size = (16, 256) if formulation else (8, 128)
+        if any(b.formulation != formulation or b.state["particles"].shape != (bank_size, 4) for b in blocks):
             raise ValueError("Invalid text particle bank")
         # Reject unexpected parameters as strictly as the single-adapter loader.
         with torch.device("meta"):
-            branch_keys = tuple(Branch(1, 1).state_dict())
+            branch_keys = tuple(branch_type(1, 1).state_dict())
         keys = {"particles"} | {f"branches.{i}.{k}" for i in range(len(targets)) for k in branch_keys}
         if any(keys != set(b.state) for b in blocks):
             raise ValueError("Unexpected native text branch state")
@@ -205,7 +218,7 @@ class TextUnion(nn.Module):
             prefix = f"branches.{i}."
             down = blocks[0].state[prefix + "down.weight"]
             up = blocks[0].state[prefix + "up.weight"]
-            if (down.ndim != 2 or down.shape[0] != 8 or up.ndim != 2 or up.shape[1] != 8
+            if (down.ndim != 2 or down.shape[0] != rank or up.ndim != 2 or up.shape[1] != rank
                     or not 0 < max(down.shape[1], up.shape[0]) <= 32768):
                 raise ValueError("Invalid text projection geometry")
             x, y = down.shape[1], up.shape[0]
@@ -213,7 +226,7 @@ class TextUnion(nn.Module):
                 module = tower.get_submodule(name)
                 if (module.in_features, module.out_features) != (x, y):
                     raise ValueError("Text slider dimensions differ from the loaded tower")
-            self.branches.append(ScheduledBranch([_branch(b.state, prefix, x, y) for b in blocks]))
+            self.branches.append(ScheduledBranch([_branch(b.state, prefix, x, y, b.formulation) for b in blocks]))
 
 
 def load_union(path, identity, tower, *, accepts_identity=None):
@@ -248,7 +261,7 @@ def _verify(output, identity, targets, originals):
             xdim = branch.parts[0].down.in_features
             ydim = branch.parts[0].up.out_features
             x = torch.randn(8, xdim, generator=generator)
-            refs = [_branch(b.state, f"branches.{i}.", xdim, ydim)(x, b.state["particles"].float()) for b in originals]
+            refs = [_branch(b.state, f"branches.{i}.", xdim, ydim, b.formulation)(x, b.state["particles"].float()) for b in originals]
             for position in (0, 4, 8):
                 network.particles.set_position(position)
                 preds = [part(x, bank) * gain for part, bank, gain in

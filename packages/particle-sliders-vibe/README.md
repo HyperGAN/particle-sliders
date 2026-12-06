@@ -40,6 +40,9 @@ It freezes the full scene on both sampler trajectories. At each training checkpo
 one intact steered render clears the structural screen. Measured failures at every
 tested strength stop that fit. An inconclusive screen can be retried from the saved checkpoint.
 After 448 updates it calibrates the final RAW against matched, vibe-neutral baselines.
+Image hosts with `training_formulation="anima-2b-v2"` supply native cycle28
+branches and a paired critic. The engine reads each target and neutral together
+from the frozen rows. Resuming a fit uses its saved formulation.
 Publication requires positive gain and intact structure on separate ranking and confirmation
 panels. The run saves `qualification-selection.json` with its RAW and selected
 strength before held-out evaluation. Each panel reserves its ordered scenes, effective
@@ -68,7 +71,7 @@ teaching song. The native sampler holds the lyrics, seed and duration fixed.
 Gemini 4 Argon judges the actual stereo excerpts for audible effect, severe
 damage and contradictory lyrics, then compares eligible treatments with their
 matched baseline. The winning caption, seed, audio hashes and readings bind the
-native responses. The product fits a RAW adapter with ParticleGAN 0.16.0 and
+native responses. Fresh YuE2 and Music3 runs use the paired `anima-2b-v2` profile on ParticleGAN 0.16.2. The product
 compares its checkpoints at strength 1 on the same development songs.
 
 The trainer compares strengths within the native `[0, 1]` range and reserves one
@@ -116,11 +119,13 @@ the configured reserve.
 The trainer compares three prompt treatments per context and retries missing
 contexts with a new task. It requires 16 qualifying contexts. For each kept
 pair it freezes both final-layer hidden responses at matched continuation
-tokens. Both text products use Anima's rank-eight routed attention branches,
-128 × 4 particle bank, and the stock Unified v17 formulation in ParticleGAN
-0.16.0 through `ConditionalParticleGAN`. New DOWN matrices and the particle bank receive
-scoped initialization. The backbone stays frozen and all UP matrices start
-at zero. The critic operates on final-token hidden vectors. Tiny Aya takes 448 updates on a 1,024-step
+tokens. Fresh `anima-2b-v2` text fits use rank-16 routed attention branches, a
+shared 256 × 4 particle bank, width-96 branch MLPs and alpha 8. Each row
+carries its target and neutral hidden vector into the stock ParticleGAN 0.16.2
+Unified v17 update. The width-128 paired critic applies spectral normalization
+to every linear layer and scores the candidate and reference through the same
+MLP at sigma 0.15. New DOWN matrices and the bank receive scoped initialization.
+The backbone stays frozen and all UP matrices start at zero. Tiny Aya takes 448 updates on a 1,024-step
 optimizer schedule with seed 1 and generator, critic and particle rates of
 0.00075, 0.009 and 0.03. Glimmer uses 32 updates on a 128-step schedule with
 seed 7 and rates of 0.001, 0.018 and 0.03. Both use batch two and disable
@@ -213,8 +218,8 @@ The text-vibe provider supports Tiny Aya, Glimmer (`glimmer` or
 each source's router, native tensor values and early, late or constant token
 schedule. The outer strength scales the entire blend. Reusing a saved union
 as a source preserves its signed contributions. Sources in one union must share
-their training release. Both the ParticleGAN 0.12.0 and 0.16.0 RAW formats
-retain their recorded provenance. The writer deduplicates
+their training release, native targets and base identity. ParticleGAN 0.12.0,
+0.16.0 and `anima-2b-v2` RAWs retain their recorded provenance. The writer deduplicates
 identical tensors and applies lossless compression, including bytewise
 differences where adjacent blocks share initialization. Size depends on the
 source weights. The receipt measures serialized ensemble and individual

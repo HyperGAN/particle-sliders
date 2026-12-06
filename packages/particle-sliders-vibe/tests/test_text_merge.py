@@ -9,7 +9,7 @@ pytest.importorskip("particlegan")
 from safetensors.torch import load_file, save_file
 from particle_sliders_vibe.text_merge import merge
 from particle_sliders_vibe.text_model import (
-    FORMAT, LEGACY_FORMAT, LEGACY_PG_VERSION, PG_VERSION, PROJECTIONS, TextAdapter, TextModel,
+    PAIRED_FORMAT, PAIRED_PG_VERSION, PROFILE, geometry, FORMAT, LEGACY_FORMAT, LEGACY_PG_VERSION, PG_VERSION, PROJECTIONS, TextAdapter, TextModel,
 )
 
 
@@ -40,12 +40,14 @@ class Host(TextModel):
 def native_path(folder, name, tower, seed, schedule, release=PG_VERSION):
     with torch.random.fork_rng(devices=[]):
         torch.manual_seed(seed)
-        adapter = TextAdapter(tower)
+        adapter = TextAdapter(tower, formulation=PROFILE if release == PAIRED_PG_VERSION else None)
         for b in adapter.branches:
             torch.nn.init.uniform_(b.up.weight)
     meta = dict(format=LEGACY_FORMAT if release == LEGACY_PG_VERSION else FORMAT,
                 identity={"model": "tiny-aya"}, targets=adapter.names,
                 weights="raw", ema_decay=None, particlegan=release, schedule=schedule, alpha=2.)
+    if release == PAIRED_PG_VERSION:
+        meta.update(format=PAIRED_FORMAT, formulation=PROFILE, geometry=geometry())
     path = folder / f"{name}.safetensors"
     save_file(adapter.state_dict(), path, metadata={"text_vibe": json.dumps(meta)})
     return path
@@ -59,7 +61,7 @@ def pack(tmp_path, name, pairs):
     return path
 
 
-@pytest.mark.parametrize("release", [LEGACY_PG_VERSION, PG_VERSION])
+@pytest.mark.parametrize("release", [LEGACY_PG_VERSION, PG_VERSION, PAIRED_PG_VERSION])
 def test_signed_token_schedules_and_nested_file_survive_source_removal(tmp_path, release):
     tower = Tower()
     first = native_path(tmp_path, "one", tower, 11, "early", release)
@@ -188,3 +190,25 @@ def test_interrupted_text_hook_registration_restores_mixer(tmp_path, monkeypatch
             assert host.mixer.adapters == {"slot": active}
             assert host.mixer.handles == handles
             assert host.mixer.strengths == {"slot": .75}
+
+
+def test_archived_and_cycle28_projections_share_one_rack():
+    tower = Tower()
+    host = Host(tower, None, tower, {"model": "tiny-aya"})
+    names = [f"layers.0.self_attn.{name}" for name in PROJECTIONS]
+    old = TextAdapter(tower, names=names[1:3], formulation=None)
+    new = TextAdapter(tower, names=names)
+    for adapter in (old, new):
+        for branch in adapter.branches:
+            torch.nn.init.uniform_(branch.up.weight)
+    host.mixer.add("old", old)
+    host.mixer.add("new", new)
+    assert len(host.mixer.handles) == len(names)
+    x = torch.rand(1, 16)
+    layer = tower.get_submodule(names[1])
+    baseline = layer(x)
+    with host.mixer.scales({"old": -1, "new": .5}):
+        expected = baseline + new.branches[1](x, new.particles) * .5 - old.branches[0](x, old.particles)
+        torch.testing.assert_close(layer(x), expected)
+    host.mixer.close()
+    assert torch.equal(layer(x), baseline)
