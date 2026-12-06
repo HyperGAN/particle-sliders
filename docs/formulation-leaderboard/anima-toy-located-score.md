@@ -788,6 +788,23 @@ The one-forward and two-forward scalar models shared every initial parameter and
 
 The single-forward model did not meet the five-backbone toy qualification. [Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/124) · [Matched fit receipts](anima-toy-single-forward-training.json)
 
+## Giving the paired base the same generator learning rates
+
+Both slider recipes trained with the same generator rate at each comparison, using the same fields and frozen backbone. Within the paired base, the generator learning rate was the only change. The shipped rate was 0.00075, the critic stayed at 0.009, and the particle prior stayed at 0.03.
+
+| Backbones | Recipe and generator rate | Broad | Caption-dependent | Localized | Overall |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 3 development | Paired base, 1× | 51.54 | 46.21 | 20.38 | 39.38 |
+| 3 development | Paired base, 2× | 52.35 | 46.21 | 20.39 | 39.65 |
+| 3 development | Single gain, 2× | 71.23 | 60.68 | 23.33 | 51.75 |
+| 3 development | Paired base, 4× | 50.26 | 45.75 | 20.35 | 38.79 |
+| 3 development | Single gain, 4× | 74.14 | 60.38 | 19.08 | 51.20 |
+| 5 confirmation | Paired base, 1× | 53.15 | 46.60 | 20.42 | 40.05 |
+| 5 confirmation | Paired base, 2× | 53.06 | 46.99 | 20.21 | 40.09 |
+| 5 confirmation | Single gain, 2× | 70.58 | 59.69 | 23.10 | 51.12 |
+
+The single-gain caption recipe met the four-of-five confirmation rule at 2×. [Scores and RAW receipts](anima-toy-incumbent-rate-control.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
