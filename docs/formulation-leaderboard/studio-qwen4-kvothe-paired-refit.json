@@ -36,5 +36,15 @@
     "teachers_sha256": "144fb72eb87edeb95443e6a72186b4258d617e3499f9db78ea695130bbf9fec5",
     "targets_sha256": "a519f9c66eca117085163e0362735bab77de76e26372a7a18453d1c9ba4babeb"
   },
-  "attempts": []
+  "attempts": [
+    {
+      "job_id": "d7a9560e-8844-4692-9363-38469388bb2b",
+      "attempt": 1,
+      "status": "failed",
+      "reported_step": 0,
+      "terminal_fit_issue": "no committed fit",
+      "error_sha256": "c3fe2eb000553c4ae8a74c8ddf7f63ee4bee672823f6577b329cf472a3f65816",
+      "failure_class": "job_error"
+    }
+  ]
 }
