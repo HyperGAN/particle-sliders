@@ -837,6 +837,18 @@ The single-gain caption model used the fixed 2× generator rate in all runs. The
 
 The unconstrained critic missed the predeclared one-point tolerance across all five held-out backbone means and all three effect means. This is a measure of toy effect transitions. The frozen U-Nets use synthetic training pairs. [Receipt and subgroup scores](anima-unet-critic-normalization.json) · [Reproduction source](https://github.com/HyperGAN/anima-particle-sliders/pull/138)
 
+## How does doubling the update budget affect the paired base and the grid-free contender?
+
+The training horizon, sampling stream and rates are held fixed. Every reported 896-update trajectory reproduced its original 448-update native RAW byte for byte. All architecture comparisons are at equal update budgets.
+
+| Backbones | Recipe | Calibrated at 448 | Calibrated at 896 | Change | Nominal at 448 | Nominal at 896 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 3 development | Shipped paired base | 39.38 | 39.60 | +0.22 | 32.45 | 34.53 |
+| 3 development | Paired base, 2× rate | 39.65 | 39.60 | -0.06 | 35.23 | 35.63 |
+| 3 development | Single-gain caption, 2× rate | 51.75 | 52.04 | +0.30 | 49.38 | 51.16 |
+
+The registered development rule retained the original budget for the comparison. The two registered Studio slider studies use 448 updates. [Native RAW pairs and endpoint scores](anima-matched-448-896-updates.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
