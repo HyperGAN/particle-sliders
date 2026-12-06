@@ -212,3 +212,34 @@ def test_archived_and_cycle28_projections_share_one_rack():
         torch.testing.assert_close(layer(x), expected)
     host.mixer.close()
     assert torch.equal(layer(x), baseline)
+
+
+def test_archived_inkling_qo_union_uses_its_recorded_placement(tmp_path):
+    tower = torch.nn.Module()
+    tower.layers = torch.nn.ModuleList([torch.nn.Module(), torch.nn.Module()])
+    for layer in tower.layers:
+        layer.self_attn = torch.nn.Module()
+        for name in ("q_proj", "o_proj"):
+            wrapped = torch.nn.Module()
+            wrapped.linear = torch.nn.Linear(4, 4, bias=False)
+            setattr(layer.self_attn, name, wrapped)
+    names = [f"layers.{i}.self_attn.{part}.linear" for i in range(2) for part in ("q_proj", "o_proj")]
+    adapter = TextAdapter(tower, names=names, formulation=None)
+    for branch in adapter.branches:
+        torch.nn.init.uniform_(branch.up.weight)
+    identity = {"model": "inkling-2-mini", "protocol": "all-layers-qo-v2"}
+    meta = dict(format=FORMAT, identity=identity, targets=names, weights="raw", ema_decay=None,
+                particlegan=PG_VERSION)
+    source = tmp_path / "archive.safetensors"
+    save_file(adapter.state_dict(), source, metadata={"text_vibe": json.dumps(meta)})
+    out = tmp_path / "union.safetensors"
+    result = merge(dict(model="inkling-2-mini", output=out,
+                        sources=[{"path": source, "weight": value} for value in (.5, -.25)]))
+    assert result["scores"]["projections"] == 4
+    host = Host(tower, None, tower, identity)
+    host.load_adapter("blend", out)
+    x = torch.randn(1, 4)
+    module = tower.layers[1].self_attn.o_proj.linear
+    expected = module(x) + .25 * adapter.branches[-1](x, adapter.particles)
+    with host.mixer.scales({"blend": 1.}):
+        torch.testing.assert_close(module(x), expected)
