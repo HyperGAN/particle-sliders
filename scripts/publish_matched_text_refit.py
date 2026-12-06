@@ -69,7 +69,13 @@ def public_panel(source, plan, raw, *, job_id, attempt):
         n = expected["prompts"]
         require(row["prompts"] == n and count(row["comparable_prompts"]), "Malformed panel count")
         result = {"strength": row["strength"], "prompts": n, "comparable_prompts": row["comparable_prompts"]}
-        for key in ("missing", "broken", "intact", "average_effect_gain"):
+        for key in ("missing", "broken"):
+            counts = row[key]
+            require(isinstance(counts, dict) and set(counts).issubset(ARMS), "Invalid arm in panel count")
+            # The registered Qwen scorer serializes Counter objects and omits zero-valued arms.
+            result[key] = {arm: counts.get(arm, 0) for arm in ARMS}
+        for key in ("intact", "average_effect_gain"):
+            require(isinstance(row[key], dict) and set(row[key]) == set(ARMS), "Missing or unknown panel arm")
             result[key] = {arm: row[key][arm] for arm in ARMS}
         for arm in ARMS:
             counts = [result[key][arm] for key in ("missing", "broken", "intact")]
