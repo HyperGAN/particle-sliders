@@ -61,7 +61,22 @@
       "error_sha256": "aa7711d643937d0bd84599c73b7414d71f1da556673867fe61880720ef4268af",
       "failure_class": "job_error",
       "raw_sha256": "d3a7bfdc069d1043c3737fd1b33bf9d0662f6a9ca09819a5f3303ee0404c199e",
-      "fit_attempt": 1
+      "fit_attempt": 1,
+      "native_stability": {
+        "fit_attempt": 1,
+        "updates": 448,
+        "finite_losses": true,
+        "trace_sha256": "741a53f36ef58516f040b475f61ff346e3cdffaf6dd62dbcd931c89ca87abf32"
+      },
+      "studio_panels": {
+        "confirmation": {
+          "incumbent_arm_mean": 0.11750000000000001,
+          "challenger_arm_mean": null,
+          "matched_effect_gain_difference": 0.30125,
+          "matched_count": 4,
+          "matched_gains_count": 2
+        }
+      }
     }
   ]
 }
