@@ -100,5 +100,19 @@
     ],
     "reason": "Anima Studio product experiment documentation. The study and accompanying JSON compare the stained-glass slider at two model widths on 24 held-out scenes, at fixed and individually selected strengths.",
     "reviewed_at": "2026-12-06T07:23:25Z"
+  },
+  {
+    "pr": 516,
+    "title": "Report measured native Anima effect transitions",
+    "url": "https://github.com/HyperGAN/particle-sliders/pull/516",
+    "head_sha": "798fceac866f33af86405ec3b54a0189ccadd1b4",
+    "base_ref": "main",
+    "merge_base": "91473b6ec9b6706bade6fae79c6fb90e773446a8",
+    "changed_files": [
+      "docs/formulation-leaderboard/anima-studio-dose-results.json",
+      "docs/formulation-leaderboard/anima-studio-dose-study.md"
+    ],
+    "reason": "Anima Studio product experiment documentation. Since the previous review, the study and its JSON have added pooled gmix results for stained glass and a three-arm comparison for gravity reversal. Each paired comparison covers 24 held-out scenes.",
+    "reviewed_at": "2026-12-06T11:23:17Z"
   }
 ]
