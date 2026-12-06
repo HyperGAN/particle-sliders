@@ -94,3 +94,49 @@ def test_terminal_unverified_studio_completion_is_publishable(tmp_path):
     args.fit_dir = tmp_path / "00000000-0000-4000-8000-000000000002" / "1" / "fit"
     with pytest.raises(ValueError, match="lineage"):
         publisher.terminal_record(plan, args)
+
+
+def test_interrupted_native_trace_and_same_error_enrichment(tmp_path, monkeypatch):
+    plan = registration()
+    run_id = "00000000-0000-4000-8000-000000000001"
+    monkeypatch.setattr(publisher, "RUNS", tmp_path)
+    metrics = tmp_path / run_id / "1/fit/metrics.jsonl"
+    metrics.parent.mkdir(parents=True)
+    metrics.write_bytes(b'{"step":0}\n{"step":1,"g_loss":3.1,"d_loss":0.8}\n{"step":2,')
+    data = dict(id=run_id, attempt=1, status="failed", step=0, error=publisher.WORKER_SIGTERM,
+                source=plan["source_job"], sha256=plan["request_sha256"],
+                native_stability=dict(fit_attempt=1, updates=1, finite_losses=True,
+                                      trace_sha256=publisher.digest(metrics)))
+    args = argparse.Namespace(job=tmp_path / "job.json", metrics=None, fit_dir=None, panel=None,
+                              app_comparison=None, product_report=None)
+    args.job.write_text(json.dumps(data))
+    outcome = publisher.terminal_record(plan, args)
+    assert outcome["native_stability"] == data["native_stability"]
+    assert outcome["status"] == "failed" and outcome["reported_step"] == 0
+    assert outcome["failure_class"] == "service_interrupted" and "raw_sha256" not in outcome
+    old = {k: v for k, v in outcome.items() if k != "native_stability"}
+    old["failure_class"] = "job_error"
+    report = publisher.add_outcome({"attempts": [old]}, outcome)
+    assert report["attempts"][0]["initial_failure_class"] == "job_error"
+    assert publisher.add_outcome(report, outcome) == report
+    with pytest.raises(ValueError):
+        publisher.add_outcome({"attempts": [dict(old, error_sha256="ac"*32)]}, outcome)
+    args.metrics = tmp_path / run_id / "2/fit/metrics.jsonl"
+    with pytest.raises(ValueError, match="different job or attempt"):
+        publisher.terminal_record(plan, args)
+    args.metrics = metrics
+    metrics.write_bytes(metrics.read_bytes() + b'{}')
+    with pytest.raises(ValueError, match="trace_sha256"):
+        publisher.terminal_record(plan, args)
+    del data["native_stability"]
+    data["error"] += " (unrelated)"
+    args.job.write_text(json.dumps(data))
+    metrics.write_bytes(b'{"step":1,"g_loss":NaN,"d_loss":0.8}\n')
+    result = publisher.terminal_record(plan, args)
+    assert result["native_stability"]["finite_losses"] is False
+    assert result["failure_class"] == "job_error"
+    metrics.write_bytes(b'{"step":0}\n')
+    assert publisher.terminal_record(plan, args)["native_stability"]["finite_losses"] is None
+    metrics.write_bytes(b'{"step":2,"g_loss":0.0,"d_loss":1}\n')
+    with pytest.raises(ValueError, match="Missing or repeated"):
+        publisher.terminal_record(plan, args)
