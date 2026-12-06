@@ -53,3 +53,18 @@ The order-aware separable mask scored 18.53 on unseen quadrant scenes. Its equal
 ## Can the training scenes teach the location?
 
 A decision tree learned from the four neutral caption tokens and the observed changes in 64 pairs of training fields. It chose its depth by cross-validation on those training scenes. Across three independent backbones it placed the edit in the exact region on **380 of 384** held-out scenes. Reassigning the same training fields to unrelated neutral captions recovered **26 of 384**. Given the exact caption edit at evaluation, its quadrant scores were **99.22, 98.44 and 99.22**. The evidence isolates the location signal. The adversarial model must learn the edit and its location together. [Reproducible diagnostic and the learned routing experiment](https://github.com/HyperGAN/anima-particle-sliders/pull/83)
+
+## Matched adversarial training results
+
+Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
+
+| Cycle | Split | Arm | Seeds | Constant | Context | Quadrant | Mean |
+|---|---|---|---:|---:|---:|---:|---:|
+| Dual frozen field | screen | baseline-448 (stock adversarial) | 1 | 46.41 | 41.20 | 18.79 | 35.47 |
+| Dual frozen field | screen | dual-spatial (stock adversarial) | 1 | 35.44 | 32.25 | 15.84 | 27.84 |
+| Dual frozen field | screen | dual-global (stock adversarial) | 1 | 35.53 | 32.53 | 15.61 | 27.89 |
+| Dual frozen field | screen | dual-oracle (supervised diagnostic) | 1 | 76.41 | 62.35 | 28.46 | 55.74 |
+
+Dual frozen field. The solution criterion remains unmet.
+
+[All versioned scores, seed receipts, model hashes and decision rules](anima-toy-located-results.json)
