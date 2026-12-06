@@ -869,6 +869,21 @@ These paired scene intervals use 20,000 resamples within the ranking and confirm
 
 On four further scenes selected independently of scores, all three recipes showed suspended objects at full strength. The blinded reading first saw a clear suspended stream at half strength in the coffee scene for Shipped paired base. A still image leaves the direction of motion ambiguous. [Native receipts, blind image observations and paired readings](anima-gravity-three-recipes.json)
 
+## Does the grid-free slider still lead when only the training seed changes?
+
+The frozen backbone, targets, calibration scenes and held-out scenes are identical within each family. The new fits vary the random seed for initialization, sampling and engine noise. The architecture comparison uses the calibrated mean across three effects at 448 updates.
+
+| Frozen backbone | Fit seed | Shipped base | Single gain, 2× | Difference | Difference at nominal strength |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Cosmos | 87107 (original) | 38.46 | 50.51 | +12.05 | +15.60 |
+| Cosmos | 1 | 38.84 | 50.22 | +11.39 | +14.04 |
+| Cosmos | 17 | 39.23 | 49.85 | +10.63 | +12.56 |
+| U-Net | 91129 (original) | 47.88 | 55.26 | +7.38 | +15.94 |
+| U-Net | 1 | 48.39 | 55.24 | +6.86 | +12.88 |
+| U-Net | 17 | 48.01 | 54.33 | +6.32 | +14.79 |
+
+Each family contributes one fixed backbone. The experiment tests training-seed sensitivity on those two models. [All effect scores, matched input hashes and native RAW receipts](anima-fixed-teachers-training-seeds.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
