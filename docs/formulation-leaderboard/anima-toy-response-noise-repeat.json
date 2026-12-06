@@ -1,0 +1,97 @@
+{
+  "metric": "located-effect-transition-v2",
+  "recipe": "units-noise-only",
+  "updates": 448,
+  "development": {
+    "71109": {
+      "constant": {
+        "score": 57.70346009968838,
+        "sigma": 0.050056986663737695,
+        "alpha": 1.25,
+        "archive": "a9f10b799532271b8669c348e3b6c40e2520ce734b3e8fcca5d62d2492664c3c",
+        "input_sha": "b418506623c1bae69dd458053447e96076b6c10d1de96ff772ef568ee42fd4f6",
+        "fit_receipt": "d9d82473751dc9f32dcebb9c9b6608db99a593d6c671e3284c2a666fe96cf903"
+      },
+      "context": {
+        "score": 50.95198482937828,
+        "sigma": 0.05043505758520298,
+        "alpha": 1.0,
+        "archive": "e5743d95c9c5d6bb0af2a2d8c81a361b2c8cb43467274860838c4fe643d93c70",
+        "input_sha": "f068ed40a549ec7775f359e9a8da9d4cfe8d6f8468f756de3d822900e092ea84",
+        "fit_receipt": "2b357a28a25ce50b083220ab0b7b930022d657900a66ee7edae113e5d501ce6b"
+      },
+      "quadrant": {
+        "score": 22.29690083355395,
+        "sigma": 0.04934614281447523,
+        "alpha": 3.0,
+        "archive": "0b583e522040947eadcda0b5eaced06b1990492087fd966b872dd86caedec256",
+        "input_sha": "447a84cfe0627bdc9fc56269531b30c3c06f4feaee95c13096e62ca91587d41f",
+        "fit_receipt": "c9bd56b26cc1a9b69ebd6a9f0b00d1f3d617e0878c34b7a9df12c33661a3c00d"
+      }
+    },
+    "71221": {
+      "constant": {
+        "score": 59.21636302603587,
+        "sigma": 0.02678978751896981,
+        "alpha": 1.25,
+        "archive": "d01de38db979e0d2e9f6dd783306554269401cbd1f3db731df6f5331269e99e5",
+        "input_sha": "a5034e49b6bedd54623eca098a033a1b36c6be205b7b7efb946ed6e895a3369e",
+        "fit_receipt": "c459e9528257ab40f04fd34d5da0b9df98cd0f0712b323bd2a9c931d8e1baf41"
+      },
+      "context": {
+        "score": 52.85667343247752,
+        "sigma": 0.02689138805827412,
+        "alpha": 1.25,
+        "archive": "2048fc9076300e6a3f99d94024e41fd129e80f8cdcd6a716b4baea0db51666a7",
+        "input_sha": "17a535da1fbe5c75d8e5ac581e01c8986e386523bcf8187ba722af02d9cc20af",
+        "fit_receipt": "fff449f26bb4543578cb9157ed840b2660aade211fa598f3236c741714c4ac9f"
+      },
+      "quadrant": {
+        "score": 21.587779669137042,
+        "sigma": 0.027059118125607094,
+        "alpha": 2.5,
+        "archive": "785f4b67dafbb98df954d78a2fa11a1975a897565af4fd03f78f325cb74ecbb1",
+        "input_sha": "f4d7ef100ddcd1bf90a6ccd7ac7e47c55bf5269489736792d46694353f56c4a6",
+        "fit_receipt": "c3113a92896a43ddbf37e669fe1149bd2fb6cb26310e3a6fe5c5cea75cd56a80"
+      }
+    },
+    "71333": {
+      "constant": {
+        "score": 56.40104907329575,
+        "sigma": 0.041469355807720924,
+        "alpha": 1.25,
+        "archive": "74c0622f6e190691bb95b9ed2947132d863bc159e9ba887b2cb1245a6dd1344b",
+        "input_sha": "c7b3cee1eeb95738c8d049b51fb35821ef324ce95c34e096e5641d9dc41194c0",
+        "fit_receipt": "34742ab444c6097704b0558f03e3061731bf3c54e951b75c11b90fba57f3725b"
+      },
+      "context": {
+        "score": 49.918379407555165,
+        "sigma": 0.04221113111785294,
+        "alpha": 1.0,
+        "archive": "bf61098d1d9c5ba1ddee0899e022e1d812bbab6c2db6d131bfe798d2e4e9e329",
+        "input_sha": "c4b2eeafa214eb904a4b37f57aeab1cabc7032f8cf5e6c6ea21cce50a19fc7e3",
+        "fit_receipt": "5ff2de3679b4f7a6c167970fdc3592de9377257073d6dd974535210e055cfa39"
+      },
+      "quadrant": {
+        "score": 21.361439517769753,
+        "sigma": 0.04129321600331423,
+        "alpha": 2.0,
+        "archive": "e9f2c9133d21c336b6c64a568497b80dc2a4624f749af089993da19e4b102232",
+        "input_sha": "f809e2fa5d1ebb7b76a995187224724e2e9b6f4a2d0959bae4f041c1b475c995",
+        "fit_receipt": "70ecacff63433bea32534237bc70ce55e127469eea70aa8f738902a295d50b51"
+      }
+    }
+  },
+  "by_backbone": {
+    "71109": 43.650781920873534,
+    "71221": 44.55360537588348,
+    "71333": 42.56028933287356
+  },
+  "effect_means": {
+    "constant": 57.773624066340005,
+    "context": 51.24234588980366,
+    "quadrant": 21.748706673486918
+  },
+  "mean": 43.58822554321019,
+  "protocol_sha": "6bea0606d289de50a9417ea481cafe18d0d9e986c390ab4878aa4d15a8280b4f"
+}
