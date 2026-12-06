@@ -357,6 +357,10 @@ class TextModel:
         self.mixer.add(key, adapter)
         return adapter
 
+    def adapter_for_raw(self, key, meta):
+        """Attach a native adapter using the verified artifact's saved formulation."""
+        return self.new_adapter(key, formulation=meta.get("formulation"))
+
     def accepts_raw_identity(self, meta):
         return meta.get("identity") == self.identity
 
@@ -385,7 +389,7 @@ class TextModel:
         # Product-specific factories attach their adapter to the mixer. A rejected
         # target list or tensor shape must leave the slot available for a retry.
         with self.mixer.attaching(key):
-            adapter = self.new_adapter(key, formulation=meta.get("formulation"))
+            adapter = self.adapter_for_raw(key, meta)
             if meta.get("targets") != adapter.names:
                 raise ValueError("Text slider attention targets differ")
             adapter.load_state_dict(state, strict=True)

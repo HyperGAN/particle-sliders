@@ -41,9 +41,12 @@ def _geometry(names, identity, formulation):
     model = identity["model"]
     if model not in MODELS:
         backend = text_backend(model)
-        if backend is None or names != list((backend.formulation_targets or ()) if formulation else backend.targets):
-            raise ValueError("Unexpected text attention targets for the installed backend")
-        return
+        if backend is not None and isinstance(names, list):
+            layouts = ((backend.formulation_targets, *backend.formulation_target_history)
+                       if formulation else (backend.targets,))
+            if tuple(names) in layouts:
+                return
+        raise ValueError("Unexpected text attention targets for the installed backend")
     if not isinstance(names, list) or not names or len(names) > 512:
         raise ValueError("Invalid text attention targets")
     projections = PROJECTIONS
