@@ -1,0 +1,1300 @@
+{
+  "protocol": "located-effect-transition-v2",
+  "seeds": [
+    71109,
+    71221,
+    71333
+  ],
+  "rows": [
+    {
+      "seed": 71109,
+      "effect": "constant",
+      "data": "1d99e949e87b070889c8389cc7f25557567da5fec4eb45b7e95a312f70e3ffcf",
+      "raw": "48c968c467faec8e6bd6a8c819b098f0045a0275e57c799a40b8d01663d70e99",
+      "gain": 0.5377945303916931,
+      "original_dial": 1.25,
+      "matched_dial": 0.6722431629896164,
+      "selected_dial": 0.75,
+      "calibration": [
+        {
+          "strength": 0.25,
+          "score": 28.942343994255
+        },
+        {
+          "strength": 0.5,
+          "score": 50.6777580764752
+        },
+        {
+          "strength": 0.75,
+          "score": 56.08575793983776
+        },
+        {
+          "strength": 1.0,
+          "score": 43.97098222538287
+        },
+        {
+          "strength": 1.25,
+          "score": 26.02463566226734
+        },
+        {
+          "strength": 1.5,
+          "score": 12.407129532523962
+        },
+        {
+          "strength": 2.0,
+          "score": 2.100831548447349
+        },
+        {
+          "strength": 2.5,
+          "score": 0.4418509103494712
+        },
+        {
+          "strength": 3.0,
+          "score": 0.07027515585167335
+        },
+        {
+          "strength": 4.0,
+          "score": 0.0
+        },
+        {
+          "strength": 5.0,
+          "score": 0.0
+        },
+        {
+          "strength": 6.0,
+          "score": 0.0
+        },
+        {
+          "strength": 7.0,
+          "score": 0.0
+        },
+        {
+          "strength": 8.0,
+          "score": 0.0
+        },
+        {
+          "strength": 9.0,
+          "score": 0.0
+        },
+        {
+          "strength": 10.0,
+          "score": 0.0
+        }
+      ],
+      "intact": {
+        "score": 57.26516180320042,
+        "half_inside": 0.5836983304382996,
+        "full_inside": 0.587334866209192,
+        "half_spill": 0.0,
+        "full_spill": 0.0,
+        "half_match": 0.7609940567202489,
+        "full_match": 0.768803273566019,
+        "families": {
+          "single": 57.36878835613846,
+          "two-subject": 58.28827542793336,
+          "wide": 57.924015458096264,
+          "cluttered": 55.479567970633596
+        }
+      },
+      "same_dial": {
+        "score": 23.84793574385241,
+        "half_inside": 0.2942749552510583,
+        "full_inside": 0.22593258944804379,
+        "half_spill": 0.0,
+        "full_spill": 0.0,
+        "half_match": 0.5084889769952421,
+        "full_match": 0.5149270354239268,
+        "families": {
+          "single": 23.171693405668414,
+          "two-subject": 25.519929918701767,
+          "wide": 24.83886994322609,
+          "cluttered": 21.86124970781338
+        }
+      },
+      "first_order_matched": {
+        "score": 57.19611897081323,
+        "half_inside": 0.5841616644910417,
+        "full_inside": 0.5860195816744544,
+        "half_spill": 0.0,
+        "full_spill": 0.0,
+        "half_match": 0.762456788135258,
+        "full_match": 0.7685821701674169,
+        "families": {
+          "single": 57.292734167548,
+          "two-subject": 58.05390131741342,
+          "wide": 58.03922156339295,
+          "cluttered": 55.39861883489858
+        }
+      },
+      "recalibrated": {
+        "score": 55.99936657770826,
+        "half_inside": 0.5817754612213484,
+        "full_inside": 0.5716488055547242,
+        "half_spill": 0.0,
+        "full_spill": 0.0,
+        "half_match": 0.7235762172395175,
+        "full_match": 0.7310016241062923,
+        "families": {
+          "single": 55.95384203004229,
+          "two-subject": 57.42003176446938,
+          "wide": 57.308701227355016,
+          "cluttered": 53.314891288966365
+        }
+      }
+    },
+    {
+      "seed": 71109,
+      "effect": "context",
+      "data": "42d09cc66ff453d447e5d040dd38e4608feeb34c9931c5ccd90d943873b1acd9",
+      "raw": "b18fca6cd66f881be12605567949757b9a15bfc692d5e5b1877d8676e0d1d1be",
+      "gain": 0.5380326509475708,
+      "original_dial": 1.0,
+      "matched_dial": 0.5380326509475708,
+      "selected_dial": 0.5,
+      "calibration": [
+        {
+          "strength": 0.25,
+          "score": 32.5029547319213
+        },
+        {
+          "strength": 0.5,
+          "score": 51.03485494367405
+        },
+        {
+          "strength": 0.75,
+          "score": 47.37753166836961
+        },
+        {
+          "strength": 1.0,
+          "score": 35.14677148651757
+        },
+        {
+          "strength": 1.25,
+          "score": 23.748882214591074
+        },
+        {
+          "strength": 1.5,
+          "score": 13.974285753866987
+        },
+        {
+          "strength": 2.0,
+          "score": 3.242031233596672
+        },
+        {
+          "strength": 2.5,
+          "score": 0.5839653231323367
+        },
+        {
+          "strength": 3.0,
+          "score": 0.0
+        },
+        {
+          "strength": 4.0,
+          "score": 0.0
+        },
+        {
+          "strength": 5.0,
+          "score": 0.0
+        },
+        {
+          "strength": 6.0,
+          "score": 0.0
+        },
+        {
+          "strength": 7.0,
+          "score": 0.0
+        },
+        {
+          "strength": 8.0,
+          "score": 0.0
+        },
+        {
+          "strength": 9.0,
+          "score": 0.0
+        },
+        {
+          "strength": 10.0,
+          "score": 0.0
+        }
+      ],
+      "intact": {
+        "score": 50.90851963097235,
+        "half_inside": 0.5263446408421355,
+        "full_inside": 0.5184469335013949,
+        "half_spill": 0.0,
+        "full_spill": 0.0,
+        "half_match": 0.7625570847673153,
+        "full_match": 0.7718023583201196,
+        "families": {
+          "single": 50.66818367760847,
+          "two-subject": 52.00224176014021,
+          "wide": 51.06294201993977,
+          "cluttered": 49.900711066200955
+        }
+      },
+      "same_dial": {
+        "score": 31.980159877145823,
+        "half_inside": 0.3627429163175248,
+        "full_inside": 0.31326611438943264,
+        "half_spill": 0.0,
+        "full_spill": 0.0,
+        "half_match": 0.5454999156079084,
+        "full_match": 0.5502924171047301,
+        "families": {
+          "single": 37.861289292104885,
+          "two-subject": 31.72527088280404,
+          "wide": 32.57272617485483,
+          "cluttered": 25.761353158819542
+        }
+      },
+      "first_order_matched": {
+        "score": 50.78878376509381,
+        "half_inside": 0.5232989570699331,
+        "full_inside": 0.5181118971631606,
+        "half_spill": 0.0,
+        "full_spill": 0.0,
+        "half_match": 0.7632914818099895,
+        "full_match": 0.7716152064316244,
+        "families": {
+          "single": 50.50673492578925,
+          "two-subject": 51.95407081336593,
+          "wide": 50.98547794829681,
+          "cluttered": 49.70885137292326
+        }
+      },
+      "recalibrated": {
+        "score": 50.53508822144214,
+        "half_inside": 0.5172065158822616,
+        "full_inside": 0.5161312675154526,
+        "half_spill": 0.0,
+        "full_spill": 0.0,
+        "half_match": 0.7844232641146753,
+        "full_match": 0.7916248667435652,
+        "families": {
+          "single": 49.69819393690484,
+          "two-subject": 51.46592853607849,
+          "wide": 50.3283437211501,
+          "cluttered": 50.64788669163511
+        }
+      }
+    },
+    {
+      "seed": 71109,
+      "effect": "quadrant",
+      "data": "62adde74725423a688d1a446f574aa83c449e6320b6aa44ebf8c3a13c3287d99",
+      "raw": "1f92096ca756c340363a3ed40d3dcfa2a15e53bb4147609ab056d9b208bb6ba1",
+      "gain": 0.5331851243972778,
+      "original_dial": 2.5,
+      "matched_dial": 1.3329628109931946,
+      "selected_dial": 1.5,
+      "calibration": [
+        {
+          "strength": 0.25,
+          "score": 7.5211526452101065
+        },
+        {
+          "strength": 0.5,
+          "score": 13.289991719188432
+        },
+        {
+          "strength": 0.75,
+          "score": 17.990199836210287
+        },
+        {
+          "strength": 1.0,
+          "score": 20.936445511880255
+        },
+        {
+          "strength": 1.25,
+          "score": 22.52113703409117
+        },
+        {
+          "strength": 1.5,
+          "score": 23.001537091717065
+        },
+        {
+          "strength": 2.0,
+          "score": 19.959987654532632
+        },
+        {
+          "strength": 2.5,
+          "score": 13.841534958768065
+        },
+        {
+          "strength": 3.0,
+          "score": 7.736167086289155
+        },
+        {
+          "strength": 4.0,
+          "score": 1.5113487668903263
+        },
+        {
+          "strength": 5.0,
+          "score": 0.24008024367881678
+        },
+        {
+          "strength": 6.0,
+          "score": 0.07682892054553206
+        },
+        {
+          "strength": 7.0,
+          "score": 0.0
+        },
+        {
+          "strength": 8.0,
+          "score": 0.0
+        },
+        {
+          "strength": 9.0,
+          "score": 0.0
+        },
+        {
+          "strength": 10.0,
+          "score": 0.0
+        }
+      ],
+      "intact": {
+        "score": 22.346715495342327,
+        "half_inside": 0.3951632370090029,
+        "full_inside": 0.40606194058241,
+        "half_spill": 0.40711553082511986,
+        "full_spill": 0.42494457588099277,
+        "half_match": 0.7661647507401821,
+        "full_match": 0.7874022399153203,
+        "families": {
+          "single": 22.92103563931675,
+          "two-subject": 22.015768215546302,
+          "wide": 22.253565494462073,
+          "cluttered": 22.196492632044198
+        }
+      },
+      "same_dial": {
+        "score": 12.742514438740747,
+        "half_inside": 0.6030158906496358,
+        "full_inside": 0.6040639613717856,
+        "half_spill": 0.7380670459809249,
+        "full_spill": 0.7795122860332272,
+        "half_match": 0.5529919701440051,
+        "full_match": 0.5678536068176906,
+        "families": {
+          "single": 13.873310029127179,
+          "two-subject": 13.238109231232109,
+          "wide": 12.10761186175115,
+          "cluttered": 11.75102663285255
+        }
+      },
+      "first_order_matched": {
+        "score": 22.30438432983094,
+        "half_inside": 0.3926345654677715,
+        "full_inside": 0.4068093228884969,
+        "half_spill": 0.40680340778882235,
+        "full_spill": 0.42475316165476473,
+        "half_match": 0.7685960825017306,
+        "full_match": 0.7875210065548653,
+        "families": {
+          "single": 22.891796330890266,
+          "two-subject": 21.907366050633577,
+          "wide": 22.2344109178611,
+          "cluttered": 22.183964019938806
+        }
+      },
+      "recalibrated": {
+        "score": 22.31600068292814,
+        "half_inside": 0.4346765164194083,
+        "full_inside": 0.44927940391066473,
+        "half_spill": 0.45540615121929784,
+        "full_spill": 0.477356603971399,
+        "half_match": 0.7349825769884251,
+        "full_match": 0.7536834313189561,
+        "families": {
+          "single": 22.98136167806075,
+          "two-subject": 22.080296551153868,
+          "wide": 22.25038591036567,
+          "cluttered": 21.95195859213228
+        }
+      }
+    },
+    {
+      "seed": 71221,
+      "effect": "constant",
+      "data": "b804ff040ec5178def731b91a21544d94730005c5505f7208b070f744cf4d9f8",
+      "raw": "533351a95c2478d945eb87a7a2d579c78afa04b00bf8c851de16b51c6b116306",
+      "gain": 0.5366560816764832,
+      "original_dial": 1.25,
+      "matched_dial": 0.6708201020956039,
+      "selected_dial": 0.75,
+      "calibration": [
+        {
+          "strength": 0.25,
+          "score": 30.250237850629347
+        },
+        {
+          "strength": 0.5,
+          "score": 52.68156700503654
+        },
+        {
+          "strength": 0.75,
+          "score": 59.309709311128955
+        },
+        {
+          "strength": 1.0,
+          "score": 48.893995209171266
+        },
+        {
+          "strength": 1.25,
+          "score": 29.670567746980936
+        },
+        {
+          "strength": 1.5,
+          "score": 13.063611533106064
+        },
+        {
+          "strength": 2.0,
+          "score": 0.7411867022553472
+        },
+        {
+          "strength": 2.5,
+          "score": 0.0074681021462675665
+        },
+        {
+          "strength": 3.0,
+          "score": 0.0
+        },
+        {
+          "strength": 4.0,
+          "score": 0.0
+        },
+        {
+          "strength": 5.0,
+          "score": 0.0
+        },
+        {
+          "strength": 6.0,
+          "score": 0.0
+        },
+        {
+          "strength": 7.0,
+          "score": 0.0
+        },
+        {
+          "strength": 8.0,
+          "score": 0.0
+        },
+        {
+          "strength": 9.0,
+          "score": 0.0
+        },
+        {
+          "strength": 10.0,
+          "score": 0.0
+        }
+      ],
+      "intact": {
+        "score": 59.09064100760146,
+        "half_inside": 0.5890435771064524,
+        "full_inside": 0.6160225083047659,
+        "half_spill": 0.0,
+        "full_spill": 0.0,
+        "half_match": 0.7131760168000902,
+        "full_match": 0.7431748613910922,
+        "families": {
+          "single": 59.66964487928012,
+          "two-subject": 59.42423538076771,
+          "wide": 59.80337303276478,
+          "cluttered": 57.465310737593256
+        }
+      },
+      "same_dial": {
+        "score": 30.487517195980164,
+        "half_inside": 0.4035835416374097,
+        "full_inside": 0.27930258454467416,
+        "half_spill": 0.0,
+        "full_spill": 0.0,
+        "half_match": 0.4685506011781557,
+        "full_match": 0.4804369908416416,
+        "families": {
+          "single": 29.16494642983018,
+          "two-subject": 29.581514568039985,
+          "wide": 25.448728348834038,
+          "cluttered": 37.75487943721645
+        }
+      },
+      "first_order_matched": {
+        "score": 58.76981114241171,
+        "half_inside": 0.5825547544140625,
+        "full_inside": 0.614087234295088,
+        "half_spill": 0.0,
+        "full_spill": 0.0,
+        "half_match": 0.720112166408655,
+        "full_match": 0.7434952945758228,
+        "families": {
+          "single": 59.42563297022697,
+          "two-subject": 59.1299852998848,
+          "wide": 59.809853220757894,
+          "cluttered": 56.71377307877719
+        }
+      },
+      "recalibrated": {
+        "score": 59.16243570584561,
+        "half_inside": 0.6008953705327129,
+        "full_inside": 0.6145644893784319,
+        "half_spill": 0.0,
+        "full_spill": 0.0,
+        "half_match": 0.6816012070830109,
+        "full_match": 0.7029193244703229,
+        "families": {
+          "single": 59.59849493346718,
+          "two-subject": 59.68542836533713,
+          "wide": 59.015445572965774,
+          "cluttered": 58.350373951612355
+        }
+      }
+    },
+    {
+      "seed": 71221,
+      "effect": "context",
+      "data": "04be1d37f43b0ccb33d4b6ee11e1d85b1c220df892d2053cc7e5f0dd8190bcab",
+      "raw": "c149a2fdfc32a707452c4a750c829b503c685c8cbfdcfd4b35d6c4af74543861",
+      "gain": 0.535442590713501,
+      "original_dial": 1.25,
+      "matched_dial": 0.6693032383918762,
+      "selected_dial": 0.75,
+      "calibration": [
+        {
+          "strength": 0.25,
+          "score": 29.014958905081812
+        },
+        {
+          "strength": 0.5,
+          "score": 47.26823630703926
+        },
+        {
+          "strength": 0.75,
+          "score": 51.73153377123755
+        },
+        {
+          "strength": 1.0,
+          "score": 45.94474768947421
+        },
+        {
+          "strength": 1.25,
+          "score": 36.512108871051524
+        },
+        {
+          "strength": 1.5,
+          "score": 26.360973780998236
+        },
+        {
+          "strength": 2.0,
+          "score": 9.408652801786989
+        },
+        {
+          "strength": 2.5,
+          "score": 1.9904686483219511
+        },
+        {
+          "strength": 3.0,
+          "score": 0.22115184224660014
+        },
+        {
+          "strength": 4.0,
+          "score": 0.0
+        },
+        {
+          "strength": 5.0,
+          "score": 0.0
+        },
+        {
+          "strength": 6.0,
+          "score": 0.0
+        },
+        {
+          "strength": 7.0,
+          "score": 0.0
+        },
+        {
+          "strength": 8.0,
+          "score": 0.0
+        },
+        {
+          "strength": 9.0,
+          "score": 0.0
+        },
+        {
+          "strength": 10.0,
+          "score": 0.0
+        }
+      ],
+      "intact": {
+        "score": 52.80352226498201,
+        "half_inside": 0.538250312747811,
+        "full_inside": 0.5457724638641845,
+        "half_spill": 0.0,
+        "full_spill": 0.0,
+        "half_match": 0.6967877774468203,
+        "full_match": 0.7172052818680437,
+        "families": {
+          "single": 54.53508788655431,
+          "two-subject": 49.72084887265042,
+          "wide": 54.044391371221856,
+          "cluttered": 52.913760929501436
+        }
+      },
+      "same_dial": {
+        "score": 32.47881065103814,
+        "half_inside": 0.40119092053923805,
+        "full_inside": 0.30833005695869237,
+        "half_spill": 0.0,
+        "full_spill": 0.0,
+        "half_match": 0.46771076981844084,
+        "full_match": 0.4688824558089315,
+        "families": {
+          "single": 29.507471580619804,
+          "two-subject": 30.05546762369753,
+          "wide": 29.632643588100457,
+          "cluttered": 40.719659811734765
+        }
+      },
+      "first_order_matched": {
+        "score": 52.24573292878053,
+        "half_inside": 0.5275360766411921,
+        "full_inside": 0.5423644950139909,
+        "half_spill": 0.0,
+        "full_spill": 0.0,
+        "half_match": 0.7007198536740593,
+        "full_match": 0.7171481022605487,
+        "families": {
+          "single": 54.17931782005685,
+          "two-subject": 48.87761075828347,
+          "wide": 53.67032471570292,
+          "cluttered": 52.2556784210789
+        }
+      },
+      "recalibrated": {
+        "score": 51.93897198935351,
+        "half_inside": 0.538720902327968,
+        "full_inside": 0.5341236161883856,
+        "half_spill": 0.0,
+        "full_spill": 0.0,
+        "half_match": 0.6628709209568837,
+        "full_match": 0.6779096085707925,
+        "families": {
+          "single": 53.25222122706213,
+          "two-subject": 48.64689170100123,
+          "wide": 52.80723333009965,
+          "cluttered": 53.049541699251044
+        }
+      }
+    },
+    {
+      "seed": 71221,
+      "effect": "quadrant",
+      "data": "a273e2693df234300406b26ba35eb2cfae29880b60ebd376bb1eae6e3f0eaefa",
+      "raw": "c2ad4d3d94d3973f650885c52d8bb291d35b3918be9ad3fcaaee089d64699a7c",
+      "gain": 0.5316718816757202,
+      "original_dial": 2.5,
+      "matched_dial": 1.3291797041893005,
+      "selected_dial": 1.25,
+      "calibration": [
+        {
+          "strength": 0.25,
+          "score": 7.724310200866001
+        },
+        {
+          "strength": 0.5,
+          "score": 13.491831483555107
+        },
+        {
+          "strength": 0.75,
+          "score": 18.004432554913443
+        },
+        {
+          "strength": 1.0,
+          "score": 20.5025901906604
+        },
+        {
+          "strength": 1.25,
+          "score": 21.7479423667085
+        },
+        {
+          "strength": 1.5,
+          "score": 21.496600300072267
+        },
+        {
+          "strength": 2.0,
+          "score": 17.556638789758352
+        },
+        {
+          "strength": 2.5,
+          "score": 10.63532753184288
+        },
+        {
+          "strength": 3.0,
+          "score": 4.547733968437248
+        },
+        {
+          "strength": 4.0,
+          "score": 0.4589290164588881
+        },
+        {
+          "strength": 5.0,
+          "score": 0.002156649836950442
+        },
+        {
+          "strength": 6.0,
+          "score": 0.0
+        },
+        {
+          "strength": 7.0,
+          "score": 0.0
+        },
+        {
+          "strength": 8.0,
+          "score": 0.0
+        },
+        {
+          "strength": 9.0,
+          "score": 0.0
+        },
+        {
+          "strength": 10.0,
+          "score": 0.0
+        }
+      ],
+      "intact": {
+        "score": 21.591017659980977,
+        "half_inside": 0.38550098997300464,
+        "full_inside": 0.40718898931284003,
+        "half_spill": 0.43174884073572267,
+        "full_spill": 0.4409788837798082,
+        "half_match": 0.6699922699301663,
+        "full_match": 0.722773931543112,
+        "families": {
+          "single": 23.0662744810102,
+          "two-subject": 21.529788145246034,
+          "wide": 22.472476530595902,
+          "cluttered": 19.295531483071766
+        }
+      },
+      "same_dial": {
+        "score": 12.182886245150108,
+        "half_inside": 0.6061884406340647,
+        "full_inside": 0.6303784252172866,
+        "half_spill": 0.7524567571646598,
+        "full_spill": 0.8033927039731592,
+        "half_match": 0.46085593203675534,
+        "full_match": 0.485697379404118,
+        "families": {
+          "single": 12.730898883350536,
+          "two-subject": 12.899739994047835,
+          "wide": 10.269001862963485,
+          "cluttered": 12.831904240238583
+        }
+      },
+      "first_order_matched": {
+        "score": 21.646018779067745,
+        "half_inside": 0.38337336114425014,
+        "full_inside": 0.4086276048943239,
+        "half_spill": 0.4254772381203279,
+        "full_spill": 0.4421891406985612,
+        "half_match": 0.6764481988521251,
+        "full_match": 0.7218116212866834,
+        "families": {
+          "single": 22.979968733539366,
+          "two-subject": 21.76993687984147,
+          "wide": 22.44025925504211,
+          "cluttered": 19.393910247848027
+        }
+      },
+      "recalibrated": {
+        "score": 21.492293067423038,
+        "half_inside": 0.36242502295692147,
+        "full_inside": 0.38842987770015314,
+        "half_spill": 0.40284392300341987,
+        "full_spill": 0.4168550310437001,
+        "half_match": 0.6940507433683003,
+        "full_match": 0.7399838497870865,
+        "families": {
+          "single": 22.79858370328326,
+          "two-subject": 21.802050817338433,
+          "wide": 22.518975503028713,
+          "cluttered": 18.84956224604174
+        }
+      }
+    },
+    {
+      "seed": 71333,
+      "effect": "constant",
+      "data": "2c19883dab37c85f428403fbf5822d4d6d48a44e4d9257c3f437ea06c03bcd76",
+      "raw": "360a5da9e8c907f4d2f647fcec03bcce7370ce8c155f3822a5214db2e6304c29",
+      "gain": 0.5396958589553833,
+      "original_dial": 1.25,
+      "matched_dial": 0.6746198236942291,
+      "selected_dial": 0.75,
+      "calibration": [
+        {
+          "strength": 0.25,
+          "score": 31.399377441347205
+        },
+        {
+          "strength": 0.5,
+          "score": 53.82406555838405
+        },
+        {
+          "strength": 0.75,
+          "score": 56.38421215356361
+        },
+        {
+          "strength": 1.0,
+          "score": 39.328135324299524
+        },
+        {
+          "strength": 1.25,
+          "score": 19.362219340429164
+        },
+        {
+          "strength": 1.5,
+          "score": 6.923429529594905
+        },
+        {
+          "strength": 2.0,
+          "score": 0.6945549917109004
+        },
+        {
+          "strength": 2.5,
+          "score": 0.07374309469369145
+        },
+        {
+          "strength": 3.0,
+          "score": 0.0
+        },
+        {
+          "strength": 4.0,
+          "score": 0.0
+        },
+        {
+          "strength": 5.0,
+          "score": 0.0
+        },
+        {
+          "strength": 6.0,
+          "score": 0.0
+        },
+        {
+          "strength": 7.0,
+          "score": 0.0
+        },
+        {
+          "strength": 8.0,
+          "score": 0.0
+        },
+        {
+          "strength": 9.0,
+          "score": 0.0
+        },
+        {
+          "strength": 10.0,
+          "score": 0.0
+        }
+      ],
+      "intact": {
+        "score": 56.04934876792056,
+        "half_inside": 0.5760105720305994,
+        "full_inside": 0.5750528758798656,
+        "half_spill": 0.0,
+        "full_spill": 0.0,
+        "half_match": 0.6918828548973942,
+        "full_match": 0.7511188778907973,
+        "families": {
+          "single": 54.94701651371328,
+          "two-subject": 55.88534856033548,
+          "wide": 57.28463711045354,
+          "cluttered": 56.08039288717997
+        }
+      },
+      "same_dial": {
+        "score": 21.879608105534395,
+        "half_inside": 0.24513028609929632,
+        "full_inside": 0.22083700204680362,
+        "half_spill": 0.0,
+        "full_spill": 0.0,
+        "half_match": 0.432222368003795,
+        "full_match": 0.49874263120636375,
+        "families": {
+          "single": 21.60412775211166,
+          "two-subject": 19.693415599811118,
+          "wide": 22.31178695071418,
+          "cluttered": 23.909102119500616
+        }
+      },
+      "first_order_matched": {
+        "score": 56.02672407159517,
+        "half_inside": 0.5755355325740581,
+        "full_inside": 0.5749036212746217,
+        "half_spill": 0.0,
+        "full_spill": 0.0,
+        "half_match": 0.6923940289499262,
+        "full_match": 0.7507534500026899,
+        "families": {
+          "single": 55.15831612151733,
+          "two-subject": 55.80867125788083,
+          "wide": 57.15742132661763,
+          "cluttered": 55.98248758036488
+        }
+      },
+      "recalibrated": {
+        "score": 54.64167151630137,
+        "half_inside": 0.5667514547891475,
+        "full_inside": 0.560628057665254,
+        "half_spill": 0.0,
+        "full_spill": 0.0,
+        "half_match": 0.653061615605192,
+        "full_match": 0.7137485406029562,
+        "families": {
+          "single": 53.11143201694391,
+          "two-subject": 53.75408628056882,
+          "wide": 56.34500362084272,
+          "cluttered": 55.35616414685004
+        }
+      }
+    },
+    {
+      "seed": 71333,
+      "effect": "context",
+      "data": "bb97c73bb8979409f4d549e6d6023fbfae037b982cad1d65e699c18e98256427",
+      "raw": "ec636d60e7ddfc04a6b3d28dd7eb1f54088964e34c4b8d80c454e51e3e5719d9",
+      "gain": 0.5405949354171753,
+      "original_dial": 1.0,
+      "matched_dial": 0.5405949354171753,
+      "selected_dial": 0.5,
+      "calibration": [
+        {
+          "strength": 0.25,
+          "score": 34.515540409718255
+        },
+        {
+          "strength": 0.5,
+          "score": 49.68929736144393
+        },
+        {
+          "strength": 0.75,
+          "score": 43.68772870664187
+        },
+        {
+          "strength": 1.0,
+          "score": 31.756512633157747
+        },
+        {
+          "strength": 1.25,
+          "score": 20.629704708485423
+        },
+        {
+          "strength": 1.5,
+          "score": 12.170086049850687
+        },
+        {
+          "strength": 2.0,
+          "score": 2.213116201288406
+        },
+        {
+          "strength": 2.5,
+          "score": 0.0
+        },
+        {
+          "strength": 3.0,
+          "score": 0.0
+        },
+        {
+          "strength": 4.0,
+          "score": 0.0
+        },
+        {
+          "strength": 5.0,
+          "score": 0.0
+        },
+        {
+          "strength": 6.0,
+          "score": 0.0
+        },
+        {
+          "strength": 7.0,
+          "score": 0.0
+        },
+        {
+          "strength": 8.0,
+          "score": 0.0
+        },
+        {
+          "strength": 9.0,
+          "score": 0.0
+        },
+        {
+          "strength": 10.0,
+          "score": 0.0
+        }
+      ],
+      "intact": {
+        "score": 49.81183342641422,
+        "half_inside": 0.5194108158204023,
+        "full_inside": 0.5054860488272546,
+        "half_spill": 0.0,
+        "full_spill": 0.0,
+        "half_match": 0.722103838721061,
+        "full_match": 0.7682771414223594,
+        "families": {
+          "single": 50.959626950872746,
+          "two-subject": 49.24721282675335,
+          "wide": 51.45096743527037,
+          "cluttered": 47.589526492760385
+        }
+      },
+      "same_dial": {
+        "score": 33.23859327810992,
+        "half_inside": 0.35392345418102134,
+        "full_inside": 0.3385623564716501,
+        "half_spill": 0.0,
+        "full_spill": 0.0,
+        "half_match": 0.4983535237373222,
+        "full_match": 0.5543676287999271,
+        "families": {
+          "single": 34.239536174254425,
+          "two-subject": 33.21868844550488,
+          "wide": 29.150483985727764,
+          "cluttered": 36.34566450695258
+        }
+      },
+      "first_order_matched": {
+        "score": 49.58813042863683,
+        "half_inside": 0.5147236091028822,
+        "full_inside": 0.504301883535518,
+        "half_spill": 0.0,
+        "full_spill": 0.0,
+        "half_match": 0.7224159218852613,
+        "full_match": 0.7691848472743614,
+        "families": {
+          "single": 51.00462859614825,
+          "two-subject": 49.19689304247463,
+          "wide": 50.97295293983677,
+          "cluttered": 47.17804713608769
+        }
+      },
+      "recalibrated": {
+        "score": 48.90194005971022,
+        "half_inside": 0.5003722786528815,
+        "full_inside": 0.4998547733173886,
+        "half_spill": 0.0,
+        "full_spill": 0.0,
+        "half_match": 0.7465520404141577,
+        "full_match": 0.7895068158883818,
+        "families": {
+          "single": 49.76838915551948,
+          "two-subject": 49.047752068867084,
+          "wide": 50.458552503758995,
+          "cluttered": 46.33306651069532
+        }
+      }
+    },
+    {
+      "seed": 71333,
+      "effect": "quadrant",
+      "data": "80733c5a5ee2db3d0ca564dccd79098133b4a4486216300e0f1620885225e50b",
+      "raw": "85fef063efc6de4a65b2ef7f6b5bedd155d2b10e7b86c5b812bb3713c306d288",
+      "gain": 0.5370762348175049,
+      "original_dial": 2.0,
+      "matched_dial": 1.0741524696350098,
+      "selected_dial": 1.25,
+      "calibration": [
+        {
+          "strength": 0.25,
+          "score": 8.512748890776436
+        },
+        {
+          "strength": 0.5,
+          "score": 14.637696175226313
+        },
+        {
+          "strength": 0.75,
+          "score": 18.77235455652425
+        },
+        {
+          "strength": 1.0,
+          "score": 21.27905053748514
+        },
+        {
+          "strength": 1.25,
+          "score": 21.71088502187244
+        },
+        {
+          "strength": 1.5,
+          "score": 20.392544731073674
+        },
+        {
+          "strength": 2.0,
+          "score": 13.929899725668449
+        },
+        {
+          "strength": 2.5,
+          "score": 6.527205884305413
+        },
+        {
+          "strength": 3.0,
+          "score": 1.8754748639586643
+        },
+        {
+          "strength": 4.0,
+          "score": 0.120926261129086
+        },
+        {
+          "strength": 5.0,
+          "score": 0.00012249677839099905
+        },
+        {
+          "strength": 6.0,
+          "score": 0.0
+        },
+        {
+          "strength": 7.0,
+          "score": 0.0
+        },
+        {
+          "strength": 8.0,
+          "score": 0.0
+        },
+        {
+          "strength": 9.0,
+          "score": 0.0
+        },
+        {
+          "strength": 10.0,
+          "score": 0.0
+        }
+      ],
+      "intact": {
+        "score": 21.38531833094868,
+        "half_inside": 0.3762526727461708,
+        "full_inside": 0.37788489774697437,
+        "half_spill": 0.40614418631995824,
+        "full_spill": 0.40432071142483317,
+        "half_match": 0.7092455393885084,
+        "full_match": 0.7793345863265853,
+        "families": {
+          "single": 20.985017344074944,
+          "two-subject": 22.14911915712601,
+          "wide": 21.43564176021694,
+          "cluttered": 20.97149506237683
+        }
+      },
+      "same_dial": {
+        "score": 14.119411877971665,
+        "half_inside": 0.5691284364884694,
+        "full_inside": 0.5713244013639973,
+        "half_spill": 0.7265574683257722,
+        "full_spill": 0.7360921701599661,
+        "half_match": 0.49507654881728314,
+        "full_match": 0.5673295211470305,
+        "families": {
+          "single": 13.530447119689814,
+          "two-subject": 13.499092207697547,
+          "wide": 15.173164634706524,
+          "cluttered": 14.274943549792772
+        }
+      },
+      "first_order_matched": {
+        "score": 21.325433204832976,
+        "half_inside": 0.374878161565559,
+        "full_inside": 0.3761784214901752,
+        "half_spill": 0.40587322548192184,
+        "full_spill": 0.4032430769372081,
+        "half_match": 0.7111015050703013,
+        "full_match": 0.7774536607140876,
+        "families": {
+          "single": 20.89854309273304,
+          "two-subject": 22.049568473713272,
+          "wide": 21.34372595349887,
+          "cluttered": 21.00989529938672
+        }
+      },
+      "recalibrated": {
+        "score": 21.375685013968916,
+        "half_inside": 0.42364502930611864,
+        "full_inside": 0.4273145287988894,
+        "half_spill": 0.46827653655619716,
+        "full_spill": 0.46844406183346954,
+        "half_match": 0.6655623500356349,
+        "full_match": 0.7358553675056988,
+        "families": {
+          "single": 20.748935105880538,
+          "two-subject": 21.926745564572677,
+          "wide": 21.55890437661027,
+          "cluttered": 21.268155008812183
+        }
+      }
+    }
+  ],
+  "means": {
+    "intact": 43.472453154151445,
+    "same_dial": 23.661937490391484,
+    "first_order_matched": 43.32123751345144,
+    "recalibrated": 42.9292725371868
+  },
+  "effects": {
+    "constant": {
+      "intact": 57.468383859574146,
+      "same_dial": 25.405020348455654,
+      "first_order_matched": 57.33088472827337,
+      "recalibrated": 56.60115793328507
+    },
+    "context": {
+      "intact": 51.174625107456194,
+      "same_dial": 32.565854602097964,
+      "first_order_matched": 50.87421570750373,
+      "recalibrated": 50.45866675683529
+    },
+    "quadrant": {
+      "intact": 21.774350495424,
+      "same_dial": 13.01493752062084,
+      "first_order_matched": 21.75861210457722,
+      "recalibrated": 21.727992921440034
+    }
+  },
+  "registration": {
+    "source": "35e510597d0e78e7d0fcf2265cb8578e0953ee324c5aae8f99300a0af7a86f83",
+    "seeds": [
+      71109,
+      71221,
+      71333
+    ],
+    "effects": [
+      "constant",
+      "context",
+      "quadrant"
+    ],
+    "rule": "Prepare a fresh one-pass comparison if its independent-calibration score is within one point of the intact scalar on the mean of the first two complete development backbones, or if a single broad effect improves by at least two points on both. Always report the third backbone and all controls."
+  },
+  "forward_counts": {
+    "toy-random-cosmos-one-block": {
+      "caption-folded-gain": {
+        "off": 1,
+        "on": 1,
+        "raw": "cf4ee7367310d9a8e68f268904e3821fe62969f07c5c68972322cf408be122b8"
+      },
+      "caption-scalar-gain": {
+        "off": 1,
+        "on": 2,
+        "raw": "360c7bfe69494ec09987e69ade7fd8d811967b25f7e4f6a8d60034bf74b1a77e"
+      }
+    },
+    "toy-random-conditional-unet": {
+      "caption-folded-gain": {
+        "off": 1,
+        "on": 1,
+        "raw": "5f36a58f027c04690b73e228f8366ca4a0f42b4bed1be4ef2e920c392cdff738"
+      },
+      "caption-scalar-gain": {
+        "off": 1,
+        "on": 2,
+        "raw": "6a5e0d23721262ba971098ac6682f8137ed2f848c0678937ebbef156fb898191"
+      }
+    }
+  }
+}
