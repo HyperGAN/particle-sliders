@@ -128,7 +128,10 @@ def check_checkpoint(run, reader, step, fingerprint):
     finish_screen(examples)
 
 
-def train(run, shards, reader):
+_HOST_DEFAULT = object()
+
+
+def train(run, shards, reader, *, formulation=_HOST_DEFAULT):
     from particlegan import DEFAULT_RECIPE
 
     host = run.host
@@ -138,8 +141,25 @@ def train(run, shards, reader):
     manifest = dict(model=host.runtime.identity, teacher_shards=[s["shard"]["sha256"] for s in shards],
                     preset=DEFAULT_RECIPE, particlegan=version("particlegan"), updates=UPDATES, horizon=HORIZON,
                     seed=SEED, batch_size=2, g=g, d=d, bank=bank, rate_source=host.rate_source, ema_decay=None)
-    fingerprint = digest(manifest)
+    from particle_sliders.anima_v2 import PROFILE, Cycle28Branch, PairedFormCritic, geometry
     manifest_path = root/"manifest.json"
+    capable = getattr(host, "training_formulation", None)
+    if manifest_path.exists():
+        saved_formulation = read_json(manifest_path).get("formulation")
+        if formulation is not _HOST_DEFAULT and formulation != saved_formulation:
+            raise ValueError("Saved image training formulation differs from the requested fit")
+        formulation = saved_formulation
+    elif formulation is _HOST_DEFAULT:
+        formulation = capable
+    if formulation is not None:
+        if formulation != PROFILE or capable != formulation:
+            raise ValueError("Image host does not implement the requested formulation")
+        if manifest["particlegan"] != "0.16.2" or manifest["preset"] != "unified_v17":
+            raise ValueError("Expected the native anima-2b-v2 ParticleGAN 0.16.2 unified_v17 recipe")
+        manifest.update(formulation=formulation, geometry=geometry())
+    else:
+        manifest["rate_source"] = getattr(host, "legacy_rate_source", host.rate_source)
+    fingerprint = digest(manifest)
     if manifest_path.exists() and read_json(manifest_path) != manifest:
         raise ValueError("training inputs or recipe changed")
     write_json(manifest_path,manifest)
@@ -154,7 +174,14 @@ def train(run, shards, reader):
     if initial and initial["manifest"] != fingerprint:
         raise ValueError("checkpoint belongs to a different training manifest")
     kwargs = dict(lr=g, d_lr_mult=d/g, prior_lr_mult=bank/g)
-    with host.game(rows, rows.features(), initial, SEED, HORIZON, kwargs) as (game,adapter,critic,report):
+    native = host.game(rows, None if formulation == PROFILE else rows.features(), initial, SEED, HORIZON, kwargs,
+                       **({"formulation": formulation} if hasattr(host, "training_formulation") else {}))
+    with native as (game,adapter,critic,report):
+        if formulation == PROFILE and (not isinstance(critic, PairedFormCritic)
+                or game.signature.get("pg_version") != "0.16.2" or game.critic is not critic or game.sigma != .15 or game.response_scale != 1.
+                or tuple(adapter.particles.shape) != (256, 4)
+                or not any(isinstance(m, Cycle28Branch) for m in adapter.modules())):
+            raise ValueError("Image game does not match the paired formulation in its manifest")
         if (game.recipe.effective_critic_formulation != DEFAULT_RECIPE
                 or game.recipe.reg_every != 1 or game.recipe.ema_decay != 0.):
             raise ValueError("expected stock ParticleGAN regularization and live weights")
@@ -187,8 +214,12 @@ def train(run, shards, reader):
         calls = game.opt_d.record.calls
         if calls != UPDATES or game.completed_steps != UPDATES:
             raise RuntimeError("training update/regularizer accounting differs from declared budget")
+        profile = host.raw_profile if formulation else getattr(host, "legacy_raw_profile", host.raw_profile)
+        normalization = dict(profile=profile, ema_decay=None)
+        if formulation:
+            normalization.update(formulation=formulation, geometry=geometry())
         raw = export_raw(adapter, raw_path, model_identity=host.runtime.identity,
-                         normalization=dict(profile=host.raw_profile, ema_decay=None),
+                         normalization=normalization,
                          manifest_hash=fingerprint, step=UPDATES)
         hashes = {}
         for suffix, contents in export_sidecars(manifest, raw["sha256"], report).items():

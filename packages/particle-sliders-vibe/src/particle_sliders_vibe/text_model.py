@@ -12,6 +12,10 @@ import torch
 from torch import nn
 from safetensors import safe_open
 from safetensors.torch import load_file, save_file
+from particle_sliders.anima_v2 import (
+    PG_VERSION as PAIRED_PG_VERSION, PROFILE, Cycle28Branch, PairedFormCritic, geometry, initialize_fresh,
+    pair_condition, shared_particles,
+)
 from particle_sliders.routed_mixer import Branch, Mixer
 from particle_sliders.weight_policy import require_no_weight_ema
 from particle_sliders.backends import PreparedResponse, ResponseRow
@@ -26,6 +30,7 @@ MODELS = {
     "tiny-aya": ("cohere2", "af89d219b53ed9b13b8a4645f9c8028973510324"),
 }
 FORMAT = "text-vibe-routed-v2"
+PAIRED_FORMAT = "text-vibe-anima-2b-v2"
 LEGACY_FORMAT = "text-vibe-routed-empf-v1"
 LEGACY_PG_VERSION = "0.12.0"
 DEFAULT_REPLY_TOKENS = 96
@@ -50,26 +55,27 @@ def text_recipe(model):
     return backend.recipe
 
 
-def require_formulation():
-    if (
-        version("particlegan") != PG_VERSION
-        or version("particle-sliders-core") != "0.16.0"
-    ):
-        raise RuntimeError(
-            f"Text vibes require ParticleGAN {PG_VERSION} and particle-sliders-core 0.16.0"
-        )
+def require_formulation(*, fresh=False):
+    installed = version("particlegan")
+    accepted = (PAIRED_PG_VERSION,) if fresh else (PAIRED_PG_VERSION, PG_VERSION)
+    if installed not in accepted:
+        raise RuntimeError(f"Expected ParticleGAN {' or '.join(accepted)} for this text runtime, found {installed}")
+    return installed
 
 
 def raw_weight_policy(meta):
     return (
-        meta.get("particlegan") in (LEGACY_PG_VERSION, PG_VERSION)
+        meta.get("particlegan") in (LEGACY_PG_VERSION, PG_VERSION, PAIRED_PG_VERSION)
         and meta.get("weights") == "raw"
         and meta.get("ema_decay", False) is None
     )
 
 
 def raw_text_format(meta):
-    return (meta.get("particlegan"), meta.get("format")) in (
+    if meta.get("format") == PAIRED_FORMAT:
+        return (meta.get("particlegan") == PAIRED_PG_VERSION and meta.get("formulation") == PROFILE
+                and meta.get("geometry") == geometry())
+    return meta.get("formulation") is None and (meta.get("particlegan"), meta.get("format")) in (
         (LEGACY_PG_VERSION, LEGACY_FORMAT),
         (PG_VERSION, FORMAT),
     )
@@ -85,18 +91,22 @@ def token_gain(schedule, position):
 
 
 class TextAdapter(nn.Module):
-    def __init__(self, tower):
+    def __init__(self, tower, *, formulation=PROFILE, names=None):
         super().__init__()
-        self.names = [
-            f"layers.{i}.self_attn.{name}"
-            for i in range(len(tower.layers))
-            for name in PROJECTIONS
+        if formulation not in (PROFILE, None):
+            raise ValueError(f"Unsupported text adapter formulation {formulation!r}")
+        self.formulation = formulation
+        self.names = list(names) if names is not None else [
+            f"layers.{i}.self_attn.{name}" for i in range(len(tower.layers)) for name in PROJECTIONS
         ]
-        self.particles = nn.Parameter(torch.randn(128, 4))
+        if not self.names or len(set(self.names)) != len(self.names):
+            raise ValueError("Expected distinct native projection targets")
+        branch_type = Cycle28Branch if formulation == PROFILE else Branch
+        self.particles = shared_particles() if formulation == PROFILE else nn.Parameter(torch.randn(128, 4))
         self.branches = nn.ModuleList()
         for name in self.names:
             module = tower.get_submodule(name)
-            self.branches.append(Branch(module.in_features, module.out_features))
+            self.branches.append(branch_type(module.in_features, module.out_features))
 
 
 class FreshWeights(nn.Module):
@@ -134,6 +144,11 @@ class ResponseCritic(nn.Module):
 
 
 class _TextMixer(Mixer):
+    def __init__(self, transformer):
+        super().__init__(transformer)
+        self.targets = []
+        self.indices = {}
+
     @contextmanager
     def attaching(self, key):
         """Restore this slot and any new hooks if attachment or validation fails."""
@@ -147,15 +162,44 @@ class _TextMixer(Mixer):
             for handle in self.handles[handle_count:]:
                 handle.remove()
             del self.handles[handle_count:]
+            del self.targets[handle_count:]
+            self.indices.pop(key, None)
             self.adapters.pop(key, None)
             self.strengths.pop(key, None)
             self.strengths.update(previous_strength)
             raise
 
     def add(self, key, adapter):
-        # Roll back the slot if the mixer fails while installing its hooks.
         with self.attaching(key):
-            super().add(key, adapter)
+            indices = {name: i for i, name in enumerate(adapter.names)}
+            if len(indices) != len(adapter.names) or len(indices) != len(adapter.branches):
+                raise ValueError("Expected one branch for each unique native projection")
+            for name in indices:
+                if name not in self.targets:
+                    target = self.transformer.get_submodule(name)
+                    self.handles.append(target.register_forward_hook(self._projection_hook(name)))
+                    self.targets.append(name)
+            self.indices[key] = indices
+            self.adapters[key] = adapter
+            self.strengths[key] = 0.
+
+    def _projection_hook(self, name):
+        def apply(module, args, output):
+            delta = None
+            for key in sorted(self.adapters):
+                scale = self.strengths.get(key, 0.)
+                i = self.indices[key].get(name)
+                if scale and i is not None:
+                    adapter = self.adapters[key]
+                    part = adapter.branches[i](args[0], adapter.particles) * scale
+                    delta = part if delta is None else delta + part
+            return output if delta is None else output + delta.to(output.dtype)
+        return apply
+
+    def close(self):
+        super().close()
+        self.indices.clear()
+        self.targets.clear()
 
 
 class TextModel:
@@ -308,8 +352,8 @@ class TextModel:
             tokens=suffix,
         )
 
-    def new_adapter(self, key):
-        adapter = TextAdapter(self.tower).to(self.device)
+    def new_adapter(self, key, *, formulation=PROFILE):
+        adapter = TextAdapter(self.tower, formulation=formulation).to(self.device)
         self.mixer.add(key, adapter)
         return adapter
 
@@ -341,7 +385,7 @@ class TextModel:
         # Product-specific factories attach their adapter to the mixer. A rejected
         # target list or tensor shape must leave the slot available for a retry.
         with self.mixer.attaching(key):
-            adapter = self.new_adapter(key)
+            adapter = self.new_adapter(key, formulation=meta.get("formulation"))
             if meta.get("targets") != adapter.names:
                 raise ValueError("Text slider attention targets differ")
             adapter.load_state_dict(state, strict=True)
@@ -439,9 +483,14 @@ def fit(
     ema_decay=None,
     progress=lambda *_: None,
     check_output=None,
+    formulation=PROFILE,
 ):
     """Fit with stock ParticleGAN, batch two and product training rates."""
-    require_formulation()
+    if formulation not in (None, PROFILE):
+        raise ValueError("Unknown text training formulation")
+    installed = require_formulation(fresh=formulation == PROFILE)
+    if formulation is None and installed != PG_VERSION:
+        raise RuntimeError(f"Legacy text fitting requires its original ParticleGAN {PG_VERSION} runtime")
     require_no_weight_ema(ema_decay)
     recipe = text_recipe(host.identity["model"])
     steps = recipe.steps if steps is None else steps
@@ -459,17 +508,32 @@ def fit(
     if not 1 <= steps <= horizon:
         raise ValueError("The update budget must fit the optimizer schedule")
     torch.manual_seed(seed)
-    adapter = host.new_adapter("training")
-    pg_init.deterministic_orthogonal_(FreshWeights(adapter), seed=seed, strict=True)
-    if any(torch.count_nonzero(b.up.weight) for b in adapter.branches):
-        raise RuntimeError("Fresh text adapter must start at zero output")
+    adapter = host.new_adapter("training", formulation=formulation)
+    neutral = torch.cat([row.neutral for row in rows])
+    initialization = None
+    if formulation == PROFILE:
+        if (getattr(adapter, "formulation", None) != PROFILE or tuple(adapter.particles.shape) != (256, 4)
+                or not adapter.branches or not all(isinstance(b, Cycle28Branch) for b in adapter.branches)):
+            raise ValueError("Expected native cycle28 projections and one shared 256x4 cloud")
+        # Each frozen continuation offset is one native B×C response.
+        conditions = pair_condition(torch.cat([row.target for row in rows]), neutral)
+        critic = PairedFormCritic(neutral.shape[1]).to(host.device)
+        initialization = initialize_fresh(adapter, critic, particles=adapter.particles, seed=seed,
+                                          cohort_id="text-vibe", source_identity=host.identity)
+        from particle_sliders.anima_v2_game import AnimaV2Game
+        game_type = AnimaV2Game
+    else:
+        pg_init.deterministic_orthogonal_(FreshWeights(adapter), seed=seed, strict=True)
+        if any(torch.count_nonzero(b.up.weight) for b in adapter.branches):
+            raise RuntimeError("Fresh text adapter must start at zero output")
+        conditions = neutral
+        critic = ResponseCritic(neutral.shape[1]).to(host.device)
+        game_type = ConditionalParticleGAN
     prepare_prefixes = getattr(host, "prepare_training_prefixes", None)
     if prepare_prefixes is not None:
         prepare_prefixes(rows)
-    conditions = torch.cat([row.neutral for row in rows])
-    critic = ResponseCritic(conditions.shape[1]).to(host.device)
     bank_lr = 0.03
-    game = ConditionalParticleGAN(
+    game = game_type(
         TextResponse(host, adapter),
         rows,
         critic,
@@ -497,18 +561,25 @@ def fit(
 
     def save_raw(path):
         meta = dict(
-            format=FORMAT,
+            format=PAIRED_FORMAT if formulation == PROFILE else FORMAT,
             identity=host.identity,
             targets=adapter.names,
             weights="raw",
             ema_decay=None,
-            particlegan=PG_VERSION,
+            particlegan=installed,
             preset=DEFAULT_RECIPE,
             updates=game.completed_steps,
             schedule_horizon=horizon,
             seed=seed,
             rates=dict(g=g_lr, d=critic_lr, particle=bank_lr),
         )
+        if formulation == PROFILE:
+            signature = game.signature
+            provenance = {key: signature[key] for key in (
+                "pg_version", "pg_source_profile", "pg_release_wheel_sha256", "pg_source_commit",
+                "pg_sources_sha256", "rows_sha256", "conditions_sha256",
+            )}
+            meta.update(formulation=PROFILE, geometry=geometry(), initialization=initialization, engine=provenance)
         temp = path.with_suffix(".partial")
         save_file(
             {k: v.detach().cpu().contiguous() for k, v in adapter.state_dict().items()},

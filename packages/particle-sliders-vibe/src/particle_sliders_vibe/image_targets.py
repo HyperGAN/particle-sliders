@@ -98,3 +98,10 @@ class TrainingRows:
 
     def features(self):
         return torch.stack([r["features"] for i in range(len(self.shards)) for r in self.load(i)["rows"]])
+
+    def conditions(self, indices):
+        """Pack just this draw's two native fields per row; the cache remains on CPU."""
+        from particle_sliders.anima_v2 import pair_condition
+
+        rows = [self[int(index)] for index in indices]
+        return pair_condition(torch.cat([r.target for r in rows]), torch.cat([r.neutral for r in rows]))
