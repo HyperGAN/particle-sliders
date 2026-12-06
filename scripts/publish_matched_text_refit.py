@@ -20,6 +20,8 @@ RECORDS = {
 RUNS = Path("/ml2/sliders/sliders.ntcai.xyz/data-demo/text-runs")
 STATUS = {"completed", "failed", "cancelled", "diverged"}
 ARMS = ("incumbent", "challenger")
+WORKER_SIGTERM = "Local worker exited signal: 15 (SIGTERM) without a result"
+WORKER_SIGTERM_SHA256 = hashlib.sha256(WORKER_SIGTERM.encode()).hexdigest()
 
 
 def require(condition, message):
@@ -119,6 +121,41 @@ def app_panels(source):
     return result
 
 
+def native_trace(job, job_id, budget, metrics_path):
+    """Read committed optimizer rows from the current attempt and bind the exact trace bytes."""
+    attempt = job["attempt"]
+    claimed = job.get("native_stability", {})
+    expected = RUNS / job_id / str(attempt) / "fit" / "metrics.jsonl"
+    if metrics_path is None and claimed.get("fit_attempt") != attempt:
+        if job.get("error") != WORKER_SIGTERM or not expected.is_file():
+            return None
+    if metrics_path is not None:
+        require(metrics_path.resolve() == expected.resolve(), "Native trace belongs to a different job or attempt")
+    data = expected.read_bytes()
+    updates = 0
+    finite = True
+    for line in data.splitlines(keepends=True):
+        # A terminated worker can leave an incomplete record at the end of the file.
+        if not line.endswith(b"\n"):
+            break
+        row = json.loads(line)
+        step = row["step"]
+        require(count(step), "Invalid native step")
+        if step == 0:
+            continue
+        require(step == updates + 1 and step <= budget, "Missing or repeated native optimizer step")
+        losses = (row["g_loss"], row["d_loss"])
+        require(all(type(value) in (int, float) for value in losses), "Invalid native optimizer loss")
+        updates = step
+        finite = finite and all(math.isfinite(value) for value in losses)
+    verified = {"fit_attempt": attempt, "updates": updates, "finite_losses": finite if updates else None,
+                "trace_sha256": hashlib.sha256(data).hexdigest()}
+    for key, value in verified.items():
+        if key in claimed and value is not None:
+            require(type(claimed[key]) is type(value) and claimed[key] == value, "Native trace disagrees with " + key)
+    return verified
+
+
 def terminal_record(registration, args):
     job = read(args.job)
     job_id = str(UUID(job.get("id") or job["job_id"]))
@@ -130,6 +167,9 @@ def terminal_record(registration, args):
     outcome = {"job_id": job_id, "attempt": attempt, "status": job["status"]}
     if count(job.get("step")):
         outcome["reported_step"] = job["step"]
+    trace = native_trace(job, job_id, registration["updates"], getattr(args, "metrics", None))
+    if trace is not None:
+        outcome["native_stability"] = trace
     issue = job.get("matched_integrity")
     if issue in ("failed", "no committed fit"):
         outcome["terminal_fit_issue"] = issue
@@ -137,7 +177,8 @@ def terminal_record(registration, args):
         error = str(job.get("error") or "")
         if error:
             outcome["error_sha256"] = hashlib.sha256(error.encode()).hexdigest()
-            outcome["failure_class"] = ("out_of_memory" if "out of memory" in error.lower() else
+            outcome["failure_class"] = ("service_interrupted" if error == WORKER_SIGTERM else
+                                        "out_of_memory" if "out of memory" in error.lower() else
                                         "nonfinite" if re.search("non.?finite|diverg|\\bnan\\b", error, re.I) else
                                         "job_error")
     if (job["status"] != "completed" or "terminal_fit_issue" in outcome) and not (
@@ -175,8 +216,13 @@ def add_outcome(report, entry):
     else:
         for key, value in entry.items():
             if key in old and old[key] != value:
-                require(key == "independent_panel" and old[key]["status"] == "unmeasured",
-                        f"Existing terminal evidence changed in {key}")
+                if key == "failure_class" and old[key] == "job_error" and value == "service_interrupted":
+                    require(old.get("error_sha256") == entry.get("error_sha256") == WORKER_SIGTERM_SHA256,
+                            "Terminal error identity changed")
+                    old["initial_failure_class"] = old[key]
+                else:
+                    require(key == "independent_panel" and old[key]["status"] == "unmeasured",
+                            f"Existing terminal evidence changed in {key}")
             old[key] = value
     return out
 
@@ -194,6 +240,7 @@ def main():
     parser.add_argument("model", choices=RECORDS)
     parser.add_argument("--job", required=True, type=Path)
     parser.add_argument("--fit-dir", type=Path)
+    parser.add_argument("--metrics", type=Path, help="Current native attempt’s metrics.jsonl for verified step and loss counts")
     parser.add_argument("--panel", type=Path)
     parser.add_argument("--app-comparison", type=Path)
     parser.add_argument("--product-report")
