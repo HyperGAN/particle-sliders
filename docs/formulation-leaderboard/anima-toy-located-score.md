@@ -923,6 +923,18 @@ Confirmation at 0.5× changed the calibrated score by effect (constant +1.05, co
 
 The registered comparison retained noise equal to the training teacher edit RMS. [Individual scores and RAW receipts](anima-grid-free-training-noise.json)
 
+## Shipped paired base against the grid-free sliders on the nine-backbone panel
+
+Twenty-seven new base fits used the same teachers, starting frozen models, training schedule and evaluation scenes as the two previously published scalar rates. Each backbone contributes equally.
+
+| Recipe | Broad | Caption-dependent | Localized | Calibrated overall | Nominal overall | Wins over base |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Shipped paired base | 47.99 | 42.65 | 19.31 | 36.65 | 29.11 | Reference |
+| Single gain, 2× | 70.14 | 58.79 | 22.54 | 50.49 | 47.65 | 9/9 |
+| Single gain, 4× | 70.60 | 59.38 | 19.41 | 49.80 | 49.00 | 9/9 |
+
+Support on this panel requires a positive mean and at least seven backbone wins. The original toy solution criterion still requires a score of 95. [Per-backbone differences and native receipts](anima-nine-shipped-comparators.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
