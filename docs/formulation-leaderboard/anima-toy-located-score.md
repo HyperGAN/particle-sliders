@@ -54,6 +54,19 @@ The order-aware separable mask scored 18.53 on unseen quadrant scenes. Its equal
 
 A decision tree learned from the four neutral caption tokens and the observed changes in 64 pairs of training fields. It chose its depth by cross-validation on those training scenes. Across three independent backbones it placed the edit in the exact region on **380 of 384** held-out scenes. Reassigning the same training fields to unrelated neutral captions recovered **26 of 384**. Given the exact caption edit at evaluation, its quadrant scores were **99.22, 98.44 and 99.22**. The evidence isolates the location signal. The adversarial model must learn the edit and its location together. [Reproducible diagnostic and the learned routing experiment](https://github.com/HyperGAN/anima-particle-sliders/pull/83)
 
+## Learning the edit from field pairs
+
+A shared caption displacement, a learned magnitude and a tree for location were fitted using only the 64 training scenes on development seed 22003. Every held-out prediction used the neutral caption and the frozen model. The aligned fits all selected dial 1 on calibration. The control reassigned the field change to a different training scene at the same timestep and trajectory position.
+
+| Training field assignment | Constant | Context-dependent strength | Quadrant | Mean |
+|---|---:|---:|---:|---:|
+| Correct scene | 86.20 | 64.01 | 79.17 | 76.46 |
+| Unrelated scene | 44.73 | 38.83 | 1.89 | 28.48 |
+
+These are 448-step supervised diagnostics. The 90-point development gate for both constant and quadrant was missed. The 79.17 quadrant reading used a learned edit and a learned location on unseen scenes. The earlier 99-point location diagnostic supplied the exact edit at evaluation. [Training and controls](https://github.com/HyperGAN/anima-particle-sliders/pull/84)
+
+On a separate development seed, the spatially aligned reference critic changed how the training signal reached the generator. Across 32 two-scene held-out batches at the unit dial, the mean cosine between critic-score ascent and native-field error descent on mask parameters was +0.176 with the aligned head, −0.108 with shuffled sites and −0.104 with the original paired critic. Each cosine used the frozen, trained generator and critic at the same native timestep. The corresponding quadrant scores were 15.84, 15.88 and 15.97. Reference information reached the mask, but the fitted slider’s effect did not improve on this seed. [Paired critic comparison](https://github.com/HyperGAN/anima-particle-sliders/pull/79)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
