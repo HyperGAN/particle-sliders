@@ -771,6 +771,23 @@ Both generators have one global output-field gain. The challenger adds 64 weight
 
 The registered comparison retained the single-gain toy contender. [Source receipts and effect-specific changes](anima-caption-bin-gain-comparison.json)
 
+## Training a one-forward caption slider
+
+The one-forward and two-forward scalar models shared every initial parameter and critic buffer, the same stock adversarial recipe, training fields, measured noise and batch size 2 for 448 updates. The single-forward model moves the learned gain into the caption edit. The full caption and paired projection recipes are controls.
+
+| Split and recipe | Constant | Caption-dependent strength | Localized | Mean |
+| --- | ---: | ---: | ---: | ---: |
+| Development / One-forward scalar | 57.20 | 50.75 | 21.69 | 43.21 |
+| Development / Two-forward scalar | 57.47 | 51.17 | 21.77 | 43.47 |
+| Development / Full learned map | 57.77 | 51.24 | 21.75 | 43.59 |
+| Development / Paired product base | 51.54 | 46.21 | 20.38 | 39.38 |
+| Confirmation / One-forward scalar | 56.38 | 49.90 | 21.44 | 42.57 |
+| Confirmation / Two-forward scalar | 57.20 | 50.58 | 21.48 | 43.09 |
+| Confirmation / Full learned map | 57.34 | 50.59 | 21.62 | 43.18 |
+| Confirmation / Paired product base | 48.89 | 43.66 | 19.54 | 37.36 |
+
+The single-forward model did not meet the five-backbone toy qualification. [Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/124) · [Matched fit receipts](anima-toy-single-forward-training.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
