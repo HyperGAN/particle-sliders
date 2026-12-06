@@ -907,6 +907,22 @@ The two recipes share a normalized quadratic critic and a 2× generator learning
 
 The half-noise arm missed the registered U-Net confirmation criteria. [Per-backbone scores, native field scales and RAW receipts](anima-unet-half-teacher-noise.json)
 
+## How much noise should the grid-free slider see during training?
+
+The stock scalar generator trains with noise equal to the RMS of its training teacher edits. Two alternatives use half and double that noise. Every arm uses the same generator, 2× generator rate, normalized quadratic critic and 448 updates.
+
+| Backbones | Noise relative to teacher edit RMS | Stock score | Alternative score | Calibrated change | Nominal change | Wins |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 3 development | 0.5× | 51.75 | 52.83 | +1.08 | +1.16 | 2/3 |
+| 3 development | 2× | 51.75 | 43.36 | -8.38 | -9.54 | 0/3 |
+| 9 confirmation | 0.5× | 50.49 | 51.09 | +0.60 | +0.90 | 9/9 |
+
+Development at 0.5× changed the calibrated score by effect (constant +1.83, context +1.38, quadrant +0.03).
+Development at 2× changed the calibrated score by effect (constant -13.47, context -9.70, quadrant -1.98).
+Confirmation at 0.5× changed the calibrated score by effect (constant +1.05, context +0.63, quadrant +0.12).
+
+The registered comparison retained noise equal to the training teacher edit RMS. [Individual scores and RAW receipts](anima-grid-free-training-noise.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
