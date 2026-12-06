@@ -1359,6 +1359,26 @@ Neither rate beat the shipped base by the registered criterion on both direct-fi
 
 [Teacher definitions, training magnitudes, native RAWs and individual measurements](anima-off-caption-field-teachers.json)
 
+## Learning a shared correction to the neutral velocity
+
+The 2× generator gained a zero-initialized affine map with 72 parameters on the frozen model’s eight output channels. One arm applies it at each location. A parameter-matched control applies the same kind of map to the scene-average velocity. Both add their correction at the requested dose. Every fit used 16 teacher trajectories and 448 stock updates.
+
+| Generator | Broad | Context | Quadrant | Moving token | Earlier mean | Velocity bias | Velocity mix | Direct-field mean |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Shipped base | 50.16 | 45.67 | 19.44 | 49.30 | 41.14 | 61.80 | 15.14 | 38.47 |
+| Grid-free 2× | 65.03 | 57.10 | 21.88 | 48.29 | 48.07 | 60.97 | 9.47 | 35.22 |
+| Grid-free 4× | 71.62 | 60.02 | 17.90 | 36.94 | 46.62 | 60.70 | 23.42 | 42.06 |
+| Neutral field, per location | 62.73 | 48.99 | 15.22 | 37.48 | 41.11 | 90.08 | 86.22 | 88.15 |
+| Neutral field, pooled | 57.35 | 45.31 | 17.08 | 39.11 | 39.71 | 85.23 | 8.88 | 47.06 |
+
+The per-location arm changed the mean of the four pre-existing tasks by -6.97 points versus fixed 2×, with 0/3 paired model wins and -3.02 at nominal strength. The direct-field mean changed by +52.93. On velocity mixing the per-location arm differed from pooling by +77.34.
+
+The candidate missed the registered development threshold.
+
+The two direct-field operators fit within this affine map by construction. The advancement rule also required improvement on the earlier caption-generated effects.
+
+[Registered thresholds, initial parameter checks, RAWs and every per-model result](anima-neutral-field-affine.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
