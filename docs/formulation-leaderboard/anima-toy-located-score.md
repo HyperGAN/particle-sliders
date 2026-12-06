@@ -1197,6 +1197,26 @@ Neither scale reached the development threshold.
 
 [Registered scores, paired weights and measured component norms](anima-caption-routed-scale.json)
 
+## The native Bad Intent catalog slider across three real Anima recipes
+
+These jobs used the same sixteen selected teacher pairs, 320 field rows and 448 adversarial updates. In a blinded reading, the intended uncanny effect appeared clearly in 15 positive teachers and partly in one. All sixteen neutral partners read as ordinary portraits. The native catalog supplied three ranking and three confirmation scenes, all at the same image seed.
+
+| Recipe | Calibrated gain | Ranking | Confirmation | Nominal gain | Judge newly clear | Reader newly clear | Reader stronger from half to full | Fit hours |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Shipped paired base | +68.33 | +68.00 | +68.67 | +32.33 | 5/6 | 6/6 | 2/6 | 3.28 |
+| Original pooled Gmix | +56.67 | +61.33 | +52.00 | +43.83 | 1/6 | 6/6 | 3/6 | 2.81 |
+| Paired width 512 | +66.00 | +69.67 | +62.33 | +26.00 | 4/6 | 6/6 | 0/6 | 3.51 |
+
+| First minus second | Calibrated gain difference | Adjusted scene interval | Half-to-full difference |
+| --- | ---: | ---: | ---: |
+| Shipped paired base minus Original pooled Gmix | +11.67 | +9.00 to +14.83 | -6.67 |
+| Shipped paired base minus Paired width 512 | +2.33 | -6.00 to +12.00 | +8.67 |
+| Original pooled Gmix minus Paired width 512 | -9.33 | -16.17 to -1.83 | +15.33 |
+
+Each paired interval resamples the three scenes within each panel. With six prompts in total, this comparison offers limited evidence about new scenes or other training seeds. The visual ratings came from one AI reader who saw anonymous OFF, half and full triplets before opening the recipe key.
+
+[Native receipts, all 18 matched triplets, per-dose ratings, and the blinded teacher audit](anima-bad-intent-three-recipes.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
