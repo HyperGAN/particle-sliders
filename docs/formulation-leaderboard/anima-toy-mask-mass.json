@@ -1,0 +1,585 @@
+{
+  "protocol": {
+    "primary": "located-effect-transition-v2",
+    "seeds": [
+      46301,
+      46411
+    ],
+    "effects": [
+      "quadrant",
+      "context",
+      "constant"
+    ],
+    "doses": [
+      0.10000000000000002,
+      0.11661448526181063,
+      0.13598938172877043,
+      0.15858331751372437,
+      0.18493111942973237,
+      0.21565647301188665,
+      0.25148668593658713,
+      0.2932699043069372,
+      0.3419951893353394,
+      0.39881592966356066,
+      0.4650771435192659,
+      0.5423473169853239,
+      0.6324555320336759,
+      0.7375347631909168,
+      0.860072367722001,
+      1.0,
+      1.0029689644980784,
+      1.169607095285146,
+      1.363931293752388,
+      1.590541457534101,
+      1.8548017335790918,
+      2.162967494240398,
+      2.522333409788723,
+      2.9414061224117938,
+      3.430105609109898,
+      3.999999999999999
+    ],
+    "masses": [
+      0.25,
+      0.2900323465400407,
+      0.3364750481580891,
+      0.3903545910778551,
+      0.4528618321319533,
+      0.5253783193266097,
+      0.6095068271022377,
+      0.7071067811865475,
+      0.8203353560076379,
+      0.9516951530106195,
+      1.0,
+      1.1040895136738123,
+      1.2808866897642723,
+      1.4859942891369482,
+      1.7239456424939554,
+      1.9999999999999998
+    ],
+    "shams": "1d636737b5c29525db39270c3eb015972049b586345fd0aeb3833955a07c6de7",
+    "neon": "ba7ecada56549df2862e24056d15f2ba7b0d4ab70affbbed531e192e06405424",
+    "diagnostic": true,
+    "source": "99c07515a6b9b57eb12305c4d9531b711e79e2ff68bf1e17b6f902f2e0f5caed",
+    "application": "One global scalar per independently fitted effect and backbone. The 25-dose and 15-mass log grids include exact unit values as nested anchors. Wrong support rotates both axes by two sites. An oracle intervention is never a qualifying result. Only an adversarial comparison could establish trainability."
+  },
+  "neon": {
+    "model": "google/gemini-4-neon",
+    "question_sha256": "0ee8f5188d7c50183474615a1192c9e4b0017d28cf4a853ef1d51bf350ddb439",
+    "request_id": "chatcmpl-c86f8fc9-2448-4b91-b750-89e4506ed731",
+    "reported_model": "google/gemini-4-neon",
+    "finish_reason": "stop",
+    "answer_sha256": "ba7ecada56549df2862e24056d15f2ba7b0d4ab70affbbed531e192e06405424"
+  },
+  "decision": {
+    "solved": false,
+    "promoted": null,
+    "diagnostic": true,
+    "mean": {
+      "46301": {
+        "unit": 92.30244599463181,
+        "scaled": 97.08905687263535,
+        "exact": 100.0
+      },
+      "46411": {
+        "unit": 92.22863928945232,
+        "scaled": 95.3517910417766,
+        "exact": 100.0
+      }
+    },
+    "quadrant": {
+      "46301": {
+        "gain": false,
+        "reaches": true,
+        "negative": true,
+        "unit_below_90": true
+      },
+      "46411": {
+        "gain": false,
+        "reaches": true,
+        "negative": true,
+        "unit_below_90": true
+      }
+    },
+    "needs_native_preflight": false
+  },
+  "rows": {
+    "46301": {
+      "quadrant": {
+        "receipt": "3eb118e532c5cdba0651252cfcba2c39294e4d821d510282f6c15f340a94e260",
+        "selected": {
+          "unit": {
+            "mass": 1.0,
+            "dose": 0.4650771435192659,
+            "score": 82.00098813667279
+          },
+          "scaled": {
+            "mass": 0.5253783193266097,
+            "dose": 1.0,
+            "score": 90.96429650158908
+          }
+        },
+        "heldout": {
+          "unit": {
+            "score": 83.14095505570171,
+            "half_inside": 0.8464366615215315,
+            "full_inside": 0.8553885490914072,
+            "half_spill": 0.02727259561697139,
+            "full_spill": 0.014116318506386706,
+            "half_match": 0.9003856601719636,
+            "full_match": 0.9510316932135823,
+            "families": {
+              "single": 84.68377912757595,
+              "two-subject": 83.18097543930217,
+              "wide": 83.76719606782711,
+              "cluttered": 80.93186958810166
+            }
+          },
+          "scaled": {
+            "score": 91.49198044440361,
+            "half_inside": 0.9326424547744903,
+            "full_inside": 0.932445578834149,
+            "half_spill": 0.022536205224223355,
+            "full_spill": 0.013807118045343248,
+            "half_match": 0.9642103696399682,
+            "full_match": 0.9844641485736857,
+            "families": {
+              "single": 91.2033228830066,
+              "two-subject": 91.66432463074624,
+              "wide": 91.52105486880023,
+              "cluttered": 91.57921939506139
+            }
+          },
+          "exact": {
+            "score": 100.0,
+            "half_inside": 1.0,
+            "full_inside": 1.0,
+            "half_spill": 0.0,
+            "full_spill": 0.0,
+            "half_match": 1.0,
+            "full_match": 1.0,
+            "families": {
+              "single": 100.0,
+              "two-subject": 100.0,
+              "wide": 100.0,
+              "cluttered": 100.0
+            }
+          },
+          "permuted_support": {
+            "score": 0.260202842705444,
+            "half_inside": 0.010241986175208984,
+            "full_inside": 0.005300657684470926,
+            "half_spill": 0.5787307801015128,
+            "full_spill": 0.5790150394734713,
+            "half_match": 0.9338739260608532,
+            "full_match": 0.9761087492021931,
+            "families": {
+              "single": 0.2797804286680844,
+              "two-subject": 0.25579948631856686,
+              "wide": 0.1890541926467066,
+              "cluttered": 0.3161772631884181
+            }
+          }
+        },
+        "exact_mass": 0.49086153507232666,
+        "grid_size": 416
+      },
+      "context": {
+        "receipt": "3991ebd60b34a0e95ab74649288c87e9cfd71240ccf075094cdb73534b3dc287",
+        "selected": {
+          "unit": {
+            "mass": 1.0,
+            "dose": 1.0,
+            "score": 94.13714076887953
+          },
+          "scaled": {
+            "mass": 0.9516951530106195,
+            "dose": 1.0,
+            "score": 99.7732043918728
+          }
+        },
+        "heldout": {
+          "unit": {
+            "score": 93.76638292819375,
+            "half_inside": 0.9302387321400555,
+            "full_inside": 0.943252783231366,
+            "half_spill": 0.0,
+            "full_spill": 0.0,
+            "half_match": 0.9796762586219288,
+            "full_match": 0.989912637449488,
+            "families": {
+              "single": 94.09956564618896,
+              "two-subject": 93.69501742212434,
+              "wide": 93.90412868474674,
+              "cluttered": 93.36681995971497
+            }
+          },
+          "scaled": {
+            "score": 99.77519017350244,
+            "half_inside": 0.997925737947356,
+            "full_inside": 0.997696948510582,
+            "half_spill": 0.0,
+            "full_spill": 0.0,
+            "half_match": 0.99972608064851,
+            "full_match": 0.9998007779919897,
+            "families": {
+              "single": 99.50519269665389,
+              "two-subject": 99.90225006332065,
+              "wide": 99.78303957602657,
+              "cluttered": 99.91027835800863
+            }
+          },
+          "exact": {
+            "score": 100.0,
+            "half_inside": 1.0,
+            "full_inside": 1.0,
+            "half_spill": 0.0,
+            "full_spill": 0.0,
+            "half_match": 1.0,
+            "full_match": 1.0,
+            "families": {
+              "single": 100.0,
+              "two-subject": 100.0,
+              "wide": 100.0,
+              "cluttered": 100.0
+            }
+          },
+          "permuted_support": {
+            "score": 99.77519017350244,
+            "half_inside": 0.997925737947356,
+            "full_inside": 0.997696948510582,
+            "half_spill": 0.0,
+            "full_spill": 0.0,
+            "half_match": 0.99972608064851,
+            "full_match": 0.9998007779919897,
+            "families": {
+              "single": 99.50519269665389,
+              "two-subject": 99.90225006332065,
+              "wide": 99.78303957602657,
+              "cluttered": 99.91027835800863
+            }
+          }
+        },
+        "exact_mass": 0.9523370265960693,
+        "grid_size": 416
+      },
+      "constant": {
+        "receipt": "53a99dc6d5ac602b5bbd29bfbc828b1278b8147444f8dd902efecc38eb8f5ecb",
+        "selected": {
+          "unit": {
+            "mass": 1.0,
+            "dose": 1.0,
+            "score": 100.0
+          },
+          "scaled": {
+            "mass": 1.0,
+            "dose": 1.0,
+            "score": 100.0
+          }
+        },
+        "heldout": {
+          "unit": {
+            "score": 100.0,
+            "half_inside": 1.0,
+            "full_inside": 1.0,
+            "half_spill": 0.0,
+            "full_spill": 0.0,
+            "half_match": 1.0,
+            "full_match": 1.0,
+            "families": {
+              "single": 100.0,
+              "two-subject": 100.0,
+              "wide": 100.0,
+              "cluttered": 100.0
+            }
+          },
+          "scaled": {
+            "score": 100.0,
+            "half_inside": 1.0,
+            "full_inside": 1.0,
+            "half_spill": 0.0,
+            "full_spill": 0.0,
+            "half_match": 1.0,
+            "full_match": 1.0,
+            "families": {
+              "single": 100.0,
+              "two-subject": 100.0,
+              "wide": 100.0,
+              "cluttered": 100.0
+            }
+          },
+          "exact": {
+            "score": 100.0,
+            "half_inside": 1.0,
+            "full_inside": 1.0,
+            "half_spill": 0.0,
+            "full_spill": 0.0,
+            "half_match": 1.0,
+            "full_match": 1.0,
+            "families": {
+              "single": 100.0,
+              "two-subject": 100.0,
+              "wide": 100.0,
+              "cluttered": 100.0
+            }
+          },
+          "permuted_support": {
+            "score": 100.0,
+            "half_inside": 1.0,
+            "full_inside": 1.0,
+            "half_spill": 0.0,
+            "full_spill": 0.0,
+            "half_match": 1.0,
+            "full_match": 1.0,
+            "families": {
+              "single": 100.0,
+              "two-subject": 100.0,
+              "wide": 100.0,
+              "cluttered": 100.0
+            }
+          }
+        },
+        "exact_mass": 1.0,
+        "grid_size": 416
+      }
+    },
+    "46411": {
+      "quadrant": {
+        "receipt": "7fa1cac42e3b777b26be8d18d6a41a7595e68818998ebe0e53eb12de8abdfcb5",
+        "selected": {
+          "unit": {
+            "mass": 1.0,
+            "dose": 0.5423473169853239,
+            "score": 81.52615336915024
+          },
+          "scaled": {
+            "mass": 0.5253783193266097,
+            "dose": 1.0,
+            "score": 91.03289156397281
+          }
+        },
+        "heldout": {
+          "unit": {
+            "score": 82.84798616843867,
+            "half_inside": 0.8402010719773874,
+            "full_inside": 0.866246735653121,
+            "half_spill": 0.03504082534606284,
+            "full_spill": 0.019158963730237615,
+            "half_match": 0.8504630882185994,
+            "full_match": 0.9234368808746182,
+            "families": {
+              "single": 84.35000219766076,
+              "two-subject": 84.85550635484564,
+              "wide": 81.86047702991429,
+              "cluttered": 80.32595909133398
+            }
+          },
+          "scaled": {
+            "score": 91.43648503565407,
+            "half_inside": 0.9191248543085925,
+            "full_inside": 0.9452912192690524,
+            "half_spill": 0.03203352595807143,
+            "full_spill": 0.015411604141023817,
+            "half_match": 0.949416691056389,
+            "full_match": 0.9785298910974136,
+            "families": {
+              "single": 92.08800904559433,
+              "two-subject": 91.03373267690489,
+              "wide": 91.9098135026986,
+              "cluttered": 90.7143849174185
+            }
+          },
+          "exact": {
+            "score": 100.0,
+            "half_inside": 1.0,
+            "full_inside": 1.0,
+            "half_spill": 0.0,
+            "full_spill": 0.0,
+            "half_match": 1.0,
+            "full_match": 1.0,
+            "families": {
+              "single": 100.0,
+              "two-subject": 100.0,
+              "wide": 100.0,
+              "cluttered": 100.0
+            }
+          },
+          "permuted_support": {
+            "score": 0.3931659452546038,
+            "half_inside": 0.01195281561984824,
+            "full_inside": 0.0065921992240731645,
+            "half_spill": 0.5087825359366379,
+            "full_spill": 0.5168842829774198,
+            "half_match": 0.9155004997204257,
+            "full_match": 0.9656068811131753,
+            "families": {
+              "single": 0.31667536700389054,
+              "two-subject": 0.3721847607587016,
+              "wide": 0.3903720050106465,
+              "cluttered": 0.4934316482451765
+            }
+          }
+        },
+        "exact_mass": 0.5438430309295654,
+        "grid_size": 416
+      },
+      "context": {
+        "receipt": "e17745b87c92cdbfc5d77717cad0f893b48ea549e50bf2f01ce0948e769c6038",
+        "selected": {
+          "unit": {
+            "mass": 1.0,
+            "dose": 1.0,
+            "score": 94.15644757504076
+          },
+          "scaled": {
+            "mass": 0.9516951530106195,
+            "dose": 1.0,
+            "score": 95.01854794298083
+          }
+        },
+        "heldout": {
+          "unit": {
+            "score": 93.83793169991829,
+            "half_inside": 0.930495625955197,
+            "full_inside": 0.9450342812112992,
+            "half_spill": 0.0,
+            "full_spill": 0.0,
+            "half_match": 0.9728426210587162,
+            "full_match": 0.9837210945105028,
+            "families": {
+              "single": 94.76416387703006,
+              "two-subject": 93.85713517791334,
+              "wide": 93.26693367286165,
+              "cluttered": 93.46349407186813
+            }
+          },
+          "scaled": {
+            "score": 94.61888808967566,
+            "half_inside": 0.9457220761750926,
+            "full_inside": 0.9482836062724358,
+            "half_spill": 0.0,
+            "full_spill": 0.0,
+            "half_match": 0.9838509909433149,
+            "full_match": 0.9879030359023511,
+            "families": {
+              "single": 94.56562408032083,
+              "two-subject": 94.63421442283342,
+              "wide": 94.0900343477951,
+              "cluttered": 95.18567950775329
+            }
+          },
+          "exact": {
+            "score": 100.0,
+            "half_inside": 1.0,
+            "full_inside": 1.0,
+            "half_spill": 0.0,
+            "full_spill": 0.0,
+            "half_match": 1.0,
+            "full_match": 1.0,
+            "families": {
+              "single": 100.0,
+              "two-subject": 100.0,
+              "wide": 100.0,
+              "cluttered": 100.0
+            }
+          },
+          "permuted_support": {
+            "score": 94.61888808967566,
+            "half_inside": 0.9457220761750926,
+            "full_inside": 0.9482836062724358,
+            "half_spill": 0.0,
+            "full_spill": 0.0,
+            "half_match": 0.9838509909433149,
+            "full_match": 0.9879030359023511,
+            "families": {
+              "single": 94.56562408032083,
+              "two-subject": 94.63421442283342,
+              "wide": 94.0900343477951,
+              "cluttered": 95.18567950775329
+            }
+          }
+        },
+        "exact_mass": 0.9637864828109741,
+        "grid_size": 416
+      },
+      "constant": {
+        "receipt": "fae66328f73e6d9dc8c5c369abbb7a4dbbd65022aa08df1f1173c39d34ce9e39",
+        "selected": {
+          "unit": {
+            "mass": 1.0,
+            "dose": 1.0,
+            "score": 100.0
+          },
+          "scaled": {
+            "mass": 1.0,
+            "dose": 1.0,
+            "score": 100.0
+          }
+        },
+        "heldout": {
+          "unit": {
+            "score": 100.0,
+            "half_inside": 1.0,
+            "full_inside": 1.0,
+            "half_spill": 0.0,
+            "full_spill": 0.0,
+            "half_match": 1.0,
+            "full_match": 1.0,
+            "families": {
+              "single": 100.0,
+              "two-subject": 100.0,
+              "wide": 100.0,
+              "cluttered": 100.0
+            }
+          },
+          "scaled": {
+            "score": 100.0,
+            "half_inside": 1.0,
+            "full_inside": 1.0,
+            "half_spill": 0.0,
+            "full_spill": 0.0,
+            "half_match": 1.0,
+            "full_match": 1.0,
+            "families": {
+              "single": 100.0,
+              "two-subject": 100.0,
+              "wide": 100.0,
+              "cluttered": 100.0
+            }
+          },
+          "exact": {
+            "score": 100.0,
+            "half_inside": 1.0,
+            "full_inside": 1.0,
+            "half_spill": 0.0,
+            "full_spill": 0.0,
+            "half_match": 1.0,
+            "full_match": 1.0,
+            "families": {
+              "single": 100.0,
+              "two-subject": 100.0,
+              "wide": 100.0,
+              "cluttered": 100.0
+            }
+          },
+          "permuted_support": {
+            "score": 100.0,
+            "half_inside": 1.0,
+            "full_inside": 1.0,
+            "half_spill": 0.0,
+            "full_spill": 0.0,
+            "half_match": 1.0,
+            "full_match": 1.0,
+            "families": {
+              "single": 100.0,
+              "two-subject": 100.0,
+              "wide": 100.0,
+              "cluttered": 100.0
+            }
+          }
+        },
+        "exact_mass": 1.0,
+        "grid_size": 416
+      }
+    }
+  }
+}
