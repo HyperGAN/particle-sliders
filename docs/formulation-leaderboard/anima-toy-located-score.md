@@ -633,6 +633,18 @@ The 448-update fits shared the same scenes, frozen teacher fields, noise rule ac
 
 The registered rule did not identify a unique winner on the five fresh backbones. [Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/129) · [All native receipts and per-backbone scores](anima-toy-shape-rate-factorial-fresh.json)
 
+## Generator rate on nine independent toy backbones
+
+After both original rates won at least two of five backbones, every new backbone received all three rates. Each row averages three effects at 448 updates. The primary score uses the dial calibrated on separate scenes. The unit-dial column reads the same held-out scenes at half and full nominal strength. The critic and particle rates remained fixed.
+
+| Single-gain generator | Development mean | Independent mean | Independent at unit dial | Broad | Caption-dependent | Localized |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2× | 51.75 | 50.49 | 47.65 | 70.14 | 58.79 | 22.54 |
+| 3× | 48.59 | 50.49 | 49.49 | 70.96 | 59.46 | 21.05 |
+| 4× | 51.20 | 49.80 | 49.00 | 70.60 | 59.38 | 19.41 |
+
+The registered comparison did not establish a consistent preference across all three rates. [All per-backbone scores and RAW receipts](anima-toy-nine-backbone-scalar-rates.json) · [Experiment source](https://github.com/HyperGAN/anima-particle-sliders/pull/132)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
