@@ -169,6 +169,25 @@ Four fixed orthogonal perturbations of the neutral caption produce four native f
 
 The projection uses the calibration target to measure attainable energy. The fresh generator must learn coefficients from neutral captions through its adversarial updates. The full comparison keeps the four basis directions fixed and tests the location with matched spatially tied coefficients. [Diagnostic](https://github.com/HyperGAN/anima-particle-sliders/pull/101) · [Generator experiment](https://github.com/HyperGAN/anima-particle-sliders/pull/102) · [Measurements and verified receipts](anima-toy-native-units-and-basis.json)
 
+## Do the learned masks follow the unseen scene?
+
+In this stock experiment the spatial and amplitude heads both use signed neutral caption coordinates. A matched arm adds centered squared coordinates to both heads. Each generator trains for 448 updates. Correct quadrant counts the scenes where the learned mask has its highest mean in the intended quadrant. Each quadrant covers four of sixteen sites and chance accuracy is one in four.
+
+| Backbone | Head inputs | Correct masks on 128 unseen scenes | Actual edit energy in target quadrant | Held-out transition | Transition with masks reassigned across scenes |
+|---:|---|---:|---:|---:|---:|
+| 46301 | Signed | 98 | 42.0% | 30.00 | 19.93 |
+| 46301 | Signed and squared | 52 | 28.2% | 18.04 | 15.71 |
+
+The read-only replay removes squared inputs from one trained head at a time and preserves the original calibration dose. Independent factorial training tests whether the two heads benefit from different features. [Original experiment](https://github.com/HyperGAN/anima-particle-sliders/pull/98) · [Independent factorial and replay](https://github.com/HyperGAN/anima-particle-sliders/pull/104)
+
+At fixed physical noise of 0.15, the following matched 448-update quadrant fits test whether increasing the share of the generator gradient through the critic improves actual placement. They use a different generator architecture and matched backbones within each row.
+
+| Backbone | Unit 1, aligned | Unit 1, shuffled | Unit 10, aligned | Unit 10, shuffled |
+|---:|---:|---:|---:|---:|
+| 41009 | 21.41 | 21.27 | 21.88 | 21.37 |
+
+These are development-backbone results on the quadrant component. Qualification uses the mean of all three effect transitions on five fresh backbones. [High-unit experiment](https://github.com/HyperGAN/anima-particle-sliders/pull/103) · [Verified fit and replay records](anima-toy-spatial-followup.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
