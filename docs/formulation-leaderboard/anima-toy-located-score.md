@@ -1270,6 +1270,23 @@ The positive showed a stronger effect in 16/16 readable pairs. The attached reco
 
 [Training-field choice, blind observations and native starting weights](anima-prismatic-motion-echoes-teacher-choice.json)
 
+## Moving the teacher’s edit within the caption
+
+The original broad-effect teacher changed the first token. These three additional experiments preserved each neutral caption and semantic edit magnitude. The edit moved to the last token, moved to a token chosen from its neutral content, or spread across all four tokens. All three effects covered the full image. Every fit used the same 16-scene exposure, 448 updates and Studio seed 1. The new mean gives each of the three layouts equal weight.
+
+| Frozen model | Recipe | Original first token | Last token | Content-selected token | Spread over four | New mean | Nominal | Wins over base |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Cosmos | Shipped paired base | 52.65 | 49.72 | 51.09 | 85.88 | 62.23 | 58.10 | — |
+| Cosmos | Grid-free 2× | 67.01 | 69.98 | 49.65 | 84.50 | 68.04 | 64.30 | 5/5 |
+| Cosmos | Grid-free 4× | 71.15 | 72.53 | 39.46 | 83.64 | 65.21 | 63.13 | 4/5 |
+| U-Net | Shipped paired base | 57.42 | 54.22 | 56.89 | 69.27 | 60.13 | 50.64 | — |
+| U-Net | Grid-free 2× | 73.64 | 74.38 | 66.69 | 82.71 | 74.60 | 72.65 | 5/5 |
+| U-Net | Grid-free 4× | 79.36 | 80.34 | 66.73 | 84.88 | 77.32 | 75.82 | 5/5 |
+
+Neither rate met the full two-family criterion on the new layouts.
+
+[Registered criteria, exposure checks and per-backbone held-out scores](anima-caption-layout-transfer.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
