@@ -1010,6 +1010,23 @@ The timestep-dependent gain fell short of the registered one-point margin agains
 
 [Field statistics, fitted gain curves, native receipts and held-out scores](anima-frozen-time-gain-diagnostic.json)
 
+## The grid-free finalists on the Studio ten-step sampling schedule
+
+Each miniature model trained on 16 scenes and 320 response fields. Training and evaluation used the product Turbo scheduler. All 864 checkable adjacent latent transitions matched the saved Studio fields exactly across three real jobs. Each toy fit received 448 adversarial updates.
+
+| Backbones | Recipe | Calibrated score | Nominal score | Broad edit | Context-dependent edit | Localized edit | Difference versus base | Backbone wins |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 3 development | Shipped paired base | 39.01 | 33.68 | 51.22 | 45.86 | 19.95 | — | — |
+| 3 development | Grid-free, 2× G | 51.52 | 47.46 | 72.12 | 60.19 | 22.24 | +12.51 | 3/3 |
+| 3 development | Grid-free, 4× G | 50.23 | 49.04 | 73.51 | 59.90 | 17.26 | +11.22 | 3/3 |
+| 5 confirmation | Shipped paired base | 39.91 | 34.86 | 52.01 | 47.77 | 19.95 | — | — |
+| 5 confirmation | Grid-free, 2× G | 49.44 | 44.77 | 67.63 | 58.61 | 22.09 | +9.53 | 5/5 |
+| 5 confirmation | Grid-free, 4× G | 48.57 | 46.12 | 69.44 | 60.05 | 16.22 | +8.66 | 5/5 |
+
+The score measures the requested OFF-to-half and OFF-to-full transition. A confirmed lead requires a positive difference and four wins on five matching, previously unseen backbones. The toy success threshold is 95. The real Prismatic and Moonprint slider trials make the product decision independently.
+
+[Registration, native replay checks, run receipts and individual results](anima-studio-trajectory-toy.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
