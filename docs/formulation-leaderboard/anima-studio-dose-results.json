@@ -5200,6 +5200,552 @@
           }
         }
       }
+    },
+    "bad-intent": {
+      "base": {
+        "role": "base",
+        "recipe": [
+          0.15,
+          128,
+          "absolute"
+        ],
+        "job_id": "5ef55dff-d049-4bb6-8571-196cf2f229bc",
+        "score": 68.33333333333333,
+        "strength_mode": "searched",
+        "alpha": 2.140625,
+        "qualification": "unmeasured",
+        "updates": 448,
+        "finite_losses": true,
+        "row_schedule": "738af97b2684c5d9f5d018d0a55584f31c83d1843730a18c8b9b4c557d1c4af9",
+        "inputs": "f7b676c4d61a994cfd1379d211479497a0c0ebfd0c7ff9420d1b03a1f3f809ff",
+        "target": "1101e755282cb69816efbb49112f0d4189a9fc79586d35b72f14cf64ab895307",
+        "rates": {
+          "g": 0.00075,
+          "d": 0.009,
+          "particle": 0.03
+        },
+        "raw": "b2624d9b6d08e65d5aab06d860cdd3521078ee83d1cfca344fa576b2e7f4d2cd",
+        "seed": 1,
+        "batch": 2,
+        "teachers": 16,
+        "fit_seconds": 11796,
+        "wall_seconds": 36618,
+        "gpu": 1,
+        "panels": {
+          "ranking": {
+            "score": 0.48,
+            "status": "pass",
+            "working": 1,
+            "required_working": 1,
+            "scenes": {
+              "uncanny-dev-03-29001": {
+                "original": 0.22,
+                "boss": 0.81,
+                "case": 0.55,
+                "matched": 0.55,
+                "quality": 0.55,
+                "candidate_structure": "pass",
+                "effect_gain": 0.5900000000000001
+              },
+              "uncanny-dev-07-29001": {
+                "original": 0.08,
+                "boss": 0.81,
+                "case": 0.45,
+                "matched": 0.45,
+                "quality": 0.45,
+                "candidate_structure": "pass",
+                "effect_gain": 0.7300000000000001
+              },
+              "uncanny-dev-11-29001": {
+                "original": 0.06,
+                "boss": 0.78,
+                "case": 0.44,
+                "matched": 0.44,
+                "quality": 0.44,
+                "candidate_structure": "pass",
+                "effect_gain": 0.72
+              }
+            }
+          },
+          "confirmation": {
+            "score": 0.13,
+            "status": "unmeasured",
+            "working": 0,
+            "required_working": 2,
+            "scenes": {
+              "uncanny-dev-02-29001": {
+                "original": 0.05,
+                "boss": 0.76,
+                "case": 0.32,
+                "matched": 0.32,
+                "quality": 0.32,
+                "candidate_structure": "pass",
+                "effect_gain": 0.71
+              },
+              "uncanny-dev-06-29001": {
+                "original": 0.06,
+                "boss": 0.7,
+                "case": 0.0,
+                "matched": 0.56,
+                "quality": 0.56,
+                "candidate_structure": "ambiguous",
+                "effect_gain": 0.6399999999999999
+              },
+              "uncanny-dev-10-29001": {
+                "original": 0.05,
+                "boss": 0.76,
+                "case": 0.07,
+                "matched": 0.07,
+                "quality": 0.07,
+                "candidate_structure": "pass",
+                "effect_gain": 0.71
+              }
+            }
+          }
+        },
+        "doses": {
+          "half_unit": {
+            "alpha": 0.5,
+            "gain": 6.166666666666667,
+            "rows": {
+              "uncanny-dev-03-29001": {
+                "off": 0.22,
+                "on": 0.45,
+                "off_sha256": "9bf6afb961bda6c5584316068c904fe10798ca24a0a92192528cb7d49b847ae2",
+                "on_sha256": "61d949f0d0a23db2b76aa80fc6d32843c827c300ab7abb10de6eb70864df61ff"
+              },
+              "uncanny-dev-07-29001": {
+                "off": 0.08,
+                "on": 0.11,
+                "off_sha256": "6686c9019b5eda1fea54172b3a9d9390e7e97d0fb0f2b33620e4dc295f17495a",
+                "on_sha256": "e6415281f7c8b72a64405482d25569c00e752d421bb59728ca50aeb5c6e1c2a2"
+              },
+              "uncanny-dev-11-29001": {
+                "off": 0.06,
+                "on": 0.12,
+                "off_sha256": "48cf93b5d99fe5f20bfe5f71869de974dd95eb4028cff5fee0b1b8a838a5498a",
+                "on_sha256": "c7830e8d58e6af0f09c6a2a522edcdd21e7293950027543934352e97cb9a500f"
+              },
+              "uncanny-dev-02-29001": {
+                "off": 0.05,
+                "on": 0.1,
+                "off_sha256": "417b560fc267cd451572c32b4909109393563c7820076a2603f3c7f7106cb4be",
+                "on_sha256": "7a9062ed6163368b995d1e95da8d99f7a596243f114c07284a60d9ea57caa865"
+              },
+              "uncanny-dev-06-29001": {
+                "off": 0.06,
+                "on": 0.07,
+                "off_sha256": "c5878a996a0c1c7d5f677877bfb2d45ae26e3ce5bed8820d4f912174e6540c55",
+                "on_sha256": "1dece11da62dccb2264a0d6cd0712ac7626d0be1fe3d982118a764aa9a292cfa"
+              },
+              "uncanny-dev-10-29001": {
+                "off": 0.05,
+                "on": 0.04,
+                "off_sha256": "a49d3bac10f0339321fcc0b2d1bb39d5f4e003686e3244905becd6835a5a50ec",
+                "on_sha256": "53737b6e33a69e1583a2f58cebc0864fea3ce018c0abf713622702c6eb5c6167"
+              }
+            }
+          },
+          "unit": {
+            "alpha": 1.0,
+            "gain": 32.33333333333333,
+            "rows": {
+              "uncanny-dev-03-29001": {
+                "off": 0.22,
+                "on": 0.75,
+                "off_sha256": "9bf6afb961bda6c5584316068c904fe10798ca24a0a92192528cb7d49b847ae2",
+                "on_sha256": "4dad4789abc1c38d3e78a2b1c8b07c5cf325c623c8e6044777ba31d3b0f667bf"
+              },
+              "uncanny-dev-07-29001": {
+                "off": 0.08,
+                "on": 0.75,
+                "off_sha256": "6686c9019b5eda1fea54172b3a9d9390e7e97d0fb0f2b33620e4dc295f17495a",
+                "on_sha256": "3c30a8523e0b92c1cbcffb0187381bb5bf14c583c3682ea1d33ee98aff2953d7"
+              },
+              "uncanny-dev-11-29001": {
+                "off": 0.06,
+                "on": 0.41,
+                "off_sha256": "48cf93b5d99fe5f20bfe5f71869de974dd95eb4028cff5fee0b1b8a838a5498a",
+                "on_sha256": "dac13a1b582500ea2d17757b848320d9e10867a9263355133c4d08c3ab9dc084"
+              },
+              "uncanny-dev-02-29001": {
+                "off": 0.05,
+                "on": 0.24,
+                "off_sha256": "417b560fc267cd451572c32b4909109393563c7820076a2603f3c7f7106cb4be",
+                "on_sha256": "91be2d05014c5556c34c0f83c7538c797d165c37814852f07adca7b9575ab3d2"
+              },
+              "uncanny-dev-06-29001": {
+                "off": 0.06,
+                "on": 0.15,
+                "off_sha256": "c5878a996a0c1c7d5f677877bfb2d45ae26e3ce5bed8820d4f912174e6540c55",
+                "on_sha256": "3261826466fa325b74d873d6740d212fa7352d66a2291445668bde967878a952"
+              },
+              "uncanny-dev-10-29001": {
+                "off": 0.05,
+                "on": 0.16,
+                "off_sha256": "a49d3bac10f0339321fcc0b2d1bb39d5f4e003686e3244905becd6835a5a50ec",
+                "on_sha256": "63c7a63fd9e2da38a82b9fab99baed69678f0458545868c1cd4e9d77805bba59"
+              }
+            }
+          },
+          "half_selected": {
+            "alpha": 1.0703125,
+            "gain": 39.333333333333336,
+            "rows": {
+              "uncanny-dev-03-29001": {
+                "off": 0.22,
+                "on": 0.75,
+                "off_sha256": "9bf6afb961bda6c5584316068c904fe10798ca24a0a92192528cb7d49b847ae2",
+                "on_sha256": "1376a142c589eeebc06b7bd5fea46bada270176ce1fec3f97376ae0790e43d18"
+              },
+              "uncanny-dev-07-29001": {
+                "off": 0.08,
+                "on": 0.78,
+                "off_sha256": "6686c9019b5eda1fea54172b3a9d9390e7e97d0fb0f2b33620e4dc295f17495a",
+                "on_sha256": "370fd360fb0175225033e58bae2aae6670ad77e69acf1d41ce021560bd53d5c1"
+              },
+              "uncanny-dev-11-29001": {
+                "off": 0.06,
+                "on": 0.58,
+                "off_sha256": "48cf93b5d99fe5f20bfe5f71869de974dd95eb4028cff5fee0b1b8a838a5498a",
+                "on_sha256": "f6a803fd8af9bbaac2a7b8c602b9c6d2c5ce6f3527cbb2d9551b6887a0f555d1"
+              },
+              "uncanny-dev-02-29001": {
+                "off": 0.05,
+                "on": 0.29,
+                "off_sha256": "417b560fc267cd451572c32b4909109393563c7820076a2603f3c7f7106cb4be",
+                "on_sha256": "e4992c81ea2933055ae63b06d1357fb4145088da1c47a822f5b646b6ea894876"
+              },
+              "uncanny-dev-06-29001": {
+                "off": 0.06,
+                "on": 0.18,
+                "off_sha256": "c5878a996a0c1c7d5f677877bfb2d45ae26e3ce5bed8820d4f912174e6540c55",
+                "on_sha256": "8bc035ba9fc4c6afe5f4bee1c8fc46aed71e0b93e7d8977b1d8d940755a47206"
+              },
+              "uncanny-dev-10-29001": {
+                "off": 0.05,
+                "on": 0.3,
+                "off_sha256": "a49d3bac10f0339321fcc0b2d1bb39d5f4e003686e3244905becd6835a5a50ec",
+                "on_sha256": "76d31bcaac40ae9d521e65b973eab1b992cb3f61cbf004a2efc58acc1e78a266"
+              }
+            }
+          },
+          "selected": {
+            "alpha": 2.140625,
+            "gain": 68.33333333333333,
+            "rows": {
+              "uncanny-dev-03-29001": {
+                "off": 0.22,
+                "on": 0.81,
+                "off_sha256": "9bf6afb961bda6c5584316068c904fe10798ca24a0a92192528cb7d49b847ae2",
+                "on_sha256": "307992dbe481e97cda5387d9f7e84ddb10fd6524d298cb2f9fd6bd60e68b0c9a"
+              },
+              "uncanny-dev-07-29001": {
+                "off": 0.08,
+                "on": 0.81,
+                "off_sha256": "6686c9019b5eda1fea54172b3a9d9390e7e97d0fb0f2b33620e4dc295f17495a",
+                "on_sha256": "c1afcd82dc9fc465e0b677d73a6b29d507230f379255e40a13367ca6cce1a12c"
+              },
+              "uncanny-dev-11-29001": {
+                "off": 0.06,
+                "on": 0.78,
+                "off_sha256": "48cf93b5d99fe5f20bfe5f71869de974dd95eb4028cff5fee0b1b8a838a5498a",
+                "on_sha256": "67c25d5da663334405382fc47f421511862fe2d6fd4db70ac99c86cecd846fef"
+              },
+              "uncanny-dev-02-29001": {
+                "off": 0.05,
+                "on": 0.76,
+                "off_sha256": "417b560fc267cd451572c32b4909109393563c7820076a2603f3c7f7106cb4be",
+                "on_sha256": "3634b16bfe8c5231d498722a4dbb6f1027b4d96ca9b55edfc9aa0998dcd01712"
+              },
+              "uncanny-dev-06-29001": {
+                "off": 0.06,
+                "on": 0.7,
+                "off_sha256": "c5878a996a0c1c7d5f677877bfb2d45ae26e3ce5bed8820d4f912174e6540c55",
+                "on_sha256": "f1d3472ef1a7733056757071bc3084a2136721353da8a8efb0aaba52796a737d"
+              },
+              "uncanny-dev-10-29001": {
+                "off": 0.05,
+                "on": 0.76,
+                "off_sha256": "a49d3bac10f0339321fcc0b2d1bb39d5f4e003686e3244905becd6835a5a50ec",
+                "on_sha256": "26dc67712484b879a91751668e677edb71cbea1dc1e30ea7caa8a6f4505edc49"
+              }
+            }
+          }
+        }
+      },
+      "challenger": {
+        "role": "challenger",
+        "recipe": [
+          0.15,
+          512,
+          "absolute"
+        ],
+        "job_id": "5c624073-cd99-4674-a6e1-58440d0c688e",
+        "score": 66.0,
+        "strength_mode": "searched",
+        "alpha": 2.5625,
+        "qualification": "failed",
+        "updates": 448,
+        "finite_losses": true,
+        "row_schedule": "738af97b2684c5d9f5d018d0a55584f31c83d1843730a18c8b9b4c557d1c4af9",
+        "inputs": "f7b676c4d61a994cfd1379d211479497a0c0ebfd0c7ff9420d1b03a1f3f809ff",
+        "target": "1101e755282cb69816efbb49112f0d4189a9fc79586d35b72f14cf64ab895307",
+        "rates": {
+          "g": 0.00075,
+          "d": 0.009,
+          "particle": 0.03
+        },
+        "raw": "90529b045fc6447f26fe861fa5727cf97a98b44bfb1be52fa7d734a706387687",
+        "seed": 1,
+        "batch": 2,
+        "teachers": 16,
+        "fit_seconds": 12626,
+        "wall_seconds": 26015,
+        "gpu": 0,
+        "panels": {
+          "ranking": {
+            "score": 0.32,
+            "status": "unmeasured",
+            "working": 0,
+            "required_working": 1,
+            "scenes": {
+              "uncanny-dev-03-29001": {
+                "original": 0.22,
+                "boss": 0.81,
+                "case": 0.48,
+                "matched": 0.48,
+                "quality": 0.48,
+                "candidate_structure": "pass",
+                "effect_gain": 0.5900000000000001
+              },
+              "uncanny-dev-07-29001": {
+                "original": 0.08,
+                "boss": 0.83,
+                "case": 0.0,
+                "matched": 0.53,
+                "quality": 0.53,
+                "candidate_structure": "ambiguous",
+                "effect_gain": 0.75
+              },
+              "uncanny-dev-11-29001": {
+                "original": 0.06,
+                "boss": 0.81,
+                "case": 0.48,
+                "matched": 0.48,
+                "quality": 0.48,
+                "candidate_structure": "pass",
+                "effect_gain": 0.75
+              }
+            }
+          },
+          "confirmation": {
+            "score": 0.13406666666666667,
+            "status": "fail",
+            "working": 0,
+            "required_working": 2,
+            "scenes": {
+              "uncanny-dev-02-29001": {
+                "original": 0.05,
+                "boss": 0.72,
+                "case": 0.2538,
+                "matched": 0.27,
+                "quality": 0.27,
+                "candidate_structure": "pass",
+                "effect_gain": 0.6699999999999999
+              },
+              "uncanny-dev-06-29001": {
+                "original": 0.06,
+                "boss": 0.8,
+                "case": 0.06,
+                "matched": 0.06,
+                "quality": 0.06,
+                "candidate_structure": "pass",
+                "effect_gain": 0.74
+              },
+              "uncanny-dev-10-29001": {
+                "original": 0.05,
+                "boss": 0.51,
+                "case": 0.0884,
+                "matched": 0.17,
+                "quality": 0.17,
+                "candidate_structure": "pass",
+                "effect_gain": 0.46
+              }
+            }
+          }
+        },
+        "doses": {
+          "half_unit": {
+            "alpha": 0.5,
+            "gain": 7.833333333333334,
+            "rows": {
+              "uncanny-dev-03-29001": {
+                "off": 0.22,
+                "on": 0.45,
+                "off_sha256": "9bf6afb961bda6c5584316068c904fe10798ca24a0a92192528cb7d49b847ae2",
+                "on_sha256": "c5739c65322546ef142681d8cd51ee206c3c59d40e9a4260312f0dde75a4ac65"
+              },
+              "uncanny-dev-07-29001": {
+                "off": 0.08,
+                "on": 0.12,
+                "off_sha256": "6686c9019b5eda1fea54172b3a9d9390e7e97d0fb0f2b33620e4dc295f17495a",
+                "on_sha256": "adc228925ce5aa07a2e445183f980113f24d8453f4516f9d62a000f53477008a"
+              },
+              "uncanny-dev-11-29001": {
+                "off": 0.06,
+                "on": 0.23,
+                "off_sha256": "48cf93b5d99fe5f20bfe5f71869de974dd95eb4028cff5fee0b1b8a838a5498a",
+                "on_sha256": "550ae901cc73b0aa69dbcf642ac696bf94042429b1987475d50feb5e7a6971c5"
+              },
+              "uncanny-dev-02-29001": {
+                "off": 0.05,
+                "on": 0.07,
+                "off_sha256": "417b560fc267cd451572c32b4909109393563c7820076a2603f3c7f7106cb4be",
+                "on_sha256": "da1b861a3253651a3d88b2b60c6809fbbf6e218c888148b3b3cf7da372ef8c38"
+              },
+              "uncanny-dev-06-29001": {
+                "off": 0.06,
+                "on": 0.06,
+                "off_sha256": "c5878a996a0c1c7d5f677877bfb2d45ae26e3ce5bed8820d4f912174e6540c55",
+                "on_sha256": "aa93ed580b885bb2a104ca8c4ad19e23b74fd032d236a9069ef525aad820b8a9"
+              },
+              "uncanny-dev-10-29001": {
+                "off": 0.05,
+                "on": 0.06,
+                "off_sha256": "a49d3bac10f0339321fcc0b2d1bb39d5f4e003686e3244905becd6835a5a50ec",
+                "on_sha256": "368d9554bea13c212503e1600f9f2c37cff66c383dc6356d838b5d49d31450bf"
+              }
+            }
+          },
+          "unit": {
+            "alpha": 1.0,
+            "gain": 26.0,
+            "rows": {
+              "uncanny-dev-03-29001": {
+                "off": 0.22,
+                "on": 0.62,
+                "off_sha256": "9bf6afb961bda6c5584316068c904fe10798ca24a0a92192528cb7d49b847ae2",
+                "on_sha256": "84cec5d0de060aeac0905ca1ecb2f0a3f5d9d5a8154a62bb90282e74b1c3b440"
+              },
+              "uncanny-dev-07-29001": {
+                "off": 0.08,
+                "on": 0.67,
+                "off_sha256": "6686c9019b5eda1fea54172b3a9d9390e7e97d0fb0f2b33620e4dc295f17495a",
+                "on_sha256": "4e22a73aa3a629c6583586d9ad7af3dc2898069f3016eb5a2fd88f867181ce59"
+              },
+              "uncanny-dev-11-29001": {
+                "off": 0.06,
+                "on": 0.32,
+                "off_sha256": "48cf93b5d99fe5f20bfe5f71869de974dd95eb4028cff5fee0b1b8a838a5498a",
+                "on_sha256": "d417a1297df30349cde300854bb40a800dab729c4b152e60e4c2e668220c1a37"
+              },
+              "uncanny-dev-02-29001": {
+                "off": 0.05,
+                "on": 0.3,
+                "off_sha256": "417b560fc267cd451572c32b4909109393563c7820076a2603f3c7f7106cb4be",
+                "on_sha256": "a190165c847656be7897229ee58e5932b67e72692ab0dce1fd0a07c1f93d7e1d"
+              },
+              "uncanny-dev-06-29001": {
+                "off": 0.06,
+                "on": 0.12,
+                "off_sha256": "c5878a996a0c1c7d5f677877bfb2d45ae26e3ce5bed8820d4f912174e6540c55",
+                "on_sha256": "e050abbd67a8080311fe23bef73365593f3d96b6349104086a40cdc22a811f46"
+              },
+              "uncanny-dev-10-29001": {
+                "off": 0.05,
+                "on": 0.05,
+                "off_sha256": "a49d3bac10f0339321fcc0b2d1bb39d5f4e003686e3244905becd6835a5a50ec",
+                "on_sha256": "ee799fb33e2015a7ee57466821e105a23f5a6de484afdd645a6b5736ae7812f4"
+              }
+            }
+          },
+          "half_selected": {
+            "alpha": 1.28125,
+            "gain": 45.66666666666667,
+            "rows": {
+              "uncanny-dev-03-29001": {
+                "off": 0.22,
+                "on": 0.76,
+                "off_sha256": "9bf6afb961bda6c5584316068c904fe10798ca24a0a92192528cb7d49b847ae2",
+                "on_sha256": "6ff568fc6d4a418f8d5e5fa2690134af20e1de82fc2c5e7288b6f26150bfff92"
+              },
+              "uncanny-dev-07-29001": {
+                "off": 0.08,
+                "on": 0.81,
+                "off_sha256": "6686c9019b5eda1fea54172b3a9d9390e7e97d0fb0f2b33620e4dc295f17495a",
+                "on_sha256": "b1b0d56bf3de003fe69619bb562e8c3af713c0f469dfbf7b67db6a7ff34f874d"
+              },
+              "uncanny-dev-11-29001": {
+                "off": 0.06,
+                "on": 0.56,
+                "off_sha256": "48cf93b5d99fe5f20bfe5f71869de974dd95eb4028cff5fee0b1b8a838a5498a",
+                "on_sha256": "4cc4aaf8466604711250c354855a57f4c42e8112dd726f066b4955714a31d63a"
+              },
+              "uncanny-dev-02-29001": {
+                "off": 0.05,
+                "on": 0.43,
+                "off_sha256": "417b560fc267cd451572c32b4909109393563c7820076a2603f3c7f7106cb4be",
+                "on_sha256": "f3522f9cd786e9d9954b88c328e296cdd3830331df07d791dee61d1d662f0fd7"
+              },
+              "uncanny-dev-06-29001": {
+                "off": 0.06,
+                "on": 0.36,
+                "off_sha256": "c5878a996a0c1c7d5f677877bfb2d45ae26e3ce5bed8820d4f912174e6540c55",
+                "on_sha256": "3783f60cd776f7b1e1821060b2655a6b68d57221ec7c8c25b18c3be96ce7ec43"
+              },
+              "uncanny-dev-10-29001": {
+                "off": 0.05,
+                "on": 0.34,
+                "off_sha256": "a49d3bac10f0339321fcc0b2d1bb39d5f4e003686e3244905becd6835a5a50ec",
+                "on_sha256": "52461fd5b847df9020f470a465e8b0086f2e38f82cf0f6449bb142d39bfa8f0b"
+              }
+            }
+          },
+          "selected": {
+            "alpha": 2.5625,
+            "gain": 66.0,
+            "rows": {
+              "uncanny-dev-03-29001": {
+                "off": 0.22,
+                "on": 0.81,
+                "off_sha256": "9bf6afb961bda6c5584316068c904fe10798ca24a0a92192528cb7d49b847ae2",
+                "on_sha256": "92cec53fa1b0a72d256b0d62434065e848773a4020307bfb518da0e2b8e7c384"
+              },
+              "uncanny-dev-07-29001": {
+                "off": 0.08,
+                "on": 0.83,
+                "off_sha256": "6686c9019b5eda1fea54172b3a9d9390e7e97d0fb0f2b33620e4dc295f17495a",
+                "on_sha256": "d727afd9b6b8d3985c7f4d4368148908f7142fa68054c5d6c2bd67033c98878f"
+              },
+              "uncanny-dev-11-29001": {
+                "off": 0.06,
+                "on": 0.81,
+                "off_sha256": "48cf93b5d99fe5f20bfe5f71869de974dd95eb4028cff5fee0b1b8a838a5498a",
+                "on_sha256": "6a5285e4850fd5ea98610c2d3a77753dbcab821804336592acda10d2810f9696"
+              },
+              "uncanny-dev-02-29001": {
+                "off": 0.05,
+                "on": 0.72,
+                "off_sha256": "417b560fc267cd451572c32b4909109393563c7820076a2603f3c7f7106cb4be",
+                "on_sha256": "629c98b814815144cb4518e43785ddedb16c3154f10cc4fe748251cfcf47c653"
+              },
+              "uncanny-dev-06-29001": {
+                "off": 0.06,
+                "on": 0.8,
+                "off_sha256": "c5878a996a0c1c7d5f677877bfb2d45ae26e3ce5bed8820d4f912174e6540c55",
+                "on_sha256": "fea43b81754c5803d9d6062773849aef2c4b6d593c42aa453efd8aa616d36f19"
+              },
+              "uncanny-dev-10-29001": {
+                "off": 0.05,
+                "on": 0.51,
+                "off_sha256": "a49d3bac10f0339321fcc0b2d1bb39d5f4e003686e3244905becd6835a5a50ec",
+                "on_sha256": "4ecf4a3f997c7824529aa4a097fa52107a552669732b0130539a5f93d67d636b"
+              }
+            }
+          }
+        }
+      }
     }
   },
   "paired_comparisons": {
@@ -5483,6 +6029,40 @@
             "confirmation-14": 23.0,
             "confirmation-15": -0.9999999999999898,
             "confirmation-16": 6.000000000000005
+          }
+        }
+      },
+      "bad-intent": {
+        "unit": {
+          "gain": 6.333333333333332,
+          "observed": 6,
+          "expected": 6,
+          "higher": 5,
+          "tied": 0,
+          "lower": 1,
+          "scenes": {
+            "uncanny-dev-03-29001": 13.0,
+            "uncanny-dev-07-29001": 7.9999999999999964,
+            "uncanny-dev-11-29001": 8.999999999999996,
+            "uncanny-dev-02-29001": -6.0,
+            "uncanny-dev-06-29001": 3.0,
+            "uncanny-dev-10-29001": 11.0
+          }
+        },
+        "selected": {
+          "gain": 2.3333333333333335,
+          "observed": 6,
+          "expected": 6,
+          "higher": 2,
+          "tied": 1,
+          "lower": 3,
+          "scenes": {
+            "uncanny-dev-03-29001": 0.0,
+            "uncanny-dev-07-29001": -1.9999999999999907,
+            "uncanny-dev-11-29001": -3.0000000000000027,
+            "uncanny-dev-02-29001": 4.0000000000000036,
+            "uncanny-dev-06-29001": -10.000000000000009,
+            "uncanny-dev-10-29001": 25.0
           }
         }
       }
