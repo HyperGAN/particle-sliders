@@ -491,6 +491,17 @@ Three new development backbones received the same scenes, targets, 448 stock upd
 The mask-free arm did not meet the predeclared qualification rule. [Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/119) · [Individual readings and provenance](anima-mask-free-noise-comparison.json)
 
 
+## Stained-glass Irises challenger on held-out Studio scenes
+
+Studio trained the overall-score caption challenger for 448 updates. The search selected strength 1.0 and labeled the effect weak. The frozen panel compares each ON render with its own OFF render and prompt. These numbers measure the challenger alone.
+
+| Strength | Ranking gain, 8 scenes | Confirmation gain, 16 scenes | All 24 scenes |
+| ---: | ---: | ---: | ---: |
+| 0.5 | -0.13 | +1.69 | +1.08 |
+| 1.0 | -0.25 | +3.31 | +2.12 |
+
+At full strength 13 of 16 confirmation scenes improved. The native fit took 76.9 minutes on GPU 0. The first job saved its native weights and all dose measurements before Studio rejected the incomplete ordinary-LoRA package. The repaired export achieved a relative velocity MSE of 0.519 against the trained adapter on four separate distillation scenes. [Studio export fix](https://github.com/255BITS/sliders.ntcai.xyz/pull/354) · [Matched scene measurements, fit and export receipts](anima-real-iris-challenger-panels.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
