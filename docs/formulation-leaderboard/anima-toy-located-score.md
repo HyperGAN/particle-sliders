@@ -1379,6 +1379,34 @@ The two direct-field operators fit within this affine map by construction. The a
 
 [Registered thresholds, initial parameter checks, RAWs and every per-model result](anima-neutral-field-affine.json)
 
+## Choosing the field correction from sixteen training scenes
+
+An affine diagnostic predicted the target change from the neutral field on eight entire training scenes at a time. Each scene was evaluated using only coefficients fitted on the opposite fold. If the predictions explained more than half of the observed edit energy, the rule selected a fresh adversarial slider with the extra affine head. It otherwise selected the original 2× caption recipe. The diagnostic coefficients were discarded before training.
+
+| Models | Backbone | Policy | Six-task mean | Four earlier caption tasks | Nominal |
+| --- | --- | --- | ---: | ---: | ---: |
+| Development | Cosmos | Shipped paired base | 40.25 | 41.14 | 34.08 |
+| Development | Cosmos | Grid-free 2× | 43.79 | 48.07 | 40.07 |
+| Development | Cosmos | Grid-free 4× | 45.10 | 46.62 | 42.91 |
+| Development | Cosmos | Always add the field head | 56.79 | 41.11 | 55.80 |
+| Development | Cosmos | Training-field choice | 61.25 | 47.79 | 57.63 |
+| Independent | Cosmos | Shipped paired base | 42.92 | 45.50 | 39.10 |
+| Independent | Cosmos | Grid-free 2× | 45.88 | 51.20 | 42.41 |
+| Independent | Cosmos | Grid-free 4× | 44.46 | 47.36 | 42.39 |
+| Independent | Cosmos | Always add the field head | 57.15 | 40.18 | 56.26 |
+| Independent | Cosmos | Training-field choice | 63.58 | 49.83 | 60.97 |
+| Independent | U-Net | Shipped paired base | 39.76 | 45.81 | 34.18 |
+| Independent | U-Net | Grid-free 2× | 46.28 | 56.03 | 44.10 |
+| Independent | U-Net | Grid-free 4× | 47.56 | 58.04 | 45.77 |
+| Independent | U-Net | Always add the field head | 65.87 | 54.54 | 64.75 |
+| Independent | U-Net | Training-field choice | 66.80 | 55.94 | 65.35 |
+
+The rule missed the registered independent comparison against both fixed architectures.
+
+The confirmation covers two additional Cosmos models and five U-Nets on the same six synthetic tasks. Two of the tasks were constructed using direct affine edits. A result on these task types does not establish how the rule handles mixed effects or a real product slider.
+
+[Frozen choices, fold errors, exact selected weights and paired effect scores](anima-field-predictability.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
