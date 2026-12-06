@@ -114,5 +114,19 @@
     ],
     "reason": "Anima Studio product experiment documentation. Since the previous review, the study and its JSON have added pooled gmix results for stained glass and a three-arm comparison for gravity reversal. Each paired comparison covers 24 held-out scenes.",
     "reviewed_at": "2026-12-06T11:23:17Z"
+  },
+  {
+    "pr": 632,
+    "title": "Compare what the two spectral-normalization benchmarks measure",
+    "url": "https://github.com/HyperGAN/particle-sliders/pull/632",
+    "head_sha": "e993d7f62ed25b165872da08ab5332911750c861",
+    "base_ref": "main",
+    "merge_base": "548e4663dbf92eeabf27fb22e05d8a97886c3028",
+    "changed_files": [
+      "docs/FORMULATION_LEADERBOARD_PAIRED.md",
+      "docs/formulation-leaderboard/anima-toy-located-score.md"
+    ],
+    "reason": "Product benchmark documentation. Two Markdown additions cross-link the paired-response and local-effect spectral-normalization studies, explain their different metrics and training budgets, and link the registered Cosmos follow-up.",
+    "reviewed_at": "2026-12-06T19:23:19Z"
   }
 ]
