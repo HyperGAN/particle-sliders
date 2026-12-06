@@ -1,0 +1,98 @@
+{
+  "timing": "Registered before the first Studio submission for either slider.",
+  "qualification": {
+    "sliders": [
+      "Prismatic motion echoes",
+      "Moonprint cyanotype"
+    ],
+    "arms": [
+      "base",
+      "scalar-2x",
+      "scalar-4x"
+    ],
+    "additional_policy": "Rate chosen from the training fields before either endpoint was judged.",
+    "measure": "Give the two slider effects equal weight. Compare calibrated percentage-point gains from the shared OFF scores. Count crossings to the Studio clear-effect anchor of 0.75.",
+    "promotion": "On both sliders require an adjusted lower paired scene interval above zero against the shipped base, positive confirmation differences at calibrated and nominal strength, and at least one scene crossing to clear, with complete native clear counts at least as high as the base. Of qualifying policies, nominate the highest mean gain difference, counting identical endpoint assignments once. If distinct eligible policies have equal two-slider mean, report a tie. If none qualify, keep the current default and report the measured rankings.",
+    "limit": "These are two effects on one real backbone. Scene intervals measure sensitivity to this panel of prompts. They do not measure variation across training seeds."
+  },
+  "studies": {
+    "Prismatic motion echoes": {
+      "studio-protocol": {
+        "vibe": "Prismatic motion echoes, thin cyan and magenta afterimages trailing the moving outlines of the subject",
+        "arms": {
+          "base": "anima-2b-v2",
+          "scalar-2x": "anima-2b-paired-candidate",
+          "scalar-4x": "anima-2b-paired-candidate"
+        },
+        "product": "caption-scalar-2x",
+        "providers": {
+          "judge": "typesafe/jev-1.14",
+          "quality": "inception/mercury-decide",
+          "writer": "google/gemini-flash-latest"
+        },
+        "training": "448 updates, batch 2, seed 1, RAW",
+        "primary": "Mean paired gain from OFF at the strength selected on separate search scenes. Report ranking and confirmation separately.",
+        "sensitivity": "Preserve all four native dose measurements, direction of the half-to-full transition, unmeasured cases and per-scene paired gains. A winner on this slider must have higher mean calibrated gain and positive paired differences on the confirmation panel at both selected and unit strength against each comparator. Otherwise record an unresolved ranking on this slider.",
+        "qualification": "A single native slider supports a slider-level conclusion. Fresh-backbone toy qualification is measured separately.",
+        "product_commit": "be538338b27cd9e384ccc078d7bf1fe03293fe08"
+      },
+      "training-rate-policy": {
+        "vibe": "Prismatic motion echoes, thin cyan and magenta afterimages trailing the moving outlines of the subject",
+        "toy_protocol_sha256": "e56804b0c4dce4f5c39ee021ab977502cee23bb47c7b3ab0dc0167ef768e336c",
+        "comparison": "Choose between the two native grid-free rates using only frozen teacher fields. The selected arm is an existing Studio fit. Record the decision before endpoint evaluation and compare it with the other fixed rate and the paired base.",
+        "implementation_sha256": "9c2565109a0cc04d021bde9d4349cbfce1d60193d2c89f85d8c395bf801541a3"
+      },
+      "visibility-protocol": {
+        "clear_threshold": 0.75,
+        "scope": "Secondary descriptive measurements from the same frozen scenes and judge. Keep every missing score unmeasured.",
+        "transition": "Count scenes crossing the judge's existing clear-effect threshold from OFF to ON. Report the change from half to full strength without retuning the slider."
+      },
+      "scene-analysis-protocol": {
+        "primary": "Mean calibrated gain from OFF across all fixed ranking and confirmation scenes.",
+        "sensitivity": "Between-arm differences resampled within each panel, holding panel counts fixed. Twenty thousand resamples of the same paired scenes, fixed seed, percentile intervals adjusted over the three pairwise comparisons. Intervals describe sensitivity to the mix of these observed prompts.",
+        "replicates": 20000,
+        "seed": 91729,
+        "decision": "Report only a relative winner on this slider when the registered effect criteria pass against every other arm. Label the result tentative if either calibrated-gain comparison interval includes zero. Missing required readings leave that comparison unresolved."
+      }
+    },
+    "Moonprint cyanotype": {
+      "studio-protocol": {
+        "vibe": "Moonprint cyanotype, a full-scene photographic sun print with deep Prussian-blue shadows, pale blue midtones and paper-white highlights across the subject and background",
+        "arms": {
+          "base": "anima-2b-v2",
+          "scalar-2x": "anima-2b-paired-candidate",
+          "scalar-4x": "anima-2b-paired-candidate"
+        },
+        "product": "caption-scalar-2x",
+        "providers": {
+          "judge": "typesafe/jev-1.14",
+          "quality": "inception/mercury-decide",
+          "writer": "google/gemini-flash-latest"
+        },
+        "training": "448 updates, batch 2, seed 1, RAW",
+        "primary": "Mean paired gain from OFF at the strength selected on separate search scenes. Report ranking and confirmation separately.",
+        "sensitivity": "Preserve all four native dose measurements, direction of the half-to-full transition, unmeasured cases and per-scene paired gains. A winner on this slider must have higher mean calibrated gain and positive paired differences on the confirmation panel at both selected and unit strength against each comparator. Otherwise record an unresolved ranking on this slider.",
+        "qualification": "A single native slider supports a slider-level conclusion. Fresh-backbone toy qualification is measured separately.",
+        "product_commit": "be538338b27cd9e384ccc078d7bf1fe03293fe08"
+      },
+      "training-rate-policy": {
+        "vibe": "Moonprint cyanotype, a full-scene photographic sun print with deep Prussian-blue shadows, pale blue midtones and paper-white highlights across the subject and background",
+        "toy_protocol_sha256": "e56804b0c4dce4f5c39ee021ab977502cee23bb47c7b3ab0dc0167ef768e336c",
+        "comparison": "Choose between the two native grid-free rates using only frozen teacher fields. The selected arm is an existing Studio fit. Record the decision before endpoint evaluation and compare it with the other fixed rate and the paired base.",
+        "implementation_sha256": "9c2565109a0cc04d021bde9d4349cbfce1d60193d2c89f85d8c395bf801541a3"
+      },
+      "visibility-protocol": {
+        "clear_threshold": 0.75,
+        "scope": "Secondary descriptive measurements from the same frozen scenes and judge. Keep every missing score unmeasured.",
+        "transition": "Count scenes crossing the judge's existing clear-effect threshold from OFF to ON. Report the change from half to full strength without retuning the slider."
+      },
+      "scene-analysis-protocol": {
+        "primary": "Mean calibrated gain from OFF across all fixed ranking and confirmation scenes.",
+        "sensitivity": "Between-arm differences resampled within each panel, holding panel counts fixed. Twenty thousand resamples of the same paired scenes, fixed seed, percentile intervals adjusted over the three pairwise comparisons. Intervals describe sensitivity to the mix of these observed prompts.",
+        "replicates": 20000,
+        "seed": 91729,
+        "decision": "Report only a relative winner on this slider when the registered effect criteria pass against every other arm. Label the result tentative if either calibrated-gain comparison interval includes zero. Missing required readings leave that comparison unresolved."
+      }
+    }
+  }
+}

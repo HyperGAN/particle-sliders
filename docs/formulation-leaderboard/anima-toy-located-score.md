@@ -575,6 +575,12 @@ Studio’s existing judge rubric calls 0.75 clear and 1 unmistakable. The table 
 
 The Iris grid’s small positive average gain produced zero clear transitions across 24 scenes. For sunlight, the paired base produced 12 clear transitions and the earlier paired candidate produced seven. [All OFF/ON judgments, missing-reading counts, dose changes and native receipts](anima-heldout-clear-effect-counts.json)
 
+## Registered real Anima test on two effects
+
+Prismatic motion echoes calls for thin cyan and magenta afterimages along moving outlines. Moonprint cyanotype calls for a full-scene Prussian-blue sun print with paper-white highlights. Each Studio trial compares the shipped paired base with the single-gain caption slider at two generator rates. A fourth policy selects one of those same fits using the training fields.
+
+The primary reading is the effect gained over OFF on held-out scenes at the independently calibrated strength. Promotion requires a positive adjusted scene interval and positive confirmation differences at calibrated and nominal strength on both effects. At each effect, the challenger must produce a newly clear transition on at least one scene and match or exceed the base’s clear-transition count. Qualifying policies are ordered by average gain over the base, giving each effect equal weight. [Registration and exact native profiles](anima-two-slider-trial-registration.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
