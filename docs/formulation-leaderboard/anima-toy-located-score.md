@@ -77,12 +77,16 @@ Compare arms within a cycle using the listed split and seeds. Diagnostic rows us
 | Dual frozen field | screen | dual-spatial (stock adversarial) | 1 | 35.44 | 32.25 | 15.84 | 27.84 |
 | Dual frozen field | screen | dual-global (stock adversarial) | 1 | 35.53 | 32.53 | 15.61 | 27.89 |
 | Dual frozen field | screen | dual-oracle (supervised diagnostic) | 1 | 76.41 | 62.35 | 28.46 | 55.74 |
+| Reference-conditioned critic | screen | dual-spatial (stock adversarial) | 1 | 33.65 | 31.84 | 15.97 | 27.15 |
+| Reference-conditioned critic | screen | dual-bilinear (stock adversarial) | 1 | 33.02 | 31.30 | 15.84 | 26.72 |
+| Reference-conditioned critic | screen | dual-bilinear-null (stock adversarial) | 1 | 33.37 | 31.38 | 15.88 | 26.88 |
 | Ordered caption spatial basis | diagnostic | token-basis-gate (supervised diagnostic) | 2 | 81.81 | 65.32 | 21.36 | 56.16 |
 | Ordered caption spatial basis | diagnostic | token-basis-mean (supervised diagnostic) | 2 | 80.92 | 65.85 | 18.22 | 54.99 |
 | Learned caption splits | diagnostic | leaf-route (supervised diagnostic) | 3 | — | — | 18.21 | 18.21 |
 | Learned caption splits | diagnostic | leaf-route-null (supervised diagnostic) | 3 | — | — | 18.18 | 18.18 |
 
 Dual frozen field. The solution criterion remains unmet.
+Reference-conditioned critic. The solution criterion remains unmet.
 Ordered caption spatial basis. The solution criterion remains unmet.
 Learned caption splits. The solution criterion remains unmet.
 
