@@ -1,0 +1,233 @@
+{
+  "protocol": {
+    "sliders": [
+      "Prismatic motion echoes",
+      "Moonprint cyanotype"
+    ],
+    "arms": [
+      "base",
+      "scalar-2x",
+      "scalar-4x"
+    ],
+    "additional_policy": "Rate chosen from the training fields before either endpoint was judged.",
+    "measure": "Give the two slider effects equal weight. Compare calibrated percentage-point gains from the shared OFF scores. Count crossings to the Studio clear-effect anchor of 0.75.",
+    "promotion": "On both sliders require an adjusted lower paired scene interval above zero against the shipped base, positive confirmation differences at calibrated and nominal strength, and at least one scene crossing to clear, with complete native clear counts at least as high as the base. Of qualifying policies, nominate the highest mean gain difference, counting identical endpoint assignments once. If distinct eligible policies have equal two-slider mean, report a tie. If none qualify, keep the current default and report the measured rankings.",
+    "limit": "These are two effects on one real backbone. Scene intervals measure sensitivity to this panel of prompts. They do not measure variation across training seeds."
+  },
+  "verdict": "Keep the shipped paired base as the default. Across these two effects, no challenger met the promotion criteria.",
+  "leaders": [],
+  "results": {
+    "scalar-2x": {
+      "sliders": {
+        "Prismatic motion echoes": {
+          "measured": true,
+          "role": "scalar-2x",
+          "raw": "b2b4f891cc7cb62ae08da721e2b615dc98b550fd1423ceadfa40f7a60e139e99",
+          "gain": -34.166666666666664,
+          "interval": [
+            -47.708333333333336,
+            -20.541666666666664
+          ],
+          "calibrated_confirmation": -32.5625,
+          "unit_confirmation": 44.8125,
+          "became_clear": 2,
+          "base_became_clear": 10,
+          "scene_count": 24,
+          "passes": false,
+          "half_to_full": {
+            "measured": 24,
+            "total": 24,
+            "stronger": 21,
+            "unchanged": 0,
+            "weaker": 3,
+            "mean_points": 20.208333333333332
+          },
+          "base_half_to_full": {
+            "measured": 24,
+            "total": 24,
+            "stronger": 20,
+            "unchanged": 3,
+            "weaker": 1,
+            "mean_points": 49.083333333333336
+          }
+        },
+        "Moonprint cyanotype": {
+          "measured": true,
+          "role": "scalar-2x",
+          "raw": "45eff07c92c157bae833b81f977288f87ffe678db053165a140484bac509a943",
+          "gain": -63.458333333333336,
+          "interval": [
+            -69.83333333333333,
+            -55.25
+          ],
+          "calibrated_confirmation": -67.0,
+          "unit_confirmation": 14.5625,
+          "became_clear": 0,
+          "base_became_clear": 18,
+          "scene_count": 24,
+          "passes": false,
+          "half_to_full": {
+            "measured": 24,
+            "total": 24,
+            "stronger": 16,
+            "unchanged": 6,
+            "weaker": 2,
+            "mean_points": 8.500000000000002
+          },
+          "base_half_to_full": {
+            "measured": 24,
+            "total": 24,
+            "stronger": 24,
+            "unchanged": 0,
+            "weaker": 0,
+            "mean_points": 57.125
+          }
+        }
+      },
+      "qualified": false,
+      "mean": -48.8125
+    },
+    "scalar-4x": {
+      "sliders": {
+        "Prismatic motion echoes": {
+          "measured": true,
+          "role": "scalar-4x",
+          "raw": "a06ee0f3070daf4a61d96c69cabf1a56f36a5e24f3872f9f70d33babed1c3499",
+          "gain": 2.2500000000000004,
+          "interval": [
+            -11.166666666666664,
+            16.75
+          ],
+          "calibrated_confirmation": 3.312500000000001,
+          "unit_confirmation": 51.75,
+          "became_clear": 13,
+          "base_became_clear": 10,
+          "scene_count": 24,
+          "passes": false,
+          "half_to_full": {
+            "measured": 24,
+            "total": 24,
+            "stronger": 24,
+            "unchanged": 0,
+            "weaker": 0,
+            "mean_points": 52.291666666666664
+          },
+          "base_half_to_full": {
+            "measured": 24,
+            "total": 24,
+            "stronger": 20,
+            "unchanged": 3,
+            "weaker": 1,
+            "mean_points": 49.083333333333336
+          }
+        },
+        "Moonprint cyanotype": {
+          "measured": true,
+          "role": "scalar-4x",
+          "raw": "9ed5767952e7bd45699f0ee87754740cd5ea3f5c566a25ee90aa9cc3f054cd29",
+          "gain": -29.16666666666666,
+          "interval": [
+            -36.291666666666664,
+            -22.041666666666668
+          ],
+          "calibrated_confirmation": -31.5625,
+          "unit_confirmation": 25.3125,
+          "became_clear": 0,
+          "base_became_clear": 18,
+          "scene_count": 24,
+          "passes": false,
+          "half_to_full": {
+            "measured": 24,
+            "total": 24,
+            "stronger": 24,
+            "unchanged": 0,
+            "weaker": 0,
+            "mean_points": 37.541666666666664
+          },
+          "base_half_to_full": {
+            "measured": 24,
+            "total": 24,
+            "stronger": 24,
+            "unchanged": 0,
+            "weaker": 0,
+            "mean_points": 57.125
+          }
+        }
+      },
+      "qualified": false,
+      "mean": -13.45833333333333
+    },
+    "training fields": {
+      "sliders": {
+        "Prismatic motion echoes": {
+          "measured": true,
+          "role": "scalar-2x",
+          "raw": "b2b4f891cc7cb62ae08da721e2b615dc98b550fd1423ceadfa40f7a60e139e99",
+          "gain": -34.166666666666664,
+          "interval": [
+            -47.708333333333336,
+            -20.541666666666664
+          ],
+          "calibrated_confirmation": -32.5625,
+          "unit_confirmation": 44.8125,
+          "became_clear": 2,
+          "base_became_clear": 10,
+          "scene_count": 24,
+          "passes": false,
+          "half_to_full": {
+            "measured": 24,
+            "total": 24,
+            "stronger": 21,
+            "unchanged": 0,
+            "weaker": 3,
+            "mean_points": 20.208333333333332
+          },
+          "base_half_to_full": {
+            "measured": 24,
+            "total": 24,
+            "stronger": 20,
+            "unchanged": 3,
+            "weaker": 1,
+            "mean_points": 49.083333333333336
+          }
+        },
+        "Moonprint cyanotype": {
+          "measured": true,
+          "role": "scalar-2x",
+          "raw": "45eff07c92c157bae833b81f977288f87ffe678db053165a140484bac509a943",
+          "gain": -63.458333333333336,
+          "interval": [
+            -69.83333333333333,
+            -55.25
+          ],
+          "calibrated_confirmation": -67.0,
+          "unit_confirmation": 14.5625,
+          "became_clear": 0,
+          "base_became_clear": 18,
+          "scene_count": 24,
+          "passes": false,
+          "half_to_full": {
+            "measured": 24,
+            "total": 24,
+            "stronger": 16,
+            "unchanged": 6,
+            "weaker": 2,
+            "mean_points": 8.500000000000002
+          },
+          "base_half_to_full": {
+            "measured": 24,
+            "total": 24,
+            "stronger": 24,
+            "unchanged": 0,
+            "weaker": 0,
+            "mean_points": 57.125
+          }
+        }
+      },
+      "qualified": false,
+      "mean": -48.8125
+    }
+  },
+  "fixed_comparisons_complete": true,
+  "missing_fixed": {}
+}
