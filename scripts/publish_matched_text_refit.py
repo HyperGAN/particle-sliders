@@ -44,11 +44,17 @@ def count(value):
     return type(value) is int and value >= 0
 
 
-def public_panel(source, plan, raw):
+def public_panel(source, plan, raw, *, job_id, attempt):
     """The panel runner owns sample generation and judging. Publish bounded fields only."""
     expected = plan["independent_panel"]
-    require(source["bound"] == {"plan": expected["sha256"], "incumbent": plan["source_raw_sha256"],
-                                "challenger": raw}, "Independent panel belongs to different arms or protocol")
+    hashes = {"plan": expected["sha256"], "incumbent": plan["source_raw_sha256"], "challenger": raw}
+    bound = source["bound"]
+    require(all(bound.get(key) == value for key, value in hashes.items()),
+            "Independent panel belongs to different arms or protocol")
+    ids = {"source_job": plan["source_job"], "challenger_job": job_id, "challenger_attempt": attempt}
+    for key, value in ids.items():
+        if key in bound:
+            require(bound[key] == value, f"Independent panel has a different {key}")
     require(source["status"] in ("measured", "unmeasured") and
             source["primary_strength"] == expected["primary_strength"], "Unexpected panel or primary strength")
     rows = []
@@ -73,7 +79,7 @@ def public_panel(source, plan, raw):
         result["paired_challenger_minus_incumbent"] = diff
         rows.append(result)
     require([r["strength"] for r in rows] == expected["strengths_scored"], "Unregistered strength grid")
-    return {"status": source["status"], "bound": source["bound"], "primary_strength": source["primary_strength"],
+    return {"status": source["status"], "bound": hashes, "primary_strength": source["primary_strength"],
             "by_strength": rows}
 
 
@@ -137,7 +143,7 @@ def terminal_record(registration, args):
     raw = checked_fit(args.fit_dir or RUNS / job_id / str(attempt) / "fit", registration)
     outcome["raw_sha256"] = raw
     if args.panel:
-        outcome["independent_panel"] = public_panel(read(args.panel), registration, raw)
+        outcome["independent_panel"] = public_panel(read(args.panel), registration, raw, job_id=job_id, attempt=attempt)
     if args.app_comparison:
         data = read(args.app_comparison)
         require(data.get("frozen_targets_sha256", data.get("source_sha256")) == registration["targets_sha256"], "Studio input mismatch")

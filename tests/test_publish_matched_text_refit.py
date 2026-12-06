@@ -23,23 +23,34 @@ def test_missing_broken_and_partially_measured_attempt():
               "bound": dict(plan=plan["independent_panel"]["sha256"], incumbent=plan["source_raw_sha256"],
                             challenger="ab"*32),
               "by_strength": [dict(row, strength=s) for s in plan["independent_panel"]["strengths_scored"]]}
-    outcome = dict(job_id=plan["source_job"], attempt=1, status="failed")
+    job_id = "00000000-0000-4000-8000-000000000001"
+    ids = dict(job_id=job_id, attempt=1)
+    outcome = dict(**ids, status="failed")
     record = {"registration": plan, "attempts": [outcome]}
     assert publisher.add_outcome(record, outcome) == record
-    partial = dict(outcome, independent_panel=publisher.public_panel(source, plan, "ab"*32))
+    partial = dict(outcome, independent_panel=publisher.public_panel(source, plan, "ab"*32, **ids))
     enriched = publisher.add_outcome(record, partial)
     assert publisher.add_outcome(enriched, partial) == enriched
     assert publisher.add_outcome(enriched, outcome) == enriched
     for other in ("measured", "diverged"):
         with pytest.raises(ValueError):
             publisher.add_outcome(record, dict(outcome, status=other))
+    # The two product reporters share SHA bindings. Inkling also supplies the Studio run identity.
+    source["bound"].update(source_job=plan["source_job"], challenger_job=job_id,
+                           challenger_attempt=1, local_path="private")
+    checked = publisher.public_panel(source, plan, "ab"*32, **ids)
+    assert checked == partial["independent_panel"]
+    source["bound"]["challenger_attempt"] = 2
+    with pytest.raises(ValueError, match="challenger_attempt"):
+        publisher.public_panel(source, plan, "ab"*32, **ids)
+    source["bound"]["challenger_attempt"] = 1
     source["status"] = "measured"
     with pytest.raises(ValueError, match="missing"):
-        publisher.public_panel(source, plan, "ab"*32)
+        publisher.public_panel(source, plan, "ab"*32, **ids)
     source["status"] = "unmeasured"
     source["by_strength"][0]["comparable_prompts"] = 1
     with pytest.raises(ValueError, match="matched denominator"):
-        publisher.public_panel(source, plan, "ab"*32)
+        publisher.public_panel(source, plan, "ab"*32, **ids)
 
 
 def test_partial_failure_and_verified_fit(tmp_path):
