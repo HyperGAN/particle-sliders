@@ -197,3 +197,34 @@ def test_studio_panel_enrichment_keeps_existing_fields_and_null_arm_mean():
         publisher.app_panels({"confirmation": dict(full, challenger_intact_count=0)})
     with pytest.raises(ValueError, match="Existing Studio panel"):
         publisher.add_outcome(saved, dict(first, studio_panels={"confirmation": dict(old, challenger_arm_mean=.3)}))
+
+
+def test_sparse_zero_counts_preserve_complete_measured_denominator():
+    plan = registration()
+    raw = "32" * 32
+    ids = {"job_id": "00000000-0000-4000-8000-000000000001", "attempt": 1}
+    row = {
+        "strength": 1.0, "prompts": 8, "comparable_prompts": 7, "broken": {"challenger": 1},
+        "missing": {}, "intact": {"incumbent": 8, "challenger": 7},
+        "average_effect_gain": {"incumbent": -.07, "challenger": .45},
+        "paired_challenger_minus_incumbent": .537857,
+    }
+    source = {"status": "measured", "primary_strength": 1, "bound": {
+        "plan": plan["independent_panel"]["sha256"], "incumbent": plan["source_raw_sha256"], "challenger": raw},
+        "by_strength": [dict(row, strength=s) for s in plan["independent_panel"]["strengths_scored"]]}
+    result = publisher.public_panel(source, plan, raw, **ids)
+    assert result["by_strength"][0]["missing"] == {"incumbent": 0, "challenger": 0}
+    assert result["by_strength"][0]["broken"] == {"incumbent": 0, "challenger": 1}
+    for key in ("broken", "missing", "intact", "average_effect_gain"):
+        invalid = deepcopy(source)
+        invalid["by_strength"][0][key]["unregistered_arm"] = 0
+        with pytest.raises(ValueError, match="arm"):
+            publisher.public_panel(invalid, plan, raw, **ids)
+    for key in ("intact", "average_effect_gain"):
+        invalid = deepcopy(source)
+        del invalid["by_strength"][0][key]["challenger"]
+        with pytest.raises(ValueError, match="arm"):
+            publisher.public_panel(invalid, plan, raw, **ids)
+    source["by_strength"][0]["broken"] = {}
+    with pytest.raises(ValueError, match="Incomplete arm denominator"):
+        publisher.public_panel(source, plan, raw, **ids)
