@@ -130,6 +130,9 @@ def terminal_record(registration, args):
     outcome = {"job_id": job_id, "attempt": attempt, "status": job["status"]}
     if count(job.get("step")):
         outcome["reported_step"] = job["step"]
+    issue = job.get("matched_integrity")
+    if issue in ("failed", "no committed fit"):
+        outcome["terminal_fit_issue"] = issue
     if job["status"] != "completed":
         error = str(job.get("error") or "")
         if error:
@@ -137,13 +140,19 @@ def terminal_record(registration, args):
             outcome["failure_class"] = ("out_of_memory" if "out of memory" in error.lower() else
                                         "nonfinite" if re.search("non.?finite|diverg|\\bnan\\b", error, re.I) else
                                         "job_error")
-        # A Studio selection or publication failure can still have a valid completed native fit.
-        if not (args.panel or args.app_comparison or args.fit_dir):
-            return outcome
-    raw = checked_fit(args.fit_dir or RUNS / job_id / str(attempt) / "fit", registration)
-    outcome["raw_sha256"] = raw
+    if (job["status"] != "completed" or "terminal_fit_issue" in outcome) and not (
+            args.panel or args.app_comparison or args.fit_dir):
+        return outcome
+    # A resumed Studio attempt may select and publish a fit saved by an earlier attempt.
+    fit_dir = args.fit_dir or RUNS / job_id / str(attempt) / "fit"
+    fit_attempt = attempt
+    if fit_dir.name == "fit" and fit_dir.parent.name.isdecimal():
+        fit_attempt = int(fit_dir.parent.name)
+        require(fit_dir.parent.parent.name == job_id and 0 < fit_attempt <= attempt, "Wrong native fit lineage")
+    raw = checked_fit(fit_dir, registration)
+    outcome.update(raw_sha256=raw, fit_attempt=fit_attempt)
     if args.panel:
-        outcome["independent_panel"] = public_panel(read(args.panel), registration, raw, job_id=job_id, attempt=attempt)
+        outcome["independent_panel"] = public_panel(read(args.panel), registration, raw, job_id=job_id, attempt=fit_attempt)
     if args.app_comparison:
         data = read(args.app_comparison)
         require(data.get("frozen_targets_sha256", data.get("source_sha256")) == registration["targets_sha256"], "Studio input mismatch")
