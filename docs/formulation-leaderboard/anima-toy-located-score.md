@@ -996,6 +996,20 @@ The aligned critic gives half its score to a uniform average and half to sites i
 
 The aligned critic missed the registered development criteria. The study ended after the three development backbones. [Criteria, initial parameter checks, per-seed results and RAW receipts](anima-training-reference-energy.json)
 
+## Does the grid-free adapter need a different output gain at early and late denoising steps?
+
+The adversarial adapter was frozen at 448 updates. The diagnostic fitted one constant gain or two time-interpolated gains to its original 320 training fields. Each option chose its user dial on separate calibration scenes. The unchanged adapter reproduced both its archived held-out and nominal scores.
+
+| Intervention on the frozen RAW | Calibrated score | Nominal | Broad | Context-dependent | Localized |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original grid-free 2× | 51.52 | 47.46 | 72.12 | 60.19 | 22.24 |
+| Fitted constant multiplier | 51.60 | 48.05 | 72.33 | 60.61 | 21.86 |
+| Fitted timestep-dependent multiplier | 51.44 | 47.98 | 72.35 | 60.23 | 21.75 |
+
+The timestep-dependent gain fell short of the registered one-point margin against both controls. These fitted readouts do not enter the adversarial leaderboard as trained models.
+
+[Field statistics, fitted gain curves, native receipts and held-out scores](anima-frozen-time-gain-diagnostic.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
