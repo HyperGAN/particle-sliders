@@ -1309,6 +1309,27 @@ The registered interaction replicated in both model families.
 
 [Native fit records, per-model interactions and comparisons to the shipped base](anima-independent-caption-location-rates.json)
 
+## Can image-field coverage choose a rate when the wording moves?
+
+The rule used the neutral and positive velocity fields from the 16 exposed training scenes to choose a rate. The synthetic effects cover the whole image and vary where the semantic edit enters the caption. Assignments were reconstructed without calibration or held-out inputs. Every selection was checked against the original model, input and teacher fingerprints.
+
+| Models | Backbone | Teacher token | Chose 2× / 4× | Shipped base | Fixed 2× | Fixed 4× | Training-field choice |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Original models | Cosmos | caption-last | 2 / 3 | 49.72 | 69.98 | 72.53 | 72.27 |
+| Original models | Cosmos | caption-salient | 2 / 3 | 51.09 | 49.65 | 39.46 | 43.64 |
+| Original models | Cosmos | caption-spread | 0 / 5 | 85.88 | 84.50 | 83.64 | 83.64 |
+| Original models | U-Net | caption-last | 0 / 5 | 54.22 | 74.38 | 80.34 | 80.34 |
+| Original models | U-Net | caption-salient | 0 / 5 | 56.89 | 66.69 | 66.73 | 66.73 |
+| Original models | U-Net | caption-spread | 0 / 5 | 69.27 | 82.71 | 84.88 | 84.88 |
+| Fresh models | Cosmos | caption-last | 0 / 5 | 46.09 | 74.08 | 76.26 | 76.26 |
+| Fresh models | Cosmos | caption-salient | 0 / 5 | 48.98 | 45.67 | 40.82 | 40.82 |
+| Fresh models | U-Net | caption-last | 0 / 5 | 58.34 | 73.66 | 80.29 | 80.29 |
+| Fresh models | U-Net | caption-salient | 0 / 5 | 60.69 | 68.24 | 68.02 | 68.02 |
+
+The fresh models use new weights and new training and held-out scenes. The original field rule and threshold were fixed before both caption-layout studies. The follow-up analysis was specified while they were underway.
+
+[Training-only choices, selected RAWs and input fingerprints](anima-caption-layout-rate-policy.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
