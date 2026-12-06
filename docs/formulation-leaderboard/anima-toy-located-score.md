@@ -134,6 +134,18 @@ For a misplaced edit, a cosine of 1 means the gradient points directly toward th
 
 1 of the three backbones cleared all predeclared thresholds. Neutral centering gave a larger wrong-site correction than both matched quadratic controls on each backbone. The improvement varied across seeds. The separate end-to-end trial measures whether it increases the generator’s held-out transition score. [Critic test](https://github.com/HyperGAN/anima-particle-sliders/pull/94) · [Fresh generator comparison](https://github.com/HyperGAN/anima-particle-sliders/pull/96) · [Per-seed measurements and hashes](anima-toy-edit-coordinate-evidence.json)
 
+## Could the existing game teach its generator where to apply the edit?
+
+Three archived W128 critics had already trained alongside their generators for 448 updates. We froze both models and measured how increasing the mask in each quadrant would change the critic’s score. The calculation used each generator’s own learned displacement, a uniform half-open mask, eight native training rows per scene and 16 shared noise draws per row. A depth-two tree learned to predict the highest-utility quadrant from the neutral caption on 64 training scenes. Held-out accuracy counts the exact requested quadrant on 128 separate scenes. Chance is 32 correct.
+
+| Model seed | Trained critic | Unrelated reference | Random critic | Field-MSE diagnostic |
+|---:|---:|---:|---:|---:|
+| 22003 | 110 | 37 | 33 | 126 |
+| 33427 | 126 | 50 | 29 | 126 |
+| 33547 | 27 | 31 | 30 | 128 |
+
+The trained critic supplied a learnable location signal on two backbones. On the third, it did worse than the unrelated-reference control even though the field-MSE diagnostic recovered every held-out quadrant. This separates unreliable critic guidance on that backbone from a generator that fails to use available guidance on the other two. These frozen-model readouts measure the critic’s score gradient. Qualification still requires fresh adversarial training and the held-out slider transition score. [Diagnostic implementation](https://github.com/HyperGAN/anima-particle-sliders/pull/97) · [Results and verification hashes](anima-toy-mask-credit.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
