@@ -1,0 +1,103 @@
+{
+  "design": {
+    "inputs": "Use the four native search scenes and every probe actually rendered for each trained checkpoint. Exclude the ranking and confirmation scenes.",
+    "metric": "Drop one search scene at a time. Reject a candidate dial if any retained scene has a failed structure or incomplete effect or quality reading. Among the remaining native probes take the highest mean quality-weighted gain, breaking ties at the lower dial.",
+    "limits": "Each checkpoint had an adaptive search. Omitting a scene could change which probes were rendered in a fresh search. These variations re-rank only the archived probes. They do not supply new held-out effect scores or change the registered winner."
+  },
+  "studies": {
+    "Prismatic motion echoes": {
+      "base": {
+        "job": "aac7225a-9b81-4ed1-af4f-b43e5af5a913",
+        "inputs": "1a68804844620e1fafea5f13fb5ccaa46b05f9696667e8b7d4ad91fff6d03bb3",
+        "raw": "4ffeca3ef1087c703487f2b935b1ba5b5dee6fae55803a145776e1517edc51f8",
+        "calibration_receipt": "cd0f6562fecc1d8b6c08d4ae310af0a29ec16959d833c2411a7781e8737b26d4",
+        "probe_count": 18,
+        "native_strength": 2.09375,
+        "choices": {
+          "search-01": 2.1171875,
+          "search-02": 2.0,
+          "search-03": 2.09375,
+          "search-04": 2.0
+        },
+        "same": 1
+      },
+      "scalar-2x": {
+        "job": "4598a95b-bb99-418e-941a-96d505e8c711",
+        "inputs": "1a68804844620e1fafea5f13fb5ccaa46b05f9696667e8b7d4ad91fff6d03bb3",
+        "raw": "b2b4f891cc7cb62ae08da721e2b615dc98b550fd1423ceadfa40f7a60e139e99",
+        "calibration_receipt": "a8facd951e6a469816f3f61911da9f82e30f6e96d71277d4955445c220504453",
+        "probe_count": 16,
+        "native_strength": 0.7265625,
+        "choices": {
+          "search-01": 0.7265625,
+          "search-02": 0.9375,
+          "search-03": 0.65625,
+          "search-04": 0.7265625
+        },
+        "same": 2
+      },
+      "scalar-4x": {
+        "job": "5969cb54-619d-4504-99ef-1020f2b616f8",
+        "inputs": "1a68804844620e1fafea5f13fb5ccaa46b05f9696667e8b7d4ad91fff6d03bb3",
+        "raw": "a06ee0f3070daf4a61d96c69cabf1a56f36a5e24f3872f9f70d33babed1c3499",
+        "calibration_receipt": "92b58881d79cf306ef7413287526f75f33cfbcc6246bd70df4db699db4b69bcd",
+        "probe_count": 12,
+        "native_strength": 1.0,
+        "choices": {
+          "search-01": 0.75,
+          "search-02": 1.0,
+          "search-03": 0.75,
+          "search-04": 1.0
+        },
+        "same": 2
+      }
+    },
+    "Moonprint cyanotype": {
+      "base": {
+        "job": "5bf1fb4a-11b2-43c9-b4f5-1732fd3a5f8d",
+        "inputs": "15c878bfe4268bb1d3cd009393042d66652795667ad256d670151796632c07f0",
+        "raw": "991845ccfc82894980fd6714c5c7e24287cbdcd2db495f04ff49c2a91bfd9987",
+        "calibration_receipt": "d6dff4328786e3c9bdb9d86505ab57ec3c36a7e52b0c79f5ebe71c53a3559984",
+        "probe_count": 20,
+        "native_strength": 1.8125,
+        "choices": {
+          "search-01": 2.09375,
+          "search-02": 1.8125,
+          "search-03": 1.8125,
+          "search-04": 2.0
+        },
+        "same": 2
+      },
+      "scalar-2x": {
+        "job": "0460bf97-1716-4a35-a2f7-14ad65cffb22",
+        "inputs": "15c878bfe4268bb1d3cd009393042d66652795667ad256d670151796632c07f0",
+        "raw": "45eff07c92c157bae833b81f977288f87ffe678db053165a140484bac509a943",
+        "calibration_receipt": "ca269acea06cddac5ed087c979a82f79259bcb03b1821b0b77e33a1655e1a983",
+        "probe_count": 16,
+        "native_strength": 0.5625,
+        "choices": {
+          "search-01": 0.53125,
+          "search-02": 0.59375,
+          "search-03": 0.5625,
+          "search-04": 0.75
+        },
+        "same": 1
+      },
+      "scalar-4x": {
+        "job": "cbff179e-0e73-4448-b9c4-a7842868aee8",
+        "inputs": "15c878bfe4268bb1d3cd009393042d66652795667ad256d670151796632c07f0",
+        "raw": "9ed5767952e7bd45699f0ee87754740cd5ea3f5c566a25ee90aa9cc3f054cd29",
+        "calibration_receipt": "926301789c519325039749fafb49de66a7ca6d58f243fd158698c9b7c43c36c7",
+        "probe_count": 12,
+        "native_strength": 1.0,
+        "choices": {
+          "search-01": 1.0,
+          "search-02": 1.0,
+          "search-03": 1.25,
+          "search-04": 1.0
+        },
+        "same": 3
+      }
+    }
+  }
+}
