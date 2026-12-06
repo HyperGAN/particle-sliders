@@ -92,6 +92,33 @@ On development seed 22003, giving the previous supervised fit the correct scene 
 
 Predicted context strength correlated with the teacher at **0.928** on unseen scenes. With training fields reassigned to unrelated scenes the correlation was **−0.105**. The previous dense predictor reached 0.015 on this same fixture. The new fit missed its predeclared score thresholds. The five-seed adversarial qualification remains open. [Implementation](https://github.com/HyperGAN/anima-particle-sliders/pull/90) · [Measurements, controls, file hashes and Neon receipts](anima-toy-dose-diagnostics.json)
 
+## Can a trained critic reverse its advice as the generator changes?
+
+A critic trained against an undersized edit can prefer a still stronger edit beyond the target. For two equal-variance Gaussian fields, the slope of the log likelihood ratio points from the current fake mean toward the real mean. It reverses when those means change places. The practical question is whether the trained critic gives a generator the right direction from its current output.
+
+Each critic was fitted separately against a fixed generator producing a half-strength edit, a 1.5-times edit or a full edit in the wrong quadrant. Each fit used 64 training scenes and 64 discriminator updates. We measured the gradient of its score on 128 unseen native scenes with 16 common noise draws. Values are means over three independently seeded backbones. A teaching cosine of 1 points directly toward the remaining field error. The intended quadrant occupies 25% of the sites.
+
+| Critic | Teaching cosine at half dose | Teaching cosine at 1.5 times | Teaching cosine for misplaced edit | Gradient energy in intended quadrant for misplaced edit |
+|---|---:|---:|---:|---:|
+| Learned scene intercept | 0.346 | 0.364 | 0.082 | 27.9% |
+| Centered | 0.347 | 0.362 | 0.081 | 28.0% |
+| Unrelated reference edit | 0.348 | 0.369 | -0.005 | 25.0% |
+| Untrained critic | 0.023 | -0.022 | -0.002 | 25.0% |
+
+The learned intercept missed its predeclared advantage over the centered critic. The scene reassignment control measures how much of the signal depends on knowing the intended edit for that scene. No generator took an optimizer step in this diagnostic. [Direction test](https://github.com/HyperGAN/anima-particle-sliders/pull/92)
+
+A separate diagnostic compared learned and prescribed curvature with a random untrained feature-distance control at noise 0.15. The table reports the lowest of the four exact-dose win rates against half dose, 1.5 times dose, misplaced and diffuse edits, averaged over the three seeds within each exposure regime.
+
+| Critic | Undersized training edits | Mixed training edits |
+|---|---:|---:|
+| Learned feature distance with prescribed sign | 0.5% | 1.0% |
+| Learned sign from zero | 0.5% | 1.0% |
+| Site-shuffled feature distance | 0.5% | 1.0% |
+| Untrained feature distance | 53.4% | 53.4% |
+| Bilinear reference | 0.3% | 0.8% |
+
+These fixed-critic rankings describe dose sensitivity. The toy qualification uses trained generators and the calibrated half- and full-strength effect on five fresh seeds. [Curvature test](https://github.com/HyperGAN/anima-particle-sliders/pull/91) · [Per-seed measurements, weight hashes and Neon receipts](anima-toy-critic-tracking.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.

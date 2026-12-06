@@ -1,0 +1,3472 @@
+{
+  "teaching_direction": {
+    "protocol": {
+      "dev": [
+        44101,
+        44203,
+        44317
+      ],
+      "arms": [
+        "intercept",
+        "centered",
+        "donor",
+        "untrained"
+      ],
+      "fixed_generators": [
+        "under",
+        "over",
+        "wrong-site"
+      ],
+      "effect": "quadrant",
+      "D_steps": 64,
+      "G_steps": 0,
+      "sigma": 0.15,
+      "train": 64,
+      "heldout": 128,
+      "noise_draws": 16,
+      "t": 650,
+      "method": "train D independently for each fixed G; score gradient against current remaining field error",
+      "gate": "Each seed needs residual cosine >.25 separately under and over, and wrong-site in-target fraction >.15 above donor. Credit the intercept only if it exceeds the centered control on average under/over cosine by .05 on every seed.",
+      "source": {
+        "teaching_direction.py": "871f0962bdeea8b0b9a07c71df74924719847fcefb21bfdfbaba6130019d7664",
+        "dose_shape.py": "c103f4ce6b9de19f9ec9532c43223596c4a0fbaed8d27c246730f24b72aba6b6",
+        "comparison.py": "732b9fd15bcdb4a9e5c238f554ca0a195a4eecde2443539d53f7e1d8ce48348a"
+      }
+    },
+    "decision": {
+      "diagnostic": {
+        "44101": {
+          "under": {
+            "intercept": {
+              "residual_cosine": 0.3983644114059604,
+              "positive_scenes": 128,
+              "target_direction_cosine": 0.4006947814807394,
+              "in_target_region": 0.26728982296482884,
+              "in_displaced_region": 0.250890026125029,
+              "gradient_rms": 0.05396857485175133
+            },
+            "centered": {
+              "residual_cosine": 0.3994577244796357,
+              "positive_scenes": 128,
+              "target_direction_cosine": 0.40179320417470926,
+              "in_target_region": 0.26865903861294715,
+              "in_displaced_region": 0.2505782410854546,
+              "gradient_rms": 0.05360031872987747
+            },
+            "donor": {
+              "residual_cosine": 0.4021673111079913,
+              "positive_scenes": 128,
+              "target_direction_cosine": 0.40535736869548056,
+              "in_target_region": 0.2706966667026082,
+              "in_displaced_region": 0.24858727851877743,
+              "gradient_rms": 0.04943123459815979
+            },
+            "untrained": {
+              "residual_cosine": -0.011509388333652639,
+              "positive_scenes": 56,
+              "target_direction_cosine": -0.013002940215970203,
+              "in_target_region": 0.2489632518075264,
+              "in_displaced_region": 0.24819437561267854,
+              "gradient_rms": 0.0013986668782308698
+            }
+          },
+          "over": {
+            "intercept": {
+              "residual_cosine": 0.39478186573286034,
+              "positive_scenes": 128,
+              "target_direction_cosine": -0.38617210842603134,
+              "in_target_region": 0.27128503058267783,
+              "in_displaced_region": 0.25309462621715084,
+              "gradient_rms": 0.048727504909038544
+            },
+            "centered": {
+              "residual_cosine": 0.38549745719609446,
+              "positive_scenes": 128,
+              "target_direction_cosine": -0.3773860748804431,
+              "in_target_region": 0.26033576774674067,
+              "in_displaced_region": 0.2571716133347713,
+              "gradient_rms": 0.048038482666015625
+            },
+            "donor": {
+              "residual_cosine": 0.40106200991153595,
+              "positive_scenes": 128,
+              "target_direction_cosine": -0.39169802923041364,
+              "in_target_region": 0.29368607430654625,
+              "in_displaced_region": 0.24344073150556667,
+              "gradient_rms": 0.04590834677219391
+            },
+            "untrained": {
+              "residual_cosine": 0.009706277007202464,
+              "positive_scenes": 67,
+              "target_direction_cosine": -0.013444401156835834,
+              "in_target_region": 0.2497046097657001,
+              "in_displaced_region": 0.24794683919219107,
+              "gradient_rms": 0.001399401226080954
+            }
+          },
+          "wrong-site": {
+            "intercept": {
+              "residual_cosine": 0.2133142333672692,
+              "positive_scenes": 109,
+              "target_direction_cosine": 0.19592485551148106,
+              "in_target_region": 0.31849694735869183,
+              "in_displaced_region": 0.2478372603866913,
+              "gradient_rms": 0.010486425831913948
+            },
+            "centered": {
+              "residual_cosine": 0.21201706325317177,
+              "positive_scenes": 108,
+              "target_direction_cosine": 0.2030644500425391,
+              "in_target_region": 0.32186385322916716,
+              "in_displaced_region": 0.2441235720824974,
+              "gradient_rms": 0.010312533937394619
+            },
+            "donor": {
+              "residual_cosine": -0.0026949969871125686,
+              "positive_scenes": 66,
+              "target_direction_cosine": 0.12098464100117562,
+              "in_target_region": 0.24985555784301614,
+              "in_displaced_region": 0.24782113590272087,
+              "gradient_rms": 0.006206968799233437
+            },
+            "untrained": {
+              "residual_cosine": 0.00020029373034222207,
+              "positive_scenes": 55,
+              "target_direction_cosine": -0.012867756208892682,
+              "in_target_region": 0.24839080091460078,
+              "in_displaced_region": 0.2486694189506759,
+              "gradient_rms": 0.001398528809659183
+            }
+          }
+        },
+        "44203": {
+          "under": {
+            "intercept": {
+              "residual_cosine": 0.2925463968269123,
+              "positive_scenes": 125,
+              "target_direction_cosine": 0.31293535466029454,
+              "in_target_region": 0.25581801506513346,
+              "in_displaced_region": 0.24876510412590253,
+              "gradient_rms": 0.044613197445869446
+            },
+            "centered": {
+              "residual_cosine": 0.2928750488079867,
+              "positive_scenes": 125,
+              "target_direction_cosine": 0.3133315560436003,
+              "in_target_region": 0.25638235502904033,
+              "in_displaced_region": 0.2484101475145491,
+              "gradient_rms": 0.044231634587049484
+            },
+            "donor": {
+              "residual_cosine": 0.2915451836629577,
+              "positive_scenes": 125,
+              "target_direction_cosine": 0.31242741531121865,
+              "in_target_region": 0.2565624751022644,
+              "in_displaced_region": 0.2485092708489867,
+              "gradient_rms": 0.043851569294929504
+            },
+            "untrained": {
+              "residual_cosine": 0.08727995558959081,
+              "positive_scenes": 103,
+              "target_direction_cosine": 0.09094676323578617,
+              "in_target_region": 0.25122325785436805,
+              "in_displaced_region": 0.250481188484792,
+              "gradient_rms": 0.001439425628632307
+            }
+          },
+          "over": {
+            "intercept": {
+              "residual_cosine": 0.32374660483620243,
+              "positive_scenes": 125,
+              "target_direction_cosine": -0.3251713210822401,
+              "in_target_region": 0.26687140502074813,
+              "in_displaced_region": 0.24622744120824114,
+              "gradient_rms": 0.042700283229351044
+            },
+            "centered": {
+              "residual_cosine": 0.32471666260482823,
+              "positive_scenes": 125,
+              "target_direction_cosine": -0.3261362770928278,
+              "in_target_region": 0.26866639610987514,
+              "in_displaced_region": 0.24570529550745074,
+              "gradient_rms": 0.04180159792304039
+            },
+            "donor": {
+              "residual_cosine": 0.3270553329428353,
+              "positive_scenes": 125,
+              "target_direction_cosine": -0.3294836651355125,
+              "in_target_region": 0.2762210037101951,
+              "in_displaced_region": 0.24256016879882766,
+              "gradient_rms": 0.04156478866934776
+            },
+            "untrained": {
+              "residual_cosine": -0.08932818552099504,
+              "positive_scenes": 20,
+              "target_direction_cosine": 0.0914807792560608,
+              "in_target_region": 0.25158041672800424,
+              "in_displaced_region": 0.2503515752214623,
+              "gradient_rms": 0.001439782790839672
+            }
+          },
+          "wrong-site": {
+            "intercept": {
+              "residual_cosine": 0.00954471035297034,
+              "positive_scenes": 71,
+              "target_direction_cosine": 0.10366057066503201,
+              "in_target_region": 0.2554823753874701,
+              "in_displaced_region": 0.24369105312104128,
+              "gradient_rms": 0.011476531624794006
+            },
+            "centered": {
+              "residual_cosine": 0.009508833340852785,
+              "positive_scenes": 72,
+              "target_direction_cosine": 0.09952031855935911,
+              "in_target_region": 0.25535679858749716,
+              "in_displaced_region": 0.24352236765399055,
+              "gradient_rms": 0.011551118455827236
+            },
+            "donor": {
+              "residual_cosine": 0.003587161888606541,
+              "positive_scenes": 75,
+              "target_direction_cosine": 0.07836974322900905,
+              "in_target_region": 0.2511276356764157,
+              "in_displaced_region": 0.2462488688616857,
+              "gradient_rms": 0.011821312829852104
+            },
+            "untrained": {
+              "residual_cosine": -0.0069748432795633,
+              "positive_scenes": 56,
+              "target_direction_cosine": 0.09063708960213532,
+              "in_target_region": 0.2506880523793834,
+              "in_displaced_region": 0.2510865388197066,
+              "gradient_rms": 0.001439558924175799
+            }
+          }
+        },
+        "44317": {
+          "under": {
+            "intercept": {
+              "residual_cosine": 0.3476018523107934,
+              "positive_scenes": 128,
+              "target_direction_cosine": 0.3622522760702224,
+              "in_target_region": 0.25304742461849666,
+              "in_displaced_region": 0.2539576283556614,
+              "gradient_rms": 0.04473648965358734
+            },
+            "centered": {
+              "residual_cosine": 0.348614609791444,
+              "positive_scenes": 128,
+              "target_direction_cosine": 0.36330952168351205,
+              "in_target_region": 0.25407301629692325,
+              "in_displaced_region": 0.25395177649862,
+              "gradient_rms": 0.044742196798324585
+            },
+            "donor": {
+              "residual_cosine": 0.34934027174589954,
+              "positive_scenes": 128,
+              "target_direction_cosine": 0.3658193561611421,
+              "in_target_region": 0.25904771011075867,
+              "in_displaced_region": 0.2500355114430152,
+              "gradient_rms": 0.04356155917048454
+            },
+            "untrained": {
+              "residual_cosine": -0.008177423301432769,
+              "positive_scenes": 53,
+              "target_direction_cosine": -0.0061716919643667574,
+              "in_target_region": 0.25255657751545924,
+              "in_displaced_region": 0.24449259685077268,
+              "gradient_rms": 0.001619030605070293
+            }
+          },
+          "over": {
+            "intercept": {
+              "residual_cosine": 0.3734398638475221,
+              "positive_scenes": 128,
+              "target_direction_cosine": -0.37450911514016527,
+              "in_target_region": 0.26833581098307585,
+              "in_displaced_region": 0.25578463140275187,
+              "gradient_rms": 0.043434321880340576
+            },
+            "centered": {
+              "residual_cosine": 0.37664662422197237,
+              "positive_scenes": 128,
+              "target_direction_cosine": -0.3779892162052475,
+              "in_target_region": 0.2719137907216115,
+              "in_displaced_region": 0.2539651473815356,
+              "gradient_rms": 0.04254177212715149
+            },
+            "donor": {
+              "residual_cosine": 0.3783517497322531,
+              "positive_scenes": 128,
+              "target_direction_cosine": -0.3809924949174976,
+              "in_target_region": 0.27909870326693226,
+              "in_displaced_region": 0.24807725421563498,
+              "gradient_rms": 0.042441315948963165
+            },
+            "untrained": {
+              "residual_cosine": 0.012594790418170033,
+              "positive_scenes": 72,
+              "target_direction_cosine": -0.007673488618232266,
+              "in_target_region": 0.25252854022437543,
+              "in_displaced_region": 0.2445094879300276,
+              "gradient_rms": 0.0016190349124372005
+            }
+          },
+          "wrong-site": {
+            "intercept": {
+              "residual_cosine": 0.02275403957501672,
+              "positive_scenes": 74,
+              "target_direction_cosine": 0.1341474505680813,
+              "in_target_region": 0.2629146637538603,
+              "in_displaced_region": 0.23329744050229145,
+              "gradient_rms": 0.008937232196331024
+            },
+            "centered": {
+              "residual_cosine": 0.021815440353539623,
+              "positive_scenes": 74,
+              "target_direction_cosine": 0.13790941221409567,
+              "in_target_region": 0.2629596758570554,
+              "in_displaced_region": 0.23303141455898474,
+              "gradient_rms": 0.008929895237088203
+            },
+            "donor": {
+              "residual_cosine": -0.015388595498605976,
+              "positive_scenes": 55,
+              "target_direction_cosine": 0.10369914544068462,
+              "in_target_region": 0.2500332100577887,
+              "in_displaced_region": 0.2374738533322459,
+              "gradient_rms": 0.008298642002046108
+            },
+            "untrained": {
+              "residual_cosine": 0.001994146753954985,
+              "positive_scenes": 67,
+              "target_direction_cosine": -0.005622834309069786,
+              "in_target_region": 0.2523822666551304,
+              "in_displaced_region": 0.24472433515742764,
+              "gradient_rms": 0.001619110582396388
+            }
+          }
+        }
+      },
+      "teaching": {
+        "intercept": false,
+        "centered": false
+      },
+      "intercept_advantage": false,
+      "solved": false,
+      "promoted": null
+    },
+    "neon": {
+      "model": "google/gemini-4-neon",
+      "question_sha256": "eef1c0233d1b3868bf32823dce7479dbe35b8f7b1eb03f12d456c33a60fb6839",
+      "request_id": "chatcmpl-94c977b3-c715-4a5d-9b24-4e8141c16f04",
+      "reported_model": "google/gemini-4-neon",
+      "finish_reason": "stop",
+      "answer_sha256": "fed247c27ab272187a84f82692441111cfa5187df0f803091bcadc1717f71515"
+    },
+    "rows": {
+      "44101/over/centered/result.json": {
+        "arm": "centered",
+        "seed": 44101,
+        "state": "over",
+        "evaluate": {
+          "residual_cosine": 0.38549745719609446,
+          "positive_scenes": 128,
+          "target_direction_cosine": -0.3773860748804431,
+          "in_target_region": 0.26033576774674067,
+          "in_displaced_region": 0.2571716133347713,
+          "gradient_rms": 0.048038482666015625
+        },
+        "intercept_gain": 0.0,
+        "weights_sha256": "3d1f5ec99d913fe68ff34de49372e78fa80756dbabd43d22a0551ffc0c3d8a53",
+        "result_sha256": "259366700e33e7a057e9d95ab49a54670fb508ba6b7c6af1a71e0cf9269ef335"
+      },
+      "44101/over/donor/result.json": {
+        "arm": "donor",
+        "seed": 44101,
+        "state": "over",
+        "evaluate": {
+          "residual_cosine": 0.40106200991153595,
+          "positive_scenes": 128,
+          "target_direction_cosine": -0.39169802923041364,
+          "in_target_region": 0.29368607430654625,
+          "in_displaced_region": 0.24344073150556667,
+          "gradient_rms": 0.04590834677219391
+        },
+        "intercept_gain": -0.061085380613803864,
+        "weights_sha256": "c967bd0ef13b2908525b53caa79b07147aab5e55df2479304ac0c19de5c41511",
+        "result_sha256": "f4e7c1f1d3dd532c7ae6bfa13ae01e84a9663a77d0a0c2519161923feb444cad"
+      },
+      "44101/over/intercept/result.json": {
+        "arm": "intercept",
+        "seed": 44101,
+        "state": "over",
+        "evaluate": {
+          "residual_cosine": 0.39478186573286034,
+          "positive_scenes": 128,
+          "target_direction_cosine": -0.38617210842603134,
+          "in_target_region": 0.27128503058267783,
+          "in_displaced_region": 0.25309462621715084,
+          "gradient_rms": 0.048727504909038544
+        },
+        "intercept_gain": -0.054352886974811554,
+        "weights_sha256": "ab9acd2b7fea62488e5c2b9bcf6d821604310b75cfc57ee031a5d0ebac3cee65",
+        "result_sha256": "c219272ce34f0a6ea5e73e6b51327bdbf633f6234ab212aa77b891a659818e3a"
+      },
+      "44101/over/untrained/result.json": {
+        "arm": "untrained",
+        "seed": 44101,
+        "state": "over",
+        "evaluate": {
+          "residual_cosine": 0.009706277007202464,
+          "positive_scenes": 67,
+          "target_direction_cosine": -0.013444401156835834,
+          "in_target_region": 0.2497046097657001,
+          "in_displaced_region": 0.24794683919219107,
+          "gradient_rms": 0.001399401226080954
+        },
+        "intercept_gain": 0.0,
+        "weights_sha256": "c0573ffb688485724a02a5ccb3dcef771deba069703c53ea7bb1e6a120350a47",
+        "result_sha256": "cece86061c122b4f4e8650e4d4510ecde0a20fbdacf9007130c31d5c42546e9c"
+      },
+      "44101/under/centered/result.json": {
+        "arm": "centered",
+        "seed": 44101,
+        "state": "under",
+        "evaluate": {
+          "residual_cosine": 0.3994577244796357,
+          "positive_scenes": 128,
+          "target_direction_cosine": 0.40179320417470926,
+          "in_target_region": 0.26865903861294715,
+          "in_displaced_region": 0.2505782410854546,
+          "gradient_rms": 0.05360031872987747
+        },
+        "intercept_gain": 0.0,
+        "weights_sha256": "006ef061d22bd97c67cdbf527d663f1dc5c0edda818d6c78e2027463101b65a4",
+        "result_sha256": "76497e5c49ac111efb8230b22903f56662aad83380b4b6883c7c80f3168b7bee"
+      },
+      "44101/under/donor/result.json": {
+        "arm": "donor",
+        "seed": 44101,
+        "state": "under",
+        "evaluate": {
+          "residual_cosine": 0.4021673111079913,
+          "positive_scenes": 128,
+          "target_direction_cosine": 0.40535736869548056,
+          "in_target_region": 0.2706966667026082,
+          "in_displaced_region": 0.24858727851877743,
+          "gradient_rms": 0.04943123459815979
+        },
+        "intercept_gain": 0.0036457874812185764,
+        "weights_sha256": "47d12bf6748d02f044619f274995194653cc3c08f9ec11f9a86b2850fa64a9f0",
+        "result_sha256": "887204957e38405e05c3964c87510cc308b267398f4546dd633f9d10173be702"
+      },
+      "44101/under/intercept/result.json": {
+        "arm": "intercept",
+        "seed": 44101,
+        "state": "under",
+        "evaluate": {
+          "residual_cosine": 0.3983644114059604,
+          "positive_scenes": 128,
+          "target_direction_cosine": 0.4006947814807394,
+          "in_target_region": 0.26728982296482884,
+          "in_displaced_region": 0.250890026125029,
+          "gradient_rms": 0.05396857485175133
+        },
+        "intercept_gain": -0.007452450692653656,
+        "weights_sha256": "6920befb157e4cd15f640f4d6662a6124d4090d320b4381dcabe712a11bcac4d",
+        "result_sha256": "d111e5172260b5abbcfa9a7372266a074ab6ff77a9b03fa1ad2995762496df8c"
+      },
+      "44101/under/untrained/result.json": {
+        "arm": "untrained",
+        "seed": 44101,
+        "state": "under",
+        "evaluate": {
+          "residual_cosine": -0.011509388333652639,
+          "positive_scenes": 56,
+          "target_direction_cosine": -0.013002940215970203,
+          "in_target_region": 0.2489632518075264,
+          "in_displaced_region": 0.24819437561267854,
+          "gradient_rms": 0.0013986668782308698
+        },
+        "intercept_gain": 0.0,
+        "weights_sha256": "c0573ffb688485724a02a5ccb3dcef771deba069703c53ea7bb1e6a120350a47",
+        "result_sha256": "d2b36e1a8284cf0b44f14534332e44dae3c169bd1213cc6b947aa0df32219476"
+      },
+      "44101/wrong-site/centered/result.json": {
+        "arm": "centered",
+        "seed": 44101,
+        "state": "wrong-site",
+        "evaluate": {
+          "residual_cosine": 0.21201706325317177,
+          "positive_scenes": 108,
+          "target_direction_cosine": 0.2030644500425391,
+          "in_target_region": 0.32186385322916716,
+          "in_displaced_region": 0.2441235720824974,
+          "gradient_rms": 0.010312533937394619
+        },
+        "intercept_gain": 0.0,
+        "weights_sha256": "81cc701cdc6b777c8c99aae0c851039f2cc8921a093364a2cfbcf93802c03c6a",
+        "result_sha256": "dbdee4891a6869b6c4b42d2c00baf098f5a13adb6a405986a7a0ab24f6376049"
+      },
+      "44101/wrong-site/donor/result.json": {
+        "arm": "donor",
+        "seed": 44101,
+        "state": "wrong-site",
+        "evaluate": {
+          "residual_cosine": -0.0026949969871125686,
+          "positive_scenes": 66,
+          "target_direction_cosine": 0.12098464100117562,
+          "in_target_region": 0.24985555784301614,
+          "in_displaced_region": 0.24782113590272087,
+          "gradient_rms": 0.006206968799233437
+        },
+        "intercept_gain": -0.01038103736937046,
+        "weights_sha256": "1604a61ecf212b10c377a9dc1a880b925a014bb680ceb2e8c2870ed54c7e158e",
+        "result_sha256": "1ed5edb2a0d1b5bd154b7e4a1f1932e040951eb458fbf9a2958afc18a7528091"
+      },
+      "44101/wrong-site/intercept/result.json": {
+        "arm": "intercept",
+        "seed": 44101,
+        "state": "wrong-site",
+        "evaluate": {
+          "residual_cosine": 0.2133142333672692,
+          "positive_scenes": 109,
+          "target_direction_cosine": 0.19592485551148106,
+          "in_target_region": 0.31849694735869183,
+          "in_displaced_region": 0.2478372603866913,
+          "gradient_rms": 0.010486425831913948
+        },
+        "intercept_gain": -0.008925058878958225,
+        "weights_sha256": "4cf132ccb01869e886715d74023ed11818fc2a90aac8a4d1e38cc0073f33d848",
+        "result_sha256": "b64ba8d3b1ba32be27355a1d69f40ea7d883d9b0da6be323b433ee993cc756b5"
+      },
+      "44101/wrong-site/untrained/result.json": {
+        "arm": "untrained",
+        "seed": 44101,
+        "state": "wrong-site",
+        "evaluate": {
+          "residual_cosine": 0.00020029373034222207,
+          "positive_scenes": 55,
+          "target_direction_cosine": -0.012867756208892682,
+          "in_target_region": 0.24839080091460078,
+          "in_displaced_region": 0.2486694189506759,
+          "gradient_rms": 0.001398528809659183
+        },
+        "intercept_gain": 0.0,
+        "weights_sha256": "c0573ffb688485724a02a5ccb3dcef771deba069703c53ea7bb1e6a120350a47",
+        "result_sha256": "96952a9437cfb5a19e985679bc0a05ea4ee73b63b03be41ee81022d468cd64c9"
+      },
+      "44203/over/centered/result.json": {
+        "arm": "centered",
+        "seed": 44203,
+        "state": "over",
+        "evaluate": {
+          "residual_cosine": 0.32471666260482823,
+          "positive_scenes": 125,
+          "target_direction_cosine": -0.3261362770928278,
+          "in_target_region": 0.26866639610987514,
+          "in_displaced_region": 0.24570529550745074,
+          "gradient_rms": 0.04180159792304039
+        },
+        "intercept_gain": 0.0,
+        "weights_sha256": "a300ba01f50920ab4c1383c6282015e35f7833a52b2528d8edf6ea676624e914",
+        "result_sha256": "40363a5285855a79e9427b93692237add6a4a8aa7dd151a68873c2fe8d29f0c3"
+      },
+      "44203/over/donor/result.json": {
+        "arm": "donor",
+        "seed": 44203,
+        "state": "over",
+        "evaluate": {
+          "residual_cosine": 0.3270553329428353,
+          "positive_scenes": 125,
+          "target_direction_cosine": -0.3294836651355125,
+          "in_target_region": 0.2762210037101951,
+          "in_displaced_region": 0.24256016879882766,
+          "gradient_rms": 0.04156478866934776
+        },
+        "intercept_gain": -0.0394086129963398,
+        "weights_sha256": "3ff42b419859042060a4fc325d94476d28962d8e334a7b7028fc85cd76dde33a",
+        "result_sha256": "1dbe6e4a6680f348667f521b80c994171b3164c2e2f9d1ac85a2351e917fe403"
+      },
+      "44203/over/intercept/result.json": {
+        "arm": "intercept",
+        "seed": 44203,
+        "state": "over",
+        "evaluate": {
+          "residual_cosine": 0.32374660483620243,
+          "positive_scenes": 125,
+          "target_direction_cosine": -0.3251713210822401,
+          "in_target_region": 0.26687140502074813,
+          "in_displaced_region": 0.24622744120824114,
+          "gradient_rms": 0.042700283229351044
+        },
+        "intercept_gain": -0.033614758402109146,
+        "weights_sha256": "9c5cf314975e116144076188b86a6f8af998c04ebffc387e9d5be9a7072a403d",
+        "result_sha256": "993c559472bf8e3a9eb9eb927948a60ee4287455c53cd596711c2a61f8061c09"
+      },
+      "44203/over/untrained/result.json": {
+        "arm": "untrained",
+        "seed": 44203,
+        "state": "over",
+        "evaluate": {
+          "residual_cosine": -0.08932818552099504,
+          "positive_scenes": 20,
+          "target_direction_cosine": 0.0914807792560608,
+          "in_target_region": 0.25158041672800424,
+          "in_displaced_region": 0.2503515752214623,
+          "gradient_rms": 0.001439782790839672
+        },
+        "intercept_gain": 0.0,
+        "weights_sha256": "df58b34da289a1c0b7fab6839d66f2aa0c447071b11cc204db64803c23f1e7f0",
+        "result_sha256": "d96d0ed85ddf33f4e71d772a0d3c9dce984c06f84f0d5644ab9acd0da5a60785"
+      },
+      "44203/under/centered/result.json": {
+        "arm": "centered",
+        "seed": 44203,
+        "state": "under",
+        "evaluate": {
+          "residual_cosine": 0.2928750488079867,
+          "positive_scenes": 125,
+          "target_direction_cosine": 0.3133315560436003,
+          "in_target_region": 0.25638235502904033,
+          "in_displaced_region": 0.2484101475145491,
+          "gradient_rms": 0.044231634587049484
+        },
+        "intercept_gain": 0.0,
+        "weights_sha256": "d2c8a365e2c7ca6fe8b977eb0ad8cd8a538d9c279d4fed302d5fc44a44dfbc76",
+        "result_sha256": "673835cf1d41d6443c7bff1e42d2936eea9caa5b31aed2f4645de371a0a66107"
+      },
+      "44203/under/donor/result.json": {
+        "arm": "donor",
+        "seed": 44203,
+        "state": "under",
+        "evaluate": {
+          "residual_cosine": 0.2915451836629577,
+          "positive_scenes": 125,
+          "target_direction_cosine": 0.31242741531121865,
+          "in_target_region": 0.2565624751022644,
+          "in_displaced_region": 0.2485092708489867,
+          "gradient_rms": 0.043851569294929504
+        },
+        "intercept_gain": 0.029732195660471916,
+        "weights_sha256": "3adf2dc2750804a80a6690a133ad28f2889245b9163bafabbe099ba008f4524b",
+        "result_sha256": "3ba7a294830a29350c0c1919574b3c4b7c26982d82ee4a233efeb8988a9fbcb7"
+      },
+      "44203/under/intercept/result.json": {
+        "arm": "intercept",
+        "seed": 44203,
+        "state": "under",
+        "evaluate": {
+          "residual_cosine": 0.2925463968269123,
+          "positive_scenes": 125,
+          "target_direction_cosine": 0.31293535466029454,
+          "in_target_region": 0.25581801506513346,
+          "in_displaced_region": 0.24876510412590253,
+          "gradient_rms": 0.044613197445869446
+        },
+        "intercept_gain": 0.019451148808002472,
+        "weights_sha256": "08deb07a14b9df0ea90767f5ae576293c1b7655b51f8aed2e49f6de6e293a68b",
+        "result_sha256": "f0be2a5a3de6769872fb646daa782b3bf66f3dab72eba65cd06daec2f18d3b47"
+      },
+      "44203/under/untrained/result.json": {
+        "arm": "untrained",
+        "seed": 44203,
+        "state": "under",
+        "evaluate": {
+          "residual_cosine": 0.08727995558959081,
+          "positive_scenes": 103,
+          "target_direction_cosine": 0.09094676323578617,
+          "in_target_region": 0.25122325785436805,
+          "in_displaced_region": 0.250481188484792,
+          "gradient_rms": 0.001439425628632307
+        },
+        "intercept_gain": 0.0,
+        "weights_sha256": "df58b34da289a1c0b7fab6839d66f2aa0c447071b11cc204db64803c23f1e7f0",
+        "result_sha256": "2146d6324a7ba77e40ca2a878e91ab467af3118c169b0dd314ac5b5e196e8b48"
+      },
+      "44203/wrong-site/centered/result.json": {
+        "arm": "centered",
+        "seed": 44203,
+        "state": "wrong-site",
+        "evaluate": {
+          "residual_cosine": 0.009508833340852785,
+          "positive_scenes": 72,
+          "target_direction_cosine": 0.09952031855935911,
+          "in_target_region": 0.25535679858749716,
+          "in_displaced_region": 0.24352236765399055,
+          "gradient_rms": 0.011551118455827236
+        },
+        "intercept_gain": 0.0,
+        "weights_sha256": "e5b5b4ea2f86871aebf4c2e1ed381c0f500f8bd9b87da887c4f729cb78fdbf75",
+        "result_sha256": "a8821b47b9c99ed1084f8971cd53e487aae8104f87cad862f35112dfa8e8c156"
+      },
+      "44203/wrong-site/donor/result.json": {
+        "arm": "donor",
+        "seed": 44203,
+        "state": "wrong-site",
+        "evaluate": {
+          "residual_cosine": 0.003587161888606541,
+          "positive_scenes": 75,
+          "target_direction_cosine": 0.07836974322900905,
+          "in_target_region": 0.2511276356764157,
+          "in_displaced_region": 0.2462488688616857,
+          "gradient_rms": 0.011821312829852104
+        },
+        "intercept_gain": 0.007344708777964115,
+        "weights_sha256": "7cbf06d078aef4c1527f61814bed1625cc8245dedc086f817d90b7509dc0425c",
+        "result_sha256": "7f2a2baae93c62d860d1b2c7957470e41d5265952c0a9f7272102b58090d17c8"
+      },
+      "44203/wrong-site/intercept/result.json": {
+        "arm": "intercept",
+        "seed": 44203,
+        "state": "wrong-site",
+        "evaluate": {
+          "residual_cosine": 0.00954471035297034,
+          "positive_scenes": 71,
+          "target_direction_cosine": 0.10366057066503201,
+          "in_target_region": 0.2554823753874701,
+          "in_displaced_region": 0.24369105312104128,
+          "gradient_rms": 0.011476531624794006
+        },
+        "intercept_gain": 0.004174608737230301,
+        "weights_sha256": "eae35e7d08cded4581d0b38791dcc0eb6f87da5e6594507106bac5d45183c4f3",
+        "result_sha256": "8a5d69f946ff776772bd0e5e8565c3943a1d4237c3106d33a9f4cb2f1fe495f1"
+      },
+      "44203/wrong-site/untrained/result.json": {
+        "arm": "untrained",
+        "seed": 44203,
+        "state": "wrong-site",
+        "evaluate": {
+          "residual_cosine": -0.0069748432795633,
+          "positive_scenes": 56,
+          "target_direction_cosine": 0.09063708960213532,
+          "in_target_region": 0.2506880523793834,
+          "in_displaced_region": 0.2510865388197066,
+          "gradient_rms": 0.001439558924175799
+        },
+        "intercept_gain": 0.0,
+        "weights_sha256": "df58b34da289a1c0b7fab6839d66f2aa0c447071b11cc204db64803c23f1e7f0",
+        "result_sha256": "ec29ab38d3e07eee70a0f68955d3b6869fd4878c7ffb1bdf27fa4761b8539f4e"
+      },
+      "44317/over/centered/result.json": {
+        "arm": "centered",
+        "seed": 44317,
+        "state": "over",
+        "evaluate": {
+          "residual_cosine": 0.37664662422197237,
+          "positive_scenes": 128,
+          "target_direction_cosine": -0.3779892162052475,
+          "in_target_region": 0.2719137907216115,
+          "in_displaced_region": 0.2539651473815356,
+          "gradient_rms": 0.04254177212715149
+        },
+        "intercept_gain": 0.0,
+        "weights_sha256": "f6c3441b15e9c405e095f10ede07383cb79e5fead9181be48653e37558c70e76",
+        "result_sha256": "b9c35462f902b0b198a0ecf7e7b2133a35b6fa404d05e67259749bc92d262987"
+      },
+      "44317/over/donor/result.json": {
+        "arm": "donor",
+        "seed": 44317,
+        "state": "over",
+        "evaluate": {
+          "residual_cosine": 0.3783517497322531,
+          "positive_scenes": 128,
+          "target_direction_cosine": -0.3809924949174976,
+          "in_target_region": 0.27909870326693226,
+          "in_displaced_region": 0.24807725421563498,
+          "gradient_rms": 0.042441315948963165
+        },
+        "intercept_gain": -0.053432662039995193,
+        "weights_sha256": "6df3a0cdd5a6664d07e7a64fde9ef31e9e5f7031b73a4accbb05e2eecc6f328b",
+        "result_sha256": "9605473ab3b72fc770d3ec188419cfa884cde46a478374c185fb69b0a7c46c50"
+      },
+      "44317/over/intercept/result.json": {
+        "arm": "intercept",
+        "seed": 44317,
+        "state": "over",
+        "evaluate": {
+          "residual_cosine": 0.3734398638475221,
+          "positive_scenes": 128,
+          "target_direction_cosine": -0.37450911514016527,
+          "in_target_region": 0.26833581098307585,
+          "in_displaced_region": 0.25578463140275187,
+          "gradient_rms": 0.043434321880340576
+        },
+        "intercept_gain": -0.0434224009513855,
+        "weights_sha256": "fe5635f782024e19f2990716e0e577532e5e29fae8eb5e4ae3018da9e8cc000f",
+        "result_sha256": "8682e1c277208336d40cbacbf7126506c5da6f95974c879e90d9874111a6b96f"
+      },
+      "44317/over/untrained/result.json": {
+        "arm": "untrained",
+        "seed": 44317,
+        "state": "over",
+        "evaluate": {
+          "residual_cosine": 0.012594790418170033,
+          "positive_scenes": 72,
+          "target_direction_cosine": -0.007673488618232266,
+          "in_target_region": 0.25252854022437543,
+          "in_displaced_region": 0.2445094879300276,
+          "gradient_rms": 0.0016190349124372005
+        },
+        "intercept_gain": 0.0,
+        "weights_sha256": "759da4c4e279da6b138a17c3037331b938398bf6c84e167c9a15b04fd6978d76",
+        "result_sha256": "e4017787ed00614e326810997cb18b02edd270f174029fb9c638f66bb0baf17b"
+      },
+      "44317/under/centered/result.json": {
+        "arm": "centered",
+        "seed": 44317,
+        "state": "under",
+        "evaluate": {
+          "residual_cosine": 0.348614609791444,
+          "positive_scenes": 128,
+          "target_direction_cosine": 0.36330952168351205,
+          "in_target_region": 0.25407301629692325,
+          "in_displaced_region": 0.25395177649862,
+          "gradient_rms": 0.044742196798324585
+        },
+        "intercept_gain": 0.0,
+        "weights_sha256": "08999efb6a58c9af14adfa0df0d5fe0bac4f4708c0717fb6f5312d738dd290fb",
+        "result_sha256": "dd06ddbf371ab3d6868ba6f82fca3275bd30d392d79b3f1c567591a2d9df97de"
+      },
+      "44317/under/donor/result.json": {
+        "arm": "donor",
+        "seed": 44317,
+        "state": "under",
+        "evaluate": {
+          "residual_cosine": 0.34934027174589954,
+          "positive_scenes": 128,
+          "target_direction_cosine": 0.3658193561611421,
+          "in_target_region": 0.25904771011075867,
+          "in_displaced_region": 0.2500355114430152,
+          "gradient_rms": 0.04356155917048454
+        },
+        "intercept_gain": 0.01807638816535473,
+        "weights_sha256": "858c110febde8b1760f80707b332ec502e856479324c427fe8892aad1b6a1f5a",
+        "result_sha256": "6bd01f96c3889ac5677cc00f877c327a879118a65f6ad3e72d006d1eda788ada"
+      },
+      "44317/under/intercept/result.json": {
+        "arm": "intercept",
+        "seed": 44317,
+        "state": "under",
+        "evaluate": {
+          "residual_cosine": 0.3476018523107934,
+          "positive_scenes": 128,
+          "target_direction_cosine": 0.3622522760702224,
+          "in_target_region": 0.25304742461849666,
+          "in_displaced_region": 0.2539576283556614,
+          "gradient_rms": 0.04473648965358734
+        },
+        "intercept_gain": 0.004359371028840542,
+        "weights_sha256": "b32d5a360d07a89131238ea099d291689795952f94d1104a3d7771fd6c87a9cb",
+        "result_sha256": "e1ed65c0feb9b383055315dbbdafd80f3c203a5343ef4f6906ef92d18cdf89be"
+      },
+      "44317/under/untrained/result.json": {
+        "arm": "untrained",
+        "seed": 44317,
+        "state": "under",
+        "evaluate": {
+          "residual_cosine": -0.008177423301432769,
+          "positive_scenes": 53,
+          "target_direction_cosine": -0.0061716919643667574,
+          "in_target_region": 0.25255657751545924,
+          "in_displaced_region": 0.24449259685077268,
+          "gradient_rms": 0.001619030605070293
+        },
+        "intercept_gain": 0.0,
+        "weights_sha256": "759da4c4e279da6b138a17c3037331b938398bf6c84e167c9a15b04fd6978d76",
+        "result_sha256": "1e544d6873272826f1c2a457f74838c3c4c75bc9dee8ebf55c3e806a10759ead"
+      },
+      "44317/wrong-site/centered/result.json": {
+        "arm": "centered",
+        "seed": 44317,
+        "state": "wrong-site",
+        "evaluate": {
+          "residual_cosine": 0.021815440353539623,
+          "positive_scenes": 74,
+          "target_direction_cosine": 0.13790941221409567,
+          "in_target_region": 0.2629596758570554,
+          "in_displaced_region": 0.23303141455898474,
+          "gradient_rms": 0.008929895237088203
+        },
+        "intercept_gain": 0.0,
+        "weights_sha256": "4aa28615edb21a8af2ae56f65d3f90abeda2327aca50a6a3d3c022e6ca816a5c",
+        "result_sha256": "d83b79882e52fab74d9991a7aaca30c2b852c79ec03c9f19917b542b42ce3d16"
+      },
+      "44317/wrong-site/donor/result.json": {
+        "arm": "donor",
+        "seed": 44317,
+        "state": "wrong-site",
+        "evaluate": {
+          "residual_cosine": -0.015388595498605976,
+          "positive_scenes": 55,
+          "target_direction_cosine": 0.10369914544068462,
+          "in_target_region": 0.2500332100577887,
+          "in_displaced_region": 0.2374738533322459,
+          "gradient_rms": 0.008298642002046108
+        },
+        "intercept_gain": -0.001986382994800806,
+        "weights_sha256": "52b928d89f92af3a37a4dfaffbdad5bba3c50af0020bb124dd103b20d88ac4e5",
+        "result_sha256": "c44d805c8b9dc3fa7d6b5c3a4e0b3b7f55af51f40341a8ce2ebee3017be5d7e6"
+      },
+      "44317/wrong-site/intercept/result.json": {
+        "arm": "intercept",
+        "seed": 44317,
+        "state": "wrong-site",
+        "evaluate": {
+          "residual_cosine": 0.02275403957501672,
+          "positive_scenes": 74,
+          "target_direction_cosine": 0.1341474505680813,
+          "in_target_region": 0.2629146637538603,
+          "in_displaced_region": 0.23329744050229145,
+          "gradient_rms": 0.008937232196331024
+        },
+        "intercept_gain": -0.012523281387984753,
+        "weights_sha256": "2d0c8084bf89b7a4680c5f6f7d973652a55cf21e98adaba531f7aa1a999d5847",
+        "result_sha256": "2a1bfff662b55ea7a1952864de2041814935258cf88ecb2e1f7ccbadcf3b2945"
+      },
+      "44317/wrong-site/untrained/result.json": {
+        "arm": "untrained",
+        "seed": 44317,
+        "state": "wrong-site",
+        "evaluate": {
+          "residual_cosine": 0.001994146753954985,
+          "positive_scenes": 67,
+          "target_direction_cosine": -0.005622834309069786,
+          "in_target_region": 0.2523822666551304,
+          "in_displaced_region": 0.24472433515742764,
+          "gradient_rms": 0.001619110582396388
+        },
+        "intercept_gain": 0.0,
+        "weights_sha256": "759da4c4e279da6b138a17c3037331b938398bf6c84e167c9a15b04fd6978d76",
+        "result_sha256": "45e19f047ad6e2dca3fe123c631ecfb95b2164de2fc94a79a40ff62f7a44731e"
+      }
+    }
+  },
+  "dose_curvature": {
+    "protocol": {
+      "seeds": [
+        24247,
+        42101,
+        42209
+      ],
+      "regimes": [
+        "under",
+        "balanced"
+      ],
+      "arms": [
+        "radial",
+        "learned-sign",
+        "radial-shuffled",
+        "untrained",
+        "bilinear"
+      ],
+      "sigma": 0.15,
+      "steps": 64,
+      "train_scenes": 64,
+      "heldout": 128,
+      "timestep": 650,
+      "eps_draws": 16,
+      "effect": "quadrant",
+      "design": "D-only diagnostic. A radial term favours reference matching by construction. The learned-sign arm starts at zero curvature. Compare to untrained radial, site-shuffled and bilinear.",
+      "gate": "For every seed and regime, minimum exact-dose win over half, 1.5, wrong-site and diffuse >=.80; advantage >=.15 over both trained controls on the worse of 1.5 and diffuse; mean over these four wins >=.10 above untrained radial. No diagnostic qualifies a generator.",
+      "source": {
+        "dose_curvature.py": "2cb201f41f5b2f7229117f758bf267732c74430b6fc446f68c18dc7caecccd27",
+        "dose_shape.py": "c103f4ce6b9de19f9ec9532c43223596c4a0fbaed8d27c246730f24b72aba6b6",
+        "comparison.py": "732b9fd15bcdb4a9e5c238f554ca0a195a4eecde2443539d53f7e1d8ce48348a"
+      }
+    },
+    "decision": {
+      "diagnostic": {
+        "24247/under": {
+          "radial": {
+            "wins": {
+              "0.0": 0.9921875,
+              "0.5": 0.984375,
+              "0.75": 0.984375,
+              "1.25": 0.03125,
+              "1.5": 0.0390625,
+              "2.0": 0.0,
+              "wrong-site": 0.640625,
+              "diffuse": 0.0078125
+            },
+            "margins": {
+              "0.0": 0.011043508145348824,
+              "0.5": 0.005649016379493332,
+              "0.75": 0.002768815870695107,
+              "1.0": 0.0,
+              "1.25": -0.0027083507661700423,
+              "1.5": -0.005427865919727992,
+              "2.0": -0.010625976367236944,
+              "wrong-site": 0.0012273784252556652,
+              "diffuse": -0.008754785412293131
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": 0.2955746793148235,
+                "spatial_energy_cosine": 0.5083577242671611,
+                "centered_spatial_cosine": 0.12415538110888917,
+                "in_region_fraction": 0.26519763469696045
+              },
+              "isotropic": {
+                "field_cosine": 0.3009765863538747,
+                "spatial_energy_cosine": 0.5209455648124015,
+                "centered_spatial_cosine": 0.17454069804431413,
+                "in_region_fraction": 0.271886944770813
+              }
+            }
+          },
+          "learned-sign": {
+            "wins": {
+              "0.0": 0.9921875,
+              "0.5": 0.984375,
+              "0.75": 0.984375,
+              "1.25": 0.03125,
+              "1.5": 0.015625,
+              "2.0": 0.0,
+              "wrong-site": 0.5625,
+              "diffuse": 0.0078125
+            },
+            "margins": {
+              "0.0": 0.011182493657457826,
+              "0.5": 0.0057797018173602055,
+              "0.75": 0.002851460129036809,
+              "1.0": 0.0,
+              "1.25": -0.0028440138669054704,
+              "1.5": -0.005754555933009442,
+              "2.0": -0.011445646209054416,
+              "wrong-site": 0.00043894957205736773,
+              "diffuse": -0.009618444303882256
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": 0.29173310544824116,
+                "spatial_energy_cosine": 0.4966982920060406,
+                "centered_spatial_cosine": 0.05452370443407687,
+                "in_region_fraction": 0.25567182898521423
+              },
+              "isotropic": {
+                "field_cosine": 0.2917129823782685,
+                "spatial_energy_cosine": 0.497000729863125,
+                "centered_spatial_cosine": 0.056005389070223136,
+                "in_region_fraction": 0.2558284103870392
+              }
+            }
+          },
+          "radial-shuffled": {
+            "wins": {
+              "0.0": 0.9921875,
+              "0.5": 0.984375,
+              "0.75": 0.984375,
+              "1.25": 0.03125,
+              "1.5": 0.0234375,
+              "2.0": 0.0,
+              "wrong-site": 0.5390625,
+              "diffuse": 0.0078125
+            },
+            "margins": {
+              "0.0": 0.011696013673308414,
+              "0.5": 0.006094934291077436,
+              "0.75": 0.0030212028805287616,
+              "1.0": 0.0,
+              "1.25": -0.0030173721794923836,
+              "1.5": -0.006124923644435398,
+              "2.0": -0.012211931198713444,
+              "wrong-site": 0.0004958722891501566,
+              "diffuse": -0.010005186409046019
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": 0.2867835899449155,
+                "spatial_energy_cosine": 0.4875988457239012,
+                "centered_spatial_cosine": 0.049217009424529806,
+                "in_region_fraction": 0.25647011399269104
+              },
+              "isotropic": {
+                "field_cosine": 0.28531827076482663,
+                "spatial_energy_cosine": 0.4840531269417644,
+                "centered_spatial_cosine": 0.03574702052204455,
+                "in_region_fraction": 0.254636287689209
+              }
+            }
+          },
+          "untrained": {
+            "wins": {
+              "0.0": 1.0,
+              "0.5": 0.9921875,
+              "0.75": 0.9921875,
+              "1.25": 0.0625,
+              "1.5": 0.0546875,
+              "2.0": 0.0546875,
+              "wrong-site": 0.9609375,
+              "diffuse": 0.234375
+            },
+            "margins": {
+              "0.0": 0.0006770439895262825,
+              "0.5": 0.00028585137533809757,
+              "0.75": 0.00012784023965650704,
+              "1.0": 0.0,
+              "1.25": -8.732674996281276e-05,
+              "1.5": -0.00015231773977575358,
+              "2.0": -0.00021448408824653598,
+              "wrong-site": 0.0005646268746204441,
+              "diffuse": -9.630120257497765e-05
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": 0.32328574287536566,
+                "spatial_energy_cosine": 0.5608553097372153,
+                "centered_spatial_cosine": 0.29122532797378553,
+                "in_region_fraction": 0.30323535203933716
+              },
+              "isotropic": {
+                "field_cosine": 0.41011787396588045,
+                "spatial_energy_cosine": 0.6409135811027857,
+                "centered_spatial_cosine": 0.49351618452926116,
+                "in_region_fraction": 0.357683390378952
+              }
+            }
+          },
+          "bilinear": {
+            "wins": {
+              "0.0": 0.9921875,
+              "0.5": 0.984375,
+              "0.75": 0.984375,
+              "1.25": 0.0390625,
+              "1.5": 0.015625,
+              "2.0": 0.0078125,
+              "wrong-site": 0.5390625,
+              "diffuse": 0.0078125
+            },
+            "margins": {
+              "0.0": 0.03236554760275112,
+              "0.5": 0.017055945714275822,
+              "0.75": 0.008461685226563986,
+              "1.0": 0.0,
+              "1.25": -0.008488027258238162,
+              "1.5": -0.01722133100412293,
+              "2.0": -0.03398905659469165,
+              "wrong-site": 0.0022211931358810943,
+              "diffuse": -0.026139114816515985
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": 0.3068092504978651,
+                "spatial_energy_cosine": 0.5258375505462695,
+                "centered_spatial_cosine": 0.19729000595044538,
+                "in_region_fraction": 0.2688180208206177
+              },
+              "isotropic": {
+                "field_cosine": 0.29654600352428784,
+                "spatial_energy_cosine": 0.5044878348488987,
+                "centered_spatial_cosine": 0.07768178576256662,
+                "in_region_fraction": 0.2577507495880127
+              }
+            }
+          }
+        },
+        "24247/balanced": {
+          "radial": {
+            "wins": {
+              "0.0": 0.015625,
+              "0.5": 0.015625,
+              "0.75": 0.015625,
+              "1.25": 0.9609375,
+              "1.5": 0.96875,
+              "2.0": 0.984375,
+              "wrong-site": 0.7265625,
+              "diffuse": 0.9921875
+            },
+            "margins": {
+              "0.0": -0.005080646538544897,
+              "0.5": -0.002792601706005371,
+              "0.75": -0.0014144072326871537,
+              "1.0": 0.0,
+              "1.25": 0.001529792953760989,
+              "1.5": 0.0031936885013692518,
+              "2.0": 0.006685735196469977,
+              "wrong-site": 0.001091300127654904,
+              "diffuse": 0.005688176752528307
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": -0.2587455818259254,
+                "spatial_energy_cosine": 0.4415184256844275,
+                "centered_spatial_cosine": -0.179734663418801,
+                "in_region_fraction": 0.22858266532421112
+              },
+              "isotropic": {
+                "field_cosine": -0.23649027998511585,
+                "spatial_energy_cosine": 0.3971842268334936,
+                "centered_spatial_cosine": -0.3319954109233903,
+                "in_region_fraction": 0.2067069113254547
+              }
+            }
+          },
+          "learned-sign": {
+            "wins": {
+              "0.0": 0.015625,
+              "0.5": 0.015625,
+              "0.75": 0.0234375,
+              "1.25": 0.9609375,
+              "1.5": 0.9609375,
+              "2.0": 0.984375,
+              "wrong-site": 0.4765625,
+              "diffuse": 0.9921875
+            },
+            "margins": {
+              "0.0": -0.0061315085911815,
+              "0.5": -0.0032161048927719094,
+              "0.75": -0.0015937714221081478,
+              "1.0": 0.0,
+              "1.25": 0.0016149782214256447,
+              "1.5": 0.0032776569775023745,
+              "2.0": 0.00655587542161129,
+              "wrong-site": -0.00014326622346061413,
+              "diffuse": 0.00542399697599194
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": -0.2786350762284425,
+                "spatial_energy_cosine": 0.47519177572678273,
+                "centered_spatial_cosine": 0.017524347737409574,
+                "in_region_fraction": 0.25269585847854614
+              },
+              "isotropic": {
+                "field_cosine": -0.2753120417283942,
+                "spatial_energy_cosine": 0.46864479438367,
+                "centered_spatial_cosine": -0.00452380498267042,
+                "in_region_fraction": 0.24927014112472534
+              }
+            }
+          },
+          "radial-shuffled": {
+            "wins": {
+              "0.0": 0.0078125,
+              "0.5": 0.015625,
+              "0.75": 0.015625,
+              "1.25": 0.9609375,
+              "1.5": 0.96875,
+              "2.0": 0.9921875,
+              "wrong-site": 0.4609375,
+              "diffuse": 0.9921875
+            },
+            "margins": {
+              "0.0": -0.0060388340812669306,
+              "0.5": -0.0031460303156056746,
+              "0.75": -0.0015602463317496706,
+              "1.0": 0.0,
+              "1.25": 0.0015738202859192363,
+              "1.5": 0.0031883262910947785,
+              "2.0": 0.006373646419028045,
+              "wrong-site": -0.00019505137122211025,
+              "diffuse": 0.005285063927263689
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": -0.2780944668498973,
+                "spatial_energy_cosine": 0.44183483952632363,
+                "centered_spatial_cosine": 0.0013528326433678087,
+                "in_region_fraction": 0.25009962916374207
+              },
+              "isotropic": {
+                "field_cosine": -0.27543863250160644,
+                "spatial_energy_cosine": 0.4375264225880108,
+                "centered_spatial_cosine": -0.008903580046454453,
+                "in_region_fraction": 0.24776816368103027
+              }
+            }
+          },
+          "untrained": {
+            "wins": {
+              "0.0": 1.0,
+              "0.5": 0.9921875,
+              "0.75": 0.9921875,
+              "1.25": 0.0625,
+              "1.5": 0.0546875,
+              "2.0": 0.0546875,
+              "wrong-site": 0.9609375,
+              "diffuse": 0.234375
+            },
+            "margins": {
+              "0.0": 0.0006770439895262825,
+              "0.5": 0.00028585137533809757,
+              "0.75": 0.00012784023965650704,
+              "1.0": 0.0,
+              "1.25": -8.732674996281276e-05,
+              "1.5": -0.00015231773977575358,
+              "2.0": -0.00021448408824653598,
+              "wrong-site": 0.0005646268746204441,
+              "diffuse": -9.630120257497765e-05
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": 0.32328574287536566,
+                "spatial_energy_cosine": 0.5608553097372153,
+                "centered_spatial_cosine": 0.29122532797378553,
+                "in_region_fraction": 0.30323535203933716
+              },
+              "isotropic": {
+                "field_cosine": 0.41011787396588045,
+                "spatial_energy_cosine": 0.6409135811027857,
+                "centered_spatial_cosine": 0.49351618452926116,
+                "in_region_fraction": 0.357683390378952
+              }
+            }
+          },
+          "bilinear": {
+            "wins": {
+              "0.0": 0.0078125,
+              "0.5": 0.015625,
+              "0.75": 0.015625,
+              "1.25": 0.9609375,
+              "1.5": 0.96875,
+              "2.0": 0.9921875,
+              "wrong-site": 0.515625,
+              "diffuse": 0.984375
+            },
+            "margins": {
+              "0.0": -0.016224882942822205,
+              "0.5": -0.008473965755484869,
+              "0.75": -0.00427086134828869,
+              "1.0": 0.0,
+              "1.25": 0.0042817410192697025,
+              "1.5": 0.00872887528274191,
+              "2.0": 0.017512162867376446,
+              "wrong-site": 0.00033318538430648914,
+              "diffuse": 0.015175333107180222
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": -0.26487691401525487,
+                "spatial_energy_cosine": 0.4074295753670987,
+                "centered_spatial_cosine": -0.007635413246696445,
+                "in_region_fraction": 0.24623067677021027
+              },
+              "isotropic": {
+                "field_cosine": -0.2616418426280539,
+                "spatial_energy_cosine": 0.4012336512539563,
+                "centered_spatial_cosine": -0.02024660467509399,
+                "in_region_fraction": 0.24253052473068237
+              }
+            }
+          }
+        },
+        "42101/under": {
+          "radial": {
+            "wins": {
+              "0.0": 1.0,
+              "0.5": 0.9921875,
+              "0.75": 0.9921875,
+              "1.25": 0.0078125,
+              "1.5": 0.0078125,
+              "2.0": 0.0,
+              "wrong-site": 0.625,
+              "diffuse": 0.015625
+            },
+            "margins": {
+              "0.0": 0.017972889963630223,
+              "0.5": 0.009052809008380791,
+              "0.75": 0.004541895197235135,
+              "1.0": 0.0,
+              "1.25": -0.004403774224783774,
+              "1.5": -0.008884778361334611,
+              "2.0": -0.017721147577049123,
+              "wrong-site": 0.002469742470566416,
+              "diffuse": -0.012616219330084277
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": 0.328433965076448,
+                "spatial_energy_cosine": 0.499088601355406,
+                "centered_spatial_cosine": 0.09954653826730173,
+                "in_region_fraction": 0.2678430676460266
+              },
+              "isotropic": {
+                "field_cosine": 0.3300980836217977,
+                "spatial_energy_cosine": 0.50328294087363,
+                "centered_spatial_cosine": 0.11325055056417423,
+                "in_region_fraction": 0.2701173424720764
+              }
+            }
+          },
+          "learned-sign": {
+            "wins": {
+              "0.0": 1.0,
+              "0.5": 0.984375,
+              "0.75": 0.9921875,
+              "1.25": 0.0078125,
+              "1.5": 0.0078125,
+              "2.0": 0.0,
+              "wrong-site": 0.484375,
+              "diffuse": 0.0078125
+            },
+            "margins": {
+              "0.0": 0.018003694927813285,
+              "0.5": 0.009225187215804453,
+              "0.75": 0.004689201091139239,
+              "1.0": 0.0,
+              "1.25": -0.004706577128274603,
+              "1.5": -0.009646830981068888,
+              "2.0": -0.019647798705165087,
+              "wrong-site": 0.0008552775165924231,
+              "diffuse": -0.014186155319890759
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": 0.31797095619373283,
+                "spatial_energy_cosine": 0.4835550174463447,
+                "centered_spatial_cosine": 0.04959650962027962,
+                "in_region_fraction": 0.25924617052078247
+              },
+              "isotropic": {
+                "field_cosine": 0.31102512773389035,
+                "spatial_energy_cosine": 0.47497099406291593,
+                "centered_spatial_cosine": 0.024614557716393218,
+                "in_region_fraction": 0.25488412380218506
+              }
+            }
+          },
+          "radial-shuffled": {
+            "wins": {
+              "0.0": 0.9921875,
+              "0.5": 0.984375,
+              "0.75": 0.9921875,
+              "1.25": 0.0078125,
+              "1.5": 0.0078125,
+              "2.0": 0.0,
+              "wrong-site": 0.53125,
+              "diffuse": 0.0078125
+            },
+            "margins": {
+              "0.0": 0.018001651214071046,
+              "0.5": 0.00922806093815609,
+              "0.75": 0.004683160002588949,
+              "1.0": 0.0,
+              "1.25": -0.004698706081121884,
+              "1.5": -0.009621212380935162,
+              "2.0": -0.019526376184614946,
+              "wrong-site": 0.000672201240377035,
+              "diffuse": -0.014758302935824474
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": 0.3198842734485584,
+                "spatial_energy_cosine": 0.49115971564999866,
+                "centered_spatial_cosine": 0.04058163810579807,
+                "in_region_fraction": 0.2563522160053253
+              },
+              "isotropic": {
+                "field_cosine": 0.31504395546156844,
+                "spatial_energy_cosine": 0.48502618951009263,
+                "centered_spatial_cosine": 0.017109261740888074,
+                "in_region_fraction": 0.2532617747783661
+              }
+            }
+          },
+          "untrained": {
+            "wins": {
+              "0.0": 0.9375,
+              "0.5": 0.8125,
+              "0.75": 0.703125,
+              "1.25": 0.78125,
+              "1.5": 0.84375,
+              "2.0": 0.9765625,
+              "wrong-site": 0.96875,
+              "diffuse": 0.921875
+            },
+            "margins": {
+              "0.0": 0.00034587808295327704,
+              "0.5": 0.00011066174283769215,
+              "0.75": 3.277753057773225e-05,
+              "1.0": 0.0,
+              "1.25": 2.5943569198716432e-05,
+              "1.5": 9.705172396934358e-05,
+              "2.0": 0.0003693069347718847,
+              "wrong-site": 0.0006787548272768618,
+              "diffuse": 0.0002718268615353736
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": 0.14254992936053257,
+                "spatial_energy_cosine": 0.5149804104405779,
+                "centered_spatial_cosine": 0.1375145873223723,
+                "in_region_fraction": 0.27484598755836487
+              },
+              "isotropic": {
+                "field_cosine": 0.26115020719877086,
+                "spatial_energy_cosine": 0.5774087626298035,
+                "centered_spatial_cosine": 0.326611568599242,
+                "in_region_fraction": 0.3183842897415161
+              }
+            }
+          },
+          "bilinear": {
+            "wins": {
+              "0.0": 1.0,
+              "0.5": 0.9921875,
+              "0.75": 0.9921875,
+              "1.25": 0.0078125,
+              "1.5": 0.0,
+              "2.0": 0.0,
+              "wrong-site": 0.609375,
+              "diffuse": 0.0
+            },
+            "margins": {
+              "0.0": 0.04846606953435639,
+              "0.5": 0.024926727383672187,
+              "0.75": 0.012521476019628608,
+              "1.0": 0.0,
+              "1.25": -0.012087474278700938,
+              "1.5": -0.02396174079353841,
+              "2.0": -0.04482112352604872,
+              "wrong-site": 0.0043531126029847655,
+              "diffuse": -0.038264090372535975
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": 0.32691392710540396,
+                "spatial_energy_cosine": 0.4854574431527749,
+                "centered_spatial_cosine": 0.038643353603778074,
+                "in_region_fraction": 0.257089763879776
+              },
+              "isotropic": {
+                "field_cosine": 0.3203996243640669,
+                "spatial_energy_cosine": 0.4811137661155074,
+                "centered_spatial_cosine": 0.022582340261534065,
+                "in_region_fraction": 0.2547300457954407
+              }
+            }
+          }
+        },
+        "42101/balanced": {
+          "radial": {
+            "wins": {
+              "0.0": 0.0078125,
+              "0.5": 0.015625,
+              "0.75": 0.0234375,
+              "1.25": 0.984375,
+              "1.5": 0.9921875,
+              "2.0": 1.0,
+              "wrong-site": 0.8515625,
+              "diffuse": 1.0
+            },
+            "margins": {
+              "0.0": -0.005320664287410182,
+              "0.5": -0.003017297600990787,
+              "0.75": -0.0016599027960637613,
+              "1.0": 0.0,
+              "1.25": 0.002005210889819864,
+              "1.5": 0.0044251345575503365,
+              "2.0": 0.009823845274695486,
+              "wrong-site": 0.003233135739037607,
+              "diffuse": 0.007823770398545093
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": -0.24137343303373163,
+                "spatial_energy_cosine": 0.405080774834759,
+                "centered_spatial_cosine": -0.2254663351655201,
+                "in_region_fraction": 0.2131379246711731
+              },
+              "isotropic": {
+                "field_cosine": -0.19086778856073172,
+                "spatial_energy_cosine": 0.35096752305794643,
+                "centered_spatial_cosine": -0.3578221962601768,
+                "in_region_fraction": 0.18693748116493225
+              }
+            }
+          },
+          "learned-sign": {
+            "wins": {
+              "0.0": 0.0078125,
+              "0.5": 0.015625,
+              "0.75": 0.015625,
+              "1.25": 0.9921875,
+              "1.5": 0.9921875,
+              "2.0": 1.0,
+              "wrong-site": 0.484375,
+              "diffuse": 0.984375
+            },
+            "margins": {
+              "0.0": -0.009269743969184674,
+              "0.5": -0.0047245283166716945,
+              "0.75": -0.0024004788331808413,
+              "1.0": 0.0,
+              "1.25": 0.00240122428323275,
+              "1.5": 0.004923422025797208,
+              "2.0": 0.010045787950957674,
+              "wrong-site": -0.0003544993848265676,
+              "diffuse": 0.007598371539700111
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": -0.30814692158222473,
+                "spatial_energy_cosine": 0.48908156027873284,
+                "centered_spatial_cosine": 0.04297310436017556,
+                "in_region_fraction": 0.25516748428344727
+              },
+              "isotropic": {
+                "field_cosine": -0.3016601313979678,
+                "spatial_energy_cosine": 0.4798300534918606,
+                "centered_spatial_cosine": 0.008272492079722034,
+                "in_region_fraction": 0.25049450993537903
+              }
+            }
+          },
+          "radial-shuffled": {
+            "wins": {
+              "0.0": 0.0,
+              "0.5": 0.015625,
+              "0.75": 0.015625,
+              "1.25": 0.9921875,
+              "1.5": 0.9921875,
+              "2.0": 1.0,
+              "wrong-site": 0.5078125,
+              "diffuse": 0.9765625
+            },
+            "margins": {
+              "0.0": -0.008281017757148845,
+              "0.5": -0.0042187324039204555,
+              "0.75": -0.0021455143396664766,
+              "1.0": 0.0,
+              "1.25": 0.0021340900674928776,
+              "1.5": 0.004371745284821316,
+              "2.0": 0.00890821790300933,
+              "wrong-site": -0.0004834180217514472,
+              "diffuse": 0.00652857672821483
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": -0.30362869686497207,
+                "spatial_energy_cosine": 0.4615949040294068,
+                "centered_spatial_cosine": 0.032656426817738525,
+                "in_region_fraction": 0.2571175992488861
+              },
+              "isotropic": {
+                "field_cosine": -0.2968436484245531,
+                "spatial_energy_cosine": 0.4526439104241602,
+                "centered_spatial_cosine": 0.010921334389040794,
+                "in_region_fraction": 0.25241267681121826
+              }
+            }
+          },
+          "untrained": {
+            "wins": {
+              "0.0": 0.9375,
+              "0.5": 0.8125,
+              "0.75": 0.703125,
+              "1.25": 0.78125,
+              "1.5": 0.84375,
+              "2.0": 0.9765625,
+              "wrong-site": 0.96875,
+              "diffuse": 0.921875
+            },
+            "margins": {
+              "0.0": 0.00034587808295327704,
+              "0.5": 0.00011066174283769215,
+              "0.75": 3.277753057773225e-05,
+              "1.0": 0.0,
+              "1.25": 2.5943569198716432e-05,
+              "1.5": 9.705172396934358e-05,
+              "2.0": 0.0003693069347718847,
+              "wrong-site": 0.0006787548272768618,
+              "diffuse": 0.0002718268615353736
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": 0.14254992936053257,
+                "spatial_energy_cosine": 0.5149804104405779,
+                "centered_spatial_cosine": 0.1375145873223723,
+                "in_region_fraction": 0.27484598755836487
+              },
+              "isotropic": {
+                "field_cosine": 0.26115020719877086,
+                "spatial_energy_cosine": 0.5774087626298035,
+                "centered_spatial_cosine": 0.326611568599242,
+                "in_region_fraction": 0.3183842897415161
+              }
+            }
+          },
+          "bilinear": {
+            "wins": {
+              "0.0": 0.0,
+              "0.5": 0.0078125,
+              "0.75": 0.0078125,
+              "1.25": 0.9921875,
+              "1.5": 0.9921875,
+              "2.0": 1.0,
+              "wrong-site": 0.578125,
+              "diffuse": 0.9921875
+            },
+            "margins": {
+              "0.0": -0.02372013601245726,
+              "0.5": -0.01210096322819254,
+              "0.75": -0.006091681602867993,
+              "1.0": 0.0,
+              "1.25": 0.006024280534859372,
+              "1.5": 0.01223893948440491,
+              "2.0": 0.02418856193622787,
+              "wrong-site": 0.0004020482648456891,
+              "diffuse": 0.021703057957608962
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": -0.30032448320591987,
+                "spatial_energy_cosine": 0.46447135753296365,
+                "centered_spatial_cosine": -0.06566920157729601,
+                "in_region_fraction": 0.24159379303455353
+              },
+              "isotropic": {
+                "field_cosine": -0.3001474394927771,
+                "spatial_energy_cosine": 0.46495720280646763,
+                "centered_spatial_cosine": -0.06693286906579521,
+                "in_region_fraction": 0.2418140172958374
+              }
+            }
+          }
+        },
+        "42209/under": {
+          "radial": {
+            "wins": {
+              "0.0": 1.0,
+              "0.5": 1.0,
+              "0.75": 1.0,
+              "1.25": 0.0,
+              "1.5": 0.0,
+              "2.0": 0.0,
+              "wrong-site": 0.6875,
+              "diffuse": 0.0
+            },
+            "margins": {
+              "0.0": 0.027442205332135927,
+              "0.5": 0.013732872743275948,
+              "0.75": 0.0068333161757436756,
+              "1.0": 0.0,
+              "1.25": -0.006658921905909665,
+              "1.5": -0.013186355241259662,
+              "2.0": -0.02620313221291326,
+              "wrong-site": 0.0027798375163001765,
+              "diffuse": -0.0218064270125069
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": 0.43329088018082695,
+                "spatial_energy_cosine": 0.4789230445960688,
+                "centered_spatial_cosine": 0.10410798114210822,
+                "in_region_fraction": 0.27664873003959656
+              },
+              "isotropic": {
+                "field_cosine": 0.4346108514343808,
+                "spatial_energy_cosine": 0.4831250506478878,
+                "centered_spatial_cosine": 0.11397669580231612,
+                "in_region_fraction": 0.2789245843887329
+              }
+            }
+          },
+          "learned-sign": {
+            "wins": {
+              "0.0": 1.0,
+              "0.5": 1.0,
+              "0.75": 1.0,
+              "1.25": 0.0,
+              "1.5": 0.0,
+              "2.0": 0.0,
+              "wrong-site": 0.453125,
+              "diffuse": 0.0
+            },
+            "margins": {
+              "0.0": 0.027349065602152223,
+              "0.5": 0.013943509681183741,
+              "0.75": 0.007013702414155887,
+              "1.0": 0.0,
+              "1.25": -0.007000582674322686,
+              "1.5": -0.01397594426035198,
+              "2.0": -0.028110819495225314,
+              "wrong-site": 0.0001560043772883546,
+              "diffuse": -0.024260515587855025
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": 0.41577304223480366,
+                "spatial_energy_cosine": 0.4648881802446263,
+                "centered_spatial_cosine": 0.05230592734458034,
+                "in_region_fraction": 0.2617706060409546
+              },
+              "isotropic": {
+                "field_cosine": 0.4067029475206645,
+                "spatial_energy_cosine": 0.4504493119492694,
+                "centered_spatial_cosine": 0.01773719860894285,
+                "in_region_fraction": 0.2536739706993103
+              }
+            }
+          },
+          "radial-shuffled": {
+            "wins": {
+              "0.0": 1.0,
+              "0.5": 1.0,
+              "0.75": 1.0,
+              "1.25": 0.0,
+              "1.5": 0.0,
+              "2.0": 0.0,
+              "wrong-site": 0.4765625,
+              "diffuse": 0.0
+            },
+            "margins": {
+              "0.0": 0.027036659116383532,
+              "0.5": 0.013724060714155328,
+              "0.75": 0.006903176741737127,
+              "1.0": 0.0,
+              "1.25": -0.006897931940095248,
+              "1.5": -0.013776043154493323,
+              "2.0": -0.027756296869583252,
+              "wrong-site": -0.0001412517312147088,
+              "diffuse": -0.024295616268375397
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": 0.41235716511627335,
+                "spatial_energy_cosine": 0.4743431912220656,
+                "centered_spatial_cosine": 0.044557188204123736,
+                "in_region_fraction": 0.25930356979370117
+              },
+              "isotropic": {
+                "field_cosine": 0.40497416916954354,
+                "spatial_energy_cosine": 0.4624685620081396,
+                "centered_spatial_cosine": 0.010884589208326006,
+                "in_region_fraction": 0.2526169419288635
+              }
+            }
+          },
+          "untrained": {
+            "wins": {
+              "0.0": 0.8984375,
+              "0.5": 0.734375,
+              "0.75": 0.53125,
+              "1.25": 0.96875,
+              "1.5": 1.0,
+              "2.0": 1.0,
+              "wrong-site": 1.0,
+              "diffuse": 0.9921875
+            },
+            "margins": {
+              "0.0": 0.0004149490596319083,
+              "0.5": 9.095577797779697e-05,
+              "0.75": 1.306464810113539e-05,
+              "1.0": 0.0,
+              "1.25": 6.968410207264242e-05,
+              "1.5": 0.00019852706918754848,
+              "2.0": 0.0006084442447900074,
+              "wrong-site": 0.0010918532252617297,
+              "diffuse": 0.0006256089659473218
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": 0.13731967559750943,
+                "spatial_energy_cosine": 0.49277364202718454,
+                "centered_spatial_cosine": 0.08833147560996875,
+                "in_region_fraction": 0.26773276925086975
+              },
+              "isotropic": {
+                "field_cosine": 0.2741911672511065,
+                "spatial_energy_cosine": 0.5695839314702553,
+                "centered_spatial_cosine": 0.302811535776322,
+                "in_region_fraction": 0.32122719287872314
+              }
+            }
+          },
+          "bilinear": {
+            "wins": {
+              "0.0": 1.0,
+              "0.5": 1.0,
+              "0.75": 1.0,
+              "1.25": 0.0,
+              "1.5": 0.0,
+              "2.0": 0.0,
+              "wrong-site": 0.6484375,
+              "diffuse": 0.0
+            },
+            "margins": {
+              "0.0": 0.06130964542444417,
+              "0.5": 0.03154453707952598,
+              "0.75": 0.015851369165488904,
+              "1.0": 0.0,
+              "1.25": -0.01538586572701206,
+              "1.5": -0.02995945354507512,
+              "2.0": -0.05690113123694118,
+              "wrong-site": 0.007318191685129705,
+              "diffuse": -0.044832815289112204
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": 0.41895156360610153,
+                "spatial_energy_cosine": 0.5262599173810742,
+                "centered_spatial_cosine": 0.20036576341414097,
+                "in_region_fraction": 0.2993093729019165
+              },
+              "isotropic": {
+                "field_cosine": 0.3734765760364199,
+                "spatial_energy_cosine": 0.46001039019504425,
+                "centered_spatial_cosine": 0.04004662029680307,
+                "in_region_fraction": 0.2615286111831665
+              }
+            }
+          }
+        },
+        "42209/balanced": {
+          "radial": {
+            "wins": {
+              "0.0": 0.0,
+              "0.5": 0.0,
+              "0.75": 0.0,
+              "1.25": 1.0,
+              "1.5": 1.0,
+              "2.0": 1.0,
+              "wrong-site": 1.0,
+              "diffuse": 1.0
+            },
+            "margins": {
+              "0.0": -0.005424212289199204,
+              "0.5": -0.003305100151010265,
+              "0.75": -0.0018842179706552997,
+              "1.0": 0.0,
+              "1.25": 0.0023914378839435813,
+              "1.5": 0.005164221720860951,
+              "2.0": 0.01140749833712107,
+              "wrong-site": 0.007468736587725289,
+              "diffuse": 0.01239040454129281
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": -0.24419338752560915,
+                "spatial_energy_cosine": 0.3035974846575928,
+                "centered_spatial_cosine": -0.4325351887838677,
+                "in_region_fraction": 0.1656622588634491
+              },
+              "isotropic": {
+                "field_cosine": -0.1624116095120789,
+                "spatial_energy_cosine": 0.22601285915485558,
+                "centered_spatial_cosine": -0.5670438890168348,
+                "in_region_fraction": 0.12542854249477386
+              }
+            }
+          },
+          "learned-sign": {
+            "wins": {
+              "0.0": 0.0,
+              "0.5": 0.0,
+              "0.75": 0.0,
+              "1.25": 1.0,
+              "1.5": 1.0,
+              "2.0": 1.0,
+              "wrong-site": 0.6328125,
+              "diffuse": 1.0
+            },
+            "margins": {
+              "0.0": -0.010305641368177021,
+              "0.5": -0.005055969292811824,
+              "0.75": -0.002517600424596367,
+              "1.0": 0.0,
+              "1.25": 0.002511465091743048,
+              "1.5": 0.0049873975606828935,
+              "2.0": 0.010037801399676027,
+              "wrong-site": 0.0006364725765592993,
+              "diffuse": 0.010047024126492943
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": -0.3801634405157346,
+                "spatial_energy_cosine": 0.48924536160754384,
+                "centered_spatial_cosine": -0.078724559728703,
+                "in_region_fraction": 0.24611522257328033
+              },
+              "isotropic": {
+                "field_cosine": -0.3750152012537875,
+                "spatial_energy_cosine": 0.47952893713636474,
+                "centered_spatial_cosine": -0.17120130835680253,
+                "in_region_fraction": 0.24129608273506165
+              }
+            }
+          },
+          "radial-shuffled": {
+            "wins": {
+              "0.0": 0.0,
+              "0.5": 0.0,
+              "0.75": 0.0,
+              "1.25": 1.0,
+              "1.5": 1.0,
+              "2.0": 1.0,
+              "wrong-site": 0.4453125,
+              "diffuse": 1.0
+            },
+            "margins": {
+              "0.0": -0.010677539099138045,
+              "0.5": -0.005269954031899005,
+              "0.75": -0.002610770271520124,
+              "1.0": 0.0,
+              "1.25": 0.0025869806454501543,
+              "1.5": 0.005132036425319342,
+              "2.0": 0.010239744421406627,
+              "wrong-site": -1.4780513193812794e-05,
+              "diffuse": 0.009537175488571137
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": -0.3875445638129662,
+                "spatial_energy_cosine": 0.4618514973798393,
+                "centered_spatial_cosine": 0.01808194294018408,
+                "in_region_fraction": 0.255679726600647
+              },
+              "isotropic": {
+                "field_cosine": -0.3836263780567648,
+                "spatial_energy_cosine": 0.4572666724506115,
+                "centered_spatial_cosine": 0.006456933903197438,
+                "in_region_fraction": 0.25337234139442444
+              }
+            }
+          },
+          "untrained": {
+            "wins": {
+              "0.0": 0.8984375,
+              "0.5": 0.734375,
+              "0.75": 0.53125,
+              "1.25": 0.96875,
+              "1.5": 1.0,
+              "2.0": 1.0,
+              "wrong-site": 1.0,
+              "diffuse": 0.9921875
+            },
+            "margins": {
+              "0.0": 0.0004149490596319083,
+              "0.5": 9.095577797779697e-05,
+              "0.75": 1.306464810113539e-05,
+              "1.0": 0.0,
+              "1.25": 6.968410207264242e-05,
+              "1.5": 0.00019852706918754848,
+              "2.0": 0.0006084442447900074,
+              "wrong-site": 0.0010918532252617297,
+              "diffuse": 0.0006256089659473218
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": 0.13731967559750943,
+                "spatial_energy_cosine": 0.49277364202718454,
+                "centered_spatial_cosine": 0.08833147560996875,
+                "in_region_fraction": 0.26773276925086975
+              },
+              "isotropic": {
+                "field_cosine": 0.2741911672511065,
+                "spatial_energy_cosine": 0.5695839314702553,
+                "centered_spatial_cosine": 0.302811535776322,
+                "in_region_fraction": 0.32122719287872314
+              }
+            }
+          },
+          "bilinear": {
+            "wins": {
+              "0.0": 0.0,
+              "0.5": 0.0,
+              "0.75": 0.0,
+              "1.25": 1.0,
+              "1.5": 1.0,
+              "2.0": 1.0,
+              "wrong-site": 0.5625,
+              "diffuse": 1.0
+            },
+            "margins": {
+              "0.0": -0.02581028964598886,
+              "0.5": -0.01199922785247054,
+              "0.75": -0.005807265932361361,
+              "1.0": 0.0,
+              "1.25": 0.0056097857548991215,
+              "1.5": 0.010847579377838201,
+              "2.0": 0.021119257060519203,
+              "wrong-site": 0.0020260406010095267,
+              "diffuse": 0.027965600060468887
+            },
+            "gradient": {
+              "mid": {
+                "field_cosine": -0.3274580223266611,
+                "spatial_energy_cosine": 0.4178740579170042,
+                "centered_spatial_cosine": -0.048145945235261674,
+                "in_region_fraction": 0.23873202502727509
+              },
+              "isotropic": {
+                "field_cosine": -0.33199425204785077,
+                "spatial_energy_cosine": 0.4213298320524776,
+                "centered_spatial_cosine": -0.043359006355287055,
+                "in_region_fraction": 0.2400759756565094
+              }
+            }
+          }
+        }
+      },
+      "eligible": {
+        "radial": false,
+        "learned-sign": false
+      },
+      "solved": false,
+      "promoted": null
+    },
+    "neon": {
+      "model": "google/gemini-4-neon",
+      "question_sha256": "4387a003e4e31c3448c0f86f631c335c19b002cca4618a4ae24289016ffc7041",
+      "request_id": "chatcmpl-13aaf310-8a8d-4767-92ac-e7130d592eb8",
+      "reported_model": "google/gemini-4-neon",
+      "finish_reason": "stop",
+      "answer_sha256": "f31e8861fb90befb3021cb82acc4175fc7f6ae2ee19e78ec35e5e79d5bf87a1f"
+    },
+    "rows": {
+      "24247/balanced/bilinear/result.json": {
+        "seed": 24247,
+        "regime": "balanced",
+        "arm": "bilinear",
+        "evaluate": {
+          "wins": {
+            "0.0": 0.0078125,
+            "0.5": 0.015625,
+            "0.75": 0.015625,
+            "1.25": 0.9609375,
+            "1.5": 0.96875,
+            "2.0": 0.9921875,
+            "wrong-site": 0.515625,
+            "diffuse": 0.984375
+          },
+          "margins": {
+            "0.0": -0.016224882942822205,
+            "0.5": -0.008473965755484869,
+            "0.75": -0.00427086134828869,
+            "1.0": 0.0,
+            "1.25": 0.0042817410192697025,
+            "1.5": 0.00872887528274191,
+            "2.0": 0.017512162867376446,
+            "wrong-site": 0.00033318538430648914,
+            "diffuse": 0.015175333107180222
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": -0.26487691401525487,
+              "spatial_energy_cosine": 0.4074295753670987,
+              "centered_spatial_cosine": -0.007635413246696445,
+              "in_region_fraction": 0.24623067677021027
+            },
+            "isotropic": {
+              "field_cosine": -0.2616418426280539,
+              "spatial_energy_cosine": 0.4012336512539563,
+              "centered_spatial_cosine": -0.02024660467509399,
+              "in_region_fraction": 0.24253052473068237
+            }
+          }
+        },
+        "curvature": null,
+        "weights_sha256": "f0d022f405cac84107c41522b52cc9b754c4da62e7ddb3679f0b6aaf51d505d0",
+        "result_sha256": "7e68a55825010ffb8cb53c90bae5d6e0fb1713b42b980b727514a7a6f6854d47"
+      },
+      "24247/balanced/learned-sign/result.json": {
+        "seed": 24247,
+        "regime": "balanced",
+        "arm": "learned-sign",
+        "evaluate": {
+          "wins": {
+            "0.0": 0.015625,
+            "0.5": 0.015625,
+            "0.75": 0.0234375,
+            "1.25": 0.9609375,
+            "1.5": 0.9609375,
+            "2.0": 0.984375,
+            "wrong-site": 0.4765625,
+            "diffuse": 0.9921875
+          },
+          "margins": {
+            "0.0": -0.0061315085911815,
+            "0.5": -0.0032161048927719094,
+            "0.75": -0.0015937714221081478,
+            "1.0": 0.0,
+            "1.25": 0.0016149782214256447,
+            "1.5": 0.0032776569775023745,
+            "2.0": 0.00655587542161129,
+            "wrong-site": -0.00014326622346061413,
+            "diffuse": 0.00542399697599194
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": -0.2786350762284425,
+              "spatial_energy_cosine": 0.47519177572678273,
+              "centered_spatial_cosine": 0.017524347737409574,
+              "in_region_fraction": 0.25269585847854614
+            },
+            "isotropic": {
+              "field_cosine": -0.2753120417283942,
+              "spatial_energy_cosine": 0.46864479438367,
+              "centered_spatial_cosine": -0.00452380498267042,
+              "in_region_fraction": 0.24927014112472534
+            }
+          }
+        },
+        "curvature": 0.02041471377015114,
+        "weights_sha256": "45baafe2d6354b89fe696a1ddc3569bb31080b8d3e9d1eddcc48d4433b2ee675",
+        "result_sha256": "5582d9021b3f6b869cd5b70782e451d9c60cd42060154fef5647afe72c1818e3"
+      },
+      "24247/balanced/radial/result.json": {
+        "seed": 24247,
+        "regime": "balanced",
+        "arm": "radial",
+        "evaluate": {
+          "wins": {
+            "0.0": 0.015625,
+            "0.5": 0.015625,
+            "0.75": 0.015625,
+            "1.25": 0.9609375,
+            "1.5": 0.96875,
+            "2.0": 0.984375,
+            "wrong-site": 0.7265625,
+            "diffuse": 0.9921875
+          },
+          "margins": {
+            "0.0": -0.005080646538544897,
+            "0.5": -0.002792601706005371,
+            "0.75": -0.0014144072326871537,
+            "1.0": 0.0,
+            "1.25": 0.001529792953760989,
+            "1.5": 0.0031936885013692518,
+            "2.0": 0.006685735196469977,
+            "wrong-site": 0.001091300127654904,
+            "diffuse": 0.005688176752528307
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": -0.2587455818259254,
+              "spatial_energy_cosine": 0.4415184256844275,
+              "centered_spatial_cosine": -0.179734663418801,
+              "in_region_fraction": 0.22858266532421112
+            },
+            "isotropic": {
+              "field_cosine": -0.23649027998511585,
+              "spatial_energy_cosine": 0.3971842268334936,
+              "centered_spatial_cosine": -0.3319954109233903,
+              "in_region_fraction": 0.2067069113254547
+            }
+          }
+        },
+        "curvature": -1.2485191822052002,
+        "weights_sha256": "38b565370157a5f2369e911a236d441057ef4979e81880051f9b1120eb00b078",
+        "result_sha256": "9fc35d55596dd7c4c4e3d8d130e30f2c5eb111db4836b125921464873b89e0ce"
+      },
+      "24247/balanced/radial-shuffled/result.json": {
+        "seed": 24247,
+        "regime": "balanced",
+        "arm": "radial-shuffled",
+        "evaluate": {
+          "wins": {
+            "0.0": 0.0078125,
+            "0.5": 0.015625,
+            "0.75": 0.015625,
+            "1.25": 0.9609375,
+            "1.5": 0.96875,
+            "2.0": 0.9921875,
+            "wrong-site": 0.4609375,
+            "diffuse": 0.9921875
+          },
+          "margins": {
+            "0.0": -0.0060388340812669306,
+            "0.5": -0.0031460303156056746,
+            "0.75": -0.0015602463317496706,
+            "1.0": 0.0,
+            "1.25": 0.0015738202859192363,
+            "1.5": 0.0031883262910947785,
+            "2.0": 0.006373646419028045,
+            "wrong-site": -0.00019505137122211025,
+            "diffuse": 0.005285063927263689
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": -0.2780944668498973,
+              "spatial_energy_cosine": 0.44183483952632363,
+              "centered_spatial_cosine": 0.0013528326433678087,
+              "in_region_fraction": 0.25009962916374207
+            },
+            "isotropic": {
+              "field_cosine": -0.27543863250160644,
+              "spatial_energy_cosine": 0.4375264225880108,
+              "centered_spatial_cosine": -0.008903580046454453,
+              "in_region_fraction": 0.24776816368103027
+            }
+          }
+        },
+        "curvature": -1.25144624710083,
+        "weights_sha256": "721f29ed6fa4cb052436e4c8b9ea7f5dd53494fe8bd52e9a205a2477a985e820",
+        "result_sha256": "6adb934b785112b22c81b66afd4d8129e6fced023926f970dcf2ea6b90d03050"
+      },
+      "24247/balanced/untrained/result.json": {
+        "seed": 24247,
+        "regime": "balanced",
+        "arm": "untrained",
+        "evaluate": {
+          "wins": {
+            "0.0": 1.0,
+            "0.5": 0.9921875,
+            "0.75": 0.9921875,
+            "1.25": 0.0625,
+            "1.5": 0.0546875,
+            "2.0": 0.0546875,
+            "wrong-site": 0.9609375,
+            "diffuse": 0.234375
+          },
+          "margins": {
+            "0.0": 0.0006770439895262825,
+            "0.5": 0.00028585137533809757,
+            "0.75": 0.00012784023965650704,
+            "1.0": 0.0,
+            "1.25": -8.732674996281276e-05,
+            "1.5": -0.00015231773977575358,
+            "2.0": -0.00021448408824653598,
+            "wrong-site": 0.0005646268746204441,
+            "diffuse": -9.630120257497765e-05
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": 0.32328574287536566,
+              "spatial_energy_cosine": 0.5608553097372153,
+              "centered_spatial_cosine": 0.29122532797378553,
+              "in_region_fraction": 0.30323535203933716
+            },
+            "isotropic": {
+              "field_cosine": 0.41011787396588045,
+              "spatial_energy_cosine": 0.6409135811027857,
+              "centered_spatial_cosine": 0.49351618452926116,
+              "in_region_fraction": 0.357683390378952
+            }
+          }
+        },
+        "curvature": -1.2586915493011475,
+        "weights_sha256": "cbfca96ef3fe27c19bb7a14811ac3f2d74e87b62cb2e5b11c824125ab289f702",
+        "result_sha256": "bbd663c953f68e98d84fa17c89d96dffd18a29e3c719317137fe0dc63f85a69d"
+      },
+      "24247/under/bilinear/result.json": {
+        "seed": 24247,
+        "regime": "under",
+        "arm": "bilinear",
+        "evaluate": {
+          "wins": {
+            "0.0": 0.9921875,
+            "0.5": 0.984375,
+            "0.75": 0.984375,
+            "1.25": 0.0390625,
+            "1.5": 0.015625,
+            "2.0": 0.0078125,
+            "wrong-site": 0.5390625,
+            "diffuse": 0.0078125
+          },
+          "margins": {
+            "0.0": 0.03236554760275112,
+            "0.5": 0.017055945714275822,
+            "0.75": 0.008461685226563986,
+            "1.0": 0.0,
+            "1.25": -0.008488027258238162,
+            "1.5": -0.01722133100412293,
+            "2.0": -0.03398905659469165,
+            "wrong-site": 0.0022211931358810943,
+            "diffuse": -0.026139114816515985
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": 0.3068092504978651,
+              "spatial_energy_cosine": 0.5258375505462695,
+              "centered_spatial_cosine": 0.19729000595044538,
+              "in_region_fraction": 0.2688180208206177
+            },
+            "isotropic": {
+              "field_cosine": 0.29654600352428784,
+              "spatial_energy_cosine": 0.5044878348488987,
+              "centered_spatial_cosine": 0.07768178576256662,
+              "in_region_fraction": 0.2577507495880127
+            }
+          }
+        },
+        "curvature": null,
+        "weights_sha256": "16beea8ada96fd3c8d74fc82f28f305daafaf9340abf33f309dc843de53c5ab4",
+        "result_sha256": "5865464cffad88aa36b2b353368b8d5fe630fdb26ddfab1af4a93621f601e276"
+      },
+      "24247/under/learned-sign/result.json": {
+        "seed": 24247,
+        "regime": "under",
+        "arm": "learned-sign",
+        "evaluate": {
+          "wins": {
+            "0.0": 0.9921875,
+            "0.5": 0.984375,
+            "0.75": 0.984375,
+            "1.25": 0.03125,
+            "1.5": 0.015625,
+            "2.0": 0.0,
+            "wrong-site": 0.5625,
+            "diffuse": 0.0078125
+          },
+          "margins": {
+            "0.0": 0.011182493657457826,
+            "0.5": 0.0057797018173602055,
+            "0.75": 0.002851460129036809,
+            "1.0": 0.0,
+            "1.25": -0.0028440138669054704,
+            "1.5": -0.005754555933009442,
+            "2.0": -0.011445646209054416,
+            "wrong-site": 0.00043894957205736773,
+            "diffuse": -0.009618444303882256
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": 0.29173310544824116,
+              "spatial_energy_cosine": 0.4966982920060406,
+              "centered_spatial_cosine": 0.05452370443407687,
+              "in_region_fraction": 0.25567182898521423
+            },
+            "isotropic": {
+              "field_cosine": 0.2917129823782685,
+              "spatial_energy_cosine": 0.497000729863125,
+              "centered_spatial_cosine": 0.056005389070223136,
+              "in_region_fraction": 0.2558284103870392
+            }
+          }
+        },
+        "curvature": 0.007826072163879871,
+        "weights_sha256": "76c4dc21d4eb54f77a98aa55ef7d5cfefc1976fbbaecc7bd07e0554492e96e79",
+        "result_sha256": "b40cac6eb99fbd9eb2cfa475aa9082d7a5723e4918880d2f9ee35262c676f913"
+      },
+      "24247/under/radial/result.json": {
+        "seed": 24247,
+        "regime": "under",
+        "arm": "radial",
+        "evaluate": {
+          "wins": {
+            "0.0": 0.9921875,
+            "0.5": 0.984375,
+            "0.75": 0.984375,
+            "1.25": 0.03125,
+            "1.5": 0.0390625,
+            "2.0": 0.0,
+            "wrong-site": 0.640625,
+            "diffuse": 0.0078125
+          },
+          "margins": {
+            "0.0": 0.011043508145348824,
+            "0.5": 0.005649016379493332,
+            "0.75": 0.002768815870695107,
+            "1.0": 0.0,
+            "1.25": -0.0027083507661700423,
+            "1.5": -0.005427865919727992,
+            "2.0": -0.010625976367236944,
+            "wrong-site": 0.0012273784252556652,
+            "diffuse": -0.008754785412293131
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": 0.2955746793148235,
+              "spatial_energy_cosine": 0.5083577242671611,
+              "centered_spatial_cosine": 0.12415538110888917,
+              "in_region_fraction": 0.26519763469696045
+            },
+            "isotropic": {
+              "field_cosine": 0.3009765863538747,
+              "spatial_energy_cosine": 0.5209455648124015,
+              "centered_spatial_cosine": 0.17454069804431413,
+              "in_region_fraction": 0.271886944770813
+            }
+          }
+        },
+        "curvature": -1.2618813514709473,
+        "weights_sha256": "57280f5993ec2f2427e374c14eeb0624f031d34656a340c00266d12e1172fff5",
+        "result_sha256": "5d96c2463b571c91e91665745e6a957b59c7b7bfe36dcc1f1ecf399c7521eba3"
+      },
+      "24247/under/radial-shuffled/result.json": {
+        "seed": 24247,
+        "regime": "under",
+        "arm": "radial-shuffled",
+        "evaluate": {
+          "wins": {
+            "0.0": 0.9921875,
+            "0.5": 0.984375,
+            "0.75": 0.984375,
+            "1.25": 0.03125,
+            "1.5": 0.0234375,
+            "2.0": 0.0,
+            "wrong-site": 0.5390625,
+            "diffuse": 0.0078125
+          },
+          "margins": {
+            "0.0": 0.011696013673308414,
+            "0.5": 0.006094934291077436,
+            "0.75": 0.0030212028805287616,
+            "1.0": 0.0,
+            "1.25": -0.0030173721794923836,
+            "1.5": -0.006124923644435398,
+            "2.0": -0.012211931198713444,
+            "wrong-site": 0.0004958722891501566,
+            "diffuse": -0.010005186409046019
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": 0.2867835899449155,
+              "spatial_energy_cosine": 0.4875988457239012,
+              "centered_spatial_cosine": 0.049217009424529806,
+              "in_region_fraction": 0.25647011399269104
+            },
+            "isotropic": {
+              "field_cosine": 0.28531827076482663,
+              "spatial_energy_cosine": 0.4840531269417644,
+              "centered_spatial_cosine": 0.03574702052204455,
+              "in_region_fraction": 0.254636287689209
+            }
+          }
+        },
+        "curvature": -1.2248283624649048,
+        "weights_sha256": "cc4da573c7b464e7c959dc556e736ce91a3bc1c8387eb2cf092a16ced8177563",
+        "result_sha256": "ff45019de737635c5635e13a16768831d2273ddf269933c58d876093eb133321"
+      },
+      "24247/under/untrained/result.json": {
+        "seed": 24247,
+        "regime": "under",
+        "arm": "untrained",
+        "evaluate": {
+          "wins": {
+            "0.0": 1.0,
+            "0.5": 0.9921875,
+            "0.75": 0.9921875,
+            "1.25": 0.0625,
+            "1.5": 0.0546875,
+            "2.0": 0.0546875,
+            "wrong-site": 0.9609375,
+            "diffuse": 0.234375
+          },
+          "margins": {
+            "0.0": 0.0006770439895262825,
+            "0.5": 0.00028585137533809757,
+            "0.75": 0.00012784023965650704,
+            "1.0": 0.0,
+            "1.25": -8.732674996281276e-05,
+            "1.5": -0.00015231773977575358,
+            "2.0": -0.00021448408824653598,
+            "wrong-site": 0.0005646268746204441,
+            "diffuse": -9.630120257497765e-05
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": 0.32328574287536566,
+              "spatial_energy_cosine": 0.5608553097372153,
+              "centered_spatial_cosine": 0.29122532797378553,
+              "in_region_fraction": 0.30323535203933716
+            },
+            "isotropic": {
+              "field_cosine": 0.41011787396588045,
+              "spatial_energy_cosine": 0.6409135811027857,
+              "centered_spatial_cosine": 0.49351618452926116,
+              "in_region_fraction": 0.357683390378952
+            }
+          }
+        },
+        "curvature": -1.2586915493011475,
+        "weights_sha256": "cbfca96ef3fe27c19bb7a14811ac3f2d74e87b62cb2e5b11c824125ab289f702",
+        "result_sha256": "bd8d3eb30b2fcbd71cb96a60f2d63627107983732ecf68a783bde3c9c481d66f"
+      },
+      "42101/balanced/bilinear/result.json": {
+        "seed": 42101,
+        "regime": "balanced",
+        "arm": "bilinear",
+        "evaluate": {
+          "wins": {
+            "0.0": 0.0,
+            "0.5": 0.0078125,
+            "0.75": 0.0078125,
+            "1.25": 0.9921875,
+            "1.5": 0.9921875,
+            "2.0": 1.0,
+            "wrong-site": 0.578125,
+            "diffuse": 0.9921875
+          },
+          "margins": {
+            "0.0": -0.02372013601245726,
+            "0.5": -0.01210096322819254,
+            "0.75": -0.006091681602867993,
+            "1.0": 0.0,
+            "1.25": 0.006024280534859372,
+            "1.5": 0.01223893948440491,
+            "2.0": 0.02418856193622787,
+            "wrong-site": 0.0004020482648456891,
+            "diffuse": 0.021703057957608962
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": -0.30032448320591987,
+              "spatial_energy_cosine": 0.46447135753296365,
+              "centered_spatial_cosine": -0.06566920157729601,
+              "in_region_fraction": 0.24159379303455353
+            },
+            "isotropic": {
+              "field_cosine": -0.3001474394927771,
+              "spatial_energy_cosine": 0.46495720280646763,
+              "centered_spatial_cosine": -0.06693286906579521,
+              "in_region_fraction": 0.2418140172958374
+            }
+          }
+        },
+        "curvature": null,
+        "weights_sha256": "5ee8a4c7239eec17ffc0337cc13a75a193249a983ce547faaa73ef7a50ba7536",
+        "result_sha256": "04b8ddb0fb49ec87d7afbe507c1f0e4400efb4ffb3b01eb56d7b35d451e543e4"
+      },
+      "42101/balanced/learned-sign/result.json": {
+        "seed": 42101,
+        "regime": "balanced",
+        "arm": "learned-sign",
+        "evaluate": {
+          "wins": {
+            "0.0": 0.0078125,
+            "0.5": 0.015625,
+            "0.75": 0.015625,
+            "1.25": 0.9921875,
+            "1.5": 0.9921875,
+            "2.0": 1.0,
+            "wrong-site": 0.484375,
+            "diffuse": 0.984375
+          },
+          "margins": {
+            "0.0": -0.009269743969184674,
+            "0.5": -0.0047245283166716945,
+            "0.75": -0.0024004788331808413,
+            "1.0": 0.0,
+            "1.25": 0.00240122428323275,
+            "1.5": 0.004923422025797208,
+            "2.0": 0.010045787950957674,
+            "wrong-site": -0.0003544993848265676,
+            "diffuse": 0.007598371539700111
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": -0.30814692158222473,
+              "spatial_energy_cosine": 0.48908156027873284,
+              "centered_spatial_cosine": 0.04297310436017556,
+              "in_region_fraction": 0.25516748428344727
+            },
+            "isotropic": {
+              "field_cosine": -0.3016601313979678,
+              "spatial_energy_cosine": 0.4798300534918606,
+              "centered_spatial_cosine": 0.008272492079722034,
+              "in_region_fraction": 0.25049450993537903
+            }
+          }
+        },
+        "curvature": 0.02470838651061058,
+        "weights_sha256": "74d0b8efc4b2d1e24d66bf059b83262e12a86d3b2d1a30a780bd01d9d13ff275",
+        "result_sha256": "d6e7d353fcf0f7bbf9e0cfacf88d68677263e6a7af79edf3c73e522c284c6121"
+      },
+      "42101/balanced/radial/result.json": {
+        "seed": 42101,
+        "regime": "balanced",
+        "arm": "radial",
+        "evaluate": {
+          "wins": {
+            "0.0": 0.0078125,
+            "0.5": 0.015625,
+            "0.75": 0.0234375,
+            "1.25": 0.984375,
+            "1.5": 0.9921875,
+            "2.0": 1.0,
+            "wrong-site": 0.8515625,
+            "diffuse": 1.0
+          },
+          "margins": {
+            "0.0": -0.005320664287410182,
+            "0.5": -0.003017297600990787,
+            "0.75": -0.0016599027960637613,
+            "1.0": 0.0,
+            "1.25": 0.002005210889819864,
+            "1.5": 0.0044251345575503365,
+            "2.0": 0.009823845274695486,
+            "wrong-site": 0.003233135739037607,
+            "diffuse": 0.007823770398545093
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": -0.24137343303373163,
+              "spatial_energy_cosine": 0.405080774834759,
+              "centered_spatial_cosine": -0.2254663351655201,
+              "in_region_fraction": 0.2131379246711731
+            },
+            "isotropic": {
+              "field_cosine": -0.19086778856073172,
+              "spatial_energy_cosine": 0.35096752305794643,
+              "centered_spatial_cosine": -0.3578221962601768,
+              "in_region_fraction": 0.18693748116493225
+            }
+          }
+        },
+        "curvature": -1.2344813346862793,
+        "weights_sha256": "4523140dff58e23456209b6e7b210555d93a1ddb5dd669f1be51ec223e583d81",
+        "result_sha256": "9cda65f868b7da830227b4028d848f7dece51de54bbfb83c731f277dad041569"
+      },
+      "42101/balanced/radial-shuffled/result.json": {
+        "seed": 42101,
+        "regime": "balanced",
+        "arm": "radial-shuffled",
+        "evaluate": {
+          "wins": {
+            "0.0": 0.0,
+            "0.5": 0.015625,
+            "0.75": 0.015625,
+            "1.25": 0.9921875,
+            "1.5": 0.9921875,
+            "2.0": 1.0,
+            "wrong-site": 0.5078125,
+            "diffuse": 0.9765625
+          },
+          "margins": {
+            "0.0": -0.008281017757148845,
+            "0.5": -0.0042187324039204555,
+            "0.75": -0.0021455143396664766,
+            "1.0": 0.0,
+            "1.25": 0.0021340900674928776,
+            "1.5": 0.004371745284821316,
+            "2.0": 0.00890821790300933,
+            "wrong-site": -0.0004834180217514472,
+            "diffuse": 0.00652857672821483
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": -0.30362869686497207,
+              "spatial_energy_cosine": 0.4615949040294068,
+              "centered_spatial_cosine": 0.032656426817738525,
+              "in_region_fraction": 0.2571175992488861
+            },
+            "isotropic": {
+              "field_cosine": -0.2968436484245531,
+              "spatial_energy_cosine": 0.4526439104241602,
+              "centered_spatial_cosine": 0.010921334389040794,
+              "in_region_fraction": 0.25241267681121826
+            }
+          }
+        },
+        "curvature": -1.2601240873336792,
+        "weights_sha256": "34df33489e768f19315f8a65c054f5b3ff2fb5db97f98e97702c841ab5c8eb59",
+        "result_sha256": "08f750c4e727c5491dec209aa6a1bf9c0e91152bb37f467587b3815663c8179e"
+      },
+      "42101/balanced/untrained/result.json": {
+        "seed": 42101,
+        "regime": "balanced",
+        "arm": "untrained",
+        "evaluate": {
+          "wins": {
+            "0.0": 0.9375,
+            "0.5": 0.8125,
+            "0.75": 0.703125,
+            "1.25": 0.78125,
+            "1.5": 0.84375,
+            "2.0": 0.9765625,
+            "wrong-site": 0.96875,
+            "diffuse": 0.921875
+          },
+          "margins": {
+            "0.0": 0.00034587808295327704,
+            "0.5": 0.00011066174283769215,
+            "0.75": 3.277753057773225e-05,
+            "1.0": 0.0,
+            "1.25": 2.5943569198716432e-05,
+            "1.5": 9.705172396934358e-05,
+            "2.0": 0.0003693069347718847,
+            "wrong-site": 0.0006787548272768618,
+            "diffuse": 0.0002718268615353736
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": 0.14254992936053257,
+              "spatial_energy_cosine": 0.5149804104405779,
+              "centered_spatial_cosine": 0.1375145873223723,
+              "in_region_fraction": 0.27484598755836487
+            },
+            "isotropic": {
+              "field_cosine": 0.26115020719877086,
+              "spatial_energy_cosine": 0.5774087626298035,
+              "centered_spatial_cosine": 0.326611568599242,
+              "in_region_fraction": 0.3183842897415161
+            }
+          }
+        },
+        "curvature": -1.2586915493011475,
+        "weights_sha256": "22d70acd8b1b20d032961dac0ee4692a7210e21899f03e821cd6168846f633bf",
+        "result_sha256": "ce96393881ac01487c0781b65d153289d5f3ab98a1361836031f916a6249cb0a"
+      },
+      "42101/under/bilinear/result.json": {
+        "seed": 42101,
+        "regime": "under",
+        "arm": "bilinear",
+        "evaluate": {
+          "wins": {
+            "0.0": 1.0,
+            "0.5": 0.9921875,
+            "0.75": 0.9921875,
+            "1.25": 0.0078125,
+            "1.5": 0.0,
+            "2.0": 0.0,
+            "wrong-site": 0.609375,
+            "diffuse": 0.0
+          },
+          "margins": {
+            "0.0": 0.04846606953435639,
+            "0.5": 0.024926727383672187,
+            "0.75": 0.012521476019628608,
+            "1.0": 0.0,
+            "1.25": -0.012087474278700938,
+            "1.5": -0.02396174079353841,
+            "2.0": -0.04482112352604872,
+            "wrong-site": 0.0043531126029847655,
+            "diffuse": -0.038264090372535975
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": 0.32691392710540396,
+              "spatial_energy_cosine": 0.4854574431527749,
+              "centered_spatial_cosine": 0.038643353603778074,
+              "in_region_fraction": 0.257089763879776
+            },
+            "isotropic": {
+              "field_cosine": 0.3203996243640669,
+              "spatial_energy_cosine": 0.4811137661155074,
+              "centered_spatial_cosine": 0.022582340261534065,
+              "in_region_fraction": 0.2547300457954407
+            }
+          }
+        },
+        "curvature": null,
+        "weights_sha256": "4582ae4470126453c5306a799f33d3f56f75c48819597caabd22358b325e6696",
+        "result_sha256": "07ba836b243c57dcbebf0692bbea3431ddcdc8604b9381938f7d5f5bd1f7fbc9"
+      },
+      "42101/under/learned-sign/result.json": {
+        "seed": 42101,
+        "regime": "under",
+        "arm": "learned-sign",
+        "evaluate": {
+          "wins": {
+            "0.0": 1.0,
+            "0.5": 0.984375,
+            "0.75": 0.9921875,
+            "1.25": 0.0078125,
+            "1.5": 0.0078125,
+            "2.0": 0.0,
+            "wrong-site": 0.484375,
+            "diffuse": 0.0078125
+          },
+          "margins": {
+            "0.0": 0.018003694927813285,
+            "0.5": 0.009225187215804453,
+            "0.75": 0.004689201091139239,
+            "1.0": 0.0,
+            "1.25": -0.004706577128274603,
+            "1.5": -0.009646830981068888,
+            "2.0": -0.019647798705165087,
+            "wrong-site": 0.0008552775165924231,
+            "diffuse": -0.014186155319890759
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": 0.31797095619373283,
+              "spatial_energy_cosine": 0.4835550174463447,
+              "centered_spatial_cosine": 0.04959650962027962,
+              "in_region_fraction": 0.25924617052078247
+            },
+            "isotropic": {
+              "field_cosine": 0.31102512773389035,
+              "spatial_energy_cosine": 0.47497099406291593,
+              "centered_spatial_cosine": 0.024614557716393218,
+              "in_region_fraction": 0.25488412380218506
+            }
+          }
+        },
+        "curvature": 0.021756092086434364,
+        "weights_sha256": "d0b82ea2ef0426596e94f0a93c6dd5030e0846e85c01592258bac9a40ec78434",
+        "result_sha256": "07fe4796e389822a6198490bd84b545d4685ab61b1c8f0e75b3d54eabac40626"
+      },
+      "42101/under/radial/result.json": {
+        "seed": 42101,
+        "regime": "under",
+        "arm": "radial",
+        "evaluate": {
+          "wins": {
+            "0.0": 1.0,
+            "0.5": 0.9921875,
+            "0.75": 0.9921875,
+            "1.25": 0.0078125,
+            "1.5": 0.0078125,
+            "2.0": 0.0,
+            "wrong-site": 0.625,
+            "diffuse": 0.015625
+          },
+          "margins": {
+            "0.0": 0.017972889963630223,
+            "0.5": 0.009052809008380791,
+            "0.75": 0.004541895197235135,
+            "1.0": 0.0,
+            "1.25": -0.004403774224783774,
+            "1.5": -0.008884778361334611,
+            "2.0": -0.017721147577049123,
+            "wrong-site": 0.002469742470566416,
+            "diffuse": -0.012616219330084277
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": 0.328433965076448,
+              "spatial_energy_cosine": 0.499088601355406,
+              "centered_spatial_cosine": 0.09954653826730173,
+              "in_region_fraction": 0.2678430676460266
+            },
+            "isotropic": {
+              "field_cosine": 0.3300980836217977,
+              "spatial_energy_cosine": 0.50328294087363,
+              "centered_spatial_cosine": 0.11325055056417423,
+              "in_region_fraction": 0.2701173424720764
+            }
+          }
+        },
+        "curvature": -1.243499994277954,
+        "weights_sha256": "45c6a544524e0d0575d614bc8b976443ee56c2eefaab7f667fa7200296c6eee8",
+        "result_sha256": "163c9a0c8be3784e6e1ffb2832a41d7157d6739ede46d54683c954773d6d411e"
+      },
+      "42101/under/radial-shuffled/result.json": {
+        "seed": 42101,
+        "regime": "under",
+        "arm": "radial-shuffled",
+        "evaluate": {
+          "wins": {
+            "0.0": 0.9921875,
+            "0.5": 0.984375,
+            "0.75": 0.9921875,
+            "1.25": 0.0078125,
+            "1.5": 0.0078125,
+            "2.0": 0.0,
+            "wrong-site": 0.53125,
+            "diffuse": 0.0078125
+          },
+          "margins": {
+            "0.0": 0.018001651214071046,
+            "0.5": 0.00922806093815609,
+            "0.75": 0.004683160002588949,
+            "1.0": 0.0,
+            "1.25": -0.004698706081121884,
+            "1.5": -0.009621212380935162,
+            "2.0": -0.019526376184614946,
+            "wrong-site": 0.000672201240377035,
+            "diffuse": -0.014758302935824474
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": 0.3198842734485584,
+              "spatial_energy_cosine": 0.49115971564999866,
+              "centered_spatial_cosine": 0.04058163810579807,
+              "in_region_fraction": 0.2563522160053253
+            },
+            "isotropic": {
+              "field_cosine": 0.31504395546156844,
+              "spatial_energy_cosine": 0.48502618951009263,
+              "centered_spatial_cosine": 0.017109261740888074,
+              "in_region_fraction": 0.2532617747783661
+            }
+          }
+        },
+        "curvature": -1.2275500297546387,
+        "weights_sha256": "febf21b81095b332386e8023198fed3cd4967ad735009833a02a1479dce26dd7",
+        "result_sha256": "4409bfa2efb96664426ce2934e2ff85ebc666a0ad973af6a773d9ba2ad7dc257"
+      },
+      "42101/under/untrained/result.json": {
+        "seed": 42101,
+        "regime": "under",
+        "arm": "untrained",
+        "evaluate": {
+          "wins": {
+            "0.0": 0.9375,
+            "0.5": 0.8125,
+            "0.75": 0.703125,
+            "1.25": 0.78125,
+            "1.5": 0.84375,
+            "2.0": 0.9765625,
+            "wrong-site": 0.96875,
+            "diffuse": 0.921875
+          },
+          "margins": {
+            "0.0": 0.00034587808295327704,
+            "0.5": 0.00011066174283769215,
+            "0.75": 3.277753057773225e-05,
+            "1.0": 0.0,
+            "1.25": 2.5943569198716432e-05,
+            "1.5": 9.705172396934358e-05,
+            "2.0": 0.0003693069347718847,
+            "wrong-site": 0.0006787548272768618,
+            "diffuse": 0.0002718268615353736
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": 0.14254992936053257,
+              "spatial_energy_cosine": 0.5149804104405779,
+              "centered_spatial_cosine": 0.1375145873223723,
+              "in_region_fraction": 0.27484598755836487
+            },
+            "isotropic": {
+              "field_cosine": 0.26115020719877086,
+              "spatial_energy_cosine": 0.5774087626298035,
+              "centered_spatial_cosine": 0.326611568599242,
+              "in_region_fraction": 0.3183842897415161
+            }
+          }
+        },
+        "curvature": -1.2586915493011475,
+        "weights_sha256": "22d70acd8b1b20d032961dac0ee4692a7210e21899f03e821cd6168846f633bf",
+        "result_sha256": "3fa63f26327a3985f56e5a8d5543f8d880676c27be1e4359d48a180d1466192a"
+      },
+      "42209/balanced/bilinear/result.json": {
+        "seed": 42209,
+        "regime": "balanced",
+        "arm": "bilinear",
+        "evaluate": {
+          "wins": {
+            "0.0": 0.0,
+            "0.5": 0.0,
+            "0.75": 0.0,
+            "1.25": 1.0,
+            "1.5": 1.0,
+            "2.0": 1.0,
+            "wrong-site": 0.5625,
+            "diffuse": 1.0
+          },
+          "margins": {
+            "0.0": -0.02581028964598886,
+            "0.5": -0.01199922785247054,
+            "0.75": -0.005807265932361361,
+            "1.0": 0.0,
+            "1.25": 0.0056097857548991215,
+            "1.5": 0.010847579377838201,
+            "2.0": 0.021119257060519203,
+            "wrong-site": 0.0020260406010095267,
+            "diffuse": 0.027965600060468887
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": -0.3274580223266611,
+              "spatial_energy_cosine": 0.4178740579170042,
+              "centered_spatial_cosine": -0.048145945235261674,
+              "in_region_fraction": 0.23873202502727509
+            },
+            "isotropic": {
+              "field_cosine": -0.33199425204785077,
+              "spatial_energy_cosine": 0.4213298320524776,
+              "centered_spatial_cosine": -0.043359006355287055,
+              "in_region_fraction": 0.2400759756565094
+            }
+          }
+        },
+        "curvature": null,
+        "weights_sha256": "4ee002bacbbc1d34f5ca6ef8718dad8d4f636746aecb579be2eecb02d2a2134b",
+        "result_sha256": "27d026941af19f4dd91326a2db653b02c4673c353322cfdc434547f9f6bfa102"
+      },
+      "42209/balanced/learned-sign/result.json": {
+        "seed": 42209,
+        "regime": "balanced",
+        "arm": "learned-sign",
+        "evaluate": {
+          "wins": {
+            "0.0": 0.0,
+            "0.5": 0.0,
+            "0.75": 0.0,
+            "1.25": 1.0,
+            "1.5": 1.0,
+            "2.0": 1.0,
+            "wrong-site": 0.6328125,
+            "diffuse": 1.0
+          },
+          "margins": {
+            "0.0": -0.010305641368177021,
+            "0.5": -0.005055969292811824,
+            "0.75": -0.002517600424596367,
+            "1.0": 0.0,
+            "1.25": 0.002511465091743048,
+            "1.5": 0.0049873975606828935,
+            "2.0": 0.010037801399676027,
+            "wrong-site": 0.0006364725765592993,
+            "diffuse": 0.010047024126492943
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": -0.3801634405157346,
+              "spatial_energy_cosine": 0.48924536160754384,
+              "centered_spatial_cosine": -0.078724559728703,
+              "in_region_fraction": 0.24611522257328033
+            },
+            "isotropic": {
+              "field_cosine": -0.3750152012537875,
+              "spatial_energy_cosine": 0.47952893713636474,
+              "centered_spatial_cosine": -0.17120130835680253,
+              "in_region_fraction": 0.24129608273506165
+            }
+          }
+        },
+        "curvature": 0.029794881120324135,
+        "weights_sha256": "e8f898380428482a0dba2687826af90d7b694f9e39254e6c386177c4bf5adf19",
+        "result_sha256": "b9a021b971326b310276e18b4162bbf32cfc890e329710c0ad452157a2d25a2a"
+      },
+      "42209/balanced/radial/result.json": {
+        "seed": 42209,
+        "regime": "balanced",
+        "arm": "radial",
+        "evaluate": {
+          "wins": {
+            "0.0": 0.0,
+            "0.5": 0.0,
+            "0.75": 0.0,
+            "1.25": 1.0,
+            "1.5": 1.0,
+            "2.0": 1.0,
+            "wrong-site": 1.0,
+            "diffuse": 1.0
+          },
+          "margins": {
+            "0.0": -0.005424212289199204,
+            "0.5": -0.003305100151010265,
+            "0.75": -0.0018842179706552997,
+            "1.0": 0.0,
+            "1.25": 0.0023914378839435813,
+            "1.5": 0.005164221720860951,
+            "2.0": 0.01140749833712107,
+            "wrong-site": 0.007468736587725289,
+            "diffuse": 0.01239040454129281
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": -0.24419338752560915,
+              "spatial_energy_cosine": 0.3035974846575928,
+              "centered_spatial_cosine": -0.4325351887838677,
+              "in_region_fraction": 0.1656622588634491
+            },
+            "isotropic": {
+              "field_cosine": -0.1624116095120789,
+              "spatial_energy_cosine": 0.22601285915485558,
+              "centered_spatial_cosine": -0.5670438890168348,
+              "in_region_fraction": 0.12542854249477386
+            }
+          }
+        },
+        "curvature": -1.2376604080200195,
+        "weights_sha256": "20ea723886ae9a5306487be37bd02743e7f12758fd85e4e564a3f8e4ce761d75",
+        "result_sha256": "16944e0930051060c032a4ff5ad08205eacfcf1ad6a3d6810a64a9406e8b5430"
+      },
+      "42209/balanced/radial-shuffled/result.json": {
+        "seed": 42209,
+        "regime": "balanced",
+        "arm": "radial-shuffled",
+        "evaluate": {
+          "wins": {
+            "0.0": 0.0,
+            "0.5": 0.0,
+            "0.75": 0.0,
+            "1.25": 1.0,
+            "1.5": 1.0,
+            "2.0": 1.0,
+            "wrong-site": 0.4453125,
+            "diffuse": 1.0
+          },
+          "margins": {
+            "0.0": -0.010677539099138045,
+            "0.5": -0.005269954031899005,
+            "0.75": -0.002610770271520124,
+            "1.0": 0.0,
+            "1.25": 0.0025869806454501543,
+            "1.5": 0.005132036425319342,
+            "2.0": 0.010239744421406627,
+            "wrong-site": -1.4780513193812794e-05,
+            "diffuse": 0.009537175488571137
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": -0.3875445638129662,
+              "spatial_energy_cosine": 0.4618514973798393,
+              "centered_spatial_cosine": 0.01808194294018408,
+              "in_region_fraction": 0.255679726600647
+            },
+            "isotropic": {
+              "field_cosine": -0.3836263780567648,
+              "spatial_energy_cosine": 0.4572666724506115,
+              "centered_spatial_cosine": 0.006456933903197438,
+              "in_region_fraction": 0.25337234139442444
+            }
+          }
+        },
+        "curvature": -1.24971342086792,
+        "weights_sha256": "5fa8db0c895f0688afbe319bae1d5d545cbfdc9ad16008c75b415ad339452181",
+        "result_sha256": "2d629abad881ca59510e656bbd66b1686050ab432a73dfc49bf80fe03612f42f"
+      },
+      "42209/balanced/untrained/result.json": {
+        "seed": 42209,
+        "regime": "balanced",
+        "arm": "untrained",
+        "evaluate": {
+          "wins": {
+            "0.0": 0.8984375,
+            "0.5": 0.734375,
+            "0.75": 0.53125,
+            "1.25": 0.96875,
+            "1.5": 1.0,
+            "2.0": 1.0,
+            "wrong-site": 1.0,
+            "diffuse": 0.9921875
+          },
+          "margins": {
+            "0.0": 0.0004149490596319083,
+            "0.5": 9.095577797779697e-05,
+            "0.75": 1.306464810113539e-05,
+            "1.0": 0.0,
+            "1.25": 6.968410207264242e-05,
+            "1.5": 0.00019852706918754848,
+            "2.0": 0.0006084442447900074,
+            "wrong-site": 0.0010918532252617297,
+            "diffuse": 0.0006256089659473218
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": 0.13731967559750943,
+              "spatial_energy_cosine": 0.49277364202718454,
+              "centered_spatial_cosine": 0.08833147560996875,
+              "in_region_fraction": 0.26773276925086975
+            },
+            "isotropic": {
+              "field_cosine": 0.2741911672511065,
+              "spatial_energy_cosine": 0.5695839314702553,
+              "centered_spatial_cosine": 0.302811535776322,
+              "in_region_fraction": 0.32122719287872314
+            }
+          }
+        },
+        "curvature": -1.2586915493011475,
+        "weights_sha256": "55564a08c78a7296c94307c94745b7d6531aa8fafa10a5a8f6f311eac4b46521",
+        "result_sha256": "f0248b75950fc164b7dc53978f14bf062e2e3eabd378572900bad73635cb79b1"
+      },
+      "42209/under/bilinear/result.json": {
+        "seed": 42209,
+        "regime": "under",
+        "arm": "bilinear",
+        "evaluate": {
+          "wins": {
+            "0.0": 1.0,
+            "0.5": 1.0,
+            "0.75": 1.0,
+            "1.25": 0.0,
+            "1.5": 0.0,
+            "2.0": 0.0,
+            "wrong-site": 0.6484375,
+            "diffuse": 0.0
+          },
+          "margins": {
+            "0.0": 0.06130964542444417,
+            "0.5": 0.03154453707952598,
+            "0.75": 0.015851369165488904,
+            "1.0": 0.0,
+            "1.25": -0.01538586572701206,
+            "1.5": -0.02995945354507512,
+            "2.0": -0.05690113123694118,
+            "wrong-site": 0.007318191685129705,
+            "diffuse": -0.044832815289112204
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": 0.41895156360610153,
+              "spatial_energy_cosine": 0.5262599173810742,
+              "centered_spatial_cosine": 0.20036576341414097,
+              "in_region_fraction": 0.2993093729019165
+            },
+            "isotropic": {
+              "field_cosine": 0.3734765760364199,
+              "spatial_energy_cosine": 0.46001039019504425,
+              "centered_spatial_cosine": 0.04004662029680307,
+              "in_region_fraction": 0.2615286111831665
+            }
+          }
+        },
+        "curvature": null,
+        "weights_sha256": "0b9cf3b8aef8a09410712c503a602817316e610faac19ec1c6ca5999e04490a5",
+        "result_sha256": "719848a9dbfb6b5597cb92df32d865656f33f2f0d7baf2a48f387fbc2b5cb225"
+      },
+      "42209/under/learned-sign/result.json": {
+        "seed": 42209,
+        "regime": "under",
+        "arm": "learned-sign",
+        "evaluate": {
+          "wins": {
+            "0.0": 1.0,
+            "0.5": 1.0,
+            "0.75": 1.0,
+            "1.25": 0.0,
+            "1.5": 0.0,
+            "2.0": 0.0,
+            "wrong-site": 0.453125,
+            "diffuse": 0.0
+          },
+          "margins": {
+            "0.0": 0.027349065602152223,
+            "0.5": 0.013943509681183741,
+            "0.75": 0.007013702414155887,
+            "1.0": 0.0,
+            "1.25": -0.007000582674322686,
+            "1.5": -0.01397594426035198,
+            "2.0": -0.028110819495225314,
+            "wrong-site": 0.0001560043772883546,
+            "diffuse": -0.024260515587855025
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": 0.41577304223480366,
+              "spatial_energy_cosine": 0.4648881802446263,
+              "centered_spatial_cosine": 0.05230592734458034,
+              "in_region_fraction": 0.2617706060409546
+            },
+            "isotropic": {
+              "field_cosine": 0.4067029475206645,
+              "spatial_energy_cosine": 0.4504493119492694,
+              "centered_spatial_cosine": 0.01773719860894285,
+              "in_region_fraction": 0.2536739706993103
+            }
+          }
+        },
+        "curvature": 0.02395864762365818,
+        "weights_sha256": "3683259ffe66762d1f86842769201ef65832ed531cbd68571e9add0220cb0c4e",
+        "result_sha256": "06ffd35c69f5e46f8434aeb2fd86294568850c34fce32b33d94d54861c42cc6a"
+      },
+      "42209/under/radial/result.json": {
+        "seed": 42209,
+        "regime": "under",
+        "arm": "radial",
+        "evaluate": {
+          "wins": {
+            "0.0": 1.0,
+            "0.5": 1.0,
+            "0.75": 1.0,
+            "1.25": 0.0,
+            "1.5": 0.0,
+            "2.0": 0.0,
+            "wrong-site": 0.6875,
+            "diffuse": 0.0
+          },
+          "margins": {
+            "0.0": 0.027442205332135927,
+            "0.5": 0.013732872743275948,
+            "0.75": 0.0068333161757436756,
+            "1.0": 0.0,
+            "1.25": -0.006658921905909665,
+            "1.5": -0.013186355241259662,
+            "2.0": -0.02620313221291326,
+            "wrong-site": 0.0027798375163001765,
+            "diffuse": -0.0218064270125069
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": 0.43329088018082695,
+              "spatial_energy_cosine": 0.4789230445960688,
+              "centered_spatial_cosine": 0.10410798114210822,
+              "in_region_fraction": 0.27664873003959656
+            },
+            "isotropic": {
+              "field_cosine": 0.4346108514343808,
+              "spatial_energy_cosine": 0.4831250506478878,
+              "centered_spatial_cosine": 0.11397669580231612,
+              "in_region_fraction": 0.2789245843887329
+            }
+          }
+        },
+        "curvature": -1.243808388710022,
+        "weights_sha256": "f0b5f2b00c43d5434eb3194399cf9464bcbd7eed864b0856e0e3711a5a39c3e7",
+        "result_sha256": "3b87d3e313d6e11c89d1a8b33977a2a15eb9ad44080b67f89fcc7680efc0befe"
+      },
+      "42209/under/radial-shuffled/result.json": {
+        "seed": 42209,
+        "regime": "under",
+        "arm": "radial-shuffled",
+        "evaluate": {
+          "wins": {
+            "0.0": 1.0,
+            "0.5": 1.0,
+            "0.75": 1.0,
+            "1.25": 0.0,
+            "1.5": 0.0,
+            "2.0": 0.0,
+            "wrong-site": 0.4765625,
+            "diffuse": 0.0
+          },
+          "margins": {
+            "0.0": 0.027036659116383532,
+            "0.5": 0.013724060714155328,
+            "0.75": 0.006903176741737127,
+            "1.0": 0.0,
+            "1.25": -0.006897931940095248,
+            "1.5": -0.013776043154493323,
+            "2.0": -0.027756296869583252,
+            "wrong-site": -0.0001412517312147088,
+            "diffuse": -0.024295616268375397
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": 0.41235716511627335,
+              "spatial_energy_cosine": 0.4743431912220656,
+              "centered_spatial_cosine": 0.044557188204123736,
+              "in_region_fraction": 0.25930356979370117
+            },
+            "isotropic": {
+              "field_cosine": 0.40497416916954354,
+              "spatial_energy_cosine": 0.4624685620081396,
+              "centered_spatial_cosine": 0.010884589208326006,
+              "in_region_fraction": 0.2526169419288635
+            }
+          }
+        },
+        "curvature": -1.217803955078125,
+        "weights_sha256": "4f9eb1e63d8b8b3255d1d33c488a100f79d43c91dd0ec1748557c6fa33534071",
+        "result_sha256": "af000388ddfd1c3a22684f15bfd52d3d2d7f8c43851c3459862813b9105ca09a"
+      },
+      "42209/under/untrained/result.json": {
+        "seed": 42209,
+        "regime": "under",
+        "arm": "untrained",
+        "evaluate": {
+          "wins": {
+            "0.0": 0.8984375,
+            "0.5": 0.734375,
+            "0.75": 0.53125,
+            "1.25": 0.96875,
+            "1.5": 1.0,
+            "2.0": 1.0,
+            "wrong-site": 1.0,
+            "diffuse": 0.9921875
+          },
+          "margins": {
+            "0.0": 0.0004149490596319083,
+            "0.5": 9.095577797779697e-05,
+            "0.75": 1.306464810113539e-05,
+            "1.0": 0.0,
+            "1.25": 6.968410207264242e-05,
+            "1.5": 0.00019852706918754848,
+            "2.0": 0.0006084442447900074,
+            "wrong-site": 0.0010918532252617297,
+            "diffuse": 0.0006256089659473218
+          },
+          "gradient": {
+            "mid": {
+              "field_cosine": 0.13731967559750943,
+              "spatial_energy_cosine": 0.49277364202718454,
+              "centered_spatial_cosine": 0.08833147560996875,
+              "in_region_fraction": 0.26773276925086975
+            },
+            "isotropic": {
+              "field_cosine": 0.2741911672511065,
+              "spatial_energy_cosine": 0.5695839314702553,
+              "centered_spatial_cosine": 0.302811535776322,
+              "in_region_fraction": 0.32122719287872314
+            }
+          }
+        },
+        "curvature": -1.2586915493011475,
+        "weights_sha256": "55564a08c78a7296c94307c94745b7d6531aa8fafa10a5a8f6f311eac4b46521",
+        "result_sha256": "f1d8f90a251f68c7d9742df4ba6f2d68190e737c1160a273bc56f8e882288d8d"
+      }
+    }
+  }
+}
