@@ -1805,6 +1805,27 @@ The even head **passed** the predeclared unsigned-magnitude test, which requires
 
 54 of 54 registered confirmatory fits returned a calibrated score and reproduced their frozen zero-gain trajectories exactly. With three independent model seeds the paired t intervals are descriptive, and even three same-direction differences yield a two-sided exact sign-test p of 0.25. The native Anima and other product defaults were outside this study. The results file includes nominal-dial scores, half/full effect and integrity, registered sources, and the native RAW digest for every completed fit. [Measurements and native receipts](anima-even-neutral-generator.json) · [Registered design](https://github.com/HyperGAN/anima-particle-sliders/blob/38a3e1c049dc5137a5209b360a96602ff4c9f92f/research/paired-transfer/EVEN_NEUTRAL_HEAD.md)
 
+
+## Does the unsigned generator feature replicate with another fit seed?
+
+Twelve fresh fits repeated the smooth-even and capacity-matched odd generator heads on the same three Cosmos and three U-Net model/scene panels. The optimizer seed changed from 1 to 2. Each arm selected its dial on 64 calibration scenes and measured the effect on 128 separate scenes. Each model family needed a mean gain of at least five points and a positive gain on all three paired panels.
+
+| Backbone | Odd | Even | Even minus odd | 95% paired t interval | Paired gains on models 795079, 796151, 797267 | Prior seed-1 gain |
+|---|---:|---:|---:|---:|---|---:|
+| Cosmos | 6.78 | 28.74 | +21.96 | [+7.81, +36.12] | +22.31, +16.10, +27.48 | +22.30 |
+| U-Net | 6.40 | 11.97 | +5.57 | [-1.21, +12.35] | +2.43, +7.38, +6.90 | +5.54 |
+
+| Backbone and head | Nominal score | Half-dose transition | Full-dose transition | Half-dose scene integrity | Full-dose scene integrity |
+|---|---:|---:|---:|---:|---:|
+| Cosmos, even | 28.48 | 0.294 | 0.288 | 0.880 | 0.921 |
+| Cosmos, odd | 6.29 | 0.079 | 0.063 | 0.860 | 0.903 |
+| U-Net, even | 11.61 | 0.131 | 0.116 | 0.887 | 0.928 |
+| U-Net, odd | 5.77 | 0.076 | 0.059 | 0.886 | 0.925 |
+
+The independent fit seed met the threshold on both backbones. All 12 training runs completed, and all 12 zero-strength trajectories exactly reproduced their frozen models. The uncertainty intervals describe variation across the three paired model/scene panels. The signed and cross-channel comparisons were measured only in the preceding study.
+
+[Exact measurements and RAW digests](anima-even-neutral-generator-fit2.json) · [Registration and frozen fit sources](https://github.com/HyperGAN/anima-particle-sliders/blob/9be92596941576b3b5e84a7a7478a67d2e5c83dc/research/paired-transfer/EVEN_NEUTRAL_FIT2.md)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.

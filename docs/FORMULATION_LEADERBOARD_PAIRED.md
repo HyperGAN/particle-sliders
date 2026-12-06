@@ -108,3 +108,5 @@ The real Studio follow-up compares the paired reference, pooled gmix and width-5
 [Localized effect score v2, sham audit and continuing paired-cycle28 search](formulation-leaderboard/anima-toy-located-score.md)
 
 A capacity-matched even feature in the generator improved the unsigned-magnitude transition on both model families across three fresh seeds. Its mean advantage over the odd control was +22.30 points on Cosmos and +5.54 on U-Net. The held-out cross-channel product missed the registered improvement threshold on U-Net. [All 54 matched toy fits and effect versus scene-integrity scores](formulation-leaderboard/anima-toy-located-score.md#does-an-even-generator-feature-recover-magnitude-only-edits)
+
+The independent fit seed met the threshold on both backbones. The paired held-out gains over the same-size odd feature were Cosmos +21.96, U-Net +5.57. [Second optimizer seed, effect transition and scene integrity](formulation-leaderboard/anima-toy-located-score.md#does-the-unsigned-generator-feature-replicate-with-another-fit-seed)
