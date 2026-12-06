@@ -705,6 +705,20 @@ Each cell averages three independently trained backbones. All recipes used stock
 
 These are development results on randomly initialized miniature backbones. [Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/123) · [Matched native receipts](anima-toy-unet-training.json)
 
+## Generator rate on a second frozen backbone
+
+Each recipe trained from scratch on three mini-Cosmos and three conditional U-Net backbones, using 448 stock adversarial updates. The models saw the same neutral scenes and generated their own teacher fields. The scores give the broad, caption-dependent and localized effects equal weight.
+
+| Recipe | Cosmos score | U-Net score | U-Net broad | U-Net caption-dependent | U-Net localized |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Single gain, 1× | 43.47 | 52.17 | 73.05 | 60.38 | 23.09 |
+| Single gain, 2× | 51.75 | 54.81 | 78.18 | 62.65 | 23.58 |
+| Single gain, 4× | 51.20 | 57.10 | 82.62 | 65.62 | 23.07 |
+| Learned grid, 1× | 43.59 | 51.97 | 72.43 | 60.40 | 23.09 |
+| Paired product base | 39.38 | 48.87 | 67.81 | 56.47 | 22.32 |
+
+The results measure training on two toy families. [Experiment source](https://github.com/HyperGAN/anima-particle-sliders/pull/130) · [Per-seed scores and checked native receipts](anima-toy-unet-generator-rate.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
