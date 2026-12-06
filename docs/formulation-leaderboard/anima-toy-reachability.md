@@ -29,3 +29,18 @@ Swapping two caption tokens while keeping the latent fixed moved the teacher's s
 | 10457 | 105/128 | 0.00030% | 17.60% | 0.00029% |
 
 This test establishes access to token order before training. The permutation is counterfactual and can change the distribution of token correlations. The learning comparison uses the original three effects and unchanged held-out score on new seeds. [Probe and generator implementation](https://github.com/HyperGAN/anima-particle-sliders/pull/76)
+
+## Matched toy screens
+
+These historical version 1 screens use the mean held-out half/full effect score weighted equally across the three effects. The current solution requires the spatially sensitive version 2 score. All development rows use two matched seeds. The supervised rows are finite-budget diagnostics.
+
+| Cycle | Arm | Training | Updates | Effect score | Paired difference |
+|---|---|---|---:|---:|---:|
+| Spatial caption conditioning | baseline-448 | stock-unified_v17 | 448 | 69.87 | +0.00 |
+| Spatial caption conditioning | pos-txt-attn | stock-unified_v17 | 448 | 66.43 | -3.44 |
+| Spatial caption conditioning | pos-txt-shuf | stock-unified_v17 | 448 | 66.86 | -3.01 |
+| Spatial caption conditioning | pos-txt-oracle | supervised-diagnostic | 2048 | 50.11 | -19.76 |
+
+Spatial caption conditioning. The screen and any required confirmation yielded no promoted candidate.
+
+[All measured seeds, source hashes, decision rules and confirmed Neon receipts](anima-toy-reachability.json)
