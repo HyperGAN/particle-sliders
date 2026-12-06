@@ -245,7 +245,6 @@ Each signed-caption generator trained for 448 stock adversarial updates. The ran
 
 This frozen replay fell short of the three-backbone rule for a new adversarial training study. The rule requires a score of at least 60 and a margin of at least 15 over each control on every backbone. This is a development result on the quadrant effect. [Pruning and controls](https://github.com/HyperGAN/anima-particle-sliders/pull/110) · [Readouts, selections and hashes](anima-toy-location-feature-selection.json)
 
-
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
