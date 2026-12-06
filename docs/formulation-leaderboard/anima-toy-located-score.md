@@ -295,6 +295,19 @@ A frozen adapter mixes two signals. One spreads the edit over the field and one 
 
 Every score measures the requested effect transition on held-out scenes. Removing the uniform signal improved localization on both backbones and lowered the mean across the three effects on both. The pure spatial policy missed its prespecified promotion criteria. [Replay code](https://github.com/HyperGAN/anima-particle-sliders/pull/114) · [Measurements and weight hashes](anima-toy-spatial-global-tradeoff.json)
 
+## How much does adaptive noise differ across real sliders?
+
+The current paired base uses noise standard deviation 0.15. The transferred recipe measures the root-mean-square difference between the positive and neutral training fields. Each of the four frozen Studio caches contained 320 matched fields from 16 admitted teachers. Running the product calculation on the iris cache reproduced its dispatched optimizer setting exactly.
+
+| Studio slider | Measured noise | Relative to 0.15 |
+| --- | ---: | ---: |
+| Stained-glass irises | 0.15412 | 1.03× |
+| Gravity reversal | 0.23100 | 1.54× |
+| Stained-glass sunlight | 0.24557 | 1.64× |
+| Bad Intent | 0.30231 | 2.02× |
+
+The iris trial changes the noise by 2.7%. On Bad Intent the same rule would roughly double it. These are training-input measurements. Held-out slider improvement requires a matched training and rendering comparison. [Calculation used by Anima](https://github.com/HyperGAN/anima-particle-sliders/blob/5562d23c7a56eca7e6ffd3581f710fbe7ee9071a/lumen_studio/response_noise.py) · [Computed values and cache identities](anima-studio-training-edit-scales.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.

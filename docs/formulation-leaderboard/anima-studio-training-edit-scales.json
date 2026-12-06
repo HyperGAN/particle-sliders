@@ -1,0 +1,52 @@
+{
+  "incumbent_sigma": 0.15,
+  "method": "RMS of the positive minus neutral field over every training element",
+  "source_sha256": "a9440d2d4c29e4079d1421d5a5876488165ce95afe7e7458bc768e47a9c7f967",
+  "dispatch_check": {
+    "job": "14d70c6a-9853-4b76-9e6f-3e805d2fb843",
+    "receipt_sha256": "6af77a71c536524cddcf30d13e899725717025f6b0a8f5a62373eb6841bc132c",
+    "observed_sigma": 0.15412028456402582
+  },
+  "rows": [
+    {
+      "slider": "Bad Intent",
+      "teachers": 16,
+      "field_pairs": 320,
+      "sigma": 0.3023072085143854,
+      "relative_to_fixed": 2.015381390095903,
+      "inputs_sha256": "f7b676c4d61a994cfd1379d211479497a0c0ebfd0c7ff9420d1b03a1f3f809ff",
+      "target_index_sha256": "9e5e115e37ba3f439bfa9146639fc3385d7d8d745c2175a30312ecd82e9e0d57",
+      "training_model_sha256": "45c6ee9d36070eb979f0d80b685fb7efb327b922ea7f8c11b7ca21a592b85fb0"
+    },
+    {
+      "slider": "Stained-glass irises, jewel-colored panes and fine dark lead lines appearing inside the eyes",
+      "teachers": 16,
+      "field_pairs": 320,
+      "sigma": 0.15412028456402582,
+      "relative_to_fixed": 1.0274685637601721,
+      "inputs_sha256": "4f65b73806d927d4d57e3f5cc307d6455012e182da0e04f1b9570b76c20da806",
+      "target_index_sha256": "7fad5a6a0fcbc1258e63518e05ba55d31ca43ee29b6274fd75950254a1bf0d0d",
+      "training_model_sha256": "a25d055fb7a1d869f1463608015099d9ff6e254bae52cfbbc25a68206f04b523"
+    },
+    {
+      "slider": "Stained-glass sunlight casting vivid jewel-colored panes of light across ordinary surfaces",
+      "teachers": 16,
+      "field_pairs": 320,
+      "sigma": 0.24556631552881023,
+      "relative_to_fixed": 1.6371087701920681,
+      "inputs_sha256": "ac6cd04f85745aba62a6a91089119897d5896eaa039a3f607662a80257d36bd5",
+      "target_index_sha256": "26d5c70cf99d7c65c6fb78d331710207765f1f7a81ca3fb8b5517ea67df2f7a0",
+      "training_model_sha256": "45c6ee9d36070eb979f0d80b685fb7efb327b922ea7f8c11b7ca21a592b85fb0"
+    },
+    {
+      "slider": "Gravity reversal, loose objects and droplets lifting upward in a suspended stream",
+      "teachers": 16,
+      "field_pairs": 320,
+      "sigma": 0.23099743871389997,
+      "relative_to_fixed": 1.539982924759333,
+      "inputs_sha256": "a3e605991e20d8ee5cd9c4ed900fb4ef0761077a024ae88e46bed7cab19833be",
+      "target_index_sha256": "35016e75313f73540b20a45bffeb297f698d6baf141ba694f38106b27b673cd4",
+      "training_model_sha256": "45c6ee9d36070eb979f0d80b685fb7efb327b922ea7f8c11b7ca21a592b85fb0"
+    }
+  ]
+}
