@@ -5,6 +5,8 @@ training, rendering and supported slider strengths. Core supplies common
 interfaces; the product decides which ones it implements and which source pins
 it supports. Keep conflicting native dependencies in separate environments.
 
+For the current training recipe and each model’s implementation and fit evidence, see the [fresh-training formulation inventory](inventory/anima-2b-v2.md).
+
 Use the [shared `--vibe` instructions](vibe.md) when documenting a product’s route from matched teachers to a released RAW adapter and tuned strength.
 Use the [saved workflow transitions](vibe.md#resume-from-saved-evidence) to
 identify what the product can resume, from a judged treatment through verified

@@ -1,0 +1,81 @@
+# Fresh-training formulation by model
+
+Mikkel selected `anima-2b-v2` for fresh training on 2026-12-06, starting with Qwen, Inkling, Anima, MOSS, Krea and YuE2. This is a training recipe. Each model keeps its own base weights, response coordinates and checkpoint identity.
+
+## Recipe
+
+The generator attaches a routed rank-16 branch to each supported attention Q, K, V and output projection. All branches share one 256 × 4 particle bank. Each branch has router width 16, MLP width 96, alpha 8 and a zero-initialized up projection. The initial adapter therefore contributes zero to the frozen model. [Reference generator](https://github.com/HyperGAN/anima-particle-sliders/blob/be538338b27cd9e384ccc078d7bf1fe03293fe08/lumen_studio/comparison.py) · [Anima projection sites and export format](https://github.com/HyperGAN/anima-particle-sliders/blob/be538338b27cd9e384ccc078d7bf1fe03293fe08/lumen_studio/particles.py)
+
+The critic takes the target and neutral response together as its condition. At each native position, a single shared encoder scores the noisy candidate paired with the neutral and subtracts its score for the target paired with that same neutral. It averages over positions. The encoder has two width-128 GELU hidden layers and spectral normalization on all three linear layers. The stock `ConditionalParticleGAN` uses `unified_v17`, sigma 0.15 and response scale 1, with common noise on real and fake. Fresh training uses RAW weights and disables weight EMA. [Reference critic](https://github.com/HyperGAN/anima-particle-sliders/blob/be538338b27cd9e384ccc078d7bf1fe03293fe08/lumen_studio/comparison.py) · [Reference profile](https://github.com/HyperGAN/anima-particle-sliders/blob/be538338b27cd9e384ccc078d7bf1fe03293fe08/lumen_studio/paired_profile.py)
+
+## Transfer evidence
+
+The tables cover the 17 enabled Studio IDs, 17 staged IDs, and the native product paths listed below. Enabled means Studio lists the target. Staged means the catalog contains a disabled target whose standalone product can have its own training support. A source link in the implementation column identifies a fresh training entry point. A fit entry identifies the execution and data used. A matched-output result records what changing the slider did on held-out examples. A dash means this inventory has no linked evidence at that level. [Studio catalog at the scope revision](https://github.com/255BITS/sliders.ntcai.xyz/blob/c184a3f53d8cd84a54d1db321dc9cc4056e12f49/models.json) · [Native product guide](../products.md)
+
+### First six model families
+
+| Product and training route | Studio ID | Catalog | Implementation | Fresh fit | Held-out effect |
+| --- | --- | --- | --- | --- | --- |
+| [Qwen4 text](https://github.com/HyperGAN/qwen4-particle-slider) | `qwen-4-35b-a3b` | Enabled | — | — | — |
+| [Qwen3.5 text](https://github.com/HyperGAN/qwen35-particle-sliders) | `qwen-3.5` | Staged | — | — | — |
+| [Qwen Image](https://github.com/HyperGAN/qwen-image-particle-sliders) | `qwen-image` | Staged | — | — | — |
+| [Inkling 2 Mini](https://github.com/HyperGAN/inkling-particle-slider) | `inkling-2-mini` | Enabled | — | — | — |
+| [Anima Turbo, standard](https://github.com/HyperGAN/anima-particle-sliders) | `anima-2b` | Enabled | — | — | — |
+| [Anima Turbo, paired reference](https://github.com/HyperGAN/anima-particle-sliders) | `anima-2b-v2` | Enabled | [Anima paired profile](https://github.com/HyperGAN/anima-particle-sliders/blob/be538338b27cd9e384ccc078d7bf1fe03293fe08/lumen_studio/paired_profile.py) | [448 Studio updates, RAW `4ffeca3e`](https://github.com/HyperGAN/particle-sliders/blob/e66c42b305cf86e3a6325bd4dce93d65e8da91dc/docs/formulation-leaderboard/anima-real-prismatic-scalar-rate-comparison.json) | [Prismatic motion echoes](https://github.com/HyperGAN/particle-sliders/blob/e66c42b305cf86e3a6325bd4dce93d65e8da91dc/docs/formulation-leaderboard/anima-prismatic-motion-echoes-blind-effect-reading.json) |
+| [Anima non-Turbo](https://github.com/HyperGAN/anima-particle-sliders) | `anima-2b-non-turbo` | Enabled | — | — | — |
+| [MOSS Image](https://github.com/HyperGAN/moss-image-sliders) | `moss-image` | Enabled | — | — | — |
+| [Krea2](https://github.com/HyperGAN/krea2-particle-sliders) | `krea-2` | Enabled | — | — | — |
+| [YuE2 3B](https://github.com/HyperGAN/yue2-particle-sliders) | `yue2-3b` | Enabled | — | — | — |
+
+On Prismatic, the paired reference gained 54.50 effect points across 24 scenes at its calibrated strength of 2.09375. A reader who did not know which recipe produced each triplet saw clear cyan-and-magenta trails on one of 16 untouched confirmation scenes. The 4× caption challenger led the reference by 2.25 points, with a paired interval of −11.17 to +16.75. Studio marked the reference’s overall qualification unmeasured. [Native gains and qualification](https://github.com/HyperGAN/particle-sliders/blob/e66c42b305cf86e3a6325bd4dce93d65e8da91dc/docs/formulation-leaderboard/anima-real-prismatic-scalar-rate-comparison.json) · [Image readings](https://github.com/HyperGAN/particle-sliders/blob/e66c42b305cf86e3a6325bd4dce93d65e8da91dc/docs/formulation-leaderboard/anima-prismatic-motion-echoes-blind-effect-reading.json)
+
+### Other enabled Studio trainers
+
+| Product and training route | Studio ID | Catalog | Implementation | Fresh fit | Held-out effect |
+| --- | --- | --- | --- | --- | --- |
+| [SDXL 1.0](https://github.com/HyperGAN/particle-sliders) | `sdxl-1.0` | Enabled | — | — | — |
+| [Illustrious XL, Studio](https://github.com/HyperGAN/particle-sliders) | `illustrious-xl` | Enabled | — | — | — |
+| [Pony XL](https://github.com/HyperGAN/particle-sliders) | `pony-xl` | Enabled | — | — | — |
+| [MiniMax H3 Image](https://github.com/HyperGAN/minimax-h3-image-particle-sliders) | `h3-image` | Enabled | — | — | — |
+| [MiniMax Music 3](https://github.com/HyperGAN/music3-particle-sliders) | `minimax-music3` | Enabled | — | — | — |
+| [Glimmer](https://github.com/HyperGAN/glimmer-particle-sliders) | `glimmer-30b` | Enabled | — | — | — |
+| [Tiny Aya](https://github.com/HyperGAN/tiny-aya-particle-sliders) | `tiny-aya` | Enabled | — | — | — |
+
+### Staged Studio targets with native product entries
+
+| Product and training route | Studio ID | Catalog | Implementation | Fresh fit | Held-out effect |
+| --- | --- | --- | --- | --- | --- |
+| [P-H3 Image](https://github.com/HyperGAN/p-h3-image-particle-sliders) | `p-h3-image` | Staged | — | — | — |
+| [MiniMax H3 audiovisual](https://github.com/HyperGAN/minimax-h3-particle-sliders) | `minimax-h3` | Staged | — | — | — |
+| [Supra](https://github.com/HyperGAN/supra-particle-sliders) | `supra-2` | Staged | — | — | — |
+| [Ming Image](https://github.com/HyperGAN/ming-particle-sliders) | `ming-image` | Staged | — | — | — |
+| [Iris Image](https://github.com/HyperGAN/iris-particle-sliders) | `iris-image` | Staged | — | — | — |
+| [Z-Image Turbo](https://github.com/HyperGAN/zimage-particle-sliders) | `z-image-turbo` | Staged | — | — | — |
+| [FLUX.1](https://github.com/HyperGAN/flux-particle-sliders) | `flux-1-dev` | Staged | — | — | — |
+| [FLUX.2 Klein](https://github.com/HyperGAN/klein-particle-sliders) | `flux-2-klein` | Staged | — | — | — |
+| [LTX 2.5](https://github.com/HyperGAN/ltx25-particle-sliders) | `ltx-2.5` | Staged | — | — | — |
+| [Meta Glimmer](https://github.com/HyperGAN/meta-glimmer-particle-slider) | `meta-glimmer-30b` | Staged | — | — | — |
+| [GLiDE](https://github.com/HyperGAN/glide-particle-sliders) | `glide-llm` | Staged | — | — | — |
+| [Arete](https://github.com/HyperGAN/arete-particle-sliders) | `arete-llm` | Staged | — | — | — |
+| [Ripple](https://github.com/HyperGAN/ripple-particle-sliders) | `ripple-llm` | Staged | — | — | — |
+| [Sophon](https://github.com/HyperGAN/sophon-particle-sliders) | `sophon-v1` | Staged | — | — | — |
+| [VoxCPM2](https://github.com/HyperGAN/voxcpm2-particle-sliders) | `voxcpm-2` | Staged | — | — | — |
+
+Qwen3.5 and Qwen Image appear under the first six families. The November 27 workspace inventory names FLUX.1 schnell for the standalone FLUX project. Studio retains the ID `flux-1-dev`. A checkpoint receipt must identify the specific base used.
+
+### Additional native training paths
+
+| Product and route | Implementation | Fresh fit | Held-out effect |
+| --- | --- | --- | --- |
+| [Illustrious XL, standalone phrase trainer](https://github.com/HyperGAN/illustrious-xl-particle-sliders) | — | — | — |
+| [Nova Reality AM](https://github.com/HyperGAN/nova-particle-sliders) | — | — | — |
+| [Nova Orange AM](https://github.com/HyperGAN/nova-particle-sliders) | — | — | — |
+| [Gemma 4](https://github.com/HyperGAN/gemma-4-particle-sliders) | — | — | — |
+
+### Controls, infrastructure and prior inventory
+
+Studio’s two remaining enabled IDs are named comparison controls. `anima-2b-gmix` selects the gmix baseline. `anima-2b-paired-candidate` selects an explicit challenger recipe. Existing RAW or FULL files identify the profile that created them. [Studio target routing](https://github.com/255BITS/sliders.ntcai.xyz/blob/c184a3f53d8cd84a54d1db321dc9cc4056e12f49/src/worker/anima.rs)
+
+The November 27 workspace roster counted 28 trainable interfaces on 27 base models, two infrastructure projects, one retired Stable Diffusion scaffold and three deleted repositories. Its two Glimmer interfaces share a base model. The Studio catalog also includes Qwen4 text and the SDXL and Pony trainers. The native product guide includes Gemma 4 and describes DeLoop Inkling separately as a three-step-to-one-step CPU distillation experiment. [Product guide](../products.md) · [Historical memory inventory](../memory-requirements.md)
+
+The infrastructure projects are `particle-sliders` and `particle-slider-runner`. The retired records are `sd-particle-sliders`, `cascade-particle-sliders`, `tinyqwen-particle-sliders` and `Fibo-particle-slider`. Studio’s SDXL-family training entry points live in shared core. The historical inventories retain the recipes and evidence for their original checkpoints.
