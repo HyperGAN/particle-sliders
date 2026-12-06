@@ -645,6 +645,21 @@ After both original rates won at least two of five backbones, every new backbone
 
 The registered comparison did not establish a consistent preference across all three rates. [All per-backbone scores and RAW receipts](anima-toy-nine-backbone-scalar-rates.json) · [Experiment source](https://github.com/HyperGAN/anima-particle-sliders/pull/132)
 
+## Choosing generator rate from the training edit
+
+Before any held-out results, the rule picked 2× when the edit occupied less than half as many effective positions as the frozen neutral response, and 4× otherwise. The same unmodified native trainer fit both candidate rates, so the assignment picks one exact RAW per task. No segmentation labels, held-out scores or model-specific tokens enter the choice.
+
+| Rate policy | Broad | Caption-dependent | Localized | Nine-backbone mean | Same scenes at unit dial |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| From training fields | 69.51 | 58.68 | 22.54 | 50.24 | 47.90 |
+| 2× fixed | 70.14 | 58.79 | 22.54 | 50.49 | 47.65 |
+| 3× fixed | 70.96 | 59.46 | 21.05 | 50.49 | 49.49 |
+| 4× fixed | 70.60 | 59.38 | 19.41 | 49.80 | 49.00 |
+
+On three conditional U-Net development backbones, fixed 2× scored 54.81, fixed 4× scored 57.10 and the training-field rule scored 57.28. This second-family analysis used existing endpoints. On the four archived real Studio training sets, the rule selected 2× for 4/4 sliders. Those observations measure the input choice.
+
+The training-only rule did not establish the registered preference over every fixed rate. [Assignments frozen before the fits](https://github.com/HyperGAN/anima-particle-sliders/commit/ecfc5c7) · [All paired scores and verified native receipts](anima-toy-training-field-rate.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
