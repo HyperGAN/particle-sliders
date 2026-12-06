@@ -217,6 +217,22 @@ Each signed-caption generator trained for 448 adversarial updates. The location 
 
 On both backbones the trained mask placed its largest share in the correct quadrant on most scenes, but only about 42% of the actual edit energy landed there. Correcting placement and recalibrating gained 31.18 and 27.84 points. These interventions use known teacher information and count as diagnostics. Qualification requires ordinary adversarial fits to average at least 95 across the three effects on five fresh backbones and beat matched controls. [Frozen replay code](https://github.com/HyperGAN/anima-particle-sliders/pull/106) · [Eight interventions, dials and artifact hashes](anima-toy-native-edit-components.json)
 
+## How much does a fixed spatial mask mass constrain the edit?
+
+This diagnostic supplies the correct native caption edit, scene gain and spatial support. For each trained-slider task, two witnesses use independent calibration scenes to choose a caption dose. The second witness also chooses a positive mask multiplier. The native teacher and wrong-support control use the same half/full-dose evaluation on 128 held-out scenes.
+
+| Backbone | Effect | Mask mean fixed at one | Mask mean calibrated | Wrong support at calibrated strength | Exact teacher |
+|---:|---|---:|---:|---:|---:|
+| 46301 | quadrant | 83.14 | 91.49 | 0.26 | 100.00 |
+| 46301 | context | 93.77 | 99.78 | Uniform support | 100.00 |
+| 46301 | constant | 100.00 | 100.00 | Uniform support | 100.00 |
+| 46411 | quadrant | 82.85 | 91.44 | 0.39 | 100.00 |
+| 46411 | context | 93.84 | 94.62 | Uniform support | 100.00 |
+| 46411 | constant | 100.00 | 100.00 | Uniform support | 100.00 |
+
+A separate physical multiplier gained 8.35 and 8.59 points on the quadrant effect, below the prespecified 15-point threshold for a dedicated adversarial run. On this grid, the two ideal-support witnesses both outperform the trained generator’s quadrant scores. Their privileged inputs make these reachability measurements. [Native witness code](https://github.com/HyperGAN/anima-particle-sliders/pull/109) · [Calibrated settings, held-out readings and proof hashes](anima-toy-mask-mass.json)
+
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
