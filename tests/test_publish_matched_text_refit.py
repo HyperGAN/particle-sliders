@@ -140,3 +140,60 @@ def test_interrupted_native_trace_and_same_error_enrichment(tmp_path, monkeypatc
     metrics.write_bytes(b'{"step":2,"g_loss":0.0,"d_loss":1}\n')
     with pytest.raises(ValueError, match="Missing or repeated"):
         publisher.terminal_record(plan, args)
+
+
+def test_native_confirmation_separates_broken_from_unavailable_and_binds_raw(tmp_path):
+    raw = "ca" * 32
+    fit = {"raw_sha256": raw, "fit": {"weights": "raw"}}
+    encoded = json.dumps(fit, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
+    fit_id = hashlib.sha256(encoded).hexdigest()
+    (tmp_path / "fit-complete.json").write_text(json.dumps(fit))
+    selected = {"fit_sha256": fit_id, "raw_sha256": raw, "schedule": "constant", "alpha": 3.03125,
+                "prompts": ["p1", "p2"], "reserve": ["p3"]}
+    (tmp_path / "confirmation-selection.json").write_text(json.dumps(selected))
+    rows = [{"prompt": "p1", "on_score": {"broken": 0.5}, "intact": False},
+            {"prompt": "p3", "on_score": None, "intact": False}]
+    before = {"pairs": rows, "fit_sha256": fit_id, "schedule": "constant", "alpha": 3.03125,
+              "status": "failed", "intact": False}
+    check = tmp_path / "confirmation.json"
+    check.write_text(json.dumps(before))
+    result, prompts = publisher.confirmation_counts(tmp_path, raw)
+    assert (result["broken"], result["missing"], result["intact"]) == (1, 1, 0)
+    assert result["confirmation_sha256"] == publisher.digest(check) and prompts == {"p1", "p3"}
+    original = dict(job_id="job", attempt=1, status="failed", failure_class="job_error",
+                    error_sha256=publisher.FAILURE_HASHES["held_out_integrity_rejection"])
+    final = dict(original, failure_class="held_out_integrity_rejection",
+                 selected_confirmation_integrity={"challenger": result})
+    updated = publisher.add_outcome({"attempts": [original]}, final)
+    assert updated["attempts"][0]["initial_failure_class"] == "job_error"
+    assert publisher.add_outcome(updated, original) == updated
+    assert publisher.add_outcome(updated, final) == updated
+    rows[0].update(on_score={"broken": 0.2}, intact=True)
+    check.write_text(json.dumps(before))
+    with pytest.raises(ValueError, match="status disagrees"):
+        publisher.confirmation_counts(tmp_path, raw)
+    before["status"] = "unmeasured"
+    check.write_text(json.dumps(before))
+    incomplete, _ = publisher.confirmation_counts(tmp_path, raw)
+    assert incomplete["broken"] == 0 and incomplete["missing"] == 1
+    with pytest.raises(ValueError, match="No measured broken"):
+        publisher.add_outcome({"attempts": [original]},
+                              dict(final, selected_confirmation_integrity={"challenger": incomplete}))
+    with pytest.raises(ValueError, match="different fit or selection"):
+        publisher.confirmation_counts(tmp_path, "00" * 32)
+
+
+def test_studio_panel_enrichment_keeps_existing_fields_and_null_arm_mean():
+    old = dict(incumbent_arm_mean=.1, challenger_arm_mean=None, matched_effect_gain_difference=.3,
+               matched_count=4, matched_gains_count=2)
+    full = dict(old, incumbent_prompt_count=4, challenger_prompt_count=4, incumbent_intact_count=4,
+                challenger_intact_count=2, incumbent_strength=1.25, challenger_strength=3.03125)
+    first = dict(job_id="job", attempt=1, status="failed", studio_panels={"confirmation": old})
+    latest = dict(first, studio_panels=publisher.app_panels({"selected_confirmation": full, "confirmation": full}))
+    saved = publisher.add_outcome({"attempts": [first]}, latest)
+    assert saved["attempts"][0]["studio_panels"] == latest["studio_panels"]
+    assert publisher.add_outcome(saved, first) == saved
+    with pytest.raises(ValueError, match="Invalid Studio intact"):
+        publisher.app_panels({"confirmation": dict(full, challenger_intact_count=0)})
+    with pytest.raises(ValueError, match="Existing Studio panel"):
+        publisher.add_outcome(saved, dict(first, studio_panels={"confirmation": dict(old, challenger_arm_mean=.3)}))
