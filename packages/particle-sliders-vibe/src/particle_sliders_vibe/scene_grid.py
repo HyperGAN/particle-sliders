@@ -8,6 +8,8 @@ from urllib.error import HTTPError
 from . import digest, read_json, write_json
 from .text_writer import DEFAULT_MODEL, request_batch
 
+DEFAULT_SCENE_SEED = 70001
+
 PLACES = (
     "laundromat",
     "bakery",
@@ -110,7 +112,7 @@ def validate(reply, anchors, teaching, previous=()):
     return result
 
 
-def author_grid(root, vibe, writer, provider, *, groups=None, previous=(), seed=70001):
+def author_grid(root, vibe, writer, provider, *, groups=None, previous=(), seed=DEFAULT_SCENE_SEED):
     groups = groups if groups is not None else dict(
         teaching=PLACES[:24], confirmation=PLACES[24:40], watched=PLACES[40:], search=SEARCH, ranking=RANKING
     )

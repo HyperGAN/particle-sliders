@@ -4,7 +4,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from . import digest, file_digest, read_json, write_json
-from .scene_grid import author_grid, writer_settings
+from .scene_grid import DEFAULT_SCENE_SEED, author_grid, writer_settings
 
 
 def pin(path):
@@ -13,7 +13,9 @@ def pin(path):
 
 
 class ImageRun:
-    def __init__(self, directory, host, phrase, provider=None):
+    def __init__(self, directory, host, phrase, provider=None, *, scene_seed=None):
+        if scene_seed is not None and (type(scene_seed) is not int or not 0 <= scene_seed < 2**53):
+            raise ValueError("scene_seed must be an integer between 0 and 2**53 - 1")
         self.root = Path(directory).resolve()
         self.root.mkdir(parents=True, exist_ok=True)
         self.host = host
@@ -37,13 +39,18 @@ class ImageRun:
                        phrase=self.vibe, writer=writer, judge=digest(getattr(provider, "config", None)))
         if path.exists():
             self.identity = read_json(path)
+            if scene_seed is not None and self.identity.get("scene_seed", DEFAULT_SCENE_SEED) != scene_seed:
+                raise ValueError("Image run belongs to another scene seed")
             if any(self.identity.get(k) != v for k, v in binding.items()):
                 raise ValueError("Image run belongs to another phrase, sampler or provider")
             self.grid = self.identity["grid"]
             if digest(self.grid) != self.identity["grid_sha256"]:
                 raise ValueError("Saved image grid changed")
         else:
-            self.grid = author_grid(self.root, self.vibe, writer, provider)
+            if scene_seed is not None:
+                binding["scene_seed"] = scene_seed
+            self.grid = author_grid(self.root, self.vibe, writer, provider,
+                                    seed=binding.get("scene_seed", DEFAULT_SCENE_SEED))
             self.identity = dict(binding, grid=self.grid, grid_sha256=digest(self.grid))
             write_json(path, self.identity)
 

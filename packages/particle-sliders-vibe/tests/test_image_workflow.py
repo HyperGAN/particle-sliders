@@ -78,7 +78,8 @@ def test_continues_after_two_rounds_and_skips_a_broken_first_choice(tmp_path, mo
     assert len(calls) == 1
 
 
-def test_exhausted_collection_authors_fresh_scene_and_relaxes_only_the_effect(tmp_path, monkeypatch):
+@pytest.mark.parametrize("scene_seed", [None, 0])
+def test_exhausted_collection_authors_fresh_scene_and_relaxes_only_the_effect(tmp_path, monkeypatch, scene_seed):
     monkeypatch.setenv("SLIDERS_VIBE_TEACHER_BATCH_SIZE", "1")
     old = {str(i): {"seed": i} for i in range(15)}
     write_json(tmp_path / "teacher-progress.json", {"round": 4, "kept": old, "attempts": []})
@@ -86,6 +87,7 @@ def test_exhausted_collection_authors_fresh_scene_and_relaxes_only_the_effect(tm
     calls = []
 
     def author(root, vibe, writer, provider, *, groups, previous, seed):
+        assert seed == (80000 if scene_seed is None else scene_seed + 9999)
         assert groups == {"teaching": [fresh["id"]]}
         assert previous == [{"id": "old", "neutral": "old composition"}]
         return {"teaching": [fresh]}
@@ -108,6 +110,8 @@ def test_exhausted_collection_authors_fresh_scene_and_relaxes_only_the_effect(tm
     run = SimpleNamespace(root=tmp_path, vibe="moonlight", provider=None, identity={"writer": {}},
                           grid={"teaching": [{"id": "old", "neutral": "old composition"}]},
                           candidates=candidates)
+    if scene_seed is not None:
+        run.identity["scene_seed"] = scene_seed
     result = flow.collect(run)
     assert calls == [0]
     assert result["admission"]["minimum_score"] == 30
@@ -265,7 +269,7 @@ def qualification(tmp_path, monkeypatch):
     grid = {split: [dict(id=f"{label}-{split}", neutral=f"{label} {split}", seed=i)
                     for i, label in enumerate(("z", "a"), 1)]
             for split in ("search", "ranking", "confirmation")}
-    monkeypatch.setattr(image_run, "author_grid", lambda *_: grid)
+    monkeypatch.setattr(image_run, "author_grid", lambda *_, **kw: grid)
 
     def render(prompt, seed, strength):
         rendered.append((prompt, seed, strength))
@@ -555,6 +559,21 @@ def test_image_grid_freezes_writer_and_rejects_cross_split_reuse(tmp_path, monke
     assert [s for s, _ in calls].count("ranking") == 4
     count = len(calls)
     assert ImageRun(tmp_path, host, "fog", provider).identity == run.identity
+    assert len(calls) == count
+    assert "scene_seed" not in run.identity
+    assert ImageRun(tmp_path, host, "fog", provider, scene_seed=70001).identity == run.identity
+    seeded = ImageRun(tmp_path / "seeded", host, "fog", provider, scene_seed=0)
+    assert seeded.identity["scene_seed"] == 0
+    for split in run.grid:
+        assert [r["seed"] - 70001 for r in run.grid[split]] == [r["seed"] for r in seeded.grid[split]]
+    count = len(calls)
+    assert ImageRun(seeded.root, host, "fog", provider, scene_seed=0).identity == seeded.identity
+    assert ImageRun(seeded.root, host, "fog", provider).identity == seeded.identity
+    with pytest.raises(ValueError, match="another scene seed"):
+        ImageRun(seeded.root, host, "fog", provider, scene_seed=1)
+    for invalid in (True, 1.5, -1, 2**53):
+        with pytest.raises(ValueError, match="scene_seed must"):
+            ImageRun(seeded.root, host, "fog", provider, scene_seed=invalid)
     assert len(calls) == count
     provider.config = dict(judge={"model": "changed"})
     with pytest.raises(ValueError, match="provider"):
