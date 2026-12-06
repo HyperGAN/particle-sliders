@@ -714,6 +714,9 @@ Compare arms within a cycle using the listed split and seeds. Diagnostic rows us
 | Uniform and competing spatial mask shares | screen | simplex-mix (stock adversarial) | 2 | — | — | 36.78 | 36.78 |
 | Uniform and competing spatial mask shares | screen | simplex-uniform (stock adversarial) | 2 | — | — | 18.98 | 18.98 |
 | Uniform and competing spatial mask shares | screen | factor-linear (stock adversarial) | 2 | — | — | 29.37 | 29.37 |
+| Signed-caption location across 3000 updates | screen | factor-linear (stock adversarial) | 2 | 65.60 | 56.55 | 35.06 | 52.40 |
+| Signed-caption location across 3000 updates | screen | factor-linear-donor (stock adversarial) | 2 | 55.37 | 51.22 | 17.39 | 41.33 |
+| Signed-caption location across 3000 updates | screen | factor-sparse (stock adversarial) | 2 | 57.30 | 51.85 | 26.27 | 45.14 |
 | Independent caption features for edit strength and location | screen | factor-split (stock adversarial) | 2 | 50.49 | 45.84 | 27.34 | 41.22 |
 | Independent caption features for edit strength and location | screen | factor-linear (stock adversarial) | 2 | 63.29 | 52.53 | 31.81 | 49.21 |
 | Independent caption features for edit strength and location | screen | factor-sparse (stock adversarial) | 2 | 47.32 | 45.05 | 21.43 | 37.93 |
@@ -754,6 +757,7 @@ Signed gate with aligned or permuted quadratic critic. The solution criterion re
 Matched row-column conjunction at 1024 updates. The solution criterion remains unmet.
 Uniform and competing spatial mask shares. Both uniform controls initially failed the connectivity check before an optimizer update. The reruns removed inactive spatial parameters. Initial and corrected source hashes are in the records.
 Uniform and competing spatial mask shares. The solution criterion remains unmet.
+Signed-caption location across 3000 updates. The solution criterion remains unmet.
 Independent caption features for edit strength and location. The solution criterion remains unmet.
 Four frozen caption directions and learned spatial coefficients. The solution criterion remains unmet.
 Native response scale at matched physical noise. The solution criterion remains unmet.
