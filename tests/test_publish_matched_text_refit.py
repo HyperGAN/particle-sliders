@@ -80,3 +80,17 @@ def test_partial_failure_and_verified_fit(tmp_path):
     raw.write_bytes(b"changed")
     with pytest.raises(ValueError, match="digest mismatch"):
         publisher.terminal_record(plan, args)
+
+
+def test_terminal_unverified_studio_completion_is_publishable(tmp_path):
+    plan = registration()
+    job = tmp_path / "job.json"
+    data = dict(id="00000000-0000-4000-8000-000000000001", attempt=2, status="completed",
+                source=plan["source_job"], sha256=plan["request_sha256"], matched_integrity="failed")
+    job.write_text(json.dumps(data))
+    args = argparse.Namespace(job=job, fit_dir=None, panel=None, app_comparison=None, product_report=None)
+    record = publisher.terminal_record(plan, args)
+    assert record["terminal_fit_issue"] == "failed" and "raw_sha256" not in record
+    args.fit_dir = tmp_path / "00000000-0000-4000-8000-000000000002" / "1" / "fit"
+    with pytest.raises(ValueError, match="lineage"):
+        publisher.terminal_record(plan, args)
