@@ -1451,6 +1451,22 @@ Against Paired base, the selected rate’s calibrated gain difference was -34.17
 
 Single gain, 4× led on this slider. Its margin remains sensitive to which held-out scenes are included. [Full paired measurements, scene sensitivity and native training receipts](anima-real-prismatic-scalar-rate-comparison.json)
 
+## Prismatic motion echoes in the selected teachers and held-out images
+
+A single AI reader scored all 32 teacher images in random order before learning their roles. Of 16 positive examples, 5 showed the requested effect clearly and 11 partly. The effect was absent in 16 of the 16 neutral examples. The positive received a higher grade in 16/16 pairs.
+
+The same reader separately graded all 48 confirmation triplets before seeing the recipe labels or judge scores. Each row uses the same sixteen prompts and native OFF images. The midpoint is half of the strength selected on separate search prompts.
+
+| Studio recipe | Full clear | Newly clear from OFF | Stronger from half to full | Weaker from half to full | Unreadable at full | Studio newly clear |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Shipped paired base | 1/16 | 1/16 | 14/16 | 0/16 | 0/16 | 6/16 |
+| Grid-free 2× | 0/16 | 0/16 | 8/16 | 0/16 | 0/16 | 1/16 |
+| Grid-free 4× | 3/16 | 3/16 | 16/16 | 0/16 | 0/16 | 8/16 |
+
+The columns distinguish a visible effect at the endpoint from an effect that gets stronger over the upper half of the dial. The full native ranking and confirmation panel scores retain their registered role in the two-slider decision.
+
+[Blinded notes, image identities, paired comparisons and native weight receipts](anima-prismatic-motion-echoes-blind-effect-reading.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
