@@ -884,6 +884,18 @@ The frozen backbone, targets, calibration scenes and held-out scenes are identic
 
 Each family contributes one fixed backbone. The experiment tests training-seed sensitivity on those two models. [All effect scores, matched input hashes and native RAW receipts](anima-fixed-teachers-training-seeds.json)
 
+## Five unseen conditional U-Nets
+
+Each frozen network received the shipped paired projection base and the grid-free caption generator at 2× and 4×. Every recipe used 448 updates, three effect families and independent calibration and test scenes.
+
+| Recipe | Broad | Caption-dependent | Localized | Calibrated overall | Unit dial |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Shipped paired base | 63.20 | 52.51 | 21.27 | 45.66 | 38.21 |
+| Single gain, 2× | 76.08 | 60.12 | 23.15 | 53.11 | 52.35 |
+| Single gain, 4× | 83.10 | 64.79 | 23.52 | 57.14 | 56.65 |
+
+Single gain, 4× beat both comparators on the registered four-of-five rule. [All paired differences and native receipts](anima-five-fresh-unet-scalar-rates.json) · [Experiment source](https://github.com/HyperGAN/anima-particle-sliders/pull/136)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
