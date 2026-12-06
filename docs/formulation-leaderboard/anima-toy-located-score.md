@@ -1122,6 +1122,21 @@ On Cosmos the training rule gained +1.08 points versus fixed 2× (3/5 backbone w
 
 [Training-field assignments, selected RAWs and measured comparisons](anima-ten-step-training-field-rate.json)
 
+## Two caption edit directions with one field gain
+
+The new generator added 128 trainable values to the grid-free 2× recipe. A neutral caption could change the blend of two shared directions before the frozen network predicted the effect. A control used the same learned architecture but selected the second direction's mixture from an unrelated neutral caption. Each fit still used one scalar gain over the full output field and the same 448 adversarial updates on 16 teacher trajectories.
+
+| Stage | Recipe | Calibrated score | Unit dial | Broad | Context-dependent | Localized |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Development | Original fixed 2× | 51.52 | 47.46 | 72.12 | 60.19 | 22.24 |
+| Development | Original fixed 4× | 50.23 | 49.04 | 73.51 | 59.90 | 17.26 |
+| Development | Two directions, own caption | 50.48 | 46.03 | 70.10 | 59.80 | 21.55 |
+| Development | Two directions, unrelated caption | 51.38 | 47.14 | 71.65 | 60.46 | 22.05 |
+
+The second direction fell short of the registered development threshold.
+
+[Registered comparisons, native weight identities and per-model scores](anima-two-caption-directions.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
