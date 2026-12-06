@@ -1407,6 +1407,50 @@ The confirmation covers two additional Cosmos models and five U-Nets on the same
 
 [Frozen choices, fold errors, exact selected weights and paired effect scores](anima-field-predictability.json)
 
+## Prismatic motion echoes on real Anima
+
+Prismatic motion echoes, thin cyan and magenta afterimages trailing the moving outlines of the subject. Studio used one slider fit per recipe, a shared teacher set and shared judged scenes. All gains are percentage points over each scene’s OFF image.
+
+| Recipe | Selected strength | Half selected gain | Selected gain | Ranking gain | Confirmation gain | GPU | Fit wall time | Studio status |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Paired base | 2.09 | +5.42 | +54.50 | +63.88 | +49.81 | 1 | 2.12 h | completed |
+| Single gain, 2× | 0.727 | +0.12 | +20.33 | +26.50 | +17.25 | 0 | 0.40 h | completed |
+| Single gain, 4× | 1 | +4.46 | +56.75 | +64.00 | +53.12 | 0 | 0.39 h | completed |
+
+The native fit intervals for the base and Single gain, 2× overlapped for 24.3 minutes. Timing runs from the initial RAW to the 448-update RAW.
+
+The native fit intervals for the base and Single gain, 4× overlapped for 23.4 minutes. Timing runs from the initial RAW to the 448-update RAW.
+
+Studio chose each dial on four separate scenes. A structural failure on any one excluded that setting. The ranking screen then needed one working scene out of eight. Confirmation needed eight out of sixteen. These counts come from Studio’s native effect and quality checks.
+
+| Recipe | Selected dial | Structural failures at dial 1 on search scenes | Working on ranking | Working on confirmation | Studio qualification |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Paired base | 2.094 | 0/4 | 7/8 | 9/16 | unmeasured |
+| Single gain, 2× | 0.727 | 1/4 | 2/8 | 2/16 | failed |
+| Single gain, 4× | 1.000 | 0/4 | 2/8 | 4/16 | failed |
+
+The judge defines a score of 0.75 as a clear visible effect. Each reading below uses the calibrated strength.
+
+| Recipe | Became clear from OFF | Effect increased from half to full | Mean half-to-full gain |
+| --- | ---: | ---: | ---: |
+| Paired base | 10/24 | 20/24 | +49.08 |
+| Single gain, 2× | 2/24 | 21/24 | +20.21 |
+| Single gain, 4× | 13/24 | 24/24 | +52.29 |
+
+The paired difference below compares how much additional effect the upper half of each dial produced. Positive values favor the first recipe.
+
+| First recipe minus second | Calibrated difference | Adjusted paired interval | Nominal difference |
+| --- | ---: | --- | ---: |
+| Paired base minus Single gain, 2× | +28.88 | +14.21 to +43.12 | -45.50 |
+| Paired base minus Single gain, 4× | -3.21 | -19.62 to +11.83 | -49.79 |
+| Single gain, 2× minus Single gain, 4× | -32.08 | -48.08 to -14.67 | -4.29 |
+
+The training-only rule selected 2× from 320/320 paired training fields (relative support 0.209). Its score comes from that same Studio fit.
+Against Single gain, 4×, the selected rate’s calibrated gain difference was -36.42 points overall and -35.88 on confirmation.
+Against Paired base, the selected rate’s calibrated gain difference was -34.17 points overall and -32.56 on confirmation.
+
+Single gain, 4× led on this slider. Its margin remains sensitive to which held-out scenes are included. [Full paired measurements, scene sensitivity and native training receipts](anima-real-prismatic-scalar-rate-comparison.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
