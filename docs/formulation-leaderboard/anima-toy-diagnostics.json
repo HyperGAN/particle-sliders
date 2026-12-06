@@ -1,0 +1,829 @@
+{
+  "component_swap": {
+    "scope": "evaluation-only oracle substitutions on the same trained CPU-replayed adapter; separate calibration dial for each case; no candidate credit",
+    "trained_by": "supervised-diagnostic",
+    "native_gpu_score": 28.45598223665766,
+    "weights_sha256": "15d8123efb7de3aa379faaf5dc43662c4bfeb4181576981795679f2fef1bf5cd",
+    "seed": 22003,
+    "dials": {
+      "learned-edit+learned-mask": [
+        1.5
+      ],
+      "teacher-edit+learned-mask": [
+        2.5
+      ],
+      "learned-edit+teacher-mask": [
+        0.75
+      ],
+      "teacher-edit+teacher-mask": [
+        1.0
+      ]
+    },
+    "results": {
+      "training": {
+        "learned-edit+learned-mask": [
+          {
+            "dial": 1.5,
+            "score": 51.83855664343511
+          }
+        ],
+        "teacher-edit+learned-mask": [
+          {
+            "dial": 2.5,
+            "score": 58.59140609522067
+          }
+        ],
+        "learned-edit+teacher-mask": [
+          {
+            "dial": 0.75,
+            "score": 57.686423342252034
+          }
+        ],
+        "teacher-edit+teacher-mask": [
+          {
+            "dial": 1.0,
+            "score": 100.0
+          }
+        ]
+      },
+      "heldout": {
+        "learned-edit+learned-mask": [
+          {
+            "dial": 1.5,
+            "score": 28.426228705080383
+          }
+        ],
+        "teacher-edit+learned-mask": [
+          {
+            "dial": 2.5,
+            "score": 30.236067009461216
+          }
+        ],
+        "learned-edit+teacher-mask": [
+          {
+            "dial": 0.75,
+            "score": 67.47326016764939
+          }
+        ],
+        "teacher-edit+teacher-mask": [
+          {
+            "dial": 1.0,
+            "score": 100.0
+          }
+        ]
+      }
+    }
+  },
+  "critic_gradient": {
+    "scope": "evaluation-only frozen-weight score gradient; the complete adversarial loss also reweights examples and D learns over time",
+    "rows": [
+      {
+        "seed": 9103,
+        "rows": 64,
+        "stage": 650,
+        "field_teacher_edit_rms": 0.03050481082490365,
+        "noise_over_edit_rms": 4.8991372788076095,
+        "target_change_over_edit_rms": 1.4142135624235506,
+        "score_gradient_relative_change": 6.210731895746916e-08,
+        "average_gradient_cosine": 1.0,
+        "max_score_change": 0.00035647302865982056
+      },
+      {
+        "seed": 10331,
+        "rows": 64,
+        "stage": 650,
+        "field_teacher_edit_rms": 0.04629654673946111,
+        "noise_over_edit_rms": 3.196426094993243,
+        "target_change_over_edit_rms": 1.414213564541307,
+        "score_gradient_relative_change": 6.616183933255651e-08,
+        "average_gradient_cosine": 1.0,
+        "max_score_change": 0.00039319321513175964
+      }
+    ]
+  },
+  "legacy_W128_controls": {
+    "protocol": "v1, expanded dial; baseline W128 448",
+    "effects": {
+      "constant": {
+        "9103": 78.00305053493813,
+        "9209": 79.67194273673498,
+        "9323": 71.35601668074554,
+        "9421": 79.20762052000984,
+        "9533": 54.58691463122984,
+        "9643": 78.92025830380663,
+        "9767": 77.3878884138711,
+        "9883": 68.97715593642825
+      },
+      "context": {
+        "9103": 67.12885283947315,
+        "9209": 70.20109263570227,
+        "9323": 66.63635174770423,
+        "9421": 69.45155329637892,
+        "9533": 47.75984540460357,
+        "9643": 69.50309472050895,
+        "9767": 68.88863793798882,
+        "9883": 62.7455493879948
+      },
+      "quadrant": {
+        "9103": 70.16682005074856,
+        "9209": 66.12493889874395,
+        "9323": 65.16145310558247,
+        "9421": 67.68146059701341,
+        "9533": 33.5498055719951,
+        "9643": 66.17466194940485,
+        "9767": 70.87950239137552,
+        "9883": 59.354873975793595
+      }
+    },
+    "mean": 67.06330592786568,
+    "seed_means": [
+      71.76624114171995,
+      71.99932475706039,
+      67.71794051134408,
+      72.1135448044674,
+      45.2988552026095,
+      71.53267165790682,
+      72.38534291441181,
+      63.692526433405554
+    ]
+  },
+  "adversarial_component_swap": {
+    "scope": "evaluation-only oracle substitutions on the same trained CPU-replayed adapter; separate calibration dial for each case; no candidate credit",
+    "trained_by": "stock-unified_v17",
+    "native_gpu_score": 15.835345094510352,
+    "weights_sha256": "fb38c1eabfa00e4dee70af74f9bc652ad311fa560cdfbed242b358ce70f5c50e",
+    "seed": 22003,
+    "dials": {
+      "learned-edit+learned-mask": [
+        7.0
+      ],
+      "teacher-edit+learned-mask": [
+        2.0
+      ],
+      "learned-edit+teacher-mask": [
+        3.0
+      ],
+      "teacher-edit+teacher-mask": [
+        1.0
+      ]
+    },
+    "results": {
+      "training": {
+        "learned-edit+learned-mask": [
+          {
+            "dial": 7.0,
+            "score": 14.75326135471175
+          }
+        ],
+        "teacher-edit+learned-mask": [
+          {
+            "dial": 2.0,
+            "score": 23.435902134622467
+          }
+        ],
+        "learned-edit+teacher-mask": [
+          {
+            "dial": 3.0,
+            "score": 37.569463728691744
+          }
+        ],
+        "teacher-edit+teacher-mask": [
+          {
+            "dial": 1.0,
+            "score": 100.0
+          }
+        ]
+      },
+      "heldout": {
+        "learned-edit+learned-mask": [
+          {
+            "dial": 7.0,
+            "score": 15.558118464164531
+          }
+        ],
+        "teacher-edit+learned-mask": [
+          {
+            "dial": 2.0,
+            "score": 22.378228200644422
+          }
+        ],
+        "learned-edit+teacher-mask": [
+          {
+            "dial": 3.0,
+            "score": 36.00457269509171
+          }
+        ],
+        "teacher-edit+teacher-mask": [
+          {
+            "dial": 1.0,
+            "score": 100.0
+          }
+        ]
+      }
+    }
+  },
+  "first_matched_quadrant": {
+    "dual-spatial": {
+      "effect": "quadrant",
+      "seed": 22003,
+      "score": 15.835345094510352,
+      "training_method": "stock-unified_v17",
+      "steps": 448,
+      "data_sha256": "8f16f7d7f11f83710d8fbb374c9c8c24675487f59dd4c2ae07154b09b1db26ea",
+      "train_norm": {
+        "scale": 1.7910501860405912,
+        "reference": 0.02026168140063776,
+        "actual": 0.020315336409261975
+      },
+      "selected": {
+        "strength": 6.0,
+        "score": 15.835345094510352,
+        "half_inside": 0.2833414754578888,
+        "full_inside": 0.30651421467251533,
+        "half_spill": 0.3990048882874836,
+        "full_spill": 0.41135615609785975,
+        "half_match": 0.4491096611766876,
+        "full_match": 0.4608560156486643,
+        "families": {
+          "single": 18.126758630183424,
+          "two-subject": 14.908567014546009,
+          "wide": 15.859414092280538,
+          "cluttered": 14.44664064103144
+        }
+      },
+      "diagnostics": {
+        "half_selected": {
+          "mean_cosine": 0.24149239686487378,
+          "median_projected_gain": 0.3181523164193829,
+          "median_norm_ratio": 1.360263025039178,
+          "norm_ratio_std": 0.4936050560049876,
+          "norm_ratio_cv": 0.3479325031226971,
+          "per_scene_oracle_gain_score": 88.5907194800819,
+          "nonpositive_fraction": 0.0234375,
+          "target_energy_in_region": 0.9125828457602001,
+          "output_energy_in_region": 0.24807990444739933
+        },
+        "selected": {
+          "mean_cosine": 0.24380987713210114,
+          "median_projected_gain": 0.33748576831895216,
+          "median_norm_ratio": 1.4059081754198295,
+          "norm_ratio_std": 0.6210629700194429,
+          "norm_ratio_cv": 0.41393975337930305,
+          "per_scene_oracle_gain_score": 88.61123594233737,
+          "nonpositive_fraction": 0.0234375,
+          "target_energy_in_region": 0.9693527990621728,
+          "output_energy_in_region": 0.246172169207272
+        },
+        "unit": {
+          "mean_cosine": 0.1919117736368626,
+          "median_projected_gain": 0.07060142571571802,
+          "median_norm_ratio": 0.3850239158519258,
+          "norm_ratio_std": 0.18049823731376222,
+          "norm_ratio_cv": 0.4260036669229311,
+          "per_scene_oracle_gain_score": 86.964813543344,
+          "nonpositive_fraction": 0.0390625,
+          "target_energy_in_region": 0.9693527990621728,
+          "output_energy_in_region": 0.2443825568571026
+        }
+      },
+      "archive": {
+        "raw.engine.json": "c3cb144b5d9af78d326f80001b69c9ad3c40a91b84b8f68aaf5d58ef1e6bf0a1",
+        "raw.safetensors": "fb38c1eabfa00e4dee70af74f9bc652ad311fa560cdfbed242b358ce70f5c50e",
+        "raw.scoped.json": "283ce96a8227434889c5209d70d2954b2e85ff7b34bf711d7327f0e82731b5b4"
+      }
+    },
+    "dual-global": {
+      "effect": "quadrant",
+      "seed": 22003,
+      "score": 15.610169398722874,
+      "training_method": "stock-unified_v17",
+      "steps": 448,
+      "data_sha256": "8f16f7d7f11f83710d8fbb374c9c8c24675487f59dd4c2ae07154b09b1db26ea",
+      "train_norm": {
+        "scale": 1.7910501860405912,
+        "reference": 0.02026168140063776,
+        "actual": 0.020315336409261975
+      },
+      "selected": {
+        "strength": 7.0,
+        "score": 15.610169398722874,
+        "half_inside": 0.3149281414613464,
+        "full_inside": 0.3433992905356942,
+        "half_spill": 0.4510739336171389,
+        "full_spill": 0.4768991167521708,
+        "half_match": 0.396099208137409,
+        "full_match": 0.40204271829794624,
+        "families": {
+          "single": 17.440352222436815,
+          "two-subject": 14.646571999899155,
+          "wide": 15.960902101851747,
+          "cluttered": 14.392851270703778
+        }
+      },
+      "diagnostics": {
+        "half_selected": {
+          "mean_cosine": 0.2401183323700915,
+          "median_projected_gain": 0.3522081752036549,
+          "median_norm_ratio": 1.5173101968426106,
+          "norm_ratio_std": 0.5661347776353253,
+          "norm_ratio_cv": 0.3518387804172011,
+          "per_scene_oracle_gain_score": 89.28789120994763,
+          "nonpositive_fraction": 0.015625,
+          "target_energy_in_region": 0.9125828457602001,
+          "output_energy_in_region": 0.24767909352877443
+        },
+        "selected": {
+          "mean_cosine": 0.243335860714653,
+          "median_projected_gain": 0.381711964034571,
+          "median_norm_ratio": 1.6175248398223814,
+          "norm_ratio_std": 0.7183817850480921,
+          "norm_ratio_cv": 0.4148901048634332,
+          "per_scene_oracle_gain_score": 88.61570946862963,
+          "nonpositive_fraction": 0.0234375,
+          "target_energy_in_region": 0.9693527990621728,
+          "output_energy_in_region": 0.2460471043266329
+        },
+        "unit": {
+          "mean_cosine": 0.18948026570955886,
+          "median_projected_gain": 0.06801346462009816,
+          "median_norm_ratio": 0.3850239158519258,
+          "norm_ratio_std": 0.17629713177730796,
+          "norm_ratio_cv": 0.417183369685842,
+          "per_scene_oracle_gain_score": 86.24814264417256,
+          "nonpositive_fraction": 0.046875,
+          "target_energy_in_region": 0.9693527990621728,
+          "output_energy_in_region": 0.24121624264840272
+        }
+      },
+      "archive": {
+        "raw.engine.json": "ff40b75f36dca04c8471c291394073e175a5b4bad5ba6eb13bcbd9589fe35125",
+        "raw.safetensors": "f2f8232df04e99f0c6383af16541b8920f63398f1bf514ebc3fbb9f36acfc31c",
+        "raw.scoped.json": "6357cf99269f49d5a2060c1fefb6e903dab6321e21b51b999dd9315ec1668045"
+      }
+    }
+  },
+  "numeric_native_reach": {
+    "protocol": "located-effect-transition-v2",
+    "scope": "privileged, untrained numeric precision witness on native adapter entry; fixed dial 1",
+    "rows": [
+      {
+        "seed": 28123,
+        "effects": {
+          "constant": {
+            "dual-spatial": 94.90342320234686,
+            "dual-precast": 100.0,
+            "shared-disp-g": 100.0
+          },
+          "context": {
+            "dual-spatial": 92.97839978803854,
+            "dual-precast": 100.0,
+            "shared-disp-g": 100.0
+          },
+          "quadrant": {
+            "dual-spatial": 94.23934978024542,
+            "dual-precast": 100.0,
+            "shared-disp-g": 100.0
+          }
+        },
+        "means": {
+          "dual-spatial": 94.04039092354361,
+          "dual-precast": 100.0,
+          "shared-disp-g": 100.0
+        }
+      },
+      {
+        "seed": 28229,
+        "effects": {
+          "constant": {
+            "dual-spatial": 95.38906878895673,
+            "dual-precast": 100.0,
+            "shared-disp-g": 100.0
+          },
+          "context": {
+            "dual-spatial": 93.72195344313684,
+            "dual-precast": 100.0,
+            "shared-disp-g": 100.0
+          },
+          "quadrant": {
+            "dual-spatial": 95.31817814821159,
+            "dual-precast": 100.0,
+            "shared-disp-g": 100.0
+          }
+        },
+        "means": {
+          "dual-spatial": 94.80973346010171,
+          "dual-precast": 100.0,
+          "shared-disp-g": 100.0
+        }
+      },
+      {
+        "seed": 28349,
+        "effects": {
+          "constant": {
+            "dual-spatial": 94.13311738155615,
+            "dual-precast": 100.0,
+            "shared-disp-g": 100.0
+          },
+          "context": {
+            "dual-spatial": 92.48517955042344,
+            "dual-precast": 100.0,
+            "shared-disp-g": 100.0
+          },
+          "quadrant": {
+            "dual-spatial": 93.62117839632326,
+            "dual-precast": 100.0,
+            "shared-disp-g": 100.0
+          }
+        },
+        "means": {
+          "dual-spatial": 93.41315844276761,
+          "dual-precast": 100.0,
+          "shared-disp-g": 100.0
+        }
+      }
+    ]
+  },
+  "mask_diagnostic": {
+    "protocol": {
+      "primary": "located-effect-transition-v2",
+      "arms": [
+        "pos-sep-oracle",
+        "pos-sep-mean-oracle"
+      ],
+      "dev": [
+        22003
+      ],
+      "effects": [
+        "quadrant"
+      ],
+      "steps": 512,
+      "training": "supervised diagnostic only",
+      "external_dense_control": "07e5b65af8665fb0da6231e7c89c4643d61ef8111a8be9c0101b9235436465df",
+      "sham_audit_sha256": "292d60fbb45e32513c2755945298567edd15be3a49ff53b5c6d6876c1df62d3e",
+      "rule": "hold >=60; >=20 better than fixed-mean null; teacher-edit+learned-mask >=80; in-region energy >=.8; absolute train-hold gap <12; later GAN also needs passing critic diagnostic",
+      "source": {
+        "research/paired-transfer/effect_trials.py": "341c1d0e1b059b761d91a388efb8e899cf1e8f90ae3fa6e1cb9f9154e9852336",
+        "research/paired-transfer/mask_reachability.py": "09b0447c582334664bc55085ebd8fc190e9609b85e2d81de6e57a0c667a36fe6",
+        "research/paired-transfer/field_component_probe.py": "05a789da0dbc497b48468c82de2052b0c0a329c30f31cbc7dd39562a2536cad0",
+        "research/paired-transfer/located_score.py": "f0e3007c3f56ec364fc25ba88c343ca514b3cb5323c59b3aeb6f7be1fa44b9b3",
+        "research/paired-transfer/located_archive.py": "06ee4d04b84c869aafbbd64fca165bc759269e084bb5d03eadd98e56956e4c95",
+        "lumen_studio/comparison.py": "6e538d6b16491e8e7ffb4efe096697faad9f019648cdd46b8a5eefff69c59b38",
+        "lumen_studio/particles.py": "d8210280e2c4e709c08088dfa311bbe4682e22d2138162cf4763e390fa1f0b43",
+        "lumen_studio_scoped/training.py": "a39e3d5783e7d26ec9e42ee3b1ca8d8ad160b1fc35c6ec35501827b0d348ff91"
+      }
+    },
+    "decision": {
+      "diagnostic": {
+        "pos-sep-oracle": {
+          "score": 18.531881506391944,
+          "inside": 0.26314303809353934,
+          "train": 36.25985812459045,
+          "held": 18.532043928301515,
+          "exact_edit": 24.021958795462425,
+          "exact_mask": 55.81551021261719
+        },
+        "pos-sep-mean-oracle": {
+          "score": 16.641062481857787,
+          "inside": 0.24377803088087147,
+          "train": 33.00027568693573,
+          "held": 16.572946183699543,
+          "exact_edit": 22.51987488407712,
+          "exact_mask": 50.729190630942
+        },
+        "mlp": {
+          "score": 28.45598223665766,
+          "inside": 0.3841188170516181,
+          "train": 51.83855664343511,
+          "held": 28.426228705080383,
+          "exact_edit": 30.236067009461216,
+          "exact_mask": 67.47326016764939
+        }
+      },
+      "mask_eligible_for_adversarial": false,
+      "promoted": null,
+      "solved": false
+    },
+    "review": {
+      "model": "google/gemini-4-neon",
+      "question_sha256": "2276dcd4e0c8ab9adec3d8a4881a5110b4863a683af910ac8301a63a21d998e5",
+      "request_id": "chatcmpl-cd86be54-e5aa-4367-9661-d57cf9bae329",
+      "reported_model": "google/gemini-4-neon",
+      "finish_reason": "stop",
+      "answer_sha256": "512c7035d369c6f245748611e5e7c7b41acd23194304f84f316a0aca131ae9b5"
+    },
+    "swaps": {
+      "pos-sep-mean-oracle-components": {
+        "scope": "evaluation-only oracle substitutions on the same trained adapter replayed on a common device; separate calibration dial for each case; no candidate credit",
+        "device": "cpu",
+        "trained_by": "supervised-diagnostic",
+        "native_gpu_score": 16.641062481857787,
+        "weights_sha256": "54f0da39c099e941eb1c7f95881c4a2a12381fbee68e8b77edc344a26d90eb2e",
+        "seed": 22003,
+        "dials": {
+          "learned-edit+learned-mask": [
+            1.25
+          ],
+          "teacher-edit+learned-mask": [
+            2.0
+          ],
+          "learned-edit+teacher-mask": [
+            0.75
+          ],
+          "teacher-edit+teacher-mask": [
+            1.0
+          ]
+        },
+        "results": {
+          "training": {
+            "learned-edit+learned-mask": [
+              {
+                "dial": 1.25,
+                "score": 33.00027568693573
+              }
+            ],
+            "teacher-edit+learned-mask": [
+              {
+                "dial": 2.0,
+                "score": 23.64120933510177
+              }
+            ],
+            "learned-edit+teacher-mask": [
+              {
+                "dial": 0.75,
+                "score": 50.12957605777533
+              }
+            ],
+            "teacher-edit+teacher-mask": [
+              {
+                "dial": 1.0,
+                "score": 100.0
+              }
+            ]
+          },
+          "heldout": {
+            "learned-edit+learned-mask": [
+              {
+                "dial": 1.25,
+                "score": 16.572946183699543
+              }
+            ],
+            "teacher-edit+learned-mask": [
+              {
+                "dial": 2.0,
+                "score": 22.51987488407712
+              }
+            ],
+            "learned-edit+teacher-mask": [
+              {
+                "dial": 0.75,
+                "score": 50.729190630942
+              }
+            ],
+            "teacher-edit+teacher-mask": [
+              {
+                "dial": 1.0,
+                "score": 100.0
+              }
+            ]
+          }
+        }
+      },
+      "pos-sep-oracle-components": {
+        "scope": "evaluation-only oracle substitutions on the same trained adapter replayed on a common device; separate calibration dial for each case; no candidate credit",
+        "device": "cpu",
+        "trained_by": "supervised-diagnostic",
+        "native_gpu_score": 18.531881506391944,
+        "weights_sha256": "6e4c6d07befd93b8980d2008ea8cbdaabd577ba70fc08cd9485f87dd2fd505c4",
+        "seed": 22003,
+        "dials": {
+          "learned-edit+learned-mask": [
+            1.25
+          ],
+          "teacher-edit+learned-mask": [
+            2.0
+          ],
+          "learned-edit+teacher-mask": [
+            0.75
+          ],
+          "teacher-edit+teacher-mask": [
+            1.0
+          ]
+        },
+        "results": {
+          "training": {
+            "learned-edit+learned-mask": [
+              {
+                "dial": 1.25,
+                "score": 36.25985812459045
+              }
+            ],
+            "teacher-edit+learned-mask": [
+              {
+                "dial": 2.0,
+                "score": 27.58719169664618
+              }
+            ],
+            "learned-edit+teacher-mask": [
+              {
+                "dial": 0.75,
+                "score": 47.87825698149357
+              }
+            ],
+            "teacher-edit+teacher-mask": [
+              {
+                "dial": 1.0,
+                "score": 100.0
+              }
+            ]
+          },
+          "heldout": {
+            "learned-edit+learned-mask": [
+              {
+                "dial": 1.25,
+                "score": 18.532043928301515
+              }
+            ],
+            "teacher-edit+learned-mask": [
+              {
+                "dial": 2.0,
+                "score": 24.021958795462425
+              }
+            ],
+            "learned-edit+teacher-mask": [
+              {
+                "dial": 0.75,
+                "score": 55.81551021261719
+              }
+            ],
+            "teacher-edit+teacher-mask": [
+              {
+                "dial": 1.0,
+                "score": 100.0
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "v1_replay_parity": [
+    {
+      "seed": 9103,
+      "effect": "quadrant",
+      "recipe": "baseline",
+      "old_v1": 70.16682005074856,
+      "replay_v1": 70.16682005074856,
+      "v2": 21.083433461460473,
+      "old_dial": 6.0,
+      "replay_v1_dial": 6.0,
+      "v2_dial": 2.5,
+      "delta_v1": 0.0,
+      "data_sha256": "f5106f40fa0cca0769be1820977bcfb73e119726f80f41567ee873e418d6caad",
+      "replay_RAW": "830dfd47cecc37a8fe0b78635a724569a7d1a4e9fe85a58bf2cc1bdfb4bd9df5"
+    },
+    {
+      "seed": 9103,
+      "effect": "quadrant",
+      "recipe": "pos-seq",
+      "old_v1": 70.12156722906302,
+      "replay_v1": 70.12156722906302,
+      "v2": 21.106659564896084,
+      "old_dial": 6.0,
+      "replay_v1_dial": 6.0,
+      "v2_dial": 2.5,
+      "delta_v1": 0.0,
+      "data_sha256": "f5106f40fa0cca0769be1820977bcfb73e119726f80f41567ee873e418d6caad",
+      "replay_RAW": "69bdf1e20dc680e87b5ecf394ecd6c41930e24e1b538fb33ad1ec3835d641cc0"
+    },
+    {
+      "seed": 10331,
+      "effect": "quadrant",
+      "recipe": "baseline",
+      "old_v1": 67.76432816558619,
+      "replay_v1": 67.76432816558619,
+      "v2": 20.75528907019543,
+      "old_dial": 8.0,
+      "replay_v1_dial": 8.0,
+      "v2_dial": 3.0,
+      "delta_v1": 0.0,
+      "data_sha256": "b11b1f9c32024696af98c8a1f60d4bc6fd0ccf485bcab22d97721deb180f9492",
+      "replay_RAW": "5a5817ccae2e4d0d14c43695d57a87ef625668e54bf73d3c9502159087725728"
+    }
+  ],
+  "quadrant_information_from_training_pairs": {
+    "scope": "quadrant information diagnostic; training uses observed field changes; evaluation supplies the exact edit at dial 1",
+    "source_sha256": "6996a441794d4f643dbcd95ffa20afc9c5d903a659463d11068715fd1df8cd15",
+    "rows": [
+      {
+        "seed": 32443,
+        "observed_nonzero_sites_per_training_row": [
+          4.0
+        ],
+        "methods": {
+          "paired-fields": {
+            "depth": 2,
+            "cv_missed_sites_by_depth": [
+              240,
+              24,
+              24,
+              24
+            ],
+            "exact_masks": 127,
+            "scenes": 128,
+            "heldout_site_accuracy": 0.99609375,
+            "score_with_privileged_edit": 99.22171649439989
+          },
+          "unrelated-fields": {
+            "depth": 1,
+            "cv_missed_sites_by_depth": [
+              300,
+              336,
+              380,
+              396
+            ],
+            "exact_masks": 3,
+            "scenes": 128,
+            "heldout_site_accuracy": 0.7265625,
+            "score_with_privileged_edit": 2.3902479575002955
+          }
+        }
+      },
+      {
+        "seed": 32531,
+        "observed_nonzero_sites_per_training_row": [
+          4.0
+        ],
+        "methods": {
+          "paired-fields": {
+            "depth": 2,
+            "cv_missed_sites_by_depth": [
+              304,
+              8,
+              8,
+              8
+            ],
+            "exact_masks": 126,
+            "scenes": 128,
+            "heldout_site_accuracy": 0.9921875,
+            "score_with_privileged_edit": 98.44305207126416
+          },
+          "unrelated-fields": {
+            "depth": 1,
+            "cv_missed_sites_by_depth": [
+              320,
+              332,
+              392,
+              384
+            ],
+            "exact_masks": 1,
+            "scenes": 128,
+            "heldout_site_accuracy": 0.73046875,
+            "score_with_privileged_edit": 0.7942931446952111
+          }
+        }
+      },
+      {
+        "seed": 32647,
+        "observed_nonzero_sites_per_training_row": [
+          4.0
+        ],
+        "methods": {
+          "paired-fields": {
+            "depth": 2,
+            "cv_missed_sites_by_depth": [
+              176,
+              32,
+              32,
+              32
+            ],
+            "exact_masks": 127,
+            "scenes": 128,
+            "heldout_site_accuracy": 0.99609375,
+            "score_with_privileged_edit": 99.21914365765679
+          },
+          "unrelated-fields": {
+            "depth": 1,
+            "cv_missed_sites_by_depth": [
+              296,
+              348,
+              340,
+              344
+            ],
+            "exact_masks": 22,
+            "scenes": 128,
+            "heldout_site_accuracy": 0.677734375,
+            "score_with_privileged_edit": 17.30350921116876
+          }
+        }
+      }
+    ]
+  },
+  "learned_leaf_design_receipt": {
+    "model": "google/gemini-4-neon",
+    "question_sha256": "6cee2a8aec51be02fa51bae5d1134fbcc31254d4f8951bdfb9515a505ff696e8",
+    "request_id": "chatcmpl-e80b3b13-78b0-4243-bb15-00017114c2af",
+    "reported_model": "google/gemini-4-neon",
+    "finish_reason": "stop",
+    "answer_sha256": "8d034fae17d475d7a37f4567192550d278d109ba96c6060a84bc7ef3d905683d"
+  }
+}

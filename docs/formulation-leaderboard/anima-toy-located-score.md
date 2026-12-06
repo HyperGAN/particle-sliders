@@ -19,3 +19,37 @@ The audit used three frozen-model seeds (17027, 17137 and 17257) before ranking 
 The new candidate is a learned neutral-caption residual before frozen attention. Its direct control has the same position-aware generator branches. A third arm is the existing W128 paired-cycle28 baseline. Every arm receives 448 stock adversarial updates. The predeclared toy solution requires a confirmed mean of at least 95 on five additional seeds. Model weights and both sets of dial readings are saved for each fit. No trained model has cleared this benchmark.
 
 [Audit measurements by seed and effect](anima-toy-located-score.json) · [Training and evaluation implementation](https://github.com/HyperGAN/anima-particle-sliders/pull/77)
+
+
+## Where the first dual-field fit lost effect strength
+
+This diagnostic trained a caption editor and a spatial mask on paired training fields for 512 supervised updates. It used one development seed. The evaluator then substituted the exact teacher edit, the exact mask, or both. Each combination chose its own dial on calibration scenes. The intact model scored 28.46 on GPU and 28.43 when replayed on CPU.
+
+| Caption edit | Where it was applied | Training scenes | Held-out scenes |
+|---|---|---:|---:|
+| Learned | Learned mask | 51.84 | 28.43 |
+| Exact teacher | Learned mask | 58.59 | 30.24 |
+| Learned | Exact mask | 57.69 | 67.47 |
+| Exact teacher | Exact mask | 100.00 | 100.00 |
+
+On this seed, supplying the correct location recovered 39 points on unseen scenes. Even with that location supplied, the learned caption edit had room to improve. The full solution criterion requires adversarial training and five independent seeds.
+
+The 448-update **stock adversarial** fit of the same dual-field architecture scored **15.84** on the held-out quadrant task on this seed. Its matched global control scored **15.61**. Both put **24.6%** of their edit energy in the requested region, which covers 25% of the field. Replaying its RAW on CPU scored 15.56. Substituting the teacher edit alone gave 22.38, the teacher mask alone gave 36.00, and both gave 100. The location caused the larger loss in both training methods. The adversarial fit also learned a weaker caption edit. This is one effect on one seed. [Architecture and matched controls](https://github.com/HyperGAN/anima-particle-sliders/pull/78)
+
+The baseline paired critic also showed a structural limitation. Holding the generated field, neutral and noise fixed while shifting the desired edit by two columns gave the same score-gradient direction on two seeds (cosine 1.0000). The full generator loss can still reweight examples, and the discriminator learns from targets over time. A new comparison tests whether a learned interaction with each local reference can steer the field in the required direction. [Critic comparison](https://github.com/HyperGAN/anima-particle-sliders/pull/79)
+
+The historical W128 baseline scored 67.06 across eight new backbones on version 1. That figure belongs to the earlier score. [Component readings, derivative counterfactual and legacy seed data](anima-toy-diagnostics.json)
+
+## Numerical reach of the caption-edit path
+
+With the exact teacher edit and spatial field supplied to the evaluator, applying that edit to an already-rounded BF16 neutral caption scored 94.04, 94.81 and 93.41 on three independent seeds. Applying the same edit before the frozen transformer's input cast scored 100 on each seed. Both variants ran through the actual adapter prediction entry point with the same teacher fields, dial and score. This isolates a numerical gap in the earlier generator path. The corrected path is used in a new stock-adversarial study of a learned shared caption displacement. [Implementation and native witness](https://github.com/HyperGAN/anima-particle-sliders/pull/81)
+
+On quadrant seeds 9103 and 10331, fresh W128 replays reproduced the historical v1 scores and selected dials exactly. With the spatially sensitive v2 score and a newly calibrated dial, the same trained replays scored 21.08 and 20.76. This comparison isolates the scoring protocol from retraining variability on these two fixtures.
+
+## Smaller spatial-mask diagnostic
+
+The order-aware separable mask scored 18.53 on unseen quadrant scenes. Its equal-parameter training-mean control scored 16.64, and the earlier dense mask reached 28.46. All three used the same seed, training scenes and 512 supervised updates. The separable mask put 26.3% of its edit energy inside the intended quadrant. In its evaluation-only component swap, supplying the exact teacher edit gave 24.02 and supplying the exact mask gave 55.82. This configuration missed the predeclared 60-point diagnostic gate. [Matched diagnostic implementation](https://github.com/HyperGAN/anima-particle-sliders/pull/80)
+
+## Can the training scenes teach the location?
+
+A decision tree learned from the four neutral caption tokens and the observed changes in 64 pairs of training fields. It chose its depth by cross-validation on those training scenes. Across three independent backbones it placed the edit in the exact region on **380 of 384** held-out scenes. Reassigning the same training fields to unrelated neutral captions recovered **26 of 384**. Given the exact caption edit at evaluation, its quadrant scores were **99.22, 98.44 and 99.22**. The evidence isolates the location signal. The adversarial model must learn the edit and its location together. [Reproducible diagnostic and the learned routing experiment](https://github.com/HyperGAN/anima-particle-sliders/pull/83)
