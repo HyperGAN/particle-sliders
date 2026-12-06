@@ -101,6 +101,108 @@
           }
         }
       }
+    },
+    "46411": {
+      "factor-linear": {
+        "score": 28.738599050079237,
+        "energy": 0.4155390202274499,
+        "mask_swap": {
+          "intact": 28.738599050079237,
+          "permuted": 21.193070186770946,
+          "drop": 7.5455288633082915,
+          "scenes": 128
+        },
+        "archive": {
+          "critic.safetensors": "c2a16a18afa9ad5b51a13bff15622a88014e2599c831d00e00aaf97d2b5c4edb",
+          "raw.engine.json": "0aca6f6e0489e6c16bb59f859cae9bd68e9879b6bd27382b2e58d2d90f312922",
+          "raw.safetensors": "517a99ad3b0e837d7f5837a5b143042ff550e3a9bb862313bcb1d9cf84ef91ff",
+          "raw.scoped.json": "50f5d181be5f3f8dc7015dd63be99225bbe85d6d7c93d0ff8f46fe868c8ac1d6"
+        },
+        "replay": {
+          "recipe": "factor-linear",
+          "seed": 46411,
+          "effect": "quadrant",
+          "dial": 3.0,
+          "raw": "517a99ad3b0e837d7f5837a5b143042ff550e3a9bb862313bcb1d9cf84ef91ff",
+          "receipt": "62e18b95f48e485430d1e77b8432a7ed7e0d2bec37afff8a59a85e107e5bc40e",
+          "rows": {
+            "intact": {
+              "score": 28.738599050079237,
+              "permuted": 21.193070186770946,
+              "correct_quadrants": 107,
+              "n": 128
+            },
+            "mask": {
+              "score": 28.738599050079237,
+              "permuted": 21.193070186770946,
+              "correct_quadrants": 107,
+              "n": 128
+            },
+            "gain": {
+              "score": 28.738599050079237,
+              "permuted": 21.193070186770946,
+              "correct_quadrants": 107,
+              "n": 128
+            },
+            "both": {
+              "score": 28.738599050079237,
+              "permuted": 21.193070186770946,
+              "correct_quadrants": 107,
+              "n": 128
+            }
+          }
+        }
+      },
+      "factor-sparse": {
+        "score": 20.89068676828832,
+        "energy": 0.2806063836752074,
+        "mask_swap": {
+          "intact": 20.89068676828832,
+          "permuted": 19.690439637751098,
+          "drop": 1.200247130537221,
+          "scenes": 128
+        },
+        "archive": {
+          "critic.safetensors": "143ed77a1e3dcbc297abead30f33ec2707bdc24a9696a1fb7ddefe5708b028fa",
+          "raw.engine.json": "4aeba28972d2c3ebb7d0ef6985d5455dfc10ac8ec8b9902d4fb59b889633af52",
+          "raw.safetensors": "ecae2bc3de5a26028c5dd18c31ff351285b5ba5c654a5de07969025bbfd9fe76",
+          "raw.scoped.json": "ac30fd8167601a9afb756bef8cbb8a5e6af492a3f50c6cabc21d8f35d874b117"
+        },
+        "replay": {
+          "recipe": "factor-sparse",
+          "seed": 46411,
+          "effect": "quadrant",
+          "dial": 2.5,
+          "raw": "ecae2bc3de5a26028c5dd18c31ff351285b5ba5c654a5de07969025bbfd9fe76",
+          "receipt": "100a84abb9e0c27e5bc6afe652d0a636e856e515a8a46611c070c279516710fc",
+          "rows": {
+            "intact": {
+              "score": 20.89068676828832,
+              "permuted": 19.690439637751098,
+              "correct_quadrants": 51,
+              "n": 128
+            },
+            "mask": {
+              "score": 21.88604214678255,
+              "permuted": 20.3574176876501,
+              "correct_quadrants": 78,
+              "n": 128
+            },
+            "gain": {
+              "score": 20.935684048661983,
+              "permuted": 19.74276002902539,
+              "correct_quadrants": 51,
+              "n": 128
+            },
+            "both": {
+              "score": 21.746329714645405,
+              "permuted": 20.097948082215908,
+              "correct_quadrants": 78,
+              "n": 128
+            }
+          }
+        }
+      }
     }
   },
   "matched_unit_fits": {
