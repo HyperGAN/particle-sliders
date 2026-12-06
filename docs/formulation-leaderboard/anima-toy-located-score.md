@@ -581,6 +581,29 @@ Prismatic motion echoes calls for thin cyan and magenta afterimages along moving
 
 The primary reading is the effect gained over OFF on held-out scenes at the independently calibrated strength. Promotion requires a positive adjusted scene interval and positive confirmation differences at calibrated and nominal strength on both effects. At each effect, the challenger must produce a newly clear transition on at least one scene and match or exceed the base’s clear-transition count. Qualifying policies are ordered by average gain over the base, giving each effect equal weight. [Registration and exact native profiles](anima-two-slider-trial-registration.json)
 
+## Generator learning rate on the grid-free slider (full study)
+
+The single-gain arms used generator learning rates of 0.00075, 0.0015 and 0.003. Each native optimizer used 0.009 for the critic and 0.03 for the particle prior. The comparison holds the training fields, initialization, schedule and batch size fixed across the three rates.
+
+| Split | Recipe | Mean held-out effect-transition score |
+| --- | --- | ---: |
+| 48 development updates | Single gain, 1× | 16.65 |
+| 48 development updates | Single gain, 2× | 30.00 |
+| 48 development updates | Single gain, 4× | 38.16 |
+| 48 development updates | Caption with grid | 16.69 |
+| 48 development updates | Paired product base | 38.76 |
+| 448 development updates | Single gain, 1× | 43.47 |
+| 448 development updates | Single gain, 2× | 51.75 |
+| 448 development updates | Single gain, 4× | 51.20 |
+| 448 development updates | Caption with grid | 43.59 |
+| 448 development updates | Paired product base | 39.38 |
+| 448 fresh-backbone updates | Single gain, 2× | 51.12 |
+| 448 fresh-backbone updates | Single gain, 1× | 44.41 |
+| 448 fresh-backbone updates | Caption with grid | 44.42 |
+| 448 fresh-backbone updates | Paired product base | 40.05 |
+
+No faster generator rate cleared the predeclared toy qualification. [Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/127) · [Native receipts and qualification rules](anima-toy-grid-free-generator-rates-complete.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
