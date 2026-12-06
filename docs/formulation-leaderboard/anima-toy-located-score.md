@@ -677,6 +677,19 @@ The replay measures how much of the teacher’s additional change each slider ge
 
 At calibrated strength, mean scene-relative error in the added change was 1.130 for the base and 0.980 for the scalar. The localized task remained the weakest for both. These are descriptive measurements on the previously reported toy endpoints. Scene counts within a shared backbone do not constitute independent training replications. [Per-scene replay](anima-toy-half-to-full-confirmation.json) · [Replay source](https://github.com/HyperGAN/anima-particle-sliders/pull/137)
 
+## Stained-glass Irises on both 448-update Studio checkpoints
+
+The paired V2 base and the earlier caption generator with a learned grid used identical teachers, OFF images, and held-out scenes. Each fit selected its strength on separate calibration scenes. These measurements read the native RAW before packaging.
+
+| Recipe | Selected strength | Half gain | Full gain | Ranking gain | Confirmation gain | Became clear from OFF | Stronger from half to full |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Shipped paired base | 1.91 | +4.21 | +33.54 | +33.88 | +33.38 | 0/24 | 21/24 |
+| Earlier caption grid, 1× | 1 | +1.08 | +2.12 | -0.25 | +3.31 | 0/24 | 14/24 |
+
+On the 16 training fields at unit strength the paired base recovered 31.3% of the teacher edit and the earlier grid recovered 22.6%. On the two watched preview scenes, the final unit-dial gains were +2.50 and +8.00 points, respectively. The table uses the separate full held-out panels.
+
+Gains are percentage points on Studio’s question about jewel-colored panes and fine leading in the irises. The clear threshold is the judge’s existing 0.75 anchor. [Native measurements and dose details](anima-iris-full-effect-transition.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
