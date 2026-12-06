@@ -40,6 +40,7 @@ class TextBackend:
     writer_model_env: str
     dual_gpu_limits: TextGpuLimits | None = None
     formulation_targets: tuple[str, ...] | None = None
+    formulation_target_history: tuple[tuple[str, ...], ...] = ()
 
 
 def available_text_backends():
