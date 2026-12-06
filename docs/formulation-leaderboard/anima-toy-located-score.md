@@ -1455,7 +1455,7 @@ Single gain, 4× led on this slider. Its margin remains sensitive to which held-
 
 A single AI reader scored all 32 teacher images in random order before learning their roles. Of 16 positive examples, 5 showed the requested effect clearly and 11 partly. The effect was absent in 16 of the 16 neutral examples. The positive received a higher grade in 16/16 pairs.
 
-The same reader separately graded all 48 confirmation triplets before seeing the recipe labels or judge scores. Each row uses the same sixteen prompts and native OFF images. The midpoint is half of the strength selected on separate search prompts.
+The same reader had already seen aggregate Studio scores for the two challengers. The 48 triplets were randomized, with each triplet’s recipe and individual judge scores hidden until the readings were locked. Each row uses the same sixteen prompts and native OFF images. The midpoint is half of the strength selected on separate search prompts.
 
 | Studio recipe | Full clear | Newly clear from OFF | Stronger from half to full | Weaker from half to full | Unreadable at full | Studio newly clear |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
