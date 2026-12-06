@@ -1,0 +1,1218 @@
+{
+  "studies": {
+    "Prismatic motion echoes": {
+      "arms": {
+        "base": {
+          "job": "aac7225a-9b81-4ed1-af4f-b43e5af5a913",
+          "gpu": 1,
+          "initial": {
+            "step": 0,
+            "raw_sha256": "e444ef56ec1db95b76d0290c593dd8ced804e520c9e604f874d93444c762ac0f",
+            "full_sha256": "9d000eecf08dd4003de4b63ac0188a0b4cee7fb8cbb9451ae22fe571a2cbd6c7",
+            "format": "anima-turbo-dperpos-particles-v1",
+            "generator": {
+              "alpha": 8,
+              "branch_width": 96,
+              "particle_dim": 4,
+              "particles": 256,
+              "rank": 16,
+              "router_width": 16,
+              "targets": [
+                "to_q",
+                "to_k",
+                "to_v",
+                "to_out.0"
+              ]
+            },
+            "projection_count": 224,
+            "critic_matrices": {
+              "enc.0": [
+                128,
+                32
+              ],
+              "enc.2": [
+                128,
+                128
+              ],
+              "enc.4": [
+                1,
+                128
+              ]
+            },
+            "geometry": {
+              "branch_width": 96,
+              "condition": "target-neutral",
+              "critic": "paired-form-mlp",
+              "critic_width": 128,
+              "hidden_layers": 2,
+              "particles": 256,
+              "per_position": true,
+              "rank": 16,
+              "spectral_norm": true
+            },
+            "sigma": 0.15,
+            "optimizer_rates": {
+              "g": 0.00075,
+              "prior": 0.03,
+              "d": 0.009
+            },
+            "training_rows": 320,
+            "engine_row_sha256": "87566420bf81093356f3713ff8dff8d143a045a5671c51df57d36381fa7b24ab",
+            "model_sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f",
+            "source": {
+              "core": "53bb63a263b1b568dcb318c621a8693f8852ce19",
+              "particlegan": "0.16.2"
+            },
+            "engine_source_profile": "release-0.16.2",
+            "engine_legacy_version_field": "0.16.0",
+            "source_signature": "39a1e7832f3d10abc76fab39801fdc19465b734c084875721a6256b7f4ef6a81",
+            "public_objective": "g_adv+public_prior;d_adv+public_penalty",
+            "teacher": "6c295091f8a0f7ce2283e8eefd4bfc56745da87cd34b5a8778efa6f43d60c996",
+            "job": "aac7225a-9b81-4ed1-af4f-b43e5af5a913",
+            "role": "base",
+            "inputs": "1a68804844620e1fafea5f13fb5ccaa46b05f9696667e8b7d4ad91fff6d03bb3"
+          },
+          "final": {
+            "step": 448,
+            "raw_sha256": "4ffeca3ef1087c703487f2b935b1ba5b5dee6fae55803a145776e1517edc51f8",
+            "full_sha256": "e6538b3f013ae5f9c59b0dd6b2b84a17f794ad0e15230f3d8e582cae9bee7834",
+            "format": "anima-turbo-dperpos-particles-v1",
+            "generator": {
+              "alpha": 8,
+              "branch_width": 96,
+              "particle_dim": 4,
+              "particles": 256,
+              "rank": 16,
+              "router_width": 16,
+              "targets": [
+                "to_q",
+                "to_k",
+                "to_v",
+                "to_out.0"
+              ]
+            },
+            "projection_count": 224,
+            "critic_matrices": {
+              "enc.0": [
+                128,
+                32
+              ],
+              "enc.2": [
+                128,
+                128
+              ],
+              "enc.4": [
+                1,
+                128
+              ]
+            },
+            "geometry": {
+              "branch_width": 96,
+              "condition": "target-neutral",
+              "critic": "paired-form-mlp",
+              "critic_width": 128,
+              "hidden_layers": 2,
+              "particles": 256,
+              "per_position": true,
+              "rank": 16,
+              "spectral_norm": true
+            },
+            "sigma": 0.15,
+            "optimizer_rates": {
+              "g": 0.00075,
+              "prior": 0.03,
+              "d": 0.009
+            },
+            "training_rows": 320,
+            "engine_row_sha256": "87566420bf81093356f3713ff8dff8d143a045a5671c51df57d36381fa7b24ab",
+            "model_sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f",
+            "source": {
+              "core": "53bb63a263b1b568dcb318c621a8693f8852ce19",
+              "particlegan": "0.16.2"
+            },
+            "engine_source_profile": "release-0.16.2",
+            "engine_legacy_version_field": "0.16.0",
+            "source_signature": "39a1e7832f3d10abc76fab39801fdc19465b734c084875721a6256b7f4ef6a81",
+            "public_objective": "g_adv+public_prior;d_adv+public_penalty",
+            "teacher": "6c295091f8a0f7ce2283e8eefd4bfc56745da87cd34b5a8778efa6f43d60c996",
+            "job": "aac7225a-9b81-4ed1-af4f-b43e5af5a913",
+            "role": "base",
+            "inputs": "1a68804844620e1fafea5f13fb5ccaa46b05f9696667e8b7d4ad91fff6d03bb3"
+          },
+          "times": {
+            "first": 1796565275.9127645,
+            "last": 1796572894.6697097,
+            "wall_seconds": 7618.756945133209,
+            "within_attempt_seconds": 7618.756945133209,
+            "between_attempt_seconds": 0.0,
+            "attempts": [
+              {
+                "attempt": "4210f0b5877d421e99ecfb29213fdc74",
+                "first_update": 1,
+                "last_update": 448,
+                "begin": 1796565275.9127645,
+                "end": 1796572894.6697097,
+                "span_seconds": 7618.756945133209
+              }
+            ]
+          },
+          "parameters": {
+            "generator": 18932608,
+            "critic": 20865,
+            "raw_bytes": 76140848
+          },
+          "delivery": {
+            "checked": "2026-12-06T16:18:37.671999+00:00",
+            "files": {
+              "slider_safetensors": {
+                "sha256": "4ffeca3ef1087c703487f2b935b1ba5b5dee6fae55803a145776e1517edc51f8",
+                "bytes": 76140848
+              },
+              "distilled_lora": {
+                "sha256": "420cb26c1a4cba43d7c0c24c4209f1ca24402bb0d5b32cc1fe17d3a0d06ab755",
+                "bytes": 27609176
+              },
+              "anima_package": {
+                "sha256": "ba47e62af796790449638c98017e31f1c59bd53d1084e48ee4f637aacadcb467",
+                "bytes": 106293310
+              },
+              "off": {
+                "sha256": "29f87f98181184c6ca36b7ae3ac8e349993ebc6f6afb233bd2e8716915fd66d7",
+                "bytes": 317522
+              },
+              "particle": {
+                "sha256": "90894e603d37214b5fcddfb7535ebf0ef68f0fe390bfe9ad27e2a3b1c732d36f",
+                "bytes": 331197
+              },
+              "regular": {
+                "sha256": "45ffe8919043d388267afc3e05aa5d687326120423e2046eaa795a7c9dc93569",
+                "bytes": 314696
+              }
+            },
+            "distillation": {
+              "fit_scenes": 12,
+              "strength_scenes": 4,
+              "method": "routed ridge and full-denoiser calibration",
+              "chosen": "ridge",
+              "selected_relative_velocity_mse": 0.3224129461125893,
+              "teacher_strength": 2.09375
+            }
+          }
+        },
+        "scalar-2x": {
+          "job": "4598a95b-bb99-418e-941a-96d505e8c711",
+          "gpu": 0,
+          "initial": {
+            "step": 0,
+            "raw_sha256": "ec5ba2e5f0100367d835580bcd20e0e5a2804306395609f57e3cb9d2a605fb57",
+            "full_sha256": "81705e22eb7fd804fa47f74bd0ff375c591c1013cb17d1af2701e9b80069e202",
+            "format": "anima-turbo-shared-caption-scalar-v1",
+            "generator": {
+              "alpha": 8,
+              "branch_width": 96,
+              "caption_bins": 4,
+              "caption_width": 1024,
+              "generator": "caption-scalar-gain",
+              "particle_dim": 4,
+              "particles": 256,
+              "rank": 16,
+              "router_width": 16,
+              "targets": []
+            },
+            "projection_count": 1,
+            "critic_matrices": {
+              "self_term": [
+                16,
+                16
+              ],
+              "cross_term": [
+                16,
+                16
+              ]
+            },
+            "geometry": {
+              "branch_width": 96,
+              "condition": "target-neutral",
+              "coordinate_mode": "edit-quadratic",
+              "critic": "per-site-quadratic",
+              "critic_width": 16,
+              "feature_scale": 0.25582446867499625,
+              "field_gain": "one-learned-scalar",
+              "generator": "shared-caption-displacement",
+              "hidden_layers": 0,
+              "particles": 256,
+              "per_position": true,
+              "rank": 16,
+              "response_scale": 1.0,
+              "sigma_rule": "training-edit-rms",
+              "spatial_mask": false,
+              "spectral_norm": true,
+              "training_edit_rms": 0.18089521659353536
+            },
+            "sigma": 0.18089521659353536,
+            "optimizer_rates": {
+              "g": 0.0015,
+              "prior": 0.03,
+              "d": 0.009
+            },
+            "training_rows": 320,
+            "engine_row_sha256": "87566420bf81093356f3713ff8dff8d143a045a5671c51df57d36381fa7b24ab",
+            "model_sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f",
+            "source": {
+              "core": "53bb63a263b1b568dcb318c621a8693f8852ce19",
+              "particlegan": "0.16.2"
+            },
+            "engine_source_profile": "release-0.16.2",
+            "engine_legacy_version_field": "0.16.0",
+            "source_signature": "39a1e7832f3d10abc76fab39801fdc19465b734c084875721a6256b7f4ef6a81",
+            "public_objective": "g_adv+public_prior;d_adv+public_penalty",
+            "teacher": "6c295091f8a0f7ce2283e8eefd4bfc56745da87cd34b5a8778efa6f43d60c996",
+            "job": "4598a95b-bb99-418e-941a-96d505e8c711",
+            "role": "scalar-2x",
+            "inputs": "1a68804844620e1fafea5f13fb5ccaa46b05f9696667e8b7d4ad91fff6d03bb3"
+          },
+          "final": {
+            "step": 448,
+            "raw_sha256": "b2b4f891cc7cb62ae08da721e2b615dc98b550fd1423ceadfa40f7a60e139e99",
+            "full_sha256": "92d3ce7326a18cba478e84541e3986ccfd055e65319ecf832e3c431134a3d871",
+            "format": "anima-turbo-shared-caption-scalar-v1",
+            "generator": {
+              "alpha": 8,
+              "branch_width": 96,
+              "caption_bins": 4,
+              "caption_width": 1024,
+              "generator": "caption-scalar-gain",
+              "particle_dim": 4,
+              "particles": 256,
+              "rank": 16,
+              "router_width": 16,
+              "targets": []
+            },
+            "projection_count": 1,
+            "critic_matrices": {
+              "self_term": [
+                16,
+                16
+              ],
+              "cross_term": [
+                16,
+                16
+              ]
+            },
+            "geometry": {
+              "branch_width": 96,
+              "condition": "target-neutral",
+              "coordinate_mode": "edit-quadratic",
+              "critic": "per-site-quadratic",
+              "critic_width": 16,
+              "feature_scale": 0.25582446867499625,
+              "field_gain": "one-learned-scalar",
+              "generator": "shared-caption-displacement",
+              "hidden_layers": 0,
+              "particles": 256,
+              "per_position": true,
+              "rank": 16,
+              "response_scale": 1.0,
+              "sigma_rule": "training-edit-rms",
+              "spatial_mask": false,
+              "spectral_norm": true,
+              "training_edit_rms": 0.18089521659353536
+            },
+            "sigma": 0.18089521659353536,
+            "optimizer_rates": {
+              "g": 0.0015,
+              "prior": 0.03,
+              "d": 0.009
+            },
+            "training_rows": 320,
+            "engine_row_sha256": "87566420bf81093356f3713ff8dff8d143a045a5671c51df57d36381fa7b24ab",
+            "model_sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f",
+            "source": {
+              "core": "53bb63a263b1b568dcb318c621a8693f8852ce19",
+              "particlegan": "0.16.2"
+            },
+            "engine_source_profile": "release-0.16.2",
+            "engine_legacy_version_field": "0.16.0",
+            "source_signature": "39a1e7832f3d10abc76fab39801fdc19465b734c084875721a6256b7f4ef6a81",
+            "public_objective": "g_adv+public_prior;d_adv+public_penalty",
+            "teacher": "6c295091f8a0f7ce2283e8eefd4bfc56745da87cd34b5a8778efa6f43d60c996",
+            "job": "4598a95b-bb99-418e-941a-96d505e8c711",
+            "role": "scalar-2x",
+            "inputs": "1a68804844620e1fafea5f13fb5ccaa46b05f9696667e8b7d4ad91fff6d03bb3"
+          },
+          "times": {
+            "first": 1796565273.5787742,
+            "last": 1796566731.2742047,
+            "wall_seconds": 1457.6954305171967,
+            "within_attempt_seconds": 1457.6954305171967,
+            "between_attempt_seconds": 0.0,
+            "attempts": [
+              {
+                "attempt": "977480a9f31040b9860f629e9fc411a3",
+                "first_update": 1,
+                "last_update": 448,
+                "begin": 1796565273.5787742,
+                "end": 1796566731.2742047,
+                "span_seconds": 1457.6954305171967
+              }
+            ]
+          },
+          "parameters": {
+            "generator": 224838,
+            "critic": 530,
+            "raw_bytes": 919080
+          },
+          "delivery": {
+            "checked": "2026-12-06T14:32:30.511304+00:00",
+            "files": {
+              "slider_safetensors": {
+                "sha256": "b2b4f891cc7cb62ae08da721e2b615dc98b550fd1423ceadfa40f7a60e139e99",
+                "bytes": 919080
+              },
+              "distilled_lora": {
+                "sha256": "1f6dfd0a5b6b8a51bfe7fbf1723ab64299ef6d3e3a309a1b5a37433016f3a9a0",
+                "bytes": 5526168
+              },
+              "anima_package": {
+                "sha256": "191cefbf824f63c73301d884a3ec332f8c259d5bd82c146772571e214168e64b",
+                "bytes": 7578155
+              },
+              "off": {
+                "sha256": "29f87f98181184c6ca36b7ae3ac8e349993ebc6f6afb233bd2e8716915fd66d7",
+                "bytes": 317522
+              },
+              "particle": {
+                "sha256": "6dec3f06e405ba025b66638c304e28b0a42db0b1a3d8e4a90176f0cfea639292",
+                "bytes": 326219
+              },
+              "regular": {
+                "sha256": "6e044daf4615fd18797c99df84de7e0f6af6f29510fa7a66d216c2d5ec01c1ed",
+                "bytes": 327837
+              }
+            },
+            "distillation": {
+              "fit_scenes": 12,
+              "strength_scenes": 4,
+              "method": "caption displacement ridge and full-denoiser calibration",
+              "chosen": "ridge",
+              "selected_relative_velocity_mse": 0.7001591574402573,
+              "teacher_strength": 0.7265625
+            }
+          }
+        },
+        "scalar-4x": {
+          "job": "5969cb54-619d-4504-99ef-1020f2b616f8",
+          "gpu": 0,
+          "initial": {
+            "step": 0,
+            "raw_sha256": "ec5ba2e5f0100367d835580bcd20e0e5a2804306395609f57e3cb9d2a605fb57",
+            "full_sha256": "19524bf0a877a2f5a35d5af9b9e81717bc1197e0253a846c33810bddfc4f37ba",
+            "format": "anima-turbo-shared-caption-scalar-v1",
+            "generator": {
+              "alpha": 8,
+              "branch_width": 96,
+              "caption_bins": 4,
+              "caption_width": 1024,
+              "generator": "caption-scalar-gain",
+              "particle_dim": 4,
+              "particles": 256,
+              "rank": 16,
+              "router_width": 16,
+              "targets": []
+            },
+            "projection_count": 1,
+            "critic_matrices": {
+              "self_term": [
+                16,
+                16
+              ],
+              "cross_term": [
+                16,
+                16
+              ]
+            },
+            "geometry": {
+              "branch_width": 96,
+              "condition": "target-neutral",
+              "coordinate_mode": "edit-quadratic",
+              "critic": "per-site-quadratic",
+              "critic_width": 16,
+              "feature_scale": 0.25582446867499625,
+              "field_gain": "one-learned-scalar",
+              "generator": "shared-caption-displacement",
+              "hidden_layers": 0,
+              "particles": 256,
+              "per_position": true,
+              "rank": 16,
+              "response_scale": 1.0,
+              "sigma_rule": "training-edit-rms",
+              "spatial_mask": false,
+              "spectral_norm": true,
+              "training_edit_rms": 0.18089521659353536
+            },
+            "sigma": 0.18089521659353536,
+            "optimizer_rates": {
+              "g": 0.003,
+              "prior": 0.03,
+              "d": 0.009
+            },
+            "training_rows": 320,
+            "engine_row_sha256": "87566420bf81093356f3713ff8dff8d143a045a5671c51df57d36381fa7b24ab",
+            "model_sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f",
+            "source": {
+              "core": "53bb63a263b1b568dcb318c621a8693f8852ce19",
+              "particlegan": "0.16.2"
+            },
+            "engine_source_profile": "release-0.16.2",
+            "engine_legacy_version_field": "0.16.0",
+            "source_signature": "39a1e7832f3d10abc76fab39801fdc19465b734c084875721a6256b7f4ef6a81",
+            "public_objective": "g_adv+public_prior;d_adv+public_penalty",
+            "teacher": "6c295091f8a0f7ce2283e8eefd4bfc56745da87cd34b5a8778efa6f43d60c996",
+            "job": "5969cb54-619d-4504-99ef-1020f2b616f8",
+            "role": "scalar-4x",
+            "inputs": "1a68804844620e1fafea5f13fb5ccaa46b05f9696667e8b7d4ad91fff6d03bb3"
+          },
+          "final": {
+            "step": 448,
+            "raw_sha256": "a06ee0f3070daf4a61d96c69cabf1a56f36a5e24f3872f9f70d33babed1c3499",
+            "full_sha256": "35936a617c5a83661f93b4084dc40a678c65343b6c360cae607641d6084d3caf",
+            "format": "anima-turbo-shared-caption-scalar-v1",
+            "generator": {
+              "alpha": 8,
+              "branch_width": 96,
+              "caption_bins": 4,
+              "caption_width": 1024,
+              "generator": "caption-scalar-gain",
+              "particle_dim": 4,
+              "particles": 256,
+              "rank": 16,
+              "router_width": 16,
+              "targets": []
+            },
+            "projection_count": 1,
+            "critic_matrices": {
+              "self_term": [
+                16,
+                16
+              ],
+              "cross_term": [
+                16,
+                16
+              ]
+            },
+            "geometry": {
+              "branch_width": 96,
+              "condition": "target-neutral",
+              "coordinate_mode": "edit-quadratic",
+              "critic": "per-site-quadratic",
+              "critic_width": 16,
+              "feature_scale": 0.25582446867499625,
+              "field_gain": "one-learned-scalar",
+              "generator": "shared-caption-displacement",
+              "hidden_layers": 0,
+              "particles": 256,
+              "per_position": true,
+              "rank": 16,
+              "response_scale": 1.0,
+              "sigma_rule": "training-edit-rms",
+              "spatial_mask": false,
+              "spectral_norm": true,
+              "training_edit_rms": 0.18089521659353536
+            },
+            "sigma": 0.18089521659353536,
+            "optimizer_rates": {
+              "g": 0.003,
+              "prior": 0.03,
+              "d": 0.009
+            },
+            "training_rows": 320,
+            "engine_row_sha256": "87566420bf81093356f3713ff8dff8d143a045a5671c51df57d36381fa7b24ab",
+            "model_sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f",
+            "source": {
+              "core": "53bb63a263b1b568dcb318c621a8693f8852ce19",
+              "particlegan": "0.16.2"
+            },
+            "engine_source_profile": "release-0.16.2",
+            "engine_legacy_version_field": "0.16.0",
+            "source_signature": "39a1e7832f3d10abc76fab39801fdc19465b734c084875721a6256b7f4ef6a81",
+            "public_objective": "g_adv+public_prior;d_adv+public_penalty",
+            "teacher": "6c295091f8a0f7ce2283e8eefd4bfc56745da87cd34b5a8778efa6f43d60c996",
+            "job": "5969cb54-619d-4504-99ef-1020f2b616f8",
+            "role": "scalar-4x",
+            "inputs": "1a68804844620e1fafea5f13fb5ccaa46b05f9696667e8b7d4ad91fff6d03bb3"
+          },
+          "times": {
+            "first": 1796567549.4930205,
+            "last": 1796568954.7110438,
+            "wall_seconds": 1405.218023300171,
+            "within_attempt_seconds": 1405.218023300171,
+            "between_attempt_seconds": 0.0,
+            "attempts": [
+              {
+                "attempt": "1613c76fcdc143898f536cba58208180",
+                "first_update": 1,
+                "last_update": 448,
+                "begin": 1796567549.4930205,
+                "end": 1796568954.7110438,
+                "span_seconds": 1405.218023300171
+              }
+            ]
+          },
+          "parameters": {
+            "generator": 224838,
+            "critic": 530,
+            "raw_bytes": 919080
+          },
+          "delivery": {
+            "checked": "2026-12-06T15:06:33.854705+00:00",
+            "files": {
+              "slider_safetensors": {
+                "sha256": "a06ee0f3070daf4a61d96c69cabf1a56f36a5e24f3872f9f70d33babed1c3499",
+                "bytes": 919080
+              },
+              "distilled_lora": {
+                "sha256": "39a9126ee15aef18414f00f0220a9a51e4087fc66c3182bc7e32d5d18c9ac4ff",
+                "bytes": 5526160
+              },
+              "anima_package": {
+                "sha256": "40a0b6a857a8c18d558fbd139422eed87ba1c0045e2edeefc2650cd0af3ad0ee",
+                "bytes": 7553778
+              },
+              "off": {
+                "sha256": "29f87f98181184c6ca36b7ae3ac8e349993ebc6f6afb233bd2e8716915fd66d7",
+                "bytes": 317522
+              },
+              "particle": {
+                "sha256": "9c1a35645ebe5cdfc3b09b1982f7d5a150d662fbe73066a5e5daf1e01d7d6e59",
+                "bytes": 311970
+              },
+              "regular": {
+                "sha256": "e7023a2872bfc253afae4c7d69a0854238df1d3c36b633169fcff09a42ff704d",
+                "bytes": 318358
+              }
+            },
+            "distillation": {
+              "fit_scenes": 12,
+              "strength_scenes": 4,
+              "method": "caption displacement ridge and full-denoiser calibration",
+              "chosen": "refined",
+              "selected_relative_velocity_mse": 0.5284254769169375,
+              "teacher_strength": 1.0
+            }
+          }
+        }
+      },
+      "verified_overlaps_seconds": {
+        "scalar-2x": 1455.3614401817322,
+        "scalar-4x": 1405.218023300171
+      }
+    },
+    "Moonprint cyanotype": {
+      "arms": {
+        "base": {
+          "job": "5bf1fb4a-11b2-43c9-b4f5-1732fd3a5f8d",
+          "gpu": 1,
+          "initial": {
+            "step": 0,
+            "raw_sha256": "bd48d827c1a241f9bcc096976165452af1c1a576bbe2513ec2373fe0f5d3d5d1",
+            "full_sha256": "c150bd34d79371f77f7152ad08b516185f1b20ff8298f5e243b4ed0a1633ce05",
+            "format": "anima-turbo-dperpos-particles-v1",
+            "generator": {
+              "alpha": 8,
+              "branch_width": 96,
+              "particle_dim": 4,
+              "particles": 256,
+              "rank": 16,
+              "router_width": 16,
+              "targets": [
+                "to_q",
+                "to_k",
+                "to_v",
+                "to_out.0"
+              ]
+            },
+            "projection_count": 224,
+            "critic_matrices": {
+              "enc.0": [
+                128,
+                32
+              ],
+              "enc.2": [
+                128,
+                128
+              ],
+              "enc.4": [
+                1,
+                128
+              ]
+            },
+            "geometry": {
+              "branch_width": 96,
+              "condition": "target-neutral",
+              "critic": "paired-form-mlp",
+              "critic_width": 128,
+              "hidden_layers": 2,
+              "particles": 256,
+              "per_position": true,
+              "rank": 16,
+              "spectral_norm": true
+            },
+            "sigma": 0.15,
+            "optimizer_rates": {
+              "g": 0.00075,
+              "prior": 0.03,
+              "d": 0.009
+            },
+            "training_rows": 320,
+            "engine_row_sha256": "ab910e7472cb66d45669d1f87abb382c146da6093345d5a3cef383724f6c1a8e",
+            "model_sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f",
+            "source": {
+              "core": "53bb63a263b1b568dcb318c621a8693f8852ce19",
+              "particlegan": "0.16.2"
+            },
+            "engine_source_profile": "release-0.16.2",
+            "engine_legacy_version_field": "0.16.0",
+            "source_signature": "39a1e7832f3d10abc76fab39801fdc19465b734c084875721a6256b7f4ef6a81",
+            "public_objective": "g_adv+public_prior;d_adv+public_penalty",
+            "teacher": "7471e39a86889c2ac870dcc6187aa01428e1a88b04003f9c766a508fdfa6332f",
+            "job": "5bf1fb4a-11b2-43c9-b4f5-1732fd3a5f8d",
+            "role": "base",
+            "inputs": "15c878bfe4268bb1d3cd009393042d66652795667ad256d670151796632c07f0"
+          },
+          "final": {
+            "step": 448,
+            "raw_sha256": "991845ccfc82894980fd6714c5c7e24287cbdcd2db495f04ff49c2a91bfd9987",
+            "full_sha256": "2db7093b5d7d0faf61a4596ec7e3dac68b94a8ac355e0607edb49bfed05bd4ee",
+            "format": "anima-turbo-dperpos-particles-v1",
+            "generator": {
+              "alpha": 8,
+              "branch_width": 96,
+              "particle_dim": 4,
+              "particles": 256,
+              "rank": 16,
+              "router_width": 16,
+              "targets": [
+                "to_q",
+                "to_k",
+                "to_v",
+                "to_out.0"
+              ]
+            },
+            "projection_count": 224,
+            "critic_matrices": {
+              "enc.0": [
+                128,
+                32
+              ],
+              "enc.2": [
+                128,
+                128
+              ],
+              "enc.4": [
+                1,
+                128
+              ]
+            },
+            "geometry": {
+              "branch_width": 96,
+              "condition": "target-neutral",
+              "critic": "paired-form-mlp",
+              "critic_width": 128,
+              "hidden_layers": 2,
+              "particles": 256,
+              "per_position": true,
+              "rank": 16,
+              "spectral_norm": true
+            },
+            "sigma": 0.15,
+            "optimizer_rates": {
+              "g": 0.00075,
+              "prior": 0.03,
+              "d": 0.009
+            },
+            "training_rows": 320,
+            "engine_row_sha256": "ab910e7472cb66d45669d1f87abb382c146da6093345d5a3cef383724f6c1a8e",
+            "model_sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f",
+            "source": {
+              "core": "53bb63a263b1b568dcb318c621a8693f8852ce19",
+              "particlegan": "0.16.2"
+            },
+            "engine_source_profile": "release-0.16.2",
+            "engine_legacy_version_field": "0.16.0",
+            "source_signature": "39a1e7832f3d10abc76fab39801fdc19465b734c084875721a6256b7f4ef6a81",
+            "public_objective": "g_adv+public_prior;d_adv+public_penalty",
+            "teacher": "7471e39a86889c2ac870dcc6187aa01428e1a88b04003f9c766a508fdfa6332f",
+            "job": "5bf1fb4a-11b2-43c9-b4f5-1732fd3a5f8d",
+            "role": "base",
+            "inputs": "15c878bfe4268bb1d3cd009393042d66652795667ad256d670151796632c07f0"
+          },
+          "times": {
+            "first": 1796575312.5700727,
+            "last": 1796583450.7223556,
+            "wall_seconds": 8138.152282953262,
+            "within_attempt_seconds": 8138.152282953262,
+            "between_attempt_seconds": 0.0,
+            "attempts": [
+              {
+                "attempt": "8933582ba97a47dc9e0f09b852495233",
+                "first_update": 1,
+                "last_update": 448,
+                "begin": 1796575312.5700727,
+                "end": 1796583450.7223556,
+                "span_seconds": 8138.152282953262
+              }
+            ]
+          },
+          "parameters": {
+            "generator": 18932608,
+            "critic": 20865,
+            "raw_bytes": 76140848
+          },
+          "delivery": {
+            "checked": "2026-12-06T19:20:36.928962+00:00",
+            "files": {
+              "slider_safetensors": {
+                "sha256": "991845ccfc82894980fd6714c5c7e24287cbdcd2db495f04ff49c2a91bfd9987",
+                "bytes": 76140848
+              },
+              "distilled_lora": {
+                "sha256": "e721c9bbc0f4be4024039a09664b5e508ea54c62cb17d51009545d43d738c76d",
+                "bytes": 27609176
+              },
+              "anima_package": {
+                "sha256": "17d1e3dbbdd5586ba309cc1ff81c34294d4ff97c95d30a81655fd265917e2f0a",
+                "bytes": 106348153
+              },
+              "off": {
+                "sha256": "93ade2e24c392de170f658c527f9dbe14a98ce6fa7d1d510cd454ece4d80dd3c",
+                "bytes": 280167
+              },
+              "particle": {
+                "sha256": "96036b4b5bf3695018cd87d8f9d20f6f2539cfafddf157d3eabba10fec8557c6",
+                "bytes": 334349
+              },
+              "regular": {
+                "sha256": "9aa516ef72375a7e6e016c16c373bb32f0c5eb0730ae05328f727073c19b69ba",
+                "bytes": 340855
+              }
+            },
+            "distillation": {
+              "fit_scenes": 12,
+              "strength_scenes": 4,
+              "method": "routed ridge and full-denoiser calibration",
+              "chosen": "ridge",
+              "selected_relative_velocity_mse": 0.15202718116484093,
+              "teacher_strength": 1.8125
+            }
+          }
+        },
+        "scalar-2x": {
+          "job": "0460bf97-1716-4a35-a2f7-14ad65cffb22",
+          "gpu": 0,
+          "initial": {
+            "step": 0,
+            "raw_sha256": "d09b79874318726382beb5603207d584cee526143975f1713c518859ac11acc0",
+            "full_sha256": "0911dd9580dca888abd1fdbe20be3e20ec50acc0cbcfe93d7e1d2294d2599986",
+            "format": "anima-turbo-shared-caption-scalar-v1",
+            "generator": {
+              "alpha": 8,
+              "branch_width": 96,
+              "caption_bins": 4,
+              "caption_width": 1024,
+              "generator": "caption-scalar-gain",
+              "particle_dim": 4,
+              "particles": 256,
+              "rank": 16,
+              "router_width": 16,
+              "targets": []
+            },
+            "projection_count": 1,
+            "critic_matrices": {
+              "self_term": [
+                16,
+                16
+              ],
+              "cross_term": [
+                16,
+                16
+              ]
+            },
+            "geometry": {
+              "branch_width": 96,
+              "condition": "target-neutral",
+              "coordinate_mode": "edit-quadratic",
+              "critic": "per-site-quadratic",
+              "critic_width": 16,
+              "feature_scale": 0.3472517200294329,
+              "field_gain": "one-learned-scalar",
+              "generator": "shared-caption-displacement",
+              "hidden_layers": 0,
+              "particles": 256,
+              "per_position": true,
+              "rank": 16,
+              "response_scale": 1.0,
+              "sigma_rule": "training-edit-rms",
+              "spatial_mask": false,
+              "spectral_norm": true,
+              "training_edit_rms": 0.24554404601150445
+            },
+            "sigma": 0.24554404601150445,
+            "optimizer_rates": {
+              "g": 0.0015,
+              "prior": 0.03,
+              "d": 0.009
+            },
+            "training_rows": 320,
+            "engine_row_sha256": "ab910e7472cb66d45669d1f87abb382c146da6093345d5a3cef383724f6c1a8e",
+            "model_sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f",
+            "source": {
+              "core": "53bb63a263b1b568dcb318c621a8693f8852ce19",
+              "particlegan": "0.16.2"
+            },
+            "engine_source_profile": "release-0.16.2",
+            "engine_legacy_version_field": "0.16.0",
+            "source_signature": "39a1e7832f3d10abc76fab39801fdc19465b734c084875721a6256b7f4ef6a81",
+            "public_objective": "g_adv+public_prior;d_adv+public_penalty",
+            "teacher": "7471e39a86889c2ac870dcc6187aa01428e1a88b04003f9c766a508fdfa6332f",
+            "job": "0460bf97-1716-4a35-a2f7-14ad65cffb22",
+            "role": "scalar-2x",
+            "inputs": "15c878bfe4268bb1d3cd009393042d66652795667ad256d670151796632c07f0"
+          },
+          "final": {
+            "step": 448,
+            "raw_sha256": "45eff07c92c157bae833b81f977288f87ffe678db053165a140484bac509a943",
+            "full_sha256": "a03dbe383f145f4103e1431825dac21454cb83a5b887fe028fd58ba484310dd7",
+            "format": "anima-turbo-shared-caption-scalar-v1",
+            "generator": {
+              "alpha": 8,
+              "branch_width": 96,
+              "caption_bins": 4,
+              "caption_width": 1024,
+              "generator": "caption-scalar-gain",
+              "particle_dim": 4,
+              "particles": 256,
+              "rank": 16,
+              "router_width": 16,
+              "targets": []
+            },
+            "projection_count": 1,
+            "critic_matrices": {
+              "self_term": [
+                16,
+                16
+              ],
+              "cross_term": [
+                16,
+                16
+              ]
+            },
+            "geometry": {
+              "branch_width": 96,
+              "condition": "target-neutral",
+              "coordinate_mode": "edit-quadratic",
+              "critic": "per-site-quadratic",
+              "critic_width": 16,
+              "feature_scale": 0.3472517200294329,
+              "field_gain": "one-learned-scalar",
+              "generator": "shared-caption-displacement",
+              "hidden_layers": 0,
+              "particles": 256,
+              "per_position": true,
+              "rank": 16,
+              "response_scale": 1.0,
+              "sigma_rule": "training-edit-rms",
+              "spatial_mask": false,
+              "spectral_norm": true,
+              "training_edit_rms": 0.24554404601150445
+            },
+            "sigma": 0.24554404601150445,
+            "optimizer_rates": {
+              "g": 0.0015,
+              "prior": 0.03,
+              "d": 0.009
+            },
+            "training_rows": 320,
+            "engine_row_sha256": "ab910e7472cb66d45669d1f87abb382c146da6093345d5a3cef383724f6c1a8e",
+            "model_sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f",
+            "source": {
+              "core": "53bb63a263b1b568dcb318c621a8693f8852ce19",
+              "particlegan": "0.16.2"
+            },
+            "engine_source_profile": "release-0.16.2",
+            "engine_legacy_version_field": "0.16.0",
+            "source_signature": "39a1e7832f3d10abc76fab39801fdc19465b734c084875721a6256b7f4ef6a81",
+            "public_objective": "g_adv+public_prior;d_adv+public_penalty",
+            "teacher": "7471e39a86889c2ac870dcc6187aa01428e1a88b04003f9c766a508fdfa6332f",
+            "job": "0460bf97-1716-4a35-a2f7-14ad65cffb22",
+            "role": "scalar-2x",
+            "inputs": "15c878bfe4268bb1d3cd009393042d66652795667ad256d670151796632c07f0"
+          },
+          "times": {
+            "first": 1796575310.1450832,
+            "last": 1796576821.0400717,
+            "wall_seconds": 1510.8949885368347,
+            "within_attempt_seconds": 1510.8949885368347,
+            "between_attempt_seconds": 0.0,
+            "attempts": [
+              {
+                "attempt": "96523e78b02c4f8595f944e353656849",
+                "first_update": 1,
+                "last_update": 448,
+                "begin": 1796575310.1450832,
+                "end": 1796576821.0400717,
+                "span_seconds": 1510.8949885368347
+              }
+            ]
+          },
+          "parameters": {
+            "generator": 224838,
+            "critic": 530,
+            "raw_bytes": 919080
+          },
+          "delivery": {
+            "checked": "2026-12-06T17:21:11.056862+00:00",
+            "files": {
+              "slider_safetensors": {
+                "sha256": "45eff07c92c157bae833b81f977288f87ffe678db053165a140484bac509a943",
+                "bytes": 919080
+              },
+              "distilled_lora": {
+                "sha256": "faf6c3cab9d5168e35f1112cd758263c1051c5a2a92cc5b4f0bf8514b16c06e3",
+                "bytes": 5526168
+              },
+              "anima_package": {
+                "sha256": "74e612aef033b441b91a0e79ed2f74e57349f5bb4a0d0c87d4619a41e9b70c47",
+                "bytes": 7699159
+              },
+              "off": {
+                "sha256": "93ade2e24c392de170f658c527f9dbe14a98ce6fa7d1d510cd454ece4d80dd3c",
+                "bytes": 280167
+              },
+              "particle": {
+                "sha256": "4c214781b8ad91bdb5364605ce47019627a11d3d1addf69051c686fbe754815c",
+                "bytes": 365323
+              },
+              "regular": {
+                "sha256": "b0a2c31910969be6d7d58948e6e2fb61dcce9e47c3e9ba941d1b5778a8f27678",
+                "bytes": 368928
+              }
+            },
+            "distillation": {
+              "fit_scenes": 12,
+              "strength_scenes": 4,
+              "method": "caption displacement ridge and full-denoiser calibration",
+              "chosen": "refined",
+              "selected_relative_velocity_mse": 0.6328505390133493,
+              "teacher_strength": 0.5625
+            }
+          }
+        },
+        "scalar-4x": {
+          "job": "cbff179e-0e73-4448-b9c4-a7842868aee8",
+          "gpu": 0,
+          "initial": {
+            "step": 0,
+            "raw_sha256": "d09b79874318726382beb5603207d584cee526143975f1713c518859ac11acc0",
+            "full_sha256": "88e640e8ab2d676c41cdb389e40f8a9237ffe12e15f20c7287a9c809cefd5d14",
+            "format": "anima-turbo-shared-caption-scalar-v1",
+            "generator": {
+              "alpha": 8,
+              "branch_width": 96,
+              "caption_bins": 4,
+              "caption_width": 1024,
+              "generator": "caption-scalar-gain",
+              "particle_dim": 4,
+              "particles": 256,
+              "rank": 16,
+              "router_width": 16,
+              "targets": []
+            },
+            "projection_count": 1,
+            "critic_matrices": {
+              "self_term": [
+                16,
+                16
+              ],
+              "cross_term": [
+                16,
+                16
+              ]
+            },
+            "geometry": {
+              "branch_width": 96,
+              "condition": "target-neutral",
+              "coordinate_mode": "edit-quadratic",
+              "critic": "per-site-quadratic",
+              "critic_width": 16,
+              "feature_scale": 0.3472517200294329,
+              "field_gain": "one-learned-scalar",
+              "generator": "shared-caption-displacement",
+              "hidden_layers": 0,
+              "particles": 256,
+              "per_position": true,
+              "rank": 16,
+              "response_scale": 1.0,
+              "sigma_rule": "training-edit-rms",
+              "spatial_mask": false,
+              "spectral_norm": true,
+              "training_edit_rms": 0.24554404601150445
+            },
+            "sigma": 0.24554404601150445,
+            "optimizer_rates": {
+              "g": 0.003,
+              "prior": 0.03,
+              "d": 0.009
+            },
+            "training_rows": 320,
+            "engine_row_sha256": "ab910e7472cb66d45669d1f87abb382c146da6093345d5a3cef383724f6c1a8e",
+            "model_sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f",
+            "source": {
+              "core": "53bb63a263b1b568dcb318c621a8693f8852ce19",
+              "particlegan": "0.16.2"
+            },
+            "engine_source_profile": "release-0.16.2",
+            "engine_legacy_version_field": "0.16.0",
+            "source_signature": "39a1e7832f3d10abc76fab39801fdc19465b734c084875721a6256b7f4ef6a81",
+            "public_objective": "g_adv+public_prior;d_adv+public_penalty",
+            "teacher": "7471e39a86889c2ac870dcc6187aa01428e1a88b04003f9c766a508fdfa6332f",
+            "job": "cbff179e-0e73-4448-b9c4-a7842868aee8",
+            "role": "scalar-4x",
+            "inputs": "15c878bfe4268bb1d3cd009393042d66652795667ad256d670151796632c07f0"
+          },
+          "final": {
+            "step": 448,
+            "raw_sha256": "9ed5767952e7bd45699f0ee87754740cd5ea3f5c566a25ee90aa9cc3f054cd29",
+            "full_sha256": "ba749e047169e613ed7033c540ef3a5370ffff8268a4a3b20a669621593d9aba",
+            "format": "anima-turbo-shared-caption-scalar-v1",
+            "generator": {
+              "alpha": 8,
+              "branch_width": 96,
+              "caption_bins": 4,
+              "caption_width": 1024,
+              "generator": "caption-scalar-gain",
+              "particle_dim": 4,
+              "particles": 256,
+              "rank": 16,
+              "router_width": 16,
+              "targets": []
+            },
+            "projection_count": 1,
+            "critic_matrices": {
+              "self_term": [
+                16,
+                16
+              ],
+              "cross_term": [
+                16,
+                16
+              ]
+            },
+            "geometry": {
+              "branch_width": 96,
+              "condition": "target-neutral",
+              "coordinate_mode": "edit-quadratic",
+              "critic": "per-site-quadratic",
+              "critic_width": 16,
+              "feature_scale": 0.3472517200294329,
+              "field_gain": "one-learned-scalar",
+              "generator": "shared-caption-displacement",
+              "hidden_layers": 0,
+              "particles": 256,
+              "per_position": true,
+              "rank": 16,
+              "response_scale": 1.0,
+              "sigma_rule": "training-edit-rms",
+              "spatial_mask": false,
+              "spectral_norm": true,
+              "training_edit_rms": 0.24554404601150445
+            },
+            "sigma": 0.24554404601150445,
+            "optimizer_rates": {
+              "g": 0.003,
+              "prior": 0.03,
+              "d": 0.009
+            },
+            "training_rows": 320,
+            "engine_row_sha256": "ab910e7472cb66d45669d1f87abb382c146da6093345d5a3cef383724f6c1a8e",
+            "model_sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f",
+            "source": {
+              "core": "53bb63a263b1b568dcb318c621a8693f8852ce19",
+              "particlegan": "0.16.2"
+            },
+            "engine_source_profile": "release-0.16.2",
+            "engine_legacy_version_field": "0.16.0",
+            "source_signature": "39a1e7832f3d10abc76fab39801fdc19465b734c084875721a6256b7f4ef6a81",
+            "public_objective": "g_adv+public_prior;d_adv+public_penalty",
+            "teacher": "7471e39a86889c2ac870dcc6187aa01428e1a88b04003f9c766a508fdfa6332f",
+            "job": "cbff179e-0e73-4448-b9c4-a7842868aee8",
+            "role": "scalar-4x",
+            "inputs": "15c878bfe4268bb1d3cd009393042d66652795667ad256d670151796632c07f0"
+          },
+          "times": {
+            "first": 1796577670.2856283,
+            "last": 1796579123.861812,
+            "wall_seconds": 1453.576183795929,
+            "within_attempt_seconds": 1453.576183795929,
+            "between_attempt_seconds": 0.0,
+            "attempts": [
+              {
+                "attempt": "461742b5b206403bb8ea8627cab2e9ce",
+                "first_update": 1,
+                "last_update": 448,
+                "begin": 1796577670.2856283,
+                "end": 1796579123.861812,
+                "span_seconds": 1453.576183795929
+              }
+            ]
+          },
+          "parameters": {
+            "generator": 224838,
+            "critic": 530,
+            "raw_bytes": 919080
+          },
+          "delivery": {
+            "checked": "2026-12-06T17:58:45.006603+00:00",
+            "files": {
+              "slider_safetensors": {
+                "sha256": "9ed5767952e7bd45699f0ee87754740cd5ea3f5c566a25ee90aa9cc3f054cd29",
+                "bytes": 919080
+              },
+              "distilled_lora": {
+                "sha256": "f9863638b98533cf5687330a4c472b9f745b00bd14dc741406672332c279bf32",
+                "bytes": 5526160
+              },
+              "anima_package": {
+                "sha256": "e09ff30be7023816da31d6b7faff27c22a49b2437ca8c6ce4ecd34b82f1022b9",
+                "bytes": 7654241
+              },
+              "off": {
+                "sha256": "93ade2e24c392de170f658c527f9dbe14a98ce6fa7d1d510cd454ece4d80dd3c",
+                "bytes": 280167
+              },
+              "particle": {
+                "sha256": "430d55f9df20b6349d4edc76e55dc69f2b8077386ee56257a73e2c84dd32a88e",
+                "bytes": 362836
+              },
+              "regular": {
+                "sha256": "5315fabceeac23e8718d282796d3d730e8115a8c8888c97e676aee2a582f1d28",
+                "bytes": 313098
+              }
+            },
+            "distillation": {
+              "fit_scenes": 12,
+              "strength_scenes": 4,
+              "method": "caption displacement ridge and full-denoiser calibration",
+              "chosen": "refined",
+              "selected_relative_velocity_mse": 0.42314752586492166,
+              "teacher_strength": 1.0
+            }
+          }
+        }
+      },
+      "verified_overlaps_seconds": {
+        "scalar-2x": 1508.469999074936,
+        "scalar-4x": 1453.576183795929
+      }
+    }
+  }
+}

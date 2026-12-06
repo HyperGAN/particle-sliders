@@ -1703,6 +1703,47 @@ The two arms started from the same effective weights at the first encoder evalua
 
 [Full-precision scores, matched deltas, gain, spill, source pins and RAW checksums](anima-cycle28-local-spectral.json) · [Registered trainer](https://github.com/HyperGAN/anima-particle-sliders/tree/3f4888bdfd8f5d08d58236c7ae0cd548ccb013e7/research/paired-transfer)
 
+## Native checkpoint verification for the two real grid-free comparisons
+
+The checks read the generator's exported tensors, the training checkpoint's critic matrices and spectral-normalization buffers, the live optimizer rates and the teacher field magnitudes. They bind each measured image endpoint to the final RAW. Every timing below comes from committed native updates. Within-attempt time excludes the gaps between successive worker attempts.
+
+| Effect | Recipe | GPU | Committed attempts | Fit wall minutes | Within-attempt minutes | Within-attempt overlap with base, minutes |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Prismatic motion echoes | base | 1 | 1 | 127.0 | 127.0 | — |
+| Prismatic motion echoes | scalar-2x | 0 | 1 | 24.3 | 24.3 | 24.3 |
+| Prismatic motion echoes | scalar-4x | 0 | 1 | 23.4 | 23.4 | 23.4 |
+| Moonprint cyanotype | base | 1 | 1 | 135.6 | 135.6 | — |
+| Moonprint cyanotype | scalar-2x | 0 | 1 | 25.2 | 25.2 | 25.1 |
+| Moonprint cyanotype | scalar-4x | 0 | 1 | 24.2 | 24.2 | 24.2 |
+
+The generator count includes the particle bank. Counts come from unique named parameter shapes in the native initialization record. RAW size is the on-disk size of the generator export.
+
+| Effect | Recipe | Generator parameters | Critic parameters | Initial RAW bytes |
+| --- | --- | ---: | ---: | ---: |
+| Prismatic motion echoes | base | 18,932,608 | 20,865 | 76,140,848 |
+| Prismatic motion echoes | scalar-2x | 224,838 | 530 | 919,080 |
+| Prismatic motion echoes | scalar-4x | 224,838 | 530 | 919,080 |
+| Moonprint cyanotype | base | 18,932,608 | 20,865 | 76,140,848 |
+| Moonprint cyanotype | scalar-2x | 224,838 | 530 | 919,080 |
+| Moonprint cyanotype | scalar-4x | 224,838 | 530 | 919,080 |
+
+Studio scored the native slider. The ordinary LoRA is a separate export fitted from it. Relative velocity MSE measures how closely that export reproduced the native edit on four distinct calibration scenes after fitting on twelve. Lower is closer. Six artifacts per job were downloaded in full as the demo owner and checked against the native package.
+
+| Effect | Recipe | Native slider bytes | Ordinary LoRA bytes | Ordinary LoRA relative velocity MSE |
+| --- | --- | ---: | ---: | ---: |
+| Prismatic motion echoes | base | 76,140,848 | 27,609,176 | 0.322 |
+| Prismatic motion echoes | scalar-2x | 919,080 | 5,526,168 | 0.700 |
+| Prismatic motion echoes | scalar-4x | 919,080 | 5,526,160 | 0.528 |
+| Moonprint cyanotype | base | 76,140,848 | 27,609,176 | 0.152 |
+| Moonprint cyanotype | scalar-2x | 919,080 | 5,526,168 | 0.633 |
+| Moonprint cyanotype | scalar-4x | 919,080 | 5,526,160 | 0.423 |
+
+Each fit shared its GPU with other work. These wall times describe the campaign under that load.
+
+The pinned core writes a legacy 0.16.0 version string in its training checkpoint. Its loaded ParticleGAN distribution, verified source files and selected release profile identify 0.16.2. The checks retain both fields alongside the optimizer and native weights.
+
+[Actual tensor shapes, core identity, source hashes and attempt intervals](anima-real-grid-free-native-weights.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
