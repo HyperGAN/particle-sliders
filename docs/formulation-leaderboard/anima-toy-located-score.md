@@ -761,6 +761,16 @@ Both quadratic critics begin with the same effective matrices. The stock critic 
 
 The experiment did not establish an advantage for removing the ongoing normalization. The plain critic did not meet the separate one-point tolerance across every backbone and effect. All five confirmation fits per effect were required for that tolerance check regardless of the development rank. [Native weights and per-backbone scores](anima-scalar-critic-initial-norm.json) · [Experiment source](https://github.com/HyperGAN/anima-particle-sliders/pull/135)
 
+## Can redistributing the edit across caption positions improve the grid-free slider?
+
+Both generators have one global output-field gain. The challenger adds 64 weights to vary the relative edit strength of four caption positions. The paired quadratic critic, native noise and 2× generator learning rate are shared. All common RAW generator and critic tensors were identical after the first update.
+
+| Backbones | Single gain | Caption-bin gains | Calibrated difference | Nominal difference | Backbone wins for caption bins |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 3 development | 51.75 | 52.08 | +0.34 | +0.41 | 2/3 |
+
+The registered comparison retained the single-gain toy contender. [Source receipts and effect-specific changes](anima-caption-bin-gain-comparison.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
