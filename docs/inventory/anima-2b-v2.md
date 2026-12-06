@@ -61,7 +61,9 @@ Studio trained the Prismatic reference with batch 2, seed 1, G learning rate 0.0
 | [Sophon](https://github.com/HyperGAN/sophon-particle-sliders) | `sophon-v1` | Staged | — | — | — |
 | [VoxCPM2](https://github.com/HyperGAN/voxcpm2-particle-sliders) | `voxcpm-2` | Staged | — | — | — |
 
-Qwen3.5 and Qwen Image appear under the first six families. The November 27 workspace inventory names FLUX.1 schnell for the standalone FLUX project. Studio retains the ID `flux-1-dev`. A checkpoint receipt must identify the specific base used.
+Qwen3.5 and Qwen Image appear under the first six families. The Meta Glimmer distribution directs fresh training to Glimmer. The original Meta interface remains part of the historical count. [Meta Glimmer manifest](https://github.com/HyperGAN/meta-glimmer-particle-slider/blob/a01e0c7dbb926e832c598b0fec37e1c322341f61/pyproject.toml)
+
+The November 27 workspace inventory names FLUX.1 schnell for the standalone FLUX project. Studio retains the ID `flux-1-dev`. A checkpoint receipt must identify the specific base used.
 
 ### Additional native training paths
 
