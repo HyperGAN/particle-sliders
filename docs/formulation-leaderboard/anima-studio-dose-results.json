@@ -5474,6 +5474,278 @@
           }
         }
       },
+      "gmix": {
+        "role": "gmix",
+        "recipe": [
+          1.0,
+          48,
+          "gmix-pooled"
+        ],
+        "job_id": "b3cf1ace-4729-465e-bf08-c03c3743e00b",
+        "score": 56.666666666666664,
+        "strength_mode": "searched",
+        "alpha": 1.2734375,
+        "qualification": "failed",
+        "updates": 448,
+        "finite_losses": true,
+        "row_schedule": "738af97b2684c5d9f5d018d0a55584f31c83d1843730a18c8b9b4c557d1c4af9",
+        "inputs": "f7b676c4d61a994cfd1379d211479497a0c0ebfd0c7ff9420d1b03a1f3f809ff",
+        "target": "1101e755282cb69816efbb49112f0d4189a9fc79586d35b72f14cf64ab895307",
+        "rates": {
+          "g": 0.00075,
+          "d": 0.009,
+          "particle": 0.03
+        },
+        "raw": "fdaac229a727131cf2ea99ff20dfe392c51de345f13a700cf3477402441bdeec",
+        "seed": 1,
+        "batch": 2,
+        "teachers": 16,
+        "fit_seconds": 10101,
+        "wall_seconds": 37059,
+        "gpu": 0,
+        "panels": {
+          "ranking": {
+            "score": 0.28626666666666667,
+            "status": "unmeasured",
+            "working": 1,
+            "required_working": 1,
+            "scenes": {
+              "uncanny-dev-03-29001": {
+                "original": 0.22,
+                "boss": 0.77,
+                "case": 0.63,
+                "matched": 0.63,
+                "quality": 0.63,
+                "candidate_structure": "pass",
+                "effect_gain": 0.55
+              },
+              "uncanny-dev-07-29001": {
+                "original": 0.08,
+                "boss": 0.74,
+                "case": 0.0,
+                "matched": 0.59,
+                "quality": 0.59,
+                "candidate_structure": "ambiguous",
+                "effect_gain": 0.66
+              },
+              "uncanny-dev-11-29001": {
+                "original": 0.06,
+                "boss": 0.69,
+                "case": 0.22879999999999998,
+                "matched": 0.26,
+                "quality": 0.26,
+                "candidate_structure": "pass",
+                "effect_gain": 0.6299999999999999
+              }
+            }
+          },
+          "confirmation": {
+            "score": 0.22846666666666668,
+            "status": "fail",
+            "working": 1,
+            "required_working": 2,
+            "scenes": {
+              "uncanny-dev-02-29001": {
+                "original": 0.05,
+                "boss": 0.61,
+                "case": 0.1008,
+                "matched": 0.14,
+                "quality": 0.14,
+                "candidate_structure": "pass",
+                "effect_gain": 0.5599999999999999
+              },
+              "uncanny-dev-06-29001": {
+                "original": 0.06,
+                "boss": 0.57,
+                "case": 0.3584,
+                "matched": 0.56,
+                "quality": 0.56,
+                "candidate_structure": "pass",
+                "effect_gain": 0.51
+              },
+              "uncanny-dev-10-29001": {
+                "original": 0.05,
+                "boss": 0.54,
+                "case": 0.22620000000000004,
+                "matched": 0.39,
+                "quality": 0.39,
+                "candidate_structure": "pass",
+                "effect_gain": 0.49000000000000005
+              }
+            }
+          }
+        },
+        "doses": {
+          "half_unit": {
+            "alpha": 0.5,
+            "gain": 12.666666666666668,
+            "rows": {
+              "uncanny-dev-03-29001": {
+                "off": 0.22,
+                "on": 0.55,
+                "off_sha256": "9bf6afb961bda6c5584316068c904fe10798ca24a0a92192528cb7d49b847ae2",
+                "on_sha256": "c985d9c23769b94ef7f6bef1c36061a641b1bbb2eeb74ba21a753581ebed4b8c"
+              },
+              "uncanny-dev-07-29001": {
+                "off": 0.08,
+                "on": 0.23,
+                "off_sha256": "6686c9019b5eda1fea54172b3a9d9390e7e97d0fb0f2b33620e4dc295f17495a",
+                "on_sha256": "58b4d08bfcda0a0c2690e03f292111e5ad3af3d173cd875d808ec9c9a11cde28"
+              },
+              "uncanny-dev-11-29001": {
+                "off": 0.06,
+                "on": 0.19,
+                "off_sha256": "48cf93b5d99fe5f20bfe5f71869de974dd95eb4028cff5fee0b1b8a838a5498a",
+                "on_sha256": "ca984b41c293dd909ce84df73d1cdfe54a1c85f4d2e5180a27db2e53fb8650b2"
+              },
+              "uncanny-dev-02-29001": {
+                "off": 0.05,
+                "on": 0.12,
+                "off_sha256": "417b560fc267cd451572c32b4909109393563c7820076a2603f3c7f7106cb4be",
+                "on_sha256": "add519e12ebd29247615cbdcca257c332da5a0ffb3477ad15d97378995759b08"
+              },
+              "uncanny-dev-06-29001": {
+                "off": 0.06,
+                "on": 0.14,
+                "off_sha256": "c5878a996a0c1c7d5f677877bfb2d45ae26e3ce5bed8820d4f912174e6540c55",
+                "on_sha256": "c17bd059c89cb5e4f7826dac9fc2777e7676694562251f488f4537bf2b7863bd"
+              },
+              "uncanny-dev-10-29001": {
+                "off": 0.05,
+                "on": 0.05,
+                "off_sha256": "a49d3bac10f0339321fcc0b2d1bb39d5f4e003686e3244905becd6835a5a50ec",
+                "on_sha256": "13ccb9339e1330ee0137102ba92598d8ab4e4e76fabdac172bec5825ed09afea"
+              }
+            }
+          },
+          "unit": {
+            "alpha": 1.0,
+            "gain": 43.83333333333333,
+            "rows": {
+              "uncanny-dev-03-29001": {
+                "off": 0.22,
+                "on": 0.74,
+                "off_sha256": "9bf6afb961bda6c5584316068c904fe10798ca24a0a92192528cb7d49b847ae2",
+                "on_sha256": "e0946295a71063a3c8baf3294f6f737a1224088e730e23d3e40b27e885add561"
+              },
+              "uncanny-dev-07-29001": {
+                "off": 0.08,
+                "on": 0.74,
+                "off_sha256": "6686c9019b5eda1fea54172b3a9d9390e7e97d0fb0f2b33620e4dc295f17495a",
+                "on_sha256": "a0b4e93eb786de7868d20873dc0690b74075d6c0fe03b3a5c556b1b036e4f88a"
+              },
+              "uncanny-dev-11-29001": {
+                "off": 0.06,
+                "on": 0.33,
+                "off_sha256": "48cf93b5d99fe5f20bfe5f71869de974dd95eb4028cff5fee0b1b8a838a5498a",
+                "on_sha256": "115649f33c3eefe1fb8d9301a41ed83ad0afedf75ff54b6067bba3c9a9ca17d6"
+              },
+              "uncanny-dev-02-29001": {
+                "off": 0.05,
+                "on": 0.41,
+                "off_sha256": "417b560fc267cd451572c32b4909109393563c7820076a2603f3c7f7106cb4be",
+                "on_sha256": "0543e2b9a586fa23c5c75d19279275f9a0bfeb48d4ebcc144fc7f0d15e9036ed"
+              },
+              "uncanny-dev-06-29001": {
+                "off": 0.06,
+                "on": 0.46,
+                "off_sha256": "c5878a996a0c1c7d5f677877bfb2d45ae26e3ce5bed8820d4f912174e6540c55",
+                "on_sha256": "c87c3c90f96c5b21b35c069cbf8f1743cc39bc152d22e0c291803f3cbb973370"
+              },
+              "uncanny-dev-10-29001": {
+                "off": 0.05,
+                "on": 0.47,
+                "off_sha256": "a49d3bac10f0339321fcc0b2d1bb39d5f4e003686e3244905becd6835a5a50ec",
+                "on_sha256": "6991f09eb5388769333c4d64d59371539c339eb666941bab1bf506ff42f95f15"
+              }
+            }
+          },
+          "half_selected": {
+            "alpha": 0.63671875,
+            "gain": 21.0,
+            "rows": {
+              "uncanny-dev-03-29001": {
+                "off": 0.22,
+                "on": 0.47,
+                "off_sha256": "9bf6afb961bda6c5584316068c904fe10798ca24a0a92192528cb7d49b847ae2",
+                "on_sha256": "1fa035fd55193f0374688195a80c53f7710033f37ba09140fbf834adcead56d2"
+              },
+              "uncanny-dev-07-29001": {
+                "off": 0.08,
+                "on": 0.47,
+                "off_sha256": "6686c9019b5eda1fea54172b3a9d9390e7e97d0fb0f2b33620e4dc295f17495a",
+                "on_sha256": "04bba768a4190d44b4cf53ca45a5bb921eb8ecf46acf32a052ed368e0e1f8ea1"
+              },
+              "uncanny-dev-11-29001": {
+                "off": 0.06,
+                "on": 0.44,
+                "off_sha256": "48cf93b5d99fe5f20bfe5f71869de974dd95eb4028cff5fee0b1b8a838a5498a",
+                "on_sha256": "7829b06de08382f6d39db5f2c98e73315e7a7d8b92244a53f6b7806538c38056"
+              },
+              "uncanny-dev-02-29001": {
+                "off": 0.05,
+                "on": 0.14,
+                "off_sha256": "417b560fc267cd451572c32b4909109393563c7820076a2603f3c7f7106cb4be",
+                "on_sha256": "e873e200e9e477ad7d4c1c4d95823fcd7e03e2ef1e300b33864c5e1a0be039f7"
+              },
+              "uncanny-dev-06-29001": {
+                "off": 0.06,
+                "on": 0.21,
+                "off_sha256": "c5878a996a0c1c7d5f677877bfb2d45ae26e3ce5bed8820d4f912174e6540c55",
+                "on_sha256": "8ae8ea237301af42d173f6844e43a71ffb8bf8ed239708c6e8927894dd2dce1c"
+              },
+              "uncanny-dev-10-29001": {
+                "off": 0.05,
+                "on": 0.05,
+                "off_sha256": "a49d3bac10f0339321fcc0b2d1bb39d5f4e003686e3244905becd6835a5a50ec",
+                "on_sha256": "9ad1abf514f51b2670efbf78eeae0372c81c48e627bbe165ec5577aec0ac8986"
+              }
+            }
+          },
+          "selected": {
+            "alpha": 1.2734375,
+            "gain": 56.666666666666664,
+            "rows": {
+              "uncanny-dev-03-29001": {
+                "off": 0.22,
+                "on": 0.77,
+                "off_sha256": "9bf6afb961bda6c5584316068c904fe10798ca24a0a92192528cb7d49b847ae2",
+                "on_sha256": "0f9555ea1af1fee6d03aaf907f09611c06165edb2c903b38c7b9f7967ee282dd"
+              },
+              "uncanny-dev-07-29001": {
+                "off": 0.08,
+                "on": 0.74,
+                "off_sha256": "6686c9019b5eda1fea54172b3a9d9390e7e97d0fb0f2b33620e4dc295f17495a",
+                "on_sha256": "4ca8d5b181f91d3ce76e0fc3b62cd88d3801ccf677ebfc1d3134daba61cce117"
+              },
+              "uncanny-dev-11-29001": {
+                "off": 0.06,
+                "on": 0.69,
+                "off_sha256": "48cf93b5d99fe5f20bfe5f71869de974dd95eb4028cff5fee0b1b8a838a5498a",
+                "on_sha256": "36f0ed79fdfefaa11c6b44e54ab0a15549a52dd532b4fb21bca38a5cbaea4bf7"
+              },
+              "uncanny-dev-02-29001": {
+                "off": 0.05,
+                "on": 0.61,
+                "off_sha256": "417b560fc267cd451572c32b4909109393563c7820076a2603f3c7f7106cb4be",
+                "on_sha256": "fd9ae87615a6eef1fbc852053d484454056354596623368e22049d4d92bef5d6"
+              },
+              "uncanny-dev-06-29001": {
+                "off": 0.06,
+                "on": 0.57,
+                "off_sha256": "c5878a996a0c1c7d5f677877bfb2d45ae26e3ce5bed8820d4f912174e6540c55",
+                "on_sha256": "f20d761ede5b213f68602ebdc2e43eedd0dc447d703d3b2be50f05b71147fd0c"
+              },
+              "uncanny-dev-10-29001": {
+                "off": 0.05,
+                "on": 0.54,
+                "off_sha256": "a49d3bac10f0339321fcc0b2d1bb39d5f4e003686e3244905becd6835a5a50ec",
+                "on_sha256": "e122763fcb4aa5fa73e42855c152d2a9c726e001b3be02bbc8a68f1e687aa214"
+              }
+            }
+          }
+        }
+      },
       "challenger": {
         "role": "challenger",
         "recipe": [
@@ -5887,6 +6159,40 @@
             "confirmation-14": -14.000000000000002,
             "confirmation-15": 21.000000000000007,
             "confirmation-16": 12.0
+          }
+        }
+      },
+      "bad-intent": {
+        "unit": {
+          "gain": -11.5,
+          "observed": 6,
+          "expected": 6,
+          "higher": 3,
+          "tied": 0,
+          "lower": 3,
+          "scenes": {
+            "uncanny-dev-03-29001": 1.0000000000000009,
+            "uncanny-dev-07-29001": 1.0000000000000009,
+            "uncanny-dev-11-29001": 7.9999999999999964,
+            "uncanny-dev-02-29001": -17.0,
+            "uncanny-dev-06-29001": -31.000000000000007,
+            "uncanny-dev-10-29001": -30.999999999999993
+          }
+        },
+        "selected": {
+          "gain": 11.66666666666667,
+          "observed": 6,
+          "expected": 6,
+          "higher": 6,
+          "tied": 0,
+          "lower": 0,
+          "scenes": {
+            "uncanny-dev-03-29001": 4.0000000000000036,
+            "uncanny-dev-07-29001": 7.000000000000006,
+            "uncanny-dev-11-29001": 9.000000000000007,
+            "uncanny-dev-02-29001": 15.000000000000002,
+            "uncanny-dev-06-29001": 13.0,
+            "uncanny-dev-10-29001": 21.999999999999996
           }
         }
       }
