@@ -67,6 +67,31 @@ These are 448-step supervised diagnostics. The 90-point development gate for bot
 
 On a separate development seed, the spatially aligned reference critic changed how the training signal reached the generator. Across 32 two-scene held-out batches at the unit dial, the mean cosine between critic-score ascent and native-field error descent on mask parameters was +0.176 with the aligned head, −0.108 with shuffled sites and −0.104 with the original paired critic. Each cosine used the frozen, trained generator and critic at the same native timestep. The corresponding quadrant scores were 15.84, 15.88 and 15.97. Reference information reached the mask, but the fitted slider’s effect did not improve on this seed. [Paired critic comparison](https://github.com/HyperGAN/anima-particle-sliders/pull/79)
 
+## Can a trained critic recognize the right dose?
+
+We replayed three archived critics on the same 128 unseen quadrant scenes at timestep 650. Each comparison used 16 shared noise draws per scene. The misplaced and diffuse edits had the same field magnitude as the requested edit. The counts show how often each critic scored the exact dose higher.
+
+| Critic | Half dose | Twice the dose | Wrong quadrant | Diffuse edit |
+|---|---:|---:|---:|---:|
+| Aligned reference | 128 | 0 | 125 | 68 |
+| Site-shuffled reference | 127 | 0 | 65 | 1 |
+| Original paired critic | 127 | 1 | 65 | 1 |
+
+The aligned critic recognized the correct location on 125 scenes and preferred twice the requested dose on all 128. The trained generator itself produced a weak effect. These preferences describe how the critic ranks controlled edits. [Critic replay and training code](https://github.com/HyperGAN/anima-particle-sliders/pull/88)
+
+In a separate discriminator-only fit, a learned comparison of local features saw 64 updates. With undersized fake edits it preferred the exact dose over half on 126 of 128 scenes and over 1.5 times the dose on four. Adding oversized, displaced and diffuse fakes reversed those counts to two and 124. Neither exposure produced a consistent preference for the requested strength on this seed.
+
+## Learning scene-specific strength from neutral inputs
+
+On development seed 22003, giving the previous supervised fit the correct scene magnitude at evaluation raised its context score from 64.01 to 81.65. Giving it the correct displacement direction alone yielded 64.47. A new supervised diagnostic estimated a relative strength for each training scene and learned to predict those strengths from the neutral caption. The dial for each fit was selected on a separate calibration split before evaluating the 128 held-out scenes.
+
+| Training field assignment | Constant | Context-dependent strength | Quadrant | Mean |
+|---|---:|---:|---:|---:|
+| Correct scene | 83.05 | 79.59 | 80.93 | 81.19 |
+| Unrelated scene | 45.93 | 39.50 | 2.17 | 29.20 |
+
+Predicted context strength correlated with the teacher at **0.928** on unseen scenes. With training fields reassigned to unrelated scenes the correlation was **−0.105**. The previous dense predictor reached 0.015 on this same fixture. The new fit missed its predeclared score thresholds. The five-seed adversarial qualification remains open. [Implementation](https://github.com/HyperGAN/anima-particle-sliders/pull/90) · [Measurements, controls, file hashes and Neon receipts](anima-toy-dose-diagnostics.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
