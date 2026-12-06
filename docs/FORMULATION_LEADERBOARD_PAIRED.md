@@ -20,6 +20,8 @@ Both cycle28 variants use rank 16, a shared 256 × 4 particle bank, branch width
 
 The normalization check used the same toy, seeds, initialized weights and RNG state. Disabling spectral normalization on all three linear layers increased paired MSE and reduced pair ID on each of the three matched seeds.
 
+A separate 24-fit test measured held-out half- and full-strength **local effect transitions** on two small native image backbones. With ordinary critic matrices initialized to the normalized critic’s first effective weights, the unnormalized arm met the preregistered one-point margin in every matched pair. Mean nominal scores for both arms ranged from 1.17 to 4.93 out of 100 across cells. One three-model interval crossed the margin. An independent six-seed Cosmos magnitude confirmation was registered for that cell. The production default retains spectral normalization. [Local transition results and per-seed differences](formulation-leaderboard/anima-toy-located-score.md#does-the-cycle28-paired-critic-still-need-spectral-normalization-for-local-edits) · [Confirmation registration](https://github.com/HyperGAN/anima-particle-sliders/blob/8e4a54b/research/paired-transfer/confirm_local_spectral.py)
+
 The toy also has a direct comparison with the Studio control architecture on seed 20261204. The rank-8 pooled gmix control scored 0.2459 paired MSE and 0.7005 pair ID. The paired cycle28 combination scored 0.1036 and 0.9486 on the same held-out data. This is a single-seed comparison.
 
 ## Matched Studio text refits
