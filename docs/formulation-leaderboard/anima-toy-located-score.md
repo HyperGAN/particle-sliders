@@ -1166,6 +1166,22 @@ The output dial fell short of the development threshold.
 
 [Original RAW receipts, strength curves and half/full held-out scores](anima-grid-free-dial-placement.json)
 
+## Reference subtraction in the grid-free quadratic critic
+
+The strict paired critic scores a candidate with its clean neutral, scores its target with that same neutral and subtracts the two. Both passes use identical normalized weights. A crossed control removes the subtraction and another retains subtraction with the original teacher-edit context. All three variants use the same 2× generator and 448 stock ParticleGAN updates.
+
+| Stage | Recipe | Calibrated score | Unit dial | Broad | Context-dependent | Localized |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Development | Original fixed 2× | 51.52 | 47.46 | 72.12 | 60.19 | 22.24 |
+| Development | Original fixed 4× | 50.23 | 49.04 | 73.51 | 59.90 | 17.26 |
+| Development | Teacher-edit context with subtraction | 51.19 | 47.79 | 71.39 | 59.97 | 22.22 |
+| Development | Neutral context, direct score | 42.79 | 37.67 | 57.53 | 50.58 | 20.27 |
+| Development | Neutral context with reference subtraction | 42.61 | 38.04 | 57.21 | 50.38 | 20.25 |
+
+The shared neutral-conditioned pair score fell short of the registered development threshold.
+
+[Registered comparisons, native weight identities and per-model scores](anima-relativistic-quadratic.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
