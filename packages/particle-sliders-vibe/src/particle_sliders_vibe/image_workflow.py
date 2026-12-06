@@ -16,7 +16,7 @@ from .image_judge import Reader, ambiguous_structure, needs_panel_reading, panel
 from .image_run import pin
 from .image_targets import capture
 from .image_training import UPDATES, train
-from .scene_grid import author_grid
+from .scene_grid import DEFAULT_SCENE_SEED, author_grid
 from .teacher_admission import TeacherAdmission
 
 MIN_TEACHERS = 16
@@ -89,8 +89,10 @@ def collect(run):
                 start = len(extras)
                 anchors = [f"extra-{start + i + 1:06d}" for i in range(count)]
                 history = [*(row for group in run.grid.values() for row in group), *extras]
+                # Keep the historical 80000 fallback start for the default 70001 grid.
+                extra_seed = run.identity.get("scene_seed", DEFAULT_SCENE_SEED) + (80000 - DEFAULT_SCENE_SEED) + start
                 new = author_grid(run.root, run.vibe, run.identity["writer"], run.provider,
-                                  groups={"teaching": anchors}, previous=history, seed=80000 + start)["teaching"]
+                                  groups={"teaching": anchors}, previous=history, seed=extra_seed)["teaching"]
                 extras.extend(new)
                 write_json(authored, extras)
                 pending = [(scene, 0) for scene in new]
