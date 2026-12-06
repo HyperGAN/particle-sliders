@@ -259,6 +259,12 @@ Two 448-update generators learned to distribute edit strength across spatial sit
 
 Calibration selected the original softmax temperature and a patch threshold of half the peak per axis. The patch placed 78.6% and 69.9% of the output edit energy in the target region, up from 68.1% and 61.4% with the spatial softmax alone. Its full-dose projected gain exceeded its half-dose gain on both backbones. The patch gained 6.21 and 1.80 score points over the spatial softmax. The second gain fell short of the predeclared two-point minimum. These are frozen-weight measurements on the localized effect. Five-backbone qualification requires fresh adversarial training across all three effects. [Scores, controls and artifact hashes](anima-toy-frozen-routing.json)
 
+## Real Anima check of the overall development leader
+
+Across the completed three-effect stock-adversarial comparisons available at selection, `units-noise-only` led with **44.48**. Its matched control averaged **43.50** on the same two development backbones. The selected generator applies a shared caption displacement through a learned sigmoid spatial mask. Its per-site quadratic critic uses common noise with standard deviation estimated from the training edit. The five-backbone toy qualification remains open.
+
+On the real Anima Turbo v1.1 model, a two-update port check generated a nonzero iris edit. At the second update, the generator loss was 1.78290 and the critic loss was 1.03290. The observed noise standard deviation was 0.05902, and the native RAW export reproduced the edited field exactly after reloading. This verifies fitting and replay at the real caption width of 1024. Held-out slider quality requires the full Studio comparison. [Native two-update receipt](anima-real-response-noise-check.json) · [Anima implementation](https://github.com/HyperGAN/anima-particle-sliders/pull/117)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
