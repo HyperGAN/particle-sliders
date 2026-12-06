@@ -282,6 +282,19 @@ A transform estimated from neutral scenes made a fixed caption displacement prod
 
 The neutral-scene transform reduced variation across directions on both backbones. After training, it lowered the held-out effect-transition score by 7.20 and 8.04 points compared with the original coordinates. It missed the prespecified alignment threshold on both backbones, so the 3,000-update follow-up did not run. [Physical measurements](https://github.com/HyperGAN/anima-particle-sliders/pull/115) · [Stock training experiment](https://github.com/HyperGAN/anima-particle-sliders/pull/118) · [Per-arm measurements and weight hashes](anima-toy-neutral-caption-stock.json)
 
+## What happens when every edit has to compete for location?
+
+A frozen adapter mixes two signals. One spreads the edit over the field and one distributes a fixed share across locations. Removing the first signal forces all edits through the learned spatial distribution. Each effect had its own 448-update fit. Both policies replayed exactly the same weights, and each strength was chosen using separate calibration scenes.
+
+| Effect | 46301, mixed | 46301, spatial only | 46411, mixed | 46411, spatial only |
+| --- | ---: | ---: | ---: | ---: |
+| Constant | 61.04 | 57.04 | 58.18 | 53.54 |
+| Caption-dependent strength | 54.94 | 50.97 | 53.66 | 50.42 |
+| Localized | 40.00 | 43.61 | 33.57 | 36.39 |
+| Mean | 51.99 | 50.54 | 48.47 | 46.79 |
+
+Every score measures the requested effect transition on held-out scenes. Removing the uniform signal improved localization on both backbones and lowered the mean across the three effects on both. The pure spatial policy missed its prespecified promotion criteria. [Replay code](https://github.com/HyperGAN/anima-particle-sliders/pull/114) · [Measurements and weight hashes](anima-toy-spatial-global-tradeoff.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
