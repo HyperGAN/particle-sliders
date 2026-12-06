@@ -177,6 +177,8 @@ In this stock experiment the spatial and amplitude heads both use signed neutral
 |---:|---|---:|---:|---:|---:|
 | 46301 | Signed | 98 | 42.0% | 30.00 | 19.93 |
 | 46301 | Signed and squared | 52 | 28.2% | 18.04 | 15.71 |
+| 46411 | Signed | 107 | 41.6% | 28.74 | 21.19 |
+| 46411 | Signed and squared | 51 | 28.1% | 20.89 | 19.69 |
 
 The read-only replay removes squared inputs from one trained head at a time and preserves the original calibration dose. Independent factorial training tests whether the two heads benefit from different features. [Original experiment](https://github.com/HyperGAN/anima-particle-sliders/pull/98) · [Independent factorial and replay](https://github.com/HyperGAN/anima-particle-sliders/pull/104)
 
