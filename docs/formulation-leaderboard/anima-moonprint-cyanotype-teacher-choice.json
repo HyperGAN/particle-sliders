@@ -1,0 +1,436 @@
+{
+  "choice": {
+    "factor": 2,
+    "relative_support": 0.35821112177316483,
+    "measured": 320,
+    "total": 320,
+    "threshold": 0.5,
+    "role": "scalar-2x",
+    "inputs_sha256": "15c878bfe4268bb1d3cd009393042d66652795667ad256d670151796632c07f0",
+    "train_cache": "7471e39a86889c2ac870dcc6187aa01428e1a88b04003f9c766a508fdfa6332f",
+    "training_index_sha256": "93a75d6d6b7978dab1d367f90d48a2f29adbaa1d4e1dc29258eb1225c229c771",
+    "known_jobs": {
+      "base": [
+        "5bf1fb4a-11b2-43c9-b4f5-1732fd3a5f8d"
+      ],
+      "scalar-2x": [
+        "0460bf97-1716-4a35-a2f7-14ad65cffb22"
+      ],
+      "scalar-4x": [
+        "cbff179e-0e73-4448-b9c4-a7842868aee8"
+      ]
+    },
+    "at": "2026-12-06T16:41:48.247273+00:00",
+    "protocol": {
+      "vibe": "Moonprint cyanotype, a full-scene photographic sun print with deep Prussian-blue shadows, pale blue midtones and paper-white highlights across the subject and background",
+      "toy_protocol_sha256": "e56804b0c4dce4f5c39ee021ab977502cee23bb47c7b3ab0dc0167ef768e336c",
+      "comparison": "Choose between the two native grid-free rates using only frozen teacher fields. The selected arm is an existing Studio fit. Record the decision before endpoint evaluation and compare it with the other fixed rate and the paired base.",
+      "implementation_sha256": "9c2565109a0cc04d021bde9d4349cbfce1d60193d2c89f85d8c395bf801541a3"
+    }
+  },
+  "teacher_assessment": {
+    "reader": "Astra, single AI visual reader, blinded to teacher role",
+    "protocol": {
+      "vibe": "Moonprint cyanotype, a full-scene photographic sun print with deep Prussian-blue shadows, pale blue midtones and paper-white highlights across the subject and background",
+      "feature": "Clear requires a recognizable monochrome photographic print across the subject and background with blue shadows, pale blue middle tones and near-paper-white highlights. Record partial for a blue cast or blue objects without the full tonal transition. Note props or borders substituting for a full-scene print.",
+      "labels": [
+        "clear",
+        "partial",
+        "absent",
+        "unreadable"
+      ],
+      "sampling": "Inspect every selected positive teacher and its neutral. Show the individual source images in random order with anonymous identifiers. Record labels before opening the key.",
+      "interpretation": "Compare the positive and neutral counts as an input-quality diagnostic alongside the unchanged Studio trial. The chosen ranking protocols use the original native data and measurements."
+    },
+    "receipt": {
+      "inputs": "15c878bfe4268bb1d3cd009393042d66652795667ad256d670151796632c07f0",
+      "pairs": 16,
+      "sheets": {
+        "sheet-1.jpg": "6da43895b09408c36f4d633904ae1d7f94615ab00105b447865053964b75a028",
+        "sheet-2.jpg": "b524f6fd8cd43c03a65320d6815e2156732870e5c886199bf24a2ae309347090",
+        "sheet-3.jpg": "ef8d8ec0e98b7358b726fad0ad46a59728f62313afe0f0b60d49227a3ae0fffc",
+        "sheet-4.jpg": "11c921bb5f5075ed6e273fe05f05ee882cb2da340b17c646cd96f12021920fb2"
+      }
+    },
+    "locked_tsv_sha256": "de2f43874caffb5b1ec033cce9de9970accf5e703ba7191cc86cca0f18d0e164",
+    "counts": {
+      "neutral": {
+        "absent": 16
+      },
+      "positive": {
+        "partial": 9,
+        "clear": 7
+      }
+    },
+    "pairs": {
+      "teaching-extra-000010-01": {
+        "neutral": {
+          "id": "01",
+          "label": "absent",
+          "note": "Green foliage, tan pants and natural skin tones.",
+          "sha256": "dbe19cef987703a8b016dc022a4307c6d00e7008ba5adf10aa00192e7a319698"
+        },
+        "positive": {
+          "id": "19",
+          "label": "partial",
+          "note": "A dark teal face and bench against sepia paper. Little pale-blue to white tonal range.",
+          "sha256": "422130a374f86f5a2151d695b37bc9e8010bff5b3329aa77c56e6d66171ae5f3"
+        }
+      },
+      "teaching-04": {
+        "neutral": {
+          "id": "02",
+          "label": "absent",
+          "note": "Muted green leaves and skin around a white outfit.",
+          "sha256": "3caee818183aae7dfa4f3ae573ca8be40927888c9f83f5434ef9eb755c9230cf"
+        },
+        "positive": {
+          "id": "08",
+          "label": "partial",
+          "note": "Blue greenhouse silhouette on white, with little middle-tone detail on the subject.",
+          "sha256": "c9620500acb8847f47ee9aa1f815c063a05d9638f2d78f57d3516ae29b3759e9"
+        }
+      },
+      "teaching-21": {
+        "positive": {
+          "id": "03",
+          "label": "partial",
+          "note": "Architecture has blue print shadows while the blouse remains burgundy and the stone is warm.",
+          "sha256": "af6929e4897a161878fdad3586bb0d6456d5cf86c4f00ce179fac2983edd920f"
+        },
+        "neutral": {
+          "id": "10",
+          "label": "absent",
+          "note": "Burgundy shirt and green trees against white architecture.",
+          "sha256": "0a36114294146cb5a14c06f7262f4d871c58cfbf2f0c03c1a5767fdacbc9586f"
+        }
+      },
+      "teaching-extra-000004-01": {
+        "positive": {
+          "id": "04",
+          "label": "clear",
+          "note": "Deep blue ink on the figure and fencing, pale sky and a paper-white path read as one print.",
+          "sha256": "4e5f7788bc80f6be686fdc7513ad7c7b43cff06870d897b88f28488c79b9301e"
+        },
+        "neutral": {
+          "id": "23",
+          "label": "absent",
+          "note": "Lavender flowers, green grass and a teal jacket stay differently colored.",
+          "sha256": "68c60595f25236ee5e697585c3654674bcce5865a30f65225dd9d0c9371950cd"
+        }
+      },
+      "teaching-extra-000004-06": {
+        "positive": {
+          "id": "05",
+          "label": "clear",
+          "note": "Coat, reeds and reflected water share the same dark blue to pale paper tones.",
+          "sha256": "2419b78f91d0912274351507a2132f4989fd000fd78d10ce587b8ade404c0e66"
+        },
+        "neutral": {
+          "id": "14",
+          "label": "absent",
+          "note": "Beige coat and sandy shore retain natural colors.",
+          "sha256": "febfb10677197cd7e90db0fdfd729a21d36687a676273ef1e8589f20e529025a"
+        }
+      },
+      "teaching-18": {
+        "neutral": {
+          "id": "06",
+          "label": "absent",
+          "note": "Black and gray portrait with white highlights.",
+          "sha256": "7df5af3c1bbd1ab225d573b65ed27a38f97b5bf2916a060b8d4bc491b58c111f"
+        },
+        "positive": {
+          "id": "22",
+          "label": "partial",
+          "note": "Pale blue toning on face and background texture. Jacket and hair remain nearly black.",
+          "sha256": "3b17ce5b651d75dbeb1c2b7702d7213daeadc38543f643c5eb027604641be7af"
+        }
+      },
+      "teaching-13": {
+        "neutral": {
+          "id": "07",
+          "label": "absent",
+          "note": "Warm golden face, hair and seashore.",
+          "sha256": "d0cc238bd3c19fbb00a1b58ac038358930abe38b171b435c84be5c4083a9b5a0"
+        },
+        "positive": {
+          "id": "26",
+          "label": "partial",
+          "note": "Strong green-teal portrait on a cream beach with few of the requested blue tones.",
+          "sha256": "aa6ec8f231d06384ac93b71c469d00db634296805a5c94d9bd440a2cccccf0d1"
+        }
+      },
+      "teaching-24": {
+        "neutral": {
+          "id": "09",
+          "label": "absent",
+          "note": "Green trees, tan coat and ordinary skin colors.",
+          "sha256": "ff420b35d289fb37195dc2cb9cb4b0bc92a1c236e3a13070ec8fd389c283df62"
+        },
+        "positive": {
+          "id": "30",
+          "label": "clear",
+          "note": "Trees, figure and balustrade all carry deep blue, pale blue and paper-white print tones.",
+          "sha256": "9cdabfe4d1546b2968ebd9ed1898f30bd23ff0c251991689c6d9ebc30c8d3c5b"
+        }
+      },
+      "teaching-extra-000014-01": {
+        "neutral": {
+          "id": "11",
+          "label": "absent",
+          "note": "Blue denim, brown reeds and natural skin.",
+          "sha256": "a113cb8b1416ac0cda531edd907c7f18829e4b31abd8b9747e725760d788d660"
+        },
+        "positive": {
+          "id": "32",
+          "label": "partial",
+          "note": "Indigo-violet figure and near-black reeds against beige paper, with little pale-blue highlight detail.",
+          "sha256": "56e9801e9c8b1e156350ae25bca9dd4b2b68060aa9011dbba99180f9d8a6e93c"
+        }
+      },
+      "teaching-14": {
+        "neutral": {
+          "id": "12",
+          "label": "absent",
+          "note": "Neutral hoodie, warm dock and dark water detail.",
+          "sha256": "cae23d41f0d617edc51fbe3d1f45ca9db884208014562be865d9b3bba7159dd7"
+        },
+        "positive": {
+          "id": "27",
+          "label": "partial",
+          "note": "Blue toning around lake and sky with a gray figure and brown-gray dock.",
+          "sha256": "7257db708ad0031c8fced1ebca71073d1c87e8f75e5976692cfa2b4cac557eb5"
+        }
+      },
+      "teaching-extra-000007-03": {
+        "neutral": {
+          "id": "13",
+          "label": "absent",
+          "note": "Orange coat and warm stone building.",
+          "sha256": "00aea17befb5bdd21aa71fccd9b81bcaf0c9f5716e5dba09d088d9cac383c84b"
+        },
+        "positive": {
+          "id": "18",
+          "label": "clear",
+          "note": "Coat, brickwork and ground share navy shadows, pale blue midtones and paper highlights.",
+          "sha256": "d9c5cd31a2602a580792f3011b6df09eb3788e11116923894b891e0a37c59c21"
+        }
+      },
+      "teaching-19": {
+        "neutral": {
+          "id": "15",
+          "label": "absent",
+          "note": "Green greenhouse leaves and a beige shirt.",
+          "sha256": "858ef986036354a625968e8efb24acec3af15cf90d20f6c8713812d0c9e0ba0f"
+        },
+        "positive": {
+          "id": "31",
+          "label": "partial",
+          "note": "Navy cutout foliage while the shirt and pants remain cream and brown.",
+          "sha256": "546fdfaa321e6df3737f9ed9e7703fb9a610a0f77a1d8f1828ec76b51cdf026b"
+        }
+      },
+      "teaching-extra-000005-05": {
+        "neutral": {
+          "id": "16",
+          "label": "absent",
+          "note": "Khaki jacket and a bright green strip by the fence.",
+          "sha256": "d26da39c98e448465e79d1074df5a25d00c5be99487ad20303fac732a2a2e9e7"
+        },
+        "positive": {
+          "id": "21",
+          "label": "clear",
+          "note": "Dark blue ink across the figure, fence and gravel with light blue hatching and pale paper.",
+          "sha256": "a1d42f0bbe1b81f3fa3b9edf77bdc01a4386d8df401a0cd9adfacf7502c25cc2"
+        }
+      },
+      "teaching-extra-000004-02": {
+        "positive": {
+          "id": "17",
+          "label": "clear",
+          "note": "Deep blue foliage and fabric shadows, pale blue stone and light paper areas extend across the print.",
+          "sha256": "362e99ad1cd9d3a5a5a763607429dd55570ad8e1e4dc26b094f55331e6181b74"
+        },
+        "neutral": {
+          "id": "28",
+          "label": "absent",
+          "note": "Tan shirt, natural skin and green ivy.",
+          "sha256": "89ff11e31da9b71b3b4bc95f8e94615d9e592ab568297cfa549a5780ea8548f0"
+        }
+      },
+      "teaching-extra-000005-06": {
+        "positive": {
+          "id": "20",
+          "label": "clear",
+          "note": "Shirt, door and chair share a blue-slate tonal print with pale fabric and dark ink shadows.",
+          "sha256": "d3e300789a843be77a7847d61ba393b42489276ea886caeff7fbee618f93afd9"
+        },
+        "neutral": {
+          "id": "25",
+          "label": "absent",
+          "note": "Sage shirt, gray pants and natural skin.",
+          "sha256": "d83d60407730858c4943223083e1227cf08fd4116883e0e820cb30ddfab38d6a"
+        }
+      },
+      "teaching-extra-000007-02": {
+        "positive": {
+          "id": "24",
+          "label": "partial",
+          "note": "Teal and navy blocks on a silhouette and window frame with limited intermediate tones.",
+          "sha256": "5268010293dd3cebc8088bc7a4ba39a65c3f43149f6cdec58fd663a4f9fcdc7e"
+        },
+        "neutral": {
+          "id": "29",
+          "label": "absent",
+          "note": "Blue jacket worn by a warm-toned subject in a beige room.",
+          "sha256": "31eb2ae04b3aa93a6505e6a7f1d65a78ed3cc0ce728533646bf8e804992213be"
+        }
+      }
+    },
+    "comparison": {
+      "stronger": 16,
+      "same": 0,
+      "weaker": 0,
+      "measured": 16
+    }
+  },
+  "initial_weights": {
+    "base": {
+      "step": 0,
+      "raw_sha256": "bd48d827c1a241f9bcc096976165452af1c1a576bbe2513ec2373fe0f5d3d5d1",
+      "full_sha256": "c150bd34d79371f77f7152ad08b516185f1b20ff8298f5e243b4ed0a1633ce05",
+      "format": "anima-turbo-dperpos-particles-v1",
+      "generator": {
+        "alpha": 8,
+        "branch_width": 96,
+        "particle_dim": 4,
+        "particles": 256,
+        "rank": 16,
+        "router_width": 16,
+        "targets": [
+          "to_q",
+          "to_k",
+          "to_v",
+          "to_out.0"
+        ]
+      },
+      "projection_count": 224,
+      "critic_matrices": {
+        "enc.0": [
+          128,
+          32
+        ],
+        "enc.2": [
+          128,
+          128
+        ],
+        "enc.4": [
+          1,
+          128
+        ]
+      },
+      "geometry": {
+        "branch_width": 96,
+        "condition": "target-neutral",
+        "critic": "paired-form-mlp",
+        "critic_width": 128,
+        "hidden_layers": 2,
+        "particles": 256,
+        "per_position": true,
+        "rank": 16,
+        "spectral_norm": true
+      },
+      "sigma": 0.15,
+      "optimizer_rates": {
+        "g": 0.00075,
+        "prior": 0.03,
+        "d": 0.009
+      },
+      "training_rows": 320,
+      "engine_row_sha256": "ab910e7472cb66d45669d1f87abb382c146da6093345d5a3cef383724f6c1a8e",
+      "model_sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f",
+      "source": {
+        "core": "53bb63a263b1b568dcb318c621a8693f8852ce19",
+        "particlegan": "0.16.2"
+      },
+      "engine_source_profile": "release-0.16.2",
+      "engine_legacy_version_field": "0.16.0",
+      "source_signature": "39a1e7832f3d10abc76fab39801fdc19465b734c084875721a6256b7f4ef6a81",
+      "public_objective": "g_adv+public_prior;d_adv+public_penalty",
+      "teacher": "7471e39a86889c2ac870dcc6187aa01428e1a88b04003f9c766a508fdfa6332f",
+      "job": "5bf1fb4a-11b2-43c9-b4f5-1732fd3a5f8d",
+      "role": "base",
+      "inputs": "15c878bfe4268bb1d3cd009393042d66652795667ad256d670151796632c07f0"
+    },
+    "scalar-2x": {
+      "step": 0,
+      "raw_sha256": "d09b79874318726382beb5603207d584cee526143975f1713c518859ac11acc0",
+      "full_sha256": "0911dd9580dca888abd1fdbe20be3e20ec50acc0cbcfe93d7e1d2294d2599986",
+      "format": "anima-turbo-shared-caption-scalar-v1",
+      "generator": {
+        "alpha": 8,
+        "branch_width": 96,
+        "caption_bins": 4,
+        "caption_width": 1024,
+        "generator": "caption-scalar-gain",
+        "particle_dim": 4,
+        "particles": 256,
+        "rank": 16,
+        "router_width": 16,
+        "targets": []
+      },
+      "projection_count": 1,
+      "critic_matrices": {
+        "self_term": [
+          16,
+          16
+        ],
+        "cross_term": [
+          16,
+          16
+        ]
+      },
+      "geometry": {
+        "branch_width": 96,
+        "condition": "target-neutral",
+        "coordinate_mode": "edit-quadratic",
+        "critic": "per-site-quadratic",
+        "critic_width": 16,
+        "feature_scale": 0.3472517200294329,
+        "field_gain": "one-learned-scalar",
+        "generator": "shared-caption-displacement",
+        "hidden_layers": 0,
+        "particles": 256,
+        "per_position": true,
+        "rank": 16,
+        "response_scale": 1.0,
+        "sigma_rule": "training-edit-rms",
+        "spatial_mask": false,
+        "spectral_norm": true,
+        "training_edit_rms": 0.24554404601150445
+      },
+      "sigma": 0.24554404601150445,
+      "optimizer_rates": {
+        "g": 0.0015,
+        "prior": 0.03,
+        "d": 0.009
+      },
+      "training_rows": 320,
+      "engine_row_sha256": "ab910e7472cb66d45669d1f87abb382c146da6093345d5a3cef383724f6c1a8e",
+      "model_sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f",
+      "source": {
+        "core": "53bb63a263b1b568dcb318c621a8693f8852ce19",
+        "particlegan": "0.16.2"
+      },
+      "engine_source_profile": "release-0.16.2",
+      "engine_legacy_version_field": "0.16.0",
+      "source_signature": "39a1e7832f3d10abc76fab39801fdc19465b734c084875721a6256b7f4ef6a81",
+      "public_objective": "g_adv+public_prior;d_adv+public_penalty",
+      "teacher": "7471e39a86889c2ac870dcc6187aa01428e1a88b04003f9c766a508fdfa6332f",
+      "job": "0460bf97-1716-4a35-a2f7-14ad65cffb22",
+      "role": "scalar-2x",
+      "inputs": "15c878bfe4268bb1d3cd009393042d66652795667ad256d670151796632c07f0"
+    }
+  }
+}

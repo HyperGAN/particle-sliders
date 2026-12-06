@@ -1467,6 +1467,21 @@ The columns distinguish a visible effect at the endpoint from an effect that get
 
 [Blinded notes, image identities, paired comparisons and native weight receipts](anima-prismatic-motion-echoes-blind-effect-reading.json)
 
+## Moonprint cyanotype before held-out scoring
+
+The registered training-field rule chose the 2× generator. Relative effective support was 0.358 across 320 paired velocity fields, with a fixed cutoff of 0.5. The selection used the training trajectories. Both rates remain scheduled for the native comparison. The shipped and 2× initial checkpoints point to the same base model and teacher inputs.
+
+One AI reader graded every selected positive teacher and neutral image in random order before seeing the pairing or role.
+
+| Teacher images | Clear requested effect | Partial | Absent | Unreadable |
+| --- | ---: | ---: | ---: | ---: |
+| Positive | 7 | 9 | 0 | 0 |
+| Neutral | 0 | 0 | 16 | 0 |
+
+The positive showed a stronger effect in 16/16 readable pairs. The attached record includes the rubric and one note per image. The visual review is an input-quality measurement; the native ranking and confirmation prompts are scored separately.
+
+[Training-field choice, blind observations and native starting weights](anima-moonprint-cyanotype-teacher-choice.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
