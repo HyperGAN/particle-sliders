@@ -14,30 +14,30 @@ def collection_host(model="tiny-aya", **options):
                            encode=lambda *_: None, **options)
 
 
-def test_text_fit_flushes_optimizer_metrics_before_each_progress_update(tmp_path):
+def test_text_fit_flushes_optimizer_metrics_before_each_progress_update(tmp_path, monkeypatch):
     import json
-    from contextlib import nullcontext
 
     import torch
     from safetensors import safe_open
     from particle_sliders_vibe import text_model
     from particle_sliders.backends import PreparedResponse, ResponseRow
 
-    adapter = torch.nn.Linear(4, 4, bias=False)
-    adapter.particles = torch.nn.Parameter(torch.zeros(8, 4))
-    adapter.names = adapter.branches = ()
-    host = SimpleNamespace(
-        device="cpu", identity={"model": "inkling-2-mini"}, new_adapter=lambda _: adapter,
-        mixer=SimpleNamespace(scales=lambda _: nullcontext()),
-        tower=SimpleNamespace(layers=[], gradient_checkpointing_enable=lambda **kw: None,
-                              gradient_checkpointing_disable=lambda: None),
-        response=lambda value: adapter(value) + adapter.particles.mean(0),
-        next_token_logits=lambda hidden: hidden,
-    )
+    tower = torch.nn.Module()
+    layer = torch.nn.Module()
+    layer.self_attn = torch.nn.Module()
+    for name in text_model.PROJECTIONS:
+        setattr(layer.self_attn, name, torch.nn.Linear(4, 4, bias=False))
+    tower.layers = torch.nn.ModuleList([layer])
+    tower.gradient_checkpointing_enable = lambda **kw: None
+    tower.gradient_checkpointing_disable = lambda: None
+    host = text_model.TextModel(tower, None, tower, {"model": "tiny-aya"})
+    host.response = lambda x: sum(proj(x) for proj in layer.self_attn.children())
+    host.next_token_logits = lambda x: x
+    monkeypatch.setattr(text_model, "check_resources", lambda: None)
     rows = []
     for value in torch.eye(4).split(1):
         row = ResponseRow(value, value + .25, None, value)
-        rows.append(PreparedResponse(row, value + .25, value))
+        rows.append(PreparedResponse(row, host.response(value + .25), host.response(value)))
 
     updates = []
 
@@ -54,7 +54,17 @@ def test_text_fit_flushes_optimizer_metrics_before_each_progress_update(tmp_path
     config = text_model.fit(host, rows, raw, steps=8, horizon=8,
                             progress=progress, check_output=checkpoints.append)
     assert config["preset"] == "unified_v17"
-    assert config["particlegan"] == "0.16.0"
+    assert config["particlegan"] == "0.16.2"
+    assert config["formulation"] == text_model.PROFILE
+    assert config["geometry"] == text_model.geometry()
+    with host.mixer.scales({"training": 1.}):
+        trained = host.response(rows[0].row.neutral)
+    assert not torch.equal(trained, rows[0].neutral)
+    host.mixer.close()
+    assert torch.equal(host.response(rows[0].row.neutral), rows[0].neutral)
+    assert host.load_adapter("reload", raw)["geometry"] == config["geometry"]
+    with host.mixer.scales({"reload": 1.}):
+        torch.testing.assert_close(host.response(rows[0].row.neutral), trained)
     assert config["ema_decay"] is None and config["weights"] == "raw"
     with safe_open(raw, framework="pt") as file:
         assert json.loads(flow.canonical(config)) == json.loads(file.metadata()["text_vibe"])

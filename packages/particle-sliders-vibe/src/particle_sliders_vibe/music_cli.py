@@ -20,6 +20,12 @@ def host_for(model, options, *, check=False):
 
 
 def train(model, options, directory, vibe, *, progress=None, **settings):
+    saved = Path(directory) / "spec.json"
+    if saved.is_file():
+        formulation = read_json(saved)["product"].get("formulation")
+        if "formulation" in options and options["formulation"] != formulation:
+            raise ValueError("Saved music fit uses a different training formulation")
+        options = dict(options, formulation=formulation)
     host = host_for(model, options, check=True)
     attempts = settings.pop("max_attempts", 48)
     retry_pending = settings.pop("retry_pending", False)
@@ -31,7 +37,7 @@ def replay(model, options, outcome_path, out, *, prompt=None, lyrics=None, seed=
     outcome_path = Path(outcome_path).resolve(strict=True)
     root = outcome_path.parent
     outcome = read_json(outcome_path)
-    host = host_for(model, options, check=True)
+    host = host_for(model, dict(options, formulation=outcome["model"].get("formulation")), check=True)
     if (
         outcome["schema"] != "particle-music-vibe-outcome-v1"
         or outcome["model"] != host.identity

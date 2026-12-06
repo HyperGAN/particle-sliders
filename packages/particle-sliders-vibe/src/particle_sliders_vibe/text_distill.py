@@ -10,6 +10,7 @@ from safetensors.torch import load_file, save_file
 from torch.nn import functional as F
 
 from particle_sliders import fit_routed_down
+from particle_sliders.anima_v2 import Cycle28Branch
 
 from . import canonical, collection_lock, digest, file_digest, read_json, write_json
 from .text_device import check_resources, text_host
@@ -39,6 +40,8 @@ def _collect(host, adapter, prompt, strength):
                 # This includes the scale of the actual teacher step, including an early/late schedule.
                 gain = host.mixer.strengths["distillation-teacher"]
                 y = branch.routed(branch.down(x), adapter.particles) * gain
+                if isinstance(branch, Cycle28Branch):
+                    y = y * branch.scale
                 inputs[name].append(x)
                 targets[name].append(y)
 

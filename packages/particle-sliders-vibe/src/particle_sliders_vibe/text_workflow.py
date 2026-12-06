@@ -3,6 +3,7 @@
 from contextlib import nullcontext
 from functools import partial
 from itertools import count
+from importlib.metadata import version
 from dataclasses import asdict
 from hashlib import sha256
 from pathlib import Path
@@ -20,7 +21,7 @@ from . import canonical, digest, file_digest, read_json, write_json
 from .image_judge import JEV, Reader
 from .image_score import URL as DEFAULT_JUDGE_ENDPOINT
 from .text_backend import text_backend, writes_text_prompts
-from .text_model import DEFAULT_REPLY_TOKENS, PG_VERSION, fit, freeze_rows, text_recipe, token_gain
+from .text_model import DEFAULT_REPLY_TOKENS, PROFILE, fit, freeze_rows, text_recipe, token_gain
 
 from .teacher_admission import TeacherAdmission
 
@@ -898,6 +899,7 @@ def train_vibe(
     require_teacher_binding=False,
     resume_fit=False,
     fit_source=None,
+    formulation=PROFILE,
 ):
     root = Path(root)
     binding = teacher_search_binding(host, vibe, provider)
@@ -971,11 +973,12 @@ def train_vibe(
         checks.append(dict(updates=step, prompt=prompt, reply=reply, score=score))
         write_json(root / "fit-checks.json", checks)
 
-    progress("fit", 0, steps, f"Training with ParticleGAN {PG_VERSION} for {steps} updates")
+    progress("fit", 0, steps, f"Training with ParticleGAN {version('particlegan')} for {steps} updates")
     config = fit(
         host,
         rows,
         path,
+        formulation=formulation,
         steps=steps,
         generator_lr=generator_lr,
         critic_lr=critic_lr,
@@ -983,7 +986,7 @@ def train_vibe(
         seed=seed,
         check_output=check_output,
         progress=lambda n, total: progress(
-            "fit", n, total, f"{n} of {total} ParticleGAN {PG_VERSION} updates"
+            "fit", n, total, f"{n} of {total} ParticleGAN {version('particlegan')} updates"
         ),
     )
 
