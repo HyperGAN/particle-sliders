@@ -289,6 +289,11 @@ Compare arms within a cycle using the listed split and seeds. Diagnostic rows us
 | Uniform and competing spatial mask shares | screen | simplex-mix (stock adversarial) | 2 | — | — | 36.78 | 36.78 |
 | Uniform and competing spatial mask shares | screen | simplex-uniform (stock adversarial) | 2 | — | — | 18.98 | 18.98 |
 | Uniform and competing spatial mask shares | screen | factor-linear (stock adversarial) | 2 | — | — | 29.37 | 29.37 |
+| Native response scale at matched physical noise | screen | units-baseline (stock adversarial) | 2 | 57.17 | 51.31 | 22.01 | 43.50 |
+| Native response scale at matched physical noise | screen | units-normalized-high (stock adversarial) | 2 | 57.06 | 51.10 | 21.92 | 43.36 |
+| Native response scale at matched physical noise | screen | units-noise-only (stock adversarial) | 2 | 58.91 | 51.81 | 22.71 | 44.48 |
+| Native response scale at matched physical noise | screen | units-normalized-low (stock adversarial) | 2 | 57.76 | 52.09 | 22.41 | 44.09 |
+| Native response scale at matched physical noise | screen | units-shuffled-low (stock adversarial) | 2 | 57.01 | 51.46 | 22.11 | 43.53 |
 | Generator learning rate | screen | step-control (stock adversarial) | 1 | 46.48 | — | — | 46.48 |
 | Generator learning rate | screen | step-g4 (stock adversarial) | 1 | 47.46 | — | — | 47.46 |
 
@@ -305,6 +310,7 @@ Learned even and odd comparisons at low noise. The solution criterion remains un
 Neutral-centered quadratic critic. The solution criterion remains unmet.
 Uniform and competing spatial mask shares. Both uniform controls initially failed the connectivity check before an optimizer update. The reruns removed inactive spatial parameters. Initial and corrected source hashes are in the records.
 Uniform and competing spatial mask shares. The solution criterion remains unmet.
+Native response scale at matched physical noise. The solution criterion remains unmet.
 Generator learning rate. The solution criterion remains unmet.
 
 [All versioned scores, seed receipts, model hashes and decision rules](anima-toy-located-results.json)
