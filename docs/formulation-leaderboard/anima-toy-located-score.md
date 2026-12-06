@@ -1071,6 +1071,19 @@ The six development settings use the same native paired objective and model, RAW
 
 No change to the critic learning rate passed the registered development criteria. [Registered margins, paired model receipts and per-seed results](anima-scalar-critic-timescale.json)
 
+## The selected teachers for Gravity reversal and Stained-glass sunlight
+
+One AI reader inspected all 64 native images individually, with the training role and paired scene concealed. The reader used the same visible-effect rubrics as the later dial readings. The two slider outcomes were already known when this retrospective input check was designed.
+
+| Studio effect | Clear positive teachers | Partial positive teachers | Clear neutral images | Pairs showing a stronger effect in the positive |
+| --- | ---: | ---: | ---: | ---: |
+| Gravity reversal | 12/16 | 4/16 | 0/16 | 16/16 |
+| Stained-glass sunlight | 9/16 | 7/16 | 0/16 | 16/16 |
+
+For Gravity, the four partial positives showed suspended objects with an ambiguous direction of travel. For Sunlight, several partial positives had colored glass or an ordinary pale beam with little jewel-colored projection on a receiving surface. Both teacher sets separated positive from neutral; the examples differed in how explicitly they taught the requested transition.
+
+[Blinded source readings, matched teacher pairs and native image hashes](anima-gravity-sunlight-teacher-reading.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
