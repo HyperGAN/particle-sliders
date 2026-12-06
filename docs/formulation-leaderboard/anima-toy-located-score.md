@@ -955,6 +955,20 @@ These paired scene intervals use 20,000 resamples within the ranking and confirm
 
 On the two central portraits in the four-scene blind check, two recipes projected jewel-colored bands across the person and background. The third mainly drew colored outlines or flat shapes. In the other two scenes, a vivid stained-glass window could dominate the image, which made the projected light harder to distinguish from the glass itself. [Native receipts, blind image observations and paired readings](anima-sunlight-three-recipes.json)
 
+## Was stained-glass light actually projected onto the scene?
+
+Astra rated every remaining confirmation scene with the recipe hidden. The twelve scenes were distinct from all previous visual checks. Each of the 36 strips showed OFF, calibrated half and calibrated full. A clear call required pane-shaped colored light on the existing scene. A colored window or a white stripe alone was insufficient.
+
+| Recipe | Reader clear at full | Studio judge clear at full | Strengthened from half to full | Weakened from half to full |
+| --- | ---: | ---: | ---: | ---: |
+| Shipped paired base | 11/12 | 7/12 | 11/12 | 0/12 |
+| Earlier paired width 512 | 10/12 | 2/12 | 9/12 | 1/12 |
+| Original Gmix | 1/12 | 1/12 | 9/12 | 0/12 |
+
+At full calibrated strength the base tied the wider paired recipe on 11 of 12 literal-effect labels and scored higher on 1. Colored fringes around white bands were a common Gmix substitute. In one wider-critic result the background became a stained-glass rosette without projecting colored light onto the cardigan or face. The Studio judge used its 0.75 clear anchor. This additional reading came from a single AI reader after the earlier numerical results were available.
+
+[All anonymous notes, dose labels, matched native readings and paired counts](anima-sunlight-unseen-visual-confirmation.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
