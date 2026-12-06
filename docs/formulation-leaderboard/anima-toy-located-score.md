@@ -690,6 +690,21 @@ On the 16 training fields at unit strength the paired base recovered 31.3% of th
 
 Gains are percentage points on Studio’s question about jewel-colored panes and fine leading in the irises. The clear threshold is the judge’s existing 0.75 anchor. [Native measurements and dose details](anima-iris-full-effect-transition.json)
 
+## Training the same slider recipes on two frozen backbone families
+
+Each cell averages three independently trained backbones. All recipes used stock adversarial training at batch 2 for 448 updates. Both families used the same input scenes, effect definitions and metric. Training and evaluation used each family's own frozen response fields. The caption recipes measured their noise scale on those training fields. The paired base retained its fixed noise of 0.15.
+
+| Backbone | Recipe | Trainable G parameters | Constant | Context-dependent | Localized | Mean |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Cosmos | Single-gain caption slider | 27,270 | 57.47 | 51.17 | 21.77 | 43.47 |
+| Cosmos | Selected caption slider | 27,606 | 57.77 | 51.24 | 21.75 | 43.59 |
+| Cosmos | Paired product base | 200,480 | 51.54 | 46.21 | 20.38 | 39.38 |
+| U-Net | Single-gain caption slider | 27,270 | 73.05 | 60.38 | 23.09 | 52.17 |
+| U-Net | Selected caption slider | 27,606 | 72.43 | 60.40 | 23.09 | 51.97 |
+| U-Net | Paired product base | 759,424 | 67.81 | 56.47 | 22.32 | 48.87 |
+
+These are development results on randomly initialized miniature backbones. [Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/123) · [Matched native receipts](anima-toy-unet-training.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
