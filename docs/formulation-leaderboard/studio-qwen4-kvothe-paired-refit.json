@@ -69,19 +69,6 @@
         "trace_sha256": "741a53f36ef58516f040b475f61ff346e3cdffaf6dd62dbcd931c89ca87abf32"
       },
       "studio_panels": {
-        "confirmation": {
-          "incumbent_arm_mean": 0.11750000000000001,
-          "challenger_arm_mean": null,
-          "matched_effect_gain_difference": 0.30125,
-          "matched_count": 4,
-          "matched_gains_count": 2,
-          "incumbent_prompt_count": 4,
-          "incumbent_intact_count": 4,
-          "incumbent_strength": 1.25,
-          "challenger_prompt_count": 4,
-          "challenger_intact_count": 2,
-          "challenger_strength": 3.03125
-        },
         "fixed_strength_one": {
           "incumbent_arm_mean": 0.018124999999999995,
           "challenger_arm_mean": 0.27125,
@@ -120,6 +107,19 @@
           "challenger_prompt_count": 4,
           "challenger_intact_count": 2,
           "challenger_strength": 3.03125
+        },
+        "confirmation": {
+          "incumbent_arm_mean": 0.11750000000000001,
+          "challenger_arm_mean": null,
+          "matched_effect_gain_difference": 0.30125,
+          "matched_count": 4,
+          "matched_gains_count": 2,
+          "incumbent_prompt_count": 4,
+          "incumbent_intact_count": 4,
+          "incumbent_strength": 1.25,
+          "challenger_prompt_count": 4,
+          "challenger_intact_count": 2,
+          "challenger_strength": 3.03125
         }
       },
       "initial_failure_class": "job_error",
@@ -143,7 +143,85 @@
           "confirmation_sha256": "20514214dbcde042f6fb6cf3dbf03f793e2c3b89d31a09231673f025d412fa67"
         },
         "matched_prompts": 4
-      }
+      },
+      "independent_panel": {
+        "status": "measured",
+        "bound": {
+          "plan": "a908305772cd2f63803733e70313136869bbaa610692ec149294e97d7c5d7479",
+          "incumbent": "9b9fd4bf7c7ad49d634d9c261a387d06b4d509ffb43dc5fa06ab6a4ac6211642",
+          "challenger": "d3a7bfdc069d1043c3737fd1b33bf9d0662f6a9ca09819a5f3303ee0404c199e"
+        },
+        "primary_strength": 1.0,
+        "by_strength": [
+          {
+            "strength": 0.5,
+            "prompts": 8,
+            "comparable_prompts": 8,
+            "missing": {
+              "incumbent": 0,
+              "challenger": 0
+            },
+            "broken": {
+              "incumbent": 0,
+              "challenger": 0
+            },
+            "intact": {
+              "incumbent": 8,
+              "challenger": 8
+            },
+            "average_effect_gain": {
+              "incumbent": -0.054062499999999986,
+              "challenger": 0.12937500000000002
+            },
+            "paired_challenger_minus_incumbent": 0.1834375
+          },
+          {
+            "strength": 1.0,
+            "prompts": 8,
+            "comparable_prompts": 7,
+            "missing": {
+              "incumbent": 0,
+              "challenger": 0
+            },
+            "broken": {
+              "incumbent": 0,
+              "challenger": 1
+            },
+            "intact": {
+              "incumbent": 8,
+              "challenger": 7
+            },
+            "average_effect_gain": {
+              "incumbent": -0.07343749999999999,
+              "challenger": 0.45392857142857146
+            },
+            "paired_challenger_minus_incumbent": 0.5378571428571429
+          },
+          {
+            "strength": 1.25,
+            "prompts": 8,
+            "comparable_prompts": 8,
+            "missing": {
+              "incumbent": 0,
+              "challenger": 0
+            },
+            "broken": {
+              "incumbent": 0,
+              "challenger": 0
+            },
+            "intact": {
+              "incumbent": 8,
+              "challenger": 8
+            },
+            "average_effect_gain": {
+              "incumbent": -0.025937499999999995,
+              "challenger": 0.659375
+            },
+            "paired_challenger_minus_incumbent": 0.6853125
+          }
+        ]
+      },
+      "product_report": "https://github.com/HyperGAN/qwen4-particle-slider/blob/61b59f92cf75017f53b93e7bb632915cee5ed6b8/docs/leaderboards/kvothe/3debd70e-ed8f-423c-8cb5-7e8d4f18fbab-attempt-1.json"
     }
   ]
 }
