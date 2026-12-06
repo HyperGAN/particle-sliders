@@ -152,6 +152,9 @@ Compare arms within a cycle using the listed split and seeds. Diagnostic rows us
 
 | Cycle | Split | Arm | Seeds | Constant | Context | Quadrant | Mean |
 |---|---|---|---:|---:|---:|---:|---:|
+| Upstream caption edit | screen | baseline-448 (stock adversarial) | 4 | 51.99 | 45.84 | 19.96 | 39.26 |
+| Upstream caption edit | screen | pos-seq-448 (stock adversarial) | 4 | 52.05 | 45.49 | 19.93 | 39.16 |
+| Upstream caption edit | screen | caption-input (stock adversarial) | 4 | 52.48 | 46.10 | 20.17 | 39.58 |
 | Dual frozen field | screen | baseline-448 (stock adversarial) | 1 | 46.41 | 41.20 | 18.79 | 35.47 |
 | Dual frozen field | screen | dual-spatial (stock adversarial) | 1 | 35.44 | 32.25 | 15.84 | 27.84 |
 | Dual frozen field | screen | dual-global (stock adversarial) | 1 | 35.53 | 32.53 | 15.61 | 27.89 |
@@ -179,6 +182,7 @@ Compare arms within a cycle using the listed split and seeds. Diagnostic rows us
 | Generator learning rate | screen | step-control (stock adversarial) | 1 | 46.48 | — | — | 46.48 |
 | Generator learning rate | screen | step-g4 (stock adversarial) | 1 | 47.46 | — | — | 47.46 |
 
+Upstream caption edit. The solution criterion remains unmet.
 Dual frozen field. The solution criterion remains unmet.
 Reference-conditioned critic. The solution criterion remains unmet.
 Shared displacement before rounding. The solution criterion remains unmet.
