@@ -245,6 +245,20 @@ Each signed-caption generator trained for 448 stock adversarial updates. The ran
 
 This frozen replay fell short of the three-backbone rule for a new adversarial training study. The rule requires a score of at least 60 and a margin of at least 15 over each control on every backbone. This is a development result on the quadrant effect. [Pruning and controls](https://github.com/HyperGAN/anima-particle-sliders/pull/110) · [Readouts, selections and hashes](anima-toy-location-feature-selection.json)
 
+## Does a more contiguous edit improve the transition?
+
+Two 448-update generators learned to distribute edit strength across spatial sites. Removing their uniform component and concentrating the edit on a connected patch each improved the held-out quadrant transition on both backbones. Each row uses the same trained caption edit and RAW weights. Doses were selected on 64 separate calibration scenes and scored on 128 held-out scenes per backbone.
+
+| Frozen spatial rule | Backbone 46301 | Backbone 46411 |
+| --- | ---: | ---: |
+| Uniform over the grid | 23.11 | 22.27 |
+| Original learned mask | 40.00 | 33.57 |
+| Spatial softmax alone | 43.61 | 36.39 |
+| Highest-scoring sites, same site count as the patch | 45.18 | 35.45 |
+| Connected patch with equal weight per site | 49.82 | 38.19 |
+
+Calibration selected the original softmax temperature and a patch threshold of half the peak per axis. The patch placed 78.6% and 69.9% of the output edit energy in the target region, up from 68.1% and 61.4% with the spatial softmax alone. Its full-dose projected gain exceeded its half-dose gain on both backbones. The patch gained 6.21 and 1.80 score points over the spatial softmax. The second gain fell short of the predeclared two-point minimum. These are frozen-weight measurements on the localized effect. Five-backbone qualification requires fresh adversarial training across all three effects. [Scores, controls and artifact hashes](anima-toy-frozen-routing.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
