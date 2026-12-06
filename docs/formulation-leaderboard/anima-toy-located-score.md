@@ -748,6 +748,19 @@ All three recipes used identical scenes, training fields, batch size 2 and 448 a
 
 The scalar recipe did not meet the five-backbone qualification rule. [Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/122) · [Native receipts and registered rules](anima-toy-scalar-field-gain.json)
 
+## Does the single-gain caption model need spectral normalization during training?
+
+Both quadratic critics begin with the same effective matrices. The stock critic keeps normalizing them during training. The comparison uses ordinary unconstrained trainable matrices after initialization. Both use the same caption generator, 2× generator rate, target-derived noise, stock optimizers and 448 updates.
+
+| Backbones | Critic | Broad | Caption-dependent | Localized | Overall |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 3 development | Normalized throughout | 71.23 | 60.68 | 23.33 | 51.75 |
+| 3 development | Normalized at initialization only | 71.85 | 60.60 | 23.24 | 51.90 |
+| 5 confirmation | Normalized throughout | 70.58 | 59.69 | 23.10 | 51.12 |
+| 5 confirmation | Normalized at initialization only | 67.70 | 56.67 | 22.58 | 48.98 |
+
+The experiment did not establish an advantage for removing the ongoing normalization. The plain critic did not meet the separate one-point tolerance across every backbone and effect. All five confirmation fits per effect were required for that tolerance check regardless of the development rank. [Native weights and per-backbone scores](anima-scalar-critic-initial-norm.json) · [Experiment source](https://github.com/HyperGAN/anima-particle-sliders/pull/135)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
