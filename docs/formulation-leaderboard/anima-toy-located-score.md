@@ -1152,6 +1152,20 @@ The base selected strength 1.906. The challenger selected 1.000. Its paired chan
 The base took 241.5 minutes from the initial to the final RAW checkpoint on GPU 1. Studio packaging status was completed.
 The challenger took 76.9 minutes from the initial to the final RAW checkpoint on GPU 0. Studio packaging status was completed.
 
+## Where the slider dial changes the effect
+
+Each method uses the exact same adversarially trained 2× weights and two frozen model evaluations. The original dial scales the caption edit. The output dial scales the resulting velocity change. The split dial applies the square root of the strength in both places. The nominal full-strength trajectory was identical for all three. Each method selected its strength on separate calibration scenes.
+
+| Panel | Dial placement | Calibrated score | Nominal score | Nominal halfway | Nominal full |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Development, Cosmos | Caption | 51.52 | 47.46 | 47.02 | 47.68 |
+| Development, Cosmos | Split | 51.43 | 47.31 | 46.57 | 47.68 |
+| Development, Cosmos | Output | 51.23 | 47.06 | 45.84 | 47.68 |
+
+The output dial fell short of the development threshold.
+
+[Original RAW receipts, strength curves and half/full held-out scores](anima-grid-free-dial-placement.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
