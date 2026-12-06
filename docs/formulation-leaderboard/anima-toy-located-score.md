@@ -1287,6 +1287,28 @@ Neither rate met the full two-family criterion on the new layouts.
 
 [Registered criteria, exposure checks and per-backbone held-out scores](anima-caption-layout-transfer.json)
 
+## Learning rates when the teacher cue moves between caption tokens
+
+Five new model and data seeds in each of two backbone families received both teacher effects and all three trainers. Both effects put the same length semantic edit into exactly one caption token. One always edits the last token. The other selects the token from its neutral content. Every model used Studio’s seed 1 for training. Each of the 60 fits had 16 teacher trajectories and 448 adversarial updates.
+
+| Family | Recipe | Fixed token | Moving token | Fixed at nominal | Moving at nominal |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Cosmos | Shipped paired base | 46.09 | 48.98 | 35.85 | 39.83 |
+| Cosmos | Grid-free 2× | 74.08 | 45.67 | 68.91 | 39.25 |
+| Cosmos | Grid-free 4× | 76.26 | 40.82 | 73.08 | 37.50 |
+| U-Net | Shipped paired base | 58.34 | 60.69 | 48.02 | 49.67 |
+| U-Net | Grid-free 2× | 73.66 | 68.24 | 72.72 | 66.77 |
+| U-Net | Grid-free 4× | 80.29 | 68.02 | 77.08 | 66.21 |
+
+| Change in the 4× advantage when the cue moves | Calibrated difference | Negative on models | Nominal difference |
+| --- | ---: | ---: | ---: |
+| Cosmos | -7.03 | 5/5 | -5.92 |
+| U-Net | -6.86 | 5/5 | -4.93 |
+
+The registered interaction replicated in both model families.
+
+[Native fit records, per-model interactions and comparisons to the shipped base](anima-independent-caption-location-rates.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
