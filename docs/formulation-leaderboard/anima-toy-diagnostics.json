@@ -709,5 +709,121 @@
       "data_sha256": "b11b1f9c32024696af98c8a1f60d4bc6fd0ccf485bcab22d97721deb180f9492",
       "replay_RAW": "5a5817ccae2e4d0d14c43695d57a87ef625668e54bf73d3c9502159087725728"
     }
-  ]
+  ],
+  "quadrant_information_from_training_pairs": {
+    "scope": "quadrant information diagnostic; training uses observed field changes; evaluation supplies the exact edit at dial 1",
+    "source_sha256": "6996a441794d4f643dbcd95ffa20afc9c5d903a659463d11068715fd1df8cd15",
+    "rows": [
+      {
+        "seed": 32443,
+        "observed_nonzero_sites_per_training_row": [
+          4.0
+        ],
+        "methods": {
+          "paired-fields": {
+            "depth": 2,
+            "cv_missed_sites_by_depth": [
+              240,
+              24,
+              24,
+              24
+            ],
+            "exact_masks": 127,
+            "scenes": 128,
+            "heldout_site_accuracy": 0.99609375,
+            "score_with_privileged_edit": 99.22171649439989
+          },
+          "unrelated-fields": {
+            "depth": 1,
+            "cv_missed_sites_by_depth": [
+              300,
+              336,
+              380,
+              396
+            ],
+            "exact_masks": 3,
+            "scenes": 128,
+            "heldout_site_accuracy": 0.7265625,
+            "score_with_privileged_edit": 2.3902479575002955
+          }
+        }
+      },
+      {
+        "seed": 32531,
+        "observed_nonzero_sites_per_training_row": [
+          4.0
+        ],
+        "methods": {
+          "paired-fields": {
+            "depth": 2,
+            "cv_missed_sites_by_depth": [
+              304,
+              8,
+              8,
+              8
+            ],
+            "exact_masks": 126,
+            "scenes": 128,
+            "heldout_site_accuracy": 0.9921875,
+            "score_with_privileged_edit": 98.44305207126416
+          },
+          "unrelated-fields": {
+            "depth": 1,
+            "cv_missed_sites_by_depth": [
+              320,
+              332,
+              392,
+              384
+            ],
+            "exact_masks": 1,
+            "scenes": 128,
+            "heldout_site_accuracy": 0.73046875,
+            "score_with_privileged_edit": 0.7942931446952111
+          }
+        }
+      },
+      {
+        "seed": 32647,
+        "observed_nonzero_sites_per_training_row": [
+          4.0
+        ],
+        "methods": {
+          "paired-fields": {
+            "depth": 2,
+            "cv_missed_sites_by_depth": [
+              176,
+              32,
+              32,
+              32
+            ],
+            "exact_masks": 127,
+            "scenes": 128,
+            "heldout_site_accuracy": 0.99609375,
+            "score_with_privileged_edit": 99.21914365765679
+          },
+          "unrelated-fields": {
+            "depth": 1,
+            "cv_missed_sites_by_depth": [
+              296,
+              348,
+              340,
+              344
+            ],
+            "exact_masks": 22,
+            "scenes": 128,
+            "heldout_site_accuracy": 0.677734375,
+            "score_with_privileged_edit": 17.30350921116876
+          }
+        }
+      }
+    ]
+  },
+  "learned_leaf_design_receipt": {
+    "model": "google/gemini-4-neon",
+    "question_sha256": "6cee2a8aec51be02fa51bae5d1134fbcc31254d4f8951bdfb9515a505ff696e8",
+    "request_id": "chatcmpl-e80b3b13-78b0-4243-bb15-00017114c2af",
+    "reported_model": "google/gemini-4-neon",
+    "finish_reason": "stop",
+    "answer_sha256": "8d034fae17d475d7a37f4567192550d278d109ba96c6060a84bc7ef3d905683d"
+  }
 }

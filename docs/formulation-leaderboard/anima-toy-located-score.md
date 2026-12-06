@@ -49,3 +49,7 @@ On quadrant seeds 9103 and 10331, fresh W128 replays reproduced the historical v
 ## Smaller spatial-mask diagnostic
 
 The order-aware separable mask scored 18.53 on unseen quadrant scenes. Its equal-parameter training-mean control scored 16.64, and the earlier dense mask reached 28.46. All three used the same seed, training scenes and 512 supervised updates. The separable mask put 26.3% of its edit energy inside the intended quadrant. In its evaluation-only component swap, supplying the exact teacher edit gave 24.02 and supplying the exact mask gave 55.82. This configuration missed the predeclared 60-point diagnostic gate. [Matched diagnostic implementation](https://github.com/HyperGAN/anima-particle-sliders/pull/80)
+
+## Can the training scenes teach the location?
+
+A decision tree learned from the four neutral caption tokens and the observed changes in 64 pairs of training fields. It chose its depth by cross-validation on those training scenes. Across three independent backbones it placed the edit in the exact region on **380 of 384** held-out scenes. Reassigning the same training fields to unrelated neutral captions recovered **26 of 384**. Given the exact caption edit at evaluation, its quadrant scores were **99.22, 98.44 and 99.22**. The evidence isolates the location signal. The adversarial model must learn the edit and its location together. [Reproducible diagnostic and the learned routing experiment](https://github.com/HyperGAN/anima-particle-sliders/pull/83)
