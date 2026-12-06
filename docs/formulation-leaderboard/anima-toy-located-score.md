@@ -1137,6 +1137,21 @@ The second direction fell short of the registered development threshold.
 
 [Registered comparisons, native weight identities and per-model scores](anima-two-caption-directions.json)
 
+## Stained-glass irises on real Anima
+
+Studio fitted both arms for 448 stock updates on the same teachers and target fields. The frozen evaluation includes 8 ranking scenes and 16 confirmation scenes. Each arm selected its strength on separate search scenes. The table reports the change in the requested iris effect from OFF, in points.
+
+| Strength | Base gain | Challenger gain | Challenger wins / measured pairs | Ranking difference | Confirmation difference |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.5 | 1.96 | 1.08 | 7/24 | -1.63 | -0.50 |
+| 1.0 | 3.88 | 2.12 | 8/24 | -2.38 | -1.44 |
+| Half of selected | 4.21 | 1.08 | 4/24 | -1.75 | -3.81 |
+| Selected | 33.54 | 2.12 | 1/24 | -34.12 | -30.06 |
+
+The base selected strength 1.906. The challenger selected 1.000. Its paired change at selected strength was -31.42 points on this slider. [Individual readings and run receipts](anima-real-response-noise-iris.json)
+The base took 241.5 minutes from the initial to the final RAW checkpoint on GPU 1. Studio packaging status was completed.
+The challenger took 76.9 minutes from the initial to the final RAW checkpoint on GPU 0. Studio packaging status was completed.
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
