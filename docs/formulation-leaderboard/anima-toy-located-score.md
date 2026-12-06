@@ -733,6 +733,21 @@ Studio selected 16 positive examples for the requested stained-glass pattern ins
 
 The paired base frequently reproduced a feature of the selected teachers. No held-out output clearly showed the intended within-iris effect in this inspection. The app’s own clear-effect count was also zero for both arms. Training on accurate iris teachers remains untested. One reader inspected shuffled images with hidden labels after noticing eyewear in four previously reviewed scenes. Small faces and occlusion limit the visibility of fine iris detail. [Image-level ratings and hashes](anima-iris-teacher-eyewear-inspection.json) · [Original matched result](https://github.com/HyperGAN/particle-sliders/pull/553)
 
+## Can the caption slider train with a single scalar field gain?
+
+All three recipes used identical scenes, training fields, batch size 2 and 448 adversarial updates. Removing the spatial head left every shared generator and critic parameter identically initialized. The two caption models used identical training-derived noise. The base used its native fixed noise.
+
+| Split | Recipe | Constant | Caption-dependent strength | Localized | Mean |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Development | Single field gain | 57.47 | 51.17 | 21.77 | 43.47 |
+| Development | Learned grid | 57.77 | 51.24 | 21.75 | 43.59 |
+| Development | Paired product base | 51.54 | 46.21 | 20.38 | 39.38 |
+| Confirmation | Single field gain | 57.28 | 51.12 | 21.20 | 43.20 |
+| Confirmation | Learned grid | 57.58 | 51.28 | 21.33 | 43.40 |
+| Confirmation | Paired product base | 48.17 | 43.84 | 18.95 | 36.99 |
+
+The scalar recipe did not meet the five-backbone qualification rule. [Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/122) · [Native receipts and registered rules](anima-toy-scalar-field-gain.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
