@@ -8,6 +8,8 @@ The generator attaches a routed rank-16 branch to each supported attention Q, K,
 
 The critic takes the target and neutral response together as its condition. At each native position, a single shared encoder scores the noisy candidate paired with the neutral and subtracts its score for the target paired with that same neutral. It averages over positions. The encoder has two width-128 GELU hidden layers and spectral normalization on all three linear layers. The stock `ConditionalParticleGAN` uses `unified_v17`, sigma 0.15 and response scale 1, with common noise on real and fake. Fresh training uses RAW weights and disables weight EMA. [Reference critic](https://github.com/HyperGAN/anima-particle-sliders/blob/be538338b27cd9e384ccc078d7bf1fe03293fe08/lumen_studio/comparison.py) · [Reference profile](https://github.com/HyperGAN/anima-particle-sliders/blob/be538338b27cd9e384ccc078d7bf1fe03293fe08/lumen_studio/paired_profile.py)
 
+Native ports can reuse the shared generator, critic and stock game. The shared game validates the response and condition layouts and records the formulation, RAW/FULL state and noise law. The shared Vibe package routes text training through native attention layers and binds image and music fits through their product adapters. [Shared core and reference-weight parity](https://github.com/HyperGAN/particle-sliders/pull/607) · [Vibe integration](https://github.com/HyperGAN/particle-sliders/pull/606)
+
 ## Transfer evidence
 
 The tables cover the 17 enabled Studio IDs, 17 staged IDs, and the native product paths listed below. Enabled means Studio lists the target. Staged means the catalog contains a disabled target whose standalone product can have its own training support. A source link in the implementation column identifies a fresh training entry point. A fit entry identifies the execution and data used. A matched-output result records what changing the slider did on held-out examples. A dash means this inventory has no linked evidence at that level. [Studio catalog at the scope revision](https://github.com/255BITS/sliders.ntcai.xyz/blob/c184a3f53d8cd84a54d1db321dc9cc4056e12f49/models.json) · [Native product guide](../products.md)
@@ -20,9 +22,9 @@ The tables cover the 17 enabled Studio IDs, 17 staged IDs, and the native produc
 | [Qwen3.5 text](https://github.com/HyperGAN/qwen35-particle-sliders) | `qwen-3.5` | Staged | — | — | — |
 | [Qwen Image](https://github.com/HyperGAN/qwen-image-particle-sliders) | `qwen-image` | Staged | — | — | — |
 | [Inkling 2 Mini](https://github.com/HyperGAN/inkling-particle-slider) | `inkling-2-mini` | Enabled | — | — | — |
-| [Anima Turbo, standard](https://github.com/HyperGAN/anima-particle-sliders) | `anima-2b` | Enabled | — | — | — |
+| [Anima Turbo, standard](https://github.com/HyperGAN/anima-particle-sliders) | `anima-2b` | Enabled | [Default on native main](https://github.com/HyperGAN/anima-particle-sliders/blob/6c8378d4740e77621d1525ec1370e143bd0939bc/lumen_studio/paired_profile.py) | [Two-update CPU fixture, resumed RAW equals the paired reference fixture](https://github.com/HyperGAN/anima-particle-sliders/blob/6c8378d4740e77621d1525ec1370e143bd0939bc/tests/test_default_training.py) | — |
 | [Anima Turbo, paired reference](https://github.com/HyperGAN/anima-particle-sliders) | `anima-2b-v2` | Enabled | [Anima paired profile](https://github.com/HyperGAN/anima-particle-sliders/blob/be538338b27cd9e384ccc078d7bf1fe03293fe08/lumen_studio/paired_profile.py) | [448 Studio updates, RAW `4ffeca3e`](https://github.com/HyperGAN/particle-sliders/blob/e66c42b305cf86e3a6325bd4dce93d65e8da91dc/docs/formulation-leaderboard/anima-real-prismatic-scalar-rate-comparison.json) | [Prismatic motion echoes](https://github.com/HyperGAN/particle-sliders/blob/e66c42b305cf86e3a6325bd4dce93d65e8da91dc/docs/formulation-leaderboard/anima-prismatic-motion-echoes-blind-effect-reading.json) |
-| [Anima non-Turbo](https://github.com/HyperGAN/anima-particle-sliders) | `anima-2b-non-turbo` | Enabled | — | — | — |
+| [Anima non-Turbo](https://github.com/HyperGAN/anima-particle-sliders) | `anima-2b-non-turbo` | Enabled | [Default on native main](https://github.com/HyperGAN/anima-particle-sliders/blob/6c8378d4740e77621d1525ec1370e143bd0939bc/research/vibe-regime/regime.py) | — | — |
 | [MOSS Image](https://github.com/HyperGAN/moss-image-sliders) | `moss-image` | Enabled | — | — | — |
 | [Krea2](https://github.com/HyperGAN/krea2-particle-sliders) | `krea-2` | Enabled | — | — | — |
 | [YuE2 3B](https://github.com/HyperGAN/yue2-particle-sliders) | `yue2-3b` | Enabled | — | — | — |
@@ -38,8 +40,8 @@ Studio trained the Prismatic reference with batch 2, seed 1, G learning rate 0.0
 | [Pony XL](https://github.com/HyperGAN/particle-sliders) | `pony-xl` | Enabled | — | — | — |
 | [MiniMax H3 Image](https://github.com/HyperGAN/minimax-h3-image-particle-sliders) | `h3-image` | Enabled | — | — | — |
 | [MiniMax Music 3](https://github.com/HyperGAN/music3-particle-sliders) | `minimax-music3` | Enabled | — | — | — |
-| [Glimmer](https://github.com/HyperGAN/glimmer-particle-sliders) | `glimmer-30b` | Enabled | — | — | — |
-| [Tiny Aya](https://github.com/HyperGAN/tiny-aya-particle-sliders) | `tiny-aya` | Enabled | — | — | — |
+| [Glimmer](https://github.com/HyperGAN/glimmer-particle-sliders) | `glimmer-30b` | Enabled | [Vibe integration](https://github.com/HyperGAN/glimmer-particle-sliders/pull/29) | [Two CPU updates on a small randomly initialized native decoder, exact RAW replay](https://github.com/HyperGAN/glimmer-particle-sliders/blob/18802b3cd370c55812c07324303b0b8bca064ad6/vibe/tests/test_paired_training.py) | — |
+| [Tiny Aya](https://github.com/HyperGAN/tiny-aya-particle-sliders) | `tiny-aya` | Enabled | [Vibe integration](https://github.com/HyperGAN/tiny-aya-particle-sliders/pull/40) | [Two CPU updates on a small randomly initialized native decoder, exact RAW replay](https://github.com/HyperGAN/tiny-aya-particle-sliders/blob/cee5acac608636dffa11f47b7eb2fdaf4fd2621e/vibe/tests/test_paired_training.py) | — |
 
 ### Staged Studio targets with native product entries
 
@@ -54,8 +56,8 @@ Studio trained the Prismatic reference with batch 2, seed 1, G learning rate 0.0
 | [FLUX.1](https://github.com/HyperGAN/flux-particle-sliders) | `flux-1-dev` | Staged | — | — | — |
 | [FLUX.2 Klein](https://github.com/HyperGAN/klein-particle-sliders) | `flux-2-klein` | Staged | — | — | — |
 | [LTX 2.5](https://github.com/HyperGAN/ltx25-particle-sliders) | `ltx-2.5` | Staged | — | — | — |
-| [Meta Glimmer](https://github.com/HyperGAN/meta-glimmer-particle-slider) | `meta-glimmer-30b` | Staged | — | — | — |
-| [GLiDE](https://github.com/HyperGAN/glide-particle-sliders) | `glide-llm` | Staged | — | — | — |
+| [Meta Glimmer](https://github.com/HyperGAN/meta-glimmer-particle-slider) | `meta-glimmer-30b` | Staged | [Historical route pins the Glimmer Vibe worker](https://github.com/HyperGAN/meta-glimmer-particle-slider/pull/25) | — | — |
+| [GLiDE](https://github.com/HyperGAN/glide-particle-sliders) | `glide-llm` | Staged | [One native decision readout, one scoring position](https://github.com/HyperGAN/glide-particle-sliders/pull/21) | [Two CPU fixture updates, changed decision vector, exact RAW reload](https://github.com/HyperGAN/glide-particle-sliders/blob/b51d0292d0de4fcb858925d46c63808058bf6382/tests/test_binding.py) | — |
 | [Arete](https://github.com/HyperGAN/arete-particle-sliders) | `arete-llm` | Staged | — | — | — |
 | [Ripple](https://github.com/HyperGAN/ripple-particle-sliders) | `ripple-llm` | Staged | — | — | — |
 | [Sophon](https://github.com/HyperGAN/sophon-particle-sliders) | `sophon-v1` | Staged | — | — | — |
