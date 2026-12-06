@@ -82,7 +82,10 @@ class Cycle28Projection(Cycle28Branch):
         if self.multiplier == 0:
             return base
         delta = super().forward(x.to(device=self.down.weight.device), self._particles) * self.multiplier
-        return base + delta.to(device=base.device, dtype=base.dtype)
+        # A routed union uses an integer zero as the base for its additional
+        # branches. Their deltas return to the native activation's device/dtype.
+        output = base if torch.is_tensor(base) else x
+        return base + delta.to(device=output.device, dtype=output.dtype)
 
 
 def _channel_index(ndim, channel_axis):
