@@ -1652,6 +1652,29 @@ Against Paired base, the selected rate’s calibrated gain difference was -63.46
 
 The registered comparisons leave the real-slider winner unresolved. [Full paired measurements, scene sensitivity and native training receipts](anima-real-cyanotype-scalar-rate-comparison.json)
 
+## Choosing a default across two real Anima sliders
+
+Keep the shipped paired base as the default. Across these two effects, no challenger met the promotion criteria.
+
+| Policy | Prismatic gain over base | Moonprint gain over base | Average difference | Passed both sliders |
+| --- | ---: | ---: | ---: | --- |
+| scalar-2x | -34.17 | -63.46 | -48.81 | No |
+| scalar-4x | +2.25 | -29.17 | -13.46 | No |
+| training fields | -34.17 | -63.46 | -48.81 | No |
+
+At each slider’s calibrated strength, the following counts show whether turning the dial from halfway to full strengthened the requested effect.
+
+| Slider | Studio recipe | Became clear from OFF | Strengthened from half to full | Weakened from half to full | Mean half-to-full change |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Prismatic motion echoes | base | 10/24 | 20/24 | 1/24 | +49.08 |
+| Prismatic motion echoes | scalar-2x | 2/24 | 21/24 | 3/24 | +20.21 |
+| Prismatic motion echoes | scalar-4x | 13/24 | 24/24 | 0/24 | +52.29 |
+| Moonprint cyanotype | base | 18/24 | 24/24 | 0/24 | +57.12 |
+| Moonprint cyanotype | scalar-2x | 0/24 | 16/24 | 2/24 | +8.50 |
+| Moonprint cyanotype | scalar-4x | 0/24 | 24/24 | 0/24 | +37.54 |
+
+The table gives the two effects equal weight. Each comparison shares the exact OFF images, teacher fields and held-out scenes within a slider. A promotion also required clear visible effects on both sliders. [Full rule, coverage and paired measurements](anima-two-slider-default.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
