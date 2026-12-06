@@ -243,3 +243,43 @@ def test_archived_inkling_qo_union_uses_its_recorded_placement(tmp_path):
     expected = module(x) + .25 * adapter.branches[-1](x, adapter.particles)
     with host.mixer.scales({"blend": 1.}):
         torch.testing.assert_close(module(x), expected)
+
+
+def test_product_can_reopen_an_earlier_paired_target_layout(tmp_path, monkeypatch):
+    from particle_sliders_vibe import text_merge
+    tower = Tower()
+    old = ("layers.0.self_attn.q_proj",)
+    current = tuple(f"layers.0.self_attn.{name}" for name in PROJECTIONS)
+    backend = SimpleNamespace(targets=current, formulation_targets=current, formulation_target_history=(old,))
+    monkeypatch.setattr(text_merge, "text_backend", lambda _: backend)
+    monkeypatch.setattr(text_merge, "available_text_backends", lambda: {"product"})
+    identity = {"model": "product"}
+
+    class Product(Host):
+        def adapter_for_raw(self, key, meta):
+            assert meta["targets"] == list(old)
+            adapter = TextAdapter(self.tower, names=old)
+            self.mixer.add(key, adapter)
+            return adapter
+
+    host = Product(tower, None, tower, identity)
+    source = tmp_path / "archive.safetensors"
+    adapter = TextAdapter(tower, names=old)
+    torch.nn.init.uniform_(adapter.branches[0].up.weight)
+    meta = dict(format=PAIRED_FORMAT, identity=identity, formulation=PROFILE, geometry=geometry(),
+                targets=list(old), weights="raw", ema_decay=None, particlegan=PAIRED_PG_VERSION)
+    save_file(adapter.state_dict(), source, metadata={"text_vibe": json.dumps(meta)})
+    assert host.load_adapter("v1", source)["targets"] == list(old)
+    host.mixer.close()
+    output = tmp_path / "union.safetensors"
+    request = dict(model="product", output=output, sources=[{"path": source, "weight": n} for n in (.25, .75)])
+    merge(request)
+    host.load_adapter("union", output)
+    x = torch.randn(1, 16)
+    layer = tower.get_submodule(old[0])
+    expected = layer(x) + adapter.branches[0](x, adapter.particles)
+    with host.mixer.scales({"union": 1.}):
+        torch.testing.assert_close(layer(x), expected)
+    backend.formulation_target_history = ()
+    with pytest.raises(ValueError, match="Unexpected text attention targets"):
+        host.load_adapter("unknown", output)
