@@ -1675,6 +1675,34 @@ At each slider’s calibrated strength, the following counts show whether turnin
 
 The table gives the two effects equal weight. Each comparison shares the exact OFF images, teacher fields and held-out scenes within a slider. A promotion also required clear visible effects on both sliders. [Full rule, coverage and paired measurements](anima-two-slider-default.json)
 
+## Does the cycle28 paired critic still need spectral normalization for local edits?
+
+Two randomly initialized native backbones learned synthetic edits at eight of sixteen sites. One teacher applies a signed saturating change at the top eight initial latent values. The other applies a centered magnitude change at the bottom eight. Every teacher step preserves the other sites exactly. The trained slider sees only the ordinary latent, timestep and caption.
+
+The 0–100 score measures how closely half and full dial strengths produce the corresponding desired changes inside the target and how much of the edit spills outside. Full strength carries twice the weight of half strength. The primary comparison uses the nominal dial on 128 held-out scenes per seed. A separate 64-scene set selects the secondary calibrated dial.
+
+| Backbone | Effect | SN | No SN | No SN − SN | Three paired differences | 95% paired interval | Pairs ≥ −1 | Above floor |
+| --- | --- | ---: | ---: | ---: | --- | --- | ---: | --- |
+| Cosmos | Upper signed | 3.650 | 4.928 | +1.278 | +0.789, +1.419, +1.626 | [+0.195, +2.362] | 3/3 | Yes |
+| Cosmos | Lower magnitude | 1.806 | 2.739 | +0.933 | +2.203, -0.019, +0.616 | [-1.909, +3.776] | 3/3 | Yes |
+| U-Net | Upper signed | 3.238 | 3.672 | +0.433 | +0.753, +0.093, +0.454 | [-0.388, +1.255] | 3/3 | Yes |
+| U-Net | Lower magnitude | 1.171 | 1.366 | +0.195 | +0.031, -0.010, +0.564 | [-0.601, +0.991] | 3/3 | Yes |
+
+24 fits finished and 0 recorded a divergence. The predeclared numerical criterion requires a mean difference of at least −1 point and at least two of three pairs within that margin in each cell, with zero divergences. 4/4 cells met the numerical margin. 4/4 cleared the sensitivity floor of more than one nominal point for at least one arm. Each interval uses the three independently seeded frozen models as its units (paired t, two degrees of freedom).
+
+The unnormalized critic met the registered three-seed criterion for these two toy effects on both backbones. Real-model effect transfer requires a separate comparison.
+
+| Backbone | Effect | Mean calibrated score (SN / no SN) | Full projected gain (SN / no SN) | Full spill (SN / no SN) |
+| --- | --- | ---: | ---: | ---: |
+| Cosmos | Upper signed | 6.796 / 8.746 | 0.051 / 0.065 | 0.119 / 0.134 |
+| Cosmos | Lower magnitude | 4.068 / 5.004 | 0.010 / 0.026 | 0.065 / 0.099 |
+| U-Net | Upper signed | 4.040 / 4.511 | 0.030 / 0.038 | 0.139 / 0.152 |
+| U-Net | Lower magnitude | 1.740 / 2.474 | 0.003 / 0.006 | 0.061 / 0.061 |
+
+The two arms started from the same effective weights at the first encoder evaluation. The stock arm continued spectral power iteration on each encoder call. Both arms used the same cycle28 generator, width-128 paired critic, common-noise game, 0.15 noise scale, 448 updates and RAW selection. The teacher curve uses 16 exposed neutral trajectories. Global teacher magnitude is matched against the training panel of 64. Fit seeds and sampling match within pairs.
+
+[Full-precision scores, matched deltas, gain, spill, source pins and RAW checksums](anima-cycle28-local-spectral.json) · [Registered trainer](https://github.com/HyperGAN/anima-particle-sliders/tree/3f4888bdfd8f5d08d58236c7ae0cd548ccb013e7/research/paired-transfer)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
