@@ -1084,6 +1084,25 @@ For Gravity, the four partial positives showed suspended objects with an ambiguo
 
 [Blinded source readings, matched teacher pairs and native image hashes](anima-gravity-sunlight-teacher-reading.json)
 
+## Portability of the grid-free sliders at the Studio training exposure
+
+Five frozen miniature Cosmos transformers and five conditional U-Nets received the same underlying scenes. Each supplied its own teacher fields. Each fit trained on 16 scenes and 320 field rows for 448 stock updates. Calibration and held-out measurements used the ten-step Turbo trajectory.
+
+| Family | Recipe | Calibrated score | Nominal score | Broad | Context-dependent | Localized | Wins over paired base |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Cosmos DiT | Shipped paired base | 39.91 | 34.86 | 52.01 | 47.77 | 19.95 | — |
+| Cosmos DiT | Grid-free, 2× G | 49.44 | 44.77 | 67.63 | 58.61 | 22.09 | 5/5 |
+| Cosmos DiT | Grid-free, 4× G | 48.57 | 46.12 | 69.44 | 60.05 | 16.22 | 5/5 |
+| Conditional U-Net | Shipped paired base | 42.24 | 34.82 | 57.20 | 49.36 | 20.17 | — |
+| Conditional U-Net | Grid-free, 2× G | 52.55 | 50.35 | 73.66 | 61.22 | 22.78 | 5/5 |
+| Conditional U-Net | Grid-free, 4× G | 55.52 | 54.23 | 79.42 | 65.23 | 21.89 | 5/5 |
+
+The rate comparison pairs the same neutral scenes and frozen model weights within each family.
+The 4× rate scored -0.88 points relative to 2× on Cosmos and won on 3/5 backbones.
+The 4× rate scored +2.96 points relative to 2× on U-Net and won on 4/5 backbones.
+
+[Registered criteria, native RAW receipts and per-model measurements](anima-ten-step-backbone-portability.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
