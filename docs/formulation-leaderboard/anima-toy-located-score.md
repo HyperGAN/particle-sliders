@@ -320,6 +320,19 @@ The full challenger fitted each of the three effects independently on three addi
 
 These absolute scores describe the transferred recipe on independent development data. The generator and critic crossover compares variants on precisely these same fields. [Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/119) · [Per-fit scores, selected strengths and RAW hashes](anima-toy-response-noise-repeat.json)
 
+## Does the selected caption slider use its learned spatial map?
+
+Nine trained RAW sliders on three development backbones were replayed on their original 128 held-out scenes per effect. Each replay used the original calibrated half and full dial and reproduced the intact score within one millionth of a point. The constant gain is the mean of the fitted map over all 64 training captions and all sites for that fit.
+
+| Learned map at inference | Constant effect | Context-dependent effect | Local quadrant | Equal-effect mean |
+| --- | ---: | ---: | ---: | ---: |
+| Intact | 57.774 | 51.242 | 21.749 | 43.588 |
+| Each caption’s mean across sites | 57.756 | 51.228 | 21.727 | 43.570 |
+| One constant from training scenes | 57.778 | 51.183 | 21.739 | 43.567 |
+| Map rotated 180° | 57.740 | 51.180 | 21.710 | 43.543 |
+
+Removing spatial variation at inference cost 0.018 points on average. Replacing the whole head with one training-set constant cost 0.021. The native generator still uses a caption-dependent displacement. These figures measure the incremental value of the output map in trained toy adapters. A fresh scalar-only fit and a separate backbone family are needed to establish training and cross-family transfer. [Per-fit weights, dials and measurements](anima-toy-grid-replay.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
