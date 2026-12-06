@@ -1506,6 +1506,29 @@ Neither mixture produced the registered reversal of the localized rate ranking a
 
 [Registered design, exact complete and altered shard identities, all RAWs, nominal and calibrated results](anima-partial-training-teachers.json)
 
+## A slider target with both a caption edit and a direct field edit
+
+Each simulated target combined an edit to the neutral caption with a direct change to the neutral velocity channels. The two components were first matched in RMS on sixteen neutral training trajectories. The direct edit then received 25% or 75% of the mixture weight. All model fitting and held-out scoring used the ten-step Studio exposure and 448 stock updates. The training-only rule deciding whether to fit the affine head was frozen in the previous study.
+
+| Backbone | Recipe | 25% direct | 75% direct | Mean | Nominal |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Cosmos | Shipped base | 47.85 | 17.65 | 32.75 | 24.91 |
+| Cosmos | Grid-free 2× | 64.99 | 16.14 | 40.57 | 36.70 |
+| Cosmos | Grid-free 4× | 65.82 | 24.62 | 45.22 | 42.02 |
+| Cosmos | Always add field head | 70.73 | 83.06 | 76.89 | 75.79 |
+| Cosmos | Training-field choice | 65.65 | 83.06 | 74.35 | 71.78 |
+| U-Net | Shipped base | 60.08 | 20.32 | 40.20 | 34.42 |
+| U-Net | Grid-free 2× | 69.30 | 24.45 | 46.88 | 43.72 |
+| U-Net | Grid-free 4× | 72.36 | 21.08 | 46.72 | 43.24 |
+| U-Net | Always add field head | 74.43 | 82.94 | 78.69 | 78.06 |
+| U-Net | Training-field choice | 69.30 | 82.94 | 76.12 | 74.66 |
+
+For Cosmos the rule chose the affine head on 1/5 models at 25% and 5/5 at 75%. For U-Net the rule chose the affine head on 0/5 models at 25% and 5/5 at 75%.
+
+The frozen selector missed the registered cross-family criterion on these mixtures.
+
+[Training-only decisions, component energy calibration, native fit identities and paired results](anima-mixed-caption-field-teachers.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
