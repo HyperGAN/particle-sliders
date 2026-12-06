@@ -935,6 +935,26 @@ Twenty-seven new base fits used the same teachers, starting frozen models, train
 
 Support on this panel requires a positive mean and at least seven backbone wins. The original toy solution criterion still requires a score of 95. [Per-backbone differences and native receipts](anima-nine-shipped-comparators.json)
 
+## Stained-glass sunlight across three real Anima recipes
+
+All three demo Studio jobs reached 448 native updates on identical teachers and training rows. The table gives effect-score increases from the shared OFF images on eight ranking and sixteen confirmation scenes.
+
+| Recipe | Selected dial | Gain | Ranking | Confirmation | Nominal gain | Newly clear | Stronger from half to full | Half-to-full gain |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Shipped paired base | 1.648 | +64.96 | +63.62 | +65.62 | +31.00 | 12/24 | 24/24 | +50.54 |
+| Original pooled Gmix | 0.875 | +38.62 | +41.50 | +37.19 | +51.42 | 1/24 | 24/24 | +33.71 |
+| Paired width 512 | 2.293 | +60.50 | +63.88 | +58.81 | +22.17 | 7/24 | 20/24 | +28.67 |
+
+These paired scene intervals use 20,000 resamples within the ranking and confirmation panels with an adjustment for the three pairwise comparisons.
+
+| First minus second | Calibrated difference | Interval | Half-to-full difference | Interval |
+| --- | ---: | --- | ---: | --- |
+| Shipped paired base minus Original pooled Gmix | +26.33 | +17.17 to +36.50 | +16.83 | +4.71 to +29.67 |
+| Shipped paired base minus Paired width 512 | +4.46 | -2.00 to +11.62 | +21.88 | +10.88 to +33.75 |
+| Original pooled Gmix minus Paired width 512 | -21.88 | -33.04 to -10.71 | +5.04 | -12.42 to +23.42 |
+
+On the two central portraits in the four-scene blind check, two recipes projected jewel-colored bands across the person and background. The third mainly drew colored outlines or flat shapes. In the other two scenes, a vivid stained-glass window could dominate the image, which made the projected light harder to distinguish from the glass itself. [Native receipts, blind image observations and paired readings](anima-sunlight-three-recipes.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
