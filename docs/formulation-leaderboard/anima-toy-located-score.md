@@ -969,6 +969,21 @@ At full calibrated strength the base tied the wider paired recipe on 11 of 12 li
 
 [All anonymous notes, dose labels, matched native readings and paired counts](anima-sunlight-unseen-visual-confirmation.json)
 
+## Does the grid-free slider keep its advantage with sixteen teacher scenes?
+
+The three completed Studio jobs checked here each had 16 selected teacher scenes and 320 native field rows. The toy supplies eight rows per scene. Its small training set contains 128 rows and preserves the exact first sixteen scene shards from the full set. Every fit receives 448 updates and uses the same original evaluation scenes.
+
+| Backbones | Recipe | 64 teachers | 16 teachers | Change | 16 teachers, nominal dial | Wins over base at 16 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 3 development | Shipped paired base | 39.38 | 39.23 | -0.15 | 33.12 | Reference |
+| 3 development | Single gain, 2× | 51.75 | 52.06 | +0.31 | 48.40 | 3/3 |
+| 3 development | Single gain, 4× | 51.20 | 51.06 | -0.14 | 49.89 | 3/3 |
+| 5 confirmation | Shipped paired base | 40.05 | 40.03 | -0.02 | 34.05 | Reference |
+| 5 confirmation | Single gain, 2× | 51.12 | 50.99 | -0.13 | 46.99 | 5/5 |
+| 5 confirmation | Single gain, 4× | 51.04 | 51.05 | +0.00 | 49.48 | 5/5 |
+
+A supported lead at sixteen teachers requires a positive mean and four of five matching backbone wins. [Native counts, matched teacher shard receipts and per-effect outcomes](anima-sixteen-teacher-scenes.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
