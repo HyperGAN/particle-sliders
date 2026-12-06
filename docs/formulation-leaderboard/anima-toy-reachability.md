@@ -40,7 +40,13 @@ These historical version 1 screens use the mean held-out half/full effect score 
 | Spatial caption conditioning | pos-txt-attn | stock-unified_v17 | 448 | 66.43 | -3.44 |
 | Spatial caption conditioning | pos-txt-shuf | stock-unified_v17 | 448 | 66.86 | -3.01 |
 | Spatial caption conditioning | pos-txt-oracle | supervised-diagnostic | 2048 | 50.11 | -19.76 |
+| Caption order and spatial gating | baseline-448 | stock-unified_v17 | 448 | 69.45 | +0.00 |
+| Caption order and spatial gating | pos-tok-mod | stock-unified_v17 | 448 | 69.03 | -0.42 |
+| Caption order and spatial gating | pos-tok-null | stock-unified_v17 | 448 | 68.90 | -0.55 |
+| Caption order and spatial gating | pos-tok-oracle | supervised-diagnostic | 2048 | 58.17 | -11.29 |
 
 Spatial caption conditioning. The screen and any required confirmation yielded no promoted candidate.
+
+Caption order and spatial gating. The screen and any required confirmation yielded no promoted candidate.
 
 [All measured seeds, source hashes, decision rules and confirmed Neon receipts](anima-toy-reachability.json)
