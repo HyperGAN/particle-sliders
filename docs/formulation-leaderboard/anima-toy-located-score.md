@@ -346,6 +346,19 @@ Nine trained Cosmos generators supplied their caption displacement and field gai
 
 Higher scores mean the measured effect followed the requested half and full transitions. Both frozen networks are miniatures. The separate from-scratch U-Net fits test the training recipe. [Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/123) · [Weights and dial measurements](anima-toy-unet-frozen-full.json)
 
+## Can the scalar slider render the effect in one frozen forward?
+
+Nine Cosmos RAW checkpoints were replayed on the same 128 held-out scenes per fit. The two-forward slider blends the original and edited outputs. The one-forward path applies the edit directly to the caption. Multiplying the dial by the learned gain matches the two-forward model's first-order response at zero dose.
+
+| Checkpoint replay | Constant | Caption-dependent strength | Localized | Mean |
+| --- | ---: | ---: | ---: | ---: |
+| Two forwards, original dial | 57.47 | 51.17 | 21.77 | 43.47 |
+| One forward, original dial | 25.41 | 32.57 | 13.01 | 23.66 |
+| One forward, original dial times learned gain | 57.33 | 50.87 | 21.76 | 43.32 |
+| One forward, dial selected on 64 calibration scenes | 56.60 | 50.46 | 21.73 | 42.93 |
+
+A hook on the frozen model counted one active forward for the direct edit and two for the output blend on Cosmos and U-Net. The fit comparison measures fresh training separately. [Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/124) · [Dials, checkpoints and scores](anima-toy-single-forward-replay.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
