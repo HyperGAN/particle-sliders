@@ -562,6 +562,19 @@ These are the V2 paired base and the earlier caption model with a learned grid a
 
 At step 224 and unit strength, the base’s ON images scored +20 and +3 points above the grid’s ON images. The judge gave the two runs’ identical OFF images readings one and two points apart. The final comparison uses a shared frozen OFF score for every held-out scene. [Native field measurements and all watched-image judgments](anima-iris-matched-training-and-preview-224.json)
 
+## How often the trained Anima effect became clear
+
+Studio’s existing judge rubric calls 0.75 clear and 1 unmistakable. The table counts held-out scenes where the OFF image scored below 0.75 and the ON image reached it. The last two columns compare half and full calibrated strength on the same scenes. These are the available native 448-update sweeps. Only the two sunlight runs form a matched architectural comparison here.
+
+| Slider | Recipe | Selected strength | Gain over OFF | Became clear, ranking | Became clear, confirmation | Stronger at full strength | Mean half-to-full gain |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Stained-glass irises | Caption grid, 1× | 1 | +2.12 | 0/8 | 0/16 | 14/24 | +1.04 |
+| Stained-glass sunlight | Paired base | 1.65 | +64.96 | 3/8 | 9/16 | 24/24 | +50.54 |
+| Stained-glass sunlight | Paired candidate, width 512 | 2.29 | +60.50 | 4/8 | 3/16 | 20/24 | +28.67 |
+| Gravity reversal | Gmix | 0.875 | +57.12 | 2/8 | 7/16 | 22/24 | +35.21 |
+
+The Iris grid’s small positive average gain produced zero clear transitions across 24 scenes. For sunlight, the paired base produced 12 clear transitions and the earlier paired candidate produced seven. [All OFF/ON judgments, missing-reading counts, dose changes and native receipts](anima-heldout-clear-effect-counts.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
