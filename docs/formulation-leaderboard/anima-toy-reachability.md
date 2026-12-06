@@ -36,6 +36,10 @@ These historical version 1 screens use the mean held-out half/full effect score 
 
 | Cycle | Arm | Training | Updates | Effect score | Paired difference |
 |---|---|---|---:|---:|---:|
+| Budget and routing | baseline-448 | stock-unified_v17 | 448 | 71.88 | +0.00 |
+| Budget and routing | pos-seq-448 | stock-unified_v17 | 448 | 71.80 | -0.08 |
+| Budget and routing | baseline-2048 | stock-unified_v17 | 2048 | 70.50 | -1.38 |
+| Budget and routing | oracle-l2 | supervised-diagnostic | 2048 | 57.15 | -14.74 |
 | Spatial caption conditioning | baseline-448 | stock-unified_v17 | 448 | 69.87 | +0.00 |
 | Spatial caption conditioning | pos-txt-attn | stock-unified_v17 | 448 | 66.43 | -3.44 |
 | Spatial caption conditioning | pos-txt-shuf | stock-unified_v17 | 448 | 66.86 | -3.01 |
@@ -44,6 +48,8 @@ These historical version 1 screens use the mean held-out half/full effect score 
 | Caption order and spatial gating | pos-tok-mod | stock-unified_v17 | 448 | 69.03 | -0.42 |
 | Caption order and spatial gating | pos-tok-null | stock-unified_v17 | 448 | 68.90 | -0.55 |
 | Caption order and spatial gating | pos-tok-oracle | supervised-diagnostic | 2048 | 58.17 | -11.29 |
+
+Budget and routing. The screen and any required confirmation yielded no promoted candidate.
 
 Spatial caption conditioning. The screen and any required confirmation yielded no promoted candidate.
 
