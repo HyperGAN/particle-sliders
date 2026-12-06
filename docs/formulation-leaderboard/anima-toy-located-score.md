@@ -1552,6 +1552,29 @@ The selector fell short of the registered comparison across the two families. Ea
 
 [Frozen training decisions, per-model results and native fit receipts](anima-caption-field-prediction-choice.json)
 
+## Do sliders that learn linear velocity edits also learn curved ones?
+
+Both new teachers change velocity channel zero with the same rule at every position. One gradually saturates as channel one moves away from its mean. The other responds equally to deviations on either side of that mean. The centering and scale come from the sixteen neutral training trajectories. The target magnitude matches the original caption task on training scenes. These are synthetic velocity fields.
+
+| Backbone | Recipe or training-only choice | Signed curve | Magnitude curve | Signed nominal | Magnitude nominal |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Cosmos | Shipped base | 8.36 | 2.64 | 5.55 | 1.88 |
+| Cosmos | Grid-free 2× | 10.14 | 3.05 | 8.11 | 2.64 |
+| Cosmos | Grid-free 4× | 21.57 | 3.01 | 19.09 | 3.08 |
+| Cosmos | Affine head | 61.22 | 3.27 | 61.22 | 3.01 |
+| Cosmos | Compare predictions | 61.22 | 3.28 | 61.22 | 2.91 |
+| Cosmos | Earlier 50% rule | 61.22 | 3.05 | 61.22 | 2.64 |
+| U-Net | Shipped base | 3.36 | 2.20 | 2.46 | 1.78 |
+| U-Net | Grid-free 2× | 4.95 | 2.57 | 3.98 | 2.24 |
+| U-Net | Grid-free 4× | 5.49 | 2.42 | 4.27 | 2.37 |
+| U-Net | Affine head | 57.20 | 3.53 | 57.20 | 3.33 |
+| U-Net | Compare predictions | 57.20 | 2.63 | 57.20 | 2.22 |
+| U-Net | Earlier 50% rule | 57.20 | 2.57 | 57.20 | 2.24 |
+
+The affine head missed the registered generalization criterion on these curved edits. Each value averages five independently seeded frozen models. Every arm used 448 stock adversarial updates.
+
+[Teacher moments, pilot reproduction, choices and native fits](anima-curved-velocity-fields.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
