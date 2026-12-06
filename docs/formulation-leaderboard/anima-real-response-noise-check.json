@@ -48,7 +48,7 @@
   "raw_replayed_exactly": true,
   "core": "0.16.2",
   "source_commit": "5562d23c7a56eca7e6ffd3581f710fbe7ee9071a",
-  "model_file_identity_verified": true,
   "test_input": "Two 512-pixel neutral noise latents from seeds 741 and 742. Fresh native target and neutral velocity fields on a common iris prompt pair.",
-  "first_attempt": "The historical teacher cache had a different recorded runtime source hash. The successful check generated new native fields under the ported runtime."
+  "first_attempt": "The historical teacher cache had a different recorded runtime source hash. The successful check generated new native fields under the ported runtime.",
+  "model_identity_source": "Native converted-model lock and runtime source fingerprint; smoke test loaded the configured local weights."
 }
