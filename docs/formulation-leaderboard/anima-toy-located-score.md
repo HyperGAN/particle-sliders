@@ -719,6 +719,20 @@ Each recipe trained from scratch on three mini-Cosmos and three conditional U-Ne
 
 The results measure training on two toy families. [Experiment source](https://github.com/HyperGAN/anima-particle-sliders/pull/130) · [Per-seed scores and checked native receipts](anima-toy-unet-generator-rate.json)
 
+## What did the iris teachers actually show?
+
+Studio selected 16 positive examples for the requested stained-glass pattern inside the iris. A follow-up visual inspection recorded external glasses, goggles, or lens-shaped pieces in **14 of 16 positive teachers**. One was ambiguous. One clearly showed colored panes within an anatomical iris. Both real training runs used these frozen teachers.
+
+| Image set | Images | Visible eyewear | Uncertain eyewear |
+| --- | ---: | ---: | ---: |
+| Selected training positives | 16 | 14 | 1 |
+| Matched training neutrals | 16 | 0 | 0 |
+| Held-out OFF | 24 | 0 | 0 |
+| Paired base at calibrated strength | 24 | 21 | 1 |
+| Earlier spatial challenger at calibrated strength | 24 | 0 | 0 |
+
+The paired base frequently reproduced a feature of the selected teachers. No held-out output clearly showed the intended within-iris effect in this inspection. The app’s own clear-effect count was also zero for both arms. Training on accurate iris teachers remains untested. One reader inspected shuffled images with hidden labels after noticing eyewear in four previously reviewed scenes. Small faces and occlusion limit the visibility of fine iris detail. [Image-level ratings and hashes](anima-iris-teacher-eyewear-inspection.json) · [Original matched result](https://github.com/HyperGAN/particle-sliders/pull/553)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
