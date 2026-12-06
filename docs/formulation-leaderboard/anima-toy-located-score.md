@@ -896,6 +896,17 @@ Each frozen network received the shipped paired projection base and the grid-fre
 
 Single gain, 4× beat both comparators on the registered four-of-five rule. [All paired differences and native receipts](anima-five-fresh-unet-scalar-rates.json) · [Experiment source](https://github.com/HyperGAN/anima-particle-sliders/pull/136)
 
+## Does halving the physical training noise help the grid-free U-Net slider?
+
+The two recipes share a normalized quadratic critic and a 2× generator learning rate. The lower-noise arm uses half the RMS of its training teacher edits. The learned field gain is uniform across space.
+
+| Backbones | Stock score | Half-noise score | Difference | Nominal difference | Wins | Broad change | Caption-dependent change | Localized change |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 3 development | 54.81 | 54.99 | +0.18 | -0.18 | 2/3 | +0.03 | +0.28 | +0.23 |
+| 5 confirmation | 53.11 | 53.22 | +0.10 | -0.13 | 4/5 | -0.11 | +0.34 | +0.08 |
+
+The half-noise arm missed the registered U-Net confirmation criteria. [Per-backbone scores, native field scales and RAW receipts](anima-unet-half-teacher-noise.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
