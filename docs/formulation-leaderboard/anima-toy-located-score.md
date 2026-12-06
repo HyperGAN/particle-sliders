@@ -226,6 +226,10 @@ Compare arms within a cycle using the listed split and seeds. Diagnostic rows us
 | Ordered caption spatial basis | diagnostic | token-basis-mean (supervised diagnostic) | 2 | 80.92 | 65.85 | 18.22 | 54.99 |
 | Learned caption splits | diagnostic | leaf-route (supervised diagnostic) | 3 | — | — | 18.21 | 18.21 |
 | Learned caption splits | diagnostic | leaf-route-null (supervised diagnostic) | 3 | — | — | 18.18 | 18.18 |
+| Shared caption displacement and reference critic | screen | shared-bilinear (stock adversarial) | 3 | 40.17 | 36.38 | 16.91 | 31.15 |
+| Shared caption displacement and reference critic | screen | shared-bilinear-null (stock adversarial) | 3 | 39.99 | 35.83 | 16.60 | 30.81 |
+| Shared caption displacement and reference critic | screen | shared-disp-g (stock adversarial) | 3 | 39.02 | 35.24 | 16.29 | 30.18 |
+| Shared caption displacement and reference critic | screen | shared-disp-oracle (supervised diagnostic) | 3 | 81.71 | 63.72 | 24.37 | 56.60 |
 | Noise and aligned reference | screen | shared-bilinear-s03 (stock adversarial) | 2 | 56.59 | 50.86 | 21.07 | 42.84 |
 | Noise and aligned reference | screen | shared-bilinear (stock adversarial) | 2 | 55.51 | 49.40 | 20.99 | 41.97 |
 | Noise and aligned reference | screen | shared-bilinear-null-s03 (stock adversarial) | 2 | 55.72 | 50.56 | 21.09 | 42.46 |
@@ -249,6 +253,7 @@ Reference-conditioned critic. The solution criterion remains unmet.
 Shared displacement before rounding. The solution criterion remains unmet.
 Ordered caption spatial basis. The solution criterion remains unmet.
 Learned caption splits. The solution criterion remains unmet.
+Shared caption displacement and reference critic. The solution criterion remains unmet.
 Noise and aligned reference. The solution criterion remains unmet.
 Sparse neutral-caption probes. The solution criterion remains unmet.
 Learned even and odd comparisons at low noise. The solution criterion remains unmet.
