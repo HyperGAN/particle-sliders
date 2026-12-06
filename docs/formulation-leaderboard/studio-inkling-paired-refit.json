@@ -1,0 +1,39 @@
+{
+  "schema": "studio-matched-text-refit-v1",
+  "registration": {
+    "model": "inkling-2-mini",
+    "product_repository": "inkling-particle-slider",
+    "source_job": "ca298798-a2aa-4b54-b431-7c639b8bde26",
+    "source_attempt": 1,
+    "source_raw_sha256": "f0097f2824ee449b75fc896f160639b6e8cbd1e8a8b87b7bc53a6dd32d6e4608",
+    "request_sha256": "462ca9e0f06813611fb071044a5c9773713e1c918fd66b760613286c57dab72a",
+    "source_preset": "empf",
+    "source_particlegan": "0.12.0",
+    "challenger_formulation": "anima-2b-v2",
+    "challenger_preset": "unified_v17",
+    "challenger_particlegan": "0.16.2",
+    "target_pairs": 16,
+    "frozen_rows": 48,
+    "updates": 448,
+    "seed": 3313145482,
+    "horizon": 1024,
+    "rates": {
+      "d": 0.009,
+      "g": 0.00075,
+      "particle": 0.03
+    },
+    "independent_panel": {
+      "sha256": "8e2043d17d5f4b77eae52a372d33669370af896a9ccd6cc31cf8bbbeb5920526",
+      "prompts": 8,
+      "primary_strength": 1.0,
+      "strengths_scored": [
+        0.5,
+        1.0
+      ],
+      "shared_off_strength": 0.0
+    },
+    "teachers_sha256": "fa2d375b61193168256442ab411e36087485d1c9ba9877d3dc21a958ac7eb264",
+    "targets_sha256": "bd3f4193c4a693e666296eb4573a244e8e271ca5ea676e4ec5abce24b7ae3494"
+  },
+  "attempts": []
+}

@@ -22,6 +22,12 @@ The normalization check used the same toy, seeds, initialized weights and RNG st
 
 The toy also has a direct comparison with the Studio control architecture on seed 20261204. The rank-8 pooled gmix control scored 0.2459 paired MSE and 0.7005 pair ID. The paired cycle28 combination scored 0.1036 and 0.9486 on the same held-out data. This is a single-seed comparison.
 
+## Matched Studio text refits
+
+Qwen4 and Inkling compare a new paired-form slider with the published RAW from the same model and frozen teaching rows. Each arm uses 16 teacher pairs, 48 rows and 448 updates. The Qwen4 incumbent uses Unified v17 on ParticleGAN 0.16.0. The Inkling incumbent uses EMPF on 0.12.0. The challengers use Unified v17 on 0.16.2. Each comparison measures the combined training-method change.
+
+The independent panel uses eight new prompts per model and a shared OFF reply per prompt. The primary outcome is the within-prompt difference in effect gain at strength 1 among replies intact in both arms. The records report broken, missing and matched counts, as well as every terminal attempt. An empty attempt list means no terminal result has been published. [Qwen4 Kvothe registration and results](formulation-leaderboard/studio-qwen4-kvothe-paired-refit.json) · [Inkling benevolent voice registration and results](formulation-leaderboard/studio-inkling-paired-refit.json)
+
 ## Bad Intent on Anima Turbo v1.1
 
 The Studio comparison uses the same selected teachers, held-out scenes, batch size, seed, update budget and learning-rate screen in both arms. GPU 0 uses the pooled rank-8 gmix baseline. GPU 1 uses the paired rank-16 combination with spectral normalization. The transfer test uses Studio’s finished-image evaluation. [Studio experiment profile](https://github.com/255BITS/sliders.ntcai.xyz/blob/e662ecc4c1a6f3df7da08223b27574ee04119270/README.md#compare-the-paired-cycle28-generator-with-the-gmix-baseline)
