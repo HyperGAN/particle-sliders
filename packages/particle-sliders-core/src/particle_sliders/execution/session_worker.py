@@ -45,7 +45,10 @@ def main(argv=None):
     resume = args.resume
     if resume and resume.is_dir():
         resume = resume / 'training.pt'
-    with open_session(config, resume=resume, operation='train') as session:
+    native_training = getattr(contract, "open_training", None)
+    context = (native_training(config, resume=resume) if callable(native_training)
+               else open_session(config, resume=resume, operation='train'))
+    with context as session:
         if args.export_format in ('v2', 'both'):
             from particle_sliders.inference import InferenceSpec
             if not isinstance(session.binding.inference, InferenceSpec):
