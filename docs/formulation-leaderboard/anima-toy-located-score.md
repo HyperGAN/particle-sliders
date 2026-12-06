@@ -1056,6 +1056,21 @@ The reader placed the paired base above the wider paired critic on three full-st
 
 [Locked per-image notes, matched native readings and panel hashes](anima-gravity-confirmation-visual-audit.json)
 
+## Critic learning rate on the mask-free caption slider
+
+The six development settings use the same native paired objective and model, RAW weights, sixteen teacher scenes, ten Turbo steps and 448 adversarial updates. The particle rate stays at 0.03. Native optimizer groups verify the independent generator and critic rates.
+
+| Backbones | Generator rate | Critic rate | Calibrated score | Nominal | Broad | Context-dependent | Localized |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 3 development | 0.0015 | 0.009 | 51.52 | 47.46 | 72.12 | 60.19 | 22.24 |
+| 3 development | 0.003 | 0.009 | 50.23 | 49.04 | 73.51 | 59.90 | 17.26 |
+| 3 development | 0.0015 | 0.0045 | 50.41 | 45.74 | 70.54 | 58.69 | 22.01 |
+| 3 development | 0.0015 | 0.018 | 52.28 | 48.83 | 73.27 | 61.38 | 22.20 |
+| 3 development | 0.003 | 0.0045 | 51.21 | 49.46 | 75.48 | 61.55 | 16.59 |
+| 3 development | 0.003 | 0.018 | 51.48 | 50.76 | 75.48 | 60.78 | 18.18 |
+
+No change to the critic learning rate passed the registered development criteria. [Registered margins, paired model receipts and per-seed results](anima-scalar-critic-timescale.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
