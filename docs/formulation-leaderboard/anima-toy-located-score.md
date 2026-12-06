@@ -188,6 +188,21 @@ At fixed physical noise of 0.15, the following matched 448-update quadrant fits 
 
 These are development-backbone results on the quadrant component. Qualification uses the mean of all three effect transitions on five fresh backbones. [High-unit experiment](https://github.com/HyperGAN/anima-particle-sliders/pull/103) · [Verified fit and replay records](anima-toy-spatial-followup.json)
 
+## How much of the generator update flows through the critic score?
+
+On the same quadrant fixture, we measured the stock generator loss during training with three critics. For each sampled update we measured the total field gradient, the component through the fake logits and the remainder. We also measured whether the actual spatial-mask parameter update moved toward the same-batch field correction. This is one development backbone. The table averages the sampled updates at each horizon.
+
+| Updates | Critic | Logit descent alignment with field error | Full descent alignment | Direct path share of component norms | Actual mask update alignment with parameter-space error |
+|---:|---|---:|---:|---:|---:|
+| 64 | Edit-coordinate quadratic | 0.319 | 0.268 | 37.8% | 0.299 |
+| 64 | Shuffled sites | 0.260 | 0.221 | 37.6% | 0.205 |
+| 64 | Width-128 reference critic | 0.296 | 0.286 | 20.4% | 0.223 |
+| 448 | Edit-coordinate quadratic | 0.308 | 0.272 | 28.0% | 0.268 |
+| 448 | Shuffled sites | 0.233 | 0.205 | 27.8% | 0.177 |
+| 448 | Width-128 reference critic | 0.283 | 0.275 | 15.7% | 0.214 |
+
+The edit-coordinate head passed the 64-step gate comparing its mean signed logit-gradient projection toward the field error with the site-shuffled control. Instrumented and plain runs gave identical RAW generator and critic tensors and identical held-out scores at every reported horizon. A cosine of one indicates the same direction. The direct share divides the residual norm by the sum of the residual and logit norms. The two components can have different directions. [Experiment and parity checks](https://github.com/HyperGAN/anima-particle-sliders/pull/99) · [Per-update observations and verified archives](anima-toy-live-loss.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
