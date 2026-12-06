@@ -1828,6 +1828,44 @@ The independent fit seed met the threshold on both backbones. All 12 training ru
 
 [Exact measurements and RAW digests](anima-even-neutral-generator-fit2.json) · [Registration and frozen fit sources](https://github.com/HyperGAN/anima-particle-sliders/blob/9be92596941576b3b5e84a7a7478a67d2e5c83dc/research/paired-transfer/EVEN_NEUTRAL_FIT2.md)
 
+
+## Do even native-velocity features transfer to the paired cycle28 generator?
+
+Three arms used the released cycle28 projection generator and normalized width-128 paired critic on the same fresh model and scene panels. The stock generator had no additional readout. The two other arms added 136 trainable parameters each, combining an affine channel mixture with either a smooth even or an amplitude-matched odd feature of the frozen neutral velocity. Each added head requires a second frozen-model evaluation at active slider strength. Neither head uses a segmentation mask or target at inference.
+
+Each of 36 adversarial fits used 448 updates, sigma 0.15 and 16 training scenes. Nominal half- and full-strength transitions on 128 separate scenes determined the primary result. The independent cross-channel teacher tested retention. Separate 64-scene calibration panels supplied the secondary calibrated-dial outcome.
+
+| Backbone | Teacher | Released | Odd | Even | Even minus odd, paired 95% interval | Even minus released, paired 95% interval |
+|---|---|---:|---:|---:|---|---|
+| Cosmos | Magnitude | 1.57 | 3.28 | 6.24 | +2.97 [-0.15, +6.09] | +4.68 [+0.02, +9.33] |
+| Cosmos | Cross-channel product | 4.59 | 10.57 | 11.89 | +1.32 [-3.63, +6.27] | +7.30 [+1.34, +13.26] |
+| U-Net | Magnitude | 1.61 | 2.77 | 3.13 | +0.36 [-0.32, +1.04] | +1.52 [+0.11, +2.93] |
+| U-Net | Cross-channel product | 2.70 | 3.33 | 3.27 | -0.05 [-0.55, +0.45] | +0.57 [-0.86, +2.00] |
+
+| Backbone | Teacher | Head | Half-dose effect | Full-dose effect | Half-dose integrity | Full-dose integrity | Calibrated score |
+|---|---|---|---:|---:|---:|---:|---:|
+| Cosmos | Magnitude | Released | 0.024 | 0.011 | 0.956 | 0.982 | 3.32 |
+| Cosmos | Magnitude | Odd | 0.043 | 0.028 | 0.866 | 0.908 | 3.52 |
+| Cosmos | Magnitude | Even | 0.073 | 0.058 | 0.886 | 0.920 | 8.67 |
+| Cosmos | Cross-channel product | Released | 0.054 | 0.043 | 0.885 | 0.930 | 4.65 |
+| Cosmos | Cross-channel product | Odd | 0.117 | 0.103 | 0.782 | 0.828 | 10.95 |
+| Cosmos | Cross-channel product | Even | 0.129 | 0.117 | 0.780 | 0.830 | 13.31 |
+| U-Net | Magnitude | Released | 0.027 | 0.011 | 0.941 | 0.978 | 2.22 |
+| U-Net | Magnitude | Odd | 0.038 | 0.023 | 0.921 | 0.960 | 3.02 |
+| U-Net | Magnitude | Even | 0.042 | 0.026 | 0.924 | 0.962 | 3.78 |
+| U-Net | Cross-channel product | Released | 0.040 | 0.021 | 0.863 | 0.900 | 2.72 |
+| U-Net | Cross-channel product | Odd | 0.043 | 0.029 | 0.918 | 0.956 | 4.55 |
+| U-Net | Cross-channel product | Even | 0.043 | 0.028 | 0.919 | 0.958 | 4.25 |
+
+The registered primary test required a positive nominal gain on all three seeds and a five-point mean gain against each control on each backbone. Mean integrity could decrease by at most 0.02 at either dose. The cross-channel retention test allowed a two-point mean nominal loss against the released reference and the same 0.02 integrity decrease.
+
+- Cosmos missed primary efficacy, missed the primary integrity guard, and missed cross-channel retention.
+- U-Net missed primary efficacy, passed the primary integrity guard, and passed cross-channel retention.
+
+The even head improved the nominal magnitude score on every matched model. Its mean advantage over the odd head stayed below five points on both backbones, and Cosmos lost scene integrity relative to the released generator. The large magnitude effect seen with the earlier scalar-caption generator and quadratic critic did not carry over at the required size. All 36 completed fits reproduced the held-out frozen trajectory exactly at zero strength. Three paired model/scene seeds and one fit seed were measured. The intervals summarize paired variation on this panel.
+
+[Every held-out contrast, native RAW and initial-state digest](anima-cycle28-native-neutral-features.json) · [Preregistered transfer criteria](https://github.com/HyperGAN/anima-particle-sliders/blob/b623411/research/paired-transfer/CYCLE28_NATIVE_NEUTRAL.md) · [Earlier scalar-caption and quadratic-critic study](#does-an-even-generator-feature-recover-magnitude-only-edits)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
