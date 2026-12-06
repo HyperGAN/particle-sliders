@@ -1775,6 +1775,8 @@ The original paired-MSE benchmark favored SN (0.1117 versus 0.3670). The local-e
 
 [Full-precision paired scores and RAW hashes](anima-cycle28-cosmos-magnitude-confirmation.json) · [Three-seed local-effect screen](#does-the-cycle28-paired-critic-still-need-spectral-normalization-for-local-edits) · [Original paired-MSE benchmark](../FORMULATION_LEADERBOARD_PAIRED.md#matched-seeds) · [Registered confirmation](https://github.com/HyperGAN/anima-particle-sliders/blob/8e4a54b/research/paired-transfer/confirm_local_spectral.py)
 
+The original-harness check of first-effective spectral initialization completed six 3,000-step fits. On the paired-response benchmark, the ordinary critic changed mean MSE by +0.2310 and pair ID by -0.3132. [Original held-out pair-fidelity comparison](../FORMULATION_LEADERBOARD_PAIRED.md#can-first-effective-initialization-recover-paired-response-fidelity)
+
 ## Does an even generator feature recover magnitude-only edits?
 
 The previous affine neutral-response head learned signed saturation and gained less than one calibrated point over the scalar caption head on unsigned magnitude. Here all three arms use the same caption adapter, stock adversarial trainer and site-local affine readout. The candidate adds a zero-initialized matrix that mixes an even feature of each neutral output channel. The control adds the same number of coefficients with identical absolute feature values at every site and makes the extra feature odd. Both readouts use only the native neutral response.

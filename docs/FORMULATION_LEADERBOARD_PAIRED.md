@@ -10,7 +10,8 @@ Does a frozen network plus a shared adapter reproduce each held-out input’s ow
 | Cycle28 with paired MLP and spectral normalization | 9 | 0.1160 ± 0.0066 | 0.9343 |
 | Cycle28 with paired MLP and spectral normalization | 3 | 0.1117 ± 0.0071 | 0.9360 |
 | Cycle28 with per-position gmix | 3 | 0.1121 ± 0.0054 | 0.9069 |
-| Cycle28 with paired MLP, normalization disabled | 3 | 0.3670 ± 0.0516 | 0.6204 |
+| Cycle28 with paired MLP, ordinary matrices initialized from raw weights | 3 | 0.3670 ± 0.0516 | 0.6204 |
+| Cycle28 with paired MLP, ordinary matrices initialized from first effective spectral weights | 3 | 0.3428 ± 0.0226 | 0.6228 |
 
 MSE is the mean ± sample standard deviation across seeds. Each row in the three-seed block uses the same data seeds, 20261204 through 20261206. The nine-seed block extends it through 20261212. At nine seeds, the pointwise critic has the lower mean error and the paired critic has the higher mean pair ID. The normalized replay of the first seed is excluded from both means. [Per-seed measurements and run hashes](formulation-leaderboard/paired-form-results.json)
 
@@ -18,11 +19,27 @@ MSE is the mean ± sample standard deviation across seeds. Each row in the three
 
 Both cycle28 variants use rank 16, a shared 256 × 4 particle bank, branch width 96 and alpha 8. The paired critic uses one shared per-position MLP with two width-128 GELU hidden layers. It averages the learned scores for the candidate paired with the neutral and subtracts the mean score for the target paired with the same neutral. The stock engine supplies the same noise to both branches, with sigma 0.15 and response scale 1. Each run used 3,000 updates, batch 32 and the unified_v17 recipe in ParticleGAN 0.16.2. [Anima implementation](https://github.com/HyperGAN/anima-particle-sliders/blob/b567df096957076c79369fec1547f2ed2f1902c0/lumen_studio/comparison.py)
 
-The normalization check used the same toy, seeds, initialized weights and RNG state. Disabling spectral normalization on all three linear layers increased paired MSE and reduced pair ID on each of the three matched seeds.
+The original normalization check matched the toy, seeds, raw pre-normalization weights and RNG state. Disabling spectral normalization on all three linear layers increased paired MSE and reduced pair ID on each of the three matched seeds.
 
 A separate 24-fit test measured held-out half- and full-strength **local effect transitions** on two small native image backbones. With ordinary critic matrices initialized to the normalized critic’s first effective weights, the unnormalized arm met the preregistered one-point margin in every matched pair. Mean nominal scores for both arms ranged from 1.17 to 4.93 out of 100 across cells. One three-model interval crossed the margin. On six fresh Cosmos magnitude models, the unnormalized arm scored 2.319 versus 1.662 with normalization (paired difference +0.657, two-sided 95% interval [+0.110, +1.204]). All six paired differences met the one-point margin. The production default retains spectral normalization. [Local transition results and per-seed differences](formulation-leaderboard/anima-toy-located-score.md#does-the-cycle28-paired-critic-still-need-spectral-normalization-for-local-edits) · [Independent confirmation and RAW hashes](formulation-leaderboard/anima-cycle28-cosmos-magnitude-confirmation.json)
 
 The toy also has a direct comparison with the Studio control architecture on seed 20261204. The rank-8 pooled gmix control scored 0.2459 paired MSE and 0.7005 pair ID. The paired cycle28 combination scored 0.1036 and 0.9486 on the same held-out data. This is a single-seed comparison.
+
+### Can first-effective initialization recover paired response fidelity?
+
+Six 3,000-update runs repeated the exact original benchmark on its published three seeds. Each ordinary critic began with the same effective matrices as the normalized critic’s first encoder pass. The initial outputs and RNG states matched bit for bit on all three seeds. All other training inputs remained fixed.
+
+| Model seed | SN MSE ↓ | Ordinary MSE ↓ | MSE change | SN pair ID ↑ | Ordinary pair ID ↑ |
+|---:|---:|---:|---:|---:|---:|
+| 20261204 | 0.1036 | 0.3549 | +0.2513 | 0.9486 | 0.5970 |
+| 20261205 | 0.1166 | 0.3166 | +0.2000 | 0.9414 | 0.6471 |
+| 20261206 | 0.1150 | 0.3567 | +0.2417 | 0.9180 | 0.6243 |
+
+The ordinary critic exceeded the registered MSE-loss threshold. Mean MSE changed by **+0.2310** (paired two-sided 95% interval [+0.1632, +0.2988]). Pair ID changed by **-0.3132** ([-0.3958, -0.2305]). The lower one-sided MSE bound was +0.1850 against the +0.020 material-loss threshold. The normalized controls reproduced all six archived final metric values exactly.
+
+The separate local-edit toy measures an image trajectory at half and full strength and previously found ordinary matrices adequate within a one-point margin. These benchmarks measure different properties and reach different conclusions about the same critic initialization.
+
+[Full-precision paired data, parameter digests and training traces](formulation-leaderboard/paired-form-first-effective-spectral.json) · [Preregistered criteria and exact original harness](https://github.com/HyperGAN/anima-particle-sliders/blob/51e10b0/research/paired-transfer/ORIGINAL_SPECTRAL_INIT.md) · [Independent local-effect confirmation](formulation-leaderboard/anima-toy-located-score.md#independent-confirmation-on-cosmos-magnitude-transitions)
 
 ## Matched Studio text refits
 
