@@ -536,6 +536,17 @@ The 448-update fits shared the same scenes, frozen teacher fields, noise rule ac
 
 The same factorial comparison continues on five fresh backbones. [Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/129) · [All native receipts and per-backbone scores](anima-toy-shape-rate-development.json)
 
+## Two grid-free rates on five fresh toy backbones
+
+Each rate ran 448 updates on the same 15 backbone–effect combinations. The held-out score measures the effect at half and full strength. Each contrast shares a native generator initialization, critic, noise level, training data and held-out panel.
+
+| Generator rate | Broad | Caption-dependent | Localized | Overall | Backbone wins |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2× | 70.58 | 59.69 | 23.10 | 51.12 | 3 / 5 |
+| 4× | 72.94 | 60.08 | 20.11 | 51.04 | 2 / 5 |
+
+The 2× minus 4× difference was +0.08 points. Neither rate reached the registered four-of-five preference. [All 30 native fit receipts and five paired differences](anima-toy-five-backbone-scalar-rate-pair.json) · [Independent three-rate follow-up](https://github.com/HyperGAN/anima-particle-sliders/pull/132)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
