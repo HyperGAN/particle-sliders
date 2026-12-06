@@ -1608,6 +1608,50 @@ The columns distinguish a visible effect at the endpoint from an effect that get
 
 [Blinded notes, image identities, paired comparisons and native weight receipts](anima-moonprint-cyanotype-blind-effect-reading.json)
 
+## Moonprint cyanotype on real Anima
+
+Moonprint cyanotype, a full-scene photographic sun print with deep Prussian-blue shadows, pale blue midtones and paper-white highlights across the subject and background. Studio used one slider fit per recipe, a shared teacher set and shared judged scenes. All gains are percentage points over each scene’s OFF image.
+
+| Recipe | Selected strength | Half selected gain | Selected gain | Ranking gain | Confirmation gain | GPU | Fit wall time | Studio status |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Paired base | 1.81 | +15.96 | +73.08 | +70.25 | +74.50 | 1 | 2.26 h | completed |
+| Single gain, 2× | 0.562 | +1.12 | +9.62 | +13.88 | +7.50 | 0 | 0.42 h | completed |
+| Single gain, 4× | 1 | +6.38 | +43.92 | +45.88 | +42.94 | 0 | 0.40 h | completed |
+
+The native fit intervals for the base and Single gain, 2× overlapped for 25.1 minutes. Timing runs from the initial RAW to the 448-update RAW.
+
+The native fit intervals for the base and Single gain, 4× overlapped for 24.2 minutes. Timing runs from the initial RAW to the 448-update RAW.
+
+Studio chose each dial on four separate scenes. A structural failure on any one excluded that setting. The ranking screen then needed one working scene out of eight. Confirmation needed eight out of sixteen. These counts come from Studio’s native effect and quality checks.
+
+| Recipe | Selected dial | Structural failures at dial 1 on search scenes | Working on ranking | Working on confirmation | Studio qualification |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Paired base | 1.812 | 0/4 | 1/8 | 4/16 | failed |
+| Single gain, 2× | 0.562 | 3/4 | 1/8 | 0/16 | unmeasured |
+| Single gain, 4× | 1.000 | 0/4 | 1/8 | 1/16 | failed |
+
+The judge defines a score of 0.75 as a clear visible effect. Each reading below uses the calibrated strength.
+
+| Recipe | Became clear from OFF | Effect increased from half to full | Mean half-to-full gain |
+| --- | ---: | ---: | ---: |
+| Paired base | 18/24 | 24/24 | +57.12 |
+| Single gain, 2× | 0/24 | 16/24 | +8.50 |
+| Single gain, 4× | 0/24 | 24/24 | +37.54 |
+
+The paired difference below compares how much additional effect the upper half of each dial produced. Positive values favor the first recipe.
+
+| First recipe minus second | Calibrated difference | Adjusted paired interval | Nominal difference |
+| --- | ---: | --- | ---: |
+| Paired base minus Single gain, 2× | +48.62 | +33.29 to +61.17 | -12.96 |
+| Paired base minus Single gain, 4× | +19.58 | +10.04 to +29.25 | -20.58 |
+| Single gain, 2× minus Single gain, 4× | -29.04 | -40.08 to -16.29 | -7.63 |
+
+The training-only rule selected 2× from 320/320 paired training fields (relative support 0.358). Its score comes from that same Studio fit.
+Against Single gain, 4×, the selected rate’s calibrated gain difference was -34.29 points overall and -35.44 on confirmation.
+Against Paired base, the selected rate’s calibrated gain difference was -63.46 points overall and -67.00 on confirmation.
+
+The registered comparisons leave the real-slider winner unresolved. [Full paired measurements, scene sensitivity and native training receipts](anima-real-cyanotype-scalar-rate-comparison.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
