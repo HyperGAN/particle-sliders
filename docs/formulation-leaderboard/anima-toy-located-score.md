@@ -1482,6 +1482,30 @@ The positive showed a stronger effect in 16/16 readable pairs. The attached reco
 
 [Training-field choice, blind observations and native starting weights](anima-moonprint-cyanotype-teacher-choice.json)
 
+## What partial demonstrations do to the portable slider ranking
+
+In the real Prismatic input audit, 5 of 16 teachers clearly demonstrated the requested effect, and the remaining 11 showed only part of it. The toy preserved five full training examples across all four scene families. The remaining eleven conveyed either half the intended caption change or a change of the same size rotated to a cosine of 0.5 with the intended direction. These magnitudes are experimental choices. All calibration and held-out targets retained the full intended effect.
+
+| Backbone | Effect | Training teachers | Shipped base | Grid-free 2× | Grid-free 4× | 4× minus 2× | Change in gap from all full | Models with positive change |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Cosmos | constant | 16 full | 52.65 | 67.01 | 71.15 | +4.15 | — | — |
+| Cosmos | constant | 5 full + 11 weak | 51.50 | 67.92 | 66.72 | -1.20 | -5.34 | 1/5 |
+| Cosmos | constant | 5 full + 11 weak, rotated | 38.82 | 41.73 | 40.34 | -1.39 | -5.54 | 0/5 |
+| Cosmos | quadrant | 16 full | 19.99 | 22.26 | 17.23 | -5.03 | — | — |
+| Cosmos | quadrant | 5 full + 11 weak | 20.13 | 21.15 | 16.94 | -4.21 | +0.82 | 5/5 |
+| Cosmos | quadrant | 5 full + 11 weak, rotated | 18.01 | 14.85 | 12.48 | -2.37 | +2.66 | 5/5 |
+| U-Net | constant | 16 full | 57.42 | 73.64 | 79.36 | +5.72 | — | — |
+| U-Net | constant | 5 full + 11 weak | 57.44 | 73.78 | 76.06 | +2.28 | -3.43 | 0/5 |
+| U-Net | constant | 5 full + 11 weak, rotated | 50.15 | 62.21 | 59.69 | -2.52 | -8.24 | 0/5 |
+| U-Net | quadrant | 16 full | 20.26 | 22.73 | 21.84 | -0.89 | — | — |
+| U-Net | quadrant | 5 full + 11 weak | 20.25 | 22.51 | 21.40 | -1.11 | -0.22 | 1/5 |
+| U-Net | quadrant | 5 full + 11 weak, rotated | 19.44 | 21.12 | 18.94 | -2.19 | -1.30 | 0/5 |
+
+Neither mixture produced the registered shift toward 4× on the localized task across both families.
+Neither mixture produced the registered reversal of the localized rate ranking across both families.
+
+[Registered design, exact complete and altered shard identities, all RAWs, nominal and calibrated results](anima-partial-training-teachers.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
