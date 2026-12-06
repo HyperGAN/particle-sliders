@@ -1575,6 +1575,23 @@ The affine head missed the registered generalization criterion on these curved e
 
 [Teacher moments, pilot reproduction, choices and native fits](anima-curved-velocity-fields.json)
 
+## How much each of four search prompts influenced the choice of dial strength
+
+Studio selected a dial on four search prompts before scoring the separate ranking and confirmation prompts. We removed each search prompt in turn and repeated the choice among the strengths the app actually rendered.
+
+| Slider | Recipe | Tested strengths | Official dial | Choices after omitting one prompt | Same choice |
+| --- | --- | ---: | ---: | --- | ---: |
+| Prismatic motion echoes | Shipped paired base | 18 | 2.094 | 2.117, 2.000, 2.094, 2.000 | 1/4 |
+| Prismatic motion echoes | Grid-free 2× | 16 | 0.727 | 0.727, 0.938, 0.656, 0.727 | 2/4 |
+| Prismatic motion echoes | Grid-free 4× | 12 | 1.000 | 0.750, 1.000, 0.750, 1.000 | 2/4 |
+| Moonprint cyanotype | Shipped paired base | 20 | 1.812 | 2.094, 1.812, 1.812, 2.000 | 2/4 |
+| Moonprint cyanotype | Grid-free 2× | 16 | 0.562 | 0.531, 0.594, 0.562, 0.750 | 1/4 |
+| Moonprint cyanotype | Grid-free 4× | 12 | 1.000 | 1.000, 1.000, 1.250, 1.000 | 3/4 |
+
+The app chose later probes adaptively. A new three-prompt search could visit other strengths. The published slider rankings use the original four-prompt search and the original held-out results.
+
+[Per-prompt choices and native fit identities](anima-search-prompt-influence.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
