@@ -826,6 +826,17 @@ Both generators have one global output-field gain. The challenger learns a separ
 
 The registered comparison retained the single-gain toy contender. [Source receipts and effect-specific changes](anima-output-channel-gain-comparison.json)
 
+## Does the grid-free quadratic critic need ongoing normalization on a conditional U-Net?
+
+The single-gain caption model used the fixed 2× generator rate in all runs. The two critics start with the same effective matrices. One applies spectral normalization during training, the other learns ordinary matrices after initialization.
+
+| Backbones | Normalized throughout | At initialization only | Difference |
+| --- | ---: | ---: | ---: |
+| 3 development | 54.81 | 54.18 | -0.63 |
+| 5 confirmation | 53.11 | 51.19 | -1.92 |
+
+The unconstrained critic missed the predeclared one-point tolerance across all five held-out backbone means and all three effect means. This is a measure of toy effect transitions. The frozen U-Nets use synthetic training pairs. [Receipt and subgroup scores](anima-unet-critic-normalization.json) · [Reproduction source](https://github.com/HyperGAN/anima-particle-sliders/pull/138)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
