@@ -407,6 +407,20 @@ The base and caption challenger used the same fixtures and 1,024-update schedule
 
 Each fit supplied one field per scene for 16 training and 128 held-out scenes. The early toy ranking agrees with the real iris training fields at update 48. The real-slider verdict uses Studio's held-out dose evaluation. [Matched real measurements](https://github.com/HyperGAN/particle-sliders/pull/530) · [Toy replay code](https://github.com/HyperGAN/anima-particle-sliders/pull/126) · [Raw field statistics and weight hashes](anima-toy-effect-acquisition-48.json)
 
+## Generator learning rate on the grid-free slider (48 updates)
+
+The single-gain arms used generator learning rates of 0.00075, 0.0015 and 0.003. Each native optimizer used 0.009 for the critic and 0.03 for the particle prior. The comparison holds the training fields, initialization, schedule and batch size fixed across the three rates.
+
+| Split | Recipe | Mean held-out effect-transition score |
+| --- | --- | ---: |
+| 48 development updates | Single gain, 1× | 16.65 |
+| 48 development updates | Single gain, 2× | 30.00 |
+| 48 development updates | Single gain, 4× | 38.16 |
+| 48 development updates | Caption with grid | 16.69 |
+| 48 development updates | Paired product base | 38.76 |
+
+The 48-update score measures acquisition speed. Selection uses the 448-update development comparison. [Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/127) · [Native receipts and qualification rules](anima-toy-grid-free-generator-rates-early.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
