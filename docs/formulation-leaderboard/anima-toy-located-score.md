@@ -1103,6 +1103,25 @@ The 4× rate scored +2.96 points relative to 2× on U-Net and won on 4/5 backbon
 
 [Registered criteria, native RAW receipts and per-model measurements](anima-ten-step-backbone-portability.json)
 
+## Choosing the scalar rate from sixteen training scenes
+
+The existing rule chooses 2× when the edit occupies less than half the effective area of the neutral response and 4× otherwise. Its input was the 320 paired training fields for each task. The threshold was fixed in a prior trial. This additional comparison was proposed after the ten-step Cosmos results were available.
+
+| Frozen model | Rate policy | Broad | Context-dependent | Localized | Mean | Unit dial |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Cosmos | Shipped paired base | 52.01 | 47.77 | 19.95 | 39.91 | 34.86 |
+| Cosmos | Fixed 2× | 67.63 | 58.61 | 22.09 | 49.44 | 44.77 |
+| Cosmos | Fixed 4× | 69.44 | 60.05 | 16.22 | 48.57 | 46.12 |
+| Cosmos | Chosen from training | 69.44 | 60.05 | 22.09 | 50.52 | 46.24 |
+| Conditional U-Net | Shipped paired base | 57.20 | 49.36 | 20.17 | 42.24 | 34.82 |
+| Conditional U-Net | Fixed 2× | 73.66 | 61.22 | 22.78 | 52.55 | 50.35 |
+| Conditional U-Net | Fixed 4× | 79.42 | 65.23 | 21.89 | 55.52 | 54.23 |
+| Conditional U-Net | Chosen from training | 79.42 | 65.23 | 22.78 | 55.81 | 54.15 |
+
+On Cosmos the training rule gained +1.08 points versus fixed 2× (3/5 backbone wins) and +1.96 versus fixed 4× (5/5). On Conditional U-Net the training rule gained +3.26 points versus fixed 2× (5/5 backbone wins) and +0.30 versus fixed 4× (5/5).
+
+[Training-field assignments, selected RAWs and measured comparisons](anima-ten-step-training-field-rate.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
