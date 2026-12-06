@@ -805,6 +805,17 @@ Both slider recipes trained with the same generator rate at each comparison, usi
 
 The single-gain caption recipe met the four-of-five confirmation rule at 2×. [Scores and RAW receipts](anima-toy-incumbent-rate-control.json)
 
+## Gravity reversal on real Anima with gmix and the earlier wide paired critic
+
+The requested effect is loose objects and droplets lifting upward in a suspended stream. Both recipes completed 448 native updates with shared teachers, OFF images and 24 held-out scenes. The paired recipe in this comparison uses the earlier width-512 critic. The current paired base is a third Studio fit.
+
+| Recipe | Calibrated strength | Gain from OFF | Ranking gain | Confirmation gain | Became clear | Stronger from half to full |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| gmix | 0.875 | +57.12 | +55.75 | +57.81 | 9/24 | 22/24 |
+| paired width 512 | 1.125 | +54.29 | +49.75 | +56.56 | 10/24 | 19/24 |
+
+The calibrated difference (wide paired minus gmix) was -2.83 points, with a stratified paired scene interval of [-12.21, +5.67]. In four scenes chosen independently of these scores, both recipes produced visibly airborne objects in several full-strength images. One seated reading scene showed little levitation, and some stronger settings also removed the room or changed the table. A single still can leave the direction of movement ambiguous. [Paired evidence, dose curves and visual notes](anima-real-gravity-gmix-and-wide-paired.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
