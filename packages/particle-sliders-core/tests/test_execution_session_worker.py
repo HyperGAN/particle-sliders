@@ -76,3 +76,21 @@ def test_worker_only_reports_success_after_native_cleanup(worker, monkeypatch, t
     assert (output / 'checkpoints/step-000004/training.pt').is_file()
     assert not (output / 'result.json').exists()
     assert json.loads((output / 'progress.json').read_text())['status'] == 'training'
+
+
+def test_owned_backend_receives_full_before_construction(worker, monkeypatch, plugin):
+    class OwnedContract:
+        def open_training(self, config, *, resume):
+            calls.append(resume)
+            session = plugin.TRAINING.open(config, operation="resume" if resume else "train")
+            if resume is not None:
+                session.restore(lifecycle.read_packet(resume))
+            return session
+
+    calls = []
+    monkeypatch.setattr(lifecycle, "backend", lambda name: OwnedContract())
+    first = worker("owned-first", "--stop-after", 1)
+    full = first / "checkpoints" / "step-000001" / "training.pt"
+    resumed = worker("owned-resumed", "--resume", full.parent, "--stop-after", 2)
+    assert calls == [None, full]
+    check_terminal(resumed, "checkpointed", 2)
