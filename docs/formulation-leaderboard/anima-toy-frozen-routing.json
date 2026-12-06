@@ -1,0 +1,219 @@
+{
+  "protocol": "located-effect-transition-v2",
+  "kind": "frozen-quadrant-native-replay",
+  "eligible": {
+    "interval": false,
+    "topk": false
+  },
+  "new_trained_models": 0,
+  "seeds": {
+    "46301": {
+      "fitted": 39.998407076931926,
+      "geometry": {
+        "interval": {
+          "score": 49.82423349100297,
+          "strength": 1.25,
+          "drop": 31.237473587459235,
+          "half_gain": 0.3904443423586106,
+          "full_gain": 0.7686317318329171,
+          "energy_inside": 0.7861861416520141,
+          "area": 4.703125,
+          "mass": 0.7877604365348816,
+          "effective_sites": 3.390625
+        },
+        "topk": {
+          "score": 45.180281031691955,
+          "strength": 1.0,
+          "drop": 28.05417071534568,
+          "half_gain": 0.2898516246165404,
+          "full_gain": 0.6085582922244677,
+          "energy_inside": 0.7648844271454794,
+          "area": 4.703125,
+          "mass": 0.7766927480697632,
+          "effective_sites": 3.359375
+        },
+        "pure": {
+          "score": 43.612748003919506,
+          "strength": 1.5,
+          "drop": 21.8214948945836,
+          "half_gain": 0.32626123194098416,
+          "full_gain": 0.6752156369137552,
+          "energy_inside": 0.6808330639188674,
+          "area": 16.0,
+          "mass": 0.6072051525115967,
+          "effective_sites": 3.7381927967071533
+        }
+      },
+      "mixture": {
+        "cal_trained": 39.305241153924705,
+        "cal_flat": 23.49198252833972,
+        "cal_pure": 42.46072812388657,
+        "cal_pure_drop": 25.8291912428202,
+        "cal_trained_drop": 18.789980656991432,
+        "held_trained": 39.998407076931926,
+        "held_flat": 23.10985228790987,
+        "held_pure": 43.612748003919506,
+        "held_pure_drop": 21.8214948945836,
+        "held_trained_drop": 15.992636116601084,
+        "held_pure_inside": 0.6808330639188674,
+        "held_pure_spill": 0.20710074691754066,
+        "held_learned_at_temperature": 39.998407076931926,
+        "held_pure_at_one": 43.612748003919506,
+        "weights": "76d6d0dceb64bbc889b50d7a666b0e980742018cf8e5093774715d964705335c",
+        "data": "8fb8240279a9d2c7de8ab45df3b6106f4b98b386628adf5f67f5a4c87cd68c66"
+      },
+      "calibration_sha": "8571c7ec10cc872898508c9487449aee3a3f5957e4cfa3e1ba4caf8b058bdd96",
+      "held_sha": "4c221e3d2cf97a3815ba6c0eaa12849cc9caf0af614b741e6108778afacdc7e1",
+      "raw_sha": "76d6d0dceb64bbc889b50d7a666b0e980742018cf8e5093774715d964705335c"
+    },
+    "46411": {
+      "fitted": 33.57006125811445,
+      "geometry": {
+        "interval": {
+          "score": 38.19396003457061,
+          "strength": 1.5,
+          "drop": 25.503527685831674,
+          "half_gain": 0.307653338349422,
+          "full_gain": 0.5778155257047377,
+          "energy_inside": 0.6991469550278849,
+          "area": 5.53125,
+          "mass": 0.7018229365348816,
+          "effective_sites": 3.2578125
+        },
+        "topk": {
+          "score": 35.45260885089657,
+          "strength": 1.5,
+          "drop": 23.04027691302031,
+          "half_gain": 0.3072670771658709,
+          "full_gain": 0.5708238140034941,
+          "energy_inside": 0.6819328810310672,
+          "area": 5.53125,
+          "mass": 0.6875,
+          "effective_sites": 3.203125
+        },
+        "pure": {
+          "score": 36.39432060865704,
+          "strength": 2.0,
+          "drop": 19.329325966103255,
+          "half_gain": 0.3006554079827999,
+          "full_gain": 0.5916649434732948,
+          "energy_inside": 0.6142093582790659,
+          "area": 16.0,
+          "mass": 0.521106481552124,
+          "effective_sites": 3.723515272140503
+        }
+      },
+      "mixture": {
+        "cal_trained": 32.07562190741194,
+        "cal_flat": 21.46539010080399,
+        "cal_pure": 35.21894122821063,
+        "cal_pure_drop": 16.649260799291753,
+        "cal_trained_drop": 11.027065952408073,
+        "held_trained": 33.57006125811445,
+        "held_flat": 22.268632560533632,
+        "held_pure": 36.39432060865704,
+        "held_pure_drop": 19.329325966103255,
+        "held_trained_drop": 13.170265567790025,
+        "held_pure_inside": 0.6142093582790659,
+        "held_pure_spill": 0.2557646489066737,
+        "held_learned_at_temperature": 33.57006125811445,
+        "held_pure_at_one": 36.39432060865704,
+        "weights": "8c71ec91c29e1ae8b7014d8a1ef2f0969c5cdc226de722d34a797ad1d4a34b2c",
+        "data": "287cd41750d127a15a48992dd40cb332bea934fa8b64f2ea44d778d6d20f1de2"
+      },
+      "calibration_sha": "801b9eb9a0836d8af3482417b2b12f4e112855ebd69eaa9d0d56391cee3dde11",
+      "held_sha": "49c7607dc5984207f36b024b03e999cf0378d55a3bb2c02b45c7255894447740",
+      "raw_sha": "8c71ec91c29e1ae8b7014d8a1ef2f0969c5cdc226de722d34a797ad1d4a34b2c"
+    }
+  },
+  "threshold": 0.5,
+  "common_pure_temperature": 1,
+  "plateau_protocol": {
+    "seeds": [
+      46301,
+      46411
+    ],
+    "ratios": [
+      0.15,
+      0.3,
+      0.5,
+      0.7,
+      0.9
+    ],
+    "strengths": [
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0,
+      10.0
+    ],
+    "source": "877bbe7cbd296e1a5bb74a3286f840f09acb2ccfcf2655aba4172f2200388e29",
+    "parent": "ad0aa82800c32a2e24680f2db4d5f04b2d23288c9648589c7bfce5fc0ec76ad5",
+    "prior": "d72f0c54893a887edaf2bf4ef55950613cc3276b79c402958221a8d0aee9cc61",
+    "neon": "d5ecbf0f4c0fbd42d29a96d94b79755794e2f4bf53545d1e25a459b5fed9bedc",
+    "rule": "Choose a common peak-relative threshold by mean calibration score of both policies on both backbones; each seed and policy has its own independent calibration-only dose. Interval and top-k have identical per-scene support cardinality and mass. Compare held-out native half/full at locked doses. At least +2 vs pure on both backbones with positive dose response advances geometry. Otherwise investigate scene-dependent gain."
+  },
+  "mixture_protocol": {
+    "primary": "located-effect-transition-v2",
+    "seeds": [
+      46301,
+      46411
+    ],
+    "effects": [
+      "quadrant",
+      "context",
+      "constant"
+    ],
+    "temperatures": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "doses": [
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0,
+      10.0
+    ],
+    "neon": "5d3771906422792b4705bb2fe291a841d2c42659f5e0635303f81cf879e128c5",
+    "previous": "2ad5ede44e5929455c47cafb1ea4dc26f90e19d7e35888280de6a3c6e4058014",
+    "shams": "1d636737b5c29525db39270c3eb015972049b586345fd0aeb3833955a07c6de7",
+    "rules": "On each seed choose dose only on calibration. Select one common pure-routing temperature across both quadrant calibrations, then freeze it across all three effects. On both quadrant calibrations pure T>1 must beat the calibrated native by >=12, exceed flat, and increase the intact-minus-permuted drop. Global constant and context calibration scores may lose at most 2 each with the same temperature. Holdout measures replication. Native learned replay and quadrant reassignments must match the original. All interventions are diagnostics. The four global baseline fits train stock RAW on their own effects at 448 updates using the original study recipe.",
+    "source": {
+      "research/paired-transfer/spatial_mixture_screen.py": "c65657de033076c87602425d14ac73278c966de1c0e6f1c5bcceabdf2970da4f",
+      "research/paired-transfer/spatial_mixture_replay.py": "a786f7fb6520d33005cf204ca16a910b3324fab065796c2d1189b4d357a38f25",
+      "research/paired-transfer/effect_trials.py": "d49e4839bb9f71a2aee591e97fd4e844643843ec24c02117963e417bd61ec20e",
+      "research/paired-transfer/reachability_screen.py": "f6571442ae84385d5b91d316d211af90ab17c835411b6cc84035462f4d2e46da",
+      "research/paired-transfer/toy.py": "17f6a3a7f7b4336a7588281a45523d3a89b39f36270059b3ff2e26e179293f70",
+      "research/paired-transfer/located_score.py": "f0e3007c3f56ec364fc25ba88c343ca514b3cb5323c59b3aeb6f7be1fa44b9b3",
+      "research/paired-transfer/located_archive.py": "0abe13d99357fab08f05aa8095498c51af83618e0701fd8b9013b5e973bace61",
+      "lumen_studio/coordinate_gate.py": "cb3ce6346c9a8a2d0851a66ea77de8386d790894e03cf095e7cdd6978db59fe3",
+      "lumen_studio_scoped/training.py": "d24773bc282b450d2484189556e8f50ff237f02d8965d4c3e965c4a4e359d7b3",
+      "lumen_studio/particles.py": "708cba7fd3fea9b87bcca9006b0d622a7bf963d8ef24e9d5def09519e19fe6b6"
+    }
+  }
+}
