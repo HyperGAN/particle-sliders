@@ -372,6 +372,30 @@ Nine trained Cosmos generators supplied their caption displacement and field gai
 
 Higher scores mean the measured effect followed the requested half and full transitions. Both frozen networks are miniatures. The separate from-scratch U-Net fits test the training recipe. [Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/123) · [Weights and dial measurements](anima-toy-unet-frozen-scalar.json)
 
+## Stained-glass irises on matched native training fields
+
+The Studio runs used the same 16 teachers, frozen target cache, seed, learning rates and 48 updates. For each teacher, one native latent was selected using the fixed cache-admission rotation. OFF was reproduced exactly. The signed projection onto the full teacher edit measures progress in the requested direction. A projection of 100% matches its magnitude along that direction. These are training fields at fixed dial settings. Held-out image ranking and confirmation are separate.
+
+| Studio arm at update 48 | Half-dial projection | Full-dial projection | Full-dial edit RMS relative to teacher |
+| --- | ---: | ---: | ---: |
+| Paired product base | 14.33% | 23.40% | 57.63% |
+| Overall-score caption challenger | 0.47% | 0.97% | 5.86% |
+
+The base had the larger teacher-direction projection on 16/16 fields at half strength and 16/16 at full strength. The measurement covers one slider and an early checkpoint.
+
+### Does the learned map matter on the real checkpoint?
+
+At 224 updates the challenger was replayed on the same 16 training latents. The comparison measures the error of each approximation against the exact native edit. Native active outputs were independently reproduced bit for bit. The uniform two-forward blend uses the average of the fitted map for that caption. The scaled single-forward edit moves that average inside the caption displacement.
+
+| Approximation | Half-dial relative RMS error | Full-dial relative RMS error | Full-dial cosine to native edit | Full-dial amplitude relative to native |
+| --- | ---: | ---: | ---: | ---: |
+| Uniform gain, two forwards | 1.59% | 1.46% | 1.000 | 0.996× |
+| Scaled caption edit, one forward | 48.62% | 65.19% | 0.879 | 1.324× |
+| Unscaled caption edit, one forward | 88.54% | 88.73% | 1.000 | 1.887× |
+
+The uniform two-forward blend approximated the native field more closely at both strengths. Folding the gain into the caption changed the magnitude and direction of the trained response. The checkpoint replay measures fidelity to the current model. Image effects require the separate held-out panel.
+[Replay code](https://github.com/HyperGAN/anima-particle-sliders/pull/125) · [Matched fields, gain controls and RAW receipts](anima-iris-native-checkpoint-fields.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
