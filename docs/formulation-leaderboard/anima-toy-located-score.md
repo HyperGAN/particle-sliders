@@ -547,6 +547,21 @@ Each rate ran 448 updates on the same 15 backbone–effect combinations. The hel
 
 The 2× minus 4× difference was +0.08 points. Neither rate reached the registered four-of-five preference. [All 30 native fit receipts and five paired differences](anima-toy-five-backbone-scalar-rate-pair.json) · [Independent three-rate follow-up](https://github.com/HyperGAN/anima-particle-sliders/pull/132)
 
+## Stained-glass Irises through 224 matched Studio updates
+
+These are the V2 paired base and the earlier caption model with a learned grid at its original rate. Each native checkpoint was replayed on 16 matched teacher fields. The image results are the two watched scenes used for Studio’s quick strength probes. Scores give percentage-point gains over each arm’s own OFF reading.
+
+| Updates | Recipe | Teacher edit at half strength | Teacher edit at unit strength | Image gain at 0.75 | Image gain at 1.0 | Image gain at 1.25 |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 48 | Paired base | 14.33% | 23.40% | +3.0 | +1.0 | +0.5 |
+| 48 | Caption grid, 1× | 0.47% | 0.97% | -1.0 | -1.5 | -1.5 |
+| 112 | Paired base | 15.59% | 25.54% | +2.5 | +0.0 | +4.5 |
+| 112 | Caption grid, 1× | 1.59% | 3.51% | -1.0 | -1.5 | -1.0 |
+| 224 | Paired base | 17.90% | 28.53% | +5.0 | +12.0 | +20.5 |
+| 224 | Caption grid, 1× | 9.91% | 14.74% | -1.0 | -1.0 | +0.0 |
+
+At step 224 and unit strength, the base’s ON images scored +20 and +3 points above the grid’s ON images. The judge gave the two runs’ identical OFF images readings one and two points apart. The final comparison uses a shared frozen OFF score for every held-out scene. [Native field measurements and all watched-image judgments](anima-iris-matched-training-and-preview-224.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
