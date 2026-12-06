@@ -64,7 +64,10 @@ Compare arms within a cycle using the listed split and seeds. Diagnostic rows us
 | Dual frozen field | screen | dual-spatial (stock adversarial) | 1 | 35.44 | 32.25 | 15.84 | 27.84 |
 | Dual frozen field | screen | dual-global (stock adversarial) | 1 | 35.53 | 32.53 | 15.61 | 27.89 |
 | Dual frozen field | screen | dual-oracle (supervised diagnostic) | 1 | 76.41 | 62.35 | 28.46 | 55.74 |
+| Learned caption splits | diagnostic | leaf-route (supervised diagnostic) | 3 | — | — | 18.21 | 18.21 |
+| Learned caption splits | diagnostic | leaf-route-null (supervised diagnostic) | 3 | — | — | 18.18 | 18.18 |
 
 Dual frozen field. The solution criterion remains unmet.
+Learned caption splits. The solution criterion remains unmet.
 
 [All versioned scores, seed receipts, model hashes and decision rules](anima-toy-located-results.json)
