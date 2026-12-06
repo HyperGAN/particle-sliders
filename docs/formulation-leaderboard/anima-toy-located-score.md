@@ -459,6 +459,24 @@ All three arms used batch 2 and 448 stock adversarial updates on the same scenes
 
 The mixed spatial recipe did not meet the five-backbone toy qualification requirement. [Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/121) · [Per-fit readings and weight hashes](anima-toy-matched-spatial-contender.json)
 
+## Which part of the transferred recipe helps the projection adapter?
+
+The four generator and critic combinations used the same inputs, target fields, measured noise and 448 stock updates. Within each backbone, matching components started from the same parameters. A separate product control used its original fixed noise of 0.15.
+
+| Configuration | Constant | Caption-dependent strength | Localized | Mean |
+| --- | ---: | ---: | ---: | ---: |
+| Projection adapter + paired MLP | 52.83 | 46.55 | 20.34 | 39.91 |
+| Caption displacement + quadratic | 57.77 | 51.24 | 21.75 | 43.59 |
+| Projection adapter + quadratic | 53.63 | 47.37 | 20.45 | 40.48 |
+| Caption displacement + paired MLP | 52.31 | 47.04 | 20.32 | 39.89 |
+| Projection adapter + paired MLP, fixed noise | 51.54 | 46.21 | 20.38 | 39.38 |
+
+Each development score is the mean on three backbones. Each effect had its own fit and a gain chosen on separate calibration scenes.
+
+Neither crossed recipe cleared the advancement rule on the development backbones.
+
+[Experiment code](https://github.com/HyperGAN/anima-particle-sliders/pull/120) · [Per-fit measurements and initialization checks](anima-toy-portable-critic.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
