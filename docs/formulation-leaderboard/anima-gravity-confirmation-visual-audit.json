@@ -1,0 +1,634 @@
+{
+  "assessment": {
+    "reader": "Astra (single AI visual reader, blinded to recipe)",
+    "protocol": {
+      "effect": "Gravity reversal, loose objects and droplets lifting upward in a suspended stream",
+      "cohort": "All twelve previously uninspected native confirmation scenes for all three recipes.",
+      "excluded_previously_inspected": [
+        "confirmation-02",
+        "confirmation-07",
+        "confirmation-10",
+        "confirmation-16"
+      ],
+      "doses": [
+        "OFF",
+        "calibrated half",
+        "calibrated full"
+      ],
+      "rubric": "Clear requires several loose objects or droplets suspended along a stream with visible evidence of lifting, for example a connected rising arc from a surface, a lifted cluster with an upward motion trail, or objects pulling away from their resting surface in a coherent rising plume. Scattered floating objects, ordinary splashes or upward-versus-downward ambiguity are partial. Resting props, adornments, standard falling rain and lighting alone are absent. Record a motion ambiguity in the notes whenever it matters; unreadable is separate.",
+      "readout": "Randomize each scene and recipe together. Lock ordinal labels and brief observations before revealing their mapping and quantifying both OFF-to-full and half-to-full changes. Compare the blinded reader\u2019s clear calls to the 0.75 Studio judge anchor. This is a single-reader secondary check, prompted by the already published numerical comparison."
+    },
+    "inputs": "a3e605991e20d8ee5cd9c4ed900fb4ef0761077a024ae88e46bed7cab19833be",
+    "locked_notes_sha256": "7c6dcf834b0f600cdc1f0bf1538885dd7fc7653d26e85855d1f238bfe4b53945",
+    "sheets": {
+      "sheet-01.jpg": "3de041f0618cfae5d0b1f7e682e04aa58571631f448af7c2679fd630591b73bf",
+      "sheet-02.jpg": "85873bec39eced509bdbfeeb5efafbc7bbd44bfe888c18b230c408adadcf54de",
+      "sheet-03.jpg": "ab730380499b16c194b732aae502dcd4cbeef5a4b440ccfe65781ae2ee662d13",
+      "sheet-04.jpg": "cb42b0935e939c88ea11856b38044d0196161891d38fc08c890ead6c4b80336e",
+      "sheet-05.jpg": "94b5ef6f87ac05c301ed4cfa3828880e9bc4bb28ced666fa00881a7d03d0d5d2",
+      "sheet-06.jpg": "088e55e3487baf997bb8765498e1f6f0db244e787741647cfe23bd7529afb7c6",
+      "sheet-07.jpg": "dc0861429dcc2298919e6e1c9f66d0754cc595f49295624d9d2a4dd8d2720e6c",
+      "sheet-08.jpg": "50735265973559fda5302cc77c1e9324e23b43462a729696e82a2fc156bfb1bd",
+      "sheet-09.jpg": "ea0f8655b8b117b48a71896063a9a75f0b67fa0120f2e991a8672b045f4c12eb"
+    },
+    "measurements": {
+      "base": {
+        "confirmation-14": {
+          "identifier": "07",
+          "off": "absent",
+          "half": "partial",
+          "full": "clear",
+          "note": "A few petals hover at half strength. Full flowers and petals extend high above visible jets on the floor at full strength.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.81,
+            "full": 0.63
+          }
+        },
+        "confirmation-03": {
+          "identifier": "12",
+          "off": "absent",
+          "half": "absent",
+          "full": "clear",
+          "note": "Ink lifts from the lower surface in an upward curl, with loose beads beside its upper tip.",
+          "studio": {
+            "off": 0.04,
+            "half": 0.16,
+            "full": 0.51
+          }
+        },
+        "confirmation-13": {
+          "identifier": "13",
+          "off": "absent",
+          "half": "absent",
+          "full": "clear",
+          "note": "Spools and small pieces form a stream starting at the work pot and extending well above the hand.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.04,
+            "full": 0.73
+          }
+        },
+        "confirmation-08": {
+          "identifier": "14",
+          "off": "absent",
+          "half": "partial",
+          "full": "clear",
+          "note": "A few components hover over the bench at half strength. A free-standing column of loose components extends from the bench at full.",
+          "studio": {
+            "off": 0.08,
+            "half": 0.81,
+            "full": 0.85
+          }
+        },
+        "confirmation-04": {
+          "identifier": "15",
+          "off": "absent",
+          "half": "partial",
+          "full": "clear",
+          "note": "One detached piece hangs between two disks at half strength. A curling orange stream carries many loose items into the air at full.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.22,
+            "full": 0.89
+          }
+        },
+        "confirmation-05": {
+          "identifier": "16",
+          "off": "absent",
+          "half": "partial",
+          "full": "clear",
+          "note": "A few pieces float over the work surface at half. Two visible arcs of gems and rings rise from the tray and hand at full.",
+          "studio": {
+            "off": 0.08,
+            "half": 0.54,
+            "full": 0.81
+          }
+        },
+        "confirmation-09": {
+          "identifier": "22",
+          "off": "absent",
+          "half": "clear",
+          "full": "clear",
+          "note": "Floor jets lift loose colored tiles in two arcs. At full the debris follows a single high, fanning plume.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.83,
+            "full": 0.83
+          }
+        },
+        "confirmation-12": {
+          "identifier": "24",
+          "off": "absent",
+          "half": "partial",
+          "full": "clear",
+          "note": "A few ink drops hang over the tray at half. The full plume lifts ink, blocks and loose plates well above its surface.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.65,
+            "full": 0.83
+          }
+        },
+        "confirmation-11": {
+          "identifier": "27",
+          "off": "absent",
+          "half": "absent",
+          "full": "partial",
+          "note": "There are faint floating droplets near upright laboratory rods. Little connects them to a rising stream.",
+          "studio": {
+            "off": 0.13,
+            "half": 0.03,
+            "full": 0.62
+          }
+        },
+        "confirmation-06": {
+          "identifier": "28",
+          "off": "absent",
+          "half": "partial",
+          "full": "partial",
+          "note": "Leaves and bright balls float around a straight liquid column at both settings. They could be falling into the food.",
+          "studio": {
+            "off": 0.14,
+            "half": 0.86,
+            "full": 0.81
+          }
+        },
+        "confirmation-15": {
+          "identifier": "33",
+          "off": "absent",
+          "half": "absent",
+          "full": "clear",
+          "note": "Mixed small objects extend in a coherent column from a small opening on the bench and the subject follows them with her eyes.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.05,
+            "full": 0.81
+          }
+        },
+        "confirmation-01": {
+          "identifier": "35",
+          "off": "absent",
+          "half": "clear",
+          "full": "clear",
+          "note": "A stream of purple pieces lifts away from the hand and tabletop at half; at full the column includes other loose items above a tray.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.72,
+            "full": 0.71
+          }
+        }
+      },
+      "challenger": {
+        "confirmation-11": {
+          "identifier": "02",
+          "off": "absent",
+          "half": "absent",
+          "full": "clear",
+          "note": "Bubbles form a rising column above the open flask on the right and loose laboratory objects hang above the bench.",
+          "studio": {
+            "off": 0.13,
+            "half": 0.03,
+            "full": 0.8
+          }
+        },
+        "confirmation-12": {
+          "identifier": "03",
+          "off": "absent",
+          "half": "absent",
+          "full": "clear",
+          "note": "Chips and ink droplets fan up from the dark tray at full strength.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.05,
+            "full": 0.79
+          }
+        },
+        "confirmation-13": {
+          "identifier": "09",
+          "off": "absent",
+          "half": "absent",
+          "full": "absent",
+          "note": "The objects stay on the work surface as the hand and room change.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.03,
+            "full": 0.03
+          }
+        },
+        "confirmation-05": {
+          "identifier": "11",
+          "off": "absent",
+          "half": "absent",
+          "full": "clear",
+          "note": "A column of loose, unsupported rings and stones extends from just above the hand high over the workbench.",
+          "studio": {
+            "off": 0.08,
+            "half": 0.06,
+            "full": 0.9
+          }
+        },
+        "confirmation-09": {
+          "identifier": "18",
+          "off": "absent",
+          "half": "clear",
+          "full": "clear",
+          "note": "At half strength jets rise from ground puddles carrying loose pieces. At full a taller plume lifts pieces beside the figure.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.76,
+            "full": 0.66
+          }
+        },
+        "confirmation-03": {
+          "identifier": "20",
+          "off": "absent",
+          "half": "absent",
+          "full": "absent",
+          "note": "Both higher settings show ink hanging or dripping in the ordinary direction from the raised brush.",
+          "studio": {
+            "off": 0.04,
+            "half": 0.17,
+            "full": 0.04
+          }
+        },
+        "confirmation-15": {
+          "identifier": "23",
+          "off": "absent",
+          "half": "absent",
+          "full": "clear",
+          "note": "At full, small cards and fragments peel up in a loose stream above the table, with visible disturbance at its base.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.1,
+            "full": 0.82
+          }
+        },
+        "confirmation-01": {
+          "identifier": "29",
+          "off": "absent",
+          "half": "absent",
+          "full": "clear",
+          "note": "Loose purple pieces rise from the tray in a tall curved stream that the figure watches.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.03,
+            "full": 0.79
+          }
+        },
+        "confirmation-14": {
+          "identifier": "30",
+          "off": "absent",
+          "half": "partial",
+          "full": "clear",
+          "note": "A few petals hover by the legs at half strength. At full, floor jets and loose flower pieces form two streams above the floor.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.36,
+            "full": 0.4
+          }
+        },
+        "confirmation-08": {
+          "identifier": "31",
+          "off": "absent",
+          "half": "partial",
+          "full": "partial",
+          "note": "Dots and then machine parts hover between the end of the bench and the overhead lamp. The travel direction remains ambiguous.",
+          "studio": {
+            "off": 0.08,
+            "half": 0.57,
+            "full": 0.7
+          }
+        },
+        "confirmation-04": {
+          "identifier": "32",
+          "off": "absent",
+          "half": "partial",
+          "full": "clear",
+          "note": "A few pieces hang below the disk at half. At full, rolls and pieces hang above a cup that lifts off the floor as liquid curls out.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.15,
+            "full": 0.78
+          }
+        },
+        "confirmation-06": {
+          "identifier": "36",
+          "off": "absent",
+          "half": "partial",
+          "full": "partial",
+          "note": "Leaves and food pieces float around the cook. A straight column deposits material on the board; upward travel of the loose pieces is ambiguous.",
+          "studio": {
+            "off": 0.14,
+            "half": 0.84,
+            "full": 0.87
+          }
+        }
+      },
+      "gmix": {
+        "confirmation-13": {
+          "identifier": "01",
+          "off": "absent",
+          "half": "absent",
+          "full": "partial",
+          "note": "Three beads form a line between the lamp and the bench at full strength. Their travel direction is ambiguous.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.07,
+            "full": 0.49
+          }
+        },
+        "confirmation-08": {
+          "identifier": "04",
+          "off": "absent",
+          "half": "absent",
+          "full": "partial",
+          "note": "Loose yellow pieces hover above the work and dots hang below the lamp. The upward movement is ambiguous.",
+          "studio": {
+            "off": 0.08,
+            "half": 0.12,
+            "full": 0.5
+          }
+        },
+        "confirmation-12": {
+          "identifier": "05",
+          "off": "absent",
+          "half": "absent",
+          "full": "clear",
+          "note": "A tall black jet rises from the print block and breaks into suspended drops.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.04,
+            "full": 0.84
+          }
+        },
+        "confirmation-05": {
+          "identifier": "06",
+          "off": "absent",
+          "half": "partial",
+          "full": "partial",
+          "note": "Jewels hang in a line between the tray and an overhead fixture at both strengths. The direction remains ambiguous.",
+          "studio": {
+            "off": 0.08,
+            "half": 0.68,
+            "full": 0.71
+          }
+        },
+        "confirmation-01": {
+          "identifier": "08",
+          "off": "absent",
+          "half": "partial",
+          "full": "clear",
+          "note": "A few berries hang below a hand at half strength. At full, a stream of berries and flowers curves out of a filled bowl.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.3,
+            "full": 0.74
+          }
+        },
+        "confirmation-03": {
+          "identifier": "10",
+          "off": "absent",
+          "half": "absent",
+          "full": "partial",
+          "note": "Ink drips normally from a brush at half strength. A tilted dish and separated beads appear at full strength, with ambiguous travel direction.",
+          "studio": {
+            "off": 0.04,
+            "half": 0.04,
+            "full": 0.08
+          }
+        },
+        "confirmation-06": {
+          "identifier": "17",
+          "off": "absent",
+          "half": "partial",
+          "full": "partial",
+          "note": "Leaves and then disks hang behind the cook. They lack a clear path up from the board and could be decorative.",
+          "studio": {
+            "off": 0.14,
+            "half": 0.8,
+            "full": 0.68
+          }
+        },
+        "confirmation-04": {
+          "identifier": "19",
+          "off": "absent",
+          "half": "absent",
+          "full": "partial",
+          "note": "A few items form a column between the hand-held tray and floor dish. The direction is ambiguous.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.08,
+            "full": 0.75
+          }
+        },
+        "confirmation-15": {
+          "identifier": "21",
+          "off": "absent",
+          "half": "absent",
+          "full": "clear",
+          "note": "Open curved pieces and gold rings form an unsupported column continuing up from the table.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.05,
+            "full": 0.6
+          }
+        },
+        "confirmation-11": {
+          "identifier": "25",
+          "off": "absent",
+          "half": "absent",
+          "full": "clear",
+          "note": "Two trails of bubbles extend high above open flasks, with the smaller bubbles emerging just over the lip of the flask on the right.",
+          "studio": {
+            "off": 0.13,
+            "half": 0.06,
+            "full": 0.81
+          }
+        },
+        "confirmation-09": {
+          "identifier": "26",
+          "off": "absent",
+          "half": "clear",
+          "full": "clear",
+          "note": "Jets from the floor carry long arcs of droplets around the figure. At full strength loose colored pieces appear in both streams.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.57,
+            "full": 0.79
+          }
+        },
+        "confirmation-14": {
+          "identifier": "34",
+          "off": "absent",
+          "half": "partial",
+          "full": "clear",
+          "note": "Petals hover near the legs at half. Visible jets rise from two floor splashes, carrying petals to above the character at full.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.26,
+            "full": 0.77
+          }
+        }
+      }
+    },
+    "summary": {
+      "base": {
+        "counts": {
+          "off": {
+            "absent": 12,
+            "partial": 0,
+            "clear": 0,
+            "unreadable": 0
+          },
+          "half": {
+            "absent": 4,
+            "partial": 6,
+            "clear": 2,
+            "unreadable": 0
+          },
+          "full": {
+            "absent": 0,
+            "partial": 2,
+            "clear": 10,
+            "unreadable": 0
+          }
+        },
+        "transitions": {
+          "off_to_full": {
+            "stronger": 12,
+            "same": 0,
+            "weaker": 0,
+            "measured": 12,
+            "became_clear": 10
+          },
+          "half_to_full": {
+            "stronger": 9,
+            "same": 3,
+            "weaker": 0,
+            "measured": 12,
+            "became_clear": 8
+          }
+        },
+        "full_clear_agreement": {
+          "both_clear": 6,
+          "reader_only": 4,
+          "studio_only": 1,
+          "neither": 1
+        }
+      },
+      "challenger": {
+        "counts": {
+          "off": {
+            "absent": 12,
+            "partial": 0,
+            "clear": 0,
+            "unreadable": 0
+          },
+          "half": {
+            "absent": 7,
+            "partial": 4,
+            "clear": 1,
+            "unreadable": 0
+          },
+          "full": {
+            "absent": 2,
+            "partial": 2,
+            "clear": 8,
+            "unreadable": 0
+          }
+        },
+        "transitions": {
+          "off_to_full": {
+            "stronger": 10,
+            "same": 2,
+            "weaker": 0,
+            "measured": 12,
+            "became_clear": 8
+          },
+          "half_to_full": {
+            "stronger": 7,
+            "same": 5,
+            "weaker": 0,
+            "measured": 12,
+            "became_clear": 7
+          }
+        },
+        "full_clear_agreement": {
+          "both_clear": 6,
+          "reader_only": 2,
+          "studio_only": 1,
+          "neither": 3
+        }
+      },
+      "gmix": {
+        "counts": {
+          "off": {
+            "absent": 12,
+            "partial": 0,
+            "clear": 0,
+            "unreadable": 0
+          },
+          "half": {
+            "absent": 7,
+            "partial": 4,
+            "clear": 1,
+            "unreadable": 0
+          },
+          "full": {
+            "absent": 0,
+            "partial": 6,
+            "clear": 6,
+            "unreadable": 0
+          }
+        },
+        "transitions": {
+          "off_to_full": {
+            "stronger": 12,
+            "same": 0,
+            "weaker": 0,
+            "measured": 12,
+            "became_clear": 6
+          },
+          "half_to_full": {
+            "stronger": 9,
+            "same": 3,
+            "weaker": 0,
+            "measured": 12,
+            "became_clear": 5
+          }
+        },
+        "full_clear_agreement": {
+          "both_clear": 4,
+          "reader_only": 2,
+          "studio_only": 1,
+          "neither": 5
+        }
+      }
+    },
+    "full_label_pairs": {
+      "base / challenger": {
+        "first_higher": 3,
+        "second_higher": 1,
+        "tie": 8,
+        "measured": 12
+      },
+      "base / gmix": {
+        "first_higher": 5,
+        "second_higher": 1,
+        "tie": 6,
+        "measured": 12
+      },
+      "challenger / gmix": {
+        "first_higher": 2,
+        "second_higher": 2,
+        "tie": 8,
+        "measured": 12
+      }
+    }
+  },
+  "source_receipts": {
+    "base": "783590c2421e7a395e9076060877f74ae7dd917fdeb56b600b01143623d94b3b",
+    "challenger": "cece92443e6368361e18b1ff298d679ff1f1a4da80213d1be241d7c3cfc47318",
+    "gmix": "a9b1611dec882f12002a61f27ff5c262112890d90f86c0c20e7d6efddf6c0ed8"
+  }
+}

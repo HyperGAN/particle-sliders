@@ -1042,6 +1042,20 @@ The readout fell short of the registered threshold for testing an adversarially 
 
 [Registered criteria, training-field fits, RAW receipts and calibrated scores](anima-generated-magnitude-headroom.json)
 
+## Visible gravity reversal across twelve additional confirmation scenes
+
+A single AI reader rated all 36 anonymous OFF, half and full triplets on the twelve confirmation scenes outside the earlier spot checks. Clear required a stream of loose objects or droplets with a visible cue that they were lifting. Suspended objects with ambiguous direction were partial. This was a secondary reading after the Studio scores were published.
+
+| Recipe | Reader clear at full | Studio judge clear at full | Reader strengthened from half to full | Reader newly clear from half to full |
+| --- | ---: | ---: | ---: | ---: |
+| Shipped paired base | 10/12 | 7/12 | 9/12 | 8/12 |
+| Paired width 512 | 8/12 | 7/12 | 7/12 | 7/12 |
+| Original pooled gmix | 6/12 | 5/12 | 9/12 | 5/12 |
+
+The reader placed the paired base above the wider paired critic on three full-strength scenes, below it on one, and tied them on eight. Ground jets lifting tiles and ink plumes lifting blocks were recognizable. Beads between an overhead lamp and a workbench, or ink hanging directly below a brush, often left the direction uncertain. These images measure the visible cues in still illustrations.
+
+[Locked per-image notes, matched native readings and panel hashes](anima-gravity-confirmation-visual-audit.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
