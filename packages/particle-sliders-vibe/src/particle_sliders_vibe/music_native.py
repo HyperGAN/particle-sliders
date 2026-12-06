@@ -72,7 +72,8 @@ def train_raw(root, backend, options, rows, steps, seed, progress):
     profile = None
     if options.get("formulation") is not None:
         from importlib.metadata import version
-        from particle_sliders.anima_v2 import PROFILE, Cycle28Branch, PairedFormCritic, geometry
+        from particle_sliders.anima_v2 import PROFILE, geometry
+        from particle_sliders.anima_v2_game import AnimaV2Game
         if options["formulation"] != PROFILE or version("particlegan") != "0.16.2":
             raise ValueError("Expected the anima-2b-v2 music profile on ParticleGAN 0.16.2")
         profile = dict(formulation=PROFILE, particlegan="0.16.2", geometry=geometry())
@@ -100,12 +101,7 @@ def train_raw(root, backend, options, rows, steps, seed, progress):
         resume = ref_file(root, recorded[-1]["full"]) if recorded else None
         with open_response(config, resume=resume) as run:
             game = run.game
-            if profile and (game.signature.get("pg_version") != "0.16.2" or not isinstance(game.critic, PairedFormCritic)
-                    or not any(isinstance(m, Cycle28Branch) for m in game.network.modules())
-                    or tuple(game.prior.z.shape) != (256, 4)
-                    or game.sigma != .15 or game.response_scale != 1.
-                    or game.recipe.effective_critic_formulation != "unified_v17"
-                    or game.recipe.ema_decay != 0.):
+            if profile and (not isinstance(game, AnimaV2Game) or game.recipe.ema_decay != 0.):
                 raise ValueError("Music game differs from its requested training formulation")
             freeze_targets(root, run, profile)
             for step in stops[len(recorded) :]:
