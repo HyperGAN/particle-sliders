@@ -115,6 +115,8 @@ Compare arms within a cycle using the listed split and seeds. Diagnostic rows us
 | Sparse neutral-caption probes | diagnostic | sparse-probe (supervised diagnostic) | 3 | — | — | 25.75 | 25.75 |
 | Sparse neutral-caption probes | diagnostic | dense-probe (supervised diagnostic) | 3 | — | — | 39.67 | 39.67 |
 | Sparse neutral-caption probes | diagnostic | shuffle-probe (supervised diagnostic) | 3 | — | — | 12.27 | 12.27 |
+| Generator learning rate | screen | step-control (stock adversarial) | 1 | 46.48 | — | — | 46.48 |
+| Generator learning rate | screen | step-g4 (stock adversarial) | 1 | 47.46 | — | — | 47.46 |
 
 Dual frozen field. The solution criterion remains unmet.
 Reference-conditioned critic. The solution criterion remains unmet.
@@ -122,5 +124,6 @@ Shared displacement before rounding. The solution criterion remains unmet.
 Ordered caption spatial basis. The solution criterion remains unmet.
 Learned caption splits. The solution criterion remains unmet.
 Sparse neutral-caption probes. The solution criterion remains unmet.
+Generator learning rate. The solution criterion remains unmet.
 
 [All versioned scores, seed receipts, model hashes and decision rules](anima-toy-located-results.json)
