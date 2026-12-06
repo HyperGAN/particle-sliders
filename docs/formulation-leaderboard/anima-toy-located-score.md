@@ -984,6 +984,18 @@ The three completed Studio jobs checked here each had 16 selected teacher scenes
 
 A supported lead at sixteen teachers requires a positive mean and four of five matching backbone wins. [Native counts, matched teacher shard receipts and per-effect outcomes](anima-sixteen-teacher-scenes.json)
 
+## Can the critic learn more from the places where the teacher changes the field?
+
+The aligned critic gives half its score to a uniform average and half to sites in proportion to the observed teacher edit energy. The control moves those weights to different sites. All three use the same grid-free generator, ten-step Turbo schedule, sixteen training scenes and 448 stock adversarial updates. The weighting applies only during training.
+
+| Backbones | Training critic | Overall | Nominal | Broad edit | Context-dependent edit | Localized edit |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 3 development | Uniform average | 51.52 | 47.46 | 72.12 | 60.19 | 22.24 |
+| 3 development | Teacher edit energy | 51.83 | 49.61 | 72.48 | 60.40 | 22.61 |
+| 3 development | Displaced weights | 51.04 | 46.87 | 71.24 | 59.61 | 22.27 |
+
+The aligned critic missed the registered development criteria. The study ended after the three development backbones. [Criteria, initial parameter checks, per-seed results and RAW receipts](anima-training-reference-energy.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
