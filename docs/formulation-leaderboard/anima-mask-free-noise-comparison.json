@@ -1,0 +1,590 @@
+{
+  "comparison": {
+    "protocol": "located-effect-transition-v2",
+    "seeds": {
+      "71109": {
+        "baseline": {
+          "effects": {
+            "constant": {
+              "score": 53.608431676162716,
+              "data": "1d99e949e87b070889c8389cc7f25557567da5fec4eb45b7e95a312f70e3ffcf",
+              "sigma": 0.15,
+              "receipt": "1b76030f6a517e6fa7d046274cc45ff0d3e78fa4870edfb0a9749dd16357be89"
+            },
+            "context": {
+              "score": 48.05728656444825,
+              "data": "42d09cc66ff453d447e5d040dd38e4608feeb34c9931c5ccd90d943873b1acd9",
+              "sigma": 0.15,
+              "receipt": "930c5351ade0dfb465bc854dc25db43597a584dbafd1a7da05483c2ea7720e82"
+            },
+            "quadrant": {
+              "score": 21.597821079401093,
+              "data": "62adde74725423a688d1a446f574aa83c449e6320b6aa44ebf8c3a13c3287d99",
+              "sigma": 0.15,
+              "receipt": "30fc9538a23f0a3eaea20c8d1c2971cd4e989b62e6ed6235d9c19ff69284d0bb"
+            }
+          },
+          "score": 41.08784644000402
+        },
+        "qkvo-native-noise": {
+          "effects": {
+            "constant": {
+              "score": 53.815553952074026,
+              "data": "1d99e949e87b070889c8389cc7f25557567da5fec4eb45b7e95a312f70e3ffcf",
+              "sigma": 0.050056986663737695,
+              "receipt": "980b8137ac34001d0d75ad9e3d4669928e0293bb9c3e63b99c1ed3043f7314ec"
+            },
+            "context": {
+              "score": 47.418816685281804,
+              "data": "42d09cc66ff453d447e5d040dd38e4608feeb34c9931c5ccd90d943873b1acd9",
+              "sigma": 0.05043505758520298,
+              "receipt": "a8b359b10041ce57114032695028a12d2764b1df65c1a073640ef46a7ba457d7"
+            },
+            "quadrant": {
+              "score": 21.495865524169893,
+              "data": "62adde74725423a688d1a446f574aa83c449e6320b6aa44ebf8c3a13c3287d99",
+              "sigma": 0.04934614281447523,
+              "receipt": "9ca67ed233addc5b85d9b4504e4e9b878a8f55dc6ee84241779430d1206ea690"
+            }
+          },
+          "score": 40.91007872050857
+        },
+        "qkvo-fixed-low": {
+          "effects": {
+            "constant": {
+              "score": 54.011210913379394,
+              "data": "1d99e949e87b070889c8389cc7f25557567da5fec4eb45b7e95a312f70e3ffcf",
+              "sigma": 0.03224652798495279,
+              "receipt": "ed04164b98fe3bb2c7f72f996a0a2504ee1d160a1f60a357eab8e86b22b4aeda"
+            },
+            "context": {
+              "score": 47.70246749213338,
+              "data": "42d09cc66ff453d447e5d040dd38e4608feeb34c9931c5ccd90d943873b1acd9",
+              "sigma": 0.03224652798495279,
+              "receipt": "470831a46215f65b7661d00df7a630d83353b775b2cee1b01538623d0b160a0c"
+            },
+            "quadrant": {
+              "score": 21.436475080054173,
+              "data": "62adde74725423a688d1a446f574aa83c449e6320b6aa44ebf8c3a13c3287d99",
+              "sigma": 0.03224652798495279,
+              "receipt": "2f0d6502c3f678271216338296c5ad4e7604f98afbc753336a69378ac9187651"
+            }
+          },
+          "score": 41.05005116185565
+        },
+        "units-noise-only": {
+          "effects": {
+            "constant": {
+              "score": 57.70346009968838,
+              "data": "1d99e949e87b070889c8389cc7f25557567da5fec4eb45b7e95a312f70e3ffcf",
+              "sigma": 0.050056986663737695,
+              "receipt": "d9d82473751dc9f32dcebb9c9b6608db99a593d6c671e3284c2a666fe96cf903"
+            },
+            "context": {
+              "score": 50.95198482937828,
+              "data": "42d09cc66ff453d447e5d040dd38e4608feeb34c9931c5ccd90d943873b1acd9",
+              "sigma": 0.05043505758520298,
+              "receipt": "2b357a28a25ce50b083220ab0b7b930022d657900a66ee7edae113e5d501ce6b"
+            },
+            "quadrant": {
+              "score": 22.29690083355395,
+              "data": "62adde74725423a688d1a446f574aa83c449e6320b6aa44ebf8c3a13c3287d99",
+              "sigma": 0.04934614281447523,
+              "receipt": "c9bd56b26cc1a9b69ebd6a9f0b00d1f3d617e0878c34b7a9df12c33661a3c00d"
+            }
+          },
+          "score": 43.650781920873534
+        }
+      },
+      "71221": {
+        "baseline": {
+          "effects": {
+            "constant": {
+              "score": 50.44252619589673,
+              "data": "b804ff040ec5178def731b91a21544d94730005c5505f7208b070f744cf4d9f8",
+              "sigma": 0.15,
+              "receipt": "59100e48bd94d0282802b0ca485b5bc564a8ee2c56b3bd29dfbf148c0b12faa4"
+            },
+            "context": {
+              "score": 45.09949691199462,
+              "data": "04be1d37f43b0ccb33d4b6ee11e1d85b1c220df892d2053cc7e5f0dd8190bcab",
+              "sigma": 0.15,
+              "receipt": "7c4a9fc6a3e6f2a6312569361946345ea5d53983e1e960e7272e18d912e1f03a"
+            },
+            "quadrant": {
+              "score": 19.346705599449898,
+              "data": "a273e2693df234300406b26ba35eb2cfae29880b60ebd376bb1eae6e3f0eaefa",
+              "sigma": 0.15,
+              "receipt": "aa3fb5e1b5af3bc11463657933032d5f2d87385517dab6bb694852cb6a757f4c"
+            }
+          },
+          "score": 38.296242902447084
+        },
+        "qkvo-native-noise": {
+          "effects": {
+            "constant": {
+              "score": 50.97294185034933,
+              "data": "b804ff040ec5178def731b91a21544d94730005c5505f7208b070f744cf4d9f8",
+              "sigma": 0.02678978751896981,
+              "receipt": "2505ddf52dbb7fc91f1e89c31c14abd7323c903bdd9c03e7610b3f4089f4b72b"
+            },
+            "context": {
+              "score": 45.74915534967889,
+              "data": "04be1d37f43b0ccb33d4b6ee11e1d85b1c220df892d2053cc7e5f0dd8190bcab",
+              "sigma": 0.02689138805827412,
+              "receipt": "09627151a718bb83a2efbfb0481ae4005db49526dda4263a7a302b1448cd9769"
+            },
+            "quadrant": {
+              "score": 19.533952367569164,
+              "data": "a273e2693df234300406b26ba35eb2cfae29880b60ebd376bb1eae6e3f0eaefa",
+              "sigma": 0.027059118125607094,
+              "receipt": "ed84996086ba99da63e6ea85925c273cf42c06171c9118d246ffa31ea527a150"
+            }
+          },
+          "score": 38.752016522532465
+        },
+        "qkvo-fixed-low": {
+          "effects": {
+            "constant": {
+              "score": 50.41304729320827,
+              "data": "b804ff040ec5178def731b91a21544d94730005c5505f7208b070f744cf4d9f8",
+              "sigma": 0.03224652798495279,
+              "receipt": "9cb501cd9ca45e5e0360d3af4e691b437f881fcc1eeed26d9ea671914df999d9"
+            },
+            "context": {
+              "score": 45.329180618946395,
+              "data": "04be1d37f43b0ccb33d4b6ee11e1d85b1c220df892d2053cc7e5f0dd8190bcab",
+              "sigma": 0.03224652798495279,
+              "receipt": "50689de7b87ac4a6708c78dbc708e18bb0f5430843a3af7b4d308bd91360ab1d"
+            },
+            "quadrant": {
+              "score": 20.13992242112005,
+              "data": "a273e2693df234300406b26ba35eb2cfae29880b60ebd376bb1eae6e3f0eaefa",
+              "sigma": 0.03224652798495279,
+              "receipt": "5b2ca45860968ad60a8993a43c2177b2052f5b1d01cf25b5d80081e50df2ec25"
+            }
+          },
+          "score": 38.62738344442491
+        },
+        "units-noise-only": {
+          "effects": {
+            "constant": {
+              "score": 59.21636302603587,
+              "data": "b804ff040ec5178def731b91a21544d94730005c5505f7208b070f744cf4d9f8",
+              "sigma": 0.02678978751896981,
+              "receipt": "c459e9528257ab40f04fd34d5da0b9df98cd0f0712b323bd2a9c931d8e1baf41"
+            },
+            "context": {
+              "score": 52.85667343247752,
+              "data": "04be1d37f43b0ccb33d4b6ee11e1d85b1c220df892d2053cc7e5f0dd8190bcab",
+              "sigma": 0.02689138805827412,
+              "receipt": "fff449f26bb4543578cb9157ed840b2660aade211fa598f3236c741714c4ac9f"
+            },
+            "quadrant": {
+              "score": 21.587779669137042,
+              "data": "a273e2693df234300406b26ba35eb2cfae29880b60ebd376bb1eae6e3f0eaefa",
+              "sigma": 0.027059118125607094,
+              "receipt": "c3113a92896a43ddbf37e669fe1149bd2fb6cb26310e3a6fe5c5cea75cd56a80"
+            }
+          },
+          "score": 44.55360537588348
+        }
+      },
+      "71333": {
+        "baseline": {
+          "effects": {
+            "constant": {
+              "score": 50.563661479812644,
+              "data": "2c19883dab37c85f428403fbf5822d4d6d48a44e4d9257c3f437ea06c03bcd76",
+              "sigma": 0.15,
+              "receipt": "75b70513b684ab6ccf9d3c9037fd10d4922c335702b431c55462959f782745c8"
+            },
+            "context": {
+              "score": 45.478992181882326,
+              "data": "bb97c73bb8979409f4d549e6d6023fbfae037b982cad1d65e699c18e98256427",
+              "sigma": 0.15,
+              "receipt": "1a503f2b189ea58607c949ac901c08644fff8acf5db3b169f7eaa80982a23f92"
+            },
+            "quadrant": {
+              "score": 20.195782576048614,
+              "data": "80733c5a5ee2db3d0ca564dccd79098133b4a4486216300e0f1620885225e50b",
+              "sigma": 0.15,
+              "receipt": "263236f9422b01ba33e8f93f73dcea11c1311ff5c5ada54dd2c68405027c8453"
+            }
+          },
+          "score": 38.74614541258119
+        },
+        "qkvo-native-noise": {
+          "effects": {
+            "constant": {
+              "score": 53.696991250781906,
+              "data": "2c19883dab37c85f428403fbf5822d4d6d48a44e4d9257c3f437ea06c03bcd76",
+              "sigma": 0.041469355807720924,
+              "receipt": "3393982f4d0e962e4f8f19e04febb56affc60006e78cf89465ba641bd620d6f3"
+            },
+            "context": {
+              "score": 46.49109294605001,
+              "data": "bb97c73bb8979409f4d549e6d6023fbfae037b982cad1d65e699c18e98256427",
+              "sigma": 0.04221113111785294,
+              "receipt": "843bf786dc4a0457f010885cb0eaa2a5399e58a10ed8f861a846c53db1dab234"
+            },
+            "quadrant": {
+              "score": 19.987513969860075,
+              "data": "80733c5a5ee2db3d0ca564dccd79098133b4a4486216300e0f1620885225e50b",
+              "sigma": 0.04129321600331423,
+              "receipt": "3555f442d35e2a82d8e1598f7aac126eeb2c28a8623c05c6fad467635a8f7928"
+            }
+          },
+          "score": 40.058532722230666
+        },
+        "qkvo-fixed-low": {
+          "effects": {
+            "constant": {
+              "score": 53.90066701166278,
+              "data": "2c19883dab37c85f428403fbf5822d4d6d48a44e4d9257c3f437ea06c03bcd76",
+              "sigma": 0.03224652798495279,
+              "receipt": "591eae4a7d2b3f2c93424482102adb55fca5707cf45b7540484d1f005494e8c6"
+            },
+            "context": {
+              "score": 46.79580521088131,
+              "data": "bb97c73bb8979409f4d549e6d6023fbfae037b982cad1d65e699c18e98256427",
+              "sigma": 0.03224652798495279,
+              "receipt": "f0f8af5b2a8a27f6aaf4f6f662155356c665d688bef630bbca11d10b2b453283"
+            },
+            "quadrant": {
+              "score": 20.032948704729705,
+              "data": "80733c5a5ee2db3d0ca564dccd79098133b4a4486216300e0f1620885225e50b",
+              "sigma": 0.03224652798495279,
+              "receipt": "867ebae1a202d3cb987073b29996e4c7f891327be9c905117cb218862bcedda7"
+            }
+          },
+          "score": 40.24314030909127
+        },
+        "units-noise-only": {
+          "effects": {
+            "constant": {
+              "score": 56.40104907329575,
+              "data": "2c19883dab37c85f428403fbf5822d4d6d48a44e4d9257c3f437ea06c03bcd76",
+              "sigma": 0.041469355807720924,
+              "receipt": "34742ab444c6097704b0558f03e3061731bf3c54e951b75c11b90fba57f3725b"
+            },
+            "context": {
+              "score": 49.918379407555165,
+              "data": "bb97c73bb8979409f4d549e6d6023fbfae037b982cad1d65e699c18e98256427",
+              "sigma": 0.04221113111785294,
+              "receipt": "5ff2de3679b4f7a6c167970fdc3592de9377257073d6dd974535210e055cfa39"
+            },
+            "quadrant": {
+              "score": 21.361439517769753,
+              "data": "80733c5a5ee2db3d0ca564dccd79098133b4a4486216300e0f1620885225e50b",
+              "sigma": 0.04129321600331423,
+              "receipt": "70ecacff63433bea32534237bc70ce55e127469eea70aa8f738902a295d50b51"
+            }
+          },
+          "score": 42.56028933287356
+        }
+      }
+    },
+    "screen_sha256": "6c2e3d17e78a63c2d02378d58d29560d75823e1ff0f03b772d8ecec7322811d4",
+    "scope": "Three development backbones. Five fresh backbones are required for qualification."
+  },
+  "mask_free_decision": {
+    "screen": {
+      "71109": {
+        "baseline": {
+          "effects": {
+            "constant": {
+              "score": 53.608431676162716,
+              "data": "1d99e949e87b070889c8389cc7f25557567da5fec4eb45b7e95a312f70e3ffcf",
+              "sigma": 0.15,
+              "receipt": "1b76030f6a517e6fa7d046274cc45ff0d3e78fa4870edfb0a9749dd16357be89"
+            },
+            "context": {
+              "score": 48.05728656444825,
+              "data": "42d09cc66ff453d447e5d040dd38e4608feeb34c9931c5ccd90d943873b1acd9",
+              "sigma": 0.15,
+              "receipt": "930c5351ade0dfb465bc854dc25db43597a584dbafd1a7da05483c2ea7720e82"
+            },
+            "quadrant": {
+              "score": 21.597821079401093,
+              "data": "62adde74725423a688d1a446f574aa83c449e6320b6aa44ebf8c3a13c3287d99",
+              "sigma": 0.15,
+              "receipt": "30fc9538a23f0a3eaea20c8d1c2971cd4e989b62e6ed6235d9c19ff69284d0bb"
+            }
+          },
+          "score": 41.08784644000402
+        },
+        "qkvo-native-noise": {
+          "effects": {
+            "constant": {
+              "score": 53.815553952074026,
+              "data": "1d99e949e87b070889c8389cc7f25557567da5fec4eb45b7e95a312f70e3ffcf",
+              "sigma": 0.050056986663737695,
+              "receipt": "980b8137ac34001d0d75ad9e3d4669928e0293bb9c3e63b99c1ed3043f7314ec"
+            },
+            "context": {
+              "score": 47.418816685281804,
+              "data": "42d09cc66ff453d447e5d040dd38e4608feeb34c9931c5ccd90d943873b1acd9",
+              "sigma": 0.05043505758520298,
+              "receipt": "a8b359b10041ce57114032695028a12d2764b1df65c1a073640ef46a7ba457d7"
+            },
+            "quadrant": {
+              "score": 21.495865524169893,
+              "data": "62adde74725423a688d1a446f574aa83c449e6320b6aa44ebf8c3a13c3287d99",
+              "sigma": 0.04934614281447523,
+              "receipt": "9ca67ed233addc5b85d9b4504e4e9b878a8f55dc6ee84241779430d1206ea690"
+            }
+          },
+          "score": 40.91007872050857
+        },
+        "qkvo-fixed-low": {
+          "effects": {
+            "constant": {
+              "score": 54.011210913379394,
+              "data": "1d99e949e87b070889c8389cc7f25557567da5fec4eb45b7e95a312f70e3ffcf",
+              "sigma": 0.03224652798495279,
+              "receipt": "ed04164b98fe3bb2c7f72f996a0a2504ee1d160a1f60a357eab8e86b22b4aeda"
+            },
+            "context": {
+              "score": 47.70246749213338,
+              "data": "42d09cc66ff453d447e5d040dd38e4608feeb34c9931c5ccd90d943873b1acd9",
+              "sigma": 0.03224652798495279,
+              "receipt": "470831a46215f65b7661d00df7a630d83353b775b2cee1b01538623d0b160a0c"
+            },
+            "quadrant": {
+              "score": 21.436475080054173,
+              "data": "62adde74725423a688d1a446f574aa83c449e6320b6aa44ebf8c3a13c3287d99",
+              "sigma": 0.03224652798495279,
+              "receipt": "2f0d6502c3f678271216338296c5ad4e7604f98afbc753336a69378ac9187651"
+            }
+          },
+          "score": 41.05005116185565
+        }
+      },
+      "71221": {
+        "baseline": {
+          "effects": {
+            "constant": {
+              "score": 50.44252619589673,
+              "data": "b804ff040ec5178def731b91a21544d94730005c5505f7208b070f744cf4d9f8",
+              "sigma": 0.15,
+              "receipt": "59100e48bd94d0282802b0ca485b5bc564a8ee2c56b3bd29dfbf148c0b12faa4"
+            },
+            "context": {
+              "score": 45.09949691199462,
+              "data": "04be1d37f43b0ccb33d4b6ee11e1d85b1c220df892d2053cc7e5f0dd8190bcab",
+              "sigma": 0.15,
+              "receipt": "7c4a9fc6a3e6f2a6312569361946345ea5d53983e1e960e7272e18d912e1f03a"
+            },
+            "quadrant": {
+              "score": 19.346705599449898,
+              "data": "a273e2693df234300406b26ba35eb2cfae29880b60ebd376bb1eae6e3f0eaefa",
+              "sigma": 0.15,
+              "receipt": "aa3fb5e1b5af3bc11463657933032d5f2d87385517dab6bb694852cb6a757f4c"
+            }
+          },
+          "score": 38.296242902447084
+        },
+        "qkvo-native-noise": {
+          "effects": {
+            "constant": {
+              "score": 50.97294185034933,
+              "data": "b804ff040ec5178def731b91a21544d94730005c5505f7208b070f744cf4d9f8",
+              "sigma": 0.02678978751896981,
+              "receipt": "2505ddf52dbb7fc91f1e89c31c14abd7323c903bdd9c03e7610b3f4089f4b72b"
+            },
+            "context": {
+              "score": 45.74915534967889,
+              "data": "04be1d37f43b0ccb33d4b6ee11e1d85b1c220df892d2053cc7e5f0dd8190bcab",
+              "sigma": 0.02689138805827412,
+              "receipt": "09627151a718bb83a2efbfb0481ae4005db49526dda4263a7a302b1448cd9769"
+            },
+            "quadrant": {
+              "score": 19.533952367569164,
+              "data": "a273e2693df234300406b26ba35eb2cfae29880b60ebd376bb1eae6e3f0eaefa",
+              "sigma": 0.027059118125607094,
+              "receipt": "ed84996086ba99da63e6ea85925c273cf42c06171c9118d246ffa31ea527a150"
+            }
+          },
+          "score": 38.752016522532465
+        },
+        "qkvo-fixed-low": {
+          "effects": {
+            "constant": {
+              "score": 50.41304729320827,
+              "data": "b804ff040ec5178def731b91a21544d94730005c5505f7208b070f744cf4d9f8",
+              "sigma": 0.03224652798495279,
+              "receipt": "9cb501cd9ca45e5e0360d3af4e691b437f881fcc1eeed26d9ea671914df999d9"
+            },
+            "context": {
+              "score": 45.329180618946395,
+              "data": "04be1d37f43b0ccb33d4b6ee11e1d85b1c220df892d2053cc7e5f0dd8190bcab",
+              "sigma": 0.03224652798495279,
+              "receipt": "50689de7b87ac4a6708c78dbc708e18bb0f5430843a3af7b4d308bd91360ab1d"
+            },
+            "quadrant": {
+              "score": 20.13992242112005,
+              "data": "a273e2693df234300406b26ba35eb2cfae29880b60ebd376bb1eae6e3f0eaefa",
+              "sigma": 0.03224652798495279,
+              "receipt": "5b2ca45860968ad60a8993a43c2177b2052f5b1d01cf25b5d80081e50df2ec25"
+            }
+          },
+          "score": 38.62738344442491
+        }
+      },
+      "71333": {
+        "baseline": {
+          "effects": {
+            "constant": {
+              "score": 50.563661479812644,
+              "data": "2c19883dab37c85f428403fbf5822d4d6d48a44e4d9257c3f437ea06c03bcd76",
+              "sigma": 0.15,
+              "receipt": "75b70513b684ab6ccf9d3c9037fd10d4922c335702b431c55462959f782745c8"
+            },
+            "context": {
+              "score": 45.478992181882326,
+              "data": "bb97c73bb8979409f4d549e6d6023fbfae037b982cad1d65e699c18e98256427",
+              "sigma": 0.15,
+              "receipt": "1a503f2b189ea58607c949ac901c08644fff8acf5db3b169f7eaa80982a23f92"
+            },
+            "quadrant": {
+              "score": 20.195782576048614,
+              "data": "80733c5a5ee2db3d0ca564dccd79098133b4a4486216300e0f1620885225e50b",
+              "sigma": 0.15,
+              "receipt": "263236f9422b01ba33e8f93f73dcea11c1311ff5c5ada54dd2c68405027c8453"
+            }
+          },
+          "score": 38.74614541258119
+        },
+        "qkvo-native-noise": {
+          "effects": {
+            "constant": {
+              "score": 53.696991250781906,
+              "data": "2c19883dab37c85f428403fbf5822d4d6d48a44e4d9257c3f437ea06c03bcd76",
+              "sigma": 0.041469355807720924,
+              "receipt": "3393982f4d0e962e4f8f19e04febb56affc60006e78cf89465ba641bd620d6f3"
+            },
+            "context": {
+              "score": 46.49109294605001,
+              "data": "bb97c73bb8979409f4d549e6d6023fbfae037b982cad1d65e699c18e98256427",
+              "sigma": 0.04221113111785294,
+              "receipt": "843bf786dc4a0457f010885cb0eaa2a5399e58a10ed8f861a846c53db1dab234"
+            },
+            "quadrant": {
+              "score": 19.987513969860075,
+              "data": "80733c5a5ee2db3d0ca564dccd79098133b4a4486216300e0f1620885225e50b",
+              "sigma": 0.04129321600331423,
+              "receipt": "3555f442d35e2a82d8e1598f7aac126eeb2c28a8623c05c6fad467635a8f7928"
+            }
+          },
+          "score": 40.058532722230666
+        },
+        "qkvo-fixed-low": {
+          "effects": {
+            "constant": {
+              "score": 53.90066701166278,
+              "data": "2c19883dab37c85f428403fbf5822d4d6d48a44e4d9257c3f437ea06c03bcd76",
+              "sigma": 0.03224652798495279,
+              "receipt": "591eae4a7d2b3f2c93424482102adb55fca5707cf45b7540484d1f005494e8c6"
+            },
+            "context": {
+              "score": 46.79580521088131,
+              "data": "bb97c73bb8979409f4d549e6d6023fbfae037b982cad1d65e699c18e98256427",
+              "sigma": 0.03224652798495279,
+              "receipt": "f0f8af5b2a8a27f6aaf4f6f662155356c665d688bef630bbca11d10b2b453283"
+            },
+            "quadrant": {
+              "score": 20.032948704729705,
+              "data": "80733c5a5ee2db3d0ca564dccd79098133b4a4486216300e0f1620885225e50b",
+              "sigma": 0.03224652798495279,
+              "receipt": "867ebae1a202d3cb987073b29996e4c7f891327be9c905117cb218862bcedda7"
+            }
+          },
+          "score": 40.24314030909127
+        }
+      }
+    },
+    "means": {
+      "baseline": 39.376744918344095,
+      "qkvo-native-noise": 39.9068759884239,
+      "qkvo-fixed-low": 39.9735249717906
+    },
+    "wins": {
+      "baseline": 2,
+      "qkvo-fixed-low": 1
+    },
+    "eligible": false,
+    "solved": false,
+    "promoted": null
+  },
+  "controls": {
+    "protocol": "located-effect-transition-v2",
+    "dev": [
+      71109,
+      71221,
+      71333
+    ],
+    "fresh": [
+      73109,
+      73221,
+      73333,
+      73443,
+      73559
+    ],
+    "arms": [
+      "baseline",
+      "qkvo-native-noise",
+      "qkvo-fixed-low"
+    ],
+    "effects": [
+      "constant",
+      "context",
+      "quadrant"
+    ],
+    "fixed_low": 0.03224652798495279,
+    "rule": "Compare the all-effect mean of the adaptive noise against both fixed noise settings on each backbone. Advance on a positive mean paired gain against each control and wins on at least two of three development backbones. Confirm only at >=95 mean and >=4 of 5 wins over EACH control. Training has no masks or direct labels.",
+    "source": {
+      "mask_free_noise_screen.py": "1e7c020167b5ba16cfaf7b109bf4ef91c349d95da29236bd18297bc47e1f7f77",
+      "effect_trials.py": "10e54a74d611324c64cc1fdfd7c428da9c8c8350d8b8b9c088eb71f0c9eb09ad",
+      "located_score.py": "f0e3007c3f56ec364fc25ba88c343ca514b3cb5323c59b3aeb6f7be1fa44b9b3",
+      "response_units.py": "1e42445b0a947fd76296c93f0c30ec6908cb4286c25a6d405e4acdf10308bb1e"
+    }
+  },
+  "reference": {
+    "seeds": [
+      71109,
+      71221,
+      71333
+    ],
+    "effects": [
+      "constant",
+      "context",
+      "quadrant"
+    ],
+    "arms": [
+      "units-noise-only",
+      "baseline",
+      "qkvo-native-noise",
+      "qkvo-fixed-low"
+    ],
+    "score": "located-effect-transition-v2",
+    "updates": 448,
+    "question": "How do the complete transferred model and the mask-free recipes compare on identical held-out scenes?",
+    "source": {
+      "mask_free_reference.py": "5554333324833acc2feab1f60fbd1702d61fc45c4e1c7c938945dc0693e14770",
+      "effect_trials.py": "10e54a74d611324c64cc1fdfd7c428da9c8c8350d8b8b9c088eb71f0c9eb09ad",
+      "located_score.py": "f0e3007c3f56ec364fc25ba88c343ca514b3cb5323c59b3aeb6f7be1fa44b9b3"
+    }
+  },
+  "validation_correction": {
+    "at": "2026-12-06T03:40:45.675677+00:00",
+    "before": "c7550750dfbc20a4d7c831eaabff5af8b41f16d15224213d4c2b95f5a420b408",
+    "after": "10e54a74d611324c64cc1fdfd7c428da9c8c8350d8b8b9c088eb71f0c9eb09ad",
+    "initial_protocol_sha256": "1269830b9e6edaf6584b331aef2d4876c910436b036ec3e73b68d41c78815557",
+    "affected": {
+      "2170535": "constant/qkvo-native-noise/71109.json",
+      "2171905": "constant/qkvo-fixed-low/71109.json"
+    },
+    "reason": "The projection adapter has field_blend=None. The old presence-only check would reject its completed fits before export. Two affected workers restarted with the corrected value check. Controls keep their original trajectory. No model, optimizer, data, budget, score, or gate changed."
+  }
+}
