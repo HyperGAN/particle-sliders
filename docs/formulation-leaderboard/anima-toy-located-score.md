@@ -119,6 +119,21 @@ A separate diagnostic compared learned and prescribed curvature with a random un
 
 These fixed-critic rankings describe dose sensitivity. The toy qualification uses trained generators and the calibrated half- and full-strength effect on five fresh seeds. [Curvature test](https://github.com/HyperGAN/anima-particle-sliders/pull/91) · [Per-seed measurements, weight hashes and Neon receipts](anima-toy-critic-tracking.json)
 
+## Does subtracting the neutral field improve location guidance?
+
+A per-site quadratic critic learned how to score candidate and reference changes relative to neutral. Both quadratic coefficient matrices can take either sign. All three quadratic arms used the same initialization law, parameter count, training-edit scale and common-noise magnitude. One control retained the absolute fields, and another permuted the reference sites. Each critic received 64 updates against a fixed generator on 64 scenes. We measured its score gradient on 128 separate scenes per backbone. The first seed cleared the development test and triggered fresh generator fits.
+
+For a misplaced edit, a cosine of 1 means the gradient points directly toward the required correction. The desired quadrant occupies 25% of all sites. The common change magnitude across the three quadratic arms controls one difference between the edited and absolute coordinate systems. The absolute arm also has larger feature values because it retains the neutral field.
+
+| Critic | Correction cosine on misplaced edits, three-seed mean | Gradient energy in the desired quadrant by seed (44101, 44203, 44317) | Under-dose correction cosine | Over-dose correction cosine |
+|---|---:|---|---:|---:|
+| Neutral-centered | 0.347 | 73.7%, 32.3%, 47.8% | 0.451 | 0.537 |
+| Absolute fields | 0.013 | 25.6%, 24.9%, 24.5% | 0.305 | 0.334 |
+| Site-permuted reference | 0.003 | 24.0%, 23.0%, 20.0% | 0.389 | 0.519 |
+| W128 aligned reference | 0.081 | 32.2%, 25.5%, 26.3% | 0.347 | 0.362 |
+
+1 of the three backbones cleared all predeclared thresholds. Neutral centering gave a larger wrong-site correction than both matched quadratic controls on each backbone. The improvement varied across seeds. The separate end-to-end trial measures whether it increases the generator’s held-out transition score. [Critic test](https://github.com/HyperGAN/anima-particle-sliders/pull/94) · [Fresh generator comparison](https://github.com/HyperGAN/anima-particle-sliders/pull/96) · [Per-seed measurements and hashes](anima-toy-edit-coordinate-evidence.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
