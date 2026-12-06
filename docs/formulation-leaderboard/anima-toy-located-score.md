@@ -1692,7 +1692,7 @@ The 0–100 score measures how closely half and full dial strengths produce the 
 
 The unnormalized critic met the registered three-seed criterion for these two toy effects on both backbones. Real-model effect transfer requires a separate comparison.
 
-The earlier paired-response toy used 3,000 updates, 256 training sequences and a different estimand. There, removing spectral normalization raised held-out paired MSE from 0.1117 to 0.3670 and lowered pair ID from 0.9360 to 0.6204. Here the two native backbones trained for 448 updates and scored low in absolute terms on local effect transitions. Only Cosmos magnitude’s 95% interval included a loss larger than one point, which motivated the independent confirmation. [Matched paired-MSE comparison](../FORMULATION_LEADERBOARD_PAIRED.md#matched-seeds) · [Six-seed registration](https://github.com/HyperGAN/anima-particle-sliders/blob/8e4a54b/research/paired-transfer/confirm_local_spectral.py)
+The earlier paired-response toy used 3,000 updates, 256 training sequences and a different estimand. There, removing spectral normalization raised held-out paired MSE from 0.1117 to 0.3670 and lowered pair ID from 0.9360 to 0.6204. Here the two native backbones trained for 448 updates and scored low in absolute terms on local effect transitions. Only Cosmos magnitude’s 95% interval included a loss larger than one point. The independent six-model confirmation met its registered margin. [Matched paired-MSE comparison](../FORMULATION_LEADERBOARD_PAIRED.md#matched-seeds) · [Independent six-seed results](#independent-confirmation-on-cosmos-magnitude-transitions)
 
 | Backbone | Effect | Mean calibrated score (SN / no SN) | Full projected gain (SN / no SN) | Full spill (SN / no SN) |
 | --- | --- | ---: | ---: | ---: |
