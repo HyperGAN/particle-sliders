@@ -1,0 +1,214 @@
+#!/usr/bin/env python3
+"""Record a terminal Studio refit or attach its independently measured matched panel."""
+import argparse
+import base64
+from copy import deepcopy
+import hashlib
+import json
+import math
+from pathlib import Path
+import re
+import subprocess
+from uuid import UUID
+
+
+REPOSITORY = "HyperGAN/particle-sliders"
+RECORDS = {
+    "qwen4": "studio-qwen4-kvothe-paired-refit.json",
+    "inkling": "studio-inkling-paired-refit.json",
+}
+RUNS = Path("/ml2/sliders/sliders.ntcai.xyz/data-demo/text-runs")
+STATUS = {"completed", "failed", "cancelled", "diverged"}
+ARMS = ("incumbent", "challenger")
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def read(path):
+    return json.loads(Path(path).read_bytes())
+
+
+def digest(path):
+    with Path(path).open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def number(value):
+    return type(value) in (float, int) and math.isfinite(value)
+
+
+def count(value):
+    return type(value) is int and value >= 0
+
+
+def public_panel(source, plan, raw):
+    """The panel runner owns sample generation and judging. Publish bounded fields only."""
+    expected = plan["independent_panel"]
+    require(source["bound"] == {"plan": expected["sha256"], "incumbent": plan["source_raw_sha256"],
+                                "challenger": raw}, "Independent panel belongs to different arms or protocol")
+    require(source["status"] in ("measured", "unmeasured") and
+            source["primary_strength"] == expected["primary_strength"], "Unexpected panel or primary strength")
+    rows = []
+    for row in source["by_strength"]:
+        n = expected["prompts"]
+        require(row["prompts"] == n and count(row["comparable_prompts"]), "Malformed panel count")
+        result = {"strength": row["strength"], "prompts": n, "comparable_prompts": row["comparable_prompts"]}
+        for key in ("missing", "broken", "intact", "average_effect_gain"):
+            result[key] = {arm: row[key][arm] for arm in ARMS}
+        for arm in ARMS:
+            counts = [result[key][arm] for key in ("missing", "broken", "intact")]
+            gain = result["average_effect_gain"][arm]
+            require(all(count(x) for x in counts) and sum(counts) == n and
+                    (number(gain) if counts[2] else gain is None), "Incomplete arm denominator")
+        comparable = result["comparable_prompts"]
+        intact = list(result["intact"].values())
+        require(max(0, sum(intact) - n) <= comparable <= min(intact), "Invalid matched denominator")
+        diff = row["paired_challenger_minus_incumbent"]
+        require(number(diff) if comparable else diff is None, "Missing or unqualified paired difference")
+        if source["status"] == "measured":
+            require(not any(result["missing"].values()), "Measured panel contains missing readings")
+        result["paired_challenger_minus_incumbent"] = diff
+        rows.append(result)
+    require([r["strength"] for r in rows] == expected["strengths_scored"], "Unregistered strength grid")
+    return {"status": source["status"], "bound": source["bound"], "primary_strength": source["primary_strength"],
+            "by_strength": rows}
+
+
+def checked_fit(root, plan):
+    fit_done = root / "fit-complete.json"
+    if fit_done.is_file():
+        saved = read(fit_done)
+        fit = saved["fit"]
+        raw_sha = saved["raw_sha256"]
+    else:
+        fit = read(root / "result.json")
+        raw_sha = fit["raw_sha256"]
+    require(fit["weights"].lower() == "raw" and fit.get("ema_decay") is None and
+            fit["formulation"] == "anima-2b-v2" and fit["particlegan"] == "0.16.2" and
+            fit["updates"] == plan["updates"] and fit["seed"] == plan["seed"] and
+            fit["schedule_horizon"] == plan["horizon"] and fit["rates"] == plan["rates"],
+            "Native fit differs from registered formulation or budget")
+    for filename, sha in (("trained.safetensors", raw_sha), ("teachers.json", plan["teachers_sha256"]),
+                          ("frozen-targets.pt", plan["targets_sha256"])):
+        require(digest(root / filename) == sha, "Native fit digest mismatch for " + filename)
+    return raw_sha
+
+
+def app_panels(source):
+    """Studio ranking and confirmation stay separate from the independently frozen panel."""
+    result = {}
+    for key in ("fixed_strength_one", "selected_ranking", "selected_confirmation", "confirmation"):
+        if key not in source:
+            continue
+        row = source[key]
+        sums = ("incumbent_arm_mean", "challenger_arm_mean", "matched_effect_gain_difference")
+        require(all(row[k] is None or number(row[k]) for k in sums) and
+                count(row["matched_count"]) and count(row["matched_gains_count"]) and
+                row["matched_gains_count"] <= row["matched_count"], "Invalid Studio comparison summary")
+        result[key] = {k: row[k] for k in (*sums, "matched_count", "matched_gains_count")}
+    require(result, "Studio comparison has no publishable matched panel")
+    return result
+
+
+def terminal_record(registration, args):
+    job = read(args.job)
+    job_id = str(UUID(job.get("id") or job["job_id"]))
+    require(job.get("source") == registration["source_job"] and
+            job.get("sha256") == registration["request_sha256"], "Unexpected source job or admission fingerprint")
+    attempt = job["attempt"]
+    require(type(attempt) is int and attempt > 0 and job["status"] in STATUS, "A terminal Studio attempt is required")
+    require(job.get("model_id") in (None, registration["model"]), "Wrong Studio model")
+    outcome = {"job_id": job_id, "attempt": attempt, "status": job["status"]}
+    if count(job.get("step")):
+        outcome["reported_step"] = job["step"]
+    if job["status"] != "completed":
+        error = str(job.get("error") or "")
+        if error:
+            outcome["error_sha256"] = hashlib.sha256(error.encode()).hexdigest()
+            outcome["failure_class"] = ("out_of_memory" if "out of memory" in error.lower() else
+                                        "nonfinite" if re.search("non.?finite|diverg|\\bnan\\b", error, re.I) else
+                                        "job_error")
+        # A Studio selection or publication failure can still have a valid completed native fit.
+        if not (args.panel or args.app_comparison or args.fit_dir):
+            return outcome
+    raw = checked_fit(args.fit_dir or RUNS / job_id / str(attempt) / "fit", registration)
+    outcome["raw_sha256"] = raw
+    if args.panel:
+        outcome["independent_panel"] = public_panel(read(args.panel), registration, raw)
+    if args.app_comparison:
+        data = read(args.app_comparison)
+        require(data.get("frozen_targets_sha256", data.get("source_sha256")) == registration["targets_sha256"], "Studio input mismatch")
+        outcome["studio_panels"] = app_panels(data)
+    if args.product_report:
+        prefix = f"https://github.com/HyperGAN/{registration['product_repository']}/blob/"
+        require(args.product_report.startswith(prefix) and
+                re.fullmatch(r"(?:main|[a-f0-9]{40})/[\w./-]+", args.product_report[len(prefix):]),
+                "Unexpected product result URL")
+        outcome["product_report"] = args.product_report
+    return outcome
+
+
+def add_outcome(report, entry):
+    out = deepcopy(report)
+    old = next((v for v in out["attempts"] if (v["job_id"], v["attempt"]) ==
+                (entry["job_id"], entry["attempt"])), None)
+    if old is None:
+        out["attempts"].append(entry)
+    else:
+        for key, value in entry.items():
+            if key in old and old[key] != value:
+                require(key == "independent_panel" and old[key]["status"] == "unmeasured",
+                        f"Existing terminal evidence changed in {key}")
+            old[key] = value
+    return out
+
+
+def gh_api(path, payload=None):
+    args = ["gh", "api", path]
+    if payload is not None:
+        args.extend(["--method", "PUT", "--input", "-"])
+    return subprocess.run(args, input=json.dumps(payload) if payload is not None else None,
+                          check=True, text=True, capture_output=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("model", choices=RECORDS)
+    parser.add_argument("--job", required=True, type=Path)
+    parser.add_argument("--fit-dir", type=Path)
+    parser.add_argument("--panel", type=Path)
+    parser.add_argument("--app-comparison", type=Path)
+    parser.add_argument("--product-report")
+    parser.add_argument("--dry-run", action="store_true", help="Verify inputs and print the updated record without publishing")
+    args = parser.parse_args()
+    filename = RECORDS[args.model]
+    endpoint = f"repos/{REPOSITORY}/contents/docs/formulation-leaderboard/{filename}"
+    for _ in range(4):
+        source = json.loads(gh_api(endpoint + "?ref=main").stdout)
+        current = json.loads(base64.b64decode(source["content"]))
+        updated = add_outcome(current, terminal_record(current["registration"], args))
+        data = (json.dumps(updated, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode()
+        if args.dry_run:
+            print(data.decode(), end="")
+            return
+        if updated == current:
+            print("Matching result already published:", source["html_url"])
+            return
+        body = {"branch": "main", "sha": source["sha"], "message": "Publish matched Studio result for " + args.model,
+                "content": base64.b64encode(data).decode()}
+        try:
+            reply = json.loads(gh_api(endpoint, body).stdout)
+        except subprocess.CalledProcessError as exc:
+            if "409" in exc.stderr or "does not match" in exc.stderr:
+                continue
+            raise RuntimeError(exc.stderr.strip()) from None
+        print(reply["content"]["html_url"])
+        return
+    raise RuntimeError("Concurrent publications changed the branch; retry with the same inputs")
+
+
+if __name__ == "__main__":
+    main()

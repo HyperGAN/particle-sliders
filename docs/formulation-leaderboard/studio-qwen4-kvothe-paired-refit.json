@@ -1,0 +1,40 @@
+{
+  "schema": "studio-matched-text-refit-v1",
+  "registration": {
+    "model": "qwen-4-35b-a3b",
+    "product_repository": "qwen4-particle-slider",
+    "source_job": "ac85b84a-30f3-4bc7-9d93-123131fcb755",
+    "source_attempt": 1,
+    "source_raw_sha256": "9b9fd4bf7c7ad49d634d9c261a387d06b4d509ffb43dc5fa06ab6a4ac6211642",
+    "request_sha256": "b2fdb9c48b1e4c3b0550611df1af7a7e39de905b91de36aa6df623d7662bc529",
+    "source_preset": "unified_v17",
+    "source_particlegan": "0.16.0",
+    "challenger_formulation": "anima-2b-v2",
+    "challenger_preset": "unified_v17",
+    "challenger_particlegan": "0.16.2",
+    "target_pairs": 16,
+    "frozen_rows": 48,
+    "updates": 448,
+    "seed": 1,
+    "horizon": 1024,
+    "rates": {
+      "d": 0.009,
+      "g": 0.00075,
+      "particle": 0.03
+    },
+    "independent_panel": {
+      "sha256": "a908305772cd2f63803733e70313136869bbaa610692ec149294e97d7c5d7479",
+      "prompts": 8,
+      "primary_strength": 1.0,
+      "strengths_scored": [
+        0.5,
+        1.0,
+        1.25
+      ],
+      "shared_off_strength": 0.0
+    },
+    "teachers_sha256": "144fb72eb87edeb95443e6a72186b4258d617e3499f9db78ea695130bbf9fec5",
+    "targets_sha256": "a519f9c66eca117085163e0362735bab77de76e26372a7a18453d1c9ba4babeb"
+  },
+  "attempts": []
+}
