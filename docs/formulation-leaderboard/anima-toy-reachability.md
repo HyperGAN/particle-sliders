@@ -18,3 +18,41 @@ These measurements come from the supervised diagnostic at its calibration-select
 | 9209 | 39.89 | 99.2% | 26.7% |
 
 The learned edit spread across the image on both seeds. These two fits establish what this optimization run achieved. The three-effect adversarial comparison is in progress.
+
+## Caption-order counterfactual
+
+Swapping two caption tokens while keeping the latent fixed moved the teacher's selected quadrant in most scenes. The original spatial-caption adapter attends over the token contents without a representation of their order. A new candidate supplies generic relative token positions and multiplies the attended content by a learned spatial gate. The null supplies the same position feature to every token. Every variant was tested with nonzero randomized weights. Its sensitivity below is the RMS change in its edit after the swap, divided by the corresponding RMS change in the teacher edit.
+
+| Frozen-model seed | Scenes switching quadrant | Original spatial adapter | Token-order candidate | Same-parameter null |
+|---:|---:|---:|---:|---:|
+| 10331 | 101/128 | 0.00019% | 8.91% | 0.00018% |
+| 10457 | 105/128 | 0.00030% | 17.60% | 0.00029% |
+
+This test establishes access to token order before training. The permutation is counterfactual and can change the distribution of token correlations. The learning comparison uses the original three effects and unchanged held-out score on new seeds. [Probe and generator implementation](https://github.com/HyperGAN/anima-particle-sliders/pull/76)
+
+## Matched toy screens
+
+These historical version 1 screens use the mean held-out half/full effect score weighted equally across the three effects. The current solution requires the spatially sensitive version 2 score. All development rows use two matched seeds. The supervised rows are finite-budget diagnostics.
+
+| Cycle | Arm | Training | Updates | Effect score | Paired difference |
+|---|---|---|---:|---:|---:|
+| Budget and routing | baseline-448 | stock-unified_v17 | 448 | 71.88 | +0.00 |
+| Budget and routing | pos-seq-448 | stock-unified_v17 | 448 | 71.80 | -0.08 |
+| Budget and routing | baseline-2048 | stock-unified_v17 | 2048 | 70.50 | -1.38 |
+| Budget and routing | oracle-l2 | supervised-diagnostic | 2048 | 57.15 | -14.74 |
+| Spatial caption conditioning | baseline-448 | stock-unified_v17 | 448 | 69.87 | +0.00 |
+| Spatial caption conditioning | pos-txt-attn | stock-unified_v17 | 448 | 66.43 | -3.44 |
+| Spatial caption conditioning | pos-txt-shuf | stock-unified_v17 | 448 | 66.86 | -3.01 |
+| Spatial caption conditioning | pos-txt-oracle | supervised-diagnostic | 2048 | 50.11 | -19.76 |
+| Caption order and spatial gating | baseline-448 | stock-unified_v17 | 448 | 69.45 | +0.00 |
+| Caption order and spatial gating | pos-tok-mod | stock-unified_v17 | 448 | 69.03 | -0.42 |
+| Caption order and spatial gating | pos-tok-null | stock-unified_v17 | 448 | 68.90 | -0.55 |
+| Caption order and spatial gating | pos-tok-oracle | supervised-diagnostic | 2048 | 58.17 | -11.29 |
+
+Budget and routing. The screen and any required confirmation yielded no promoted candidate.
+
+Spatial caption conditioning. The screen and any required confirmation yielded no promoted candidate.
+
+Caption order and spatial gating. The screen and any required confirmation yielded no promoted candidate.
+
+[All measured seeds, source hashes, decision rules and confirmed Neon receipts](anima-toy-reachability.json)
