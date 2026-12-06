@@ -216,7 +216,6 @@ Each signed-caption generator trained for 448 adversarial updates. The location 
 
 On both backbones the trained mask placed its largest share in the correct quadrant on most scenes, but only about 42% of the actual edit energy landed there. Correcting placement and recalibrating gained 31.18 and 27.84 points. These interventions use known teacher information and count as diagnostics. Qualification requires ordinary adversarial fits to average at least 95 across the three effects on five fresh backbones and beat matched controls. [Frozen replay code](https://github.com/HyperGAN/anima-particle-sliders/pull/106) · [Eight interventions, dials and artifact hashes](anima-toy-native-edit-components.json)
 
-
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
