@@ -849,6 +849,26 @@ The training horizon, sampling stream and rates are held fixed. Every reported 8
 
 The registered development rule retained the original budget for the comparison. The two registered Studio slider studies use 448 updates. [Native RAW pairs and endpoint scores](anima-matched-448-896-updates.json)
 
+## Gravity reversal across three real Anima recipes
+
+All three demo Studio jobs reached 448 native updates on identical teachers and training rows. The table gives effect-score increases from the shared OFF images on eight ranking and sixteen confirmation scenes.
+
+| Recipe | Selected dial | Gain | Ranking | Confirmation | Nominal gain | Newly clear | Stronger from half to full | Half-to-full gain |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Shipped paired base | 1.594 | +67.92 | +72.88 | +65.44 | +59.92 | 15/24 | 18/24 | +25.33 |
+| Original pooled Gmix | 0.875 | +57.12 | +55.75 | +57.81 | +58.58 | 9/24 | 22/24 | +35.21 |
+| Paired width 512 | 1.125 | +54.29 | +49.75 | +56.56 | +54.46 | 10/24 | 19/24 | +37.38 |
+
+These paired scene intervals use 20,000 resamples within the ranking and confirmation panels with an adjustment for the three pairwise comparisons.
+
+| First minus second | Calibrated difference | Interval | Half-to-full difference | Interval |
+| --- | ---: | --- | ---: | --- |
+| Shipped paired base minus Original pooled Gmix | +10.79 | +1.88 to +20.50 | -9.87 | -26.67 to +6.83 |
+| Shipped paired base minus Paired width 512 | +13.63 | +2.96 to +26.12 | -12.04 | -32.62 to +9.29 |
+| Original pooled Gmix minus Paired width 512 | +2.83 | -5.67 to +12.21 | -2.17 | -19.12 to +12.67 |
+
+On four further scenes selected independently of scores, all three recipes showed suspended objects at full strength. The blinded reading first saw a clear suspended stream at half strength in the coffee scene for Shipped paired base. A still image leaves the direction of motion ambiguous. [Native receipts, blind image observations and paired readings](anima-gravity-three-recipes.json)
+
 ## Matched adversarial training results
 
 Compare arms within a cycle using the listed split and seeds. Diagnostic rows use supervised training. The solution criterion uses stock adversarial fits on five fresh seeds.
