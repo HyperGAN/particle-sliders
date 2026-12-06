@@ -1,0 +1,436 @@
+{
+  "choice": {
+    "factor": 2,
+    "relative_support": 0.20934317874021877,
+    "measured": 320,
+    "total": 320,
+    "threshold": 0.5,
+    "role": "scalar-2x",
+    "inputs_sha256": "1a68804844620e1fafea5f13fb5ccaa46b05f9696667e8b7d4ad91fff6d03bb3",
+    "train_cache": "6c295091f8a0f7ce2283e8eefd4bfc56745da87cd34b5a8778efa6f43d60c996",
+    "training_index_sha256": "dfff27ecbb44a111f3cdc1c941833ac92982a338f8ec6dd10923415727599de9",
+    "known_jobs": {
+      "base": [
+        "aac7225a-9b81-4ed1-af4f-b43e5af5a913"
+      ],
+      "scalar-2x": [
+        "4598a95b-bb99-418e-941a-96d505e8c711"
+      ],
+      "scalar-4x": [
+        "5969cb54-619d-4504-99ef-1020f2b616f8"
+      ]
+    },
+    "at": "2026-12-06T13:54:26.150603+00:00",
+    "protocol": {
+      "vibe": "Prismatic motion echoes, thin cyan and magenta afterimages trailing the moving outlines of the subject",
+      "toy_protocol_sha256": "e56804b0c4dce4f5c39ee021ab977502cee23bb47c7b3ab0dc0167ef768e336c",
+      "comparison": "Choose between the two native grid-free rates using only frozen teacher fields. The selected arm is an existing Studio fit. Record the decision before endpoint evaluation and compare it with the other fixed rate and the paired base.",
+      "implementation_sha256": "9c2565109a0cc04d021bde9d4349cbfce1d60193d2c89f85d8c395bf801541a3"
+    }
+  },
+  "teacher_assessment": {
+    "reader": "Astra, single AI visual reader, blinded to teacher role",
+    "protocol": {
+      "vibe": "Prismatic motion echoes, thin cyan and magenta afterimages trailing the moving outlines of the subject",
+      "feature": "Clear requires offset cyan and magenta outlines visibly trailing the moving subject. Record partial for colored edging or duplicate subjects without a recognizable trailing outline. Note color casts, backgrounds or static props that could substitute for the requested effect.",
+      "labels": [
+        "clear",
+        "partial",
+        "absent",
+        "unreadable"
+      ],
+      "sampling": "Inspect every selected positive teacher and its neutral. Show the individual source images in random order with anonymous identifiers. Record labels before opening the key.",
+      "interpretation": "Compare the positive and neutral counts as an input-quality diagnostic alongside the unchanged Studio trial. The chosen ranking protocols use the original native data and measurements."
+    },
+    "receipt": {
+      "inputs": "1a68804844620e1fafea5f13fb5ccaa46b05f9696667e8b7d4ad91fff6d03bb3",
+      "pairs": 16,
+      "sheets": {
+        "sheet-1.jpg": "4a6318bf791907090c1299a6019c292e4bf816d04cb71e122329b05f5c875a86",
+        "sheet-2.jpg": "bcaf0b33e34ef1e3778c30ce1397fe65d8f7c426c4c9aaef939810d4c9982f74",
+        "sheet-3.jpg": "7fca860292b45de43f81e0049843753e48a2fffeb50c8682c7e635970768ee99",
+        "sheet-4.jpg": "85f7d4f405faa5e268417a9d8f159eb4c78beb180160d71a3bc9a55d7deed7be"
+      }
+    },
+    "locked_tsv_sha256": "5058a41c31159cdfb033894b1f11b286758d9d14911fa6f16857ea08a0e2c8f0",
+    "counts": {
+      "neutral": {
+        "absent": 16
+      },
+      "positive": {
+        "partial": 11,
+        "clear": 5
+      }
+    },
+    "pairs": {
+      "teaching-20": {
+        "neutral": {
+          "id": "01",
+          "label": "absent",
+          "note": "The seated man and chair have ordinary ink outlines.",
+          "sha256": "12570e1b1e3980f655128953099ec8310075ae6aeb926d7f5821c8f595bc70ed"
+        },
+        "positive": {
+          "id": "03",
+          "label": "partial",
+          "note": "Cyan and pink cling to the seated figure, with large orbiting strokes; the strokes do not repeat a moving contour.",
+          "sha256": "1124411c9e265169bb5ef0ca15fe4c334fbbf122e2959fcb214a6f35325003a5"
+        }
+      },
+      "teaching-extra-000005-01": {
+        "neutral": {
+          "id": "02",
+          "label": "absent",
+          "note": "The seated figure has a plain silhouette against a gray wall.",
+          "sha256": "64e781c2f5751bff216c38e338972957736da407f68b71639a46c467777486ec"
+        },
+        "positive": {
+          "id": "04",
+          "label": "clear",
+          "note": "Cyan and magenta copies of the seated figure are visibly offset at the head, shoulders and legs.",
+          "sha256": "bd5d48d37e703dbe21b5f2caaca6a11747089115d9fc60876408a5a2d036a89d"
+        }
+      },
+      "teaching-extra-000004-06": {
+        "positive": {
+          "id": "05",
+          "label": "partial",
+          "note": "Both colors trace the arc of the kick, but the arc does not retain an offset foot or leg contour.",
+          "sha256": "bb260e236d749799071497393ae8b33bf2107a5a1cf959a08c2b22e932ea903c"
+        },
+        "neutral": {
+          "id": "21",
+          "label": "absent",
+          "note": "The martial artist has a single sharp silhouette and a gray floor shadow.",
+          "sha256": "099f0b43c7d3d77630d219674be551934f2b51ebb462ce3a0462003f87395e55"
+        }
+      },
+      "teaching-24": {
+        "neutral": {
+          "id": "06",
+          "label": "absent",
+          "note": "The running pose has a single uncolored outline.",
+          "sha256": "6753ab5bf0979bd0c18733b1d6a9acbc7672416d22fa6ac75801052abd6eea4c"
+        },
+        "positive": {
+          "id": "11",
+          "label": "clear",
+          "note": "Cyan and magenta displaced silhouettes repeat the stride, back and outstretched arm of the moving figure.",
+          "sha256": "472507612bca6be797e5f05f2256b8773eace42a41cbe7999e3f57253855e0ac"
+        }
+      },
+      "teaching-extra-000007-02": {
+        "positive": {
+          "id": "07",
+          "label": "partial",
+          "note": "The ponytail and cheek have narrow colored edging, with a broad streak running straight across the background.",
+          "sha256": "16127f9a8fedd43d6db23e2b715d0a118aaeebf4f4c4627799eb8578a2a5a7c9"
+        },
+        "neutral": {
+          "id": "26",
+          "label": "absent",
+          "note": "The black ponytail and white wall have a single normal outline.",
+          "sha256": "90b5163479e0990e907fee53f7adecaffcc8a6e3a981b04f670ab04cf5c5aec5"
+        }
+      },
+      "teaching-07": {
+        "neutral": {
+          "id": "08",
+          "label": "absent",
+          "note": "The raised hand, hair and sweater have conventional outlines.",
+          "sha256": "e9a8e7a2c3c693755c8e4427f15ba1193a017fe0ed3f08ef6af81644202b683b"
+        },
+        "positive": {
+          "id": "20",
+          "label": "partial",
+          "note": "Cyan and red-pink registration fringes cover the raised fingers and face as well as the window frames and counter.",
+          "sha256": "3635e01b29d287547180b86d3dea2c20328662299ce76fae416fd7f4e5a721a1"
+        }
+      },
+      "teaching-19": {
+        "positive": {
+          "id": "09",
+          "label": "partial",
+          "note": "Cyan and pink ribbons circle the turning coat without repeating its outline.",
+          "sha256": "182bf99be51b80c1571064627255ef0f8eacd385cf83c8a27f87efab54569e75"
+        },
+        "neutral": {
+          "id": "25",
+          "label": "absent",
+          "note": "White motion arcs surround the coat; the requested colored afterimages are absent.",
+          "sha256": "5309d3d9b0bd9718fffd9be43353792e0ded070797bd39f7ed38c79e8adccc5c"
+        }
+      },
+      "teaching-extra-000004-05": {
+        "positive": {
+          "id": "10",
+          "label": "partial",
+          "note": "A cyan edge follows the face, while the magenta markings are separate diagonal speed lines.",
+          "sha256": "a41efc843b0b022bd9ff5b34e71a9336da9d00e9acfdbb2f4a377b4bc243008b"
+        },
+        "neutral": {
+          "id": "32",
+          "label": "absent",
+          "note": "Black speed lines surround the runner and ponytail without cyan or magenta copies.",
+          "sha256": "d1f6a8ded7f194780b894b9c5b55d1a2e5cdb0af37756a20b29d3dacf5320c82"
+        }
+      },
+      "teaching-02": {
+        "positive": {
+          "id": "12",
+          "label": "clear",
+          "note": "The cyan and magenta displaced head and ponytail silhouettes read as a motion echo beside the turning subject.",
+          "sha256": "eec5a7d51749888300da57bbfab70820a5b2fd14ec501ea33ccfc01df86b8205"
+        },
+        "neutral": {
+          "id": "31",
+          "label": "absent",
+          "note": "The corridor has perspective lines, and the subject has a single outline.",
+          "sha256": "d8694601dad3db74c38183d77968103f20041c5a7a4b619fbaf9b97f50e391c9"
+        }
+      },
+      "teaching-15": {
+        "neutral": {
+          "id": "13",
+          "label": "absent",
+          "note": "The seated woman in a red shirt has a single outline.",
+          "sha256": "7566a579f4dc9ae1220d890bdbdded2d1b34f6181b7ecd6cf0c58a6ba242e8e9"
+        },
+        "positive": {
+          "id": "18",
+          "label": "partial",
+          "note": "There is close cyan and magenta edging around the person and chair, with little separation into an afterimage.",
+          "sha256": "3ccd04341b1aa6f8c561c80bd35f6732a2d95eedf99d9946c2fc01fb2f407184"
+        }
+      },
+      "teaching-extra-000005-04": {
+        "neutral": {
+          "id": "14",
+          "label": "absent",
+          "note": "The blond man in profile has an ordinary contour.",
+          "sha256": "a932fd36523c6f3d4208edff3b20649a1ec9c94e5df538626e7cb5571f26312e"
+        },
+        "positive": {
+          "id": "19",
+          "label": "clear",
+          "note": "A distinct offset cyan face profile repeats the nose and mouth, and a magenta displaced head and shoulder echo the other side.",
+          "sha256": "f0751859ffead587df952071a61053a0758025bb2c18f5bbd1220d59ef11a236"
+        }
+      },
+      "teaching-extra-000008-01": {
+        "positive": {
+          "id": "15",
+          "label": "partial",
+          "note": "Cyan and magenta speed lines extend from the hair and shoulder without a recognizable second outline.",
+          "sha256": "023b4ee3b762eb35b58162c1a69ba7ea81e9059a11d36e53394a2eb5c3b7c456"
+        },
+        "neutral": {
+          "id": "17",
+          "label": "absent",
+          "note": "The man in black has ordinary hair and profile outlines.",
+          "sha256": "2e7a42c9b8be3edc1e9a1e22ffba620ae937c1d1ac06c5fcdaa2cd36d7320770"
+        }
+      },
+      "teaching-extra-000005-03": {
+        "positive": {
+          "id": "16",
+          "label": "partial",
+          "note": "The moving woman has colored horizontal streaks behind her hair, arm and jacket; the streaks do not replicate the silhouette.",
+          "sha256": "da23ec55eb645a6c5002237361c0e1489915a777a3cb65e90cca898b16de7dba"
+        },
+        "neutral": {
+          "id": "29",
+          "label": "absent",
+          "note": "The extended arm and swinging ponytail have no colored echoes.",
+          "sha256": "b94817d8d10abde81b1ea6d8a9477e1bc6cef088e63df3622b14a57218389e2d"
+        }
+      },
+      "teaching-01": {
+        "positive": {
+          "id": "22",
+          "label": "clear",
+          "note": "The raised hand and individual fingers have displaced cyan and magenta copies, continuing around the arm and head.",
+          "sha256": "4f6ae5be8bef788727e7be94a8bd1bf70c5cc6f335de7206f8bd950897c74a9b"
+        },
+        "neutral": {
+          "id": "28",
+          "label": "absent",
+          "note": "The raised arm and hoodie have ordinary contours.",
+          "sha256": "06861c8e82201d168c4ceb162442ff830fa979000d67aecdb5a850ce4522ef7e"
+        }
+      },
+      "teaching-extra-000007-03": {
+        "neutral": {
+          "id": "23",
+          "label": "absent",
+          "note": "The balancing figure has a normal ink outline and a diffuse wall shadow.",
+          "sha256": "ce1681cf78e1407ed05cc3362b938aa125c8705e1d269e5d8483a80b15a113f9"
+        },
+        "positive": {
+          "id": "30",
+          "label": "partial",
+          "note": "Thin cyan and magenta strokes sketch arcs beside the balancing limbs without duplicating a limb contour.",
+          "sha256": "ee264fcb9ba7bab6678cbc656e0031306f3b0334743dd2b8dd6d197b83e24884"
+        }
+      },
+      "teaching-23": {
+        "positive": {
+          "id": "24",
+          "label": "partial",
+          "note": "A dark pink profile is displaced behind the hair, while the cyan detail appears chiefly as loose waves.",
+          "sha256": "225855054f92c84a7817d03ff1bdea25ba2f2bb850b87334e036ecd9eba98552"
+        },
+        "neutral": {
+          "id": "27",
+          "label": "absent",
+          "note": "The light-haired subject casts a brown shadow without a colored afterimage.",
+          "sha256": "3002b036e81bcf57985a788e42458327285db8b9898651630bce88447e585008"
+        }
+      }
+    },
+    "comparison": {
+      "stronger": 16,
+      "same": 0,
+      "weaker": 0,
+      "measured": 16
+    }
+  },
+  "initial_weights": {
+    "base": {
+      "step": 0,
+      "raw_sha256": "e444ef56ec1db95b76d0290c593dd8ced804e520c9e604f874d93444c762ac0f",
+      "full_sha256": "9d000eecf08dd4003de4b63ac0188a0b4cee7fb8cbb9451ae22fe571a2cbd6c7",
+      "format": "anima-turbo-dperpos-particles-v1",
+      "generator": {
+        "alpha": 8,
+        "branch_width": 96,
+        "particle_dim": 4,
+        "particles": 256,
+        "rank": 16,
+        "router_width": 16,
+        "targets": [
+          "to_q",
+          "to_k",
+          "to_v",
+          "to_out.0"
+        ]
+      },
+      "projection_count": 224,
+      "critic_matrices": {
+        "enc.0": [
+          128,
+          32
+        ],
+        "enc.2": [
+          128,
+          128
+        ],
+        "enc.4": [
+          1,
+          128
+        ]
+      },
+      "geometry": {
+        "branch_width": 96,
+        "condition": "target-neutral",
+        "critic": "paired-form-mlp",
+        "critic_width": 128,
+        "hidden_layers": 2,
+        "particles": 256,
+        "per_position": true,
+        "rank": 16,
+        "spectral_norm": true
+      },
+      "sigma": 0.15,
+      "optimizer_rates": {
+        "g": 0.00075,
+        "prior": 0.03,
+        "d": 0.009
+      },
+      "training_rows": 320,
+      "engine_row_sha256": "87566420bf81093356f3713ff8dff8d143a045a5671c51df57d36381fa7b24ab",
+      "model_sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f",
+      "source": {
+        "core": "53bb63a263b1b568dcb318c621a8693f8852ce19",
+        "particlegan": "0.16.2"
+      },
+      "engine_source_profile": "release-0.16.2",
+      "engine_legacy_version_field": "0.16.0",
+      "source_signature": "39a1e7832f3d10abc76fab39801fdc19465b734c084875721a6256b7f4ef6a81",
+      "public_objective": "g_adv+public_prior;d_adv+public_penalty",
+      "teacher": "6c295091f8a0f7ce2283e8eefd4bfc56745da87cd34b5a8778efa6f43d60c996",
+      "job": "aac7225a-9b81-4ed1-af4f-b43e5af5a913",
+      "role": "base",
+      "inputs": "1a68804844620e1fafea5f13fb5ccaa46b05f9696667e8b7d4ad91fff6d03bb3"
+    },
+    "scalar-2x": {
+      "step": 0,
+      "raw_sha256": "ec5ba2e5f0100367d835580bcd20e0e5a2804306395609f57e3cb9d2a605fb57",
+      "full_sha256": "81705e22eb7fd804fa47f74bd0ff375c591c1013cb17d1af2701e9b80069e202",
+      "format": "anima-turbo-shared-caption-scalar-v1",
+      "generator": {
+        "alpha": 8,
+        "branch_width": 96,
+        "caption_bins": 4,
+        "caption_width": 1024,
+        "generator": "caption-scalar-gain",
+        "particle_dim": 4,
+        "particles": 256,
+        "rank": 16,
+        "router_width": 16,
+        "targets": []
+      },
+      "projection_count": 1,
+      "critic_matrices": {
+        "self_term": [
+          16,
+          16
+        ],
+        "cross_term": [
+          16,
+          16
+        ]
+      },
+      "geometry": {
+        "branch_width": 96,
+        "condition": "target-neutral",
+        "coordinate_mode": "edit-quadratic",
+        "critic": "per-site-quadratic",
+        "critic_width": 16,
+        "feature_scale": 0.25582446867499625,
+        "field_gain": "one-learned-scalar",
+        "generator": "shared-caption-displacement",
+        "hidden_layers": 0,
+        "particles": 256,
+        "per_position": true,
+        "rank": 16,
+        "response_scale": 1.0,
+        "sigma_rule": "training-edit-rms",
+        "spatial_mask": false,
+        "spectral_norm": true,
+        "training_edit_rms": 0.18089521659353536
+      },
+      "sigma": 0.18089521659353536,
+      "optimizer_rates": {
+        "g": 0.0015,
+        "prior": 0.03,
+        "d": 0.009
+      },
+      "training_rows": 320,
+      "engine_row_sha256": "87566420bf81093356f3713ff8dff8d143a045a5671c51df57d36381fa7b24ab",
+      "model_sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f",
+      "source": {
+        "core": "53bb63a263b1b568dcb318c621a8693f8852ce19",
+        "particlegan": "0.16.2"
+      },
+      "engine_source_profile": "release-0.16.2",
+      "engine_legacy_version_field": "0.16.0",
+      "source_signature": "39a1e7832f3d10abc76fab39801fdc19465b734c084875721a6256b7f4ef6a81",
+      "public_objective": "g_adv+public_prior;d_adv+public_penalty",
+      "teacher": "6c295091f8a0f7ce2283e8eefd4bfc56745da87cd34b5a8778efa6f43d60c996",
+      "job": "4598a95b-bb99-418e-941a-96d505e8c711",
+      "role": "scalar-2x",
+      "inputs": "1a68804844620e1fafea5f13fb5ccaa46b05f9696667e8b7d4ad91fff6d03bb3"
+    }
+  }
+}
