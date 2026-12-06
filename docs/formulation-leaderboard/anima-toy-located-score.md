@@ -347,6 +347,10 @@ Compare arms within a cycle using the listed split and seeds. Diagnostic rows us
 | Native response scale at matched physical noise | screen | units-noise-only (stock adversarial) | 2 | 58.91 | 51.81 | 22.71 | 44.48 |
 | Native response scale at matched physical noise | screen | units-normalized-low (stock adversarial) | 2 | 57.76 | 52.09 | 22.41 | 44.09 |
 | Native response scale at matched physical noise | screen | units-shuffled-low (stock adversarial) | 2 | 57.01 | 51.46 | 22.11 | 43.53 |
+| Sparse neutral-caption gain and mask | screen | factor-sparse (stock adversarial) | 2 | 49.94 | 45.46 | 19.46 | 38.29 |
+| Sparse neutral-caption gain and mask | screen | factor-dense (stock adversarial) | 2 | 54.20 | 45.42 | 23.48 | 41.03 |
+| Sparse neutral-caption gain and mask | screen | factor-linear (stock adversarial) | 2 | 51.97 | 48.15 | 29.37 | 43.16 |
+| Sparse neutral-caption gain and mask | screen | factor-donor (stock adversarial) | 2 | 46.07 | 42.64 | 18.32 | 35.68 |
 | Generator learning rate | screen | step-control (stock adversarial) | 1 | 46.48 | — | — | 46.48 |
 | Generator learning rate | screen | step-g4 (stock adversarial) | 1 | 47.46 | — | — | 47.46 |
 
@@ -365,6 +369,7 @@ Uniform and competing spatial mask shares. Both uniform controls initially faile
 Uniform and competing spatial mask shares. The solution criterion remains unmet.
 Four frozen caption directions and learned spatial coefficients. The solution criterion remains unmet.
 Native response scale at matched physical noise. The solution criterion remains unmet.
+Sparse neutral-caption gain and mask. The solution criterion remains unmet.
 Generator learning rate. The solution criterion remains unmet.
 
 [All versioned scores, seed receipts, model hashes and decision rules](anima-toy-located-results.json)
