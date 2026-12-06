@@ -177,3 +177,17 @@ def test_separate_native_slider_and_optimizer_parameter_owner():
     game.network.append(nn.Parameter(torch.ones(1)))
     with pytest.raises(ValueError, match="optimizer owner"):
         AnimaV2Game(game.backend, game.rows, game.critic, particles=game.prior.z)
+
+
+def test_union_projection_returns_delta_on_the_native_activation():
+    host = nn.Linear(5, 8).to(torch.bfloat16)
+    branch = Cycle28Projection("to_k", host, shared_particles())
+    branch.org_forward = lambda x: 0  # existing routed-union extra branch
+    branch.multiplier = -0.75
+    with torch.no_grad():
+        branch.up.weight.fill_(0.2)
+    x = torch.randn(3, 5, dtype=torch.bfloat16)
+    output = branch(x)
+    assert output.dtype == x.dtype and output.shape == (3, 8)
+    expected = Cycle28Branch.forward(branch, x, branch._particles) * branch.multiplier
+    torch.testing.assert_close(output, expected.to(x), rtol=0, atol=0)
