@@ -43,7 +43,14 @@
       "reported_step": 0,
       "terminal_fit_issue": "no committed fit",
       "error_sha256": "c3fe2eb000553c4ae8a74c8ddf7f63ee4bee672823f6577b329cf472a3f65816",
-      "failure_class": "job_error"
+      "failure_class": "service_interrupted",
+      "native_stability": {
+        "fit_attempt": 1,
+        "updates": 7,
+        "finite_losses": true,
+        "trace_sha256": "8ec467583b8ab3a465c8a8809468d9f879bfe59b25f0dc0575b5a45d5e40ceaa"
+      },
+      "initial_failure_class": "job_error"
     }
   ]
 }
