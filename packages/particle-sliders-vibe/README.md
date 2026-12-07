@@ -117,9 +117,16 @@ Local text jobs reserve 2 GiB of available host memory by default. Set
 the configured reserve.
 
 The trainer compares three prompt treatments per context and retries missing
-contexts with a new task. It requires 16 qualifying contexts. For each kept
-pair it freezes both final-layer hidden responses at matched continuation
-tokens. Fresh `anima-2b-v2` text fits use rank-16 routed attention branches, a
+contexts with a new task. Fresh runs leave answer length open and give teaching,
+strength selection and replay up to 4,096 generated tokens within the model's
+context window. A reply that hits the limit before stopping cannot be used
+for scoring. For a verbosity slider, try a phrase such as “detailed,
+well-structured answers with useful explanations and examples.”
+
+The trainer requires 16 qualifying contexts. For each kept pair it freezes
+both final-layer hidden responses at matched continuation positions, including
+positions near where the shorter and longer responses end. Fresh
+`anima-2b-v2` text fits use rank-16 routed attention branches, a
 shared 256 × 4 particle bank, width-96 branch MLPs and alpha 8. Each row
 carries its target and neutral hidden vector into the stock ParticleGAN 0.16.2
 Unified v17 update. The width-128 paired critic applies spectral normalization

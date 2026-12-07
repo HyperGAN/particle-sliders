@@ -147,6 +147,19 @@ def test_rejects_changed_explicit_provider_on_prompt_resume(tmp_path):
         writer.write_plan(*args, progress=lambda *_: None, provider=other)
 
 
+def test_full_reply_writer_leaves_answer_length_open(tmp_path):
+    def ask(settings, inputs):
+        assert "leave answer length open" in settings["instructions"]
+        assert "one or two sentences" not in settings["instructions"]
+        return reply(settings, inputs)
+
+    writer.write_plan(
+        tmp_path, "verbosity", "How can neighbors start a repair café?",
+        [{"id": "0", "topic": "community workshops"}],
+        progress=lambda *_: None, ask=ask, complete_replies=True,
+    )
+
+
 def test_retries_connection_and_http_protocol_errors(tmp_path, monkeypatch):
     from http.client import IncompleteRead
 

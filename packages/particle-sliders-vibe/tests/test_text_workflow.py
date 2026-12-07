@@ -9,6 +9,59 @@ from particle_sliders_vibe import text_workflow as flow
 from particle_sliders_vibe.text_model import token_gain
 
 
+def test_teaching_and_strength_measure_the_full_reply(tmp_path):
+    from unittest.mock import Mock
+
+    short = dict(text="Start with an accessible venue.", tokens=[1, 2], finish_reason="stop")
+    detail = dict(text="A practical example. " * 120 + "Final checklist.",
+                  tokens=[1] * 250 + [2], finish_reason="stop")
+    host = SimpleNamespace(
+        encode=Mock(),
+        reply=Mock(side_effect=lambda prompt, *, cue="", strengths=None, **_:
+                   detail if cue or strengths else short),
+    )
+    judge = flow.TextJudge(tmp_path, "verbosity")
+    score = Mock(side_effect=lambda _, __, state, ___: {
+        "effect": 1.0 if "Final checklist." in state else 0.0, "broken": 0.0,
+    })
+    judge.reader = SimpleNamespace(decide=score)
+    prompt = "How can neighbors start a repair café?"
+    cue = "Give a detailed plan with useful examples."
+    scene = flow.qualify_scene(host, judge, prompt, [{"positive": cue, "explicit": cue}], lambda _: None)
+    assert scene["qualified"]
+    assert flow.qualified_pair(scene)["positive"] == detail
+    prompts, controls = flow.baseline_panel(host, judge, [prompt], [])
+    comparison = flow.compare(host, judge, prompts, controls, 1.0, "constant")
+    assert comparison["intact"] and comparison["gain"] == 1.0
+    assert comparison["pairs"][0]["on"] == detail
+
+    score.reset_mock()
+    host.reply.side_effect = None
+    host.reply.return_value = dict(detail, finish_reason="length")
+    with pytest.raises(ValueError, match="reached the token limit"):
+        flow.compare(host, judge, prompts, controls, 1.0, "constant")
+    score.assert_not_called()
+
+
+def test_full_training_observes_where_both_answers_end():
+    from contextlib import nullcontext
+    import torch
+
+    host = SimpleNamespace(
+        max_tokens=4096,
+        mixer=SimpleNamespace(scales=lambda _: nullcontext()),
+        encode=lambda _prompt, cue="": torch.tensor([[9 if cue else 8]]),
+        response=lambda ids: ids[:, -1:].float(),
+    )
+    short = [20] * 10 + [2]
+    long = [30] * 250 + [2]
+    pair = dict(prompt="Question", cue="Add examples", neutral={"tokens": short}, positive={"tokens": long})
+    rows = flow.freeze_rows(host, [pair])
+    histories = [row.row.latent[0].tolist() for row in rows]
+    assert short[:-1] in histories and long[:-1] in histories
+    assert len(rows) <= 6
+    assert all(torch.equal(row.row.neutral[:, 1:], row.row.positive[:, 1:]) for row in rows)
+
 def collection_host(model="tiny-aya", **options):
     return SimpleNamespace(identity={"model": model, "revision": "pinned"},
                            encode=lambda *_: None, **options)
@@ -353,7 +406,7 @@ def test_resumes_completed_fit_from_bound_evidence(monkeypatch, tmp_path, model,
         save_file(dict(a=torch.ones(1)), path, metadata={"text_vibe": json.dumps(meta)})
         return meta
 
-    def load_plan(root, *args):
+    def load_plan(root, *args, **options):
         root.mkdir()
         return {}
 

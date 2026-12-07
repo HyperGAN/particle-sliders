@@ -1,20 +1,19 @@
 """Distill a qualified text Vibe export into an ordinary PEFT LoRA."""
 
 import argparse
-from contextlib import ExitStack, contextmanager
 import math
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
 import torch
+from particle_sliders import fit_routed_down
+from particle_sliders.anima_v2 import Cycle28Branch
 from safetensors.torch import load_file, save_file
 from torch.nn import functional as F
 
-from particle_sliders import fit_routed_down
-from particle_sliders.anima_v2 import Cycle28Branch
-
 from . import canonical, collection_lock, digest, file_digest, read_json, write_json
 from .text_device import check_resources, text_host
-
+from .text_replies import LEGACY_REPLY_TOKENS, require_complete
 
 FORMAT = "text-vibe-distillation-v1"
 REPLY_TOKENS = 16
@@ -23,14 +22,20 @@ RIDGE_FRACTION = 0.01
 
 
 @torch.no_grad()
-def _collect(host, adapter, prompt, strength):
+def _collect(host, adapter, prompt, strength, reply_tokens):
     inputs = {name: [] for name in adapter.names}
     targets = {name: [] for name in adapter.names}
+    steps = dict.fromkeys(adapter.names, 0)
+    stride = max(1, reply_tokens // 128)
     with ExitStack() as hooks:
         for name, branch in zip(adapter.names, adapter.branches, strict=True):
             layer = host.tower.get_submodule(name)
 
             def capture(_layer, args, _output, name=name, branch=branch):
+                step = steps[name]
+                steps[name] += 1
+                if step >= 4 and step % stride:
+                    return
                 activations = args[0].detach().flatten(end_dim=-2)
                 count = min(len(activations), ROWS_PER_CALL)
                 if count == 0:
@@ -47,7 +52,7 @@ def _collect(host, adapter, prompt, strength):
 
             handle = layer.register_forward_hook(capture)
             hooks.callback(handle.remove)
-        host.reply(prompt, strengths={"distillation-teacher": strength}, max_tokens=REPLY_TOKENS)
+        require_complete(host.reply(prompt, strengths={"distillation-teacher": strength}, max_tokens=reply_tokens))
     if any(not rows for rows in inputs.values()):
         raise ValueError("Text distillation did not observe every teacher projection")
     return {name: (torch.cat(inputs[name]), torch.cat(targets[name])) for name in adapter.names}
@@ -111,14 +116,16 @@ def _regular_lora(model, paths, state):
         yield
 
 
-def _preview(host, source, prompt, strength, regular):
-    off = host.reply(prompt, max_tokens=REPLY_TOKENS)["text"]
+def _preview(host, source, prompt, strength, regular, reply_tokens):
+    off = host.reply(prompt, max_tokens=reply_tokens)
+    require_complete(off)
     try:
         host.load_adapter("distillation-teacher", source)
-        particle = host.reply(prompt, strengths={"distillation-teacher": strength}, max_tokens=REPLY_TOKENS)["text"]
+        particle = host.reply(prompt, strengths={"distillation-teacher": strength}, max_tokens=reply_tokens)
+        require_complete(particle)
     finally:
         host.mixer.close()
-    return dict(prompt=prompt, off=off, particle=particle, regular=regular)
+    return dict(prompt=prompt, off=off["text"], particle=particle["text"], regular=regular)
 
 
 def _completed(root, identity):
@@ -144,7 +151,8 @@ def _teacher_report(run, source):
         fit = read_json(run / "fit-complete.json")
         if publication["fit_sha256"] != digest(fit) or fit["source"]["teachers_sha256"] != file_digest(journal):
             raise ValueError("Text distillation inputs differ from the completed fit")
-        return publication["report"], False
+        budget = fit.get("binding", {}).get("max_tokens", LEGACY_REPLY_TOKENS)
+        return publication["report"], False, budget
 
     # Older native workers committed their frozen and final RAW files before
     # writing the report with the exact replayed held-out tokens.
@@ -163,7 +171,7 @@ def _teacher_report(run, source):
         not torch.equal(tensor, released[name]) for name, tensor in expected.items()
     ):
         raise ValueError("The released legacy text adapter differs from the fitted RAW")
-    return report, True
+    return report, True, LEGACY_REPLY_TOKENS
 
 
 @torch.no_grad()
@@ -172,7 +180,8 @@ def distill_text_vibe(host, run, *, output=None, progress=lambda *_: None):
     run = Path(run)
     root = Path(output) if output is not None else run / "distillation"
     source = run / "slider.safetensors"
-    report, legacy = _teacher_report(run, source)
+    report, legacy, budget = _teacher_report(run, source)
+    reply_tokens = budget if budget > LEGACY_REPLY_TOKENS else REPLY_TOKENS
     if report["identity"] != host.identity:
         raise ValueError("Text distillation requires the same base runtime used for training")
     if "confirmation" in report:
@@ -192,7 +201,7 @@ def distill_text_vibe(host, run, *, output=None, progress=lambda *_: None):
     identity = dict(
         format=FORMAT, base=host.identity, teacher_sha256=file_digest(source),
         strength=strength, schedule=report["schedule"], prompts_sha256=digest((train, held_out)),
-        reply_tokens=REPLY_TOKENS, ridge_fraction=RIDGE_FRACTION,
+        reply_tokens=reply_tokens, ridge_fraction=RIDGE_FRACTION,
     )
     weights = root / "adapter_model.safetensors"
     config = root / "adapter_config.json"
@@ -202,8 +211,9 @@ def distill_text_vibe(host, run, *, output=None, progress=lambda *_: None):
             if "sample" not in saved:
                 host.mixer.close()
                 with _regular_lora(host.model, read_json(config)["target_modules"], load_file(weights)):
-                    regular = host.reply(held_out[0], max_tokens=REPLY_TOKENS)["text"]
-                saved["sample"] = _preview(host, source, held_out[0], strength, regular)
+                    regular = host.reply(held_out[0], max_tokens=reply_tokens)
+                    require_complete(regular)
+                saved["sample"] = _preview(host, source, held_out[0], strength, regular["text"], reply_tokens)
                 write_json(root / "distillation.json", saved)
             return weights, config, saved
         host.mixer.close()
@@ -222,7 +232,7 @@ def distill_text_vibe(host, run, *, output=None, progress=lambda *_: None):
             for index, prompt in enumerate((*train, *held_out)):
                 check_resources()
                 progress("distill", index, len(train) + len(held_out), "Measuring native text activations for the regular LoRA")
-                measured.append(_collect(host, adapter, prompt, strength))
+                measured.append(_collect(host, adapter, prompt, strength, reply_tokens))
             paths, state = _fit(host, adapter, measured[:len(train)])
             ratios = _score(measured[len(train):], paths, state)
             del measured
@@ -244,15 +254,16 @@ def distill_text_vibe(host, run, *, output=None, progress=lambda *_: None):
         temporary = weights.with_suffix(".partial")
         progress("distill", len(train) + len(held_out), len(train) + len(held_out), "Checking the reloaded regular LoRA")
         with _regular_lora(host.model, paths.values(), state):
-            expected = host.reply(held_out[0], max_tokens=REPLY_TOKENS)["tokens"]
+            expected = host.reply(held_out[0], max_tokens=reply_tokens)["tokens"]
         save_file({name: value.cpu() for name, value in state.items()}, temporary,
                   metadata={"format": "pt", "text_distillation": canonical(identity)})
         reloaded = load_file(temporary)
         with _regular_lora(host.model, paths.values(), reloaded):
-            actual = host.reply(held_out[0], max_tokens=REPLY_TOKENS)
+            actual = host.reply(held_out[0], max_tokens=reply_tokens)
+            require_complete(actual)
         if not expected or actual["tokens"] != expected:
             raise ValueError("Reloaded text distillation failed its native token replay")
-        sample = _preview(host, source, held_out[0], strength, actual["text"])
+        sample = _preview(host, source, held_out[0], strength, actual["text"], reply_tokens)
         temporary.replace(weights)
         write_json(config, adapter_config)
         receipt = dict(
