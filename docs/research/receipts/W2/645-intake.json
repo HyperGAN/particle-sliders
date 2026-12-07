@@ -1,0 +1,73 @@
+{
+  "workstream": "W2",
+  "pr": 645,
+  "kind": "retained",
+  "command": "python research/tools/check_intake.py 645 --target develop",
+  "repo_sha": "ce4d7d5c1286f6f7be8536bfa882200a12be9ffb",
+  "pr_head_sha": "6bfa900944e18eefdc644e841d30f8005e870a30",
+  "test_file": "packages/particle-sliders-core/tests/test_rgs_reward_gradient.py",
+  "env": {
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130",
+    "particlegan": null,
+    "device": "cpu",
+    "host": "pop-os"
+  },
+  "seeds": [],
+  "exit_code": 1,
+  "wall_seconds": 0.768,
+  "junit": null,
+  "metrics": {
+    "static_errors": 2
+  },
+  "log_sha256": "aea063a2d8bf2814b97dadbe1d4b82ece8fd4e957f47e0bc3d6adabd04b4fdc9",
+  "log_tail": [
+    "{",
+    "  \"pr\": 645,",
+    "  \"pr_head_sha\": \"6bfa900944e18eefdc644e841d30f8005e870a30\",",
+    "  \"base\": \"develop\",",
+    "  \"base_sha\": \"661a992009e7e2584ad6d0aa8cb056f6d9864b63\",",
+    "  \"merge_base\": \"661a992009e7e2584ad6d0aa8cb056f6d9864b63\",",
+    "  \"title\": \"Paper test cycle 54: reward-gradient steering vs statistic directions (arXiv:2612.06690) -- PROVEN\",",
+    "  \"files\": {",
+    "    \"packages/particle-sliders-core/tests/test_rgs_reward_gradient.py\": \"A\"",
+    "  },",
+    "  \"errors\": [",
+    "    \"outside an incoming submission: packages/particle-sliders-core/tests/test_rgs_reward_gradient.py\",",
+    "    \"expected one submission directory, found 0\"",
+    "  ]",
+    "}"
+  ],
+  "started_at": "2026-12-07T23:23:22Z",
+  "checks": {
+    "pr": 645,
+    "pr_head_sha": "6bfa900944e18eefdc644e841d30f8005e870a30",
+    "base": "develop",
+    "base_sha": "661a992009e7e2584ad6d0aa8cb056f6d9864b63",
+    "merge_base": "661a992009e7e2584ad6d0aa8cb056f6d9864b63",
+    "title": "Paper test cycle 54: reward-gradient steering vs statistic directions (arXiv:2612.06690) -- PROVEN",
+    "files": {
+      "packages/particle-sliders-core/tests/test_rgs_reward_gradient.py": "A"
+    },
+    "errors": [
+      "outside an incoming submission: packages/particle-sliders-core/tests/test_rgs_reward_gradient.py",
+      "expected one submission directory, found 0"
+    ]
+  },
+  "submission": {
+    "number": 645,
+    "title": "Paper test cycle 54: reward-gradient steering vs statistic directions (arXiv:2612.06690) -- PROVEN",
+    "head": {
+      "sha": "6bfa900944e18eefdc644e841d30f8005e870a30"
+    },
+    "base": {
+      "ref": "develop",
+      "sha": "661a992009e7e2584ad6d0aa8cb056f6d9864b63"
+    },
+    "body": "Claim: On verifiable tasks, activation-statistic steering directions (pooled mean difference of successful vs failed outputs) are nearly orthogonal to the reward-gradient direction Ĝ and gain ~nothing, while the score-function reward gradient steers with large gains and recovers a substantial share of a low-rank adapter's gain.\nVerdict: proven\nSeat: `fit_direction` in `packages/particle-sliders-core/src/particle_sliders/textsliders/reward_sliders/directions.py` (direction harvest diagnostics)\nAdmissibility: research-note toy test only; nothing merged, no product code touched"
+  },
+  "offline_replay": {
+    "code_sha": "ce4d7d5c1286f6f7be8536bfa882200a12be9ffb",
+    "command": "python research/tools/check_intake.py 645 --target develop --receipt docs/research/receipts/W2/645-intake.json"
+  }
+}
