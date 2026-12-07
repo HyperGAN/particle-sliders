@@ -24,6 +24,8 @@ from particlegan import DEFAULT_RECIPE, init as pg_init
 
 from .text_backend import TextRecipe, text_backend
 from .text_device import check_resources
+from .text_replies import LEGACY_REPLY_TOKENS as DEFAULT_REPLY_TOKENS
+from .text_replies import TRAINING_REPLY_TOKENS, full_replies, reply_budget
 
 MODELS = {
     "glimmer": ("muse_glimmer", "a4e59da52a7bc87ae7251dd5545c0dd437c44b68"),
@@ -33,7 +35,6 @@ FORMAT = "text-vibe-routed-v2"
 PAIRED_FORMAT = "text-vibe-anima-2b-v2"
 LEGACY_FORMAT = "text-vibe-routed-empf-v1"
 LEGACY_PG_VERSION = "0.12.0"
-DEFAULT_REPLY_TOKENS = 96
 PROJECTIONS = ("q_proj", "k_proj", "v_proj", "o_proj")
 
 
@@ -203,6 +204,7 @@ class _TextMixer(Mixer):
 
 
 class TextModel:
+    max_tokens = TRAINING_REPLY_TOKENS
     keep_gpu_during_prompt_writing = False
 
     def __init__(self, model, tokenizer, tower, identity):
@@ -310,8 +312,10 @@ class TextModel:
         return (((logits * config.output_multiplier / cap).tanh()) * cap).float()
 
     @torch.no_grad()
-    def reply(self, prompt, *, cue="", strengths=None, max_tokens=DEFAULT_REPLY_TOKENS, profiles=None):
+    def reply(self, prompt, *, cue="", strengths=None, max_tokens=None, profiles=None):
         ids = self.encode(prompt, cue)
+        requested = self.max_tokens if max_tokens is None else max_tokens
+        budget = reply_budget(self.model, self.tokenizer, ids.shape[1], requested)
         strengths = strengths or {}
         schedules = self.profiles if profiles is None else profiles
         with ExitStack() as stack:
@@ -342,15 +346,22 @@ class TextModel:
                 input_ids=ids,
                 attention_mask=torch.ones_like(ids),
                 do_sample=False,
-                max_new_tokens=max_tokens,
+                max_new_tokens=budget,
                 use_cache=True,
                 pad_token_id=self.tokenizer.pad_token_id,
             )
         suffix = out[0, ids.shape[1] :].tolist()
-        return dict(
+        reply = dict(
             text=self.tokenizer.decode(suffix, skip_special_tokens=True).strip(),
             tokens=suffix,
         )
+        if requested > DEFAULT_REPLY_TOKENS:
+            generation_config = getattr(self.model, "generation_config", None)
+            eos = getattr(generation_config, "eos_token_id", None)
+            eos = eos if isinstance(eos, (list, tuple)) else [eos]
+            stopped = len(suffix) < budget or (suffix and suffix[-1] in eos)
+            reply["finish_reason"] = "stop" if stopped else "length"
+        return reply
 
     def new_adapter(self, key, *, formulation=PROFILE):
         adapter = TextAdapter(self.tower, formulation=formulation).to(self.device)
@@ -414,6 +425,7 @@ class TextResponse:
 
 def freeze_rows(host, pairs):
     rows = []
+    full = full_replies(host)
     with torch.no_grad(), host.mixer.scales({}):
         for pair in pairs:
             check_resources()
@@ -421,8 +433,18 @@ def freeze_rows(host, pairs):
             positive = host.encode(pair["prompt"], pair["cue"])
             # Both conditions see exactly the same continuation tokens at each observation.
             tokens = pair["neutral"]["tokens"]
-            for length in sorted({0, min(4, len(tokens)), min(12, len(tokens))}):
-                suffix = neutral.new_tensor([tokens[:length]])
+            early = tokens[:-1] if full else tokens
+            histories = [tuple(early[:length]) for length in (0, 4, 12)]
+            if full:
+                other = pair["positive"]["tokens"]
+                shorter, longer = sorted((tokens, other), key=len)
+                # Observe where the shorter answer ends and follow the longer
+                # trajectory into its middle and just before its end token.
+                histories.extend((
+                    tuple(shorter[:-1]), tuple(longer[:len(longer) // 2]), tuple(longer[:-1]),
+                ))
+            for history in dict.fromkeys(histories):
+                suffix = neutral.new_tensor([history])
                 n, p = [
                     torch.cat((prefix, suffix), dim=1) for prefix in (neutral, positive)
                 ]

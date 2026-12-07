@@ -25,6 +25,7 @@ class ToyText:
         self.tower = self.model.layers
         self.mixer = Mixer(self.tower)
         self.calls = 0
+        self.budgets = set()
 
     def load_adapter(self, key, path):
         teacher = load_file(path)
@@ -39,6 +40,7 @@ class ToyText:
 
     def reply(self, prompt, *, strengths=None, max_tokens):
         self.calls += 1
+        self.budgets.add(max_tokens)
         scale = 1.0 if prompt.startswith("train") else 2.0
         inputs = torch.tensor([[[scale, 0.0], [0.0, scale], [1.0, -1.0]]])
         with self.mixer.scales(strengths or {}):
@@ -47,13 +49,14 @@ class ToyText:
 
 
 @pytest.mark.parametrize("panel", ["ranking", "confirmation"])
-def test_completed_text_vibe_replays_a_bound_portable_lora(tmp_path, panel):
+@pytest.mark.parametrize("budget,expected_budget", [(96, 16), (4096, 4096)])
+def test_completed_text_vibe_replays_a_bound_portable_lora(tmp_path, panel, budget, expected_budget):
     host = ToyText(tmp_path)
     teacher = tmp_path / "slider.safetensors"
     save_file({"up": torch.eye(2), "down": 0.5 * torch.eye(2)}, teacher)
     journal = tmp_path / "teachers.json"
     write_json(journal, {"qualified": [{"prompt": "train one"}, {"prompt": "train two"}]})
-    fit = {"source": {"teachers_sha256": file_digest(journal)}}
+    fit = {"source": {"teachers_sha256": file_digest(journal)}, "binding": {"max_tokens": budget}}
     write_json(tmp_path / "fit-complete.json", fit)
     confirmation = {"status": "measured", "intact": True, "gain": 0.4, "pairs": [{"prompt": "held out"}]}
     if panel == "confirmation":
@@ -64,6 +67,7 @@ def test_completed_text_vibe_replays_a_bound_portable_lora(tmp_path, panel):
     })
 
     weights, config, receipt = distill_text_vibe(host, tmp_path)
+    assert host.budgets == {expected_budget}
     assert receipt["identity"]["teacher_sha256"] == file_digest(teacher)
     assert receipt["calibration_cases"] == 2 and receipt["held_out_cases"] == 1
     assert receipt["replay_tokens"] == 3 and receipt["held_out_relative_sse"][0] < 0.001

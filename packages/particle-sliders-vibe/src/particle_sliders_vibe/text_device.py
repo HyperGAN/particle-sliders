@@ -119,11 +119,12 @@ def gpu_slot(model):
 class _TextHost:
     """Own both the GPU slot and the model so remote prompt writing can release both."""
 
-    def __init__(self, model, snapshot):
+    def __init__(self, model, snapshot, max_tokens=None):
         self.model_name = model
         self.snapshot = snapshot
         self.stack = ExitStack()
         self.host = None
+        self.reply_tokens = max_tokens
 
     def __getattr__(self, name):
         return getattr(self.host, name)
@@ -134,6 +135,8 @@ class _TextHost:
         self.stack.enter_context(gpu_slot(self.model_name))
         self.stack.callback(self.unload)
         self.host = TextModel.load(self.model_name, self.snapshot)
+        if self.reply_tokens is not None:
+            self.host.max_tokens = self.reply_tokens
         check_resources()
 
     def unload(self):
@@ -159,8 +162,8 @@ class _TextHost:
 
 
 @contextmanager
-def text_host(model, snapshot):
-    session = _TextHost(model, snapshot)
+def text_host(model, snapshot, *, max_tokens=None):
+    session = _TextHost(model, snapshot, max_tokens=max_tokens)
     with session.stack:
         session.load()
         yield session

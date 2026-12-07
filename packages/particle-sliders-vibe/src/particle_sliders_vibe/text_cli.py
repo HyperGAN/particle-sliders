@@ -3,7 +3,9 @@
 import argparse
 from pathlib import Path
 
+from . import read_json
 from .text_backend import available_text_backends, writes_text_prompts
+from .text_replies import LEGACY_REPLY_TOKENS, TRAINING_REPLY_TOKENS
 
 
 def main(argv=None, *, model=None):
@@ -84,8 +86,20 @@ def main(argv=None, *, model=None):
         and args.frozen_source is None and args.teacher_source is None
         and not recovering_fit
     ):
-        plan = prepare_text_prompts(args.model, args.out, args.vibe, progress)
-    with text_host(args.model, args.snapshot) as host:
+        plan = prepare_text_prompts(args.model, args.out, args.vibe, progress, complete_replies=True)
+    receipt = None
+    if args.resume_fit or args.fit_source:
+        receipt = (args.fit_source or args.out) / "fit-complete.json"
+    elif args.teacher_source or args.frozen_source:
+        receipt = (args.teacher_source or args.frozen_source) / "teachers.json"
+    host_options = {}
+    if receipt is not None and receipt.is_file():
+        binding = read_json(receipt).get("binding") or {}
+        budget = binding.get("max_tokens", LEGACY_REPLY_TOKENS)
+        if type(budget) is not int or not 1 <= budget <= TRAINING_REPLY_TOKENS:
+            parser.error("Saved text run has an invalid reply budget")
+        host_options["max_tokens"] = budget
+    with text_host(args.model, args.snapshot, **host_options) as host:
         if args.vibe:
             from .text_distill import distill_text_vibe
 

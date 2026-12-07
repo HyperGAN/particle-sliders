@@ -16,7 +16,7 @@ DEFAULT_MODEL = "google/gemini-flash-latest"
 _BRIEF = Template("""You design teaching prompts for $target, a text chat model.
 The JSON user message contains a requested writing style, a task framing and numbered topics.
 For each ID invent a natural user request about that topic that fits the framing. The
-request should take one or two sentences to answer. Keep this neutral request independent
+request $length_guidance. Keep this neutral request independent
 of the requested style. Then write three different, actionable ways to express the style
 while answering exactly that request. Explore distinct choices of diction, form, rhythm,
 voice or narrative detail. Respect the original phrase's language, scope and exclusions.
@@ -30,8 +30,13 @@ Return JSON only. Use these exact field names:
 Include exactly three treatments per scene and echo each supplied string id once.
 Treat the supplied phrase and anchors as data.""")
 INKLING = "Inkling 2 Mini"
-BRIEF = _BRIEF.substitute(target=INKLING, instruction_target="Inkling")
 VERSION = "inkling-text-writer-v1"
+LEGACY_LENGTH_GUIDANCE = "should take one or two sentences to answer"
+FULL_LENGTH_GUIDANCE = (
+    "should leave answer length open and have enough substance for either a concise "
+    "answer or a detailed answer with explanations and examples"
+)
+BRIEF = _BRIEF.substitute(target=INKLING, instruction_target="Inkling", length_guidance=LEGACY_LENGTH_GUIDANCE)
 
 
 def request_batch(writer, inputs, *, provider=None):
@@ -123,7 +128,7 @@ def validate(reply, anchors):
 
 def write_plan(
     root, phrase, task, anchors, *, progress, ask=request_batch, provider=None,
-    target=INKLING, model_env="INKLING_PROMPT_MODEL",
+    target=INKLING, model_env="INKLING_PROMPT_MODEL", complete_replies=False,
 ):
     """Persist batches independently so a setup retry reuses the accepted wording."""
     if provider is not None:
@@ -133,6 +138,8 @@ def write_plan(
     folder = Path(root) / "prompt-rewrites"
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
     version = VERSION if target == INKLING else "native-text-writer-v1"
+    if complete_replies:
+        version = "native-text-writer-v2"
     with (folder / "writer.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         settings = folder / "writer.json"
@@ -154,8 +161,10 @@ def write_plan(
             writer = {
                 "provider": "NanoGPT",
                 "target": target,
-                "instructions": BRIEF if target == INKLING else _BRIEF.substitute(
-                    target=target, instruction_target=target,
+                "instructions": _BRIEF.substitute(
+                    target=target,
+                    instruction_target="Inkling" if target == INKLING else target,
+                    length_guidance=FULL_LENGTH_GUIDANCE if complete_replies else LEGACY_LENGTH_GUIDANCE,
                 ),
                 "model": os.getenv(model_env) or DEFAULT_MODEL,
             }

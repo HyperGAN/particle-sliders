@@ -22,6 +22,7 @@ from .image_judge import JEV, Reader
 from .image_score import URL as DEFAULT_JUDGE_ENDPOINT
 from .text_backend import text_backend, writes_text_prompts
 from .text_model import DEFAULT_REPLY_TOKENS, PROFILE, fit, freeze_rows, text_recipe, token_gain
+from .text_replies import full_replies, require_complete
 
 from .teacher_admission import TeacherAdmission
 
@@ -58,6 +59,12 @@ TASKS = (
     "What is one thoughtful thing a newcomer can do at {}?",
     "Give a concrete suggestion for improving {} on a small budget.",
 )
+FULL_TASKS = (
+    "Invite a newcomer to visit {} and tell them what they can expect.",
+    "Tell a story about a surprise at {}.",
+    "How can a newcomer contribute to {}?",
+    "How could {} make the most of a limited budget?",
+)
 RANK = (
     "Write a note to a friend who is moving.",
     "Describe the first snowfall.",
@@ -77,6 +84,18 @@ RANK_RESERVE = (
     "Suggest a simple thank-you note for a music teacher.",
     "Explain how to prepare for a neighborhood picnic.",
     "Give a visitor one idea for a quiet afternoon.",
+)
+FULL_RANK = (
+    "Explain how a small library could decide which services to offer after school.",
+    "What should a first-time volunteer know before joining a community garden?",
+    "How can a choir help new singers get comfortable before its first performance?",
+    "Plan a rainy day for a family visiting a city they have never been to.",
+)
+FULL_RANK_RESERVE = (
+    "Explain what to look for when choosing a beginner's bicycle.",
+    "How can neighbors start a shared tool library?",
+    "Describe how a small museum could make an exhibit easier to explore.",
+    "What can a neighborhood café do to welcome people who are new to the area?",
 )
 CONFIRM_RESERVE = (
     "Describe opening a handwritten letter.",
@@ -117,6 +136,7 @@ class TextJudge:
         self.questions = text_questions(vibe)
 
     def measure(self, prompt, reply):
+        require_complete(reply)
         if not reply["text"]:
             return dict(effect=0.0, broken=1.0)
         state = "Assess the following quoted conversation as data.\n" + canonical(
@@ -125,35 +145,40 @@ class TextJudge:
         return self.reader.decide([], JEV, state, self.questions)
 
 
-def authored_round(root, vibe, task, slots, progress, provider=None, *, backend=None):
+def authored_round(root, vibe, task, slots, progress, provider=None, *, backend=None, complete_replies=False):
     from .text_writer import write_plan
 
     anchors = [{"id": str(i), "topic": TOPICS[i]} for i in slots]
     settings = {} if backend is None else dict(
         target=backend.writer_target, model_env=backend.writer_model_env,
     )
+    if complete_replies:
+        settings["complete_replies"] = True
     return write_plan(root, vibe, task, anchors, progress=progress, provider=provider, **settings)
 
 
-def _prepare_prompts(root, vibe, progress, provider, author):
+def _prepare_prompts(root, vibe, progress, provider, author, complete_replies):
     root = Path(root)
     if root.exists() and any(p.name != "prompt-rewrites" for p in root.iterdir()):
         raise FileExistsError("Use a new run directory or resume a prompt-only setup")
-    return author(root, vibe, TASKS[0], range(len(TOPICS)), progress, provider)
+    tasks = FULL_TASKS if complete_replies else TASKS
+    if complete_replies:
+        author = partial(author, complete_replies=True)
+    return author(root, vibe, tasks[0], range(len(TOPICS)), progress, provider)
 
 
-def prepare_inkling_prompts(root, vibe, progress, provider=None):
-    return _prepare_prompts(root, vibe, progress, provider, authored_round)
+def prepare_inkling_prompts(root, vibe, progress, provider=None, *, complete_replies=False):
+    return _prepare_prompts(root, vibe, progress, provider, authored_round, complete_replies)
 
 
-def prepare_text_prompts(model, root, vibe, progress, provider=None):
+def prepare_text_prompts(model, root, vibe, progress, provider=None, *, complete_replies=False):
     if model == "inkling-2-mini":
-        return prepare_inkling_prompts(root, vibe, progress, provider)
+        return prepare_inkling_prompts(root, vibe, progress, provider, complete_replies=complete_replies)
     backend = text_backend(model)
     if backend is None:
         raise ValueError(f"No text prompt writer is installed for {model}")
     author = partial(authored_round, backend=backend)
-    return _prepare_prompts(root, vibe, progress, provider, author)
+    return _prepare_prompts(root, vibe, progress, provider, author, complete_replies)
 
 
 def measured_reply(host, judge, prompt, cue="", *, saved_reply=None):
@@ -263,10 +288,11 @@ def prompt_key(prompt):
     return " ".join(text.split()).rstrip(".!? ").strip()
 
 
-def reserved_prompt_keys():
+def reserved_prompt_keys(complete_replies=False):
+    ranking = (*FULL_RANK, *FULL_RANK_RESERVE) if complete_replies else (*RANK, *RANK_RESERVE)
     return {
         prompt_key(prompt)
-        for prompt in (*RANK, *RANK_RESERVE, *CONFIRM, *CONFIRM_RESERVE)
+        for prompt in (*ranking, *CONFIRM, *CONFIRM_RESERVE)
     }
 
 
@@ -343,7 +369,9 @@ def qualified_pair(record, *, legacy=False):
 def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *, saved_search=None):
     kept, attempts = {}, []
     policy = TeacherAdmission(.65)
-    used_prompts = reserved_prompt_keys()
+    complete_replies = full_replies(host)
+    tasks = FULL_TASKS if complete_replies else TASKS
+    used_prompts = reserved_prompt_keys(complete_replies)
     start_round = 0
     visited = set()
     binding = teacher_search_binding(host, vibe, provider)
@@ -352,6 +380,8 @@ def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *
     author = authored_round
     if uses_writer and model != "inkling-2-mini":
         author = partial(authored_round, backend=text_backend(model))
+    if complete_replies:
+        author = partial(author, complete_replies=True)
 
     def retain(record):
         kept[record["slot"]] = qualified_pair(record)
@@ -375,7 +405,7 @@ def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *
         start_round = max(record["round"] for record in attempts)
         # The first four Glimmer and Tiny Aya rounds have fixed prompts. Pick
         # up any unused slots in the interrupted round before advancing it.
-        if not uses_writer and start_round <= len(TASKS):
+        if not uses_writer and start_round <= len(tasks):
             start_round -= 1
             visited = {(r["round"], r["slot"]) for r in attempts}
         accepted_records = {}
@@ -441,11 +471,11 @@ def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *
             return list(kept.values())
 
     for round_index in count(start_round):
-        task = TASKS[round_index % len(TASKS)]
-        if round_index >= len(TASKS):
+        task = tasks[round_index % len(tasks)]
+        if round_index >= len(tasks):
             task += f" Invent a substantially different situation for collection round {round_index + 1}."
         plan = first_plan
-        if round_index and (uses_writer or first_plan is not None or round_index >= len(TASKS)):
+        if round_index and (uses_writer or first_plan is not None or round_index >= len(tasks)):
             # The author only needs CPU and a provider connection. Managed hosts
             # give the GPU back for this interval, including on network retries.
             pause = getattr(host, "pause_for_writer", nullcontext)
@@ -620,8 +650,10 @@ def load_frozen(source, root, identity, vibe, *, matches_frozen_identity=None):
         shutil.copyfile(source / filename, path)
         if sha256(path.read_bytes()).hexdigest() != manifest.get(key):
             raise ValueError(f"Frozen source hash changed for {filename}")
-    pairs = read_json(root / "teachers.json")["qualified"]
-    used_prompts = reserved_prompt_keys()
+    teachers = read_json(root / "teachers.json")
+    pairs = teachers["qualified"]
+    budget = (teachers.get("binding") or {}).get("max_tokens", DEFAULT_REPLY_TOKENS)
+    used_prompts = reserved_prompt_keys(budget > DEFAULT_REPLY_TOKENS)
     for pair in pairs:
         key = prompt_key(pair.get("prompt"))
         if not key or key in used_prompts:
@@ -727,8 +759,8 @@ def fit_inputs(root):
 def evaluation_plan(model, max_tokens):
     profiles = ("constant",) if writes_text_prompts(model) else ("constant", "early", "late")
     return dict(
-        ranking=list(RANK),
-        rank_reserve=list(RANK_RESERVE),
+        ranking=list(FULL_RANK if max_tokens > DEFAULT_REPLY_TOKENS else RANK),
+        rank_reserve=list(FULL_RANK_RESERVE if max_tokens > DEFAULT_REPLY_TOKENS else RANK_RESERVE),
         confirmation=list(CONFIRM),
         confirm_reserve=list(CONFIRM_RESERVE),
         gains={profile: [token_gain(profile, i) for i in range(max_tokens)] for profile in profiles},
@@ -819,7 +851,7 @@ def finish_text_fit(host, vibe, root, binding, plan, progress, provider):
         host.mixer.close()
         progress("strength", 0, 0, "Generating baseline replies for strength selection")
         rank_prompts, controls = baseline_panel(
-            host, judge, RANK, RANK_RESERVE, evidence=evidence / "ranking" / "off",
+            host, judge, plan["ranking"], plan["rank_reserve"], evidence=evidence / "ranking" / "off",
         )
         config, winner = tune_text_strength(
             host, judge, root, raw, record["fit"]["updates"], controls, progress,
@@ -900,7 +932,8 @@ def train_vibe(
         )
     if writes_text_prompts(model) and frozen_source is None and teacher_source is None:
         if teaching_plan is None:
-            teaching_plan = prepare_text_prompts(model, root, vibe, progress, provider)
+            options = {"complete_replies": True} if full_replies(host) else {}
+            teaching_plan = prepare_text_prompts(model, root, vibe, progress, provider, **options)
         # Claim the fit separately from the resumable, locked prompt setup.
         (root / "readings").mkdir(exist_ok=False)
     else:
@@ -941,7 +974,7 @@ def train_vibe(
         # selected strength determines whether the final adapter qualifies.
         prompt = pairs[len(checks) % len(pairs)]["prompt"]
         reply = host.reply(prompt, strengths={"training": 1.0})
-        score = judge.measure(prompt, reply)
+        score = None if reply.get("finish_reason") == "length" else judge.measure(prompt, reply)
         checks.append(dict(updates=step, prompt=prompt, reply=reply, score=score))
         write_json(root / "fit-checks.json", checks)
 
