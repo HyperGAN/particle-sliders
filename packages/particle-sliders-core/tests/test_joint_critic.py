@@ -114,24 +114,29 @@ def test_memory_positions_are_visible_to_the_critic():
         _critic(dim=192, memory_dim=32)
 
 
-def test_softmin_emphasizes_the_worst_position():
+def test_softmin_uses_live_weights():
     critic = _critic()
-    critic.eval()
-    # A field wrong in exactly one position must score further from the
-    # zero-at-match anchor than the same total error spread evenly, in
-    # the direction the encoder reads it. Property checked structurally:
-    # pooled score equals the detached-weight soft-min of _j's scores.
-    x = torch.randn(2, 128)
-    zero = torch.zeros_like(x)
-    per_position = critic.enc(
-        torch.cat((critic._positions(x), critic._positions(zero),
-                   torch.zeros_like(critic._positions(x))), dim=-1)
-    ).squeeze(-1)
-    # P-v7 keeps the pooling weights LIVE (in-graph); the detached form
-    # belongs to the failed two-pass composition.
-    weights = torch.softmax(-per_position / critic.softmin_temp, dim=-1)
-    assert torch.allclose(critic._j(x, zero), (weights * per_position).sum(-1))
-    assert weights.max() > 1.0 / per_position.shape[-1]
+    scores = torch.tensor([[-0.5, 0.1, 1.0]], requires_grad=True)
+    weights = torch.softmax(-scores / critic.softmin_temp, dim=-1)
+    pooled = critic._pool(scores)
+    expected = (weights * scores).sum(-1)
+    torch.testing.assert_close(pooled, expected)
+    (grad,) = torch.autograd.grad(pooled.sum(), scores)
+    expected_grad = weights * (1 - (scores - expected[:, None]) / critic.softmin_temp)
+    torch.testing.assert_close(grad, expected_grad)
+    assert not torch.allclose(grad, weights)
+
+
+def test_stamped_relativistic_logistic_loss_signs():
+    d_loss, g_loss, _ = winning_formulation().losses()
+    real = torch.tensor([3.0, -2.0])
+    fake = torch.tensor([1.0, -4.0], requires_grad=True)
+    torch.testing.assert_close(d_loss(real, fake), nn.functional.softplus(fake - real).mean())
+    torch.testing.assert_close(g_loss(real, fake), nn.functional.softplus(real - fake).mean())
+    (d_grad,) = torch.autograd.grad(d_loss(real, fake), fake)
+    (g_grad,) = torch.autograd.grad(g_loss(real, fake), fake)
+    assert (d_grad > 0).all()
+    assert (g_grad < 0).all()
 
 
 def test_stamp_builds_the_joint_critic_at_recipe_geometry():
