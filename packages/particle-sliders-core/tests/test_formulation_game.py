@@ -41,7 +41,9 @@ def test_frozen_critic_parameters_and_phase_flags_survive_success_and_failure():
     data = torch.Generator().manual_seed(17)
     targets = torch.randn(6, stamp.spec["adapter_rank"], generator=data)
     critic = stamp.critic(targets)
-    frozen = critic.mix.weight
+    # Architecture-agnostic: freeze the critic's first parameter tensor,
+    # whatever the stamped critic's layout (gmix mix / joint encoder).
+    frozen = next(critic.parameters())
     frozen.requires_grad_(False)
     game = FormulationGame(stamp, declared, seed=7, critic=critic)
     before = frozen.detach().clone()
