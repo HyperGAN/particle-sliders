@@ -69,7 +69,9 @@ def test_live_recipes_are_raw_and_named_historical_stamp_is_retained():
     from particle_sliders.formulation import particle_gmix_1600_v2, winning_formulation
     from particle_sliders.recipe import SliderRecipe
     assert winning_formulation().spec['ema'] is None
-    assert winning_formulation().formulation_id == 'particle-gmix-1600-v2-raw'
+    # The crowned joint winner is also a raw (no-EMA) record; the named
+    # historical gmix stamp below is retained unchanged.
+    assert winning_formulation().formulation_id == 'particle-joint-1600-v1'
     assert particle_gmix_1600_v2().parameters['ema'] == .995
     assert SliderRecipe().ema is None
     with pytest.raises(ValueError, match='EMA'):
