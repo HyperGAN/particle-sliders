@@ -308,54 +308,64 @@ class JointPairErrorCritic(nn.Module):
     """Single joint pair critic over a residual field (leaderboard winner).
 
     Port of the paired-toy winner (particle-sliders leaderboard lane,
-    RECIPE.md "THE DEFAULT", 2026-12-08: antisymmetrized joint critic
-    with soft-min pooling, P-v7 paired_mse 0.1033; memory-visible form
-    P-v6 0.1029 / memory 0.0122). One spectral-normed encoder ``J``
-    sees a whole pair per position — ``[candidate, target, neutral]``
-    concatenated — and grades the match internally. It is NOT the
-    legacy two-pass scalar difference ``psi([cand, n]) - psi([target,
-    n])``, and NOT a global mix over the flattened field (the global
-    view was catastrophic in the toy, 0.3786, B-16: per-position
-    resolution is load-bearing).
+    RECIPE.md "THE DEFAULT", 2026-12-08): the SINGLE-PASS joint critic
+    with soft-min pooling — harness method
+    ``pairform-archg-s015-default``, class
+    ``PairedFormJointSoftMinCritic``, P-v7 paired_mse 0.1033. One
+    spectral-normed encoder ``J`` sees a whole pair per position —
+    ``[candidate, target, neutral]`` concatenated — and grades the
+    match internally; per-position scores are pooled by soft-min
+    (temperature 0.5, live weights). It is NOT the legacy two-pass
+    scalar difference ``psi([cand, n]) - psi([target, n])``, NOT the
+    antisymmetrized comparator, and NOT a global mix over the
+    flattened field (the global view was catastrophic in the toy,
+    0.3786, B-16: per-position resolution is load-bearing).
+
+    Construction history, because the names mislead: RECIPE's prose
+    calls P-v7 "antisymmetrized", but the class that produced 0.1033
+    is single-pass. Batch 8 then tested the literal composition —
+    antisymmetrized comparator with soft-min pooling — and it FAILED
+    (0.1203 vs parents 0.1067/0.1033): soft-min stacks on the
+    single-pass joint form, not on the comparator. The first core
+    port (same day) implemented the comparator+softmin composition
+    from the prose label; this class is the corrected construction,
+    verified against the toy code. In the single-pass form the
+    same-side reference (candidate = target) is learned, not
+    constructed: ``score(0)`` is a learned constant, not an exact
+    zero. The comparator with MEAN pooling (0.1067) remains a
+    legitimate non-default variant, but it is not this critic.
 
     Residual-interface translation. The product game hands the critic
     only a residual sample: the real sample is common Gaussian noise
     and the fake sample is that same noise plus the normalized paired
     error. In residual coordinates the target is the zero field, and
     the neutral (the baseline both sides are measured from) is also
-    the zero field, so per position ``J`` receives ``[x, 0, 0]`` on
-    the forward pass and ``[0, x, 0]`` on the swapped pass:
+    the zero field, so per position ``J`` receives ``[x, 0, 0]``:
 
-        score(x) = bound( 0.5 * (J(x, 0) - J(0, x)) )
+        score(x) = bound( softmin_pool( J([x, 0, 0]) ) )
 
-    Antisymmetrization is therefore doubly load-bearing here: it
-    constructs the exact zero-at-match property (``score(0) == 0``,
-    odd under pair swap — the single-pass joint form lost in the toy,
-    0.1164 vs 0.1117 control, law L22), and it is what puts the
-    candidate into the target slot at all — in a single pass those
-    slots would only ever see the constant zero field and stay dead.
-
-    Pooling is soft-min over positions (temperature 0.5, the Batch 7
-    form): worst positions dominate instead of being averaged away.
-    Pooling weights are detached, per the Batch 8 smoke catch: with
-    live weights the two-pass construction hits the stock engine's
-    retained-graph in-place Exp failure; gradient flows through the
-    per-position scores linearly and the emphasis is a statistic of
-    the current pass.
+    The target/neutral input slots are therefore constant in this
+    interface — the pair was pre-collapsed into the residual by the
+    host. The encoder keeps its full pair structure so the same class
+    serves pair-fed hosts unchanged; what carries over to products is
+    the winning machinery: per-position joint encoding, soft-min
+    pooling, fixed slope budget, critic-visible memory.
 
     The slope budget is FIXED spectral norm on every encoder linear
     (law L20: learned/flexible slope budgets collapse — snscale
-    0.3574, softband 0.2699 vs the fixed-SN class). The score bound is
-    the same odd ``bound * tanh(score / bound)`` used by the gmix
-    critic, so antisymmetry and zero-at-match survive bounding.
+    0.3574, softband 0.2699 vs the fixed-SN class), in the stateless
+    form of ``_FixedSpectralLinear`` so the critic stays a pure
+    function of its parameters. The score bound is the same
+    ``bound * tanh(score / bound)`` used by the gmix critic.
 
-    Memory visibility (P-v6): when the field carries a trailing
-    memory channel (``memory_dim`` > 0), those coordinates form their
-    own positions and are scored by the same encoder — the critic
-    always sees the full field it is handed, never a response-only
-    slice. A critic-blind memory head is actively corrupted by the
-    response gradient in the toy (memory_paired_mse 1.3337 blind vs
-    0.0122 visible, B-11/L16).
+    Memory (P-v8, the Batch 8 memory default): when the field carries
+    a trailing memory channel (``memory_dim`` > 0), those coordinates
+    form their own positions and are scored by the same encoder and
+    pooled in the SAME soft-min as the response positions — the
+    softmin-memvis composition (paired 0.1037, memory 0.0087 vs
+    P-v6's 0.0122). A critic-blind memory head is actively corrupted
+    by the response gradient in the toy (memory_paired_mse 1.3337
+    blind vs 0.0122 visible, B-11/L16).
     """
 
     def __init__(self, targets, *, position_dim=None, width=None, depth=None,
@@ -409,8 +419,16 @@ class JointPairErrorCritic(nn.Module):
         return value.view(value.shape[0], -1, self.position_dim)
 
     def _pool(self, scores):
-        """Detached-weight soft-min pooling over positions."""
-        weights = torch.softmax(-scores.detach() / self.softmin_temp, dim=-1)
+        """Soft-min pooling over positions with LIVE weights (P-v7 form).
+
+        The weights are the softmax of the current scores and stay in
+        the graph — the single-pass form trains clean with live
+        weights (Batch 7's numbers stand on them). Detached weights
+        belong to the two-pass comparator form, whose retained graph
+        cannot carry live weights; that composition FAILED in Batch 8
+        (0.1203) and is not what ships here.
+        """
+        weights = torch.softmax(-scores / self.softmin_temp, dim=-1)
         return (weights * scores).sum(dim=-1)
 
     def _j(self, a, b):
@@ -422,15 +440,11 @@ class JointPairErrorCritic(nn.Module):
         return self._pool(self.enc(x).squeeze(-1))
 
     def forward(self, coordinates):
-        # Both antisymmetric passes run in ONE encoder call, so they see
-        # the same spectral-normed weights (spectral norm's power
-        # iteration updates its vectors on every training-mode forward;
-        # two calls would drift apart and break the exact zero).
-        pos = self._positions(coordinates)
-        zero = torch.zeros_like(pos)
-        fwd = torch.cat((pos, zero, zero), dim=-1)
-        rev = torch.cat((zero, pos, zero), dim=-1)
-        scores = self.enc(torch.cat((fwd, rev), dim=0)).squeeze(-1)
-        s_fwd, s_rev = scores.chunk(2, dim=0)
-        score = 0.5 * (self._pool(s_fwd) - self._pool(s_rev))
-        return bound_score(score, self.score_bound)
+        # Single pass, exactly as crowned: J([x, 0, 0]) per position,
+        # soft-min pooled. No antisymmetrization — Batch 8 showed
+        # soft-min does not stack on the comparator form (0.1203 vs
+        # 0.1033), so the same-side reference here is learned, not
+        # constructed, and score(0) is a learned constant, not an
+        # exact zero.
+        zero = torch.zeros_like(coordinates)
+        return bound_score(self._j(coordinates, zero), self.score_bound)
