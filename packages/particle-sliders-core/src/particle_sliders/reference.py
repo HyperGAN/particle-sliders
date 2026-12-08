@@ -260,6 +260,50 @@ class GlobalMixErrorCritic(nn.Module):
         peak = self.out_norm(tokens.amax(dim=1))
         return bound_score(self.head(torch.cat((mean, peak), dim=-1)).squeeze(-1), self.score_bound)
 
+class _FixedSpectralLinear(nn.Linear):
+    """Linear layer with a FIXED, stateless spectral-norm slope budget.
+
+    Stock ``nn.utils.spectral_norm`` keeps power-iteration vectors as
+    buffers and updates them on every training-mode forward, which
+    makes the layer's function depend on how many times it has been
+    called. That breaks products that rely on the critic being a pure
+    function of its parameters (anima's microbatch-parity contract:
+    the same update split differently must give the same step). Here
+    the iteration restarts from a deterministic seed vector stored at
+    construction and runs to near-convergence on every forward, so
+    the normalized weight is a deterministic function of the weight
+    alone: ``W / sigma(W)`` with ``sigma`` the Rayleigh quotient of
+    the converged pair, treated as a constant direction (no gradient
+    through the iteration, exactly like stock spectral norm).
+    """
+
+    def __init__(self, in_features, out_features, *, power_iterations=20):
+        super().__init__(in_features, out_features)
+        generator = torch.Generator().manual_seed(in_features * 1000003 + out_features * 9176 + 11)
+        seed = torch.randn(out_features, generator=generator)
+        self.register_buffer("sn_seed", seed / seed.norm())
+        self.power_iterations = int(power_iterations)
+
+    def spectral_sigma(self):
+        weight = self.weight.detach()
+        u = self.sn_seed
+        v = torch.zeros_like(self.weight[0])
+        for _ in range(self.power_iterations):
+            v = F.normalize(weight.t() @ u, dim=0)
+            u = F.normalize(weight @ v, dim=0)
+        return float(u @ (weight @ v))
+
+    def forward(self, input):
+        weight = self.weight
+        with torch.no_grad():
+            u = self.sn_seed
+            v = torch.zeros_like(weight[0])
+            for _ in range(self.power_iterations):
+                v = F.normalize(weight.t() @ u, dim=0)
+                u = F.normalize(weight @ v, dim=0)
+        sigma = u @ (weight @ v)
+        return F.linear(input, weight / sigma.clamp_min(1e-12), self.bias)
+
 class JointPairErrorCritic(nn.Module):
     """Single joint pair critic over a residual field (leaderboard winner).
 
@@ -343,11 +387,10 @@ class JointPairErrorCritic(nn.Module):
         self.softmin_temp = float(softmin_temp)
         if self.softmin_temp <= 0:
             raise ValueError('softmin_temp must be positive')
-        sn = nn.utils.spectral_norm
-        layers = [sn(nn.Linear(3 * self.position_dim, width)), nn.GELU()]
+        layers = [_FixedSpectralLinear(3 * self.position_dim, width), nn.GELU()]
         for _ in range(depth - 1):
-            layers += [sn(nn.Linear(width, width)), nn.GELU()]
-        layers.append(sn(nn.Linear(width, 1)))
+            layers += [_FixedSpectralLinear(width, width), nn.GELU()]
+        layers.append(_FixedSpectralLinear(width, 1))
         self.enc = nn.Sequential(*layers)
         self.score_bound = float(
             REFERENCE.get('critic_score_bound') if score_bound is None else score_bound
