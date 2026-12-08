@@ -47,16 +47,26 @@ def test_fixed_spectral_norm_on_every_encoder_linear():
     critic = _critic()
     linears = [m for m in critic.enc if isinstance(m, nn.Linear)]
     assert len(linears) == 3  # depth 2: input, hidden, head
+    # The slope budget is the fixed 1.0 per layer, never a learned gain:
+    # the effective (normalized) weight's top singular value is ~1.
     for linear in linears:
-        assert hasattr(linear, "weight_orig") or hasattr(linear, "weight_g")
-    # Power iteration converges over forwards; the budget it converges
-    # to is the fixed 1.0 per layer, never a learned gain.
-    with torch.no_grad():
-        for _ in range(100):
-            critic(torch.randn(4, 128))
-    for linear in linears:
-        top = torch.linalg.svdvals(linear.weight.float()).max()
+        effective = linear.weight.detach() / linear.spectral_sigma()
+        top = torch.linalg.svdvals(effective.float()).max()
         assert top <= 1.0 + 0.02
+
+
+def test_critic_is_a_pure_function_of_its_parameters():
+    # Stock spectral norm updates its power-iteration buffers on every
+    # training forward, so the critic's function drifts with call count
+    # and microbatch splits stop being equivalent. The fixed form must
+    # not: same parameters + same input = same score, any call count.
+    critic = _critic()
+    critic.train()
+    x = torch.randn(4, 128)
+    first = critic(x)
+    for _ in range(5):
+        critic(torch.randn(7, 128))
+    assert torch.equal(critic(x), first)
 
 
 def test_gradient_flows_to_every_position_and_double_backprops():
