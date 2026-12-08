@@ -259,3 +259,135 @@ class GlobalMixErrorCritic(nn.Module):
         mean = self.out_norm(tokens.mean(dim=1))
         peak = self.out_norm(tokens.amax(dim=1))
         return bound_score(self.head(torch.cat((mean, peak), dim=-1)).squeeze(-1), self.score_bound)
+
+class JointPairErrorCritic(nn.Module):
+    """Single joint pair critic over a residual field (leaderboard winner).
+
+    Port of the paired-toy winner (particle-sliders leaderboard lane,
+    RECIPE.md "THE DEFAULT", 2026-12-08: antisymmetrized joint critic
+    with soft-min pooling, P-v7 paired_mse 0.1033; memory-visible form
+    P-v6 0.1029 / memory 0.0122). One spectral-normed encoder ``J``
+    sees a whole pair per position — ``[candidate, target, neutral]``
+    concatenated — and grades the match internally. It is NOT the
+    legacy two-pass scalar difference ``psi([cand, n]) - psi([target,
+    n])``, and NOT a global mix over the flattened field (the global
+    view was catastrophic in the toy, 0.3786, B-16: per-position
+    resolution is load-bearing).
+
+    Residual-interface translation. The product game hands the critic
+    only a residual sample: the real sample is common Gaussian noise
+    and the fake sample is that same noise plus the normalized paired
+    error. In residual coordinates the target is the zero field, and
+    the neutral (the baseline both sides are measured from) is also
+    the zero field, so per position ``J`` receives ``[x, 0, 0]`` on
+    the forward pass and ``[0, x, 0]`` on the swapped pass:
+
+        score(x) = bound( 0.5 * (J(x, 0) - J(0, x)) )
+
+    Antisymmetrization is therefore doubly load-bearing here: it
+    constructs the exact zero-at-match property (``score(0) == 0``,
+    odd under pair swap — the single-pass joint form lost in the toy,
+    0.1164 vs 0.1117 control, law L22), and it is what puts the
+    candidate into the target slot at all — in a single pass those
+    slots would only ever see the constant zero field and stay dead.
+
+    Pooling is soft-min over positions (temperature 0.5, the Batch 7
+    form): worst positions dominate instead of being averaged away.
+    Pooling weights are detached, per the Batch 8 smoke catch: with
+    live weights the two-pass construction hits the stock engine's
+    retained-graph in-place Exp failure; gradient flows through the
+    per-position scores linearly and the emphasis is a statistic of
+    the current pass.
+
+    The slope budget is FIXED spectral norm on every encoder linear
+    (law L20: learned/flexible slope budgets collapse — snscale
+    0.3574, softband 0.2699 vs the fixed-SN class). The score bound is
+    the same odd ``bound * tanh(score / bound)`` used by the gmix
+    critic, so antisymmetry and zero-at-match survive bounding.
+
+    Memory visibility (P-v6): when the field carries a trailing
+    memory channel (``memory_dim`` > 0), those coordinates form their
+    own positions and are scored by the same encoder — the critic
+    always sees the full field it is handed, never a response-only
+    slice. A critic-blind memory head is actively corrupted by the
+    response gradient in the toy (memory_paired_mse 1.3337 blind vs
+    0.0122 visible, B-11/L16).
+    """
+
+    def __init__(self, targets, *, position_dim=None, width=None, depth=None,
+                 softmin_temp=0.5, memory_dim=0, neutrals=None, score_bound=None):
+        super().__init__()
+        register_paired_error_norm(self, targets, neutrals)
+        dim = int(targets.shape[1])
+        width = int(128 if width is None else width)
+        depth = int(2 if depth is None else depth)
+        if width < 1 or depth < 1:
+            raise ValueError('width/depth must be positive')
+        position_dim = int(64 if position_dim is None else position_dim)
+        if position_dim < 1:
+            raise ValueError('position_dim must be positive')
+        # A field that does not split into position_dim chunks is one
+        # position (small/toy fields keep working); never guess a split
+        # that would scramble coordinates.
+        self.position_dim = position_dim if dim % position_dim == 0 else dim
+        self.positions = dim // self.position_dim
+        memory_dim = int(memory_dim)
+        if memory_dim < 0 or memory_dim > dim:
+            raise ValueError('memory_dim must lie inside the field')
+        if memory_dim and memory_dim % self.position_dim != 0:
+            raise ValueError('memory_dim must cover whole positions')
+        self.memory_dim = memory_dim
+        self.memory_positions = memory_dim // self.position_dim if memory_dim else 0
+        self.width = width
+        self.depth = depth
+        self.softmin_temp = float(softmin_temp)
+        if self.softmin_temp <= 0:
+            raise ValueError('softmin_temp must be positive')
+        sn = nn.utils.spectral_norm
+        layers = [sn(nn.Linear(3 * self.position_dim, width)), nn.GELU()]
+        for _ in range(depth - 1):
+            layers += [sn(nn.Linear(width, width)), nn.GELU()]
+        layers.append(sn(nn.Linear(width, 1)))
+        self.enc = nn.Sequential(*layers)
+        self.score_bound = float(
+            REFERENCE.get('critic_score_bound') if score_bound is None else score_bound
+        )
+
+    def normalize(self, value):
+        return (value - self.target_mean) / self.target_std
+
+    def _positions(self, value):
+        if value.ndim == 3:
+            if value.shape[-1] != self.position_dim:
+                raise ValueError('position width does not match this critic')
+            return value
+        if value.ndim != 2 or value.shape[-1] % self.position_dim != 0:
+            raise ValueError('expected a flat field splitting into positions')
+        return value.view(value.shape[0], -1, self.position_dim)
+
+    def _pool(self, scores):
+        """Detached-weight soft-min pooling over positions."""
+        weights = torch.softmax(-scores.detach() / self.softmin_temp, dim=-1)
+        return (weights * scores).sum(dim=-1)
+
+    def _j(self, a, b):
+        """Soft-min pooled joint score of ordered pair (a, b) per position."""
+        a_pos = self._positions(a)
+        b_pos = self._positions(b)
+        neutral = torch.zeros_like(a_pos)
+        x = torch.cat((a_pos, b_pos, neutral), dim=-1)
+        return self._pool(self.enc(x).squeeze(-1))
+
+    def forward(self, coordinates):
+        # Both antisymmetric passes run in ONE encoder call, so they see
+        # the same spectral-normed weights (spectral norm's power
+        # iteration updates its vectors on every training-mode forward;
+        # two calls would drift apart and break the exact zero).
+        pos = self._positions(coordinates)
+        zero = torch.zeros_like(pos)
+        fwd = torch.cat((pos, zero, zero), dim=-1)
+        rev = torch.cat((zero, pos, zero), dim=-1)
+        scores = self.enc(torch.cat((fwd, rev), dim=0)).squeeze(-1)
+        s_fwd, s_rev = scores.chunk(2, dim=0)
+        score = 0.5 * (self._pool(s_fwd) - self._pool(s_rev))
+        return bound_score(score, self.score_bound)
