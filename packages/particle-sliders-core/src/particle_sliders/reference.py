@@ -259,3 +259,192 @@ class GlobalMixErrorCritic(nn.Module):
         mean = self.out_norm(tokens.mean(dim=1))
         peak = self.out_norm(tokens.amax(dim=1))
         return bound_score(self.head(torch.cat((mean, peak), dim=-1)).squeeze(-1), self.score_bound)
+
+class _FixedSpectralLinear(nn.Linear):
+    """Linear layer with a FIXED, stateless spectral-norm slope budget.
+
+    Stock ``nn.utils.spectral_norm`` keeps power-iteration vectors as
+    buffers and updates them on every training-mode forward, which
+    makes the layer's function depend on how many times it has been
+    called. That breaks products that rely on the critic being a pure
+    function of its parameters (anima's microbatch-parity contract:
+    the same update split differently must give the same step). Here
+    the iteration restarts from a deterministic seed vector stored at
+    construction and runs to near-convergence on every forward, so
+    the normalized weight is a deterministic function of the weight
+    alone: ``W / sigma(W)`` with ``sigma`` the Rayleigh quotient of
+    the converged pair, treated as a constant direction (no gradient
+    through the iteration, exactly like stock spectral norm).
+    """
+
+    def __init__(self, in_features, out_features, *, power_iterations=20):
+        super().__init__(in_features, out_features)
+        generator = torch.Generator().manual_seed(in_features * 1000003 + out_features * 9176 + 11)
+        seed = torch.randn(out_features, generator=generator)
+        self.register_buffer("sn_seed", seed / seed.norm())
+        self.power_iterations = int(power_iterations)
+
+    def spectral_sigma(self):
+        weight = self.weight.detach()
+        u = self.sn_seed
+        v = torch.zeros_like(self.weight[0])
+        for _ in range(self.power_iterations):
+            v = F.normalize(weight.t() @ u, dim=0)
+            u = F.normalize(weight @ v, dim=0)
+        return float(u @ (weight @ v))
+
+    def forward(self, input):
+        weight = self.weight
+        with torch.no_grad():
+            u = self.sn_seed
+            v = torch.zeros_like(weight[0])
+            for _ in range(self.power_iterations):
+                v = F.normalize(weight.t() @ u, dim=0)
+                u = F.normalize(weight @ v, dim=0)
+        sigma = u @ (weight @ v)
+        return F.linear(input, weight / sigma.clamp_min(1e-12), self.bias)
+
+class JointPairErrorCritic(nn.Module):
+    """Single joint pair critic over a residual field (leaderboard winner).
+
+    Port of the paired-toy winner (particle-sliders leaderboard lane,
+    RECIPE.md "THE DEFAULT", 2026-12-08): the SINGLE-PASS joint critic
+    with soft-min pooling — harness method
+    ``pairform-archg-s015-default``, class
+    ``PairedFormJointSoftMinCritic``, P-v7 paired_mse 0.1033. One
+    spectral-normed encoder ``J`` sees a whole pair per position —
+    ``[candidate, target, neutral]`` concatenated — and grades the
+    match internally; per-position scores are pooled by soft-min
+    (temperature 0.5, live weights). It is NOT the legacy two-pass
+    scalar difference ``psi([cand, n]) - psi([target, n])``, NOT the
+    antisymmetrized comparator, and NOT a global mix over the
+    flattened field (the global view was catastrophic in the toy,
+    0.3786, B-16: per-position resolution is load-bearing).
+
+    Construction history, because the names mislead: RECIPE's prose
+    calls P-v7 "antisymmetrized", but the class that produced 0.1033
+    is single-pass. Batch 8 then tested the literal composition —
+    antisymmetrized comparator with soft-min pooling — and it FAILED
+    (0.1203 vs parents 0.1067/0.1033): soft-min stacks on the
+    single-pass joint form, not on the comparator. The first core
+    port (same day) implemented the comparator+softmin composition
+    from the prose label; this class is the corrected construction,
+    verified against the toy code. In the single-pass form the
+    same-side reference (candidate = target) is learned, not
+    constructed: ``score(0)`` is a learned constant, not an exact
+    zero. The comparator with MEAN pooling (0.1067) remains a
+    legitimate non-default variant, but it is not this critic.
+
+    Residual-interface translation. The product game hands the critic
+    only a residual sample: the real sample is common Gaussian noise
+    and the fake sample is that same noise plus the normalized paired
+    error. In residual coordinates the target is the zero field, and
+    the neutral (the baseline both sides are measured from) is also
+    the zero field, so per position ``J`` receives ``[x, 0, 0]``:
+
+        score(x) = bound( softmin_pool( J([x, 0, 0]) ) )
+
+    The target/neutral input slots are therefore constant in this
+    interface — the pair was pre-collapsed into the residual by the
+    host. The encoder keeps its full pair structure so the same class
+    serves pair-fed hosts unchanged; what carries over to products is
+    the winning machinery: per-position joint encoding, soft-min
+    pooling, fixed slope budget, critic-visible memory.
+
+    The slope budget is FIXED spectral norm on every encoder linear
+    (law L20: learned/flexible slope budgets collapse — snscale
+    0.3574, softband 0.2699 vs the fixed-SN class), in the stateless
+    form of ``_FixedSpectralLinear`` so the critic stays a pure
+    function of its parameters. The score bound is the same
+    ``bound * tanh(score / bound)`` used by the gmix critic.
+
+    Memory (P-v8, the Batch 8 memory default): when the field carries
+    a trailing memory channel (``memory_dim`` > 0), those coordinates
+    form their own positions and are scored by the same encoder and
+    pooled in the SAME soft-min as the response positions — the
+    softmin-memvis composition (paired 0.1037, memory 0.0087 vs
+    P-v6's 0.0122). A critic-blind memory head is actively corrupted
+    by the response gradient in the toy (memory_paired_mse 1.3337
+    blind vs 0.0122 visible, B-11/L16).
+    """
+
+    def __init__(self, targets, *, position_dim=None, width=None, depth=None,
+                 softmin_temp=0.5, memory_dim=0, neutrals=None, score_bound=None):
+        super().__init__()
+        register_paired_error_norm(self, targets, neutrals)
+        dim = int(targets.shape[1])
+        width = int(128 if width is None else width)
+        depth = int(2 if depth is None else depth)
+        if width < 1 or depth < 1:
+            raise ValueError('width/depth must be positive')
+        position_dim = int(64 if position_dim is None else position_dim)
+        if position_dim < 1:
+            raise ValueError('position_dim must be positive')
+        # A field that does not split into position_dim chunks is one
+        # position (small/toy fields keep working); never guess a split
+        # that would scramble coordinates.
+        self.position_dim = position_dim if dim % position_dim == 0 else dim
+        self.positions = dim // self.position_dim
+        memory_dim = int(memory_dim)
+        if memory_dim < 0 or memory_dim > dim:
+            raise ValueError('memory_dim must lie inside the field')
+        if memory_dim and memory_dim % self.position_dim != 0:
+            raise ValueError('memory_dim must cover whole positions')
+        self.memory_dim = memory_dim
+        self.memory_positions = memory_dim // self.position_dim if memory_dim else 0
+        self.width = width
+        self.depth = depth
+        self.softmin_temp = float(softmin_temp)
+        if self.softmin_temp <= 0:
+            raise ValueError('softmin_temp must be positive')
+        layers = [_FixedSpectralLinear(3 * self.position_dim, width), nn.GELU()]
+        for _ in range(depth - 1):
+            layers += [_FixedSpectralLinear(width, width), nn.GELU()]
+        layers.append(_FixedSpectralLinear(width, 1))
+        self.enc = nn.Sequential(*layers)
+        self.score_bound = float(
+            REFERENCE.get('critic_score_bound') if score_bound is None else score_bound
+        )
+
+    def normalize(self, value):
+        return (value - self.target_mean) / self.target_std
+
+    def _positions(self, value):
+        if value.ndim == 3:
+            if value.shape[-1] != self.position_dim:
+                raise ValueError('position width does not match this critic')
+            return value
+        if value.ndim != 2 or value.shape[-1] % self.position_dim != 0:
+            raise ValueError('expected a flat field splitting into positions')
+        return value.view(value.shape[0], -1, self.position_dim)
+
+    def _pool(self, scores):
+        """Soft-min pooling over positions with LIVE weights (P-v7 form).
+
+        The weights are the softmax of the current scores and stay in
+        the graph — the single-pass form trains clean with live
+        weights (Batch 7's numbers stand on them). Detached weights
+        belong to the two-pass comparator form, whose retained graph
+        cannot carry live weights; that composition FAILED in Batch 8
+        (0.1203) and is not what ships here.
+        """
+        weights = torch.softmax(-scores / self.softmin_temp, dim=-1)
+        return (weights * scores).sum(dim=-1)
+
+    def _j(self, a, b):
+        """Soft-min pooled joint score of ordered pair (a, b) per position."""
+        a_pos = self._positions(a)
+        b_pos = self._positions(b)
+        neutral = torch.zeros_like(a_pos)
+        x = torch.cat((a_pos, b_pos, neutral), dim=-1)
+        return self._pool(self.enc(x).squeeze(-1))
+
+    def forward(self, coordinates):
+        # Single pass, exactly as crowned: J([x, 0, 0]) per position,
+        # soft-min pooled. No antisymmetrization — Batch 8 showed
+        # soft-min does not stack on the comparator form (0.1203 vs
+        # 0.1033), so the same-side reference here is learned, not
+        # constructed, and score(0) is a learned constant, not an
+        # exact zero.
+        zero = torch.zeros_like(coordinates)
+        return bound_score(self._j(coordinates, zero), self.score_bound)
