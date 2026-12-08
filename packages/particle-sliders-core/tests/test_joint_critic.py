@@ -1,9 +1,12 @@
 """Joint pair critic: the leaderboard winner's load-bearing properties.
 
 CPU only. Every property checked here is one the toy evidence ranks:
-antisymmetrized scoring with an exact zero at match (L22), soft-min
-pooling over per-position scores (P-v7), fixed spectral-norm slope
-budget (L20), and critic-visible memory positions (P-v6 / B-11).
+single-pass joint encoding with soft-min pooling (P-v7, 0.1033),
+fixed spectral-norm slope budget (L20), and critic-visible memory
+positions pooled in the same soft-min (P-v8 / B-11). The
+antisymmetrized comparator is a different variant — and its
+composition with soft-min FAILED in Batch 8 (0.1203), so this file
+also pins that the shipped critic is NOT that composition.
 """
 import pytest
 import torch
@@ -21,26 +24,38 @@ def _critic(dim=128, **kwargs):
     return JointPairErrorCritic(targets, neutrals=neutrals, **kwargs)
 
 
-def test_exact_zero_at_match_and_bounded_scores():
+def test_bounded_scores_and_learned_reference():
     critic = _critic()
     zero = torch.zeros(4, 128)
     scores = critic(zero)
     assert scores.shape == (4,)
-    assert torch.equal(scores, torch.zeros(4))
+    # Single-pass form: the same-side reference is learned, not
+    # constructed — score(0) is a finite learned constant, and the
+    # Batch 8-failed comparator construction (which would force an
+    # exact zero) is not what ships.
+    assert torch.isfinite(scores).all()
     out = critic(torch.randn(4, 128) * 5)
     assert torch.isfinite(out).all()
     assert out.abs().max() <= critic.score_bound
 
 
-def test_antisymmetry_is_constructed_not_learned():
+def test_single_pass_construction_not_comparator():
     critic = _critic()
     critic.eval()  # fixed spectral-norm weights across separate calls
     x = torch.randn(3, 128)
     zero = torch.zeros_like(x)
-    manual = 0.5 * (critic._j(x, zero) - critic._j(zero, x))
     from particle_sliders.reference import bound_score
 
-    assert torch.allclose(critic(x), bound_score(manual, critic.score_bound))
+    # Exactly one pass: bound(softmin_pool(J([x, 0, 0]))), live weights.
+    pos = critic._positions(x)
+    s = critic.enc(torch.cat((pos, torch.zeros_like(pos),
+                              torch.zeros_like(pos)), dim=-1)).squeeze(-1)
+    w = torch.softmax(-s / critic.softmin_temp, dim=-1)
+    manual = bound_score((w * s).sum(dim=-1), critic.score_bound)
+    assert torch.allclose(critic(x), manual)
+    # And not the failed comparator+softmin composition.
+    comparator = 0.5 * (critic._j(x, zero) - critic._j(zero, x))
+    assert not torch.allclose(critic(x), bound_score(comparator, critic.score_bound))
 
 
 def test_fixed_spectral_norm_on_every_encoder_linear():
@@ -112,7 +127,9 @@ def test_softmin_emphasizes_the_worst_position():
         torch.cat((critic._positions(x), critic._positions(zero),
                    torch.zeros_like(critic._positions(x))), dim=-1)
     ).squeeze(-1)
-    weights = torch.softmax(-per_position.detach() / critic.softmin_temp, dim=-1)
+    # P-v7 keeps the pooling weights LIVE (in-graph); the detached form
+    # belongs to the failed two-pass composition.
+    weights = torch.softmax(-per_position / critic.softmin_temp, dim=-1)
     assert torch.allclose(critic._j(x, zero), (weights * per_position).sum(-1))
     assert weights.max() > 1.0 / per_position.shape[-1]
 

@@ -8,10 +8,11 @@ Two architectures are stamped here:
 
 * ``joint`` — the current winner (particle-sliders leaderboard lane,
   2026-12-08): routed particles and a single JOINT pair critic
-  (``JointPairErrorCritic``): antisymmetrized pair scoring anchored at
-  the zero-error reference, per-position structure over the residual
-  field, soft-min pooling, fixed spectral-norm slope budget, and
-  critic-visible memory positions. See ``particle_joint_1600_v1``.
+  (``JointPairErrorCritic``): single-pass joint pair encoding with
+  per-position structure over the residual field, soft-min pooling,
+  fixed spectral-norm slope budget, and critic-visible memory
+  positions pooled in the same soft-min. See
+  ``particle_joint_1600_v1``.
 * ``gmix`` — the legacy architecture: routed particles and a
   global-mix critic (``GlobalMixErrorCritic``). It stays fully
   available; legacy checkpoints restore with their original gmix
@@ -62,16 +63,21 @@ RESEARCH_EXAM_IS_PROPOSE_ONLY = True
 
 # Winning architecture (leaderboard lane, crowned 2026-12-08). The critic
 # change is architecture-level, not a parameter overlay: a single joint
-# pair critic replaces the global mix. Load-bearing properties, in the
-# order the toy evidence ranks them: (1) antisymmetrized scoring, score
-# exactly 0 at an exact match (single-pass joint lost, 0.1164 vs the
-# 0.1117 scalar-difference control; antisymmetrized joint won, 0.1067 —
-# law L22); (2) soft-min pooling over positions, temperature 0.5
-# (0.1033, P-v7 — per-position resolution is load-bearing, the global
-# view scored 0.3786, B-16); (3) critic-visible memory positions when
-# the field carries a memory channel (joint-memvis, P-v6: paired
-# 0.1029 / memory 0.0122); (4) fixed spectral-norm slope budget on the
-# pair encoder (learned/flexible slope collapses — law L20).
+# pair critic replaces the global mix. The crowned construction is the
+# SINGLE-PASS joint critic with soft-min pooling (P-v7, 0.1033, harness
+# method pairform-archg-s015-default, class PairedFormJointSoftMinCritic).
+# Load-bearing properties: (1) per-position joint encoding (the global
+# view scored 0.3786, B-16); (2) soft-min pooling over positions,
+# temperature 0.5, live weights (mean pooling on the same base: the
+# antisymmetrized comparator's 0.1067; single-pass with mean: 0.1164);
+# (3) critic-visible memory positions pooled in the same soft-min
+# (softmin-memvis, P-v8: paired 0.1037 / memory 0.0087, Batch 8);
+# (4) fixed spectral-norm slope budget on the pair encoder
+# (learned/flexible slope collapses — law L20). WARNING: soft-min does
+# NOT stack on the antisymmetrized comparator — that composition
+# FAILED in Batch 8 (0.1203). RECIPE's prose calls P-v7
+# "antisymmetrized"; the class that produced the number is
+# single-pass, and this stamp follows the class.
 JOINT_ARCHITECTURE_ID = "joint"
 JOINT_ARCHITECTURE_FAMILY = "particle-joint"
 _JOINT_ARCHITECTURE_SPEC = {
@@ -93,10 +99,11 @@ JOINT_WINNER_SOURCE = (
     "harness method pairform-archg-s015-default"
 )
 JOINT_WINNER_GATE = (
-    "paired toy, frozen protocol, 3-seed means: antisymmetrized joint + "
-    "soft-min 0.1033 (P-v7); joint-memvis 0.1029 / memory 0.0122 (P-v6); "
-    "single-pass joint 0.1164, scalar-difference control 0.1117 and "
-    "global view 0.3786 refuted"
+    "paired toy, frozen protocol, 3-seed means: single-pass joint + "
+    "soft-min 0.1033 (P-v7); softmin-memvis paired 0.1037 / memory "
+    "0.0087 (P-v8, Batch 8); comparator+softmin 0.1203 FAILED (Batch 8); "
+    "antisymmetrized comparator (mean) 0.1067, single-pass mean 0.1164, "
+    "scalar-difference control 0.1117 and global view 0.3786 refuted"
 )
 
 WINNER_SOURCE = "https://github.com/255BITS/ParticleGAN/pull/38"
@@ -576,8 +583,8 @@ def particlegan_get_recipe(name="gan", *, optimizer_dense_profile="auto", **over
 
 # ---------------------------------------------------------------------------
 # Current winner. The leaderboard lane crowned the joint pair critic on
-# 2026-12-08 (RECIPE.md "THE DEFAULT": antisymmetrized joint + soft-min,
-# P-v7 0.1033; joint-memvis P-v6 for memory fields). This supersedes the
+# 2026-12-08 (RECIPE.md "THE DEFAULT": single-pass joint + soft-min,
+# P-v7 0.1033; softmin-memvis P-v8 for memory fields). This supersedes the
 # provisional gmix overlay, which remains available as
 # ``gmix_formulation()`` for legacy checkpoints. The export's ``.id``
 # must equal CURRENT_FORMULATION_ID, and its parameters must not restate
