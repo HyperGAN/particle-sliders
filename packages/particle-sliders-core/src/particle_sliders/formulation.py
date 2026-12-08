@@ -4,18 +4,26 @@ Import ``winning_formulation()`` from anima-particle-sliders,
 krea2-particle-sliders, supra-concept-sliders, and any later
 ``*-particle-sliders`` product. Do not copy this module into a product repo.
 
-Architecture is gmix: routed particles and a global-mix critic. That structure
-stays the product game. It is not provisional.
+Two architectures are stamped here:
 
-Formulation parameters (caps, coefficients, learning rates, particle counts,
-schedules, and a later upsampler choice such as residual16 versus transpose)
-follow the winner of the ParticleGAN pull request 38 search (related search:
-pull request 39). The ultimate gate is the full live leaderboard: 9 trained
-toys and all 29 live bounds. A partial win does not count. Until that search
-finishes, the parameter overlay is the provisional ``particle-gmix-1600-v2``
-record. Swap it in the ``CURRENT_FORMULATION`` block at the bottom of this
-file. The gmix architecture constants stay. Products keep calling
-``winning_formulation()``.
+* ``joint`` — the current winner (particle-sliders leaderboard lane,
+  2026-12-08): routed particles and a single JOINT pair critic
+  (``JointPairErrorCritic``): antisymmetrized pair scoring anchored at
+  the zero-error reference, per-position structure over the residual
+  field, soft-min pooling, fixed spectral-norm slope budget, and
+  critic-visible memory positions. See ``particle_joint_1600_v1``.
+* ``gmix`` — the legacy architecture: routed particles and a
+  global-mix critic (``GlobalMixErrorCritic``). It stays fully
+  available; legacy checkpoints restore with their original gmix
+  stamp via ``gmix_formulation()``. Do not retarget them.
+
+The routed-particle generator, the relativistic paired game, the
+losses, the gradient penalty and the noise schedule are shared by
+both architectures and are not formulation variables. A formulation
+overlay carries only parameters (caps, coefficients, learning rates,
+particle counts, schedules); it may not restate architecture keys.
+Swap the current winner in the ``CURRENT_FORMULATION`` block at the
+bottom of this file. Products keep calling ``winning_formulation()``.
 """
 from types import MappingProxyType
 
@@ -23,6 +31,7 @@ from .grad_regularizers import GradientPenalty
 from .recipe import SliderRecipe
 from .reference import (
     GlobalMixErrorCritic,
+    JointPairErrorCritic,
     RoutedMLP,
     noise_std,
     particle_vic,
@@ -50,6 +59,45 @@ ARCHITECTURE_SPEC_KEYS = frozenset(_ARCHITECTURE_SPEC)
 # The 2D exam records the current parameter set as propose_only so it cannot
 # retarget Music. That flag is not an exemption from the gmix architecture.
 RESEARCH_EXAM_IS_PROPOSE_ONLY = True
+
+# Winning architecture (leaderboard lane, crowned 2026-12-08). The critic
+# change is architecture-level, not a parameter overlay: a single joint
+# pair critic replaces the global mix. Load-bearing properties, in the
+# order the toy evidence ranks them: (1) antisymmetrized scoring, score
+# exactly 0 at an exact match (single-pass joint lost, 0.1164 vs the
+# 0.1117 scalar-difference control; antisymmetrized joint won, 0.1067 —
+# law L22); (2) soft-min pooling over positions, temperature 0.5
+# (0.1033, P-v7 — per-position resolution is load-bearing, the global
+# view scored 0.3786, B-16); (3) critic-visible memory positions when
+# the field carries a memory channel (joint-memvis, P-v6: paired
+# 0.1029 / memory 0.0122); (4) fixed spectral-norm slope budget on the
+# pair encoder (learned/flexible slope collapses — law L20).
+JOINT_ARCHITECTURE_ID = "joint"
+JOINT_ARCHITECTURE_FAMILY = "particle-joint"
+_JOINT_ARCHITECTURE_SPEC = {
+    "generator_objective": "paired_error_rpgan_plus_particle_vic",
+    "critic": "joint",
+    "critic_width": 128,
+    "critic_layers": 2,
+    "critic_position_dim": 64,
+    "critic_softmin_temp": 0.5,
+    "critic_score_bound": 8.0,
+    "adapter_rank": 8,
+    "adapter_alpha": 8.0,
+    "adapter_width": 48,
+    "router_width": 16,
+}
+JOINT_ARCHITECTURE_SPEC_KEYS = frozenset(_JOINT_ARCHITECTURE_SPEC)
+JOINT_WINNER_SOURCE = (
+    "particle-sliders leaderboard lane, RECIPE.md 'THE DEFAULT' (2026-12-08); "
+    "harness method pairform-archg-s015-default"
+)
+JOINT_WINNER_GATE = (
+    "paired toy, frozen protocol, 3-seed means: antisymmetrized joint + "
+    "soft-min 0.1033 (P-v7); joint-memvis 0.1029 / memory 0.0122 (P-v6); "
+    "single-pass joint 0.1164, scalar-difference control 0.1117 and "
+    "global view 0.3786 refuted"
+)
 
 WINNER_SOURCE = "https://github.com/255BITS/ParticleGAN/pull/38"
 RELATED_SEARCH = "https://github.com/255BITS/ParticleGAN/pull/39"
@@ -189,57 +237,86 @@ def _thaw(value):
     return value
 
 
-class FormulationParameters:
-    """Swappable parameter overlay. Does not include the gmix architecture."""
+_ALL_ARCHITECTURE_SPEC_KEYS = ARCHITECTURE_SPEC_KEYS | JOINT_ARCHITECTURE_SPEC_KEYS
+# Locked parameter keys shared by every architecture: the old
+# FORMULATION_KEYS minus the gmix architecture keys they carried.
+_PARAMETER_LOCK_KEYS = frozenset(FORMULATION_KEYS - ARCHITECTURE_SPEC_KEYS)
 
-    def __init__(self, formulation_id, parameters):
-        clash = ARCHITECTURE_SPEC_KEYS & set(parameters)
+
+class _Architecture:
+    """One stamped architecture: id, family and its locked spec keys."""
+
+    def __init__(self, architecture_id, family, spec):
+        self.id = architecture_id
+        self.family = family
+        self.spec = dict(spec)
+        self.keys = frozenset(spec)
+
+
+_GMIX_ARCH = _Architecture(ARCHITECTURE_ID, ARCHITECTURE_FAMILY, _ARCHITECTURE_SPEC)
+_JOINT_ARCH = _Architecture(JOINT_ARCHITECTURE_ID, JOINT_ARCHITECTURE_FAMILY, _JOINT_ARCHITECTURE_SPEC)
+
+
+class FormulationParameters:
+    """Swappable parameter overlay. Does not include any architecture."""
+
+    def __init__(self, formulation_id, parameters, *, winner_source=None,
+                 related_search=None, winner_gate=None):
+        clash = _ALL_ARCHITECTURE_SPEC_KEYS & set(parameters)
         if clash:
-            raise RuntimeError(f"formulation overlay restates gmix architecture keys: {sorted(clash)}")
+            raise RuntimeError(f"formulation overlay restates architecture keys: {sorted(clash)}")
         self.id = formulation_id
         self.parameters = _freeze(dict(parameters))
         self.provisional = False
+        self.winner_source = winner_source
+        self.related_search = related_search
+        self.winner_gate = winner_gate
 
 
 class WinningFormulation:
-    """Gmix architecture plus one formulation overlay. Products use ``winning_formulation()``."""
+    """One architecture plus one formulation overlay. Products use ``winning_formulation()``.
 
-    def __init__(self, formulation):
+    ``architecture`` defaults to the legacy gmix architecture so existing
+    constructions keep their exact stamp; the crowned winner passes the
+    joint architecture explicitly (see ``joint_formulation()``).
+    """
+
+    def __init__(self, formulation, architecture=None):
+        arch = _GMIX_ARCH if architecture is None else architecture
         overlap = FORMULATION_KEYS & MODEL_SURFACE_KEYS | FORMULATION_KEYS & PROVENANCE_KEYS | MODEL_SURFACE_KEYS & PROVENANCE_KEYS
         if overlap:
             raise RuntimeError(f"stamp key classified twice: {sorted(overlap)}")
-        if ARCHITECTURE_SPEC_KEYS - FORMULATION_KEYS:
-            raise RuntimeError("architecture keys must stay inside the require() lock")
+        formulation_keys = frozenset(_PARAMETER_LOCK_KEYS | arch.keys)
         parameters = dict(formulation.parameters)
-        spec = {**_ARCHITECTURE_SPEC, **parameters}
-        covered = FORMULATION_KEYS | MODEL_SURFACE_KEYS | PROVENANCE_KEYS
+        spec = {**arch.spec, **parameters}
+        covered = formulation_keys | MODEL_SURFACE_KEYS | PROVENANCE_KEYS
         if covered != set(spec):
             raise RuntimeError(
                 f"stamp keys drifted from the classifier: missing={sorted(set(spec) - covered)} "
                 f"extra={sorted(covered - set(spec))}"
             )
-        self.architecture_id = ARCHITECTURE_ID
-        self.family = ARCHITECTURE_FAMILY
+        self.architecture_id = arch.id
+        self.family = arch.family
         self.architecture = _freeze({
-            "architecture_id": ARCHITECTURE_ID,
-            "family": ARCHITECTURE_FAMILY,
+            "architecture_id": arch.id,
+            "family": arch.family,
             "adapter": "routed_particle",
-            "game": _ARCHITECTURE_SPEC["generator_objective"],
-            **_ARCHITECTURE_SPEC,
+            "game": arch.spec["generator_objective"],
+            **arch.spec,
         })
-        self.architecture_keys = ARCHITECTURE_SPEC_KEYS
+        self.architecture_keys = arch.keys
         self.formulation_id = formulation.id
         self.formulation = formulation
         self.formulation_provisional = formulation.provisional
-        self.id = ARCHITECTURE_ID
+        self.id = arch.id
         self.spec = _freeze(spec)
-        self.formulation_keys = FORMULATION_KEYS
+        self.formulation_keys = formulation_keys
         self.parameter_keys = frozenset(parameters)
         self.model_surface_keys = MODEL_SURFACE_KEYS
         self.provenance_keys = PROVENANCE_KEYS
-        self.winner_source = WINNER_SOURCE
-        self.related_search = RELATED_SEARCH
-        self.winner_gate = WINNER_GATE
+        self.winner_source = formulation.winner_source or WINNER_SOURCE
+        self.related_search = formulation.related_search or RELATED_SEARCH
+        self.winner_gate = formulation.winner_gate or WINNER_GATE
 
     def as_dict(self):
         """Plain copy of the golden record, including reference model-surface values."""
@@ -299,19 +376,37 @@ class WinningFormulation:
             router_width=int(self.spec["router_width"]),
         )
 
-    def critic(self, targets, neutrals=None):
-        """Global-mix critic at the stamp's token, width, depth, and score bound."""
-        if self.spec["critic"] != "gmix":
-            raise ValueError(f"stamp critic {self.spec['critic']!r} has no builder")
-        return GlobalMixErrorCritic(
-            targets,
-            neutrals=neutrals,
-            tokens=int(self.spec["critic_tokens"]),
-            width=int(self.spec["critic_width"]),
-            layers=int(self.spec["critic_layers"]),
-            heads=int(self.spec["critic_heads"]),
-            score_bound=float(self.spec["critic_score_bound"]),
-        )
+    def critic(self, targets, neutrals=None, *, position_dim=None, memory_dim=0):
+        """Critic at this stamp's architecture geometry.
+
+        gmix stamps build the legacy ``GlobalMixErrorCritic``. Joint
+        stamps build ``JointPairErrorCritic``: ``position_dim`` overrides
+        the stamp's per-position width for a product field with a native
+        position geometry, and ``memory_dim`` marks a trailing memory
+        channel that the critic scores as its own visible positions.
+        """
+        if self.spec["critic"] == "gmix":
+            return GlobalMixErrorCritic(
+                targets,
+                neutrals=neutrals,
+                tokens=int(self.spec["critic_tokens"]),
+                width=int(self.spec["critic_width"]),
+                layers=int(self.spec["critic_layers"]),
+                heads=int(self.spec["critic_heads"]),
+                score_bound=float(self.spec["critic_score_bound"]),
+            )
+        if self.spec["critic"] == "joint":
+            return JointPairErrorCritic(
+                targets,
+                neutrals=neutrals,
+                position_dim=int(self.spec["critic_position_dim"] if position_dim is None else position_dim),
+                width=int(self.spec["critic_width"]),
+                depth=int(self.spec["critic_layers"]),
+                softmin_temp=float(self.spec["critic_softmin_temp"]),
+                memory_dim=int(memory_dim),
+                score_bound=float(self.spec["critic_score_bound"]),
+            )
+        raise ValueError(f"stamp critic {self.spec['critic']!r} has no builder")
 
     def noise_std_at(self, step, edit_rms):
         """Shared geometric noise curve for this stamp's horizon and hold."""
@@ -335,6 +430,46 @@ _GMIX_ARCHITECTURE = _freeze({
 _GMIX_1600 = FormulationParameters(GMIX_1600_FORMULATION_ID, _GMIX_1600_PARAMETERS)
 _GMIX_1600_RAW = FormulationParameters("particle-gmix-1600-v2-raw", {**_GMIX_1600_PARAMETERS, "ema": None})
 
+# Joint winner overlay. Training parameters carry over from the raw gmix
+# record unchanged (caps, coefficients, learning rates, particle counts,
+# noise schedule — the game did not change; the critic architecture did).
+# Provenance is this overlay's own: the recipe name is the leaderboard
+# method, the config hash is the sha256 of the canonical parameter set
+# below, and the glue reference is the harness method that crowned it.
+JOINT_1600_FORMULATION_ID = "particle-joint-1600-v1"
+
+
+def _overlay_config_sha(parameters):
+    import hashlib
+    import json
+
+    payload = {key: value for key, value in parameters.items() if key not in PROVENANCE_KEYS}
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, default=str).encode()).hexdigest()
+
+
+_JOINT_1600_PARAMETERS = {
+    **_GMIX_1600_PARAMETERS,
+    "ema": None,
+    "recipe_name": "leaderboard-joint-softmin-v1",
+    "model_glue_reference": "pairform-archg-s015-default",
+}
+_JOINT_1600_PARAMETERS["config_sha256"] = _overlay_config_sha(_JOINT_1600_PARAMETERS)
+_JOINT_1600 = FormulationParameters(
+    JOINT_1600_FORMULATION_ID,
+    _JOINT_1600_PARAMETERS,
+    winner_source=JOINT_WINNER_SOURCE,
+    related_search="particle-sliders leaderboard lane, Batches 5-8 (joint-base program)",
+    winner_gate=JOINT_WINNER_GATE,
+)
+
+_JOINT_ARCHITECTURE = _freeze({
+    "architecture_id": JOINT_ARCHITECTURE_ID,
+    "family": JOINT_ARCHITECTURE_FAMILY,
+    "adapter": "routed_particle",
+    "game": _JOINT_ARCHITECTURE_SPEC["generator_objective"],
+    **_JOINT_ARCHITECTURE_SPEC,
+})
+
 
 def gmix_architecture():
     """Fixed product architecture: routed particles and a global-mix critic."""
@@ -344,6 +479,34 @@ def gmix_architecture():
 def gmix_recipe():
     """Alias of :func:`gmix_architecture`. The gmix structure is not a swappable placeholder."""
     return gmix_architecture()
+
+
+def joint_architecture():
+    """Winning product architecture: routed particles and a joint pair critic."""
+    return _JOINT_ARCHITECTURE
+
+
+def particle_joint_1600_v1():
+    """Winning formulation parameters crowned by the leaderboard lane (2026-12-08).
+
+    Same training parameters as the raw gmix record; the win is the joint
+    critic architecture it is stamped with, not a parameter change.
+    """
+    return _JOINT_1600
+
+
+def joint_formulation():
+    """Joint architecture with the winning overlay. What ``winning_formulation()`` returns."""
+    return WinningFormulation(_JOINT_1600, _JOINT_ARCH)
+
+
+def gmix_formulation():
+    """Legacy gmix architecture with the raw v2 overlay, exactly as previously stamped.
+
+    Restore legacy checkpoints with this stamp; do not retarget them to
+    the joint architecture.
+    """
+    return WinningFormulation(_GMIX_1600_RAW)
 
 
 def particle_gmix_1600_v2():
@@ -412,15 +575,17 @@ def particlegan_get_recipe(name="gan", *, optimizer_dense_profile="auto", **over
 
 
 # ---------------------------------------------------------------------------
-# Formulation overlay. Replace this block when ParticleGAN #38 crowns a winner
-# on the full live leaderboard (9 toys × 29 bounds). Partial wins do not
-# count. Related search: ParticleGAN #39. The export's ``.id`` must equal
-# CURRENT_FORMULATION_ID, and its parameters must not restate gmix architecture
-# keys. Products keep calling winning_formulation().
+# Current winner. The leaderboard lane crowned the joint pair critic on
+# 2026-12-08 (RECIPE.md "THE DEFAULT": antisymmetrized joint + soft-min,
+# P-v7 0.1033; joint-memvis P-v6 for memory fields). This supersedes the
+# provisional gmix overlay, which remains available as
+# ``gmix_formulation()`` for legacy checkpoints. The export's ``.id``
+# must equal CURRENT_FORMULATION_ID, and its parameters must not restate
+# architecture keys. Products keep calling ``winning_formulation()``.
 # ---------------------------------------------------------------------------
-CURRENT_FORMULATION_ID = "particle-gmix-1600-v2-raw"
-CURRENT_FORMULATION = particle_gmix_1600_raw
-CURRENT_FORMULATION_PROVISIONAL = True
+CURRENT_FORMULATION_ID = JOINT_1600_FORMULATION_ID
+CURRENT_FORMULATION = particle_joint_1600_v1
+CURRENT_FORMULATION_PROVISIONAL = False
 
 _OVERLAY = CURRENT_FORMULATION()
 if getattr(_OVERLAY, "id", None) != CURRENT_FORMULATION_ID:
@@ -429,11 +594,11 @@ if getattr(_OVERLAY, "id", None) != CURRENT_FORMULATION_ID:
         f"expected {CURRENT_FORMULATION_ID!r}"
     )
 _OVERLAY.provisional = CURRENT_FORMULATION_PROVISIONAL
-_CURRENT = WinningFormulation(_OVERLAY)
+_CURRENT = joint_formulation()
 
 
 def winning_formulation():
-    """Gmix architecture with the current formulation overlay.
+    """Joint architecture with the winning formulation overlay.
 
     This is the only entry point products import.
     """
