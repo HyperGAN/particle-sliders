@@ -35,14 +35,14 @@ class Host(TextModel):
         return torch.tensor([[1]])
 
 
-def native_path(folder, name, tower, seed, schedule):
+def native_path(folder, name, tower, seed, schedule, *, particlegan="0.12.0"):
     with torch.random.fork_rng(devices=[]):
         torch.manual_seed(seed)
         adapter = TextAdapter(tower)
         for b in adapter.branches:
             torch.nn.init.uniform_(b.up.weight)
     meta = dict(format=FORMAT, identity={"model": "tiny-aya"}, targets=adapter.names,
-                weights="raw", ema_decay=None, particlegan="0.12.0", schedule=schedule, alpha=2.)
+                weights="raw", ema_decay=None, particlegan=particlegan, schedule=schedule, alpha=2.)
     path = folder / f"{name}.safetensors"
     save_file(adapter.state_dict(), path, metadata={"text_vibe": json.dumps(meta)})
     return path
@@ -56,10 +56,11 @@ def pack(tmp_path, name, pairs):
     return path
 
 
-def test_signed_token_schedules_and_nested_file_survive_source_removal(tmp_path):
+@pytest.mark.parametrize("particlegan", ["0.16.2", "0.17.0"])
+def test_signed_token_schedules_and_nested_file_survive_source_removal(tmp_path, particlegan):
     tower = Tower()
     first = native_path(tmp_path, "one", tower, 11, "early")
-    second = native_path(tmp_path, "two", tower, 12, "late")
+    second = native_path(tmp_path, "two", tower, 12, "late", particlegan=particlegan)
     blend = pack(tmp_path, "blend", [(first, -1.), (second, .5)])
     nested = pack(tmp_path, "nested", [(blend, .5), (first, .25)])
     host = Host(tower, SimpleNamespace(pad_token_id=0, decode=lambda *_a, **_k:"pass"),
@@ -69,7 +70,9 @@ def test_signed_token_schedules_and_nested_file_survive_source_removal(tmp_path)
     first.unlink()
     second.unlink()
     blend.unlink()
-    assert host.load_adapter("saved", nested)["alpha"] == 1.
+    metadata = host.load_adapter("saved", nested)
+    assert metadata["alpha"] == 1.
+    assert metadata["particlegan"] == "0.17.0"
     for strength in (0., 1., -.5, 2.):
         host.reply("test", strengths={"a":-.25*strength, "b":.25*strength}, max_tokens=10)
         original = tower.responses
