@@ -75,7 +75,7 @@ contexts with a new task. It requires 16 qualifying contexts. For each kept
 pair it freezes both final-layer hidden responses at matched continuation
 tokens. Both text products use Anima's rank-eight routed attention branches,
 128 × 4 particle bank, and the same `ConditionalParticleGAN` stock EMPF
-update from ParticleGAN 0.12.0. New DOWN matrices and the particle bank receive
+update from ParticleGAN 0.16.2. New DOWN matrices and the particle bank receive
 scoped initialization. The backbone stays frozen and all UP matrices start
 at zero. The critic operates on final-token hidden vectors. Tiny Aya takes 448 updates on a 1,024-step
 optimizer schedule with seed 1 and generator, critic and particle rates of

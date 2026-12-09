@@ -51,7 +51,7 @@ def _geometry(names, model):
 
 
 def _raw_policy(meta):
-    if (meta.get("weights") != "raw" or meta.get("particlegan") != "0.12.0"
+    if (meta.get("weights") != "raw" or meta.get("particlegan") not in ("0.12.0", "0.16.2")
             or meta.get("ema_decay", False) is not None):
         raise ValueError("Incompatible RAW text particle formulation")
 
@@ -150,7 +150,7 @@ def _write(path, identity, targets, blocks):
                             xor_previous=xor_previous, uncompressed_bytes=len(raw),
                             payload_sha256=sha256(raw).hexdigest()))
     meta = dict(format=UNION_FORMAT, identity=identity, targets=targets, weights="raw",
-                ema_decay=None, particlegan="0.12.0", alpha=1.0, blocks=entries)
+                ema_decay=None, particlegan="0.16.2", alpha=1.0, blocks=entries)
     save_file(tensors, path, metadata={"text_vibe": json.dumps(meta, separators=(",", ":"))})
 
 
