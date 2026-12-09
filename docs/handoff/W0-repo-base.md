@@ -26,7 +26,7 @@ This brief is small and should finish first. It changes no files on `main`.
 
 - No change to the `particlegan` pin or core version on `main` (main already carries `particlegan==0.12.0`, core 0.15.5).
 - No action on any other PR. In particular, W0 never retargets, closes or rebases the other 119 `develop`-based PRs; R1 to R7 own 115 and A1 owns 4 (#321, #378, #383, #387).
-- ~~No ParticleGAN upgrade beyond 0.12.0. #373's body records Mikkel's 2026-11-29 ruling, relayed from Martyn, that the family holds at 0.12; 0.13 and 0.14 are out of scope.~~ **SUPERSEDED 2026-12-08 by Mikkel's direct order: the family upgrades to the latest ParticleGAN, 0.16.2, everywhere. The 0.12 hold no longer applies.**
+- ~~No ParticleGAN upgrade beyond 0.12.0. #373's body records Mikkel's 2026-11-29 ruling, relayed from Martyn, that the family holds at 0.12; 0.13 and 0.14 are out of scope.~~ **SUPERSEDED 2026-12-08 by Mikkel's direct order: the family upgrades to the latest ParticleGAN, 0.17.0, everywhere (0.16.2 was the intermediate target earlier the same evening; nothing lands on 0.16.2 as a final state). The 0.12 hold no longer applies.**
 
 ## Snapshot (2026-12-01)
 
