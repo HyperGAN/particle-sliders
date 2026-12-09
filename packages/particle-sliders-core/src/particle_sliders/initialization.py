@@ -21,10 +21,10 @@ from particlegan import init as pg_init
 __all__ = ["ComponentInitialization", "InitializationReceipt", "initialize_fresh_components"]
 
 # Initializer-source identity of the reviewed reference release (ParticleGAN
-# 0.12.0), retained as reference metadata only. It is NOT an admission gate:
+# 0.17.0), retained as reference metadata only. It is NOT an admission gate:
 # initialize_fresh_components runs against the installed release and records
 # that release's live version and initializer-source hash in the receipt.
-_REFERENCE_INIT_SHA256 = "3534ff23efa413cdf8b4125b91e0d30671d873b3e2958547d4e744b750454b9b"
+_REFERENCE_INIT_SHA256 = "251dd041951c579a82bcaa5f8c83ba1e465e89abb99a939a153f753c314dddfc"
 _MARKER = "_particle_sliders_fresh_initialization_sha256"
 _METHODS = {"keep", "deterministic_orthogonal", "sample_distributions_v1",
             "xavier_uniform_zero_bias_v1", "identity_linear_v1"}

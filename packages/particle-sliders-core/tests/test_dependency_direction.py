@@ -52,4 +52,4 @@ def test_core_distribution_does_not_depend_on_products():
     assert not any(any(name in dependency.lower() for name in forbidden) for dependency in dependencies)
     # The upstream GAN dependency is a floor, not an exact pin: the core runs
     # against any ParticleGAN release at or above the reviewed baseline.
-    assert any(dependency.lower().startswith('particlegan>=0.12.0') for dependency in dependencies)
+    assert any(dependency.lower().startswith('particlegan>=0.17.0') for dependency in dependencies)

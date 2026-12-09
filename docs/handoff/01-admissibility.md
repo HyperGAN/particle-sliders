@@ -10,7 +10,7 @@ finding with this file before anything is built from it.
 
 The shared core trains a slider by a paired residual game
 ([docs/math.md](../math.md), [CONDITIONAL-ENGINE-CONTRACT.md](../../packages/particle-sliders-core/CONDITIONAL-ENGINE-CONTRACT.md)).
-ParticleGAN (exact pin `particlegan==0.12.0`) supplies the adversarial loss, the
+ParticleGAN (exact pin `particlegan==0.17.0`) supplies the adversarial loss, the
 critic penalty, the optimizer rules and the particle regularizer. The response
 error builds the game; there is no separately minimized MSE.
 

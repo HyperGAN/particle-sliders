@@ -1,7 +1,7 @@
 # Developing the shared core
 
-Use Python 3.11+ and an environment compatible with PyTorch 2.6–2.x and exact
-`particlegan==0.11.1`. Native model dependencies belong in their
+Use Python 3.11+ and an environment compatible with PyTorch 2.13–2.x and exact
+`particlegan==0.17.0`. Native model dependencies belong in their
 [product repositories](products.md).
 
 ## Install and run tests
@@ -12,7 +12,7 @@ From the repository root:
 python -m venv .venv
 . .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -e './packages/particle-sliders-core[test,serialization]'
+python -m pip install 'particlegan==0.17.0' -e './packages/particle-sliders-core[test,serialization]'
 CUDA_VISIBLE_DEVICES='' python -m pytest
 ```
 
