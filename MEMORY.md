@@ -44,7 +44,7 @@ Sources: [the paired native game](packages/particle-sliders-core/src/particle_sl
 [lifecycle and serialization](packages/particle-sliders-core/src/particle_sliders/lifecycle.py),
 and the [original core checkout for this estimate](https://github.com/HyperGAN/particle-sliders/tree/285180ed9813f12e912bb6bce6bada00496fd19a).
 The current engine admits the
-[ParticleGAN 0.16.2 manifest](packages/particle-sliders-core/src/particle_sliders/engine_release.json).
+[ParticleGAN 0.17.0 manifest](packages/particle-sliders-core/src/particle_sliders/engine_release.json).
 The calculation above describes the recorded DualNorm arm. The Unified v17
 default requires its own measured memory estimate for a native workload.
 Fresh sessions use `ema_decay=None` and raw weights.

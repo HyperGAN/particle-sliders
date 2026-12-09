@@ -1,7 +1,7 @@
 # Scoped initialization for a new training cohort
 
 `particle_sliders.initialization.initialize_fresh_components` is an explicit
-fresh-only helper around the admitted ParticleGAN 0.16.2 public initializer APIs.
+fresh-only helper around the admitted ParticleGAN 0.17.0 public initializer APIs.
 It does not change existing constructors, optimizer formulas, default recipes,
 model-weight EMA policy, checkpoints, exports or inference. It does not adopt an
 initialization policy for every product. Product integration remains explicit.

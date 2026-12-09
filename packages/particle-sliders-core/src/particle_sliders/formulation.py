@@ -562,11 +562,11 @@ def particlegan_locked_shared():
     }
 
 
-def particlegan_get_recipe(name="gan", *, optimizer_dense_profile="auto", **overrides):
+def particlegan_get_recipe(name="gan", *, optimizer_dense_profile="auto", trainer=None, **overrides):
     """Upstream Recipe with the same shared dense policy as ConditionalParticleGAN.
 
-    Explicit default retains the original upstream solver; auto changes only the
-    dense profile where supported. Returned Recipe owns all optimizer builders.
+    Implicit product recipes retain Unified v17. Auto changes only the dense
+    profile where supported. Returned Recipe owns all optimizer builders.
     """
     from .weight_policy import require_no_weight_ema
     decay = overrides.get("ema_decay")
@@ -575,9 +575,12 @@ def particlegan_get_recipe(name="gan", *, optimizer_dense_profile="auto", **over
     if decay is None:
         overrides.pop("ema_decay", None)
     from particlegan import get_recipe
+    from .engine import DEFAULT_PRESET
     from .optimizer_policy import configure_dense_profile
 
-    recipe, _ = configure_dense_profile(get_recipe(name, **overrides), optimizer_dense_profile)
+    if trainer is None and name in ("gan", "mog", "ddgan", "ddgan_mog", "ae_gan", "vae_gan", "ae_ddgan"):
+        trainer = DEFAULT_PRESET
+    recipe, _ = configure_dense_profile(get_recipe(name, trainer=trainer, **overrides), optimizer_dense_profile)
     return recipe
 
 

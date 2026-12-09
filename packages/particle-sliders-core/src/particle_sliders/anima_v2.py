@@ -10,13 +10,13 @@ import math
 import torch
 from torch import nn
 
+from .engine import PG_SOURCE_PROFILE, PG_VERSION
 from .reference import RoutedMLP
 
 
 PROFILE = "anima-2b-v2"
 PRESET = "unified_v17"
-PG_VERSION = "0.16.2"
-PG_SOURCE_PROFILE = "release-0.16.2"
+PG_RAW_VERSIONS = ("0.16.2", PG_VERSION)
 RANK = 16
 PARTICLES = 256
 PARTICLE_DIM = 4

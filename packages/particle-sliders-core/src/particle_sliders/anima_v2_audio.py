@@ -15,20 +15,20 @@ from .anima_v2_game import AnimaV2Game
 from .response import ResponseCapabilities
 
 
-SOURCE = 'release-0.16.2'
+SOURCE = profile.PG_SOURCE_PROFILE
 DOMAIN = 'continuous'
 FORMAT = 'particle-sliders/audio-cycle28-raw-v1'
 PROTOCOL = 'paired-absolute-native-ar-hidden-anima-v2'
 
 
 def check_engine():
-    if version('particlegan') != '0.16.2':
-        raise ValueError('The anima-2b-v2 audio cohort requires ParticleGAN 0.16.2')
+    if version('particlegan') != profile.PG_VERSION:
+        raise ValueError(f'The anima-2b-v2 audio cohort requires ParticleGAN {profile.PG_VERSION}')
 
 
 def capabilities(width, options):
     return ResponseCapabilities('routed_particle_gan', 'audio_ar_hidden', 'native_final_ar_hidden',
-        'continuous_vector', (1, 32 if options.get('dummy') else width), '0.16.2', SOURCE, DOMAIN,
+        'continuous_vector', (1, 32 if options.get('dummy') else width), profile.PG_VERSION, SOURCE, DOMAIN,
         base_precisions=('float32',) if options.get('dummy') else ('bfloat16',))
 
 
@@ -173,7 +173,7 @@ def read_record(path):
         return None
     record = json.loads(raw)
     if (record.get('format') != FORMAT or record.get('formulation') != profile.geometry()
-            or record.get('pg_version') != '0.16.2'):
+            or record.get('pg_version') not in profile.PG_RAW_VERSIONS):
         raise ValueError('Unsupported audio RAW')
     return record
 

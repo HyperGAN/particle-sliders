@@ -184,7 +184,7 @@ def open_native_training(backend, config, *, resume=None, **staged):
 
 def paired_native_game(backend, adapter, rows, critic, construction, *, response_domain):
     """Build the stock game over native rows and expose its initialization lineage to the backend."""
-    from .anima_v2 import PRESET, RESPONSE_SCALE, SIGMA
+    from .anima_v2 import PG_SOURCE_PROFILE, PRESET, RESPONSE_SCALE, SIGMA
     from .anima_v2_game import AnimaV2Game
     options = construction.config["options"]
     backend.fresh_initialization = construction.initialize(
@@ -196,4 +196,4 @@ def paired_native_game(backend, adapter, rows, critic, construction, *, response
                        response_domain=response_domain, batch_size=options.get("batch", 2),
                        total_steps=options.get("steps", 4), seed=options.get("seed", 7),
                        sigma=SIGMA, response_scale=RESPONSE_SCALE, recipe_overrides=rates,
-                       optimizer_dense_profile="recipe", pg_source_profile="release-0.16.2")
+                       optimizer_dense_profile="recipe", pg_source_profile=PG_SOURCE_PROFILE)

@@ -72,7 +72,7 @@ The paired-response leaderboard compares cycle28 with its pointwise critic and w
 ## Shared core
 
 Current core **0.16.0** requires Python 3.11+, PyTorch 2.13–2.x and exact
-**`particlegan==0.16.2`**. Fresh conditional training uses Unified v17.
+**`particlegan==0.17.0`**. Fresh conditional training uses Unified v17.
 Products pin reviewed source commits and retain their own compatible native environments.
 
 ```sh

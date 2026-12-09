@@ -1,7 +1,7 @@
 # Developing the shared core
 
 Use Python 3.11 or later, PyTorch 2.13–2.x and exact
-`particlegan==0.16.0`. Native model dependencies belong in their
+`particlegan==0.17.0`. Native model dependencies belong in their
 [product repositories](products.md).
 
 ## Install and run tests
