@@ -15,10 +15,11 @@ from torch import nn
 from safetensors import safe_open
 from safetensors.torch import load, load_file, save, save_file
 
-from particle_sliders.anima_v2 import PROFILE, Cycle28Branch, geometry
+from particle_sliders.anima_v2 import PG_RAW_VERSIONS, PROFILE, Cycle28Branch, geometry
 
 from .text_backend import available_text_backends, text_backend
-from .text_model import Branch, PROJECTIONS, raw_text_format, raw_weight_policy, token_gain
+from .text_model import (Branch, LEGACY_PG_VERSION, PROJECTIONS, ROUTED_PG_VERSIONS,
+                         raw_text_format, raw_weight_policy, token_gain)
 
 
 UNION_FORMAT = "text-vibe-scheduled-union-v1"
@@ -78,7 +79,8 @@ def _read(path):
     formulation = meta.get("formulation")
     if formulation not in (None, PROFILE) or (formulation and meta.get("geometry") != geometry()):
         raise ValueError("Unsupported text formulation or geometry")
-    if (meta.get("particlegan") == "0.16.2") != (formulation == PROFILE):
+    releases = PG_RAW_VERSIONS if formulation == PROFILE else (LEGACY_PG_VERSION, *ROUTED_PG_VERSIONS)
+    if meta.get("particlegan") not in releases:
         raise ValueError("Text formulation differs from training release")
     _geometry(targets, identity, formulation)
     if not raw_weight_policy(meta):

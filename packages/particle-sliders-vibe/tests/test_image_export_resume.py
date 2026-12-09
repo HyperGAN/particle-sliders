@@ -5,7 +5,7 @@ from unittest.mock import Mock
 import pytest
 
 torch = pytest.importorskip("torch")
-from particlegan import DEFAULT_RECIPE
+from particle_sliders.engine import DEFAULT_PRESET
 from particle_sliders_vibe import read_json, write_json
 from particle_sliders_vibe import image_training as training
 
@@ -42,7 +42,7 @@ def image_fit(tmp_path, monkeypatch):
             adapter.load_state_dict(initial["adapter"])
 
         class Game:
-            recipe = SimpleNamespace(effective_critic_formulation=DEFAULT_RECIPE, reg_every=1, ema_decay=0.)
+            recipe = SimpleNamespace(effective_critic_formulation=DEFAULT_PRESET, reg_every=1, ema_decay=0.)
             completed_steps = 0
 
             def evaluate(self, index):

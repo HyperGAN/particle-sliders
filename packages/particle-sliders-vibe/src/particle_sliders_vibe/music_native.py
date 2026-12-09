@@ -72,11 +72,11 @@ def train_raw(root, backend, options, rows, steps, seed, progress):
     profile = None
     if options.get("formulation") is not None:
         from importlib.metadata import version
-        from particle_sliders.anima_v2 import PROFILE, geometry
+        from particle_sliders.anima_v2 import PG_VERSION, PROFILE, geometry
         from particle_sliders.anima_v2_game import AnimaV2Game
-        if options["formulation"] != PROFILE or version("particlegan") != "0.16.2":
-            raise ValueError("Expected the anima-2b-v2 music profile on ParticleGAN 0.16.2")
-        profile = dict(formulation=PROFILE, particlegan="0.16.2", geometry=geometry())
+        if options["formulation"] != PROFILE or version("particlegan") != PG_VERSION:
+            raise ValueError(f"Expected the {PROFILE} music profile on ParticleGAN {PG_VERSION}")
+        profile = dict(formulation=PROFILE, particlegan=PG_VERSION, geometry=geometry())
     cohort = "music-vibe-" + file_digest(root / "fit-inputs.json")
     config = SessionConfig(
         backend, cohort, rows=rows, steps=steps, seed=seed, ema_decay=None, **options
@@ -156,7 +156,7 @@ class NativeMusicHost:
             fit_options_sha256=digest(train_options),
         )
         if train_options.get("formulation") is not None:
-            from particle_sliders.anima_v2 import PROFILE, geometry
+            from particle_sliders.anima_v2 import PG_VERSION, PROFILE, geometry
             if train_options["formulation"] != PROFILE:
                 raise ValueError("Unknown native music formulation")
             self.identity.update(formulation=PROFILE, geometry=geometry())
