@@ -19,8 +19,8 @@ def test_explicit_release_manifest_and_public_export():
     from pathlib import Path
     import particlegan
     import particle_sliders
-    assert PG_VERSION == '0.16.0'
-    assert PG_SOURCE_PROFILE == 'release-0.16.0'
+    assert PG_VERSION == '0.16.2'
+    assert PG_SOURCE_PROFILE == 'release-0.16.2'
     assert particle_sliders.ConditionalParticleGAN is ConditionalParticleGAN
     # The manifest still records the reviewed reference release, and
     # _released_sources() truthfully hashes the *installed* sources as
@@ -32,7 +32,7 @@ def test_explicit_release_manifest_and_public_export():
     installed = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
                  for p in sorted(root.rglob('*.py'))}
     assert engine._released_sources() == engine._hash(installed)
-    assert engine_options({'pg_version': '0.16.0'}) == dict(pg_source_profile=PG_SOURCE_PROFILE, penalty_input_domain='auto')
+    assert engine_options({'pg_version': '0.16.2'}) == dict(pg_source_profile=PG_SOURCE_PROFILE, penalty_input_domain='auto')
 
 
 def test_default_game_resolves_upstream_recipe_without_hidden_decay_or_ema(monkeypatch):
