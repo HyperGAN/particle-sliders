@@ -21,7 +21,7 @@ except ModuleNotFoundError as exc:
     from lumen_studio.particles import Branch, Mixer
 from particle_sliders.weight_policy import require_no_weight_ema
 from particle_sliders.backends import PreparedResponse, ResponseRow
-from particle_sliders.engine import ConditionalParticleGAN
+from particle_sliders.engine import ConditionalParticleGAN, PG_VERSION
 from particlegan import init as pg_init
 
 from .text_device import check_resources
@@ -31,6 +31,7 @@ MODELS = {
     "tiny-aya": ("cohere2", "af89d219b53ed9b13b8a4645f9c8028973510324"),
 }
 FORMAT = "text-vibe-routed-empf-v1"
+RAW_PARTICLEGAN_RELEASES = ("0.12.0", "0.16.2", "0.17.0")
 PROJECTIONS = ("q_proj", "k_proj", "v_proj", "o_proj")
 
 
@@ -53,11 +54,11 @@ TEXT_RECIPES = {
 
 def require_formulation():
     if (
-        version("particlegan") != "0.16.2"
+        version("particlegan") != PG_VERSION
         or version("particle-sliders-core") != "0.15.5"
     ):
         raise RuntimeError(
-            "Text vibes require ParticleGAN 0.16.2 and particle-sliders-core 0.15.5"
+            f"Text vibes require ParticleGAN {PG_VERSION} and particle-sliders-core 0.15.5"
         )
 
 
@@ -266,7 +267,7 @@ class TextModel:
         if (
             meta.get("format") != FORMAT
             or meta.get("identity") != self.identity
-            or meta.get("particlegan") not in ("0.12.0", "0.16.2")
+            or meta.get("particlegan") not in RAW_PARTICLEGAN_RELEASES
             or meta.get("weights") != "raw"
             or "ema_decay" not in meta
             or meta["ema_decay"] is not None
@@ -403,7 +404,7 @@ def fit(
             targets=adapter.names,
             weights="raw",
             ema_decay=None,
-            particlegan="0.16.2",
+            particlegan=PG_VERSION,
             preset="empf",
             updates=game.completed_steps,
             schedule_horizon=horizon,

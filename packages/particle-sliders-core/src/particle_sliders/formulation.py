@@ -562,9 +562,16 @@ def particlegan_locked_shared():
     }
 
 
-def particlegan_get_recipe(name="gan", *, optimizer_dense_profile="auto", **overrides):
+_PARTICLEGAN_MODEL_FAMILIES = frozenset({
+    "gan", "mog", "ddgan", "ddgan_mog", "ae_gan", "vae_gan", "ae_ddgan",
+})
+
+
+def particlegan_get_recipe(name="gan", *, trainer=None, optimizer_dense_profile="auto", **overrides):
     """Upstream Recipe with the same shared dense policy as ConditionalParticleGAN.
 
+    Model-family calls without a trainer retain Unified v17 across the engine
+    upgrade. Callers can still request a trainer or a named preset explicitly.
     Explicit default retains the original upstream solver; auto changes only the
     dense profile where supported. Returned Recipe owns all optimizer builders.
     """
@@ -577,7 +584,9 @@ def particlegan_get_recipe(name="gan", *, optimizer_dense_profile="auto", **over
     from particlegan import get_recipe
     from .optimizer_policy import configure_dense_profile
 
-    recipe, _ = configure_dense_profile(get_recipe(name, **overrides), optimizer_dense_profile)
+    if trainer is None and name in _PARTICLEGAN_MODEL_FAMILIES:
+        trainer = "unified_v17"
+    recipe, _ = configure_dense_profile(get_recipe(name, trainer=trainer, **overrides), optimizer_dense_profile)
     return recipe
 
 

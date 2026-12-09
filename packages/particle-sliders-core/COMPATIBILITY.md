@@ -1,12 +1,12 @@
 # ParticleGAN compatibility
 
-Core 0.15.5 runs on the published `particlegan==0.16.2` wheel. The shared
+Core 0.15.5 uses the published `particlegan==0.17.0` wheel as its reference release. The shared
 engine is `particle_sliders.engine` (`ConditionalParticleGAN`,
 `validate_engine_domain`, `engine_options`). Its `engine_release.json` manifest
-binds the installed ParticleGAN Python files to wheel SHA-256
-`5d5fe74b8c7f3c01897544f8018885e0a91a8e243bfc1c5ea2a017c58cef20a2` and
-release commit `c2f5e76396d0922876b60303d7551302af892bc9`. The engine checks
-the version, source profile and file hashes before opening a model. After
+records the reference wheel's Python file hashes, wheel SHA-256
+`5d52129818c3ebca9a89b74721da794176b29aa06a7e7e54dfe605c969b8924d` and
+release commit `9a6610f08368666829ea677263e5192aaf67aeca`. The engine records
+the installed version, declared source profile and installed file hashes. After
 installing PyTorch and NumPy, install the verified wheel with
 `pip install --no-deps --require-hashes -r requirements-engine.txt`.
 
@@ -19,17 +19,18 @@ reinterpreted as categorical. The default `auto` setting retains its width gates
 Image/field responses continue using `auto`. Old unreleased continuous overlays
 are not aliases for this release.
 
-The shared engine calls `get_recipe()` for fresh runs. ParticleGAN 0.16.2 rejects
+The shared engine calls `get_recipe()` with an explicit preset for fresh runs. ParticleGAN 0.17.0 rejects
 bare/partial `Recipe(...)`; the existing optimizer-profile helper passes complete
 recipe fields through dataclass replacement. Public losses, penalties, prior
 regularizers and optimizer mathematics remain upstream.
 
-## ParticleGAN 0.16.2
+## ParticleGAN 0.17.0
 
-Upstream selects Unified v12 when a caller omits the recipe. The conditional
-slider engine selects its recipe explicitly. Use `bispf_optimized` for the
-existing default or `preset="empf", optimizer_dense_profile="recipe"` for stock EMPF.
-[ParticleGAN release](https://github.com/HyperGAN/ParticleGAN/releases/tag/v0.16.2)
+Upstream selects Unified v19 when a caller omits the recipe. The shared
+`particlegan_get_recipe` wrapper retains Unified v17 for model families unless
+the caller selects a trainer. The conditional slider engine defaults to
+`bispf_optimized`. Select `preset="empf", optimizer_dense_profile="recipe"`
+to use stock EMPF. [ParticleGAN release](https://github.com/HyperGAN/ParticleGAN/releases/tag/v0.17.0)
 
 ## Checkpoints and earlier core lines
 
