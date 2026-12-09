@@ -30,14 +30,14 @@ from particlegan.training import bind_formulation_records
 from .optimizer_policy import configure_dense_profile, optimizer_diagnostics
 from .restoration import _RESTORATION_FAILED, _restore_all, native_cleanup, _rng_devices
 
-PG_VERSION = '0.16.0'
-PG_SOURCE_PROFILE = 'release-0.16.0'
+PG_VERSION = '0.16.2'
+PG_SOURCE_PROFILE = 'release-0.16.2'
 # Reference release identity: the published wheel and immutable release-tag
 # source this core was reviewed against. Retained as informational provenance
 # metadata for checkpoint signatures; it is NOT an admission gate — any
 # installed ParticleGAN release may run this engine.
-PG_WHEEL_SHA256 = 'cd67048585fe310838982784bf3ef78a486d83038373927a01d37e2eeb3814e6'
-PG_SOURCE_COMMIT = '0ee34a042146c8cfda9e0200783870b6b33eee83'
+PG_WHEEL_SHA256 = '5d5fe74b8c7f3c01897544f8018885e0a91a8e243bfc1c5ea2a017c58cef20a2'
+PG_SOURCE_COMMIT = 'c2f5e76396d0922876b60303d7551302af892bc9'
 # The penalty input domain is the only profile-adjacent value still validated:
 # it selects the critic-penalty branch, so it is an API-shape concern, not a
 # release identity. Source profiles are accepted as declared and recorded.
@@ -81,7 +81,7 @@ def validate_engine_domain(response_shape, *, response_domain,
     elif response_domain == 'continuous_packed':
         if len(shape) != 3 or penalty_input_domain != 'auto':
             raise ValueError('continuous_packed requires genuine native rank3 shape on release auto profile')
-        # PG0.16.0 itself selects its rank>=3/image penalty branch. Preserve
+        # PG0.16.2 itself selects its rank>=3/image penalty branch. Preserve
         # that official law without recasting token axes as spatial geometry.
         resolved = 'image'
     elif response_domain == 'continuous_vector':
@@ -377,7 +377,7 @@ class ConditionalParticleGAN:
             raise ValueError('conditions tensor or lazy provider.conditions(indices) is required')
         self.response_domain, self.response_scale = response_domain, float(response_scale)
         self.batch_size, self.sigma = batch_size, float(sigma)
-        # Preserve the authoritative PG0.16.0 research recipe's declared precision.
+        # Preserve the authoritative PG0.16.2 research recipe's declared precision.
         # This native host executes FP32 leaves without GANTrainer autocast; bind
         # that separately below instead of rewriting the public recipe.
         options = dict(batch_size=batch_size, total_steps=total_steps)

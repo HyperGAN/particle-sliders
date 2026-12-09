@@ -1,11 +1,11 @@
 # ParticleGAN compatibility
 
-Core 0.16.0 runs on the published `particlegan==0.16.0` wheel. The shared
+Core 0.16.0 runs on the published `particlegan==0.16.2` wheel. The shared
 engine is `particle_sliders.engine` (`ConditionalParticleGAN`,
 `validate_engine_domain`, `engine_options`). Its `engine_release.json` manifest
 binds the installed ParticleGAN Python files to wheel SHA-256
-`cd67048585fe310838982784bf3ef78a486d83038373927a01d37e2eeb3814e6` and
-release commit `0ee34a042146c8cfda9e0200783870b6b33eee83`. The engine checks
+`5d5fe74b8c7f3c01897544f8018885e0a91a8e243bfc1c5ea2a017c58cef20a2` and
+release commit `c2f5e76396d0922876b60303d7551302af892bc9`. The engine checks
 the version, source profile and file hashes before opening a model. After
 installing PyTorch and NumPy, install the verified wheel with
 `pip install --no-deps --require-hashes -r requirements-engine.txt`.
@@ -19,19 +19,19 @@ reinterpreted as categorical. The default `auto` setting retains its width gates
 Image/field responses continue using `auto`. Old unreleased continuous overlays
 are not aliases for this release.
 
-The shared engine calls `get_recipe()` for fresh runs. ParticleGAN 0.16.0 rejects
+The shared engine calls `get_recipe()` for fresh runs. ParticleGAN 0.16.2 rejects
 bare/partial `Recipe(...)`; the existing optimizer-profile helper passes complete
 recipe fields through dataclass replacement. Public losses, penalties, prior
 regularizers and optimizer mathematics remain upstream.
 
-## ParticleGAN 0.16.0
+## ParticleGAN 0.16.2
 
 Fresh conditional training uses the upstream Unified v17 recipe and its own
 optimizer profile. The host supplies native paired responses and a routed bank
 when the product owns one. Session configuration keeps `ema_decay=None` and
 the upstream recipe receives its numeric disable value. Explicit BISPF and EMPF
 presets remain available for their named comparisons.
-[ParticleGAN release](https://github.com/HyperGAN/ParticleGAN/releases/tag/v0.16.0)
+[ParticleGAN release](https://github.com/HyperGAN/ParticleGAN/releases/tag/v0.16.2)
 
 ## Checkpoints and earlier core lines
 
