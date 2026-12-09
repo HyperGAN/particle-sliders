@@ -19,8 +19,10 @@ def test_explicit_release_manifest_and_public_export():
     from pathlib import Path
     import particlegan
     import particle_sliders
+    from particle_sliders import anima_v2
     assert PG_VERSION == '0.17.0'
     assert PG_SOURCE_PROFILE == 'release-0.17.0'
+    assert (anima_v2.PG_VERSION, anima_v2.PG_SOURCE_PROFILE) == (PG_VERSION, PG_SOURCE_PROFILE)
     assert particle_sliders.ConditionalParticleGAN is ConditionalParticleGAN
     # The manifest still records the reviewed reference release, and
     # _released_sources() truthfully hashes the *installed* sources as
