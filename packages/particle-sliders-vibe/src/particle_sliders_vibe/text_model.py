@@ -53,11 +53,11 @@ TEXT_RECIPES = {
 
 def require_formulation():
     if (
-        version("particlegan") != "0.12.0"
-        or version("particle-sliders-core") not in ("0.15.3", "0.15.4")
+        version("particlegan") != "0.16.2"
+        or version("particle-sliders-core") != "0.15.5"
     ):
         raise RuntimeError(
-            "Text vibes require ParticleGAN 0.12.0 and particle-sliders-core 0.15.3 or 0.15.4"
+            "Text vibes require ParticleGAN 0.16.2 and particle-sliders-core 0.15.5"
         )
 
 
@@ -266,7 +266,7 @@ class TextModel:
         if (
             meta.get("format") != FORMAT
             or meta.get("identity") != self.identity
-            or meta.get("particlegan") != "0.12.0"
+            or meta.get("particlegan") not in ("0.12.0", "0.16.2")
             or meta.get("weights") != "raw"
             or "ema_decay" not in meta
             or meta["ema_decay"] is not None
@@ -403,7 +403,7 @@ def fit(
             targets=adapter.names,
             weights="raw",
             ema_decay=None,
-            particlegan="0.12.0",
+            particlegan="0.16.2",
             preset="empf",
             updates=game.completed_steps,
             schedule_horizon=horizon,

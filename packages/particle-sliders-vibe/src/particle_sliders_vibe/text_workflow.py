@@ -573,7 +573,7 @@ def train_vibe(
         checks.append(dict(updates=step, prompt=prompt, reply=reply, score=score))
         write_json(root / "fit-checks.json", checks)
 
-    progress("fit", 0, steps, f"Training with ParticleGAN 0.12.0 for {steps} updates")
+    progress("fit", 0, steps, f"Training with ParticleGAN 0.16.2 for {steps} updates")
     fit(
         host,
         rows,
@@ -585,7 +585,7 @@ def train_vibe(
         seed=seed,
         check_output=check_output,
         progress=lambda n, total: progress(
-            "fit", n, total, f"{n} of {total} ParticleGAN 0.12.0 updates"
+            "fit", n, total, f"{n} of {total} ParticleGAN 0.16.2 updates"
         ),
     )
 

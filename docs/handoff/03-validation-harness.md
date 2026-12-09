@@ -13,7 +13,7 @@ python -m venv .venv && . .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -e './packages/particle-sliders-core[test,serialization]' numpy   # most toys import numpy
 python -c "import torch, particlegan; print(torch.__version__, particlegan.__version__)"
-# expect particlegan 0.12.0 on main
+# expect particlegan 0.16.2 on main
 ```
 
 Run with `CUDA_VISIBLE_DEVICES=''` so a CPU result can never silently use a GPU.
@@ -23,8 +23,8 @@ Do not put `packages/particle-sliders-core/src` on `PYTHONPATH`
 **Older toy environments.** PRs based on `develop` were written against core
 0.14.2 and `particlegan==0.9.5`, and many PR bodies report runs on 0.10.1.
 Record all three in the receipt where they differ (head pin, version the body
-reports, `main`'s 0.12.0). When a toy imports `particlegan` and fails on
-0.12.0, that is a finding (`reproduced.on_main = fail`), not a reason to pin the
+reports, `main`'s 0.16.2). When a toy imports `particlegan` and fails on
+0.16.2, that is a finding (`reproduced.on_main = fail`), not a reason to pin the
 old version on `main`. To reproduce at the PR head, build a throwaway venv from
 the PR head's own `packages/particle-sliders-core` installed with `--no-deps`,
 plus `particlegan==<version the PR body reports>` (usually 0.10.1, since the
@@ -108,7 +108,7 @@ One JSON file per run at `docs/research/receipts/<ID>/<PR>-<head|main>.json`
   "repo_sha": "commit the run executed",
   "pr_head_sha": "head SHA of the PR at run time",
   "test_file": "path",
-  "env": {"python": "3.11.9", "torch": "2.6.0", "particlegan": "0.12.0", "device": "cpu", "host": "hostname"},
+  "env": {"python": "3.11.9", "torch": "2.6.0", "particlegan": "0.16.2", "device": "cpu", "host": "hostname"},
   "seeds": [0, 1, 2, 3, 4],
   "exit_code": 0,
   "wall_seconds": 212.4,
