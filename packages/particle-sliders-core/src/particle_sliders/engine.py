@@ -28,14 +28,14 @@ from particlegan.optim.constraint_geometry import constraint_geometry_backward
 from .optimizer_policy import configure_dense_profile, optimizer_diagnostics
 from .restoration import _RESTORATION_FAILED, _restore_all, native_cleanup, _rng_devices
 
-PG_VERSION = '0.16.2'
-PG_SOURCE_PROFILE = 'release-0.16.2'
+PG_VERSION = '0.17.0'
+PG_SOURCE_PROFILE = 'release-0.17.0'
 # Reference release identity: the published wheel and immutable release-tag
 # source this core was reviewed against. Retained as informational provenance
 # metadata for checkpoint signatures; it is NOT an admission gate — any
 # installed ParticleGAN release may run this engine.
-PG_WHEEL_SHA256 = '5d5fe74b8c7f3c01897544f8018885e0a91a8e243bfc1c5ea2a017c58cef20a2'
-PG_SOURCE_COMMIT = 'c2f5e76396d0922876b60303d7551302af892bc9'
+PG_WHEEL_SHA256 = '5d52129818c3ebca9a89b74721da794176b29aa06a7e7e54dfe605c969b8924d'
+PG_SOURCE_COMMIT = '9a6610f08368666829ea677263e5192aaf67aeca'
 # The penalty input domain is the only profile-adjacent value still validated:
 # it selects the critic-penalty branch, so it is an API-shape concern, not a
 # release identity. Source profiles are accepted as declared and recorded.
@@ -79,7 +79,7 @@ def validate_engine_domain(response_shape, *, response_domain,
     elif response_domain == 'continuous_packed':
         if len(shape) != 3 or penalty_input_domain != 'auto':
             raise ValueError('continuous_packed requires genuine native rank3 shape on release auto profile')
-        # PG0.16.2 itself selects its rank>=3/image penalty branch. Preserve
+        # PG0.17.0 itself selects its rank>=3/image penalty branch. Preserve
         # that official law without recasting token axes as spatial geometry.
         resolved = 'image'
     elif response_domain == 'continuous_vector':
@@ -370,7 +370,7 @@ class ConditionalParticleGAN:
             raise ValueError('conditions tensor or lazy provider.conditions(indices) is required')
         self.response_domain, self.response_scale = response_domain, float(response_scale)
         self.batch_size, self.sigma = batch_size, float(sigma)
-        # Preserve the authoritative PG0.16.2 research recipe's declared precision.
+        # Preserve the selected upstream recipe's declared precision.
         # This native host executes FP32 leaves without GANTrainer autocast; bind
         # that separately below instead of rewriting the public recipe.
         options = dict(batch_size=batch_size, total_steps=total_steps)
@@ -421,7 +421,8 @@ class ConditionalParticleGAN:
         self.completed_steps = 0
         self._failed = False
         self._export_loaded = False
-        self._signature = dict(pg_version=PG_VERSION, pg_release_wheel_sha256=PG_WHEEL_SHA256, pg_source_commit=PG_SOURCE_COMMIT,
+        self._signature = dict(pg_version=version('particlegan'),
+            pg_release_wheel_sha256=PG_WHEEL_SHA256, pg_source_commit=PG_SOURCE_COMMIT,
             pg_sources_sha256=pg_sources_sha256, implementation_sources=_implementation_sources(backend, critic, self.provider),
             pg_source_profile=pg_source_profile,
             pg_patch_sha256=None, host_training_precision='float32',

@@ -70,13 +70,13 @@ objective and the search metric.
 
 ## Shared core
 
-Current core **0.15.5** requires Python 3.11+, PyTorch 2.6–2.x and exact
-**`particlegan==0.16.2`**. Products pin reviewed source commits and retain their
-own compatible native environments.
+Current core **0.15.5** uses Python 3.11+ and reviews against
+**`particlegan==0.17.0`**, which requires PyTorch 2.13–2.x. Products pin reviewed
+source commits and retain their own compatible native environments.
 
 ```sh
 # From this repository; product setup instructions live in the links above.
-python -m pip install './packages/particle-sliders-core[serialization]'
+python -m pip install 'particlegan==0.17.0' './packages/particle-sliders-core[serialization]'
 ```
 
 | Integrating a product | Guide |

@@ -13,5 +13,6 @@ matplotlib
 soundfile
 transformers
 pytest>=8
-# Shared core, editable; pulls the exact official ParticleGAN release.
+# Pair the editable core with the exact ParticleGAN reference release.
+particlegan==0.17.0
 -e ./packages/particle-sliders-core
