@@ -1,10 +1,10 @@
 # Native response shapes in the Anima V2 game
 
-ParticleGAN 0.16.2 `unified_v17` switches its image-domain critic penalty to a different probe above 8,192 values **per example**. Its large probe supports both packed rank-three and ordinary rank-four tensors. A rank-five spatial field such as `[batch, channels, frames, height, width]` reaches a four-axis unpack and raises `ValueError`. The explicit continuous-vector penalty takes a different branch. [Release penalty dispatch](https://github.com/HyperGAN/ParticleGAN/blob/c2f5e76396d0922876b60303d7551302af892bc9/particlegan/_unified_v17/penalty.py) · [Release probe implementation](https://github.com/HyperGAN/ParticleGAN/blob/c2f5e76396d0922876b60303d7551302af892bc9/particlegan/_t2_critic/penalty.py)
+The `unified_v17` recipe in ParticleGAN 0.17.0 switches its image-domain critic penalty to a different probe above 8,192 values **per example**. Its large probe supports both packed rank-three and ordinary rank-four tensors. A rank-five spatial field such as `[batch, channels, frames, height, width]` reaches a four-axis unpack and raises `ValueError`. The explicit continuous-vector penalty takes a different branch. The dispatch and probe source files are identical in 0.16.2 and 0.17.0. [0.17.0 penalty dispatch](https://github.com/HyperGAN/ParticleGAN/blob/v0.17.0/particlegan/_unified_v17/penalty.py) · [0.17.0 probe implementation](https://github.com/HyperGAN/ParticleGAN/blob/v0.17.0/particlegan/_t2_critic/penalty.py)
 
 ## Whole-update CPU checks
 
-Each case used a real cycle28 branch and bank, shared paired encoder, matched condition rows, stock penalty, backward pass and optimizer update. Both losses were finite and the initially zero up projection changed in every completed case. These tests use synthetic data and a small generator. [Reproducible tests](../../packages/particle-sliders-core/tests/test_anima_v2_large_responses.py)
+These original checks ran on ParticleGAN 0.16.2. Each case used a real cycle28 branch and bank, shared paired encoder, matched condition rows, stock penalty, backward pass and optimizer update. Both losses were finite and the initially zero up projection changed in every completed case. These tests use synthetic data and a small generator. [Original tests](https://github.com/HyperGAN/particle-sliders/blob/049a4a3586b34bbeea4fb7f174c4af5f660d7c18/packages/particle-sliders-core/tests/test_anima_v2_large_responses.py)
 
 | Shape, including singleton example batch | Values per row | Domain | Result |
 | --- | ---: | --- | --- |
