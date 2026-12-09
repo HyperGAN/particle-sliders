@@ -71,7 +71,7 @@ teaching song. The native sampler holds the lyrics, seed and duration fixed.
 Gemini 4 Argon judges the actual stereo excerpts for audible effect, severe
 damage and contradictory lyrics, then compares eligible treatments with their
 matched baseline. The winning caption, seed, audio hashes and readings bind the
-native responses. Fresh YuE2 and Music3 runs use the paired `anima-2b-v2` profile on ParticleGAN 0.16.2. The product
+native responses. Fresh YuE2 and Music3 runs use the paired `anima-2b-v2` profile on ParticleGAN 0.17.0. The product
 compares its checkpoints at strength 1 on the same development songs.
 
 The trainer compares strengths within the native `[0, 1]` range and reserves one
@@ -128,7 +128,7 @@ both final-layer hidden responses at matched continuation positions, including
 positions near where the shorter and longer responses end. Fresh
 `anima-2b-v2` text fits use rank-16 routed attention branches, a
 shared 256 × 4 particle bank, width-96 branch MLPs and alpha 8. Each row
-carries its target and neutral hidden vector into the stock ParticleGAN 0.16.2
+carries its target and neutral hidden vector into the stock ParticleGAN 0.17.0
 Unified v17 update. The width-128 paired critic applies spectral normalization
 to every linear layer and scores the candidate and reference through the same
 MLP at sigma 0.15. New DOWN matrices and the bank receive scoped initialization.

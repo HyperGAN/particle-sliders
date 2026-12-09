@@ -37,16 +37,16 @@ class Host(TextModel):
         return torch.tensor([[1]])
 
 
-def native_path(folder, name, tower, seed, schedule, release=PG_VERSION):
+def native_path(folder, name, tower, seed, schedule, release=PG_VERSION, *, paired=False):
     with torch.random.fork_rng(devices=[]):
         torch.manual_seed(seed)
-        adapter = TextAdapter(tower, formulation=PROFILE if release == PAIRED_PG_VERSION else None)
+        adapter = TextAdapter(tower, formulation=PROFILE if paired else None)
         for b in adapter.branches:
             torch.nn.init.uniform_(b.up.weight)
     meta = dict(format=LEGACY_FORMAT if release == LEGACY_PG_VERSION else FORMAT,
                 identity={"model": "tiny-aya"}, targets=adapter.names,
                 weights="raw", ema_decay=None, particlegan=release, schedule=schedule, alpha=2.)
-    if release == PAIRED_PG_VERSION:
+    if paired:
         meta.update(format=PAIRED_FORMAT, formulation=PROFILE, geometry=geometry())
     path = folder / f"{name}.safetensors"
     save_file(adapter.state_dict(), path, metadata={"text_vibe": json.dumps(meta)})
@@ -61,11 +61,14 @@ def pack(tmp_path, name, pairs):
     return path
 
 
-@pytest.mark.parametrize("release", [LEGACY_PG_VERSION, PG_VERSION, PAIRED_PG_VERSION])
-def test_signed_token_schedules_and_nested_file_survive_source_removal(tmp_path, release):
+@pytest.mark.parametrize(("release", "paired"), [
+    (LEGACY_PG_VERSION, False), ("0.16.0", False), ("0.16.2", False),
+    ("0.16.2", True), (PG_VERSION, False), (PAIRED_PG_VERSION, True),
+])
+def test_signed_token_schedules_and_nested_file_survive_source_removal(tmp_path, release, paired):
     tower = Tower()
-    first = native_path(tmp_path, "one", tower, 11, "early", release)
-    second = native_path(tmp_path, "two", tower, 12, "late", release)
+    first = native_path(tmp_path, "one", tower, 11, "early", release, paired=paired)
+    second = native_path(tmp_path, "two", tower, 12, "late", release, paired=paired)
     blend = pack(tmp_path, "blend", [(first, -1.), (second, .5)])
     nested = pack(tmp_path, "nested", [(blend, .5), (first, .25)])
     host = Host(tower, SimpleNamespace(pad_token_id=0, decode=lambda *_a, **_k:"pass"),

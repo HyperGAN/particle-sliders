@@ -132,13 +132,13 @@ _HOST_DEFAULT = object()
 
 
 def train(run, shards, reader, *, formulation=_HOST_DEFAULT):
-    from particlegan import DEFAULT_RECIPE
+    from particle_sliders.engine import DEFAULT_PRESET
 
     host = run.host
     root = run.root / "fit"
     root.mkdir(exist_ok=True)
     manifest = dict(model=host.runtime.identity, teacher_shards=[s["shard"]["sha256"] for s in shards],
-                    preset=DEFAULT_RECIPE, particlegan=version("particlegan"), updates=UPDATES, horizon=HORIZON,
+                    preset=DEFAULT_PRESET, particlegan=version("particlegan"), updates=UPDATES, horizon=HORIZON,
                     seed=SEED, batch_size=2, ema_decay=None)
     manifest_path = root/"manifest.json"
     capable = getattr(host, "training_formulation", None)
@@ -150,11 +150,11 @@ def train(run, shards, reader, *, formulation=_HOST_DEFAULT):
     elif formulation is _HOST_DEFAULT:
         formulation = capable
     if formulation is not None:
-        from particle_sliders.anima_v2 import PROFILE, geometry
+        from particle_sliders.anima_v2 import PG_VERSION, PRESET, PROFILE, geometry
         if formulation != PROFILE or capable != formulation:
             raise ValueError("Image host does not implement the requested formulation")
-        if manifest["particlegan"] != "0.16.2" or manifest["preset"] != "unified_v17":
-            raise ValueError("Expected the native anima-2b-v2 ParticleGAN 0.16.2 unified_v17 recipe")
+        if manifest["particlegan"] != PG_VERSION or manifest["preset"] != PRESET:
+            raise ValueError(f"Expected the native {PROFILE} ParticleGAN {PG_VERSION} {PRESET} recipe")
         g, d, bank = host.rates
         manifest.update(formulation=formulation, geometry=geometry(), rate_source=host.rate_source)
     else:
@@ -183,7 +183,7 @@ def train(run, shards, reader, *, formulation=_HOST_DEFAULT):
             from particle_sliders.anima_v2_game import AnimaV2Game
             if not isinstance(game, AnimaV2Game) or game.critic is not critic:
                 raise ValueError("Image game does not match the paired formulation in its manifest")
-        if (game.recipe.effective_critic_formulation != DEFAULT_RECIPE
+        if (game.recipe.effective_critic_formulation != DEFAULT_PRESET
                 or game.recipe.reg_every != 1 or game.recipe.ema_decay != 0.):
             raise ValueError("expected stock ParticleGAN regularization and live weights")
         def checkpoint(metrics):

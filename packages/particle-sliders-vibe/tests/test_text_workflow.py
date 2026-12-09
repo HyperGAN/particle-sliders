@@ -107,7 +107,7 @@ def test_text_fit_flushes_optimizer_metrics_before_each_progress_update(tmp_path
     config = text_model.fit(host, rows, raw, steps=8, horizon=8,
                             progress=progress, check_output=checkpoints.append)
     assert config["preset"] == "unified_v17"
-    assert config["particlegan"] == "0.16.2"
+    assert config["particlegan"] == "0.17.0"
     assert config["formulation"] == text_model.PROFILE
     assert config["geometry"] == text_model.geometry()
     with host.mixer.scales({"training": 1.}):

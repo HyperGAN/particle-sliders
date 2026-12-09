@@ -13,14 +13,14 @@ from torch import nn
 from safetensors import safe_open
 from safetensors.torch import load_file, save_file
 from particle_sliders.anima_v2 import (
-    PG_VERSION as PAIRED_PG_VERSION, PROFILE, Cycle28Branch, PairedFormCritic, geometry, initialize_fresh,
+    PG_RAW_VERSIONS, PG_VERSION as PAIRED_PG_VERSION, PROFILE, Cycle28Branch, PairedFormCritic, geometry, initialize_fresh,
     pair_condition, shared_particles,
 )
 from particle_sliders.routed_mixer import Branch, Mixer
 from particle_sliders.weight_policy import require_no_weight_ema
 from particle_sliders.backends import PreparedResponse, ResponseRow
-from particle_sliders.engine import ConditionalParticleGAN, PG_VERSION
-from particlegan import DEFAULT_RECIPE, init as pg_init
+from particle_sliders.engine import ConditionalParticleGAN, DEFAULT_PRESET, PG_VERSION
+from particlegan import init as pg_init
 
 from .text_backend import TextRecipe, text_backend
 from .text_device import check_resources
@@ -35,6 +35,7 @@ FORMAT = "text-vibe-routed-v2"
 PAIRED_FORMAT = "text-vibe-anima-2b-v2"
 LEGACY_FORMAT = "text-vibe-routed-empf-v1"
 LEGACY_PG_VERSION = "0.12.0"
+ROUTED_PG_VERSIONS = ("0.16.0", "0.16.2", PG_VERSION)
 PROJECTIONS = ("q_proj", "k_proj", "v_proj", "o_proj")
 
 
@@ -58,7 +59,7 @@ def text_recipe(model):
 
 def require_formulation(*, fresh=False):
     installed = version("particlegan")
-    accepted = (PAIRED_PG_VERSION,) if fresh else (PAIRED_PG_VERSION, PG_VERSION)
+    accepted = (PAIRED_PG_VERSION,) if fresh else PG_RAW_VERSIONS
     if installed not in accepted:
         raise RuntimeError(f"Expected ParticleGAN {' or '.join(accepted)} for this text runtime, found {installed}")
     return installed
@@ -66,7 +67,7 @@ def require_formulation(*, fresh=False):
 
 def raw_weight_policy(meta):
     return (
-        meta.get("particlegan") in (LEGACY_PG_VERSION, PG_VERSION, PAIRED_PG_VERSION)
+        meta.get("particlegan") in (LEGACY_PG_VERSION, *ROUTED_PG_VERSIONS, *PG_RAW_VERSIONS)
         and meta.get("weights") == "raw"
         and meta.get("ema_decay", False) is None
     )
@@ -74,12 +75,13 @@ def raw_weight_policy(meta):
 
 def raw_text_format(meta):
     if meta.get("format") == PAIRED_FORMAT:
-        return (meta.get("particlegan") == PAIRED_PG_VERSION and meta.get("formulation") == PROFILE
+        return (meta.get("particlegan") in PG_RAW_VERSIONS and meta.get("formulation") == PROFILE
                 and meta.get("geometry") == geometry())
-    return meta.get("formulation") is None and (meta.get("particlegan"), meta.get("format")) in (
-        (LEGACY_PG_VERSION, LEGACY_FORMAT),
-        (PG_VERSION, FORMAT),
-    )
+    if meta.get("formulation") is not None:
+        return False
+    if meta.get("format") == LEGACY_FORMAT:
+        return meta.get("particlegan") == LEGACY_PG_VERSION
+    return meta.get("format") == FORMAT and meta.get("particlegan") in ROUTED_PG_VERSIONS
 
 
 def token_gain(schedule, position):
@@ -565,7 +567,7 @@ def fit(
         critic,
         conditions=conditions,
         particles=adapter.particles,
-        preset=DEFAULT_RECIPE,
+        preset=DEFAULT_PRESET,
         batch_size=2,
         total_steps=horizon,
         seed=seed,
@@ -579,7 +581,7 @@ def fit(
         ),
     )
     if (
-        game.recipe.effective_critic_formulation != DEFAULT_RECIPE
+        game.recipe.effective_critic_formulation != DEFAULT_PRESET
         or game.recipe.reg_every != 1
         or game.recipe.ema_decay != 0.0
     ):
@@ -593,7 +595,7 @@ def fit(
             weights="raw",
             ema_decay=None,
             particlegan=installed,
-            preset=DEFAULT_RECIPE,
+            preset=DEFAULT_PRESET,
             updates=game.completed_steps,
             schedule_horizon=horizon,
             seed=seed,
