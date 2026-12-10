@@ -582,10 +582,11 @@ def particlegan_get_recipe(name="gan", *, trainer=None, optimizer_dense_profile=
     if decay is None:
         overrides.pop("ema_decay", None)
     from particlegan import get_recipe
+    from .engine import DEFAULT_PRESET
     from .optimizer_policy import configure_dense_profile
 
     if trainer is None and name in _PARTICLEGAN_MODEL_FAMILIES:
-        trainer = "unified_v17"
+        trainer = DEFAULT_PRESET
     recipe, _ = configure_dense_profile(get_recipe(name, trainer=trainer, **overrides), optimizer_dense_profile)
     return recipe
 

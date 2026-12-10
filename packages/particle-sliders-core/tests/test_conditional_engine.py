@@ -62,7 +62,7 @@ class Critic(nn.Module):
 
 
 def fixture(*, particles=True, preset='bispf_optimized', overrides=None, width=200,
-            domain='continuous_field', activation=None, optimizer_dense_profile='auto'):
+            domain='continuous_field', activation=None, optimizer_dense_profile='auto', use_default=False):
     with torch.random.fork_rng():
         torch.manual_seed(123)
         backend = Backend()
@@ -77,10 +77,11 @@ def fixture(*, particles=True, preset='bispf_optimized', overrides=None, width=2
             row = dict(input=torch.randn(1, 2, generator=generator), sign=(-1. if i % 2 else 1.))
             rows.append(Prepared(row, neutral + row['sign'] * .2, neutral))
         conditions = torch.tensor([[i, r.row['sign'], 500.] for i, r in enumerate(rows)])
+        recipe_options = {} if use_default else dict(preset=preset, optimizer_dense_profile=optimizer_dense_profile)
         game = ConditionalParticleGAN(backend, rows, critic, conditions=conditions,
-            particles=backend.network.particles if particles else None, preset=preset,
+            particles=backend.network.particles if particles else None,
             batch_size=4, total_steps=5, recipe_overrides=overrides, response_domain=domain,
-            optimizer_dense_profile=optimizer_dense_profile)
+            **recipe_options)
     return game
 
 
@@ -138,14 +139,15 @@ def test_public_objective_ownership_particle_updates_and_condition_binding(monke
     assert any(not torch.equal(d_before[n], p) for n, p in game.critic.state_dict().items())
 
 
-def test_exact_stochastic_resume_sampling_and_export_reload():
-    game = fixture()
+@pytest.mark.parametrize('use_default', [False, True])
+def test_exact_stochastic_resume_sampling_and_export_reload(use_default):
+    game = fixture(use_default=use_default)
     game.step()
     game.step()
     state = game.state_dict()
     expected = game.step()
     expected_state = game.state_dict()
-    other = fixture()
+    other = fixture(use_default=use_default)
     other.load_state_dict(state)
     before_sample = other.state_dict()
     sample = other.evaluate(0, seed=55)
@@ -155,7 +157,7 @@ def test_exact_stochastic_resume_sampling_and_export_reload():
     assert other.step() == expected
     equal(expected_state, other.state_dict())
     exported = game.export_state_dict()
-    loader = fixture()
+    loader = fixture(use_default=use_default)
     loader.load_export_state_dict(exported)
     assert torch.equal(game.evaluate(0, seed=7), loader.evaluate(0, seed=7))
     with pytest.raises(RuntimeError, match='inference export'):
