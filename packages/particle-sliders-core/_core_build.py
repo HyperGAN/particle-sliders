@@ -14,7 +14,7 @@ CORE_MODULES = frozenset({
     'native_lora_compat', 'optimizer_policy', 'peft_scaling', 'prompt_steering', 'readout_critic', 'recipe',
     'reference', 'response', 'restoration', 'routed_mixer', 'routed_projection', 'scalar_search', 'session_cli',
     'strength_schedule', 'teachers', 'anima_v2_audio',
-    'joint2', 'joint2_attachment', 'joint2_game',
+    'joint2', 'joint2_attachment', 'joint2_audio', 'joint2_game',
     'weight_policy',
 })
 

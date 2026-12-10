@@ -235,3 +235,42 @@ def test_attention_adapter_owns_one_net_one_bank_and_hooks_native_slices():
         assert torch.equal(model(x), base)
     adapter.close()
     assert torch.equal(model(x), base)
+
+
+def test_audio_slider_owns_one_net_and_the_bank_and_restores_hosts():
+    from particle_sliders import joint2
+    from particle_sliders import joint2_audio
+    torch.manual_seed(5)
+    targets = {f"layers.{i}.{p}": nn.Linear(8, 8).requires_grad_(False) for i in range(2) for p in ("q", "o")}
+    x = torch.randn(3, 8)
+    base = {k: m(x) for k, m in targets.items()}
+    slider = joint2_audio.AudioSlider(targets)
+    try:
+        branches = list(slider.adapters.values())
+        assert all(b.net is slider.net for b in branches)
+        assert tuple(slider.particles.shape) == (256, 4)
+        names = slider.names
+        assert sum(n.startswith("net.") for n in names) == len(list(slider.net.parameters()))
+        assert not any(".net." in n for n in names if n.startswith("adapters."))
+        with slider.scaled(1.):
+            assert all(torch.equal(m(x), base[k]) for k, m in targets.items())  # zero ups
+            critic = joint2.JointComparatorCritic(8)
+            receipt = joint2.initialize_fresh(slider, critic, seed=3, cohort_id="audio-toy",
+                                              source_identity=dict(model="audio-toy"), particles=slider.particles)
+            assert receipt["formulation"] == joint2.PROFILE
+            with torch.no_grad():
+                for b in branches:
+                    b.up.weight.fill_(.05)
+            assert any(not torch.equal(m(x), base[k]) for k, m in targets.items())
+    finally:
+        slider.close()
+    assert all(torch.equal(m(x), base[k]) for k, m in targets.items())
+    assert joint2_audio.FORMAT == "particle-sliders/audio-joint2-raw-v1"
+    with pytest.raises(ValueError, match="joint2 audio"):
+        joint2_audio.validate(dict(lr=.001))
+
+
+def test_archived_routed_branches_keep_their_rank8_geometry():
+    from particle_sliders.routed_mixer import Branch
+    branch = Branch(16, 16)
+    assert branch.down.out_features == 8 and branch.up.in_features == 8
