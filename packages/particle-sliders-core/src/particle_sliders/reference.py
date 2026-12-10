@@ -270,11 +270,20 @@ class _FixedSpectralLinear(nn.Linear):
     function of its parameters (anima's microbatch-parity contract:
     the same update split differently must give the same step). Here
     the iteration restarts from a deterministic seed vector stored at
-    construction and runs to near-convergence on every forward, so
-    the normalized weight is a deterministic function of the weight
-    alone: ``W / sigma(W)`` with ``sigma`` the Rayleigh quotient of
-    the converged pair, treated as a constant direction (no gradient
-    through the iteration, exactly like stock spectral norm).
+    construction and runs a fixed number of power iterations on every
+    forward, so the normalized weight is a deterministic function of
+    the weight alone: ``W / sigma(W)`` with ``sigma`` the Rayleigh
+    quotient of the final iterate pair. Two honesty notes. First, the
+    iteration itself runs under ``no_grad``, so its vectors carry no
+    gradient — but ``sigma`` is then evaluated against the live
+    weight outside that block, so the normalizing denominator DOES
+    carry gradient with respect to the weight; it is not a detached
+    constant. Second, the fixed iteration count (20, from a fixed
+    seed unrelated to the weight) is an approximation to the top
+    singular value, not a convergence guarantee for arbitrary trained
+    weights: if the seed aligns poorly with the top singular
+    direction, ``sigma`` can underestimate the true spectral norm
+    and the effective slope can exceed the nominal budget.
     """
 
     def __init__(self, in_features, out_features, *, power_iterations=20):

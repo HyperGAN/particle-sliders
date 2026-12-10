@@ -42,7 +42,6 @@ def test_explicit_release_manifest_and_public_export():
 
 def test_default_game_resolves_upstream_recipe_without_hidden_decay_or_ema(monkeypatch):
     from particle_sliders.lifecycle import EMA
-    from particle_sliders.optimizer_policy import configure_dense_profile
 
     calls = []
     original = engine.get_recipe
@@ -52,11 +51,11 @@ def test_default_game_resolves_upstream_recipe_without_hidden_decay_or_ema(monke
         return original(name, **options)
 
     monkeypatch.setattr(engine, 'get_recipe', resolve)
-    game = fixture()
-    assert len(calls) == 1 and calls[0][0] == 'bispf_optimized'
+    game = fixture(use_default=True)
+    assert len(calls) == 1 and calls[0][0] == engine.DEFAULT_PRESET == 'unified_v17'
     name, options = calls[0]
-    resolved, _ = configure_dense_profile(original(name, **options))
-    assert asdict(game.recipe) == asdict(resolved)
+    assert options['ema_decay'] == 0.0
+    assert asdict(game.recipe) == asdict(original(name, **options))
     assert game.recipe.ema_decay == 0
     assert EMA(game.network).values is None
     rates = [[group['lr'] for group in optimizer.param_groups]
