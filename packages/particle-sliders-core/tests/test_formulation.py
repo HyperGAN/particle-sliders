@@ -13,9 +13,12 @@ from particle_sliders import (
     gmix_formulation,
     gmix_recipe,
     joint_architecture,
+    joint2_architecture,
+    joint_softmin_formulation,
     locked_shared_recipe,
     particle_gmix_1600_v2,
     particle_joint_1600_v1,
+    particle_joint2_r16_v1,
     particlegan_locked_shared,
     winning_formulation,
 )
@@ -25,6 +28,8 @@ from particle_sliders.formulation import (
     CURRENT_FORMULATION_PROVISIONAL,
     JOINT_WINNER_GATE,
     JOINT_WINNER_SOURCE,
+    JOINT2_WINNER_GATE,
+    JOINT2_WINNER_SOURCE,
     WINNER_GATE,
     WINNER_SOURCE,
     particle_gmix_1600_raw,
@@ -33,27 +38,39 @@ from particle_sliders.formulation import (
 
 def test_package_exports_the_stamp_and_regularizer():
     stamp = winning_formulation()
-    assert stamp.formulation is particle_joint_1600_v1()
-    assert stamp.architecture == joint_architecture()
-    assert CURRENT_FORMULATION is particle_joint_1600_v1
-    assert stamp.architecture_id == stamp.id == "joint"
-    assert stamp.formulation_id == CURRENT_FORMULATION_ID == "particle-joint-1600-v1"
-    assert stamp.family == "particle-joint"
+    assert stamp.formulation is particle_joint2_r16_v1()
+    assert stamp.architecture == joint2_architecture()
+    assert CURRENT_FORMULATION is particle_joint2_r16_v1
+    assert stamp.architecture_id == stamp.id == "joint2"
+    assert stamp.formulation_id == CURRENT_FORMULATION_ID == "particle-joint2-r16-v1"
+    assert stamp.family == "particle-joint2"
     assert stamp.formulation_provisional is False
     assert CURRENT_FORMULATION_PROVISIONAL is False
-    assert stamp.architecture["critic"] == "joint"
+    assert stamp.architecture["critic"] == "joint2"
+    assert stamp.spec["critic_memory_form"] == "joint-memvis"
+    assert stamp.spec["critic_pooling"] == "mean"
+    assert "critic_softmin_temp" not in stamp.spec
     assert stamp.spec["critic_width"] == 128
     assert stamp.spec["critic_layers"] == 2
     assert stamp.spec["critic_position_dim"] == 64
-    assert stamp.spec["critic_softmin_temp"] == 0.5
-    assert stamp.winner_source == JOINT_WINNER_SOURCE
-    assert "pairform-archg-s015-default" in stamp.winner_source
-    assert "0.1033" in stamp.winner_gate == JOINT_WINNER_GATE
-    # Training parameters carry over from the raw gmix record: the win is
-    # the critic architecture, not a parameter change.
+    # Generator geometry: shared-net rank 16 / f384 over a [256, 4] bank.
+    assert stamp.spec["generator"] == "shared-net"
+    assert stamp.spec["adapter_rank"] == 16
+    assert stamp.spec["adapter_width"] == 384
+    assert (stamp.spec["parts"], stamp.spec["particle_dim"]) == (256, 4)
+    assert stamp.spec["sigma"] == 0.15
+    assert stamp.spec["preset"] == "unified_v17"
+    assert stamp.spec["particlegan"] == "0.17.0"
+    assert stamp.winner_source == JOINT2_WINNER_SOURCE
+    assert "PairedFormJointComparatorCritic" in stamp.winner_source
+    assert "0.1073" in stamp.winner_gate == JOINT2_WINNER_GATE
+    # The new stamp never reuses the soft-min stamp's name.
+    assert stamp.formulation_id != particle_joint_1600_v1().id
+    # Training parameters carry over from the raw gmix record except the
+    # particle bank: the win is the critic and generator architecture.
     raw = particle_gmix_1600_raw()
     for key, value in raw.parameters.items():
-        if key in stamp.provenance_keys:
+        if key in stamp.provenance_keys or key == "parts":
             continue
         assert stamp.spec[key] == value, key
     regularizer = stamp.regularizer()
@@ -62,6 +79,20 @@ def test_package_exports_the_stamp_and_regularizer():
     assert regularizer.arm == "b_cap"
     assert regularizer.lazy_k == 4
     assert isinstance(regularizer, __import__("particlegan.grad_regularizers", fromlist=["GradientPenalty"]).GradientPenalty)
+
+
+def test_softmin_stamp_stays_available_for_its_checkpoints():
+    from particle_sliders import JointSoftMinPairErrorCritic
+
+    stamp = joint_softmin_formulation()
+    assert stamp.formulation is particle_joint_1600_v1()
+    assert stamp.architecture == joint_architecture()
+    assert stamp.formulation_id == "particle-joint-1600-v1"
+    assert stamp.spec["critic_softmin_temp"] == 0.5
+    assert stamp.winner_source == JOINT_WINNER_SOURCE
+    assert "0.1033" in stamp.winner_gate == JOINT_WINNER_GATE
+    critic = stamp.critic(torch.randn(4, 128), neutrals=torch.randn(4, 128))
+    assert type(critic) is JointSoftMinPairErrorCritic
 
 
 def test_gmix_stamp_stays_available_for_legacy_checkpoints():
@@ -113,8 +144,11 @@ def test_builders_run_on_cpu():
     out = bridge(torch.randn(2, int(stamp.spec["adapter_rank"])), particles)
     assert out.shape == (2, int(stamp.spec["adapter_rank"]))
     assert torch.isfinite(out).all()
-    sigma = stamp.noise_std_at(0, edit_rms=1.0)
-    assert sigma > stamp.noise_std_at(int(stamp.spec["noise_decay_steps"]), edit_rms=1.0)
+    # joint2 fixes sigma at 0.15 at every step.
+    assert stamp.noise_std_at(0, edit_rms=1.0) == 0.15
+    assert stamp.noise_std_at(int(stamp.spec["noise_decay_steps"]), edit_rms=3.0) == 0.15
+    legacy = gmix_formulation()
+    assert legacy.noise_std_at(0, edit_rms=1.0) > legacy.noise_std_at(1600, edit_rms=1.0)
     d_loss, g_loss, vic = stamp.losses()
     real, fake = torch.ones(4), -torch.ones(4)
     assert torch.isfinite(d_loss(real, fake))
