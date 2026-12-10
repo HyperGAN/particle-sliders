@@ -1,4 +1,5 @@
 # Shared test job for the *-particle-sliders product repos.
+# Packages install editable, as on a dev checkout.
 # A product calls it once per package that has its own pyproject and tests:
 #
 #   jobs:
@@ -58,7 +59,7 @@ jobs:
         run: |
           spec="."
           [ -n "$EXTRAS" ] && spec=".[$EXTRAS]"
-          python -m pip install "$spec" pytest $PACKAGES
+          python -m pip install -e "$spec" pytest $PACKAGES
       - name: Test
         env:
           PYTEST_ARGS: ${{ inputs.pytest-args }}
