@@ -128,5 +128,41 @@
     ],
     "reason": "Product benchmark documentation. Two Markdown additions cross-link the paired-response and local-effect spectral-normalization studies, explain their different metrics and training budgets, and link the registered Cosmos follow-up.",
     "reviewed_at": "2026-12-06T19:23:19Z"
+  },
+  {
+    "pr": 660,
+    "title": "Port the joint2 leaderboard winner into the core",
+    "url": "https://github.com/HyperGAN/particle-sliders/pull/660",
+    "head_sha": "99818b0bf2c85fd82019f3c18aa0521cd4186289",
+    "base_ref": "main",
+    "merge_base": "806be59a3c3fdcb4431e2b70fd59adfd17e0fb3c",
+    "changed_files": [
+      "docs/WINNER-JOINT2.md",
+      "packages/particle-sliders-core/_core_build.py",
+      "packages/particle-sliders-core/pyproject.toml",
+      "packages/particle-sliders-core/src/particle_sliders/__init__.py",
+      "packages/particle-sliders-core/src/particle_sliders/formulation.py",
+      "packages/particle-sliders-core/src/particle_sliders/joint2.py",
+      "packages/particle-sliders-core/src/particle_sliders/joint2_attachment.py",
+      "packages/particle-sliders-core/src/particle_sliders/joint2_audio.py",
+      "packages/particle-sliders-core/src/particle_sliders/joint2_game.py",
+      "packages/particle-sliders-core/src/particle_sliders/reference.py",
+      "packages/particle-sliders-core/src/particle_sliders/routed_mixer.py",
+      "packages/particle-sliders-core/tests/test_formulation.py",
+      "packages/particle-sliders-core/tests/test_joint2.py",
+      "packages/particle-sliders-core/tests/test_joint_critic.py",
+      "packages/particle-sliders-core/tests/test_no_weight_ema.py",
+      "packages/particle-sliders-vibe/pyproject.toml",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/image_training.py",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/music_native.py",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/text_distill.py",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/text_merge.py",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/text_model.py",
+      "packages/particle-sliders-vibe/tests/test_text_merge.py",
+      "packages/particle-sliders-vibe/tests/test_text_workflow.py",
+      "packages/particle-sliders-vibe/tests/test_vibe_formulation.py"
+    ],
+    "reason": "Product implementation. The PR ports the existing joint2 leaderboard winner into the core package and Vibe, adds the particle-joint2-r16-v1 formulation, and updates model loading, tests and documentation.",
+    "reviewed_at": "2026-12-10T07:23:17Z"
   }
 ]
