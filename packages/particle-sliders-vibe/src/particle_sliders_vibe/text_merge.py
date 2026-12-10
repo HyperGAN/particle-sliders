@@ -15,11 +15,13 @@ from torch import nn
 from safetensors import safe_open
 from safetensors.torch import load, load_file, save, save_file
 
-from particle_sliders.anima_v2 import PG_RAW_VERSIONS, PROFILE, Cycle28Branch, geometry
+from particle_sliders import joint2
+from particle_sliders.anima_v2 import Cycle28Branch
+from particle_sliders.joint2 import SharedNetBranch
 
 from .text_backend import available_text_backends, text_backend
-from .text_model import (Branch, LEGACY_PG_VERSION, PROJECTIONS, ROUTED_PG_VERSIONS,
-                         raw_text_format, raw_weight_policy, token_gain)
+from .text_model import (Branch, LEGACY_PG_VERSION, PROFILE, PROFILES, PROJECTIONS, ROUTED_PG_VERSIONS,
+                         geometry, raw_text_format, raw_weight_policy, token_gain)
 
 
 UNION_FORMAT = "text-vibe-scheduled-union-v1"
@@ -77,9 +79,9 @@ def _read(path):
     if not isinstance(identity, dict) or identity.get("model") not in (MODELS | available_text_backends()):
         raise ValueError("Expected a supported text vibe model identity")
     formulation = meta.get("formulation")
-    if formulation not in (None, PROFILE) or (formulation and meta.get("geometry") != geometry()):
+    if formulation not in (None, *PROFILES) or (formulation and meta.get("geometry") != geometry(formulation)):
         raise ValueError("Unsupported text formulation or geometry")
-    releases = PG_RAW_VERSIONS if formulation == PROFILE else (LEGACY_PG_VERSION, *ROUTED_PG_VERSIONS)
+    releases = PROFILES[formulation].PG_RAW_VERSIONS if formulation else (LEGACY_PG_VERSION, *ROUTED_PG_VERSIONS)
     if meta.get("particlegan") not in releases:
         raise ValueError("Text formulation differs from training release")
     _geometry(targets, identity, formulation)
@@ -172,8 +174,15 @@ def _write(path, identity, targets, blocks, version):
     meta = dict(format=UNION_FORMAT, identity=identity, targets=targets, weights="raw",
                 ema_decay=None, particlegan=version, alpha=1.0, blocks=entries)
     if blocks[0].formulation:
-        meta.update(formulation=PROFILE, geometry=geometry())
+        meta.update(formulation=blocks[0].formulation, geometry=geometry(blocks[0].formulation))
     save_file(tensors, path, metadata={"text_vibe": json.dumps(meta, separators=(",", ":"))})
+
+
+def _block_net(state):
+    """The one shared mixing net a joint2 block was saved with."""
+    net = joint2.shared_net()
+    net.load_state_dict({k[len("net."):]: v for k, v in state.items() if k.startswith("net.")}, strict=True)
+    return net.requires_grad_(False)
 
 
 class Clouds(nn.Module):
@@ -181,6 +190,8 @@ class Clouds(nn.Module):
         super().__init__()
         self.banks = nn.ParameterList(nn.Parameter(b.state["particles"].float(), requires_grad=False)
                                       for b in blocks)
+        # joint2 blocks each carry their own shared net beside their bank.
+        self.nets = nn.ModuleList(_block_net(b.state) for b in blocks if b.formulation == PROFILE)
         self.terms = [(b.weight, b.schedule) for b in blocks]
         self.has_schedule = any(s != "constant" for _, s in self.terms)
         self.set_position(0)
@@ -199,8 +210,11 @@ class ScheduledBranch(nn.Module):
         return sum(parts[1:], parts[0])
 
 
-def _branch(state, prefix, input_width, output_width, formulation):
-    branch = (Cycle28Branch if formulation else Branch)(input_width, output_width)
+def _branch(state, prefix, input_width, output_width, formulation, net=None):
+    if formulation == PROFILE:
+        branch = SharedNetBranch(input_width, output_width, net)
+    else:
+        branch = (Cycle28Branch if formulation else Branch)(input_width, output_width)
     weights = {k: state[prefix + k] for k in branch.state_dict()}
     branch.load_state_dict(weights, strict=True)
     return branch.requires_grad_(False)
@@ -213,14 +227,19 @@ class TextUnion(nn.Module):
         self.particles = Clouds(blocks)
         self.branches = nn.ModuleList()
         formulation = blocks[0].formulation
-        branch_type = Cycle28Branch if formulation else Branch
         rank, bank_size = (16, 256) if formulation else (8, 128)
         if any(b.formulation != formulation or b.state["particles"].shape != (bank_size, 4) for b in blocks):
             raise ValueError("Invalid text particle bank")
         # Reject unexpected parameters as strictly as the single-adapter loader.
         with torch.device("meta"):
-            branch_keys = tuple(branch_type(1, 1).state_dict())
-        keys = {"particles"} | {f"branches.{i}.{k}" for i in range(len(targets)) for k in branch_keys}
+            if formulation == PROFILE:
+                net = joint2.shared_net()
+                branch_keys = tuple(SharedNetBranch(1, 1, net).state_dict())
+                shared_keys = {f"net.{k}" for k in net.state_dict()}
+            else:
+                branch_keys = tuple((Cycle28Branch if formulation else Branch)(1, 1).state_dict())
+                shared_keys = set()
+        keys = {"particles"} | shared_keys | {f"branches.{i}.{k}" for i in range(len(targets)) for k in branch_keys}
         if any(keys != set(b.state) for b in blocks):
             raise ValueError("Unexpected native text branch state")
         if tower is not None and len(tower.layers) != int(targets[-1].split(".")[1]) + 1:
@@ -237,7 +256,9 @@ class TextUnion(nn.Module):
                 module = tower.get_submodule(name)
                 if (module.in_features, module.out_features) != (x, y):
                     raise ValueError("Text slider dimensions differ from the loaded tower")
-            self.branches.append(ScheduledBranch([_branch(b.state, prefix, x, y, b.formulation) for b in blocks]))
+            nets = list(self.particles.nets) or [None] * len(blocks)
+            self.branches.append(ScheduledBranch([_branch(b.state, prefix, x, y, b.formulation, net)
+                                                  for b, net in zip(blocks, nets, strict=True)]))
 
 
 def load_union(path, identity, tower, *, accepts_identity=None):
@@ -272,7 +293,9 @@ def _verify(output, identity, targets, originals):
             xdim = branch.parts[0].down.in_features
             ydim = branch.parts[0].up.out_features
             x = torch.randn(8, xdim, generator=generator)
-            refs = [_branch(b.state, f"branches.{i}.", xdim, ydim, b.formulation)(x, b.state["particles"].float()) for b in originals]
+            refs = [_branch(b.state, f"branches.{i}.", xdim, ydim, b.formulation,
+                            _block_net(b.state) if b.formulation == PROFILE else None)(x, b.state["particles"].float())
+                    for b in originals]
             for position in (0, 4, 8):
                 network.particles.set_position(position)
                 preds = [part(x, bank) * gain for part, bank, gain in

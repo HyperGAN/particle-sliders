@@ -150,13 +150,16 @@ def train(run, shards, reader, *, formulation=_HOST_DEFAULT):
     elif formulation is _HOST_DEFAULT:
         formulation = capable
     if formulation is not None:
-        from particle_sliders.anima_v2 import PG_VERSION, PRESET, PROFILE, geometry
-        if formulation != PROFILE or capable != formulation:
+        from particle_sliders import anima_v2, joint2
+        formulation_profile = {anima_v2.PROFILE: anima_v2, joint2.PROFILE: joint2}.get(formulation)
+        if formulation_profile is None or capable != formulation:
             raise ValueError("Image host does not implement the requested formulation")
-        if manifest["particlegan"] != PG_VERSION or manifest["preset"] != PRESET:
-            raise ValueError(f"Expected the native {PROFILE} ParticleGAN {PG_VERSION} {PRESET} recipe")
+        if (manifest["particlegan"] != formulation_profile.PG_VERSION
+                or manifest["preset"] != formulation_profile.PRESET):
+            raise ValueError(f"Expected the native {formulation} ParticleGAN {formulation_profile.PG_VERSION} "
+                             f"{formulation_profile.PRESET} recipe")
         g, d, bank = host.rates
-        manifest.update(formulation=formulation, geometry=geometry(), rate_source=host.rate_source)
+        manifest.update(formulation=formulation, geometry=formulation_profile.geometry(), rate_source=host.rate_source)
     else:
         g, d, bank = getattr(host, "legacy_rates", host.rates)
         manifest["rate_source"] = getattr(host, "legacy_rate_source", host.rate_source)
@@ -180,8 +183,11 @@ def train(run, shards, reader, *, formulation=_HOST_DEFAULT):
                        **({"formulation": formulation} if hasattr(host, "training_formulation") else {}))
     with native as (game,adapter,critic,report):
         if formulation:
+            from particle_sliders import joint2
             from particle_sliders.anima_v2_game import AnimaV2Game
-            if not isinstance(game, AnimaV2Game) or game.critic is not critic:
+            from particle_sliders.joint2_game import Joint2Game
+            expected = Joint2Game if formulation == joint2.PROFILE else AnimaV2Game
+            if not isinstance(game, expected) or game.critic is not critic:
                 raise ValueError("Image game does not match the paired formulation in its manifest")
         if (game.recipe.effective_critic_formulation != DEFAULT_PRESET
                 or game.recipe.reg_every != 1 or game.recipe.ema_decay != 0.):
@@ -218,7 +224,7 @@ def train(run, shards, reader, *, formulation=_HOST_DEFAULT):
         profile = host.raw_profile if formulation else getattr(host, "legacy_raw_profile", host.raw_profile)
         normalization = dict(profile=profile, ema_decay=None)
         if formulation:
-            normalization.update(formulation=formulation, geometry=geometry())
+            normalization.update(formulation=formulation, geometry=manifest["geometry"])
         raw = export_raw(adapter, raw_path, model_identity=host.runtime.identity,
                          normalization=normalization,
                          manifest_hash=fingerprint, step=UPDATES)
