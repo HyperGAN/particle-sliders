@@ -12,10 +12,11 @@ import torch
 from torch import nn
 from safetensors import safe_open
 from safetensors.torch import load_file, save_file
+from particle_sliders import anima_v2 as cycle28, joint2
 from particle_sliders.anima_v2 import (
-    PG_RAW_VERSIONS, PG_VERSION as PAIRED_PG_VERSION, PROFILE, Cycle28Branch, PairedFormCritic, geometry, initialize_fresh,
-    pair_condition, shared_particles,
+    PG_RAW_VERSIONS, PG_VERSION as PAIRED_PG_VERSION, Cycle28Branch, PairedFormCritic, pair_condition,
 )
+from particle_sliders.joint2 import JointComparatorCritic, SharedNetBranch
 from particle_sliders.routed_mixer import Branch, Mixer
 from particle_sliders.weight_policy import require_no_weight_ema
 from particle_sliders.backends import PreparedResponse, ResponseRow
@@ -33,6 +34,17 @@ MODELS = {
 }
 FORMAT = "text-vibe-routed-v2"
 PAIRED_FORMAT = "text-vibe-anima-2b-v2"
+JOINT2_FORMAT = "text-vibe-joint2-r16-v1"
+# Fresh fits use the joint2 winner. The cycle28 profile stays loadable for
+# archived RAWs and their unions.
+PROFILE = joint2.PROFILE
+CYCLE28_PROFILE = cycle28.PROFILE
+PROFILES = {PROFILE: joint2, CYCLE28_PROFILE: cycle28}
+PROFILE_FORMATS = {PROFILE: JOINT2_FORMAT, CYCLE28_PROFILE: PAIRED_FORMAT}
+
+
+def geometry(formulation=PROFILE):
+    return PROFILES[formulation].geometry()
 LEGACY_FORMAT = "text-vibe-routed-empf-v1"
 LEGACY_PG_VERSION = "0.12.0"
 ROUTED_PG_VERSIONS = ("0.16.0", "0.16.2", PG_VERSION)
@@ -74,9 +86,10 @@ def raw_weight_policy(meta):
 
 
 def raw_text_format(meta):
-    if meta.get("format") == PAIRED_FORMAT:
-        return (meta.get("particlegan") in PG_RAW_VERSIONS and meta.get("formulation") == PROFILE
-                and meta.get("geometry") == geometry())
+    for formulation, paired_format in PROFILE_FORMATS.items():
+        if meta.get("format") == paired_format:
+            return (meta.get("particlegan") in PROFILES[formulation].PG_RAW_VERSIONS
+                    and meta.get("formulation") == formulation and meta.get("geometry") == geometry(formulation))
     if meta.get("formulation") is not None:
         return False
     if meta.get("format") == LEGACY_FORMAT:
@@ -96,7 +109,7 @@ def token_gain(schedule, position):
 class TextAdapter(nn.Module):
     def __init__(self, tower, *, formulation=PROFILE, names=None):
         super().__init__()
-        if formulation not in (PROFILE, None):
+        if formulation not in (*PROFILES, None):
             raise ValueError(f"Unsupported text adapter formulation {formulation!r}")
         self.formulation = formulation
         self.names = list(names) if names is not None else [
@@ -104,8 +117,13 @@ class TextAdapter(nn.Module):
         ]
         if not self.names or len(set(self.names)) != len(self.names):
             raise ValueError("Expected distinct native projection targets")
-        branch_type = Cycle28Branch if formulation == PROFILE else Branch
-        self.particles = shared_particles() if formulation == PROFILE else nn.Parameter(torch.randn(128, 4))
+        self.particles = PROFILES[formulation].shared_particles() if formulation else nn.Parameter(torch.randn(128, 4))
+        if formulation == PROFILE:
+            # The one shared mixing net is owned here and saved once.
+            self.net = joint2.shared_net()
+            branch_type = lambda inputs, outputs: SharedNetBranch(inputs, outputs, self.net)  # noqa: E731
+        else:
+            branch_type = Cycle28Branch if formulation == CYCLE28_PROFILE else Branch
         self.branches = nn.ModuleList()
         for name in self.names:
             module = tower.get_submodule(name)
@@ -514,9 +532,9 @@ def fit(
     formulation=PROFILE,
 ):
     """Fit with stock ParticleGAN, batch two and product training rates."""
-    if formulation not in (None, PROFILE):
+    if formulation not in (None, *PROFILES):
         raise ValueError("Unknown text training formulation")
-    installed = require_formulation(fresh=formulation == PROFILE)
+    installed = require_formulation(fresh=formulation is not None)
     if formulation is None and installed != PG_VERSION:
         raise RuntimeError(f"Legacy text fitting requires its original ParticleGAN {PG_VERSION} runtime")
     require_no_weight_ema(ema_decay)
@@ -539,17 +557,22 @@ def fit(
     adapter = host.new_adapter("training", formulation=formulation)
     neutral = torch.cat([row.neutral for row in rows])
     initialization = None
-    if formulation == PROFILE:
-        if (getattr(adapter, "formulation", None) != PROFILE or tuple(adapter.particles.shape) != (256, 4)
-                or not adapter.branches or not all(isinstance(b, Cycle28Branch) for b in adapter.branches)):
-            raise ValueError("Expected native cycle28 projections and one shared 256x4 cloud")
+    if formulation is not None:
+        branch_type, critic_type = ((SharedNetBranch, JointComparatorCritic) if formulation == PROFILE
+                                    else (Cycle28Branch, PairedFormCritic))
+        if (getattr(adapter, "formulation", None) != formulation or tuple(adapter.particles.shape) != (256, 4)
+                or not adapter.branches or not all(isinstance(b, branch_type) for b in adapter.branches)):
+            raise ValueError(f"Expected native {formulation} projections and one shared 256x4 cloud")
         # Each frozen continuation offset is one native B×C response.
         conditions = pair_condition(torch.cat([row.target for row in rows]), neutral)
-        critic = PairedFormCritic(neutral.shape[1]).to(host.device)
-        initialization = initialize_fresh(adapter, critic, particles=adapter.particles, seed=seed,
-                                          cohort_id="text-vibe", source_identity=host.identity)
-        from particle_sliders.anima_v2_game import AnimaV2Game
-        game_type = AnimaV2Game
+        critic = critic_type(neutral.shape[1]).to(host.device)
+        initialization = PROFILES[formulation].initialize_fresh(
+            adapter, critic, particles=adapter.particles, seed=seed,
+            cohort_id="text-vibe", source_identity=host.identity)
+        if formulation == PROFILE:
+            from particle_sliders.joint2_game import Joint2Game as game_type
+        else:
+            from particle_sliders.anima_v2_game import AnimaV2Game as game_type
     else:
         pg_init.deterministic_orthogonal_(FreshWeights(adapter), seed=seed, strict=True)
         if any(torch.count_nonzero(b.up.weight) for b in adapter.branches):
@@ -589,7 +612,7 @@ def fit(
 
     def save_raw(path):
         meta = dict(
-            format=PAIRED_FORMAT if formulation == PROFILE else FORMAT,
+            format=PROFILE_FORMATS.get(formulation, FORMAT),
             identity=host.identity,
             targets=adapter.names,
             weights="raw",
@@ -601,13 +624,14 @@ def fit(
             seed=seed,
             rates=dict(g=g_lr, d=critic_lr, particle=bank_lr),
         )
-        if formulation == PROFILE:
+        if formulation is not None:
             signature = game.signature
             provenance = {key: signature[key] for key in (
                 "pg_version", "pg_source_profile", "pg_release_wheel_sha256", "pg_source_commit",
                 "pg_sources_sha256", "rows_sha256", "conditions_sha256",
             )}
-            meta.update(formulation=PROFILE, geometry=geometry(), initialization=initialization, engine=provenance)
+            meta.update(formulation=formulation, geometry=geometry(formulation), initialization=initialization,
+                        engine=provenance)
         temp = path.with_suffix(".partial")
         save_file(
             {k: v.detach().cpu().contiguous() for k, v in adapter.state_dict().items()},

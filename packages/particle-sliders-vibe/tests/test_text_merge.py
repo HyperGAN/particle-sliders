@@ -9,7 +9,7 @@ pytest.importorskip("particlegan")
 from safetensors.torch import load_file, save_file
 from particle_sliders_vibe.text_merge import merge
 from particle_sliders_vibe.text_model import (
-    PAIRED_FORMAT, PAIRED_PG_VERSION, PROFILE, geometry, FORMAT, LEGACY_FORMAT, LEGACY_PG_VERSION, PG_VERSION, PROJECTIONS, TextAdapter, TextModel,
+    CYCLE28_PROFILE, PAIRED_FORMAT, PAIRED_PG_VERSION, PROFILE, PROFILE_FORMATS, geometry, FORMAT, LEGACY_FORMAT, LEGACY_PG_VERSION, PG_VERSION, PROJECTIONS, TextAdapter, TextModel,
 )
 
 
@@ -37,17 +37,17 @@ class Host(TextModel):
         return torch.tensor([[1]])
 
 
-def native_path(folder, name, tower, seed, schedule, release=PG_VERSION, *, paired=False):
+def native_path(folder, name, tower, seed, schedule, release=PG_VERSION, *, paired=None):
     with torch.random.fork_rng(devices=[]):
         torch.manual_seed(seed)
-        adapter = TextAdapter(tower, formulation=PROFILE if paired else None)
+        adapter = TextAdapter(tower, formulation=paired)
         for b in adapter.branches:
             torch.nn.init.uniform_(b.up.weight)
     meta = dict(format=LEGACY_FORMAT if release == LEGACY_PG_VERSION else FORMAT,
                 identity={"model": "tiny-aya"}, targets=adapter.names,
                 weights="raw", ema_decay=None, particlegan=release, schedule=schedule, alpha=2.)
     if paired:
-        meta.update(format=PAIRED_FORMAT, formulation=PROFILE, geometry=geometry())
+        meta.update(format=PROFILE_FORMATS[paired], formulation=paired, geometry=geometry(paired))
     path = folder / f"{name}.safetensors"
     save_file(adapter.state_dict(), path, metadata={"text_vibe": json.dumps(meta)})
     return path
@@ -62,8 +62,9 @@ def pack(tmp_path, name, pairs):
 
 
 @pytest.mark.parametrize(("release", "paired"), [
-    (LEGACY_PG_VERSION, False), ("0.16.0", False), ("0.16.2", False),
-    ("0.16.2", True), (PG_VERSION, False), (PAIRED_PG_VERSION, True),
+    (LEGACY_PG_VERSION, None), ("0.16.0", None), ("0.16.2", None),
+    ("0.16.2", CYCLE28_PROFILE), (PG_VERSION, None), (PAIRED_PG_VERSION, CYCLE28_PROFILE),
+    (PAIRED_PG_VERSION, PROFILE),
 ])
 def test_signed_token_schedules_and_nested_file_survive_source_removal(tmp_path, release, paired):
     tower = Tower()
@@ -248,7 +249,8 @@ def test_archived_inkling_qo_union_uses_its_recorded_placement(tmp_path):
         torch.testing.assert_close(module(x), expected)
 
 
-def test_product_can_reopen_an_earlier_paired_target_layout(tmp_path, monkeypatch):
+@pytest.mark.parametrize("formulation", [CYCLE28_PROFILE, PROFILE])
+def test_product_can_reopen_an_earlier_paired_target_layout(tmp_path, monkeypatch, formulation):
     from particle_sliders_vibe import text_merge
     tower = Tower()
     old = ("layers.0.self_attn.q_proj",)
@@ -261,15 +263,16 @@ def test_product_can_reopen_an_earlier_paired_target_layout(tmp_path, monkeypatc
     class Product(Host):
         def adapter_for_raw(self, key, meta):
             assert meta["targets"] == list(old)
-            adapter = TextAdapter(self.tower, names=old)
+            adapter = TextAdapter(self.tower, names=old, formulation=meta["formulation"])
             self.mixer.add(key, adapter)
             return adapter
 
     host = Product(tower, None, tower, identity)
     source = tmp_path / "archive.safetensors"
-    adapter = TextAdapter(tower, names=old)
+    adapter = TextAdapter(tower, names=old, formulation=formulation)
     torch.nn.init.uniform_(adapter.branches[0].up.weight)
-    meta = dict(format=PAIRED_FORMAT, identity=identity, formulation=PROFILE, geometry=geometry(),
+    meta = dict(format=PROFILE_FORMATS[formulation], identity=identity, formulation=formulation,
+                geometry=geometry(formulation),
                 targets=list(old), weights="raw", ema_decay=None, particlegan=PAIRED_PG_VERSION)
     save_file(adapter.state_dict(), source, metadata={"text_vibe": json.dumps(meta)})
     assert host.load_adapter("v1", source)["targets"] == list(old)

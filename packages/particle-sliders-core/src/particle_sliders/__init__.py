@@ -24,10 +24,13 @@ _EXPORTS = {
     "gmix_recipe": "formulation",
     "joint_architecture": "formulation",
     "joint_formulation": "formulation",
+    "joint2_architecture": "formulation",
+    "joint_softmin_formulation": "formulation",
     "locked_shared_recipe": "formulation",
     "particle_gmix_1600_v2": "formulation",
     "particle_gmix_1600_raw": "formulation",
     "particle_joint_1600_v1": "formulation",
+    "particle_joint2_r16_v1": "formulation",
     "particlegan_get_recipe": "formulation",
     "particlegan_locked_shared": "formulation",
     "winning_formulation": "formulation",
@@ -37,6 +40,8 @@ _EXPORTS = {
     "require_same_critic": "recipe",
     "GlobalMixErrorCritic": "reference",
     "JointPairErrorCritic": "reference",
+    "JointSoftMinPairErrorCritic": "reference",
+    "joint_encoder": "reference",
     "RoutedMLP": "reference",
     "noise_std": "reference",
     "particle_vic": "reference",
@@ -58,7 +63,7 @@ def __dir__():
     return sorted(set(globals()) | set(_EXPORTS))
 
 
-__version__ = "0.16.0"
+__version__ = "0.17.0"
 
 __all__ = [
     "BISPFGame",
@@ -72,6 +77,7 @@ __all__ = [
     "GradRegularizer",
     "GradientPenalty",
     "JointPairErrorCritic",
+    "JointSoftMinPairErrorCritic",
     "RoutedMLP",
     "SliderRecipe",
     "WinningFormulation",
@@ -83,11 +89,15 @@ __all__ = [
     "gmix_recipe",
     "joint_architecture",
     "joint_formulation",
+    "joint2_architecture",
+    "joint_softmin_formulation",
+    "joint_encoder",
     "locked_shared_recipe",
     "noise_std",
     "particle_gmix_1600_v2",
     "particle_gmix_1600_raw",
     "particle_joint_1600_v1",
+    "particle_joint2_r16_v1",
     "particle_vic",
     "particlegan_get_recipe",
     "particlegan_locked_shared",

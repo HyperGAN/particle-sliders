@@ -3,15 +3,20 @@ from contextlib import ExitStack, contextmanager
 
 from torch import nn
 
-from .formulation import winning_formulation
+from .formulation import joint_softmin_formulation
+
+# Routed text RAWs (text-vibe-routed-v2) were saved with the rank-8 bridge of
+# particle-joint-1600-v1. Pin that geometry so a newer current stamp does not
+# change how archived branches load.
+_ROUTED_FORMULATION = joint_softmin_formulation
 
 
 class Branch(nn.Module):
     def __init__(self, inputs, outputs):
         super().__init__()
-        rank = int(winning_formulation().spec["adapter_rank"])
+        rank = int(_ROUTED_FORMULATION().spec["adapter_rank"])
         self.down = nn.Linear(inputs, rank, bias=False)
-        self.routed = winning_formulation().bridge()
+        self.routed = _ROUTED_FORMULATION().bridge()
         self.up = nn.Linear(rank, outputs, bias=False)
         nn.init.kaiming_uniform_(self.down.weight, a=5 ** .5)
         nn.init.zeros_(self.up.weight)

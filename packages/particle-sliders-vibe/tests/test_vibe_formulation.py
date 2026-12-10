@@ -5,15 +5,17 @@ from types import SimpleNamespace
 import pytest
 
 torch = pytest.importorskip("torch")
-from particle_sliders.anima_v2 import PROFILE, geometry
+from particle_sliders import anima_v2, joint2
 from particle_sliders_vibe import read_json, write_json
 from particle_sliders_vibe import image_training, music_cli
 from particle_sliders_vibe.image_targets import TrainingRows
 from particle_sliders_vibe.music_native import NativeMusicHost
 
 
+@pytest.mark.parametrize("source", [joint2, anima_v2])
 @pytest.mark.parametrize("old", [False, True])
-def test_image_fit_dispatches_persisted_profile_and_native_pairs(tmp_path, monkeypatch, old):
+def test_image_fit_dispatches_persisted_profile_and_native_pairs(tmp_path, monkeypatch, old, source):
+    PROFILE, geometry = source.PROFILE, source.geometry
     data = [torch.arange(12.).reshape(1, 2, 2, 3) + i for i in range(2)]
     path = tmp_path / "teacher.pt"
     torch.save(dict(rows=[dict(n=v, features=torch.tensor([i])) for i, v in enumerate(data)],
@@ -56,8 +58,11 @@ def test_image_fit_dispatches_persisted_profile_and_native_pairs(tmp_path, monke
         image_training.train(run, shards, None, formulation=PROFILE if old else None)
 
 
-@pytest.mark.parametrize("formulation", [None, PROFILE])
-def test_music_run_resumes_its_saved_training_identity(tmp_path, monkeypatch, formulation):
+@pytest.mark.parametrize("source", [joint2, anima_v2])
+@pytest.mark.parametrize("paired", [False, True])
+def test_music_run_resumes_its_saved_training_identity(tmp_path, monkeypatch, paired, source):
+    PROFILE, geometry = source.PROFILE, source.geometry
+    formulation = PROFILE if paired else None
     host = NativeMusicHost("yue2", "yue2", "sample", {}, {} if formulation is None else
                            dict(formulation=formulation), {"revision": "pinned"}, None, None)
     assert host.identity.get("formulation") == formulation

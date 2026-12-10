@@ -72,11 +72,15 @@ def train_raw(root, backend, options, rows, steps, seed, progress):
     profile = None
     if options.get("formulation") is not None:
         from importlib.metadata import version
-        from particle_sliders.anima_v2 import PG_VERSION, PROFILE, geometry
+        from particle_sliders import anima_v2, joint2
         from particle_sliders.anima_v2_game import AnimaV2Game
-        if options["formulation"] != PROFILE or version("particlegan") != PG_VERSION:
-            raise ValueError(f"Expected the {PROFILE} music profile on ParticleGAN {PG_VERSION}")
-        profile = dict(formulation=PROFILE, particlegan=PG_VERSION, geometry=geometry())
+        from particle_sliders.joint2_game import Joint2Game
+        formulation = options["formulation"]
+        source = {anima_v2.PROFILE: anima_v2, joint2.PROFILE: joint2}.get(formulation)
+        if source is None or version("particlegan") != source.PG_VERSION:
+            raise ValueError(f"Expected the {joint2.PROFILE} music profile on ParticleGAN {joint2.PG_VERSION}")
+        game_type = Joint2Game if formulation == joint2.PROFILE else AnimaV2Game
+        profile = dict(formulation=formulation, particlegan=source.PG_VERSION, geometry=source.geometry())
     cohort = "music-vibe-" + file_digest(root / "fit-inputs.json")
     config = SessionConfig(
         backend, cohort, rows=rows, steps=steps, seed=seed, ema_decay=None, **options
@@ -101,7 +105,7 @@ def train_raw(root, backend, options, rows, steps, seed, progress):
         resume = ref_file(root, recorded[-1]["full"]) if recorded else None
         with open_response(config, resume=resume) as run:
             game = run.game
-            if profile and (not isinstance(game, AnimaV2Game) or game.recipe.ema_decay != 0.):
+            if profile and (not isinstance(game, game_type) or game.recipe.ema_decay != 0.):
                 raise ValueError("Music game differs from its requested training formulation")
             freeze_targets(root, run, profile)
             for step in stops[len(recorded) :]:
@@ -156,10 +160,11 @@ class NativeMusicHost:
             fit_options_sha256=digest(train_options),
         )
         if train_options.get("formulation") is not None:
-            from particle_sliders.anima_v2 import PG_VERSION, PROFILE, geometry
-            if train_options["formulation"] != PROFILE:
+            from particle_sliders import anima_v2, joint2
+            source = {anima_v2.PROFILE: anima_v2, joint2.PROFILE: joint2}.get(train_options["formulation"])
+            if source is None:
                 raise ValueError("Unknown native music formulation")
-            self.identity.update(formulation=PROFILE, geometry=geometry())
+            self.identity.update(formulation=source.PROFILE, geometry=source.geometry())
         self.history = history
 
     def render(self, settings, out, artifact):

@@ -305,7 +305,132 @@ class _FixedSpectralLinear(nn.Linear):
         return F.linear(input, weight / sigma.clamp_min(1e-12), self.bias)
 
 class JointPairErrorCritic(nn.Module):
-    """Single joint pair critic over a residual field (leaderboard winner).
+    """Joint pair critic over a residual field: the 2026-12-09 winner.
+
+    Stamp ``particle-joint2-r16-v1``. Port of the paired-toy classes
+    ``PairedFormJointComparatorCritic`` (plain form, "joint2") and
+    ``PairedFormJointMemVisCritic`` (memory form, "joint-memvis",
+    P-v6) from the leaderboard lane's ``code/toy_paired_lb.py``.
+
+    One spectral-normed encoder ``J`` (width 128, depth 2, GELU, fixed
+    stateless spectral norm on every linear, law L20) sees a whole pair
+    per position: ``[candidate, target, neutral]``. Per-position scores
+    are MEAN-pooled. Never pool by flattening: a global view scored
+    0.3786 (B-16).
+
+    Plain form (``memory_dim == 0``), the antisymmetrized comparator::
+
+        score = 0.5 * (mean_p J(c, t, n) - mean_p J(t, c, n))
+
+    Two encoder passes with the inputs swapped. By construction the
+    score is exactly 0 at ``candidate == target`` and odd under the pair
+    swap. Do not replace the constructed zero with a learned one.
+
+    Memory form (``memory_dim > 0``): the field is the augmented
+    ``[y, m_hat]``; memory coordinates form their own positions and are
+    ordinary positions in ONE single-pass mean::
+
+        score = mean_p J(c, t, n)   over response AND memory positions
+
+    Not antisymmetrized, no soft-min, no separate memory pool, no
+    temperature. The asymmetry with the plain form is what the evidence
+    settled (Batch 19: memvis paired 0.1038 / memory 0.0126 vs joint2
+    0.1080); do not unify them. The critic must SEE memory (L16: a
+    blind critic leaves memory at ~1.33).
+
+    Residual interface: the product game hands the critic only the
+    residual sample, so target and neutral are the zero field and per
+    position ``J`` receives ``[x, 0, 0]`` (and ``[0, x, 0]`` for the
+    swapped pass). The encoder keeps its full pair structure so the
+    same weights serve pair-fed hosts (see ``particle_sliders.joint2``).
+
+    The encoder runs twice per plain-form score, so both passes must
+    see identical effective weights. ``_FixedSpectralLinear`` is
+    stateless (power iteration restarts from a stored seed every call);
+    stock ``spectral_norm`` drifts with call count and would break the
+    exact antisymmetry (the bug core PR #649 fixed).
+    """
+
+    def __init__(self, targets, *, position_dim=None, width=None, depth=None,
+                 memory_dim=0, neutrals=None, score_bound=None):
+        super().__init__()
+        register_paired_error_norm(self, targets, neutrals)
+        dim = int(targets.shape[1])
+        width = int(128 if width is None else width)
+        depth = int(2 if depth is None else depth)
+        if width < 1 or depth < 1:
+            raise ValueError('width/depth must be positive')
+        position_dim = int(64 if position_dim is None else position_dim)
+        if position_dim < 1:
+            raise ValueError('position_dim must be positive')
+        # A field that does not split into position_dim chunks is one
+        # position (small/toy fields keep working); never guess a split
+        # that would scramble coordinates.
+        self.position_dim = position_dim if dim % position_dim == 0 else dim
+        self.positions = dim // self.position_dim
+        memory_dim = int(memory_dim)
+        if memory_dim < 0 or memory_dim > dim:
+            raise ValueError('memory_dim must lie inside the field')
+        if memory_dim and memory_dim % self.position_dim != 0:
+            raise ValueError('memory_dim must cover whole positions')
+        self.memory_dim = memory_dim
+        self.memory_positions = memory_dim // self.position_dim if memory_dim else 0
+        self.form = 'joint-memvis' if memory_dim else 'joint2'
+        self.width = width
+        self.depth = depth
+        self.enc = joint_encoder(3 * self.position_dim, width, depth)
+        self.score_bound = float(
+            REFERENCE.get('critic_score_bound') if score_bound is None else score_bound
+        )
+
+    def normalize(self, value):
+        return (value - self.target_mean) / self.target_std
+
+    def _positions(self, value):
+        if value.ndim == 3:
+            if value.shape[-1] != self.position_dim:
+                raise ValueError('position width does not match this critic')
+            return value
+        if value.ndim != 2 or value.shape[-1] % self.position_dim != 0:
+            raise ValueError('expected a flat field splitting into positions')
+        return value.view(value.shape[0], -1, self.position_dim)
+
+    def _j(self, a, b):
+        """Mean-pooled joint score of ordered pair (a, b) against a zero neutral."""
+        a_pos = self._positions(a)
+        b_pos = self._positions(b)
+        neutral = torch.zeros_like(a_pos)
+        return self.enc(torch.cat((a_pos, b_pos, neutral), dim=-1)).squeeze(-1).mean(dim=-1)
+
+    def forward(self, coordinates):
+        zero = torch.zeros_like(coordinates)
+        if self.memory_dim:
+            # joint-memvis: one pass, memory positions inside the same mean.
+            return bound_score(self._j(coordinates, zero), self.score_bound)
+        # joint2: antisymmetrized comparator, exact zero at x == 0.
+        return bound_score(0.5 * (self._j(coordinates, zero) - self._j(zero, coordinates)),
+                           self.score_bound)
+
+
+def joint_encoder(inputs, width=128, depth=2):
+    """Per-position joint encoder: fixed-SN MLP, ``depth`` GELU hidden layers."""
+    layers = [_FixedSpectralLinear(inputs, width), nn.GELU()]
+    for _ in range(depth - 1):
+        layers += [_FixedSpectralLinear(width, width), nn.GELU()]
+    layers.append(_FixedSpectralLinear(width, 1))
+    return nn.Sequential(*layers)
+
+
+class JointSoftMinPairErrorCritic(nn.Module):
+    """RETIRED single-pass soft-min joint critic (stamp ``particle-joint-1600-v1``).
+
+    Kept unchanged so checkpoints stamped ``particle-joint-1600-v1`` keep
+    restoring with the construction they were trained with. It is no longer
+    the winner: under ParticleGAN 0.17.0 the soft-min forms collapsed
+    (Batch 18: joint-softmin 0.1421, joint-softmin-memvis 0.1414). New
+    training uses :class:`JointPairErrorCritic`. Original docstring follows.
+
+    Single joint pair critic over a residual field (leaderboard winner as of 2026-12-08).
 
     Port of the paired-toy winner (particle-sliders leaderboard lane,
     RECIPE.md "THE DEFAULT", 2026-12-08): the SINGLE-PASS joint critic
