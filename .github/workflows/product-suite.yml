@@ -1,0 +1,84 @@
+# Shared test job for the *-particle-sliders product repos.
+# A product calls it once per package that has its own pyproject and tests:
+#
+#   jobs:
+#     suite:
+#       uses: HyperGAN/particle-sliders/.github/workflows/product-suite.yml@main
+#       with: {suite: ".", extras: "test"}
+name: Product suite
+
+on:
+  workflow_call:
+    inputs:
+      suite:
+        description: Package directory (holds pyproject.toml and its tests)
+        type: string
+        default: "."
+      extras:
+        description: Comma-separated extras to install with the package
+        type: string
+        default: ""
+      packages:
+        description: Extra pip requirements the tests import
+        type: string
+        default: ""
+      python:
+        type: string
+        default: "3.12"
+      pytest-args:
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ inputs.suite }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: ${{ inputs.suite }}
+    env:
+      # CPU torch wheels; PyPI stays the main index.
+      PIP_EXTRA_INDEX_URL: https://download.pytorch.org/whl/cpu
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.python }}
+      - name: Install
+        env:
+          EXTRAS: ${{ inputs.extras }}
+          PACKAGES: ${{ inputs.packages }}
+        run: |
+          spec="."
+          [ -n "$EXTRAS" ] && spec=".[$EXTRAS]"
+          python -m pip install "$spec" pytest $PACKAGES
+      - name: Test
+        env:
+          PYTEST_ARGS: ${{ inputs.pytest-args }}
+        run: python -m pytest -q -rfE -p no:cacheprovider --junitxml="$RUNNER_TEMP/junit.xml" $PYTEST_ARGS
+      - name: Annotate failures
+        if: failure()
+        run: |
+          python - "$RUNNER_TEMP/junit.xml" <<'PY'
+          import sys, xml.etree.ElementTree as ET
+          try:
+              cases = ET.parse(sys.argv[1]).iter("testcase")
+          except (OSError, ET.ParseError):
+              sys.exit(0)
+          shown = 0
+          for case in cases:
+              bad = case.find("failure") if case.find("failure") is not None else case.find("error")
+              if bad is None or shown == 50:
+                  continue
+              shown += 1
+              name = f'{case.get("classname")}::{case.get("name")}'
+              text = (bad.get("message") or "").splitlines()[0][:300] if bad.get("message") else ""
+              print(f"::error title={name}::{text}")
+          PY
