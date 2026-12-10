@@ -25,9 +25,11 @@ import torch
 from torch import nn
 from particlegan import get_recipe, scale_learning_rates
 from particlegan.optim.constraint_geometry import constraint_geometry_backward
+from particlegan.training import bind_formulation_records
 from .optimizer_policy import configure_dense_profile, optimizer_diagnostics
 from .restoration import _RESTORATION_FAILED, _restore_all, native_cleanup, _rng_devices
 
+DEFAULT_PRESET = 'unified_v17'
 PG_VERSION = '0.17.0'
 PG_SOURCE_PROFILE = 'release-0.17.0'
 # Reference release identity: the published wheel and immutable release-tag
@@ -314,16 +316,21 @@ class ConditionalParticleGAN:
 
     def __init__(self, backend, prepared_rows, critic, *, conditions=None, particles=None,
                  response_domain='continuous_field', response_scale=1.0,
-                 preset='bispf_optimized', batch_size=2, seed=7, total_steps=100,
+                 preset=DEFAULT_PRESET, batch_size=2, seed=7, total_steps=100,
                  sigma=1.0, recipe_overrides=None, sampling='balanced',
-                 optimizer_dense_profile='auto',
+                 optimizer_dense_profile=None,
                  pg_source_profile=PG_SOURCE_PROFILE, penalty_input_domain='auto'):
         if penalty_input_domain not in _PENALTY_INPUT_DOMAINS:
             raise ValueError('penalty_input_domain must be one of ' + repr(_PENALTY_INPUT_DOMAINS))
-        if preset not in ('bispf_optimized', 'bispf', 'empf'):
-            raise ValueError('only explicitly selected public BISPF and EMPF presets are admitted')
-        if preset == 'empf' and optimizer_dense_profile != 'recipe':
-            raise ValueError('EMPF requires the stock recipe optimizer profile')
+        if preset not in (DEFAULT_PRESET, 'bispf_optimized', 'bispf', 'empf'):
+            raise ValueError('select unified_v17 or an explicit BISPF or EMPF preset')
+        if preset == DEFAULT_PRESET and optimizer_dense_profile is None:
+            optimizer_dense_profile = 'recipe'
+        recipe_owned = preset in (DEFAULT_PRESET, 'empf')
+        if recipe_owned and optimizer_dense_profile != 'recipe':
+            raise ValueError(f'{preset} requires the stock recipe optimizer profile')
+        if optimizer_dense_profile is None:
+            optimizer_dense_profile = 'auto'
         if type(batch_size) is not int or not 2 <= batch_size <= 512:
             raise ValueError('batch_size must be an integer in [2,512]')
         if type(total_steps) is not int or total_steps < 1:
@@ -393,8 +400,9 @@ class ConditionalParticleGAN:
         if set(overrides) - allowed:
             raise ValueError('unsupported recipe overrides: ' + str(sorted(set(overrides) - allowed)))
         options.update(overrides)
-        self.recipe = get_recipe(preset, **options)
-        if preset == 'empf':
+        # The upstream Recipe uses numeric zero for disabled weight EMA.
+        self.recipe = get_recipe(preset, ema_decay=0.0, **options)
+        if recipe_owned:
             self.optimizer_policy = dict(requested='recipe', resolved=self.recipe.optimizer_dense_profile)
         else:
             self.recipe, self.optimizer_policy = configure_dense_profile(self.recipe, optimizer_dense_profile)
@@ -403,10 +411,8 @@ class ConditionalParticleGAN:
         penalty_options = {'input_domain': 'continuous'} if penalty_input_domain == 'continuous' else {}
         self.penalty = self.recipe.make_critic_penalty(self.opt_d, collect_stats=True, **penalty_options)
         self.spread = self.recipe.make_prior_regularizer(prior=self.prior) if self.prior else None
-        if preset == 'empf':
-            from particlegan.empf import bind_empf_record
-
-            bind_empf_record(self.opt_d.record, self.loss, self.spread)
+        if recipe_owned:
+            bind_formulation_records(self.recipe, self.opt_d, self.loss, self.spread, generator=self.network)
         self._check_optimizer_ownership(trainables, d_parameters)
         self.base_lrs = [[g['lr'] for g in opt.param_groups] for opt in (self.opt_g, self.opt_d)]
         self.streams = {name: torch.Generator().manual_seed(seed + offset)
@@ -567,7 +573,7 @@ class ConditionalParticleGAN:
             self.opt_d.zero_grad(set_to_none=True)
             self.critic.requires_grad_(False)
             g_fake = g_real + (generated - g_target) / self.response_scale
-            if self.recipe.effective_critic_formulation == 'empf':
+            if hasattr(self.opt_g, 'bind_origin_sample'):
                 self.opt_g.bind_origin_sample(g_fake)
             g_adv = self.loss.g_loss(self.critic(g_fake, g_condition), self.critic(g_real, g_condition))
             if not g_adv.requires_grad:
