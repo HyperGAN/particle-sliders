@@ -10,8 +10,8 @@ from shutil import which
 from typing import ClassVar
 
 import pytest
-from particle_sliders_vibe import read_json
-from particle_sliders_vibe.music_workflow import MusicVibeRun, pin
+from particle_sliders_vibe import digest, read_json, write_json
+from particle_sliders_vibe.music_workflow import LEGACY_BRIEF, MusicVibeRun, pin
 
 
 def fixtures(tmp_path):
@@ -162,3 +162,28 @@ def test_music_fit_binds_the_winning_audio_and_reserves_confirmation(tmp_path):
     (directory / outcome["samples"][0]["on"]["path"]).write_bytes(b"edited")
     with pytest.raises(ValueError, match="differs from its receipt"):
         run(offline)
+
+
+def test_legacy_run_keeps_its_prompt_binding_and_listening_interval(tmp_path):
+    host = Host(fixtures(tmp_path))
+    directory = tmp_path / "old-run"
+    directory.mkdir()
+    kwargs = {"seed": 17, "steps": 4, "teachers": 2, "panel_size": 2}
+    old_spec = MusicVibeRun(directory, host, "higher melody", seconds=3, **kwargs).spec
+    old_spec["writer_brief_sha256"] = digest(LEGACY_BRIEF)
+    spec_path = directory / "spec.json"
+    write_json(spec_path, old_spec)
+    original = spec_path.read_bytes()
+
+    def request(route, payload, request_id):
+        content = payload["messages"][-1]["content"]
+        if isinstance(content, str):
+            assert payload["messages"][0]["content"] == LEGACY_BRIEF
+            assert "previous_ratings" not in json.loads(content)
+        return typed_request(route, payload, request_id)
+
+    outcome = MusicVibeRun(
+        directory, host, "higher melody", request=request, **kwargs
+    ).fit_and_qualify(4)
+    assert outcome["seconds"] == 3
+    assert spec_path.read_bytes() == original
