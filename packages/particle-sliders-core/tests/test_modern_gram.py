@@ -42,7 +42,7 @@ def reference(matrix):
 def test_default_is_supported_upstream_profile_and_changes_only_one_recipe_field():
     recipe = get_recipe('bispf_optimized', total_steps=5)
     resolved, declaration = configure_dense_profile(recipe)
-    assert PG_VERSION == '0.17.0' and PG_SOURCE_PROFILE == 'release-0.17.0'
+    assert PG_VERSION == '0.18.0' and PG_SOURCE_PROFILE == 'release-0.18.0'
     assert resolved.optimizer_dense_profile == GRAM_PROFILE
     before, after = asdict(recipe), asdict(resolved)
     assert {k for k in before if before[k] != after[k]} == {'optimizer_dense_profile'}

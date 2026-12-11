@@ -137,7 +137,7 @@ _JOINT2_ARCHITECTURE_SPEC = {
     "router_width": 16,
     "sigma": 0.15,
     "preset": "unified_v17",
-    "particlegan": "0.17.0",
+    "particlegan": "0.18.0",
 }
 JOINT2_ARCHITECTURE_SPEC_KEYS = frozenset(_JOINT2_ARCHITECTURE_SPEC)
 JOINT2_WINNER_SOURCE = (

@@ -44,7 +44,7 @@ def test_image_fit_dispatches_persisted_profile_and_native_pairs(tmp_path, monke
     host = SimpleNamespace(training_row=row, game=enter, legacy_rates=(.5, 1.5, 2.5), rates=(1., 2., 3.), training_formulation=PROFILE,
                            runtime=SimpleNamespace(identity="pinned"), rate_source="new", legacy_rate_source="old")
     run = SimpleNamespace(host=host, root=tmp_path)
-    monkeypatch.setattr(image_training, "version", lambda _: "0.17.0")
+    monkeypatch.setattr(image_training, "version", lambda _: "0.18.0")
     kwargs = {"formulation": None} if old else {}
     with pytest.raises(InterruptedError):
         image_training.train(run, shards, None, **kwargs)

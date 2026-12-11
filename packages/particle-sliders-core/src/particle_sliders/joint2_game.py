@@ -18,7 +18,7 @@ class Joint2Game(ConditionalParticleGAN):
     The backend supplies the native matched teacher rows, a joint2 (or
     joint-memvis) critic and the shared-net adapter. Learning rates and
     schedules belong to the product profile and are recorded by the engine.
-    The preset is pinned to unified_v17; ParticleGAN 0.17.0's v19 default
+    The preset is pinned to unified_v17; ParticleGAN 0.18.0's v20 default
     is not adopted.
     """
 

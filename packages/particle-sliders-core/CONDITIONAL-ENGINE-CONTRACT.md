@@ -2,7 +2,7 @@
 
 `ConditionalParticleGAN` owns the shared adversarial response game, optimizer state,
 private sampling streams and exact continuation. Current core 0.16.0 uses exact
-released ParticleGAN 0.17.0. For the explanation and equations, see
+released ParticleGAN 0.18.0. For the explanation and equations, see
 [teacher/student training](../../docs/math.md); for model usage, see the
 [product repositories](../../docs/products.md).
 
@@ -21,7 +21,7 @@ game = ConditionalParticleGAN(
     response_domain="continuous_field", response_scale=1.0,
     batch_size=2, seed=7, total_steps=100,
     sigma=1.0, sampling="balanced", recipe_overrides=None,
-    pg_source_profile="release-0.17.0", penalty_input_domain="auto",
+    pg_source_profile="release-0.18.0", penalty_input_domain="auto",
 )
 metrics = game.step()
 state = game.state_dict()

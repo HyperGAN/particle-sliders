@@ -42,8 +42,8 @@ from .reference import joint_encoder, mlp
 
 PROFILE = "particle-joint2-r16-v1"
 PRESET = "unified_v17"
-PG_VERSION = "0.17.0"
-PG_SOURCE_PROFILE = "release-0.17.0"
+PG_VERSION = "0.18.0"
+PG_SOURCE_PROFILE = "release-0.18.0"
 PG_RAW_VERSIONS = (PG_VERSION,)
 GENERATOR = "shared-net"
 PLAIN_FORM = "joint2"

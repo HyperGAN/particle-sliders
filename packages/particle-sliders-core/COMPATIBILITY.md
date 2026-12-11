@@ -1,11 +1,11 @@
 # ParticleGAN compatibility
 
-Core 0.16.0 runs on the published `particlegan==0.17.0` wheel. The shared
+Core 0.16.0 runs on the published `particlegan==0.18.0` wheel. The shared
 engine is `particle_sliders.engine` (`ConditionalParticleGAN`,
 `validate_engine_domain`, `engine_options`). Its `engine_release.json` manifest
 binds the installed ParticleGAN Python files to wheel SHA-256
-`5d52129818c3ebca9a89b74721da794176b29aa06a7e7e54dfe605c969b8924d` and
-release commit `9a6610f08368666829ea677263e5192aaf67aeca`. The shared engine
+`78d6c4ae71745f9da769792e64e91bab45648ea361ac895608db2e5fe930d9b8` and
+release commit `9d0ce9697bd0f67b844e6a60e60f5a118d3b3dc9`. The shared engine
 records the installed version and source digest in its checkpoint signature. After
 installing PyTorch and NumPy, install the verified wheel with
 `pip install --no-deps --require-hashes -r requirements-engine.txt`.
@@ -19,19 +19,19 @@ reinterpreted as categorical. The default `auto` setting retains its width gates
 Image/field responses continue using `auto`. Old unreleased continuous overlays
 are not aliases for this release.
 
-The shared engine calls `get_recipe()` for fresh runs. ParticleGAN 0.17.0 rejects
+The shared engine calls `get_recipe()` for fresh runs. ParticleGAN 0.18.0 rejects
 bare/partial `Recipe(...)`; the existing optimizer-profile helper passes complete
 recipe fields through dataclass replacement. Public losses, penalties, prior
 regularizers and optimizer mathematics remain upstream.
 
-## ParticleGAN 0.17.0
+## ParticleGAN 0.18.0
 
 Fresh conditional training explicitly uses Unified v17 and its stock optimizer
-profile. ParticleGAN 0.17.0 also provides its new upstream default, Unified v19. The host supplies native paired responses and a routed bank
+profile. ParticleGAN 0.18.0 also provides its new upstream default, Unified v20. The host supplies native paired responses and a routed bank
 when the product owns one. Session configuration keeps `ema_decay=None` and
 the upstream recipe receives its numeric disable value. Explicit BISPF and EMPF
 presets remain available for their named comparisons.
-[ParticleGAN release](https://github.com/HyperGAN/ParticleGAN/releases/tag/v0.17.0)
+[ParticleGAN release](https://github.com/HyperGAN/ParticleGAN/releases/tag/v0.18.0)
 
 ## Checkpoints and earlier core lines
 
