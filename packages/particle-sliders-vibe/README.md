@@ -67,7 +67,8 @@ particle-music-vibe replay --model minimax-music3 --options music3.json \
 ```
 
 The writer proposes new lyrics, a neutral caption and three treatments for each
-teaching song. The native sampler holds the lyrics, seed and duration fixed.
+teaching song. The native sampler holds the lyrics, seed and duration fixed. It listens to a 12-second excerpt by default. Adjust
+the duration with `--seconds` for effects that take longer to become audible.
 Gemini 4 Argon judges the actual stereo excerpts for audible effect, severe
 damage and contradictory lyrics, then compares eligible treatments with their
 matched baseline. The winning caption, seed, audio hashes and readings bind the
