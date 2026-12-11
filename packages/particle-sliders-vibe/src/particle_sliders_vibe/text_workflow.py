@@ -679,7 +679,8 @@ def tune_text_strength(
     from particle_sliders.scalar_search import search_constant, verify_search
 
     host.mixer.close()
-    config = host.load_adapter("training", raw)
+    # The search itself measures raw doses, so the RAW attaches uncalibrated.
+    config = host.load_adapter("training", raw, calibrated=False)
     if config["updates"] != updates:
         raise ValueError("Final RAW update count differs from the fit budget")
     raw_sha256 = file_digest(raw)
@@ -835,6 +836,17 @@ def publish_text_fit(root, publication, fit_sha256, *, report=None):
     return output, record["report"]
 
 
+def text_calibration(winner, probes):
+    """Calibration fields from the fit's own strength search and ranking winner."""
+    from particle_sliders.calibration import calibrate
+
+    sweep = sorted([row["alpha"], row["gain"]] for row in probes if row["schedule"] == winner["schedule"])
+    # The reserved confirmation prompts are not judged by this pipeline yet.
+    return calibrate(winner["alpha"], method="fit-sweep+ranking", gain=winner["gain"],
+                     intact=winner["intact"], confirmation="not-run", sweep=sweep,
+                     schedule=winner["schedule"])
+
+
 def finish_text_fit(host, vibe, root, binding, plan, progress, provider):
     with (root / "fit-complete.json").open("rb") as lease:
         fcntl.flock(lease, fcntl.LOCK_EX)
@@ -859,15 +871,18 @@ def finish_text_fit(host, vibe, root, binding, plan, progress, provider):
         )
         if config != record["fit"]:
             raise ValueError("Final RAW metadata differs from the committed text fit")
-        # Package calibration alongside the untouched RAW tensor values.
-        meta = dict(config, alpha=winner["alpha"], schedule=winner["schedule"])
+        # Package calibration alongside the untouched RAW tensor values: strength 1.0
+        # now serves the searched alpha in every runtime.
+        meta = dict(config, schedule=winner["schedule"],
+                    **text_calibration(winner, read_json(root / "strengths.json")
+                                      if (root / "strengths.json").is_file() else []))
         candidate = root / "slider.partial.safetensors"
         save_file(load_file(raw), candidate, metadata={"text_vibe": canonical(meta)})
         progress("replay", 0, 1, "Reloading the export and checking the calibration tokens")
         host.mixer.close()
         host.load_adapter("replay", candidate)
         probe = winner["pairs"][0]
-        replay = host.reply(probe["prompt"], strengths={"replay": winner["alpha"]})
+        replay = host.reply(probe["prompt"], strengths={"replay": 1.0})
         if replay["tokens"] != probe["on"]["tokens"]:
             raise ValueError("Reloaded text adapter failed token replay")
         report = dict(

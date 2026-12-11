@@ -11,7 +11,7 @@ CORE_MODULES = frozenset({
     'bispf_game', 'candidate_failure', 'distillation', 'endpoint_game', 'engine',
     'field_critic', 'formulation', 'formulation_game', 'grad_regularizers', 'hndl_critic',
     'inference', 'initialization', 'legacy_compat', 'lifecycle', 'native_lora',
-    'native_lora_compat', 'optimizer_policy', 'peft_scaling', 'prompt_steering', 'readout_critic', 'recipe',
+    'native_lora_compat', 'optimizer_policy', 'calibration', 'peft_scaling', 'prompt_steering', 'readout_critic', 'recipe',
     'reference', 'response', 'restoration', 'routed_mixer', 'routed_projection', 'scalar_search', 'session_cli',
     'strength_schedule', 'teachers', 'anima_v2_audio',
     'joint2', 'joint2_attachment', 'joint2_audio', 'joint2_game', 'paired_profiles',

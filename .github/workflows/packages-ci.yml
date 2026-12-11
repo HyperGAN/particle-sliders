@@ -1,0 +1,31 @@
+# Pull-request suites for the shared packages in this repository.
+# Products call product-suite.yml for their own repos; this runs the same job here.
+name: Package suites
+
+on:
+  pull_request:
+    paths:
+      - "packages/**"
+      - ".github/workflows/packages-ci.yml"
+      - ".github/workflows/product-suite.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    uses: ./.github/workflows/product-suite.yml
+    with:
+      suite: packages/particle-sliders-core
+      extras: test
+      editable: "false"
+  vibe:
+    uses: ./.github/workflows/product-suite.yml
+    with:
+      suite: packages/particle-sliders-vibe
+      extras: test
+      # Core from this checkout, so Vibe is tested against the core it ships beside.
+      packages: >-
+        ../particle-sliders-core torch==2.13.0 safetensors==0.8.0 particlegan==0.17.0
+        accelerate==1.16.0 transformers==5.15.0 pillow numpy
+      pytest-args: tests

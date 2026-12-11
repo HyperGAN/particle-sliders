@@ -300,6 +300,7 @@ def test_publish_replayed_calibrated_strength_without_confirmation(monkeypatch, 
         def __init__(self):
             self.identity = {"model": model}
             self.profile = "constant"
+            self.alpha = 1.0
             self.mixer = SimpleNamespace(close=lambda: None)
 
         def reply(self, prompt, *, strengths=None, profiles=None):
@@ -307,7 +308,8 @@ def test_publish_replayed_calibrated_strength_without_confirmation(monkeypatch, 
             if not strengths:
                 gain = 0
             else:
-                alpha = next(iter(strengths.values()))
+                # Hosts serve strength relative to the loaded export's searched alpha.
+                alpha = next(iter(strengths.values())) * self.alpha
                 profile = next(iter(profiles.values())) if profiles else self.profile
                 # Strong adapters break output at the conventional strength.
                 gain = -1 if alpha >= 0.5 else max(0, 100 - round(100 * abs(alpha - 0.25)))
@@ -315,10 +317,13 @@ def test_publish_replayed_calibrated_strength_without_confirmation(monkeypatch, 
                     gain //= 2
             return dict(text=str(gain), tokens=[gain])
 
-        def load_adapter(self, key, path):
+        def load_adapter(self, key, path, *, calibrated=True):
+            from particle_sliders.calibration import read_calibration
+
             with safe_open(path, framework="pt") as f:
                 meta = json.loads(f.metadata()["text_vibe"])
             self.profile = meta.get("schedule", "constant")
+            self.alpha = read_calibration(meta).alpha if calibrated else 1.0
             return meta
 
     judge = SimpleNamespace(
@@ -352,6 +357,16 @@ def test_publish_replayed_calibrated_strength_without_confirmation(monkeypatch, 
     assert report["ranking"]["gain"] >= 0.96
     assert report["replay_tokens"] == report["ranking"]["pairs"][0]["on"]["tokens"]
     assert flow.read_json(root / "fit-checks.json")[0]["score"]["broken"] == 1
+    # The searched alpha travels in the export: strength 1.0 serves it.
+    from particle_sliders.calibration import load_calibration
+    served = load_calibration(out)
+    assert served.calibrated and served.alpha == report["alpha"] == report["ranking"]["alpha"]
+    detail = served.detail
+    assert detail["method"] == "fit-sweep+ranking" and detail["gain"] == report["ranking"]["gain"]
+    assert detail["intact"] is True and detail["confirmation"] == "not-run" and detail["schedule"] == "late"
+    assert [report["alpha"], report["ranking"]["gain"]] in detail["sweep"]
+    assert len(detail["sweep"]) == len([row for row in flow.read_json(root / "strengths.json")
+                                        if row["schedule"] == "late"])
 
 
 @pytest.mark.parametrize(
@@ -388,7 +403,7 @@ def test_resumes_completed_fit_from_bound_evidence(monkeypatch, tmp_path, model,
             calls.append(("render", mode, prompt))
             return dict(text=mode, tokens=[0 if mode == "off" else 1])
 
-        def load_adapter(self, key, path):
+        def load_adapter(self, key, path, *, calibrated=True):
             with safe_open(path, framework="pt") as file:
                 return json.loads(file.metadata()["text_vibe"])
 
@@ -572,7 +587,8 @@ def test_constant_text_tunes_only_final_raw_and_reserves_before_confirmation(
     (tmp_path / "raw-336.safetensors").write_bytes(b"earlier RAW")
     loaded = []
 
-    def load(key, path):
+    def load(key, path, *, calibrated=True):
+        assert not calibrated
         loaded.append(path)
         return {"updates": 448}
 

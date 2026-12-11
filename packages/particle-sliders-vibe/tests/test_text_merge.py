@@ -289,3 +289,35 @@ def test_product_can_reopen_an_earlier_paired_target_layout(tmp_path, monkeypatc
     backend.formulation_target_history = ()
     with pytest.raises(ValueError, match="Unexpected text attention targets"):
         host.load_adapter("unknown", output)
+
+
+def test_calibrated_sources_serve_and_merge_relative_to_their_searched_alpha(tmp_path):
+    from particle_sliders import calibration as cal
+
+    tower = Tower()
+    first = native_path(tmp_path, "one", tower, 21, "constant")
+    second = native_path(tmp_path, "two", tower, 22, "late")
+    host = Host(tower, SimpleNamespace(pad_token_id=0, decode=lambda *_a, **_k: "pass"),
+                tower, {"model": "tiny-aya"})
+    # A legacy export (bare top-level alpha) still serves raw, and says so loudly.
+    with pytest.warns(cal.UncalibratedWarning):
+        host.load_adapter("raw", first)
+    host.reply("test", strengths={"raw": 3.0}, max_tokens=6)
+    raw = tower.responses
+    calibrated = []
+    for path, alpha in ((first, 3.0), (second, 0.5)):
+        fields = cal.calibrate(alpha, method="fit-sweep+ranking", gain=0.5, intact=True)
+        calibrated.append(cal.stamp(path, path.with_name(path.stem + "-calibrated.safetensors"), fields))
+    host.load_adapter("a", calibrated[0])
+    host.reply("test", strengths={"a": 1.0}, max_tokens=6)
+    # Strength 1.0 on the calibrated export is the raw export at its searched alpha.
+    torch.testing.assert_close(tower.responses, raw)
+    host.load_adapter("b", calibrated[1])
+    union = pack(tmp_path, "calibrated-union", [(calibrated[0], 1.0), (calibrated[1], -.5)])
+    meta = host.load_adapter("union", union)
+    assert cal.read_calibration(meta).detail["method"] == "merge-of-calibrated-sources"
+    for strength in (1., .5, -2.):
+        host.reply("test", strengths={"a": strength, "b": -.5 * strength}, max_tokens=6)
+        expected = tower.responses
+        host.reply("test", strengths={"union": strength}, max_tokens=6)
+        torch.testing.assert_close(tower.responses, expected)

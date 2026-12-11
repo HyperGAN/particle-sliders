@@ -357,6 +357,10 @@ def test_calibrates_and_replays_native_timed_strengths(tmp_path, qualification):
     assert all(render_request(row["on"])["step_gains"] == result["step_gains"]
                for split in flow.HELD_OUT for row in result[split]["rows"].values())
     assert read_json(run.root / "slider" / "use.json")["step_strengths"] == pytest.approx([.25 * 7 / 6, .125])
+    from particle_sliders.calibration import read_calibration
+    served = read_calibration(read_json(run.root / "slider" / "use.json")["calibration"])
+    assert served.alpha == .25 and served.confirmation == "passed"
+    assert served.detail["schedule"] == "early" and [.25, served.detail["gain"]] in served.detail["sweep"]
 
 
 def test_long_multiline_prompts_have_distinct_bounded_export_names(tmp_path):
