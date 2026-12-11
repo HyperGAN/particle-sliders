@@ -20,6 +20,7 @@ from particle_sliders.joint2 import JointComparatorCritic, SharedNetBranch
 from particle_sliders.routed_mixer import Branch, Mixer
 from particle_sliders.weight_policy import require_no_weight_ema
 from particle_sliders.backends import PreparedResponse, ResponseRow
+from particle_sliders.calibration import effective_dose, read_calibration
 from particle_sliders.engine import ConditionalParticleGAN, DEFAULT_PRESET, PG_VERSION
 from particlegan import init as pg_init
 
@@ -233,6 +234,8 @@ class TextModel:
         self.device = next(tower.parameters()).device
         self.mixer = _TextMixer(tower)
         self.profiles = {}
+        # Searched serving alpha per loaded adapter; reply strengths are relative to it.
+        self.alphas = {}
 
     @classmethod
     def load(cls, name, snapshot):
@@ -336,7 +339,8 @@ class TextModel:
         ids = self.encode(prompt, cue)
         requested = self.max_tokens if max_tokens is None else max_tokens
         budget = reply_budget(self.model, self.tokenizer, ids.shape[1], requested)
-        strengths = strengths or {}
+        strengths = {key: effective_dose(strength, self.alphas.get(key, 1.0))
+                     for key, strength in (strengths or {}).items()}
         schedules = self.profiles if profiles is None else profiles
         with ExitStack() as stack:
             stack.enter_context(self.mixer.scales(strengths))
@@ -395,15 +399,22 @@ class TextModel:
     def accepts_raw_identity(self, meta):
         return meta.get("identity") == self.identity
 
-    def load_adapter(self, key, path):
+    def load_adapter(self, key, path, *, calibrated=True):
+        """Attach an export. Reply strengths for ``key`` are then relative to its searched alpha.
+
+        ``calibrated=False`` attaches a fit's RAW for the strength search itself,
+        where strengths are raw doses by design.
+        """
         with safe_open(path, framework="pt", device="cpu") as file:
             meta = json.loads((file.metadata() or {}).get("text_vibe", "{}"))
+        alpha = read_calibration(meta, source=Path(path).name).alpha if calibrated else 1.0
         from .text_merge import UNION_FORMAT, load_union
         if meta.get("format") == UNION_FORMAT:
             adapter, meta = load_union(path, self.identity, self.tower,
                                        accepts_identity=self.accepts_raw_identity)
             self.mixer.add(key, adapter.to(self.device))
             self.profiles[key] = "constant"
+            self.alphas[key] = alpha
             return meta
         if (
             not raw_text_format(meta)
@@ -425,6 +436,7 @@ class TextModel:
                 raise ValueError("Text slider attention targets differ")
             adapter.load_state_dict(state, strict=True)
         self.profiles[key] = schedule
+        self.alphas[key] = alpha
         return meta
 
 

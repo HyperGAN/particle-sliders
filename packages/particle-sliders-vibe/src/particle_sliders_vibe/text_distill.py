@@ -7,6 +7,7 @@ from pathlib import Path
 
 import torch
 from particle_sliders import fit_routed_down
+from particle_sliders.calibration import calibrate, load_calibration
 from particle_sliders.anima_v2 import Cycle28Branch
 from particle_sliders.joint2 import SharedNetBranch
 from safetensors.torch import load_file, save_file
@@ -20,6 +21,13 @@ FORMAT = "text-vibe-distillation-v1"
 REPLY_TOKENS = 16
 ROWS_PER_CALL = 16
 RIDGE_FRACTION = 0.01
+# Behavioral acceptance: at strength 1.0 the distilled LoRA's mean judged gain on
+# the source's ranking panel must be within this fraction of the source's own.
+GAIN_TOLERANCE = 0.25
+
+
+class DistillationMismatch(ValueError):
+    """The distilled adapter at strength 1.0 does not reproduce the calibrated source."""
 
 
 @torch.no_grad()
@@ -118,6 +126,7 @@ def _regular_lora(model, paths, state):
 
 
 def _preview(host, source, prompt, strength, regular, reply_tokens):
+    # ``strength`` is relative to the teacher's calibration, as served.
     off = host.reply(prompt, max_tokens=reply_tokens)
     require_complete(off)
     try:
@@ -127,6 +136,53 @@ def _preview(host, source, prompt, strength, regular, reply_tokens):
     finally:
         host.mixer.close()
     return dict(prompt=prompt, off=off["text"], particle=particle["text"], regular=regular)
+
+
+def behavioral_match(host, judge, comparison, paths, state, *, tolerance=GAIN_TOLERANCE):
+    """Judge the distilled LoRA at strength 1.0 on the source's own paired panel.
+
+    The source's calibrated effect is its recorded comparison: the same prompts,
+    the same unadapted replies and readings, and the mean gain at its searched
+    alpha. The distilled form passes when every reply stays intact and its mean
+    gain is within ``tolerance`` of the source's.
+    """
+    source_gain = comparison.get("gain")
+    if source_gain is None or not comparison.get("intact"):
+        raise ValueError("Distillation acceptance needs an intact, measured source comparison")
+    pairs = []
+    with _regular_lora(host.model, paths, state):
+        for row in comparison["pairs"]:
+            if "off_score" not in row:
+                raise ValueError("Distillation acceptance needs the source's unadapted readings")
+            reply = host.reply(row["prompt"])
+            score = judge.measure(row["prompt"], reply)
+            intact = score is not None and score["broken"] < 0.5
+            gain = score["effect"] - row["off_score"]["effect"] if intact else None
+            pairs.append(dict(prompt=row["prompt"], on=reply, on_score=score, gain=gain, intact=intact,
+                              source_gain=row["gain"]))
+    intact = bool(pairs) and all(pair["intact"] for pair in pairs)
+    gain = sum(pair["gain"] for pair in pairs) / len(pairs) if intact else None
+    passed = intact and abs(gain - source_gain) <= tolerance * abs(source_gain)
+    return dict(source_gain=source_gain, gain=gain, intact=intact, tolerance=tolerance,
+                passed=passed, pairs=pairs)
+
+
+def _calibration(dose, acceptance):
+    """The distilled LoRA's own calibration: strength 1.0 is the source at its searched alpha."""
+    if acceptance is None:
+        return calibrate(1.0, method="distilled-to-source", source_alpha=dose)
+    return calibrate(1.0, method="distilled-to-source", source_alpha=dose,
+                     gain=acceptance["gain"], intact=acceptance["intact"],
+                     confirmation="passed" if acceptance["passed"] else "failed")
+
+
+def _require_acceptance(receipt):
+    acceptance = receipt.get("acceptance")
+    if acceptance is not None and not acceptance["passed"]:
+        raise DistillationMismatch(
+            f"Distilled LoRA at strength 1.0 reached gain {acceptance['gain']} against the source's "
+            f"calibrated {acceptance['source_gain']} (tolerance {acceptance['tolerance']:.0%}); "
+            "this distillation failed and must not ship")
 
 
 def _completed(root, identity):
@@ -176,8 +232,13 @@ def _teacher_report(run, source):
 
 
 @torch.no_grad()
-def distill_text_vibe(host, run, *, output=None, progress=lambda *_: None):
-    """Fit and verify a regular adapter after native strength selection and replay."""
+def distill_text_vibe(host, run, *, output=None, progress=lambda *_: None, judge=None,
+                      tolerance=GAIN_TOLERANCE):
+    """Fit and verify a regular adapter after native strength selection and replay.
+
+    With a ``judge``, the adapter must also reproduce the source's calibrated
+    effect at strength 1.0, or the distillation fails with DistillationMismatch.
+    """
     run = Path(run)
     root = Path(output) if output is not None else run / "distillation"
     source = run / "slider.safetensors"
@@ -192,16 +253,22 @@ def distill_text_vibe(host, run, *, output=None, progress=lambda *_: None):
             raise ValueError("Saved text comparisons differ from the teacher report")
     else:
         comparison = report["ranking"]
-    strength = report["alpha"]
-    if not math.isfinite(strength) or strength <= 0:
+    dose = report["alpha"]
+    if not math.isfinite(dose) or dose <= 0:
         raise ValueError("Text distillation requires a positive teacher strength")
+    # Train against the source at its calibrated dose. A calibrated export serves
+    # that dose at strength 1.0; an older export is raw, so its strength is the dose.
+    teacher = load_calibration(source, "text_vibe", warn=False)
+    if teacher.calibrated and teacher.alpha != dose:
+        raise ValueError("Text distillation teacher calibration differs from its fit report")
+    strength = 1.0 if teacher.calibrated else dose
     train = tuple(row["prompt"] for row in read_json(run / "teachers.json")["qualified"])
     held_out = tuple(row["prompt"] for row in comparison["pairs"])
     if not train or not held_out or set(train) & set(held_out):
         raise ValueError("Text distillation requires separate calibration and held-out prompts")
     identity = dict(
         format=FORMAT, base=host.identity, teacher_sha256=file_digest(source),
-        strength=strength, schedule=report["schedule"], prompts_sha256=digest((train, held_out)),
+        strength=dose, schedule=report["schedule"], prompts_sha256=digest((train, held_out)),
         reply_tokens=reply_tokens, ridge_fraction=RIDGE_FRACTION,
     )
     weights = root / "adapter_model.safetensors"
@@ -216,6 +283,7 @@ def distill_text_vibe(host, run, *, output=None, progress=lambda *_: None):
                     require_complete(regular)
                 saved["sample"] = _preview(host, source, held_out[0], strength, regular["text"], reply_tokens)
                 write_json(root / "distillation.json", saved)
+            _require_acceptance(saved)
             return weights, config, saved
         host.mixer.close()
         try:
@@ -257,13 +325,21 @@ def distill_text_vibe(host, run, *, output=None, progress=lambda *_: None):
         with _regular_lora(host.model, paths.values(), state):
             expected = host.reply(held_out[0], max_tokens=reply_tokens)["tokens"]
         save_file({name: value.cpu() for name, value in state.items()}, temporary,
-                  metadata={"format": "pt", "text_distillation": canonical(identity)})
+                  metadata={"format": "pt", "text_distillation": canonical(dict(identity, **_calibration(dose, None)))})
         reloaded = load_file(temporary)
         with _regular_lora(host.model, paths.values(), reloaded):
             actual = host.reply(held_out[0], max_tokens=reply_tokens)
             require_complete(actual)
         if not expected or actual["tokens"] != expected:
             raise ValueError("Reloaded text distillation failed its native token replay")
+        acceptance = None
+        if judge is not None:
+            progress("distill", 0, len(comparison["pairs"]), "Judging the regular LoRA against the calibrated source")
+            acceptance = behavioral_match(host, judge, comparison, paths.values(), state, tolerance=tolerance)
+            # The calibration record rides with the weights; rewriting it leaves tensors unchanged.
+            save_file({name: value.cpu() for name, value in state.items()}, temporary,
+                      metadata={"format": "pt", "text_distillation": canonical(
+                          dict(identity, **_calibration(dose, acceptance)))})
         sample = _preview(host, source, held_out[0], strength, actual["text"], reply_tokens)
         temporary.replace(weights)
         write_json(config, adapter_config)
@@ -272,7 +348,10 @@ def distill_text_vibe(host, run, *, output=None, progress=lambda *_: None):
             held_out_relative_sse=ratios, rank=rank, replay_tokens=len(expected), sample=sample,
             files={path.name: file_digest(path) for path in (weights, config)},
         )
+        if acceptance is not None:
+            receipt["acceptance"] = acceptance
         write_json(root / "distillation.json", receipt)
+        _require_acceptance(receipt)
         return weights, config, receipt
 
 
@@ -282,10 +361,17 @@ def main():
     parser.add_argument("--snapshot", type=Path, required=True)
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--accept", action="store_true",
+                        help="judge the LoRA at strength 1.0 against the source's calibrated effect")
     args = parser.parse_args()
     with text_host(args.model, args.snapshot) as host:
+        judge = None
+        if args.accept:
+            from .text_workflow import TextJudge
+            out = args.out if args.out is not None else args.run / "distillation"
+            judge = TextJudge(out / "acceptance", read_json(args.run / "result.json")["vibe"])
         weights, _, receipt = distill_text_vibe(
-            host, args.run, output=args.out,
+            host, args.run, output=args.out, judge=judge,
             progress=lambda _, step, total, message: print(f"{step}/{total} {message}", flush=True),
         )
     print(weights)

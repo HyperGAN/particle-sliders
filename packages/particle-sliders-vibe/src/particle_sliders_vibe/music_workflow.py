@@ -121,6 +121,17 @@ def pin(root, path):
     return {"path": str(path.relative_to(root)), "sha256": file_digest(path)}
 
 
+def music_calibration(best, confirmation, trials):
+    """Calibration fields: the development search's best strength and its held-out confirmation."""
+    from particle_sliders.calibration import calibrate, confirmation_status
+
+    sweep = sorted([trial["strength"], trial["mean_gain"] if trial["intact"] else None] for trial in trials)
+    return calibrate(best["strength"], method="music-development-search", gain=best["mean_gain"],
+                     intact=best["intact"], sweep=sweep,
+                     confirmation=confirmation_status(intact(pair["on_reading"]["scores"]) for pair in confirmation["pairs"]),
+                     confirmation_gain=confirmation["mean_gain"])
+
+
 def intact(scores):
     return scores["broken"] <= 0.25 and scores["words_changed"] <= 0.35
 
@@ -564,6 +575,8 @@ class MusicVibeRun:
                     "replay": replay,
                 },
             )
+            # Searched serving alpha (particle_sliders.calibration) beside the bound outcome.
+            write_json(self.root / "calibration.json", music_calibration(best, result, trials))
             self.gallery(outcome, screens, trials)
             self.report(
                 "confirm", "Confirmed the music slider and verified native replay"

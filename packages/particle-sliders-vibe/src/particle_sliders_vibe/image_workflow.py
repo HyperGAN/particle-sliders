@@ -385,6 +385,17 @@ def _legacy_search(run, raw, alpha):
                 panel=dict(order=order, cases=cases, off=off, on=on))
 
 
+def image_calibration(selection):
+    """Calibration fields for a qualified image slider: both held-out panels passed."""
+    from particle_sliders.calibration import calibrate
+
+    search = selection.get("search", {})
+    sweep = sorted(list(point) for point in search.get("trials", []))
+    return calibrate(selection["alpha"], method="image-search+held-out", gain=search.get("score"),
+                     intact=True, confirmation="passed", sweep=sweep,
+                     schedule=selection.get("schedule", "constant"))
+
+
 def _search_schedules(run, reader, raw, cases, off, baselines, maximum):
     from particle_sliders.strength_schedule import interval_strengths
 
@@ -567,6 +578,9 @@ def evaluate(run, raw, teachers, reader, measure):
             sampler=run.host.profile,
             schedule=selection.get("schedule", "constant"),
             step_strengths=[alpha * gain for gain in gains],
+            # Searched serving alpha (particle_sliders.calibration). The exported
+            # tensors are a byte copy of the RAW, so the record travels here.
+            calibration=image_calibration(selection),
         ),
     )
     result.update(slider=pin(target), samples=dict(sheet=pin(dest / "samples.jpg"), off=off, on=on))

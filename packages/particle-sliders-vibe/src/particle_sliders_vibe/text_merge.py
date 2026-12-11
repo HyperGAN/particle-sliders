@@ -17,6 +17,7 @@ from safetensors.torch import load, load_file, save, save_file
 
 from particle_sliders import joint2
 from particle_sliders.anima_v2 import Cycle28Branch
+from particle_sliders.calibration import calibrate, effective_dose, read_calibration
 from particle_sliders.joint2 import SharedNetBranch
 
 from .text_backend import available_text_backends, text_backend
@@ -171,8 +172,11 @@ def _write(path, identity, targets, blocks, version):
         entries.append(dict(weight=block.weight, schedule=block.schedule, shared=shared,
                             xor_previous=xor_previous, uncompressed_bytes=len(raw),
                             payload_sha256=sha256(raw).hexdigest()))
+    # Block weights already hold each source's calibrated dose, so the union's own
+    # strength 1.0 is every source at its requested strength.
     meta = dict(format=UNION_FORMAT, identity=identity, targets=targets, weights="raw",
-                ema_decay=None, particlegan=version, alpha=1.0, blocks=entries)
+                ema_decay=None, particlegan=version, blocks=entries,
+                **calibrate(1.0, method="merge-of-calibrated-sources"))
     if blocks[0].formulation:
         meta.update(formulation=blocks[0].formulation, geometry=geometry(blocks[0].formulation))
     save_file(tensors, path, metadata={"text_vibe": json.dumps(meta, separators=(",", ":"))})
@@ -338,6 +342,8 @@ def merge(request):
         if isinstance(scale, bool) or not isinstance(scale, (int, float)) or not math.isfinite(scale):
             raise ValueError("Expected a finite signed text strength")
         meta, parts = _read(item["path"])
+        # Merge strengths are relative to each source's searched alpha, as when served.
+        scale = effective_dose(scale, read_calibration(meta, source=Path(item["path"]).name).alpha)
         if meta["identity"]["model"] != model:
             raise ValueError("Text source belongs to a different requested model")
         identity = meta["identity"], meta["targets"]

@@ -50,7 +50,7 @@ def main(argv=None, *, model=None):
     parser.add_argument("--out", type=Path, help="Training directory")
     parser.add_argument("--adapter", type=Path, help="A saved text vibe adapter")
     parser.add_argument(
-        "--strength", type=float, help="Override the adapter's fitted strength"
+        "--strength", type=float, help="Strength relative to the adapter's searched alpha (1.0 = the searched best)"
     )
     args = parser.parse_args(argv)
     if args.vibe is not None and (
@@ -127,9 +127,10 @@ def main(argv=None, *, model=None):
             strengths = {}
             if args.adapter:
                 meta = host.load_adapter("slider", args.adapter)
-                strengths["slider"] = (
-                    args.strength if args.strength is not None else meta["alpha"]
-                )
+                # A calibrated export serves its searched alpha at 1.0; an older
+                # export keeps the manual raw default it always had.
+                default = 1.0 if "alpha_detail" in meta else meta.get("alpha", 1.0)
+                strengths["slider"] = args.strength if args.strength is not None else default
             print(host.reply(args.prompt, strengths=strengths)["text"])
 
 

@@ -152,6 +152,11 @@ def test_music_fit_binds_the_winning_audio_and_reserves_confirmation(tmp_path):
     )
     assert outcome["replay"]["sha256"] == outcome["samples"][0]["on"]["sha256"]
     assert (directory / "leaderboard.md").exists()
+    from particle_sliders.calibration import read_calibration
+    served = read_calibration(read_json(directory / "calibration.json"))
+    assert served.alpha == outcome["strength"] and served.confirmation == "passed"
+    assert served.detail["gain"] == outcome["development_gain"]
+    assert served.detail["confirmation_gain"] == outcome["confirmation_gain"]
     renders = list(host.renders)
 
     def offline(*_args):
