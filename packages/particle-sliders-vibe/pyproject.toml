@@ -14,7 +14,7 @@ dependencies = []
 
 [project.optional-dependencies]
 text-engine = [
-    "particle-sliders-core @ git+https://github.com/HyperGAN/particle-sliders.git@81cd83fc80f8518b1f8a2ea3ee9d93ac8005af28#subdirectory=packages/particle-sliders-core",
+    "particle-sliders-core @ git+https://github.com/HyperGAN/particle-sliders.git@8e4f2c4b68137729cbb895424cf7fb680aaec8d5#subdirectory=packages/particle-sliders-core",
     "particlegan==0.17.0",
     "torch==2.13.0", "pillow>=13,<14", "safetensors==0.8.0", "accelerate==1.16.0",
 ]
