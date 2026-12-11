@@ -1,0 +1,2121 @@
+{
+  "protocol": {
+    "backbone": "toy-random-conditional-unet",
+    "metric": "located-effect-transition-v2",
+    "seeds": [
+      71109,
+      71221,
+      71333
+    ],
+    "effects": [
+      "constant",
+      "context",
+      "quadrant"
+    ],
+    "arms": [
+      "scalar-1x",
+      "scalar-2x",
+      "scalar-4x",
+      "units-noise-only",
+      "baseline"
+    ],
+    "steps": 448,
+    "batch": 2,
+    "horizon": 1024,
+    "cosmos_evidence_sha256": "0ad275ad22299f273a08b8d5703dd04cd3031c3a31e2311488ef04324683101a",
+    "question": "Does the generator-rate comparison reproduce when trained from scratch on a second network family?",
+    "analysis": "Include all three effects and all seeds. Report each backbone family separately. This portability check does not change the independent five-seed Cosmos selection.",
+    "source": {
+      "research/paired-transfer/effect_trials.py": "2c79b6a6013eef941c03c388aac49adb2138b501dfef620907ca3e411a2f4a83",
+      "research/paired-transfer/toy.py": "7f1e70395c9246fc27f09d738ef90a242281d5515c1c7d3d2f12ed28379d482c",
+      "research/paired-transfer/located_archive.py": "ee200aeb08d7d5c80d8b475bed7c6d19339586130ead62af3ad6d25f7f15cd8e",
+      "research/paired-transfer/generator_rate_screen.py": "869685af697bdd22a5700622bce57da91b0f477d50c671569305c145f9bbc4ec",
+      "research/paired-transfer/portable_critic_screen.py": "dc1b8a22143214fb753573094eb85bd0ff4c41211315df7d167e5861ea27cd2a",
+      "research/paired-transfer/unet_rate_comparison.py": "ba7c26aa3784877e2f39130ad22e4072024b06ff07594ce6c0ab2f6ff264fe0c",
+      "lumen_studio/particles.py": "705a4520ee869b07d03b385ccc37e6c4e0d616c873a39bcde44438023b48e4fc",
+      "lumen_studio_scoped/training.py": "3d434cf0c22ec7eee034ac696f435d1513aece8ca40a0e54c144077858d38445"
+    }
+  },
+  "scores": {
+    "toy-random-cosmos-one-block": {
+      "means": {
+        "scalar-1x": 43.472453154151445,
+        "scalar-2x": 51.74707456293076,
+        "scalar-4x": 51.19911333797694,
+        "units-noise-only": 43.58822554321019,
+        "baseline": 39.376744918344095
+      },
+      "by_seed": {
+        "71109": {
+          "scalar-1x": 43.50679897650503,
+          "scalar-2x": 50.123905152113615,
+          "scalar-4x": 52.24736161385104,
+          "units-noise-only": 43.650781920873534,
+          "baseline": 41.08784644000402
+        },
+        "71221": {
+          "scalar-1x": 44.49506031085482,
+          "scalar-2x": 52.68080480294765,
+          "scalar-4x": 53.7195145589702,
+          "units-noise-only": 44.55360537588348,
+          "baseline": 38.296242902447084
+        },
+        "71333": {
+          "scalar-1x": 42.415500175094486,
+          "scalar-2x": 52.436513733731026,
+          "scalar-4x": 47.63046384110957,
+          "units-noise-only": 42.56028933287356,
+          "baseline": 38.74614541258119
+        }
+      }
+    },
+    "toy-random-conditional-unet": {
+      "means": {
+        "scalar-1x": 52.17064705339496,
+        "scalar-2x": 54.805638564937624,
+        "scalar-4x": 57.10404007758554,
+        "units-noise-only": 51.97250877812209,
+        "baseline": 48.868444027503806
+      },
+      "by_seed": {
+        "71109": {
+          "scalar-1x": 50.78681862219036,
+          "scalar-2x": 52.93470317521987,
+          "scalar-4x": 56.683457386853895,
+          "units-noise-only": 50.7804336271689,
+          "baseline": 47.41944115971493
+        },
+        "71221": {
+          "scalar-1x": 53.044687769718024,
+          "scalar-2x": 55.53238130598643,
+          "scalar-4x": 58.18588381590924,
+          "units-noise-only": 53.03497445838048,
+          "baseline": 50.65412586572503
+        },
+        "71333": {
+          "scalar-1x": 52.68043476827648,
+          "scalar-2x": 55.949831213606565,
+          "scalar-4x": 56.44277902999349,
+          "units-noise-only": 52.10211824881688,
+          "baseline": 48.53176505707146
+        }
+      }
+    }
+  },
+  "rows": {
+    "toy-random-conditional-unet": {
+      "71109": {
+        "constant": {
+          "scalar-1x": {
+            "score": 70.6427875098173,
+            "sigma": 0.0327240893368843,
+            "data": "1d99e949e87b070889c8389cc7f25557567da5fec4eb45b7e95a312f70e3ffcf",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "89f75ce7cd59f364cb4af37ab7c732e91af4579af5af999a8a0728cac3cd1cfe",
+            "inputs": "01414a37f5cd34fb7090859258c628434316af42bbbe88b7248f38c8822328c4",
+            "generator_parameters": "542af7494590aa02bcc4fb7e3c9800ec6caafc7632979946b20db684f45a8b80",
+            "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+            "initial_state": {
+              "generator": "5590c75382cff2829ebc4d9673cde947473dc3c1c63f9ddb155e25cd53c464d8",
+              "critic": "2f248c93a645ff1b39318af819f8d6ba859040297aef2b921b6aa8aac6564060",
+              "spatial_mask": false
+            },
+            "raw": "8b8284ede501ab567fc3d8ed6d928a9ac49aa825ba4460595c14d1048b781d01",
+            "receipt": "d55c870e43dd98778a1050ea0c3db0669171bda393bb01e41ab5e1352d91286a",
+            "unit_score": 70.6427875098173,
+            "selected_dial": 1.0
+          },
+          "scalar-2x": {
+            "score": 74.66071494130351,
+            "sigma": 0.0327240893368843,
+            "data": "1d99e949e87b070889c8389cc7f25557567da5fec4eb45b7e95a312f70e3ffcf",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "89f75ce7cd59f364cb4af37ab7c732e91af4579af5af999a8a0728cac3cd1cfe",
+            "inputs": "01414a37f5cd34fb7090859258c628434316af42bbbe88b7248f38c8822328c4",
+            "generator_parameters": "542af7494590aa02bcc4fb7e3c9800ec6caafc7632979946b20db684f45a8b80",
+            "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+            "initial_state": {
+              "generator": "5590c75382cff2829ebc4d9673cde947473dc3c1c63f9ddb155e25cd53c464d8",
+              "critic": "2f248c93a645ff1b39318af819f8d6ba859040297aef2b921b6aa8aac6564060",
+              "spatial_mask": false
+            },
+            "raw": "347daf34c2489cee75ccd6694cb33db002025f78f52f47e7f3e1dc0f5e2e0d04",
+            "receipt": "cd7e8f4a36b099e50609689d23145152c3f3a4ca5b0bac505b862cdb758afa0b",
+            "unit_score": 74.66071494130351,
+            "selected_dial": 1.0
+          },
+          "scalar-4x": {
+            "score": 82.98243452671724,
+            "sigma": 0.0327240893368843,
+            "data": "1d99e949e87b070889c8389cc7f25557567da5fec4eb45b7e95a312f70e3ffcf",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "89f75ce7cd59f364cb4af37ab7c732e91af4579af5af999a8a0728cac3cd1cfe",
+            "inputs": "01414a37f5cd34fb7090859258c628434316af42bbbe88b7248f38c8822328c4",
+            "generator_parameters": "542af7494590aa02bcc4fb7e3c9800ec6caafc7632979946b20db684f45a8b80",
+            "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+            "initial_state": {
+              "generator": "5590c75382cff2829ebc4d9673cde947473dc3c1c63f9ddb155e25cd53c464d8",
+              "critic": "2f248c93a645ff1b39318af819f8d6ba859040297aef2b921b6aa8aac6564060",
+              "spatial_mask": false
+            },
+            "raw": "c382bbdabb37498db089cb27ac2404c6b799a92a45589afc7904debabb2d0107",
+            "receipt": "902ca99d6b7f40bffadeabf1c96cfadd9906cb2e5b1882084a42cf32988187c6",
+            "unit_score": 82.98243452671724,
+            "selected_dial": 1.0
+          },
+          "units-noise-only": {
+            "score": 70.44337471180981,
+            "sigma": 0.0327240893368843,
+            "data": "1d99e949e87b070889c8389cc7f25557567da5fec4eb45b7e95a312f70e3ffcf",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "89f75ce7cd59f364cb4af37ab7c732e91af4579af5af999a8a0728cac3cd1cfe",
+            "inputs": "01414a37f5cd34fb7090859258c628434316af42bbbe88b7248f38c8822328c4",
+            "generator_parameters": "1b1d59abe94b215f4b291f42da88b6d2e47ef137a3d12cd9d927f9c1d6ff8c11",
+            "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+            "initial_state": {
+              "generator": "859677701e6e073bb59d75c1b707a156112ff712b36379302003743577eb63ae",
+              "critic": "2f248c93a645ff1b39318af819f8d6ba859040297aef2b921b6aa8aac6564060",
+              "spatial_mask": true
+            },
+            "raw": "9f1b70ceb58dfdbbaf5d252674b567c16243ed71d5a026bcd0dd231e8d569c54",
+            "receipt": "dc3b61db2299e00f810702196cefd447534c81c56437be1268024b34641f335e",
+            "unit_score": 70.44337471180981,
+            "selected_dial": 1.0
+          },
+          "baseline": {
+            "score": 65.38524954479375,
+            "sigma": 0.15,
+            "data": "1d99e949e87b070889c8389cc7f25557567da5fec4eb45b7e95a312f70e3ffcf",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "89f75ce7cd59f364cb4af37ab7c732e91af4579af5af999a8a0728cac3cd1cfe",
+            "inputs": "01414a37f5cd34fb7090859258c628434316af42bbbe88b7248f38c8822328c4",
+            "generator_parameters": "c571558735404075c5ccbf077b1475ba33d26fa4b76fcc87311f6f7305e7bad1",
+            "critic_parameters": "5b4c9f9c100bf9f929806071a6213a1a3e65b2030059c21aeffdc1db6ed4d66c",
+            "initial_state": null,
+            "raw": "36d404cbe3a5897146c49239e7c4bdf194cfb4b6d4711be3608a5b83ab639735",
+            "receipt": "faff6e29b693e7ce2fb1ee39b2ad65e88342d55ddb79ff9d9818d49ec6a087f7",
+            "unit_score": 54.20924565511796,
+            "selected_dial": 1.5
+          }
+        },
+        "context": {
+          "scalar-1x": {
+            "score": 58.47941132615442,
+            "sigma": 0.03278670973020283,
+            "data": "42d09cc66ff453d447e5d040dd38e4608feeb34c9931c5ccd90d943873b1acd9",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "958aa4930f95191641b66c6ae4e91098b74e9ce98ee0438ba58da5a02b63e8bb",
+            "inputs": "6f05c2bce3b002d20f836b3a4ce4ad12aaaccabc523f1a938e52daab5c29b90c",
+            "generator_parameters": "542af7494590aa02bcc4fb7e3c9800ec6caafc7632979946b20db684f45a8b80",
+            "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+            "initial_state": {
+              "generator": "5590c75382cff2829ebc4d9673cde947473dc3c1c63f9ddb155e25cd53c464d8",
+              "critic": "0d11efb539f2f55fa56fac17410244e07c048f8142f79acf8d1e9e65355afe63",
+              "spatial_mask": false
+            },
+            "raw": "869a75e31b132386ebef832690d4d178d8763f6491954a96bcd0d85f8150824d",
+            "receipt": "1c8ff7af866313ae7b72526b0192ea96998ca3391d6daf9609ab54d55c06c335",
+            "unit_score": 58.47941132615442,
+            "selected_dial": 1.0
+          },
+          "scalar-2x": {
+            "score": 60.56830816635807,
+            "sigma": 0.03278670973020283,
+            "data": "42d09cc66ff453d447e5d040dd38e4608feeb34c9931c5ccd90d943873b1acd9",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "958aa4930f95191641b66c6ae4e91098b74e9ce98ee0438ba58da5a02b63e8bb",
+            "inputs": "6f05c2bce3b002d20f836b3a4ce4ad12aaaccabc523f1a938e52daab5c29b90c",
+            "generator_parameters": "542af7494590aa02bcc4fb7e3c9800ec6caafc7632979946b20db684f45a8b80",
+            "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+            "initial_state": {
+              "generator": "5590c75382cff2829ebc4d9673cde947473dc3c1c63f9ddb155e25cd53c464d8",
+              "critic": "0d11efb539f2f55fa56fac17410244e07c048f8142f79acf8d1e9e65355afe63",
+              "spatial_mask": false
+            },
+            "raw": "9d29100a1827b5a74674acd72366c4c5969132831066e0ce4c51dca17408b3c2",
+            "receipt": "c0a41511b4a7da63f198a67a7d3bc4696f5fbcdb1fa1c7102109370224e94576",
+            "unit_score": 60.43200174824362,
+            "selected_dial": 0.75
+          },
+          "scalar-4x": {
+            "score": 64.03859086168288,
+            "sigma": 0.03278670973020283,
+            "data": "42d09cc66ff453d447e5d040dd38e4608feeb34c9931c5ccd90d943873b1acd9",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "958aa4930f95191641b66c6ae4e91098b74e9ce98ee0438ba58da5a02b63e8bb",
+            "inputs": "6f05c2bce3b002d20f836b3a4ce4ad12aaaccabc523f1a938e52daab5c29b90c",
+            "generator_parameters": "542af7494590aa02bcc4fb7e3c9800ec6caafc7632979946b20db684f45a8b80",
+            "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+            "initial_state": {
+              "generator": "5590c75382cff2829ebc4d9673cde947473dc3c1c63f9ddb155e25cd53c464d8",
+              "critic": "0d11efb539f2f55fa56fac17410244e07c048f8142f79acf8d1e9e65355afe63",
+              "spatial_mask": false
+            },
+            "raw": "ff1a9826025328c7785a15f3547246d9709cc9e97188f947f84a649b4567fb2b",
+            "receipt": "d9a9612ede560c6ec441284dbe910986e9950c8229ff3ffdedbe1a1cb1e57942",
+            "unit_score": 64.03859086168288,
+            "selected_dial": 1.0
+          },
+          "units-noise-only": {
+            "score": 58.617246836370015,
+            "sigma": 0.03278670973020283,
+            "data": "42d09cc66ff453d447e5d040dd38e4608feeb34c9931c5ccd90d943873b1acd9",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "958aa4930f95191641b66c6ae4e91098b74e9ce98ee0438ba58da5a02b63e8bb",
+            "inputs": "6f05c2bce3b002d20f836b3a4ce4ad12aaaccabc523f1a938e52daab5c29b90c",
+            "generator_parameters": "1b1d59abe94b215f4b291f42da88b6d2e47ef137a3d12cd9d927f9c1d6ff8c11",
+            "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+            "initial_state": {
+              "generator": "859677701e6e073bb59d75c1b707a156112ff712b36379302003743577eb63ae",
+              "critic": "0d11efb539f2f55fa56fac17410244e07c048f8142f79acf8d1e9e65355afe63",
+              "spatial_mask": true
+            },
+            "raw": "7cdab0016f2a22369e6ec745c0e271e97c53b7063a4806198154b1c3e3cebc80",
+            "receipt": "c1a7dff0f0ca02c985e754e7b325aeb5b15e2555766eac9a4b4b667f804edce2",
+            "unit_score": 58.617246836370015,
+            "selected_dial": 1.0
+          },
+          "baseline": {
+            "score": 54.971183941006075,
+            "sigma": 0.15,
+            "data": "42d09cc66ff453d447e5d040dd38e4608feeb34c9931c5ccd90d943873b1acd9",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "958aa4930f95191641b66c6ae4e91098b74e9ce98ee0438ba58da5a02b63e8bb",
+            "inputs": "6f05c2bce3b002d20f836b3a4ce4ad12aaaccabc523f1a938e52daab5c29b90c",
+            "generator_parameters": "c571558735404075c5ccbf077b1475ba33d26fa4b76fcc87311f6f7305e7bad1",
+            "critic_parameters": "5b4c9f9c100bf9f929806071a6213a1a3e65b2030059c21aeffdc1db6ed4d66c",
+            "initial_state": null,
+            "raw": "356aea1edb3f221290c55515dd5638a7c37dd3e05f7aa05f72797224c2ad5db9",
+            "receipt": "adeddb1b24222b00ca37d50e6e689488ef5c4741c92d65f9601d0f54eaba65a2",
+            "unit_score": 53.202516479562334,
+            "selected_dial": 1.25
+          }
+        },
+        "quadrant": {
+          "scalar-1x": {
+            "score": 23.238257030599346,
+            "sigma": 0.03280593582325278,
+            "data": "62adde74725423a688d1a446f574aa83c449e6320b6aa44ebf8c3a13c3287d99",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "6e39facf6d2ce20077c5f7f72e13a648e3b9e0fd2221cefc69ac64ab00cc30dc",
+            "inputs": "cb1bb5446212cf4e6f3a239c4f8699e2bc35cfd2bf5defc88751a99023cfeb4b",
+            "generator_parameters": "542af7494590aa02bcc4fb7e3c9800ec6caafc7632979946b20db684f45a8b80",
+            "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+            "initial_state": {
+              "generator": "5590c75382cff2829ebc4d9673cde947473dc3c1c63f9ddb155e25cd53c464d8",
+              "critic": "039f7e4317fee698983b261f9b46f0db31a22a30b5665cbb06d61abc78bc4983",
+              "spatial_mask": false
+            },
+            "raw": "fe460ee27e8c09e9b06d82cf19cf4e43bb3bc2082384545fe40a389e8154f48b",
+            "receipt": "4cfcad0eb4c1b98fa11b7b100239b28e00102a17d69414bd5996c7475d5f26fe",
+            "unit_score": 20.032270706011026,
+            "selected_dial": 1.5
+          },
+          "scalar-2x": {
+            "score": 23.575086417998044,
+            "sigma": 0.03280593582325278,
+            "data": "62adde74725423a688d1a446f574aa83c449e6320b6aa44ebf8c3a13c3287d99",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "6e39facf6d2ce20077c5f7f72e13a648e3b9e0fd2221cefc69ac64ab00cc30dc",
+            "inputs": "cb1bb5446212cf4e6f3a239c4f8699e2bc35cfd2bf5defc88751a99023cfeb4b",
+            "generator_parameters": "542af7494590aa02bcc4fb7e3c9800ec6caafc7632979946b20db684f45a8b80",
+            "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+            "initial_state": {
+              "generator": "5590c75382cff2829ebc4d9673cde947473dc3c1c63f9ddb155e25cd53c464d8",
+              "critic": "039f7e4317fee698983b261f9b46f0db31a22a30b5665cbb06d61abc78bc4983",
+              "spatial_mask": false
+            },
+            "raw": "102a7023806a8ee67dd5a27de44cefe74f4a13f757a9ac8417695095568e2cef",
+            "receipt": "69a05844ae1f24ee953b02e75553888c700707dd9a21841b96d644116cf2bd15",
+            "unit_score": 21.165865522835464,
+            "selected_dial": 1.5
+          },
+          "scalar-4x": {
+            "score": 23.029346772161567,
+            "sigma": 0.03280593582325278,
+            "data": "62adde74725423a688d1a446f574aa83c449e6320b6aa44ebf8c3a13c3287d99",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "6e39facf6d2ce20077c5f7f72e13a648e3b9e0fd2221cefc69ac64ab00cc30dc",
+            "inputs": "cb1bb5446212cf4e6f3a239c4f8699e2bc35cfd2bf5defc88751a99023cfeb4b",
+            "generator_parameters": "542af7494590aa02bcc4fb7e3c9800ec6caafc7632979946b20db684f45a8b80",
+            "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+            "initial_state": {
+              "generator": "5590c75382cff2829ebc4d9673cde947473dc3c1c63f9ddb155e25cd53c464d8",
+              "critic": "039f7e4317fee698983b261f9b46f0db31a22a30b5665cbb06d61abc78bc4983",
+              "spatial_mask": false
+            },
+            "raw": "2ab4be4c38e061e40c984b7164483ae98fcee44a177fee00bd7280e202bdb296",
+            "receipt": "aa0f1907f0a6ad871fd3bf8ae7f43a351c75429f4f9e1d1642f012d0b2befa74",
+            "unit_score": 22.708994517664607,
+            "selected_dial": 1.25
+          },
+          "units-noise-only": {
+            "score": 23.280679333326876,
+            "sigma": 0.03280593582325278,
+            "data": "62adde74725423a688d1a446f574aa83c449e6320b6aa44ebf8c3a13c3287d99",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "6e39facf6d2ce20077c5f7f72e13a648e3b9e0fd2221cefc69ac64ab00cc30dc",
+            "inputs": "cb1bb5446212cf4e6f3a239c4f8699e2bc35cfd2bf5defc88751a99023cfeb4b",
+            "generator_parameters": "1b1d59abe94b215f4b291f42da88b6d2e47ef137a3d12cd9d927f9c1d6ff8c11",
+            "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+            "initial_state": {
+              "generator": "859677701e6e073bb59d75c1b707a156112ff712b36379302003743577eb63ae",
+              "critic": "039f7e4317fee698983b261f9b46f0db31a22a30b5665cbb06d61abc78bc4983",
+              "spatial_mask": true
+            },
+            "raw": "3d66e12818d6e177389e60e1a3fa01e27046d963ac804e0f359b36610cb59432",
+            "receipt": "1b262c31bf14a4a95fe3c76a9e69aa6f156230e6c56d90574b448ad3ec8cd527",
+            "unit_score": 20.121758411580544,
+            "selected_dial": 1.5
+          },
+          "baseline": {
+            "score": 21.901889993344977,
+            "sigma": 0.15,
+            "data": "62adde74725423a688d1a446f574aa83c449e6320b6aa44ebf8c3a13c3287d99",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "6e39facf6d2ce20077c5f7f72e13a648e3b9e0fd2221cefc69ac64ab00cc30dc",
+            "inputs": "cb1bb5446212cf4e6f3a239c4f8699e2bc35cfd2bf5defc88751a99023cfeb4b",
+            "generator_parameters": "c571558735404075c5ccbf077b1475ba33d26fa4b76fcc87311f6f7305e7bad1",
+            "critic_parameters": "5b4c9f9c100bf9f929806071a6213a1a3e65b2030059c21aeffdc1db6ed4d66c",
+            "initial_state": null,
+            "raw": "2b39ef67dc07507b29aa1f074e85d9e8d910866a4d9cf03bd30b82f0e3038119",
+            "receipt": "49009dc20baeec71933f86b36937730c6ef6080c19aa73fdfbb6e7619909ed98",
+            "unit_score": 13.31732233530332,
+            "selected_dial": 2.5
+          }
+        }
+      },
+      "71221": {
+        "constant": {
+          "scalar-1x": {
+            "score": 74.2553141039931,
+            "sigma": 0.0284736115468489,
+            "data": "b804ff040ec5178def731b91a21544d94730005c5505f7208b070f744cf4d9f8",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "b9bd2f086048c338b60e4c688286742c4dc99ff4084cbd33d16a2f94b39d354d",
+            "inputs": "527318a47a6c2cbe02bd2f846597c83ff8da3944311f5941c4ddee018af3c4bd",
+            "generator_parameters": "463dcd31a838a0dcf95426e87a25db26ab9871bc50faed20d1af8080cd219f78",
+            "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+            "initial_state": {
+              "generator": "8f6b7be954e703a1ec8ea6afa71eb5f516c2e2f54ccfb4bdf604c35da8eb2579",
+              "critic": "9d06a666c994ee17fddcdb4e88b540cd3bdeb831b820e5a83ee0d5d2a3bf06a0",
+              "spatial_mask": false
+            },
+            "raw": "101d1fd95a35550e48888636e8a1c6cc8b64902abcbbf83128907f1637984508",
+            "receipt": "7ac76ad69ecac854ff922fd89bc4f269a0b8676e48d74d8ce380780f7d01148b",
+            "unit_score": 74.2553141039931,
+            "selected_dial": 1.0
+          },
+          "scalar-2x": {
+            "score": 79.68991000622705,
+            "sigma": 0.0284736115468489,
+            "data": "b804ff040ec5178def731b91a21544d94730005c5505f7208b070f744cf4d9f8",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "b9bd2f086048c338b60e4c688286742c4dc99ff4084cbd33d16a2f94b39d354d",
+            "inputs": "527318a47a6c2cbe02bd2f846597c83ff8da3944311f5941c4ddee018af3c4bd",
+            "generator_parameters": "463dcd31a838a0dcf95426e87a25db26ab9871bc50faed20d1af8080cd219f78",
+            "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+            "initial_state": {
+              "generator": "8f6b7be954e703a1ec8ea6afa71eb5f516c2e2f54ccfb4bdf604c35da8eb2579",
+              "critic": "9d06a666c994ee17fddcdb4e88b540cd3bdeb831b820e5a83ee0d5d2a3bf06a0",
+              "spatial_mask": false
+            },
+            "raw": "7a8581505e2d1b800b8dfdc6d27cf9ad6fa562331262e1becd85a644bfb194b0",
+            "receipt": "9ff6d5d177ddab27a2d2c00ed0995f31f5e77883d46f4059c0fdf6971287d75d",
+            "unit_score": 79.68991000622705,
+            "selected_dial": 1.0
+          },
+          "scalar-4x": {
+            "score": 83.29726967151427,
+            "sigma": 0.0284736115468489,
+            "data": "b804ff040ec5178def731b91a21544d94730005c5505f7208b070f744cf4d9f8",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "b9bd2f086048c338b60e4c688286742c4dc99ff4084cbd33d16a2f94b39d354d",
+            "inputs": "527318a47a6c2cbe02bd2f846597c83ff8da3944311f5941c4ddee018af3c4bd",
+            "generator_parameters": "463dcd31a838a0dcf95426e87a25db26ab9871bc50faed20d1af8080cd219f78",
+            "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+            "initial_state": {
+              "generator": "8f6b7be954e703a1ec8ea6afa71eb5f516c2e2f54ccfb4bdf604c35da8eb2579",
+              "critic": "9d06a666c994ee17fddcdb4e88b540cd3bdeb831b820e5a83ee0d5d2a3bf06a0",
+              "spatial_mask": false
+            },
+            "raw": "d477f54ece3c00ffe8988c13468bd2b035241ea3e434e4ea98c3a4d1bafd9c09",
+            "receipt": "bb71ddb464e9466309ea128ee51ff7892e90ae2a282221293d10f580260a615d",
+            "unit_score": 83.29726967151427,
+            "selected_dial": 1.0
+          },
+          "units-noise-only": {
+            "score": 74.04221780982284,
+            "sigma": 0.0284736115468489,
+            "data": "b804ff040ec5178def731b91a21544d94730005c5505f7208b070f744cf4d9f8",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "b9bd2f086048c338b60e4c688286742c4dc99ff4084cbd33d16a2f94b39d354d",
+            "inputs": "527318a47a6c2cbe02bd2f846597c83ff8da3944311f5941c4ddee018af3c4bd",
+            "generator_parameters": "b89154f1267d63413f554512353fa84efcc56d10ef9a34d7cc075083a8bb8794",
+            "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+            "initial_state": {
+              "generator": "e57baa94bb1b284772a80c47a3465064841ae95fbd52b6afd076e73ea99709c0",
+              "critic": "9d06a666c994ee17fddcdb4e88b540cd3bdeb831b820e5a83ee0d5d2a3bf06a0",
+              "spatial_mask": true
+            },
+            "raw": "8cc3c4f1ae0fc259d8c48c284122e3feb6c2c2b63fb1c72185a6693718690e0b",
+            "receipt": "dbbc27d9be8f3a3867a437cd78b5a866d53b4adff442b6104d71c206fe60ad01",
+            "unit_score": 74.04221780982284,
+            "selected_dial": 1.0
+          },
+          "baseline": {
+            "score": 71.01937919606874,
+            "sigma": 0.15,
+            "data": "b804ff040ec5178def731b91a21544d94730005c5505f7208b070f744cf4d9f8",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "b9bd2f086048c338b60e4c688286742c4dc99ff4084cbd33d16a2f94b39d354d",
+            "inputs": "527318a47a6c2cbe02bd2f846597c83ff8da3944311f5941c4ddee018af3c4bd",
+            "generator_parameters": "71cd487627c8b98ea11758131681bd2574014325c423b2b30be1eef4906068f5",
+            "critic_parameters": "8f03f7371fbf8be6bb7e2915cd6dfbcb8cabb1e5f598f463507d5c3c37d8c446",
+            "initial_state": null,
+            "raw": "b7135e9b1001e4c13e0071d38dc496d898b26e778bf1146f67cbccbb118656ae",
+            "receipt": "e0117a201614ac8c14e002432221de0713c8e86471c9dddd6203be6d23737c73",
+            "unit_score": 57.59311066506154,
+            "selected_dial": 1.5
+          }
+        },
+        "context": {
+          "scalar-1x": {
+            "score": 61.84939971173657,
+            "sigma": 0.028721623941448726,
+            "data": "04be1d37f43b0ccb33d4b6ee11e1d85b1c220df892d2053cc7e5f0dd8190bcab",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "ad22f25787a7da2f0b182bc7d7212b8eea72bbf33f7cceed6393e9446c964876",
+            "inputs": "05955003dd94fb97d7fff06f6c46f6bb63ae03e5711da28ed35396e80d596baa",
+            "generator_parameters": "463dcd31a838a0dcf95426e87a25db26ab9871bc50faed20d1af8080cd219f78",
+            "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+            "initial_state": {
+              "generator": "8f6b7be954e703a1ec8ea6afa71eb5f516c2e2f54ccfb4bdf604c35da8eb2579",
+              "critic": "fcb59fb5603e2851b44e0a2a892398c7b92ddd96e2e9f5ae17261bed3e2baeb1",
+              "spatial_mask": false
+            },
+            "raw": "6f9ff1f3202728854d89f989e7edb07ae37e224549b5747c0d8e88a253095da5",
+            "receipt": "732ef903b5d54527c4dacf7b2f25839837cb94fcd6d61ed6f1c7808b7d1fec42",
+            "unit_score": 61.84939971173657,
+            "selected_dial": 1.0
+          },
+          "scalar-2x": {
+            "score": 63.67533523104983,
+            "sigma": 0.028721623941448726,
+            "data": "04be1d37f43b0ccb33d4b6ee11e1d85b1c220df892d2053cc7e5f0dd8190bcab",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "ad22f25787a7da2f0b182bc7d7212b8eea72bbf33f7cceed6393e9446c964876",
+            "inputs": "05955003dd94fb97d7fff06f6c46f6bb63ae03e5711da28ed35396e80d596baa",
+            "generator_parameters": "463dcd31a838a0dcf95426e87a25db26ab9871bc50faed20d1af8080cd219f78",
+            "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+            "initial_state": {
+              "generator": "8f6b7be954e703a1ec8ea6afa71eb5f516c2e2f54ccfb4bdf604c35da8eb2579",
+              "critic": "fcb59fb5603e2851b44e0a2a892398c7b92ddd96e2e9f5ae17261bed3e2baeb1",
+              "spatial_mask": false
+            },
+            "raw": "96d5a8961c887376fef663b3fed696874b3d5165fec621b3cf49c86c8bdab36f",
+            "receipt": "6b698f2774f6f8d2c0f52e2145c213a4c6d085688a0e7eb33645938713299a65",
+            "unit_score": 63.67533523104983,
+            "selected_dial": 1.0
+          },
+          "scalar-4x": {
+            "score": 68.41043545180082,
+            "sigma": 0.028721623941448726,
+            "data": "04be1d37f43b0ccb33d4b6ee11e1d85b1c220df892d2053cc7e5f0dd8190bcab",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "ad22f25787a7da2f0b182bc7d7212b8eea72bbf33f7cceed6393e9446c964876",
+            "inputs": "05955003dd94fb97d7fff06f6c46f6bb63ae03e5711da28ed35396e80d596baa",
+            "generator_parameters": "463dcd31a838a0dcf95426e87a25db26ab9871bc50faed20d1af8080cd219f78",
+            "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+            "initial_state": {
+              "generator": "8f6b7be954e703a1ec8ea6afa71eb5f516c2e2f54ccfb4bdf604c35da8eb2579",
+              "critic": "fcb59fb5603e2851b44e0a2a892398c7b92ddd96e2e9f5ae17261bed3e2baeb1",
+              "spatial_mask": false
+            },
+            "raw": "969183af1b185796004db3123d3f18d384f016a61dc33639fa3399b042c91a91",
+            "receipt": "5d22bddbc13e13141738287e3cc6f3bab4d5e1a8f2ef9dea4adf9583df683030",
+            "unit_score": 63.545357320599436,
+            "selected_dial": 0.75
+          },
+          "units-noise-only": {
+            "score": 61.897486263711144,
+            "sigma": 0.028721623941448726,
+            "data": "04be1d37f43b0ccb33d4b6ee11e1d85b1c220df892d2053cc7e5f0dd8190bcab",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "ad22f25787a7da2f0b182bc7d7212b8eea72bbf33f7cceed6393e9446c964876",
+            "inputs": "05955003dd94fb97d7fff06f6c46f6bb63ae03e5711da28ed35396e80d596baa",
+            "generator_parameters": "b89154f1267d63413f554512353fa84efcc56d10ef9a34d7cc075083a8bb8794",
+            "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+            "initial_state": {
+              "generator": "e57baa94bb1b284772a80c47a3465064841ae95fbd52b6afd076e73ea99709c0",
+              "critic": "fcb59fb5603e2851b44e0a2a892398c7b92ddd96e2e9f5ae17261bed3e2baeb1",
+              "spatial_mask": true
+            },
+            "raw": "13a0bc83cb8d83a44c4d67b28176ec897e8fad63142aa3d1e90f7affb3d289f7",
+            "receipt": "3677e61288786a26acaa8ed250209342758d5ff71fc7796c6215d39c34410d05",
+            "unit_score": 61.897486263711144,
+            "selected_dial": 1.0
+          },
+          "baseline": {
+            "score": 58.435106893045095,
+            "sigma": 0.15,
+            "data": "04be1d37f43b0ccb33d4b6ee11e1d85b1c220df892d2053cc7e5f0dd8190bcab",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "ad22f25787a7da2f0b182bc7d7212b8eea72bbf33f7cceed6393e9446c964876",
+            "inputs": "05955003dd94fb97d7fff06f6c46f6bb63ae03e5711da28ed35396e80d596baa",
+            "generator_parameters": "71cd487627c8b98ea11758131681bd2574014325c423b2b30be1eef4906068f5",
+            "critic_parameters": "8f03f7371fbf8be6bb7e2915cd6dfbcb8cabb1e5f598f463507d5c3c37d8c446",
+            "initial_state": null,
+            "raw": "5f2648dd7c3fea746a059f2081ff89ed8d6764f8a7e5fb1d6d52f10736f736a8",
+            "receipt": "bfad7ab83e36a16d900d341a434ea7b2383c0069f6e17147a31efabd8e319803",
+            "unit_score": 57.95913377037978,
+            "selected_dial": 1.25
+          }
+        },
+        "quadrant": {
+          "scalar-1x": {
+            "score": 23.029349493424412,
+            "sigma": 0.028659876051147434,
+            "data": "a273e2693df234300406b26ba35eb2cfae29880b60ebd376bb1eae6e3f0eaefa",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "f690f83d986048a1a538d3d81370f5e93f4bf08c59f0820822bf019e0a201aac",
+            "inputs": "71ed2cd28fc056d2ae71630d83dbd85bf62cec83acffa2b237c20210225c8b41",
+            "generator_parameters": "463dcd31a838a0dcf95426e87a25db26ab9871bc50faed20d1af8080cd219f78",
+            "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+            "initial_state": {
+              "generator": "8f6b7be954e703a1ec8ea6afa71eb5f516c2e2f54ccfb4bdf604c35da8eb2579",
+              "critic": "0fe846c1b4808ac861fa387ecd1386ee2e055f8306e260a606d2e7f81b202a99",
+              "spatial_mask": false
+            },
+            "raw": "8d29e8081b003578994de18f0c7493663c7c17432dd51a22dfa3f6fb8a7f49d7",
+            "receipt": "be537c3041d0825d171c95c8f4e1dc878111bbfbc36b641382251555028c886a",
+            "unit_score": 20.08313683219219,
+            "selected_dial": 1.5
+          },
+          "scalar-2x": {
+            "score": 23.231898680682413,
+            "sigma": 0.028659876051147434,
+            "data": "a273e2693df234300406b26ba35eb2cfae29880b60ebd376bb1eae6e3f0eaefa",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "f690f83d986048a1a538d3d81370f5e93f4bf08c59f0820822bf019e0a201aac",
+            "inputs": "71ed2cd28fc056d2ae71630d83dbd85bf62cec83acffa2b237c20210225c8b41",
+            "generator_parameters": "463dcd31a838a0dcf95426e87a25db26ab9871bc50faed20d1af8080cd219f78",
+            "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+            "initial_state": {
+              "generator": "8f6b7be954e703a1ec8ea6afa71eb5f516c2e2f54ccfb4bdf604c35da8eb2579",
+              "critic": "0fe846c1b4808ac861fa387ecd1386ee2e055f8306e260a606d2e7f81b202a99",
+              "spatial_mask": false
+            },
+            "raw": "1d5defccb657ee7a2439c408498dc6b1c7a502dbbe4b16eca6df3f228c26fd1e",
+            "receipt": "754f772d1a2d0e04e5d9891031f31357dd07d14a39ef940200af897de744a8a0",
+            "unit_score": 22.166699660958646,
+            "selected_dial": 1.5
+          },
+          "scalar-4x": {
+            "score": 22.849946324412624,
+            "sigma": 0.028659876051147434,
+            "data": "a273e2693df234300406b26ba35eb2cfae29880b60ebd376bb1eae6e3f0eaefa",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "f690f83d986048a1a538d3d81370f5e93f4bf08c59f0820822bf019e0a201aac",
+            "inputs": "71ed2cd28fc056d2ae71630d83dbd85bf62cec83acffa2b237c20210225c8b41",
+            "generator_parameters": "463dcd31a838a0dcf95426e87a25db26ab9871bc50faed20d1af8080cd219f78",
+            "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+            "initial_state": {
+              "generator": "8f6b7be954e703a1ec8ea6afa71eb5f516c2e2f54ccfb4bdf604c35da8eb2579",
+              "critic": "0fe846c1b4808ac861fa387ecd1386ee2e055f8306e260a606d2e7f81b202a99",
+              "spatial_mask": false
+            },
+            "raw": "43101787e547d7abae7319318701a20499cd3ffa1a000e2ef3c86ed94876d2d5",
+            "receipt": "8dc211dbc78f7d658f6b7fc9fda3150c6cc26eebeee9132931df5aa8cb23519f",
+            "unit_score": 23.03060113339931,
+            "selected_dial": 1.25
+          },
+          "units-noise-only": {
+            "score": 23.165219301607472,
+            "sigma": 0.028659876051147434,
+            "data": "a273e2693df234300406b26ba35eb2cfae29880b60ebd376bb1eae6e3f0eaefa",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "f690f83d986048a1a538d3d81370f5e93f4bf08c59f0820822bf019e0a201aac",
+            "inputs": "71ed2cd28fc056d2ae71630d83dbd85bf62cec83acffa2b237c20210225c8b41",
+            "generator_parameters": "b89154f1267d63413f554512353fa84efcc56d10ef9a34d7cc075083a8bb8794",
+            "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+            "initial_state": {
+              "generator": "e57baa94bb1b284772a80c47a3465064841ae95fbd52b6afd076e73ea99709c0",
+              "critic": "0fe846c1b4808ac861fa387ecd1386ee2e055f8306e260a606d2e7f81b202a99",
+              "spatial_mask": true
+            },
+            "raw": "980ad2ac2e26541823b717ffc25644eb2f956a2bd243780dda4d3bbf3cb4a7d3",
+            "receipt": "d7026111eb96c6957ee847bd44544e49e9ae60c8831fa79bc2f620cfdc47cce0",
+            "unit_score": 20.090719144388583,
+            "selected_dial": 1.5
+          },
+          "baseline": {
+            "score": 22.507891508061235,
+            "sigma": 0.15,
+            "data": "a273e2693df234300406b26ba35eb2cfae29880b60ebd376bb1eae6e3f0eaefa",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "f690f83d986048a1a538d3d81370f5e93f4bf08c59f0820822bf019e0a201aac",
+            "inputs": "71ed2cd28fc056d2ae71630d83dbd85bf62cec83acffa2b237c20210225c8b41",
+            "generator_parameters": "71cd487627c8b98ea11758131681bd2574014325c423b2b30be1eef4906068f5",
+            "critic_parameters": "8f03f7371fbf8be6bb7e2915cd6dfbcb8cabb1e5f598f463507d5c3c37d8c446",
+            "initial_state": null,
+            "raw": "53de4dfe99922d6364dd3d24c17f894b08b5dd4ee0bd7c6c62a2c40a2e9fab44",
+            "receipt": "c791024681dba29bbde55294f48fb02c68b3e920da5326e5443fa03472febb88",
+            "unit_score": 13.530545986762686,
+            "selected_dial": 3.0
+          }
+        }
+      },
+      "71333": {
+        "constant": {
+          "scalar-1x": {
+            "score": 74.24190281669235,
+            "sigma": 0.03973178751994762,
+            "data": "2c19883dab37c85f428403fbf5822d4d6d48a44e4d9257c3f437ea06c03bcd76",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "ef1603ad40b404f1f3695cd24ee9a472a88d69d66a176b6d68b8b017a847cc1e",
+            "inputs": "671d29d7cc2535bf3b74d90ae7a296faf10ffadb453d728ef9a376cf500757e8",
+            "generator_parameters": "f4c6b414d7118c4a837106be0bc8761a8cdcd966c4f3443fe0a2b8e50c11c9c3",
+            "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+            "initial_state": {
+              "generator": "875c31e39baa0046da24bea952634a50b44309c126fc246bb3084d52a2e2e6a7",
+              "critic": "060e0f5260dda69cf090de68fc841cf7268b5fd84a00d6e9f6c9c133b22038b6",
+              "spatial_mask": false
+            },
+            "raw": "628ba0f147eb259904fc8c322afc7274d5af33b3485acdfe7f1f7a270e9db3ae",
+            "receipt": "634b945360f1eadb5bbe0e6700eb1fd41831b3713656961fc9119dbff75b7190",
+            "unit_score": 71.94207622712469,
+            "selected_dial": 1.25
+          },
+          "scalar-2x": {
+            "score": 80.19916787456684,
+            "sigma": 0.03973178751994762,
+            "data": "2c19883dab37c85f428403fbf5822d4d6d48a44e4d9257c3f437ea06c03bcd76",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "ef1603ad40b404f1f3695cd24ee9a472a88d69d66a176b6d68b8b017a847cc1e",
+            "inputs": "671d29d7cc2535bf3b74d90ae7a296faf10ffadb453d728ef9a376cf500757e8",
+            "generator_parameters": "f4c6b414d7118c4a837106be0bc8761a8cdcd966c4f3443fe0a2b8e50c11c9c3",
+            "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+            "initial_state": {
+              "generator": "875c31e39baa0046da24bea952634a50b44309c126fc246bb3084d52a2e2e6a7",
+              "critic": "060e0f5260dda69cf090de68fc841cf7268b5fd84a00d6e9f6c9c133b22038b6",
+              "spatial_mask": false
+            },
+            "raw": "e3fe380252fa1b5926b734018b830a4ba9858334bdf7ab1394d88a7c0b4bb6e6",
+            "receipt": "e14eddae41f92effbb2b49af94bdded0d1ebfe305b740be7127fa2697b7904e3",
+            "unit_score": 80.19916787456684,
+            "selected_dial": 1.0
+          },
+          "scalar-4x": {
+            "score": 81.59176855153675,
+            "sigma": 0.03973178751994762,
+            "data": "2c19883dab37c85f428403fbf5822d4d6d48a44e4d9257c3f437ea06c03bcd76",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "ef1603ad40b404f1f3695cd24ee9a472a88d69d66a176b6d68b8b017a847cc1e",
+            "inputs": "671d29d7cc2535bf3b74d90ae7a296faf10ffadb453d728ef9a376cf500757e8",
+            "generator_parameters": "f4c6b414d7118c4a837106be0bc8761a8cdcd966c4f3443fe0a2b8e50c11c9c3",
+            "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+            "initial_state": {
+              "generator": "875c31e39baa0046da24bea952634a50b44309c126fc246bb3084d52a2e2e6a7",
+              "critic": "060e0f5260dda69cf090de68fc841cf7268b5fd84a00d6e9f6c9c133b22038b6",
+              "spatial_mask": false
+            },
+            "raw": "42a905dbfae5475a030ac723103dcc3b0b5e4951c326191d9cd6341ce1494ac6",
+            "receipt": "a09582151df4521c194efcaec59d76391521db2e6805c45ee6c81130c343d6fa",
+            "unit_score": 81.59176855153675,
+            "selected_dial": 1.0
+          },
+          "units-noise-only": {
+            "score": 72.79848550144382,
+            "sigma": 0.03973178751994762,
+            "data": "2c19883dab37c85f428403fbf5822d4d6d48a44e4d9257c3f437ea06c03bcd76",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "ef1603ad40b404f1f3695cd24ee9a472a88d69d66a176b6d68b8b017a847cc1e",
+            "inputs": "671d29d7cc2535bf3b74d90ae7a296faf10ffadb453d728ef9a376cf500757e8",
+            "generator_parameters": "b24cac8772f4ab63bbb5b5d8a259c181335bc2a39091ecb0fd2a7292bc45fc59",
+            "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+            "initial_state": {
+              "generator": "ddb8369a31489af8ac2e4821385b99e59c8023d0a7fc73a99d04357be1bff2c0",
+              "critic": "060e0f5260dda69cf090de68fc841cf7268b5fd84a00d6e9f6c9c133b22038b6",
+              "spatial_mask": true
+            },
+            "raw": "93b1f4f8e5f06743b8381eea1e08370a798e5e816af52ac3e047315988ea2d39",
+            "receipt": "108a9175935a4e17140bd321533bbe916448227bda9eeee059eb910ea46c1e6f",
+            "unit_score": 72.79848550144382,
+            "selected_dial": 1.0
+          },
+          "baseline": {
+            "score": 67.02177415111632,
+            "sigma": 0.15,
+            "data": "2c19883dab37c85f428403fbf5822d4d6d48a44e4d9257c3f437ea06c03bcd76",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "ef1603ad40b404f1f3695cd24ee9a472a88d69d66a176b6d68b8b017a847cc1e",
+            "inputs": "671d29d7cc2535bf3b74d90ae7a296faf10ffadb453d728ef9a376cf500757e8",
+            "generator_parameters": "8b96eb9a8c930f5451317bd46f6dbe386079d53b45e80d2c53c52b65bad9ff26",
+            "critic_parameters": "b991dad8c570433525e3093e6ea88e8d3fe6ab675311f506bab4079030f988c8",
+            "initial_state": null,
+            "raw": "f792e23ab61884040aa1ad876dd8c6119d01f1265ff7a4314b2a2599301bdad5",
+            "receipt": "dc1c60fa0d78a5d8af6c8b539237486fc379d15824f3310c644d61f3f212c6fd",
+            "unit_score": 58.701120314367074,
+            "selected_dial": 1.25
+          }
+        },
+        "context": {
+          "scalar-1x": {
+            "score": 60.803558670703694,
+            "sigma": 0.03972950978679611,
+            "data": "bb97c73bb8979409f4d549e6d6023fbfae037b982cad1d65e699c18e98256427",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "e54a2ee3e46cb01fd874cf1e77d82e329c8fb49b73096b47e505cb94d906d59f",
+            "inputs": "81c847170f949b14ca0f66ba0d235de236a524c5dab4dc5e3d99cc890eba3264",
+            "generator_parameters": "f4c6b414d7118c4a837106be0bc8761a8cdcd966c4f3443fe0a2b8e50c11c9c3",
+            "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+            "initial_state": {
+              "generator": "875c31e39baa0046da24bea952634a50b44309c126fc246bb3084d52a2e2e6a7",
+              "critic": "cb0844cd5d624c64f6e36492fbf5391a36afd918cbf2f3ce3a5129f24d4c3bea",
+              "spatial_mask": false
+            },
+            "raw": "73046833c1d96a396746e313e49bf16a9031a4d8019183d3eea268ae61728e53",
+            "receipt": "f66f9617cf0a8701f6adcc859dc4808fc342cffd4b7af9a9910ef2f1383bec97",
+            "unit_score": 60.803558670703694,
+            "selected_dial": 1.0
+          },
+          "scalar-2x": {
+            "score": 63.70518504617416,
+            "sigma": 0.03972950978679611,
+            "data": "bb97c73bb8979409f4d549e6d6023fbfae037b982cad1d65e699c18e98256427",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "e54a2ee3e46cb01fd874cf1e77d82e329c8fb49b73096b47e505cb94d906d59f",
+            "inputs": "81c847170f949b14ca0f66ba0d235de236a524c5dab4dc5e3d99cc890eba3264",
+            "generator_parameters": "f4c6b414d7118c4a837106be0bc8761a8cdcd966c4f3443fe0a2b8e50c11c9c3",
+            "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+            "initial_state": {
+              "generator": "875c31e39baa0046da24bea952634a50b44309c126fc246bb3084d52a2e2e6a7",
+              "critic": "cb0844cd5d624c64f6e36492fbf5391a36afd918cbf2f3ce3a5129f24d4c3bea",
+              "spatial_mask": false
+            },
+            "raw": "f55e87c54d0c0589b0a04e424b32f9733f346f191691823c83d9933b505d6d16",
+            "receipt": "762aa425a266864874fd82ffb3d9c7d82c1d229f0933978526eb125f3df3adce",
+            "unit_score": 62.348819934352264,
+            "selected_dial": 0.75
+          },
+          "scalar-4x": {
+            "score": 64.40469374661669,
+            "sigma": 0.03972950978679611,
+            "data": "bb97c73bb8979409f4d549e6d6023fbfae037b982cad1d65e699c18e98256427",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "e54a2ee3e46cb01fd874cf1e77d82e329c8fb49b73096b47e505cb94d906d59f",
+            "inputs": "81c847170f949b14ca0f66ba0d235de236a524c5dab4dc5e3d99cc890eba3264",
+            "generator_parameters": "f4c6b414d7118c4a837106be0bc8761a8cdcd966c4f3443fe0a2b8e50c11c9c3",
+            "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+            "initial_state": {
+              "generator": "875c31e39baa0046da24bea952634a50b44309c126fc246bb3084d52a2e2e6a7",
+              "critic": "cb0844cd5d624c64f6e36492fbf5391a36afd918cbf2f3ce3a5129f24d4c3bea",
+              "spatial_mask": false
+            },
+            "raw": "a2ac125b8cabed74adf24657af7c60647ac83de0b1d1825b72031944396f2178",
+            "receipt": "9c53d08e73a7fe82c6ad73a436f8eb23ab3837e051cc5baf57be44d7bca6ce27",
+            "unit_score": 64.22388553288623,
+            "selected_dial": 0.75
+          },
+          "units-noise-only": {
+            "score": 60.68146612279206,
+            "sigma": 0.03972950978679611,
+            "data": "bb97c73bb8979409f4d549e6d6023fbfae037b982cad1d65e699c18e98256427",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "e54a2ee3e46cb01fd874cf1e77d82e329c8fb49b73096b47e505cb94d906d59f",
+            "inputs": "81c847170f949b14ca0f66ba0d235de236a524c5dab4dc5e3d99cc890eba3264",
+            "generator_parameters": "b24cac8772f4ab63bbb5b5d8a259c181335bc2a39091ecb0fd2a7292bc45fc59",
+            "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+            "initial_state": {
+              "generator": "ddb8369a31489af8ac2e4821385b99e59c8023d0a7fc73a99d04357be1bff2c0",
+              "critic": "cb0844cd5d624c64f6e36492fbf5391a36afd918cbf2f3ce3a5129f24d4c3bea",
+              "spatial_mask": true
+            },
+            "raw": "01ebe91bac328aec03e8f73d1bed2c3e358530cf60c3a6f24a0ed5eda8b5d475",
+            "receipt": "67a74e62b41574d7330b9c27343e03ed06ba5d7b2d920cf8b188cef7f3ea1f41",
+            "unit_score": 60.68146612279206,
+            "selected_dial": 1.0
+          },
+          "baseline": {
+            "score": 56.015509427513685,
+            "sigma": 0.15,
+            "data": "bb97c73bb8979409f4d549e6d6023fbfae037b982cad1d65e699c18e98256427",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "e54a2ee3e46cb01fd874cf1e77d82e329c8fb49b73096b47e505cb94d906d59f",
+            "inputs": "81c847170f949b14ca0f66ba0d235de236a524c5dab4dc5e3d99cc890eba3264",
+            "generator_parameters": "8b96eb9a8c930f5451317bd46f6dbe386079d53b45e80d2c53c52b65bad9ff26",
+            "critic_parameters": "b991dad8c570433525e3093e6ea88e8d3fe6ab675311f506bab4079030f988c8",
+            "initial_state": null,
+            "raw": "2eaf5a34f14dea9a1b59f4ed6dbf35f69a0b8fc9cf2967217537cabe93baf56f",
+            "receipt": "b2a08b4cd5e9a5c286d41b5a4ad57ba56c586f3baa08e742b8340221ad4747bf",
+            "unit_score": 54.902759572575015,
+            "selected_dial": 1.25
+          }
+        },
+        "quadrant": {
+          "scalar-1x": {
+            "score": 22.995842817433395,
+            "sigma": 0.03926546392983082,
+            "data": "80733c5a5ee2db3d0ca564dccd79098133b4a4486216300e0f1620885225e50b",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "2e380beff2d73c6f7566354e02e677b6404458de1c2462c366ff754fee41774a",
+            "inputs": "06248a471dd63836376b003883d6e4d1595b63a77dc81fa5194a3eadb70d120c",
+            "generator_parameters": "f4c6b414d7118c4a837106be0bc8761a8cdcd966c4f3443fe0a2b8e50c11c9c3",
+            "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+            "initial_state": {
+              "generator": "875c31e39baa0046da24bea952634a50b44309c126fc246bb3084d52a2e2e6a7",
+              "critic": "240f20fdca1e57b79b6cc11fbb73ed3570ecc406c0666f6b096679a6da6af3ad",
+              "spatial_mask": false
+            },
+            "raw": "f11a71cb1cc5e268fe108dce0915ba1f075bec84b7033938a7b62cd2145d07e6",
+            "receipt": "ff69fdbbf9534bd9d764786054ca4118d8ffb7c1bcd24f9936caf0cdb014e7f9",
+            "unit_score": 19.286293024126742,
+            "selected_dial": 1.5
+          },
+          "scalar-2x": {
+            "score": 23.945140720078697,
+            "sigma": 0.03926546392983082,
+            "data": "80733c5a5ee2db3d0ca564dccd79098133b4a4486216300e0f1620885225e50b",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "2e380beff2d73c6f7566354e02e677b6404458de1c2462c366ff754fee41774a",
+            "inputs": "06248a471dd63836376b003883d6e4d1595b63a77dc81fa5194a3eadb70d120c",
+            "generator_parameters": "f4c6b414d7118c4a837106be0bc8761a8cdcd966c4f3443fe0a2b8e50c11c9c3",
+            "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+            "initial_state": {
+              "generator": "875c31e39baa0046da24bea952634a50b44309c126fc246bb3084d52a2e2e6a7",
+              "critic": "240f20fdca1e57b79b6cc11fbb73ed3570ecc406c0666f6b096679a6da6af3ad",
+              "spatial_mask": false
+            },
+            "raw": "865ce75095647358cf4b59176bd420ab3d4a1f9f8348f651a04a258110f55732",
+            "receipt": "a82622010840b1021b51b9a2a4d402c9bf986bc90672b30047824bcada84080c",
+            "unit_score": 21.51093046521092,
+            "selected_dial": 1.5
+          },
+          "scalar-4x": {
+            "score": 23.33187479182704,
+            "sigma": 0.03926546392983082,
+            "data": "80733c5a5ee2db3d0ca564dccd79098133b4a4486216300e0f1620885225e50b",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "2e380beff2d73c6f7566354e02e677b6404458de1c2462c366ff754fee41774a",
+            "inputs": "06248a471dd63836376b003883d6e4d1595b63a77dc81fa5194a3eadb70d120c",
+            "generator_parameters": "f4c6b414d7118c4a837106be0bc8761a8cdcd966c4f3443fe0a2b8e50c11c9c3",
+            "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+            "initial_state": {
+              "generator": "875c31e39baa0046da24bea952634a50b44309c126fc246bb3084d52a2e2e6a7",
+              "critic": "240f20fdca1e57b79b6cc11fbb73ed3570ecc406c0666f6b096679a6da6af3ad",
+              "spatial_mask": false
+            },
+            "raw": "0152cce6fca563e0d4fa794ced120fde9454bad7edf9de0c93fde63d5b398fe8",
+            "receipt": "62957b52a3442190e6dc0804e1e23d14312f90af2c3d01ca6a784acb4f18f832",
+            "unit_score": 22.144548981393775,
+            "selected_dial": 1.25
+          },
+          "units-noise-only": {
+            "score": 22.826403122214757,
+            "sigma": 0.03926546392983082,
+            "data": "80733c5a5ee2db3d0ca564dccd79098133b4a4486216300e0f1620885225e50b",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "2e380beff2d73c6f7566354e02e677b6404458de1c2462c366ff754fee41774a",
+            "inputs": "06248a471dd63836376b003883d6e4d1595b63a77dc81fa5194a3eadb70d120c",
+            "generator_parameters": "b24cac8772f4ab63bbb5b5d8a259c181335bc2a39091ecb0fd2a7292bc45fc59",
+            "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+            "initial_state": {
+              "generator": "ddb8369a31489af8ac2e4821385b99e59c8023d0a7fc73a99d04357be1bff2c0",
+              "critic": "240f20fdca1e57b79b6cc11fbb73ed3570ecc406c0666f6b096679a6da6af3ad",
+              "spatial_mask": true
+            },
+            "raw": "f33450aef92b9f8a0cd3dfe8d5003005296ec98c2ddcc73f9e888e2d0b06e406",
+            "receipt": "b5cd1937dae7ae08a28e7f4894d64f6e620a48e242faa13636e9821377f26d7f",
+            "unit_score": 19.004067869504723,
+            "selected_dial": 1.5
+          },
+          "baseline": {
+            "score": 22.55801159258437,
+            "sigma": 0.15,
+            "data": "80733c5a5ee2db3d0ca564dccd79098133b4a4486216300e0f1620885225e50b",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "2e380beff2d73c6f7566354e02e677b6404458de1c2462c366ff754fee41774a",
+            "inputs": "06248a471dd63836376b003883d6e4d1595b63a77dc81fa5194a3eadb70d120c",
+            "generator_parameters": "8b96eb9a8c930f5451317bd46f6dbe386079d53b45e80d2c53c52b65bad9ff26",
+            "critic_parameters": "b991dad8c570433525e3093e6ea88e8d3fe6ab675311f506bab4079030f988c8",
+            "initial_state": null,
+            "raw": "17e538260e0a229519aebee1bb5f736dc279d31640f7f204712589dba4df4a43",
+            "receipt": "c43ade86d387480fd7c12ad487b1a510f2e4e23a2e526bae2d48fbfe885c242e",
+            "unit_score": 14.288372171876375,
+            "selected_dial": 2.5
+          }
+        }
+      }
+    },
+    "toy-random-cosmos-one-block": {
+      "71109": {
+        "constant": {
+          "scalar-1x": {
+            "score": 57.26516180320042,
+            "sigma": 0.050056986663737695,
+            "data": "1d99e949e87b070889c8389cc7f25557567da5fec4eb45b7e95a312f70e3ffcf",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "36beb2341d895346cf7c896f1dcd0df39512a50db73cfecc967812de5a95e025",
+            "inputs": "b418506623c1bae69dd458053447e96076b6c10d1de96ff772ef568ee42fd4f6",
+            "generator_parameters": "542af7494590aa02bcc4fb7e3c9800ec6caafc7632979946b20db684f45a8b80",
+            "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+            "initial_state": {
+              "generator": "5590c75382cff2829ebc4d9673cde947473dc3c1c63f9ddb155e25cd53c464d8",
+              "critic": "c777bae5c6bf9e51d32a3914d3092c45ed038cadaa55c883a1a0fbbd261c715e",
+              "spatial_mask": false
+            },
+            "raw": "48c968c467faec8e6bd6a8c819b098f0045a0275e57c799a40b8d01663d70e99",
+            "receipt": "e74c1a438b01d2e787ba532bb4d987da1a1a36fd284db4dd3be5b0fbf16d5a43",
+            "unit_score": 54.26223816595724,
+            "selected_dial": 1.25
+          },
+          "scalar-2x": {
+            "score": 68.67867913656538,
+            "sigma": 0.050056986663737695,
+            "data": "1d99e949e87b070889c8389cc7f25557567da5fec4eb45b7e95a312f70e3ffcf",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "36beb2341d895346cf7c896f1dcd0df39512a50db73cfecc967812de5a95e025",
+            "inputs": "b418506623c1bae69dd458053447e96076b6c10d1de96ff772ef568ee42fd4f6",
+            "generator_parameters": "542af7494590aa02bcc4fb7e3c9800ec6caafc7632979946b20db684f45a8b80",
+            "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+            "initial_state": {
+              "generator": "5590c75382cff2829ebc4d9673cde947473dc3c1c63f9ddb155e25cd53c464d8",
+              "critic": "c777bae5c6bf9e51d32a3914d3092c45ed038cadaa55c883a1a0fbbd261c715e",
+              "spatial_mask": false
+            },
+            "raw": "f97ef9d967ea3b9977a4194e8e2028981b6a63225dc04d07f48c31466e900eae",
+            "receipt": "e2d6c3fbb26a6de4e94635bb0b7951d264162ef4b1bd2305f412e99e5c499d11",
+            "unit_score": 69.60084144122658,
+            "selected_dial": 1.25
+          },
+          "scalar-4x": {
+            "score": 75.8348930375021,
+            "sigma": 0.050056986663737695,
+            "data": "1d99e949e87b070889c8389cc7f25557567da5fec4eb45b7e95a312f70e3ffcf",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "36beb2341d895346cf7c896f1dcd0df39512a50db73cfecc967812de5a95e025",
+            "inputs": "b418506623c1bae69dd458053447e96076b6c10d1de96ff772ef568ee42fd4f6",
+            "generator_parameters": "542af7494590aa02bcc4fb7e3c9800ec6caafc7632979946b20db684f45a8b80",
+            "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+            "initial_state": {
+              "generator": "5590c75382cff2829ebc4d9673cde947473dc3c1c63f9ddb155e25cd53c464d8",
+              "critic": "c777bae5c6bf9e51d32a3914d3092c45ed038cadaa55c883a1a0fbbd261c715e",
+              "spatial_mask": false
+            },
+            "raw": "edca332e7559579d71d698eb2e324a78d027a1826171eeb2805765bcfc606898",
+            "receipt": "b5cf0dbb4f5856e929ccf9835e31c0147965fd7e8540baec55a304dd7d18d149",
+            "unit_score": 75.8348930375021,
+            "selected_dial": 1.0
+          },
+          "units-noise-only": {
+            "score": 57.70346009968838,
+            "sigma": 0.050056986663737695,
+            "data": "1d99e949e87b070889c8389cc7f25557567da5fec4eb45b7e95a312f70e3ffcf",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "36beb2341d895346cf7c896f1dcd0df39512a50db73cfecc967812de5a95e025",
+            "inputs": "b418506623c1bae69dd458053447e96076b6c10d1de96ff772ef568ee42fd4f6",
+            "generator_parameters": "1b1d59abe94b215f4b291f42da88b6d2e47ef137a3d12cd9d927f9c1d6ff8c11",
+            "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+            "initial_state": null,
+            "raw": "a9f10b799532271b8669c348e3b6c40e2520ce734b3e8fcca5d62d2492664c3c",
+            "receipt": "d9d82473751dc9f32dcebb9c9b6608db99a593d6c671e3284c2a666fe96cf903",
+            "unit_score": 54.44972161780696,
+            "selected_dial": 1.25
+          },
+          "baseline": {
+            "score": 53.608431676162716,
+            "sigma": 0.15,
+            "data": "1d99e949e87b070889c8389cc7f25557567da5fec4eb45b7e95a312f70e3ffcf",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "36beb2341d895346cf7c896f1dcd0df39512a50db73cfecc967812de5a95e025",
+            "inputs": "b418506623c1bae69dd458053447e96076b6c10d1de96ff772ef568ee42fd4f6",
+            "generator_parameters": "baf86ceb8c9dbdf66e98e8eb65b3d1dcc97bd0f356d3db346159d8b5dedd40c3",
+            "critic_parameters": "79b0d8e499a24861372c9e187b9c27eeb1040bcdd2c204f1961e24dac4606200",
+            "initial_state": null,
+            "raw": "26d6cf9d88ab513b32eb60bbfd46709abf96f2d624a86db249c1cbc9a910da1b",
+            "receipt": "1b76030f6a517e6fa7d046274cc45ff0d3e78fa4870edfb0a9749dd16357be89",
+            "unit_score": 45.56285910079601,
+            "selected_dial": 1.5
+          }
+        },
+        "context": {
+          "scalar-1x": {
+            "score": 50.90851963097235,
+            "sigma": 0.05043505758520298,
+            "data": "42d09cc66ff453d447e5d040dd38e4608feeb34c9931c5ccd90d943873b1acd9",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "590244e47a08459c5b55856a04a46cb49fe865abd02fd83fd8e147fab3bb8b0b",
+            "inputs": "f068ed40a549ec7775f359e9a8da9d4cfe8d6f8468f756de3d822900e092ea84",
+            "generator_parameters": "542af7494590aa02bcc4fb7e3c9800ec6caafc7632979946b20db684f45a8b80",
+            "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+            "initial_state": {
+              "generator": "5590c75382cff2829ebc4d9673cde947473dc3c1c63f9ddb155e25cd53c464d8",
+              "critic": "9378a08ff1fb12f02534ddb44d8deafc88743026fb878891fbd3a4a4066c1258",
+              "spatial_mask": false
+            },
+            "raw": "b18fca6cd66f881be12605567949757b9a15bfc692d5e5b1877d8676e0d1d1be",
+            "receipt": "a1e1e3ea5dbf2290fe8b5f27efb76f467f33fcf43a57b58347d30a7b8ac8c7bd",
+            "unit_score": 50.90851963097235,
+            "selected_dial": 1.0
+          },
+          "scalar-2x": {
+            "score": 58.12097511760723,
+            "sigma": 0.05043505758520298,
+            "data": "42d09cc66ff453d447e5d040dd38e4608feeb34c9931c5ccd90d943873b1acd9",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "590244e47a08459c5b55856a04a46cb49fe865abd02fd83fd8e147fab3bb8b0b",
+            "inputs": "f068ed40a549ec7775f359e9a8da9d4cfe8d6f8468f756de3d822900e092ea84",
+            "generator_parameters": "542af7494590aa02bcc4fb7e3c9800ec6caafc7632979946b20db684f45a8b80",
+            "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+            "initial_state": {
+              "generator": "5590c75382cff2829ebc4d9673cde947473dc3c1c63f9ddb155e25cd53c464d8",
+              "critic": "9378a08ff1fb12f02534ddb44d8deafc88743026fb878891fbd3a4a4066c1258",
+              "spatial_mask": false
+            },
+            "raw": "99805f69a2119b54c678d302f449b6e82e94bce0a47f29a60278d5fe17802037",
+            "receipt": "b3a7e0c88e8b09da113994dd158ffcebea765c422940dc6a64483ff02da16647",
+            "unit_score": 58.12097511760723,
+            "selected_dial": 1.0
+          },
+          "scalar-4x": {
+            "score": 60.989155332385664,
+            "sigma": 0.05043505758520298,
+            "data": "42d09cc66ff453d447e5d040dd38e4608feeb34c9931c5ccd90d943873b1acd9",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "590244e47a08459c5b55856a04a46cb49fe865abd02fd83fd8e147fab3bb8b0b",
+            "inputs": "f068ed40a549ec7775f359e9a8da9d4cfe8d6f8468f756de3d822900e092ea84",
+            "generator_parameters": "542af7494590aa02bcc4fb7e3c9800ec6caafc7632979946b20db684f45a8b80",
+            "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+            "initial_state": {
+              "generator": "5590c75382cff2829ebc4d9673cde947473dc3c1c63f9ddb155e25cd53c464d8",
+              "critic": "9378a08ff1fb12f02534ddb44d8deafc88743026fb878891fbd3a4a4066c1258",
+              "spatial_mask": false
+            },
+            "raw": "e4d4f89328ed3142978417461704f11de99b369f384b333536d65c4c31ad8c66",
+            "receipt": "addce0cc91171df100ba6418c5637218ee49cb8b3b635b32433327e8723f4df2",
+            "unit_score": 56.59181355952101,
+            "selected_dial": 0.75
+          },
+          "units-noise-only": {
+            "score": 50.95198482937828,
+            "sigma": 0.05043505758520298,
+            "data": "42d09cc66ff453d447e5d040dd38e4608feeb34c9931c5ccd90d943873b1acd9",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "590244e47a08459c5b55856a04a46cb49fe865abd02fd83fd8e147fab3bb8b0b",
+            "inputs": "f068ed40a549ec7775f359e9a8da9d4cfe8d6f8468f756de3d822900e092ea84",
+            "generator_parameters": "1b1d59abe94b215f4b291f42da88b6d2e47ef137a3d12cd9d927f9c1d6ff8c11",
+            "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+            "initial_state": null,
+            "raw": "e5743d95c9c5d6bb0af2a2d8c81a361b2c8cb43467274860838c4fe643d93c70",
+            "receipt": "2b357a28a25ce50b083220ab0b7b930022d657900a66ee7edae113e5d501ce6b",
+            "unit_score": 50.95198482937828,
+            "selected_dial": 1.0
+          },
+          "baseline": {
+            "score": 48.05728656444825,
+            "sigma": 0.15,
+            "data": "42d09cc66ff453d447e5d040dd38e4608feeb34c9931c5ccd90d943873b1acd9",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "590244e47a08459c5b55856a04a46cb49fe865abd02fd83fd8e147fab3bb8b0b",
+            "inputs": "f068ed40a549ec7775f359e9a8da9d4cfe8d6f8468f756de3d822900e092ea84",
+            "generator_parameters": "baf86ceb8c9dbdf66e98e8eb65b3d1dcc97bd0f356d3db346159d8b5dedd40c3",
+            "critic_parameters": "79b0d8e499a24861372c9e187b9c27eeb1040bcdd2c204f1961e24dac4606200",
+            "initial_state": null,
+            "raw": "fac20afb0c8043d344a89a590528f726e1367abe64edbb95b87397408fd9c19c",
+            "receipt": "930c5351ade0dfb465bc854dc25db43597a584dbafd1a7da05483c2ea7720e82",
+            "unit_score": 46.42975582116174,
+            "selected_dial": 1.25
+          }
+        },
+        "quadrant": {
+          "scalar-1x": {
+            "score": 22.346715495342327,
+            "sigma": 0.04934614281447523,
+            "data": "62adde74725423a688d1a446f574aa83c449e6320b6aa44ebf8c3a13c3287d99",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "40f61a6e7ff1416a366eb7d7fbf48a731fb41ce7e2e58dd3ef1a6770f02ce193",
+            "inputs": "447a84cfe0627bdc9fc56269531b30c3c06f4feaee95c13096e62ca91587d41f",
+            "generator_parameters": "542af7494590aa02bcc4fb7e3c9800ec6caafc7632979946b20db684f45a8b80",
+            "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+            "initial_state": {
+              "generator": "5590c75382cff2829ebc4d9673cde947473dc3c1c63f9ddb155e25cd53c464d8",
+              "critic": "5d77a7e55b163fbd1f091f86ad6c69b576c591b6c08f6f85006810a3eb68695d",
+              "spatial_mask": false
+            },
+            "raw": "1f92096ca756c340363a3ed40d3dcfa2a15e53bb4147609ab056d9b208bb6ba1",
+            "receipt": "3e831e2ff44dd87dce419f1cf62a524203f135f9cf9bd1dc4e2c2ceadd912add",
+            "unit_score": 13.898267971936336,
+            "selected_dial": 2.5
+          },
+          "scalar-2x": {
+            "score": 23.57206120216823,
+            "sigma": 0.04934614281447523,
+            "data": "62adde74725423a688d1a446f574aa83c449e6320b6aa44ebf8c3a13c3287d99",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "40f61a6e7ff1416a366eb7d7fbf48a731fb41ce7e2e58dd3ef1a6770f02ce193",
+            "inputs": "447a84cfe0627bdc9fc56269531b30c3c06f4feaee95c13096e62ca91587d41f",
+            "generator_parameters": "542af7494590aa02bcc4fb7e3c9800ec6caafc7632979946b20db684f45a8b80",
+            "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+            "initial_state": {
+              "generator": "5590c75382cff2829ebc4d9673cde947473dc3c1c63f9ddb155e25cd53c464d8",
+              "critic": "5d77a7e55b163fbd1f091f86ad6c69b576c591b6c08f6f85006810a3eb68695d",
+              "spatial_mask": false
+            },
+            "raw": "04d1d836efd6ecccf2b6ef2a42813a344014019210e176b460a7a58e23cd768e",
+            "receipt": "44313bee9a97b4138a85b0ef94a6b1f8c1eaf8ea3fa76507aabe1c119e37652e",
+            "unit_score": 14.801418350271042,
+            "selected_dial": 2.5
+          },
+          "scalar-4x": {
+            "score": 19.91803647166537,
+            "sigma": 0.04934614281447523,
+            "data": "62adde74725423a688d1a446f574aa83c449e6320b6aa44ebf8c3a13c3287d99",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "40f61a6e7ff1416a366eb7d7fbf48a731fb41ce7e2e58dd3ef1a6770f02ce193",
+            "inputs": "447a84cfe0627bdc9fc56269531b30c3c06f4feaee95c13096e62ca91587d41f",
+            "generator_parameters": "542af7494590aa02bcc4fb7e3c9800ec6caafc7632979946b20db684f45a8b80",
+            "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+            "initial_state": {
+              "generator": "5590c75382cff2829ebc4d9673cde947473dc3c1c63f9ddb155e25cd53c464d8",
+              "critic": "5d77a7e55b163fbd1f091f86ad6c69b576c591b6c08f6f85006810a3eb68695d",
+              "spatial_mask": false
+            },
+            "raw": "38241ea8783c51e5aa7d2a93945e3fb9e2392190a5baacd3ddcbc84bbebe9422",
+            "receipt": "4970539e916f404e3d626abcbb42c3c271c6dabdab18d2a2c8d2f4c9e3ccfbdf",
+            "unit_score": 18.944730197780775,
+            "selected_dial": 1.25
+          },
+          "units-noise-only": {
+            "score": 22.29690083355395,
+            "sigma": 0.04934614281447523,
+            "data": "62adde74725423a688d1a446f574aa83c449e6320b6aa44ebf8c3a13c3287d99",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "40f61a6e7ff1416a366eb7d7fbf48a731fb41ce7e2e58dd3ef1a6770f02ce193",
+            "inputs": "447a84cfe0627bdc9fc56269531b30c3c06f4feaee95c13096e62ca91587d41f",
+            "generator_parameters": "1b1d59abe94b215f4b291f42da88b6d2e47ef137a3d12cd9d927f9c1d6ff8c11",
+            "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+            "initial_state": null,
+            "raw": "0b583e522040947eadcda0b5eaced06b1990492087fd966b872dd86caedec256",
+            "receipt": "c9bd56b26cc1a9b69ebd6a9f0b00d1f3d617e0878c34b7a9df12c33661a3c00d",
+            "unit_score": 13.679573638938425,
+            "selected_dial": 3.0
+          },
+          "baseline": {
+            "score": 21.597821079401093,
+            "sigma": 0.15,
+            "data": "62adde74725423a688d1a446f574aa83c449e6320b6aa44ebf8c3a13c3287d99",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71109
+            },
+            "teacher": "40f61a6e7ff1416a366eb7d7fbf48a731fb41ce7e2e58dd3ef1a6770f02ce193",
+            "inputs": "447a84cfe0627bdc9fc56269531b30c3c06f4feaee95c13096e62ca91587d41f",
+            "generator_parameters": "baf86ceb8c9dbdf66e98e8eb65b3d1dcc97bd0f356d3db346159d8b5dedd40c3",
+            "critic_parameters": "79b0d8e499a24861372c9e187b9c27eeb1040bcdd2c204f1961e24dac4606200",
+            "initial_state": null,
+            "raw": "d5ebcddc16e71e017c1d4d4e684f50f0033931db36b8b1db05f1b1625a36978c",
+            "receipt": "30fc9538a23f0a3eaea20c8d1c2971cd4e989b62e6ed6235d9c19ff69284d0bb",
+            "unit_score": 16.090393358670248,
+            "selected_dial": 2.0
+          }
+        }
+      },
+      "71221": {
+        "constant": {
+          "scalar-1x": {
+            "score": 59.09064100760146,
+            "sigma": 0.02678978751896981,
+            "data": "b804ff040ec5178def731b91a21544d94730005c5505f7208b070f744cf4d9f8",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "82d518fb8164430f2dc06466259b9c1f6232f029e9f5a1a11de44737de563b84",
+            "inputs": "a5034e49b6bedd54623eca098a033a1b36c6be205b7b7efb946ed6e895a3369e",
+            "generator_parameters": "463dcd31a838a0dcf95426e87a25db26ab9871bc50faed20d1af8080cd219f78",
+            "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+            "initial_state": {
+              "generator": "8f6b7be954e703a1ec8ea6afa71eb5f516c2e2f54ccfb4bdf604c35da8eb2579",
+              "critic": "4ddeff5484ec37a8e8061f9d03d36d6e471bf314940a00b34662c853f460d2b9",
+              "spatial_mask": false
+            },
+            "raw": "533351a95c2478d945eb87a7a2d579c78afa04b00bf8c851de16b51c6b116306",
+            "receipt": "5a3005edc4368b6dbf783b16c0683487f185d7a55b306d7796d1655e334faf5f",
+            "unit_score": 53.99668871867325,
+            "selected_dial": 1.25
+          },
+          "scalar-2x": {
+            "score": 72.79770385668871,
+            "sigma": 0.02678978751896981,
+            "data": "b804ff040ec5178def731b91a21544d94730005c5505f7208b070f744cf4d9f8",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "82d518fb8164430f2dc06466259b9c1f6232f029e9f5a1a11de44737de563b84",
+            "inputs": "a5034e49b6bedd54623eca098a033a1b36c6be205b7b7efb946ed6e895a3369e",
+            "generator_parameters": "463dcd31a838a0dcf95426e87a25db26ab9871bc50faed20d1af8080cd219f78",
+            "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+            "initial_state": {
+              "generator": "8f6b7be954e703a1ec8ea6afa71eb5f516c2e2f54ccfb4bdf604c35da8eb2579",
+              "critic": "4ddeff5484ec37a8e8061f9d03d36d6e471bf314940a00b34662c853f460d2b9",
+              "spatial_mask": false
+            },
+            "raw": "720591c10b279fea5c878af5e5fb400853da13e7b8148fa7dd8a476202cf1fed",
+            "receipt": "87d5010b00e3ef02cf3d1b299466bb381586c3847a943ba676da20ccebb904f9",
+            "unit_score": 70.50021942036227,
+            "selected_dial": 1.25
+          },
+          "scalar-4x": {
+            "score": 76.42957989632153,
+            "sigma": 0.02678978751896981,
+            "data": "b804ff040ec5178def731b91a21544d94730005c5505f7208b070f744cf4d9f8",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "82d518fb8164430f2dc06466259b9c1f6232f029e9f5a1a11de44737de563b84",
+            "inputs": "a5034e49b6bedd54623eca098a033a1b36c6be205b7b7efb946ed6e895a3369e",
+            "generator_parameters": "463dcd31a838a0dcf95426e87a25db26ab9871bc50faed20d1af8080cd219f78",
+            "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+            "initial_state": {
+              "generator": "8f6b7be954e703a1ec8ea6afa71eb5f516c2e2f54ccfb4bdf604c35da8eb2579",
+              "critic": "4ddeff5484ec37a8e8061f9d03d36d6e471bf314940a00b34662c853f460d2b9",
+              "spatial_mask": false
+            },
+            "raw": "9615212d812998578a9c938fe64b3e73d2f825eef6fd2fbdbd500ab495a11b1a",
+            "receipt": "55c2da9435397af0eb4a5d960747c23419a91f638f5f21cd4a66330345dceec2",
+            "unit_score": 76.42957989632153,
+            "selected_dial": 1.0
+          },
+          "units-noise-only": {
+            "score": 59.21636302603587,
+            "sigma": 0.02678978751896981,
+            "data": "b804ff040ec5178def731b91a21544d94730005c5505f7208b070f744cf4d9f8",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "82d518fb8164430f2dc06466259b9c1f6232f029e9f5a1a11de44737de563b84",
+            "inputs": "a5034e49b6bedd54623eca098a033a1b36c6be205b7b7efb946ed6e895a3369e",
+            "generator_parameters": "b89154f1267d63413f554512353fa84efcc56d10ef9a34d7cc075083a8bb8794",
+            "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+            "initial_state": null,
+            "raw": "d01de38db979e0d2e9f6dd783306554269401cbd1f3db731df6f5331269e99e5",
+            "receipt": "c459e9528257ab40f04fd34d5da0b9df98cd0f0712b323bd2a9c931d8e1baf41",
+            "unit_score": 54.2686530840198,
+            "selected_dial": 1.25
+          },
+          "baseline": {
+            "score": 50.44252619589673,
+            "sigma": 0.15,
+            "data": "b804ff040ec5178def731b91a21544d94730005c5505f7208b070f744cf4d9f8",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "82d518fb8164430f2dc06466259b9c1f6232f029e9f5a1a11de44737de563b84",
+            "inputs": "a5034e49b6bedd54623eca098a033a1b36c6be205b7b7efb946ed6e895a3369e",
+            "generator_parameters": "89d238a5c0dc03bd01aefb0ee1c1f263bbab35a87e34f842dc4bc71b5a003ffb",
+            "critic_parameters": "3bbbbc9b5b86e1688d9817135e07a3b1c5492e55da00ef5ea277f21e50b1b9d6",
+            "initial_state": null,
+            "raw": "4a4680a3544b2208ac0dcbc7b8acbfd190833aab16c9f45226cfe9b946928640",
+            "receipt": "59100e48bd94d0282802b0ca485b5bc564a8ee2c56b3bd29dfbf148c0b12faa4",
+            "unit_score": 42.13213384037681,
+            "selected_dial": 1.5
+          }
+        },
+        "context": {
+          "scalar-1x": {
+            "score": 52.80352226498201,
+            "sigma": 0.02689138805827412,
+            "data": "04be1d37f43b0ccb33d4b6ee11e1d85b1c220df892d2053cc7e5f0dd8190bcab",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "7409551546609bf6a7c53ab4d1da2d3c04c47479120b449420824b5389ec19a5",
+            "inputs": "17a535da1fbe5c75d8e5ac581e01c8986e386523bcf8187ba722af02d9cc20af",
+            "generator_parameters": "463dcd31a838a0dcf95426e87a25db26ab9871bc50faed20d1af8080cd219f78",
+            "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+            "initial_state": {
+              "generator": "8f6b7be954e703a1ec8ea6afa71eb5f516c2e2f54ccfb4bdf604c35da8eb2579",
+              "critic": "483d4d0b17074082ec8f45401ff6c28813dc70279faf68e1a80c9f79bbfbdedb",
+              "spatial_mask": false
+            },
+            "raw": "c149a2fdfc32a707452c4a750c829b503c685c8cbfdcfd4b35d6c4af74543861",
+            "receipt": "48d67983e2f10495c7f557c183062658bab0063cfde734c4c1e842108c496e2d",
+            "unit_score": 50.034841701660575,
+            "selected_dial": 1.25
+          },
+          "scalar-2x": {
+            "score": 62.49926459074737,
+            "sigma": 0.02689138805827412,
+            "data": "04be1d37f43b0ccb33d4b6ee11e1d85b1c220df892d2053cc7e5f0dd8190bcab",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "7409551546609bf6a7c53ab4d1da2d3c04c47479120b449420824b5389ec19a5",
+            "inputs": "17a535da1fbe5c75d8e5ac581e01c8986e386523bcf8187ba722af02d9cc20af",
+            "generator_parameters": "463dcd31a838a0dcf95426e87a25db26ab9871bc50faed20d1af8080cd219f78",
+            "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+            "initial_state": {
+              "generator": "8f6b7be954e703a1ec8ea6afa71eb5f516c2e2f54ccfb4bdf604c35da8eb2579",
+              "critic": "483d4d0b17074082ec8f45401ff6c28813dc70279faf68e1a80c9f79bbfbdedb",
+              "spatial_mask": false
+            },
+            "raw": "e030fba1b9c3ba8c4f9fb0326d4a8242a2ce1f4c284068cf354ffad93cb001b2",
+            "receipt": "dfaeeb6ba03cb2fc20faa426927cab48fb652de4f511d789f49057e4633c1e37",
+            "unit_score": 62.88600862803057,
+            "selected_dial": 1.25
+          },
+          "scalar-4x": {
+            "score": 66.02871550468122,
+            "sigma": 0.02689138805827412,
+            "data": "04be1d37f43b0ccb33d4b6ee11e1d85b1c220df892d2053cc7e5f0dd8190bcab",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "7409551546609bf6a7c53ab4d1da2d3c04c47479120b449420824b5389ec19a5",
+            "inputs": "17a535da1fbe5c75d8e5ac581e01c8986e386523bcf8187ba722af02d9cc20af",
+            "generator_parameters": "463dcd31a838a0dcf95426e87a25db26ab9871bc50faed20d1af8080cd219f78",
+            "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+            "initial_state": {
+              "generator": "8f6b7be954e703a1ec8ea6afa71eb5f516c2e2f54ccfb4bdf604c35da8eb2579",
+              "critic": "483d4d0b17074082ec8f45401ff6c28813dc70279faf68e1a80c9f79bbfbdedb",
+              "spatial_mask": false
+            },
+            "raw": "171e87286e1b0b03c0e134bf8d69fd587f91ca641f736dad826b6c97603ffd95",
+            "receipt": "8e714937377e0a31185510dbae2770d645d92d880d0233a15aa87345b95c3f61",
+            "unit_score": 66.02871550468122,
+            "selected_dial": 1.0
+          },
+          "units-noise-only": {
+            "score": 52.85667343247752,
+            "sigma": 0.02689138805827412,
+            "data": "04be1d37f43b0ccb33d4b6ee11e1d85b1c220df892d2053cc7e5f0dd8190bcab",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "7409551546609bf6a7c53ab4d1da2d3c04c47479120b449420824b5389ec19a5",
+            "inputs": "17a535da1fbe5c75d8e5ac581e01c8986e386523bcf8187ba722af02d9cc20af",
+            "generator_parameters": "b89154f1267d63413f554512353fa84efcc56d10ef9a34d7cc075083a8bb8794",
+            "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+            "initial_state": null,
+            "raw": "2048fc9076300e6a3f99d94024e41fd129e80f8cdcd6a716b4baea0db51666a7",
+            "receipt": "fff449f26bb4543578cb9157ed840b2660aade211fa598f3236c741714c4ac9f",
+            "unit_score": 50.18068385226609,
+            "selected_dial": 1.25
+          },
+          "baseline": {
+            "score": 45.09949691199462,
+            "sigma": 0.15,
+            "data": "04be1d37f43b0ccb33d4b6ee11e1d85b1c220df892d2053cc7e5f0dd8190bcab",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "7409551546609bf6a7c53ab4d1da2d3c04c47479120b449420824b5389ec19a5",
+            "inputs": "17a535da1fbe5c75d8e5ac581e01c8986e386523bcf8187ba722af02d9cc20af",
+            "generator_parameters": "89d238a5c0dc03bd01aefb0ee1c1f263bbab35a87e34f842dc4bc71b5a003ffb",
+            "critic_parameters": "3bbbbc9b5b86e1688d9817135e07a3b1c5492e55da00ef5ea277f21e50b1b9d6",
+            "initial_state": null,
+            "raw": "c22bba66f712e9bb2c7d512e475b62f09c48b838828c24886cf96af1f1ffde91",
+            "receipt": "7c4a9fc6a3e6f2a6312569361946345ea5d53983e1e960e7272e18d912e1f03a",
+            "unit_score": 39.43423171895972,
+            "selected_dial": 1.5
+          }
+        },
+        "quadrant": {
+          "scalar-1x": {
+            "score": 21.591017659980977,
+            "sigma": 0.027059118125607094,
+            "data": "a273e2693df234300406b26ba35eb2cfae29880b60ebd376bb1eae6e3f0eaefa",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "b1c0bbf0da5c087ab1905805af2f216d2ded5b96b06e485aa9da719797c37b6e",
+            "inputs": "f4d7ef100ddcd1bf90a6ccd7ac7e47c55bf5269489736792d46694353f56c4a6",
+            "generator_parameters": "463dcd31a838a0dcf95426e87a25db26ab9871bc50faed20d1af8080cd219f78",
+            "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+            "initial_state": {
+              "generator": "8f6b7be954e703a1ec8ea6afa71eb5f516c2e2f54ccfb4bdf604c35da8eb2579",
+              "critic": "109dbe30ac463a6614335d6fa3e22fe3fb3fe8610b88319c21a84d5dcda9dab5",
+              "spatial_mask": false
+            },
+            "raw": "c2ad4d3d94d3973f650885c52d8bb291d35b3918be9ad3fcaaee089d64699a7c",
+            "receipt": "58429106f4a94bfd575269357cae80f2dc2f4c4185b20ce498d7f1e49d065394",
+            "unit_score": 14.245222027073382,
+            "selected_dial": 2.5
+          },
+          "scalar-2x": {
+            "score": 22.745445961406865,
+            "sigma": 0.027059118125607094,
+            "data": "a273e2693df234300406b26ba35eb2cfae29880b60ebd376bb1eae6e3f0eaefa",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "b1c0bbf0da5c087ab1905805af2f216d2ded5b96b06e485aa9da719797c37b6e",
+            "inputs": "f4d7ef100ddcd1bf90a6ccd7ac7e47c55bf5269489736792d46694353f56c4a6",
+            "generator_parameters": "463dcd31a838a0dcf95426e87a25db26ab9871bc50faed20d1af8080cd219f78",
+            "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+            "initial_state": {
+              "generator": "8f6b7be954e703a1ec8ea6afa71eb5f516c2e2f54ccfb4bdf604c35da8eb2579",
+              "critic": "109dbe30ac463a6614335d6fa3e22fe3fb3fe8610b88319c21a84d5dcda9dab5",
+              "spatial_mask": false
+            },
+            "raw": "b081702b04144194c6e603161d520f5162d75da795fd3f7d9b8ea611ca5e19e1",
+            "receipt": "4feef6a9109d4afda7e164826200fc90ff03d06b2cebfc516fe5053658b3e41a",
+            "unit_score": 17.757127307356278,
+            "selected_dial": 2.0
+          },
+          "scalar-4x": {
+            "score": 18.700248275907853,
+            "sigma": 0.027059118125607094,
+            "data": "a273e2693df234300406b26ba35eb2cfae29880b60ebd376bb1eae6e3f0eaefa",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "b1c0bbf0da5c087ab1905805af2f216d2ded5b96b06e485aa9da719797c37b6e",
+            "inputs": "f4d7ef100ddcd1bf90a6ccd7ac7e47c55bf5269489736792d46694353f56c4a6",
+            "generator_parameters": "463dcd31a838a0dcf95426e87a25db26ab9871bc50faed20d1af8080cd219f78",
+            "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+            "initial_state": {
+              "generator": "8f6b7be954e703a1ec8ea6afa71eb5f516c2e2f54ccfb4bdf604c35da8eb2579",
+              "critic": "109dbe30ac463a6614335d6fa3e22fe3fb3fe8610b88319c21a84d5dcda9dab5",
+              "spatial_mask": false
+            },
+            "raw": "c2f2e035e921f2df46a4be92c9b8005a15d9cff1ae49ce7e3b453e2a40ba578d",
+            "receipt": "67840da7d73d147d59ca59e9f652e123ff23d4aac19c621df7620b32e631ab56",
+            "unit_score": 18.28000526193079,
+            "selected_dial": 1.25
+          },
+          "units-noise-only": {
+            "score": 21.587779669137042,
+            "sigma": 0.027059118125607094,
+            "data": "a273e2693df234300406b26ba35eb2cfae29880b60ebd376bb1eae6e3f0eaefa",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "b1c0bbf0da5c087ab1905805af2f216d2ded5b96b06e485aa9da719797c37b6e",
+            "inputs": "f4d7ef100ddcd1bf90a6ccd7ac7e47c55bf5269489736792d46694353f56c4a6",
+            "generator_parameters": "b89154f1267d63413f554512353fa84efcc56d10ef9a34d7cc075083a8bb8794",
+            "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+            "initial_state": null,
+            "raw": "785f4b67dafbb98df954d78a2fa11a1975a897565af4fd03f78f325cb74ecbb1",
+            "receipt": "c3113a92896a43ddbf37e669fe1149bd2fb6cb26310e3a6fe5c5cea75cd56a80",
+            "unit_score": 14.272137049754896,
+            "selected_dial": 2.5
+          },
+          "baseline": {
+            "score": 19.346705599449898,
+            "sigma": 0.15,
+            "data": "a273e2693df234300406b26ba35eb2cfae29880b60ebd376bb1eae6e3f0eaefa",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71221
+            },
+            "teacher": "b1c0bbf0da5c087ab1905805af2f216d2ded5b96b06e485aa9da719797c37b6e",
+            "inputs": "f4d7ef100ddcd1bf90a6ccd7ac7e47c55bf5269489736792d46694353f56c4a6",
+            "generator_parameters": "89d238a5c0dc03bd01aefb0ee1c1f263bbab35a87e34f842dc4bc71b5a003ffb",
+            "critic_parameters": "3bbbbc9b5b86e1688d9817135e07a3b1c5492e55da00ef5ea277f21e50b1b9d6",
+            "initial_state": null,
+            "raw": "3f1bab906ba6cc2d40a4a7cfceb285198f0c29e1795fdbcf0095ed04dd80b4ec",
+            "receipt": "aa3fb5e1b5af3bc11463657933032d5f2d87385517dab6bb694852cb6a757f4c",
+            "unit_score": 11.409883824873695,
+            "selected_dial": 3.0
+          }
+        }
+      },
+      "71333": {
+        "constant": {
+          "scalar-1x": {
+            "score": 56.04934876792056,
+            "sigma": 0.041469355807720924,
+            "data": "2c19883dab37c85f428403fbf5822d4d6d48a44e4d9257c3f437ea06c03bcd76",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "9fd4c7956c2b9685f8c75559d08eefd3c5c2dc1761fd1e22cdf6867335703b57",
+            "inputs": "c7b3cee1eeb95738c8d049b51fb35821ef324ce95c34e096e5641d9dc41194c0",
+            "generator_parameters": "f4c6b414d7118c4a837106be0bc8761a8cdcd966c4f3443fe0a2b8e50c11c9c3",
+            "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+            "initial_state": {
+              "generator": "875c31e39baa0046da24bea952634a50b44309c126fc246bb3084d52a2e2e6a7",
+              "critic": "7c61afd6019f98fc554abc97343dc04f266f41c1e60d3eefb0a3866a1c433893",
+              "spatial_mask": false
+            },
+            "raw": "360a5da9e8c907f4d2f647fcec03bcce7370ce8c155f3822a5214db2e6304c29",
+            "receipt": "d3de1367bb2fa6630932058e486daf599a2d92ed7b81606e1404f955cf98b571",
+            "unit_score": 54.061742952218,
+            "selected_dial": 1.25
+          },
+          "scalar-2x": {
+            "score": 72.21089374825752,
+            "sigma": 0.041469355807720924,
+            "data": "2c19883dab37c85f428403fbf5822d4d6d48a44e4d9257c3f437ea06c03bcd76",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "9fd4c7956c2b9685f8c75559d08eefd3c5c2dc1761fd1e22cdf6867335703b57",
+            "inputs": "c7b3cee1eeb95738c8d049b51fb35821ef324ce95c34e096e5641d9dc41194c0",
+            "generator_parameters": "f4c6b414d7118c4a837106be0bc8761a8cdcd966c4f3443fe0a2b8e50c11c9c3",
+            "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+            "initial_state": {
+              "generator": "875c31e39baa0046da24bea952634a50b44309c126fc246bb3084d52a2e2e6a7",
+              "critic": "7c61afd6019f98fc554abc97343dc04f266f41c1e60d3eefb0a3866a1c433893",
+              "spatial_mask": false
+            },
+            "raw": "e2f64efb40d198babdb64e66adcd6eb75f668a7a756315adbbdc2f96313c0510",
+            "receipt": "4da1cd8b5c1b4115f440081052b4efcc7e753d7c683c213c9f1693f3cda8cd5a",
+            "unit_score": 70.8411284452421,
+            "selected_dial": 1.25
+          },
+          "scalar-4x": {
+            "score": 70.14109631054042,
+            "sigma": 0.041469355807720924,
+            "data": "2c19883dab37c85f428403fbf5822d4d6d48a44e4d9257c3f437ea06c03bcd76",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "9fd4c7956c2b9685f8c75559d08eefd3c5c2dc1761fd1e22cdf6867335703b57",
+            "inputs": "c7b3cee1eeb95738c8d049b51fb35821ef324ce95c34e096e5641d9dc41194c0",
+            "generator_parameters": "f4c6b414d7118c4a837106be0bc8761a8cdcd966c4f3443fe0a2b8e50c11c9c3",
+            "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+            "initial_state": {
+              "generator": "875c31e39baa0046da24bea952634a50b44309c126fc246bb3084d52a2e2e6a7",
+              "critic": "7c61afd6019f98fc554abc97343dc04f266f41c1e60d3eefb0a3866a1c433893",
+              "spatial_mask": false
+            },
+            "raw": "5a420b6f43c11d2c392d0a1ce3fe2429e31c6f5c2e5f7ac8af962a6ae12eaf59",
+            "receipt": "6155fb7abe70b097e46e1fa9981abe291355a7212aaae7150b1b136d924f2975",
+            "unit_score": 70.14109631054042,
+            "selected_dial": 1.0
+          },
+          "units-noise-only": {
+            "score": 56.40104907329575,
+            "sigma": 0.041469355807720924,
+            "data": "2c19883dab37c85f428403fbf5822d4d6d48a44e4d9257c3f437ea06c03bcd76",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "9fd4c7956c2b9685f8c75559d08eefd3c5c2dc1761fd1e22cdf6867335703b57",
+            "inputs": "c7b3cee1eeb95738c8d049b51fb35821ef324ce95c34e096e5641d9dc41194c0",
+            "generator_parameters": "b24cac8772f4ab63bbb5b5d8a259c181335bc2a39091ecb0fd2a7292bc45fc59",
+            "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+            "initial_state": null,
+            "raw": "74c0622f6e190691bb95b9ed2947132d863bc159e9ba887b2cb1245a6dd1344b",
+            "receipt": "34742ab444c6097704b0558f03e3061731bf3c54e951b75c11b90fba57f3725b",
+            "unit_score": 53.99669384691546,
+            "selected_dial": 1.25
+          },
+          "baseline": {
+            "score": 50.563661479812644,
+            "sigma": 0.15,
+            "data": "2c19883dab37c85f428403fbf5822d4d6d48a44e4d9257c3f437ea06c03bcd76",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "9fd4c7956c2b9685f8c75559d08eefd3c5c2dc1761fd1e22cdf6867335703b57",
+            "inputs": "c7b3cee1eeb95738c8d049b51fb35821ef324ce95c34e096e5641d9dc41194c0",
+            "generator_parameters": "788fd76b6e84944ccb735c37bc1001577ea66b1c784821bf403ca666dc17a7b8",
+            "critic_parameters": "1137a268dcbd1e8b4d0066250e84d4b175cbe5250c89031f191f6ce62ddfd573",
+            "initial_state": null,
+            "raw": "0d39fd423217081516091edf285ee728a5d6ddc8e20adb00eefbefdf58dc308b",
+            "receipt": "75b70513b684ab6ccf9d3c9037fd10d4922c335702b431c55462959f782745c8",
+            "unit_score": 39.75091686853706,
+            "selected_dial": 1.5
+          }
+        },
+        "context": {
+          "scalar-1x": {
+            "score": 49.81183342641422,
+            "sigma": 0.04221113111785294,
+            "data": "bb97c73bb8979409f4d549e6d6023fbfae037b982cad1d65e699c18e98256427",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "03748570ec4c7f27e0cbcce98b9762028235289ab77e2467410bac66c42de0db",
+            "inputs": "c4b2eeafa214eb904a4b37f57aeab1cabc7032f8cf5e6c6ea21cce50a19fc7e3",
+            "generator_parameters": "f4c6b414d7118c4a837106be0bc8761a8cdcd966c4f3443fe0a2b8e50c11c9c3",
+            "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+            "initial_state": {
+              "generator": "875c31e39baa0046da24bea952634a50b44309c126fc246bb3084d52a2e2e6a7",
+              "critic": "f69a97d10856e065dc25113b9e0b6b4c5a9ed91efd3825cafa8f128fbb7a24ce",
+              "spatial_mask": false
+            },
+            "raw": "ec636d60e7ddfc04a6b3d28dd7eb1f54088964e34c4b8d80c454e51e3e5719d9",
+            "receipt": "7f7abf808d61b0b52eb5da5e143c1ccce052ef5992c30c11b61cb253fcb521b5",
+            "unit_score": 49.81183342641422,
+            "selected_dial": 1.0
+          },
+          "scalar-2x": {
+            "score": 61.41957306783029,
+            "sigma": 0.04221113111785294,
+            "data": "bb97c73bb8979409f4d549e6d6023fbfae037b982cad1d65e699c18e98256427",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "03748570ec4c7f27e0cbcce98b9762028235289ab77e2467410bac66c42de0db",
+            "inputs": "c4b2eeafa214eb904a4b37f57aeab1cabc7032f8cf5e6c6ea21cce50a19fc7e3",
+            "generator_parameters": "f4c6b414d7118c4a837106be0bc8761a8cdcd966c4f3443fe0a2b8e50c11c9c3",
+            "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+            "initial_state": {
+              "generator": "875c31e39baa0046da24bea952634a50b44309c126fc246bb3084d52a2e2e6a7",
+              "critic": "f69a97d10856e065dc25113b9e0b6b4c5a9ed91efd3825cafa8f128fbb7a24ce",
+              "spatial_mask": false
+            },
+            "raw": "2b7c04ff1b2c1aa3e8973d2ad34e5b9d7ab48f681a61d8c9b69fd39ed88b992d",
+            "receipt": "936109d217811e3cd1e262fc77d1607c2a7946e6b739169baad10799ec1c2e58",
+            "unit_score": 61.41957306783029,
+            "selected_dial": 1.0
+          },
+          "scalar-4x": {
+            "score": 54.123952332641224,
+            "sigma": 0.04221113111785294,
+            "data": "bb97c73bb8979409f4d549e6d6023fbfae037b982cad1d65e699c18e98256427",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "03748570ec4c7f27e0cbcce98b9762028235289ab77e2467410bac66c42de0db",
+            "inputs": "c4b2eeafa214eb904a4b37f57aeab1cabc7032f8cf5e6c6ea21cce50a19fc7e3",
+            "generator_parameters": "f4c6b414d7118c4a837106be0bc8761a8cdcd966c4f3443fe0a2b8e50c11c9c3",
+            "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+            "initial_state": {
+              "generator": "875c31e39baa0046da24bea952634a50b44309c126fc246bb3084d52a2e2e6a7",
+              "critic": "f69a97d10856e065dc25113b9e0b6b4c5a9ed91efd3825cafa8f128fbb7a24ce",
+              "spatial_mask": false
+            },
+            "raw": "4991b1f331e2325e90a54b2a206670ed8dbbfa42645cd340afec668758c77e25",
+            "receipt": "543b7b07e842fcbab93810c621ff55449d6a72dd63ad54e6b0f4d5956e5cd5a9",
+            "unit_score": 48.123642465328096,
+            "selected_dial": 0.75
+          },
+          "units-noise-only": {
+            "score": 49.918379407555165,
+            "sigma": 0.04221113111785294,
+            "data": "bb97c73bb8979409f4d549e6d6023fbfae037b982cad1d65e699c18e98256427",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "03748570ec4c7f27e0cbcce98b9762028235289ab77e2467410bac66c42de0db",
+            "inputs": "c4b2eeafa214eb904a4b37f57aeab1cabc7032f8cf5e6c6ea21cce50a19fc7e3",
+            "generator_parameters": "b24cac8772f4ab63bbb5b5d8a259c181335bc2a39091ecb0fd2a7292bc45fc59",
+            "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+            "initial_state": null,
+            "raw": "bf61098d1d9c5ba1ddee0899e022e1d812bbab6c2db6d131bfe798d2e4e9e329",
+            "receipt": "5ff2de3679b4f7a6c167970fdc3592de9377257073d6dd974535210e055cfa39",
+            "unit_score": 49.918379407555165,
+            "selected_dial": 1.0
+          },
+          "baseline": {
+            "score": 45.478992181882326,
+            "sigma": 0.15,
+            "data": "bb97c73bb8979409f4d549e6d6023fbfae037b982cad1d65e699c18e98256427",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "03748570ec4c7f27e0cbcce98b9762028235289ab77e2467410bac66c42de0db",
+            "inputs": "c4b2eeafa214eb904a4b37f57aeab1cabc7032f8cf5e6c6ea21cce50a19fc7e3",
+            "generator_parameters": "788fd76b6e84944ccb735c37bc1001577ea66b1c784821bf403ca666dc17a7b8",
+            "critic_parameters": "1137a268dcbd1e8b4d0066250e84d4b175cbe5250c89031f191f6ce62ddfd573",
+            "initial_state": null,
+            "raw": "8ffe9d9396cc19f9d351f90e7d232fd0bbc8a8656e088e231d9cd926dc90a51a",
+            "receipt": "1a503f2b189ea58607c949ac901c08644fff8acf5db3b169f7eaa80982a23f92",
+            "unit_score": 37.82936647464563,
+            "selected_dial": 1.5
+          }
+        },
+        "quadrant": {
+          "scalar-1x": {
+            "score": 21.38531833094868,
+            "sigma": 0.04129321600331423,
+            "data": "80733c5a5ee2db3d0ca564dccd79098133b4a4486216300e0f1620885225e50b",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "5d71283f2b23b1aea45951cccd1e95885c3f22cb79c85b39b4e9f3a9af6ab9a2",
+            "inputs": "f809e2fa5d1ebb7b76a995187224724e2e9b6f4a2d0959bae4f041c1b475c995",
+            "generator_parameters": "f4c6b414d7118c4a837106be0bc8761a8cdcd966c4f3443fe0a2b8e50c11c9c3",
+            "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+            "initial_state": {
+              "generator": "875c31e39baa0046da24bea952634a50b44309c126fc246bb3084d52a2e2e6a7",
+              "critic": "0ed982101d3a9b7a67340e08c6790b70459ee5cc8b35c3cfb155fb7069f8dcc4",
+              "spatial_mask": false
+            },
+            "raw": "85fef063efc6de4a65b2ef7f6b5bedd155d2b10e7b86c5b812bb3713c306d288",
+            "receipt": "9ab197d612420c47cdde3938a3e9380718bb63281928f4ee74c125cef84b5110",
+            "unit_score": 15.587894556353586,
+            "selected_dial": 2.0
+          },
+          "scalar-2x": {
+            "score": 23.679074385105263,
+            "sigma": 0.04129321600331423,
+            "data": "80733c5a5ee2db3d0ca564dccd79098133b4a4486216300e0f1620885225e50b",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "5d71283f2b23b1aea45951cccd1e95885c3f22cb79c85b39b4e9f3a9af6ab9a2",
+            "inputs": "f809e2fa5d1ebb7b76a995187224724e2e9b6f4a2d0959bae4f041c1b475c995",
+            "generator_parameters": "f4c6b414d7118c4a837106be0bc8761a8cdcd966c4f3443fe0a2b8e50c11c9c3",
+            "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+            "initial_state": {
+              "generator": "875c31e39baa0046da24bea952634a50b44309c126fc246bb3084d52a2e2e6a7",
+              "critic": "0ed982101d3a9b7a67340e08c6790b70459ee5cc8b35c3cfb155fb7069f8dcc4",
+              "spatial_mask": false
+            },
+            "raw": "fa83024997fe53ee609b7ebb446c3eb31c1ba506d6766c3a3875644c048afaad",
+            "receipt": "5d1c47514720f8369a1de0941f24ddec125c2ed188c8a7831874f75d424c12d0",
+            "unit_score": 18.535558841593208,
+            "selected_dial": 2.0
+          },
+          "scalar-4x": {
+            "score": 18.626342880147067,
+            "sigma": 0.04129321600331423,
+            "data": "80733c5a5ee2db3d0ca564dccd79098133b4a4486216300e0f1620885225e50b",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "5d71283f2b23b1aea45951cccd1e95885c3f22cb79c85b39b4e9f3a9af6ab9a2",
+            "inputs": "f809e2fa5d1ebb7b76a995187224724e2e9b6f4a2d0959bae4f041c1b475c995",
+            "generator_parameters": "f4c6b414d7118c4a837106be0bc8761a8cdcd966c4f3443fe0a2b8e50c11c9c3",
+            "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+            "initial_state": {
+              "generator": "875c31e39baa0046da24bea952634a50b44309c126fc246bb3084d52a2e2e6a7",
+              "critic": "0ed982101d3a9b7a67340e08c6790b70459ee5cc8b35c3cfb155fb7069f8dcc4",
+              "spatial_mask": false
+            },
+            "raw": "0271514c86222a326b3c8171d0a295c154b5f3322ad1236153c54407ca80bac2",
+            "receipt": "86f12d034938b0e81d95a947cc3e75224fd2eaa46e43af85e13ddf4a1c960c03",
+            "unit_score": 18.626342880147067,
+            "selected_dial": 1.0
+          },
+          "units-noise-only": {
+            "score": 21.361439517769753,
+            "sigma": 0.04129321600331423,
+            "data": "80733c5a5ee2db3d0ca564dccd79098133b4a4486216300e0f1620885225e50b",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "5d71283f2b23b1aea45951cccd1e95885c3f22cb79c85b39b4e9f3a9af6ab9a2",
+            "inputs": "f809e2fa5d1ebb7b76a995187224724e2e9b6f4a2d0959bae4f041c1b475c995",
+            "generator_parameters": "b24cac8772f4ab63bbb5b5d8a259c181335bc2a39091ecb0fd2a7292bc45fc59",
+            "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+            "initial_state": null,
+            "raw": "e9f2c9133d21c336b6c64a568497b80dc2a4624f749af089993da19e4b102232",
+            "receipt": "70ecacff63433bea32534237bc70ce55e127469eea70aa8f738902a295d50b51",
+            "unit_score": 15.45726699697599,
+            "selected_dial": 2.0
+          },
+          "baseline": {
+            "score": 20.195782576048614,
+            "sigma": 0.15,
+            "data": "80733c5a5ee2db3d0ca564dccd79098133b4a4486216300e0f1620885225e50b",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 71333
+            },
+            "teacher": "5d71283f2b23b1aea45951cccd1e95885c3f22cb79c85b39b4e9f3a9af6ab9a2",
+            "inputs": "f809e2fa5d1ebb7b76a995187224724e2e9b6f4a2d0959bae4f041c1b475c995",
+            "generator_parameters": "788fd76b6e84944ccb735c37bc1001577ea66b1c784821bf403ca666dc17a7b8",
+            "critic_parameters": "1137a268dcbd1e8b4d0066250e84d4b175cbe5250c89031f191f6ce62ddfd573",
+            "initial_state": null,
+            "raw": "f60462b4d4687907db794986e1177325007bf285fabfc68a0529810cedf1e99d",
+            "receipt": "263236f9422b01ba33e8f93f73dcea11c1311ff5c5ada54dd2c68405027c8453",
+            "unit_score": 13.409008333760948,
+            "selected_dial": 2.5
+          }
+        }
+      }
+    }
+  }
+}

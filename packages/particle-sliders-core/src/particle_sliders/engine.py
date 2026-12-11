@@ -1,10 +1,10 @@
 """Conditional native-response GAN using released ParticleGAN components.
 
-This is the version-neutral shared engine of the core 0.15 line. It runs
-against the installed ParticleGAN release and records that release's identity
-(version, source profile and source hash) as checkpoint provenance in the
-game signature; it does not refuse an installed release for differing from
-the reference release named by ``engine_release.json``.
+This is the version-neutral shared engine of the core. It runs against the
+installed ParticleGAN release and records that release's identity (version,
+source profile and source hash) as checkpoint provenance in the game
+signature; it does not refuse an installed release for differing from the
+reference release named by ``engine_release.json``.
 
 Backends own frozen conditioning and differentiable response generation. This
 module owns the adversarial game, optimizer lifecycle, sampling and checkpoint
@@ -377,7 +377,7 @@ class ConditionalParticleGAN:
             raise ValueError('conditions tensor or lazy provider.conditions(indices) is required')
         self.response_domain, self.response_scale = response_domain, float(response_scale)
         self.batch_size, self.sigma = batch_size, float(sigma)
-        # Preserve the selected upstream recipe's declared precision.
+        # Preserve the authoritative PG0.17.0 research recipe's declared precision.
         # This native host executes FP32 leaves without GANTrainer autocast; bind
         # that separately below instead of rewriting the public recipe.
         options = dict(batch_size=batch_size, total_steps=total_steps)
@@ -427,8 +427,10 @@ class ConditionalParticleGAN:
         self.completed_steps = 0
         self._failed = False
         self._export_loaded = False
-        self._signature = dict(pg_version=version('particlegan'),
-            pg_release_wheel_sha256=PG_WHEEL_SHA256, pg_source_commit=PG_SOURCE_COMMIT,
+        installed = version('particlegan')
+        self._signature = dict(pg_version=installed,
+            pg_release_wheel_sha256=PG_WHEEL_SHA256 if installed == PG_VERSION else None,
+            pg_source_commit=PG_SOURCE_COMMIT if installed == PG_VERSION else None,
             pg_sources_sha256=pg_sources_sha256, implementation_sources=_implementation_sources(backend, critic, self.provider),
             pg_source_profile=pg_source_profile,
             pg_patch_sha256=None, host_training_precision='float32',

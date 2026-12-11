@@ -1,0 +1,2018 @@
+{
+  "protocol": {
+    "vibe": "Prismatic motion echoes, thin cyan and magenta afterimages trailing the moving outlines of the subject",
+    "arms": {
+      "base": "anima-2b-v2",
+      "scalar-2x": "anima-2b-paired-candidate",
+      "scalar-4x": "anima-2b-paired-candidate"
+    },
+    "product": "caption-scalar-2x",
+    "providers": {
+      "judge": "typesafe/jev-1.14",
+      "quality": "inception/mercury-decide",
+      "writer": "google/gemini-flash-latest"
+    },
+    "training": "448 updates, batch 2, seed 1, RAW",
+    "primary": "Mean paired gain from OFF at the strength selected on separate search scenes. Report ranking and confirmation separately.",
+    "sensitivity": "Preserve all four native dose measurements, direction of the half-to-full transition, unmeasured cases and per-scene paired gains. A winner on this slider must have higher mean calibrated gain and positive paired differences on the confirmation panel at both selected and unit strength against each comparator. Otherwise record an unresolved ranking on this slider.",
+    "qualification": "A single native slider supports a slider-level conclusion. Fresh-backbone toy qualification is measured separately.",
+    "product_commit": "be538338b27cd9e384ccc078d7bf1fe03293fe08"
+  },
+  "analysis": {
+    "primary": "Mean calibrated gain from OFF across all fixed ranking and confirmation scenes.",
+    "sensitivity": "Between-arm differences resampled within each panel, holding panel counts fixed. Twenty thousand resamples of the same paired scenes, fixed seed, percentile intervals adjusted over the three pairwise comparisons. Intervals describe sensitivity to the mix of these observed prompts.",
+    "replicates": 20000,
+    "seed": 91729,
+    "decision": "Report only a relative winner on this slider when the registered effect criteria pass against every other arm. Label the result tentative if either calibrated-gain comparison interval includes zero. Missing required readings leave that comparison unresolved."
+  },
+  "ramp_analysis": {
+    "measure": "For each scene, subtract half-strength effect from full-strength effect for each recipe, then subtract the comparator's increment. Use each recipe's calibrated dial. Repeat descriptively at the nominal dial.",
+    "uncertainty": "Resample the matched increments within ranking and confirmation panels, keeping panel sizes fixed. Use the same 20,000 draws, seed and three-comparison interval adjustment as the primary contrast.",
+    "interpretation": "A positive difference means the first recipe added more of the requested effect over the upper half of its dial. Report the OFF-to-full gain and clear-effect counts alongside this secondary reading. It does not change the registered promotion rule."
+  },
+  "ramps": {
+    "base / scalar-2x": {
+      "selected": {
+        "measured": 24,
+        "total": 24,
+        "difference": 28.875,
+        "improved": 18,
+        "panel": {
+          "ranking": 24.0,
+          "confirmation": 31.312499999999996
+        },
+        "interval": [
+          14.208333333333334,
+          43.125
+        ]
+      },
+      "unit": {
+        "measured": 24,
+        "total": 24,
+        "difference": -45.5,
+        "improved": 1,
+        "panel": {
+          "ranking": -47.37499999999999,
+          "confirmation": -44.5625
+        }
+      }
+    },
+    "base / scalar-4x": {
+      "selected": {
+        "measured": 24,
+        "total": 24,
+        "difference": -3.2083333333333335,
+        "improved": 11,
+        "panel": {
+          "ranking": -3.6249999999999982,
+          "confirmation": -3.000000000000001
+        },
+        "interval": [
+          -19.625,
+          11.833333333333334
+        ]
+      },
+      "unit": {
+        "measured": 24,
+        "total": 24,
+        "difference": -49.791666666666664,
+        "improved": 1,
+        "panel": {
+          "ranking": -49.125,
+          "confirmation": -50.125
+        }
+      }
+    },
+    "scalar-2x / scalar-4x": {
+      "selected": {
+        "measured": 24,
+        "total": 24,
+        "difference": -32.083333333333336,
+        "improved": 5,
+        "panel": {
+          "ranking": -27.625,
+          "confirmation": -34.3125
+        },
+        "interval": [
+          -48.083333333333336,
+          -14.666666666666663
+        ]
+      },
+      "unit": {
+        "measured": 24,
+        "total": 24,
+        "difference": -4.291666666666666,
+        "improved": 7,
+        "panel": {
+          "ranking": -1.7500000000000022,
+          "confirmation": -5.562499999999998
+        }
+      }
+    }
+  },
+  "outcome": {
+    "base": {
+      "job_id": "aac7225a-9b81-4ed1-af4f-b43e5af5a913",
+      "stage": "completed",
+      "status": "completed",
+      "error": null,
+      "queue_position": null,
+      "inputs": "1a68804844620e1fafea5f13fb5ccaa46b05f9696667e8b7d4ad91fff6d03bb3",
+      "updates": 448,
+      "measured": true,
+      "measured_job": "aac7225a-9b81-4ed1-af4f-b43e5af5a913"
+    },
+    "scalar-2x": {
+      "job_id": "4598a95b-bb99-418e-941a-96d505e8c711",
+      "stage": "completed",
+      "status": "completed",
+      "error": null,
+      "queue_position": null,
+      "inputs": "1a68804844620e1fafea5f13fb5ccaa46b05f9696667e8b7d4ad91fff6d03bb3",
+      "updates": 448,
+      "measured": true,
+      "measured_job": "4598a95b-bb99-418e-941a-96d505e8c711"
+    },
+    "scalar-4x": {
+      "job_id": "5969cb54-619d-4504-99ef-1020f2b616f8",
+      "stage": "completed",
+      "status": "completed",
+      "error": null,
+      "queue_position": null,
+      "inputs": "1a68804844620e1fafea5f13fb5ccaa46b05f9696667e8b7d4ad91fff6d03bb3",
+      "updates": 448,
+      "measured": true,
+      "measured_job": "5969cb54-619d-4504-99ef-1020f2b616f8"
+    }
+  },
+  "measurements": {
+    "base": {
+      "gain": {
+        "half_unit": 0.12499999999999989,
+        "unit": 2.625,
+        "half_selected": 5.416666666666667,
+        "selected": 54.5
+      },
+      "case_gains": {
+        "half_unit": {
+          "ranking-01": -1.0000000000000002,
+          "ranking-02": 0.0,
+          "ranking-03": 6.999999999999999,
+          "ranking-04": 0.0,
+          "ranking-05": -1.0000000000000002,
+          "ranking-06": -3.0,
+          "ranking-07": 3.0,
+          "ranking-08": -1.0000000000000002,
+          "confirmation-01": 3.0,
+          "confirmation-02": 0.0,
+          "confirmation-03": 1.9999999999999998,
+          "confirmation-04": -1.0000000000000009,
+          "confirmation-05": -0.9999999999999996,
+          "confirmation-06": 0.0,
+          "confirmation-07": 1.0000000000000002,
+          "confirmation-08": -1.9999999999999998,
+          "confirmation-09": 0.9999999999999996,
+          "confirmation-10": 0.0,
+          "confirmation-11": -6.0,
+          "confirmation-12": 0.0,
+          "confirmation-13": 0.0,
+          "confirmation-14": 0.0,
+          "confirmation-15": 1.0000000000000002,
+          "confirmation-16": 0.9999999999999996
+        },
+        "unit": {
+          "ranking-01": 0.0,
+          "ranking-02": 0.0,
+          "ranking-03": 8.0,
+          "ranking-04": 17.0,
+          "ranking-05": 10.0,
+          "ranking-06": 3.0,
+          "ranking-07": 3.0,
+          "ranking-08": 0.0,
+          "confirmation-01": 19.0,
+          "confirmation-02": 1.9999999999999998,
+          "confirmation-03": 1.9999999999999998,
+          "confirmation-04": 1.9999999999999991,
+          "confirmation-05": 1.0000000000000009,
+          "confirmation-06": 1.9999999999999998,
+          "confirmation-07": 1.9999999999999998,
+          "confirmation-08": -0.9999999999999996,
+          "confirmation-09": -1.0000000000000002,
+          "confirmation-10": 1.0000000000000002,
+          "confirmation-11": -7.000000000000001,
+          "confirmation-12": 3.0,
+          "confirmation-13": 0.0,
+          "confirmation-14": 0.0,
+          "confirmation-15": 0.0,
+          "confirmation-16": -3.0000000000000004
+        },
+        "half_selected": {
+          "ranking-01": 0.0,
+          "ranking-02": 0.0,
+          "ranking-03": 6.999999999999999,
+          "ranking-04": 77.99999999999999,
+          "ranking-05": 12.000000000000002,
+          "ranking-06": 3.0,
+          "ranking-07": 10.0,
+          "ranking-08": 0.0,
+          "confirmation-01": 19.0,
+          "confirmation-02": 1.0000000000000002,
+          "confirmation-03": 0.0,
+          "confirmation-04": 1.9999999999999991,
+          "confirmation-05": -0.9999999999999996,
+          "confirmation-06": 1.0000000000000002,
+          "confirmation-07": 1.9999999999999998,
+          "confirmation-08": 0.0,
+          "confirmation-09": 0.0,
+          "confirmation-10": 0.0,
+          "confirmation-11": -6.0,
+          "confirmation-12": 0.0,
+          "confirmation-13": 5.0,
+          "confirmation-14": 0.0,
+          "confirmation-15": 0.0,
+          "confirmation-16": -3.0000000000000004
+        },
+        "selected": {
+          "ranking-01": 75.0,
+          "ranking-02": 80.0,
+          "ranking-03": 63.99999999999999,
+          "ranking-04": 77.99999999999999,
+          "ranking-05": 68.0,
+          "ranking-06": 60.0,
+          "ranking-07": 10.0,
+          "ranking-08": 76.0,
+          "confirmation-01": 53.99999999999999,
+          "confirmation-02": 55.99999999999999,
+          "confirmation-03": 67.0,
+          "confirmation-04": 0.0,
+          "confirmation-05": 74.0,
+          "confirmation-06": 82.0,
+          "confirmation-07": 24.999999999999996,
+          "confirmation-08": 9.0,
+          "confirmation-09": 0.0,
+          "confirmation-10": 18.0,
+          "confirmation-11": 71.0,
+          "confirmation-12": 82.0,
+          "confirmation-13": 55.99999999999999,
+          "confirmation-14": 64.0,
+          "confirmation-15": 71.0,
+          "confirmation-16": 68.0
+        }
+      },
+      "panel_gains": {
+        "half_unit": {
+          "ranking": 0.4999999999999998,
+          "confirmation": -0.06250000000000006
+        },
+        "unit": {
+          "ranking": 5.125,
+          "confirmation": 1.375
+        },
+        "half_selected": {
+          "ranking": 13.749999999999998,
+          "confirmation": 1.25
+        },
+        "selected": {
+          "ranking": 63.875,
+          "confirmation": 49.8125
+        }
+      },
+      "scenes": {
+        "ranking": [
+          "ranking-01",
+          "ranking-02",
+          "ranking-03",
+          "ranking-04",
+          "ranking-05",
+          "ranking-06",
+          "ranking-07",
+          "ranking-08"
+        ],
+        "confirmation": [
+          "confirmation-01",
+          "confirmation-02",
+          "confirmation-03",
+          "confirmation-04",
+          "confirmation-05",
+          "confirmation-06",
+          "confirmation-07",
+          "confirmation-08",
+          "confirmation-09",
+          "confirmation-10",
+          "confirmation-11",
+          "confirmation-12",
+          "confirmation-13",
+          "confirmation-14",
+          "confirmation-15",
+          "confirmation-16"
+        ]
+      },
+      "visibility": {
+        "protocol": {
+          "clear_threshold": 0.75,
+          "scope": "Secondary descriptive measurements from the same frozen scenes and judge. Keep every missing score unmeasured.",
+          "transition": "Count scenes crossing the judge's existing clear-effect threshold from OFF to ON. Report the change from half to full strength without retuning the slider."
+        },
+        "clear": {
+          "half_unit": {
+            "ranking": {
+              "total": 8,
+              "measured": 8,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.06
+            },
+            "confirmation": {
+              "total": 16,
+              "measured": 16,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.050625
+            },
+            "all": {
+              "total": 24,
+              "measured": 24,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.05375
+            }
+          },
+          "unit": {
+            "ranking": {
+              "total": 8,
+              "measured": 8,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.10625
+            },
+            "confirmation": {
+              "total": 16,
+              "measured": 16,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.065
+            },
+            "all": {
+              "total": 24,
+              "measured": 24,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.07875
+            }
+          },
+          "half_selected": {
+            "ranking": {
+              "total": 8,
+              "measured": 8,
+              "off_clear": 0,
+              "on_clear": 1,
+              "became_clear": 1,
+              "lost_clear": 0,
+              "mean_on": 0.1925
+            },
+            "confirmation": {
+              "total": 16,
+              "measured": 16,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.06375
+            },
+            "all": {
+              "total": 24,
+              "measured": 24,
+              "off_clear": 0,
+              "on_clear": 1,
+              "became_clear": 1,
+              "lost_clear": 0,
+              "mean_on": 0.10666666666666667
+            }
+          },
+          "selected": {
+            "ranking": {
+              "total": 8,
+              "measured": 8,
+              "off_clear": 0,
+              "on_clear": 4,
+              "became_clear": 4,
+              "lost_clear": 0,
+              "mean_on": 0.69375
+            },
+            "confirmation": {
+              "total": 16,
+              "measured": 16,
+              "off_clear": 0,
+              "on_clear": 6,
+              "became_clear": 6,
+              "lost_clear": 0,
+              "mean_on": 0.549375
+            },
+            "all": {
+              "total": 24,
+              "measured": 24,
+              "off_clear": 0,
+              "on_clear": 10,
+              "became_clear": 10,
+              "lost_clear": 0,
+              "mean_on": 0.5975
+            }
+          }
+        },
+        "half_to_full": {
+          "selected": {
+            "ranking": {
+              "measured": 8,
+              "total": 8,
+              "stronger": 6,
+              "unchanged": 2,
+              "weaker": 0,
+              "mean_points": 50.125
+            },
+            "confirmation": {
+              "measured": 16,
+              "total": 16,
+              "stronger": 14,
+              "unchanged": 1,
+              "weaker": 1,
+              "mean_points": 48.5625
+            },
+            "all": {
+              "measured": 24,
+              "total": 24,
+              "stronger": 20,
+              "unchanged": 3,
+              "weaker": 1,
+              "mean_points": 49.083333333333336
+            }
+          },
+          "unit": {
+            "ranking": {
+              "measured": 8,
+              "total": 8,
+              "stronger": 6,
+              "unchanged": 2,
+              "weaker": 0,
+              "mean_points": 4.625
+            },
+            "confirmation": {
+              "measured": 16,
+              "total": 16,
+              "stronger": 9,
+              "unchanged": 3,
+              "weaker": 4,
+              "mean_points": 1.4374999999999998
+            },
+            "all": {
+              "measured": 24,
+              "total": 24,
+              "stronger": 15,
+              "unchanged": 5,
+              "weaker": 4,
+              "mean_points": 2.5
+            }
+          }
+        }
+      },
+      "fit_elapsed_seconds": 7618.76,
+      "fit_start_unix": 1796565275.9127645,
+      "fit_end_unix": 1796572894.6697097,
+      "job": "aac7225a-9b81-4ed1-af4f-b43e5af5a913",
+      "raw": "RAW",
+      "raw_sha256": "4ffeca3ef1087c703487f2b935b1ba5b5dee6fae55803a145776e1517edc51f8",
+      "updates": 448,
+      "inputs": "1a68804844620e1fafea5f13fb5ccaa46b05f9696667e8b7d4ad91fff6d03bb3",
+      "provider": {
+        "provider": "TrainingReader",
+        "settings": "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a"
+      },
+      "gpu": 1,
+      "rates": {
+        "g": 0.00075,
+        "d": 0.009,
+        "particle": 0.03
+      },
+      "alpha": 2.09375,
+      "sigma": 0.15,
+      "qualification": {
+        "status": "unmeasured",
+        "message": "The held-out effect could not be fully measured."
+      },
+      "geometry": {
+        "branch_width": 96,
+        "condition": "target-neutral",
+        "critic": "paired-form-mlp",
+        "critic_width": 128,
+        "hidden_layers": 2,
+        "particles": 256,
+        "per_position": true,
+        "rank": 16,
+        "spectral_norm": true
+      },
+      "train_receipt": "cd5f8336cf3cbac2a11416e8223705bd927b0f501fdea586bf01f6ec5d2e6070",
+      "dose_receipt": "4cd188f32e7e8d4d9c71d31f2557bc070e422f14636d9c8ad435bbbf6b1805cd"
+    },
+    "scalar-2x": {
+      "gain": {
+        "half_unit": 0.7083333333333334,
+        "unit": 48.708333333333336,
+        "half_selected": 0.12499999999999996,
+        "selected": 20.333333333333332
+      },
+      "case_gains": {
+        "half_unit": {
+          "ranking-01": -1.0000000000000002,
+          "ranking-02": 0.9999999999999996,
+          "ranking-03": 6.999999999999999,
+          "ranking-04": 3.0000000000000004,
+          "ranking-05": 0.0,
+          "ranking-06": -0.9999999999999996,
+          "ranking-07": 5.0,
+          "ranking-08": 0.0,
+          "confirmation-01": 3.0,
+          "confirmation-02": 0.0,
+          "confirmation-03": 1.0000000000000002,
+          "confirmation-04": 0.0,
+          "confirmation-05": 0.0,
+          "confirmation-06": 6.000000000000001,
+          "confirmation-07": 1.9999999999999998,
+          "confirmation-08": 0.0,
+          "confirmation-09": 0.0,
+          "confirmation-10": 0.0,
+          "confirmation-11": -6.0,
+          "confirmation-12": 0.0,
+          "confirmation-13": -1.0000000000000002,
+          "confirmation-14": 0.0,
+          "confirmation-15": -1.0000000000000002,
+          "confirmation-16": -1.0000000000000009
+        },
+        "unit": {
+          "ranking-01": 71.0,
+          "ranking-02": 63.99999999999999,
+          "ranking-03": 41.0,
+          "ranking-04": 78.99999999999999,
+          "ranking-05": 44.0,
+          "ranking-06": 49.0,
+          "ranking-07": 3.0,
+          "ranking-08": 78.99999999999999,
+          "confirmation-01": 21.000000000000004,
+          "confirmation-02": 7.999999999999999,
+          "confirmation-03": 80.0,
+          "confirmation-04": 26.0,
+          "confirmation-05": 80.0,
+          "confirmation-06": 83.0,
+          "confirmation-07": 5.0,
+          "confirmation-08": 61.00000000000001,
+          "confirmation-09": 6.0,
+          "confirmation-10": 69.0,
+          "confirmation-11": 65.0,
+          "confirmation-12": 43.00000000000001,
+          "confirmation-13": 20.0,
+          "confirmation-14": 48.00000000000001,
+          "confirmation-15": 56.99999999999999,
+          "confirmation-16": 67.0
+        },
+        "half_selected": {
+          "ranking-01": -1.0000000000000002,
+          "ranking-02": 0.0,
+          "ranking-03": 2.0000000000000004,
+          "ranking-04": 1.9999999999999998,
+          "ranking-05": -1.0000000000000002,
+          "ranking-06": -0.9999999999999996,
+          "ranking-07": 2.0000000000000004,
+          "ranking-08": 0.0,
+          "confirmation-01": 2.0000000000000004,
+          "confirmation-02": 0.0,
+          "confirmation-03": 3.0000000000000004,
+          "confirmation-04": 3.9999999999999996,
+          "confirmation-05": 0.0,
+          "confirmation-06": 1.0000000000000002,
+          "confirmation-07": 0.0,
+          "confirmation-08": -1.9999999999999998,
+          "confirmation-09": -1.0000000000000002,
+          "confirmation-10": 0.0,
+          "confirmation-11": -7.000000000000001,
+          "confirmation-12": 0.0,
+          "confirmation-13": -1.0000000000000002,
+          "confirmation-14": -1.0000000000000002,
+          "confirmation-15": 0.0,
+          "confirmation-16": 1.9999999999999991
+        },
+        "selected": {
+          "ranking-01": 47.0,
+          "ranking-02": 15.999999999999998,
+          "ranking-03": 21.000000000000004,
+          "ranking-04": 22.0,
+          "ranking-05": 11.0,
+          "ranking-06": 6.0,
+          "ranking-07": 10.0,
+          "ranking-08": 78.99999999999999,
+          "confirmation-01": 44.0,
+          "confirmation-02": 6.000000000000001,
+          "confirmation-03": 1.0000000000000002,
+          "confirmation-04": 0.0,
+          "confirmation-05": 17.0,
+          "confirmation-06": 83.0,
+          "confirmation-07": 1.0000000000000002,
+          "confirmation-08": 6.0,
+          "confirmation-09": 11.0,
+          "confirmation-10": 3.0000000000000004,
+          "confirmation-11": -5.0,
+          "confirmation-12": 19.0,
+          "confirmation-13": 31.0,
+          "confirmation-14": 0.0,
+          "confirmation-15": -1.0000000000000002,
+          "confirmation-16": 60.00000000000001
+        }
+      },
+      "panel_gains": {
+        "half_unit": {
+          "ranking": 1.75,
+          "confirmation": 0.18749999999999997
+        },
+        "unit": {
+          "ranking": 53.74999999999999,
+          "confirmation": 46.1875
+        },
+        "half_selected": {
+          "ranking": 0.3750000000000001,
+          "confirmation": -9.71445146547012e-17
+        },
+        "selected": {
+          "ranking": 26.5,
+          "confirmation": 17.25
+        }
+      },
+      "scenes": {
+        "ranking": [
+          "ranking-01",
+          "ranking-02",
+          "ranking-03",
+          "ranking-04",
+          "ranking-05",
+          "ranking-06",
+          "ranking-07",
+          "ranking-08"
+        ],
+        "confirmation": [
+          "confirmation-01",
+          "confirmation-02",
+          "confirmation-03",
+          "confirmation-04",
+          "confirmation-05",
+          "confirmation-06",
+          "confirmation-07",
+          "confirmation-08",
+          "confirmation-09",
+          "confirmation-10",
+          "confirmation-11",
+          "confirmation-12",
+          "confirmation-13",
+          "confirmation-14",
+          "confirmation-15",
+          "confirmation-16"
+        ]
+      },
+      "visibility": {
+        "protocol": {
+          "clear_threshold": 0.75,
+          "scope": "Secondary descriptive measurements from the same frozen scenes and judge. Keep every missing score unmeasured.",
+          "transition": "Count scenes crossing the judge's existing clear-effect threshold from OFF to ON. Report the change from half to full strength without retuning the slider."
+        },
+        "clear": {
+          "half_unit": {
+            "ranking": {
+              "total": 8,
+              "measured": 8,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.0725
+            },
+            "confirmation": {
+              "total": 16,
+              "measured": 16,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.053125
+            },
+            "all": {
+              "total": 24,
+              "measured": 24,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.05958333333333333
+            }
+          },
+          "unit": {
+            "ranking": {
+              "total": 8,
+              "measured": 8,
+              "off_clear": 0,
+              "on_clear": 3,
+              "became_clear": 3,
+              "lost_clear": 0,
+              "mean_on": 0.5925
+            },
+            "confirmation": {
+              "total": 16,
+              "measured": 16,
+              "off_clear": 0,
+              "on_clear": 4,
+              "became_clear": 4,
+              "lost_clear": 0,
+              "mean_on": 0.513125
+            },
+            "all": {
+              "total": 24,
+              "measured": 24,
+              "off_clear": 0,
+              "on_clear": 7,
+              "became_clear": 7,
+              "lost_clear": 0,
+              "mean_on": 0.5395833333333333
+            }
+          },
+          "half_selected": {
+            "ranking": {
+              "total": 8,
+              "measured": 8,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.058750000000000004
+            },
+            "confirmation": {
+              "total": 16,
+              "measured": 16,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.051250000000000004
+            },
+            "all": {
+              "total": 24,
+              "measured": 24,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.05375
+            }
+          },
+          "selected": {
+            "ranking": {
+              "total": 8,
+              "measured": 8,
+              "off_clear": 0,
+              "on_clear": 1,
+              "became_clear": 1,
+              "lost_clear": 0,
+              "mean_on": 0.32
+            },
+            "confirmation": {
+              "total": 16,
+              "measured": 16,
+              "off_clear": 0,
+              "on_clear": 1,
+              "became_clear": 1,
+              "lost_clear": 0,
+              "mean_on": 0.22375
+            },
+            "all": {
+              "total": 24,
+              "measured": 24,
+              "off_clear": 0,
+              "on_clear": 2,
+              "became_clear": 2,
+              "lost_clear": 0,
+              "mean_on": 0.2558333333333333
+            }
+          }
+        },
+        "half_to_full": {
+          "selected": {
+            "ranking": {
+              "measured": 8,
+              "total": 8,
+              "stronger": 8,
+              "unchanged": 0,
+              "weaker": 0,
+              "mean_points": 26.124999999999996
+            },
+            "confirmation": {
+              "measured": 16,
+              "total": 16,
+              "stronger": 13,
+              "unchanged": 0,
+              "weaker": 3,
+              "mean_points": 17.25
+            },
+            "all": {
+              "measured": 24,
+              "total": 24,
+              "stronger": 21,
+              "unchanged": 0,
+              "weaker": 3,
+              "mean_points": 20.208333333333332
+            }
+          },
+          "unit": {
+            "ranking": {
+              "measured": 8,
+              "total": 8,
+              "stronger": 7,
+              "unchanged": 0,
+              "weaker": 1,
+              "mean_points": 51.99999999999999
+            },
+            "confirmation": {
+              "measured": 16,
+              "total": 16,
+              "stronger": 16,
+              "unchanged": 0,
+              "weaker": 0,
+              "mean_points": 46.0
+            },
+            "all": {
+              "measured": 24,
+              "total": 24,
+              "stronger": 23,
+              "unchanged": 0,
+              "weaker": 1,
+              "mean_points": 48.0
+            }
+          }
+        }
+      },
+      "fit_elapsed_seconds": 1457.7,
+      "fit_start_unix": 1796565273.5787742,
+      "fit_end_unix": 1796566731.2742047,
+      "job": "4598a95b-bb99-418e-941a-96d505e8c711",
+      "raw": "RAW",
+      "raw_sha256": "b2b4f891cc7cb62ae08da721e2b615dc98b550fd1423ceadfa40f7a60e139e99",
+      "updates": 448,
+      "inputs": "1a68804844620e1fafea5f13fb5ccaa46b05f9696667e8b7d4ad91fff6d03bb3",
+      "provider": {
+        "provider": "TrainingReader",
+        "settings": "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a"
+      },
+      "gpu": 0,
+      "rates": {
+        "g": 0.0015,
+        "d": 0.009,
+        "particle": 0.03
+      },
+      "alpha": 0.7265625,
+      "sigma": 0.18089521659353536,
+      "qualification": {
+        "status": "failed",
+        "message": "The selected strength did not pass the held-out checks."
+      },
+      "geometry": {
+        "branch_width": 96,
+        "condition": "target-neutral",
+        "coordinate_mode": "edit-quadratic",
+        "critic": "per-site-quadratic",
+        "critic_width": 16,
+        "feature_scale": 0.25582446867499625,
+        "field_gain": "one-learned-scalar",
+        "generator": "shared-caption-displacement",
+        "hidden_layers": 0,
+        "particles": 256,
+        "per_position": true,
+        "rank": 16,
+        "response_scale": 1.0,
+        "sigma_rule": "training-edit-rms",
+        "spatial_mask": false,
+        "spectral_norm": true,
+        "training_edit_rms": 0.18089521659353536
+      },
+      "train_receipt": "18651da20dfcd7e850db76fa9cf5d80cd0850836b4f3a1bd476a187f93b6dbdb",
+      "dose_receipt": "b18f197a35d7c187697d2f045ac4b66ebc6fb2321c704dd750e03ebd7bcd632d"
+    },
+    "scalar-4x": {
+      "gain": {
+        "half_unit": 4.458333333333333,
+        "unit": 56.75,
+        "half_selected": 4.458333333333333,
+        "selected": 56.75
+      },
+      "case_gains": {
+        "half_unit": {
+          "ranking-01": 1.9999999999999998,
+          "ranking-02": 0.9999999999999996,
+          "ranking-03": 12.000000000000002,
+          "ranking-04": 1.9999999999999998,
+          "ranking-05": 6.999999999999999,
+          "ranking-06": 9.0,
+          "ranking-07": 2.0000000000000004,
+          "ranking-08": 47.0,
+          "confirmation-01": 2.0000000000000004,
+          "confirmation-02": 0.0,
+          "confirmation-03": 1.0000000000000002,
+          "confirmation-04": 7.999999999999999,
+          "confirmation-05": -1.9999999999999998,
+          "confirmation-06": 0.0,
+          "confirmation-07": 1.9999999999999998,
+          "confirmation-08": 10.0,
+          "confirmation-09": 0.0,
+          "confirmation-10": 1.0000000000000002,
+          "confirmation-11": -7.000000000000001,
+          "confirmation-12": 4.000000000000001,
+          "confirmation-13": 3.0000000000000004,
+          "confirmation-14": -1.0000000000000002,
+          "confirmation-15": 1.0000000000000002,
+          "confirmation-16": 3.0
+        },
+        "unit": {
+          "ranking-01": 77.0,
+          "ranking-02": 70.0,
+          "ranking-03": 15.999999999999998,
+          "ranking-04": 78.99999999999999,
+          "ranking-05": 72.0,
+          "ranking-06": 53.0,
+          "ranking-07": 63.0,
+          "ranking-08": 82.0,
+          "confirmation-01": 15.999999999999998,
+          "confirmation-02": 13.0,
+          "confirmation-03": 80.0,
+          "confirmation-04": 68.0,
+          "confirmation-05": 78.0,
+          "confirmation-06": 81.0,
+          "confirmation-07": 38.0,
+          "confirmation-08": 72.0,
+          "confirmation-09": 24.0,
+          "confirmation-10": 26.0,
+          "confirmation-11": 69.0,
+          "confirmation-12": 80.0,
+          "confirmation-13": 16.0,
+          "confirmation-14": 47.0,
+          "confirmation-15": 76.0,
+          "confirmation-16": 65.99999999999999
+        },
+        "half_selected": {
+          "ranking-01": 1.9999999999999998,
+          "ranking-02": 0.9999999999999996,
+          "ranking-03": 12.000000000000002,
+          "ranking-04": 1.9999999999999998,
+          "ranking-05": 6.999999999999999,
+          "ranking-06": 9.0,
+          "ranking-07": 2.0000000000000004,
+          "ranking-08": 47.0,
+          "confirmation-01": 2.0000000000000004,
+          "confirmation-02": 0.0,
+          "confirmation-03": 1.0000000000000002,
+          "confirmation-04": 7.999999999999999,
+          "confirmation-05": -1.9999999999999998,
+          "confirmation-06": 0.0,
+          "confirmation-07": 1.9999999999999998,
+          "confirmation-08": 10.0,
+          "confirmation-09": 0.0,
+          "confirmation-10": 1.0000000000000002,
+          "confirmation-11": -7.000000000000001,
+          "confirmation-12": 4.000000000000001,
+          "confirmation-13": 3.0000000000000004,
+          "confirmation-14": -1.0000000000000002,
+          "confirmation-15": 1.0000000000000002,
+          "confirmation-16": 3.0
+        },
+        "selected": {
+          "ranking-01": 77.0,
+          "ranking-02": 70.0,
+          "ranking-03": 15.999999999999998,
+          "ranking-04": 78.99999999999999,
+          "ranking-05": 72.0,
+          "ranking-06": 53.0,
+          "ranking-07": 63.0,
+          "ranking-08": 82.0,
+          "confirmation-01": 15.999999999999998,
+          "confirmation-02": 13.0,
+          "confirmation-03": 80.0,
+          "confirmation-04": 68.0,
+          "confirmation-05": 78.0,
+          "confirmation-06": 81.0,
+          "confirmation-07": 38.0,
+          "confirmation-08": 72.0,
+          "confirmation-09": 24.0,
+          "confirmation-10": 26.0,
+          "confirmation-11": 69.0,
+          "confirmation-12": 80.0,
+          "confirmation-13": 16.0,
+          "confirmation-14": 47.0,
+          "confirmation-15": 76.0,
+          "confirmation-16": 65.99999999999999
+        }
+      },
+      "panel_gains": {
+        "half_unit": {
+          "ranking": 10.25,
+          "confirmation": 1.5625
+        },
+        "unit": {
+          "ranking": 64.0,
+          "confirmation": 53.125
+        },
+        "half_selected": {
+          "ranking": 10.25,
+          "confirmation": 1.5625
+        },
+        "selected": {
+          "ranking": 64.0,
+          "confirmation": 53.125
+        }
+      },
+      "scenes": {
+        "ranking": [
+          "ranking-01",
+          "ranking-02",
+          "ranking-03",
+          "ranking-04",
+          "ranking-05",
+          "ranking-06",
+          "ranking-07",
+          "ranking-08"
+        ],
+        "confirmation": [
+          "confirmation-01",
+          "confirmation-02",
+          "confirmation-03",
+          "confirmation-04",
+          "confirmation-05",
+          "confirmation-06",
+          "confirmation-07",
+          "confirmation-08",
+          "confirmation-09",
+          "confirmation-10",
+          "confirmation-11",
+          "confirmation-12",
+          "confirmation-13",
+          "confirmation-14",
+          "confirmation-15",
+          "confirmation-16"
+        ]
+      },
+      "visibility": {
+        "protocol": {
+          "clear_threshold": 0.75,
+          "scope": "Secondary descriptive measurements from the same frozen scenes and judge. Keep every missing score unmeasured.",
+          "transition": "Count scenes crossing the judge's existing clear-effect threshold from OFF to ON. Report the change from half to full strength without retuning the slider."
+        },
+        "clear": {
+          "half_unit": {
+            "ranking": {
+              "total": 8,
+              "measured": 8,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.1575
+            },
+            "confirmation": {
+              "total": 16,
+              "measured": 16,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.066875
+            },
+            "all": {
+              "total": 24,
+              "measured": 24,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.09708333333333334
+            }
+          },
+          "unit": {
+            "ranking": {
+              "total": 8,
+              "measured": 8,
+              "off_clear": 0,
+              "on_clear": 5,
+              "became_clear": 5,
+              "lost_clear": 0,
+              "mean_on": 0.6950000000000001
+            },
+            "confirmation": {
+              "total": 16,
+              "measured": 16,
+              "off_clear": 0,
+              "on_clear": 8,
+              "became_clear": 8,
+              "lost_clear": 0,
+              "mean_on": 0.5825
+            },
+            "all": {
+              "total": 24,
+              "measured": 24,
+              "off_clear": 0,
+              "on_clear": 13,
+              "became_clear": 13,
+              "lost_clear": 0,
+              "mean_on": 0.62
+            }
+          },
+          "half_selected": {
+            "ranking": {
+              "total": 8,
+              "measured": 8,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.1575
+            },
+            "confirmation": {
+              "total": 16,
+              "measured": 16,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.066875
+            },
+            "all": {
+              "total": 24,
+              "measured": 24,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.09708333333333334
+            }
+          },
+          "selected": {
+            "ranking": {
+              "total": 8,
+              "measured": 8,
+              "off_clear": 0,
+              "on_clear": 5,
+              "became_clear": 5,
+              "lost_clear": 0,
+              "mean_on": 0.6950000000000001
+            },
+            "confirmation": {
+              "total": 16,
+              "measured": 16,
+              "off_clear": 0,
+              "on_clear": 8,
+              "became_clear": 8,
+              "lost_clear": 0,
+              "mean_on": 0.5825
+            },
+            "all": {
+              "total": 24,
+              "measured": 24,
+              "off_clear": 0,
+              "on_clear": 13,
+              "became_clear": 13,
+              "lost_clear": 0,
+              "mean_on": 0.62
+            }
+          }
+        },
+        "half_to_full": {
+          "selected": {
+            "ranking": {
+              "measured": 8,
+              "total": 8,
+              "stronger": 8,
+              "unchanged": 0,
+              "weaker": 0,
+              "mean_points": 53.75
+            },
+            "confirmation": {
+              "measured": 16,
+              "total": 16,
+              "stronger": 16,
+              "unchanged": 0,
+              "weaker": 0,
+              "mean_points": 51.5625
+            },
+            "all": {
+              "measured": 24,
+              "total": 24,
+              "stronger": 24,
+              "unchanged": 0,
+              "weaker": 0,
+              "mean_points": 52.291666666666664
+            }
+          },
+          "unit": {
+            "ranking": {
+              "measured": 8,
+              "total": 8,
+              "stronger": 8,
+              "unchanged": 0,
+              "weaker": 0,
+              "mean_points": 53.75
+            },
+            "confirmation": {
+              "measured": 16,
+              "total": 16,
+              "stronger": 16,
+              "unchanged": 0,
+              "weaker": 0,
+              "mean_points": 51.5625
+            },
+            "all": {
+              "measured": 24,
+              "total": 24,
+              "stronger": 24,
+              "unchanged": 0,
+              "weaker": 0,
+              "mean_points": 52.291666666666664
+            }
+          }
+        }
+      },
+      "fit_elapsed_seconds": 1405.22,
+      "fit_start_unix": 1796567549.4930205,
+      "fit_end_unix": 1796568954.7110438,
+      "job": "5969cb54-619d-4504-99ef-1020f2b616f8",
+      "raw": "RAW",
+      "raw_sha256": "a06ee0f3070daf4a61d96c69cabf1a56f36a5e24f3872f9f70d33babed1c3499",
+      "updates": 448,
+      "inputs": "1a68804844620e1fafea5f13fb5ccaa46b05f9696667e8b7d4ad91fff6d03bb3",
+      "provider": {
+        "provider": "TrainingReader",
+        "settings": "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a"
+      },
+      "gpu": 0,
+      "rates": {
+        "g": 0.003,
+        "d": 0.009,
+        "particle": 0.03
+      },
+      "alpha": 1.0,
+      "sigma": 0.18089521659353536,
+      "qualification": {
+        "status": "failed",
+        "message": "The selected strength did not pass the held-out checks."
+      },
+      "geometry": {
+        "branch_width": 96,
+        "condition": "target-neutral",
+        "coordinate_mode": "edit-quadratic",
+        "critic": "per-site-quadratic",
+        "critic_width": 16,
+        "feature_scale": 0.25582446867499625,
+        "field_gain": "one-learned-scalar",
+        "generator": "shared-caption-displacement",
+        "hidden_layers": 0,
+        "particles": 256,
+        "per_position": true,
+        "rank": 16,
+        "response_scale": 1.0,
+        "sigma_rule": "training-edit-rms",
+        "spatial_mask": false,
+        "spectral_norm": true,
+        "training_edit_rms": 0.18089521659353536
+      },
+      "train_receipt": "2fd1e0b6f4eacfebf9c180083e3fe14c37aea65d06fec6680c3bd6acbbbc65ff",
+      "dose_receipt": "77c7663c08958c99955057bd2db960866d7174ea30ff5f544d9ad4153e979034"
+    }
+  },
+  "pairs": {
+    "base / scalar-2x": {
+      "half_unit": {
+        "measured": 24,
+        "total": 24,
+        "difference": -0.5833333333333334,
+        "improved": 5,
+        "panel": {
+          "ranking": -1.25,
+          "confirmation": -0.25
+        }
+      },
+      "unit": {
+        "measured": 24,
+        "total": 24,
+        "difference": -46.083333333333336,
+        "improved": 0,
+        "panel": {
+          "ranking": -48.62499999999999,
+          "confirmation": -44.8125
+        }
+      },
+      "half_selected": {
+        "measured": 24,
+        "total": 24,
+        "difference": 5.291666666666666,
+        "improved": 14,
+        "panel": {
+          "ranking": 13.374999999999998,
+          "confirmation": 1.25
+        }
+      },
+      "selected": {
+        "measured": 24,
+        "total": 24,
+        "difference": 34.166666666666664,
+        "improved": 19,
+        "panel": {
+          "ranking": 37.375,
+          "confirmation": 32.5625
+        },
+        "interval": [
+          20.541666666666664,
+          47.708333333333336
+        ]
+      }
+    },
+    "base / scalar-4x": {
+      "half_unit": {
+        "measured": 24,
+        "total": 24,
+        "difference": -4.333333333333333,
+        "improved": 7,
+        "panel": {
+          "ranking": -9.75,
+          "confirmation": -1.625
+        }
+      },
+      "unit": {
+        "measured": 24,
+        "total": 24,
+        "difference": -54.125,
+        "improved": 1,
+        "panel": {
+          "ranking": -58.875,
+          "confirmation": -51.75
+        }
+      },
+      "half_selected": {
+        "measured": 24,
+        "total": 24,
+        "difference": 0.9583333333333327,
+        "improved": 10,
+        "panel": {
+          "ranking": 3.4999999999999982,
+          "confirmation": -0.3125
+        }
+      },
+      "selected": {
+        "measured": 24,
+        "total": 24,
+        "difference": -2.2500000000000004,
+        "improved": 11,
+        "panel": {
+          "ranking": -0.1250000000000009,
+          "confirmation": -3.312500000000001
+        },
+        "interval": [
+          -16.75,
+          11.166666666666664
+        ]
+      }
+    },
+    "scalar-2x / base": {
+      "half_unit": {
+        "measured": 24,
+        "total": 24,
+        "difference": 0.5833333333333334,
+        "improved": 11,
+        "panel": {
+          "ranking": 1.25,
+          "confirmation": 0.25
+        }
+      },
+      "unit": {
+        "measured": 24,
+        "total": 24,
+        "difference": 46.083333333333336,
+        "improved": 23,
+        "panel": {
+          "ranking": 48.62499999999999,
+          "confirmation": 44.8125
+        }
+      },
+      "half_selected": {
+        "measured": 24,
+        "total": 24,
+        "difference": -5.291666666666666,
+        "improved": 4,
+        "panel": {
+          "ranking": -13.374999999999998,
+          "confirmation": -1.25
+        }
+      },
+      "selected": {
+        "measured": 24,
+        "total": 24,
+        "difference": -34.166666666666664,
+        "improved": 3,
+        "panel": {
+          "ranking": -37.375,
+          "confirmation": -32.5625
+        },
+        "interval": [
+          -47.708333333333336,
+          -20.541666666666664
+        ]
+      }
+    },
+    "scalar-2x / scalar-4x": {
+      "half_unit": {
+        "measured": 24,
+        "total": 24,
+        "difference": -3.75,
+        "improved": 7,
+        "panel": {
+          "ranking": -8.5,
+          "confirmation": -1.375
+        }
+      },
+      "unit": {
+        "measured": 24,
+        "total": 24,
+        "difference": -8.041666666666666,
+        "improved": 8,
+        "panel": {
+          "ranking": -10.250000000000004,
+          "confirmation": -6.937499999999998
+        }
+      },
+      "half_selected": {
+        "measured": 24,
+        "total": 24,
+        "difference": -4.333333333333333,
+        "improved": 3,
+        "panel": {
+          "ranking": -9.875,
+          "confirmation": -1.5625000000000002
+        }
+      },
+      "selected": {
+        "measured": 24,
+        "total": 24,
+        "difference": -36.416666666666664,
+        "improved": 4,
+        "panel": {
+          "ranking": -37.5,
+          "confirmation": -35.875
+        },
+        "interval": [
+          -51.041666666666664,
+          -20.958333333333332
+        ]
+      }
+    },
+    "scalar-4x / base": {
+      "half_unit": {
+        "measured": 24,
+        "total": 24,
+        "difference": 4.333333333333333,
+        "improved": 14,
+        "panel": {
+          "ranking": 9.75,
+          "confirmation": 1.625
+        }
+      },
+      "unit": {
+        "measured": 24,
+        "total": 24,
+        "difference": 54.125,
+        "improved": 23,
+        "panel": {
+          "ranking": 58.875,
+          "confirmation": 51.75
+        }
+      },
+      "half_selected": {
+        "measured": 24,
+        "total": 24,
+        "difference": -0.9583333333333327,
+        "improved": 12,
+        "panel": {
+          "ranking": -3.4999999999999982,
+          "confirmation": 0.3125
+        }
+      },
+      "selected": {
+        "measured": 24,
+        "total": 24,
+        "difference": 2.2500000000000004,
+        "improved": 13,
+        "panel": {
+          "ranking": 0.1250000000000009,
+          "confirmation": 3.312500000000001
+        },
+        "interval": [
+          -11.166666666666664,
+          16.75
+        ]
+      }
+    },
+    "scalar-4x / scalar-2x": {
+      "half_unit": {
+        "measured": 24,
+        "total": 24,
+        "difference": 3.75,
+        "improved": 12,
+        "panel": {
+          "ranking": 8.5,
+          "confirmation": 1.375
+        }
+      },
+      "unit": {
+        "measured": 24,
+        "total": 24,
+        "difference": 8.041666666666666,
+        "improved": 14,
+        "panel": {
+          "ranking": 10.250000000000004,
+          "confirmation": 6.937499999999998
+        }
+      },
+      "half_selected": {
+        "measured": 24,
+        "total": 24,
+        "difference": 4.333333333333333,
+        "improved": 15,
+        "panel": {
+          "ranking": 9.875,
+          "confirmation": 1.5625000000000002
+        }
+      },
+      "selected": {
+        "measured": 24,
+        "total": 24,
+        "difference": 36.416666666666664,
+        "improved": 20,
+        "panel": {
+          "ranking": 37.5,
+          "confirmation": 35.875
+        },
+        "interval": [
+          20.958333333333332,
+          51.041666666666664
+        ]
+      }
+    }
+  },
+  "candidates": [
+    [
+      "scalar-4x",
+      false
+    ]
+  ],
+  "training_rate_policy": {
+    "status": "Selected fit measured",
+    "choice": {
+      "factor": 2,
+      "relative_support": 0.20934317874021877,
+      "measured": 320,
+      "total": 320,
+      "threshold": 0.5,
+      "role": "scalar-2x",
+      "inputs_sha256": "1a68804844620e1fafea5f13fb5ccaa46b05f9696667e8b7d4ad91fff6d03bb3",
+      "train_cache": "6c295091f8a0f7ce2283e8eefd4bfc56745da87cd34b5a8778efa6f43d60c996",
+      "training_index_sha256": "dfff27ecbb44a111f3cdc1c941833ac92982a338f8ec6dd10923415727599de9",
+      "known_jobs": {
+        "base": [
+          "aac7225a-9b81-4ed1-af4f-b43e5af5a913"
+        ],
+        "scalar-2x": [
+          "4598a95b-bb99-418e-941a-96d505e8c711"
+        ],
+        "scalar-4x": [
+          "5969cb54-619d-4504-99ef-1020f2b616f8"
+        ]
+      },
+      "at": "2026-12-06T13:54:26.150603+00:00",
+      "protocol": {
+        "vibe": "Prismatic motion echoes, thin cyan and magenta afterimages trailing the moving outlines of the subject",
+        "toy_protocol_sha256": "e56804b0c4dce4f5c39ee021ab977502cee23bb47c7b3ab0dc0167ef768e336c",
+        "comparison": "Choose between the two native grid-free rates using only frozen teacher fields. The selected arm is an existing Studio fit. Record the decision before endpoint evaluation and compare it with the other fixed rate and the paired base.",
+        "implementation_sha256": "9c2565109a0cc04d021bde9d4349cbfce1d60193d2c89f85d8c395bf801541a3"
+      }
+    },
+    "selected_raw": "b2b4f891cc7cb62ae08da721e2b615dc98b550fd1423ceadfa40f7a60e139e99",
+    "comparisons": {
+      "scalar-4x": {
+        "selected_gain": {
+          "measured": 24,
+          "total": 24,
+          "difference": -36.416666666666664,
+          "improved": 4,
+          "panel": {
+            "ranking": -37.5,
+            "confirmation": -35.875
+          },
+          "interval": [
+            -51.041666666666664,
+            -20.958333333333332
+          ]
+        },
+        "unit_gain": {
+          "measured": 24,
+          "total": 24,
+          "difference": -8.041666666666666,
+          "improved": 8,
+          "panel": {
+            "ranking": -10.250000000000004,
+            "confirmation": -6.937499999999998
+          }
+        }
+      },
+      "base": {
+        "selected_gain": {
+          "measured": 24,
+          "total": 24,
+          "difference": -34.166666666666664,
+          "improved": 3,
+          "panel": {
+            "ranking": -37.375,
+            "confirmation": -32.5625
+          },
+          "interval": [
+            -47.708333333333336,
+            -20.541666666666664
+          ]
+        },
+        "unit_gain": {
+          "measured": 24,
+          "total": 24,
+          "difference": 46.083333333333336,
+          "improved": 23,
+          "panel": {
+            "ranking": 48.62499999999999,
+            "confirmation": 44.8125
+          }
+        }
+      }
+    }
+  },
+  "base_fit_overlap_seconds": {
+    "scalar-2x": 1455.3614401817322,
+    "scalar-4x": 1405.218023300171
+  },
+  "native_calibration": {
+    "base": {
+      "search_strength": 2.09375,
+      "calibration_receipt": "cd0f6562fecc1d8b6c08d4ae310af0a29ec16959d833c2411a7781e8737b26d4",
+      "probes": {
+        "0.5": {
+          "score": 0.0008572892965078658,
+          "damaged": [],
+          "receipt": "e130e21c5c2b28817ca42d10063f8e03a613a421600b77f9bf4ff3a7e914369a"
+        },
+        "0.75": {
+          "score": 0.006369411238514765,
+          "damaged": [],
+          "receipt": "3bcf40a91e6025f38cc83451b8894f607f040e575e7f13ebaf630ae19e51b792"
+        },
+        "0.875": {
+          "score": 0.0020266556325635073,
+          "damaged": [],
+          "receipt": "0ac0cb69f7c93866995cec05fbb2364cc8a82eac57a3c00a631df109ac71a72e"
+        },
+        "1.0": {
+          "score": 0.005725000000000001,
+          "damaged": [],
+          "receipt": "ba30dc753b6e830773c643fc47c458ef8871d8140d0c857bf34228f81a1d8673"
+        },
+        "1.0625": {
+          "score": 0.012530588761485238,
+          "damaged": [],
+          "receipt": "bacff5097878592abda12b525399141fe2e33441de4d2ac005416aa40a9377ef"
+        },
+        "1.25": {
+          "score": 0.1726364763763376,
+          "damaged": [],
+          "receipt": "8e3c2f9d45150635cf24e288444c4062e96f352875cd043877585d462c964a09"
+        },
+        "1.34375": {
+          "score": 0.23685486273651898,
+          "damaged": [],
+          "receipt": "a99918563928b0ea05c0418351d34763cc0d2a9fd4459c0921d18e143b0c9b5e"
+        },
+        "1.5": {
+          "score": 0.18942966184912804,
+          "damaged": [],
+          "receipt": "bda0eabe6e81b24590f034f5a2820e04678cdbc29e0d70fbfab7ea3128e2c3d2"
+        },
+        "1.625": {
+          "score": 0.21532393348840467,
+          "damaged": [],
+          "receipt": "0d799af4361634252d7f5127a786250e76d541031660e28c9f8516222567df96"
+        },
+        "1.8125": {
+          "score": 0.4675942178692254,
+          "damaged": [],
+          "receipt": "7724d1f5556f5118cd2eadd5179c4cca03d1b1db8b51c4d29b2ff7f6b8a91307"
+        },
+        "2.0": {
+          "score": 0.5984457614397916,
+          "damaged": [],
+          "receipt": "410cb8f92787a263f9ad8d42505a3d694efbb082d9791dc5277572aeadba1184"
+        },
+        "2.046875": {
+          "score": 0.5340572167301983,
+          "damaged": [],
+          "receipt": "17c0ac02bea730746b400cc031fa1222d16305e600bdf8ef518c89cd6c1afb23"
+        },
+        "2.0703125": {
+          "score": 0.5773504729337149,
+          "damaged": [],
+          "receipt": "0855358f20cf9be8f7a24d7c0119b7de92a75cd14a08e9d0c4c0e79ec65d2015"
+        },
+        "2.09375": {
+          "score": 0.6057298638891135,
+          "damaged": [],
+          "receipt": "2a1359568c81c68db3a992a3cfedb74582008ad7622be8c34b04fa3aad7614fa"
+        },
+        "2.1171875": {
+          "score": 0.5749008126306787,
+          "damaged": [],
+          "receipt": "17ddd3b7231bf9c332d066a10d7242bf98b5de01524810c33bdc57a9f0906425"
+        },
+        "2.140625": {
+          "score": 0.5913583196171895,
+          "damaged": [],
+          "receipt": "dfc61ee5e4298f8ca380f99e32745ea4b6639b4d1dd91a20a532618a27cb0ae9"
+        },
+        "2.1875": {
+          "score": 0.5706997709832495,
+          "damaged": [],
+          "receipt": "1a89a177b7aac8b15a7887c4d8bbe03617957799f1cf6b48cdf3ae1481654b06"
+        },
+        "3.03125": {
+          "score": 0.42799884011070455,
+          "damaged": [],
+          "receipt": "eb588ee85957ff68de0aa163d6fe38584764082f502e79b8b39cfc8c7fff4c7d"
+        }
+      },
+      "nominal_damaged": [],
+      "panels": {
+        "ranking": {
+          "total": 8,
+          "working": 7,
+          "required": 1,
+          "status": "pass"
+        },
+        "confirmation": {
+          "total": 16,
+          "working": 9,
+          "required": 8,
+          "status": "unmeasured"
+        }
+      },
+      "qualification": {
+        "status": "unmeasured",
+        "message": "The held-out effect could not be fully measured."
+      }
+    },
+    "scalar-2x": {
+      "search_strength": 0.7265625,
+      "calibration_receipt": "a8facd951e6a469816f3f61911da9f82e30f6e96d71277d4955445c220504453",
+      "probes": {
+        "0.375": {
+          "score": -0.0030000385940402753,
+          "damaged": [],
+          "receipt": "cd726042c96bbfa7e574c3296820452870be728000391f048429ea997329ab18"
+        },
+        "0.5": {
+          "score": -0.0027499999999999985,
+          "damaged": [],
+          "receipt": "cc8b18466c603de98ed1ced68c7b93044e2fa4d10f050b03ea603f7e147988ae"
+        },
+        "0.5625": {
+          "score": 0.034050000000000004,
+          "damaged": [],
+          "receipt": "ec080b86f861443244ab03f26655c6ae98e8cb668526a242162ac9e2dbcb676a"
+        },
+        "0.65625": {
+          "score": 0.16620558876148525,
+          "damaged": [],
+          "receipt": "fedca4b5fce970aa1c9cb2cdb6c8d98e0c67442320aa70f10b33c1b4e17118a5"
+        },
+        "0.703125": {
+          "score": 0.17573088761485237,
+          "damaged": [],
+          "receipt": "3a1974cdd7a939138e71d2752e2e5dbde5d6124d0409ae03da4d95f1907b2382"
+        },
+        "0.7265625": {
+          "score": 0.25329221640997374,
+          "damaged": [],
+          "receipt": "0e65774e35a722bcc57137660d41c981afbcc88d9d1bc8868070cd8f4e372256"
+        },
+        "0.75": {
+          "score": 0.20868006537468792,
+          "damaged": [],
+          "receipt": "513316d1d13c3b570e5553570a50a1bf0bb24283aca2faef7d83ba8820c4e3b9"
+        },
+        "0.7734375": {
+          "score": null,
+          "damaged": [
+            "search-02"
+          ],
+          "receipt": "5871ec55154e374847322b36d80d754d8c3f3c6b77501e4b23cda313ad7bd5ea"
+        },
+        "0.796875": {
+          "score": null,
+          "damaged": [
+            "search-02"
+          ],
+          "receipt": "7e944cf7febc392531e49049f7aec5212dd1e44e99b4bf7207d9d88b0a2641af"
+        },
+        "0.84375": {
+          "score": null,
+          "damaged": [
+            "search-02"
+          ],
+          "receipt": "bff5b7d149d115627dcff5cf17cf2111b10153af09feb9f08bff7d96bc759fb1"
+        },
+        "0.9375": {
+          "score": null,
+          "damaged": [
+            "search-02"
+          ],
+          "receipt": "62cd2b20a191699e3131d00178e716d74f8d10a5c46461c2800b06ddf231e922"
+        },
+        "1.0": {
+          "score": null,
+          "damaged": [
+            "search-02"
+          ],
+          "receipt": "e746ee73ed98ad2c7fc55d9667ae78444635564cb929ac1e1c33ffbcdeb17f63"
+        },
+        "1.125": {
+          "score": null,
+          "damaged": [
+            "search-02"
+          ],
+          "receipt": "93c03dd805f17d8b3240f70b3ec58c1c6abd48778d180b8856b605d5200cf330"
+        },
+        "1.25": {
+          "score": null,
+          "damaged": [
+            "search-02"
+          ],
+          "receipt": "b7909f9932fdd7c781678c722598546ebf42c9645288d726eccbc954a414e295"
+        },
+        "1.5": {
+          "score": null,
+          "damaged": [
+            "search-02"
+          ],
+          "receipt": "3db13e9bf499f8e51ebe4a79cff377bb88a565b7078ddfdbcebe7fd911ae629f"
+        },
+        "2.0": {
+          "score": null,
+          "damaged": [
+            "search-02",
+            "search-04"
+          ],
+          "receipt": "53dd9e5ebd036c79909ed8614a806e47645e059363cbe5d85e4beb0a9fbeb45d"
+        }
+      },
+      "nominal_damaged": [
+        "search-02"
+      ],
+      "panels": {
+        "ranking": {
+          "total": 8,
+          "working": 2,
+          "required": 1,
+          "status": "pass"
+        },
+        "confirmation": {
+          "total": 16,
+          "working": 2,
+          "required": 8,
+          "status": "fail"
+        }
+      },
+      "qualification": {
+        "status": "failed",
+        "message": "The selected strength did not pass the held-out checks."
+      }
+    },
+    "scalar-4x": {
+      "search_strength": 1.0,
+      "calibration_receipt": "92b58881d79cf306ef7413287526f75f33cfbcc6246bd70df4db699db4b69bcd",
+      "probes": {
+        "0.5": {
+          "score": 0.14619702256262276,
+          "damaged": [],
+          "receipt": "8f004007b875cf76f4eb103f01a701e069d5ccd174687f9459202e8bfac12051"
+        },
+        "0.75": {
+          "score": 0.4580659308947146,
+          "damaged": [],
+          "receipt": "2403e56e7987a7cc23bbab754eb706d5934f1c4a4746df49206ebb7ec85d85e7"
+        },
+        "0.875": {
+          "score": 0.40633830396397197,
+          "damaged": [],
+          "receipt": "ac71f24a66bd792d24021a1659ad75243c809e54907514238380426fa892b126"
+        },
+        "0.9375": {
+          "score": 0.44296720657831967,
+          "damaged": [],
+          "receipt": "61019ab42a2c1a42c0cb317ebdf1bb5a90be8b57347658296dd87cc872f69200"
+        },
+        "0.96875": {
+          "score": 0.4549363616759154,
+          "damaged": [],
+          "receipt": "ee773fa690d7281ad2690a2ebce2f6afcf0428fc18874902e1e781bc9747299d"
+        },
+        "1.0": {
+          "score": 0.45868479699865616,
+          "damaged": [],
+          "receipt": "6d654c506d8957e350e6bb3c6e82c474107242d9e3c09a1b23107477808a001e"
+        },
+        "1.03125": {
+          "score": 0.40136422190153587,
+          "damaged": [],
+          "receipt": "4e37acb4a9af506f16a2afed44be30de0636d9c3cf1f2cd40ba5372d157fa277"
+        },
+        "1.0625": {
+          "score": 0.3427493427109554,
+          "damaged": [],
+          "receipt": "87199f66093341e43bdf7346dc55f60d2873e3180fc91a004233e004e44528a7"
+        },
+        "1.125": {
+          "score": null,
+          "damaged": [
+            "search-02"
+          ],
+          "receipt": "00167eda97f754f0d1ca3860409a1106999ab45e5ee137c68b873e7518ea85ce"
+        },
+        "1.25": {
+          "score": null,
+          "damaged": [
+            "search-01",
+            "search-02",
+            "search-04"
+          ],
+          "receipt": "470159ea85b72bb409f8576cfea74d34d7de580a8e35a7ed8d7d9402e8fd7b98"
+        },
+        "1.5": {
+          "score": null,
+          "damaged": [
+            "search-01",
+            "search-02",
+            "search-04"
+          ],
+          "receipt": "0880f23a43bc81ee34166fb79fcaf54b00a5a34feb9e081fe795601b19f0ff91"
+        },
+        "2.0": {
+          "score": null,
+          "damaged": [
+            "search-01",
+            "search-02",
+            "search-03",
+            "search-04"
+          ],
+          "receipt": "ee9467175dc5cbdac8f81fbb24bca2deb4a25186bd1093f3f4b3d16466d0c500"
+        }
+      },
+      "nominal_damaged": [],
+      "panels": {
+        "ranking": {
+          "total": 8,
+          "working": 2,
+          "required": 1,
+          "status": "fail"
+        },
+        "confirmation": {
+          "total": 16,
+          "working": 4,
+          "required": 8,
+          "status": "fail"
+        }
+      },
+      "qualification": {
+        "status": "failed",
+        "message": "The selected strength did not pass the held-out checks."
+      }
+    }
+  }
+}

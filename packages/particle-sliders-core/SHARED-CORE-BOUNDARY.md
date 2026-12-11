@@ -1,6 +1,6 @@
 # Model-independent Particle Sliders core
 
-Core 0.15.5 is an explicit packaging cohort, based on released ParticleGAN
+Core 0.16.0 is an explicit packaging cohort, based on released ParticleGAN
 0.17.0. Product repositories depend on this core and register or inject their
 native factories. The core never constructs a named pretrained model. For model setup, training
 recipes and generation, use the [product repositories](../../docs/products.md).

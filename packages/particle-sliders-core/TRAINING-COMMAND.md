@@ -132,6 +132,10 @@ A controller run writes `request.json`, canonical `training.json`, `train.log`,
 `progress.json`, `result.json` and the product's `artifacts/` directory. Session
 workers checkpoint every requested interval after successful updates, retaining
 raw model weights, optimizer, RNG and step state through the native checkpoint API.
+A resumed session already at the requested step exports its saved state without
+another update. The session worker publishes its terminal status after export
+and native cleanup succeed. It reports `checkpointed` at an intermediate
+stopping point and `completed` at the recipe's final step.
 Shared session packets retain only a disabled EMA envelope.
 Final completion requires the requested update count and readable checkpoint and
 adapter paths; deeper format validation remains product-owned. Failures and

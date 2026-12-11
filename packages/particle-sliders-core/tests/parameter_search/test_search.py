@@ -402,3 +402,35 @@ def test_denominator_threshold_defaults_to_zero_and_refuses_any_epsilon(tmp_path
     value['min_edit_energy'] = 1e-300
     with pytest.raises(ValueError, match='zero'):
         plan(value)
+
+
+def test_failed_close_keeps_evidence_without_completing_trial(tmp_path, monkeypatch):
+    run = Run(config(), tmp_path)
+    original = run.open_trial
+    closed = []
+
+    def open_trial(*args, **kwargs):
+        trial = original(*args, **kwargs)
+        close = trial.close
+
+        def release():
+            assert trial not in closed
+            closed.append(trial)
+            close()
+            if len(closed) == 2:
+                raise OSError('could not release the final trial')
+
+        trial.close = release
+        return trial
+
+    monkeypatch.setattr(run, 'open_trial', open_trial)
+    with run.lock(), pytest.raises(OSError, match='release the final trial'):
+        run.trial(run.initial[0], 7, 2)
+    row, = read_json(tmp_path / 'progress.json')['trials'].values()
+    assert row['outcome'] == 'failed' and row['failure']['kind'] == 'technical'
+    assert row['latest'] == '2' and row['exports']
+    before = run.progress['attempted_updates']
+    monkeypatch.setattr(run, 'open_trial', original)
+    with run.lock():
+        run.trial(run.initial[0], 7, 2)
+    assert run.progress['attempted_updates'] == before

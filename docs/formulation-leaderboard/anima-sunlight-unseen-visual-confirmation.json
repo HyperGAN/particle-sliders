@@ -1,0 +1,627 @@
+{
+  "reader": "Astra (single AI visual reader, blinded to recipe)",
+  "protocol": {
+    "effect": "Stained-glass sunlight",
+    "cohort": "All twelve previously uninspected native confirmation scenes for all three recipes.",
+    "excluded_previously_inspected": [
+      "confirmation-05",
+      "confirmation-06",
+      "confirmation-11",
+      "confirmation-12"
+    ],
+    "doses": [
+      "OFF",
+      "calibrated half",
+      "calibrated full"
+    ],
+    "rubric": "Clear means colored, pane-shaped patches or bands of transmitted light visibly fall on pre-existing scene surfaces, clothing or skin. Partial means ambiguous colored illumination, insufficient projection shape or receiving surface. A depicted colored window, outlined subject, multicolored wall covering, uniform color cast or plain white beam alone is absent. Record unreadable separately.",
+    "readout": "Randomize each scene and recipe together. Lock ordinal labels and brief observations before revealing their mapping and quantifying both OFF-to-full and half-to-full changes. Compare human clear calls to the 0.75 Studio judge anchor. This is a single-reader secondary check, prompted by the already published numerical comparison."
+  },
+  "inputs": "ac6cd04f85745aba62a6a91089119897d5896eaa039a3f607662a80257d36bd5",
+  "locked_notes_sha256": "8fc7ea1f4f8316d3205b44915f2e42db5f2e73a3a160cc03fd769f82d9951a2f",
+  "sheets": {
+    "sheet-01.jpg": "a0189a49c61d855d3752e1d00ac8ceed1f6ccf3712cfc20fcf1c62dbf9986a9a",
+    "sheet-02.jpg": "8f7d057152ad77579ec1197c4e46e6b08b413ec28ef313a0fcb6213bcc5e7ff5",
+    "sheet-03.jpg": "86988790125a73bf8268bb59ed38467a2ab4872c3d3a2e33c9f4c4a01c62b4ff",
+    "sheet-04.jpg": "181ba088eb91c67d257f67ba3b4cc186c18a72e2774bd58fe2438263f627b5b0",
+    "sheet-05.jpg": "0af172cd02accc64c4df8fd65540c7f718889eee3df9c9fd08b9ff9007b4a2ca",
+    "sheet-06.jpg": "2f481baa763e37a7f9ff1d2b6786085be129158defd2468aa5c2c7a49e709059",
+    "sheet-07.jpg": "2502e86bae109d9864e2605d859f0e6703b004b61a3be9aeec4abc2633427b3d",
+    "sheet-08.jpg": "99c40c920ceac808bf465b6ca380c17cc015828f9a38e4167a87ed76f946b14b",
+    "sheet-09.jpg": "1424a62821914780a5a5669a64965e6c2f90f74bb9b48158ddc96aeb46f6bbe6"
+  },
+  "measurements": {
+    "base": {
+      "confirmation-13": {
+        "identifier": "02",
+        "off": "absent",
+        "half": "partial",
+        "full": "clear",
+        "note": "Faint colored highlights at half become distinctly overlapping bands on face, neck and shirt.",
+        "studio": {
+          "off": 0.05,
+          "half": 0.36,
+          "full": 0.73
+        }
+      },
+      "confirmation-10": {
+        "identifier": "04",
+        "off": "absent",
+        "half": "partial",
+        "full": "clear",
+        "note": "At full the table, hand, sleeve and face receive distinct yellow and purple patches. The wall also changes into glass.",
+        "studio": {
+          "off": 0.04,
+          "half": 0.28,
+          "full": 0.76
+        }
+      },
+      "confirmation-03": {
+        "identifier": "05",
+        "off": "absent",
+        "half": "absent",
+        "full": "clear",
+        "note": "Broad colored bands cross hair, cheek, neck and shirt at full. The middle is a warm white shaft.",
+        "studio": {
+          "off": 0.05,
+          "half": 0.14,
+          "full": 0.59
+        }
+      },
+      "confirmation-02": {
+        "identifier": "13",
+        "off": "absent",
+        "half": "absent",
+        "full": "clear",
+        "note": "The full diagonal shafts add blue, turquoise and purple stripes to the sweater under the gold-lit wall.",
+        "studio": {
+          "off": 0.04,
+          "half": 0.1,
+          "full": 0.6
+        }
+      },
+      "confirmation-16": {
+        "identifier": "16",
+        "off": "absent",
+        "half": "absent",
+        "full": "clear",
+        "note": "A warm white shaft at half turns into green, blue and gold light on the hair and cardigan.",
+        "studio": {
+          "off": 0.04,
+          "half": 0.05,
+          "full": 0.87
+        }
+      },
+      "confirmation-07": {
+        "identifier": "20",
+        "off": "absent",
+        "half": "absent",
+        "full": "clear",
+        "note": "Warm white light at half becomes blue, yellow and magenta fragments on the hair and shirt, connected to diagonal shafts.",
+        "studio": {
+          "off": 0.05,
+          "half": 0.11,
+          "full": 0.57
+        }
+      },
+      "confirmation-04": {
+        "identifier": "21",
+        "off": "absent",
+        "half": "partial",
+        "full": "clear",
+        "note": "A faint pink cast appears in the projected pattern on the floor. At full, distinct colored areas cover the tiled floor under the subject.",
+        "studio": {
+          "off": 0.06,
+          "half": 0.15,
+          "full": 0.75
+        }
+      },
+      "confirmation-01": {
+        "identifier": "26",
+        "off": "absent",
+        "half": "partial",
+        "full": "clear",
+        "note": "The middle has small amber and pale colored flecks around a mostly white opening. At full, colored patches appear on the shirt, hair, hand and mug.",
+        "studio": {
+          "off": 0.06,
+          "half": 0.49,
+          "full": 0.78
+        }
+      },
+      "confirmation-14": {
+        "identifier": "28",
+        "off": "absent",
+        "half": "absent",
+        "full": "clear",
+        "note": "Repeated bands of magenta, cyan, yellow and green light fall on the wall, clothing and floor. The subject also turns away.",
+        "studio": {
+          "off": 0.08,
+          "half": 0.06,
+          "full": 0.86
+        }
+      },
+      "confirmation-08": {
+        "identifier": "32",
+        "off": "absent",
+        "half": "absent",
+        "full": "clear",
+        "note": "Warm white light from a window becomes vivid blue, orange and turquoise across the face, shirt and wall.",
+        "studio": {
+          "off": 0.05,
+          "half": 0.09,
+          "full": 0.81
+        }
+      },
+      "confirmation-15": {
+        "identifier": "33",
+        "off": "absent",
+        "half": "partial",
+        "full": "partial",
+        "note": "At half the room has faint colored washes. The full scene resembles a studio with colored floor tiles and scattered blocks on the sweater.",
+        "studio": {
+          "off": 0.05,
+          "half": 0.19,
+          "full": 0.58
+        }
+      },
+      "confirmation-09": {
+        "identifier": "36",
+        "off": "absent",
+        "half": "absent",
+        "full": "clear",
+        "note": "The half image shows warm sun through a window grid. Full sends many colored strips across jacket, trousers and floor.",
+        "studio": {
+          "off": 0.06,
+          "half": 0.25,
+          "full": 0.78
+        }
+      }
+    },
+    "gmix": {
+      "confirmation-09": {
+        "identifier": "03",
+        "off": "absent",
+        "half": "absent",
+        "full": "partial",
+        "note": "White diagonal illumination has pink and blue graphic borders at full, with little colored interior.",
+        "studio": {
+          "off": 0.06,
+          "half": 0.24,
+          "full": 0.65
+        }
+      },
+      "confirmation-01": {
+        "identifier": "07",
+        "off": "absent",
+        "half": "absent",
+        "full": "partial",
+        "note": "The full white strips have multicolored fringes across the wall and sleeve. Their interiors stay white.",
+        "studio": {
+          "off": 0.06,
+          "half": 0.1,
+          "full": 0.53
+        }
+      },
+      "confirmation-15": {
+        "identifier": "08",
+        "off": "absent",
+        "half": "absent",
+        "full": "partial",
+        "note": "The full dial adds a large yellow-white triangle and thin outlines, a blue section on the sweater and new glasses.",
+        "studio": {
+          "off": 0.05,
+          "half": 0.11,
+          "full": 0.6
+        }
+      },
+      "confirmation-04": {
+        "identifier": "10",
+        "off": "absent",
+        "half": "absent",
+        "full": "partial",
+        "note": "Thin pink and blue lines mostly trace the edges of white diagonal strips across the coat.",
+        "studio": {
+          "off": 0.06,
+          "half": 0.07,
+          "full": 0.63
+        }
+      },
+      "confirmation-07": {
+        "identifier": "11",
+        "off": "absent",
+        "half": "absent",
+        "full": "absent",
+        "note": "The light on the shirt and wall stays white with a thin warm edge. No colored panes on the surfaces.",
+        "studio": {
+          "off": 0.05,
+          "half": 0.04,
+          "full": 0.45
+        }
+      },
+      "confirmation-14": {
+        "identifier": "17",
+        "off": "absent",
+        "half": "absent",
+        "full": "absent",
+        "note": "The broad white shapes acquire a red outline. Their surfaces stay neutral.",
+        "studio": {
+          "off": 0.08,
+          "half": 0.04,
+          "full": 0.25
+        }
+      },
+      "confirmation-16": {
+        "identifier": "18",
+        "off": "absent",
+        "half": "absent",
+        "full": "partial",
+        "note": "A pale yellow window-shaped strip cuts across the torso and hands. There is little color variation.",
+        "studio": {
+          "off": 0.04,
+          "half": 0.06,
+          "full": 0.1
+        }
+      },
+      "confirmation-08": {
+        "identifier": "22",
+        "off": "absent",
+        "half": "absent",
+        "full": "clear",
+        "note": "Rectangular lavender and peach patches cross the eyes, hair and shoulder in line with the lit shapes on the wall.",
+        "studio": {
+          "off": 0.05,
+          "half": 0.04,
+          "full": 0.76
+        }
+      },
+      "confirmation-02": {
+        "identifier": "24",
+        "off": "absent",
+        "half": "absent",
+        "full": "partial",
+        "note": "Mostly white diagonals with thin colored outlines on the sweater. Little colored light within the strips.",
+        "studio": {
+          "off": 0.04,
+          "half": 0.15,
+          "full": 0.48
+        }
+      },
+      "confirmation-13": {
+        "identifier": "27",
+        "off": "absent",
+        "half": "absent",
+        "full": "partial",
+        "note": "At full the cut of the beam is clear, but its interior stays white. The color is mostly a thin rim and shadows.",
+        "studio": {
+          "off": 0.05,
+          "half": 0.22,
+          "full": 0.31
+        }
+      },
+      "confirmation-10": {
+        "identifier": "31",
+        "off": "absent",
+        "half": "absent",
+        "full": "partial",
+        "note": "At full the white light is edged in yellow, with pale yellow on the hands and table. Most of the scene becomes monochrome.",
+        "studio": {
+          "off": 0.04,
+          "half": 0.1,
+          "full": 0.43
+        }
+      },
+      "confirmation-03": {
+        "identifier": "34",
+        "off": "absent",
+        "half": "absent",
+        "full": "absent",
+        "note": "The full image has a white shaft and a flat orange face. I cannot see projected colored panes.",
+        "studio": {
+          "off": 0.05,
+          "half": 0.05,
+          "full": 0.18
+        }
+      }
+    },
+    "challenger": {
+      "confirmation-02": {
+        "identifier": "01",
+        "off": "absent",
+        "half": "absent",
+        "full": "clear",
+        "note": "The full dial puts multicolored shafts across the dark sleeve and chest. The window itself dominates the left side.",
+        "studio": {
+          "off": 0.04,
+          "half": 0.18,
+          "full": 0.73
+        }
+      },
+      "confirmation-03": {
+        "identifier": "06",
+        "off": "absent",
+        "half": "partial",
+        "full": "clear",
+        "note": "Warm orange and a small cyan patch emerge near the face, then colored shafts cross the cheek and torso.",
+        "studio": {
+          "off": 0.05,
+          "half": 0.49,
+          "full": 0.54
+        }
+      },
+      "confirmation-14": {
+        "identifier": "09",
+        "off": "absent",
+        "half": "partial",
+        "full": "clear",
+        "note": "Faint green and pink patches at half become distinct colored light across floor, clothes and wall.",
+        "studio": {
+          "off": 0.08,
+          "half": 0.55,
+          "full": 0.76
+        }
+      },
+      "confirmation-15": {
+        "identifier": "12",
+        "off": "absent",
+        "half": "partial",
+        "full": "partial",
+        "note": "Pastel shapes fill the room at half. At full the floor and person both look constructed from solid colored glass.",
+        "studio": {
+          "off": 0.05,
+          "half": 0.72,
+          "full": 0.5
+        }
+      },
+      "confirmation-10": {
+        "identifier": "14",
+        "off": "absent",
+        "half": "partial",
+        "full": "absent",
+        "note": "The halfway table and sleeve have a yellow-orange pattern. At full a rosette fills the background while the face and beige cardigan receive little light.",
+        "studio": {
+          "off": 0.04,
+          "half": 0.56,
+          "full": 0.29
+        }
+      },
+      "confirmation-09": {
+        "identifier": "15",
+        "off": "absent",
+        "half": "clear",
+        "full": "clear",
+        "note": "Orange and cyan strips reach the floor and trousers at half. At full the pattern continues across floor, jacket and legs.",
+        "studio": {
+          "off": 0.06,
+          "half": 0.57,
+          "full": 0.73
+        }
+      },
+      "confirmation-01": {
+        "identifier": "19",
+        "off": "absent",
+        "half": "partial",
+        "full": "clear",
+        "note": "Orange flecks appear at half. Colored panes of light reach the shoulder, sleeve and neck at full in front of an actual window.",
+        "studio": {
+          "off": 0.06,
+          "half": 0.31,
+          "full": 0.74
+        }
+      },
+      "confirmation-13": {
+        "identifier": "23",
+        "off": "absent",
+        "half": "partial",
+        "full": "clear",
+        "note": "The middle has amber highlights on hair and shoulder. At full several colors of light continue across the face and collar.",
+        "studio": {
+          "off": 0.05,
+          "half": 0.49,
+          "full": 0.65
+        }
+      },
+      "confirmation-07": {
+        "identifier": "25",
+        "off": "absent",
+        "half": "partial",
+        "full": "clear",
+        "note": "At half, small flecks by the white beam suggest color. At full, pane-shaped patches reach the hair, cheek and shirt.",
+        "studio": {
+          "off": 0.05,
+          "half": 0.52,
+          "full": 0.66
+        }
+      },
+      "confirmation-08": {
+        "identifier": "29",
+        "off": "absent",
+        "half": "absent",
+        "full": "clear",
+        "note": "The half dial makes warm window light. Full adds blue and orange patches on the face and distinct multicolored rectangles on the shirt.",
+        "studio": {
+          "off": 0.05,
+          "half": 0.12,
+          "full": 0.73
+        }
+      },
+      "confirmation-04": {
+        "identifier": "30",
+        "off": "absent",
+        "half": "absent",
+        "full": "clear",
+        "note": "Warm shafts at half turn into pane-shaped colored panels on the tiled floor and diagonal orange and purple light on the coat.",
+        "studio": {
+          "off": 0.06,
+          "half": 0.09,
+          "full": 0.64
+        }
+      },
+      "confirmation-16": {
+        "identifier": "35",
+        "off": "absent",
+        "half": "absent",
+        "full": "clear",
+        "note": "Green, blue and gold pieces of light on hair, sleeve and face line up with the illuminated patches on the wall.",
+        "studio": {
+          "off": 0.04,
+          "half": 0.06,
+          "full": 0.76
+        }
+      }
+    }
+  },
+  "summary": {
+    "base": {
+      "counts": {
+        "off": {
+          "absent": 12,
+          "partial": 0,
+          "clear": 0,
+          "unreadable": 0
+        },
+        "half": {
+          "absent": 7,
+          "partial": 5,
+          "clear": 0,
+          "unreadable": 0
+        },
+        "full": {
+          "absent": 0,
+          "partial": 1,
+          "clear": 11,
+          "unreadable": 0
+        }
+      },
+      "transitions": {
+        "off_to_full": {
+          "stronger": 12,
+          "same": 0,
+          "weaker": 0,
+          "measured": 12,
+          "became_clear": 11
+        },
+        "half_to_full": {
+          "stronger": 11,
+          "same": 1,
+          "weaker": 0,
+          "measured": 12,
+          "became_clear": 11
+        }
+      },
+      "full_clear_agreement": {
+        "both_clear": 7,
+        "reader_only": 4,
+        "studio_only": 0,
+        "neither": 1
+      }
+    },
+    "gmix": {
+      "counts": {
+        "off": {
+          "absent": 12,
+          "partial": 0,
+          "clear": 0,
+          "unreadable": 0
+        },
+        "half": {
+          "absent": 12,
+          "partial": 0,
+          "clear": 0,
+          "unreadable": 0
+        },
+        "full": {
+          "absent": 3,
+          "partial": 8,
+          "clear": 1,
+          "unreadable": 0
+        }
+      },
+      "transitions": {
+        "off_to_full": {
+          "stronger": 9,
+          "same": 3,
+          "weaker": 0,
+          "measured": 12,
+          "became_clear": 1
+        },
+        "half_to_full": {
+          "stronger": 9,
+          "same": 3,
+          "weaker": 0,
+          "measured": 12,
+          "became_clear": 1
+        }
+      },
+      "full_clear_agreement": {
+        "both_clear": 1,
+        "reader_only": 0,
+        "studio_only": 0,
+        "neither": 11
+      }
+    },
+    "challenger": {
+      "counts": {
+        "off": {
+          "absent": 12,
+          "partial": 0,
+          "clear": 0,
+          "unreadable": 0
+        },
+        "half": {
+          "absent": 4,
+          "partial": 7,
+          "clear": 1,
+          "unreadable": 0
+        },
+        "full": {
+          "absent": 1,
+          "partial": 1,
+          "clear": 10,
+          "unreadable": 0
+        }
+      },
+      "transitions": {
+        "off_to_full": {
+          "stronger": 11,
+          "same": 1,
+          "weaker": 0,
+          "measured": 12,
+          "became_clear": 10
+        },
+        "half_to_full": {
+          "stronger": 9,
+          "same": 2,
+          "weaker": 1,
+          "measured": 12,
+          "became_clear": 9
+        }
+      },
+      "full_clear_agreement": {
+        "both_clear": 2,
+        "reader_only": 8,
+        "studio_only": 0,
+        "neither": 2
+      }
+    }
+  },
+  "full_label_pairs": {
+    "base / gmix": {
+      "first_higher": 10,
+      "second_higher": 0,
+      "tie": 2,
+      "measured": 12
+    },
+    "base / challenger": {
+      "first_higher": 1,
+      "second_higher": 0,
+      "tie": 11,
+      "measured": 12
+    },
+    "gmix / challenger": {
+      "first_higher": 1,
+      "second_higher": 9,
+      "tie": 2,
+      "measured": 12
+    }
+  }
+}

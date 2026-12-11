@@ -1,0 +1,393 @@
+{
+  "protocol": {
+    "primary": "located-effect-transition-v2",
+    "seeds": [
+      46301,
+      46411
+    ],
+    "cells": [
+      "intact",
+      "exact",
+      "true-location",
+      "true-gain",
+      "gain-inside",
+      "true-direction",
+      "shuffled-mask",
+      "random-direction"
+    ],
+    "grid": [
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0,
+      10.0
+    ],
+    "recipe": "factor-linear",
+    "effect": "quadrant",
+    "neon": "c91d23e85f930a3626b4d91e09895e092120c9880dd12de56e89ea81251c5ae1",
+    "rules": "Intact and mask shuffle must exactly replay; true teacher >=99.99. True direction replacement preserves the learned per-scene displacement norms. True-gain uses true physical mask scale and caption norm with learned unit direction at d=1; gain-inside moves the same mask scale into caption. Forward dials selected solely on calibration where indicated. No oracle is a deployable generator.",
+    "source": {
+      "native_edit_components.py": "6704421562ed1b081866467d33cd45fdb2768f37056258886b1515c16c3673f3",
+      "effect_trials.py": "d49e4839bb9f71a2aee591e97fd4e844643843ec24c02117963e417bd61ec20e",
+      "located_score.py": "f0e3007c3f56ec364fc25ba88c343ca514b3cb5323c59b3aeb6f7be1fa44b9b3",
+      "toy.py": "17f6a3a7f7b4336a7588281a45523d3a89b39f36270059b3ff2e26e179293f70"
+    }
+  },
+  "neon": {
+    "model": "google/gemini-4-neon",
+    "question_sha256": "a6a25c545b4971a90a5df2ce696ab484f0c0391b7b4c49d6170abf247519b7e9",
+    "request_id": "chatcmpl-50d8ab66-901e-464e-a792-82c6920f4c5b",
+    "reported_model": "google/gemini-4-neon",
+    "finish_reason": "stop",
+    "answer_sha256": "c91d23e85f930a3626b4d91e09895e092120c9880dd12de56e89ea81251c5ae1"
+  },
+  "backbones": {
+    "46301": {
+      "replay": {
+        "seed": 46301,
+        "raw": "2740260858e855083b22ffc28f777b471baac670dade1d35e6be7cc1acb48762",
+        "receipt": "f7a08c558bdd85d1bfd9f0a65dac9bb5a46ae80addba2b94e5ec1b72e3b3d2f2",
+        "diagnostic": true,
+        "physical_mask_scale": 1.9634461662492757,
+        "calibration": {
+          "true-location": {
+            "0.25": 19.484791785781468,
+            "0.5": 37.69742157129788,
+            "0.75": 53.820132778644194,
+            "1.0": 62.83483958099821,
+            "1.25": 62.86250831025602,
+            "1.5": 57.29044559507989,
+            "2.0": 39.95287799901848,
+            "2.5": 26.906985215204713,
+            "3.0": 17.745478967240068,
+            "4.0": 7.4465477337766695,
+            "5.0": 2.876459989801421,
+            "6.0": 1.480120419284685,
+            "7.0": 0.8694522761984105,
+            "8.0": 0.5681319229502797,
+            "9.0": 0.3005472950448711,
+            "10.0": 0.17799997317398464
+          },
+          "true-direction": {
+            "0.25": 5.696948261104927,
+            "0.5": 10.31502910820181,
+            "0.75": 14.504163740164202,
+            "1.0": 17.811007514093934,
+            "1.25": 20.991360178560964,
+            "1.5": 23.91042253494148,
+            "2.0": 27.87274338311625,
+            "2.5": 30.73756501790327,
+            "3.0": 32.709117372326915,
+            "4.0": 32.29294946669034,
+            "5.0": 28.75747529914156,
+            "6.0": 23.947470348034173,
+            "7.0": 19.22143914579311,
+            "8.0": 15.460668289064404,
+            "9.0": 12.111784403919032,
+            "10.0": 9.508188276928985
+          },
+          "random-direction": {
+            "0.25": 2.899374348139524,
+            "0.5": 4.710017350836678,
+            "0.75": 6.862631926817317,
+            "1.0": 8.583083170172035,
+            "1.25": 10.256281692133616,
+            "1.5": 11.882226838784064,
+            "2.0": 14.43509016788422,
+            "2.5": 16.624623255273825,
+            "3.0": 18.252310301302238,
+            "4.0": 20.064621401303228,
+            "5.0": 21.41394385920542,
+            "6.0": 21.43337786882253,
+            "7.0": 20.868220711752187,
+            "8.0": 19.74961662633614,
+            "9.0": 18.527567636997755,
+            "10.0": 17.087241050874376
+          }
+        },
+        "dials": {
+          "intact": 2.5,
+          "exact": 1.0,
+          "true-location": 1.25,
+          "true-gain": 1.0,
+          "gain-inside": 1.0,
+          "true-direction": 3.0,
+          "shuffled-mask": 2.5,
+          "random-direction": 6.0
+        },
+        "heldout": {
+          "intact": {
+            "score": 29.99795709264005,
+            "half_inside": 0.5363929754706872,
+            "full_inside": 0.5290001154479105,
+            "full_spill": 0.4066143460402706,
+            "in_region": 0.4201392345291569,
+            "cosine": 0.5817660693431488,
+            "norm_ratio": 1.0456346862077923
+          },
+          "exact": {
+            "score": 100.0,
+            "half_inside": 1.0,
+            "full_inside": 1.0,
+            "full_spill": 0.0,
+            "in_region": 0.9902944838125392,
+            "cosine": 1.0,
+            "norm_ratio": 1.0
+          },
+          "true-location": {
+            "score": 61.17543624047718,
+            "half_inside": 0.6306403639954129,
+            "full_inside": 0.6289850502598557,
+            "full_spill": 0.014823925663111352,
+            "in_region": 0.9833746194159328,
+            "cosine": 0.9232828853203693,
+            "norm_ratio": 0.8706464251828482
+          },
+          "true-gain": {
+            "score": 52.24202406792443,
+            "half_inside": 0.6021450086721691,
+            "full_inside": 0.5114955253390223,
+            "full_spill": 0.016584219371205258,
+            "in_region": 0.9955036728356517,
+            "cosine": 0.9391476769827535,
+            "norm_ratio": 1.4787898425237287
+          },
+          "gain-inside": {
+            "score": 51.18060636438791,
+            "half_inside": 0.6023715588652414,
+            "full_inside": 0.4954263910569821,
+            "full_spill": 0.0161502395291762,
+            "in_region": 0.9954629547283225,
+            "cosine": 0.921478216027348,
+            "norm_ratio": 1.4684117440406792
+          },
+          "true-direction": {
+            "score": 31.710479594286966,
+            "half_inside": 0.49987406150590863,
+            "full_inside": 0.4909396539869846,
+            "full_spill": 0.32241942829095516,
+            "in_region": 0.41402620484382735,
+            "cosine": 0.5982388872312101,
+            "norm_ratio": 0.8353254199504667
+          },
+          "shuffled-mask": {
+            "score": 19.93351814203163,
+            "half_inside": 0.40447626691613486,
+            "full_inside": 0.4154050449324927,
+            "full_spill": 0.4752308407397108,
+            "in_region": 0.25624833372197897,
+            "cosine": 0.40989614798844387,
+            "norm_ratio": 1.0507173919215627
+          },
+          "random-direction": {
+            "score": 21.627661437373362,
+            "half_inside": 0.32797208438174186,
+            "full_inside": 0.36555557175844977,
+            "full_spill": 0.32192299371642463,
+            "in_region": 0.4356211646492013,
+            "cosine": 0.32399769535026546,
+            "norm_ratio": 1.3664317325491506
+          }
+        },
+        "caption": {
+          "caption_direction_cosine": 0.7902162075042725,
+          "learned_energy_in_changed_coordinates": 0.6302633881568909,
+          "median_learned_caption_norm_at_dial": 3.6245474815368652,
+          "median_reference_norm": 3.674234628677368
+        },
+        "criteria": {
+          "placement_gap": false,
+          "sparse_direction": false,
+          "physical_gain": false
+        }
+      },
+      "correct_quadrants": 98,
+      "data_sha256": "4ae421803a47e1e65fcffabd1f7d47e5a7ace9c35f9e08884c1d9d9d1375aeec",
+      "archive": {
+        "critic.safetensors": "c3f7aaeed1193fce1509e7c059fcecb48f025d2003dd7fcb6456327795420467",
+        "raw.engine.json": "a6d4dd44d8ccf825d077e9dbcf1bd5afda50240f0c2010ef811b39ad77ee3b70",
+        "raw.safetensors": "2740260858e855083b22ffc28f777b471baac670dade1d35e6be7cc1acb48762",
+        "raw.scoped.json": "a8de10766436b83da986e99d40d8d5a8137808118a81e5d30701baadaf0ecb20"
+      }
+    },
+    "46411": {
+      "replay": {
+        "seed": 46411,
+        "raw": "517a99ad3b0e837d7f5837a5b143042ff550e3a9bb862313bcb1d9cf84ef91ff",
+        "receipt": "62e18b95f48e485430d1e77b8432a7ed7e0d2bec37afff8a59a85e107e5bc40e",
+        "diagnostic": true,
+        "physical_mask_scale": 2.1753722309504524,
+        "calibration": {
+          "true-location": {
+            "0.25": 14.093752215568575,
+            "0.5": 26.51628971773455,
+            "0.75": 37.709838326497945,
+            "1.0": 46.96753668034862,
+            "1.25": 52.86124544071242,
+            "1.5": 55.232833980206124,
+            "2.0": 53.63595358346515,
+            "2.5": 44.42068017395492,
+            "3.0": 32.055614198590675,
+            "4.0": 15.55850459928803,
+            "5.0": 7.459822376161576,
+            "6.0": 3.5541089501220817,
+            "7.0": 1.755992509636462,
+            "8.0": 0.5584698536005716,
+            "9.0": 0.017017809282626223,
+            "10.0": 0.0
+          },
+          "true-direction": {
+            "0.25": 4.026118756185189,
+            "0.5": 7.231370328428325,
+            "0.75": 9.719093351199502,
+            "1.0": 12.341005804015655,
+            "1.25": 14.654497544153646,
+            "1.5": 16.684658879521827,
+            "2.0": 20.65537795608307,
+            "2.5": 24.02089842907397,
+            "3.0": 26.591819283206704,
+            "4.0": 29.763389663705844,
+            "5.0": 30.976885086292732,
+            "6.0": 30.196198977441014,
+            "7.0": 27.884278819725854,
+            "8.0": 24.85720526396008,
+            "9.0": 21.566210457597904,
+            "10.0": 17.869536730523592
+          },
+          "random-direction": {
+            "0.25": 1.6559986135622662,
+            "0.5": 2.1643388684484814,
+            "0.75": 2.1928265121597876,
+            "1.0": 2.257080957866962,
+            "1.25": 2.5086205404924513,
+            "1.5": 3.0068304812970905,
+            "2.0": 2.8920673481432693,
+            "2.5": 3.2647831880672453,
+            "3.0": 3.3540696550790026,
+            "4.0": 3.4098849969588767,
+            "5.0": 3.3840358379516733,
+            "6.0": 3.388698779137146,
+            "7.0": 3.3346822271697505,
+            "8.0": 3.4040409738848596,
+            "9.0": 3.41822333570543,
+            "10.0": 3.465084493388355
+          }
+        },
+        "dials": {
+          "intact": 3.0,
+          "exact": 1.0,
+          "true-location": 1.5,
+          "true-gain": 1.0,
+          "gain-inside": 1.0,
+          "true-direction": 5.0,
+          "shuffled-mask": 3.0,
+          "random-direction": 10.0
+        },
+        "heldout": {
+          "intact": {
+            "score": 28.738599050079237,
+            "half_inside": 0.49128678066560016,
+            "full_inside": 0.5040002591571962,
+            "full_spill": 0.3885831960169773,
+            "in_region": 0.4155390202274499,
+            "cosine": 0.5057926888176427,
+            "norm_ratio": 1.0992472734895502
+          },
+          "exact": {
+            "score": 100.0,
+            "half_inside": 1.0,
+            "full_inside": 1.0,
+            "full_spill": 0.0,
+            "in_region": 0.9843877627666009,
+            "cosine": 1.0,
+            "norm_ratio": 1.0
+          },
+          "true-location": {
+            "score": 56.58156479453267,
+            "half_inside": 0.5785842572751472,
+            "full_inside": 0.6032798838385364,
+            "full_spill": 0.020196343228830425,
+            "in_region": 0.983139031132277,
+            "cosine": 0.7965573165199329,
+            "norm_ratio": 0.9274060304408696
+          },
+          "true-gain": {
+            "score": 39.581036592507914,
+            "half_inside": 0.4775531562886135,
+            "full_inside": 0.39961411167729244,
+            "full_spill": 0.021713511342688327,
+            "in_region": 0.995105500944391,
+            "cosine": 0.8026851631980687,
+            "norm_ratio": 1.7729792167004303
+          },
+          "gain-inside": {
+            "score": 40.5637520387254,
+            "half_inside": 0.48097763039061725,
+            "full_inside": 0.41525782682106505,
+            "full_spill": 0.021788941366722568,
+            "in_region": 0.9947909393902439,
+            "cosine": 0.780913236270811,
+            "norm_ratio": 1.7506547218146438
+          },
+          "true-direction": {
+            "score": 31.37048676610046,
+            "half_inside": 0.5670683641040224,
+            "full_inside": 0.5636752491967664,
+            "full_spill": 0.4161490489438112,
+            "in_region": 0.400121667947267,
+            "cosine": 0.5764569720239066,
+            "norm_ratio": 1.007718261047688
+          },
+          "shuffled-mask": {
+            "score": 21.193070186770946,
+            "half_inside": 0.37077217186245426,
+            "full_inside": 0.3855019662730397,
+            "full_spill": 0.42364540673189044,
+            "in_region": 0.262292696418155,
+            "cosine": 0.3804741614176137,
+            "norm_ratio": 1.0954864064228151
+          },
+          "random-direction": {
+            "score": 3.5386004720455935,
+            "half_inside": 0.06769127749014771,
+            "full_inside": 0.052706635310082614,
+            "full_spill": 0.364426093957282,
+            "in_region": 0.42323832968211206,
+            "cosine": 0.004453816962612321,
+            "norm_ratio": 2.5279259081058068
+          }
+        },
+        "caption": {
+          "caption_direction_cosine": 0.6328773498535156,
+          "learned_energy_in_changed_coordinates": 0.4186605215072632,
+          "median_learned_caption_norm_at_dial": 3.85530948638916,
+          "median_reference_norm": 3.674234628677368
+        },
+        "criteria": {
+          "placement_gap": false,
+          "sparse_direction": false,
+          "physical_gain": false
+        }
+      },
+      "correct_quadrants": 107,
+      "data_sha256": "e81fbe27a1470d56f2aa2b478de48f0de73876e6c76d31ec83f575e080034429",
+      "archive": {
+        "critic.safetensors": "c2a16a18afa9ad5b51a13bff15622a88014e2599c831d00e00aaf97d2b5c4edb",
+        "raw.engine.json": "0aca6f6e0489e6c16bb59f859cae9bd68e9879b6bd27382b2e58d2d90f312922",
+        "raw.safetensors": "517a99ad3b0e837d7f5837a5b143042ff550e3a9bb862313bcb1d9cf84ef91ff",
+        "raw.scoped.json": "50f5d181be5f3f8dc7015dd63be99225bbe85d6d7c93d0ff8f46fe868c8ac1d6"
+      }
+    }
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "schema": "studio-matched-text-refit-v1",
+  "registration": {
+    "model": "qwen-4-35b-a3b",
+    "product_repository": "qwen4-particle-slider",
+    "source_job": "ac85b84a-30f3-4bc7-9d93-123131fcb755",
+    "source_attempt": 1,
+    "source_raw_sha256": "9b9fd4bf7c7ad49d634d9c261a387d06b4d509ffb43dc5fa06ab6a4ac6211642",
+    "request_sha256": "b2fdb9c48b1e4c3b0550611df1af7a7e39de905b91de36aa6df623d7662bc529",
+    "source_preset": "unified_v17",
+    "source_particlegan": "0.16.0",
+    "challenger_formulation": "anima-2b-v2",
+    "challenger_preset": "unified_v17",
+    "challenger_particlegan": "0.16.2",
+    "target_pairs": 16,
+    "frozen_rows": 48,
+    "updates": 448,
+    "seed": 1,
+    "horizon": 1024,
+    "rates": {
+      "d": 0.009,
+      "g": 0.00075,
+      "particle": 0.03
+    },
+    "independent_panel": {
+      "sha256": "a908305772cd2f63803733e70313136869bbaa610692ec149294e97d7c5d7479",
+      "prompts": 8,
+      "primary_strength": 1.0,
+      "strengths_scored": [
+        0.5,
+        1.0,
+        1.25
+      ],
+      "shared_off_strength": 0.0
+    },
+    "teachers_sha256": "144fb72eb87edeb95443e6a72186b4258d617e3499f9db78ea695130bbf9fec5",
+    "targets_sha256": "a519f9c66eca117085163e0362735bab77de76e26372a7a18453d1c9ba4babeb"
+  },
+  "attempts": [
+    {
+      "job_id": "d7a9560e-8844-4692-9363-38469388bb2b",
+      "attempt": 1,
+      "status": "failed",
+      "reported_step": 0,
+      "terminal_fit_issue": "no committed fit",
+      "error_sha256": "c3fe2eb000553c4ae8a74c8ddf7f63ee4bee672823f6577b329cf472a3f65816",
+      "failure_class": "service_interrupted",
+      "native_stability": {
+        "fit_attempt": 1,
+        "updates": 60,
+        "finite_losses": true,
+        "trace_sha256": "88dc616dfcb573d9a3d587656fdfd46a4fcef122aaa864e7626b6f22c1792df0"
+      },
+      "initial_failure_class": "job_error"
+    },
+    {
+      "job_id": "3debd70e-ed8f-423c-8cb5-7e8d4f18fbab",
+      "attempt": 1,
+      "status": "failed",
+      "reported_step": 0,
+      "error_sha256": "aa7711d643937d0bd84599c73b7414d71f1da556673867fe61880720ef4268af",
+      "failure_class": "held_out_integrity_rejection",
+      "raw_sha256": "d3a7bfdc069d1043c3737fd1b33bf9d0662f6a9ca09819a5f3303ee0404c199e",
+      "fit_attempt": 1,
+      "native_stability": {
+        "fit_attempt": 1,
+        "updates": 448,
+        "finite_losses": true,
+        "trace_sha256": "741a53f36ef58516f040b475f61ff346e3cdffaf6dd62dbcd931c89ca87abf32"
+      },
+      "studio_panels": {
+        "fixed_strength_one": {
+          "incumbent_arm_mean": 0.018124999999999995,
+          "challenger_arm_mean": 0.27125,
+          "matched_effect_gain_difference": 0.25312500000000004,
+          "matched_count": 4,
+          "matched_gains_count": 4,
+          "incumbent_prompt_count": 4,
+          "incumbent_intact_count": 4,
+          "incumbent_strength": 1.0,
+          "challenger_prompt_count": 4,
+          "challenger_intact_count": 4,
+          "challenger_strength": 1.0
+        },
+        "selected_ranking": {
+          "incumbent_arm_mean": 0.07749999999999999,
+          "challenger_arm_mean": 0.67625,
+          "matched_effect_gain_difference": 0.59875,
+          "matched_count": 4,
+          "matched_gains_count": 4,
+          "incumbent_prompt_count": 4,
+          "incumbent_intact_count": 4,
+          "incumbent_strength": 1.25,
+          "challenger_prompt_count": 4,
+          "challenger_intact_count": 4,
+          "challenger_strength": 3.03125
+        },
+        "selected_confirmation": {
+          "incumbent_arm_mean": 0.11750000000000001,
+          "challenger_arm_mean": null,
+          "matched_effect_gain_difference": 0.30125,
+          "matched_count": 4,
+          "matched_gains_count": 2,
+          "incumbent_prompt_count": 4,
+          "incumbent_intact_count": 4,
+          "incumbent_strength": 1.25,
+          "challenger_prompt_count": 4,
+          "challenger_intact_count": 2,
+          "challenger_strength": 3.03125
+        },
+        "confirmation": {
+          "incumbent_arm_mean": 0.11750000000000001,
+          "challenger_arm_mean": null,
+          "matched_effect_gain_difference": 0.30125,
+          "matched_count": 4,
+          "matched_gains_count": 2,
+          "incumbent_prompt_count": 4,
+          "incumbent_intact_count": 4,
+          "incumbent_strength": 1.25,
+          "challenger_prompt_count": 4,
+          "challenger_intact_count": 2,
+          "challenger_strength": 3.03125
+        }
+      },
+      "initial_failure_class": "job_error",
+      "selected_confirmation_integrity": {
+        "challenger": {
+          "strength": 3.03125,
+          "prompts": 4,
+          "intact": 2,
+          "broken": 2,
+          "missing": 0,
+          "status": "failed",
+          "confirmation_sha256": "6db35950b07a36c1407f61e607183c04b8ccb1adaf4c92843452a4368992c4f5"
+        },
+        "incumbent": {
+          "strength": 1.25,
+          "prompts": 4,
+          "intact": 4,
+          "broken": 0,
+          "missing": 0,
+          "status": "measured",
+          "confirmation_sha256": "20514214dbcde042f6fb6cf3dbf03f793e2c3b89d31a09231673f025d412fa67"
+        },
+        "matched_prompts": 4
+      },
+      "independent_panel": {
+        "status": "measured",
+        "bound": {
+          "plan": "a908305772cd2f63803733e70313136869bbaa610692ec149294e97d7c5d7479",
+          "incumbent": "9b9fd4bf7c7ad49d634d9c261a387d06b4d509ffb43dc5fa06ab6a4ac6211642",
+          "challenger": "d3a7bfdc069d1043c3737fd1b33bf9d0662f6a9ca09819a5f3303ee0404c199e"
+        },
+        "primary_strength": 1.0,
+        "by_strength": [
+          {
+            "strength": 0.5,
+            "prompts": 8,
+            "comparable_prompts": 8,
+            "missing": {
+              "incumbent": 0,
+              "challenger": 0
+            },
+            "broken": {
+              "incumbent": 0,
+              "challenger": 0
+            },
+            "intact": {
+              "incumbent": 8,
+              "challenger": 8
+            },
+            "average_effect_gain": {
+              "incumbent": -0.054062499999999986,
+              "challenger": 0.12937500000000002
+            },
+            "paired_challenger_minus_incumbent": 0.1834375
+          },
+          {
+            "strength": 1.0,
+            "prompts": 8,
+            "comparable_prompts": 7,
+            "missing": {
+              "incumbent": 0,
+              "challenger": 0
+            },
+            "broken": {
+              "incumbent": 0,
+              "challenger": 1
+            },
+            "intact": {
+              "incumbent": 8,
+              "challenger": 7
+            },
+            "average_effect_gain": {
+              "incumbent": -0.07343749999999999,
+              "challenger": 0.45392857142857146
+            },
+            "paired_challenger_minus_incumbent": 0.5378571428571429
+          },
+          {
+            "strength": 1.25,
+            "prompts": 8,
+            "comparable_prompts": 8,
+            "missing": {
+              "incumbent": 0,
+              "challenger": 0
+            },
+            "broken": {
+              "incumbent": 0,
+              "challenger": 0
+            },
+            "intact": {
+              "incumbent": 8,
+              "challenger": 8
+            },
+            "average_effect_gain": {
+              "incumbent": -0.025937499999999995,
+              "challenger": 0.659375
+            },
+            "paired_challenger_minus_incumbent": 0.6853125
+          }
+        ]
+      },
+      "product_report": "https://github.com/HyperGAN/qwen4-particle-slider/blob/61b59f92cf75017f53b93e7bb632915cee5ed6b8/docs/leaderboards/kvothe/3debd70e-ed8f-423c-8cb5-7e8d4f18fbab-attempt-1.json"
+    }
+  ]
+}

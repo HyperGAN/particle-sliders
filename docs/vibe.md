@@ -2,6 +2,21 @@
 
 Use this template when writing the `--vibe` instructions for a `*-particle-sliders` product. The deliverable is a saved RAW adapter with a measured strength and matched examples showing what it does. Collection chooses what to teach, ParticleGAN learns the native response, and alpha selection chooses how strongly to apply the saved adapter. The product owns its renderer, teacher fields and finished-output rubric. [Collection interface](../packages/particle-sliders-core/VIBE-COLLECTION.md) · [Product entry points](products.md)
 
+## Resume from saved evidence
+
+Anima Turbo and non-Turbo share the transitions below. They prepare different native samplers. Keep the model revision, conditioning, seed, actual sampler steps and effective gains together in each replay. A strength or schedule measured on one checkpoint needs its own qualification on another. [Prepared Anima sampler replay](https://github.com/HyperGAN/anima-particle-sliders/pull/64) · [Anima recovery](https://github.com/HyperGAN/anima-particle-sliders/pull/67)
+
+| Transition | Evidence the next stage uses | What a retry does |
+| --- | --- | --- |
+| Proposed treatment → rendered treatment | Exact native request and the bytes it produced | Reuse the completed output. Resume the pending request with its original inputs. |
+| Rendered treatment → measured decision → admitted teacher | Finished OFF/ON outputs, judge and rubric, decision, exact winning treatment and seed | Complete missing readings. Append a measured attempt and apply its decision once. Freeze the treatment that actually won. |
+| Admitted teachers → frozen targets | Ordered, matched conditions and their captured responses, with model and data identity | Load the same ordered data. A new fit on those targets has a fresh optimizer and records its own recipe and seed. |
+| Fitting → committed checkpoint | Step, training state, optimizer and RNG for FULL, plus identified RAW weights for evaluation | Resume optimizer work from FULL. Evaluate a saved historical RAW at its recorded step. A stopped fit can be checkpointed with work left in its fixed budget. |
+| RAW → development screen → held-out verdict | Checkpoint hash, native sampler and applied gains, named cases, and paired outputs with their readings | Finish missing observations on the same cases. Keep conclusive decisions and use the setting reserved before held-out scoring. |
+| Held-out verdict → released adapter → verified replay | RAW, qualification and exact sampling settings, followed by files and checksums for the published release | Finish packaging from saved measurements. Reload the artifact through its native sampler and check a reference output. |
+
+Choose the native matched condition for the product. Diffusion pairs share their conditioning context and noise or solver state. Text pairs share a task and the appropriate prompt or continuation positions. Music and speech pairs share the input context such as lyrics or speaker and utterance. Video pairs share scene, seed and coupled sampler inputs. Preserve application stages that the adapter does not steer when rendering the finished comparison. For a single adapted readout, compare OFF and scalar ON.
+
 ## 1. Collect matched teachers
 
 Describe the intended change in the user's language. Say what should carry it and what should remain recognizable. For a character edit, change the character in a fixed scene. For a whole-frame style, let the whole frame change. For a voice treatment, vary speakers and utterances while holding the words and speaker fixed within each pair.
@@ -33,6 +48,10 @@ For an image concept, start with these three Jev questions and calibrate their r
 | Repetition, when relevant | How much does the same underlying [design or treatment] repeat across these two [subjects or contexts]? |
 
 Use the **same saved RAW** for every probe and keep the matched renders, judgments and resolved gains. For native multi-step qualifications that compare schedules, evaluate constant, early and late strength on the sampler's own steps. Where the product supports it, start at α 1 and probe 0.75 and 1.25 on a small search panel. Compare finalists and relevant earlier settings on a common development panel. Use scalar strength on a single application. Name the product's search entry point and objective. The shared `alpha-tune <slider-definition>` command uses the profiles and cases in the slider definition. [Native schedule guide](strength-schedules.md) · [Shared alpha-tune implementation](../packages/particle-sliders-core/src/particle_sliders/alpha_tune.py)
+
+An image host with `compare_schedules` enabled supplies the native interval widths in execution order. The image workflow measures constant, early, and late schedules on the same search cases, freezes the winning gains before held-out scoring, and saves the effective per-step strengths in `use.json`. A host can set `max_alpha` to bound the search to the strengths its sampler can apply.
+
+For fresh runs with `effect_only` enabled, the strength score is the equal-case mean of judged effect ON minus OFF. Structural failure remains a separate decision. The teacher collection retains its matched-scene and teacher admission checks.
 
 Anima's unattended Final Boss, 1990s Anime and Visually Appealing Character studies freeze each recipe's rates and RAW first, then search one constant alpha applied to all ten denoising steps. For 1990s Anime and Visually Appealing Character, select alpha by the mean matched gain in the intended effect. [Anima study protocol](https://github.com/HyperGAN/anima-particle-sliders/blob/main/VIBE.md#rate-and-checkpoint-selection)
 

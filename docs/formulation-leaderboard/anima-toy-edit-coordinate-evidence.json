@@ -1,0 +1,749 @@
+{
+  "neon": {
+    "model": "google/gemini-4-neon",
+    "question_sha256": "f067620e1ea51d0bf456c3991137cab11c27756227aee050a9c711091f7d4eaa",
+    "request_id": "chatcmpl-1e0151cd-c8aa-4c78-83d9-1703303c6e20",
+    "reported_model": "google/gemini-4-neon",
+    "finish_reason": "stop",
+    "answer_sha256": "5d53f536483451f61e4637d9f361b7d538415639d4b4314f660f2d4750c6fb3e"
+  },
+  "protocols": {
+    "44101": {
+      "seed": 44101,
+      "arms": [
+        "edit-quadratic",
+        "absolute-quadratic",
+        "permuted-quadratic",
+        "centered"
+      ],
+      "states": {
+        "wrong-site": "wrong-site",
+        "under": "0.5",
+        "over": "1.5"
+      },
+      "steps": 64,
+      "g_steps": 0,
+      "sigma": 0.15,
+      "training": 64,
+      "heldout": 128,
+      "common_draws": 16,
+      "scaling": "All quadratic arms use the same RMS from all 64 training-scene field edits at t650, floored in quadrature by common noise. Reference and neutral in the condition are clean.",
+      "rule": "Minimum .40 wrong-site cosine and .50 intended-site energy, both above W128 and absolute. Under/over residual cosine >=.35. Shuffled wrong-site cosine <=.05 and energy within .10 of .25.",
+      "source": {
+        "edit_coordinate_direction.py": "4aa0073b4d1e6c07e6819cae1f2401351678c9a8b24cfef9567925104963de91",
+        "dose_shape.py": "c103f4ce6b9de19f9ec9532c43223596c4a0fbaed8d27c246730f24b72aba6b6",
+        "teaching_direction.py": "628737d6e01d9ec75449e00f2327827e4b9ff6aee2ed0882abe0180a31b0a03b",
+        "edit_coordinate_critic.py": "b9421272e8eac764db765889c0f3fd87a8281687efc8d024c44c31110b256324"
+      }
+    },
+    "44203": {
+      "seed": 44203,
+      "arms": [
+        "edit-quadratic",
+        "absolute-quadratic",
+        "permuted-quadratic",
+        "centered"
+      ],
+      "states": {
+        "wrong-site": "wrong-site",
+        "under": "0.5",
+        "over": "1.5"
+      },
+      "steps": 64,
+      "g_steps": 0,
+      "sigma": 0.15,
+      "training": 64,
+      "heldout": 128,
+      "common_draws": 16,
+      "scaling": "All quadratic arms use the same RMS from all 64 training-scene field edits at t650, floored in quadrature by common noise. Reference and neutral in the condition are clean.",
+      "rule": "Minimum .40 wrong-site cosine and .50 intended-site energy, both above W128 and absolute. Under/over residual cosine >=.35. Shuffled wrong-site cosine <=.05 and energy within .10 of .25.",
+      "source": {
+        "edit_coordinate_direction.py": "3b10b09d5f58736fad4cfbcbb5359ab12f2bbc77d302ffb02b4257d934ec8ad7",
+        "dose_shape.py": "c103f4ce6b9de19f9ec9532c43223596c4a0fbaed8d27c246730f24b72aba6b6",
+        "teaching_direction.py": "628737d6e01d9ec75449e00f2327827e4b9ff6aee2ed0882abe0180a31b0a03b",
+        "edit_coordinate_critic.py": "b9421272e8eac764db765889c0f3fd87a8281687efc8d024c44c31110b256324"
+      }
+    },
+    "44317": {
+      "seed": 44317,
+      "arms": [
+        "edit-quadratic",
+        "absolute-quadratic",
+        "permuted-quadratic",
+        "centered"
+      ],
+      "states": {
+        "wrong-site": "wrong-site",
+        "under": "0.5",
+        "over": "1.5"
+      },
+      "steps": 64,
+      "g_steps": 0,
+      "sigma": 0.15,
+      "training": 64,
+      "heldout": 128,
+      "common_draws": 16,
+      "scaling": "All quadratic arms use the same RMS from all 64 training-scene field edits at t650, floored in quadrature by common noise. Reference and neutral in the condition are clean.",
+      "rule": "Minimum .40 wrong-site cosine and .50 intended-site energy, both above W128 and absolute. Under/over residual cosine >=.35. Shuffled wrong-site cosine <=.05 and energy within .10 of .25.",
+      "source": {
+        "edit_coordinate_direction.py": "3b10b09d5f58736fad4cfbcbb5359ab12f2bbc77d302ffb02b4257d934ec8ad7",
+        "dose_shape.py": "c103f4ce6b9de19f9ec9532c43223596c4a0fbaed8d27c246730f24b72aba6b6",
+        "teaching_direction.py": "628737d6e01d9ec75449e00f2327827e4b9ff6aee2ed0882abe0180a31b0a03b",
+        "edit_coordinate_critic.py": "b9421272e8eac764db765889c0f3fd87a8281687efc8d024c44c31110b256324"
+      }
+    }
+  },
+  "replication": {
+    "dev": [
+      44203,
+      44317
+    ],
+    "first_seed": 44101,
+    "previous": "5a9c102018317c5b001b4c4f2271eb588bd3c4f363986acc12e5e718d6373174",
+    "same_rules": "Minimum .40 wrong-site cosine and .50 intended-site energy, both above W128 and absolute. Under/over residual cosine >=.35. Shuffled wrong-site cosine <=.05 and energy within .10 of .25.",
+    "scope": "Repeat the 12-cell teaching diagnostic on two additional backbones already used for the W128 direction study. Report every arm for each seed.",
+    "source": {
+      "replicate_edit_direction.py": "5089b27c6f3228a30d242b8a58691de8a1d9774a74109c7253cba158bf6b709a",
+      "edit_coordinate_direction.py": "3b10b09d5f58736fad4cfbcbb5359ab12f2bbc77d302ffb02b4257d934ec8ad7"
+    }
+  },
+  "decisions": {
+    "44101": true,
+    "44203": false,
+    "44317": false
+  },
+  "mean": {
+    "wrong-site": {
+      "edit-quadratic": {
+        "residual_cosine": 0.3471993188521934,
+        "in_target_region": 0.5130750371305276
+      },
+      "absolute-quadratic": {
+        "residual_cosine": 0.012856779610706163,
+        "in_target_region": 0.24977448618689965
+      },
+      "permuted-quadratic": {
+        "residual_cosine": 0.0030612447735930957,
+        "in_target_region": 0.22345734177822116
+      },
+      "centered": {
+        "residual_cosine": 0.0811137789825214,
+        "in_target_region": 0.2800601092245732
+      }
+    },
+    "under": {
+      "edit-quadratic": {
+        "residual_cosine": 0.4514151476560824,
+        "in_target_region": 0.3651826589659604
+      },
+      "absolute-quadratic": {
+        "residual_cosine": 0.305236500594856,
+        "in_target_region": 0.2621244943162619
+      },
+      "permuted-quadratic": {
+        "residual_cosine": 0.3886556065021365,
+        "in_target_region": 0.3114240687050858
+      },
+      "centered": {
+        "residual_cosine": 0.34698246102635544,
+        "in_target_region": 0.25970480331297024
+      }
+    },
+    "over": {
+      "edit-quadratic": {
+        "residual_cosine": 0.537274226444718,
+        "in_target_region": 0.47407920482258076
+      },
+      "absolute-quadratic": {
+        "residual_cosine": 0.3338232068171574,
+        "in_target_region": 0.2763642665444119
+      },
+      "permuted-quadratic": {
+        "residual_cosine": 0.519459560867007,
+        "in_target_region": 0.4571269255507664
+      },
+      "centered": {
+        "residual_cosine": 0.36228691467429835,
+        "in_target_region": 0.2669719848594091
+      }
+    }
+  },
+  "verified": {
+    "44101/over/absolute-quadratic": {
+      "arm": "absolute-quadratic",
+      "state": "over",
+      "seed": 44101,
+      "train_edit_rms": 0.035158741745562785,
+      "reading": {
+        "residual_cosine": 0.38259121779937433,
+        "positive_scenes": 128,
+        "target_direction_cosine": -0.34660133463826265,
+        "in_target_region": 0.31150035520479086,
+        "in_displaced_region": 0.2301891182452366,
+        "gradient_rms": 0.02736511640250683
+      },
+      "weights_sha256": "49d485675c076e91f0e3f5c11e8caef5e104f59da80bda1c62ebf6618155733d",
+      "result_sha256": "53e6d4147eda39a0e219b97409e3719934de2a684f1013bfd2e278c4157b6bb3"
+    },
+    "44101/over/centered": {
+      "arm": "centered",
+      "state": "over",
+      "seed": 44101,
+      "train_edit_rms": 0.035158741745562785,
+      "reading": {
+        "residual_cosine": 0.38549745719609446,
+        "positive_scenes": 128,
+        "target_direction_cosine": -0.3773860748804431,
+        "in_target_region": 0.26033576774674067,
+        "in_displaced_region": 0.2571716133347713,
+        "gradient_rms": 0.048038482666015625
+      },
+      "weights_sha256": "3d1f5ec99d913fe68ff34de49372e78fa80756dbabd43d22a0551ffc0c3d8a53",
+      "result_sha256": "9eb773b1003fcac3c44c288b3451ca0d3be0c6522d74021cf5befdc94ee57dba"
+    },
+    "44101/over/edit-quadratic": {
+      "arm": "edit-quadratic",
+      "state": "over",
+      "seed": 44101,
+      "train_edit_rms": 0.035158741745562785,
+      "reading": {
+        "residual_cosine": 0.6711132719276381,
+        "positive_scenes": 128,
+        "target_direction_cosine": -0.6635750225173715,
+        "in_target_region": 0.5936841597570748,
+        "in_displaced_region": 0.1350171244322822,
+        "gradient_rms": 0.04070829972624779
+      },
+      "weights_sha256": "9dff94bd3537652ab20a2f5d1d9ccc1362a37f85f1b3aaf8ef4d155467ff961f",
+      "result_sha256": "c8e83e1c21a9ec3fb1b59422b373b4dffde64e8ab65968ac077ea705e0ee8333"
+    },
+    "44101/over/permuted-quadratic": {
+      "arm": "permuted-quadratic",
+      "state": "over",
+      "seed": 44101,
+      "train_edit_rms": 0.035158741745562785,
+      "reading": {
+        "residual_cosine": 0.658151449856957,
+        "positive_scenes": 128,
+        "target_direction_cosine": -0.6477030941408582,
+        "in_target_region": 0.5787775434825925,
+        "in_displaced_region": 0.13943621406476442,
+        "gradient_rms": 0.040509648621082306
+      },
+      "weights_sha256": "5769cfafded1f16bc21a0232684f88dac6cd07f6e0ec007b805b8455a75df1e1",
+      "result_sha256": "5f190db2111cf24471f5c09a71d30341c7ce43bde420c807369d60c67033a545"
+    },
+    "44101/under/absolute-quadratic": {
+      "arm": "absolute-quadratic",
+      "state": "under",
+      "seed": 44101,
+      "train_edit_rms": 0.035158741745562785,
+      "reading": {
+        "residual_cosine": 0.34428078107669197,
+        "positive_scenes": 128,
+        "target_direction_cosine": 0.32872938102398985,
+        "in_target_region": 0.27703857567394263,
+        "in_displaced_region": 0.2472068482251607,
+        "gradient_rms": 0.025099292397499084
+      },
+      "weights_sha256": "6d86fb0197068f40aa28c1e2bc9122a0470f547203bf460945b61ebf10905977",
+      "result_sha256": "5b51c2ef9e35e7cbdd9cc50c91203532f487dd15571c597c403b99c9afa29ea1"
+    },
+    "44101/under/centered": {
+      "arm": "centered",
+      "state": "under",
+      "seed": 44101,
+      "train_edit_rms": 0.035158741745562785,
+      "reading": {
+        "residual_cosine": 0.3994577244796357,
+        "positive_scenes": 128,
+        "target_direction_cosine": 0.40179320417470926,
+        "in_target_region": 0.26865903861294715,
+        "in_displaced_region": 0.2505782410854546,
+        "gradient_rms": 0.05360031872987747
+      },
+      "weights_sha256": "006ef061d22bd97c67cdbf527d663f1dc5c0edda818d6c78e2027463101b65a4",
+      "result_sha256": "bf82f6bdc07e46f64ebf5ea36fbf82eeb1f821ba4ac7cb0f85a69b84aa60f818"
+    },
+    "44101/under/edit-quadratic": {
+      "arm": "edit-quadratic",
+      "state": "under",
+      "seed": 44101,
+      "train_edit_rms": 0.035158741745562785,
+      "reading": {
+        "residual_cosine": 0.553003125054,
+        "positive_scenes": 128,
+        "target_direction_cosine": 0.5609168517485108,
+        "in_target_region": 0.4282041744515842,
+        "in_displaced_region": 0.1894516178032406,
+        "gradient_rms": 0.033355481922626495
+      },
+      "weights_sha256": "148b144b8ad4560c104ed7eb3ec070e26402bc0a20751dbac9f6784e3afed686",
+      "result_sha256": "87aa9ecb3a1563fccb755157464e159e8316cda06fb9e92062216b37fe0f8cdf"
+    },
+    "44101/under/permuted-quadratic": {
+      "arm": "permuted-quadratic",
+      "state": "under",
+      "seed": 44101,
+      "train_edit_rms": 0.035158741745562785,
+      "reading": {
+        "residual_cosine": 0.48770620562704264,
+        "positive_scenes": 128,
+        "target_direction_cosine": 0.49397007907917523,
+        "in_target_region": 0.36207943933913367,
+        "in_displaced_region": 0.20942618853841571,
+        "gradient_rms": 0.032267872244119644
+      },
+      "weights_sha256": "2d290380ecccb716b3d2b80ce0e9d7801d0653468a1987dd8ff1a6b6678046b0",
+      "result_sha256": "c772674df1ac8719f64dc9d107757056256832aadf9fd670f3935c6f06d34004"
+    },
+    "44101/wrong-site/absolute-quadratic": {
+      "arm": "absolute-quadratic",
+      "state": "wrong-site",
+      "seed": 44101,
+      "train_edit_rms": 0.035158741745562785,
+      "reading": {
+        "residual_cosine": 0.05726876452049889,
+        "positive_scenes": 85,
+        "target_direction_cosine": 0.08855462539265489,
+        "in_target_region": 0.25623110770685475,
+        "in_displaced_region": 0.23537056794489125,
+        "gradient_rms": 0.004975240211933851
+      },
+      "weights_sha256": "0b312b417a6187f62f823b8f1f97354889d499bcf01d0601532ffa3c9fc8ec53",
+      "result_sha256": "79b5d3d134809332b1834e309d143b87c6670ec3b1f7869cb4fa090e16f35005"
+    },
+    "44101/wrong-site/centered": {
+      "arm": "centered",
+      "state": "wrong-site",
+      "seed": 44101,
+      "train_edit_rms": 0.035158741745562785,
+      "reading": {
+        "residual_cosine": 0.21201706325317177,
+        "positive_scenes": 108,
+        "target_direction_cosine": 0.2030644500425391,
+        "in_target_region": 0.32186385322916716,
+        "in_displaced_region": 0.2441235720824974,
+        "gradient_rms": 0.010312533937394619
+      },
+      "weights_sha256": "81cc701cdc6b777c8c99aae0c851039f2cc8921a093364a2cfbcf93802c03c6a",
+      "result_sha256": "654899d67efe7606dd74160ad2b668a6a13b19cd1752e61e2e7c81b4985019b2"
+    },
+    "44101/wrong-site/edit-quadratic": {
+      "arm": "edit-quadratic",
+      "state": "wrong-site",
+      "seed": 44101,
+      "train_edit_rms": 0.035158741745562785,
+      "reading": {
+        "residual_cosine": 0.5467320738953344,
+        "positive_scenes": 128,
+        "target_direction_cosine": 0.8042731036171211,
+        "in_target_region": 0.7374562810293588,
+        "in_displaced_region": 0.09478216902810482,
+        "gradient_rms": 0.007690632250159979
+      },
+      "weights_sha256": "04e7eb0dc5ced67463259cd984737ba8f289c9d7d83f471f93ae6369bf9c8584",
+      "result_sha256": "8b9452a24f284ccd70343c7f467810fbe9b14af8d1ec8880069d59865489cfa8"
+    },
+    "44101/wrong-site/permuted-quadratic": {
+      "arm": "permuted-quadratic",
+      "state": "wrong-site",
+      "seed": 44101,
+      "train_edit_rms": 0.035158741745562785,
+      "reading": {
+        "residual_cosine": 0.03667364832816426,
+        "positive_scenes": 99,
+        "target_direction_cosine": 0.1318869778800345,
+        "in_target_region": 0.24039014138262588,
+        "in_displaced_region": 0.27839699452354744,
+        "gradient_rms": 0.004276922903954983
+      },
+      "weights_sha256": "28e4da0a106fcbb785b6bb2ba23bffd59be35a9a44eb5eac9e925b9e31321493",
+      "result_sha256": "302332ec6fad115433441000fba60c026687e066104cabeed95d2fde280e27cc"
+    },
+    "44203/over/absolute-quadratic": {
+      "arm": "absolute-quadratic",
+      "state": "over",
+      "seed": 44203,
+      "train_edit_rms": 0.01854596852733706,
+      "reading": {
+        "residual_cosine": 0.29120064404112495,
+        "positive_scenes": 126,
+        "target_direction_cosine": -0.25938759361303726,
+        "in_target_region": 0.2598090208929762,
+        "in_displaced_region": 0.24602447866207025,
+        "gradient_rms": 0.014003745280206203
+      },
+      "weights_sha256": "a75a1c0ed53b68e24d074e4e384e70291930d2317a9cfce43b9e600954f78256",
+      "result_sha256": "3f57b00337fd612f97413dbf882e54561b5b8211f4247ee40275ea7cb321aaff"
+    },
+    "44203/over/centered": {
+      "arm": "centered",
+      "state": "over",
+      "seed": 44203,
+      "train_edit_rms": 0.01854596852733706,
+      "reading": {
+        "residual_cosine": 0.32471666260482823,
+        "positive_scenes": 125,
+        "target_direction_cosine": -0.3261362770928278,
+        "in_target_region": 0.26866639610987514,
+        "in_displaced_region": 0.24570529550745074,
+        "gradient_rms": 0.04180159792304039
+      },
+      "weights_sha256": "a300ba01f50920ab4c1383c6282015e35f7833a52b2528d8edf6ea676624e914",
+      "result_sha256": "ea6f412dc9f6eeaf64c8fd66382164e616562f014a6a4819bd08379b1a555786"
+    },
+    "44203/over/edit-quadratic": {
+      "arm": "edit-quadratic",
+      "state": "over",
+      "seed": 44203,
+      "train_edit_rms": 0.01854596852733706,
+      "reading": {
+        "residual_cosine": 0.4272616390866589,
+        "positive_scenes": 127,
+        "target_direction_cosine": -0.4461008649872811,
+        "in_target_region": 0.3772770226587275,
+        "in_displaced_region": 0.20951145051536652,
+        "gradient_rms": 0.0271955206990242
+      },
+      "weights_sha256": "82c958dfffb16f1d35a82c4f2e31ef93579fe77cffac9699bee12e6b1e9abaf9",
+      "result_sha256": "99372a3e474bb28648efcdde931a9886d7fa3a7a3ffe86c645f0129c2aa72c43"
+    },
+    "44203/over/permuted-quadratic": {
+      "arm": "permuted-quadratic",
+      "state": "over",
+      "seed": 44203,
+      "train_edit_rms": 0.01854596852733706,
+      "reading": {
+        "residual_cosine": 0.40070760262151006,
+        "positive_scenes": 125,
+        "target_direction_cosine": -0.412026148847528,
+        "in_target_region": 0.35231926976001116,
+        "in_displaced_region": 0.2173068764027632,
+        "gradient_rms": 0.02693750523030758
+      },
+      "weights_sha256": "eea6bcf195c96840b04925edf62d1d8474c968061d8f61bbb7f7a0664add796e",
+      "result_sha256": "18306ec3e6cc18754850179e36bed45685b93e5ddcf05185a70683373bdd2f4a"
+    },
+    "44203/under/absolute-quadratic": {
+      "arm": "absolute-quadratic",
+      "state": "under",
+      "seed": 44203,
+      "train_edit_rms": 0.01854596852733706,
+      "reading": {
+        "residual_cosine": 0.27161401024847426,
+        "positive_scenes": 126,
+        "target_direction_cosine": 0.26786339147990623,
+        "in_target_region": 0.25779631196470104,
+        "in_displaced_region": 0.24535398573670175,
+        "gradient_rms": 0.011814293451607227
+      },
+      "weights_sha256": "921cd3b26ac466e8ef91f76e9206030026c0f8c5974442e732f79a01e0aaa4d1",
+      "result_sha256": "37f1189594122dbca3e2d73b198b77034b29d67dedaf70d11d0e1b4a2110f8ea"
+    },
+    "44203/under/centered": {
+      "arm": "centered",
+      "state": "under",
+      "seed": 44203,
+      "train_edit_rms": 0.01854596852733706,
+      "reading": {
+        "residual_cosine": 0.2928750488079867,
+        "positive_scenes": 125,
+        "target_direction_cosine": 0.3133315560436003,
+        "in_target_region": 0.25638235502904033,
+        "in_displaced_region": 0.2484101475145491,
+        "gradient_rms": 0.044231634587049484
+      },
+      "weights_sha256": "d2c8a365e2c7ca6fe8b977eb0ad8cd8a538d9c279d4fed302d5fc44a44dfbc76",
+      "result_sha256": "de774a64a6db341fa171908ff70e55060d027ac984852b9742f9539d9c171a9a"
+    },
+    "44203/under/edit-quadratic": {
+      "arm": "edit-quadratic",
+      "state": "under",
+      "seed": 44203,
+      "train_edit_rms": 0.01854596852733706,
+      "reading": {
+        "residual_cosine": 0.37383571499723695,
+        "positive_scenes": 127,
+        "target_direction_cosine": 0.40919373575470536,
+        "in_target_region": 0.3217934300301343,
+        "in_displaced_region": 0.22761256031743804,
+        "gradient_rms": 0.024768127128481865
+      },
+      "weights_sha256": "64eabb310c29d0c0029ad12a93807fe1bedc4edb4d1fea863d4cd4e47d96782a",
+      "result_sha256": "1f7af9a91fc0542c638e128afb2e709ce52108630b6e4b1151f31940f9eaba09"
+    },
+    "44203/under/permuted-quadratic": {
+      "arm": "permuted-quadratic",
+      "state": "under",
+      "seed": 44203,
+      "train_edit_rms": 0.01854596852733706,
+      "reading": {
+        "residual_cosine": 0.3058898208164923,
+        "positive_scenes": 126,
+        "target_direction_cosine": 0.3364788996424902,
+        "in_target_region": 0.27272792563339576,
+        "in_displaced_region": 0.2425492769483734,
+        "gradient_rms": 0.024229491129517555
+      },
+      "weights_sha256": "1d444a553878079fe508adc3bd3004a8a2a3723dbab7d8e838ddac5d8240f9b1",
+      "result_sha256": "f107f04b011d8ad304a1056d1e89fe6381cbc84701eda415d3c28e79acb67731"
+    },
+    "44203/wrong-site/absolute-quadratic": {
+      "arm": "absolute-quadratic",
+      "state": "wrong-site",
+      "seed": 44203,
+      "train_edit_rms": 0.01854596852733706,
+      "reading": {
+        "residual_cosine": 0.004720817618222922,
+        "positive_scenes": 68,
+        "target_direction_cosine": -0.04622115051896075,
+        "in_target_region": 0.2485037374319879,
+        "in_displaced_region": 0.250559101710912,
+        "gradient_rms": 0.0033018123358488083
+      },
+      "weights_sha256": "af3817d9d7bbc711baff064a594cae271f81dc4ea6442d05ce61e4cab0e6bfeb",
+      "result_sha256": "69603a1d42d6bd066eb9ce0918592711d6b1bb8409e1e7604197f8e181fc7de8"
+    },
+    "44203/wrong-site/centered": {
+      "arm": "centered",
+      "state": "wrong-site",
+      "seed": 44203,
+      "train_edit_rms": 0.01854596852733706,
+      "reading": {
+        "residual_cosine": 0.009508833340852785,
+        "positive_scenes": 72,
+        "target_direction_cosine": 0.09952031855935911,
+        "in_target_region": 0.25535679858749716,
+        "in_displaced_region": 0.24352236765399055,
+        "gradient_rms": 0.011551118455827236
+      },
+      "weights_sha256": "e5b5b4ea2f86871aebf4c2e1ed381c0f500f8bd9b87da887c4f729cb78fdbf75",
+      "result_sha256": "132f85828eaed85ce0e1be5f62624bbd0cd3c39bb8f89466cb7e1304ce0269c8"
+    },
+    "44203/wrong-site/edit-quadratic": {
+      "arm": "edit-quadratic",
+      "state": "wrong-site",
+      "seed": 44203,
+      "train_edit_rms": 0.01854596852733706,
+      "reading": {
+        "residual_cosine": 0.2096116980853576,
+        "positive_scenes": 123,
+        "target_direction_cosine": 0.2947910535494131,
+        "in_target_region": 0.32346968896422656,
+        "in_displaced_region": 0.23819286742796603,
+        "gradient_rms": 0.006773756351321936
+      },
+      "weights_sha256": "2c0fbdc744895a75388f08ce5427e9ac57a9a05312acaa2307b285afaf8ecec8",
+      "result_sha256": "8444a489db2de7a34e4f7d7704107ea88fbef0b77aec606ff6ae3d668b3a61c9"
+    },
+    "44203/wrong-site/permuted-quadratic": {
+      "arm": "permuted-quadratic",
+      "state": "wrong-site",
+      "seed": 44203,
+      "train_edit_rms": 0.01854596852733706,
+      "reading": {
+        "residual_cosine": 0.006007626709985679,
+        "positive_scenes": 65,
+        "target_direction_cosine": 0.01020769004934373,
+        "in_target_region": 0.23011475673967594,
+        "in_displaced_region": 0.311103410881809,
+        "gradient_rms": 0.00667736167088151
+      },
+      "weights_sha256": "6b6b1fed18553b488f3c6137b6c8ae665b86230dd67178265cedbb8d8eb50190",
+      "result_sha256": "0308676b6aca0f5aeee9eb1a8ecb7f58c9c534f33563ee5c25490d800eeb159a"
+    },
+    "44317/over/absolute-quadratic": {
+      "arm": "absolute-quadratic",
+      "state": "over",
+      "seed": 44317,
+      "train_edit_rms": 0.02238363449476544,
+      "reading": {
+        "residual_cosine": 0.3276777586109729,
+        "positive_scenes": 127,
+        "target_direction_cosine": -0.30654276968541727,
+        "in_target_region": 0.25778342353546857,
+        "in_displaced_region": 0.25909859307701694,
+        "gradient_rms": 0.022447198629379272
+      },
+      "weights_sha256": "d72be684f6d6a18876c804ccd7bc35f5dfc336b1d5d5af7a1bedbb0da07d8037",
+      "result_sha256": "82bdd6e5dced76e647bae6e4297a5e8df57605f5efce298f0e19bc6eca8c1384"
+    },
+    "44317/over/centered": {
+      "arm": "centered",
+      "state": "over",
+      "seed": 44317,
+      "train_edit_rms": 0.02238363449476544,
+      "reading": {
+        "residual_cosine": 0.37664662422197237,
+        "positive_scenes": 128,
+        "target_direction_cosine": -0.3779892162052475,
+        "in_target_region": 0.2719137907216115,
+        "in_displaced_region": 0.2539651473815356,
+        "gradient_rms": 0.04254177212715149
+      },
+      "weights_sha256": "f6c3441b15e9c405e095f10ede07383cb79e5fead9181be48653e37558c70e76",
+      "result_sha256": "d38557d068d27ab1763085a26a2c3afdf4ae5e1de0ba284c074959343875051a"
+    },
+    "44317/over/edit-quadratic": {
+      "arm": "edit-quadratic",
+      "state": "over",
+      "seed": 44317,
+      "train_edit_rms": 0.02238363449476544,
+      "reading": {
+        "residual_cosine": 0.5134477683198571,
+        "positive_scenes": 128,
+        "target_direction_cosine": -0.5251815657656758,
+        "in_target_region": 0.4512764320519399,
+        "in_displaced_region": 0.18120803326963286,
+        "gradient_rms": 0.032959580421447754
+      },
+      "weights_sha256": "f74938c2c029bb4b1859390c7a481cc11bd2f88fc76767abb86e2ecadb176ae0",
+      "result_sha256": "67bd4a124b18749bb2e498b70d05787c35eb948c8f62a6822b88ad721acf3321"
+    },
+    "44317/over/permuted-quadratic": {
+      "arm": "permuted-quadratic",
+      "state": "over",
+      "seed": 44317,
+      "train_edit_rms": 0.02238363449476544,
+      "reading": {
+        "residual_cosine": 0.4995196301225538,
+        "positive_scenes": 128,
+        "target_direction_cosine": -0.5068326629505447,
+        "in_target_region": 0.44028396340969544,
+        "in_displaced_region": 0.18421417339746401,
+        "gradient_rms": 0.032899633049964905
+      },
+      "weights_sha256": "1377f067bb732383aedea5dd1832739d3601ad4fa2f7ec629d319ff2cf2edc4b",
+      "result_sha256": "c12d915fdb8f1bcfa188624f153e0b11c2ea8657e569aa649683b340c3bad827"
+    },
+    "44317/under/absolute-quadratic": {
+      "arm": "absolute-quadratic",
+      "state": "under",
+      "seed": 44317,
+      "train_edit_rms": 0.02238363449476544,
+      "reading": {
+        "residual_cosine": 0.2998147104594017,
+        "positive_scenes": 127,
+        "target_direction_cosine": 0.297388518883713,
+        "in_target_region": 0.251538595310142,
+        "in_displaced_region": 0.2620011693218751,
+        "gradient_rms": 0.024141551926732063
+      },
+      "weights_sha256": "7a8999be3c4350793c7f255e3e78f219a7207c1c7e225cd11aaf10cfb59e6b8d",
+      "result_sha256": "5f1e86c9cc02aaf3ef5e4608af1f2b763ffc91bd6862532a1d666dd71a974b81"
+    },
+    "44317/under/centered": {
+      "arm": "centered",
+      "state": "under",
+      "seed": 44317,
+      "train_edit_rms": 0.02238363449476544,
+      "reading": {
+        "residual_cosine": 0.348614609791444,
+        "positive_scenes": 128,
+        "target_direction_cosine": 0.36330952168351205,
+        "in_target_region": 0.25407301629692325,
+        "in_displaced_region": 0.25395177649862,
+        "gradient_rms": 0.044742196798324585
+      },
+      "weights_sha256": "08999efb6a58c9af14adfa0df0d5fe0bac4f4708c0717fb6f5312d738dd290fb",
+      "result_sha256": "4cda6bfd670291438affe4328b9d0b3ba6d4683bff9051f926efc5f557ce3109"
+    },
+    "44317/under/edit-quadratic": {
+      "arm": "edit-quadratic",
+      "state": "under",
+      "seed": 44317,
+      "train_edit_rms": 0.02238363449476544,
+      "reading": {
+        "residual_cosine": 0.4274066029170104,
+        "positive_scenes": 128,
+        "target_direction_cosine": 0.4511721614375415,
+        "in_target_region": 0.3455503724161628,
+        "in_displaced_region": 0.2170980978202312,
+        "gradient_rms": 0.029213309288024902
+      },
+      "weights_sha256": "b235e773029b3d63712bf891e27d00256d688ee014a8e34be4d3c95782799fd5",
+      "result_sha256": "46866d99c994b7e1b1a8d0aece9e4744db7b683bd75f90304835ceccbff69efb"
+    },
+    "44317/under/permuted-quadratic": {
+      "arm": "permuted-quadratic",
+      "state": "under",
+      "seed": 44317,
+      "train_edit_rms": 0.02238363449476544,
+      "reading": {
+        "residual_cosine": 0.37237079306287446,
+        "positive_scenes": 128,
+        "target_direction_cosine": 0.393957260636137,
+        "in_target_region": 0.299464841142728,
+        "in_displaced_region": 0.23129850752575146,
+        "gradient_rms": 0.028528157621622086
+      },
+      "weights_sha256": "af1ca3dd835270afa600d1523d2511084e5a142208804a78c204f452ec9480e6",
+      "result_sha256": "1d672882eedf0183a541c4c202fc38ca2056163b4f5cb7b73047b492cd744193"
+    },
+    "44317/wrong-site/absolute-quadratic": {
+      "arm": "absolute-quadratic",
+      "state": "wrong-site",
+      "seed": 44317,
+      "train_edit_rms": 0.02238363449476544,
+      "reading": {
+        "residual_cosine": -0.02341924330660332,
+        "positive_scenes": 52,
+        "target_direction_cosine": 0.11805534473812698,
+        "in_target_region": 0.24458861342185628,
+        "in_displaced_region": 0.2568017952246303,
+        "gradient_rms": 0.0042188819497823715
+      },
+      "weights_sha256": "810cbd4220f3224c39af50be9e818029df97c7e9bb189abc1d7aaf11aefd6ef1",
+      "result_sha256": "315157d24d23fe61fa700cc827fc068e6f705f8ad74a55e1709d74eb00ab19e0"
+    },
+    "44317/wrong-site/centered": {
+      "arm": "centered",
+      "state": "wrong-site",
+      "seed": 44317,
+      "train_edit_rms": 0.02238363449476544,
+      "reading": {
+        "residual_cosine": 0.021815440353539623,
+        "positive_scenes": 74,
+        "target_direction_cosine": 0.13790941221409567,
+        "in_target_region": 0.2629596758570554,
+        "in_displaced_region": 0.23303141455898474,
+        "gradient_rms": 0.008929895237088203
+      },
+      "weights_sha256": "4aa28615edb21a8af2ae56f65d3f90abeda2327aca50a6a3d3c022e6ca816a5c",
+      "result_sha256": "4b87c7543523bd79bfe00c6f5c21cad5a59307662e21e99619d8039d9d28cbdc"
+    },
+    "44317/wrong-site/edit-quadratic": {
+      "arm": "edit-quadratic",
+      "state": "wrong-site",
+      "seed": 44317,
+      "train_edit_rms": 0.02238363449476544,
+      "reading": {
+        "residual_cosine": 0.28525418457588825,
+        "positive_scenes": 128,
+        "target_direction_cosine": 0.5417762616761425,
+        "in_target_region": 0.47829914139799734,
+        "in_displaced_region": 0.22421524642155594,
+        "gradient_rms": 0.005911271087825298
+      },
+      "weights_sha256": "79f8162341e03f7c7060f68fd920515c0d35bc843583f9c313143500312f9902",
+      "result_sha256": "454e0b55c2b31d6b0906a1e34c7eaa837c488ee718e3a84b85941fd31b490588"
+    },
+    "44317/wrong-site/permuted-quadratic": {
+      "arm": "permuted-quadratic",
+      "state": "wrong-site",
+      "seed": 44317,
+      "train_edit_rms": 0.02238363449476544,
+      "reading": {
+        "residual_cosine": -0.033497540717370655,
+        "positive_scenes": 44,
+        "target_direction_cosine": 0.14226813167700686,
+        "in_target_region": 0.19986712721236158,
+        "in_displaced_region": 0.3959325243925471,
+        "gradient_rms": 0.005235452204942703
+      },
+      "weights_sha256": "c8e1791402e35329848e2b1a8cbbcd9c7d884a374f002da014e8acac909ac014",
+      "result_sha256": "c4774b447c2214397d680447ecbadd9c4e191dcc8d133171bfc7a6bda6bad500"
+    }
+  }
+}

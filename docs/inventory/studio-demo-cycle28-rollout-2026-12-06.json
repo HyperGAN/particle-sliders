@@ -1,0 +1,216 @@
+{
+  "format": "studio-cycle28-demo-rollout-v1",
+  "recorded_utc": "2026-12-06T19:20:34.032120+00:00",
+  "studio_source": "b079b510a457ee55a10eae87f17e81772808b9f9",
+  "binary_sha256": "b636b41dede2cf96325baa0eb7b713e692b8cb03b6bfa606a63ce80e33884a3e",
+  "demo_port": 8081,
+  "authenticated_demo_owner_verified": true,
+  "registered_models": [
+    {
+      "id": "anima-2b",
+      "fresh_training_formulation": "anima-2b-v2",
+      "local_image_vibe_training": true,
+      "local_prompt_pair_training": false
+    },
+    {
+      "id": "anima-2b-gmix",
+      "fresh_training_formulation": null,
+      "local_image_vibe_training": true,
+      "local_prompt_pair_training": false
+    },
+    {
+      "id": "anima-2b-v2",
+      "fresh_training_formulation": "anima-2b-v2",
+      "local_image_vibe_training": true,
+      "local_prompt_pair_training": false
+    },
+    {
+      "id": "anima-2b-paired-candidate",
+      "fresh_training_formulation": null,
+      "local_image_vibe_training": true,
+      "local_prompt_pair_training": false
+    },
+    {
+      "id": "anima-2b-non-turbo",
+      "fresh_training_formulation": "anima-2b-v2",
+      "local_image_vibe_training": true,
+      "local_prompt_pair_training": false
+    },
+    {
+      "id": "moss-image",
+      "fresh_training_formulation": "anima-2b-v2",
+      "local_image_vibe_training": true,
+      "local_prompt_pair_training": true
+    },
+    {
+      "id": "krea-2",
+      "fresh_training_formulation": "anima-2b-v2",
+      "local_image_vibe_training": true,
+      "local_prompt_pair_training": true
+    },
+    {
+      "id": "sdxl-1.0",
+      "fresh_training_formulation": "anima-2b-v2",
+      "local_image_vibe_training": true,
+      "local_prompt_pair_training": true
+    },
+    {
+      "id": "illustrious-xl",
+      "fresh_training_formulation": "anima-2b-v2",
+      "local_image_vibe_training": true,
+      "local_prompt_pair_training": true
+    },
+    {
+      "id": "pony-xl",
+      "fresh_training_formulation": "anima-2b-v2",
+      "local_image_vibe_training": true,
+      "local_prompt_pair_training": true
+    },
+    {
+      "id": "h3-image",
+      "fresh_training_formulation": "anima-2b-v2",
+      "local_image_vibe_training": true,
+      "local_prompt_pair_training": true
+    },
+    {
+      "id": "yue2-3b",
+      "fresh_training_formulation": "anima-2b-v2",
+      "local_prompt_pair_training": true
+    },
+    {
+      "id": "minimax-music3",
+      "fresh_training_formulation": "anima-2b-v2",
+      "local_prompt_pair_training": true
+    },
+    {
+      "id": "glimmer-30b",
+      "fresh_training_formulation": "anima-2b-v2",
+      "local_prompt_pair_training": false
+    },
+    {
+      "id": "qwen-4-35b-a3b",
+      "fresh_training_formulation": "anima-2b-v2",
+      "local_prompt_pair_training": false
+    },
+    {
+      "id": "tiny-aya",
+      "fresh_training_formulation": "anima-2b-v2",
+      "local_prompt_pair_training": false
+    },
+    {
+      "id": "inkling-2-mini",
+      "fresh_training_formulation": "anima-2b-v2",
+      "local_prompt_pair_training": false
+    }
+  ],
+  "startup": {
+    "last_http_200_utc": "2026-12-06T19:17:00.257834+00:00",
+    "first_failed_utc": "2026-12-06T19:17:01.267165+00:00",
+    "first_recovered_http_200_utc": "2026-12-06T19:19:47.176986+00:00",
+    "failed_samples": 164,
+    "measured_outage_lower_seconds": 164.89273406099528,
+    "measured_outage_upper_seconds": 166.92594471108168
+  },
+  "released_native_wheels": {
+    "moss-image-sliders-30d09e16cb20519275b51e424300edb04659bc0a": {
+      "distribution": "moss-image-sliders",
+      "version": "0.5.0.dev0",
+      "commit": "30d09e16cb20519275b51e424300edb04659bc0a",
+      "wheel_sha256": "415b7306cc36b086d4acfd236043cb4b9899529d5dfaf74ddb5fb38dd89aa970"
+    },
+    "particle-sliders-vibe-8197f461a29051492293ad107f3ce6333d12229b": {
+      "distribution": "particle-sliders-vibe",
+      "version": "0.4.0",
+      "commit": "8197f461a29051492293ad107f3ce6333d12229b",
+      "wheel_sha256": "e7b86108f3ca7cdf4963368d1d02ae3d82ed068255eb19279f7ac62f7dcd91be"
+    },
+    "particle-sliders-core-8b5bdc5fa12877ebf9cf4a87b2dbb8f7c60c4c03": {
+      "distribution": "particle-sliders-core",
+      "version": "0.16.0",
+      "commit": "8b5bdc5fa12877ebf9cf4a87b2dbb8f7c60c4c03",
+      "wheel_sha256": "12fc94cbdb775af870e795a1ba2fe4981f6a1e542633c7005f1133efee3b2427"
+    },
+    "music3-particle-sliders-37bce98a017cad9df636650bb0b83586dc20c232": {
+      "distribution": "music3-particle-sliders",
+      "version": "0.4.0",
+      "commit": "37bce98a017cad9df636650bb0b83586dc20c232",
+      "wheel_sha256": "2c7231dfd79c75e4aae9d8b15bd05dd72331a58b119903402760b7f6bfdcd8ad"
+    },
+    "krea2-particle-sliders-981ec24add43a62ee0196543349972f695f9d743": {
+      "distribution": "krea2-particle-sliders",
+      "version": "0.3.1",
+      "commit": "981ec24add43a62ee0196543349972f695f9d743",
+      "wheel_sha256": "44affdb3b6019a79c2245f6537d6fef00c47ba12b125b623adc97f6056f51b55"
+    },
+    "glimmer-particle-vibe-172515aa1d672a1ae144d615a69bfc171b15d51b": {
+      "distribution": "glimmer-particle-vibe",
+      "version": "0.2.0",
+      "commit": "172515aa1d672a1ae144d615a69bfc171b15d51b",
+      "wheel_sha256": "c21937a1c328e70c4c205e7f61d05a58a3d75591addde900fdf42f99e2feafa4"
+    },
+    "particle-sliders-vibe-b0102d90b77b072a57bdde852795df1a1a5f539f": {
+      "distribution": "particle-sliders-vibe",
+      "version": "0.4.0",
+      "commit": "b0102d90b77b072a57bdde852795df1a1a5f539f",
+      "wheel_sha256": "bc04d9b8286478e4c8d208615c7a62b977b8c7d0f841d15348388a1a7e07da4a"
+    },
+    "tiny-aya-particle-vibe-af1d5a992d63fca7fdd4f8a07ab6a73b8197b4e5": {
+      "distribution": "tiny-aya-particle-vibe",
+      "version": "0.2.0",
+      "commit": "af1d5a992d63fca7fdd4f8a07ab6a73b8197b4e5",
+      "wheel_sha256": "cd70de687e273ba2b58f010b30267ad241108bfbe155c238401081f324458ce2"
+    },
+    "qwen4-particle-sliders-4d08dbe33a2fe9779e2763257991ef07c6c54c6a": {
+      "distribution": "qwen4-particle-sliders",
+      "version": "0.3.1",
+      "commit": "4d08dbe33a2fe9779e2763257991ef07c6c54c6a",
+      "wheel_sha256": "e7be27c75a650485bb630649e71d7e6bf363e479df30847cc22220118f6e9b78"
+    },
+    "yue2-particle-sliders-5044d41154d764cb08773fb2cfebaae62c628d6b": {
+      "distribution": "yue2-particle-sliders",
+      "version": "0.5.0",
+      "commit": "5044d41154d764cb08773fb2cfebaae62c628d6b",
+      "wheel_sha256": "9fde54567bf40113085c6ed8d641c56846e91fc1e3d21abe456d3d15b2645079"
+    },
+    "inkling-particle-vibe-7977d3e55d10e06480d35ae7c8fd0475f7c9b7d7": {
+      "distribution": "inkling-particle-vibe",
+      "version": "0.3.0",
+      "commit": "7977d3e55d10e06480d35ae7c8fd0475f7c9b7d7",
+      "wheel_sha256": "110e8c2d3cda0784b5d6ab4a13f6a0bb87e1a4ebcc42c80857987cd9800960ec"
+    }
+  },
+  "archive_verification": {
+    "previous_completed_cohorts": 3,
+    "previous_published_files_verified": 18,
+    "prior_anima_file_urls_verified": 361,
+    "prior_anima_published_artifacts": 6,
+    "prior_anima_previews": 12,
+    "prior_anima_page_http": 200,
+    "prior_anima_job_http": 200,
+    "prior_anima_endpoints": {
+      "training-graphs": 200,
+      "anima-prompts": 200
+    },
+    "prior_text_downloads_identical": 2
+  },
+  "isolated_studio_admissions": {
+    "fresh": {
+      "status": "completed",
+      "marker": "anima-2b-v2",
+      "mode": "simulated"
+    },
+    "legacy": {
+      "status": "completed",
+      "marker": null,
+      "mode": "simulated"
+    }
+  },
+  "krea_manual": {
+    "registered_resolution": 256,
+    "wheel_commit": "981ec24add43a62ee0196543349972f695f9d743",
+    "command_preflight": {
+      "ready": true,
+      "training_formulation": "anima-2b-v2"
+    }
+  }
+}

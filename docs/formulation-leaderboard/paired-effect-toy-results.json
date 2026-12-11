@@ -1,0 +1,1245 @@
+{
+  "protocol": {
+    "baseline": "absolute-s0.15-w128",
+    "metric": "100 \u00d7 mean over scenes of dose agreement at half and full strength (1:2), with a 10% collateral-drift discount",
+    "search_seeds": [
+      1103,
+      1229,
+      1447
+    ],
+    "confirmation_seeds": [
+      2029,
+      2111,
+      2221,
+      2339,
+      2477
+    ],
+    "steps": 448,
+    "horizon": 1024,
+    "source": {
+      "research/paired-transfer/toy.py": "80a6a2a776c4b605aaa9a55e1ff1e72bf7dd45a49b7744189c0bce77885193c7",
+      "research/paired-transfer/search.py": "07acc1f707588781ec386a64b53036c6f37159e525992e47cb7a69c85ac2c1f9",
+      "lumen_studio/comparison.py": "5d0de5f43777ee1730e3c46d5cb6767dff885ab4dde5da8deac0c93e6288baa0",
+      "lumen_studio_scoped/training.py": "4a093ebed11ae091ffc54804ebb6cea6d115c9d81b2fe1ef636625cbc986879b"
+    }
+  },
+  "development": [
+    {
+      "name": "absolute-s0.15-w512",
+      "recipe": [
+        0.15,
+        512,
+        "absolute"
+      ],
+      "score": 76.49489434640753,
+      "seeds": {
+        "1103": 73.38718895772413,
+        "1229": 78.59883570892555,
+        "1447": 77.49865837257292
+      }
+    },
+    {
+      "name": "absolute-s0.15-w256",
+      "recipe": [
+        0.15,
+        256,
+        "absolute"
+      ],
+      "score": 76.38191190867069,
+      "seeds": {
+        "1103": 73.83113066824795,
+        "1229": 78.26686144604366,
+        "1447": 77.04774361172043
+      }
+    },
+    {
+      "name": "absolute-s0.21-w256",
+      "recipe": [
+        0.21,
+        256,
+        "absolute"
+      ],
+      "score": 76.19197184276935,
+      "seeds": {
+        "1447": 77.70308615990216,
+        "1103": 73.48124610531515,
+        "1229": 77.39158326309075
+      }
+    },
+    {
+      "name": "edit-s0.1125-w256",
+      "recipe": [
+        0.1125,
+        256,
+        "edit"
+      ],
+      "score": 76.11771886737864,
+      "seeds": {
+        "1447": 76.95482045139435,
+        "1103": 73.26259582337464,
+        "1229": 78.13574032736693
+      }
+    },
+    {
+      "name": "absolute-s0.075-w128",
+      "recipe": [
+        0.075,
+        128,
+        "absolute"
+      ],
+      "score": 75.8882473013246,
+      "seeds": {
+        "1103": 73.12993436635861,
+        "1229": 75.06940717343063,
+        "1447": 79.46540036418453
+      }
+    },
+    {
+      "name": "edit-s0.15-w128",
+      "recipe": [
+        0.15,
+        128,
+        "edit"
+      ],
+      "score": 75.78077641834476,
+      "seeds": {
+        "1103": 73.60613195611677,
+        "1229": 76.33589079824948,
+        "1447": 77.40030650066802
+      }
+    },
+    {
+      "name": "absolute-s0.15-w128",
+      "recipe": [
+        0.15,
+        128,
+        "absolute"
+      ],
+      "score": 75.75557999454688,
+      "seeds": {
+        "1447": 77.61766877738705,
+        "1103": 73.55816237421205,
+        "1229": 76.09090883204152
+      }
+    },
+    {
+      "name": "edit-s0.15-w256",
+      "recipe": [
+        0.15,
+        256,
+        "edit"
+      ],
+      "score": 75.67131401226166,
+      "seeds": {
+        "1447": 77.36872756802401,
+        "1103": 72.78881115575912,
+        "1229": 76.85640331300186
+      }
+    },
+    {
+      "name": "absolute-s0.3-w128",
+      "recipe": [
+        0.3,
+        128,
+        "absolute"
+      ],
+      "score": 75.43036401713096,
+      "seeds": {
+        "1229": 74.5609702677562,
+        "1103": 73.50924769112504,
+        "1447": 78.22087409251161
+      }
+    },
+    {
+      "name": "absolute-s0.1125-w256",
+      "recipe": [
+        0.1125,
+        256,
+        "absolute"
+      ],
+      "score": 75.3429535259939,
+      "seeds": {
+        "1103": 71.59835936588912,
+        "1229": 77.74322550195156,
+        "1447": 76.68727571014102
+      }
+    },
+    {
+      "name": "absolute-s0.15-w64",
+      "recipe": [
+        0.15,
+        64,
+        "absolute"
+      ],
+      "score": 74.79728484024065,
+      "seeds": {
+        "1229": 75.49643252276391,
+        "1103": 70.67129330057607,
+        "1447": 78.22412869738199
+      }
+    },
+    {
+      "name": "absolute-s0.0375-w128",
+      "recipe": [
+        0.0375,
+        128,
+        "absolute"
+      ],
+      "score": 74.66731862627064,
+      "seeds": {
+        "1229": 73.27362019158467,
+        "1103": 72.42344802648601,
+        "1447": 78.30488766074126
+      }
+    }
+  ],
+  "confirmation": [
+    {
+      "name": "absolute-s0.15-w128",
+      "recipe": [
+        0.15,
+        128,
+        "absolute"
+      ],
+      "score": 71.75282640462626,
+      "seeds": {
+        "2339": 72.13382102321079,
+        "2221": 69.3840878763512,
+        "2111": 73.53774513855953,
+        "2477": 76.23190082783617,
+        "2029": 67.47657715717364
+      }
+    },
+    {
+      "name": "absolute-s0.15-w512",
+      "recipe": [
+        0.15,
+        512,
+        "absolute"
+      ],
+      "score": 71.69608407312636,
+      "seeds": {
+        "2339": 71.89637647158975,
+        "2477": 77.56361827927259,
+        "2111": 71.46571036283032,
+        "2221": 69.81717005037282,
+        "2029": 67.73754520156632
+      }
+    }
+  ],
+  "runs": [
+    {
+      "seed": 1103,
+      "recipe": {
+        "sigma": 0.0375,
+        "width": 128,
+        "coordinates": "absolute"
+      },
+      "score": 72.42344802648601,
+      "strength": 2.5,
+      "families": {
+        "single": 71.96782178936924,
+        "two-subject": 72.95085398646864,
+        "wide": 73.61969125981076,
+        "cluttered": 71.15542507029537
+      },
+      "half_effect": 0.7952351280431955,
+      "full_effect": 0.7583433912447439,
+      "half_match": 0.3981078306889751,
+      "full_match": 0.3884331117383848,
+      "seconds": 251.14142915792763,
+      "sha256": "cf1af8f73edaea07927afa58f0e8f3a3af81be6d5f1584ea300621be82d91db2"
+    },
+    {
+      "seed": 1229,
+      "recipe": {
+        "sigma": 0.0375,
+        "width": 128,
+        "coordinates": "absolute"
+      },
+      "score": 73.27362019158467,
+      "strength": 2.0,
+      "families": {
+        "single": 73.02795111778494,
+        "two-subject": 69.46227062593192,
+        "wide": 72.944491950236,
+        "cluttered": 77.65976707238579
+      },
+      "half_effect": 0.8150301143811047,
+      "full_effect": 0.751375550309145,
+      "half_match": 0.4521080776645473,
+      "full_match": 0.4865960207519375,
+      "seconds": 251.78700060397387,
+      "sha256": "6928da0e5d036799ed01d92653f3f4622ba87a704bf20e2f8d13596ff3e0bb61"
+    },
+    {
+      "seed": 1447,
+      "recipe": {
+        "sigma": 0.0375,
+        "width": 128,
+        "coordinates": "absolute"
+      },
+      "score": 78.30488766074126,
+      "strength": 1.25,
+      "families": {
+        "single": 79.08076809554913,
+        "two-subject": 80.40842217761295,
+        "wide": 77.52449815662092,
+        "cluttered": 76.205862213182
+      },
+      "half_effect": 0.8005716956782591,
+      "full_effect": 0.8138928297137454,
+      "half_match": 0.6605741454890692,
+      "full_match": 0.6862209878263377,
+      "seconds": 137.24049410037696,
+      "sha256": "c964fd5bc33b81d37e81f6dddbbee41066170a2800d402034043b8037943a5d9"
+    },
+    {
+      "seed": 1103,
+      "recipe": {
+        "sigma": 0.075,
+        "width": 128,
+        "coordinates": "absolute"
+      },
+      "score": 73.12993436635861,
+      "strength": 2.5,
+      "families": {
+        "single": 73.61671218248844,
+        "two-subject": 73.18228724114618,
+        "wide": 73.88087244020775,
+        "cluttered": 71.83986560159204
+      },
+      "half_effect": 0.7956645357324026,
+      "full_effect": 0.7687133712874306,
+      "half_match": 0.4049330597111942,
+      "full_match": 0.39491575842122506,
+      "seconds": 253.24002482322976,
+      "sha256": "8517eaf2e5b48630661ba3d04fc5f50876dc6713527e11e4538fb4086ca47d01"
+    },
+    {
+      "seed": 1229,
+      "recipe": {
+        "sigma": 0.075,
+        "width": 128,
+        "coordinates": "absolute"
+      },
+      "score": 75.06940717343063,
+      "strength": 2.0,
+      "families": {
+        "single": 75.42827345663238,
+        "two-subject": 72.19006824118927,
+        "wide": 74.21456954607567,
+        "cluttered": 78.44471744982522
+      },
+      "half_effect": 0.8268395057645707,
+      "full_effect": 0.7744028548327506,
+      "half_match": 0.4494924489026447,
+      "full_match": 0.48354692359496376,
+      "seconds": 250.48536045616493,
+      "sha256": "a4436c0ff8a926ea73bb487bf8282c20f9fb7fcb9ce1669435ea8dcaeb82253a"
+    },
+    {
+      "seed": 1447,
+      "recipe": {
+        "sigma": 0.075,
+        "width": 128,
+        "coordinates": "absolute"
+      },
+      "score": 79.46540036418453,
+      "strength": 1.5,
+      "families": {
+        "single": 79.50510778357946,
+        "two-subject": 81.92491306300559,
+        "wide": 78.3715483773858,
+        "cluttered": 78.0600322327673
+      },
+      "half_effect": 0.8296505253032966,
+      "full_effect": 0.8218869945169286,
+      "half_match": 0.6216204082773495,
+      "full_match": 0.6443464298512018,
+      "seconds": 251.90934751322493,
+      "sha256": "dd040df444b0c62b596f2efb5aea461aeae12d753c0e08d2d9545b68c7079138"
+    },
+    {
+      "seed": 1103,
+      "recipe": {
+        "sigma": 0.1125,
+        "width": 256,
+        "coordinates": "absolute"
+      },
+      "score": 71.59835936588912,
+      "strength": 2.5,
+      "families": {
+        "single": 71.94970726269938,
+        "two-subject": 72.21179184750353,
+        "wide": 69.25332293529392,
+        "cluttered": 72.97861541805965
+      },
+      "half_effect": 0.7940670619392631,
+      "full_effect": 0.7494909405985859,
+      "half_match": 0.3690623152374145,
+      "full_match": 0.35659391517901795,
+      "seconds": 231.7437881999649,
+      "sha256": "a97a6423fb943a5ce70bafba4ee1c07109471b078e360c1cad85990c6c60f466"
+    },
+    {
+      "seed": 1229,
+      "recipe": {
+        "sigma": 0.1125,
+        "width": 256,
+        "coordinates": "absolute"
+      },
+      "score": 77.74322550195156,
+      "strength": 2.0,
+      "families": {
+        "single": 80.85837687891497,
+        "two-subject": 75.68409231002659,
+        "wide": 75.46834925716425,
+        "cluttered": 78.96208356170041
+      },
+      "half_effect": 0.835298519450927,
+      "full_effect": 0.8077382097509771,
+      "half_match": 0.48947089818554923,
+      "full_match": 0.5244943404962665,
+      "seconds": 250.78619562508538,
+      "sha256": "2002c563a8cb9c883ce64c620377859cc7d820590f59bb773ad15d7b88e14691"
+    },
+    {
+      "seed": 1447,
+      "recipe": {
+        "sigma": 0.1125,
+        "width": 256,
+        "coordinates": "absolute"
+      },
+      "score": 76.68727571014102,
+      "strength": 1.5,
+      "families": {
+        "single": 77.89012473205864,
+        "two-subject": 78.29914198329602,
+        "wide": 76.10918386737384,
+        "cluttered": 74.45065225783557
+      },
+      "half_effect": 0.7749155231948318,
+      "full_effect": 0.8018087722189327,
+      "half_match": 0.6627792278644153,
+      "full_match": 0.6855767896078478,
+      "seconds": 252.79909981321543,
+      "sha256": "acb24b0d614736398618411e945fb8c26157bae36f7366a0a518f92102a7577b"
+    },
+    {
+      "seed": 1103,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 128,
+        "coordinates": "absolute"
+      },
+      "score": 73.55816237421205,
+      "strength": 2.5,
+      "families": {
+        "single": 75.68437816135564,
+        "two-subject": 73.99548949975387,
+        "wide": 73.94896529827653,
+        "cluttered": 70.60381653746215
+      },
+      "half_effect": 0.779390646367814,
+      "full_effect": 0.7824095247137738,
+      "half_match": 0.41681678492190405,
+      "full_match": 0.407225565040737,
+      "seconds": 249.36663189297542,
+      "sha256": "867551a007ef0a6506a62f2018d7f15ee48913c46e2c123f5d29d9e96b9616de"
+    },
+    {
+      "seed": 1229,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 128,
+        "coordinates": "absolute"
+      },
+      "score": 76.09090883204152,
+      "strength": 2.0,
+      "families": {
+        "single": 78.52528887276699,
+        "two-subject": 74.32298717708144,
+        "wide": 73.16042513796017,
+        "cluttered": 78.35493414035747
+      },
+      "half_effect": 0.8265250964448789,
+      "full_effect": 0.7897732313768051,
+      "half_match": 0.461058653667378,
+      "full_match": 0.4930990428226621,
+      "seconds": 253.00484588788822,
+      "sha256": "37a711861c4308a547ffaa77c55dae0d14c6498e58092abadbab90d8c2caedb9"
+    },
+    {
+      "seed": 1447,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 128,
+        "coordinates": "absolute"
+      },
+      "score": 77.61766877738705,
+      "strength": 1.5,
+      "families": {
+        "single": 78.9718231448982,
+        "two-subject": 79.8464649976768,
+        "wide": 76.84586895990518,
+        "cluttered": 74.80651800706804
+      },
+      "half_effect": 0.7896280658783661,
+      "full_effect": 0.810278759578104,
+      "half_match": 0.6496645605246134,
+      "full_match": 0.6732484563813845,
+      "seconds": 250.98687442066148,
+      "sha256": "0ab712b728dd548a5fd4b98c1591faf79c56390d0725974d7933c094c6252964"
+    },
+    {
+      "seed": 2029,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 128,
+        "coordinates": "absolute"
+      },
+      "score": 67.47657715717364,
+      "strength": 4.0,
+      "families": {
+        "single": 71.37674287209653,
+        "two-subject": 68.92229515024226,
+        "wide": 65.7942723884697,
+        "cluttered": 63.81299821788606
+      },
+      "half_effect": 0.7019893941885058,
+      "full_effect": 0.7354269397316582,
+      "half_match": 0.33233458046162767,
+      "full_match": 0.30601304282638747,
+      "seconds": 289.85671267285943,
+      "sha256": "07eec09ae7cb9d404a516c9c4e62e4f45f24d3ce3433b20da71f2542fc78257d"
+    },
+    {
+      "seed": 2111,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 128,
+        "coordinates": "absolute"
+      },
+      "score": 73.53774513855953,
+      "strength": 2.0,
+      "families": {
+        "single": 73.72977683041847,
+        "two-subject": 76.42242826087133,
+        "wide": 70.5556783016813,
+        "cluttered": 73.44309716126705
+      },
+      "half_effect": 0.7881872509771395,
+      "full_effect": 0.7785214587133379,
+      "half_match": 0.4122355086171606,
+      "full_match": 0.4009468905445024,
+      "seconds": 289.16975816572085,
+      "sha256": "3d5efca7288e37ddb5f003ec7fa6d6d2509f83f4db2f8cb1d0eff3f103b94ae0"
+    },
+    {
+      "seed": 2221,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 128,
+        "coordinates": "absolute"
+      },
+      "score": 69.3840878763512,
+      "strength": 2.5,
+      "families": {
+        "single": 69.44113907864164,
+        "two-subject": 72.54805462521635,
+        "wide": 67.1130967985387,
+        "cluttered": 68.43406100300814
+      },
+      "half_effect": 0.6930509387768261,
+      "full_effect": 0.7551593492909496,
+      "half_match": 0.4649007869735968,
+      "full_match": 0.4447383806043746,
+      "seconds": 288.32784833712503,
+      "sha256": "e4bb42b643806540da237a73dd3ee1d220b0949400a569dce8ece505fee643af"
+    },
+    {
+      "seed": 2339,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 128,
+        "coordinates": "absolute"
+      },
+      "score": 72.13382102321079,
+      "strength": 2.0,
+      "families": {
+        "single": 76.76641422955787,
+        "two-subject": 67.41290671010564,
+        "wide": 72.77157671942517,
+        "cluttered": 71.58438643375449
+      },
+      "half_effect": 0.7416024991855343,
+      "full_effect": 0.7698750686514653,
+      "half_match": 0.49967981833087954,
+      "full_match": 0.47720059963557415,
+      "seconds": 287.72297389479354,
+      "sha256": "48495559ecdf01a932ce9a285e379501e8e01d708c611a9fa37ab82f45ab081a"
+    },
+    {
+      "seed": 2477,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 128,
+        "coordinates": "absolute"
+      },
+      "score": 76.23190082783617,
+      "strength": 2.0,
+      "families": {
+        "single": 74.60805786000242,
+        "two-subject": 75.6212196444167,
+        "wide": 75.96166402545178,
+        "cluttered": 78.73666178147383
+      },
+      "half_effect": 0.8221192842195812,
+      "full_effect": 0.7963954541383835,
+      "half_match": 0.45947052271530187,
+      "full_match": 0.46793682569496553,
+      "seconds": 288.7985961982049,
+      "sha256": "6f1625113bb7f1e7fb0975df775d16ddb234df2de356cebc824a98561cdddef2"
+    },
+    {
+      "seed": 1103,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 256,
+        "coordinates": "absolute"
+      },
+      "score": 73.83113066824795,
+      "strength": 2.0,
+      "families": {
+        "single": 77.72951053344975,
+        "two-subject": 73.45614374674767,
+        "wide": 74.64147590802861,
+        "cluttered": 69.49739248476578
+      },
+      "half_effect": 0.7681074059782296,
+      "full_effect": 0.7904444173927546,
+      "half_match": 0.43459519283213754,
+      "full_match": 0.4278806841907789,
+      "seconds": 251.97422144422308,
+      "sha256": "ec0430f7ec1527d7aef7f8f438e76f2ccf503ed864f3a63005799da8d351285e"
+    },
+    {
+      "seed": 1229,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 256,
+        "coordinates": "absolute"
+      },
+      "score": 78.26686144604366,
+      "strength": 2.0,
+      "families": {
+        "single": 81.2271254546992,
+        "two-subject": 77.05080169427669,
+        "wide": 75.62391814673262,
+        "cluttered": 79.16560048846608
+      },
+      "half_effect": 0.8300063957275128,
+      "full_effect": 0.8191937896554258,
+      "half_match": 0.48691267464547816,
+      "full_match": 0.5208736659377731,
+      "seconds": 251.71302875317633,
+      "sha256": "14b5c5f6cd8ed64b35abec06575d0d4ff703c5e9dce22b8442ab5d6673b76619"
+    },
+    {
+      "seed": 1447,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 256,
+        "coordinates": "absolute"
+      },
+      "score": 77.04774361172043,
+      "strength": 1.5,
+      "families": {
+        "single": 78.79772228051155,
+        "two-subject": 78.86021126998446,
+        "wide": 76.44989047501464,
+        "cluttered": 74.08315042137113
+      },
+      "half_effect": 0.7819135313691228,
+      "full_effect": 0.8049885725509291,
+      "half_match": 0.6522677555362231,
+      "full_match": 0.6768653417740077,
+      "seconds": 136.99526716396213,
+      "sha256": "73cdb9198145ba17e982dcc8b34d8a7ca1a4d6610e801d95b7a65c0cb48622b0"
+    },
+    {
+      "seed": 1103,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 512,
+        "coordinates": "absolute"
+      },
+      "score": 73.38718895772413,
+      "strength": 2.0,
+      "families": {
+        "single": 77.14853967718275,
+        "two-subject": 72.69367942874565,
+        "wide": 73.03715190804886,
+        "cluttered": 70.66938481691932
+      },
+      "half_effect": 0.7727077505531383,
+      "full_effect": 0.7849238511724261,
+      "half_match": 0.4090866375423361,
+      "full_match": 0.3938115743519591,
+      "seconds": 233.00064202863723,
+      "sha256": "751740d26696ed98c9de29f7b5007ffc26e201c6a33f68960a43723b8146f819"
+    },
+    {
+      "seed": 1229,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 512,
+        "coordinates": "absolute"
+      },
+      "score": 78.59883570892555,
+      "strength": 2.0,
+      "families": {
+        "single": 81.7641550415481,
+        "two-subject": 77.65100714221961,
+        "wide": 75.86157132938511,
+        "cluttered": 79.11860932254937
+      },
+      "half_effect": 0.8277309724088306,
+      "full_effect": 0.8246365067112418,
+      "half_match": 0.4965335637681483,
+      "full_match": 0.5292151381371527,
+      "seconds": 252.77285101870075,
+      "sha256": "b2aa59932733accf96fddd702d24a3f1ee01b20e0ef57595332f7bcc59c89c2b"
+    },
+    {
+      "seed": 1447,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 512,
+        "coordinates": "absolute"
+      },
+      "score": 77.49865837257292,
+      "strength": 1.5,
+      "families": {
+        "single": 78.81361210212404,
+        "two-subject": 79.3923548238966,
+        "wide": 77.29628990224353,
+        "cluttered": 74.49237666202751
+      },
+      "half_effect": 0.7891831465970515,
+      "full_effect": 0.8097031360083542,
+      "half_match": 0.6426684408061831,
+      "full_match": 0.6641457028110228,
+      "seconds": 252.16557041276246,
+      "sha256": "1264eaf9fb8b3d08bb0d36b905bc9c6c0ef65ffcda362b489927035680fae554"
+    },
+    {
+      "seed": 2029,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 512,
+        "coordinates": "absolute"
+      },
+      "score": 67.73754520156632,
+      "strength": 4.0,
+      "families": {
+        "single": 72.17156739186171,
+        "two-subject": 68.71481808003384,
+        "wide": 69.0840789250926,
+        "cluttered": 60.97971640927712
+      },
+      "half_effect": 0.6984574902948821,
+      "full_effect": 0.7416464365929077,
+      "half_match": 0.33787373646741375,
+      "full_match": 0.3063431135913026,
+      "seconds": 289.3121061278507,
+      "sha256": "eeb17faf8ee749975c6cd1cefd76ccf5c92866095cab1f0dd86dee2537978c8b"
+    },
+    {
+      "seed": 2111,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 512,
+        "coordinates": "absolute"
+      },
+      "score": 71.46571036283032,
+      "strength": 2.5,
+      "families": {
+        "single": 67.23937241712902,
+        "two-subject": 74.6455244844102,
+        "wide": 68.52310802830462,
+        "cluttered": 75.45483652147743
+      },
+      "half_effect": 0.7866697993741241,
+      "full_effect": 0.7542475506828099,
+      "half_match": 0.34260463517234124,
+      "full_match": 0.32958404149365017,
+      "seconds": 287.5261602560058,
+      "sha256": "6cf874554cc2beb928faa7d97594c7df2700c266c239ddb3d108fde9cb29e5f7"
+    },
+    {
+      "seed": 2221,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 512,
+        "coordinates": "absolute"
+      },
+      "score": 69.81717005037282,
+      "strength": 2.5,
+      "families": {
+        "single": 69.6202731284212,
+        "two-subject": 73.2701301664492,
+        "wide": 68.05846041283206,
+        "cluttered": 68.31981649378879
+      },
+      "half_effect": 0.6992862723896223,
+      "full_effect": 0.7605921069243862,
+      "half_match": 0.45118286012315545,
+      "full_match": 0.4299583038894095,
+      "seconds": 288.4132766779512,
+      "sha256": "aa5111c2438b4048dae77c0993707a663ee37acfebd99ea0fa3da05641732431"
+    },
+    {
+      "seed": 2339,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 512,
+        "coordinates": "absolute"
+      },
+      "score": 71.89637647158975,
+      "strength": 2.0,
+      "families": {
+        "single": 77.25390961436239,
+        "two-subject": 67.58424171782704,
+        "wide": 72.13418058844002,
+        "cluttered": 70.61317396572954
+      },
+      "half_effect": 0.7350854839308234,
+      "full_effect": 0.7675942983660229,
+      "half_match": 0.514681612132343,
+      "full_match": 0.4940169767274185,
+      "seconds": 109.78904283000156,
+      "sha256": "6881787f072e1a209a275fbce4875153f38f2209bb5a47ec0208408b36b3fb39"
+    },
+    {
+      "seed": 2477,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 512,
+        "coordinates": "absolute"
+      },
+      "score": 77.56361827927259,
+      "strength": 2.0,
+      "families": {
+        "single": 77.08065378251408,
+        "two-subject": 76.40991855984313,
+        "wide": 78.08095428016968,
+        "cluttered": 78.68294649456347
+      },
+      "half_effect": 0.8212817701683519,
+      "full_effect": 0.8148122229448123,
+      "half_match": 0.485078158747597,
+      "full_match": 0.49573505198249246,
+      "seconds": 111.49111311230808,
+      "sha256": "3278f2acf09409d564710382d060cfeda82e00a2b5d5431e46eefb96e1d9b603"
+    },
+    {
+      "seed": 1103,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 64,
+        "coordinates": "absolute"
+      },
+      "score": 70.67129330057607,
+      "strength": 3.0,
+      "families": {
+        "single": 69.42790984868743,
+        "two-subject": 71.3272516065611,
+        "wide": 69.15629952396432,
+        "cluttered": 72.77371222309142
+      },
+      "half_effect": 0.7984335388340738,
+      "full_effect": 0.731544856101964,
+      "half_match": 0.373310017499404,
+      "full_match": 0.36358132704392554,
+      "seconds": 250.67183284182101,
+      "sha256": "5754a34581aded706065f1f5e01580dc0ba2c424374de2aede4248c2d76384b1"
+    },
+    {
+      "seed": 1229,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 64,
+        "coordinates": "absolute"
+      },
+      "score": 75.49643252276391,
+      "strength": 2.0,
+      "families": {
+        "single": 77.78872490734588,
+        "two-subject": 72.84465642093994,
+        "wide": 73.0741678130887,
+        "cluttered": 78.27818094968113
+      },
+      "half_effect": 0.8241151705837901,
+      "full_effect": 0.7811312119287366,
+      "half_match": 0.46467193790190353,
+      "full_match": 0.4953830343523339,
+      "seconds": 251.01556253619492,
+      "sha256": "c65f926c70587a402e85da9aa5a16ca2c38caeda0ca4db4b1ba599090cf4e7a8"
+    },
+    {
+      "seed": 1447,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 64,
+        "coordinates": "absolute"
+      },
+      "score": 78.22412869738199,
+      "strength": 1.5,
+      "families": {
+        "single": 79.16817463380292,
+        "two-subject": 80.50399857516422,
+        "wide": 77.95382739039263,
+        "cluttered": 75.27051419016809
+      },
+      "half_effect": 0.8056542548742666,
+      "full_effect": 0.8131286168601253,
+      "half_match": 0.6368650451725462,
+      "full_match": 0.6605843732848089,
+      "seconds": 80.47765749320388,
+      "sha256": "783a66595fb091aae8ad4c73deb9950cb7dfc2e292b2258358d98b9f08dec4b4"
+    },
+    {
+      "seed": 1103,
+      "recipe": {
+        "sigma": 0.21,
+        "width": 256,
+        "coordinates": "absolute"
+      },
+      "score": 73.48124610531515,
+      "strength": 2.0,
+      "families": {
+        "single": 76.45253579549669,
+        "two-subject": 73.57658472740418,
+        "wide": 73.65284129222321,
+        "cluttered": 70.24302260613653
+      },
+      "half_effect": 0.7832331564538608,
+      "full_effect": 0.7799704842693449,
+      "half_match": 0.4122449853038009,
+      "full_match": 0.4028421657321777,
+      "seconds": 233.24782476900145,
+      "sha256": "569b4e7ee4eb6cfc7fb27fb7bde9ff21a1b133b8385e9c253a5320c883fe8507"
+    },
+    {
+      "seed": 1229,
+      "recipe": {
+        "sigma": 0.21,
+        "width": 256,
+        "coordinates": "absolute"
+      },
+      "score": 77.39158326309075,
+      "strength": 2.0,
+      "families": {
+        "single": 79.8729924305609,
+        "two-subject": 76.07745610731463,
+        "wide": 74.36615140510503,
+        "cluttered": 79.24973310938243
+      },
+      "half_effect": 0.8333437991323962,
+      "full_effect": 0.8072761177778147,
+      "half_match": 0.46005693474237275,
+      "full_match": 0.4913655450470238,
+      "seconds": 252.06169687816873,
+      "sha256": "573b256cae63242c4b99a26617c321f45f1a3123c69d7bed3203b1fbd833a851"
+    },
+    {
+      "seed": 1447,
+      "recipe": {
+        "sigma": 0.21,
+        "width": 256,
+        "coordinates": "absolute"
+      },
+      "score": 77.70308615990216,
+      "strength": 1.5,
+      "families": {
+        "single": 78.7869198838269,
+        "two-subject": 79.77603437927338,
+        "wide": 77.53843670011452,
+        "cluttered": 74.71095367639381
+      },
+      "half_effect": 0.7917331574019397,
+      "full_effect": 0.8113746353034144,
+      "half_match": 0.6423470732724531,
+      "full_match": 0.6660313102712947,
+      "seconds": 232.69906286522746,
+      "sha256": "8381e1aebb9827f55ac89b3dbd17322201f6d4e2b449cd94bb29981b2116236b"
+    },
+    {
+      "seed": 1103,
+      "recipe": {
+        "sigma": 0.3,
+        "width": 128,
+        "coordinates": "absolute"
+      },
+      "score": 73.50924769112504,
+      "strength": 2.5,
+      "families": {
+        "single": 74.94018607719136,
+        "two-subject": 73.74500843881506,
+        "wide": 73.72610029861428,
+        "cluttered": 71.62569594987943
+      },
+      "half_effect": 0.7903990058659647,
+      "full_effect": 0.7782443932101819,
+      "half_match": 0.3978605016439189,
+      "full_match": 0.3895713526321228,
+      "seconds": 250.6385107631795,
+      "sha256": "925cb1f25f8f8f6f861a56c3f1f82827e2b90eb583f85d27eddaea4ae32f8183"
+    },
+    {
+      "seed": 1229,
+      "recipe": {
+        "sigma": 0.3,
+        "width": 128,
+        "coordinates": "absolute"
+      },
+      "score": 74.5609702677562,
+      "strength": 2.0,
+      "families": {
+        "single": 75.70062043634954,
+        "two-subject": 72.37165963002667,
+        "wide": 72.17548346967055,
+        "cluttered": 77.99611753497804
+      },
+      "half_effect": 0.8199935577997028,
+      "full_effect": 0.7702911350123923,
+      "half_match": 0.4468547380338973,
+      "full_match": 0.47931502984105423,
+      "seconds": 252.36255754716694,
+      "sha256": "91f9c40374f68d37c180820da4cf2d1e771d532111f6e0ec1cdd23002de2f455"
+    },
+    {
+      "seed": 1447,
+      "recipe": {
+        "sigma": 0.3,
+        "width": 128,
+        "coordinates": "absolute"
+      },
+      "score": 78.22087409251161,
+      "strength": 1.5,
+      "families": {
+        "single": 79.02722850553602,
+        "two-subject": 80.41117396200598,
+        "wide": 77.88244129585166,
+        "cluttered": 75.56265260665276
+      },
+      "half_effect": 0.8018099969326233,
+      "full_effect": 0.8152095283296188,
+      "half_match": 0.6374676292491341,
+      "full_match": 0.6575666142906471,
+      "seconds": 137.46430234285071,
+      "sha256": "b2df43875c24ef3c9285eb41ccb3bde0171c9a05d8d76c32b2245e1e08a14c6d"
+    },
+    {
+      "seed": 1103,
+      "recipe": {
+        "sigma": 0.1125,
+        "width": 256,
+        "coordinates": "edit"
+      },
+      "score": 73.26259582337464,
+      "strength": 2.5,
+      "families": {
+        "single": 76.00040609847966,
+        "two-subject": 73.2063565888615,
+        "wide": 71.68998595130677,
+        "cluttered": 72.15363465485065
+      },
+      "half_effect": 0.7918963817550368,
+      "full_effect": 0.7730519137266854,
+      "half_match": 0.4039764416760093,
+      "full_match": 0.39387443401296773,
+      "seconds": 234.4628114067018,
+      "sha256": "fe6e25d7b7ec500431385802ab0fa137ddc0bbbf605197a2686ce11878e59557"
+    },
+    {
+      "seed": 1229,
+      "recipe": {
+        "sigma": 0.1125,
+        "width": 256,
+        "coordinates": "edit"
+      },
+      "score": 78.13574032736693,
+      "strength": 2.0,
+      "families": {
+        "single": 80.86662584736001,
+        "two-subject": 76.05296471827997,
+        "wide": 76.17232680120006,
+        "cluttered": 79.45104394262768
+      },
+      "half_effect": 0.8366409984347493,
+      "full_effect": 0.812410990625674,
+      "half_match": 0.49604919109443,
+      "full_match": 0.5311572704833332,
+      "seconds": 252.96933689666912,
+      "sha256": "c74bf108fa80358148987e1fec18f4dbd03c4858fcc043963ed7b8496c8532d0"
+    },
+    {
+      "seed": 1447,
+      "recipe": {
+        "sigma": 0.1125,
+        "width": 256,
+        "coordinates": "edit"
+      },
+      "score": 76.95482045139435,
+      "strength": 1.5,
+      "families": {
+        "single": 78.28771664902402,
+        "two-subject": 78.5549548015245,
+        "wide": 76.40559652896992,
+        "cluttered": 74.57101382605902
+      },
+      "half_effect": 0.7803368068117413,
+      "full_effect": 0.8032547623834077,
+      "half_match": 0.6619115892494034,
+      "full_match": 0.6852094093222438,
+      "seconds": 233.82277445774525,
+      "sha256": "ae5652ff7ccfadb4a7cb056aafda257ee0c2141dd2d6f685a1fbc410bea915ce"
+    },
+    {
+      "seed": 1103,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 128,
+        "coordinates": "edit"
+      },
+      "score": 73.60613195611677,
+      "strength": 2.5,
+      "families": {
+        "single": 77.10646919891245,
+        "two-subject": 73.71108911318015,
+        "wide": 73.14794696353653,
+        "cluttered": 70.45902254883798
+      },
+      "half_effect": 0.7744805750345327,
+      "full_effect": 0.7852743241814388,
+      "half_match": 0.4219579044467827,
+      "full_match": 0.41129338991221853,
+      "seconds": 250.55581232300028,
+      "sha256": "a27a4451de6c1253c5daf17bd8e44aad2bff620a43b7a5869873366097443367"
+    },
+    {
+      "seed": 1229,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 128,
+        "coordinates": "edit"
+      },
+      "score": 76.33589079824948,
+      "strength": 2.0,
+      "families": {
+        "single": 77.39018401480023,
+        "two-subject": 73.6034297350387,
+        "wide": 74.58303844728297,
+        "cluttered": 79.766910995876
+      },
+      "half_effect": 0.8362044385226952,
+      "full_effect": 0.7871299359437256,
+      "half_match": 0.4701534631387825,
+      "full_match": 0.5064302444053437,
+      "seconds": 250.42155135702342,
+      "sha256": "f81bd80fdbae3125baa244d50eabb0192152111b5d1d74140e896dba16dfe0a0"
+    },
+    {
+      "seed": 1447,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 128,
+        "coordinates": "edit"
+      },
+      "score": 77.40030650066802,
+      "strength": 1.5,
+      "families": {
+        "single": 78.59829204534984,
+        "two-subject": 79.18385766130302,
+        "wide": 76.79931991252792,
+        "cluttered": 75.01975638349134
+      },
+      "half_effect": 0.7871994296273646,
+      "full_effect": 0.8072510746940155,
+      "half_match": 0.6560802512771071,
+      "full_match": 0.6810975916223676,
+      "seconds": 137.67362010199577,
+      "sha256": "0adac148a792f739b2e93d938a6e250b7307b4d86949d0aded8c1e2d72f736f3"
+    },
+    {
+      "seed": 1103,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 256,
+        "coordinates": "edit"
+      },
+      "score": 72.78881115575912,
+      "strength": 2.5,
+      "families": {
+        "single": 75.22581565647417,
+        "two-subject": 72.66180270990623,
+        "wide": 70.79193500655734,
+        "cluttered": 72.47569125009873
+      },
+      "half_effect": 0.7907899389831392,
+      "full_effect": 0.7672902939843246,
+      "half_match": 0.3933588696748225,
+      "full_match": 0.3827211986970067,
+      "seconds": 251.68498046370223,
+      "sha256": "d15fe53a3ec2be86f91bc1b3702f0715262898b1f9dd92755e948fa2ff539114"
+    },
+    {
+      "seed": 1229,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 256,
+        "coordinates": "edit"
+      },
+      "score": 76.85640331300186,
+      "strength": 2.0,
+      "families": {
+        "single": 79.37660895095694,
+        "two-subject": 74.8809467569196,
+        "wide": 74.42230578465008,
+        "cluttered": 78.74575175948081
+      },
+      "half_effect": 0.8314208492443018,
+      "full_effect": 0.7968540932366414,
+      "half_match": 0.4800434789335723,
+      "full_match": 0.5139907478488152,
+      "seconds": 252.85614625597373,
+      "sha256": "d5c867c74841101cd4617a1f588668ff2b17b047397cfbb64cad1ffeddaaa50d"
+    },
+    {
+      "seed": 1447,
+      "recipe": {
+        "sigma": 0.15,
+        "width": 256,
+        "coordinates": "edit"
+      },
+      "score": 77.36872756802401,
+      "strength": 1.5,
+      "families": {
+        "single": 78.85850277347441,
+        "two-subject": 79.1087877289639,
+        "wide": 76.93825237988592,
+        "cluttered": 74.56936738977177
+      },
+      "half_effect": 0.7880654521511681,
+      "full_effect": 0.8068777351347172,
+      "half_match": 0.6518110256094891,
+      "full_match": 0.6765849184779469,
+      "seconds": 233.00954881915823,
+      "sha256": "6cb48de915f5a810eb93634cb47868b133cab9c644276a10daf36cd483b3aed8"
+    }
+  ],
+  "decision_sha256": "78ebcaa55472176310db5d18bff6bc881f621127f1164d6d5f3c467dfa098565"
+}

@@ -1,0 +1,3914 @@
+{
+  "protocol": {
+    "metric": "located-effect-transition-v2",
+    "seeds": [
+      531119,
+      532249,
+      533321,
+      534403,
+      535529
+    ],
+    "families": [
+      "toy-random-cosmos-one-block",
+      "toy-random-conditional-unet"
+    ],
+    "fit_seed": 1,
+    "arms": [
+      "baseline",
+      "scalar-2x",
+      "scalar-4x"
+    ],
+    "effects": [
+      "caption-last",
+      "caption-salient"
+    ],
+    "question": "Does moving a global semantic edit between neutral caption tokens reduce the advantage of a higher generator learning rate? An interim comparison on the older model set suggested this possibility. Test it prospectively on five previously unused models and scenes per family. Only the teacher\u2019s token placement differs between effects. Each fit uses 16 paired trajectories, 448 stock updates, the native ten-step schedule and Studio seed 1.",
+    "rule": "For each frozen model compute (4x minus 2x on moving token) minus (4x minus 2x on fixed last token), using separately calibrated held-out scores. Replication requires a negative mean interaction and negative interactions on at least four of five backbones in each family. Also report the result at nominal strength and each rate against the shipped base by layout. A rate beats the base on a layout if its mean exceeds the base with four of five paired wins in each family.",
+    "source": {
+      "research/paired-transfer/caption_location_replication.py": "ada4911aeb2b70d6eea80666bdcc01eb48710c6dd00c8b6e38de18d9645acc15",
+      "research/paired-transfer/caption_layout_transfer.py": "4192344c4f480f3a56fb0ba48230316ac3ff6cd2cdc4748d17762fc4556080ff",
+      "research/paired-transfer/effect_trials.py": "6f5371cc05f8a1fb97df66ca7704a460627ce2bd59fb136d64568c805b8c963f",
+      "research/paired-transfer/studio_trajectory_screen.py": "e6ac6edbd6907f353d361c1947b100525f74e6ef3e238ef26bef8700a37d2e57",
+      "research/paired-transfer/toy.py": "2bddb372dee7005bbc6c08135564796316b4ef261fe66bd2d366cb9ddb209079",
+      "research/paired-transfer/located_score.py": "f0e3007c3f56ec364fc25ba88c343ca514b3cb5323c59b3aeb6f7be1fa44b9b3"
+    }
+  },
+  "evidence": {
+    "toy-random-cosmos-one-block": {
+      "531119": {
+        "caption-last": {
+          "baseline": {
+            "score": 50.87069682167554,
+            "sigma": 0.15,
+            "data": "b9419224bf4f0dd0e4d33d4634ef65984f0bc96fb569a2954f19c54dc377ffda",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 531119,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "709de94abfb97ce8811d013a97f3baf6a40672e2a49cb89ea7d71ba48520e10c",
+            "inputs": "c65150bb7f1dce62f05fbdfe961b06e8e14bfc19cd01e1fb5694db091274d37a",
+            "generator_parameters": "4c4c54234c7458b1c05dc7181c8d4eb68584789be9f93ba8306071b78ae106d2",
+            "critic_parameters": "4dbd5a289cad44c37b0d086054eb51f865fca34df72b11158b82f859dd96324a",
+            "initial_state": null,
+            "raw": "026edfb2c7efbe80b4c366936f42ceb7b6a743e088d0db0c6e348d2d5959e4ba",
+            "receipt": "0d40807264703ef0c08d8ff96bae6cbf9250698582f5ef0834d05bb86a2760ef",
+            "unit_score": 36.74050281098565,
+            "selected_dial": 2.0,
+            "layout": {
+              "exposed": {
+                "sha256": "9235949fb03b4605d95493a3b797b45e06d00dad342534c73ea1a90cb819ad8a",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "9019f0353f4883a67cc1553b14b21556fed9249374c32c498076e1a44b71c28d",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "aab8313db3e45e683762a7363220f1aa62ecaabd8efa85ed984fc6090ed80a0a",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 0
+          },
+          "scalar-2x": {
+            "score": 75.65253780425421,
+            "sigma": 0.02805610769334586,
+            "data": "b9419224bf4f0dd0e4d33d4634ef65984f0bc96fb569a2954f19c54dc377ffda",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 531119,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "709de94abfb97ce8811d013a97f3baf6a40672e2a49cb89ea7d71ba48520e10c",
+            "inputs": "c65150bb7f1dce62f05fbdfe961b06e8e14bfc19cd01e1fb5694db091274d37a",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "2163b2f18359224b58bc90f5c3800532ccb18a6d0014a1d736073051e8547dc9",
+              "spatial_mask": false
+            },
+            "raw": "df14de0342e4d9578c98f11fea7c527c688d9348d47aead520d5426ea353233a",
+            "receipt": "dc58cf642b2c3f43623c09fe260fe25f36204e25567457f2e8a3968a4cdf6785",
+            "unit_score": 68.04289071318354,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "9235949fb03b4605d95493a3b797b45e06d00dad342534c73ea1a90cb819ad8a",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "9019f0353f4883a67cc1553b14b21556fed9249374c32c498076e1a44b71c28d",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "aab8313db3e45e683762a7363220f1aa62ecaabd8efa85ed984fc6090ed80a0a",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          },
+          "scalar-4x": {
+            "score": 76.40440664078761,
+            "sigma": 0.02805610769334586,
+            "data": "b9419224bf4f0dd0e4d33d4634ef65984f0bc96fb569a2954f19c54dc377ffda",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 531119,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "709de94abfb97ce8811d013a97f3baf6a40672e2a49cb89ea7d71ba48520e10c",
+            "inputs": "c65150bb7f1dce62f05fbdfe961b06e8e14bfc19cd01e1fb5694db091274d37a",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "2163b2f18359224b58bc90f5c3800532ccb18a6d0014a1d736073051e8547dc9",
+              "spatial_mask": false
+            },
+            "raw": "9d258c1d9b0c02503afb16919cbf4d4723b4b8c602a9eaad4a1fd09751210edd",
+            "receipt": "8007cb5092ce43c7cd3c14c4a602e27e58665d4295bb9926d25be016f45e9e2e",
+            "unit_score": 76.62517238729785,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "9235949fb03b4605d95493a3b797b45e06d00dad342534c73ea1a90cb819ad8a",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "9019f0353f4883a67cc1553b14b21556fed9249374c32c498076e1a44b71c28d",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "aab8313db3e45e683762a7363220f1aa62ecaabd8efa85ed984fc6090ed80a0a",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          }
+        },
+        "caption-salient": {
+          "baseline": {
+            "score": 51.08968920064994,
+            "sigma": 0.15,
+            "data": "b9419224bf4f0dd0e4d33d4634ef65984f0bc96fb569a2954f19c54dc377ffda",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 531119,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "17c67aa156c58209e01f183c06f292fa5409d32f6bdb13098529680d00b914cd",
+            "inputs": "9725f9f1412ca4c0e48cc90f8243531146af0ef67605456703085bafef7f0deb",
+            "generator_parameters": "4c4c54234c7458b1c05dc7181c8d4eb68584789be9f93ba8306071b78ae106d2",
+            "critic_parameters": "4dbd5a289cad44c37b0d086054eb51f865fca34df72b11158b82f859dd96324a",
+            "initial_state": null,
+            "raw": "4de10d7031e3341c93783725e93e833d8f62c3c225dbb5c49b54da2147b7200c",
+            "receipt": "c0edbd1f05c09aa02b21013197b522d6a33732a8fa6a592c4c1050ffaf2f6926",
+            "unit_score": 40.54511311159201,
+            "selected_dial": 1.5,
+            "layout": {
+              "exposed": {
+                "sha256": "dfbdb44279394291aa6c5d8984eb261cd254663f268cff6b84ae5bb37a59ada3",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  3,
+                  5,
+                  5,
+                  3
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "0eb4789dd4fd7f67efa69258fb9e859c967cff08e871d3d561e01a69ce63381e",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  17,
+                  10,
+                  21,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "42c7034d7d1a91377b8402a02ffc032bdca7f014c9e2fe2dce709a378e7e4486",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  26,
+                  19,
+                  48,
+                  35
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 0
+          },
+          "scalar-2x": {
+            "score": 51.03135491294678,
+            "sigma": 0.02728693075925495,
+            "data": "b9419224bf4f0dd0e4d33d4634ef65984f0bc96fb569a2954f19c54dc377ffda",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 531119,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "17c67aa156c58209e01f183c06f292fa5409d32f6bdb13098529680d00b914cd",
+            "inputs": "9725f9f1412ca4c0e48cc90f8243531146af0ef67605456703085bafef7f0deb",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "abd4a912574f98c9c36186f45dba063ea012f3592a5b88b0a2a3a98dbe7ee249",
+              "spatial_mask": false
+            },
+            "raw": "709dd8c2ddbe2a39afd50f1312680a5a8bd563a5f17aa3413815fefbd8e7c198",
+            "receipt": "6dec0c5d69bf643cd8c65881a8081540b4034776fa9d72943d04e3d9e58c0ba9",
+            "unit_score": 41.77942548672535,
+            "selected_dial": 1.5,
+            "layout": {
+              "exposed": {
+                "sha256": "dfbdb44279394291aa6c5d8984eb261cd254663f268cff6b84ae5bb37a59ada3",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  3,
+                  5,
+                  5,
+                  3
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "0eb4789dd4fd7f67efa69258fb9e859c967cff08e871d3d561e01a69ce63381e",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  17,
+                  10,
+                  21,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "42c7034d7d1a91377b8402a02ffc032bdca7f014c9e2fe2dce709a378e7e4486",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  26,
+                  19,
+                  48,
+                  35
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          },
+          "scalar-4x": {
+            "score": 48.26498553480489,
+            "sigma": 0.02728693075925495,
+            "data": "b9419224bf4f0dd0e4d33d4634ef65984f0bc96fb569a2954f19c54dc377ffda",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 531119,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "17c67aa156c58209e01f183c06f292fa5409d32f6bdb13098529680d00b914cd",
+            "inputs": "9725f9f1412ca4c0e48cc90f8243531146af0ef67605456703085bafef7f0deb",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "abd4a912574f98c9c36186f45dba063ea012f3592a5b88b0a2a3a98dbe7ee249",
+              "spatial_mask": false
+            },
+            "raw": "63ffe9bfd5c94d3a94dd90673cb491dce62aac25d8fb20dba49d3c7400d0578f",
+            "receipt": "d27bcfef35ac333f8f1655e3591e2d701eb932bda7f525c4372b896fef86bda1",
+            "unit_score": 40.15611999280064,
+            "selected_dial": 1.5,
+            "layout": {
+              "exposed": {
+                "sha256": "dfbdb44279394291aa6c5d8984eb261cd254663f268cff6b84ae5bb37a59ada3",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  3,
+                  5,
+                  5,
+                  3
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "0eb4789dd4fd7f67efa69258fb9e859c967cff08e871d3d561e01a69ce63381e",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  17,
+                  10,
+                  21,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "42c7034d7d1a91377b8402a02ffc032bdca7f014c9e2fe2dce709a378e7e4486",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  26,
+                  19,
+                  48,
+                  35
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          }
+        }
+      },
+      "532249": {
+        "caption-last": {
+          "baseline": {
+            "score": 41.836701038319546,
+            "sigma": 0.15,
+            "data": "6672441a5b197618466d65e6f4b548d38a1b791499c409342760defaf712792a",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 532249,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "e7dec32c9892c25e32f8953ad02c88f89098b72ed9bd07f0b503a7967353c0c0",
+            "inputs": "474dc2bcf1ec99f320416ff6f02ccbbe0e24aa860c5f353614c05d6aec3771fd",
+            "generator_parameters": "4c4c54234c7458b1c05dc7181c8d4eb68584789be9f93ba8306071b78ae106d2",
+            "critic_parameters": "4dbd5a289cad44c37b0d086054eb51f865fca34df72b11158b82f859dd96324a",
+            "initial_state": null,
+            "raw": "dc7124a163a69bae0cdafd12e51185c22533666f1486f6cea9cb1d7a2483e8c9",
+            "receipt": "908092a55b747c5c00507595c313473dc4ed0ea3d3dc69f1be6f66ee1b85cd9c",
+            "unit_score": 32.781176394646764,
+            "selected_dial": 2.0,
+            "layout": {
+              "exposed": {
+                "sha256": "8a1fa13e4b8a5adf7604bdf840c0ec19e3fa4f53f4ed8392b59caa987cc9ead9",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "6beb0c973df8fd34f163c327c543a1250c69d9e74e14f8e7efc67a950396cb79",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "ffbb74e60558e71f2984c08156038edf5e02f00e5b972798927b7f62e5368543",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          },
+          "scalar-2x": {
+            "score": 75.88388594552087,
+            "sigma": 0.029188335323455966,
+            "data": "6672441a5b197618466d65e6f4b548d38a1b791499c409342760defaf712792a",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 532249,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "e7dec32c9892c25e32f8953ad02c88f89098b72ed9bd07f0b503a7967353c0c0",
+            "inputs": "474dc2bcf1ec99f320416ff6f02ccbbe0e24aa860c5f353614c05d6aec3771fd",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "b3f45c0dd3eee3cef7d9533274100620216de4c9eb417b63c07686a2ab2644be",
+              "spatial_mask": false
+            },
+            "raw": "bf22385d24a96e49e951c84fbceb2b29bd302b3ef03681fa379495881c91be63",
+            "receipt": "31cef0773c405d1bd8ce6b23486ba76354a9e92c2854d5af3747110b98724ff2",
+            "unit_score": 71.98705704790757,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "8a1fa13e4b8a5adf7604bdf840c0ec19e3fa4f53f4ed8392b59caa987cc9ead9",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "6beb0c973df8fd34f163c327c543a1250c69d9e74e14f8e7efc67a950396cb79",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "ffbb74e60558e71f2984c08156038edf5e02f00e5b972798927b7f62e5368543",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          },
+          "scalar-4x": {
+            "score": 76.57197673242193,
+            "sigma": 0.029188335323455966,
+            "data": "6672441a5b197618466d65e6f4b548d38a1b791499c409342760defaf712792a",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 532249,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "e7dec32c9892c25e32f8953ad02c88f89098b72ed9bd07f0b503a7967353c0c0",
+            "inputs": "474dc2bcf1ec99f320416ff6f02ccbbe0e24aa860c5f353614c05d6aec3771fd",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "b3f45c0dd3eee3cef7d9533274100620216de4c9eb417b63c07686a2ab2644be",
+              "spatial_mask": false
+            },
+            "raw": "c7fea775d425fff7abf4135b70fb3f6064bc469beeac5d5d364f90c15865f3c7",
+            "receipt": "b067313b188db2dd773b47f2f41591e7801ae49e0241f94bf3a9bc9df8299f1f",
+            "unit_score": 72.35371775874361,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "8a1fa13e4b8a5adf7604bdf840c0ec19e3fa4f53f4ed8392b59caa987cc9ead9",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "6beb0c973df8fd34f163c327c543a1250c69d9e74e14f8e7efc67a950396cb79",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "ffbb74e60558e71f2984c08156038edf5e02f00e5b972798927b7f62e5368543",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          }
+        },
+        "caption-salient": {
+          "baseline": {
+            "score": 43.16800702507406,
+            "sigma": 0.15,
+            "data": "6672441a5b197618466d65e6f4b548d38a1b791499c409342760defaf712792a",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 532249,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "f8b862b63a122a498192bd4efe7dcb09e39fb7a13989cd023faf8bca2b09216c",
+            "inputs": "d4884b06f4e11f178e21bb38063daaf80687c14725a3ec07961aba92ec95d275",
+            "generator_parameters": "4c4c54234c7458b1c05dc7181c8d4eb68584789be9f93ba8306071b78ae106d2",
+            "critic_parameters": "4dbd5a289cad44c37b0d086054eb51f865fca34df72b11158b82f859dd96324a",
+            "initial_state": null,
+            "raw": "35a366721087532cfbf0962b8d52cf484a53106f762857a7c31e81077f85c374",
+            "receipt": "7c35444bcb742ff77a15d40caea9e78133d549636441b064673cc2b12d069019",
+            "unit_score": 35.692908847161036,
+            "selected_dial": 2.0,
+            "layout": {
+              "exposed": {
+                "sha256": "dd44b47182969750e0952a580a131fd60eadcff1e4a716a3ed053110b0c82fa3",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  6,
+                  2,
+                  5,
+                  3
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "cc40fe0732a51a4e2774bd1273f1c7b3c927faa91b1cd14605042cb2f4027221",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  10,
+                  11,
+                  22,
+                  21
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "87717ef6632372e0c997f40dbcac04ddc0fba1f6a9a77fd5945e9d09763a84f1",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  26,
+                  26,
+                  36,
+                  40
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          },
+          "scalar-2x": {
+            "score": 40.71621681730632,
+            "sigma": 0.029737755976974485,
+            "data": "6672441a5b197618466d65e6f4b548d38a1b791499c409342760defaf712792a",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 532249,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "f8b862b63a122a498192bd4efe7dcb09e39fb7a13989cd023faf8bca2b09216c",
+            "inputs": "d4884b06f4e11f178e21bb38063daaf80687c14725a3ec07961aba92ec95d275",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "a826de1d15a73d9c4bb5228b55da30c48eb009e19aef86b111249e71d694a659",
+              "spatial_mask": false
+            },
+            "raw": "877fd0bfba017e38a6b399e90e72c558929b67fc82f062bca363d6154286553d",
+            "receipt": "f76f63a5bafced640373a45dd6e36056428af9f8b8f9266bb1f0361a7472c7d8",
+            "unit_score": 36.2157453843079,
+            "selected_dial": 1.5,
+            "layout": {
+              "exposed": {
+                "sha256": "dd44b47182969750e0952a580a131fd60eadcff1e4a716a3ed053110b0c82fa3",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  6,
+                  2,
+                  5,
+                  3
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "cc40fe0732a51a4e2774bd1273f1c7b3c927faa91b1cd14605042cb2f4027221",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  10,
+                  11,
+                  22,
+                  21
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "87717ef6632372e0c997f40dbcac04ddc0fba1f6a9a77fd5945e9d09763a84f1",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  26,
+                  26,
+                  36,
+                  40
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          },
+          "scalar-4x": {
+            "score": 36.198113617050325,
+            "sigma": 0.029737755976974485,
+            "data": "6672441a5b197618466d65e6f4b548d38a1b791499c409342760defaf712792a",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 532249,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "f8b862b63a122a498192bd4efe7dcb09e39fb7a13989cd023faf8bca2b09216c",
+            "inputs": "d4884b06f4e11f178e21bb38063daaf80687c14725a3ec07961aba92ec95d275",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "a826de1d15a73d9c4bb5228b55da30c48eb009e19aef86b111249e71d694a659",
+              "spatial_mask": false
+            },
+            "raw": "2c95e663d8e6d8b5f44620d761d0523e53d2d4a08184b1f5fe1bcabe2416fb83",
+            "receipt": "d1d52258ab85d3d4ad0bdae8edb0f9739324a32b150f4c263c6f1c9805f7ccd0",
+            "unit_score": 34.87837273278856,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "dd44b47182969750e0952a580a131fd60eadcff1e4a716a3ed053110b0c82fa3",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  6,
+                  2,
+                  5,
+                  3
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "cc40fe0732a51a4e2774bd1273f1c7b3c927faa91b1cd14605042cb2f4027221",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  10,
+                  11,
+                  22,
+                  21
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "87717ef6632372e0c997f40dbcac04ddc0fba1f6a9a77fd5945e9d09763a84f1",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  26,
+                  26,
+                  36,
+                  40
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          }
+        }
+      },
+      "533321": {
+        "caption-last": {
+          "baseline": {
+            "score": 54.22229925321335,
+            "sigma": 0.15,
+            "data": "b57d0d53a7eae618070c7b48c5e33ee5cdc5a053876e265bee75d0b901c22c2e",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 533321,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "09aa11d625772cabc0093f3f08b339b2f1ec0487bfe048906c5189ccd3df42d3",
+            "inputs": "31788a1869d2ce51d8f3ba7a3e413ba4ba27d98eea9842c03550c7587866c4ab",
+            "generator_parameters": "4c4c54234c7458b1c05dc7181c8d4eb68584789be9f93ba8306071b78ae106d2",
+            "critic_parameters": "4dbd5a289cad44c37b0d086054eb51f865fca34df72b11158b82f859dd96324a",
+            "initial_state": null,
+            "raw": "c34517e23b8ecd162a7cfa7b1e9a442f22c8d6624fdf51554ada5d6a3cf5429d",
+            "receipt": "7614083a03bbc27d5867d11f9355629fed7b7562c69d82e45f5700bf0bb4eab0",
+            "unit_score": 45.030739589522156,
+            "selected_dial": 1.5,
+            "layout": {
+              "exposed": {
+                "sha256": "59ed74c10d4e0d64a27e9bbf4e7456fef9607c7ce83aa412e9af538c2031bc2b",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "957d9182d6ff03c59677ce91f73a7c3dd2a5455e213045f95ee4086bbecaecdf",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "0a38cc895101ea1e071f45800a5aa8d3982cb5ae8c7bf9d9dc0d9fb5f8d8aebf",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          },
+          "scalar-2x": {
+            "score": 74.66013660045613,
+            "sigma": 0.02622114574125385,
+            "data": "b57d0d53a7eae618070c7b48c5e33ee5cdc5a053876e265bee75d0b901c22c2e",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 533321,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "09aa11d625772cabc0093f3f08b339b2f1ec0487bfe048906c5189ccd3df42d3",
+            "inputs": "31788a1869d2ce51d8f3ba7a3e413ba4ba27d98eea9842c03550c7587866c4ab",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "98bb8ec3ec19b073bfcd44caca3ae6afca5aeac414113779586905bc18645c0a",
+              "spatial_mask": false
+            },
+            "raw": "3552f3ef847d1c09a67570b25291459887eaaf4651128efb6c9ddfac038d48a0",
+            "receipt": "633a13edc11990a651387bc37892c10defafae675760b60cb01befc7b1d2fbb3",
+            "unit_score": 69.31088431829754,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "59ed74c10d4e0d64a27e9bbf4e7456fef9607c7ce83aa412e9af538c2031bc2b",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "957d9182d6ff03c59677ce91f73a7c3dd2a5455e213045f95ee4086bbecaecdf",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "0a38cc895101ea1e071f45800a5aa8d3982cb5ae8c7bf9d9dc0d9fb5f8d8aebf",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 0
+          },
+          "scalar-4x": {
+            "score": 76.06101473329701,
+            "sigma": 0.02622114574125385,
+            "data": "b57d0d53a7eae618070c7b48c5e33ee5cdc5a053876e265bee75d0b901c22c2e",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 533321,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "09aa11d625772cabc0093f3f08b339b2f1ec0487bfe048906c5189ccd3df42d3",
+            "inputs": "31788a1869d2ce51d8f3ba7a3e413ba4ba27d98eea9842c03550c7587866c4ab",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "98bb8ec3ec19b073bfcd44caca3ae6afca5aeac414113779586905bc18645c0a",
+              "spatial_mask": false
+            },
+            "raw": "dbad9b189754bbaf2cdbfe65bac40485d79f20395fb8049e2a5c1729c02cd4a9",
+            "receipt": "f18348efd3d8e0008b02d34f6d212543614d430cf4ac57fbd9de7526b7bc2f1c",
+            "unit_score": 70.35217152281282,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "59ed74c10d4e0d64a27e9bbf4e7456fef9607c7ce83aa412e9af538c2031bc2b",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "957d9182d6ff03c59677ce91f73a7c3dd2a5455e213045f95ee4086bbecaecdf",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "0a38cc895101ea1e071f45800a5aa8d3982cb5ae8c7bf9d9dc0d9fb5f8d8aebf",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          }
+        },
+        "caption-salient": {
+          "baseline": {
+            "score": 56.510423173485,
+            "sigma": 0.15,
+            "data": "b57d0d53a7eae618070c7b48c5e33ee5cdc5a053876e265bee75d0b901c22c2e",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 533321,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "b1a9f815136ba8445c76f4fa05f5782bb61eb38085e2cff44d98ebcc3e2a8114",
+            "inputs": "ff4dcf5205b0cc8691fc38b71b6bd10c3a689fbdc48db5fe65b6cb34911fdeca",
+            "generator_parameters": "4c4c54234c7458b1c05dc7181c8d4eb68584789be9f93ba8306071b78ae106d2",
+            "critic_parameters": "4dbd5a289cad44c37b0d086054eb51f865fca34df72b11158b82f859dd96324a",
+            "initial_state": null,
+            "raw": "5605bfdab8c86050848ce7dfe5b8aa51c9ba7e14e725852de0b374258ccb7759",
+            "receipt": "6a305397dd93494de1580636b047c25e6c6dde5fc7331401a4f9c5f95d7945ab",
+            "unit_score": 46.01189243548842,
+            "selected_dial": 1.5,
+            "layout": {
+              "exposed": {
+                "sha256": "ad3e8bd3351b7af91457d13dfae2998ce9fd51672485e6f0df0200887e685283",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  5,
+                  3,
+                  4,
+                  4
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "380a8461f1a0fbb65480fcaf1753003fbaaeef4a727a174af1311cb47025ccfe",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  17,
+                  8,
+                  25,
+                  14
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "8ebf431af017943e9347b198cf427f43c431daaf5986bc4fb66d6f4a2c97cbcc",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  28,
+                  24,
+                  40,
+                  36
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          },
+          "scalar-2x": {
+            "score": 55.54366642539169,
+            "sigma": 0.023200837318783894,
+            "data": "b57d0d53a7eae618070c7b48c5e33ee5cdc5a053876e265bee75d0b901c22c2e",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 533321,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "b1a9f815136ba8445c76f4fa05f5782bb61eb38085e2cff44d98ebcc3e2a8114",
+            "inputs": "ff4dcf5205b0cc8691fc38b71b6bd10c3a689fbdc48db5fe65b6cb34911fdeca",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "c624ebe6c7ededf041ce4c6d63dbfb6607519031b23f4433a2fbe7db4dc9f1d8",
+              "spatial_mask": false
+            },
+            "raw": "29ccdc89297b90980717aceaf472194dfd9d00afa906728a858abb1d38c4cf59",
+            "receipt": "e51f3663e107d9eb6aa0ab87c067ff034857fac1ea3ce5562c93bc2fd32f864d",
+            "unit_score": 48.45677124570162,
+            "selected_dial": 1.5,
+            "layout": {
+              "exposed": {
+                "sha256": "ad3e8bd3351b7af91457d13dfae2998ce9fd51672485e6f0df0200887e685283",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  5,
+                  3,
+                  4,
+                  4
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "380a8461f1a0fbb65480fcaf1753003fbaaeef4a727a174af1311cb47025ccfe",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  17,
+                  8,
+                  25,
+                  14
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "8ebf431af017943e9347b198cf427f43c431daaf5986bc4fb66d6f4a2c97cbcc",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  28,
+                  24,
+                  40,
+                  36
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          },
+          "scalar-4x": {
+            "score": 44.580132617098215,
+            "sigma": 0.023200837318783894,
+            "data": "b57d0d53a7eae618070c7b48c5e33ee5cdc5a053876e265bee75d0b901c22c2e",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 533321,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "b1a9f815136ba8445c76f4fa05f5782bb61eb38085e2cff44d98ebcc3e2a8114",
+            "inputs": "ff4dcf5205b0cc8691fc38b71b6bd10c3a689fbdc48db5fe65b6cb34911fdeca",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "c624ebe6c7ededf041ce4c6d63dbfb6607519031b23f4433a2fbe7db4dc9f1d8",
+              "spatial_mask": false
+            },
+            "raw": "4b40e8c81b45d801016d714b2c9e48ad1046b362457b548fe34d03f75532748b",
+            "receipt": "70e7b132de37b55b776cbbe934234943ed8d785c6fbf391f4982ae76bed4df94",
+            "unit_score": 42.67732230053205,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "ad3e8bd3351b7af91457d13dfae2998ce9fd51672485e6f0df0200887e685283",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  5,
+                  3,
+                  4,
+                  4
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "380a8461f1a0fbb65480fcaf1753003fbaaeef4a727a174af1311cb47025ccfe",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  17,
+                  8,
+                  25,
+                  14
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "8ebf431af017943e9347b198cf427f43c431daaf5986bc4fb66d6f4a2c97cbcc",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  28,
+                  24,
+                  40,
+                  36
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          }
+        }
+      },
+      "534403": {
+        "caption-last": {
+          "baseline": {
+            "score": 31.400905283772357,
+            "sigma": 0.15,
+            "data": "7145e122a8c3c7ab4b3eef8d7e31460e4976a381e0cf73645f5f096ee595ee63",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 534403,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "c7385c05af9e17b0474d00cb63eb5a35eb115213bdf8cb49b660629febe590c3",
+            "inputs": "8df7d6f9d116f70a39913994ff7c628116594d77386ee74316cc0c4b1f9ac94e",
+            "generator_parameters": "4c4c54234c7458b1c05dc7181c8d4eb68584789be9f93ba8306071b78ae106d2",
+            "critic_parameters": "4dbd5a289cad44c37b0d086054eb51f865fca34df72b11158b82f859dd96324a",
+            "initial_state": null,
+            "raw": "75e922702a4cf79818561b7c5d6fe51800778b79283b07ad0bbdbd0e218d467c",
+            "receipt": "0678e26440a4c80e1f65a64e9822d7b49d1f5ec2c4fb91ce13fb8cbddad09f04",
+            "unit_score": 19.375502455644728,
+            "selected_dial": 2.5,
+            "layout": {
+              "exposed": {
+                "sha256": "f3e012bfd893b53a167f9593eebd0f8ae5ffdec13a31bbed68cd3569f96ab875",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "5c8ed6620fbbb1cf83fb0a60d35827ea7c780c6d2f5029d07166f3722ea7c8b8",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "bd75a130133b35ba5b81af63a8df851228411013c23fd5d44f3158ab8986d8a6",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          },
+          "scalar-2x": {
+            "score": 69.87016473329437,
+            "sigma": 0.029062462156135904,
+            "data": "7145e122a8c3c7ab4b3eef8d7e31460e4976a381e0cf73645f5f096ee595ee63",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 534403,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "c7385c05af9e17b0474d00cb63eb5a35eb115213bdf8cb49b660629febe590c3",
+            "inputs": "8df7d6f9d116f70a39913994ff7c628116594d77386ee74316cc0c4b1f9ac94e",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "45453305d118daadb8859451633cdfc8d9a9d2e71417530248a41636191f8ee4",
+              "spatial_mask": false
+            },
+            "raw": "50301dad17bab7e6ac13df9376d8184ca00cd9db4d8afbc0b4a75b31dac3f15e",
+            "receipt": "cf86ba22e44488c2b1db5cc15a9b23f49afceda91aadcaa119cfb6d20b4d4cb9",
+            "unit_score": 67.40431713150207,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "f3e012bfd893b53a167f9593eebd0f8ae5ffdec13a31bbed68cd3569f96ab875",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "5c8ed6620fbbb1cf83fb0a60d35827ea7c780c6d2f5029d07166f3722ea7c8b8",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "bd75a130133b35ba5b81af63a8df851228411013c23fd5d44f3158ab8986d8a6",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 0
+          },
+          "scalar-4x": {
+            "score": 74.19237772949961,
+            "sigma": 0.029062462156135904,
+            "data": "7145e122a8c3c7ab4b3eef8d7e31460e4976a381e0cf73645f5f096ee595ee63",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 534403,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "c7385c05af9e17b0474d00cb63eb5a35eb115213bdf8cb49b660629febe590c3",
+            "inputs": "8df7d6f9d116f70a39913994ff7c628116594d77386ee74316cc0c4b1f9ac94e",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "45453305d118daadb8859451633cdfc8d9a9d2e71417530248a41636191f8ee4",
+              "spatial_mask": false
+            },
+            "raw": "a5f40d6855094bd8dbc0db11b25588b106d647381eea36e9919b90badabafd39",
+            "receipt": "d95ed7febcb10023c97324b171a21a6b60489dc05a1dc37535c959f1945c8e22",
+            "unit_score": 73.67611955277495,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "f3e012bfd893b53a167f9593eebd0f8ae5ffdec13a31bbed68cd3569f96ab875",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "5c8ed6620fbbb1cf83fb0a60d35827ea7c780c6d2f5029d07166f3722ea7c8b8",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "bd75a130133b35ba5b81af63a8df851228411013c23fd5d44f3158ab8986d8a6",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          }
+        },
+        "caption-salient": {
+          "baseline": {
+            "score": 39.17539191550024,
+            "sigma": 0.15,
+            "data": "7145e122a8c3c7ab4b3eef8d7e31460e4976a381e0cf73645f5f096ee595ee63",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 534403,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "a32c6892babc20771c317165b092328755fc5f9def03270c704b3e8401c39146",
+            "inputs": "35cb82bf8dd4347329e517d7a88a987b47cdc11683009d3c96527863d1c39edc",
+            "generator_parameters": "4c4c54234c7458b1c05dc7181c8d4eb68584789be9f93ba8306071b78ae106d2",
+            "critic_parameters": "4dbd5a289cad44c37b0d086054eb51f865fca34df72b11158b82f859dd96324a",
+            "initial_state": null,
+            "raw": "4cf9a15a31169ba1b73bd42a94b4aa5e1b3d98626354f619531ed934252b7470",
+            "receipt": "2d46fa406018cd4cfafd4a9da5e3dea51d9d56c65985a02d0ab439edc1e8c2ba",
+            "unit_score": 24.528824682310553,
+            "selected_dial": 2.5,
+            "layout": {
+              "exposed": {
+                "sha256": "a77fcf283595741cadcb186233b814a1941f30fcf428c4bc376a6af6087d1962",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  2,
+                  2,
+                  5,
+                  7
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "621e01a276eb8296061cfb7b206d62e500d06df317066bf31a97890aadd69b97",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  15,
+                  10,
+                  20,
+                  19
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "a4f51f2592b2d6f0fd4bf8e278a6617cc260d925ee11396a7cd6b740b1ca58ec",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  38,
+                  32,
+                  31,
+                  27
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 0
+          },
+          "scalar-2x": {
+            "score": 27.16257558170927,
+            "sigma": 0.029257378178016987,
+            "data": "7145e122a8c3c7ab4b3eef8d7e31460e4976a381e0cf73645f5f096ee595ee63",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 534403,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "a32c6892babc20771c317165b092328755fc5f9def03270c704b3e8401c39146",
+            "inputs": "35cb82bf8dd4347329e517d7a88a987b47cdc11683009d3c96527863d1c39edc",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "6bafd287207e17e92f824d3d67d54429bf03e09b3d1127b2f0927a1163300cce",
+              "spatial_mask": false
+            },
+            "raw": "59e5449b4487d368df5540a14fc429d125bd845b80d045374045a883d0f0955b",
+            "receipt": "644dcddccb6d29f502e6b65414bf9854d83ad0026de2edee48fdfb1fc5c395f1",
+            "unit_score": 24.0562059869118,
+            "selected_dial": 1.5,
+            "layout": {
+              "exposed": {
+                "sha256": "a77fcf283595741cadcb186233b814a1941f30fcf428c4bc376a6af6087d1962",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  2,
+                  2,
+                  5,
+                  7
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "621e01a276eb8296061cfb7b206d62e500d06df317066bf31a97890aadd69b97",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  15,
+                  10,
+                  20,
+                  19
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "a4f51f2592b2d6f0fd4bf8e278a6617cc260d925ee11396a7cd6b740b1ca58ec",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  38,
+                  32,
+                  31,
+                  27
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          },
+          "scalar-4x": {
+            "score": 26.141410907211267,
+            "sigma": 0.029257378178016987,
+            "data": "7145e122a8c3c7ab4b3eef8d7e31460e4976a381e0cf73645f5f096ee595ee63",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 534403,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "a32c6892babc20771c317165b092328755fc5f9def03270c704b3e8401c39146",
+            "inputs": "35cb82bf8dd4347329e517d7a88a987b47cdc11683009d3c96527863d1c39edc",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "6bafd287207e17e92f824d3d67d54429bf03e09b3d1127b2f0927a1163300cce",
+              "spatial_mask": false
+            },
+            "raw": "05ca980b8b3eee21d84afe1011062cdf92ab55a11f84dabbb3c2093c040b081d",
+            "receipt": "50e77446cbe496545f3748ba2302bbb889d0e51fb52e428962e29b5362939e27",
+            "unit_score": 25.31848522070964,
+            "selected_dial": 1.5,
+            "layout": {
+              "exposed": {
+                "sha256": "a77fcf283595741cadcb186233b814a1941f30fcf428c4bc376a6af6087d1962",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  2,
+                  2,
+                  5,
+                  7
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "621e01a276eb8296061cfb7b206d62e500d06df317066bf31a97890aadd69b97",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  15,
+                  10,
+                  20,
+                  19
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "a4f51f2592b2d6f0fd4bf8e278a6617cc260d925ee11396a7cd6b740b1ca58ec",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  38,
+                  32,
+                  31,
+                  27
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          }
+        }
+      },
+      "535529": {
+        "caption-last": {
+          "baseline": {
+            "score": 52.13603651789336,
+            "sigma": 0.15,
+            "data": "4dd83227dc72230852c60a7494e86107a9de77d27052d9d8efd28c1c02098c4c",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 535529,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "15b49b1c50f1b7484d5d0a08efd54a737af7803d1aa320c82c4670a11432b69c",
+            "inputs": "8e6316dbd96c28b0be67f109dad848253cf8b88d2df45ea4df428e2b63caf6ff",
+            "generator_parameters": "4c4c54234c7458b1c05dc7181c8d4eb68584789be9f93ba8306071b78ae106d2",
+            "critic_parameters": "4dbd5a289cad44c37b0d086054eb51f865fca34df72b11158b82f859dd96324a",
+            "initial_state": null,
+            "raw": "73457341c54db0eecf8885ba98f087111938893f7f5233b1a989df8f6479492d",
+            "receipt": "6dfdb601f03e80162a94d6043f4a6adc9e0b34b39e95222d413922f54f24118e",
+            "unit_score": 45.329760198716286,
+            "selected_dial": 1.5,
+            "layout": {
+              "exposed": {
+                "sha256": "6fd3d4a3e3b913d9ca4c8d19ce9909828f93112021c8e77df29f2e0d642e7439",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "331a4871bcd5fda5e6663d83600dc9c69eba830a57969ea6b96c9a125cbb20d4",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "b0e1d1ae6778cad1345820087d5020a9428cb236598ca064078f5315db562e76",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          },
+          "scalar-2x": {
+            "score": 74.34261102442258,
+            "sigma": 0.02636075082666766,
+            "data": "4dd83227dc72230852c60a7494e86107a9de77d27052d9d8efd28c1c02098c4c",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 535529,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "15b49b1c50f1b7484d5d0a08efd54a737af7803d1aa320c82c4670a11432b69c",
+            "inputs": "8e6316dbd96c28b0be67f109dad848253cf8b88d2df45ea4df428e2b63caf6ff",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "db7799d4f4f15beecfe88941d39e694122bd9f38a497b0c759ca2c6fc1e46a46",
+              "spatial_mask": false
+            },
+            "raw": "9a88ba7ce03c935c00260e9353a5953d41f90d742a79374d8b79882114842aa7",
+            "receipt": "cee0e96245f90694053668133952bba0005a0e93c2ab7f7ac21a8aec9a11c448",
+            "unit_score": 67.78269098526467,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "6fd3d4a3e3b913d9ca4c8d19ce9909828f93112021c8e77df29f2e0d642e7439",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "331a4871bcd5fda5e6663d83600dc9c69eba830a57969ea6b96c9a125cbb20d4",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "b0e1d1ae6778cad1345820087d5020a9428cb236598ca064078f5315db562e76",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          },
+          "scalar-4x": {
+            "score": 78.06466417842303,
+            "sigma": 0.02636075082666766,
+            "data": "4dd83227dc72230852c60a7494e86107a9de77d27052d9d8efd28c1c02098c4c",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 535529,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "15b49b1c50f1b7484d5d0a08efd54a737af7803d1aa320c82c4670a11432b69c",
+            "inputs": "8e6316dbd96c28b0be67f109dad848253cf8b88d2df45ea4df428e2b63caf6ff",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "db7799d4f4f15beecfe88941d39e694122bd9f38a497b0c759ca2c6fc1e46a46",
+              "spatial_mask": false
+            },
+            "raw": "ea14c69862dd42c88e88a581cec88797b47b6c6366d6abf62d5680dd61e5d9a9",
+            "receipt": "b85a4c59ef2f6d2564134690ea21faf07188270e0f955bc87e60ef8f014f5885",
+            "unit_score": 72.40350795383581,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "6fd3d4a3e3b913d9ca4c8d19ce9909828f93112021c8e77df29f2e0d642e7439",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "331a4871bcd5fda5e6663d83600dc9c69eba830a57969ea6b96c9a125cbb20d4",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "b0e1d1ae6778cad1345820087d5020a9428cb236598ca064078f5315db562e76",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          }
+        },
+        "caption-salient": {
+          "baseline": {
+            "score": 54.950484520077296,
+            "sigma": 0.15,
+            "data": "4dd83227dc72230852c60a7494e86107a9de77d27052d9d8efd28c1c02098c4c",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 535529,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "eaabf5dd56518736ee2115495c2d27ea78310d836524e0716e00981f6ead4f53",
+            "inputs": "686771d01cdffe830e2f91e98b0b4b6a1333448e1d60c4726553da456defffa9",
+            "generator_parameters": "4c4c54234c7458b1c05dc7181c8d4eb68584789be9f93ba8306071b78ae106d2",
+            "critic_parameters": "4dbd5a289cad44c37b0d086054eb51f865fca34df72b11158b82f859dd96324a",
+            "initial_state": null,
+            "raw": "bfed7d5dd9eae9a905958a72f1179a2698c2f00ab6fe4384b59d44c8e40eb9a7",
+            "receipt": "8dce2ea7b3927d46e5e62d0a5ce54cf9d93869ae7ce4944adfe0fffab43ba048",
+            "unit_score": 52.35530135268201,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "a9825960428b647d3803b5ef70e7f7695028bbf94e36ce180188fa86a28feab0",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  5,
+                  2,
+                  6,
+                  3
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "8a65a8bd19e8651ea221e2da1579bfdf348704b39025ff3caff30c61abda9735",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  14,
+                  13,
+                  19,
+                  18
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "3ef7826927b5af928abe895f3c4de2d00b2b2f05ae0c6bf84e783c7192a847ae",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  24,
+                  23,
+                  41,
+                  40
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 0
+          },
+          "scalar-2x": {
+            "score": 53.9023590250331,
+            "sigma": 0.02819807061095726,
+            "data": "4dd83227dc72230852c60a7494e86107a9de77d27052d9d8efd28c1c02098c4c",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 535529,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "eaabf5dd56518736ee2115495c2d27ea78310d836524e0716e00981f6ead4f53",
+            "inputs": "686771d01cdffe830e2f91e98b0b4b6a1333448e1d60c4726553da456defffa9",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "de7d22d525cc5c3146199cdd7904f22bcb86652ba307738dc06b43218e90b0ee",
+              "spatial_mask": false
+            },
+            "raw": "b1d1a795976c6187c85341b8ba828da04203efb717d33fd7c5fd91e3defc0637",
+            "receipt": "64cb53d10ad024e615429bbf559d69ed609a04a71c6f79495ba239aae187bd1b",
+            "unit_score": 45.74048761425307,
+            "selected_dial": 1.5,
+            "layout": {
+              "exposed": {
+                "sha256": "a9825960428b647d3803b5ef70e7f7695028bbf94e36ce180188fa86a28feab0",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  5,
+                  2,
+                  6,
+                  3
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "8a65a8bd19e8651ea221e2da1579bfdf348704b39025ff3caff30c61abda9735",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  14,
+                  13,
+                  19,
+                  18
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "3ef7826927b5af928abe895f3c4de2d00b2b2f05ae0c6bf84e783c7192a847ae",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  24,
+                  23,
+                  41,
+                  40
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          },
+          "scalar-4x": {
+            "score": 48.90572217014595,
+            "sigma": 0.02819807061095726,
+            "data": "4dd83227dc72230852c60a7494e86107a9de77d27052d9d8efd28c1c02098c4c",
+            "model": {
+              "model": "toy-random-cosmos-one-block",
+              "protocol": "multi-effect-v1",
+              "seed": 535529,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "eaabf5dd56518736ee2115495c2d27ea78310d836524e0716e00981f6ead4f53",
+            "inputs": "686771d01cdffe830e2f91e98b0b4b6a1333448e1d60c4726553da456defffa9",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "de7d22d525cc5c3146199cdd7904f22bcb86652ba307738dc06b43218e90b0ee",
+              "spatial_mask": false
+            },
+            "raw": "2abb437a27d8945501efb3b622c2adf73ab7db88c324b61553cb9c9a93055348",
+            "receipt": "5733bedd7c5923fee72e57d50d3beae14182fcc3c259e35138456ed2bec1de84",
+            "unit_score": 44.47841469924231,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "a9825960428b647d3803b5ef70e7f7695028bbf94e36ce180188fa86a28feab0",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  5,
+                  2,
+                  6,
+                  3
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "8a65a8bd19e8651ea221e2da1579bfdf348704b39025ff3caff30c61abda9735",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  14,
+                  13,
+                  19,
+                  18
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "3ef7826927b5af928abe895f3c4de2d00b2b2f05ae0c6bf84e783c7192a847ae",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  24,
+                  23,
+                  41,
+                  40
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          }
+        }
+      }
+    },
+    "toy-random-conditional-unet": {
+      "531119": {
+        "caption-last": {
+          "baseline": {
+            "score": 69.88791146236258,
+            "sigma": 0.15,
+            "data": "b9419224bf4f0dd0e4d33d4634ef65984f0bc96fb569a2954f19c54dc377ffda",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 531119,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "28a16d81fedca6f3672862fcb2a842ca5904b7b4a87ce6067f455fbdda4735e9",
+            "inputs": "748196dc0db3632fff4608d20ae03f56116010bdbe6ed954637304f344b74d94",
+            "generator_parameters": "8d3ac61237cefc18e707bb6eec78e504d334414e4fbb100e6a08ab3f14c98f55",
+            "critic_parameters": "9bb0893e55f7f5ccb2e1798a842e760a4ed9a3d8cee958f527f442c1f3363eb2",
+            "initial_state": null,
+            "raw": "cda67d9f87e3843d1bb2058199eed5c88bb4db6833fd0f75f2ce283ceac1cd81",
+            "receipt": "f1bcee53ebe77a94336e7078f171278e7de89783408da6618a51e69552176f56",
+            "unit_score": 61.98495352705351,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "9235949fb03b4605d95493a3b797b45e06d00dad342534c73ea1a90cb819ad8a",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "9019f0353f4883a67cc1553b14b21556fed9249374c32c498076e1a44b71c28d",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "aab8313db3e45e683762a7363220f1aa62ecaabd8efa85ed984fc6090ed80a0a",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 0
+          },
+          "scalar-2x": {
+            "score": 77.27022314423252,
+            "sigma": 0.03459522788461725,
+            "data": "b9419224bf4f0dd0e4d33d4634ef65984f0bc96fb569a2954f19c54dc377ffda",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 531119,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "28a16d81fedca6f3672862fcb2a842ca5904b7b4a87ce6067f455fbdda4735e9",
+            "inputs": "748196dc0db3632fff4608d20ae03f56116010bdbe6ed954637304f344b74d94",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "3d0a16bedddea22a359aead2c4f889893a6e40d2fed81f1cccca5833fb17a67f",
+              "spatial_mask": false
+            },
+            "raw": "df07c3566990198ae1865cf86a2b42add534d6c2361a085adefe614a858e14de",
+            "receipt": "59f5c31635623741a8c38d77c8766d9d1c9137d0627265ff562a0a7686ec1e7a",
+            "unit_score": 77.27022314423252,
+            "selected_dial": 1.0,
+            "layout": {
+              "exposed": {
+                "sha256": "9235949fb03b4605d95493a3b797b45e06d00dad342534c73ea1a90cb819ad8a",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "9019f0353f4883a67cc1553b14b21556fed9249374c32c498076e1a44b71c28d",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "aab8313db3e45e683762a7363220f1aa62ecaabd8efa85ed984fc6090ed80a0a",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          },
+          "scalar-4x": {
+            "score": 82.06793026927534,
+            "sigma": 0.03459522788461725,
+            "data": "b9419224bf4f0dd0e4d33d4634ef65984f0bc96fb569a2954f19c54dc377ffda",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 531119,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "28a16d81fedca6f3672862fcb2a842ca5904b7b4a87ce6067f455fbdda4735e9",
+            "inputs": "748196dc0db3632fff4608d20ae03f56116010bdbe6ed954637304f344b74d94",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "3d0a16bedddea22a359aead2c4f889893a6e40d2fed81f1cccca5833fb17a67f",
+              "spatial_mask": false
+            },
+            "raw": "cc2b0cb59a135e0ed3e5c54e72c1f79ed17188f4ae935d59d3ed3f15cfe6b5f2",
+            "receipt": "85e4f001d3db514f699b9aa372f1c54809d5aeebbfba92c10cd6b60817a5ef5f",
+            "unit_score": 79.22343694101828,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "9235949fb03b4605d95493a3b797b45e06d00dad342534c73ea1a90cb819ad8a",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "9019f0353f4883a67cc1553b14b21556fed9249374c32c498076e1a44b71c28d",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "aab8313db3e45e683762a7363220f1aa62ecaabd8efa85ed984fc6090ed80a0a",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          }
+        },
+        "caption-salient": {
+          "baseline": {
+            "score": 70.0024109787949,
+            "sigma": 0.15,
+            "data": "b9419224bf4f0dd0e4d33d4634ef65984f0bc96fb569a2954f19c54dc377ffda",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 531119,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "d00c512877eba4a3fa5a85720dcb5333be713e5f19c858e14ebdb27336ea4383",
+            "inputs": "b1602d0462c0eafebbd04a83453a8bf891bebab1bd2f1be5f45353bcc8b617b9",
+            "generator_parameters": "8d3ac61237cefc18e707bb6eec78e504d334414e4fbb100e6a08ab3f14c98f55",
+            "critic_parameters": "9bb0893e55f7f5ccb2e1798a842e760a4ed9a3d8cee958f527f442c1f3363eb2",
+            "initial_state": null,
+            "raw": "13e11bb0fd99b70d804c39c50ee8ad09152a21fe6371e3d712da08376ac21536",
+            "receipt": "80952a1d6da42342aaa24db7c13090e3dc2f95c7eff408cb23c311dd2d97902c",
+            "unit_score": 60.47563281745238,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "dfbdb44279394291aa6c5d8984eb261cd254663f268cff6b84ae5bb37a59ada3",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  3,
+                  5,
+                  5,
+                  3
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "0eb4789dd4fd7f67efa69258fb9e859c967cff08e871d3d561e01a69ce63381e",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  17,
+                  10,
+                  21,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "42c7034d7d1a91377b8402a02ffc032bdca7f014c9e2fe2dce709a378e7e4486",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  26,
+                  19,
+                  48,
+                  35
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          },
+          "scalar-2x": {
+            "score": 76.94564409078279,
+            "sigma": 0.03332541399041677,
+            "data": "b9419224bf4f0dd0e4d33d4634ef65984f0bc96fb569a2954f19c54dc377ffda",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 531119,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "d00c512877eba4a3fa5a85720dcb5333be713e5f19c858e14ebdb27336ea4383",
+            "inputs": "b1602d0462c0eafebbd04a83453a8bf891bebab1bd2f1be5f45353bcc8b617b9",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "d1a117f7d31f305ef21a770a2b58ba1ba2a2e7dfb2dcade1a05a60e7bd3bde38",
+              "spatial_mask": false
+            },
+            "raw": "53c0162c42f03ae9428fb84603c951dd846abd6cc1857de6d41788627e076dcc",
+            "receipt": "b2f907a7df5afdcb0623ed9af030a00dda1540d6b2be5c466bc15c92ff9a15df",
+            "unit_score": 75.72115912704163,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "dfbdb44279394291aa6c5d8984eb261cd254663f268cff6b84ae5bb37a59ada3",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  3,
+                  5,
+                  5,
+                  3
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "0eb4789dd4fd7f67efa69258fb9e859c967cff08e871d3d561e01a69ce63381e",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  17,
+                  10,
+                  21,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "42c7034d7d1a91377b8402a02ffc032bdca7f014c9e2fe2dce709a378e7e4486",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  26,
+                  19,
+                  48,
+                  35
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          },
+          "scalar-4x": {
+            "score": 76.64164998868128,
+            "sigma": 0.03332541399041677,
+            "data": "b9419224bf4f0dd0e4d33d4634ef65984f0bc96fb569a2954f19c54dc377ffda",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 531119,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "d00c512877eba4a3fa5a85720dcb5333be713e5f19c858e14ebdb27336ea4383",
+            "inputs": "b1602d0462c0eafebbd04a83453a8bf891bebab1bd2f1be5f45353bcc8b617b9",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "d1a117f7d31f305ef21a770a2b58ba1ba2a2e7dfb2dcade1a05a60e7bd3bde38",
+              "spatial_mask": false
+            },
+            "raw": "77a521447a2266f7c1cdf7458a5915f8ab495eb9f99f85b29c5ac82b0655cfda",
+            "receipt": "3683dde1b7c3a291952ab88d30671e410e621d0f2a0e3afeec37af64fcdcd71b",
+            "unit_score": 74.13322333256548,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "dfbdb44279394291aa6c5d8984eb261cd254663f268cff6b84ae5bb37a59ada3",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  3,
+                  5,
+                  5,
+                  3
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "0eb4789dd4fd7f67efa69258fb9e859c967cff08e871d3d561e01a69ce63381e",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  17,
+                  10,
+                  21,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "42c7034d7d1a91377b8402a02ffc032bdca7f014c9e2fe2dce709a378e7e4486",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  26,
+                  19,
+                  48,
+                  35
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          }
+        }
+      },
+      "532249": {
+        "caption-last": {
+          "baseline": {
+            "score": 65.63234157841191,
+            "sigma": 0.15,
+            "data": "6672441a5b197618466d65e6f4b548d38a1b791499c409342760defaf712792a",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 532249,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "6d227bc55f48c13ea87b5c1a78c35ed06f9f94d0eb7fa741dd141f5db6896a12",
+            "inputs": "521a82ac192a0ab501b99ee74be176ef0bfed053130c891cb0a734fd713c5c3e",
+            "generator_parameters": "8d3ac61237cefc18e707bb6eec78e504d334414e4fbb100e6a08ab3f14c98f55",
+            "critic_parameters": "9bb0893e55f7f5ccb2e1798a842e760a4ed9a3d8cee958f527f442c1f3363eb2",
+            "initial_state": null,
+            "raw": "bae9c02086e521b038b36ad521dd51ede767d6296da923a16c79ca298bd82732",
+            "receipt": "41d332fe1fb51624fef26a897d71b2d660fe809bec931e2591ad3c895caedbc9",
+            "unit_score": 59.65649310995221,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "8a1fa13e4b8a5adf7604bdf840c0ec19e3fa4f53f4ed8392b59caa987cc9ead9",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "6beb0c973df8fd34f163c327c543a1250c69d9e74e14f8e7efc67a950396cb79",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "ffbb74e60558e71f2984c08156038edf5e02f00e5b972798927b7f62e5368543",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 0
+          },
+          "scalar-2x": {
+            "score": 72.82657709657627,
+            "sigma": 0.027673908577170454,
+            "data": "6672441a5b197618466d65e6f4b548d38a1b791499c409342760defaf712792a",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 532249,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "6d227bc55f48c13ea87b5c1a78c35ed06f9f94d0eb7fa741dd141f5db6896a12",
+            "inputs": "521a82ac192a0ab501b99ee74be176ef0bfed053130c891cb0a734fd713c5c3e",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "38669337e0d3c779d7b2ec661a4eab67d17ace023861a57128350c5c647f15ea",
+              "spatial_mask": false
+            },
+            "raw": "78c9d4b94c01a640146fc35c371a857fb26854f451fe90588b9c8b76f72573ed",
+            "receipt": "524dd7c822f11b003a4832457084b43ec03506ba64943b2b491fd04a8d2c9b2c",
+            "unit_score": 72.82657709657627,
+            "selected_dial": 1.0,
+            "layout": {
+              "exposed": {
+                "sha256": "8a1fa13e4b8a5adf7604bdf840c0ec19e3fa4f53f4ed8392b59caa987cc9ead9",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "6beb0c973df8fd34f163c327c543a1250c69d9e74e14f8e7efc67a950396cb79",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "ffbb74e60558e71f2984c08156038edf5e02f00e5b972798927b7f62e5368543",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          },
+          "scalar-4x": {
+            "score": 78.00315914224049,
+            "sigma": 0.027673908577170454,
+            "data": "6672441a5b197618466d65e6f4b548d38a1b791499c409342760defaf712792a",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 532249,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "6d227bc55f48c13ea87b5c1a78c35ed06f9f94d0eb7fa741dd141f5db6896a12",
+            "inputs": "521a82ac192a0ab501b99ee74be176ef0bfed053130c891cb0a734fd713c5c3e",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "38669337e0d3c779d7b2ec661a4eab67d17ace023861a57128350c5c647f15ea",
+              "spatial_mask": false
+            },
+            "raw": "1c9e65301fac46e748487724de234c0cb3fd8b09bd9b56132668225bbfe7b946",
+            "receipt": "ee2e9e290b37dca3d867e04ce5b1852ce0a458fd255af2b914975e5f8e40c036",
+            "unit_score": 78.00315914224049,
+            "selected_dial": 1.0,
+            "layout": {
+              "exposed": {
+                "sha256": "8a1fa13e4b8a5adf7604bdf840c0ec19e3fa4f53f4ed8392b59caa987cc9ead9",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "6beb0c973df8fd34f163c327c543a1250c69d9e74e14f8e7efc67a950396cb79",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "ffbb74e60558e71f2984c08156038edf5e02f00e5b972798927b7f62e5368543",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          }
+        },
+        "caption-salient": {
+          "baseline": {
+            "score": 67.59748205542786,
+            "sigma": 0.15,
+            "data": "6672441a5b197618466d65e6f4b548d38a1b791499c409342760defaf712792a",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 532249,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "56b7e521d7f45b58ef5ed3259137aa044ae512973b54b6697b603723b954d1e7",
+            "inputs": "7afe1644c7ef52742d7238e4e66b43f83848cc8a3910ff4e0c3cd492543d207e",
+            "generator_parameters": "8d3ac61237cefc18e707bb6eec78e504d334414e4fbb100e6a08ab3f14c98f55",
+            "critic_parameters": "9bb0893e55f7f5ccb2e1798a842e760a4ed9a3d8cee958f527f442c1f3363eb2",
+            "initial_state": null,
+            "raw": "996c7e25640c58f1ffcc90a981c462514ef15e3fe1353a2c82aa3af112eeebb9",
+            "receipt": "ea99136f1c31509953b39ca176a452ac1c2c8902cf7338d385bd9a03b2f037f7",
+            "unit_score": 60.92571307425103,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "dd44b47182969750e0952a580a131fd60eadcff1e4a716a3ed053110b0c82fa3",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  6,
+                  2,
+                  5,
+                  3
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "cc40fe0732a51a4e2774bd1273f1c7b3c927faa91b1cd14605042cb2f4027221",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  10,
+                  11,
+                  22,
+                  21
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "87717ef6632372e0c997f40dbcac04ddc0fba1f6a9a77fd5945e9d09763a84f1",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  26,
+                  26,
+                  36,
+                  40
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 0
+          },
+          "scalar-2x": {
+            "score": 70.4206739895051,
+            "sigma": 0.02604324099816062,
+            "data": "6672441a5b197618466d65e6f4b548d38a1b791499c409342760defaf712792a",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 532249,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "56b7e521d7f45b58ef5ed3259137aa044ae512973b54b6697b603723b954d1e7",
+            "inputs": "7afe1644c7ef52742d7238e4e66b43f83848cc8a3910ff4e0c3cd492543d207e",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "c134219688bb306ab7bd1db602fd6168d6d0d3547f35291e82695f1d86976168",
+              "spatial_mask": false
+            },
+            "raw": "65fec892ba218c7f65c6936eb86af78677c5d056fbb65a5cc5b0cb15d45d8546",
+            "receipt": "b6d102f9e8f81107b2d7edc1cd09f3752b743996ac659bb0a70dc5dbd2d364ad",
+            "unit_score": 70.4206739895051,
+            "selected_dial": 1.0,
+            "layout": {
+              "exposed": {
+                "sha256": "dd44b47182969750e0952a580a131fd60eadcff1e4a716a3ed053110b0c82fa3",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  6,
+                  2,
+                  5,
+                  3
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "cc40fe0732a51a4e2774bd1273f1c7b3c927faa91b1cd14605042cb2f4027221",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  10,
+                  11,
+                  22,
+                  21
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "87717ef6632372e0c997f40dbcac04ddc0fba1f6a9a77fd5945e9d09763a84f1",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  26,
+                  26,
+                  36,
+                  40
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          },
+          "scalar-4x": {
+            "score": 70.22911202578007,
+            "sigma": 0.02604324099816062,
+            "data": "6672441a5b197618466d65e6f4b548d38a1b791499c409342760defaf712792a",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 532249,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "56b7e521d7f45b58ef5ed3259137aa044ae512973b54b6697b603723b954d1e7",
+            "inputs": "7afe1644c7ef52742d7238e4e66b43f83848cc8a3910ff4e0c3cd492543d207e",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "c134219688bb306ab7bd1db602fd6168d6d0d3547f35291e82695f1d86976168",
+              "spatial_mask": false
+            },
+            "raw": "76fb72be08d0570a835b8ffb0e53d01161c385a3a7d9b05df8211682e0346bed",
+            "receipt": "e3292a72135a1199616c87bda313865a20a0f320f32a3c895ae02a67208bfb24",
+            "unit_score": 70.22911202578007,
+            "selected_dial": 1.0,
+            "layout": {
+              "exposed": {
+                "sha256": "dd44b47182969750e0952a580a131fd60eadcff1e4a716a3ed053110b0c82fa3",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  6,
+                  2,
+                  5,
+                  3
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "cc40fe0732a51a4e2774bd1273f1c7b3c927faa91b1cd14605042cb2f4027221",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  10,
+                  11,
+                  22,
+                  21
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "87717ef6632372e0c997f40dbcac04ddc0fba1f6a9a77fd5945e9d09763a84f1",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  26,
+                  26,
+                  36,
+                  40
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          }
+        }
+      },
+      "533321": {
+        "caption-last": {
+          "baseline": {
+            "score": 49.50623049175801,
+            "sigma": 0.15,
+            "data": "b57d0d53a7eae618070c7b48c5e33ee5cdc5a053876e265bee75d0b901c22c2e",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 533321,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "c5eed1abb0af76c46c11ca5b3e7b192916649e42dc8697e5534325a6944ebad9",
+            "inputs": "90fa3bdd9e25834992b94819866b4fd97d9a0a5a971b7e9b9b3e5ea1e7d4e80c",
+            "generator_parameters": "8d3ac61237cefc18e707bb6eec78e504d334414e4fbb100e6a08ab3f14c98f55",
+            "critic_parameters": "9bb0893e55f7f5ccb2e1798a842e760a4ed9a3d8cee958f527f442c1f3363eb2",
+            "initial_state": null,
+            "raw": "97d6607461d486d726cc7b2cb5117bac0fbcd5687886d80d0ec20cb9ccaeda3e",
+            "receipt": "9b0dfae8345098f1b59d928717c1d7445ee1e2dac070a93fec5ad514b6421450",
+            "unit_score": 39.66743617708005,
+            "selected_dial": 1.5,
+            "layout": {
+              "exposed": {
+                "sha256": "59ed74c10d4e0d64a27e9bbf4e7456fef9607c7ce83aa412e9af538c2031bc2b",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "957d9182d6ff03c59677ce91f73a7c3dd2a5455e213045f95ee4086bbecaecdf",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "0a38cc895101ea1e071f45800a5aa8d3982cb5ae8c7bf9d9dc0d9fb5f8d8aebf",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          },
+          "scalar-2x": {
+            "score": 70.57974005755706,
+            "sigma": 0.02601941706269594,
+            "data": "b57d0d53a7eae618070c7b48c5e33ee5cdc5a053876e265bee75d0b901c22c2e",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 533321,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "c5eed1abb0af76c46c11ca5b3e7b192916649e42dc8697e5534325a6944ebad9",
+            "inputs": "90fa3bdd9e25834992b94819866b4fd97d9a0a5a971b7e9b9b3e5ea1e7d4e80c",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "7123b83d4681e4ca3630398548ede8f4f33eec316b119104e6f21157eeaaab9f",
+              "spatial_mask": false
+            },
+            "raw": "de67a47ccf3598f8f875d6e4f6676d608e19c8457945f41088f389dd3e4980b2",
+            "receipt": "2fb0e799284dcc40cfcc0c4cc9ed3c1786538630668cb1cdeecd81fe768b0dd3",
+            "unit_score": 68.11442055883393,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "59ed74c10d4e0d64a27e9bbf4e7456fef9607c7ce83aa412e9af538c2031bc2b",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "957d9182d6ff03c59677ce91f73a7c3dd2a5455e213045f95ee4086bbecaecdf",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "0a38cc895101ea1e071f45800a5aa8d3982cb5ae8c7bf9d9dc0d9fb5f8d8aebf",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          },
+          "scalar-4x": {
+            "score": 79.36571949937854,
+            "sigma": 0.02601941706269594,
+            "data": "b57d0d53a7eae618070c7b48c5e33ee5cdc5a053876e265bee75d0b901c22c2e",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 533321,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "c5eed1abb0af76c46c11ca5b3e7b192916649e42dc8697e5534325a6944ebad9",
+            "inputs": "90fa3bdd9e25834992b94819866b4fd97d9a0a5a971b7e9b9b3e5ea1e7d4e80c",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "7123b83d4681e4ca3630398548ede8f4f33eec316b119104e6f21157eeaaab9f",
+              "spatial_mask": false
+            },
+            "raw": "98291be18aa7a4202f105dae544f5bd4664d9b535776fe0f47d770ddcf427b21",
+            "receipt": "1ff15365f4ca45167cb5fcfd65a67723ab6089344fe8947f0d7efc65423e33d9",
+            "unit_score": 74.5483865426744,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "59ed74c10d4e0d64a27e9bbf4e7456fef9607c7ce83aa412e9af538c2031bc2b",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "957d9182d6ff03c59677ce91f73a7c3dd2a5455e213045f95ee4086bbecaecdf",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "0a38cc895101ea1e071f45800a5aa8d3982cb5ae8c7bf9d9dc0d9fb5f8d8aebf",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          }
+        },
+        "caption-salient": {
+          "baseline": {
+            "score": 51.24859291789366,
+            "sigma": 0.15,
+            "data": "b57d0d53a7eae618070c7b48c5e33ee5cdc5a053876e265bee75d0b901c22c2e",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 533321,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "8125ddb19e4be49463bb654aea4695fcc55e44aab8ead78db16ea8bda370508e",
+            "inputs": "f11a93c4ea5ec07cc01bc2d301ff5f1ae73cd9cff3236eb079ff522ac2713570",
+            "generator_parameters": "8d3ac61237cefc18e707bb6eec78e504d334414e4fbb100e6a08ab3f14c98f55",
+            "critic_parameters": "9bb0893e55f7f5ccb2e1798a842e760a4ed9a3d8cee958f527f442c1f3363eb2",
+            "initial_state": null,
+            "raw": "11c7c2e4f8b8a89787c99bbd70e6b79e7179fcf6b02c437a6f1464d25ebe9f5a",
+            "receipt": "0f2e4fdf2d2d832f66a7396236c80ef63e6283e7233e9907f80d866cc8c1b5f8",
+            "unit_score": 39.48544919785325,
+            "selected_dial": 2.0,
+            "layout": {
+              "exposed": {
+                "sha256": "ad3e8bd3351b7af91457d13dfae2998ce9fd51672485e6f0df0200887e685283",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  5,
+                  3,
+                  4,
+                  4
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "380a8461f1a0fbb65480fcaf1753003fbaaeef4a727a174af1311cb47025ccfe",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  17,
+                  8,
+                  25,
+                  14
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "8ebf431af017943e9347b198cf427f43c431daaf5986bc4fb66d6f4a2c97cbcc",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  28,
+                  24,
+                  40,
+                  36
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          },
+          "scalar-2x": {
+            "score": 63.116833285792154,
+            "sigma": 0.02368373216024542,
+            "data": "b57d0d53a7eae618070c7b48c5e33ee5cdc5a053876e265bee75d0b901c22c2e",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 533321,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "8125ddb19e4be49463bb654aea4695fcc55e44aab8ead78db16ea8bda370508e",
+            "inputs": "f11a93c4ea5ec07cc01bc2d301ff5f1ae73cd9cff3236eb079ff522ac2713570",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "581dcd941ee3adbd8a349690ac77dfd531680d28d412d7c1ed80eeea001651a7",
+              "spatial_mask": false
+            },
+            "raw": "1c24f7cb9a3d108c32a2a0b70888bf8f24d832f4cfc19aa5b6567723c78489ea",
+            "receipt": "810ec420fb23048f99afc223f09b384aa35cd7505e9b0852da5a0729d6cf5496",
+            "unit_score": 59.70154043806477,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "ad3e8bd3351b7af91457d13dfae2998ce9fd51672485e6f0df0200887e685283",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  5,
+                  3,
+                  4,
+                  4
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "380a8461f1a0fbb65480fcaf1753003fbaaeef4a727a174af1311cb47025ccfe",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  17,
+                  8,
+                  25,
+                  14
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "8ebf431af017943e9347b198cf427f43c431daaf5986bc4fb66d6f4a2c97cbcc",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  28,
+                  24,
+                  40,
+                  36
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          },
+          "scalar-4x": {
+            "score": 63.95521271817047,
+            "sigma": 0.02368373216024542,
+            "data": "b57d0d53a7eae618070c7b48c5e33ee5cdc5a053876e265bee75d0b901c22c2e",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 533321,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "8125ddb19e4be49463bb654aea4695fcc55e44aab8ead78db16ea8bda370508e",
+            "inputs": "f11a93c4ea5ec07cc01bc2d301ff5f1ae73cd9cff3236eb079ff522ac2713570",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "581dcd941ee3adbd8a349690ac77dfd531680d28d412d7c1ed80eeea001651a7",
+              "spatial_mask": false
+            },
+            "raw": "e32e661b61ef5b516dd645727b6c556187e032ba1e40d0b2fafab9ce4ffefb75",
+            "receipt": "b50ad87f355ecc89f70b7b84fb99da94b56bd4bc42dd08af27850aad55aceb29",
+            "unit_score": 61.33874506248938,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "ad3e8bd3351b7af91457d13dfae2998ce9fd51672485e6f0df0200887e685283",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  5,
+                  3,
+                  4,
+                  4
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "380a8461f1a0fbb65480fcaf1753003fbaaeef4a727a174af1311cb47025ccfe",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  17,
+                  8,
+                  25,
+                  14
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "8ebf431af017943e9347b198cf427f43c431daaf5986bc4fb66d6f4a2c97cbcc",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  28,
+                  24,
+                  40,
+                  36
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          }
+        }
+      },
+      "534403": {
+        "caption-last": {
+          "baseline": {
+            "score": 56.30981193443287,
+            "sigma": 0.15,
+            "data": "7145e122a8c3c7ab4b3eef8d7e31460e4976a381e0cf73645f5f096ee595ee63",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 534403,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "d296d0d0751d43064e2f1f9e352921a76db51c7a368c6bf94586f3053a3e6246",
+            "inputs": "b0dc0e34aa7340b0b25d9256f7e44f9f722ee01f33631b023356b3644ff75965",
+            "generator_parameters": "8d3ac61237cefc18e707bb6eec78e504d334414e4fbb100e6a08ab3f14c98f55",
+            "critic_parameters": "9bb0893e55f7f5ccb2e1798a842e760a4ed9a3d8cee958f527f442c1f3363eb2",
+            "initial_state": null,
+            "raw": "b5f57306b79dd7cc6ff0004b6f704796c1e57d33bfe3fa847c9fe3e00c7912d3",
+            "receipt": "d89a24a72b5e51b6a36f4871c7e3a64ae91f7302eb349b6e079959a6eb38c947",
+            "unit_score": 44.615478947640085,
+            "selected_dial": 1.5,
+            "layout": {
+              "exposed": {
+                "sha256": "f3e012bfd893b53a167f9593eebd0f8ae5ffdec13a31bbed68cd3569f96ab875",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "5c8ed6620fbbb1cf83fb0a60d35827ea7c780c6d2f5029d07166f3722ea7c8b8",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "bd75a130133b35ba5b81af63a8df851228411013c23fd5d44f3158ab8986d8a6",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 0
+          },
+          "scalar-2x": {
+            "score": 71.25972770545317,
+            "sigma": 0.03352033897217789,
+            "data": "7145e122a8c3c7ab4b3eef8d7e31460e4976a381e0cf73645f5f096ee595ee63",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 534403,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "d296d0d0751d43064e2f1f9e352921a76db51c7a368c6bf94586f3053a3e6246",
+            "inputs": "b0dc0e34aa7340b0b25d9256f7e44f9f722ee01f33631b023356b3644ff75965",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "34b2b0bf1292d9cffb35962b22ea054870022b08a6c5024e2f086392d2a45b4e",
+              "spatial_mask": false
+            },
+            "raw": "9416860d37768637b1a31d97543e94c4fba9a6d6f7d964ffd88c7928f69f9293",
+            "receipt": "fb4c2a8eb96b5325630085130523e9638e6c76c7aa391b44ad1c6c5212624cdc",
+            "unit_score": 69.01282616650606,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "f3e012bfd893b53a167f9593eebd0f8ae5ffdec13a31bbed68cd3569f96ab875",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "5c8ed6620fbbb1cf83fb0a60d35827ea7c780c6d2f5029d07166f3722ea7c8b8",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "bd75a130133b35ba5b81af63a8df851228411013c23fd5d44f3158ab8986d8a6",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 0
+          },
+          "scalar-4x": {
+            "score": 81.81123831788281,
+            "sigma": 0.03352033897217789,
+            "data": "7145e122a8c3c7ab4b3eef8d7e31460e4976a381e0cf73645f5f096ee595ee63",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 534403,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "d296d0d0751d43064e2f1f9e352921a76db51c7a368c6bf94586f3053a3e6246",
+            "inputs": "b0dc0e34aa7340b0b25d9256f7e44f9f722ee01f33631b023356b3644ff75965",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "34b2b0bf1292d9cffb35962b22ea054870022b08a6c5024e2f086392d2a45b4e",
+              "spatial_mask": false
+            },
+            "raw": "97dae5c7c12179fde1de8fc26f0183820b21d89d7f82fbdd31cc307faf670ab5",
+            "receipt": "76ce815494decf10e4ff0a8fa513c0569cab2a7674160dc9b5f785e13204eb28",
+            "unit_score": 73.41992573449453,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "f3e012bfd893b53a167f9593eebd0f8ae5ffdec13a31bbed68cd3569f96ab875",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "5c8ed6620fbbb1cf83fb0a60d35827ea7c780c6d2f5029d07166f3722ea7c8b8",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "bd75a130133b35ba5b81af63a8df851228411013c23fd5d44f3158ab8986d8a6",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          }
+        },
+        "caption-salient": {
+          "baseline": {
+            "score": 59.309891604654894,
+            "sigma": 0.15,
+            "data": "7145e122a8c3c7ab4b3eef8d7e31460e4976a381e0cf73645f5f096ee595ee63",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 534403,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "fada35d0cb44b9b5cbe8313d02715f9fee66237a8f2440bfe9bc3af79113b006",
+            "inputs": "1d0b8a2f154cc15d9755356e797367f4d512ae161b8e2740225544ff24ce13b8",
+            "generator_parameters": "8d3ac61237cefc18e707bb6eec78e504d334414e4fbb100e6a08ab3f14c98f55",
+            "critic_parameters": "9bb0893e55f7f5ccb2e1798a842e760a4ed9a3d8cee958f527f442c1f3363eb2",
+            "initial_state": null,
+            "raw": "f89505b3a7ba8f7b2e5fa63183cfee58a0e8509ee6a3e9c66cf5b7f92bb99ff4",
+            "receipt": "a4f584760562926d9283eba08dd5f46c897c313df16f71384a2a9c0ad23eb3bf",
+            "unit_score": 50.06578368024368,
+            "selected_dial": 1.5,
+            "layout": {
+              "exposed": {
+                "sha256": "a77fcf283595741cadcb186233b814a1941f30fcf428c4bc376a6af6087d1962",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  2,
+                  2,
+                  5,
+                  7
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "621e01a276eb8296061cfb7b206d62e500d06df317066bf31a97890aadd69b97",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  15,
+                  10,
+                  20,
+                  19
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "a4f51f2592b2d6f0fd4bf8e278a6617cc260d925ee11396a7cd6b740b1ca58ec",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  38,
+                  32,
+                  31,
+                  27
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          },
+          "scalar-2x": {
+            "score": 64.03162324534293,
+            "sigma": 0.032861119491336556,
+            "data": "7145e122a8c3c7ab4b3eef8d7e31460e4976a381e0cf73645f5f096ee595ee63",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 534403,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "fada35d0cb44b9b5cbe8313d02715f9fee66237a8f2440bfe9bc3af79113b006",
+            "inputs": "1d0b8a2f154cc15d9755356e797367f4d512ae161b8e2740225544ff24ce13b8",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "11e661c381591c87d4ee8ac9305ebfc96d9e6d783b6259606d1dc901dbe48fb7",
+              "spatial_mask": false
+            },
+            "raw": "2493a8219e4d0de3bbb5a218094ee1172a2d90dfcedad4a34bcc272e8c82dd69",
+            "receipt": "4e980d425c41a51ba13ad64b44a666344f376289a93aa56cd1997c8e3a42b0d8",
+            "unit_score": 63.167191137207155,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "a77fcf283595741cadcb186233b814a1941f30fcf428c4bc376a6af6087d1962",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  2,
+                  2,
+                  5,
+                  7
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "621e01a276eb8296061cfb7b206d62e500d06df317066bf31a97890aadd69b97",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  15,
+                  10,
+                  20,
+                  19
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "a4f51f2592b2d6f0fd4bf8e278a6617cc260d925ee11396a7cd6b740b1ca58ec",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  38,
+                  32,
+                  31,
+                  27
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 0
+          },
+          "scalar-4x": {
+            "score": 64.96573653298681,
+            "sigma": 0.032861119491336556,
+            "data": "7145e122a8c3c7ab4b3eef8d7e31460e4976a381e0cf73645f5f096ee595ee63",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 534403,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "fada35d0cb44b9b5cbe8313d02715f9fee66237a8f2440bfe9bc3af79113b006",
+            "inputs": "1d0b8a2f154cc15d9755356e797367f4d512ae161b8e2740225544ff24ce13b8",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "11e661c381591c87d4ee8ac9305ebfc96d9e6d783b6259606d1dc901dbe48fb7",
+              "spatial_mask": false
+            },
+            "raw": "7ae24ccd1099445dc09c33753c4f5f4bf8d0c4b0f581299b9f8afa4bd53d9625",
+            "receipt": "92f1d8a7993a65f676d6a5c8379cc8b9c462b32a9f2c3949356629d185e0064e",
+            "unit_score": 62.363306864190704,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "a77fcf283595741cadcb186233b814a1941f30fcf428c4bc376a6af6087d1962",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  2,
+                  2,
+                  5,
+                  7
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "621e01a276eb8296061cfb7b206d62e500d06df317066bf31a97890aadd69b97",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  15,
+                  10,
+                  20,
+                  19
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "a4f51f2592b2d6f0fd4bf8e278a6617cc260d925ee11396a7cd6b740b1ca58ec",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  38,
+                  32,
+                  31,
+                  27
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          }
+        }
+      },
+      "535529": {
+        "caption-last": {
+          "baseline": {
+            "score": 50.371563374563806,
+            "sigma": 0.15,
+            "data": "4dd83227dc72230852c60a7494e86107a9de77d27052d9d8efd28c1c02098c4c",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 535529,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "a4a8485007999eee6601bb84247afc096ddd674176b5d2a4ad887bc3d839ce79",
+            "inputs": "2f8373dcffc7a757ef06d1af95a2399f40989db6e5327ad41d3f27d83b7943d5",
+            "generator_parameters": "8d3ac61237cefc18e707bb6eec78e504d334414e4fbb100e6a08ab3f14c98f55",
+            "critic_parameters": "9bb0893e55f7f5ccb2e1798a842e760a4ed9a3d8cee958f527f442c1f3363eb2",
+            "initial_state": null,
+            "raw": "a5a3528a5320abff4b6258155c2f1b2173061ccd2c3ad06f37d107436892b29a",
+            "receipt": "8236e0f41f815e7f8ad6eac6806c1b07ec3d287282d4790e12cd008550c8f99f",
+            "unit_score": 34.158936483411665,
+            "selected_dial": 2.0,
+            "layout": {
+              "exposed": {
+                "sha256": "6fd3d4a3e3b913d9ca4c8d19ce9909828f93112021c8e77df29f2e0d642e7439",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "331a4871bcd5fda5e6663d83600dc9c69eba830a57969ea6b96c9a125cbb20d4",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "b0e1d1ae6778cad1345820087d5020a9428cb236598ca064078f5315db562e76",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 0
+          },
+          "scalar-2x": {
+            "score": 76.36010383813392,
+            "sigma": 0.02043346449747218,
+            "data": "4dd83227dc72230852c60a7494e86107a9de77d27052d9d8efd28c1c02098c4c",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 535529,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "a4a8485007999eee6601bb84247afc096ddd674176b5d2a4ad887bc3d839ce79",
+            "inputs": "2f8373dcffc7a757ef06d1af95a2399f40989db6e5327ad41d3f27d83b7943d5",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "79ddb3583dbbfaf03c4568608678769297c2c0a69f7c6b512fd6153e5a26184d",
+              "spatial_mask": false
+            },
+            "raw": "9c1291d8d84a80e92de4c9ffb545f5d197fdca6612359586d6972715418f4fd4",
+            "receipt": "27d69a03f4b2653efdc1587c83669a7ec0ba60dfad0bff39f4223565be1caa30",
+            "unit_score": 76.36010383813392,
+            "selected_dial": 1.0,
+            "layout": {
+              "exposed": {
+                "sha256": "6fd3d4a3e3b913d9ca4c8d19ce9909828f93112021c8e77df29f2e0d642e7439",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "331a4871bcd5fda5e6663d83600dc9c69eba830a57969ea6b96c9a125cbb20d4",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "b0e1d1ae6778cad1345820087d5020a9428cb236598ca064078f5315db562e76",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          },
+          "scalar-4x": {
+            "score": 80.22439314284537,
+            "sigma": 0.02043346449747218,
+            "data": "4dd83227dc72230852c60a7494e86107a9de77d27052d9d8efd28c1c02098c4c",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 535529,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "a4a8485007999eee6601bb84247afc096ddd674176b5d2a4ad887bc3d839ce79",
+            "inputs": "2f8373dcffc7a757ef06d1af95a2399f40989db6e5327ad41d3f27d83b7943d5",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "79ddb3583dbbfaf03c4568608678769297c2c0a69f7c6b512fd6153e5a26184d",
+              "spatial_mask": false
+            },
+            "raw": "9a148ed5a1b26b7b2c2718e5137fbe286a2dcfca23288a9954a9467f9eceb7f2",
+            "receipt": "28eaf717613643e2b9b0e9492b36739a48bd0cdd20f4df3d856a78c66133ca34",
+            "unit_score": 80.22439314284537,
+            "selected_dial": 1.0,
+            "layout": {
+              "exposed": {
+                "sha256": "6fd3d4a3e3b913d9ca4c8d19ce9909828f93112021c8e77df29f2e0d642e7439",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  16
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "331a4871bcd5fda5e6663d83600dc9c69eba830a57969ea6b96c9a125cbb20d4",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  64
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "b0e1d1ae6778cad1345820087d5020a9428cb236598ca064078f5315db562e76",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  0,
+                  0,
+                  0,
+                  128
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          }
+        },
+        "caption-salient": {
+          "baseline": {
+            "score": 55.275528547919706,
+            "sigma": 0.15,
+            "data": "4dd83227dc72230852c60a7494e86107a9de77d27052d9d8efd28c1c02098c4c",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 535529,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "5d306720444e155b87bcbb7bb66f187c2bebbb7a3dc0e40f252514a83ddbff73",
+            "inputs": "f7f40acaeca05310aa9b96b18841b893cb8e6a19cd5e2c5cf2d5814f4d76e612",
+            "generator_parameters": "8d3ac61237cefc18e707bb6eec78e504d334414e4fbb100e6a08ab3f14c98f55",
+            "critic_parameters": "9bb0893e55f7f5ccb2e1798a842e760a4ed9a3d8cee958f527f442c1f3363eb2",
+            "initial_state": null,
+            "raw": "ec86da42ba8c66832e3c39b77d2ec114d21cd4d27779a3fd819b6b8e79209558",
+            "receipt": "71fe6ca8c254512622a0f353c5433b6872762a3283c59669f883d6bc172481bf",
+            "unit_score": 37.38552881715493,
+            "selected_dial": 2.0,
+            "layout": {
+              "exposed": {
+                "sha256": "a9825960428b647d3803b5ef70e7f7695028bbf94e36ce180188fa86a28feab0",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  5,
+                  2,
+                  6,
+                  3
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "8a65a8bd19e8651ea221e2da1579bfdf348704b39025ff3caff30c61abda9735",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  14,
+                  13,
+                  19,
+                  18
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "3ef7826927b5af928abe895f3c4de2d00b2b2f05ae0c6bf84e783c7192a847ae",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  24,
+                  23,
+                  41,
+                  40
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          },
+          "scalar-2x": {
+            "score": 66.70268775808364,
+            "sigma": 0.01915173503444647,
+            "data": "4dd83227dc72230852c60a7494e86107a9de77d27052d9d8efd28c1c02098c4c",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 535529,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "5d306720444e155b87bcbb7bb66f187c2bebbb7a3dc0e40f252514a83ddbff73",
+            "inputs": "f7f40acaeca05310aa9b96b18841b893cb8e6a19cd5e2c5cf2d5814f4d76e612",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "730dd08596fe88bbd9a33799360c3c49742fef0ba979c304b819c2b799342c25",
+              "spatial_mask": false
+            },
+            "raw": "23c82e22ca52b1896ac9354079cd85bb63911c40c7fd6f64782d5be02bf9c18c",
+            "receipt": "6dfaa985611563eedad5117d139d6c7220caf7cee048fdadc44407c5ede95964",
+            "unit_score": 64.82978296073388,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "a9825960428b647d3803b5ef70e7f7695028bbf94e36ce180188fa86a28feab0",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  5,
+                  2,
+                  6,
+                  3
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "8a65a8bd19e8651ea221e2da1579bfdf348704b39025ff3caff30c61abda9735",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  14,
+                  13,
+                  19,
+                  18
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "3ef7826927b5af928abe895f3c4de2d00b2b2f05ae0c6bf84e783c7192a847ae",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  24,
+                  23,
+                  41,
+                  40
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          },
+          "scalar-4x": {
+            "score": 64.29692575726524,
+            "sigma": 0.01915173503444647,
+            "data": "4dd83227dc72230852c60a7494e86107a9de77d27052d9d8efd28c1c02098c4c",
+            "model": {
+              "model": "toy-random-conditional-unet",
+              "protocol": "multi-effect-v1",
+              "seed": 535529,
+              "trajectory_schedule": "studio10"
+            },
+            "teacher": "5d306720444e155b87bcbb7bb66f187c2bebbb7a3dc0e40f252514a83ddbff73",
+            "inputs": "f7f40acaeca05310aa9b96b18841b893cb8e6a19cd5e2c5cf2d5814f4d76e612",
+            "generator_parameters": "886b779ae600106692e18e15e9c1a79a66b5c6df1d1a103a2f8d3cccdc7f9b20",
+            "critic_parameters": "f54bc8028df3102d31decaaafabbaf2b7abf22d7b25f765a675c9193dc534707",
+            "initial_state": {
+              "generator": "da9eba08df4c6788765d5ec8456186d1ffcfe4af8dd45cda2ce09d664dbec878",
+              "critic": "730dd08596fe88bbd9a33799360c3c49742fef0ba979c304b819c2b799342c25",
+              "spatial_mask": false
+            },
+            "raw": "39110b4dfeeaa1fcaba0a7191ab58309da6cd1d37f3b65251d927e2760f9f0bd",
+            "receipt": "cd51a277a46bcd7db85d1f197a897cd0f9c75face57e019fdc49044c9f40d552",
+            "unit_score": 62.96085922014484,
+            "selected_dial": 1.25,
+            "layout": {
+              "exposed": {
+                "sha256": "a9825960428b647d3803b5ef70e7f7695028bbf94e36ce180188fa86a28feab0",
+                "scenes": 16,
+                "changed_at_each_token": [
+                  5,
+                  2,
+                  6,
+                  3
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "calibration": {
+                "sha256": "8a65a8bd19e8651ea221e2da1579bfdf348704b39025ff3caff30c61abda9735",
+                "scenes": 64,
+                "changed_at_each_token": [
+                  14,
+                  13,
+                  19,
+                  18
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              },
+              "heldout": {
+                "sha256": "3ef7826927b5af928abe895f3c4de2d00b2b2f05ae0c6bf84e783c7192a847ae",
+                "scenes": 128,
+                "changed_at_each_token": [
+                  24,
+                  23,
+                  41,
+                  40
+                ],
+                "minimum_tokens": 1,
+                "maximum_tokens": 1
+              }
+            },
+            "physical_gpu": 1
+          }
+        }
+      }
+    }
+  },
+  "decision": {
+    "families": {
+      "toy-random-cosmos-one-block": {
+        "complete": true,
+        "scores": {
+          "caption-last": {
+            "baseline": {
+              "mean": 46.09332778297483,
+              "unit": 35.851536289903116,
+              "wins_vs_base": 0
+            },
+            "scalar-2x": {
+              "mean": 74.08186722158963,
+              "unit": 68.90556803923107,
+              "wins_vs_base": 5
+            },
+            "scalar-4x": {
+              "mean": 76.25888800288584,
+              "unit": 73.08213783509301,
+              "wins_vs_base": 5
+            }
+          },
+          "caption-salient": {
+            "baseline": {
+              "mean": 48.97879916695731,
+              "unit": 39.82680808584681,
+              "wins_vs_base": 0
+            },
+            "scalar-2x": {
+              "mean": 45.67123455247743,
+              "unit": 39.249727143579946,
+              "wins_vs_base": 0
+            },
+            "scalar-4x": {
+              "mean": 40.81807296926213,
+              "unit": 37.50174298921464,
+              "wins_vs_base": 0
+            }
+          }
+        },
+        "interaction": {
+          "531119": -3.518238214675293,
+          "532249": -5.20619398715705,
+          "533321": -12.364411941134364,
+          "534403": -5.343377670703241,
+          "535529": -8.718690008887599
+        },
+        "interaction_mean": -7.030182364511509,
+        "negative_models": 5,
+        "unit_interaction_mean": -5.924553950227242,
+        "replicates": true
+      },
+      "toy-random-conditional-unet": {
+        "complete": true,
+        "scores": {
+          "caption-last": {
+            "baseline": {
+              "mean": 58.34157176830583,
+              "unit": 48.0166596490275,
+              "wins_vs_base": 0
+            },
+            "scalar-2x": {
+              "mean": 73.65927436839058,
+              "unit": 72.71683016085653,
+              "wins_vs_base": 5
+            },
+            "scalar-4x": {
+              "mean": 80.2944880743245,
+              "unit": 77.0838603006546,
+              "wins_vs_base": 5
+            }
+          },
+          "caption-salient": {
+            "baseline": {
+              "mean": 60.6867812209382,
+              "unit": 49.667621517391055,
+              "wins_vs_base": 0
+            },
+            "scalar-2x": {
+              "mean": 68.24349247390133,
+              "unit": 66.7680695305105,
+              "wins_vs_base": 5
+            },
+            "scalar-4x": {
+              "mean": 68.01772740457677,
+              "unit": 66.2050493010341,
+              "wins_vs_base": 5
+            }
+          }
+        },
+        "interaction": {
+          "531119": -5.101701227144332,
+          "532249": -5.368144009389255,
+          "533321": -7.947600009443164,
+          "534403": -9.617397324785756,
+          "535529": -6.270051305529847
+        },
+        "interaction_mean": -6.860978775258471,
+        "negative_models": 5,
+        "unit_interaction_mean": -4.930050369274485,
+        "replicates": true
+      }
+    },
+    "supported_vs_base": {
+      "caption-last": [
+        "scalar-2x",
+        "scalar-4x"
+      ],
+      "caption-salient": []
+    },
+    "relative_rate_interaction_replicates": true
+  }
+}

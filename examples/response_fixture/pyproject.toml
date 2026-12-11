@@ -6,7 +6,10 @@ build-backend = "setuptools.build_meta"
 name = "slider-vector-example"
 version = "1.0.0"
 requires-python = ">=3.11"
-dependencies = ["particle-sliders-core @ git+https://github.com/HyperGAN/particle-sliders.git@ec1161f5d74481be3540cb0dfa63d0e8f8b54e90#subdirectory=packages/particle-sliders-core"]
+dependencies = [
+    "particle-sliders-core @ git+https://github.com/HyperGAN/particle-sliders.git@123a1c9f7d37f85d3098b4735a225f8c3a0e6a26#subdirectory=packages/particle-sliders-core",
+    "particlegan==0.17.0",
+]
 
 [tool.setuptools]
 py-modules = ["vector_example"]

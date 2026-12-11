@@ -8,7 +8,7 @@ waveform renderer. Model setup and generation live in the
 
 Response sessions use the same `ConditionalParticleGAN`, updates, checkpointing,
 observation and cleanup as image sessions. They do not add another optimizer or
-training loop. The core's reference release is ParticleGAN 0.17.0.
+training loop. Current core pins ParticleGAN 0.17.0.
 
 ## Register a complete product factory
 

@@ -1,0 +1,844 @@
+{
+  "metric": "located-effect-transition-v2",
+  "arm": "units-noise-only",
+  "rows": [
+    {
+      "seed": 71109,
+      "effect": "constant",
+      "arm": "units-noise-only",
+      "raw": "a9f10b799532271b8669c348e3b6c40e2520ce734b3e8fcca5d62d2492664c3c",
+      "data": "1d99e949e87b070889c8389cc7f25557567da5fec4eb45b7e95a312f70e3ffcf",
+      "dial": 1.25,
+      "source": {
+        "score": 57.70346009968838,
+        "teacher_scale": 1.0
+      },
+      "transferred": {
+        "score": 44.67700750310101,
+        "teacher_scale": 1.0
+      },
+      "recalibrated": {
+        "score": 61.73491006897952,
+        "strength": 2.5,
+        "calibration": [
+          {
+            "strength": 0.25,
+            "score": 10.652167953641818
+          },
+          {
+            "strength": 0.5,
+            "score": 20.21583038944587
+          },
+          {
+            "strength": 0.75,
+            "score": 29.468702202834343
+          },
+          {
+            "strength": 1.0,
+            "score": 38.037296410402405
+          },
+          {
+            "strength": 1.25,
+            "score": 45.863781120804916
+          },
+          {
+            "strength": 1.5,
+            "score": 52.71136574193794
+          },
+          {
+            "strength": 2.0,
+            "score": 61.10185845199459
+          },
+          {
+            "strength": 2.5,
+            "score": 61.67123432503985
+          },
+          {
+            "strength": 3.0,
+            "score": 55.43992390203081
+          },
+          {
+            "strength": 4.0,
+            "score": 34.54153719286114
+          },
+          {
+            "strength": 5.0,
+            "score": 17.653601988444493
+          },
+          {
+            "strength": 6.0,
+            "score": 8.36514412832021
+          },
+          {
+            "strength": 7.0,
+            "score": 4.348459385206413
+          },
+          {
+            "strength": 8.0,
+            "score": 2.3225146462441044
+          },
+          {
+            "strength": 9.0,
+            "score": 1.3772283745916083
+          },
+          {
+            "strength": 10.0,
+            "score": 0.9289736673644051
+          }
+        ]
+      },
+      "reversed_direction": {
+        "score": 0.0,
+        "strength": -1.25
+      }
+    },
+    {
+      "seed": 71109,
+      "effect": "context",
+      "arm": "units-noise-only",
+      "raw": "e5743d95c9c5d6bb0af2a2d8c81a361b2c8cb43467274860838c4fe643d93c70",
+      "data": "42d09cc66ff453d447e5d040dd38e4608feeb34c9931c5ccd90d943873b1acd9",
+      "dial": 1.0,
+      "source": {
+        "score": 50.95198482937828,
+        "teacher_scale": 0.937292153119268
+      },
+      "transferred": {
+        "score": 41.47704177675305,
+        "teacher_scale": 0.906186492341363
+      },
+      "recalibrated": {
+        "score": 51.505377486858286,
+        "strength": 2.0,
+        "calibration": [
+          {
+            "strength": 0.25,
+            "score": 12.960787784536668
+          },
+          {
+            "strength": 0.5,
+            "score": 24.032860209328113
+          },
+          {
+            "strength": 0.75,
+            "score": 33.26025991742645
+          },
+          {
+            "strength": 1.0,
+            "score": 41.30055257228213
+          },
+          {
+            "strength": 1.25,
+            "score": 46.84002802579154
+          },
+          {
+            "strength": 1.5,
+            "score": 50.38433978936245
+          },
+          {
+            "strength": 2.0,
+            "score": 50.85154204806031
+          },
+          {
+            "strength": 2.5,
+            "score": 47.09327855609882
+          },
+          {
+            "strength": 3.0,
+            "score": 41.25271005485328
+          },
+          {
+            "strength": 4.0,
+            "score": 29.373750942930602
+          },
+          {
+            "strength": 5.0,
+            "score": 19.489970410305194
+          },
+          {
+            "strength": 6.0,
+            "score": 12.28688733205727
+          },
+          {
+            "strength": 7.0,
+            "score": 8.111580779449646
+          },
+          {
+            "strength": 8.0,
+            "score": 5.726569834690726
+          },
+          {
+            "strength": 9.0,
+            "score": 4.339876251828834
+          },
+          {
+            "strength": 10.0,
+            "score": 3.4566477285352177
+          }
+        ]
+      },
+      "reversed_direction": {
+        "score": 0.0,
+        "strength": -1.0
+      }
+    },
+    {
+      "seed": 71109,
+      "effect": "quadrant",
+      "arm": "units-noise-only",
+      "raw": "0b583e522040947eadcda0b5eaced06b1990492087fd966b872dd86caedec256",
+      "data": "62adde74725423a688d1a446f574aa83c449e6320b6aa44ebf8c3a13c3287d99",
+      "dial": 3.0,
+      "source": {
+        "score": 22.29690083355395,
+        "teacher_scale": 2.1297336208720528
+      },
+      "transferred": {
+        "score": 18.30768140261632,
+        "teacher_scale": 1.9747324547913683
+      },
+      "recalibrated": {
+        "score": 21.301971833901803,
+        "strength": 5.0,
+        "calibration": [
+          {
+            "strength": 0.25,
+            "score": 2.5599788230944087
+          },
+          {
+            "strength": 0.5,
+            "score": 4.671241141404543
+          },
+          {
+            "strength": 0.75,
+            "score": 6.639581922980355
+          },
+          {
+            "strength": 1.0,
+            "score": 8.31290252266634
+          },
+          {
+            "strength": 1.25,
+            "score": 10.217106745231044
+          },
+          {
+            "strength": 1.5,
+            "score": 11.73368102851184
+          },
+          {
+            "strength": 2.0,
+            "score": 14.523416438539943
+          },
+          {
+            "strength": 2.5,
+            "score": 17.01584012124536
+          },
+          {
+            "strength": 3.0,
+            "score": 18.433111738839088
+          },
+          {
+            "strength": 4.0,
+            "score": 20.668774599012703
+          },
+          {
+            "strength": 5.0,
+            "score": 21.038009690814985
+          },
+          {
+            "strength": 6.0,
+            "score": 19.86515183929874
+          },
+          {
+            "strength": 7.0,
+            "score": 17.753022829665177
+          },
+          {
+            "strength": 8.0,
+            "score": 14.934523080500698
+          },
+          {
+            "strength": 9.0,
+            "score": 11.990187216767147
+          },
+          {
+            "strength": 10.0,
+            "score": 9.141716186004626
+          }
+        ]
+      },
+      "reversed_direction": {
+        "score": 0.0,
+        "strength": -3.0
+      }
+    },
+    {
+      "seed": 71221,
+      "effect": "constant",
+      "arm": "units-noise-only",
+      "raw": "d01de38db979e0d2e9f6dd783306554269401cbd1f3db731df6f5331269e99e5",
+      "data": "b804ff040ec5178def731b91a21544d94730005c5505f7208b070f744cf4d9f8",
+      "dial": 1.25,
+      "source": {
+        "score": 59.21636302603587,
+        "teacher_scale": 1.0
+      },
+      "transferred": {
+        "score": 9.848166262295546,
+        "teacher_scale": 1.0
+      },
+      "recalibrated": {
+        "score": 16.59927151967459,
+        "strength": 4.0,
+        "calibration": [
+          {
+            "strength": 0.25,
+            "score": 3.5787009957655753
+          },
+          {
+            "strength": 0.5,
+            "score": 5.8365506163612935
+          },
+          {
+            "strength": 0.75,
+            "score": 7.864891307848124
+          },
+          {
+            "strength": 1.0,
+            "score": 9.683253850974662
+          },
+          {
+            "strength": 1.25,
+            "score": 11.591654502196793
+          },
+          {
+            "strength": 1.5,
+            "score": 13.065442603216692
+          },
+          {
+            "strength": 2.0,
+            "score": 15.820733625787927
+          },
+          {
+            "strength": 2.5,
+            "score": 17.78309881792913
+          },
+          {
+            "strength": 3.0,
+            "score": 19.029622901931912
+          },
+          {
+            "strength": 4.0,
+            "score": 19.865520855719616
+          },
+          {
+            "strength": 5.0,
+            "score": 18.273663342330245
+          },
+          {
+            "strength": 6.0,
+            "score": 15.352015602600941
+          },
+          {
+            "strength": 7.0,
+            "score": 11.382069137388713
+          },
+          {
+            "strength": 8.0,
+            "score": 8.085218710511828
+          },
+          {
+            "strength": 9.0,
+            "score": 5.345775302697669
+          },
+          {
+            "strength": 10.0,
+            "score": 3.1045655611082474
+          }
+        ]
+      },
+      "reversed_direction": {
+        "score": 1.000602992550569,
+        "strength": -1.25
+      }
+    },
+    {
+      "seed": 71221,
+      "effect": "context",
+      "arm": "units-noise-only",
+      "raw": "2048fc9076300e6a3f99d94024e41fd129e80f8cdcd6a716b4baea0db51666a7",
+      "data": "04be1d37f43b0ccb33d4b6ee11e1d85b1c220df892d2053cc7e5f0dd8190bcab",
+      "dial": 1.25,
+      "source": {
+        "score": 52.85667343247752,
+        "teacher_scale": 0.9474959705632855
+      },
+      "transferred": {
+        "score": 10.758374497793099,
+        "teacher_scale": 0.9252782555709922
+      },
+      "recalibrated": {
+        "score": 15.127950778982612,
+        "strength": 4.0,
+        "calibration": [
+          {
+            "strength": 0.25,
+            "score": 3.968713457665288
+          },
+          {
+            "strength": 0.5,
+            "score": 6.0336245141665525
+          },
+          {
+            "strength": 0.75,
+            "score": 8.116272984775259
+          },
+          {
+            "strength": 1.0,
+            "score": 9.936147283209559
+          },
+          {
+            "strength": 1.25,
+            "score": 11.611057331835926
+          },
+          {
+            "strength": 1.5,
+            "score": 13.28881911845519
+          },
+          {
+            "strength": 2.0,
+            "score": 15.383306391586014
+          },
+          {
+            "strength": 2.5,
+            "score": 17.05445130577619
+          },
+          {
+            "strength": 3.0,
+            "score": 18.002101526073886
+          },
+          {
+            "strength": 4.0,
+            "score": 18.113771488185918
+          },
+          {
+            "strength": 5.0,
+            "score": 16.38007922148176
+          },
+          {
+            "strength": 6.0,
+            "score": 13.74015033277833
+          },
+          {
+            "strength": 7.0,
+            "score": 11.204960690946816
+          },
+          {
+            "strength": 8.0,
+            "score": 9.056059645983867
+          },
+          {
+            "strength": 9.0,
+            "score": 7.237307408806413
+          },
+          {
+            "strength": 10.0,
+            "score": 5.800866910942876
+          }
+        ]
+      },
+      "reversed_direction": {
+        "score": 1.5876106110726236,
+        "strength": -1.25
+      }
+    },
+    {
+      "seed": 71221,
+      "effect": "quadrant",
+      "arm": "units-noise-only",
+      "raw": "785f4b67dafbb98df954d78a2fa11a1975a897565af4fd03f78f325cb74ecbb1",
+      "data": "a273e2693df234300406b26ba35eb2cfae29880b60ebd376bb1eae6e3f0eaefa",
+      "dial": 2.5,
+      "source": {
+        "score": 21.587779669137042,
+        "teacher_scale": 1.9856102921578525
+      },
+      "transferred": {
+        "score": 5.150857269271256,
+        "teacher_scale": 2.0241193277277407
+      },
+      "recalibrated": {
+        "score": 10.203389878346346,
+        "strength": 10.0,
+        "calibration": [
+          {
+            "strength": 0.25,
+            "score": 1.5773739168936842
+          },
+          {
+            "strength": 0.5,
+            "score": 2.0206480809028706
+          },
+          {
+            "strength": 0.75,
+            "score": 2.6952290224113185
+          },
+          {
+            "strength": 1.0,
+            "score": 3.2494744640021045
+          },
+          {
+            "strength": 1.25,
+            "score": 3.6917260018993088
+          },
+          {
+            "strength": 1.5,
+            "score": 4.3903482219422285
+          },
+          {
+            "strength": 2.0,
+            "score": 5.306897539762659
+          },
+          {
+            "strength": 2.5,
+            "score": 6.096888377872957
+          },
+          {
+            "strength": 3.0,
+            "score": 7.10339819906358
+          },
+          {
+            "strength": 4.0,
+            "score": 8.494251448047486
+          },
+          {
+            "strength": 5.0,
+            "score": 9.495876277897068
+          },
+          {
+            "strength": 6.0,
+            "score": 10.484195704281186
+          },
+          {
+            "strength": 7.0,
+            "score": 11.093564837621432
+          },
+          {
+            "strength": 8.0,
+            "score": 11.280885413316629
+          },
+          {
+            "strength": 9.0,
+            "score": 11.333332472434764
+          },
+          {
+            "strength": 10.0,
+            "score": 11.461394950983571
+          }
+        ]
+      },
+      "reversed_direction": {
+        "score": 0.8776664164061643,
+        "strength": -2.5
+      }
+    },
+    {
+      "seed": 71333,
+      "effect": "constant",
+      "arm": "units-noise-only",
+      "raw": "74c0622f6e190691bb95b9ed2947132d863bc159e9ba887b2cb1245a6dd1344b",
+      "data": "2c19883dab37c85f428403fbf5822d4d6d48a44e4d9257c3f437ea06c03bcd76",
+      "dial": 1.25,
+      "source": {
+        "score": 56.40104907329575,
+        "teacher_scale": 1.0
+      },
+      "transferred": {
+        "score": 25.934810489317602,
+        "teacher_scale": 1.0
+      },
+      "recalibrated": {
+        "score": 47.05836207241126,
+        "strength": 3.0,
+        "calibration": [
+          {
+            "strength": 0.25,
+            "score": 6.084356507114104
+          },
+          {
+            "strength": 0.5,
+            "score": 11.412539911383492
+          },
+          {
+            "strength": 0.75,
+            "score": 16.264619260329454
+          },
+          {
+            "strength": 1.0,
+            "score": 21.174564634814978
+          },
+          {
+            "strength": 1.25,
+            "score": 25.676257154435348
+          },
+          {
+            "strength": 1.5,
+            "score": 29.851935121875535
+          },
+          {
+            "strength": 2.0,
+            "score": 37.432564906485695
+          },
+          {
+            "strength": 2.5,
+            "score": 43.1845743356302
+          },
+          {
+            "strength": 3.0,
+            "score": 46.48836122069221
+          },
+          {
+            "strength": 4.0,
+            "score": 46.229786886026154
+          },
+          {
+            "strength": 5.0,
+            "score": 38.43236051172447
+          },
+          {
+            "strength": 6.0,
+            "score": 27.837562803213427
+          },
+          {
+            "strength": 7.0,
+            "score": 18.286728895983543
+          },
+          {
+            "strength": 8.0,
+            "score": 11.298694814431988
+          },
+          {
+            "strength": 9.0,
+            "score": 6.950862525247694
+          },
+          {
+            "strength": 10.0,
+            "score": 4.209856287850771
+          }
+        ]
+      },
+      "reversed_direction": {
+        "score": 0.0,
+        "strength": -1.25
+      }
+    },
+    {
+      "seed": 71333,
+      "effect": "context",
+      "arm": "units-noise-only",
+      "raw": "bf61098d1d9c5ba1ddee0899e022e1d812bbab6c2db6d131bfe798d2e4e9e329",
+      "data": "bb97c73bb8979409f4d549e6d6023fbfae037b982cad1d65e699c18e98256427",
+      "dial": 1.0,
+      "source": {
+        "score": 49.918379407555165,
+        "teacher_scale": 1.0
+      },
+      "transferred": {
+        "score": 24.365359646989106,
+        "teacher_scale": 0.9678541832568982
+      },
+      "recalibrated": {
+        "score": 41.050764523170365,
+        "strength": 2.5,
+        "calibration": [
+          {
+            "strength": 0.25,
+            "score": 7.691835094642384
+          },
+          {
+            "strength": 0.5,
+            "score": 13.954925313692751
+          },
+          {
+            "strength": 0.75,
+            "score": 19.619197868519738
+          },
+          {
+            "strength": 1.0,
+            "score": 24.859099971832794
+          },
+          {
+            "strength": 1.25,
+            "score": 29.502171789442393
+          },
+          {
+            "strength": 1.5,
+            "score": 33.291347217439494
+          },
+          {
+            "strength": 2.0,
+            "score": 38.82748775173262
+          },
+          {
+            "strength": 2.5,
+            "score": 41.338931054300105
+          },
+          {
+            "strength": 3.0,
+            "score": 41.17829175668271
+          },
+          {
+            "strength": 4.0,
+            "score": 36.36414118769474
+          },
+          {
+            "strength": 5.0,
+            "score": 28.68407029586595
+          },
+          {
+            "strength": 6.0,
+            "score": 20.562574473647523
+          },
+          {
+            "strength": 7.0,
+            "score": 14.643368458741886
+          },
+          {
+            "strength": 8.0,
+            "score": 10.718009444510733
+          },
+          {
+            "strength": 9.0,
+            "score": 7.852607148221885
+          },
+          {
+            "strength": 10.0,
+            "score": 5.70534297482384
+          }
+        ]
+      },
+      "reversed_direction": {
+        "score": 0.0,
+        "strength": -1.0
+      }
+    },
+    {
+      "seed": 71333,
+      "effect": "quadrant",
+      "arm": "units-noise-only",
+      "raw": "e9f2c9133d21c336b6c64a568497b80dc2a4624f749af089993da19e4b102232",
+      "data": "80733c5a5ee2db3d0ca564dccd79098133b4a4486216300e0f1620885225e50b",
+      "dial": 2.0,
+      "source": {
+        "score": 21.361439517769753,
+        "teacher_scale": 1.8709095232795745
+      },
+      "transferred": {
+        "score": 10.323039561267805,
+        "teacher_scale": 1.958226982809601
+      },
+      "recalibrated": {
+        "score": 19.91018673095963,
+        "strength": 7.0,
+        "calibration": [
+          {
+            "strength": 0.25,
+            "score": 1.863790218227794
+          },
+          {
+            "strength": 0.5,
+            "score": 2.9786024276715852
+          },
+          {
+            "strength": 0.75,
+            "score": 4.132090366302526
+          },
+          {
+            "strength": 1.0,
+            "score": 5.312535767481263
+          },
+          {
+            "strength": 1.25,
+            "score": 6.532559765260725
+          },
+          {
+            "strength": 1.5,
+            "score": 7.575301828740267
+          },
+          {
+            "strength": 2.0,
+            "score": 9.557337285439315
+          },
+          {
+            "strength": 2.5,
+            "score": 11.471125480299431
+          },
+          {
+            "strength": 3.0,
+            "score": 13.2030600161664
+          },
+          {
+            "strength": 4.0,
+            "score": 15.506577004905342
+          },
+          {
+            "strength": 5.0,
+            "score": 17.278736791730765
+          },
+          {
+            "strength": 6.0,
+            "score": 18.29476316430731
+          },
+          {
+            "strength": 7.0,
+            "score": 18.506946790792668
+          },
+          {
+            "strength": 8.0,
+            "score": 18.19874949110399
+          },
+          {
+            "strength": 9.0,
+            "score": 17.443796499438903
+          },
+          {
+            "strength": 10.0,
+            "score": 16.07433056037214
+          }
+        ]
+      },
+      "reversed_direction": {
+        "score": 0.11894973357400186,
+        "strength": -2.0
+      }
+    }
+  ],
+  "mean": {
+    "source": 43.58822554321019,
+    "transferred": 21.204704267711644,
+    "recalibrated": 31.61024276592049,
+    "reversed_direction": 0.39831441706703985
+  },
+  "effects": {
+    "constant": {
+      "source": 57.773624066340005,
+      "transferred": 26.819994751571386,
+      "recalibrated": 41.79751455368846,
+      "reversed_direction": 0.3335343308501897
+    },
+    "context": {
+      "source": 51.24234588980366,
+      "transferred": 25.53359197384508,
+      "recalibrated": 35.89469759633709,
+      "reversed_direction": 0.5292035370242079
+    },
+    "quadrant": {
+      "source": 21.748706673486918,
+      "transferred": 11.260526077718461,
+      "recalibrated": 17.138516147735928,
+      "reversed_direction": 0.33220538332672206
+    }
+  },
+  "scope": "Cosmos-trained generator, same frozen caption features, same calibrated dial, 128 held-out scenes per fit. The U-Net has independent native fields. The primary transfer score keeps the Cosmos dial. Secondary controls reverse the edit at that dial or reselect the dial on 64 independent U-Net calibration scenes. No target-backbone optimizer update.",
+  "evaluator_sha256": "95031bf6ea71eb3b391fa9dc994a7a2fd0529246af950bc3d070fe1a718ffda1"
+}

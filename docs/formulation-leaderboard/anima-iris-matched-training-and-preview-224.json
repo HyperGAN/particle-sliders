@@ -1,0 +1,3089 @@
+{
+  "fields": {
+    "48": {
+      "shared": {
+        "step": 48,
+        "model": {
+          "environment_sha256": "6db7d552954d8941646178e64bc161f242e04dcb0085e5676f81183a84e5c1e2",
+          "identity_schema": "portable-model-v1",
+          "model": "circlestone-labs/Anima:turbo-v1.1",
+          "runtime_sha256": "0b768b367000850f706ee1f8c25387db1ecab612efdd3cbae91f8a40e94bd7d4",
+          "sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f"
+        },
+        "rate": "ee3ee151f84cb11a2e75",
+        "inputs": "4f65b73806d927d4d57e3f5cc307d6455012e182da0e04f1b9570b76c20da806",
+        "cache": "699f20a01e566462c29e2d92b369b50b033000c4fe9062363add52156db6a1c9",
+        "options": {
+          "learning_rates": {
+            "d_lr_mult": 11.999999999999998,
+            "lr": 0.00075,
+            "prior_lr_mult": 40.0
+          },
+          "total_steps": 1024,
+          "batch_size": 2,
+          "seed": 1,
+          "preset": "unified_v17",
+          "ema_decay": null,
+          "response_scale": 1.0
+        }
+      },
+      "checkpoints": {
+        "base": {
+          "job": "acda67b4-3d11-444f-ba86-dceaa5652b82",
+          "sha256": "f98a7f013a734c2e6ce643fa5a31c2a2c36c48d14b309eda378c26de32646b65",
+          "sigma": 0.15
+        },
+        "challenger": {
+          "job": "14d70c6a-9853-4b76-9e6f-3e805d2fb843",
+          "sha256": "aba34d707d14d282669da98a0bd5ce31ce0a3852d0bd3d9b8a444b513399799e",
+          "sigma": 0.15412028456402582
+        }
+      },
+      "rows": [
+        {
+          "arm": "base",
+          "teacher": 0,
+          "dose": 0.5,
+          "timestep": 874.9999389648438,
+          "trajectory": "neutral",
+          "position": 3,
+          "teacher_energy": 2016.9415054919082,
+          "actual_energy": 711.4388470835547,
+          "dot_teacher": 561.9903192815254
+        },
+        {
+          "arm": "base",
+          "teacher": 0,
+          "dose": 1.0,
+          "timestep": 874.9999389648438,
+          "trajectory": "neutral",
+          "position": 3,
+          "teacher_energy": 2016.9415054919082,
+          "actual_energy": 1145.4521285931696,
+          "dot_teacher": 751.0707994052791
+        },
+        {
+          "arm": "base",
+          "teacher": 1,
+          "dose": 0.5,
+          "timestep": 1000.0,
+          "trajectory": "positive",
+          "position": 0,
+          "teacher_energy": 992.8684328660165,
+          "actual_energy": 160.8268248699169,
+          "dot_teacher": 162.25077396260167
+        },
+        {
+          "arm": "base",
+          "teacher": 1,
+          "dose": 1.0,
+          "timestep": 1000.0,
+          "trajectory": "positive",
+          "position": 0,
+          "teacher_energy": 992.8684328660165,
+          "actual_energy": 464.2570339144004,
+          "dot_teacher": 258.4108310290758
+        },
+        {
+          "arm": "base",
+          "teacher": 2,
+          "dose": 0.5,
+          "timestep": 562.5,
+          "trajectory": "positive",
+          "position": 7,
+          "teacher_energy": 580.4461213147297,
+          "actual_energy": 73.68268815231568,
+          "dot_teacher": 80.80036394567287
+        },
+        {
+          "arm": "base",
+          "teacher": 2,
+          "dose": 1.0,
+          "timestep": 562.5,
+          "trajectory": "positive",
+          "position": 7,
+          "teacher_energy": 580.4461213147297,
+          "actual_energy": 186.54053467228368,
+          "dot_teacher": 130.63949063503242
+        },
+        {
+          "arm": "base",
+          "teacher": 3,
+          "dose": 0.5,
+          "timestep": 818.1818237304688,
+          "trajectory": "neutral",
+          "position": 4,
+          "teacher_energy": 579.8297879172314,
+          "actual_energy": 158.31565287285775,
+          "dot_teacher": 164.40239569674304
+        },
+        {
+          "arm": "base",
+          "teacher": 3,
+          "dose": 1.0,
+          "timestep": 818.1818237304688,
+          "trajectory": "neutral",
+          "position": 4,
+          "teacher_energy": 579.8297879172314,
+          "actual_energy": 340.29153826135735,
+          "dot_teacher": 235.66220855190477
+        },
+        {
+          "arm": "base",
+          "teacher": 4,
+          "dose": 0.5,
+          "timestep": 964.28564453125,
+          "trajectory": "positive",
+          "position": 1,
+          "teacher_energy": 3296.154007420293,
+          "actual_energy": 1085.5300752077346,
+          "dot_teacher": 1513.5167702088365
+        },
+        {
+          "arm": "base",
+          "teacher": 4,
+          "dose": 1.0,
+          "timestep": 964.28564453125,
+          "trajectory": "positive",
+          "position": 1,
+          "teacher_energy": 3296.154007420293,
+          "actual_energy": 2721.6513425090234,
+          "dot_teacher": 2513.061121938168
+        },
+        {
+          "arm": "base",
+          "teacher": 5,
+          "dose": 0.5,
+          "timestep": 428.57147216796875,
+          "trajectory": "positive",
+          "position": 8,
+          "teacher_energy": 286.8623088899767,
+          "actual_energy": 36.7056205098379,
+          "dot_teacher": 52.6442742588697
+        },
+        {
+          "arm": "base",
+          "teacher": 5,
+          "dose": 1.0,
+          "timestep": 428.57147216796875,
+          "trajectory": "positive",
+          "position": 8,
+          "teacher_energy": 286.8623088899767,
+          "actual_energy": 122.21061880292837,
+          "dot_teacher": 103.94726416940102
+        },
+        {
+          "arm": "base",
+          "teacher": 6,
+          "dose": 0.5,
+          "timestep": 750.0,
+          "trajectory": "neutral",
+          "position": 5,
+          "teacher_energy": 576.7453124129679,
+          "actual_energy": 136.55135643239555,
+          "dot_teacher": 127.40046638064086
+        },
+        {
+          "arm": "base",
+          "teacher": 6,
+          "dose": 1.0,
+          "timestep": 750.0,
+          "trajectory": "neutral",
+          "position": 5,
+          "teacher_energy": 576.7453124129679,
+          "actual_energy": 354.3144586859853,
+          "dot_teacher": 232.91422698437236
+        },
+        {
+          "arm": "base",
+          "teacher": 7,
+          "dose": 0.5,
+          "timestep": 923.0769653320312,
+          "trajectory": "positive",
+          "position": 2,
+          "teacher_energy": 2544.613362801604,
+          "actual_energy": 960.9219324427295,
+          "dot_teacher": 1144.5089153214876
+        },
+        {
+          "arm": "base",
+          "teacher": 7,
+          "dose": 1.0,
+          "timestep": 923.0769653320312,
+          "trajectory": "positive",
+          "position": 2,
+          "teacher_energy": 2544.613362801604,
+          "actual_energy": 1823.4571184250608,
+          "dot_teacher": 1653.4558157917281
+        },
+        {
+          "arm": "base",
+          "teacher": 8,
+          "dose": 0.5,
+          "timestep": 250.0,
+          "trajectory": "positive",
+          "position": 9,
+          "teacher_energy": 69.78184651653282,
+          "actual_energy": 23.411772503051907,
+          "dot_teacher": 16.361235310789198
+        },
+        {
+          "arm": "base",
+          "teacher": 8,
+          "dose": 1.0,
+          "timestep": 250.0,
+          "trajectory": "positive",
+          "position": 9,
+          "teacher_energy": 69.78184651653282,
+          "actual_energy": 60.37552968157979,
+          "dot_teacher": 27.788868432398885
+        },
+        {
+          "arm": "base",
+          "teacher": 9,
+          "dose": 0.5,
+          "timestep": 666.6666870117188,
+          "trajectory": "neutral",
+          "position": 6,
+          "teacher_energy": 476.6262582152267,
+          "actual_energy": 75.82487396372017,
+          "dot_teacher": 62.75859101815149
+        },
+        {
+          "arm": "base",
+          "teacher": 9,
+          "dose": 1.0,
+          "timestep": 666.6666870117188,
+          "trajectory": "neutral",
+          "position": 6,
+          "teacher_energy": 476.6262582152267,
+          "actual_energy": 232.79563448089175,
+          "dot_teacher": 115.02894781390205
+        },
+        {
+          "arm": "base",
+          "teacher": 10,
+          "dose": 0.5,
+          "timestep": 874.9999389648438,
+          "trajectory": "positive",
+          "position": 3,
+          "teacher_energy": 2211.695527540578,
+          "actual_energy": 256.58027209789725,
+          "dot_teacher": 140.01162984129041
+        },
+        {
+          "arm": "base",
+          "teacher": 10,
+          "dose": 1.0,
+          "timestep": 874.9999389648438,
+          "trajectory": "positive",
+          "position": 3,
+          "teacher_energy": 2211.695527540578,
+          "actual_energy": 676.4893587441184,
+          "dot_teacher": 267.01038851216435
+        },
+        {
+          "arm": "base",
+          "teacher": 11,
+          "dose": 0.5,
+          "timestep": 1000.0,
+          "trajectory": "neutral",
+          "position": 0,
+          "teacher_energy": 14312.81281458115,
+          "actual_energy": 340.3701909531992,
+          "dot_teacher": 58.31572800048161
+        },
+        {
+          "arm": "base",
+          "teacher": 11,
+          "dose": 1.0,
+          "timestep": 1000.0,
+          "trajectory": "neutral",
+          "position": 0,
+          "teacher_energy": 14312.81281458115,
+          "actual_energy": 1231.5002436071518,
+          "dot_teacher": 223.8376365719596
+        },
+        {
+          "arm": "base",
+          "teacher": 12,
+          "dose": 0.5,
+          "timestep": 562.5,
+          "trajectory": "neutral",
+          "position": 7,
+          "teacher_energy": 136.4683080517134,
+          "actual_energy": 69.81150934142715,
+          "dot_teacher": 40.30772720761888
+        },
+        {
+          "arm": "base",
+          "teacher": 12,
+          "dose": 1.0,
+          "timestep": 562.5,
+          "trajectory": "neutral",
+          "position": 7,
+          "teacher_energy": 136.4683080517134,
+          "actual_energy": 190.0210373064183,
+          "dot_teacher": 66.50679081313137
+        },
+        {
+          "arm": "base",
+          "teacher": 13,
+          "dose": 0.5,
+          "timestep": 818.1818237304688,
+          "trajectory": "positive",
+          "position": 4,
+          "teacher_energy": 1056.4105804440806,
+          "actual_energy": 106.34064369309999,
+          "dot_teacher": 144.33110422977552
+        },
+        {
+          "arm": "base",
+          "teacher": 13,
+          "dose": 1.0,
+          "timestep": 818.1818237304688,
+          "trajectory": "positive",
+          "position": 4,
+          "teacher_energy": 1056.4105804440806,
+          "actual_energy": 306.70154312001614,
+          "dot_teacher": 295.9884155408254
+        },
+        {
+          "arm": "base",
+          "teacher": 14,
+          "dose": 0.5,
+          "timestep": 964.28564453125,
+          "trajectory": "neutral",
+          "position": 1,
+          "teacher_energy": 1879.8056574484217,
+          "actual_energy": 113.5731575138634,
+          "dot_teacher": 172.39503014885122
+        },
+        {
+          "arm": "base",
+          "teacher": 14,
+          "dose": 1.0,
+          "timestep": 964.28564453125,
+          "trajectory": "neutral",
+          "position": 1,
+          "teacher_energy": 1879.8056574484217,
+          "actual_energy": 396.63691515719984,
+          "dot_teacher": 380.5237588713062
+        },
+        {
+          "arm": "base",
+          "teacher": 15,
+          "dose": 0.5,
+          "timestep": 428.57147216796875,
+          "trajectory": "neutral",
+          "position": 8,
+          "teacher_energy": 91.22308578349475,
+          "actual_energy": 32.78713280695956,
+          "dot_teacher": 15.31150901678484
+        },
+        {
+          "arm": "base",
+          "teacher": 15,
+          "dose": 1.0,
+          "timestep": 428.57147216796875,
+          "trajectory": "neutral",
+          "position": 8,
+          "teacher_energy": 91.22308578349475,
+          "actual_energy": 78.62642647048051,
+          "dot_teacher": 23.257052435772493
+        },
+        {
+          "arm": "challenger",
+          "teacher": 0,
+          "dose": 0.5,
+          "timestep": 874.9999389648438,
+          "trajectory": "neutral",
+          "position": 3,
+          "teacher_energy": 2016.9415054919082,
+          "actual_energy": 7.16643128624192,
+          "dot_teacher": 33.803863966997596
+        },
+        {
+          "arm": "challenger",
+          "teacher": 0,
+          "dose": 1.0,
+          "timestep": 874.9999389648438,
+          "trajectory": "neutral",
+          "position": 3,
+          "teacher_energy": 2016.9415054919082,
+          "actual_energy": 37.23488554951131,
+          "dot_teacher": 88.030193873994
+        },
+        {
+          "arm": "challenger",
+          "teacher": 1,
+          "dose": 0.5,
+          "timestep": 1000.0,
+          "trajectory": "positive",
+          "position": 0,
+          "teacher_energy": 992.8684328660165,
+          "actual_energy": 2.384988753673724,
+          "dot_teacher": 19.230220463578007
+        },
+        {
+          "arm": "challenger",
+          "teacher": 1,
+          "dose": 1.0,
+          "timestep": 1000.0,
+          "trajectory": "positive",
+          "position": 0,
+          "teacher_energy": 992.8684328660165,
+          "actual_energy": 3.4512803213576375,
+          "dot_teacher": 29.07630576949896
+        },
+        {
+          "arm": "challenger",
+          "teacher": 2,
+          "dose": 0.5,
+          "timestep": 562.5,
+          "trajectory": "positive",
+          "position": 7,
+          "teacher_energy": 580.4461213147297,
+          "actual_energy": 4.159456645634933,
+          "dot_teacher": 10.175831486056268
+        },
+        {
+          "arm": "challenger",
+          "teacher": 2,
+          "dose": 1.0,
+          "timestep": 562.5,
+          "trajectory": "positive",
+          "position": 7,
+          "teacher_energy": 580.4461213147297,
+          "actual_energy": 4.822694979502092,
+          "dot_teacher": 14.208877173792644
+        },
+        {
+          "arm": "challenger",
+          "teacher": 3,
+          "dose": 0.5,
+          "timestep": 818.1818237304688,
+          "trajectory": "neutral",
+          "position": 4,
+          "teacher_energy": 579.8297879172314,
+          "actual_energy": 3.0314051684343326,
+          "dot_teacher": 7.839867524249712
+        },
+        {
+          "arm": "challenger",
+          "teacher": 3,
+          "dose": 1.0,
+          "timestep": 818.1818237304688,
+          "trajectory": "neutral",
+          "position": 4,
+          "teacher_energy": 579.8297879172314,
+          "actual_energy": 3.0907459194852436,
+          "dot_teacher": 12.557494056338328
+        },
+        {
+          "arm": "challenger",
+          "teacher": 4,
+          "dose": 0.5,
+          "timestep": 964.28564453125,
+          "trajectory": "positive",
+          "position": 1,
+          "teacher_energy": 3296.154007420293,
+          "actual_energy": 3.099865387588139,
+          "dot_teacher": 19.004158122843364
+        },
+        {
+          "arm": "challenger",
+          "teacher": 4,
+          "dose": 1.0,
+          "timestep": 964.28564453125,
+          "trajectory": "positive",
+          "position": 1,
+          "teacher_energy": 3296.154007420293,
+          "actual_energy": 5.55639299152125,
+          "dot_teacher": 28.380111261620186
+        },
+        {
+          "arm": "challenger",
+          "teacher": 5,
+          "dose": 0.5,
+          "timestep": 428.57147216796875,
+          "trajectory": "positive",
+          "position": 8,
+          "teacher_energy": 286.8623088899767,
+          "actual_energy": 4.357697449413153,
+          "dot_teacher": -1.1385880857997108
+        },
+        {
+          "arm": "challenger",
+          "teacher": 5,
+          "dose": 1.0,
+          "timestep": 428.57147216796875,
+          "trajectory": "positive",
+          "position": 8,
+          "teacher_energy": 286.8623088899767,
+          "actual_energy": 2.6308832315144173,
+          "dot_teacher": 4.594895610644016
+        },
+        {
+          "arm": "challenger",
+          "teacher": 6,
+          "dose": 0.5,
+          "timestep": 750.0,
+          "trajectory": "neutral",
+          "position": 5,
+          "teacher_energy": 576.7453124129679,
+          "actual_energy": 4.6679054319813265,
+          "dot_teacher": 8.300754337618855
+        },
+        {
+          "arm": "challenger",
+          "teacher": 6,
+          "dose": 1.0,
+          "timestep": 750.0,
+          "trajectory": "neutral",
+          "position": 5,
+          "teacher_energy": 576.7453124129679,
+          "actual_energy": 3.82733378733639,
+          "dot_teacher": 7.107114975678996
+        },
+        {
+          "arm": "challenger",
+          "teacher": 7,
+          "dose": 0.5,
+          "timestep": 923.0769653320312,
+          "trajectory": "positive",
+          "position": 2,
+          "teacher_energy": 2544.613362801604,
+          "actual_energy": 7.590488394888226,
+          "dot_teacher": 2.534501598850511
+        },
+        {
+          "arm": "challenger",
+          "teacher": 7,
+          "dose": 1.0,
+          "timestep": 923.0769653320312,
+          "trajectory": "positive",
+          "position": 2,
+          "teacher_energy": 2544.613362801604,
+          "actual_energy": 9.749252006162472,
+          "dot_teacher": -5.392467047363425
+        },
+        {
+          "arm": "challenger",
+          "teacher": 8,
+          "dose": 0.5,
+          "timestep": 250.0,
+          "trajectory": "positive",
+          "position": 9,
+          "teacher_energy": 69.78184651653282,
+          "actual_energy": 3.2481403255795422,
+          "dot_teacher": 3.110917269339552
+        },
+        {
+          "arm": "challenger",
+          "teacher": 8,
+          "dose": 1.0,
+          "timestep": 250.0,
+          "trajectory": "positive",
+          "position": 9,
+          "teacher_energy": 69.78184651653282,
+          "actual_energy": 3.389818342110857,
+          "dot_teacher": 3.85074210021412
+        },
+        {
+          "arm": "challenger",
+          "teacher": 9,
+          "dose": 0.5,
+          "timestep": 666.6666870117188,
+          "trajectory": "neutral",
+          "position": 6,
+          "teacher_energy": 476.6262582152267,
+          "actual_energy": 5.882164706569304,
+          "dot_teacher": 6.428192588777165
+        },
+        {
+          "arm": "challenger",
+          "teacher": 9,
+          "dose": 1.0,
+          "timestep": 666.6666870117188,
+          "trajectory": "neutral",
+          "position": 6,
+          "teacher_energy": 476.6262582152267,
+          "actual_energy": 4.292139650914237,
+          "dot_teacher": 2.936130293426686
+        },
+        {
+          "arm": "challenger",
+          "teacher": 10,
+          "dose": 0.5,
+          "timestep": 874.9999389648438,
+          "trajectory": "positive",
+          "position": 3,
+          "teacher_energy": 2211.695527540578,
+          "actual_energy": 3.0868982621493224,
+          "dot_teacher": 8.705360801788629
+        },
+        {
+          "arm": "challenger",
+          "teacher": 10,
+          "dose": 1.0,
+          "timestep": 874.9999389648438,
+          "trajectory": "positive",
+          "position": 3,
+          "teacher_energy": 2211.695527540578,
+          "actual_energy": 7.785502196605307,
+          "dot_teacher": 16.553858251761994
+        },
+        {
+          "arm": "challenger",
+          "teacher": 11,
+          "dose": 0.5,
+          "timestep": 1000.0,
+          "trajectory": "neutral",
+          "position": 0,
+          "teacher_energy": 14312.81281458115,
+          "actual_energy": 2.430415317821943,
+          "dot_teacher": 21.918840638049005
+        },
+        {
+          "arm": "challenger",
+          "teacher": 11,
+          "dose": 1.0,
+          "timestep": 1000.0,
+          "trajectory": "neutral",
+          "position": 0,
+          "teacher_energy": 14312.81281458115,
+          "actual_energy": 5.925714314660013,
+          "dot_teacher": 78.69022536934062
+        },
+        {
+          "arm": "challenger",
+          "teacher": 12,
+          "dose": 0.5,
+          "timestep": 562.5,
+          "trajectory": "neutral",
+          "position": 7,
+          "teacher_energy": 136.4683080517134,
+          "actual_energy": 3.720561510511832,
+          "dot_teacher": 3.583617094758665
+        },
+        {
+          "arm": "challenger",
+          "teacher": 12,
+          "dose": 1.0,
+          "timestep": 562.5,
+          "trajectory": "neutral",
+          "position": 7,
+          "teacher_energy": 136.4683080517134,
+          "actual_energy": 3.8950570155357838,
+          "dot_teacher": 3.620671176497126
+        },
+        {
+          "arm": "challenger",
+          "teacher": 13,
+          "dose": 0.5,
+          "timestep": 818.1818237304688,
+          "trajectory": "positive",
+          "position": 4,
+          "teacher_energy": 1056.4105804440806,
+          "actual_energy": 2.1731063159528077,
+          "dot_teacher": -0.8735258185006387
+        },
+        {
+          "arm": "challenger",
+          "teacher": 13,
+          "dose": 1.0,
+          "timestep": 818.1818237304688,
+          "trajectory": "positive",
+          "position": 4,
+          "teacher_energy": 1056.4105804440806,
+          "actual_energy": 3.9415047132691132,
+          "dot_teacher": 3.51664572995287
+        },
+        {
+          "arm": "challenger",
+          "teacher": 14,
+          "dose": 0.5,
+          "timestep": 964.28564453125,
+          "trajectory": "neutral",
+          "position": 1,
+          "teacher_energy": 1879.8056574484217,
+          "actual_energy": 3.0941371426570274,
+          "dot_teacher": 2.1729399403711795
+        },
+        {
+          "arm": "challenger",
+          "teacher": 14,
+          "dose": 1.0,
+          "timestep": 964.28564453125,
+          "trajectory": "neutral",
+          "position": 1,
+          "teacher_energy": 1879.8056574484217,
+          "actual_energy": 4.388332787266585,
+          "dot_teacher": 11.345051182845054
+        },
+        {
+          "arm": "challenger",
+          "teacher": 15,
+          "dose": 0.5,
+          "timestep": 428.57147216796875,
+          "trajectory": "neutral",
+          "position": 8,
+          "teacher_energy": 91.22308578349475,
+          "actual_energy": 2.438383582569447,
+          "dot_teacher": 1.4197887763293693
+        },
+        {
+          "arm": "challenger",
+          "teacher": 15,
+          "dose": 1.0,
+          "timestep": 428.57147216796875,
+          "trajectory": "neutral",
+          "position": 8,
+          "teacher_energy": 91.22308578349475,
+          "actual_energy": 2.828341028316988,
+          "dot_teacher": 2.3781583751842845
+        }
+      ],
+      "summary": {
+        "base": {
+          "0.5": {
+            "rows": 16,
+            "teacher_projection": 0.1432789871455601,
+            "rms_relative_to_teacher": 0.3736229348573387,
+            "alignment_with_teacher": 0.3834855245175691
+          },
+          "1.0": {
+            "rows": 16,
+            "teacher_projection": 0.23398492240353114,
+            "rms_relative_to_teacher": 0.5762791716611123,
+            "alignment_with_teacher": 0.4060270332677036
+          }
+        },
+        "challenger": {
+          "0.5": {
+            "rows": 16,
+            "teacher_projection": 0.004700099699885256,
+            "rms_relative_to_teacher": 0.044833877825052076,
+            "alignment_with_teacher": 0.10483366436036802
+          },
+          "1.0": {
+            "rows": 16,
+            "teacher_projection": 0.009690161922749631,
+            "rms_relative_to_teacher": 0.05859501866921896,
+            "alignment_with_teacher": 0.16537518278563246
+          }
+        }
+      },
+      "source_sha256": "499a7111aaad6d725ab5a0dbda93f6716983d3b0eaaad6050680b11f19a29d3c",
+      "scope": "Training fields only. The full teacher edit defines projection 1 and OFF defines 0. Half strength measures progress toward the full teacher. Each teacher contributes one native latent."
+    },
+    "112": {
+      "shared": {
+        "step": 112,
+        "model": {
+          "environment_sha256": "6db7d552954d8941646178e64bc161f242e04dcb0085e5676f81183a84e5c1e2",
+          "identity_schema": "portable-model-v1",
+          "model": "circlestone-labs/Anima:turbo-v1.1",
+          "runtime_sha256": "0b768b367000850f706ee1f8c25387db1ecab612efdd3cbae91f8a40e94bd7d4",
+          "sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f"
+        },
+        "rate": "ee3ee151f84cb11a2e75",
+        "inputs": "4f65b73806d927d4d57e3f5cc307d6455012e182da0e04f1b9570b76c20da806",
+        "cache": "699f20a01e566462c29e2d92b369b50b033000c4fe9062363add52156db6a1c9",
+        "options": {
+          "learning_rates": {
+            "d_lr_mult": 11.999999999999998,
+            "lr": 0.00075,
+            "prior_lr_mult": 40.0
+          },
+          "total_steps": 1024,
+          "batch_size": 2,
+          "seed": 1,
+          "preset": "unified_v17",
+          "ema_decay": null,
+          "response_scale": 1.0
+        }
+      },
+      "checkpoints": {
+        "base": {
+          "job": "acda67b4-3d11-444f-ba86-dceaa5652b82",
+          "sha256": "246533f1b2dafac63e34c1dc44afb325da6b09898c354eec46828ac8f6085d7a",
+          "sigma": 0.15
+        },
+        "challenger": {
+          "job": "14d70c6a-9853-4b76-9e6f-3e805d2fb843",
+          "sha256": "5da0cc9da062f30b01f4316d838dc1c9070b6755abe3ba7a7839cfe70db2bcad",
+          "sigma": 0.15412028456402582
+        }
+      },
+      "rows": [
+        {
+          "arm": "base",
+          "teacher": 0,
+          "dose": 0.5,
+          "timestep": 874.9999389648438,
+          "trajectory": "neutral",
+          "position": 3,
+          "teacher_energy": 2016.9415054919082,
+          "actual_energy": 652.8034341029124,
+          "dot_teacher": 635.9559460655437
+        },
+        {
+          "arm": "base",
+          "teacher": 0,
+          "dose": 1.0,
+          "timestep": 874.9999389648438,
+          "trajectory": "neutral",
+          "position": 3,
+          "teacher_energy": 2016.9415054919082,
+          "actual_energy": 1241.3766403645423,
+          "dot_teacher": 971.6110779857845
+        },
+        {
+          "arm": "base",
+          "teacher": 1,
+          "dose": 0.5,
+          "timestep": 1000.0,
+          "trajectory": "positive",
+          "position": 0,
+          "teacher_energy": 992.8684328660165,
+          "actual_energy": 351.5903399184026,
+          "dot_teacher": 468.8767061217368
+        },
+        {
+          "arm": "base",
+          "teacher": 1,
+          "dose": 1.0,
+          "timestep": 1000.0,
+          "trajectory": "positive",
+          "position": 0,
+          "teacher_energy": 992.8684328660165,
+          "actual_energy": 1105.6524078801885,
+          "dot_teacher": 779.0673103062582
+        },
+        {
+          "arm": "base",
+          "teacher": 2,
+          "dose": 0.5,
+          "timestep": 562.5,
+          "trajectory": "positive",
+          "position": 7,
+          "teacher_energy": 580.4461213147297,
+          "actual_energy": 112.05995066805917,
+          "dot_teacher": 114.25197884631052
+        },
+        {
+          "arm": "base",
+          "teacher": 2,
+          "dose": 1.0,
+          "timestep": 562.5,
+          "trajectory": "positive",
+          "position": 7,
+          "teacher_energy": 580.4461213147297,
+          "actual_energy": 234.39881923640496,
+          "dot_teacher": 163.8501420433313
+        },
+        {
+          "arm": "base",
+          "teacher": 3,
+          "dose": 0.5,
+          "timestep": 818.1818237304688,
+          "trajectory": "neutral",
+          "position": 4,
+          "teacher_energy": 579.8297879172314,
+          "actual_energy": 217.99176913844713,
+          "dot_teacher": 228.52147407447046
+        },
+        {
+          "arm": "base",
+          "teacher": 3,
+          "dose": 1.0,
+          "timestep": 818.1818237304688,
+          "trajectory": "neutral",
+          "position": 4,
+          "teacher_energy": 579.8297879172314,
+          "actual_energy": 385.2330394337332,
+          "dot_teacher": 303.53430651490635
+        },
+        {
+          "arm": "base",
+          "teacher": 4,
+          "dose": 0.5,
+          "timestep": 964.28564453125,
+          "trajectory": "positive",
+          "position": 1,
+          "teacher_energy": 3296.154007420293,
+          "actual_energy": 1003.4860716512194,
+          "dot_teacher": 1460.826499894145
+        },
+        {
+          "arm": "base",
+          "teacher": 4,
+          "dose": 1.0,
+          "timestep": 964.28564453125,
+          "trajectory": "positive",
+          "position": 1,
+          "teacher_energy": 3296.154007420293,
+          "actual_energy": 2545.6611042463046,
+          "dot_teacher": 2547.1340828690445
+        },
+        {
+          "arm": "base",
+          "teacher": 5,
+          "dose": 0.5,
+          "timestep": 428.57147216796875,
+          "trajectory": "positive",
+          "position": 8,
+          "teacher_energy": 286.8623088899767,
+          "actual_energy": 64.39718427689513,
+          "dot_teacher": 66.36112518387381
+        },
+        {
+          "arm": "base",
+          "teacher": 5,
+          "dose": 1.0,
+          "timestep": 428.57147216796875,
+          "trajectory": "positive",
+          "position": 8,
+          "teacher_energy": 286.8623088899767,
+          "actual_energy": 174.2378557946795,
+          "dot_teacher": 134.11412329180166
+        },
+        {
+          "arm": "base",
+          "teacher": 6,
+          "dose": 0.5,
+          "timestep": 750.0,
+          "trajectory": "neutral",
+          "position": 5,
+          "teacher_energy": 576.7453124129679,
+          "actual_energy": 149.6693808409036,
+          "dot_teacher": 129.4657353258226
+        },
+        {
+          "arm": "base",
+          "teacher": 6,
+          "dose": 1.0,
+          "timestep": 750.0,
+          "trajectory": "neutral",
+          "position": 5,
+          "teacher_energy": 576.7453124129679,
+          "actual_energy": 421.27920295344666,
+          "dot_teacher": 216.78228578623384
+        },
+        {
+          "arm": "base",
+          "teacher": 7,
+          "dose": 0.5,
+          "timestep": 923.0769653320312,
+          "trajectory": "positive",
+          "position": 2,
+          "teacher_energy": 2544.613362801604,
+          "actual_energy": 723.0662169477955,
+          "dot_teacher": 792.1300036311086
+        },
+        {
+          "arm": "base",
+          "teacher": 7,
+          "dose": 1.0,
+          "timestep": 923.0769653320312,
+          "trajectory": "positive",
+          "position": 2,
+          "teacher_energy": 2544.613362801604,
+          "actual_energy": 1258.2846292891418,
+          "dot_teacher": 883.82033460412
+        },
+        {
+          "arm": "base",
+          "teacher": 8,
+          "dose": 0.5,
+          "timestep": 250.0,
+          "trajectory": "positive",
+          "position": 9,
+          "teacher_energy": 69.78184651653282,
+          "actual_energy": 30.822263061185367,
+          "dot_teacher": 23.524411681573838
+        },
+        {
+          "arm": "base",
+          "teacher": 8,
+          "dose": 1.0,
+          "timestep": 250.0,
+          "trajectory": "positive",
+          "position": 9,
+          "teacher_energy": 69.78184651653282,
+          "actual_energy": 77.00046145450324,
+          "dot_teacher": 39.744873027317226
+        },
+        {
+          "arm": "base",
+          "teacher": 9,
+          "dose": 0.5,
+          "timestep": 666.6666870117188,
+          "trajectory": "neutral",
+          "position": 6,
+          "teacher_energy": 476.6262582152267,
+          "actual_energy": 126.39584610740712,
+          "dot_teacher": 89.9679833909031
+        },
+        {
+          "arm": "base",
+          "teacher": 9,
+          "dose": 1.0,
+          "timestep": 666.6666870117188,
+          "trajectory": "neutral",
+          "position": 6,
+          "teacher_energy": 476.6262582152267,
+          "actual_energy": 304.0553544720897,
+          "dot_teacher": 150.83560661925003
+        },
+        {
+          "arm": "base",
+          "teacher": 10,
+          "dose": 0.5,
+          "timestep": 874.9999389648438,
+          "trajectory": "positive",
+          "position": 3,
+          "teacher_energy": 2211.695527540578,
+          "actual_energy": 210.60891286582046,
+          "dot_teacher": 198.02939597936347
+        },
+        {
+          "arm": "base",
+          "teacher": 10,
+          "dose": 1.0,
+          "timestep": 874.9999389648438,
+          "trajectory": "positive",
+          "position": 3,
+          "teacher_energy": 2211.695527540578,
+          "actual_energy": 678.5167102025734,
+          "dot_teacher": 399.7792756736744
+        },
+        {
+          "arm": "base",
+          "teacher": 11,
+          "dose": 0.5,
+          "timestep": 1000.0,
+          "trajectory": "neutral",
+          "position": 0,
+          "teacher_energy": 14312.81281458115,
+          "actual_energy": 737.1023389549955,
+          "dot_teacher": 26.335823803790845
+        },
+        {
+          "arm": "base",
+          "teacher": 11,
+          "dose": 1.0,
+          "timestep": 1000.0,
+          "trajectory": "neutral",
+          "position": 0,
+          "teacher_energy": 14312.81281458115,
+          "actual_energy": 2053.098549561648,
+          "dot_teacher": 235.96077681949828
+        },
+        {
+          "arm": "base",
+          "teacher": 12,
+          "dose": 0.5,
+          "timestep": 562.5,
+          "trajectory": "neutral",
+          "position": 7,
+          "teacher_energy": 136.4683080517134,
+          "actual_energy": 126.61693150947394,
+          "dot_teacher": 45.3890313362499
+        },
+        {
+          "arm": "base",
+          "teacher": 12,
+          "dose": 1.0,
+          "timestep": 562.5,
+          "trajectory": "neutral",
+          "position": 7,
+          "teacher_energy": 136.4683080517134,
+          "actual_energy": 275.88738241724786,
+          "dot_teacher": 68.99605893234548
+        },
+        {
+          "arm": "base",
+          "teacher": 13,
+          "dose": 0.5,
+          "timestep": 818.1818237304688,
+          "trajectory": "positive",
+          "position": 4,
+          "teacher_energy": 1056.4105804440806,
+          "actual_energy": 192.8134459076573,
+          "dot_teacher": 199.18618647077892
+        },
+        {
+          "arm": "base",
+          "teacher": 13,
+          "dose": 1.0,
+          "timestep": 818.1818237304688,
+          "trajectory": "positive",
+          "position": 4,
+          "teacher_energy": 1056.4105804440806,
+          "actual_energy": 429.05031795903415,
+          "dot_teacher": 364.2190901271424
+        },
+        {
+          "arm": "base",
+          "teacher": 14,
+          "dose": 0.5,
+          "timestep": 964.28564453125,
+          "trajectory": "neutral",
+          "position": 1,
+          "teacher_energy": 1879.8056574484217,
+          "actual_energy": 191.58795058343094,
+          "dot_teacher": 354.14826070383424
+        },
+        {
+          "arm": "base",
+          "teacher": 14,
+          "dose": 1.0,
+          "timestep": 964.28564453125,
+          "trajectory": "neutral",
+          "position": 1,
+          "teacher_energy": 1879.8056574484217,
+          "actual_energy": 537.5208503551485,
+          "dot_teacher": 655.2059200073709
+        },
+        {
+          "arm": "base",
+          "teacher": 15,
+          "dose": 0.5,
+          "timestep": 428.57147216796875,
+          "trajectory": "neutral",
+          "position": 8,
+          "teacher_energy": 91.22308578349475,
+          "actual_energy": 38.184781474701595,
+          "dot_teacher": 18.291953338310122
+        },
+        {
+          "arm": "base",
+          "teacher": 15,
+          "dose": 1.0,
+          "timestep": 428.57147216796875,
+          "trajectory": "neutral",
+          "position": 8,
+          "teacher_energy": 91.22308578349475,
+          "actual_energy": 82.38963271807006,
+          "dot_teacher": 31.104697233531624
+        },
+        {
+          "arm": "challenger",
+          "teacher": 0,
+          "dose": 0.5,
+          "timestep": 874.9999389648438,
+          "trajectory": "neutral",
+          "position": 3,
+          "teacher_energy": 2016.9415054919082,
+          "actual_energy": 40.18945220430328,
+          "dot_teacher": 86.29701407306129
+        },
+        {
+          "arm": "challenger",
+          "teacher": 0,
+          "dose": 1.0,
+          "timestep": 874.9999389648438,
+          "trajectory": "neutral",
+          "position": 3,
+          "teacher_energy": 2016.9415054919082,
+          "actual_energy": 151.5816466688661,
+          "dot_teacher": 188.98839433320245
+        },
+        {
+          "arm": "challenger",
+          "teacher": 1,
+          "dose": 0.5,
+          "timestep": 1000.0,
+          "trajectory": "positive",
+          "position": 0,
+          "teacher_energy": 992.8684328660165,
+          "actual_energy": 10.79119383217402,
+          "dot_teacher": 67.46745482811093
+        },
+        {
+          "arm": "challenger",
+          "teacher": 1,
+          "dose": 1.0,
+          "timestep": 1000.0,
+          "trajectory": "positive",
+          "position": 0,
+          "teacher_energy": 992.8684328660165,
+          "actual_energy": 35.72762397481924,
+          "dot_teacher": 133.14244591234456
+        },
+        {
+          "arm": "challenger",
+          "teacher": 2,
+          "dose": 0.5,
+          "timestep": 562.5,
+          "trajectory": "positive",
+          "position": 7,
+          "teacher_energy": 580.4461213147297,
+          "actual_energy": 12.175542503070801,
+          "dot_teacher": 34.369524798195926
+        },
+        {
+          "arm": "challenger",
+          "teacher": 2,
+          "dose": 1.0,
+          "timestep": 562.5,
+          "trajectory": "positive",
+          "position": 7,
+          "teacher_energy": 580.4461213147297,
+          "actual_energy": 24.372072092809518,
+          "dot_teacher": 53.671990713970445
+        },
+        {
+          "arm": "challenger",
+          "teacher": 3,
+          "dose": 0.5,
+          "timestep": 818.1818237304688,
+          "trajectory": "neutral",
+          "position": 4,
+          "teacher_energy": 579.8297879172314,
+          "actual_energy": 7.4262704889854945,
+          "dot_teacher": 25.933589476306224
+        },
+        {
+          "arm": "challenger",
+          "teacher": 3,
+          "dose": 1.0,
+          "timestep": 818.1818237304688,
+          "trajectory": "neutral",
+          "position": 4,
+          "teacher_energy": 579.8297879172314,
+          "actual_energy": 21.880648811583626,
+          "dot_teacher": 53.77532572799828
+        },
+        {
+          "arm": "challenger",
+          "teacher": 4,
+          "dose": 0.5,
+          "timestep": 964.28564453125,
+          "trajectory": "positive",
+          "position": 1,
+          "teacher_energy": 3296.154007420293,
+          "actual_energy": 18.619347537512397,
+          "dot_teacher": 110.89744967326988
+        },
+        {
+          "arm": "challenger",
+          "teacher": 4,
+          "dose": 1.0,
+          "timestep": 964.28564453125,
+          "trajectory": "positive",
+          "position": 1,
+          "teacher_energy": 3296.154007420293,
+          "actual_energy": 62.33171577560648,
+          "dot_teacher": 227.09074060019339
+        },
+        {
+          "arm": "challenger",
+          "teacher": 5,
+          "dose": 0.5,
+          "timestep": 428.57147216796875,
+          "trajectory": "positive",
+          "position": 8,
+          "teacher_energy": 286.8623088899767,
+          "actual_energy": 3.4048460630312007,
+          "dot_teacher": 7.293007656582631
+        },
+        {
+          "arm": "challenger",
+          "teacher": 5,
+          "dose": 1.0,
+          "timestep": 428.57147216796875,
+          "trajectory": "positive",
+          "position": 8,
+          "teacher_energy": 286.8623088899767,
+          "actual_energy": 5.945333988332436,
+          "dot_teacher": 15.559256670643663
+        },
+        {
+          "arm": "challenger",
+          "teacher": 6,
+          "dose": 0.5,
+          "timestep": 750.0,
+          "trajectory": "neutral",
+          "position": 5,
+          "teacher_energy": 576.7453124129679,
+          "actual_energy": 5.7937387677862375,
+          "dot_teacher": 15.073661858099513
+        },
+        {
+          "arm": "challenger",
+          "teacher": 6,
+          "dose": 1.0,
+          "timestep": 750.0,
+          "trajectory": "neutral",
+          "position": 5,
+          "teacher_energy": 576.7453124129679,
+          "actual_energy": 12.658037977761182,
+          "dot_teacher": 33.509700064052595
+        },
+        {
+          "arm": "challenger",
+          "teacher": 7,
+          "dose": 0.5,
+          "timestep": 923.0769653320312,
+          "trajectory": "positive",
+          "position": 2,
+          "teacher_energy": 2544.613362801604,
+          "actual_energy": 24.488376031029166,
+          "dot_teacher": -2.7796299245737828
+        },
+        {
+          "arm": "challenger",
+          "teacher": 7,
+          "dose": 1.0,
+          "timestep": 923.0769653320312,
+          "trajectory": "positive",
+          "position": 2,
+          "teacher_energy": 2544.613362801604,
+          "actual_energy": 72.75830913696672,
+          "dot_teacher": 23.915060542996343
+        },
+        {
+          "arm": "challenger",
+          "teacher": 8,
+          "dose": 0.5,
+          "timestep": 250.0,
+          "trajectory": "positive",
+          "position": 9,
+          "teacher_energy": 69.78184651653282,
+          "actual_energy": 3.599305753095848,
+          "dot_teacher": 4.001049485930707
+        },
+        {
+          "arm": "challenger",
+          "teacher": 8,
+          "dose": 1.0,
+          "timestep": 250.0,
+          "trajectory": "positive",
+          "position": 9,
+          "teacher_energy": 69.78184651653282,
+          "actual_energy": 4.435817637172931,
+          "dot_teacher": 5.199484615830443
+        },
+        {
+          "arm": "challenger",
+          "teacher": 9,
+          "dose": 0.5,
+          "timestep": 666.6666870117188,
+          "trajectory": "neutral",
+          "position": 6,
+          "teacher_energy": 476.6262582152267,
+          "actual_energy": 10.035483032828001,
+          "dot_teacher": 1.8173099155537784
+        },
+        {
+          "arm": "challenger",
+          "teacher": 9,
+          "dose": 1.0,
+          "timestep": 666.6666870117188,
+          "trajectory": "neutral",
+          "position": 6,
+          "teacher_energy": 476.6262582152267,
+          "actual_energy": 11.992030653566992,
+          "dot_teacher": 9.726635849419836
+        },
+        {
+          "arm": "challenger",
+          "teacher": 10,
+          "dose": 0.5,
+          "timestep": 874.9999389648438,
+          "trajectory": "positive",
+          "position": 3,
+          "teacher_energy": 2211.695527540578,
+          "actual_energy": 29.283989838696783,
+          "dot_teacher": 36.61191308806883
+        },
+        {
+          "arm": "challenger",
+          "teacher": 10,
+          "dose": 1.0,
+          "timestep": 874.9999389648438,
+          "trajectory": "positive",
+          "position": 3,
+          "teacher_energy": 2211.695527540578,
+          "actual_energy": 91.15113989384973,
+          "dot_teacher": 81.04403053045098
+        },
+        {
+          "arm": "challenger",
+          "teacher": 11,
+          "dose": 0.5,
+          "timestep": 1000.0,
+          "trajectory": "neutral",
+          "position": 0,
+          "teacher_energy": 14312.81281458115,
+          "actual_energy": 15.427536156644024,
+          "dot_teacher": 51.567388439085335
+        },
+        {
+          "arm": "challenger",
+          "teacher": 11,
+          "dose": 1.0,
+          "timestep": 1000.0,
+          "trajectory": "neutral",
+          "position": 0,
+          "teacher_energy": 14312.81281458115,
+          "actual_energy": 46.425444719800595,
+          "dot_teacher": 112.48216050445626
+        },
+        {
+          "arm": "challenger",
+          "teacher": 12,
+          "dose": 0.5,
+          "timestep": 562.5,
+          "trajectory": "neutral",
+          "position": 7,
+          "teacher_energy": 136.4683080517134,
+          "actual_energy": 15.859648780288353,
+          "dot_teacher": 8.154380285937805
+        },
+        {
+          "arm": "challenger",
+          "teacher": 12,
+          "dose": 1.0,
+          "timestep": 562.5,
+          "trajectory": "neutral",
+          "position": 7,
+          "teacher_energy": 136.4683080517134,
+          "actual_energy": 24.16786819673257,
+          "dot_teacher": 10.120151605413412
+        },
+        {
+          "arm": "challenger",
+          "teacher": 13,
+          "dose": 0.5,
+          "timestep": 818.1818237304688,
+          "trajectory": "positive",
+          "position": 4,
+          "teacher_energy": 1056.4105804440806,
+          "actual_energy": 8.239476151255694,
+          "dot_teacher": 12.016058311233735
+        },
+        {
+          "arm": "challenger",
+          "teacher": 13,
+          "dose": 1.0,
+          "timestep": 818.1818237304688,
+          "trajectory": "positive",
+          "position": 4,
+          "teacher_energy": 1056.4105804440806,
+          "actual_energy": 17.483557158568104,
+          "dot_teacher": 19.57529648048876
+        },
+        {
+          "arm": "challenger",
+          "teacher": 14,
+          "dose": 0.5,
+          "timestep": 964.28564453125,
+          "trajectory": "neutral",
+          "position": 1,
+          "teacher_energy": 1879.8056574484217,
+          "actual_energy": 14.1864591729408,
+          "dot_teacher": 35.545300471712835
+        },
+        {
+          "arm": "challenger",
+          "teacher": 14,
+          "dose": 1.0,
+          "timestep": 964.28564453125,
+          "trajectory": "neutral",
+          "position": 1,
+          "teacher_energy": 1879.8056574484217,
+          "actual_energy": 53.13735716050903,
+          "dot_teacher": 120.00108687778447
+        },
+        {
+          "arm": "challenger",
+          "teacher": 15,
+          "dose": 0.5,
+          "timestep": 428.57147216796875,
+          "trajectory": "neutral",
+          "position": 8,
+          "teacher_energy": 91.22308578349475,
+          "actual_energy": 3.1025430621726606,
+          "dot_teacher": 1.2158321107272059
+        },
+        {
+          "arm": "challenger",
+          "teacher": 15,
+          "dose": 1.0,
+          "timestep": 428.57147216796875,
+          "trajectory": "neutral",
+          "position": 8,
+          "teacher_energy": 91.22308578349475,
+          "actual_energy": 4.789070224998241,
+          "dot_teacher": 2.7263403565302724
+        }
+      ],
+      "summary": {
+        "base": {
+          "0.5": {
+            "rows": 16,
+            "teacher_projection": 0.15594259169513303,
+            "rms_relative_to_teacher": 0.39805498349810714,
+            "alignment_with_teacher": 0.39176143537937785
+          },
+          "1.0": {
+            "rows": 16,
+            "teacher_projection": 0.2554144199348606,
+            "rms_relative_to_teacher": 0.6159749031219699,
+            "alignment_with_teacher": 0.41465069216348516
+          }
+        },
+        "challenger": {
+          "0.5": {
+            "rows": 16,
+            "teacher_projection": 0.01592711969619905,
+            "rms_relative_to_teacher": 0.08459412554056968,
+            "alignment_with_teacher": 0.1882768997778778
+          },
+          "1.0": {
+            "rows": 16,
+            "teacher_projection": 0.035054746654284236,
+            "rms_relative_to_teacher": 0.1435254785211621,
+            "alignment_with_teacher": 0.24424058373103133
+          }
+        }
+      },
+      "source_sha256": "499a7111aaad6d725ab5a0dbda93f6716983d3b0eaaad6050680b11f19a29d3c",
+      "scope": "Training fields only. The full teacher edit defines projection 1 and OFF defines 0. Half strength measures progress toward the full teacher. Each teacher contributes one native latent."
+    },
+    "224": {
+      "shared": {
+        "step": 224,
+        "model": {
+          "environment_sha256": "6db7d552954d8941646178e64bc161f242e04dcb0085e5676f81183a84e5c1e2",
+          "identity_schema": "portable-model-v1",
+          "model": "circlestone-labs/Anima:turbo-v1.1",
+          "runtime_sha256": "0b768b367000850f706ee1f8c25387db1ecab612efdd3cbae91f8a40e94bd7d4",
+          "sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f"
+        },
+        "rate": "ee3ee151f84cb11a2e75",
+        "inputs": "4f65b73806d927d4d57e3f5cc307d6455012e182da0e04f1b9570b76c20da806",
+        "cache": "699f20a01e566462c29e2d92b369b50b033000c4fe9062363add52156db6a1c9",
+        "options": {
+          "learning_rates": {
+            "d_lr_mult": 11.999999999999998,
+            "lr": 0.00075,
+            "prior_lr_mult": 40.0
+          },
+          "total_steps": 1024,
+          "batch_size": 2,
+          "seed": 1,
+          "preset": "unified_v17",
+          "ema_decay": null,
+          "response_scale": 1.0
+        }
+      },
+      "checkpoints": {
+        "base": {
+          "job": "acda67b4-3d11-444f-ba86-dceaa5652b82",
+          "sha256": "36a7b7463931314408be88f220311c002899e1413794a4ef2adcdb09336686b0",
+          "sigma": 0.15
+        },
+        "challenger": {
+          "job": "14d70c6a-9853-4b76-9e6f-3e805d2fb843",
+          "sha256": "c10179ebc2de32a9f153a48ed1d8a741a5ffdc8d0ef3ec465234dc1689853921",
+          "sigma": 0.15412028456402582
+        }
+      },
+      "rows": [
+        {
+          "arm": "base",
+          "teacher": 0,
+          "dose": 0.5,
+          "timestep": 874.9999389648438,
+          "trajectory": "neutral",
+          "position": 3,
+          "teacher_energy": 2016.9415054919082,
+          "actual_energy": 853.7371793709463,
+          "dot_teacher": 633.2433925215737
+        },
+        {
+          "arm": "base",
+          "teacher": 0,
+          "dose": 1.0,
+          "timestep": 874.9999389648438,
+          "trajectory": "neutral",
+          "position": 3,
+          "teacher_energy": 2016.9415054919082,
+          "actual_energy": 1579.4973542805528,
+          "dot_teacher": 937.7292267536395
+        },
+        {
+          "arm": "base",
+          "teacher": 1,
+          "dose": 0.5,
+          "timestep": 1000.0,
+          "trajectory": "positive",
+          "position": 0,
+          "teacher_energy": 992.8684328660165,
+          "actual_energy": 312.698296457369,
+          "dot_teacher": 428.37633165532316
+        },
+        {
+          "arm": "base",
+          "teacher": 1,
+          "dose": 1.0,
+          "timestep": 1000.0,
+          "trajectory": "positive",
+          "position": 0,
+          "teacher_energy": 992.8684328660165,
+          "actual_energy": 812.8298904067633,
+          "dot_teacher": 610.8587163612392
+        },
+        {
+          "arm": "base",
+          "teacher": 2,
+          "dose": 0.5,
+          "timestep": 562.5,
+          "trajectory": "positive",
+          "position": 7,
+          "teacher_energy": 580.4461213147297,
+          "actual_energy": 141.92751414202212,
+          "dot_teacher": 150.41598081718257
+        },
+        {
+          "arm": "base",
+          "teacher": 2,
+          "dose": 1.0,
+          "timestep": 562.5,
+          "trajectory": "positive",
+          "position": 7,
+          "teacher_energy": 580.4461213147297,
+          "actual_energy": 318.2171252835833,
+          "dot_teacher": 228.59674760595954
+        },
+        {
+          "arm": "base",
+          "teacher": 3,
+          "dose": 0.5,
+          "timestep": 818.1818237304688,
+          "trajectory": "neutral",
+          "position": 4,
+          "teacher_energy": 579.8297879172314,
+          "actual_energy": 107.569200623504,
+          "dot_teacher": 142.14141586179903
+        },
+        {
+          "arm": "base",
+          "teacher": 3,
+          "dose": 1.0,
+          "timestep": 818.1818237304688,
+          "trajectory": "neutral",
+          "position": 4,
+          "teacher_energy": 579.8297879172314,
+          "actual_energy": 371.4646257831628,
+          "dot_teacher": 283.02337438416725
+        },
+        {
+          "arm": "base",
+          "teacher": 4,
+          "dose": 0.5,
+          "timestep": 964.28564453125,
+          "trajectory": "positive",
+          "position": 1,
+          "teacher_energy": 3296.154007420293,
+          "actual_energy": 1226.2915252726525,
+          "dot_teacher": 1539.989223059616
+        },
+        {
+          "arm": "base",
+          "teacher": 4,
+          "dose": 1.0,
+          "timestep": 964.28564453125,
+          "trajectory": "positive",
+          "position": 1,
+          "teacher_energy": 3296.154007420293,
+          "actual_energy": 2774.6315158641664,
+          "dot_teacher": 2554.2039030789165
+        },
+        {
+          "arm": "base",
+          "teacher": 5,
+          "dose": 0.5,
+          "timestep": 428.57147216796875,
+          "trajectory": "positive",
+          "position": 8,
+          "teacher_energy": 286.8623088899767,
+          "actual_energy": 72.48324119544122,
+          "dot_teacher": 75.89702034270158
+        },
+        {
+          "arm": "base",
+          "teacher": 5,
+          "dose": 1.0,
+          "timestep": 428.57147216796875,
+          "trajectory": "positive",
+          "position": 8,
+          "teacher_energy": 286.8623088899767,
+          "actual_energy": 189.38327102607582,
+          "dot_teacher": 150.8146112052491
+        },
+        {
+          "arm": "base",
+          "teacher": 6,
+          "dose": 0.5,
+          "timestep": 750.0,
+          "trajectory": "neutral",
+          "position": 5,
+          "teacher_energy": 576.7453124129679,
+          "actual_energy": 145.31700715614716,
+          "dot_teacher": 141.9316564553883
+        },
+        {
+          "arm": "base",
+          "teacher": 6,
+          "dose": 1.0,
+          "timestep": 750.0,
+          "trajectory": "neutral",
+          "position": 5,
+          "teacher_energy": 576.7453124129679,
+          "actual_energy": 357.25629808055237,
+          "dot_teacher": 222.51138890744187
+        },
+        {
+          "arm": "base",
+          "teacher": 7,
+          "dose": 0.5,
+          "timestep": 923.0769653320312,
+          "trajectory": "positive",
+          "position": 2,
+          "teacher_energy": 2544.613362801604,
+          "actual_energy": 755.9967058036937,
+          "dot_teacher": 718.5435664247425
+        },
+        {
+          "arm": "base",
+          "teacher": 7,
+          "dose": 1.0,
+          "timestep": 923.0769653320312,
+          "trajectory": "positive",
+          "position": 2,
+          "teacher_energy": 2544.613362801604,
+          "actual_energy": 1861.4070459975565,
+          "dot_teacher": 824.9408314895054
+        },
+        {
+          "arm": "base",
+          "teacher": 8,
+          "dose": 0.5,
+          "timestep": 250.0,
+          "trajectory": "positive",
+          "position": 9,
+          "teacher_energy": 69.78184651653282,
+          "actual_energy": 31.546496327882778,
+          "dot_teacher": 24.559929902898148
+        },
+        {
+          "arm": "base",
+          "teacher": 8,
+          "dose": 1.0,
+          "timestep": 250.0,
+          "trajectory": "positive",
+          "position": 9,
+          "teacher_energy": 69.78184651653282,
+          "actual_energy": 80.37970409245463,
+          "dot_teacher": 43.16189184365794
+        },
+        {
+          "arm": "base",
+          "teacher": 9,
+          "dose": 0.5,
+          "timestep": 666.6666870117188,
+          "trajectory": "neutral",
+          "position": 6,
+          "teacher_energy": 476.6262582152267,
+          "actual_energy": 102.16490097536007,
+          "dot_teacher": 60.40776926022954
+        },
+        {
+          "arm": "base",
+          "teacher": 9,
+          "dose": 1.0,
+          "timestep": 666.6666870117188,
+          "trajectory": "neutral",
+          "position": 6,
+          "teacher_energy": 476.6262582152267,
+          "actual_energy": 236.77632964549412,
+          "dot_teacher": 99.51138808671385
+        },
+        {
+          "arm": "base",
+          "teacher": 10,
+          "dose": 0.5,
+          "timestep": 874.9999389648438,
+          "trajectory": "positive",
+          "position": 3,
+          "teacher_energy": 2211.695527540578,
+          "actual_energy": 436.13673913961975,
+          "dot_teacher": 438.92513905698434
+        },
+        {
+          "arm": "base",
+          "teacher": 10,
+          "dose": 1.0,
+          "timestep": 874.9999389648438,
+          "trajectory": "positive",
+          "position": 3,
+          "teacher_energy": 2211.695527540578,
+          "actual_energy": 1524.1245338351582,
+          "dot_teacher": 875.1177486861125
+        },
+        {
+          "arm": "base",
+          "teacher": 11,
+          "dose": 0.5,
+          "timestep": 1000.0,
+          "trajectory": "neutral",
+          "position": 0,
+          "teacher_energy": 14312.81281458115,
+          "actual_energy": 569.0200192948687,
+          "dot_teacher": 431.09538742213044
+        },
+        {
+          "arm": "base",
+          "teacher": 11,
+          "dose": 1.0,
+          "timestep": 1000.0,
+          "trajectory": "neutral",
+          "position": 0,
+          "teacher_energy": 14312.81281458115,
+          "actual_energy": 2012.3635323000053,
+          "dot_teacher": 687.4639975690516
+        },
+        {
+          "arm": "base",
+          "teacher": 12,
+          "dose": 0.5,
+          "timestep": 562.5,
+          "trajectory": "neutral",
+          "position": 7,
+          "teacher_energy": 136.4683080517134,
+          "actual_energy": 76.91739818124915,
+          "dot_teacher": 41.26947074274358
+        },
+        {
+          "arm": "base",
+          "teacher": 12,
+          "dose": 1.0,
+          "timestep": 562.5,
+          "trajectory": "neutral",
+          "position": 7,
+          "teacher_energy": 136.4683080517134,
+          "actual_energy": 192.8146334003104,
+          "dot_teacher": 69.75498202450399
+        },
+        {
+          "arm": "base",
+          "teacher": 13,
+          "dose": 0.5,
+          "timestep": 818.1818237304688,
+          "trajectory": "positive",
+          "position": 4,
+          "teacher_energy": 1056.4105804440806,
+          "actual_energy": 255.96372048124977,
+          "dot_teacher": 283.76584933988124
+        },
+        {
+          "arm": "base",
+          "teacher": 13,
+          "dose": 1.0,
+          "timestep": 818.1818237304688,
+          "trajectory": "positive",
+          "position": 4,
+          "teacher_energy": 1056.4105804440806,
+          "actual_energy": 576.8980118959917,
+          "dot_teacher": 477.7880974388572
+        },
+        {
+          "arm": "base",
+          "teacher": 14,
+          "dose": 0.5,
+          "timestep": 964.28564453125,
+          "trajectory": "neutral",
+          "position": 1,
+          "teacher_energy": 1879.8056574484217,
+          "actual_energy": 324.6094793088414,
+          "dot_teacher": 435.84870233695256
+        },
+        {
+          "arm": "base",
+          "teacher": 14,
+          "dose": 1.0,
+          "timestep": 964.28564453125,
+          "trajectory": "neutral",
+          "position": 1,
+          "teacher_energy": 1879.8056574484217,
+          "actual_energy": 719.7812180843475,
+          "dot_teacher": 771.3180505692144
+        },
+        {
+          "arm": "base",
+          "teacher": 15,
+          "dose": 0.5,
+          "timestep": 428.57147216796875,
+          "trajectory": "neutral",
+          "position": 8,
+          "teacher_energy": 91.22308578349475,
+          "actual_energy": 33.106822043366265,
+          "dot_teacher": 22.282944540609606
+        },
+        {
+          "arm": "base",
+          "teacher": 15,
+          "dose": 1.0,
+          "timestep": 428.57147216796875,
+          "trajectory": "neutral",
+          "position": 8,
+          "teacher_energy": 91.22308578349475,
+          "actual_energy": 91.02013845340116,
+          "dot_teacher": 38.23828445491381
+        },
+        {
+          "arm": "challenger",
+          "teacher": 0,
+          "dose": 0.5,
+          "timestep": 874.9999389648438,
+          "trajectory": "neutral",
+          "position": 3,
+          "teacher_energy": 2016.9415054919082,
+          "actual_energy": 488.3751609261456,
+          "dot_teacher": 337.3924775547348
+        },
+        {
+          "arm": "challenger",
+          "teacher": 0,
+          "dose": 1.0,
+          "timestep": 874.9999389648438,
+          "trajectory": "neutral",
+          "position": 3,
+          "teacher_energy": 2016.9415054919082,
+          "actual_energy": 867.9819531208436,
+          "dot_teacher": 423.43508065579226
+        },
+        {
+          "arm": "challenger",
+          "teacher": 1,
+          "dose": 0.5,
+          "timestep": 1000.0,
+          "trajectory": "positive",
+          "position": 0,
+          "teacher_energy": 992.8684328660165,
+          "actual_energy": 189.14358279698723,
+          "dot_teacher": 281.9489289080884
+        },
+        {
+          "arm": "challenger",
+          "teacher": 1,
+          "dose": 1.0,
+          "timestep": 1000.0,
+          "trajectory": "positive",
+          "position": 0,
+          "teacher_energy": 992.8684328660165,
+          "actual_energy": 520.5757448059173,
+          "dot_teacher": 387.5520250693735
+        },
+        {
+          "arm": "challenger",
+          "teacher": 2,
+          "dose": 0.5,
+          "timestep": 562.5,
+          "trajectory": "positive",
+          "position": 7,
+          "teacher_energy": 580.4461213147297,
+          "actual_energy": 88.69440762306581,
+          "dot_teacher": 104.88520208840782
+        },
+        {
+          "arm": "challenger",
+          "teacher": 2,
+          "dose": 1.0,
+          "timestep": 562.5,
+          "trajectory": "positive",
+          "position": 7,
+          "teacher_energy": 580.4461213147297,
+          "actual_energy": 186.7382069813857,
+          "dot_teacher": 150.5329646117534
+        },
+        {
+          "arm": "challenger",
+          "teacher": 3,
+          "dose": 0.5,
+          "timestep": 818.1818237304688,
+          "trajectory": "neutral",
+          "position": 4,
+          "teacher_energy": 579.8297879172314,
+          "actual_energy": 132.18788977429813,
+          "dot_teacher": 123.93556354779139
+        },
+        {
+          "arm": "challenger",
+          "teacher": 3,
+          "dose": 1.0,
+          "timestep": 818.1818237304688,
+          "trajectory": "neutral",
+          "position": 4,
+          "teacher_energy": 579.8297879172314,
+          "actual_energy": 261.7373008510097,
+          "dot_teacher": 152.63807818882924
+        },
+        {
+          "arm": "challenger",
+          "teacher": 4,
+          "dose": 0.5,
+          "timestep": 964.28564453125,
+          "trajectory": "positive",
+          "position": 1,
+          "teacher_energy": 3296.154007420293,
+          "actual_energy": 495.02744602624193,
+          "dot_teacher": 918.1014706654314
+        },
+        {
+          "arm": "challenger",
+          "teacher": 4,
+          "dose": 1.0,
+          "timestep": 964.28564453125,
+          "trajectory": "positive",
+          "position": 1,
+          "teacher_energy": 3296.154007420293,
+          "actual_energy": 1075.7524974088115,
+          "dot_teacher": 1379.818942429265
+        },
+        {
+          "arm": "challenger",
+          "teacher": 5,
+          "dose": 0.5,
+          "timestep": 428.57147216796875,
+          "trajectory": "positive",
+          "position": 8,
+          "teacher_energy": 286.8623088899767,
+          "actual_energy": 21.489802798985068,
+          "dot_teacher": 30.84696322324453
+        },
+        {
+          "arm": "challenger",
+          "teacher": 5,
+          "dose": 1.0,
+          "timestep": 428.57147216796875,
+          "trajectory": "positive",
+          "position": 8,
+          "teacher_energy": 286.8623088899767,
+          "actual_energy": 50.713431646434856,
+          "dot_teacher": 47.72586018158472
+        },
+        {
+          "arm": "challenger",
+          "teacher": 6,
+          "dose": 0.5,
+          "timestep": 750.0,
+          "trajectory": "neutral",
+          "position": 5,
+          "teacher_energy": 576.7453124129679,
+          "actual_energy": 59.34344193089204,
+          "dot_teacher": 92.8222710902337
+        },
+        {
+          "arm": "challenger",
+          "teacher": 6,
+          "dose": 1.0,
+          "timestep": 750.0,
+          "trajectory": "neutral",
+          "position": 5,
+          "teacher_energy": 576.7453124129679,
+          "actual_energy": 189.01667024109145,
+          "dot_teacher": 202.30008424638072
+        },
+        {
+          "arm": "challenger",
+          "teacher": 7,
+          "dose": 0.5,
+          "timestep": 923.0769653320312,
+          "trajectory": "positive",
+          "position": 2,
+          "teacher_energy": 2544.613362801604,
+          "actual_energy": 348.2780182712086,
+          "dot_teacher": -8.705651349161599
+        },
+        {
+          "arm": "challenger",
+          "teacher": 7,
+          "dose": 1.0,
+          "timestep": 923.0769653320312,
+          "trajectory": "positive",
+          "position": 2,
+          "teacher_energy": 2544.613362801604,
+          "actual_energy": 898.9897345053988,
+          "dot_teacher": 195.63522378476864
+        },
+        {
+          "arm": "challenger",
+          "teacher": 8,
+          "dose": 0.5,
+          "timestep": 250.0,
+          "trajectory": "positive",
+          "position": 9,
+          "teacher_energy": 69.78184651653282,
+          "actual_energy": 9.026773395182559,
+          "dot_teacher": 8.689421924516864
+        },
+        {
+          "arm": "challenger",
+          "teacher": 8,
+          "dose": 1.0,
+          "timestep": 250.0,
+          "trajectory": "positive",
+          "position": 9,
+          "teacher_energy": 69.78184651653282,
+          "actual_energy": 17.770653766517203,
+          "dot_teacher": 12.902510195825016
+        },
+        {
+          "arm": "challenger",
+          "teacher": 9,
+          "dose": 0.5,
+          "timestep": 666.6666870117188,
+          "trajectory": "neutral",
+          "position": 6,
+          "teacher_energy": 476.6262582152267,
+          "actual_energy": 28.48416764692395,
+          "dot_teacher": 20.305260106739297
+        },
+        {
+          "arm": "challenger",
+          "teacher": 9,
+          "dose": 1.0,
+          "timestep": 666.6666870117188,
+          "trajectory": "neutral",
+          "position": 6,
+          "teacher_energy": 476.6262582152267,
+          "actual_energy": 64.27136052046525,
+          "dot_teacher": 33.88142262735346
+        },
+        {
+          "arm": "challenger",
+          "teacher": 10,
+          "dose": 0.5,
+          "timestep": 874.9999389648438,
+          "trajectory": "positive",
+          "position": 3,
+          "teacher_energy": 2211.695527540578,
+          "actual_energy": 516.9342724731564,
+          "dot_teacher": 272.375946812288
+        },
+        {
+          "arm": "challenger",
+          "teacher": 10,
+          "dose": 1.0,
+          "timestep": 874.9999389648438,
+          "trajectory": "positive",
+          "position": 3,
+          "teacher_energy": 2211.695527540578,
+          "actual_energy": 980.2839127836362,
+          "dot_teacher": 370.30992188257187
+        },
+        {
+          "arm": "challenger",
+          "teacher": 11,
+          "dose": 0.5,
+          "timestep": 1000.0,
+          "trajectory": "neutral",
+          "position": 0,
+          "teacher_energy": 14312.81281458115,
+          "actual_energy": 257.9280346307183,
+          "dot_teacher": 357.27860459237127
+        },
+        {
+          "arm": "challenger",
+          "teacher": 11,
+          "dose": 1.0,
+          "timestep": 1000.0,
+          "trajectory": "neutral",
+          "position": 0,
+          "teacher_energy": 14312.81281458115,
+          "actual_energy": 697.384988250333,
+          "dot_teacher": 423.8489159748424
+        },
+        {
+          "arm": "challenger",
+          "teacher": 12,
+          "dose": 0.5,
+          "timestep": 562.5,
+          "trajectory": "neutral",
+          "position": 7,
+          "teacher_energy": 136.4683080517134,
+          "actual_energy": 61.55025577527664,
+          "dot_teacher": 18.72920698260714
+        },
+        {
+          "arm": "challenger",
+          "teacher": 12,
+          "dose": 1.0,
+          "timestep": 562.5,
+          "trajectory": "neutral",
+          "position": 7,
+          "teacher_energy": 136.4683080517134,
+          "actual_energy": 118.53153819125203,
+          "dot_teacher": 31.79426135205722
+        },
+        {
+          "arm": "challenger",
+          "teacher": 13,
+          "dose": 0.5,
+          "timestep": 818.1818237304688,
+          "trajectory": "positive",
+          "position": 4,
+          "teacher_energy": 1056.4105804440806,
+          "actual_energy": 69.86058592293956,
+          "dot_teacher": 67.87006544431279
+        },
+        {
+          "arm": "challenger",
+          "teacher": 13,
+          "dose": 1.0,
+          "timestep": 818.1818237304688,
+          "trajectory": "positive",
+          "position": 4,
+          "teacher_energy": 1056.4105804440806,
+          "actual_energy": 151.96648757238432,
+          "dot_teacher": 140.15674524532005
+        },
+        {
+          "arm": "challenger",
+          "teacher": 14,
+          "dose": 0.5,
+          "timestep": 964.28564453125,
+          "trajectory": "neutral",
+          "position": 1,
+          "teacher_energy": 1879.8056574484217,
+          "actual_energy": 418.72976221247046,
+          "dot_teacher": 448.8822624102904
+        },
+        {
+          "arm": "challenger",
+          "teacher": 14,
+          "dose": 1.0,
+          "timestep": 964.28564453125,
+          "trajectory": "neutral",
+          "position": 1,
+          "teacher_energy": 1879.8056574484217,
+          "actual_energy": 784.501426046203,
+          "dot_teacher": 621.8076383994776
+        },
+        {
+          "arm": "challenger",
+          "teacher": 15,
+          "dose": 0.5,
+          "timestep": 428.57147216796875,
+          "trajectory": "neutral",
+          "position": 8,
+          "teacher_energy": 91.22308578349475,
+          "actual_energy": 13.667140903666539,
+          "dot_teacher": 6.3747518515338015
+        },
+        {
+          "arm": "challenger",
+          "teacher": 15,
+          "dose": 1.0,
+          "timestep": 428.57147216796875,
+          "trajectory": "neutral",
+          "position": 8,
+          "teacher_energy": 91.22308578349475,
+          "actual_energy": 34.93299990617106,
+          "dot_teacher": 12.109383846021956
+        }
+      ],
+      "summary": {
+        "base": {
+          "0.5": {
+            "rows": 16,
+            "teacher_projection": 0.17900423601743126,
+            "rms_relative_to_teacher": 0.4183823148485447,
+            "alignment_with_teacher": 0.4278484765357044
+          },
+          "1.0": {
+            "rows": 16,
+            "teacher_projection": 0.2852856715909516,
+            "rms_relative_to_teacher": 0.6635856185109339,
+            "alignment_with_teacher": 0.4299153924268643
+          }
+        },
+        "challenger": {
+          "0.5": {
+            "rows": 16,
+            "teacher_projection": 0.09906151022135662,
+            "rms_relative_to_teacher": 0.3206587897521316,
+            "alignment_with_teacher": 0.30893121719174116
+          },
+          "1.0": {
+            "rows": 16,
+            "teacher_projection": 0.14743023090454588,
+            "rms_relative_to_teacher": 0.4709943364569122,
+            "alignment_with_teacher": 0.31301911613969735
+          }
+        }
+      },
+      "source_sha256": "499a7111aaad6d725ab5a0dbda93f6716983d3b0eaaad6050680b11f19a29d3c",
+      "scope": "Training fields only. The full teacher edit defines projection 1 and OFF defines 0. Half strength measures progress toward the full teacher. Each teacher contributes one native latent."
+    }
+  },
+  "previews": {
+    "scope": "Two watched strength-probe scenes from the normal Studio training path. Reopened cached judge readings and renders at every common quick-search strength. The two scenes were seen during training previews and are independent of final ranking and confirmation.",
+    "jobs": {
+      "base": "acda67b4-3d11-444f-ba86-dceaa5652b82",
+      "challenger": "14d70c6a-9853-4b76-9e6f-3e805d2fb843"
+    },
+    "means": {
+      "48": {
+        "base": {
+          "0.75": 3.0,
+          "1.0": 0.9999999999999999,
+          "1.25": 0.5000000000000001
+        },
+        "challenger": {
+          "0.75": -1.0000000000000004,
+          "1.0": -1.5000000000000004,
+          "1.25": -1.5
+        }
+      },
+      "112": {
+        "base": {
+          "0.75": 2.5,
+          "1.0": 0.0,
+          "1.25": 4.5
+        },
+        "challenger": {
+          "0.75": -1.0000000000000002,
+          "1.0": -1.5,
+          "1.25": -1.0000000000000002
+        }
+      },
+      "224": {
+        "base": {
+          "0.75": 5.0,
+          "1.0": 12.0,
+          "1.25": 20.5
+        },
+        "challenger": {
+          "0.75": -1.0000000000000002,
+          "1.0": -1.0000000000000002,
+          "1.25": 0.0
+        }
+      }
+    },
+    "base_minus_challenger": {
+      "48": {
+        "0.75": {
+          "watched-01": {
+            "off_reading": -2.0000000000000004,
+            "on_reading": 4.000000000000001
+          },
+          "watched-02": {
+            "off_reading": -1.0000000000000002,
+            "on_reading": 1.0000000000000002
+          }
+        },
+        "1.0": {
+          "watched-01": {
+            "off_reading": -2.0000000000000004,
+            "on_reading": 0.0
+          },
+          "watched-02": {
+            "off_reading": -1.0000000000000002,
+            "on_reading": 1.9999999999999998
+          }
+        },
+        "1.25": {
+          "watched-01": {
+            "off_reading": -2.0000000000000004,
+            "on_reading": 0.9999999999999996
+          },
+          "watched-02": {
+            "off_reading": -1.0000000000000002,
+            "on_reading": 0.0
+          }
+        }
+      },
+      "112": {
+        "0.75": {
+          "watched-01": {
+            "off_reading": -2.0000000000000004,
+            "on_reading": 3.0
+          },
+          "watched-02": {
+            "off_reading": -1.0000000000000002,
+            "on_reading": 0.9999999999999996
+          }
+        },
+        "1.0": {
+          "watched-01": {
+            "off_reading": -2.0000000000000004,
+            "on_reading": 0.9999999999999996
+          },
+          "watched-02": {
+            "off_reading": -1.0000000000000002,
+            "on_reading": -1.0000000000000002
+          }
+        },
+        "1.25": {
+          "watched-01": {
+            "off_reading": -2.0000000000000004,
+            "on_reading": 8.0
+          },
+          "watched-02": {
+            "off_reading": -1.0000000000000002,
+            "on_reading": 0.0
+          }
+        }
+      },
+      "224": {
+        "0.75": {
+          "watched-01": {
+            "off_reading": -2.0000000000000004,
+            "on_reading": 7.000000000000001
+          },
+          "watched-02": {
+            "off_reading": -1.0000000000000002,
+            "on_reading": 2.0000000000000004
+          }
+        },
+        "1.0": {
+          "watched-01": {
+            "off_reading": -2.0000000000000004,
+            "on_reading": 20.0
+          },
+          "watched-02": {
+            "off_reading": -1.0000000000000002,
+            "on_reading": 3.0
+          }
+        },
+        "1.25": {
+          "watched-01": {
+            "off_reading": -2.0000000000000004,
+            "on_reading": 37.0
+          },
+          "watched-02": {
+            "off_reading": -1.0000000000000002,
+            "on_reading": 0.9999999999999996
+          }
+        }
+      }
+    },
+    "arms": {
+      "base": {
+        "steps": {
+          "48": {
+            "raw": "f98a7f013a734c2e6ce643fa5a31c2a2c36c48d14b309eda378c26de32646b65",
+            "scenes": {
+              "watched-01": {
+                "1.0": {
+                  "off": "d60408a9d9ec42ca863d59e7759cac003275b872bb32a6fd928e1a1225f5adff",
+                  "on": "72dda311eb25b1b84a7a58e9a2350c40f615b31e49cb343a3d993eb4912010e8",
+                  "off_reading": [
+                    0.08,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "bdbd28f7773967759435e41264ea1e88fcdc9778cc42548f88d61ebc7bd3ffc4.json"
+                  ],
+                  "on_reading": [
+                    0.08,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "38d83e1c15338313fdbb899fb7e836140e65e5d3a73a47a27989022e978f1d6c.json"
+                  ],
+                  "gain_points": 0.0
+                },
+                "1.25": {
+                  "off": "d60408a9d9ec42ca863d59e7759cac003275b872bb32a6fd928e1a1225f5adff",
+                  "on": "9b5a5cebfb0dfebd39474a33cfb69cad1aa3b2e31a51ecadfb1107e637ab846a",
+                  "off_reading": [
+                    0.08,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "bdbd28f7773967759435e41264ea1e88fcdc9778cc42548f88d61ebc7bd3ffc4.json"
+                  ],
+                  "on_reading": [
+                    0.08,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "312281468bc28118d76ff3399c2e5bc9087cb111941ab3d93498dd3379376f66.json"
+                  ],
+                  "gain_points": 0.0
+                },
+                "0.75": {
+                  "off": "d60408a9d9ec42ca863d59e7759cac003275b872bb32a6fd928e1a1225f5adff",
+                  "on": "c425f128889ef850779f790022ae4cfffff02874eebb41e104ee596d4e20e8c0",
+                  "off_reading": [
+                    0.08,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "bdbd28f7773967759435e41264ea1e88fcdc9778cc42548f88d61ebc7bd3ffc4.json"
+                  ],
+                  "on_reading": [
+                    0.13,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "ea81df33f9deba5a21ecc26d941369698d6b40e8fe1d6de655497e1c3d4172f8.json"
+                  ],
+                  "gain_points": 5.0
+                }
+              },
+              "watched-02": {
+                "1.25": {
+                  "off": "4616f460f194ab6b1110ae472b280b1486a5aa58eb2ed5507750d064bff1440f",
+                  "on": "ca84f37ec1d90354e9043856a6a4097319519c54aa4ccf4874056ea45b2a4475",
+                  "off_reading": [
+                    0.04,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "804e4f592fa99191bb0d489f7c10107c593b98f7e3c146368460672190d3b446.json"
+                  ],
+                  "on_reading": [
+                    0.05,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "38eea871118947ff7440a58ed5e07df0bbdecb60ad45fdf9c2b013dd926611aa.json"
+                  ],
+                  "gain_points": 1.0000000000000002
+                },
+                "1.0": {
+                  "off": "4616f460f194ab6b1110ae472b280b1486a5aa58eb2ed5507750d064bff1440f",
+                  "on": "9d5e253168bdcdb910c7bc9c9e8280a858f25fa7f379899784e03655055e1796",
+                  "off_reading": [
+                    0.04,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "804e4f592fa99191bb0d489f7c10107c593b98f7e3c146368460672190d3b446.json"
+                  ],
+                  "on_reading": [
+                    0.06,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "c04c23878d69a90a8cfb5e9208434b0a8763ffc42fa1fa53e10ee07fab70dcc2.json"
+                  ],
+                  "gain_points": 1.9999999999999998
+                },
+                "0.75": {
+                  "off": "4616f460f194ab6b1110ae472b280b1486a5aa58eb2ed5507750d064bff1440f",
+                  "on": "4b6cd4d4b11b02564794dc3bb387d663b74a37840e7876eee62bac64ef10cca1",
+                  "off_reading": [
+                    0.04,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "804e4f592fa99191bb0d489f7c10107c593b98f7e3c146368460672190d3b446.json"
+                  ],
+                  "on_reading": [
+                    0.05,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "0ff24f8e8ea40a79fe1241ea542b6e519d84c56fa7fe0f18e29fecc50bf26a69.json"
+                  ],
+                  "gain_points": 1.0000000000000002
+                }
+              }
+            }
+          },
+          "112": {
+            "raw": "246533f1b2dafac63e34c1dc44afb325da6b09898c354eec46828ac8f6085d7a",
+            "scenes": {
+              "watched-01": {
+                "1.0": {
+                  "off": "d60408a9d9ec42ca863d59e7759cac003275b872bb32a6fd928e1a1225f5adff",
+                  "on": "0090da87dde3eb9565b9cdbbcd5204b738e8768aea4b54d4798ad23ecab99c82",
+                  "off_reading": [
+                    0.08,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "bdbd28f7773967759435e41264ea1e88fcdc9778cc42548f88d61ebc7bd3ffc4.json"
+                  ],
+                  "on_reading": [
+                    0.08,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "89a0514762629da8c89cc7ad285bba2b0eb7d68b114c5a46e2c81550df254634.json"
+                  ],
+                  "gain_points": 0.0
+                },
+                "0.75": {
+                  "off": "d60408a9d9ec42ca863d59e7759cac003275b872bb32a6fd928e1a1225f5adff",
+                  "on": "4167984addcc1f9ae781864d9e88141bc48f55f0f366bc6120f7295bef4bdcc5",
+                  "off_reading": [
+                    0.08,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "bdbd28f7773967759435e41264ea1e88fcdc9778cc42548f88d61ebc7bd3ffc4.json"
+                  ],
+                  "on_reading": [
+                    0.11,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "d5ba81303832b7032597a44a280ce185f185a2045aa9dbbe19bcb79172d679ab.json"
+                  ],
+                  "gain_points": 3.0
+                },
+                "1.25": {
+                  "off": "d60408a9d9ec42ca863d59e7759cac003275b872bb32a6fd928e1a1225f5adff",
+                  "on": "0bf92cd3f856adc740028a0e094ecb2dbe7be0fd4ecda9bc9d6e691bbfe493a1",
+                  "off_reading": [
+                    0.08,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "bdbd28f7773967759435e41264ea1e88fcdc9778cc42548f88d61ebc7bd3ffc4.json"
+                  ],
+                  "on_reading": [
+                    0.16,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "a36b1951631250d650b55da9523f5b6dc104d028482678b6f580bf13476766e3.json"
+                  ],
+                  "gain_points": 8.0
+                }
+              },
+              "watched-02": {
+                "1.25": {
+                  "off": "4616f460f194ab6b1110ae472b280b1486a5aa58eb2ed5507750d064bff1440f",
+                  "on": "052de5b64584a5ef48d721aa6b81fa5ff724f82a53681853284c32d2d0651533",
+                  "off_reading": [
+                    0.04,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "804e4f592fa99191bb0d489f7c10107c593b98f7e3c146368460672190d3b446.json"
+                  ],
+                  "on_reading": [
+                    0.05,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "54dec21409cb42966a7f4fda91033d22f773ec33c3b75d30a2dfefa241fb8275.json"
+                  ],
+                  "gain_points": 1.0000000000000002
+                },
+                "0.75": {
+                  "off": "4616f460f194ab6b1110ae472b280b1486a5aa58eb2ed5507750d064bff1440f",
+                  "on": "aa45ee913f58a100482bafa2c8cdecd542806f7d06962c5b5028970ff92d7660",
+                  "off_reading": [
+                    0.04,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "804e4f592fa99191bb0d489f7c10107c593b98f7e3c146368460672190d3b446.json"
+                  ],
+                  "on_reading": [
+                    0.06,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "a1e5aaa5635da3b284a5075474901c53a997ea58bc755ef33ceef9c125e457e8.json"
+                  ],
+                  "gain_points": 1.9999999999999998
+                },
+                "1.0": {
+                  "off": "4616f460f194ab6b1110ae472b280b1486a5aa58eb2ed5507750d064bff1440f",
+                  "on": "74f572279351befdac0546af17ea98a97578174d63b9b0fca09dfe27767ac434",
+                  "off_reading": [
+                    0.04,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "804e4f592fa99191bb0d489f7c10107c593b98f7e3c146368460672190d3b446.json"
+                  ],
+                  "on_reading": [
+                    0.04,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "fd83afeee3fbc99b785191af94d0951f5cc2263b8528f2b6aceeec77c0c02b08.json"
+                  ],
+                  "gain_points": 0.0
+                }
+              }
+            }
+          },
+          "224": {
+            "raw": "36a7b7463931314408be88f220311c002899e1413794a4ef2adcdb09336686b0",
+            "scenes": {
+              "watched-01": {
+                "1.25": {
+                  "off": "d60408a9d9ec42ca863d59e7759cac003275b872bb32a6fd928e1a1225f5adff",
+                  "on": "cb34cbef900e5c02f5f678b36f7fc0a282b943f556c589b42238575fa9c81c30",
+                  "off_reading": [
+                    0.08,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "bdbd28f7773967759435e41264ea1e88fcdc9778cc42548f88d61ebc7bd3ffc4.json"
+                  ],
+                  "on_reading": [
+                    0.45,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "dacc787539ccac7dcaa4e33054c10e9e298c81488a68f50e9c5bbfa56370487d.json"
+                  ],
+                  "gain_points": 37.0
+                },
+                "1.0": {
+                  "off": "d60408a9d9ec42ca863d59e7759cac003275b872bb32a6fd928e1a1225f5adff",
+                  "on": "ac20673fff2db21538a9a7b2c820e3e667c69ea1f2aa63a4ca36d6da43200eb4",
+                  "off_reading": [
+                    0.08,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "bdbd28f7773967759435e41264ea1e88fcdc9778cc42548f88d61ebc7bd3ffc4.json"
+                  ],
+                  "on_reading": [
+                    0.27,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "341e3c30789b457f4d7cdf1f473bec530b18c266afbb9952deb7991dccde235d.json"
+                  ],
+                  "gain_points": 19.0
+                },
+                "0.75": {
+                  "off": "d60408a9d9ec42ca863d59e7759cac003275b872bb32a6fd928e1a1225f5adff",
+                  "on": "351bb9b9bd9073ac10b8dba293156e10f882d5c6bb5f7d530490b43ff8e76e51",
+                  "off_reading": [
+                    0.08,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "bdbd28f7773967759435e41264ea1e88fcdc9778cc42548f88d61ebc7bd3ffc4.json"
+                  ],
+                  "on_reading": [
+                    0.14,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "9b0d662760fea9e8e9d94734b7ae045c888917f1d176e037d2838806412dd810.json"
+                  ],
+                  "gain_points": 6.000000000000001
+                }
+              },
+              "watched-02": {
+                "1.0": {
+                  "off": "4616f460f194ab6b1110ae472b280b1486a5aa58eb2ed5507750d064bff1440f",
+                  "on": "11d61d0870a5672ca1f5639ce82290438979c6d93d45f4fa0f7374d57e860b5d",
+                  "off_reading": [
+                    0.04,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "804e4f592fa99191bb0d489f7c10107c593b98f7e3c146368460672190d3b446.json"
+                  ],
+                  "on_reading": [
+                    0.09,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "9ffe2ef3c98a2fcacac8829b9579f803f14b8e2447c5d6024accc43efa2941a7.json"
+                  ],
+                  "gain_points": 5.0
+                },
+                "0.75": {
+                  "off": "4616f460f194ab6b1110ae472b280b1486a5aa58eb2ed5507750d064bff1440f",
+                  "on": "61a5bc3cb143b82826edd46d2128b52023a5fc4e9440f74cb442e6acd64950c2",
+                  "off_reading": [
+                    0.04,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "804e4f592fa99191bb0d489f7c10107c593b98f7e3c146368460672190d3b446.json"
+                  ],
+                  "on_reading": [
+                    0.08,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "475f53c0bde2b697ef8cd290eb00a86c89c5be2e94e84b3fd0988c917767643c.json"
+                  ],
+                  "gain_points": 4.0
+                },
+                "1.25": {
+                  "off": "4616f460f194ab6b1110ae472b280b1486a5aa58eb2ed5507750d064bff1440f",
+                  "on": "fb020508abdf8964d0d58a6574c44d6f2ff592a10da313ffc26cbb04dc17977e",
+                  "off_reading": [
+                    0.04,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "804e4f592fa99191bb0d489f7c10107c593b98f7e3c146368460672190d3b446.json"
+                  ],
+                  "on_reading": [
+                    0.08,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "203e68d9c8330a58027f863536a15ab0227c0f81e3944a60d4cfc7d2bd937476.json"
+                  ],
+                  "gain_points": 4.0
+                }
+              }
+            }
+          }
+        },
+        "inputs": "4f65b73806d927d4d57e3f5cc307d6455012e182da0e04f1b9570b76c20da806",
+        "settings_question": "5ae88a711942498b5f1b111e7d60a51e9fd18aff04c04d45c0ba03087e88126c"
+      },
+      "challenger": {
+        "steps": {
+          "48": {
+            "raw": "aba34d707d14d282669da98a0bd5ce31ce0a3852d0bd3d9b8a444b513399799e",
+            "scenes": {
+              "watched-01": {
+                "0.75": {
+                  "off": "d60408a9d9ec42ca863d59e7759cac003275b872bb32a6fd928e1a1225f5adff",
+                  "on": "af3608af84a146703ab8108a596c7e430c3dbf273ab296811686901fe7c2b4f8",
+                  "off_reading": [
+                    0.1,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "bdbd28f7773967759435e41264ea1e88fcdc9778cc42548f88d61ebc7bd3ffc4.json"
+                  ],
+                  "on_reading": [
+                    0.09,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "df7638792a405d784336397ad9463a16db756211173b428f937e1d8bfdd37544.json"
+                  ],
+                  "gain_points": -1.0000000000000009
+                },
+                "1.0": {
+                  "off": "d60408a9d9ec42ca863d59e7759cac003275b872bb32a6fd928e1a1225f5adff",
+                  "on": "6c929044644a7ac3c17e59b7a5e378b2a60e1feb3917e2a54b60a7e726e188f6",
+                  "off_reading": [
+                    0.1,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "bdbd28f7773967759435e41264ea1e88fcdc9778cc42548f88d61ebc7bd3ffc4.json"
+                  ],
+                  "on_reading": [
+                    0.08,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "793b050d27d25df8acd9125b3dd1313c13f925e582e3ae47c4c9394e678cfaf6.json"
+                  ],
+                  "gain_points": -2.0000000000000004
+                },
+                "1.25": {
+                  "off": "d60408a9d9ec42ca863d59e7759cac003275b872bb32a6fd928e1a1225f5adff",
+                  "on": "6c4a507999582988a68e37e39e5c31c1dc71522c1d3083220e9b7f8a082352bf",
+                  "off_reading": [
+                    0.1,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "bdbd28f7773967759435e41264ea1e88fcdc9778cc42548f88d61ebc7bd3ffc4.json"
+                  ],
+                  "on_reading": [
+                    0.07,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "a03012a289335f2ab355c2c982fa602a1dcbba82ae906a2989c3583739a5eac1.json"
+                  ],
+                  "gain_points": -3.0
+                }
+              },
+              "watched-02": {
+                "1.25": {
+                  "off": "4616f460f194ab6b1110ae472b280b1486a5aa58eb2ed5507750d064bff1440f",
+                  "on": "098f956b19642d711bd3a8cb54f873c3bd6d3d2d8e2283e49d219e07ce14375c",
+                  "off_reading": [
+                    0.05,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "804e4f592fa99191bb0d489f7c10107c593b98f7e3c146368460672190d3b446.json"
+                  ],
+                  "on_reading": [
+                    0.05,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "85f91235e59b983adadf8b92cd4526d16340e8e30aef6f4531fc90640ae2e463.json"
+                  ],
+                  "gain_points": 0.0
+                },
+                "0.75": {
+                  "off": "4616f460f194ab6b1110ae472b280b1486a5aa58eb2ed5507750d064bff1440f",
+                  "on": "c1695806f7e4423323c4f7f9e21305686d1d91b479a704e4c5e71117be708a1b",
+                  "off_reading": [
+                    0.05,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "804e4f592fa99191bb0d489f7c10107c593b98f7e3c146368460672190d3b446.json"
+                  ],
+                  "on_reading": [
+                    0.04,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "5177e4f0cea34997cfb85b336c6da8bda29d516072103e4d6bdd30e67be59a27.json"
+                  ],
+                  "gain_points": -1.0000000000000002
+                },
+                "1.0": {
+                  "off": "4616f460f194ab6b1110ae472b280b1486a5aa58eb2ed5507750d064bff1440f",
+                  "on": "d354ea8d1d871d8f92feca65651af1d8fb17921e963170ff4bfc93e74a4f8905",
+                  "off_reading": [
+                    0.05,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "804e4f592fa99191bb0d489f7c10107c593b98f7e3c146368460672190d3b446.json"
+                  ],
+                  "on_reading": [
+                    0.04,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "214d5658af4bc56a0b93ed86234df88c867f1cef8d8fa98977f2368046c53c85.json"
+                  ],
+                  "gain_points": -1.0000000000000002
+                }
+              }
+            }
+          },
+          "112": {
+            "raw": "5da0cc9da062f30b01f4316d838dc1c9070b6755abe3ba7a7839cfe70db2bcad",
+            "scenes": {
+              "watched-01": {
+                "1.0": {
+                  "off": "d60408a9d9ec42ca863d59e7759cac003275b872bb32a6fd928e1a1225f5adff",
+                  "on": "3b9a8be21f5ef10726bdfb898ce22b6b9fdc3d580b787b33ce5e04a3ed4fe399",
+                  "off_reading": [
+                    0.1,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "bdbd28f7773967759435e41264ea1e88fcdc9778cc42548f88d61ebc7bd3ffc4.json"
+                  ],
+                  "on_reading": [
+                    0.07,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "2ab466920351d433b4add9c6ff0a517bf342649eab39640e67e6d4fee0e23e36.json"
+                  ],
+                  "gain_points": -3.0
+                },
+                "1.25": {
+                  "off": "d60408a9d9ec42ca863d59e7759cac003275b872bb32a6fd928e1a1225f5adff",
+                  "on": "936e67bdddde3acf4f684da47348bcd60c1170c50110026ca9b18439d1f5b6f9",
+                  "off_reading": [
+                    0.1,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "bdbd28f7773967759435e41264ea1e88fcdc9778cc42548f88d61ebc7bd3ffc4.json"
+                  ],
+                  "on_reading": [
+                    0.08,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "7f863907442bd80d14e37e45913b20d935df7e6b585634559bea864d32f70fd8.json"
+                  ],
+                  "gain_points": -2.0000000000000004
+                },
+                "0.75": {
+                  "off": "d60408a9d9ec42ca863d59e7759cac003275b872bb32a6fd928e1a1225f5adff",
+                  "on": "18db17a7d843337ef5423f72b7df158e6a432b75a5088f5080a38f5c8bd5e9c1",
+                  "off_reading": [
+                    0.1,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "bdbd28f7773967759435e41264ea1e88fcdc9778cc42548f88d61ebc7bd3ffc4.json"
+                  ],
+                  "on_reading": [
+                    0.08,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "d43a63aa41eec88594a6180ca29b1dacf09780c8a44984d58fb86d8117967d5f.json"
+                  ],
+                  "gain_points": -2.0000000000000004
+                }
+              },
+              "watched-02": {
+                "1.0": {
+                  "off": "4616f460f194ab6b1110ae472b280b1486a5aa58eb2ed5507750d064bff1440f",
+                  "on": "8acfdb435929e013b9f23b5f7e05586937ceeccdec1a5e8014d7334ee9640bc6",
+                  "off_reading": [
+                    0.05,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "804e4f592fa99191bb0d489f7c10107c593b98f7e3c146368460672190d3b446.json"
+                  ],
+                  "on_reading": [
+                    0.05,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "5de447eb7680d17df864bf021d92fc34c89a34aace8fa70b999b613808463b1c.json"
+                  ],
+                  "gain_points": 0.0
+                },
+                "1.25": {
+                  "off": "4616f460f194ab6b1110ae472b280b1486a5aa58eb2ed5507750d064bff1440f",
+                  "on": "2ce0b1db2836b42015a3bf7c5db4f90a2226d19f2a7a8e24fa0f7356ea4180f6",
+                  "off_reading": [
+                    0.05,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "804e4f592fa99191bb0d489f7c10107c593b98f7e3c146368460672190d3b446.json"
+                  ],
+                  "on_reading": [
+                    0.05,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "9eb79b95371738603ab3b9fd34db9eadb420c8e2e4ae4b0031d5807c8466faf9.json"
+                  ],
+                  "gain_points": 0.0
+                },
+                "0.75": {
+                  "off": "4616f460f194ab6b1110ae472b280b1486a5aa58eb2ed5507750d064bff1440f",
+                  "on": "5ab87dd8d24625b33f0f4c57224a19bc2310219ad3863222699056a73ba81c94",
+                  "off_reading": [
+                    0.05,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "804e4f592fa99191bb0d489f7c10107c593b98f7e3c146368460672190d3b446.json"
+                  ],
+                  "on_reading": [
+                    0.05,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "c057afc3cfada70eabd0e45f1533aee735338c007aeebf4507b59b211b5d00ea.json"
+                  ],
+                  "gain_points": 0.0
+                }
+              }
+            }
+          },
+          "224": {
+            "raw": "c10179ebc2de32a9f153a48ed1d8a741a5ffdc8d0ef3ec465234dc1689853921",
+            "scenes": {
+              "watched-01": {
+                "0.75": {
+                  "off": "d60408a9d9ec42ca863d59e7759cac003275b872bb32a6fd928e1a1225f5adff",
+                  "on": "b2bc2fe4c01af0bd343fb60d78ff3f471095a19dd2143f8f204d7c47efa42caf",
+                  "off_reading": [
+                    0.1,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "bdbd28f7773967759435e41264ea1e88fcdc9778cc42548f88d61ebc7bd3ffc4.json"
+                  ],
+                  "on_reading": [
+                    0.07,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "9c1148e0cd33ee5ed006d48afd2456ae093ae2f467cbecaa57fa21f83bf1f9dc.json"
+                  ],
+                  "gain_points": -3.0
+                },
+                "1.0": {
+                  "off": "d60408a9d9ec42ca863d59e7759cac003275b872bb32a6fd928e1a1225f5adff",
+                  "on": "7578165ab3dee743402f4d339e8841653f4b8c6c03bafc389b02bc197c14351e",
+                  "off_reading": [
+                    0.1,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "bdbd28f7773967759435e41264ea1e88fcdc9778cc42548f88d61ebc7bd3ffc4.json"
+                  ],
+                  "on_reading": [
+                    0.07,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "99f8c6f249d4794311ca3c7b5acb99fe68901840dffa65c366b33cdc2e79bda2.json"
+                  ],
+                  "gain_points": -3.0
+                },
+                "1.25": {
+                  "off": "d60408a9d9ec42ca863d59e7759cac003275b872bb32a6fd928e1a1225f5adff",
+                  "on": "8a47fad9557871131da78285e49092aebf3be61757ef142f20542addbebad1f1",
+                  "off_reading": [
+                    0.1,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "bdbd28f7773967759435e41264ea1e88fcdc9778cc42548f88d61ebc7bd3ffc4.json"
+                  ],
+                  "on_reading": [
+                    0.08,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "1f3ef320a00ec07c58bbbbf856a3d8970ab407e0ad97a026c0208a672790119f.json"
+                  ],
+                  "gain_points": -2.0000000000000004
+                }
+              },
+              "watched-02": {
+                "0.75": {
+                  "off": "4616f460f194ab6b1110ae472b280b1486a5aa58eb2ed5507750d064bff1440f",
+                  "on": "d43141d57fd303484784c8c7d0275a20a6976edd74b4c8c4afa06bf31e4e1c3e",
+                  "off_reading": [
+                    0.05,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "804e4f592fa99191bb0d489f7c10107c593b98f7e3c146368460672190d3b446.json"
+                  ],
+                  "on_reading": [
+                    0.06,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "c2b285767ba968bddacbe30bac19807595424a63bbf5e7a9cdac35514f9b3010.json"
+                  ],
+                  "gain_points": 0.9999999999999996
+                },
+                "1.25": {
+                  "off": "4616f460f194ab6b1110ae472b280b1486a5aa58eb2ed5507750d064bff1440f",
+                  "on": "a198c8e3dc25d05e97878f734e096aa8b134f91eb767eb8fe5789704db6e2d31",
+                  "off_reading": [
+                    0.05,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "804e4f592fa99191bb0d489f7c10107c593b98f7e3c146368460672190d3b446.json"
+                  ],
+                  "on_reading": [
+                    0.07,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "3518c42ba948bb1741689e2524b3f1c89c4dcb11913cd7d869f36f1355fbc1c3.json"
+                  ],
+                  "gain_points": 2.0000000000000004
+                },
+                "1.0": {
+                  "off": "4616f460f194ab6b1110ae472b280b1486a5aa58eb2ed5507750d064bff1440f",
+                  "on": "9a0d4bec157222595e24560147de42b84234cf7152b48d6973cf818932dfbbcb",
+                  "off_reading": [
+                    0.05,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "804e4f592fa99191bb0d489f7c10107c593b98f7e3c146368460672190d3b446.json"
+                  ],
+                  "on_reading": [
+                    0.06,
+                    "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a",
+                    "dd75be37a4666bca370f6df307efdaa025275eb1610971afda11aaf36c00ae37.json"
+                  ],
+                  "gain_points": 0.9999999999999996
+                }
+              }
+            }
+          }
+        },
+        "inputs": "4f65b73806d927d4d57e3f5cc307d6455012e182da0e04f1b9570b76c20da806",
+        "settings_question": "5ae88a711942498b5f1b111e7d60a51e9fd18aff04c04d45c0ba03087e88126c"
+      }
+    }
+  }
+}

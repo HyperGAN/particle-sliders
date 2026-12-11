@@ -168,3 +168,9 @@ actual effective parameters/groups, initial state, native state, and full raw
 coordinate chunks using the session observation transaction. This bridge has a
 real small CPU lifecycle regression against released ParticleGAN; native product
 backends remain individually unqualified until their own installed tests pass.
+
+Once a run enables a failure guard, resuming it requires the guard. Each
+candidate uses the same persistent `CandidateGuard` journal across its seeds
+and budgets. If that journal is missing or the factory points at a different
+one, the runner stops before opening the trial. Passing guarded runs retain
+the same numerical results and nomination evidence as unguarded runs.

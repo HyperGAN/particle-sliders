@@ -1,0 +1,152 @@
+{
+  "training": {
+    "benchmark": "located-effect-transition-v2",
+    "seeds": [
+      46301,
+      46411
+    ],
+    "law": [
+      "identity",
+      "neutral",
+      "misoriented",
+      "diagonal"
+    ],
+    "effect": "constant",
+    "steps": [
+      50,
+      3000
+    ],
+    "neutral_basis": "b217cdc46c720d47663656279a4717502de98068166857ead0a8fbaf509b051b",
+    "source": {
+      "research/paired-transfer/caption_stock_screen.py": "04e4277c22c621b6dd8c23b5f67d20a3c409cbac025c6d0f20064a01d118528e",
+      "research/paired-transfer/effect_trials.py": "5e01f21b61895662d94da13decd04c1abe9f064262d7452c7695f8769fb501e9",
+      "research/paired-transfer/conditioned_caption_probe.py": "ab79defa20ff504870b229d4b444cdcbf6b4aa8b9c07d059ff101213a2ccf05c",
+      "lumen_studio/coordinate_gate.py": "a906da07e027d31c9b0b85677e4bbc98272f17a5e42543f399d9b5d392a42d88"
+    },
+    "title": "Anchored caption-coordinate learning under the stock optimizer",
+    "criterion": "Require +0.05 shared edit cosine over both identity and isospectral random rotation on both backbones after 50 stock updates. Training and checkpoint initialization are matched. If passed, rerun all four arms for 3000 updates; report calibrated effect transitions. A constant-effect test cannot qualify a model."
+  },
+  "physical_receipts": {
+    "46301": "33bd01b82fb688ea4e7ee8cdbd0341682e6492ad2825b972af171d4e3eed3fd8",
+    "46411": "bc0cdda6f9c093892c1e628660fed22e2ca8dcb6b560df3d979679e2ac984f50"
+  },
+  "optimizer_gate": false,
+  "measurements": {
+    "46301": {
+      "identity": {
+        "finite_response_cv": 0.20362637844120748,
+        "score": 55.04709750940244,
+        "cosine": 0.32001658717091885,
+        "raw_sha256": "45ad543f5cc2f0819f7b3f8e836f66aa0afd22fabfd54fb65ff84ebc063d0420",
+        "receipt_sha256": "d4360f21db76b631caaf8e9066ab931f63fc8b4cc1072666239733410478e58a",
+        "initial": {
+          "edit": "c0bab431cfc0530843dc2d27fd78cc535209c751cabe80399a7c43be2ccd3a0a",
+          "parameters": "b26cd5af9b3701ad029db27b90c87546b80c66ad4702acd3440a7e5e78f347ad",
+          "critic": "38b476c4024f7491e39f0d216b191678f2138ffa659ca199cd6ae157b92e3d43",
+          "rng": "d729376d330d6f5857d3eb4c6cba6662c4d34a6daeae9dd0c61e94328ddb9a36"
+        },
+        "training_data": "2d637b91400da6a69e08ef5f2cfa93a47521aace1c2a9f9b7c41e4c2495197c9"
+      },
+      "neutral": {
+        "finite_response_cv": 0.04657484679508058,
+        "score": 47.84365455744639,
+        "cosine": 0.22804856266436793,
+        "raw_sha256": "ca499ae494d79cd77aa7e847ac688d30e06e54fdb49374d5b6dfa980835207a8",
+        "receipt_sha256": "8c97b5b7b4aa5a507170a48b6313f7285cc2d162d5c63174dce60fd658030843",
+        "initial": {
+          "edit": "c0bab431cfc0530843dc2d27fd78cc535209c751cabe80399a7c43be2ccd3a0a",
+          "parameters": "b26cd5af9b3701ad029db27b90c87546b80c66ad4702acd3440a7e5e78f347ad",
+          "critic": "38b476c4024f7491e39f0d216b191678f2138ffa659ca199cd6ae157b92e3d43",
+          "rng": "d729376d330d6f5857d3eb4c6cba6662c4d34a6daeae9dd0c61e94328ddb9a36"
+        },
+        "training_data": "2d637b91400da6a69e08ef5f2cfa93a47521aace1c2a9f9b7c41e4c2495197c9"
+      },
+      "misoriented": {
+        "finite_response_cv": 0.20869459678620375,
+        "score": 53.77449624211411,
+        "cosine": 0.21237980314236943,
+        "raw_sha256": "3c43c2b4e262e467e67b7ad6897add9d56187748e82c03027888bb0c1787ac91",
+        "receipt_sha256": "5c2ee7a3b40db9cc62614401b92a5d96dd028cf3c438575a5cb96f643f38036d",
+        "initial": {
+          "edit": "c0bab431cfc0530843dc2d27fd78cc535209c751cabe80399a7c43be2ccd3a0a",
+          "parameters": "b26cd5af9b3701ad029db27b90c87546b80c66ad4702acd3440a7e5e78f347ad",
+          "critic": "38b476c4024f7491e39f0d216b191678f2138ffa659ca199cd6ae157b92e3d43",
+          "rng": "d729376d330d6f5857d3eb4c6cba6662c4d34a6daeae9dd0c61e94328ddb9a36"
+        },
+        "training_data": "2d637b91400da6a69e08ef5f2cfa93a47521aace1c2a9f9b7c41e4c2495197c9"
+      },
+      "diagonal": {
+        "finite_response_cv": 0.19527811253889174,
+        "score": 54.681561825666066,
+        "cosine": 0.3018552764358612,
+        "raw_sha256": "5835ce978566ee7c63e5325227adb353a8c3d88cc02865c257fb8807bf35c6d5",
+        "receipt_sha256": "5750f0e1cf2f37e45daebba086729d7cff9ee638cd19450f84742fe41d99c74e",
+        "initial": {
+          "edit": "c0bab431cfc0530843dc2d27fd78cc535209c751cabe80399a7c43be2ccd3a0a",
+          "parameters": "b26cd5af9b3701ad029db27b90c87546b80c66ad4702acd3440a7e5e78f347ad",
+          "critic": "38b476c4024f7491e39f0d216b191678f2138ffa659ca199cd6ae157b92e3d43",
+          "rng": "d729376d330d6f5857d3eb4c6cba6662c4d34a6daeae9dd0c61e94328ddb9a36"
+        },
+        "training_data": "2d637b91400da6a69e08ef5f2cfa93a47521aace1c2a9f9b7c41e4c2495197c9"
+      }
+    },
+    "46411": {
+      "identity": {
+        "finite_response_cv": 0.13812734284459544,
+        "score": 34.79503743646511,
+        "cosine": -0.03828605832189874,
+        "raw_sha256": "78acf879d59b77a94bf953582273ca50081e45afb869e1e1b9488e2e37179325",
+        "receipt_sha256": "ae0b3a2b5e575da758939b27a0105bf191be7ee4f189ae971da4993f1b8493ef",
+        "initial": {
+          "edit": "ba0387f7b54b51d9b8e670936b5dab760f72971a09c9a7706519d67813f9970a",
+          "parameters": "5ddf4a16ba32497cee62050e182b8b5de720ecada058a12eef7d8c69bb464623",
+          "critic": "b9e9c787d435e5fe998e837a3c0b19d31abeff28a60e4f8bfc90d3f3c7bc87bb",
+          "rng": "b70ec770355bc7ec285c00f1cd72a1a2b3c9e9cc0135a25223da64452880937e"
+        },
+        "training_data": "34abb558c90b6b2aa80cfac20b3de3581d14f0963165922eb13328e7b9c0c467"
+      },
+      "neutral": {
+        "finite_response_cv": 0.04414031800753817,
+        "score": 26.75148316825497,
+        "cosine": -0.08009655087097024,
+        "raw_sha256": "b043b03b14f0a23e6961657dcdff09286d5780a77e9bb5fbbacedafd21e83143",
+        "receipt_sha256": "c7090adeac64d08d001b310ce43fdacedb9b3fb48f24a8aaa0fbf1d1784ebd66",
+        "initial": {
+          "edit": "ba0387f7b54b51d9b8e670936b5dab760f72971a09c9a7706519d67813f9970a",
+          "parameters": "5ddf4a16ba32497cee62050e182b8b5de720ecada058a12eef7d8c69bb464623",
+          "critic": "b9e9c787d435e5fe998e837a3c0b19d31abeff28a60e4f8bfc90d3f3c7bc87bb",
+          "rng": "b70ec770355bc7ec285c00f1cd72a1a2b3c9e9cc0135a25223da64452880937e"
+        },
+        "training_data": "34abb558c90b6b2aa80cfac20b3de3581d14f0963165922eb13328e7b9c0c467"
+      },
+      "misoriented": {
+        "finite_response_cv": 0.18225745569604554,
+        "score": 29.780933856914203,
+        "cosine": -0.10466085729324916,
+        "raw_sha256": "57d947720b56af6845836334189d77e853ffae3909d1081f31ec4208e6e419e1",
+        "receipt_sha256": "6ecc4da28ce8a660e75a11d7ae34187b85d231ccaa18bba09fd17d35c300edd0",
+        "initial": {
+          "edit": "ba0387f7b54b51d9b8e670936b5dab760f72971a09c9a7706519d67813f9970a",
+          "parameters": "5ddf4a16ba32497cee62050e182b8b5de720ecada058a12eef7d8c69bb464623",
+          "critic": "b9e9c787d435e5fe998e837a3c0b19d31abeff28a60e4f8bfc90d3f3c7bc87bb",
+          "rng": "b70ec770355bc7ec285c00f1cd72a1a2b3c9e9cc0135a25223da64452880937e"
+        },
+        "training_data": "34abb558c90b6b2aa80cfac20b3de3581d14f0963165922eb13328e7b9c0c467"
+      },
+      "diagonal": {
+        "finite_response_cv": 0.11522419938131621,
+        "score": 35.18189004172221,
+        "cosine": -0.06748328058996962,
+        "raw_sha256": "853dafe4a5ddcae5bcae52ea7df0045872791554e6a7b9014aa5344b93cf491d",
+        "receipt_sha256": "b796c64f1494644fffa50aae91e00ba5aee7cb59aefe902befef1b289cec4f86",
+        "initial": {
+          "edit": "ba0387f7b54b51d9b8e670936b5dab760f72971a09c9a7706519d67813f9970a",
+          "parameters": "5ddf4a16ba32497cee62050e182b8b5de720ecada058a12eef7d8c69bb464623",
+          "critic": "b9e9c787d435e5fe998e837a3c0b19d31abeff28a60e4f8bfc90d3f3c7bc87bb",
+          "rng": "b70ec770355bc7ec285c00f1cd72a1a2b3c9e9cc0135a25223da64452880937e"
+        },
+        "training_data": "34abb558c90b6b2aa80cfac20b3de3581d14f0963165922eb13328e7b9c0c467"
+      }
+    }
+  }
+}

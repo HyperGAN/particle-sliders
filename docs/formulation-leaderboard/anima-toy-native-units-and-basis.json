@@ -1,0 +1,1045 @@
+{
+  "preflight": {
+    "verified": true,
+    "seed": 41009,
+    "effect": "quadrant",
+    "cells": {
+      "units-normalized-high": {
+        "plain": "units-baseline",
+        "same_physical_noise": 0.15,
+        "unit_size": 0.03286679407524769,
+        "actual_fake_rms_ratio": 30.425843066534103,
+        "plain_penalty": 3.475084326964861e-07,
+        "normalized_penalty": 4.853083490630183e-10,
+        "plain_direct_field_grad_norm": 0.018617303025773545,
+        "normalized_direct_field_grad_norm": 0.01861730396718193,
+        "plain_direct_physical_grad_norm": 0.018617303025773545,
+        "normalized_direct_physical_grad_norm": 0.5664472149172227
+      },
+      "units-normalized-low": {
+        "plain": "units-noise-only",
+        "same_physical_noise": 0.03286679407524769,
+        "unit_size": 0.03286679407524769,
+        "actual_fake_rms_ratio": 30.42584483546488,
+        "plain_penalty": 4.653257292375201e-06,
+        "normalized_penalty": 5.294299665337121e-09,
+        "plain_direct_field_grad_norm": 0.053646714841522766,
+        "normalized_direct_field_grad_norm": 0.05364672383327567,
+        "plain_direct_physical_grad_norm": 0.053646714841522766,
+        "normalized_direct_physical_grad_norm": 1.6322469331950316
+      }
+    },
+    "archives": {
+      "units-baseline": {
+        "critic.safetensors": "04af676bac634101ea29f4ed8920e8bef44ff6cf3754d9f2a558ce10c6d2f5c4",
+        "raw.engine.json": "4984cfc4efb5963f219be870e7fd1a71cb9fa561b5f2ff40e1333942b9d77630",
+        "raw.safetensors": "31ce11d356d21241fce37ea945748dd6d2daf24a6e8b643e4afac234c1894234",
+        "raw.scoped.json": "37bfd73602b338e9b1101ff294d442bdc56d37f3d87ddf42bc4ec254ec31e517"
+      },
+      "units-normalized-high": {
+        "critic.safetensors": "725f828c6b36bfea2e9d005bacc649752c3d412d27d1ba2626d92fe9dc0fc6bb",
+        "raw.engine.json": "fe0afdbc9e14a259d20d379b3e276d5cfe3a620cfa6ce4b7085990d8d3285d0d",
+        "raw.safetensors": "194d3ee0584a224fbdd212e185aad20238c759abd88e64c787212ade772ffccc",
+        "raw.scoped.json": "7176509f4969d023702634af41ac3fcb09a3c2edcc0a2167b1d8488642b419fe"
+      },
+      "units-noise-only": {
+        "critic.safetensors": "f66586cc15385e0f7707d007b757dba47f9d4d4a663521a8120e341ef41fe04f",
+        "raw.engine.json": "7dede3d7d2aa7539f18fc9cb648893b0b4d6343971e56c252d89f446215034a2",
+        "raw.safetensors": "6759a4d5b262f6f42f7ec64c5bbb59406788b27bf98fb747488430ce9d30cda2",
+        "raw.scoped.json": "ea1a7f4aeed35d0d935562ac6498be719907cd63881c52f980a5116c0576c788"
+      },
+      "units-normalized-low": {
+        "critic.safetensors": "36b8e837fb411ea4d5bcfafac945007d9e1fcf295e8a95288167e38ab66169ac",
+        "raw.engine.json": "b997da9d7272aa02261000c36bd83fb1de9c4595678e3151867ff2416d921ec2",
+        "raw.safetensors": "525773a4aa27276ef6df71c5eae48cc9e9b710330c795c04697a2e634e79b995",
+        "raw.scoped.json": "ebc4687a99692787e61d4583de9f57327a2c151ea7a388baa0e787e009f2387f"
+      },
+      "units-shuffled-low": {
+        "critic.safetensors": "7c19e2180523fc9d0ac2c475b3d7df3f7ebae008247ba198f5d0cb82a6230ae0",
+        "raw.engine.json": "210164ba4bd7ef4a9355dd629a7750363b5e924bea6d838a60cb59573e9f0f1e",
+        "raw.safetensors": "1e9639bd5a4fdb9bfdff82ed2cfec110f9566ff731d73e6b20854c2b4f26ff4c",
+        "raw.scoped.json": "7696a12c2cb0393139495d7ee2850707a603e682bee4d36c815bee63454cc0c4"
+      }
+    }
+  },
+  "large_units_gate": {
+    "passed": true,
+    "criteria": {
+      "physical_field": true,
+      "physical_logits": true,
+      "logit_dominant": true,
+      "better_displacement": true,
+      "finite_penalty": true
+    },
+    "scope": "single-step diagnostic",
+    "seed": 41009,
+    "data_sha256": "4656bf36013b3aa370f0f0f37e25f32bdfe40156efb9c777d55ff735be2d9537",
+    "equivalence": {
+      "max_field_abs_error": 1.1920928955078125e-07,
+      "max_logit_abs_error": 7.450580596923828e-09,
+      "normalized_to_plain_sample_norm": 0.09999999551684823,
+      "comparison_unit": 10.0
+    },
+    "physical_noise": 0.15,
+    "rows": {
+      "units-baseline": {
+        "tick": 1,
+        "field": {
+          "total_norm": 0.01971098570079557,
+          "logit_norm": 0.003540861832463471,
+          "direct_norm": 0.018617303025773545,
+          "logit_over_total": 0.17963900366081417,
+          "direct_over_total": 0.9445140546686164,
+          "direct_norm_share": 0.840200582714448,
+          "total_toward_projection": 0.0017427681127719732,
+          "logit_toward_projection": 0.0013022435052494788,
+          "direct_toward_projection": 0.0004405246075224944,
+          "logit_direct_cosine": 0.22285121689594867,
+          "logit_total_cosine": 0.390125110119042,
+          "total_teaching_cosine": 0.0884160812262997,
+          "logit_teaching_cosine": 0.3677758599079461,
+          "direct_teaching_cosine": 0.023662106531361606
+        },
+        "loss": 0.8116156458854675,
+        "fake_logit_coefficient": [
+          -0.25009822845458984,
+          -0.25018110871315
+        ],
+        "mask": {
+          "total_norm": 0.0,
+          "logit_norm": 0.0,
+          "direct_norm": 0.0,
+          "logit_over_total": null,
+          "direct_over_total": null,
+          "direct_norm_share": null,
+          "total_toward_projection": null,
+          "logit_toward_projection": null,
+          "direct_toward_projection": null,
+          "logit_direct_cosine": null,
+          "logit_total_cosine": null,
+          "total_teaching_cosine": null,
+          "logit_teaching_cosine": null,
+          "direct_teaching_cosine": null,
+          "update_norm": 0.0,
+          "update_descent_cosine": null,
+          "update_error_direction_cosine": null
+        },
+        "displacement": {
+          "total_norm": 0.0020922455260956744,
+          "logit_norm": 0.0005105549538889772,
+          "direct_norm": 0.0016274458075773717,
+          "logit_over_total": 0.24402248566004606,
+          "direct_over_total": 0.7778464751287282,
+          "direct_norm_share": 0.761199825981908,
+          "total_toward_projection": 0.001616204014722214,
+          "logit_toward_projection": 0.00042778576146016085,
+          "direct_toward_projection": 0.0011884182532620532,
+          "logit_direct_cosine": 0.8835264209851984,
+          "logit_total_cosine": 0.9312703979064834,
+          "total_teaching_cosine": 0.7724733997821956,
+          "logit_teaching_cosine": 0.8378838716609242,
+          "direct_teaching_cosine": 0.7302352236423416,
+          "update_norm": 0.0014999667406273322,
+          "update_descent_cosine": 0.74687726273167,
+          "update_error_direction_cosine": 0.522878426647739
+        }
+      },
+      "units-large": {
+        "tick": 1,
+        "field": {
+          "total_norm": 0.042698290040984375,
+          "logit_norm": 0.03435613262566066,
+          "direct_norm": 0.018617300870048877,
+          "logit_over_total": 0.8046254918565494,
+          "direct_over_total": 0.4360198230931233,
+          "direct_norm_share": 0.3514459917263385,
+          "total_toward_projection": 0.01309987158567744,
+          "logit_toward_projection": 0.012659343779572164,
+          "direct_toward_projection": 0.0004405278061052747,
+          "logit_direct_cosine": 0.23154134165713733,
+          "logit_total_cosine": 0.9055821066846389,
+          "total_teaching_cosine": 0.30680084783496947,
+          "logit_teaching_cosine": 0.36847406305903235,
+          "direct_teaching_cosine": 0.023662281078240862
+        },
+        "loss": 0.7054784297943115,
+        "fake_logit_coefficient": [
+          -0.25009554624557495,
+          -0.25017449259757996
+        ],
+        "mask": {
+          "total_norm": 0.0,
+          "logit_norm": 0.0,
+          "direct_norm": 0.0,
+          "logit_over_total": null,
+          "direct_over_total": null,
+          "direct_norm_share": null,
+          "total_toward_projection": null,
+          "logit_toward_projection": null,
+          "direct_toward_projection": null,
+          "logit_direct_cosine": null,
+          "logit_total_cosine": null,
+          "total_teaching_cosine": null,
+          "logit_teaching_cosine": null,
+          "direct_teaching_cosine": null,
+          "update_norm": 0.0,
+          "update_descent_cosine": null,
+          "update_error_direction_cosine": null
+        },
+        "displacement": {
+          "total_norm": 0.000654398318864786,
+          "logit_norm": 0.0005056354978627384,
+          "direct_norm": 0.0001628050866597217,
+          "logit_over_total": 0.7726723667931894,
+          "direct_over_total": 0.2487859182495257,
+          "direct_norm_share": 0.2435595480427495,
+          "total_toward_projection": 0.0005427196492099292,
+          "logit_toward_projection": 0.00042402355957478103,
+          "direct_toward_projection": 0.00011869608963514816,
+          "logit_direct_cosine": 0.8871741478517567,
+          "logit_total_cosine": 0.9933888018137291,
+          "total_teaching_cosine": 0.8293414478072151,
+          "logit_teaching_cosine": 0.8385953149394744,
+          "direct_teaching_cosine": 0.7290686800421318,
+          "update_norm": 0.0014999667402917285,
+          "update_descent_cosine": 0.7268000945272987,
+          "update_error_direction_cosine": 0.5994882829025371
+        }
+      }
+    },
+    "receipts": {
+      "units-baseline": "d2b6140c50b87aae87157672f7ff0a84e955f5c6c2b7205c4fcdcb3fdb1b81ce",
+      "units-large": "6f81fde8a6cca36563387b3f056491398b70d3466318211f36df552e0faa1d06"
+    },
+    "penalties": {
+      "units-baseline": 3.475084326964861e-07,
+      "units-large": 3.4739950933726504e-05
+    }
+  },
+  "matched_observer_parity": {
+    "small_units": {
+      "exact": true,
+      "score": 0.7081687023466777,
+      "tensors": {
+        "raw.safetensors": 30,
+        "critic.safetensors": 11
+      },
+      "archive_plain": {
+        "critic.safetensors": "b3945865f9a89cda1fba0f34a88e556b33da60e4bde6640a0fe19d3d65f834b7",
+        "raw.engine.json": "fe0afdbc9e14a259d20d379b3e276d5cfe3a620cfa6ce4b7085990d8d3285d0d",
+        "raw.safetensors": "194d3ee0584a224fbdd212e185aad20238c759abd88e64c787212ade772ffccc",
+        "raw.scoped.json": "7176509f4969d023702634af41ac3fcb09a3c2edcc0a2167b1d8488642b419fe"
+      },
+      "archive_instrumented": {
+        "critic.safetensors": "725f828c6b36bfea2e9d005bacc649752c3d412d27d1ba2626d92fe9dc0fc6bb",
+        "raw.engine.json": "fe0afdbc9e14a259d20d379b3e276d5cfe3a620cfa6ce4b7085990d8d3285d0d",
+        "raw.safetensors": "194d3ee0584a224fbdd212e185aad20238c759abd88e64c787212ade772ffccc",
+        "raw.scoped.json": "7176509f4969d023702634af41ac3fcb09a3c2edcc0a2167b1d8488642b419fe"
+      }
+    },
+    "large_units": {
+      "exact": true,
+      "score": 0.6404157189072212,
+      "tensors": {
+        "raw.safetensors": 30,
+        "critic.safetensors": 11
+      },
+      "archive_plain": {
+        "critic.safetensors": "9b646e5b9b3d5bb9814c232e3e31131bdd53289b34acb453ed7d47235467d3dc",
+        "raw.engine.json": "aab521bde8351e5be4ddae75f90cf26ebd5b16f86acd198405c1155862308ee5",
+        "raw.safetensors": "122a53e702396c206e7a14c9d3b9357f27bf6bf48318e7f7b354e3822438eb2d",
+        "raw.scoped.json": "92e9200d76b957cabc8b1ccb0f75df6bfdfcc53d6791cdd6fea0774bee3d2a4b"
+      },
+      "archive_instrumented": {
+        "critic.safetensors": "a23021e5c177c99e74c5e1267c50b99843fadccf6b1e7180b391da406ca3cd8a",
+        "raw.engine.json": "aab521bde8351e5be4ddae75f90cf26ebd5b16f86acd198405c1155862308ee5",
+        "raw.safetensors": "122a53e702396c206e7a14c9d3b9357f27bf6bf48318e7f7b354e3822438eb2d",
+        "raw.scoped.json": "92e9200d76b957cabc8b1ccb0f75df6bfdfcc53d6791cdd6fea0774bee3d2a4b"
+      }
+    }
+  },
+  "spatial_basis": {
+    "diagnostic": true,
+    "eligible_to_train": true,
+    "rows": [
+      {
+        "seed": 53113,
+        "effect": "constant",
+        "rows": [
+          {
+            "per_site": 8.38796538124849,
+            "tied": 4.282687785515389,
+            "total": 11.275524548697149,
+            "jacobian_norm": 1.2020840900976746
+          },
+          {
+            "per_site": 8.22743441743212,
+            "tied": 4.273178752800381,
+            "total": 11.000924903253647,
+            "jacobian_norm": 1.189050568125061
+          },
+          {
+            "per_site": 7.22262311732884,
+            "tied": 3.838748472149456,
+            "total": 9.864114374571045,
+            "jacobian_norm": 1.1521163272996366
+          },
+          {
+            "per_site": 6.373238991483525,
+            "tied": 3.297695693425148,
+            "total": 8.627604539762615,
+            "jacobian_norm": 1.091658106800925
+          },
+          {
+            "per_site": 8.38796538124849,
+            "tied": 4.282687785515389,
+            "total": 11.275524548697149,
+            "jacobian_norm": 1.2020840900976746
+          },
+          {
+            "per_site": 8.095362066528057,
+            "tied": 4.252565826318762,
+            "total": 11.00878256697456,
+            "jacobian_norm": 1.189425007602654
+          },
+          {
+            "per_site": 7.427060556952056,
+            "tied": 3.8565747330301683,
+            "total": 9.93104829864933,
+            "jacobian_norm": 1.1464887407649382
+          },
+          {
+            "per_site": 6.35147254132519,
+            "tied": 3.228046155345481,
+            "total": 8.621082553059068,
+            "jacobian_norm": 1.0891022438931905
+          }
+        ],
+        "energy_capture": 0.7410503545141132,
+        "tied_capture": 0.3837060995805929,
+        "jacobian_nonzero_in_all_rows": true
+      },
+      {
+        "seed": 53113,
+        "effect": "context",
+        "rows": [
+          {
+            "per_site": 7.240792054733527,
+            "tied": 3.522891239281476,
+            "total": 9.901116771372287,
+            "jacobian_norm": 1.2020840900976746
+          },
+          {
+            "per_site": 7.170991716484987,
+            "tied": 3.6376586774067223,
+            "total": 9.523566918929806,
+            "jacobian_norm": 1.189050568125061
+          },
+          {
+            "per_site": 6.204127242522448,
+            "tied": 3.1998296828508224,
+            "total": 8.526068538301253,
+            "jacobian_norm": 1.1521163272996366
+          },
+          {
+            "per_site": 5.454317431118782,
+            "tied": 2.777771583853358,
+            "total": 7.433011996036097,
+            "jacobian_norm": 1.091658106800925
+          },
+          {
+            "per_site": 7.240792054733527,
+            "tied": 3.522891239281476,
+            "total": 9.901116771372287,
+            "jacobian_norm": 1.2020840900976746
+          },
+          {
+            "per_site": 7.041593337183849,
+            "tied": 3.618300260603688,
+            "total": 9.486702320343777,
+            "jacobian_norm": 1.196695721260658
+          },
+          {
+            "per_site": 6.264396720413832,
+            "tied": 3.2997619017826487,
+            "total": 8.516561397978277,
+            "jacobian_norm": 1.1496478729873314
+          },
+          {
+            "per_site": 5.41395505992765,
+            "tied": 2.7492246266298883,
+            "total": 7.450105468559499,
+            "jacobian_norm": 1.0871280555113387
+          }
+        ],
+        "energy_capture": 0.735542164000281,
+        "tied_capture": 0.372193673770815,
+        "jacobian_nonzero_in_all_rows": true
+      },
+      {
+        "seed": 53113,
+        "effect": "quadrant",
+        "rows": [
+          {
+            "per_site": 6.909050812764924,
+            "tied": 1.330096492427363,
+            "total": 9.416423279521975,
+            "jacobian_norm": 1.2020840900976746
+          },
+          {
+            "per_site": 6.866885159390764,
+            "tied": 1.2719477393439438,
+            "total": 9.267776813775985,
+            "jacobian_norm": 1.189050568125061
+          },
+          {
+            "per_site": 6.0090863907074965,
+            "tied": 1.1271760600665492,
+            "total": 8.441191730999368,
+            "jacobian_norm": 1.1521163272996366
+          },
+          {
+            "per_site": 5.371517691269062,
+            "tied": 0.988223674361918,
+            "total": 7.380994441409719,
+            "jacobian_norm": 1.091658106800925
+          },
+          {
+            "per_site": 6.909050812764924,
+            "tied": 1.330096492427363,
+            "total": 9.416423279521975,
+            "jacobian_norm": 1.2020840900976746
+          },
+          {
+            "per_site": 6.890740164935885,
+            "tied": 1.266626111660927,
+            "total": 9.294922663473766,
+            "jacobian_norm": 1.1896155796463725
+          },
+          {
+            "per_site": 6.220625713843461,
+            "tied": 1.1396001973536638,
+            "total": 8.299190621305693,
+            "jacobian_norm": 1.1510565419971786
+          },
+          {
+            "per_site": 5.420274215106438,
+            "tied": 0.9791765117547508,
+            "total": 7.297663830633834,
+            "jacobian_norm": 1.0903587656537712
+          }
+        ],
+        "energy_capture": 0.7352689802570802,
+        "tied_capture": 0.13707767113264574,
+        "jacobian_nonzero_in_all_rows": true
+      },
+      {
+        "seed": 53201,
+        "effect": "constant",
+        "rows": [
+          {
+            "per_site": 2.2306464476699657,
+            "tied": 0.8706678121503024,
+            "total": 3.3105479945245406,
+            "jacobian_norm": 0.8300508828880698
+          },
+          {
+            "per_site": 2.59085829549898,
+            "tied": 1.120139257202865,
+            "total": 3.70803555713411,
+            "jacobian_norm": 0.8608938545111432
+          },
+          {
+            "per_site": 2.7501293728049547,
+            "tied": 1.165840779950272,
+            "total": 3.8568710755160396,
+            "jacobian_norm": 0.8519046697140079
+          },
+          {
+            "per_site": 2.696863764739937,
+            "tied": 1.2139136385645029,
+            "total": 3.8450608919422393,
+            "jacobian_norm": 0.8442407312097061
+          },
+          {
+            "per_site": 2.2306464476699657,
+            "tied": 0.8706678121503024,
+            "total": 3.3105479945245406,
+            "jacobian_norm": 0.8300508828880698
+          },
+          {
+            "per_site": 2.540707701779062,
+            "tied": 1.0705332889926467,
+            "total": 3.7494198301508277,
+            "jacobian_norm": 0.8541836892365385
+          },
+          {
+            "per_site": 2.6664587161921256,
+            "tied": 1.1644378826930344,
+            "total": 3.8611986018813695,
+            "jacobian_norm": 0.8595160360236899
+          },
+          {
+            "per_site": 2.6849553062449862,
+            "tied": 1.20853962819077,
+            "total": 3.869259686280774,
+            "jacobian_norm": 0.8498398811546645
+          }
+        ],
+        "energy_capture": 0.6909730738825466,
+        "tied_capture": 0.2942888169481811,
+        "jacobian_nonzero_in_all_rows": true
+      },
+      {
+        "seed": 53201,
+        "effect": "context",
+        "rows": [
+          {
+            "per_site": 2.4999851057517457,
+            "tied": 0.9862542601383641,
+            "total": 3.670342402147071,
+            "jacobian_norm": 0.8300508828880698
+          },
+          {
+            "per_site": 2.9579528165552316,
+            "tied": 1.292226980479554,
+            "total": 4.183986837323403,
+            "jacobian_norm": 0.8608938545111432
+          },
+          {
+            "per_site": 3.1678229845187444,
+            "tied": 1.3543402774524012,
+            "total": 4.3950435179169745,
+            "jacobian_norm": 0.8519046697140079
+          },
+          {
+            "per_site": 2.998748086004293,
+            "tied": 1.3466232228203574,
+            "total": 4.34430570511534,
+            "jacobian_norm": 0.8442407312097061
+          },
+          {
+            "per_site": 2.4999851057517457,
+            "tied": 0.9862542601383641,
+            "total": 3.670342402147071,
+            "jacobian_norm": 0.8300508828880698
+          },
+          {
+            "per_site": 2.9416570493523357,
+            "tied": 1.2928881783781987,
+            "total": 4.187546104835192,
+            "jacobian_norm": 0.8555888215422217
+          },
+          {
+            "per_site": 3.1150307014441534,
+            "tied": 1.3116142562964062,
+            "total": 4.433032098016213,
+            "jacobian_norm": 0.8532335737597638
+          },
+          {
+            "per_site": 3.038736809938663,
+            "tied": 1.325671889894604,
+            "total": 4.333552016547131,
+            "jacobian_norm": 0.8446398943136252
+          }
+        ],
+        "energy_capture": 0.6990129763864941,
+        "tied_capture": 0.2979056028904126,
+        "jacobian_nonzero_in_all_rows": true
+      },
+      {
+        "seed": 53201,
+        "effect": "quadrant",
+        "rows": [
+          {
+            "per_site": 3.1235813143720486,
+            "tied": 0.7870206774435482,
+            "total": 4.508701590546789,
+            "jacobian_norm": 0.8300508828880698
+          },
+          {
+            "per_site": 3.5011753663168186,
+            "tied": 0.8760013403079394,
+            "total": 4.975493295812811,
+            "jacobian_norm": 0.8608938545111432
+          },
+          {
+            "per_site": 3.962332651913683,
+            "tied": 0.9562640617050939,
+            "total": 5.33735513041457,
+            "jacobian_norm": 0.8519046697140079
+          },
+          {
+            "per_site": 3.764737909517321,
+            "tied": 0.8539315915229492,
+            "total": 5.280867220560431,
+            "jacobian_norm": 0.8442407312097061
+          },
+          {
+            "per_site": 3.1235813143720486,
+            "tied": 0.7870206774435482,
+            "total": 4.508701590546789,
+            "jacobian_norm": 0.8300508828880698
+          },
+          {
+            "per_site": 3.6418038664148122,
+            "tied": 1.0354241153493327,
+            "total": 5.174663797897097,
+            "jacobian_norm": 0.8554127108997274
+          },
+          {
+            "per_site": 3.974991453281035,
+            "tied": 1.0012166691366917,
+            "total": 5.595841722205862,
+            "jacobian_norm": 0.8497031547789823
+          },
+          {
+            "per_site": 4.341550339552095,
+            "tied": 1.178700357295647,
+            "total": 5.8319573007075505,
+            "jacobian_norm": 0.8451049323409454
+          }
+        ],
+        "energy_capture": 0.7141760807550216,
+        "tied_capture": 0.18138630983172563,
+        "jacobian_nonzero_in_all_rows": true
+      }
+    ],
+    "solved": false,
+    "promoted": null
+  },
+  "studies": {
+    "cycle-response-units": {
+      "protocol": {
+        "primary": "located-effect-transition-v2",
+        "arms": {
+          "units-baseline": [
+            "units-baseline",
+            448
+          ],
+          "units-normalized-high": [
+            "units-normalized-high",
+            448
+          ],
+          "units-noise-only": [
+            "units-noise-only",
+            448
+          ],
+          "units-normalized-low": [
+            "units-normalized-low",
+            448
+          ],
+          "units-shuffled-low": [
+            "units-shuffled-low",
+            448
+          ],
+          "units-shuffled-high": [
+            "units-shuffled-high",
+            448
+          ]
+        },
+        "dev": [
+          41009,
+          41017
+        ],
+        "fresh": [
+          51113,
+          51217,
+          51329,
+          51437,
+          51539
+        ],
+        "effects": [
+          "quadrant",
+          "context",
+          "constant"
+        ],
+        "shams": "1d636737b5c29525db39270c3eb015972049b586345fd0aeb3833955a07c6de7",
+        "preflight_sha256": "134dc7b5686b72b6232dda29cf7a854eecb1575f4120eee814217fc256c9adfc",
+        "neon": "9e466aa131a48156bfc1464a8b38be1bee117613df7ac5bee71edc1ec4d34679",
+        "controls": "Five initial cells; high-noise shuffled arm opens when its aligned arm beats its matched plain-unit control by the specified margin.",
+        "preflight": "At matching physical noise, max absolute native candidate and initial critic logit difference <1e-6 and sample norm ratio 1/training RMS.",
+        "selection": "Both new development seeds: +10 mean and +15 quadrant over matched plain units, +10 quadrant over matched shuffled sites, quadrant in-region energy >=.50. Fresh mean >=95 and >=4 wins per matched control.",
+        "source": {
+          "research/paired-transfer/response_unit_screen.py": "b3b7b40ef8be775c145f7ffb3f9d45a41d9efb8c724c461ccf947097aa3cd191",
+          "research/paired-transfer/response_unit_preflight.py": "3cc78cc8d44bb6fdc10e225beb211ec45b36c3b1be71daacdcf9e46b7717f67b",
+          "research/paired-transfer/response_units.py": "1e42445b0a947fd76296c93f0c30ec6908cb4286c25a6d405e4acdf10308bb1e",
+          "research/paired-transfer/effect_trials.py": "821e0439adc851f65cb527b072196f0e6e88a29ac8e18132bf704e78432161d0",
+          "research/paired-transfer/toy.py": "17f6a3a7f7b4336a7588281a45523d3a89b39f36270059b3ff2e26e179293f70",
+          "research/paired-transfer/located_score.py": "f0e3007c3f56ec364fc25ba88c343ca514b3cb5323c59b3aeb6f7be1fa44b9b3",
+          "research/paired-transfer/located_archive.py": "0abe13d99357fab08f05aa8095498c51af83618e0701fd8b9013b5e973bace61",
+          "research/paired-transfer/reachability_screen.py": "2483cc7866d9a425873779624e84fe3d2c164727284e2dd8bcccd86aba7d08a2",
+          "lumen_studio/edit_coordinate_critic.py": "b9421272e8eac764db765889c0f3fd87a8281687efc8d024c44c31110b256324",
+          "lumen_studio_scoped/training.py": "25d6301abd9339c004299ae1807c571cbd03ba5b2140ca1a031e75e6f0e3eb95",
+          "lumen_studio/shared_displacement.py": "aacfbcb9bde507d5f61e87e56f812e5f9759cdff708d261f8306ac954ef6145f"
+        }
+      },
+      "neon": {
+        "model": "google/gemini-4-neon",
+        "question_sha256": "acdfdcfe1f3dce55dddebcee396dac2274a3b9e155bc8c6dbc747dcadda4e963",
+        "request_id": "chatcmpl-1eb2e544-2441-4938-b45b-d112357b00e5",
+        "reported_model": "google/gemini-4-neon",
+        "finish_reason": "stop",
+        "answer_sha256": "9e466aa131a48156bfc1464a8b38be1bee117613df7ac5bee71edc1ec4d34679"
+      }
+    },
+    "cycle-large-response-units": {
+      "protocol": {
+        "primary": "located-effect-transition-v2",
+        "dev": [
+          41009,
+          41017
+        ],
+        "fresh": [
+          52103,
+          52223,
+          52321,
+          52433,
+          52541
+        ],
+        "neon": "f569bb7378a3a61bc1881a489837569b15d9fad8e953930e68279395f9953ccd",
+        "stage0": "Same physical .15, rs10 vs exactly reused rs1 CPU, step 1. Candidate/logit equivalence <1e-6/<1e-7, logit over total >=.60, actual displacement error cosine above the reference, finite D penalty <10000.",
+        "stage1": "Only after all one-step checks. On both dev seeds at 448, quadrant score >=5 above same-unit site shuffle and above original unit baseline; field logit/total >=.50 at ticks 64/224/448. Then all three effects and five fresh seeds, >=95 and >=4/5 wins over matching controls.",
+        "source": {
+          "research/paired-transfer/effect_trials.py": "1cd97e8920fbbd6f74a681b7aef54e82218effb935cffe3dbb97ad5f8bb357cb",
+          "research/paired-transfer/large_unit_gate.py": "e59425ea91241e704a82db9e6b1d1c8852425f826283899e307c13d3291a523d",
+          "research/paired-transfer/response_units.py": "75c01e35cfc00ed96e8f41ea3a22da528c4c36f57ec630d3d43aef677a48f113",
+          "research/paired-transfer/stock_loss_paths.py": "4f39d460f720fe197bf5ad8b57f4bc1259431d9ebd8ae1c27be8478b48955395",
+          "research/paired-transfer/located_score.py": "f0e3007c3f56ec364fc25ba88c343ca514b3cb5323c59b3aeb6f7be1fa44b9b3"
+        }
+      },
+      "neon": {
+        "model": "google/gemini-4-neon",
+        "question_sha256": "46c93e610fead8ef654a72e002498cc54803bd4674f470582377763a0e96caa5",
+        "request_id": "chatcmpl-c2582794-0b54-497d-a089-3900f46212bb",
+        "reported_model": "google/gemini-4-neon",
+        "finish_reason": "stop",
+        "answer_sha256": "f569bb7378a3a61bc1881a489837569b15d9fad8e953930e68279395f9953ccd"
+      }
+    },
+    "cycle-spatial-basis": {
+      "protocol": {
+        "seeds": [
+          53113,
+          53201
+        ],
+        "effects": [
+          "constant",
+          "context",
+          "quadrant"
+        ],
+        "split": "64 calibration scenes only; 8 rows per scene",
+        "basis_seed": 12791,
+        "count": 4,
+        "dose": 0.5,
+        "neon": "d92e57b5c230bc26a9d3bfbcd1583786c9aaf6cd118d93476ddd6472e0752658",
+        "gate": "All two development backbones \u00d7 three effects capture >=25% residual energy using independent per-site least squares, and nonzero Jacobian norm for every native trajectory/timestep stratum.",
+        "source": {
+          "tangent_preflight.py": "b8450c5c63a896e8c8b8f1f72c89718fcf141c225e623886d8b221127c1095c0",
+          "tangent_basis.py": "5ccd5eaf14ca6670f9327b1ce82f2f0fd2c2a769b78008f2a5769fae158509ef",
+          "effect_trials.py": "2aac7c8c53b9dfd2a023d0c22a3f8e547dab537ffec08da7d7ee39dbdac4d84e",
+          "toy.py": "17f6a3a7f7b4336a7588281a45523d3a89b39f36270059b3ff2e26e179293f70"
+        }
+      },
+      "neon": {
+        "model": "google/gemini-4-neon",
+        "question_sha256": "b32a409e03368c31e828ac3c39a03144bd2382822f2eaa420eaf5fe5a0ef7e8e",
+        "request_id": "chatcmpl-b93526e1-ea23-47fa-b165-e48a21f44e4a",
+        "reported_model": "google/gemini-4-neon",
+        "finish_reason": "stop",
+        "answer_sha256": "d92e57b5c230bc26a9d3bfbcd1583786c9aaf6cd118d93476ddd6472e0752658"
+      }
+    }
+  },
+  "stock_first_updates": {
+    "units-normalized-high": {
+      "seed": 41009,
+      "data_sha256": "4656bf36013b3aa370f0f0f37e25f32bdfe40156efb9c777d55ff735be2d9537",
+      "response_units": {
+        "critic": "edit-quadratic",
+        "response_scale": 0.03286679407524769,
+        "sigma": 4.563876831326439,
+        "physical_noise": 0.15,
+        "training_edit_rms": 0.03286679407524769,
+        "equivalence": {
+          "max_field_abs_error": 1.1920928955078125e-07,
+          "max_logit_abs_error": 9.313225746154785e-09,
+          "normalized_to_plain_sample_norm": 30.425841317228898
+        },
+        "trace": [
+          {
+            "tick": 1,
+            "g_fake_rms": 4.864375135113373,
+            "d_penalty": 4.853083490630183e-10,
+            "g_adv": 4.281206130981445,
+            "generator_gradient_norm": 0.050235603004693985,
+            "training_edit_support_energy": null
+          }
+        ]
+      },
+      "loss_paths": [
+        {
+          "tick": 1,
+          "field": {
+            "total_norm": 0.018643581263322766,
+            "logit_norm": 0.00011641337982349529,
+            "direct_norm": 0.01861730396718193,
+            "logit_over_total": 0.006244153319003874,
+            "direct_over_total": 0.9985905446078361,
+            "direct_norm_share": 0.9937858900256065,
+            "total_toward_projection": 0.00048333960458125886,
+            "logit_toward_projection": 4.2814607647046037e-05,
+            "direct_toward_projection": 0.00044052499693421283,
+            "logit_direct_cosine": 0.22275683575565514,
+            "logit_total_cosine": 0.22868702325136187,
+            "total_teaching_cosine": 0.02592525533343347,
+            "logit_teaching_cosine": 0.3677808144730535,
+            "direct_teaching_cosine": 0.023662126251510863
+          },
+          "loss": 4.281206130981445,
+          "fake_logit_coefficient": [
+            -0.2500982880592346,
+            -0.2501811683177948
+          ],
+          "mask": {
+            "total_norm": 0.0,
+            "logit_norm": 0.0,
+            "direct_norm": 0.0,
+            "logit_over_total": null,
+            "direct_over_total": null,
+            "direct_norm_share": null,
+            "total_toward_projection": null,
+            "logit_toward_projection": null,
+            "direct_toward_projection": null,
+            "logit_direct_cosine": null,
+            "logit_total_cosine": null,
+            "total_teaching_cosine": null,
+            "logit_teaching_cosine": null,
+            "direct_teaching_cosine": null,
+            "update_norm": 0.0,
+            "update_descent_cosine": null,
+            "update_error_direction_cosine": null
+          },
+          "displacement": {
+            "total_norm": 0.05002736901666541,
+            "logit_norm": 0.0005105300365126081,
+            "direct_norm": 0.0495756414231043,
+            "logit_over_total": 0.01020501470590103,
+            "direct_over_total": 0.9909703907592936,
+            "direct_norm_share": 0.9898069662416854,
+            "total_toward_projection": 0.03658076163404722,
+            "logit_toward_projection": 0.00042739387547744535,
+            "direct_toward_projection": 0.03615336775856978,
+            "logit_direct_cosine": 0.8837029888336927,
+            "logit_total_cosine": 0.8859285108655811,
+            "total_teaching_cosine": 0.7312149799814823,
+            "logit_teaching_cosine": 0.8371571600310541,
+            "direct_teaching_cosine": 0.7292566817243602,
+            "update_norm": 0.0014999667874835442,
+            "update_descent_cosine": 0.7619383931730034,
+            "update_error_direction_cosine": 0.46991144708584176
+          }
+        }
+      ],
+      "archive": {
+        "critic.safetensors": "725f828c6b36bfea2e9d005bacc649752c3d412d27d1ba2626d92fe9dc0fc6bb",
+        "raw.engine.json": "fe0afdbc9e14a259d20d379b3e276d5cfe3a620cfa6ce4b7085990d8d3285d0d",
+        "raw.safetensors": "194d3ee0584a224fbdd212e185aad20238c759abd88e64c787212ade772ffccc",
+        "raw.scoped.json": "7176509f4969d023702634af41ac3fcb09a3c2edcc0a2167b1d8488642b419fe"
+      }
+    },
+    "units-baseline": {
+      "seed": 41009,
+      "data_sha256": "4656bf36013b3aa370f0f0f37e25f32bdfe40156efb9c777d55ff735be2d9537",
+      "response_units": {
+        "critic": "edit-quadratic",
+        "response_scale": 1.0,
+        "sigma": 0.15,
+        "physical_noise": 0.15,
+        "training_edit_rms": 0.03286679407524769,
+        "equivalence": {
+          "max_field_abs_error": 1.1920928955078125e-07,
+          "max_logit_abs_error": 9.313225746154785e-09,
+          "normalized_to_plain_sample_norm": 30.425841317228898
+        },
+        "trace": [
+          {
+            "tick": 1,
+            "g_fake_rms": 0.1598764288790992,
+            "d_penalty": 3.475084326964861e-07,
+            "g_adv": 0.8116156458854675,
+            "generator_gradient_norm": 0.002105042338371277,
+            "training_edit_support_energy": null
+          }
+        ]
+      },
+      "loss_paths": [
+        {
+          "tick": 1,
+          "field": {
+            "total_norm": 0.01971098570079557,
+            "logit_norm": 0.003540861832463471,
+            "direct_norm": 0.018617303025773545,
+            "logit_over_total": 0.17963900366081417,
+            "direct_over_total": 0.9445140546686164,
+            "direct_norm_share": 0.840200582714448,
+            "total_toward_projection": 0.0017427681127719732,
+            "logit_toward_projection": 0.0013022435052494788,
+            "direct_toward_projection": 0.0004405246075224944,
+            "logit_direct_cosine": 0.22285121689594867,
+            "logit_total_cosine": 0.390125110119042,
+            "total_teaching_cosine": 0.0884160812262997,
+            "logit_teaching_cosine": 0.3677758599079461,
+            "direct_teaching_cosine": 0.023662106531361606
+          },
+          "loss": 0.8116156458854675,
+          "fake_logit_coefficient": [
+            -0.25009822845458984,
+            -0.25018110871315
+          ],
+          "mask": {
+            "total_norm": 0.0,
+            "logit_norm": 0.0,
+            "direct_norm": 0.0,
+            "logit_over_total": null,
+            "direct_over_total": null,
+            "direct_norm_share": null,
+            "total_toward_projection": null,
+            "logit_toward_projection": null,
+            "direct_toward_projection": null,
+            "logit_direct_cosine": null,
+            "logit_total_cosine": null,
+            "total_teaching_cosine": null,
+            "logit_teaching_cosine": null,
+            "direct_teaching_cosine": null,
+            "update_norm": 0.0,
+            "update_descent_cosine": null,
+            "update_error_direction_cosine": null
+          },
+          "displacement": {
+            "total_norm": 0.0020922455260956744,
+            "logit_norm": 0.0005105549538889772,
+            "direct_norm": 0.0016274458075773717,
+            "logit_over_total": 0.24402248566004606,
+            "direct_over_total": 0.7778464751287282,
+            "direct_norm_share": 0.761199825981908,
+            "total_toward_projection": 0.001616204014722214,
+            "logit_toward_projection": 0.00042778576146016085,
+            "direct_toward_projection": 0.0011884182532620532,
+            "logit_direct_cosine": 0.8835264209851984,
+            "logit_total_cosine": 0.9312703979064834,
+            "total_teaching_cosine": 0.7724733997821956,
+            "logit_teaching_cosine": 0.8378838716609242,
+            "direct_teaching_cosine": 0.7302352236423416,
+            "update_norm": 0.0014999667406273322,
+            "update_descent_cosine": 0.74687726273167,
+            "update_error_direction_cosine": 0.522878426647739
+          }
+        }
+      ],
+      "archive": {
+        "critic.safetensors": "04af676bac634101ea29f4ed8920e8bef44ff6cf3754d9f2a558ce10c6d2f5c4",
+        "raw.engine.json": "4984cfc4efb5963f219be870e7fd1a71cb9fa561b5f2ff40e1333942b9d77630",
+        "raw.safetensors": "31ce11d356d21241fce37ea945748dd6d2daf24a6e8b643e4afac234c1894234",
+        "raw.scoped.json": "37bfd73602b338e9b1101ff294d442bdc56d37f3d87ddf42bc4ec254ec31e517"
+      }
+    },
+    "units-large": {
+      "seed": 41009,
+      "data_sha256": "4656bf36013b3aa370f0f0f37e25f32bdfe40156efb9c777d55ff735be2d9537",
+      "response_units": {
+        "critic": "edit-quadratic",
+        "response_scale": 10.0,
+        "sigma": 0.015,
+        "physical_noise": 0.15,
+        "training_edit_rms": 0.03286679407524769,
+        "equivalence": {
+          "max_field_abs_error": 1.1920928955078125e-07,
+          "max_logit_abs_error": 7.450580596923828e-09,
+          "normalized_to_plain_sample_norm": 0.09999999551684823,
+          "comparison_unit": 10.0
+        },
+        "trace": [
+          {
+            "tick": 1,
+            "g_fake_rms": 0.015987641982310306,
+            "d_penalty": 3.4739950933726504e-05,
+            "g_adv": 0.7054784297943115,
+            "generator_gradient_norm": 0.0006700986996293068,
+            "training_edit_support_energy": null
+          }
+        ]
+      },
+      "loss_paths": [
+        {
+          "tick": 1,
+          "field": {
+            "total_norm": 0.042698290040984375,
+            "logit_norm": 0.03435613262566066,
+            "direct_norm": 0.018617300870048877,
+            "logit_over_total": 0.8046254918565494,
+            "direct_over_total": 0.4360198230931233,
+            "direct_norm_share": 0.3514459917263385,
+            "total_toward_projection": 0.01309987158567744,
+            "logit_toward_projection": 0.012659343779572164,
+            "direct_toward_projection": 0.0004405278061052747,
+            "logit_direct_cosine": 0.23154134165713733,
+            "logit_total_cosine": 0.9055821066846389,
+            "total_teaching_cosine": 0.30680084783496947,
+            "logit_teaching_cosine": 0.36847406305903235,
+            "direct_teaching_cosine": 0.023662281078240862
+          },
+          "loss": 0.7054784297943115,
+          "fake_logit_coefficient": [
+            -0.25009554624557495,
+            -0.25017449259757996
+          ],
+          "mask": {
+            "total_norm": 0.0,
+            "logit_norm": 0.0,
+            "direct_norm": 0.0,
+            "logit_over_total": null,
+            "direct_over_total": null,
+            "direct_norm_share": null,
+            "total_toward_projection": null,
+            "logit_toward_projection": null,
+            "direct_toward_projection": null,
+            "logit_direct_cosine": null,
+            "logit_total_cosine": null,
+            "total_teaching_cosine": null,
+            "logit_teaching_cosine": null,
+            "direct_teaching_cosine": null,
+            "update_norm": 0.0,
+            "update_descent_cosine": null,
+            "update_error_direction_cosine": null
+          },
+          "displacement": {
+            "total_norm": 0.000654398318864786,
+            "logit_norm": 0.0005056354978627384,
+            "direct_norm": 0.0001628050866597217,
+            "logit_over_total": 0.7726723667931894,
+            "direct_over_total": 0.2487859182495257,
+            "direct_norm_share": 0.2435595480427495,
+            "total_toward_projection": 0.0005427196492099292,
+            "logit_toward_projection": 0.00042402355957478103,
+            "direct_toward_projection": 0.00011869608963514816,
+            "logit_direct_cosine": 0.8871741478517567,
+            "logit_total_cosine": 0.9933888018137291,
+            "total_teaching_cosine": 0.8293414478072151,
+            "logit_teaching_cosine": 0.8385953149394744,
+            "direct_teaching_cosine": 0.7290686800421318,
+            "update_norm": 0.0014999667402917285,
+            "update_descent_cosine": 0.7268000945272987,
+            "update_error_direction_cosine": 0.5994882829025371
+          }
+        }
+      ],
+      "archive": {
+        "critic.safetensors": "a23021e5c177c99e74c5e1267c50b99843fadccf6b1e7180b391da406ca3cd8a",
+        "raw.engine.json": "aab521bde8351e5be4ddae75f90cf26ebd5b16f86acd198405c1155862308ee5",
+        "raw.safetensors": "122a53e702396c206e7a14c9d3b9357f27bf6bf48318e7f7b354e3822438eb2d",
+        "raw.scoped.json": "92e9200d76b957cabc8b1ccb0f75df6bfdfcc53d6791cdd6fea0774bee3d2a4b"
+      }
+    }
+  }
+}
