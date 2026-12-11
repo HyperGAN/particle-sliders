@@ -164,5 +164,18 @@
     ],
     "reason": "Product implementation. The PR ports the existing joint2 leaderboard winner into the core package and Vibe, adds the particle-joint2-r16-v1 formulation, and updates model loading, tests and documentation.",
     "reviewed_at": "2026-12-10T07:23:17Z"
+  },
+  {
+    "pr": 665,
+    "title": "docs: alpha calibration handoff — searched alpha belongs in the artifact",
+    "url": "https://github.com/HyperGAN/particle-sliders/pull/665",
+    "head_sha": "90ea0a7ea1072efdb334a0fc875e40f2641f39f2",
+    "base_ref": "develop",
+    "merge_base": "cc984fb9dbbcc4c6aa493401a0ef3a7adf3ca48c",
+    "changed_files": [
+      "docs/alpha-calibration-handoff.md"
+    ],
+    "reason": "Product specification. The sole addition describes how to store the alpha selected during fitting in a slider artifact, apply it at serving time, and use the calibrated source as the target for distillation.",
+    "reviewed_at": "2026-12-11T07:23:12Z"
   }
 ]
