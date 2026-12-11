@@ -1,5 +1,5 @@
 # Shared test job for the *-particle-sliders product repos.
-# Packages install editable, as on a dev checkout.
+# Packages install editable by default, as on a dev checkout.
 # A product calls it once per package that has its own pyproject and tests:
 #
 #   jobs:
@@ -29,6 +29,14 @@ on:
       pytest-args:
         type: string
         default: ""
+      editable:
+        description: '"false" installs a real wheel, for packages whose guards refuse an editable install'
+        type: string
+        default: ""
+      system-packages:
+        description: apt packages the tests shell out to, e.g. ffmpeg
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -52,14 +60,21 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ inputs.python || '3.12' }}
+      - name: System packages
+        if: inputs.system-packages != ''
+        env:
+          APT: ${{ inputs.system-packages }}
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq $APT
       - name: Install
         env:
+          EDITABLE: ${{ inputs.editable }}
           EXTRAS: ${{ inputs.extras }}
           PACKAGES: ${{ inputs.packages }}
         run: |
           spec="."
           [ -n "$EXTRAS" ] && spec=".[$EXTRAS]"
-          python -m pip install -e "$spec" pytest $PACKAGES
+          mode="-e"; [ "$EDITABLE" = "false" ] && mode=""
+          python -m pip install $mode "$spec" pytest $PACKAGES
       - name: Test
         env:
           PYTEST_ARGS: ${{ inputs.pytest-args }}
