@@ -9,5 +9,173 @@
     "changed_files": ["packages/particle-sliders-vibe/pyproject.toml"],
     "reason": "Dependency maintenance. The only edit changes the Vibe text-engine Accelerate pin from 1.14.0 to 1.16.0.",
     "reviewed_at": "2026-12-01T17:45:00Z"
+  },
+  {
+    "pr": 449,
+    "title": "Record the blinded A2 Jev temporal calibration",
+    "url": "https://github.com/HyperGAN/particle-sliders/pull/449",
+    "head_sha": "c766d3211bb06aa6778eaf18d12c581377cf5f62",
+    "base_ref": "develop",
+    "merge_base": "9ef450d3eb8a5f530472ce30e5972661dbee1258",
+    "changed_files": [
+      "docs/research/receipts/A2/temporal-calibration-20261202.json",
+      "docs/research/receipts/A2/verify_temporal_calibration.py"
+    ],
+    "reason": "A2 calibration follow-up. Both additions copy the LTX product’s retained temporal-calibration receipt and its offline verifier byte-for-byte.",
+    "source_commit": "https://github.com/HyperGAN/ltx25-particle-sliders/commit/e8dfbf4d65165ba9e9ddb8ce7489049003c9bd28",
+    "reviewed_at": "2026-12-02T03:24:40Z"
+  },
+  {
+    "pr": 462,
+    "title": "Qualify native image Vibe strength schedules",
+    "url": "https://github.com/HyperGAN/particle-sliders/pull/462",
+    "head_sha": "51c75accd9542eeaac0511293c6894cfd4e9a73a",
+    "base_ref": "main",
+    "merge_base": "652e7e097d14b21bb15164800e0c5ba0b1c0bc9f",
+    "changed_files": [
+      "docs/vibe.md",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/image_judge.py",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/image_run.py",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/image_workflow.py",
+      "packages/particle-sliders-vibe/tests/test_image_workflow.py"
+    ],
+    "reason": "Image Vibe product work. The patch qualifies native strength schedules, updates paired ON/OFF effect scoring, and extends the existing image workflow tests and documentation.",
+    "reviewed_at": "2026-12-03T19:23:25Z"
+  },
+  {
+    "pr": 463,
+    "title": "Adapt music vibe prompts to heard examples",
+    "url": "https://github.com/HyperGAN/particle-sliders/pull/463",
+    "head_sha": "a911d7f519a932b1dd1a9aea5db0ea2b685e4423",
+    "base_ref": "main",
+    "merge_base": "8d92133adff9661e18193197fff2f09edfdc6e31",
+    "changed_files": [
+      "docs/vibe.md",
+      "packages/particle-sliders-vibe/README.md",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/music_cli.py",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/music_judge.py",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/music_workflow.py"
+    ],
+    "reason": "Music Vibe product work. The patch changes the audio excerpt used for judging and supplies prior audio ratings to the prompt writer. It updates the native music workflow, CLI and documentation.",
+    "reviewed_at": "2026-12-03T19:23:25Z"
+  },
+  {
+    "pr": 465,
+    "title": "Allow text backends to admit a pair of CUDA devices",
+    "url": "https://github.com/HyperGAN/particle-sliders/pull/465",
+    "head_sha": "5c50d8a2967eb5c7251786f168599668ade3ead5",
+    "base_ref": "main",
+    "merge_base": "16756a450cb2640dbbe21634d73fed2420d112ee",
+    "changed_files": [
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/text_backend.py",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/text_device.py",
+      "packages/particle-sliders-vibe/tests/test_text_device.py"
+    ],
+    "reason": "Text Vibe product work. The shared backend can request two CUDA devices. The device manager locks both devices and checks available memory. The patch extends the existing device tests to cover that layout.",
+    "reviewed_at": "2026-12-04T07:23:48Z"
+  },
+  {
+    "pr": 483,
+    "title": "Report continuing three-effect toy measurements",
+    "url": "https://github.com/HyperGAN/particle-sliders/pull/483",
+    "head_sha": "d4c57ec4ac65dfef41f90118acd6ec41f5208f6f",
+    "base_ref": "main",
+    "merge_base": "d8fe8c37f134409333a4feb13bd478b264390d61",
+    "changed_files": [
+      "docs/formulation-leaderboard/anima-toy-reachability.md"
+    ],
+    "reason": "Anima product experiment documentation. The sole change reports how swapping two caption tokens affected the untrained generator and its controls on two seeds. It follows the existing three-effect toy study.",
+    "reviewed_at": "2026-12-05T23:23:17Z"
+  },
+  {
+    "pr": 516,
+    "title": "Report measured native Anima effect transitions",
+    "url": "https://github.com/HyperGAN/particle-sliders/pull/516",
+    "head_sha": "b37867391bcefd9bae718355a32a74a6c6cd45f2",
+    "base_ref": "main",
+    "merge_base": "91473b6ec9b6706bade6fae79c6fb90e773446a8",
+    "changed_files": [
+      "docs/formulation-leaderboard/anima-studio-dose-results.json",
+      "docs/formulation-leaderboard/anima-studio-dose-study.md"
+    ],
+    "reason": "Anima Studio product experiment documentation. The study and accompanying JSON compare the stained-glass slider at two model widths on 24 held-out scenes, at fixed and individually selected strengths.",
+    "reviewed_at": "2026-12-06T07:23:25Z"
+  },
+  {
+    "pr": 516,
+    "title": "Report measured native Anima effect transitions",
+    "url": "https://github.com/HyperGAN/particle-sliders/pull/516",
+    "head_sha": "798fceac866f33af86405ec3b54a0189ccadd1b4",
+    "base_ref": "main",
+    "merge_base": "91473b6ec9b6706bade6fae79c6fb90e773446a8",
+    "changed_files": [
+      "docs/formulation-leaderboard/anima-studio-dose-results.json",
+      "docs/formulation-leaderboard/anima-studio-dose-study.md"
+    ],
+    "reason": "Anima Studio product experiment documentation. Since the previous review, the study and its JSON have added pooled gmix results for stained glass and a three-arm comparison for gravity reversal. Each paired comparison covers 24 held-out scenes.",
+    "reviewed_at": "2026-12-06T11:23:17Z"
+  },
+  {
+    "pr": 632,
+    "title": "Compare what the two spectral-normalization benchmarks measure",
+    "url": "https://github.com/HyperGAN/particle-sliders/pull/632",
+    "head_sha": "e993d7f62ed25b165872da08ab5332911750c861",
+    "base_ref": "main",
+    "merge_base": "548e4663dbf92eeabf27fb22e05d8a97886c3028",
+    "changed_files": [
+      "docs/FORMULATION_LEADERBOARD_PAIRED.md",
+      "docs/formulation-leaderboard/anima-toy-located-score.md"
+    ],
+    "reason": "Product benchmark documentation. Two Markdown additions cross-link the paired-response and local-effect spectral-normalization studies, explain their different metrics and training budgets, and link the registered Cosmos follow-up.",
+    "reviewed_at": "2026-12-06T19:23:19Z"
+  },
+  {
+    "pr": 660,
+    "title": "Port the joint2 leaderboard winner into the core",
+    "url": "https://github.com/HyperGAN/particle-sliders/pull/660",
+    "head_sha": "99818b0bf2c85fd82019f3c18aa0521cd4186289",
+    "base_ref": "main",
+    "merge_base": "806be59a3c3fdcb4431e2b70fd59adfd17e0fb3c",
+    "changed_files": [
+      "docs/WINNER-JOINT2.md",
+      "packages/particle-sliders-core/_core_build.py",
+      "packages/particle-sliders-core/pyproject.toml",
+      "packages/particle-sliders-core/src/particle_sliders/__init__.py",
+      "packages/particle-sliders-core/src/particle_sliders/formulation.py",
+      "packages/particle-sliders-core/src/particle_sliders/joint2.py",
+      "packages/particle-sliders-core/src/particle_sliders/joint2_attachment.py",
+      "packages/particle-sliders-core/src/particle_sliders/joint2_audio.py",
+      "packages/particle-sliders-core/src/particle_sliders/joint2_game.py",
+      "packages/particle-sliders-core/src/particle_sliders/reference.py",
+      "packages/particle-sliders-core/src/particle_sliders/routed_mixer.py",
+      "packages/particle-sliders-core/tests/test_formulation.py",
+      "packages/particle-sliders-core/tests/test_joint2.py",
+      "packages/particle-sliders-core/tests/test_joint_critic.py",
+      "packages/particle-sliders-core/tests/test_no_weight_ema.py",
+      "packages/particle-sliders-vibe/pyproject.toml",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/image_training.py",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/music_native.py",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/text_distill.py",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/text_merge.py",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/text_model.py",
+      "packages/particle-sliders-vibe/tests/test_text_merge.py",
+      "packages/particle-sliders-vibe/tests/test_text_workflow.py",
+      "packages/particle-sliders-vibe/tests/test_vibe_formulation.py"
+    ],
+    "reason": "Product implementation. The PR ports the existing joint2 leaderboard winner into the core package and Vibe, adds the particle-joint2-r16-v1 formulation, and updates model loading, tests and documentation.",
+    "reviewed_at": "2026-12-10T07:23:17Z"
+  },
+  {
+    "pr": 665,
+    "title": "docs: alpha calibration handoff — searched alpha belongs in the artifact",
+    "url": "https://github.com/HyperGAN/particle-sliders/pull/665",
+    "head_sha": "90ea0a7ea1072efdb334a0fc875e40f2641f39f2",
+    "base_ref": "develop",
+    "merge_base": "cc984fb9dbbcc4c6aa493401a0ef3a7adf3ca48c",
+    "changed_files": [
+      "docs/alpha-calibration-handoff.md"
+    ],
+    "reason": "Product specification. The sole addition describes how to store the alpha selected during fitting in a slider artifact, apply it at serving time, and use the calibrated source as the target for distillation.",
+    "reviewed_at": "2026-12-11T07:23:12Z"
   }
 ]

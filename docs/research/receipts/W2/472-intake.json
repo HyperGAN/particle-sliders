@@ -1,0 +1,81 @@
+{
+  "workstream": "W2",
+  "pr": 472,
+  "kind": "retained",
+  "command": "python research/tools/check_intake.py 472 --target develop",
+  "repo_sha": "65d7973b5dff77dd65ebd08ae6a1e7b281f75cdc",
+  "pr_head_sha": "a23b709b5312ba632c2f90a6c5d1fe858ab0cea8",
+  "test_file": "packages/particle-sliders-core/tests/test_lora_forgetting_predictors.py",
+  "env": {
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130",
+    "particlegan": null,
+    "device": "cpu",
+    "host": "pop-os"
+  },
+  "seeds": [],
+  "exit_code": 1,
+  "wall_seconds": 0.654,
+  "junit": null,
+  "metrics": {
+    "static_errors": 6
+  },
+  "log_sha256": "d3086c8d35ef240aa66bf1935fca14b46d09205b0fe2ce56d48ff4a413613e88",
+  "log_tail": [
+    "{",
+    "  \"pr\": 472,",
+    "  \"pr_head_sha\": \"a23b709b5312ba632c2f90a6c5d1fe858ab0cea8\",",
+    "  \"base\": \"develop\",",
+    "  \"base_sha\": \"a70f034dab0fd04f4202f070d1256f07d54ac7a0\",",
+    "  \"merge_base\": \"a70f034dab0fd04f4202f070d1256f07d54ac7a0\",",
+    "  \"title\": \"Paper test cycle 53: LoRA forgetting predictors -- Fisher size transfers, KL/weight-distance do not; principal-subspace removal causal (arXiv:2612.02912) -- PROVEN\",",
+    "  \"files\": {",
+    "    \"packages/particle-sliders-core/tests/test_lora_forgetting_predictors.py\": \"A\"",
+    "  },",
+    "  \"errors\": [",
+    "    \"PR body line 1 must start with Claim and its value\",",
+    "    \"PR body line 2 must start with Verdict and its value\",",
+    "    \"PR body line 3 must start with Seat and its value\",",
+    "    \"PR body line 4 must start with Admissibility and its value\",",
+    "    \"outside an incoming submission: packages/particle-sliders-core/tests/test_lora_forgetting_predictors.py\",",
+    "    \"expected one submission directory, found 0\"",
+    "  ]",
+    "}"
+  ],
+  "started_at": "2026-12-04T23:23:40Z",
+  "checks": {
+    "pr": 472,
+    "pr_head_sha": "a23b709b5312ba632c2f90a6c5d1fe858ab0cea8",
+    "base": "develop",
+    "base_sha": "a70f034dab0fd04f4202f070d1256f07d54ac7a0",
+    "merge_base": "a70f034dab0fd04f4202f070d1256f07d54ac7a0",
+    "title": "Paper test cycle 53: LoRA forgetting predictors -- Fisher size transfers, KL/weight-distance do not; principal-subspace removal causal (arXiv:2612.02912) -- PROVEN",
+    "files": {
+      "packages/particle-sliders-core/tests/test_lora_forgetting_predictors.py": "A"
+    },
+    "errors": [
+      "PR body line 1 must start with Claim and its value",
+      "PR body line 2 must start with Verdict and its value",
+      "PR body line 3 must start with Seat and its value",
+      "PR body line 4 must start with Admissibility and its value",
+      "outside an incoming submission: packages/particle-sliders-core/tests/test_lora_forgetting_predictors.py",
+      "expected one submission directory, found 0"
+    ]
+  },
+  "submission": {
+    "number": 472,
+    "title": "Paper test cycle 53: LoRA forgetting predictors -- Fisher size transfers, KL/weight-distance do not; principal-subspace removal causal (arXiv:2612.02912) -- PROVEN",
+    "head": {
+      "sha": "a23b709b5312ba632c2f90a6c5d1fe858ab0cea8"
+    },
+    "base": {
+      "ref": "develop",
+      "sha": "a70f034dab0fd04f4202f070d1256f07d54ac7a0"
+    },
+    "body": "Paper-test cycle 53 — CPU toy gate for **\"What Predicts Forgetting in LoRA Fine-Tuning Across Optimizers\"** (arXiv:2612.02912). One new test file: `packages/particle-sliders-core/tests/test_lora_forgetting_predictors.py`. Nothing merged; research-note only.\n## The paper's claims under test\n1. KL divergence from base and weight distance fit forgetting in-sample but predict a **held-out optimizer** no better than a constant (R² ≤ 0.11); at equal KL, differently-shaped updates forget 20–80% more.\n2. The predictor that transfers is the Fisher/K-FAC-weighted update size on general text, tr(ΔWᵀ G ΔW Σ) — held-out R² 0.55–0.79; its gradient-free special case (G = I, E_x‖ΔW x‖²) works when only attention projections are adapted."
+  },
+  "offline_replay": {
+    "code_sha": "65d7973b5dff77dd65ebd08ae6a1e7b281f75cdc",
+    "command": "python research/tools/check_intake.py 472 --target develop --receipt docs/research/receipts/W2/472-intake.json"
+  }
+}
