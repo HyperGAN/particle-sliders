@@ -1,7 +1,7 @@
 # particle-sliders-core
 
 Shared infrastructure for training and applying small adapters on frozen
-models. Core 0.15.5 is model-independent. Its reference release is `particlegan==0.17.0`.
+models. Core 0.16.0 is model-independent and pins `particlegan==0.17.0`.
 
 For model installation, prompts, recipes and generation, use the
 [product repositories](../../docs/products.md). For a readable explanation of

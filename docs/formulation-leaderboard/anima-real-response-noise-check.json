@@ -1,0 +1,54 @@
+{
+  "steps": [
+    {
+      "step": 1.0,
+      "g_loss": 1.796869158744812,
+      "d_loss": 1.0394585132598877
+    },
+    {
+      "step": 2.0,
+      "g_loss": 1.782899022102356,
+      "d_loss": 1.0329023599624634
+    }
+  ],
+  "model": {
+    "model": "circlestone-labs/Anima:turbo-v1.1",
+    "sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f",
+    "identity_schema": "portable-model-v1",
+    "environment_sha256": "6db7d552954d8941646178e64bc161f242e04dcb0085e5676f81183a84e5c1e2",
+    "runtime_sha256": "0b768b367000850f706ee1f8c25387db1ecab612efdd3cbae91f8a40e94bd7d4"
+  },
+  "loaded_caption_width": 1024,
+  "cache_sha": "be699c4b3829678fc2c60a1fa933544331738902004fb6990b808de8552e316e",
+  "variation": "iris",
+  "raw_sha": "615b8c1654d1375980429dde5631570aeeac2ca50fd75a004dd6f0b32f4c921d",
+  "native_edit_rms": 0.0194069839314028,
+  "geometry": {
+    "rank": 16,
+    "particles": 256,
+    "branch_width": 96,
+    "critic_width": 16,
+    "per_position": true,
+    "hidden_layers": 0,
+    "critic": "per-site-quadratic",
+    "condition": "target-neutral",
+    "spectral_norm": true,
+    "generator": "shared-caption-displacement",
+    "spatial_mask": "independent-sigmoid-4x4",
+    "coordinate_mode": "edit-quadratic",
+    "training_edit_rms": 0.059020743143653166,
+    "feature_scale": 0.08346793541509318,
+    "response_scale": 1.0,
+    "sigma_rule": "training-edit-rms"
+  },
+  "sigma": 0.059020743143653166,
+  "generator_profile": "units-noise-only",
+  "phase": "two-update wiring check",
+  "held_out_slider_score": null,
+  "raw_replayed_exactly": true,
+  "core": "0.16.2",
+  "source_commit": "5562d23c7a56eca7e6ffd3581f710fbe7ee9071a",
+  "test_input": "Two 512-pixel neutral noise latents from seeds 741 and 742. Fresh native target and neutral velocity fields on a common iris prompt pair.",
+  "first_attempt": "The historical teacher cache had a different recorded runtime source hash. The successful check generated new native fields under the ported runtime.",
+  "model_identity_source": "Native converted-model lock and runtime source fingerprint; smoke test loaded the configured local weights."
+}

@@ -28,8 +28,10 @@ Run this in the native product's inference environment. The definition pins a
 saved RAW adapter and the case images. The command opens one registered native
 renderer, searches the declared strengths, and saves
 `slider-definition.alpha-tune/tuning.json` beside the definition. The receipt
-contains the checkpoint hash, nominal alpha, timing profile, sampler identity
-and resolved gains for replay.
+contains the checkpoint hash, nominal alpha, timing profile, sampler identity,
+ordered interval widths and resolved gains for replay. The command saves the
+interval grid before rendering. A resumed panel uses those same intervals and
+finished outputs.
 
 The command uses Jev through `NANOGPT_API_KEY`. It scores the concept in each
 image independently and measures an identical OFF image once. A separate

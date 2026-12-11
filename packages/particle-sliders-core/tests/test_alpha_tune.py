@@ -67,6 +67,7 @@ def test_uses_jev_to_tune_saved_raw_and_reuses_committed_result(tmp_path, monkey
     saved = json.loads(receipt.read_text())
     assert saved["checkpoint"] == payload["checkpoint"]
     assert saved["judge"] == "jev"
+    assert saved["interval_widths"] == [1.]
     assert saved["selected"] == [
         {"alpha": .5, "profile": "constant", "effective_strengths": [.5],
          "step_gains": [1.], "search_gain": .5, "reserved_gain": .5},
@@ -83,6 +84,65 @@ def test_uses_jev_to_tune_saved_raw_and_reuses_committed_result(tmp_path, monkey
     source.write_text(json.dumps(payload))
     with pytest.raises(ValueError, match="definition changed"):
         alpha_tune.tune(source)
+
+
+@pytest.mark.parametrize("legacy", [False, True])
+def test_interrupted_panel_refuses_changed_strength_intervals(tmp_path, monkeypatch, legacy):
+    source, payload = definition(tmp_path)
+    payload["profiles"] = {"early": [1.]}
+    source.write_text(json.dumps(payload))
+    renders = []
+    interrupted = True
+
+    class Renderer:
+        sampler = {"steps": 2, "model": "fixture"}
+        interval_widths = (1., 1.)
+
+        def render(self, request, gains, output):
+            renders.append((request["seed"], gains))
+            output.write_text(json.dumps(gains))
+            return FileRecord.from_path(output)
+
+    class Judge:
+        def __init__(self, *_):
+            pass
+
+        def observe(self, off, on, *, preserve):
+            if interrupted:
+                raise RuntimeError("judging interrupted")
+            assert json.loads(Path(on.path).read_text()) == [1.5, .5]
+            return SimpleNamespace(observation=AlphaObservation(0., .7, "pass"), checks={})
+
+    @contextmanager
+    def open_renderer(checkpoint, options):
+        yield Renderer()
+
+    monkeypatch.setattr(alpha_tune, "JevJudge", Judge)
+    monkeypatch.setattr(alpha_tune, "_renderer", lambda _: open_renderer)
+    with pytest.raises(RuntimeError, match="judging interrupted"):
+        alpha_tune.tune(source)
+    root = tmp_path / "slider.alpha-tune"
+    grid = root / "sampler-grid.json"
+    assert json.loads(grid.read_text()) == [1., 1.]
+    if legacy:
+        grid.unlink()
+    pin, = root.glob("renders/*/*/*/render-pin.json")
+    pin_bytes = pin.read_bytes()
+    assert renders == [(0, (1.5, .5))]
+
+    interrupted = False
+    Renderer.interval_widths = (1., 3.)
+    with pytest.raises(ValueError, match="sampler intervals changed|could not replay a legacy render"):
+        alpha_tune.tune(source)
+    assert len(renders) == (2 if legacy else 1)
+    assert pin.read_bytes() == pin_bytes
+    assert not (root / "tuning.json").exists()
+
+    Renderer.interval_widths = (1., 1.)
+    receipt = alpha_tune.tune(source)
+    assert json.loads(receipt.read_text())["selected"][0]["effective_strengths"] == [1.5, .5]
+    assert pin.read_bytes() == pin_bytes
+    assert renders[-1] == (1, (1.5, .5))
 
 
 def test_refuses_alternate_judge_before_creating_run(tmp_path):

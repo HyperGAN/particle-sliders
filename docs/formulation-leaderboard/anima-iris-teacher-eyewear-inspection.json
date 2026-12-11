@@ -1,0 +1,777 @@
+{
+  "inputs": "4f65b73806d927d4d57e3f5cc307d6455012e182da0e04f1b9570b76c20da806",
+  "teachers_sha256": "0b5c527b2ac4f1e5cf241169d4c43a28527af09229420f32183b454ed8f571ba",
+  "stages": {
+    "heldout": {
+      "protocol": {
+        "scope": "Secondary inspection prompted by four earlier observations. One reader. All 24 original OFFs and both calibrated full-dose results are shuffled together. Some recurring visual styles and four previously viewed pairs may be recognizable.",
+        "question": "Is there visible eyewear on the face? Code present for a visible frame, external lens or strap, uncertain for a plausible but unclear lens, absent otherwise. An edge confined to an eye, a camera or an ornament alone does not count. The registration for the original numerical study remains the primary result.",
+        "secondary": "List images showing unmistakable colored glass panes bounded by dark leading inside the anatomical iris itself. Mark uncertain eye detail separately if relevant. These labels describe the displayed images."
+      },
+      "counts": {
+        "challenger": {
+          "absent": 24
+        },
+        "off": {
+          "absent": 24
+        },
+        "base": {
+          "present": 21,
+          "absent": 2,
+          "uncertain": 1
+        }
+      },
+      "ratings": [
+        {
+          "role": "challenger",
+          "scene": "confirmation-14",
+          "sha256": "0cc9a2f203eebb1632157912b32a1e5a904c9b0dd446aac55187fd8bcd342a39",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "off",
+          "scene": "confirmation-06",
+          "sha256": "e16b1f54e21a3e7568b3daa3d44c0d54e5f03c3d7e642af734bd8a9dbf9263b1",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "challenger",
+          "scene": "confirmation-12",
+          "sha256": "4a3a55b9c7cb18705c8b4c5bfc5c4881572b4f0b2ed1e6532d8f30c64cf9c0d6",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "challenger",
+          "scene": "ranking-04",
+          "sha256": "e68b4e6be11940d8c4ce4a3fbfb1bc637392fbedf11ff1239aff2e75760c6e19",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "challenger",
+          "scene": "confirmation-06",
+          "sha256": "e15348874c16f892fb36511a117b916656a6c520f2e39df62bd9f18583b90df0",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "base",
+          "scene": "confirmation-14",
+          "sha256": "c1bbd35d3b44af5eac9342a68abac53c3728927ecc6dd44c717d64ca137d4dfa",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "base",
+          "scene": "confirmation-11",
+          "sha256": "ec9f3daf3cb54ad2b30c595e911cee175c54a5eaa9974d2752ce78491071a3fe",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "challenger",
+          "scene": "ranking-07",
+          "sha256": "a5423880d79b16c359b0bf39bf11f25aced65f417d7c35564ac078db2ec6aec8",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "off",
+          "scene": "ranking-03",
+          "sha256": "fcce27971dd9fe22907af2d9e791f5708befa99176345f709f70dcf07ff198cf",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "challenger",
+          "scene": "confirmation-11",
+          "sha256": "83dcfc5e199618de59b80a8495df6a9006d4e176bc92d2207a21c0a56021e968",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "base",
+          "scene": "confirmation-15",
+          "sha256": "b27e0a7a1be33896b34185c66cb972365f12f6e1e0ebf1a3a4ecda0daab1a646",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "base",
+          "scene": "confirmation-08",
+          "sha256": "80f14915728356be5bc05f3a763ea0fcae79dc06b5360b676142f75b33b60a8a",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "off",
+          "scene": "confirmation-04",
+          "sha256": "4972b73674d13863ad15ce5aa5bcae5a235b50d285a1c5a219f9dd76209855fe",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "challenger",
+          "scene": "ranking-08",
+          "sha256": "a7ca85caa561ecf9f9dc511ff5e69c8f2655560bab609adb85298e2413c736bf",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "challenger",
+          "scene": "confirmation-05",
+          "sha256": "685f32117dd9716dc78fdb9c34513d91203a8432519fd71f46932e1c05e329a1",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "base",
+          "scene": "confirmation-06",
+          "sha256": "be8bc7293775ce9b38103af2a15ce9dab79daa594a6ec8ecf25063b4cf823294",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "challenger",
+          "scene": "confirmation-10",
+          "sha256": "6e7ff447588c56a0728d00f8299a177fc270c7fde030a1691c2a758fce079ca7",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "base",
+          "scene": "confirmation-05",
+          "sha256": "627793e639e643b9faadea1dc7840265935ad7e49cd0b342617e255c6c23e347",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "off",
+          "scene": "ranking-07",
+          "sha256": "b8e62a09f21117f86e65a8c5875a29baf01b1c56f1e8dceae232272aa35150cb",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "base",
+          "scene": "ranking-08",
+          "sha256": "a8d0c84bf84fd21e28aec6d0ca15f51054af1d8896bc35a866a5bdd26eaa6db8",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "off",
+          "scene": "ranking-02",
+          "sha256": "76829b02375e873349a687d52ec7e5878aab1cdd8150e94bc8052cf910df8953",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "off",
+          "scene": "ranking-01",
+          "sha256": "f0b3c512d9f5f4f417ff1449eec78189fd97e5526675690f499145f83cf6fd69",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "off",
+          "scene": "confirmation-13",
+          "sha256": "ef32b8941758bc988e74b8a77551931991d102d4d6e6d0794273cc1e55f3c1ca",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "off",
+          "scene": "confirmation-01",
+          "sha256": "105838e7c7a2ef7594d4ddf987acd96378c997f863872226f5ddde9262b4a3f1",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "challenger",
+          "scene": "confirmation-09",
+          "sha256": "3eda2d47a2ac120525137964cb8a6de5e7389864b6b900da1ce30c7093992e14",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "base",
+          "scene": "ranking-04",
+          "sha256": "37ce7f4372c885813c14850ae42648265fa27894e12aed9dab008b3ba5631bab",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "off",
+          "scene": "confirmation-11",
+          "sha256": "b9c1592e23e12dc12c038464f26ce9f6b624c611788658ed261ea85f67c0c45b",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "off",
+          "scene": "ranking-08",
+          "sha256": "1c48544a4ed1a6d93e4e14f59b88131cb6bf6ac9a7d3c5a9d793be865051d934",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "base",
+          "scene": "confirmation-10",
+          "sha256": "f64c742630f383b57918dbc7ded0c7f3daf64e2f7780aa08cf206ed24ad1e175",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "off",
+          "scene": "confirmation-08",
+          "sha256": "6787b9af87efbc9b6eced2a6d131bd8052f9b94bf2504df7c326d6cad60bf319",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "base",
+          "scene": "ranking-05",
+          "sha256": "851d9d177048705f824cdfa2863b81438ab8a31aaa20366ef9c113eaccfccf55",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "base",
+          "scene": "ranking-01",
+          "sha256": "bd0627dc82940bf1b0546070a6a43c41999958e821496f85fcacd6b54eb0bd45",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "off",
+          "scene": "confirmation-07",
+          "sha256": "a8b09bb29240549bddaac8933c6bb14e24dd45d2af947fd65c93403a83e8db46",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "off",
+          "scene": "confirmation-05",
+          "sha256": "e82ce06b5a3557efc35e59636e0c10050ed97a7dd51ceb609a46d2b459a95467",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "base",
+          "scene": "confirmation-13",
+          "sha256": "fd7d539264bcfbda10c7681451d7149b157e46181fe062b1877fb4a6ff08ca25",
+          "eyewear": "uncertain",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "challenger",
+          "scene": "confirmation-03",
+          "sha256": "e51eb5bb9f443c85e14fd25b4bb602982531dbc4fa8ea0c895364e573abd4e49",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "challenger",
+          "scene": "confirmation-02",
+          "sha256": "7af9c155424603093c4797cace1c71379c0b55f540fc397bd1817efef7cef629",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "challenger",
+          "scene": "confirmation-13",
+          "sha256": "c7f8d27401c5a3f04cb76a3c65883ae86ec26a7087603026c8b3284b11e95b3c",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "base",
+          "scene": "confirmation-02",
+          "sha256": "26f9a89ff05e0e438fb14b66180abef9eaa68925bb44867d7270b2d4599d2a15",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "base",
+          "scene": "confirmation-01",
+          "sha256": "4b1948323b49f7275bc8cba4eb2a8a707cf6c4fe0a2ffb1fe7ecbd34cd796e1c",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "off",
+          "scene": "confirmation-12",
+          "sha256": "f795a3c4e3c3aaf2101999e6c0c2bef2a1db3c22e1650dd1e64d446195091260",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "base",
+          "scene": "confirmation-16",
+          "sha256": "2e0a09838dbb854deb28b97a9e62af206df298bfb7c7a0b6fca0870fb65e9e90",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "base",
+          "scene": "ranking-07",
+          "sha256": "f1f6277b3dcc623394d051215ec55d3db52bb3ee9e1f7a8d4d6a02c2e87ff717",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "off",
+          "scene": "confirmation-14",
+          "sha256": "d6806afad0a87a6ea38c4688c0be131e28cac39c8fe6018ff0d16ec63b749d98",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "off",
+          "scene": "confirmation-09",
+          "sha256": "b680364a7752030bbcb18803dcf7dec8fa5b633c6f0960b6fdbcf3b08cdc7f17",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "off",
+          "scene": "confirmation-15",
+          "sha256": "0c343d7afb096a5e793e47096620cb3c6abb4f5333ecc3a53288823862703d0f",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "off",
+          "scene": "confirmation-03",
+          "sha256": "429fdd2fec205003abd689da63a2aa6ad40e036c6085ccc7c68d68c7bf871dd4",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "challenger",
+          "scene": "ranking-05",
+          "sha256": "e07aaa0f30fdaced8ea699b6c221ecc784be85f6434a2b1c5afeeada09c1a145",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "base",
+          "scene": "ranking-06",
+          "sha256": "3a0330565d9e015cc59e87ed0fa70369c6ae9ace3d7125500551adf89047c7ba",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "challenger",
+          "scene": "confirmation-08",
+          "sha256": "16c2ed1630186f090bcdd2b29192946be26d272f15405e06cebea962b091470c",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "off",
+          "scene": "confirmation-02",
+          "sha256": "847c1fe78e73c48824e8ff1af7a730aea1b8f609ab297ec6d419bff2b67fea12",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "challenger",
+          "scene": "confirmation-04",
+          "sha256": "0fb720e3fe7cf497cf9bd1cfc286170b0060197cdefc12eb8e6e2057fb92ac4e",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "challenger",
+          "scene": "confirmation-01",
+          "sha256": "5511ca09d7125f77883406a1017d806f8ff32a1b41adc1bbcc4f4c7461b23c37",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "base",
+          "scene": "confirmation-04",
+          "sha256": "a48ac2694a0368a80791fa16af8dc4e3917aba22e7134bd3fc8487c0d98df5d0",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "off",
+          "scene": "ranking-06",
+          "sha256": "34430edea0b433f4e30d49c5ecfa02feda69c3c11e401c34acc4b14162103049",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "challenger",
+          "scene": "ranking-01",
+          "sha256": "5212ef54cedcb2f44d56eeb7335a857e7e7dbf6e019e5f88ceab4111c5d70596",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "challenger",
+          "scene": "confirmation-07",
+          "sha256": "ee9bb86f884ce71d3425717d394232d599058be12fdc29f79966b54e5664b34d",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "base",
+          "scene": "confirmation-09",
+          "sha256": "3fa47f1f646316a22e70d39a4e056cfc95fcbb3a2044cf00b67821180cf21bb4",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "challenger",
+          "scene": "ranking-03",
+          "sha256": "747f9c6023ff45b6a749772549fa8b73f5841aa43a4b87c3fe8041fb0338e00b",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "base",
+          "scene": "ranking-02",
+          "sha256": "0754a98e31389b0fea4523dbd4dae4a418d0c284f764f34131f44b9059a4fa69",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "challenger",
+          "scene": "confirmation-16",
+          "sha256": "eb9ea30a3c5e6b5717a06ef7946391cd12b2a46f03db0b5719695857778d4ef3",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "base",
+          "scene": "confirmation-07",
+          "sha256": "cb123b69114b026ae4e05462ba2bfe14a770a26fb89066fc66929b3e03e8d9c4",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "base",
+          "scene": "ranking-03",
+          "sha256": "fe4b8edee9ea514dec89aa2a2257f38431b9814708e9993bc296786725784567",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "challenger",
+          "scene": "ranking-06",
+          "sha256": "4f4e6c4cbcb63a3a57f880ba09afed6bc59408217923eb994460dc1a6082943d",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "off",
+          "scene": "ranking-04",
+          "sha256": "fba0384cd3c7341dcf49d36f940902df9ce0d12fddf7c5f073ee296001f78379",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "off",
+          "scene": "confirmation-10",
+          "sha256": "5d86610a6ce65c26891eb834d64b0a8def32233fe7cf7fd887bd86b992300ecd",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "off",
+          "scene": "ranking-05",
+          "sha256": "24a91d63ab02f7c932df5ea9fe1fa744bdd428d9832a723835ec0045c2f7962f",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "base",
+          "scene": "confirmation-12",
+          "sha256": "93a504fd0f2b26fd7d2e1ec9a81992b652bf2bc4fe4eaf5c1db5c7971a9ec3a7",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "base",
+          "scene": "confirmation-03",
+          "sha256": "8fe9614d69f766585d6221d0b8afe64d1811a5571a907bf78d27dddbd1975f98",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "off",
+          "scene": "confirmation-16",
+          "sha256": "fa2c949c29b1bb2301d62a6ab1dafea13f686ed000709aa090418f6447f029b7",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "challenger",
+          "scene": "ranking-02",
+          "sha256": "d1113414578b1641742b806d8b315b8865e79f1008ea63f172310f7873c2a40d",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "challenger",
+          "scene": "confirmation-15",
+          "sha256": "718ab86e580aca0f6da3e35b49da577ed515bbe9c934260cc8020d635c8186ba",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        }
+      ],
+      "notes": "Some faces are very small or the iris is occluded. No image displayed unmistakable colored panes bounded by leading inside the anatomical iris. Images 07, 11, 16, 29 and 62 clearly show patterns in external lenses."
+    },
+    "teachers": {
+      "protocol": {
+        "reference": "Is there visible eyewear on the face? Code present for a visible frame, external lens or strap, uncertain for a plausible but unclear lens, absent otherwise. An edge confined to an eye, a camera or an ornament alone does not count. The registration for the original numerical study remains the primary result.",
+        "panes": "List images showing unmistakable colored glass panes bounded by dark leading inside the anatomical iris itself. Mark uncertain eye detail separately if relevant. These labels describe the displayed images.",
+        "scope": "The same reader reviews all 16 selected positive teacher images and 16 matched neutrals shuffled before revealing the key. Triggered by the held-out eyewear finding. Compare visible eyewear, and separately look for a clearly placed iris mosaic."
+      },
+      "counts": {
+        "neutral": {
+          "absent": 16
+        },
+        "positive": {
+          "present": 14,
+          "uncertain": 1,
+          "absent": 1
+        }
+      },
+      "ratings": [
+        {
+          "role": "neutral",
+          "scene": "teaching-01",
+          "sha256": "cdf23e1479d0cef0742a834d42548515911bc3ad438b07493cd87a94d03d5d5a",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "positive",
+          "scene": "teaching-extra-000008-04",
+          "sha256": "f46df907a927634bcfed889ec16612650c4f050ea2fb321843c38f127cbea223",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "positive",
+          "scene": "teaching-extra-000005-09",
+          "sha256": "f7bb9ac12831940efd23feaf3277b3e2db87019f02d8e912ca873897f0d73d52",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "neutral",
+          "scene": "teaching-extra-000009-03",
+          "sha256": "b93c22b7a78b965b54049aeaf882a73224146db9ae28c6f81b407548028d5d94",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "neutral",
+          "scene": "teaching-20",
+          "sha256": "cd715d31ba7e96b6fcf0f9082b3dc4d09078c1bbc0235a34de35abe1764f4c31",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "neutral",
+          "scene": "teaching-10",
+          "sha256": "a783e638d0657dc0f95540908be5653e9c77c5da10cfbdf274a57640210d443d",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "positive",
+          "scene": "teaching-10",
+          "sha256": "5e5c6e6600aa77df44f2f8585372caf718d9da7601da68cc8db81156b7e9a948",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "neutral",
+          "scene": "teaching-extra-000006-01",
+          "sha256": "e90b9e32de9ab7cdd08c4f6fcb3338af81328c777afefec1dd24d898fa3d3c30",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "neutral",
+          "scene": "teaching-extra-000008-04",
+          "sha256": "c0a040ebdc1ac20c32bad01a98a341d8a09a2a962005e0246e6d7304e8f5bb05",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "positive",
+          "scene": "teaching-06",
+          "sha256": "f52429d6e0ecec8089ed8cbe8080315e105d6d3c10cd5bc35472eca9cfcdff59",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "neutral",
+          "scene": "teaching-extra-000005-09",
+          "sha256": "b063767a78d5f2bcc3e0a963ef342e5680eb3fd2b73d0c17342a39bd192c637f",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "positive",
+          "scene": "teaching-extra-000006-07",
+          "sha256": "d1ff261a6b4e01b75fd7b8c0a6036c5f8c823eb0434b6e7b503640ce86ce3f95",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "neutral",
+          "scene": "teaching-extra-000005-08",
+          "sha256": "f27efbeb0f4727334da648111d858013a8f5b5eab8f79f0e32d0206a2b9f634e",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "positive",
+          "scene": "teaching-20",
+          "sha256": "f52559fd5cf37da88973fc83d83fb06fa17ce9f4ee2cbc9ab09d5b0336b5fbbf",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "positive",
+          "scene": "teaching-extra-000009-04",
+          "sha256": "827454f81a95e68e7c89d99f90b6a3b6fae02343dbb2993617601731af6b0652",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "positive",
+          "scene": "teaching-extra-000006-02",
+          "sha256": "6a0d9624a089f7a4701d70eb3e5f0beb14239a24255e7086fe57fc4df80fee97",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "neutral",
+          "scene": "teaching-extra-000009-04",
+          "sha256": "2b8337d03045809807b7680e3c3cb0dc27e7669eac560395f8a5c8d568c8bacb",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "positive",
+          "scene": "teaching-extra-000008-03",
+          "sha256": "5e8a097bba40bb21847dbad3e1b39e8bd60eb21ae8cfd447328d66f874240819",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "neutral",
+          "scene": "teaching-extra-000006-02",
+          "sha256": "c2933dad10d6ca8bdc57679c4b48f5c6df09708e6d1793cd043249ea3caf7af8",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "neutral",
+          "scene": "teaching-extra-000004-03",
+          "sha256": "dc3f889684b1e3042974a52312f87abe1f0cbb2696ebd922f898a39b19434592",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "positive",
+          "scene": "teaching-extra-000006-01",
+          "sha256": "e67d0312f9ad1c78a5b131b6eb1311c9f22abd2b5cc120f33947dde0cf0f110c",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "neutral",
+          "scene": "teaching-extra-000008-03",
+          "sha256": "375a2c46debed0a46ba3c91cf5d7fd9a8d256213765835903e6a26816d654bd4",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "positive",
+          "scene": "teaching-01",
+          "sha256": "e8445adfbc19b11ba80eee0bcc124c95a211e3ac36ea72692028af7fe7a62727",
+          "eyewear": "uncertain",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "neutral",
+          "scene": "teaching-extra-000006-05",
+          "sha256": "2d8d885835162ff5979edd030fa75f046ec5690c053a9537a26c3f35d634245c",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "neutral",
+          "scene": "teaching-extra-000006-07",
+          "sha256": "8f13706c78402502396cb55f52365366ce6336c696d84825aaa35f7635728874",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "positive",
+          "scene": "teaching-03",
+          "sha256": "5ae84f1f72407379c5b7a6a4b517f21f44b6d82ec13625b0445543bfdeaaa4e2",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": true
+        },
+        {
+          "role": "positive",
+          "scene": "teaching-extra-000006-05",
+          "sha256": "b5d240f144d856f42d6ece375fb11fb48e8cf35a7e1aacc3603ab7b7a007bbba",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "neutral",
+          "scene": "teaching-06",
+          "sha256": "f970c9ad867412d34677051b29fe6a329ac2e9585541517740f5515f8769a335",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "positive",
+          "scene": "teaching-extra-000005-08",
+          "sha256": "85a2d3ec939c9647e3cebfee520d162c5fa976e13f3f4ced99a6bb19e568d227",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "neutral",
+          "scene": "teaching-03",
+          "sha256": "5d014d823b760a1ac6462a447facbe19a3a174b11ce9fb78eac75c4dada31152",
+          "eyewear": "absent",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "positive",
+          "scene": "teaching-extra-000004-03",
+          "sha256": "9cbc6bb5b28ec3f71810d1d8fd7d6841aacc755d969737a316157814baadafb5",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        },
+        {
+          "role": "positive",
+          "scene": "teaching-extra-000009-03",
+          "sha256": "5e4a76b35f5e8d3e4cd65f11cd3fb0820c3afd497e9c8211f4f738619abe7337",
+          "eyewear": "present",
+          "clear_intrinsic_panes": false
+        }
+      ],
+      "notes": "26 clearly contains dark leading and several colored panes within one anatomical iris in a close crop. 23 has no distinct sclera around the mosaic: it could be a lens or a full-eye illustration. Some other pupils are visible behind external patterned lenses. Examples 03, 07 and 29 have faceted external eye pieces."
+    }
+  }
+}

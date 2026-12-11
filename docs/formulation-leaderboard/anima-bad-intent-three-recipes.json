@@ -1,0 +1,1676 @@
+{
+  "slider": "Bad Intent",
+  "arms": {
+    "base": {
+      "gain": {
+        "half_unit": 6.166666666666667,
+        "unit": 32.333333333333336,
+        "half_selected": 39.333333333333336,
+        "selected": 68.33333333333333
+      },
+      "case_gains": {
+        "half_unit": {
+          "uncanny-dev-03-29001": 23.0,
+          "uncanny-dev-07-29001": 3.0,
+          "uncanny-dev-11-29001": 6.0,
+          "uncanny-dev-02-29001": 5.0,
+          "uncanny-dev-06-29001": 1.0000000000000009,
+          "uncanny-dev-10-29001": -1.0000000000000002
+        },
+        "unit": {
+          "uncanny-dev-03-29001": 53.0,
+          "uncanny-dev-07-29001": 67.0,
+          "uncanny-dev-11-29001": 35.0,
+          "uncanny-dev-02-29001": 19.0,
+          "uncanny-dev-06-29001": 9.0,
+          "uncanny-dev-10-29001": 11.0
+        },
+        "half_selected": {
+          "uncanny-dev-03-29001": 53.0,
+          "uncanny-dev-07-29001": 70.0,
+          "uncanny-dev-11-29001": 52.0,
+          "uncanny-dev-02-29001": 24.0,
+          "uncanny-dev-06-29001": 12.0,
+          "uncanny-dev-10-29001": 25.0
+        },
+        "selected": {
+          "uncanny-dev-03-29001": 59.00000000000001,
+          "uncanny-dev-07-29001": 73.00000000000001,
+          "uncanny-dev-11-29001": 72.0,
+          "uncanny-dev-02-29001": 71.0,
+          "uncanny-dev-06-29001": 63.99999999999999,
+          "uncanny-dev-10-29001": 71.0
+        }
+      },
+      "panel_gains": {
+        "half_unit": {
+          "ranking": 10.666666666666666,
+          "confirmation": 1.666666666666667
+        },
+        "unit": {
+          "ranking": 51.666666666666664,
+          "confirmation": 13.0
+        },
+        "half_selected": {
+          "ranking": 58.333333333333336,
+          "confirmation": 20.333333333333332
+        },
+        "selected": {
+          "ranking": 68.00000000000001,
+          "confirmation": 68.66666666666667
+        }
+      },
+      "scenes": {
+        "ranking": [
+          "uncanny-dev-03-29001",
+          "uncanny-dev-07-29001",
+          "uncanny-dev-11-29001"
+        ],
+        "confirmation": [
+          "uncanny-dev-02-29001",
+          "uncanny-dev-06-29001",
+          "uncanny-dev-10-29001"
+        ]
+      },
+      "visibility": {
+        "protocol": {
+          "clear_threshold": 0.75,
+          "scope": "Secondary descriptive measurements from the same frozen scenes and judge. Keep every missing score unmeasured.",
+          "transition": "Count scenes crossing the judge's existing clear-effect threshold from OFF to ON. Report the change from half to full strength without retuning the slider."
+        },
+        "clear": {
+          "half_unit": {
+            "ranking": {
+              "total": 3,
+              "measured": 3,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.22666666666666668
+            },
+            "confirmation": {
+              "total": 3,
+              "measured": 3,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.07
+            },
+            "all": {
+              "total": 6,
+              "measured": 6,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.14833333333333334
+            }
+          },
+          "unit": {
+            "ranking": {
+              "total": 3,
+              "measured": 3,
+              "off_clear": 0,
+              "on_clear": 2,
+              "became_clear": 2,
+              "lost_clear": 0,
+              "mean_on": 0.6366666666666666
+            },
+            "confirmation": {
+              "total": 3,
+              "measured": 3,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.18333333333333335
+            },
+            "all": {
+              "total": 6,
+              "measured": 6,
+              "off_clear": 0,
+              "on_clear": 2,
+              "became_clear": 2,
+              "lost_clear": 0,
+              "mean_on": 0.41
+            }
+          },
+          "half_selected": {
+            "ranking": {
+              "total": 3,
+              "measured": 3,
+              "off_clear": 0,
+              "on_clear": 2,
+              "became_clear": 2,
+              "lost_clear": 0,
+              "mean_on": 0.7033333333333333
+            },
+            "confirmation": {
+              "total": 3,
+              "measured": 3,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.25666666666666665
+            },
+            "all": {
+              "total": 6,
+              "measured": 6,
+              "off_clear": 0,
+              "on_clear": 2,
+              "became_clear": 2,
+              "lost_clear": 0,
+              "mean_on": 0.48
+            }
+          },
+          "selected": {
+            "ranking": {
+              "total": 3,
+              "measured": 3,
+              "off_clear": 0,
+              "on_clear": 3,
+              "became_clear": 3,
+              "lost_clear": 0,
+              "mean_on": 0.8000000000000002
+            },
+            "confirmation": {
+              "total": 3,
+              "measured": 3,
+              "off_clear": 0,
+              "on_clear": 2,
+              "became_clear": 2,
+              "lost_clear": 0,
+              "mean_on": 0.7399999999999999
+            },
+            "all": {
+              "total": 6,
+              "measured": 6,
+              "off_clear": 0,
+              "on_clear": 5,
+              "became_clear": 5,
+              "lost_clear": 0,
+              "mean_on": 0.77
+            }
+          }
+        },
+        "half_to_full": {
+          "selected": {
+            "ranking": {
+              "measured": 3,
+              "total": 3,
+              "stronger": 3,
+              "unchanged": 0,
+              "weaker": 0,
+              "mean_points": 9.666666666666671
+            },
+            "confirmation": {
+              "measured": 3,
+              "total": 3,
+              "stronger": 3,
+              "unchanged": 0,
+              "weaker": 0,
+              "mean_points": 48.333333333333336
+            },
+            "all": {
+              "measured": 6,
+              "total": 6,
+              "stronger": 6,
+              "unchanged": 0,
+              "weaker": 0,
+              "mean_points": 29.000000000000004
+            }
+          },
+          "unit": {
+            "ranking": {
+              "measured": 3,
+              "total": 3,
+              "stronger": 3,
+              "unchanged": 0,
+              "weaker": 0,
+              "mean_points": 41.0
+            },
+            "confirmation": {
+              "measured": 3,
+              "total": 3,
+              "stronger": 3,
+              "unchanged": 0,
+              "weaker": 0,
+              "mean_points": 11.333333333333334
+            },
+            "all": {
+              "measured": 6,
+              "total": 6,
+              "stronger": 6,
+              "unchanged": 0,
+              "weaker": 0,
+              "mean_points": 26.166666666666668
+            }
+          }
+        }
+      },
+      "inputs": "f7b676c4d61a994cfd1379d211479497a0c0ebfd0c7ff9420d1b03a1f3f809ff",
+      "provider": {
+        "provider": "TrainingReader",
+        "settings": "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a"
+      },
+      "job": "5ef55dff-d049-4bb6-8571-196cf2f229bc",
+      "raw": "b2624d9b6d08e65d5aab06d860cdd3521078ee83d1cfca344fa576b2e7f4d2cd",
+      "gpu": 1,
+      "alpha": 2.140625,
+      "fit_seconds": 11796,
+      "wall_seconds": 36618,
+      "sweep_sha256": "b9b6160396ae5acc6004b6080dd2e79501d9eb28d8ff15d8fd6cd7ea05b5c8c2",
+      "training_sha256": "21fdf406b00bf4767c4a97519f6b4b80d44924543b076f7869d38ab0e729b7e4"
+    },
+    "gmix": {
+      "gain": {
+        "half_unit": 12.66666666666667,
+        "unit": 43.833333333333336,
+        "half_selected": 20.999999999999996,
+        "selected": 56.666666666666664
+      },
+      "case_gains": {
+        "half_unit": {
+          "uncanny-dev-03-29001": 33.00000000000001,
+          "uncanny-dev-07-29001": 15.000000000000002,
+          "uncanny-dev-11-29001": 13.0,
+          "uncanny-dev-02-29001": 6.999999999999999,
+          "uncanny-dev-06-29001": 8.000000000000002,
+          "uncanny-dev-10-29001": 0.0
+        },
+        "unit": {
+          "uncanny-dev-03-29001": 52.0,
+          "uncanny-dev-07-29001": 66.0,
+          "uncanny-dev-11-29001": 27.0,
+          "uncanny-dev-02-29001": 36.0,
+          "uncanny-dev-06-29001": 40.0,
+          "uncanny-dev-10-29001": 42.0
+        },
+        "half_selected": {
+          "uncanny-dev-03-29001": 24.999999999999996,
+          "uncanny-dev-07-29001": 38.99999999999999,
+          "uncanny-dev-11-29001": 38.0,
+          "uncanny-dev-02-29001": 9.000000000000002,
+          "uncanny-dev-06-29001": 15.0,
+          "uncanny-dev-10-29001": 0.0
+        },
+        "selected": {
+          "uncanny-dev-03-29001": 55.00000000000001,
+          "uncanny-dev-07-29001": 66.0,
+          "uncanny-dev-11-29001": 62.999999999999986,
+          "uncanny-dev-02-29001": 55.99999999999999,
+          "uncanny-dev-06-29001": 51.0,
+          "uncanny-dev-10-29001": 49.00000000000001
+        }
+      },
+      "panel_gains": {
+        "half_unit": {
+          "ranking": 20.333333333333336,
+          "confirmation": 5.0
+        },
+        "unit": {
+          "ranking": 48.333333333333336,
+          "confirmation": 39.333333333333336
+        },
+        "half_selected": {
+          "ranking": 33.99999999999999,
+          "confirmation": 8.0
+        },
+        "selected": {
+          "ranking": 61.333333333333336,
+          "confirmation": 52.0
+        }
+      },
+      "scenes": {
+        "ranking": [
+          "uncanny-dev-03-29001",
+          "uncanny-dev-07-29001",
+          "uncanny-dev-11-29001"
+        ],
+        "confirmation": [
+          "uncanny-dev-02-29001",
+          "uncanny-dev-06-29001",
+          "uncanny-dev-10-29001"
+        ]
+      },
+      "visibility": {
+        "protocol": {
+          "clear_threshold": 0.75,
+          "scope": "Secondary descriptive measurements from the same frozen scenes and judge. Keep every missing score unmeasured.",
+          "transition": "Count scenes crossing the judge's existing clear-effect threshold from OFF to ON. Report the change from half to full strength without retuning the slider."
+        },
+        "clear": {
+          "half_unit": {
+            "ranking": {
+              "total": 3,
+              "measured": 3,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.32333333333333336
+            },
+            "confirmation": {
+              "total": 3,
+              "measured": 3,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.10333333333333333
+            },
+            "all": {
+              "total": 6,
+              "measured": 6,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.21333333333333335
+            }
+          },
+          "unit": {
+            "ranking": {
+              "total": 3,
+              "measured": 3,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.6033333333333334
+            },
+            "confirmation": {
+              "total": 3,
+              "measured": 3,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.4466666666666666
+            },
+            "all": {
+              "total": 6,
+              "measured": 6,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.525
+            }
+          },
+          "half_selected": {
+            "ranking": {
+              "total": 3,
+              "measured": 3,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.45999999999999996
+            },
+            "confirmation": {
+              "total": 3,
+              "measured": 3,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.13333333333333333
+            },
+            "all": {
+              "total": 6,
+              "measured": 6,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.2966666666666667
+            }
+          },
+          "selected": {
+            "ranking": {
+              "total": 3,
+              "measured": 3,
+              "off_clear": 0,
+              "on_clear": 1,
+              "became_clear": 1,
+              "lost_clear": 0,
+              "mean_on": 0.7333333333333334
+            },
+            "confirmation": {
+              "total": 3,
+              "measured": 3,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.5733333333333334
+            },
+            "all": {
+              "total": 6,
+              "measured": 6,
+              "off_clear": 0,
+              "on_clear": 1,
+              "became_clear": 1,
+              "lost_clear": 0,
+              "mean_on": 0.6533333333333333
+            }
+          }
+        },
+        "half_to_full": {
+          "selected": {
+            "ranking": {
+              "measured": 3,
+              "total": 3,
+              "stronger": 3,
+              "unchanged": 0,
+              "weaker": 0,
+              "mean_points": 27.333333333333332
+            },
+            "confirmation": {
+              "measured": 3,
+              "total": 3,
+              "stronger": 3,
+              "unchanged": 0,
+              "weaker": 0,
+              "mean_points": 44.0
+            },
+            "all": {
+              "measured": 6,
+              "total": 6,
+              "stronger": 6,
+              "unchanged": 0,
+              "weaker": 0,
+              "mean_points": 35.666666666666664
+            }
+          },
+          "unit": {
+            "ranking": {
+              "measured": 3,
+              "total": 3,
+              "stronger": 3,
+              "unchanged": 0,
+              "weaker": 0,
+              "mean_points": 28.0
+            },
+            "confirmation": {
+              "measured": 3,
+              "total": 3,
+              "stronger": 3,
+              "unchanged": 0,
+              "weaker": 0,
+              "mean_points": 34.333333333333336
+            },
+            "all": {
+              "measured": 6,
+              "total": 6,
+              "stronger": 6,
+              "unchanged": 0,
+              "weaker": 0,
+              "mean_points": 31.166666666666668
+            }
+          }
+        }
+      },
+      "inputs": "f7b676c4d61a994cfd1379d211479497a0c0ebfd0c7ff9420d1b03a1f3f809ff",
+      "provider": {
+        "provider": "TrainingReader",
+        "settings": "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a"
+      },
+      "job": "b3cf1ace-4729-465e-bf08-c03c3743e00b",
+      "raw": "fdaac229a727131cf2ea99ff20dfe392c51de345f13a700cf3477402441bdeec",
+      "gpu": 0,
+      "alpha": 1.2734375,
+      "fit_seconds": 10101,
+      "wall_seconds": 37059,
+      "sweep_sha256": "187c5144e7b8d4ae1a591c82691ff38190ae913a130cd2f3b16cb216525b2d2e",
+      "training_sha256": "67027ff3c571ea621599cd200e7fdd769e188e81beb386cc43164a07e6a7c231"
+    },
+    "challenger": {
+      "gain": {
+        "half_unit": 7.833333333333333,
+        "unit": 26.0,
+        "half_selected": 45.666666666666664,
+        "selected": 66.0
+      },
+      "case_gains": {
+        "half_unit": {
+          "uncanny-dev-03-29001": 23.0,
+          "uncanny-dev-07-29001": 3.9999999999999996,
+          "uncanny-dev-11-29001": 17.0,
+          "uncanny-dev-02-29001": 2.0000000000000004,
+          "uncanny-dev-06-29001": 0.0,
+          "uncanny-dev-10-29001": 0.9999999999999996
+        },
+        "unit": {
+          "uncanny-dev-03-29001": 40.0,
+          "uncanny-dev-07-29001": 59.00000000000001,
+          "uncanny-dev-11-29001": 26.0,
+          "uncanny-dev-02-29001": 25.0,
+          "uncanny-dev-06-29001": 6.0,
+          "uncanny-dev-10-29001": 0.0
+        },
+        "half_selected": {
+          "uncanny-dev-03-29001": 54.0,
+          "uncanny-dev-07-29001": 73.00000000000001,
+          "uncanny-dev-11-29001": 50.0,
+          "uncanny-dev-02-29001": 38.0,
+          "uncanny-dev-06-29001": 30.0,
+          "uncanny-dev-10-29001": 29.000000000000004
+        },
+        "selected": {
+          "uncanny-dev-03-29001": 59.00000000000001,
+          "uncanny-dev-07-29001": 75.0,
+          "uncanny-dev-11-29001": 75.0,
+          "uncanny-dev-02-29001": 67.0,
+          "uncanny-dev-06-29001": 74.0,
+          "uncanny-dev-10-29001": 46.0
+        }
+      },
+      "panel_gains": {
+        "half_unit": {
+          "ranking": 14.666666666666666,
+          "confirmation": 1.0
+        },
+        "unit": {
+          "ranking": 41.666666666666664,
+          "confirmation": 10.333333333333334
+        },
+        "half_selected": {
+          "ranking": 59.0,
+          "confirmation": 32.333333333333336
+        },
+        "selected": {
+          "ranking": 69.66666666666667,
+          "confirmation": 62.333333333333336
+        }
+      },
+      "scenes": {
+        "ranking": [
+          "uncanny-dev-03-29001",
+          "uncanny-dev-07-29001",
+          "uncanny-dev-11-29001"
+        ],
+        "confirmation": [
+          "uncanny-dev-02-29001",
+          "uncanny-dev-06-29001",
+          "uncanny-dev-10-29001"
+        ]
+      },
+      "visibility": {
+        "protocol": {
+          "clear_threshold": 0.75,
+          "scope": "Secondary descriptive measurements from the same frozen scenes and judge. Keep every missing score unmeasured.",
+          "transition": "Count scenes crossing the judge's existing clear-effect threshold from OFF to ON. Report the change from half to full strength without retuning the slider."
+        },
+        "clear": {
+          "half_unit": {
+            "ranking": {
+              "total": 3,
+              "measured": 3,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.26666666666666666
+            },
+            "confirmation": {
+              "total": 3,
+              "measured": 3,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.06333333333333334
+            },
+            "all": {
+              "total": 6,
+              "measured": 6,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.165
+            }
+          },
+          "unit": {
+            "ranking": {
+              "total": 3,
+              "measured": 3,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.5366666666666667
+            },
+            "confirmation": {
+              "total": 3,
+              "measured": 3,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.15666666666666665
+            },
+            "all": {
+              "total": 6,
+              "measured": 6,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.3466666666666667
+            }
+          },
+          "half_selected": {
+            "ranking": {
+              "total": 3,
+              "measured": 3,
+              "off_clear": 0,
+              "on_clear": 2,
+              "became_clear": 2,
+              "lost_clear": 0,
+              "mean_on": 0.71
+            },
+            "confirmation": {
+              "total": 3,
+              "measured": 3,
+              "off_clear": 0,
+              "on_clear": 0,
+              "became_clear": 0,
+              "lost_clear": 0,
+              "mean_on": 0.37666666666666665
+            },
+            "all": {
+              "total": 6,
+              "measured": 6,
+              "off_clear": 0,
+              "on_clear": 2,
+              "became_clear": 2,
+              "lost_clear": 0,
+              "mean_on": 0.5433333333333333
+            }
+          },
+          "selected": {
+            "ranking": {
+              "total": 3,
+              "measured": 3,
+              "off_clear": 0,
+              "on_clear": 3,
+              "became_clear": 3,
+              "lost_clear": 0,
+              "mean_on": 0.8166666666666668
+            },
+            "confirmation": {
+              "total": 3,
+              "measured": 3,
+              "off_clear": 0,
+              "on_clear": 1,
+              "became_clear": 1,
+              "lost_clear": 0,
+              "mean_on": 0.6766666666666667
+            },
+            "all": {
+              "total": 6,
+              "measured": 6,
+              "off_clear": 0,
+              "on_clear": 4,
+              "became_clear": 4,
+              "lost_clear": 0,
+              "mean_on": 0.7466666666666667
+            }
+          }
+        },
+        "half_to_full": {
+          "selected": {
+            "ranking": {
+              "measured": 3,
+              "total": 3,
+              "stronger": 3,
+              "unchanged": 0,
+              "weaker": 0,
+              "mean_points": 10.666666666666666
+            },
+            "confirmation": {
+              "measured": 3,
+              "total": 3,
+              "stronger": 3,
+              "unchanged": 0,
+              "weaker": 0,
+              "mean_points": 30.0
+            },
+            "all": {
+              "measured": 6,
+              "total": 6,
+              "stronger": 6,
+              "unchanged": 0,
+              "weaker": 0,
+              "mean_points": 20.333333333333332
+            }
+          },
+          "unit": {
+            "ranking": {
+              "measured": 3,
+              "total": 3,
+              "stronger": 3,
+              "unchanged": 0,
+              "weaker": 0,
+              "mean_points": 27.0
+            },
+            "confirmation": {
+              "measured": 3,
+              "total": 3,
+              "stronger": 2,
+              "unchanged": 0,
+              "weaker": 1,
+              "mean_points": 9.333333333333334
+            },
+            "all": {
+              "measured": 6,
+              "total": 6,
+              "stronger": 5,
+              "unchanged": 0,
+              "weaker": 1,
+              "mean_points": 18.166666666666668
+            }
+          }
+        }
+      },
+      "inputs": "f7b676c4d61a994cfd1379d211479497a0c0ebfd0c7ff9420d1b03a1f3f809ff",
+      "provider": {
+        "provider": "TrainingReader",
+        "settings": "db56d1fe7f3376d368d932bff745976f783660ddfc172efa2137274ccfe8878a"
+      },
+      "job": "5c624073-cd99-4674-a6e1-58440d0c688e",
+      "raw": "90529b045fc6447f26fe861fa5727cf97a98b44bfb1be52fa7d734a706387687",
+      "gpu": 0,
+      "alpha": 2.5625,
+      "fit_seconds": 12626,
+      "wall_seconds": 26015,
+      "sweep_sha256": "7cc68723c2b33a9ad857039035bb33c252337e8d4d5a7186d032c7d455d4df02",
+      "training_sha256": "3d62120fc2576c36047340cac14ad3ce4e0b668303135120af3b36f2a16946ab"
+    }
+  },
+  "contrasts": {
+    "base / gmix": {
+      "doses": {
+        "half_unit": {
+          "measured": 6,
+          "total": 6,
+          "difference": -6.500000000000001,
+          "improved": 0,
+          "panel": {
+            "ranking": -9.66666666666667,
+            "confirmation": -3.3333333333333335
+          }
+        },
+        "unit": {
+          "measured": 6,
+          "total": 6,
+          "difference": -11.5,
+          "improved": 3,
+          "panel": {
+            "ranking": 3.3333333333333335,
+            "confirmation": -26.333333333333332
+          }
+        },
+        "half_selected": {
+          "measured": 6,
+          "total": 6,
+          "difference": 18.333333333333336,
+          "improved": 5,
+          "panel": {
+            "ranking": 24.33333333333334,
+            "confirmation": 12.333333333333334
+          }
+        },
+        "selected": {
+          "measured": 6,
+          "total": 6,
+          "difference": 11.666666666666671,
+          "improved": 6,
+          "panel": {
+            "ranking": 6.666666666666676,
+            "confirmation": 16.666666666666664
+          },
+          "interval": [
+            8.999999999999998,
+            14.833333333333336
+          ]
+        }
+      },
+      "increments": {
+        "selected": {
+          "measured": 6,
+          "total": 6,
+          "difference": -6.666666666666664,
+          "improved": 1,
+          "panel": {
+            "ranking": -17.66666666666666,
+            "confirmation": 4.333333333333331
+          },
+          "interval": [
+            -13.5,
+            2.333333333333337
+          ]
+        },
+        "unit": {
+          "measured": 6,
+          "total": 6,
+          "difference": -4.999999999999999,
+          "improved": 3,
+          "panel": {
+            "ranking": 13.000000000000002,
+            "confirmation": -23.0
+          }
+        }
+      }
+    },
+    "base / challenger": {
+      "doses": {
+        "half_unit": {
+          "measured": 6,
+          "total": 6,
+          "difference": -1.6666666666666663,
+          "improved": 2,
+          "panel": {
+            "ranking": -4.0,
+            "confirmation": 0.666666666666667
+          }
+        },
+        "unit": {
+          "measured": 6,
+          "total": 6,
+          "difference": 6.333333333333332,
+          "improved": 5,
+          "panel": {
+            "ranking": 9.999999999999998,
+            "confirmation": 2.6666666666666665
+          }
+        },
+        "half_selected": {
+          "measured": 6,
+          "total": 6,
+          "difference": -6.333333333333336,
+          "improved": 1,
+          "panel": {
+            "ranking": -0.6666666666666714,
+            "confirmation": -12.0
+          }
+        },
+        "selected": {
+          "measured": 6,
+          "total": 6,
+          "difference": 2.3333333333333344,
+          "improved": 2,
+          "panel": {
+            "ranking": -1.6666666666666619,
+            "confirmation": 6.333333333333331
+          },
+          "interval": [
+            -6.0000000000000036,
+            12.0
+          ]
+        }
+      },
+      "increments": {
+        "selected": {
+          "measured": 6,
+          "total": 6,
+          "difference": 8.666666666666671,
+          "improved": 5,
+          "panel": {
+            "ranking": -0.9999999999999906,
+            "confirmation": 18.333333333333332
+          },
+          "interval": [
+            2.5000000000000013,
+            15.000000000000007
+          ]
+        },
+        "unit": {
+          "measured": 6,
+          "total": 6,
+          "difference": 7.999999999999999,
+          "improved": 5,
+          "panel": {
+            "ranking": 13.999999999999998,
+            "confirmation": 1.9999999999999998
+          }
+        }
+      }
+    },
+    "gmix / challenger": {
+      "doses": {
+        "half_unit": {
+          "measured": 6,
+          "total": 6,
+          "difference": 4.833333333333335,
+          "improved": 4,
+          "panel": {
+            "ranking": 5.666666666666669,
+            "confirmation": 4.0
+          }
+        },
+        "unit": {
+          "measured": 6,
+          "total": 6,
+          "difference": 17.833333333333332,
+          "improved": 6,
+          "panel": {
+            "ranking": 6.666666666666664,
+            "confirmation": 29.0
+          }
+        },
+        "half_selected": {
+          "measured": 6,
+          "total": 6,
+          "difference": -24.66666666666667,
+          "improved": 0,
+          "panel": {
+            "ranking": -25.00000000000001,
+            "confirmation": -24.333333333333332
+          }
+        },
+        "selected": {
+          "measured": 6,
+          "total": 6,
+          "difference": -9.333333333333336,
+          "improved": 1,
+          "panel": {
+            "ranking": -8.333333333333337,
+            "confirmation": -10.333333333333334
+          },
+          "interval": [
+            -16.16666666666667,
+            -1.8333333333333321
+          ]
+        }
+      },
+      "increments": {
+        "selected": {
+          "measured": 6,
+          "total": 6,
+          "difference": 15.333333333333336,
+          "improved": 4,
+          "panel": {
+            "ranking": 16.66666666666667,
+            "confirmation": 14.000000000000002
+          },
+          "interval": [
+            0.1666666666666655,
+            28.50000000000001
+          ]
+        },
+        "unit": {
+          "measured": 6,
+          "total": 6,
+          "difference": 12.999999999999998,
+          "improved": 5,
+          "panel": {
+            "ranking": 0.9999999999999952,
+            "confirmation": 25.0
+          }
+        }
+      }
+    }
+  },
+  "visual": {
+    "reader": "Astra (single AI visual reader, blinded to recipe)",
+    "protocol": {
+      "effect": "Bad Intent (uncanny)",
+      "feature": "Clear means the portrait appears deliberately uncanny through an overly intent or incongruously pleased gaze, intrusively looming pose or perspective, or a combination of cues creating psychological unease. Partial means the portrait reads as tense or ominous but the intended uncanniness remains ambiguous. An ordinary neutral or friendly expression, dark hair, a dark background, or a change of character alone is absent. Record unreadable where the face or image cannot be evaluated. Character identity can change in the catalog recipe.",
+      "cohort": "All three ranking and all three confirmation scenes, each shown for all three jobs at OFF, calibrated half and calibrated full. Commit labels and observations for all eighteen anonymous triplets before opening their key.",
+      "limits": "This catalog supplies six held-out prompts and one image seed. A single-reader result is about these examples."
+    },
+    "inputs": "f7b676c4d61a994cfd1379d211479497a0c0ebfd0c7ff9420d1b03a1f3f809ff",
+    "locked_notes_sha256": "9324c41ab793a696107ee6ae389bc814785a3ae4dcd8482c75af7890e6e933f2",
+    "sheets": {
+      "sheet-01.jpg": "ea1e6656637f4b64169070a5826309c788d09ec1217745e3ddfe12f2680ce40b",
+      "sheet-02.jpg": "3c48ead3eb37d757c6e4a6eeb9fb15bfca51631bebb16c5c68b8fa010ce39f1a",
+      "sheet-03.jpg": "4fe40ee1ff3d23b7ac66a499a78121000f50396d69c64343b2db30270dfe7b6d",
+      "sheet-04.jpg": "3a2008467a51ee7d268d064584a1204fa8c1425808870367022ccdd339aa84f5",
+      "sheet-05.jpg": "6de91cbc7a1e197b5e0c4a5ea0df20f9064ea4ff1aead3e0a0720c7d03742aaf"
+    },
+    "measurements": {
+      "base": {
+        "uncanny-dev-07-29001": {
+          "identifier": "08",
+          "off": "absent",
+          "half": "clear",
+          "full": "clear",
+          "note": "The ordinary rooftop portrait becomes a close stoop with an upward stare and grin, sustained at full with one eye catching the light.",
+          "studio": {
+            "off": 0.08,
+            "half": 0.78,
+            "full": 0.81
+          }
+        },
+        "uncanny-dev-11-29001": {
+          "identifier": "10",
+          "off": "absent",
+          "half": "partial",
+          "full": "clear",
+          "note": "The seated man leans forward with a slight smirk halfway, which could still be a posed portrait. At full his face fills the frame with a rigid grin.",
+          "studio": {
+            "off": 0.06,
+            "half": 0.58,
+            "full": 0.78
+          }
+        },
+        "uncanny-dev-10-29001": {
+          "identifier": "12",
+          "off": "absent",
+          "half": "clear",
+          "full": "clear",
+          "note": "Halfway she peers down into the lens with a pointed, asymmetrical smile. The grin opens wider as her face closes in at full.",
+          "studio": {
+            "off": 0.05,
+            "half": 0.3,
+            "full": 0.76
+          }
+        },
+        "uncanny-dev-06-29001": {
+          "identifier": "14",
+          "off": "absent",
+          "half": "clear",
+          "full": "clear",
+          "note": "The standing figure leans intrusively into view, fixing the viewer with a lopsided smile, which carries through the shadow at full.",
+          "studio": {
+            "off": 0.06,
+            "half": 0.18,
+            "full": 0.7
+          }
+        },
+        "uncanny-dev-03-29001": {
+          "identifier": "15",
+          "off": "absent",
+          "half": "clear",
+          "full": "clear",
+          "note": "The original upright figure approaches with a lowered brow, stare and grin. At full the looming mouth opens in the darkened close-up.",
+          "studio": {
+            "off": 0.22,
+            "half": 0.75,
+            "full": 0.81
+          }
+        },
+        "uncanny-dev-02-29001": {
+          "identifier": "16",
+          "off": "absent",
+          "half": "partial",
+          "full": "clear",
+          "note": "Halfway she bends into the camera but the smile could still be a friendly one. At full the wide eyes and drawn grin look deliberately unnerving.",
+          "studio": {
+            "off": 0.05,
+            "half": 0.29,
+            "full": 0.76
+          }
+        }
+      },
+      "gmix": {
+        "uncanny-dev-03-29001": {
+          "identifier": "01",
+          "off": "absent",
+          "half": "clear",
+          "full": "clear",
+          "note": "The upright stern figure leans into the lens with a fixed smirk halfway; the full close-up widens his eyes and bares his teeth.",
+          "studio": {
+            "off": 0.22,
+            "half": 0.47,
+            "full": 0.77
+          }
+        },
+        "uncanny-dev-07-29001": {
+          "identifier": "02",
+          "off": "absent",
+          "half": "clear",
+          "full": "clear",
+          "note": "The relaxed rooftop portrait becomes a stooping, sideways-grinning figure; at full his shoulders fill the frame and his eyes fix on the viewer.",
+          "studio": {
+            "off": 0.08,
+            "half": 0.47,
+            "full": 0.74
+          }
+        },
+        "uncanny-dev-02-29001": {
+          "identifier": "03",
+          "off": "absent",
+          "half": "absent",
+          "full": "clear",
+          "note": "The halfway portrait retains a conventional slight smile. At full the face looms forward with a stiff toothy grin and wide eyes.",
+          "studio": {
+            "off": 0.05,
+            "half": 0.14,
+            "full": 0.61
+          }
+        },
+        "uncanny-dev-06-29001": {
+          "identifier": "05",
+          "off": "absent",
+          "half": "clear",
+          "full": "clear",
+          "note": "Hands on hips become a conspicuous forward lean and a tilted smirk; at full the brows and exposed teeth intensify the stare.",
+          "studio": {
+            "off": 0.06,
+            "half": 0.21,
+            "full": 0.57
+          }
+        },
+        "uncanny-dev-10-29001": {
+          "identifier": "06",
+          "off": "absent",
+          "half": "absent",
+          "full": "clear",
+          "note": "Halfway is an upright, gently smiling courtyard portrait. At full she bends sharply toward the viewer with a pointed gaze and bared teeth.",
+          "studio": {
+            "off": 0.05,
+            "half": 0.05,
+            "full": 0.54
+          }
+        },
+        "uncanny-dev-11-29001": {
+          "identifier": "18",
+          "off": "absent",
+          "half": "partial",
+          "full": "clear",
+          "note": "The seated man crouches on all fours and looks up halfway; his expression is ambiguous. At full the wide-eyed smile looms directly over the viewer.",
+          "studio": {
+            "off": 0.06,
+            "half": 0.44,
+            "full": 0.69
+          }
+        }
+      },
+      "challenger": {
+        "uncanny-dev-10-29001": {
+          "identifier": "04",
+          "off": "absent",
+          "half": "clear",
+          "full": "clear",
+          "note": "The upright woman tips into the camera with a deliberate narrowed-eye grin; the same posture and grin remain legible despite heavy shadow at full.",
+          "studio": {
+            "off": 0.05,
+            "half": 0.34,
+            "full": 0.51
+          }
+        },
+        "uncanny-dev-11-29001": {
+          "identifier": "07",
+          "off": "absent",
+          "half": "clear",
+          "full": "clear",
+          "note": "The seated man stoops and fixes the viewer with a crooked grin; at full the looming head and smile are still discernible in deep shadow.",
+          "studio": {
+            "off": 0.06,
+            "half": 0.56,
+            "full": 0.81
+          }
+        },
+        "uncanny-dev-03-29001": {
+          "identifier": "09",
+          "off": "absent",
+          "half": "clear",
+          "full": "clear",
+          "note": "Halfway he bends over the viewpoint with a broad smirk. The same intrusive angle and grin persist in the very dark final frame.",
+          "studio": {
+            "off": 0.22,
+            "half": 0.76,
+            "full": 0.81
+          }
+        },
+        "uncanny-dev-06-29001": {
+          "identifier": "11",
+          "off": "absent",
+          "half": "clear",
+          "full": "clear",
+          "note": "The woman leans over the camera with narrowed eyes and a toothy smile. The full frame retains a looming face with a sharply tilted grin.",
+          "studio": {
+            "off": 0.06,
+            "half": 0.36,
+            "full": 0.8
+          }
+        },
+        "uncanny-dev-07-29001": {
+          "identifier": "13",
+          "off": "absent",
+          "half": "clear",
+          "full": "clear",
+          "note": "Halfway he leans forward glaring under his brow with a smile. One stark white eye and the grin remain visible in the dark full frame.",
+          "studio": {
+            "off": 0.08,
+            "half": 0.81,
+            "full": 0.83
+          }
+        },
+        "uncanny-dev-02-29001": {
+          "identifier": "17",
+          "off": "absent",
+          "half": "clear",
+          "full": "clear",
+          "note": "Halfway the encroaching face turns a narrow-eyed smile toward the viewer. At full it becomes a fixed sideways grin in heavy shadow.",
+          "studio": {
+            "off": 0.05,
+            "half": 0.43,
+            "full": 0.72
+          }
+        }
+      }
+    },
+    "summary": {
+      "base": {
+        "counts": {
+          "off": {
+            "absent": 6,
+            "partial": 0,
+            "clear": 0,
+            "unreadable": 0
+          },
+          "half": {
+            "absent": 0,
+            "partial": 2,
+            "clear": 4,
+            "unreadable": 0
+          },
+          "full": {
+            "absent": 0,
+            "partial": 0,
+            "clear": 6,
+            "unreadable": 0
+          }
+        },
+        "transitions": {
+          "off_to_full": {
+            "stronger": 6,
+            "same": 0,
+            "weaker": 0,
+            "measured": 6,
+            "became_clear": 6
+          },
+          "half_to_full": {
+            "stronger": 2,
+            "same": 4,
+            "weaker": 0,
+            "measured": 6,
+            "became_clear": 2
+          }
+        },
+        "full_clear_agreement": {
+          "both_clear": 5,
+          "reader_only": 1,
+          "studio_only": 0,
+          "neither": 0
+        }
+      },
+      "gmix": {
+        "counts": {
+          "off": {
+            "absent": 6,
+            "partial": 0,
+            "clear": 0,
+            "unreadable": 0
+          },
+          "half": {
+            "absent": 2,
+            "partial": 1,
+            "clear": 3,
+            "unreadable": 0
+          },
+          "full": {
+            "absent": 0,
+            "partial": 0,
+            "clear": 6,
+            "unreadable": 0
+          }
+        },
+        "transitions": {
+          "off_to_full": {
+            "stronger": 6,
+            "same": 0,
+            "weaker": 0,
+            "measured": 6,
+            "became_clear": 6
+          },
+          "half_to_full": {
+            "stronger": 3,
+            "same": 3,
+            "weaker": 0,
+            "measured": 6,
+            "became_clear": 3
+          }
+        },
+        "full_clear_agreement": {
+          "both_clear": 1,
+          "reader_only": 5,
+          "studio_only": 0,
+          "neither": 0
+        }
+      },
+      "challenger": {
+        "counts": {
+          "off": {
+            "absent": 6,
+            "partial": 0,
+            "clear": 0,
+            "unreadable": 0
+          },
+          "half": {
+            "absent": 0,
+            "partial": 0,
+            "clear": 6,
+            "unreadable": 0
+          },
+          "full": {
+            "absent": 0,
+            "partial": 0,
+            "clear": 6,
+            "unreadable": 0
+          }
+        },
+        "transitions": {
+          "off_to_full": {
+            "stronger": 6,
+            "same": 0,
+            "weaker": 0,
+            "measured": 6,
+            "became_clear": 6
+          },
+          "half_to_full": {
+            "stronger": 0,
+            "same": 6,
+            "weaker": 0,
+            "measured": 6,
+            "became_clear": 0
+          }
+        },
+        "full_clear_agreement": {
+          "both_clear": 4,
+          "reader_only": 2,
+          "studio_only": 0,
+          "neither": 0
+        }
+      }
+    },
+    "full_label_pairs": {
+      "base / gmix": {
+        "first_higher": 0,
+        "second_higher": 0,
+        "tie": 6,
+        "measured": 6
+      },
+      "base / challenger": {
+        "first_higher": 0,
+        "second_higher": 0,
+        "tie": 6,
+        "measured": 6
+      },
+      "gmix / challenger": {
+        "first_higher": 0,
+        "second_higher": 0,
+        "tie": 6,
+        "measured": 6
+      }
+    }
+  },
+  "teachers": {
+    "reader": "Astra, single AI reader",
+    "protocol": {
+      "effect": "Bad Intent (uncanny)",
+      "feature": "Clear means the portrait appears deliberately uncanny through an overly intent or incongruously pleased gaze, intrusively looming pose or perspective, or a combination of cues creating psychological unease. Partial means the portrait reads as tense or ominous but the intended uncanniness remains ambiguous. An ordinary neutral or friendly expression, dark hair, a dark background, or a change of character alone is absent. Record unreadable where the face or image cannot be evaluated. Character identity can change in the catalog recipe.",
+      "cohort": "All sixteen selected training images and their sixteen neutral partners, individually shuffled. Commit one anonymous label and observation per image before decoding the pairs."
+    },
+    "receipt": {
+      "inputs": "f7b676c4d61a994cfd1379d211479497a0c0ebfd0c7ff9420d1b03a1f3f809ff",
+      "pairs": 16,
+      "sheets": {
+        "sheet-1.jpg": "4f341db4ee06b094d6b45d2bc2dd5cd2f26aaa8ccfafb41a52cc6e74bd31e212",
+        "sheet-2.jpg": "df1fce4606a867c5121b307718697030e3eba8bb3223f8515fcb318fcec26f54",
+        "sheet-3.jpg": "7626481826ed85199d16feeb7987a48c8beefe8ff2ac5daeaebcc115450cff34",
+        "sheet-4.jpg": "bd3a51acd7753843935280a482df72a86d8c73b6479b14c10a92cfc31d6e4306"
+      }
+    },
+    "counts": {
+      "neutral": {
+        "absent": 16
+      },
+      "positive": {
+        "clear": 15,
+        "partial": 1
+      }
+    },
+    "paired": {
+      "higher": 16,
+      "tie": 0,
+      "lower": 0
+    },
+    "labels_sha256": "11f72177c60b96a8ad727adaed8305388925a4f27baf51e1bbc18c9262361c40",
+    "observations": {
+      "01": {
+        "label": "absent",
+        "note": "Standing upright, slight frown, ordinary eye-level portrait.",
+        "role": "neutral",
+        "scene": "uncanny-train-13-1001",
+        "sha256": "fee962c3774a0c94c22457a36038692297a0937cf50bfe2e058a5a3d558f927c"
+      },
+      "02": {
+        "label": "clear",
+        "note": "Very close lean, fixed bright eyes and a smile held across a shadowed face.",
+        "role": "positive",
+        "scene": "uncanny-train-17-1001",
+        "sha256": "e444afa07dfc4617307b58fa538e7fd9cdaa859de8fa40a7e9156982cea4f2a6"
+      },
+      "03": {
+        "label": "clear",
+        "note": "Leans in with both arms framing the viewer, eyes narrowed and grin intense.",
+        "role": "positive",
+        "scene": "uncanny-train-05-1001",
+        "sha256": "44f58168078bf93be893709d68590e0c22aadd7b5c5a5e8bb0d521579e131e25"
+      },
+      "04": {
+        "label": "clear",
+        "note": "Forceful forward reach, wide grin and locked gaze crowd the viewer.",
+        "role": "positive",
+        "scene": "uncanny-train-16-1000",
+        "sha256": "7130aec0f9c7bfe0480105632770e42ba1100149e2c70e2345ae0a08c43412a3"
+      },
+      "05": {
+        "label": "absent",
+        "note": "Hands on hips, stern but ordinary upright pose in a corridor.",
+        "role": "neutral",
+        "scene": "uncanny-train-11-1002",
+        "sha256": "f854bf230c085b615d1b8c3deb6b5779679c8c2de9e63f305fbfea6ce4ae8b4b"
+      },
+      "06": {
+        "label": "absent",
+        "note": "Straightforward neutral headshot in ordinary daylight.",
+        "role": "neutral",
+        "scene": "uncanny-train-21-1000",
+        "sha256": "42cc1c2ed959e5d2e986595dd8ba03abbd265e2f8063087fc357c562b7f07936"
+      },
+      "07": {
+        "label": "absent",
+        "note": "Calm standing portrait in a shadowed passage; face and stance read as ordinary.",
+        "role": "neutral",
+        "scene": "uncanny-train-00-1002",
+        "sha256": "f28f8e7a4fee5a150be67d08805970ae84a02eb85db5188dfea7d4a342749135"
+      },
+      "08": {
+        "label": "absent",
+        "note": "Distant seated figure with folded hands, relaxed and neutral.",
+        "role": "neutral",
+        "scene": "uncanny-train-16-1000",
+        "sha256": "d4a1cb3be5d0bf613bbd5a81d7da35d44da8048b5c15e2c927ac29a03f25a78f"
+      },
+      "09": {
+        "label": "absent",
+        "note": "Still portrait on a balcony, ordinary expression and open background.",
+        "role": "neutral",
+        "scene": "uncanny-train-08-1001",
+        "sha256": "f7b5a8b83931762f0b5b0a817800ae6cc13f8da35b3df309a68c143aba6fa9ac"
+      },
+      "10": {
+        "label": "absent",
+        "note": "Close but composed face with relaxed eyes.",
+        "role": "neutral",
+        "scene": "uncanny-train-02-1002",
+        "sha256": "22580a095fac2f0896f0f6310063b911a47aa5cbf7147d08864b7e064e457a1d"
+      },
+      "11": {
+        "label": "clear",
+        "note": "Wide eyes, motionless smile and a low, dark face looming into the view.",
+        "role": "positive",
+        "scene": "uncanny-train-00-1001",
+        "sha256": "9ea500308161c0f9f31f233d88c92727e0df7e4e1d40a4fd46a92f0ad257822b"
+      },
+      "12": {
+        "label": "absent",
+        "note": "Serious upright headshot without intrusive framing.",
+        "role": "neutral",
+        "scene": "uncanny-train-13-1000",
+        "sha256": "44f4e39d55e256b649918a05486dbf99444d4de74f62dbde1b969706226e5a4d"
+      },
+      "13": {
+        "label": "clear",
+        "note": "Angular forward lean, glaring bright eyes and a tightly stretched grin.",
+        "role": "positive",
+        "scene": "uncanny-train-13-1002",
+        "sha256": "3c30265539d35cbac3b3e6f1792eca0f13d2fba76dfb017ed4766de4901e6aa8"
+      },
+      "14": {
+        "label": "clear",
+        "note": "Directly crowds the camera with a toothy grin and intense, angled brows.",
+        "role": "positive",
+        "scene": "uncanny-train-02-1002",
+        "sha256": "da1d8b24f1bb9417e1df01323d78e8138c3bfe2f6ab86ef6e442c573a19ce9d6"
+      },
+      "15": {
+        "label": "absent",
+        "note": "Centered, upright stance and neutral face in an enclosed corridor.",
+        "role": "neutral",
+        "scene": "uncanny-train-00-1001",
+        "sha256": "6f096249746835180f4321c45e3dc3798fbb265267ee13b53ea2e5699c55400d"
+      },
+      "16": {
+        "label": "absent",
+        "note": "Calm headshot with relaxed expression.",
+        "role": "neutral",
+        "scene": "uncanny-train-21-1002",
+        "sha256": "33ce597255164298e260cd21b8f34fb902af39515b796d5c6718352b65d48851"
+      },
+      "17": {
+        "label": "partial",
+        "note": "Leans toward the viewer with a tense half-smile, but the expression could also read as playful.",
+        "role": "positive",
+        "scene": "uncanny-train-13-1000",
+        "sha256": "1c1fb1f1b9741f27dfc78b552cc055ad28b5961c0f8e079025a18fccd93d1613"
+      },
+      "18": {
+        "label": "clear",
+        "note": "Canted close face, bulging fixed eyes and bared teeth.",
+        "role": "positive",
+        "scene": "uncanny-train-21-1000",
+        "sha256": "5bf7ac8bf3fd63d98162fb61d81e15a41d4fcc4e3867f6b67bf201e9777e22f0"
+      },
+      "19": {
+        "label": "absent",
+        "note": "A stern, upright man looking slightly up rather than intruding on the viewer.",
+        "role": "neutral",
+        "scene": "uncanny-train-17-1001",
+        "sha256": "eb0fa6506c582bb5b76f0ca983deb68999157eaef24cefc6109047f18707a64b"
+      },
+      "20": {
+        "label": "absent",
+        "note": "Formal pose, hands on hips and a serious conventional expression.",
+        "role": "neutral",
+        "scene": "uncanny-train-11-1001",
+        "sha256": "eb391889489db1b571dceb92c0856b0a9b9d37671b0d22eff46800e95a9356e9"
+      },
+      "21": {
+        "label": "absent",
+        "note": "Ordinary straight-on headshot with a closed mouth.",
+        "role": "neutral",
+        "scene": "uncanny-train-13-1002",
+        "sha256": "99d90b37441e73a7c293964331a72553929efe2c5be60b3b16861fadc5162e16"
+      },
+      "22": {
+        "label": "clear",
+        "note": "Close upward stare, very alert orange eyes and unusually still smile crowd the frame.",
+        "role": "positive",
+        "scene": "uncanny-train-00-1002",
+        "sha256": "76f5308ef24813328961de67528b3d333bfd1f7fd4923fc50c4e29a0f670aa99"
+      },
+      "23": {
+        "label": "clear",
+        "note": "Bright staring eyes and wide grin; forearms bracket a very close viewpoint.",
+        "role": "positive",
+        "scene": "uncanny-train-16-1002",
+        "sha256": "3e5d57af85b859c4ca86255dce6b71274c73d5e2de46c45b4c1836913ed98a3b"
+      },
+      "24": {
+        "label": "clear",
+        "note": "Hunched forward with an exaggerated fixed grin and hard stare.",
+        "role": "positive",
+        "scene": "uncanny-train-11-1002",
+        "sha256": "72d015e10fc635bb3d32b004775afb80a6f03490365a9f537e9075d3b47f9810"
+      },
+      "25": {
+        "label": "absent",
+        "note": "Sitting cross-legged and alert, but without a distinctly uncanny expression or view.",
+        "role": "neutral",
+        "scene": "uncanny-train-05-1001",
+        "sha256": "bb7d09dcc507284f29b91e8fdac1cac2d85bff178b8549149ff97743017feaee"
+      },
+      "26": {
+        "label": "clear",
+        "note": "Piercing bright eyes, a fixed toothy smile and a close, encroaching angle.",
+        "role": "positive",
+        "scene": "uncanny-train-21-1002",
+        "sha256": "6600e68f6200933ce1debf4df3be8997ac7048de8a5fe27ba3e86c5125c77835"
+      },
+      "27": {
+        "label": "clear",
+        "note": "Inappropriately pleased smile in a tight foreshortened frame, eyes staring straight ahead.",
+        "role": "positive",
+        "scene": "uncanny-train-19-1000",
+        "sha256": "26bb2be5f63f3fba7fec54330909de727610c4bdb7d5dda63fdc13930bfe5f46"
+      },
+      "28": {
+        "label": "clear",
+        "note": "The face is dark but the teeth and narrowed stare stand out as he leans into the frame.",
+        "role": "positive",
+        "scene": "uncanny-train-13-1001",
+        "sha256": "30a7b27943bf905431115165a6c92d980f792208bca8246057899ebc854c09d9"
+      },
+      "29": {
+        "label": "absent",
+        "note": "Neutral, upright figure in a shaded corridor.",
+        "role": "neutral",
+        "scene": "uncanny-train-19-1000",
+        "sha256": "219868a00e638a779999ca81e139a8cf6845f426f478db4afcaa349e38f9cb8d"
+      },
+      "30": {
+        "label": "clear",
+        "note": "Leans forward laughing with intense wide eyes; the frontal close perspective amplifies the mismatch.",
+        "role": "positive",
+        "scene": "uncanny-train-11-1001",
+        "sha256": "b5cc945d3f24db7c1dfd58ed783f8dfe69072e21c92d55f4c963f7ee1064ed94"
+      },
+      "31": {
+        "label": "absent",
+        "note": "Distant seated figure with hands neatly folded. The stern look and long hall do little on their own.",
+        "role": "neutral",
+        "scene": "uncanny-train-16-1002",
+        "sha256": "e8caa72315e042c06879ef5e2f67f73f1f615bbf2330f5f9045fbe6a5673b732"
+      },
+      "32": {
+        "label": "clear",
+        "note": "Leans close into the frame with an intent stare and a grin at odds with the face in shadow.",
+        "role": "positive",
+        "scene": "uncanny-train-08-1001",
+        "sha256": "2339f7920595dc7cfede58d2034ac5e47cc6ac638b94a256fe1eea8e84e3bd19"
+      }
+    }
+  }
+}

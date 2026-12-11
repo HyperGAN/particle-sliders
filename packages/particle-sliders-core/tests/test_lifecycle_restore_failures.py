@@ -329,10 +329,10 @@ def test_session_restore_validates_incoming_game_only_once(monkeypatch):
 
 def test_shadow_optimizer_failure_cannot_publish_incoming_thermal_state(monkeypatch):
     from particlegan.bispf import _LAST_THERMAL_SCALE
-    source, target = session(), session()
+    source, target = session(preset='bispf_optimized'), session(preset='bispf_optimized')
     source.train(stop_after=2)
     before, rng = target.checkpoint(), torch.get_rng_state().clone()
-    _LAST_THERMAL_SCALE[target.game.device] = .713
+    monkeypatch.setitem(_LAST_THERMAL_SCALE, target.game.device, .713)
     original = type(target.game.opt_d).load_state_dict
     marker = RuntimeError('shadow load fails after publishing')
     def fail_shadow(optimizer, state):
@@ -350,14 +350,14 @@ def test_shadow_optimizer_failure_cannot_publish_incoming_thermal_state(monkeypa
 
 
 @pytest.mark.parametrize('rollback_fails', [False, True])
-def test_live_failure_restores_thermal_and_diagnostics_even_if_rollback_fails(rollback_fails):
+def test_live_failure_restores_thermal_and_diagnostics_even_if_rollback_fails(monkeypatch, rollback_fails):
     from particlegan.bispf import _LAST_THERMAL_SCALE
-    source, target = session(), session()
+    source, target = session(preset='bispf_optimized'), session(preset='bispf_optimized')
     source.train(stop_after=2)
     target.train(stop_after=1)
     game, calls = target.game, []
     stats, cooler = deepcopy(game.penalty.last_stats), deepcopy(game.penalty.regularizer.cooler.state_dict())
-    _LAST_THERMAL_SCALE[game.device] = .731
+    monkeypatch.setitem(_LAST_THERMAL_SCALE, game.device, .731)
     marker = RuntimeError('live failure mutates runtime')
     def fail(module, incompatible):
         calls.append(True)

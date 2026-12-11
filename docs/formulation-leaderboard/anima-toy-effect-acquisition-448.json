@@ -1,0 +1,2482 @@
+{
+  "48": {
+    "protocol": {
+      "metric": "located-effect-transition-v2",
+      "seeds": [
+        71109,
+        71221,
+        71333
+      ],
+      "effects": [
+        "constant",
+        "context",
+        "quadrant"
+      ],
+      "arms": [
+        "baseline",
+        "units-noise-only"
+      ],
+      "updates": 48,
+      "schedule_horizon": 1024,
+      "batch": 2,
+      "question": "Does the selected toy reproduce the base's early lead on real iris training fields?",
+      "readout": "Replay half and full strength on one position per scene, using (scene*7+3) modulo the number of frozen training positions. Compare the first 16 training scenes and the 128 separate held-out scenes. Compute the signed projection onto the full teacher edit by summing inner products and teacher energy within each fit. Report equal-weight means across fits. The calibrated located-effect score remains the primary toy rank.",
+      "source": {
+        "research/paired-transfer/early_field_fits.py": "bb3864c40e99eda724b63acdd21e2f74f2350a5ca82674e66c6e1f669a6e03d2",
+        "research/paired-transfer/effect_trials.py": "ccd5d3787cbac0865fcdbbd05d9e9d7d01bab04bcc37eff1245ab5767ca16040",
+        "research/paired-transfer/toy.py": "17f6a3a7f7b4336a7588281a45523d3a89b39f36270059b3ff2e26e179293f70",
+        "research/paired-transfer/located_score.py": "f0e3007c3f56ec364fc25ba88c343ca514b3cb5323c59b3aeb6f7be1fa44b9b3",
+        "research/paired-transfer/portable_critic_screen.py": "42fcbf4c7c5a64baa2a4f7b580f20231978166879917d8bca0d994480a540283",
+        "lumen_studio_scoped/training.py": "3d434cf0c22ec7eee034ac696f435d1513aece8ca40a0e54c144077858d38445"
+      }
+    },
+    "readout": {
+      "rows": [
+        {
+          "seed": 71109,
+          "effect": "constant",
+          "step": 48,
+          "refs": {
+            "baseline": {
+              "score": 53.09997035150566,
+              "sigma": 0.15,
+              "data": "1d99e949e87b070889c8389cc7f25557567da5fec4eb45b7e95a312f70e3ffcf",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71109
+              },
+              "teacher": "36beb2341d895346cf7c896f1dcd0df39512a50db73cfecc967812de5a95e025",
+              "inputs": "b418506623c1bae69dd458053447e96076b6c10d1de96ff772ef568ee42fd4f6",
+              "generator_parameters": "baf86ceb8c9dbdf66e98e8eb65b3d1dcc97bd0f356d3db346159d8b5dedd40c3",
+              "critic_parameters": "79b0d8e499a24861372c9e187b9c27eeb1040bcdd2c204f1961e24dac4606200",
+              "initial_state": null,
+              "raw": "0025766f8ffa75faca72804e07371d74709a0abda88ce8ab302d3c4203e55c82",
+              "receipt": "57ef181e75bc16c109a512e82f015de5e465a814694bd7131de917356430422f"
+            },
+            "units-noise-only": {
+              "score": 18.473040126496276,
+              "sigma": 0.050056986663737695,
+              "data": "1d99e949e87b070889c8389cc7f25557567da5fec4eb45b7e95a312f70e3ffcf",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71109
+              },
+              "teacher": "36beb2341d895346cf7c896f1dcd0df39512a50db73cfecc967812de5a95e025",
+              "inputs": "b418506623c1bae69dd458053447e96076b6c10d1de96ff772ef568ee42fd4f6",
+              "generator_parameters": "1b1d59abe94b215f4b291f42da88b6d2e47ef137a3d12cd9d927f9c1d6ff8c11",
+              "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+              "initial_state": {
+                "generator": "859677701e6e073bb59d75c1b707a156112ff712b36379302003743577eb63ae",
+                "critic": "c777bae5c6bf9e51d32a3914d3092c45ed038cadaa55c883a1a0fbbd261c715e",
+                "spatial_mask": true
+              },
+              "raw": "41344abedd2fe7198bae0d1b33db443a1780ec81c49a8da15157729e7db41c5f",
+              "receipt": "1f897ac7ad99c4efe5000aa30994568e035d8cb1f75f79fadade189e94d73ffc"
+            }
+          },
+          "arms": {
+            "baseline": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 4.9308872514668565,
+                  "actual_energy": 0.027879887368044365,
+                  "dot_teacher": 0.2086883012798353,
+                  "teacher_projection": 0.042322667430238645,
+                  "rms_relative_to_teacher": 0.07519396248466889,
+                  "alignment_with_teacher": 0.5628466173579788
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 4.9308872514668565,
+                  "actual_energy": 0.11514697066240842,
+                  "dot_teacher": 0.4872352699642306,
+                  "teacher_projection": 0.09881290021776229,
+                  "rms_relative_to_teacher": 0.15281420356930484,
+                  "alignment_with_teacher": 0.6466211772844028
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 40.966144787235464,
+                  "actual_energy": 0.23283848484811642,
+                  "dot_teacher": 1.7034815368051568,
+                  "teacher_projection": 0.041582666507978074,
+                  "rms_relative_to_teacher": 0.07539018941579889,
+                  "alignment_with_teacher": 0.5515660171463097
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 40.966144787235464,
+                  "actual_energy": 0.8813547584434787,
+                  "dot_teacher": 3.9722640533123013,
+                  "teacher_projection": 0.09696455631700078,
+                  "rms_relative_to_teacher": 0.14667727366713917,
+                  "alignment_with_teacher": 0.6610741657023602
+                }
+              }
+            },
+            "units-noise-only": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 4.9308872514668565,
+                  "actual_energy": 0.00744287213115058,
+                  "dot_teacher": 0.049107633461744626,
+                  "teacher_projection": 0.009959188064406852,
+                  "rms_relative_to_teacher": 0.038851495697565144,
+                  "alignment_with_teacher": 0.2563398882229135
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 4.9308872514668565,
+                  "actual_energy": 0.01052515868309456,
+                  "dot_teacher": 0.09462729157007743,
+                  "teacher_projection": 0.019190723037101974,
+                  "rms_relative_to_teacher": 0.04620104406957936,
+                  "alignment_with_teacher": 0.4153742285174443
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 40.966144787235464,
+                  "actual_energy": 0.06163043763626774,
+                  "dot_teacher": 0.48943349949149706,
+                  "teacher_projection": 0.011947267726398272,
+                  "rms_relative_to_teacher": 0.038786900673941,
+                  "alignment_with_teacher": 0.30802326349382825
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 40.966144787235464,
+                  "actual_energy": 0.09429548775869989,
+                  "dot_teacher": 0.9006922398771167,
+                  "teacher_projection": 0.021986258276316034,
+                  "rms_relative_to_teacher": 0.04797698009229568,
+                  "alignment_with_teacher": 0.45826682367293614
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 71109,
+          "effect": "context",
+          "step": 48,
+          "refs": {
+            "baseline": {
+              "score": 48.06956608466204,
+              "sigma": 0.15,
+              "data": "42d09cc66ff453d447e5d040dd38e4608feeb34c9931c5ccd90d943873b1acd9",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71109
+              },
+              "teacher": "590244e47a08459c5b55856a04a46cb49fe865abd02fd83fd8e147fab3bb8b0b",
+              "inputs": "f068ed40a549ec7775f359e9a8da9d4cfe8d6f8468f756de3d822900e092ea84",
+              "generator_parameters": "baf86ceb8c9dbdf66e98e8eb65b3d1dcc97bd0f356d3db346159d8b5dedd40c3",
+              "critic_parameters": "79b0d8e499a24861372c9e187b9c27eeb1040bcdd2c204f1961e24dac4606200",
+              "initial_state": null,
+              "raw": "2ec018b4d0b6d1fad321ddee72bb7392b51d2a0a7681667e2c93ed70741b1b2b",
+              "receipt": "20cb04f22a8ece5d595eec574ca1d37072f138cfdcdce9699ca41191a1b891d4"
+            },
+            "units-noise-only": {
+              "score": 22.969484091430232,
+              "sigma": 0.05043505758520298,
+              "data": "42d09cc66ff453d447e5d040dd38e4608feeb34c9931c5ccd90d943873b1acd9",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71109
+              },
+              "teacher": "590244e47a08459c5b55856a04a46cb49fe865abd02fd83fd8e147fab3bb8b0b",
+              "inputs": "f068ed40a549ec7775f359e9a8da9d4cfe8d6f8468f756de3d822900e092ea84",
+              "generator_parameters": "1b1d59abe94b215f4b291f42da88b6d2e47ef137a3d12cd9d927f9c1d6ff8c11",
+              "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+              "initial_state": {
+                "generator": "859677701e6e073bb59d75c1b707a156112ff712b36379302003743577eb63ae",
+                "critic": "9378a08ff1fb12f02534ddb44d8deafc88743026fb878891fbd3a4a4066c1258",
+                "spatial_mask": true
+              },
+              "raw": "9449524dc3a9a08a5337109316d9d56a3801f6dd5548e7920f2b9b9f8649ade4",
+              "receipt": "204c93543ff27848fadc5078c457da68b3b2fa420f7385b3023fd0ff800b82c8"
+            }
+          },
+          "arms": {
+            "baseline": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 4.930472991496488,
+                  "actual_energy": 0.027935499886112325,
+                  "dot_teacher": 0.20165568705244785,
+                  "teacher_projection": 0.04089986648344699,
+                  "rms_relative_to_teacher": 0.07527208249846584,
+                  "alignment_with_teacher": 0.543360368490942
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 4.930472991496488,
+                  "actual_energy": 0.11226394074810742,
+                  "dot_teacher": 0.4748329532533129,
+                  "teacher_projection": 0.0963057609426621,
+                  "rms_relative_to_teacher": 0.15089534745954852,
+                  "alignment_with_teacher": 0.6382288292121093
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 35.65206054143997,
+                  "actual_energy": 0.23452187503153255,
+                  "dot_teacher": 1.5649359812222592,
+                  "teacher_projection": 0.04389468539702676,
+                  "rms_relative_to_teacher": 0.08110532356260901,
+                  "alignment_with_teacher": 0.5412059710623359
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 35.65206054143997,
+                  "actual_energy": 0.8871709795614606,
+                  "dot_teacher": 3.590355106451897,
+                  "teacher_projection": 0.10070540249079482,
+                  "rms_relative_to_teacher": 0.15774708615639654,
+                  "alignment_with_teacher": 0.6383978616945837
+                }
+              }
+            },
+            "units-noise-only": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 4.930472991496488,
+                  "actual_energy": 0.006670701387065492,
+                  "dot_teacher": 0.05511612524458176,
+                  "teacher_projection": 0.01117866893087939,
+                  "rms_relative_to_teacher": 0.03678251814758595,
+                  "alignment_with_teacher": 0.3039125512295316
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 4.930472991496488,
+                  "actual_energy": 0.010313389679712515,
+                  "dot_teacher": 0.09725252176246368,
+                  "teacher_projection": 0.019724785417178762,
+                  "rms_relative_to_teacher": 0.04573581490765104,
+                  "alignment_with_teacher": 0.4312765708232532
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 35.65206054143997,
+                  "actual_energy": 0.06364829531275973,
+                  "dot_teacher": 0.46081751161961293,
+                  "teacher_projection": 0.012925410330322544,
+                  "rms_relative_to_teacher": 0.04225236964562395,
+                  "alignment_with_teacher": 0.3059097143835865
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 35.65206054143997,
+                  "actual_energy": 0.09504773760363605,
+                  "dot_teacher": 0.8203049499819923,
+                  "teacher_projection": 0.02300862664104689,
+                  "rms_relative_to_teacher": 0.051633144447686595,
+                  "alignment_with_teacher": 0.4456173817645108
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 71109,
+          "effect": "quadrant",
+          "step": 48,
+          "refs": {
+            "baseline": {
+              "score": 21.34897564821131,
+              "sigma": 0.15,
+              "data": "62adde74725423a688d1a446f574aa83c449e6320b6aa44ebf8c3a13c3287d99",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71109
+              },
+              "teacher": "40f61a6e7ff1416a366eb7d7fbf48a731fb41ce7e2e58dd3ef1a6770f02ce193",
+              "inputs": "447a84cfe0627bdc9fc56269531b30c3c06f4feaee95c13096e62ca91587d41f",
+              "generator_parameters": "baf86ceb8c9dbdf66e98e8eb65b3d1dcc97bd0f356d3db346159d8b5dedd40c3",
+              "critic_parameters": "79b0d8e499a24861372c9e187b9c27eeb1040bcdd2c204f1961e24dac4606200",
+              "initial_state": null,
+              "raw": "fb601d965179ba5b28ca72650bd07c0bb430ae797456595a102192602c024e30",
+              "receipt": "6ba6ae0fdb55e43963178458bd62064148799a2673f26518d73b2b0660fa3693"
+            },
+            "units-noise-only": {
+              "score": 8.876469086378616,
+              "sigma": 0.04934614281447523,
+              "data": "62adde74725423a688d1a446f574aa83c449e6320b6aa44ebf8c3a13c3287d99",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71109
+              },
+              "teacher": "40f61a6e7ff1416a366eb7d7fbf48a731fb41ce7e2e58dd3ef1a6770f02ce193",
+              "inputs": "447a84cfe0627bdc9fc56269531b30c3c06f4feaee95c13096e62ca91587d41f",
+              "generator_parameters": "1b1d59abe94b215f4b291f42da88b6d2e47ef137a3d12cd9d927f9c1d6ff8c11",
+              "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+              "initial_state": {
+                "generator": "859677701e6e073bb59d75c1b707a156112ff712b36379302003743577eb63ae",
+                "critic": "5d77a7e55b163fbd1f091f86ad6c69b576c591b6c08f6f85006810a3eb68695d",
+                "spatial_mask": true
+              },
+              "raw": "e7785098210f37eba7c995f0ed8a0a08d5a1534dd1448ba46a6523bb36fef957",
+              "receipt": "4ccdb4a0bf49cf448aec827aeef4d1f55a88f909a2f86a85b5fdef40522d0b41"
+            }
+          },
+          "arms": {
+            "baseline": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 4.960014042511567,
+                  "actual_energy": 0.02853199674905227,
+                  "dot_teacher": 0.08325653509875508,
+                  "teacher_projection": 0.01678554423136211,
+                  "rms_relative_to_teacher": 0.07584459383161618,
+                  "alignment_with_teacher": 0.22131497293832136
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 4.960014042511567,
+                  "actual_energy": 0.10898269178619557,
+                  "dot_teacher": 0.20054566144635544,
+                  "teacher_projection": 0.04043247856306604,
+                  "rms_relative_to_teacher": 0.1482304107988498,
+                  "alignment_with_teacher": 0.27276776975227657
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 47.86741305453208,
+                  "actual_energy": 0.22723943022742787,
+                  "dot_teacher": 0.9087249877720289,
+                  "teacher_projection": 0.018984209293633238,
+                  "rms_relative_to_teacher": 0.06890041968435938,
+                  "alignment_with_teacher": 0.2755311125912157
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 47.86741305453208,
+                  "actual_energy": 0.8576759287221307,
+                  "dot_teacher": 2.0940018400169933,
+                  "teacher_projection": 0.043745874414216616,
+                  "rms_relative_to_teacher": 0.13385716791637026,
+                  "alignment_with_teacher": 0.3268100998636671
+                }
+              }
+            },
+            "units-noise-only": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 4.960014042511567,
+                  "actual_energy": 0.006949701645908135,
+                  "dot_teacher": 0.01693117602227545,
+                  "teacher_projection": 0.003413533888646439,
+                  "rms_relative_to_teacher": 0.037431878907280614,
+                  "alignment_with_teacher": 0.091193228560656
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 4.960014042511567,
+                  "actual_energy": 0.010173692583748561,
+                  "dot_teacher": 0.03985934102469457,
+                  "teacher_projection": 0.00803613471314111,
+                  "rms_relative_to_teacher": 0.045289534014415614,
+                  "alignment_with_teacher": 0.17743911232522766
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 47.86741305453208,
+                  "actual_energy": 0.061592682444825186,
+                  "dot_teacher": 0.2585842794341886,
+                  "teacher_projection": 0.0054020943045240645,
+                  "rms_relative_to_teacher": 0.035871090590323826,
+                  "alignment_with_teacher": 0.1505974369784361
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 47.86741305453208,
+                  "actual_energy": 0.09254520011432987,
+                  "dot_teacher": 0.4765552018338006,
+                  "teacher_projection": 0.009955733377337392,
+                  "rms_relative_to_teacher": 0.04397005115392644,
+                  "alignment_with_teacher": 0.2264207822384661
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 71221,
+          "effect": "constant",
+          "step": 48,
+          "refs": {
+            "baseline": {
+              "score": 47.88696427658175,
+              "sigma": 0.15,
+              "data": "b804ff040ec5178def731b91a21544d94730005c5505f7208b070f744cf4d9f8",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71221
+              },
+              "teacher": "82d518fb8164430f2dc06466259b9c1f6232f029e9f5a1a11de44737de563b84",
+              "inputs": "a5034e49b6bedd54623eca098a033a1b36c6be205b7b7efb946ed6e895a3369e",
+              "generator_parameters": "89d238a5c0dc03bd01aefb0ee1c1f263bbab35a87e34f842dc4bc71b5a003ffb",
+              "critic_parameters": "3bbbbc9b5b86e1688d9817135e07a3b1c5492e55da00ef5ea277f21e50b1b9d6",
+              "initial_state": null,
+              "raw": "fb55e7803baf71aede874772b204cfc6e4b9e988a6ddc6f0f7ad8a8241b6838e",
+              "receipt": "d1bed710eaa991db10e3cdac0092a2017b0e84a858599c12c6c9da1ff091422c"
+            },
+            "units-noise-only": {
+              "score": 24.092618608622395,
+              "sigma": 0.02678978751896981,
+              "data": "b804ff040ec5178def731b91a21544d94730005c5505f7208b070f744cf4d9f8",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71221
+              },
+              "teacher": "82d518fb8164430f2dc06466259b9c1f6232f029e9f5a1a11de44737de563b84",
+              "inputs": "a5034e49b6bedd54623eca098a033a1b36c6be205b7b7efb946ed6e895a3369e",
+              "generator_parameters": "b89154f1267d63413f554512353fa84efcc56d10ef9a34d7cc075083a8bb8794",
+              "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+              "initial_state": {
+                "generator": "e57baa94bb1b284772a80c47a3465064841ae95fbd52b6afd076e73ea99709c0",
+                "critic": "4ddeff5484ec37a8e8061f9d03d36d6e471bf314940a00b34662c853f460d2b9",
+                "spatial_mask": true
+              },
+              "raw": "d3180a3223e19cf287f12a9999e653eb92031c540c9d34ac1f4d528c6b9f7bb1",
+              "receipt": "a26ead06b296d120b5b753f977632c3d0d4c66082502129bb368860f4c6633fa"
+            }
+          },
+          "arms": {
+            "baseline": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 1.5736221699771704,
+                  "actual_energy": 0.025582823579497926,
+                  "dot_teacher": 0.0980056625448924,
+                  "teacher_projection": 0.06228030108797605,
+                  "rms_relative_to_teacher": 0.1275040574627475,
+                  "alignment_with_teacher": 0.48845740541372423
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 1.5736221699771704,
+                  "actual_energy": 0.08334261379513919,
+                  "dot_teacher": 0.21525001924601384,
+                  "teacher_projection": 0.13678634131669395,
+                  "rms_relative_to_teacher": 0.23013534569960534,
+                  "alignment_with_teacher": 0.5943734583701914
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 10.762702462959524,
+                  "actual_energy": 0.1978840853110455,
+                  "dot_teacher": 0.654093563386823,
+                  "teacher_projection": 0.06077410070917826,
+                  "rms_relative_to_teacher": 0.13559534073157295,
+                  "alignment_with_teacher": 0.44820198379447124
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 10.762702462959524,
+                  "actual_energy": 0.6129761550321291,
+                  "dot_teacher": 1.4374612208023336,
+                  "teacher_projection": 0.1335595056863684,
+                  "rms_relative_to_teacher": 0.23864982661916773,
+                  "alignment_with_teacher": 0.5596463554088383
+                }
+              }
+            },
+            "units-noise-only": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 1.5736221699771704,
+                  "actual_energy": 0.009255947094061412,
+                  "dot_teacher": 0.027023002985515632,
+                  "teacher_projection": 0.017172484921147032,
+                  "rms_relative_to_teacher": 0.07669378983572771,
+                  "alignment_with_teacher": 0.22390971886940514
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 1.5736221699771704,
+                  "actual_energy": 0.013370033368119039,
+                  "dot_teacher": 0.05279538445756771,
+                  "teacher_projection": 0.033550229187692265,
+                  "rms_relative_to_teacher": 0.09217560839873311,
+                  "alignment_with_teacher": 0.3639816408106658
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 10.762702462959524,
+                  "actual_energy": 0.07384038485747624,
+                  "dot_teacher": 0.20913910905551347,
+                  "teacher_projection": 0.01943183970524857,
+                  "rms_relative_to_teacher": 0.08282974200659136,
+                  "alignment_with_teacher": 0.23459978546959906
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 10.762702462959524,
+                  "actual_energy": 0.10941661880247011,
+                  "dot_teacher": 0.3624480122045952,
+                  "teacher_projection": 0.033676301417044786,
+                  "rms_relative_to_teacher": 0.10082795941158558,
+                  "alignment_with_teacher": 0.33399764919942665
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 71221,
+          "effect": "context",
+          "step": 48,
+          "refs": {
+            "baseline": {
+              "score": 42.587543260076615,
+              "sigma": 0.15,
+              "data": "04be1d37f43b0ccb33d4b6ee11e1d85b1c220df892d2053cc7e5f0dd8190bcab",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71221
+              },
+              "teacher": "7409551546609bf6a7c53ab4d1da2d3c04c47479120b449420824b5389ec19a5",
+              "inputs": "17a535da1fbe5c75d8e5ac581e01c8986e386523bcf8187ba722af02d9cc20af",
+              "generator_parameters": "89d238a5c0dc03bd01aefb0ee1c1f263bbab35a87e34f842dc4bc71b5a003ffb",
+              "critic_parameters": "3bbbbc9b5b86e1688d9817135e07a3b1c5492e55da00ef5ea277f21e50b1b9d6",
+              "initial_state": null,
+              "raw": "64a89b488da594401eb2a2fc4b5e033891fed728d36d6cd9712bd064be936ed5",
+              "receipt": "01e5fb90ebeb2c62f8e833f9b8090f51f1b66ed2b2c56aa8255d2cf0370947af"
+            },
+            "units-noise-only": {
+              "score": 26.485376119379065,
+              "sigma": 0.02689138805827412,
+              "data": "04be1d37f43b0ccb33d4b6ee11e1d85b1c220df892d2053cc7e5f0dd8190bcab",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71221
+              },
+              "teacher": "7409551546609bf6a7c53ab4d1da2d3c04c47479120b449420824b5389ec19a5",
+              "inputs": "17a535da1fbe5c75d8e5ac581e01c8986e386523bcf8187ba722af02d9cc20af",
+              "generator_parameters": "b89154f1267d63413f554512353fa84efcc56d10ef9a34d7cc075083a8bb8794",
+              "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+              "initial_state": {
+                "generator": "e57baa94bb1b284772a80c47a3465064841ae95fbd52b6afd076e73ea99709c0",
+                "critic": "483d4d0b17074082ec8f45401ff6c28813dc70279faf68e1a80c9f79bbfbdedb",
+                "spatial_mask": true
+              },
+              "raw": "b0a80c70b48ae283efead3c4cc1aaad7d1e414e3041361f9f882cb14dc333bde",
+              "receipt": "00fdbd11a5b912ca133723b872205a21b5a2cdaa4110a9838966173242925a72"
+            }
+          },
+          "arms": {
+            "baseline": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 1.599882868704405,
+                  "actual_energy": 0.025361753062497883,
+                  "dot_teacher": 0.09304637087276191,
+                  "teacher_projection": 0.05815823938918192,
+                  "rms_relative_to_teacher": 0.12590574316179975,
+                  "alignment_with_teacher": 0.4619188762060168
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 1.599882868704405,
+                  "actual_energy": 0.07989038854429964,
+                  "dot_teacher": 0.20731904417262825,
+                  "teacher_projection": 0.12958388906340154,
+                  "rms_relative_to_teacher": 0.22346173821391213,
+                  "alignment_with_teacher": 0.579892961090974
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 8.987394313018477,
+                  "actual_energy": 0.19600144394371455,
+                  "dot_teacher": 0.5784986186961323,
+                  "teacher_projection": 0.06436777986453335,
+                  "rms_relative_to_teacher": 0.1476769578298713,
+                  "alignment_with_teacher": 0.4358688099377503
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 8.987394313018477,
+                  "actual_energy": 0.6007994359975442,
+                  "dot_teacher": 1.2612422366479552,
+                  "teacher_projection": 0.14033458338653426,
+                  "rms_relative_to_teacher": 0.2585519752451368,
+                  "alignment_with_teacher": 0.5427712677634006
+                }
+              }
+            },
+            "units-noise-only": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 1.599882868704405,
+                  "actual_energy": 0.009596254516509362,
+                  "dot_teacher": 0.02740875483143146,
+                  "teacher_projection": 0.0171317259329286,
+                  "rms_relative_to_teacher": 0.07744738972973773,
+                  "alignment_with_teacher": 0.22120469124539746
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 1.599882868704405,
+                  "actual_energy": 0.013656093811732717,
+                  "dot_teacher": 0.049256294333808626,
+                  "teacher_projection": 0.03078743781643007,
+                  "rms_relative_to_teacher": 0.09238876286987098,
+                  "alignment_with_teacher": 0.33323790534779635
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 8.987394313018477,
+                  "actual_energy": 0.07641524186874449,
+                  "dot_teacher": 0.17920218611643923,
+                  "teacher_projection": 0.019939281606556437,
+                  "rms_relative_to_teacher": 0.0922089545016058,
+                  "alignment_with_teacher": 0.2162401874560805
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 8.987394313018477,
+                  "actual_energy": 0.11084523753038411,
+                  "dot_teacher": 0.32220129363171024,
+                  "teacher_projection": 0.03585035688987109,
+                  "rms_relative_to_teacher": 0.11105589616764966,
+                  "alignment_with_teacher": 0.32281362923542123
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 71221,
+          "effect": "quadrant",
+          "step": 48,
+          "refs": {
+            "baseline": {
+              "score": 19.18372200811186,
+              "sigma": 0.15,
+              "data": "a273e2693df234300406b26ba35eb2cfae29880b60ebd376bb1eae6e3f0eaefa",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71221
+              },
+              "teacher": "b1c0bbf0da5c087ab1905805af2f216d2ded5b96b06e485aa9da719797c37b6e",
+              "inputs": "f4d7ef100ddcd1bf90a6ccd7ac7e47c55bf5269489736792d46694353f56c4a6",
+              "generator_parameters": "89d238a5c0dc03bd01aefb0ee1c1f263bbab35a87e34f842dc4bc71b5a003ffb",
+              "critic_parameters": "3bbbbc9b5b86e1688d9817135e07a3b1c5492e55da00ef5ea277f21e50b1b9d6",
+              "initial_state": null,
+              "raw": "ba89ddfcdf9430393d8f4be966bf36957ce5e002e2c86d9bf46b1065a2bd59b7",
+              "receipt": "78674fb73fa358a9d572c21d651bba25ea9efe1a58f406f112db7222f7a84669"
+            },
+            "units-noise-only": {
+              "score": 10.903008429451305,
+              "sigma": 0.027059118125607094,
+              "data": "a273e2693df234300406b26ba35eb2cfae29880b60ebd376bb1eae6e3f0eaefa",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71221
+              },
+              "teacher": "b1c0bbf0da5c087ab1905805af2f216d2ded5b96b06e485aa9da719797c37b6e",
+              "inputs": "f4d7ef100ddcd1bf90a6ccd7ac7e47c55bf5269489736792d46694353f56c4a6",
+              "generator_parameters": "b89154f1267d63413f554512353fa84efcc56d10ef9a34d7cc075083a8bb8794",
+              "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+              "initial_state": {
+                "generator": "e57baa94bb1b284772a80c47a3465064841ae95fbd52b6afd076e73ea99709c0",
+                "critic": "109dbe30ac463a6614335d6fa3e22fe3fb3fe8610b88319c21a84d5dcda9dab5",
+                "spatial_mask": true
+              },
+              "raw": "4383c035a3abca82e82cfbe0d34f573de3a2610f2c28fb34afb4fc5650fd54c7",
+              "receipt": "624e0c9b7aae806c3de07cfafd07d4e7f4f47227ed914f1211e15e609b2a7528"
+            }
+          },
+          "arms": {
+            "baseline": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 1.0980086171757382,
+                  "actual_energy": 0.024300572935317177,
+                  "dot_teacher": 0.03598557226445109,
+                  "teacher_projection": 0.03277348802326525,
+                  "rms_relative_to_teacher": 0.14876658109459126,
+                  "alignment_with_teacher": 0.22030141300637043
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 1.0980086171757382,
+                  "actual_energy": 0.07380109931182233,
+                  "dot_teacher": 0.08411532610818995,
+                  "teacher_projection": 0.07660716390782855,
+                  "rms_relative_to_teacher": 0.2592558359077048,
+                  "alignment_with_teacher": 0.2954886768107343
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 11.74714699591,
+                  "actual_energy": 0.18992133504720243,
+                  "dot_teacher": 0.3448128518553304,
+                  "teacher_projection": 0.029352901770564696,
+                  "rms_relative_to_teacher": 0.12715126218349646,
+                  "alignment_with_teacher": 0.2308502587115847
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 11.74714699591,
+                  "actual_energy": 0.5564765267294798,
+                  "dot_teacher": 0.7558184930443161,
+                  "teacher_projection": 0.06434060059923223,
+                  "rms_relative_to_teacher": 0.21764927418006233,
+                  "alignment_with_teacher": 0.2956159667502633
+                }
+              }
+            },
+            "units-noise-only": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 1.0980086171757382,
+                  "actual_energy": 0.009955934670870192,
+                  "dot_teacher": 0.013510325803650858,
+                  "teacher_projection": 0.012304389594320012,
+                  "rms_relative_to_teacher": 0.0952221854681713,
+                  "alignment_with_teacher": 0.12921767688720864
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 1.0980086171757382,
+                  "actual_energy": 0.013382303499383852,
+                  "dot_teacher": 0.020919089690650594,
+                  "teacher_projection": 0.019051844733657914,
+                  "rms_relative_to_teacher": 0.11039834511368188,
+                  "alignment_with_teacher": 0.17257364423388244
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 11.74714699591,
+                  "actual_energy": 0.07230100657876903,
+                  "dot_teacher": 0.1155545648876739,
+                  "teacher_projection": 0.009836819521191528,
+                  "rms_relative_to_teacher": 0.07845235234653626,
+                  "alignment_with_teacher": 0.12538590911513733
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 11.74714699591,
+                  "actual_energy": 0.10400731801878749,
+                  "dot_teacher": 0.18887908748448012,
+                  "teacher_projection": 0.01607872001178176,
+                  "rms_relative_to_teacher": 0.09409482679624663,
+                  "alignment_with_teacher": 0.17087783206826762
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 71333,
+          "effect": "constant",
+          "step": 48,
+          "refs": {
+            "baseline": {
+              "score": 51.51317312506356,
+              "sigma": 0.15,
+              "data": "2c19883dab37c85f428403fbf5822d4d6d48a44e4d9257c3f437ea06c03bcd76",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71333
+              },
+              "teacher": "9fd4c7956c2b9685f8c75559d08eefd3c5c2dc1761fd1e22cdf6867335703b57",
+              "inputs": "c7b3cee1eeb95738c8d049b51fb35821ef324ce95c34e096e5641d9dc41194c0",
+              "generator_parameters": "788fd76b6e84944ccb735c37bc1001577ea66b1c784821bf403ca666dc17a7b8",
+              "critic_parameters": "1137a268dcbd1e8b4d0066250e84d4b175cbe5250c89031f191f6ce62ddfd573",
+              "initial_state": null,
+              "raw": "5aa2d8b8f1b3f97ce1405b69d6086956fee174ca4686948ad8e22b166ee33880",
+              "receipt": "cd00f84237e711c6d95b6e4df4f00a77b6bbdb0923a83c616240b24eeff1953f"
+            },
+            "units-noise-only": {
+              "score": 14.549374875219637,
+              "sigma": 0.041469355807720924,
+              "data": "2c19883dab37c85f428403fbf5822d4d6d48a44e4d9257c3f437ea06c03bcd76",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71333
+              },
+              "teacher": "9fd4c7956c2b9685f8c75559d08eefd3c5c2dc1761fd1e22cdf6867335703b57",
+              "inputs": "c7b3cee1eeb95738c8d049b51fb35821ef324ce95c34e096e5641d9dc41194c0",
+              "generator_parameters": "b24cac8772f4ab63bbb5b5d8a259c181335bc2a39091ecb0fd2a7292bc45fc59",
+              "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+              "initial_state": {
+                "generator": "ddb8369a31489af8ac2e4821385b99e59c8023d0a7fc73a99d04357be1bff2c0",
+                "critic": "7c61afd6019f98fc554abc97343dc04f266f41c1e60d3eefb0a3866a1c433893",
+                "spatial_mask": true
+              },
+              "raw": "d088bb0f86b01edce1878d8750cd204023993d938393d9c6596e842b89f7a8c7",
+              "receipt": "447669bebe3506665a7885f8a047daf98b2c4d6b7585b93601a6638414bf58fd"
+            }
+          },
+          "arms": {
+            "baseline": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 3.926943651855254,
+                  "actual_energy": 0.02472219136620879,
+                  "dot_teacher": 0.15690216168150073,
+                  "teacher_projection": 0.039955287264530404,
+                  "rms_relative_to_teacher": 0.0793443756574464,
+                  "alignment_with_teacher": 0.5035679836593513
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 3.926943651855254,
+                  "actual_energy": 0.08288143067693454,
+                  "dot_teacher": 0.35759845689244685,
+                  "teacher_projection": 0.09106279300022609,
+                  "rms_relative_to_teacher": 0.14527847914992895,
+                  "alignment_with_teacher": 0.6268154342822402
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 27.831487228699316,
+                  "actual_energy": 0.2030509236423521,
+                  "dot_teacher": 1.2788066345303832,
+                  "teacher_projection": 0.04594819615718205,
+                  "rms_relative_to_teacher": 0.08541502602047153,
+                  "alignment_with_teacher": 0.5379404338783387
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 27.831487228699316,
+                  "actual_energy": 0.6651544010639583,
+                  "dot_teacher": 2.760376726442928,
+                  "teacher_projection": 0.09918179017025286,
+                  "rms_relative_to_teacher": 0.15459413988644322,
+                  "alignment_with_teacher": 0.641562417845247
+                }
+              }
+            },
+            "units-noise-only": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 3.926943651855254,
+                  "actual_energy": 0.00643897051145359,
+                  "dot_teacher": 0.03663315296125802,
+                  "teacher_projection": 0.009328667841707118,
+                  "rms_relative_to_teacher": 0.0404930866940829,
+                  "alignment_with_teacher": 0.2303768026424689
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 3.926943651855254,
+                  "actual_energy": 0.007944827506435104,
+                  "dot_teacher": 0.05663269938668236,
+                  "teacher_projection": 0.01442157168716355,
+                  "rms_relative_to_teacher": 0.044979528794801486,
+                  "alignment_with_teacher": 0.3206252282667382
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 27.831487228699316,
+                  "actual_energy": 0.05356543240878864,
+                  "dot_teacher": 0.26155094383670985,
+                  "teacher_projection": 0.00939766321819135,
+                  "rms_relative_to_teacher": 0.04387065316403516,
+                  "alignment_with_teacher": 0.21421297702254144
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 27.831487228699316,
+                  "actual_energy": 0.07066743750216631,
+                  "dot_teacher": 0.46572005057782917,
+                  "teacher_projection": 0.01673356679615695,
+                  "rms_relative_to_teacher": 0.05038966424536038,
+                  "alignment_with_teacher": 0.3320833160283995
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 71333,
+          "effect": "context",
+          "step": 48,
+          "refs": {
+            "baseline": {
+              "score": 45.24110176743302,
+              "sigma": 0.15,
+              "data": "bb97c73bb8979409f4d549e6d6023fbfae037b982cad1d65e699c18e98256427",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71333
+              },
+              "teacher": "03748570ec4c7f27e0cbcce98b9762028235289ab77e2467410bac66c42de0db",
+              "inputs": "c4b2eeafa214eb904a4b37f57aeab1cabc7032f8cf5e6c6ea21cce50a19fc7e3",
+              "generator_parameters": "788fd76b6e84944ccb735c37bc1001577ea66b1c784821bf403ca666dc17a7b8",
+              "critic_parameters": "1137a268dcbd1e8b4d0066250e84d4b175cbe5250c89031f191f6ce62ddfd573",
+              "initial_state": null,
+              "raw": "95c257f4d139e109136e7bcb688a8c5b18876d7fe6ede374f1f7fbc9e5a8c6fc",
+              "receipt": "0b6d0e19e01a686858d437f68f08928c35f4e86c0b932be61d6145a2307f98c1"
+            },
+            "units-noise-only": {
+              "score": 16.00160812770048,
+              "sigma": 0.04221113111785294,
+              "data": "bb97c73bb8979409f4d549e6d6023fbfae037b982cad1d65e699c18e98256427",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71333
+              },
+              "teacher": "03748570ec4c7f27e0cbcce98b9762028235289ab77e2467410bac66c42de0db",
+              "inputs": "c4b2eeafa214eb904a4b37f57aeab1cabc7032f8cf5e6c6ea21cce50a19fc7e3",
+              "generator_parameters": "b24cac8772f4ab63bbb5b5d8a259c181335bc2a39091ecb0fd2a7292bc45fc59",
+              "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+              "initial_state": {
+                "generator": "ddb8369a31489af8ac2e4821385b99e59c8023d0a7fc73a99d04357be1bff2c0",
+                "critic": "f69a97d10856e065dc25113b9e0b6b4c5a9ed91efd3825cafa8f128fbb7a24ce",
+                "spatial_mask": true
+              },
+              "raw": "853cda0c06412b2fd9e6186db3114acf2f744bc9b27e9a40fbe585136cbd11a4",
+              "receipt": "a587e3dcd7bad6f72928423e837ca3ab0b508404e4f9b10dba7cb498baa7dcd5"
+            }
+          },
+          "arms": {
+            "baseline": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 4.493979496499378,
+                  "actual_energy": 0.02469337426759921,
+                  "dot_teacher": 0.1701229649479501,
+                  "teacher_projection": 0.03785575013870641,
+                  "rms_relative_to_teacher": 0.07412670164726042,
+                  "alignment_with_teacher": 0.510689795950276
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 4.493979496499378,
+                  "actual_energy": 0.08382638208149729,
+                  "dot_teacher": 0.38043456848390633,
+                  "teacher_projection": 0.08465427329613963,
+                  "rms_relative_to_teacher": 0.13657613487463968,
+                  "alignment_with_teacher": 0.6198321059081221
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 29.33364805038616,
+                  "actual_energy": 0.20767172879109896,
+                  "dot_teacher": 1.2875416969889102,
+                  "teacher_projection": 0.04389299601526925,
+                  "rms_relative_to_teacher": 0.0841406089207656,
+                  "alignment_with_teacher": 0.5216624478746387
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 29.33364805038616,
+                  "actual_energy": 0.6700661076432084,
+                  "dot_teacher": 2.736350599434445,
+                  "teacher_projection": 0.09328367868647769,
+                  "rms_relative_to_teacher": 0.15113873652746534,
+                  "alignment_with_teacher": 0.6172056272914914
+                }
+              }
+            },
+            "units-noise-only": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 4.493979496499378,
+                  "actual_energy": 0.006040926747118647,
+                  "dot_teacher": 0.03220604936541349,
+                  "teacher_projection": 0.00716648782899447,
+                  "rms_relative_to_teacher": 0.03666369584336588,
+                  "alignment_with_teacher": 0.19546550515831898
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 4.493979496499378,
+                  "actual_energy": 0.008745121484070362,
+                  "dot_teacher": 0.05822463900202024,
+                  "teacher_projection": 0.01295614255636342,
+                  "rms_relative_to_teacher": 0.0441130798593007,
+                  "alignment_with_teacher": 0.29370296967899817
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 29.33364805038616,
+                  "actual_energy": 0.053768702112620304,
+                  "dot_teacher": 0.2590488792866381,
+                  "teacher_projection": 0.008831117044892338,
+                  "rms_relative_to_teacher": 0.04281359911724583,
+                  "alignment_with_teacher": 0.20626897123757712
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 29.33364805038616,
+                  "actual_energy": 0.07293077505116831,
+                  "dot_teacher": 0.4852162654532606,
+                  "teacher_projection": 0.016541286123696878,
+                  "rms_relative_to_teacher": 0.04986230788129604,
+                  "alignment_with_teacher": 0.3317392801607909
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 71333,
+          "effect": "quadrant",
+          "step": 48,
+          "refs": {
+            "baseline": {
+              "score": 19.931128828297403,
+              "sigma": 0.15,
+              "data": "80733c5a5ee2db3d0ca564dccd79098133b4a4486216300e0f1620885225e50b",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71333
+              },
+              "teacher": "5d71283f2b23b1aea45951cccd1e95885c3f22cb79c85b39b4e9f3a9af6ab9a2",
+              "inputs": "f809e2fa5d1ebb7b76a995187224724e2e9b6f4a2d0959bae4f041c1b475c995",
+              "generator_parameters": "788fd76b6e84944ccb735c37bc1001577ea66b1c784821bf403ca666dc17a7b8",
+              "critic_parameters": "1137a268dcbd1e8b4d0066250e84d4b175cbe5250c89031f191f6ce62ddfd573",
+              "initial_state": null,
+              "raw": "1aaf915d408a06e6cb9c69f9ec4eb70c6340cf90b55eda564c66243d92d77e4e",
+              "receipt": "6ac13be896f025e63543fcd68f114c0f0afaf6d8934463863c94b61c51587c14"
+            },
+            "units-noise-only": {
+              "score": 7.831863737172484,
+              "sigma": 0.04129321600331423,
+              "data": "80733c5a5ee2db3d0ca564dccd79098133b4a4486216300e0f1620885225e50b",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71333
+              },
+              "teacher": "5d71283f2b23b1aea45951cccd1e95885c3f22cb79c85b39b4e9f3a9af6ab9a2",
+              "inputs": "f809e2fa5d1ebb7b76a995187224724e2e9b6f4a2d0959bae4f041c1b475c995",
+              "generator_parameters": "b24cac8772f4ab63bbb5b5d8a259c181335bc2a39091ecb0fd2a7292bc45fc59",
+              "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+              "initial_state": {
+                "generator": "ddb8369a31489af8ac2e4821385b99e59c8023d0a7fc73a99d04357be1bff2c0",
+                "critic": "0ed982101d3a9b7a67340e08c6790b70459ee5cc8b35c3cfb155fb7069f8dcc4",
+                "spatial_mask": true
+              },
+              "raw": "2bbb5973a069108e306f4364e352657a703e7cb04bac18f42901d0cef23a46fc",
+              "receipt": "62f0039285744d1f1f0d9fc76e5ff354fcf3b516e382ab75a5e8706236699c47"
+            }
+          },
+          "arms": {
+            "baseline": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 4.326986142530263,
+                  "actual_energy": 0.024782968241197523,
+                  "dot_teacher": 0.09315074619100017,
+                  "teacher_projection": 0.021527858680991527,
+                  "rms_relative_to_teacher": 0.07568048524612245,
+                  "alignment_with_teacher": 0.2844571967394266
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 4.326986142530263,
+                  "actual_energy": 0.07987472384047578,
+                  "dot_teacher": 0.20272523579810553,
+                  "teacher_projection": 0.046851371629204996,
+                  "rms_relative_to_teacher": 0.1358663575864775,
+                  "alignment_with_teacher": 0.3448342360939837
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 22.966032977448755,
+                  "actual_energy": 0.20263032766683864,
+                  "dot_teacher": 0.5582414034736796,
+                  "teacher_projection": 0.024307262992343457,
+                  "rms_relative_to_teacher": 0.09393106172671603,
+                  "alignment_with_teacher": 0.25877768807791457
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 22.966032977448755,
+                  "actual_energy": 0.6603278463144875,
+                  "dot_teacher": 1.1942125319513153,
+                  "teacher_projection": 0.05199907764322899,
+                  "rms_relative_to_teacher": 0.16956523416596006,
+                  "alignment_with_teacher": 0.3066611967895228
+                }
+              }
+            },
+            "units-noise-only": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 4.326986142530263,
+                  "actual_energy": 0.005909535738524596,
+                  "dot_teacher": 0.01911310793903631,
+                  "teacher_projection": 0.004417187231355372,
+                  "rms_relative_to_teacher": 0.036955912447219325,
+                  "alignment_with_teacher": 0.11952586037928375
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 4.326986142530263,
+                  "actual_energy": 0.008188039464585017,
+                  "dot_teacher": 0.03712635422204258,
+                  "teacher_projection": 0.008580187918127338,
+                  "rms_relative_to_teacher": 0.04350079674695879,
+                  "alignment_with_teacher": 0.19724208657688996
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 22.966032977448755,
+                  "actual_energy": 0.05179774465528908,
+                  "dot_teacher": 0.1061199126497101,
+                  "teacher_projection": 0.004620733269603566,
+                  "rms_relative_to_teacher": 0.047491122330818834,
+                  "alignment_with_teacher": 0.0972967797521389
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 22.966032977448755,
+                  "actual_energy": 0.07171177109853843,
+                  "dot_teacher": 0.21018063546217436,
+                  "teacher_projection": 0.009151804130411157,
+                  "rms_relative_to_teacher": 0.05587946407384866,
+                  "alignment_with_teacher": 0.16377759311213866
+                }
+              }
+            }
+          }
+        }
+      ],
+      "mean": {
+        "baseline": {
+          "training": {
+            "0.5": 0.03917322252552215,
+            "1.0": 0.08901077465966502
+          },
+          "heldout": {
+            "0.5": 0.04145608874530102,
+            "1.0": 0.09156834104378962
+          }
+        },
+        "units-noise-only": {
+          "training": {
+            "0.5": 0.010230259359376142,
+            "1.0": 0.01847767300742849
+          },
+          "heldout": {
+            "0.5": 0.011370247414103186,
+            "1.0": 0.020331405962629216
+          }
+        }
+      },
+      "step": 48
+    },
+    "primary": {
+      "means": {
+        "baseline": 38.76246059443813,
+        "units-noise-only": 16.686982577983386
+      },
+      "by_seed": {
+        "71109": {
+          "baseline": 40.839504028126335,
+          "units-noise-only": 16.772997768101707
+        },
+        "71221": {
+          "baseline": 36.552743181590074,
+          "units-noise-only": 20.49366771915092
+        },
+        "71333": {
+          "baseline": 38.89513457359799,
+          "units-noise-only": 12.794282246697534
+        }
+      }
+    }
+  },
+  "448": {
+    "protocol": {
+      "metric": "located-effect-transition-v2",
+      "seeds": [
+        71109,
+        71221,
+        71333
+      ],
+      "effects": [
+        "constant",
+        "context",
+        "quadrant"
+      ],
+      "arms": [
+        "baseline",
+        "units-noise-only"
+      ],
+      "updates": 48,
+      "schedule_horizon": 1024,
+      "batch": 2,
+      "question": "Does the selected toy reproduce the base's early lead on real iris training fields?",
+      "readout": "Replay half and full strength on one position per scene, using (scene*7+3) modulo the number of frozen training positions. Compare the first 16 training scenes and the 128 separate held-out scenes. Compute the signed projection onto the full teacher edit by summing inner products and teacher energy within each fit. Report equal-weight means across fits. The calibrated located-effect score remains the primary toy rank.",
+      "source": {
+        "research/paired-transfer/early_field_fits.py": "bb3864c40e99eda724b63acdd21e2f74f2350a5ca82674e66c6e1f669a6e03d2",
+        "research/paired-transfer/effect_trials.py": "ccd5d3787cbac0865fcdbbd05d9e9d7d01bab04bcc37eff1245ab5767ca16040",
+        "research/paired-transfer/toy.py": "17f6a3a7f7b4336a7588281a45523d3a89b39f36270059b3ff2e26e179293f70",
+        "research/paired-transfer/located_score.py": "f0e3007c3f56ec364fc25ba88c343ca514b3cb5323c59b3aeb6f7be1fa44b9b3",
+        "research/paired-transfer/portable_critic_screen.py": "42fcbf4c7c5a64baa2a4f7b580f20231978166879917d8bca0d994480a540283",
+        "lumen_studio_scoped/training.py": "3d434cf0c22ec7eee034ac696f435d1513aece8ca40a0e54c144077858d38445"
+      }
+    },
+    "readout": {
+      "rows": [
+        {
+          "seed": 71109,
+          "effect": "constant",
+          "step": 448,
+          "refs": {
+            "baseline": {
+              "score": 53.608431676162716,
+              "sigma": 0.15,
+              "data": "1d99e949e87b070889c8389cc7f25557567da5fec4eb45b7e95a312f70e3ffcf",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71109
+              },
+              "teacher": "36beb2341d895346cf7c896f1dcd0df39512a50db73cfecc967812de5a95e025",
+              "inputs": "b418506623c1bae69dd458053447e96076b6c10d1de96ff772ef568ee42fd4f6",
+              "generator_parameters": "baf86ceb8c9dbdf66e98e8eb65b3d1dcc97bd0f356d3db346159d8b5dedd40c3",
+              "critic_parameters": "79b0d8e499a24861372c9e187b9c27eeb1040bcdd2c204f1961e24dac4606200",
+              "initial_state": null,
+              "raw": "26d6cf9d88ab513b32eb60bbfd46709abf96f2d624a86db249c1cbc9a910da1b",
+              "receipt": "1b76030f6a517e6fa7d046274cc45ff0d3e78fa4870edfb0a9749dd16357be89"
+            },
+            "units-noise-only": {
+              "score": 57.70346009968838,
+              "sigma": 0.050056986663737695,
+              "data": "1d99e949e87b070889c8389cc7f25557567da5fec4eb45b7e95a312f70e3ffcf",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71109
+              },
+              "teacher": "36beb2341d895346cf7c896f1dcd0df39512a50db73cfecc967812de5a95e025",
+              "inputs": "b418506623c1bae69dd458053447e96076b6c10d1de96ff772ef568ee42fd4f6",
+              "generator_parameters": "1b1d59abe94b215f4b291f42da88b6d2e47ef137a3d12cd9d927f9c1d6ff8c11",
+              "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+              "initial_state": null,
+              "raw": "a9f10b799532271b8669c348e3b6c40e2520ce734b3e8fcca5d62d2492664c3c",
+              "receipt": "d9d82473751dc9f32dcebb9c9b6608db99a593d6c671e3284c2a666fe96cf903"
+            }
+          },
+          "arms": {
+            "baseline": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 4.9308872514668565,
+                  "actual_energy": 0.5786390916694018,
+                  "dot_teacher": 1.2097291769207459,
+                  "teacher_projection": 0.24533701851748319,
+                  "rms_relative_to_teacher": 0.34256370657707247,
+                  "alignment_with_teacher": 0.7161792501865211
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 4.9308872514668565,
+                  "actual_energy": 2.2260951920823686,
+                  "dot_teacher": 2.3802311583751816,
+                  "teacher_projection": 0.4827186339876465,
+                  "rms_relative_to_teacher": 0.6719072538904532,
+                  "alignment_with_teacher": 0.7184304547876607
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 40.966144787235464,
+                  "actual_energy": 4.434026283093502,
+                  "dot_teacher": 9.70797788005666,
+                  "teacher_projection": 0.23697562781356823,
+                  "rms_relative_to_teacher": 0.3289929441009883,
+                  "alignment_with_teacher": 0.7203061100934303
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 40.966144787235464,
+                  "actual_energy": 17.319563576010296,
+                  "dot_teacher": 19.387270559608623,
+                  "teacher_projection": 0.47325103839523247,
+                  "rms_relative_to_teacher": 0.6502134133262614,
+                  "alignment_with_teacher": 0.7278395503627768
+                }
+              }
+            },
+            "units-noise-only": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 4.9308872514668565,
+                  "actual_energy": 0.7095664198971008,
+                  "dot_teacher": 1.4438933288658973,
+                  "teacher_projection": 0.29282627146592394,
+                  "rms_relative_to_teacher": 0.37934467414848405,
+                  "alignment_with_teacher": 0.771926670970752
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 4.9308872514668565,
+                  "actual_energy": 2.820042202625018,
+                  "dot_teacher": 2.8820365206959195,
+                  "teacher_projection": 0.5844863964063591,
+                  "rms_relative_to_teacher": 0.7562497912177578,
+                  "alignment_with_teacher": 0.7728747871324166
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 40.966144787235464,
+                  "actual_energy": 5.714592183641244,
+                  "dot_teacher": 11.734324943660795,
+                  "teacher_projection": 0.28643957112891577,
+                  "rms_relative_to_teacher": 0.3734909419648885,
+                  "alignment_with_teacher": 0.7669250815615326
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 40.966144787235464,
+                  "actual_energy": 22.749637497178128,
+                  "dot_teacher": 23.490716661134684,
+                  "teacher_projection": 0.5734178010437071,
+                  "rms_relative_to_teacher": 0.7452031681836729,
+                  "alignment_with_teacher": 0.7694784798638628
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 71109,
+          "effect": "context",
+          "step": 448,
+          "refs": {
+            "baseline": {
+              "score": 48.05728656444825,
+              "sigma": 0.15,
+              "data": "42d09cc66ff453d447e5d040dd38e4608feeb34c9931c5ccd90d943873b1acd9",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71109
+              },
+              "teacher": "590244e47a08459c5b55856a04a46cb49fe865abd02fd83fd8e147fab3bb8b0b",
+              "inputs": "f068ed40a549ec7775f359e9a8da9d4cfe8d6f8468f756de3d822900e092ea84",
+              "generator_parameters": "baf86ceb8c9dbdf66e98e8eb65b3d1dcc97bd0f356d3db346159d8b5dedd40c3",
+              "critic_parameters": "79b0d8e499a24861372c9e187b9c27eeb1040bcdd2c204f1961e24dac4606200",
+              "initial_state": null,
+              "raw": "fac20afb0c8043d344a89a590528f726e1367abe64edbb95b87397408fd9c19c",
+              "receipt": "930c5351ade0dfb465bc854dc25db43597a584dbafd1a7da05483c2ea7720e82"
+            },
+            "units-noise-only": {
+              "score": 50.95198482937828,
+              "sigma": 0.05043505758520298,
+              "data": "42d09cc66ff453d447e5d040dd38e4608feeb34c9931c5ccd90d943873b1acd9",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71109
+              },
+              "teacher": "590244e47a08459c5b55856a04a46cb49fe865abd02fd83fd8e147fab3bb8b0b",
+              "inputs": "f068ed40a549ec7775f359e9a8da9d4cfe8d6f8468f756de3d822900e092ea84",
+              "generator_parameters": "1b1d59abe94b215f4b291f42da88b6d2e47ef137a3d12cd9d927f9c1d6ff8c11",
+              "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+              "initial_state": null,
+              "raw": "e5743d95c9c5d6bb0af2a2d8c81a361b2c8cb43467274860838c4fe643d93c70",
+              "receipt": "2b357a28a25ce50b083220ab0b7b930022d657900a66ee7edae113e5d501ce6b"
+            }
+          },
+          "arms": {
+            "baseline": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 4.930472991496488,
+                  "actual_energy": 0.517862063974917,
+                  "dot_teacher": 1.1024130627541675,
+                  "teacher_projection": 0.22359174559022685,
+                  "rms_relative_to_teacher": 0.32408785535643386,
+                  "alignment_with_teacher": 0.6899109050054321
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 4.930472991496488,
+                  "actual_energy": 2.018120292630101,
+                  "dot_teacher": 2.1989206251458713,
+                  "teacher_projection": 0.445985735838796,
+                  "rms_relative_to_teacher": 0.6397778978453249,
+                  "alignment_with_teacher": 0.6970946282152111
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 35.65206054143997,
+                  "actual_energy": 4.0338196981167584,
+                  "dot_teacher": 8.256346994273454,
+                  "teacher_projection": 0.23158120088674075,
+                  "rms_relative_to_teacher": 0.3363689685906161,
+                  "alignment_with_teacher": 0.688473737209067
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 35.65206054143997,
+                  "actual_energy": 15.70478041309957,
+                  "dot_teacher": 16.43955862923787,
+                  "teacher_projection": 0.4611110376111204,
+                  "rms_relative_to_teacher": 0.6637027491143385,
+                  "alignment_with_teacher": 0.6947553527937597
+                }
+              }
+            },
+            "units-noise-only": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 4.930472991496488,
+                  "actual_energy": 0.6281741678372441,
+                  "dot_teacher": 1.2917101159194413,
+                  "teacher_projection": 0.26198503026935427,
+                  "rms_relative_to_teacher": 0.3569404316356022,
+                  "alignment_with_teacher": 0.7339740949739558
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 4.930472991496488,
+                  "actual_energy": 2.49980200165146,
+                  "dot_teacher": 2.5823109188021887,
+                  "teacher_projection": 0.5237450693383496,
+                  "rms_relative_to_teacher": 0.7120467584350638,
+                  "alignment_with_teacher": 0.73554870257318
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 35.65206054143997,
+                  "actual_energy": 5.047659924060788,
+                  "dot_teacher": 9.846603311947543,
+                  "teacher_projection": 0.27618609310119396,
+                  "rms_relative_to_teacher": 0.37627271413958985,
+                  "alignment_with_teacher": 0.7340051051342891
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 35.65206054143997,
+                  "actual_energy": 20.059578400619856,
+                  "dot_teacher": 19.695943718871803,
+                  "teacher_projection": 0.5524489586226954,
+                  "rms_relative_to_teacher": 0.7500989937486129,
+                  "alignment_with_teacher": 0.7365013994510735
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 71109,
+          "effect": "quadrant",
+          "step": 448,
+          "refs": {
+            "baseline": {
+              "score": 21.597821079401093,
+              "sigma": 0.15,
+              "data": "62adde74725423a688d1a446f574aa83c449e6320b6aa44ebf8c3a13c3287d99",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71109
+              },
+              "teacher": "40f61a6e7ff1416a366eb7d7fbf48a731fb41ce7e2e58dd3ef1a6770f02ce193",
+              "inputs": "447a84cfe0627bdc9fc56269531b30c3c06f4feaee95c13096e62ca91587d41f",
+              "generator_parameters": "baf86ceb8c9dbdf66e98e8eb65b3d1dcc97bd0f356d3db346159d8b5dedd40c3",
+              "critic_parameters": "79b0d8e499a24861372c9e187b9c27eeb1040bcdd2c204f1961e24dac4606200",
+              "initial_state": null,
+              "raw": "d5ebcddc16e71e017c1d4d4e684f50f0033931db36b8b1db05f1b1625a36978c",
+              "receipt": "30fc9538a23f0a3eaea20c8d1c2971cd4e989b62e6ed6235d9c19ff69284d0bb"
+            },
+            "units-noise-only": {
+              "score": 22.29690083355395,
+              "sigma": 0.04934614281447523,
+              "data": "62adde74725423a688d1a446f574aa83c449e6320b6aa44ebf8c3a13c3287d99",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71109
+              },
+              "teacher": "40f61a6e7ff1416a366eb7d7fbf48a731fb41ce7e2e58dd3ef1a6770f02ce193",
+              "inputs": "447a84cfe0627bdc9fc56269531b30c3c06f4feaee95c13096e62ca91587d41f",
+              "generator_parameters": "1b1d59abe94b215f4b291f42da88b6d2e47ef137a3d12cd9d927f9c1d6ff8c11",
+              "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+              "initial_state": null,
+              "raw": "0b583e522040947eadcda0b5eaced06b1990492087fd966b872dd86caedec256",
+              "receipt": "c9bd56b26cc1a9b69ebd6a9f0b00d1f3d617e0878c34b7a9df12c33661a3c00d"
+            }
+          },
+          "arms": {
+            "baseline": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 4.960014042511567,
+                  "actual_energy": 0.305425197996783,
+                  "dot_teacher": 0.3741407363895206,
+                  "teacher_projection": 0.07543138652084735,
+                  "rms_relative_to_teacher": 0.24814811414002969,
+                  "alignment_with_teacher": 0.3039772709224843
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 4.960014042511567,
+                  "actual_energy": 1.189066439111457,
+                  "dot_teacher": 0.7387488784806209,
+                  "teacher_projection": 0.14894088447107418,
+                  "rms_relative_to_teacher": 0.4896227713295001,
+                  "alignment_with_teacher": 0.3041951747191959
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 47.86741305453208,
+                  "actual_energy": 2.393350787529016,
+                  "dot_teacher": 3.8737010011569524,
+                  "teacher_projection": 0.08092563925992635,
+                  "rms_relative_to_teacher": 0.22360586976951102,
+                  "alignment_with_teacher": 0.3619119629701271
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 47.86741305453208,
+                  "actual_energy": 9.229097239500845,
+                  "dot_teacher": 7.728248165144073,
+                  "teacher_projection": 0.16145113495771762,
+                  "rms_relative_to_teacher": 0.4390961531649129,
+                  "alignment_with_teacher": 0.36768970484940877
+                }
+              }
+            },
+            "units-noise-only": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 4.960014042511567,
+                  "actual_energy": 0.16153515231894744,
+                  "dot_teacher": 0.3096551274579866,
+                  "teacher_projection": 0.06243029249594398,
+                  "rms_relative_to_teacher": 0.18046461932627816,
+                  "alignment_with_teacher": 0.34594200641107753
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 4.960014042511567,
+                  "actual_energy": 0.6130499057483121,
+                  "dot_teacher": 0.6191485920899851,
+                  "teacher_projection": 0.12482799177247313,
+                  "rms_relative_to_teacher": 0.3515656715243468,
+                  "alignment_with_teacher": 0.3550630846044605
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 47.86741305453208,
+                  "actual_energy": 1.3185405444827758,
+                  "dot_teacher": 3.094247883884453,
+                  "teacher_projection": 0.06464205367353751,
+                  "rms_relative_to_teacher": 0.1659689191747391,
+                  "alignment_with_teacher": 0.3894828862835434
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 47.86741305453208,
+                  "actual_energy": 4.960557549482019,
+                  "dot_teacher": 6.0917079532586484,
+                  "teacher_projection": 0.1272621093251641,
+                  "rms_relative_to_teacher": 0.3219180050236931,
+                  "alignment_with_teacher": 0.39532460856234997
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 71221,
+          "effect": "constant",
+          "step": 448,
+          "refs": {
+            "baseline": {
+              "score": 50.44252619589673,
+              "sigma": 0.15,
+              "data": "b804ff040ec5178def731b91a21544d94730005c5505f7208b070f744cf4d9f8",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71221
+              },
+              "teacher": "82d518fb8164430f2dc06466259b9c1f6232f029e9f5a1a11de44737de563b84",
+              "inputs": "a5034e49b6bedd54623eca098a033a1b36c6be205b7b7efb946ed6e895a3369e",
+              "generator_parameters": "89d238a5c0dc03bd01aefb0ee1c1f263bbab35a87e34f842dc4bc71b5a003ffb",
+              "critic_parameters": "3bbbbc9b5b86e1688d9817135e07a3b1c5492e55da00ef5ea277f21e50b1b9d6",
+              "initial_state": null,
+              "raw": "4a4680a3544b2208ac0dcbc7b8acbfd190833aab16c9f45226cfe9b946928640",
+              "receipt": "59100e48bd94d0282802b0ca485b5bc564a8ee2c56b3bd29dfbf148c0b12faa4"
+            },
+            "units-noise-only": {
+              "score": 59.21636302603587,
+              "sigma": 0.02678978751896981,
+              "data": "b804ff040ec5178def731b91a21544d94730005c5505f7208b070f744cf4d9f8",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71221
+              },
+              "teacher": "82d518fb8164430f2dc06466259b9c1f6232f029e9f5a1a11de44737de563b84",
+              "inputs": "a5034e49b6bedd54623eca098a033a1b36c6be205b7b7efb946ed6e895a3369e",
+              "generator_parameters": "b89154f1267d63413f554512353fa84efcc56d10ef9a34d7cc075083a8bb8794",
+              "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+              "initial_state": null,
+              "raw": "d01de38db979e0d2e9f6dd783306554269401cbd1f3db731df6f5331269e99e5",
+              "receipt": "c459e9528257ab40f04fd34d5da0b9df98cd0f0712b323bd2a9c931d8e1baf41"
+            }
+          },
+          "arms": {
+            "baseline": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 1.5736221699771704,
+                  "actual_energy": 0.2013788198819384,
+                  "dot_teacher": 0.37757754750782624,
+                  "teacher_projection": 0.23994168022766482,
+                  "rms_relative_to_teacher": 0.35773107118473,
+                  "alignment_with_teacher": 0.6707320094758011
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 1.5736221699771704,
+                  "actual_energy": 0.7467094758212625,
+                  "dot_teacher": 0.7471622037119232,
+                  "teacher_projection": 0.474804065402029,
+                  "rms_relative_to_teacher": 0.6888514843131356,
+                  "alignment_with_teacher": 0.6892691330635128
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 10.762702462959524,
+                  "actual_energy": 1.5432570120099314,
+                  "dot_teacher": 2.595244054613204,
+                  "teacher_projection": 0.2411331227955887,
+                  "rms_relative_to_teacher": 0.3786678748458407,
+                  "alignment_with_teacher": 0.6367931868890551
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 10.762702462959524,
+                  "actual_energy": 5.77285105457463,
+                  "dot_teacher": 5.152795443425248,
+                  "teacher_projection": 0.4787640893315501,
+                  "rms_relative_to_teacher": 0.732376683059446,
+                  "alignment_with_teacher": 0.653712905402109
+                }
+              }
+            },
+            "units-noise-only": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 1.5736221699771704,
+                  "actual_energy": 0.2455032282305183,
+                  "dot_teacher": 0.48978069705481175,
+                  "teacher_projection": 0.31124415148645074,
+                  "rms_relative_to_teacher": 0.39498296979409286,
+                  "alignment_with_teacher": 0.7879938510987051
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 1.5736221699771704,
+                  "actual_energy": 0.9230036610570096,
+                  "dot_teacher": 0.9627778724534437,
+                  "teacher_projection": 0.6118227684015226,
+                  "rms_relative_to_teacher": 0.7658636885571992,
+                  "alignment_with_teacher": 0.7988664008266636
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 10.762702462959524,
+                  "actual_energy": 1.7596313942873536,
+                  "dot_teacher": 3.305563061357361,
+                  "teacher_projection": 0.3071313243800664,
+                  "rms_relative_to_teacher": 0.4043432371948008,
+                  "alignment_with_teacher": 0.7595807129379525
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 10.762702462959524,
+                  "actual_energy": 6.574423657637681,
+                  "dot_teacher": 6.4827555846216,
+                  "teacher_projection": 0.6023352970067124,
+                  "rms_relative_to_teacher": 0.781570531355167,
+                  "alignment_with_teacher": 0.770672988351188
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 71221,
+          "effect": "context",
+          "step": 448,
+          "refs": {
+            "baseline": {
+              "score": 45.09949691199462,
+              "sigma": 0.15,
+              "data": "04be1d37f43b0ccb33d4b6ee11e1d85b1c220df892d2053cc7e5f0dd8190bcab",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71221
+              },
+              "teacher": "7409551546609bf6a7c53ab4d1da2d3c04c47479120b449420824b5389ec19a5",
+              "inputs": "17a535da1fbe5c75d8e5ac581e01c8986e386523bcf8187ba722af02d9cc20af",
+              "generator_parameters": "89d238a5c0dc03bd01aefb0ee1c1f263bbab35a87e34f842dc4bc71b5a003ffb",
+              "critic_parameters": "3bbbbc9b5b86e1688d9817135e07a3b1c5492e55da00ef5ea277f21e50b1b9d6",
+              "initial_state": null,
+              "raw": "c22bba66f712e9bb2c7d512e475b62f09c48b838828c24886cf96af1f1ffde91",
+              "receipt": "7c4a9fc6a3e6f2a6312569361946345ea5d53983e1e960e7272e18d912e1f03a"
+            },
+            "units-noise-only": {
+              "score": 52.85667343247752,
+              "sigma": 0.02689138805827412,
+              "data": "04be1d37f43b0ccb33d4b6ee11e1d85b1c220df892d2053cc7e5f0dd8190bcab",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71221
+              },
+              "teacher": "7409551546609bf6a7c53ab4d1da2d3c04c47479120b449420824b5389ec19a5",
+              "inputs": "17a535da1fbe5c75d8e5ac581e01c8986e386523bcf8187ba722af02d9cc20af",
+              "generator_parameters": "b89154f1267d63413f554512353fa84efcc56d10ef9a34d7cc075083a8bb8794",
+              "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+              "initial_state": null,
+              "raw": "2048fc9076300e6a3f99d94024e41fd129e80f8cdcd6a716b4baea0db51666a7",
+              "receipt": "fff449f26bb4543578cb9157ed840b2660aade211fa598f3236c741714c4ac9f"
+            }
+          },
+          "arms": {
+            "baseline": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 1.599882868704405,
+                  "actual_energy": 0.1517315617093118,
+                  "dot_teacher": 0.3128687666293857,
+                  "teacher_projection": 0.1955572953179683,
+                  "rms_relative_to_teacher": 0.3079596872401137,
+                  "alignment_with_teacher": 0.6350093970757085
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 1.599882868704405,
+                  "actual_energy": 0.5566122930176789,
+                  "dot_teacher": 0.6335137316116093,
+                  "teacher_projection": 0.39597507042789487,
+                  "rms_relative_to_teacher": 0.5898373949394473,
+                  "alignment_with_teacher": 0.6713292067020363
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 8.987394313018477,
+                  "actual_energy": 1.1804389302562868,
+                  "dot_teacher": 1.9677057031742868,
+                  "teacher_projection": 0.2189406222361929,
+                  "rms_relative_to_teacher": 0.36241391463043915,
+                  "alignment_with_teacher": 0.6041175942691138
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 8.987394313018477,
+                  "actual_energy": 4.282246337676156,
+                  "dot_teacher": 3.900357314831627,
+                  "teacher_projection": 0.43398088244351946,
+                  "rms_relative_to_teacher": 0.6902698828886451,
+                  "alignment_with_teacher": 0.6287118896559617
+                }
+              }
+            },
+            "units-noise-only": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 1.599882868704405,
+                  "actual_energy": 0.18503122712718323,
+                  "dot_teacher": 0.4124867005038251,
+                  "teacher_projection": 0.25782306228321533,
+                  "rms_relative_to_teacher": 0.34007790808779037,
+                  "alignment_with_teacher": 0.75812940550275
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 1.599882868704405,
+                  "actual_energy": 0.6859444702067776,
+                  "dot_teacher": 0.8121797220971847,
+                  "teacher_projection": 0.5076494898372734,
+                  "rms_relative_to_teacher": 0.6547875084049329,
+                  "alignment_with_teacher": 0.7752889041422173
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 8.987394313018477,
+                  "actual_energy": 1.3553014869494016,
+                  "dot_teacher": 2.5351613216093583,
+                  "teacher_projection": 0.2820796810858861,
+                  "rms_relative_to_teacher": 0.38833010412775754,
+                  "alignment_with_teacher": 0.7263914852016832
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 8.987394313018477,
+                  "actual_energy": 4.954058092595262,
+                  "dot_teacher": 4.944421490768967,
+                  "teacher_projection": 0.5501507242879999,
+                  "rms_relative_to_teacher": 0.7424439100910364,
+                  "alignment_with_teacher": 0.7409997129891497
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 71221,
+          "effect": "quadrant",
+          "step": 448,
+          "refs": {
+            "baseline": {
+              "score": 19.346705599449898,
+              "sigma": 0.15,
+              "data": "a273e2693df234300406b26ba35eb2cfae29880b60ebd376bb1eae6e3f0eaefa",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71221
+              },
+              "teacher": "b1c0bbf0da5c087ab1905805af2f216d2ded5b96b06e485aa9da719797c37b6e",
+              "inputs": "f4d7ef100ddcd1bf90a6ccd7ac7e47c55bf5269489736792d46694353f56c4a6",
+              "generator_parameters": "89d238a5c0dc03bd01aefb0ee1c1f263bbab35a87e34f842dc4bc71b5a003ffb",
+              "critic_parameters": "3bbbbc9b5b86e1688d9817135e07a3b1c5492e55da00ef5ea277f21e50b1b9d6",
+              "initial_state": null,
+              "raw": "3f1bab906ba6cc2d40a4a7cfceb285198f0c29e1795fdbcf0095ed04dd80b4ec",
+              "receipt": "aa3fb5e1b5af3bc11463657933032d5f2d87385517dab6bb694852cb6a757f4c"
+            },
+            "units-noise-only": {
+              "score": 21.587779669137042,
+              "sigma": 0.027059118125607094,
+              "data": "a273e2693df234300406b26ba35eb2cfae29880b60ebd376bb1eae6e3f0eaefa",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71221
+              },
+              "teacher": "b1c0bbf0da5c087ab1905805af2f216d2ded5b96b06e485aa9da719797c37b6e",
+              "inputs": "f4d7ef100ddcd1bf90a6ccd7ac7e47c55bf5269489736792d46694353f56c4a6",
+              "generator_parameters": "b89154f1267d63413f554512353fa84efcc56d10ef9a34d7cc075083a8bb8794",
+              "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+              "initial_state": null,
+              "raw": "785f4b67dafbb98df954d78a2fa11a1975a897565af4fd03f78f325cb74ecbb1",
+              "receipt": "c3113a92896a43ddbf37e669fe1149bd2fb6cb26310e3a6fe5c5cea75cd56a80"
+            }
+          },
+          "arms": {
+            "baseline": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 1.0980086171757382,
+                  "actual_energy": 0.05974529388244321,
+                  "dot_teacher": 0.0735712785565994,
+                  "teacher_projection": 0.06700428157461735,
+                  "rms_relative_to_teacher": 0.23326467569344697,
+                  "alignment_with_teacher": 0.28724572795013936
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 1.0980086171757382,
+                  "actual_energy": 0.19315132688006997,
+                  "dot_teacher": 0.14578561153888359,
+                  "teacher_projection": 0.13277273899167438,
+                  "rms_relative_to_teacher": 0.4194169461365347,
+                  "alignment_with_teacher": 0.3165650320396264
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 11.74714699591,
+                  "actual_energy": 0.4486194060153963,
+                  "dot_teacher": 0.6699713319108582,
+                  "teacher_projection": 0.057032684799477006,
+                  "rms_relative_to_teacher": 0.1954217177409475,
+                  "alignment_with_teacher": 0.29184414843328704
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 11.74714699591,
+                  "actual_energy": 1.479836810056625,
+                  "dot_teacher": 1.3476579932495074,
+                  "teacher_projection": 0.11472215285283491,
+                  "rms_relative_to_teacher": 0.35492836733810973,
+                  "alignment_with_teacher": 0.32322621523105527
+                }
+              }
+            },
+            "units-noise-only": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 1.0980086171757382,
+                  "actual_energy": 0.07141596315341303,
+                  "dot_teacher": 0.09841944975513428,
+                  "teacher_projection": 0.08963449668390178,
+                  "rms_relative_to_teacher": 0.2550320574882521,
+                  "alignment_with_teacher": 0.351463645655726
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 1.0980086171757382,
+                  "actual_energy": 0.2268479531048797,
+                  "dot_teacher": 0.18726647722769485,
+                  "teacher_projection": 0.17055100870644854,
+                  "rms_relative_to_teacher": 0.4545320987353679,
+                  "alignment_with_teacher": 0.3752232442570457
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 11.74714699591,
+                  "actual_energy": 0.5150549980553052,
+                  "dot_teacher": 0.9227572565771176,
+                  "teacher_projection": 0.07855160550033073,
+                  "rms_relative_to_teacher": 0.20939224890541555,
+                  "alignment_with_teacher": 0.3751409419926199
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 11.74714699591,
+                  "actual_energy": 1.589741677089422,
+                  "dot_teacher": 1.725425025630038,
+                  "teacher_projection": 0.1468803468817389,
+                  "rms_relative_to_teacher": 0.36787229215602474,
+                  "alignment_with_teacher": 0.39926993691452833
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 71333,
+          "effect": "constant",
+          "step": 448,
+          "refs": {
+            "baseline": {
+              "score": 50.563661479812644,
+              "sigma": 0.15,
+              "data": "2c19883dab37c85f428403fbf5822d4d6d48a44e4d9257c3f437ea06c03bcd76",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71333
+              },
+              "teacher": "9fd4c7956c2b9685f8c75559d08eefd3c5c2dc1761fd1e22cdf6867335703b57",
+              "inputs": "c7b3cee1eeb95738c8d049b51fb35821ef324ce95c34e096e5641d9dc41194c0",
+              "generator_parameters": "788fd76b6e84944ccb735c37bc1001577ea66b1c784821bf403ca666dc17a7b8",
+              "critic_parameters": "1137a268dcbd1e8b4d0066250e84d4b175cbe5250c89031f191f6ce62ddfd573",
+              "initial_state": null,
+              "raw": "0d39fd423217081516091edf285ee728a5d6ddc8e20adb00eefbefdf58dc308b",
+              "receipt": "75b70513b684ab6ccf9d3c9037fd10d4922c335702b431c55462959f782745c8"
+            },
+            "units-noise-only": {
+              "score": 56.40104907329575,
+              "sigma": 0.041469355807720924,
+              "data": "2c19883dab37c85f428403fbf5822d4d6d48a44e4d9257c3f437ea06c03bcd76",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71333
+              },
+              "teacher": "9fd4c7956c2b9685f8c75559d08eefd3c5c2dc1761fd1e22cdf6867335703b57",
+              "inputs": "c7b3cee1eeb95738c8d049b51fb35821ef324ce95c34e096e5641d9dc41194c0",
+              "generator_parameters": "b24cac8772f4ab63bbb5b5d8a259c181335bc2a39091ecb0fd2a7292bc45fc59",
+              "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+              "initial_state": null,
+              "raw": "74c0622f6e190691bb95b9ed2947132d863bc159e9ba887b2cb1245a6dd1344b",
+              "receipt": "34742ab444c6097704b0558f03e3061731bf3c54e951b75c11b90fba57f3725b"
+            }
+          },
+          "arms": {
+            "baseline": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 3.926943651855254,
+                  "actual_energy": 0.27996645308303414,
+                  "dot_teacher": 0.7005510005437827,
+                  "teacher_projection": 0.17839599002466278,
+                  "rms_relative_to_teacher": 0.26700885402247093,
+                  "alignment_with_teacher": 0.6681276195045177
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 3.926943651855254,
+                  "actual_energy": 1.0851887037024426,
+                  "dot_teacher": 1.4216351492541435,
+                  "teacher_projection": 0.36202076609439077,
+                  "rms_relative_to_teacher": 0.5256846519019177,
+                  "alignment_with_teacher": 0.68866527638691
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 27.831487228699316,
+                  "actual_energy": 2.1986014006125174,
+                  "dot_teacher": 5.41330202962331,
+                  "teacher_projection": 0.1945027940886038,
+                  "rms_relative_to_teacher": 0.2810638837072494,
+                  "alignment_with_teacher": 0.6920234343989714
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 27.831487228699316,
+                  "actual_energy": 8.484837442221306,
+                  "dot_teacher": 10.859932915942636,
+                  "teacher_projection": 0.3902031115586261,
+                  "rms_relative_to_teacher": 0.5521455241110875,
+                  "alignment_with_teacher": 0.7067033861893992
+                }
+              }
+            },
+            "units-noise-only": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 3.926943651855254,
+                  "actual_energy": 0.5862850760349829,
+                  "dot_teacher": 1.159909798330773,
+                  "teacher_projection": 0.2953721522800009,
+                  "rms_relative_to_teacher": 0.3863910736596609,
+                  "alignment_with_teacher": 0.7644383434700387
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 3.926943651855254,
+                  "actual_energy": 2.267981596178288,
+                  "dot_teacher": 2.2782227477619017,
+                  "teacher_projection": 0.5801516267455412,
+                  "rms_relative_to_teacher": 0.7599629646154775,
+                  "alignment_with_teacher": 0.7633946044187608
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 27.831487228699316,
+                  "actual_energy": 4.2142365197053095,
+                  "dot_teacher": 8.267921502311083,
+                  "teacher_projection": 0.2970707757861159,
+                  "rms_relative_to_teacher": 0.389126892610627,
+                  "alignment_with_teacher": 0.7634290547052336
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 27.831487228699316,
+                  "actual_energy": 16.5566492878429,
+                  "dot_teacher": 16.444307434365555,
+                  "teacher_projection": 0.5908526303045886,
+                  "rms_relative_to_teacher": 0.7712905628171406,
+                  "alignment_with_teacher": 0.7660571239799667
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 71333,
+          "effect": "context",
+          "step": 448,
+          "refs": {
+            "baseline": {
+              "score": 45.478992181882326,
+              "sigma": 0.15,
+              "data": "bb97c73bb8979409f4d549e6d6023fbfae037b982cad1d65e699c18e98256427",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71333
+              },
+              "teacher": "03748570ec4c7f27e0cbcce98b9762028235289ab77e2467410bac66c42de0db",
+              "inputs": "c4b2eeafa214eb904a4b37f57aeab1cabc7032f8cf5e6c6ea21cce50a19fc7e3",
+              "generator_parameters": "788fd76b6e84944ccb735c37bc1001577ea66b1c784821bf403ca666dc17a7b8",
+              "critic_parameters": "1137a268dcbd1e8b4d0066250e84d4b175cbe5250c89031f191f6ce62ddfd573",
+              "initial_state": null,
+              "raw": "8ffe9d9396cc19f9d351f90e7d232fd0bbc8a8656e088e231d9cd926dc90a51a",
+              "receipt": "1a503f2b189ea58607c949ac901c08644fff8acf5db3b169f7eaa80982a23f92"
+            },
+            "units-noise-only": {
+              "score": 49.918379407555165,
+              "sigma": 0.04221113111785294,
+              "data": "bb97c73bb8979409f4d549e6d6023fbfae037b982cad1d65e699c18e98256427",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71333
+              },
+              "teacher": "03748570ec4c7f27e0cbcce98b9762028235289ab77e2467410bac66c42de0db",
+              "inputs": "c4b2eeafa214eb904a4b37f57aeab1cabc7032f8cf5e6c6ea21cce50a19fc7e3",
+              "generator_parameters": "b24cac8772f4ab63bbb5b5d8a259c181335bc2a39091ecb0fd2a7292bc45fc59",
+              "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+              "initial_state": null,
+              "raw": "bf61098d1d9c5ba1ddee0899e022e1d812bbab6c2db6d131bfe798d2e4e9e329",
+              "receipt": "5ff2de3679b4f7a6c167970fdc3592de9377257073d6dd974535210e055cfa39"
+            }
+          },
+          "arms": {
+            "baseline": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 4.493979496499378,
+                  "actual_energy": 0.2281140076313477,
+                  "dot_teacher": 0.6655462397357041,
+                  "teacher_projection": 0.14809730223605533,
+                  "rms_relative_to_teacher": 0.22529960687661374,
+                  "alignment_with_teacher": 0.6573349340869531
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 4.493979496499378,
+                  "actual_energy": 0.876394259132212,
+                  "dot_teacher": 1.3373707833889057,
+                  "teacher_projection": 0.2975916522161842,
+                  "rms_relative_to_teacher": 0.4416052406990585,
+                  "alignment_with_teacher": 0.6738861426216284
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 29.33364805038616,
+                  "actual_energy": 1.8215321822835904,
+                  "dot_teacher": 4.827605255177332,
+                  "teacher_projection": 0.1645756861500825,
+                  "rms_relative_to_teacher": 0.24919274025148108,
+                  "alignment_with_teacher": 0.6604353159887223
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 29.33364805038616,
+                  "actual_energy": 6.918603916694565,
+                  "dot_teacher": 9.605257343082485,
+                  "teacher_projection": 0.32744844168661247,
+                  "rms_relative_to_teacher": 0.48565313406941424,
+                  "alignment_with_teacher": 0.6742434439634654
+                }
+              }
+            },
+            "units-noise-only": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 4.493979496499378,
+                  "actual_energy": 0.5827286461909615,
+                  "dot_teacher": 1.1916214534362553,
+                  "teacher_projection": 0.2651595216143016,
+                  "rms_relative_to_teacher": 0.36009545564013096,
+                  "alignment_with_teacher": 0.736358977768646
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 4.493979496499378,
+                  "actual_energy": 2.2902631871666017,
+                  "dot_teacher": 2.3729980437856284,
+                  "teacher_projection": 0.5280393570184498,
+                  "rms_relative_to_teacher": 0.7138831855212251,
+                  "alignment_with_teacher": 0.7396719347478597
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 29.33364805038616,
+                  "actual_energy": 4.288067405606117,
+                  "dot_teacher": 8.198643845793413,
+                  "teacher_projection": 0.2794962233033775,
+                  "rms_relative_to_teacher": 0.3823382634645035,
+                  "alignment_with_teacher": 0.7310181847110002
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 29.33364805038616,
+                  "actual_energy": 16.79835322368035,
+                  "dot_teacher": 16.27566594866221,
+                  "teacher_projection": 0.5548462953092514,
+                  "rms_relative_to_teacher": 0.7567463171421986,
+                  "alignment_with_teacher": 0.7331998620153066
+                }
+              }
+            }
+          }
+        },
+        {
+          "seed": 71333,
+          "effect": "quadrant",
+          "step": 448,
+          "refs": {
+            "baseline": {
+              "score": 20.195782576048614,
+              "sigma": 0.15,
+              "data": "80733c5a5ee2db3d0ca564dccd79098133b4a4486216300e0f1620885225e50b",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71333
+              },
+              "teacher": "5d71283f2b23b1aea45951cccd1e95885c3f22cb79c85b39b4e9f3a9af6ab9a2",
+              "inputs": "f809e2fa5d1ebb7b76a995187224724e2e9b6f4a2d0959bae4f041c1b475c995",
+              "generator_parameters": "788fd76b6e84944ccb735c37bc1001577ea66b1c784821bf403ca666dc17a7b8",
+              "critic_parameters": "1137a268dcbd1e8b4d0066250e84d4b175cbe5250c89031f191f6ce62ddfd573",
+              "initial_state": null,
+              "raw": "f60462b4d4687907db794986e1177325007bf285fabfc68a0529810cedf1e99d",
+              "receipt": "263236f9422b01ba33e8f93f73dcea11c1311ff5c5ada54dd2c68405027c8453"
+            },
+            "units-noise-only": {
+              "score": 21.361439517769753,
+              "sigma": 0.04129321600331423,
+              "data": "80733c5a5ee2db3d0ca564dccd79098133b4a4486216300e0f1620885225e50b",
+              "model": {
+                "model": "toy-random-cosmos-one-block",
+                "protocol": "multi-effect-v1",
+                "seed": 71333
+              },
+              "teacher": "5d71283f2b23b1aea45951cccd1e95885c3f22cb79c85b39b4e9f3a9af6ab9a2",
+              "inputs": "f809e2fa5d1ebb7b76a995187224724e2e9b6f4a2d0959bae4f041c1b475c995",
+              "generator_parameters": "b24cac8772f4ab63bbb5b5d8a259c181335bc2a39091ecb0fd2a7292bc45fc59",
+              "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+              "initial_state": null,
+              "raw": "e9f2c9133d21c336b6c64a568497b80dc2a4624f749af089993da19e4b102232",
+              "receipt": "70ecacff63433bea32534237bc70ce55e127469eea70aa8f738902a295d50b51"
+            }
+          },
+          "arms": {
+            "baseline": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 4.326986142530263,
+                  "actual_energy": 0.12418879985489184,
+                  "dot_teacher": 0.26778476795250583,
+                  "teacher_projection": 0.0618871332451079,
+                  "rms_relative_to_teacher": 0.16941367477384525,
+                  "alignment_with_teacher": 0.3653018761780751
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 4.326986142530263,
+                  "actual_energy": 0.465179153165991,
+                  "dot_teacher": 0.5409674633330823,
+                  "teacher_projection": 0.12502176931325792,
+                  "rms_relative_to_teacher": 0.3278818446165425,
+                  "alignment_with_teacher": 0.3813012869299633
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 22.966032977448755,
+                  "actual_energy": 0.9941530298279986,
+                  "dot_teacher": 1.5254075482682272,
+                  "teacher_projection": 0.06642015840376457,
+                  "rms_relative_to_teacher": 0.20805762092813743,
+                  "alignment_with_teacher": 0.3192392477981181
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 22.966032977448755,
+                  "actual_energy": 3.63584070400276,
+                  "dot_teacher": 3.0264317894901183,
+                  "teacher_projection": 0.13177860505825667,
+                  "rms_relative_to_teacher": 0.39788670845127494,
+                  "alignment_with_teacher": 0.3311962984920725
+                }
+              }
+            },
+            "units-noise-only": {
+              "training": {
+                "0.5": {
+                  "scenes": 16,
+                  "teacher_energy": 4.326986142530263,
+                  "actual_energy": 0.14533239653252394,
+                  "dot_teacher": 0.3402118803827392,
+                  "teacher_projection": 0.07862559970755897,
+                  "rms_relative_to_teacher": 0.18326877011821724,
+                  "alignment_with_teacher": 0.4290179917551783
+                },
+                "1.0": {
+                  "scenes": 16,
+                  "teacher_energy": 4.326986142530263,
+                  "actual_energy": 0.549787784118962,
+                  "dot_teacher": 0.6790417277668084,
+                  "teacher_projection": 0.15693180088848854,
+                  "rms_relative_to_teacher": 0.356455065526891,
+                  "alignment_with_teacher": 0.44025689649415184
+                }
+              },
+              "heldout": {
+                "0.5": {
+                  "scenes": 128,
+                  "teacher_energy": 22.966032977448755,
+                  "actual_energy": 1.0848189619937898,
+                  "dot_teacher": 1.8464781285668863,
+                  "teacher_projection": 0.08040039524370689,
+                  "rms_relative_to_teacher": 0.21733798778674313,
+                  "alignment_with_teacher": 0.36993254636459383
+                },
+                "1.0": {
+                  "scenes": 128,
+                  "teacher_energy": 22.966032977448755,
+                  "actual_energy": 4.077606179347029,
+                  "dot_teacher": 3.6697564462762324,
+                  "teacher_projection": 0.15979061119870852,
+                  "rms_relative_to_teacher": 0.42136615312625614,
+                  "alignment_with_teacher": 0.3792203289542092
+                }
+              }
+            }
+          }
+        }
+      ],
+      "mean": {
+        "baseline": {
+          "training": {
+            "0.5": 0.15947153702829264,
+            "1.0": 0.31842570186032754
+          },
+          "heldout": {
+            "0.5": 0.16578750404821607,
+            "1.0": 0.33030116598838555
+          }
+        },
+        "units-noise-only": {
+          "training": {
+            "0.5": 0.21278895314296128,
+            "1.0": 0.4209117232349896
+          },
+          "heldout": {
+            "0.5": 0.21688863591145896,
+            "1.0": 0.4286649748867296
+          }
+        }
+      },
+      "step": 448
+    },
+    "primary": {
+      "means": {
+        "baseline": 39.376744918344095,
+        "units-noise-only": 43.58822554321019
+      },
+      "by_seed": {
+        "71109": {
+          "baseline": 41.08784644000402,
+          "units-noise-only": 43.650781920873534
+        },
+        "71221": {
+          "baseline": 38.296242902447084,
+          "units-noise-only": 44.55360537588348
+        },
+        "71333": {
+          "baseline": 38.74614541258119,
+          "units-noise-only": 42.56028933287356
+        }
+      }
+    }
+  }
+}

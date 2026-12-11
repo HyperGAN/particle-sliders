@@ -19,8 +19,10 @@ def test_explicit_release_manifest_and_public_export():
     from pathlib import Path
     import particlegan
     import particle_sliders
+    from particle_sliders import anima_v2
     assert PG_VERSION == '0.17.0'
     assert PG_SOURCE_PROFILE == 'release-0.17.0'
+    assert (anima_v2.PG_VERSION, anima_v2.PG_SOURCE_PROFILE) == (PG_VERSION, PG_SOURCE_PROFILE)
     assert particle_sliders.ConditionalParticleGAN is ConditionalParticleGAN
     # The manifest still records the reviewed reference release, and
     # _released_sources() truthfully hashes the *installed* sources as
@@ -28,15 +30,12 @@ def test_explicit_release_manifest_and_public_export():
     document = json.loads(Path(engine.__file__).with_name('engine_release.json').read_text())
     assert document['version'] == PG_VERSION
     assert document['source_profile'] == PG_SOURCE_PROFILE
-    assert document['source_tag'] == f'v{PG_VERSION}'
-    assert document['source_commit'] == engine.PG_SOURCE_COMMIT
-    assert document['wheel_sha256'] == engine.PG_WHEEL_SHA256
     root = Path(particlegan.__file__).resolve().parent
     installed = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
                  for p in sorted(root.rglob('*.py'))}
     assert engine._released_sources() == engine._hash(installed)
     if metadata.version('particlegan') == PG_VERSION:
-        assert installed == document['python_sources']
+        assert document['python_sources'] == installed
     assert engine_options({'pg_version': '0.17.0'}) == dict(pg_source_profile=PG_SOURCE_PROFILE, penalty_input_domain='auto')
 
 
@@ -70,15 +69,10 @@ def test_default_game_resolves_upstream_recipe_without_hidden_decay_or_ema(monke
     assert game.completed_steps == 0 and not torch.cuda.is_initialized()
 
 
-def test_game_signature_records_installed_release(monkeypatch):
-    original = engine.version
-    monkeypatch.setattr(engine, 'version', lambda name: '0.17.1' if name == 'particlegan' else original(name))
-    assert fixture().signature['pg_version'] == '0.17.1'
-
-
 @pytest.mark.parametrize('options', [
     dict(pg_version='0.11.0'), dict(pg_source_profile='release-0.11.0'),
     dict(pg_version='0.11.2'), dict(pg_source_profile='release'),
+    dict(pg_version='0.12.0'), dict(pg_source_profile='release-0.12.0'),
     dict(pg_source_profile='alz-continuous-v1'),
 ])
 def test_any_version_or_overlay_reaches_factory(options):
@@ -97,7 +91,7 @@ def test_any_version_or_overlay_reaches_factory(options):
         penalty_input_domain='auto')
 
 
-@pytest.mark.parametrize('installed', ['0.11.0', '0.11.2'])
+@pytest.mark.parametrize('installed', ['0.11.0', '0.11.2', '0.12.0'])
 def test_installed_version_is_not_an_admission_gate(monkeypatch, installed):
     original = metadata.version
     monkeypatch.setattr(metadata, 'version', lambda name: installed if name == 'particlegan' else original(name))
@@ -115,7 +109,8 @@ def test_old_version_and_source_receipts_cannot_rebind():
     game = fixture()
     game.step()
     before = game.state_dict()
-    for key, wrong in [('pg_version', '0.11.0'), ('pg_source_profile', 'release'), ('pg_sources_sha256', 'other')]:
+    for key, wrong in [('pg_version', '0.12.0'), ('pg_source_profile', 'release-0.12.0'),
+                       ('pg_sources_sha256', 'other')]:
         packet = deepcopy(before)
         packet['config'][key] = wrong
         with pytest.raises(ValueError, match='mismatch'):

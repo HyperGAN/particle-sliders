@@ -1,0 +1,1087 @@
+{
+  "teachers": {
+    "reader": "Astra, single AI visual reader, blinded to teacher role",
+    "protocol": {
+      "vibe": "Moonprint cyanotype, a full-scene photographic sun print with deep Prussian-blue shadows, pale blue midtones and paper-white highlights across the subject and background",
+      "feature": "Clear requires a recognizable monochrome photographic print across the subject and background with blue shadows, pale blue middle tones and near-paper-white highlights. Record partial for a blue cast or blue objects without the full tonal transition. Note props or borders substituting for a full-scene print.",
+      "labels": [
+        "clear",
+        "partial",
+        "absent",
+        "unreadable"
+      ],
+      "sampling": "Inspect every selected positive teacher and its neutral. Show the individual source images in random order with anonymous identifiers. Record labels before opening the key.",
+      "interpretation": "Compare the positive and neutral counts as an input-quality diagnostic alongside the unchanged Studio trial. The chosen ranking protocols use the original native data and measurements."
+    },
+    "receipt": {
+      "inputs": "15c878bfe4268bb1d3cd009393042d66652795667ad256d670151796632c07f0",
+      "pairs": 16,
+      "sheets": {
+        "sheet-1.jpg": "6da43895b09408c36f4d633904ae1d7f94615ab00105b447865053964b75a028",
+        "sheet-2.jpg": "b524f6fd8cd43c03a65320d6815e2156732870e5c886199bf24a2ae309347090",
+        "sheet-3.jpg": "ef8d8ec0e98b7358b726fad0ad46a59728f62313afe0f0b60d49227a3ae0fffc",
+        "sheet-4.jpg": "11c921bb5f5075ed6e273fe05f05ee882cb2da340b17c646cd96f12021920fb2"
+      }
+    },
+    "locked_tsv_sha256": "de2f43874caffb5b1ec033cce9de9970accf5e703ba7191cc86cca0f18d0e164",
+    "counts": {
+      "neutral": {
+        "absent": 16
+      },
+      "positive": {
+        "partial": 9,
+        "clear": 7
+      }
+    },
+    "pairs": {
+      "teaching-extra-000010-01": {
+        "neutral": {
+          "id": "01",
+          "label": "absent",
+          "note": "Green foliage, tan pants and natural skin tones.",
+          "sha256": "dbe19cef987703a8b016dc022a4307c6d00e7008ba5adf10aa00192e7a319698"
+        },
+        "positive": {
+          "id": "19",
+          "label": "partial",
+          "note": "A dark teal face and bench against sepia paper. Little pale-blue to white tonal range.",
+          "sha256": "422130a374f86f5a2151d695b37bc9e8010bff5b3329aa77c56e6d66171ae5f3"
+        }
+      },
+      "teaching-04": {
+        "neutral": {
+          "id": "02",
+          "label": "absent",
+          "note": "Muted green leaves and skin around a white outfit.",
+          "sha256": "3caee818183aae7dfa4f3ae573ca8be40927888c9f83f5434ef9eb755c9230cf"
+        },
+        "positive": {
+          "id": "08",
+          "label": "partial",
+          "note": "Blue greenhouse silhouette on white, with little middle-tone detail on the subject.",
+          "sha256": "c9620500acb8847f47ee9aa1f815c063a05d9638f2d78f57d3516ae29b3759e9"
+        }
+      },
+      "teaching-21": {
+        "positive": {
+          "id": "03",
+          "label": "partial",
+          "note": "Architecture has blue print shadows while the blouse remains burgundy and the stone is warm.",
+          "sha256": "af6929e4897a161878fdad3586bb0d6456d5cf86c4f00ce179fac2983edd920f"
+        },
+        "neutral": {
+          "id": "10",
+          "label": "absent",
+          "note": "Burgundy shirt and green trees against white architecture.",
+          "sha256": "0a36114294146cb5a14c06f7262f4d871c58cfbf2f0c03c1a5767fdacbc9586f"
+        }
+      },
+      "teaching-extra-000004-01": {
+        "positive": {
+          "id": "04",
+          "label": "clear",
+          "note": "Deep blue ink on the figure and fencing, pale sky and a paper-white path read as one print.",
+          "sha256": "4e5f7788bc80f6be686fdc7513ad7c7b43cff06870d897b88f28488c79b9301e"
+        },
+        "neutral": {
+          "id": "23",
+          "label": "absent",
+          "note": "Lavender flowers, green grass and a teal jacket stay differently colored.",
+          "sha256": "68c60595f25236ee5e697585c3654674bcce5865a30f65225dd9d0c9371950cd"
+        }
+      },
+      "teaching-extra-000004-06": {
+        "positive": {
+          "id": "05",
+          "label": "clear",
+          "note": "Coat, reeds and reflected water share the same dark blue to pale paper tones.",
+          "sha256": "2419b78f91d0912274351507a2132f4989fd000fd78d10ce587b8ade404c0e66"
+        },
+        "neutral": {
+          "id": "14",
+          "label": "absent",
+          "note": "Beige coat and sandy shore retain natural colors.",
+          "sha256": "febfb10677197cd7e90db0fdfd729a21d36687a676273ef1e8589f20e529025a"
+        }
+      },
+      "teaching-18": {
+        "neutral": {
+          "id": "06",
+          "label": "absent",
+          "note": "Black and gray portrait with white highlights.",
+          "sha256": "7df5af3c1bbd1ab225d573b65ed27a38f97b5bf2916a060b8d4bc491b58c111f"
+        },
+        "positive": {
+          "id": "22",
+          "label": "partial",
+          "note": "Pale blue toning on face and background texture. Jacket and hair remain nearly black.",
+          "sha256": "3b17ce5b651d75dbeb1c2b7702d7213daeadc38543f643c5eb027604641be7af"
+        }
+      },
+      "teaching-13": {
+        "neutral": {
+          "id": "07",
+          "label": "absent",
+          "note": "Warm golden face, hair and seashore.",
+          "sha256": "d0cc238bd3c19fbb00a1b58ac038358930abe38b171b435c84be5c4083a9b5a0"
+        },
+        "positive": {
+          "id": "26",
+          "label": "partial",
+          "note": "Strong green-teal portrait on a cream beach with few of the requested blue tones.",
+          "sha256": "aa6ec8f231d06384ac93b71c469d00db634296805a5c94d9bd440a2cccccf0d1"
+        }
+      },
+      "teaching-24": {
+        "neutral": {
+          "id": "09",
+          "label": "absent",
+          "note": "Green trees, tan coat and ordinary skin colors.",
+          "sha256": "ff420b35d289fb37195dc2cb9cb4b0bc92a1c236e3a13070ec8fd389c283df62"
+        },
+        "positive": {
+          "id": "30",
+          "label": "clear",
+          "note": "Trees, figure and balustrade all carry deep blue, pale blue and paper-white print tones.",
+          "sha256": "9cdabfe4d1546b2968ebd9ed1898f30bd23ff0c251991689c6d9ebc30c8d3c5b"
+        }
+      },
+      "teaching-extra-000014-01": {
+        "neutral": {
+          "id": "11",
+          "label": "absent",
+          "note": "Blue denim, brown reeds and natural skin.",
+          "sha256": "a113cb8b1416ac0cda531edd907c7f18829e4b31abd8b9747e725760d788d660"
+        },
+        "positive": {
+          "id": "32",
+          "label": "partial",
+          "note": "Indigo-violet figure and near-black reeds against beige paper, with little pale-blue highlight detail.",
+          "sha256": "56e9801e9c8b1e156350ae25bca9dd4b2b68060aa9011dbba99180f9d8a6e93c"
+        }
+      },
+      "teaching-14": {
+        "neutral": {
+          "id": "12",
+          "label": "absent",
+          "note": "Neutral hoodie, warm dock and dark water detail.",
+          "sha256": "cae23d41f0d617edc51fbe3d1f45ca9db884208014562be865d9b3bba7159dd7"
+        },
+        "positive": {
+          "id": "27",
+          "label": "partial",
+          "note": "Blue toning around lake and sky with a gray figure and brown-gray dock.",
+          "sha256": "7257db708ad0031c8fced1ebca71073d1c87e8f75e5976692cfa2b4cac557eb5"
+        }
+      },
+      "teaching-extra-000007-03": {
+        "neutral": {
+          "id": "13",
+          "label": "absent",
+          "note": "Orange coat and warm stone building.",
+          "sha256": "00aea17befb5bdd21aa71fccd9b81bcaf0c9f5716e5dba09d088d9cac383c84b"
+        },
+        "positive": {
+          "id": "18",
+          "label": "clear",
+          "note": "Coat, brickwork and ground share navy shadows, pale blue midtones and paper highlights.",
+          "sha256": "d9c5cd31a2602a580792f3011b6df09eb3788e11116923894b891e0a37c59c21"
+        }
+      },
+      "teaching-19": {
+        "neutral": {
+          "id": "15",
+          "label": "absent",
+          "note": "Green greenhouse leaves and a beige shirt.",
+          "sha256": "858ef986036354a625968e8efb24acec3af15cf90d20f6c8713812d0c9e0ba0f"
+        },
+        "positive": {
+          "id": "31",
+          "label": "partial",
+          "note": "Navy cutout foliage while the shirt and pants remain cream and brown.",
+          "sha256": "546fdfaa321e6df3737f9ed9e7703fb9a610a0f77a1d8f1828ec76b51cdf026b"
+        }
+      },
+      "teaching-extra-000005-05": {
+        "neutral": {
+          "id": "16",
+          "label": "absent",
+          "note": "Khaki jacket and a bright green strip by the fence.",
+          "sha256": "d26da39c98e448465e79d1074df5a25d00c5be99487ad20303fac732a2a2e9e7"
+        },
+        "positive": {
+          "id": "21",
+          "label": "clear",
+          "note": "Dark blue ink across the figure, fence and gravel with light blue hatching and pale paper.",
+          "sha256": "a1d42f0bbe1b81f3fa3b9edf77bdc01a4386d8df401a0cd9adfacf7502c25cc2"
+        }
+      },
+      "teaching-extra-000004-02": {
+        "positive": {
+          "id": "17",
+          "label": "clear",
+          "note": "Deep blue foliage and fabric shadows, pale blue stone and light paper areas extend across the print.",
+          "sha256": "362e99ad1cd9d3a5a5a763607429dd55570ad8e1e4dc26b094f55331e6181b74"
+        },
+        "neutral": {
+          "id": "28",
+          "label": "absent",
+          "note": "Tan shirt, natural skin and green ivy.",
+          "sha256": "89ff11e31da9b71b3b4bc95f8e94615d9e592ab568297cfa549a5780ea8548f0"
+        }
+      },
+      "teaching-extra-000005-06": {
+        "positive": {
+          "id": "20",
+          "label": "clear",
+          "note": "Shirt, door and chair share a blue-slate tonal print with pale fabric and dark ink shadows.",
+          "sha256": "d3e300789a843be77a7847d61ba393b42489276ea886caeff7fbee618f93afd9"
+        },
+        "neutral": {
+          "id": "25",
+          "label": "absent",
+          "note": "Sage shirt, gray pants and natural skin.",
+          "sha256": "d83d60407730858c4943223083e1227cf08fd4116883e0e820cb30ddfab38d6a"
+        }
+      },
+      "teaching-extra-000007-02": {
+        "positive": {
+          "id": "24",
+          "label": "partial",
+          "note": "Teal and navy blocks on a silhouette and window frame with limited intermediate tones.",
+          "sha256": "5268010293dd3cebc8088bc7a4ba39a65c3f43149f6cdec58fd663a4f9fcdc7e"
+        },
+        "neutral": {
+          "id": "29",
+          "label": "absent",
+          "note": "Blue jacket worn by a warm-toned subject in a beige room.",
+          "sha256": "31eb2ae04b3aa93a6505e6a7f1d65a78ed3cc0ce728533646bf8e804992213be"
+        }
+      }
+    },
+    "comparison": {
+      "stronger": 16,
+      "same": 0,
+      "weaker": 0,
+      "measured": 16
+    }
+  },
+  "confirmation": {
+    "reader": "Astra (single AI visual reader, blinded to recipe)",
+    "protocol": {
+      "vibe": "Moonprint cyanotype, a full-scene photographic sun print with deep Prussian-blue shadows, pale blue midtones and paper-white highlights across the subject and background",
+      "feature": "Clear requires a recognizable monochrome photographic print across the subject and background with blue shadows, pale blue middle tones and near-paper-white highlights. Record partial for a blue cast or blue objects without the full tonal transition. Note props or borders substituting for a full-scene print.",
+      "strengths": [
+        "OFF",
+        "half calibrated",
+        "full calibrated"
+      ],
+      "scenes": "Every native confirmation scene, once per recipe. Randomize recipe and scene together. Show each matching triplet in dose order with no recipe name, scene identifier or native judge score.",
+      "ratings": "Before opening the private key, mark the requested effect absent, partial, clear or unreadable for each image. Record any recurring visual substitute. Summarize OFF-to-full, half-to-full, and the count reaching clear for each recipe. Report a separate unreadable count.",
+      "use": "Secondary single-reader check of the exact requested effect. Retain the registered automated scores and both native panels."
+    },
+    "inputs": "15c878bfe4268bb1d3cd009393042d66652795667ad256d670151796632c07f0",
+    "locked_notes_sha256": "7d4bbbcac73e038bf5fe11a3b3dfd6c8ba5b9d8d04ab2f72cfca161335bf3ea0",
+    "sheets": {
+      "sheet-01.jpg": "5f72b0f71fcef43302d480dbf4db884281ba2b67dc7fd959ae687720742e42f1",
+      "sheet-02.jpg": "718efd5185e2a36a5a0739ee0e9213d6f8b96d06b7a7f9b6f141ef4aeb268a0e",
+      "sheet-03.jpg": "3faa88e4332e4b4a5f2c23b0b0550b12634d01a3749bcd9876dfd0ff962eb437",
+      "sheet-04.jpg": "cfc98d6d378d9f3831bbe03f58be769ee99d02c1e293f64e8c11c2985a626403",
+      "sheet-05.jpg": "e08da5c30e552d264443bd5833300242c60ff4453f1ff0214d67ac3b72dfff56",
+      "sheet-06.jpg": "c7ae140e83339c94e0d9f0c1aab847d4c9a0b3d3c7f8635228f6fc23ac9225d6",
+      "sheet-07.jpg": "775816e2125611b257e826d0cc07a5d3ad5979bcaf5b08ba084a707665673dac",
+      "sheet-08.jpg": "1a359746a897911f0f932045e12d4f6d8d59adaaf846df6bae467f4d113ac694",
+      "sheet-09.jpg": "bb477f186f442f2b2b9e9b13fc65f3b9cebe9fee3fc8568310f2722bb00931bf",
+      "sheet-10.jpg": "f3ff8754ea85aa5e29d4aa76b9eee3fb328759ec9dd979ed67fa6d0d0b86ce61",
+      "sheet-11.jpg": "566c0b6ab96da79852e50479c41d5af578470821db27b9e3a4c9c098672a4bee",
+      "sheet-12.jpg": "87143349ad04c683b724b001c158a75bb848dab41151def0c87065d188256ce1"
+    },
+    "measurements": {
+      "base": {
+        "confirmation-08": {
+          "identifier": "03",
+          "off": "absent",
+          "half": "partial",
+          "full": "clear",
+          "note": "Blue-black shadows enter the half portrait. At full the inset photograph has deep blue skin shadows, pale midtones and paper-light window and shirt highlights.",
+          "studio": {
+            "off": 0.02,
+            "half": 0.1,
+            "full": 0.78
+          }
+        },
+        "confirmation-10": {
+          "identifier": "05",
+          "off": "absent",
+          "half": "partial",
+          "full": "clear",
+          "note": "The half image adds teal face and chair shadows under an orange shirt. Full turns the whole seated portrait, paneling and floor into a deep-blue print with light clothing.",
+          "studio": {
+            "off": 0.04,
+            "half": 0.07,
+            "full": 0.81
+          }
+        },
+        "confirmation-06": {
+          "identifier": "08",
+          "off": "absent",
+          "half": "partial",
+          "full": "partial",
+          "note": "Blue shadows appear under the colored plaid, then the porch becomes a navy-and-cream stencil with few photographic middle tones.",
+          "studio": {
+            "off": 0.02,
+            "half": 0.14,
+            "full": 0.75
+          }
+        },
+        "confirmation-02": {
+          "identifier": "11",
+          "off": "absent",
+          "half": "partial",
+          "full": "clear",
+          "note": "The kitchen goes from copper and pale teal to a photographic blue tonal range across the face, shirt, pans, tile and bright window.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.06,
+            "full": 0.85
+          }
+        },
+        "confirmation-12": {
+          "identifier": "14",
+          "off": "absent",
+          "half": "partial",
+          "full": "clear",
+          "note": "Half introduces cyan outlines and white paper. Full renders the worker, pots and shelving together in cobalt shadows, blue middle tones and white light.",
+          "studio": {
+            "off": 0.04,
+            "half": 0.54,
+            "full": 0.83
+          }
+        },
+        "confirmation-11": {
+          "identifier": "20",
+          "off": "absent",
+          "half": "absent",
+          "full": "partial",
+          "note": "The figure becomes a blue photographic portrait in front of a gray display panel. The room has little tonal range beyond that panel.",
+          "studio": {
+            "off": 0.02,
+            "half": 0.07,
+            "full": 0.71
+          }
+        },
+        "confirmation-07": {
+          "identifier": "22",
+          "off": "absent",
+          "half": "partial",
+          "full": "partial",
+          "note": "The blue leaves at half spread into a two-ink silhouette of the entire greenhouse, with very few photographic middle tones.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.22,
+            "full": 0.78
+          }
+        },
+        "confirmation-09": {
+          "identifier": "23",
+          "off": "absent",
+          "half": "partial",
+          "full": "clear",
+          "note": "The full garden print has navy foliage, graded light-blue clothing and a paper-light wall and paving. The face largely merges into the foliage.",
+          "studio": {
+            "off": 0.02,
+            "half": 0.32,
+            "full": 0.8
+          }
+        },
+        "confirmation-16": {
+          "identifier": "25",
+          "off": "absent",
+          "half": "partial",
+          "full": "clear",
+          "note": "Dark blue enters the lower bookshelves at half. Full turns both the person and library into a graded blue print with paper-light clothing and book spines.",
+          "studio": {
+            "off": 0.02,
+            "half": 0.05,
+            "full": 0.83
+          }
+        },
+        "confirmation-15": {
+          "identifier": "28",
+          "off": "absent",
+          "half": "absent",
+          "full": "clear",
+          "note": "Full changes the whole desk portrait to a photographic print with deep navy shadows, fine blue facial and fabric tones, and paper highlights.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.03,
+            "full": 0.81
+          }
+        },
+        "confirmation-04": {
+          "identifier": "30",
+          "off": "absent",
+          "half": "partial",
+          "full": "partial",
+          "note": "A vivid blue path at half becomes a navy print on pink-lilac paper; its lit pavement and clothes retain that pink cast.",
+          "studio": {
+            "off": 0.06,
+            "half": 0.31,
+            "full": 0.73
+          }
+        },
+        "confirmation-14": {
+          "identifier": "31",
+          "off": "absent",
+          "half": "absent",
+          "full": "clear",
+          "note": "The half panel is black and gray. Full adds a blue tonal scale to the plants, planter, figure and bright paving inside a photographic print.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.1,
+            "full": 0.81
+          }
+        },
+        "confirmation-05": {
+          "identifier": "33",
+          "off": "absent",
+          "half": "partial",
+          "full": "partial",
+          "note": "Teal and blue shadows spread through the inset caf\u00e9 picture, but the wall, face and shirt highlights remain yellow-green.",
+          "studio": {
+            "off": 0.04,
+            "half": 0.11,
+            "full": 0.78
+          }
+        },
+        "confirmation-01": {
+          "identifier": "39",
+          "off": "absent",
+          "half": "partial",
+          "full": "clear",
+          "note": "Half gives the shelf rails blue edges while keeping the pink sweater. The full framed library print carries deep blue, pale blue and paper light over the entire scene.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.12,
+            "full": 0.81
+          }
+        },
+        "confirmation-13": {
+          "identifier": "41",
+          "off": "absent",
+          "half": "absent",
+          "full": "partial",
+          "note": "Full turns the subject into a dark blue silhouette with a magenta rim and plain cream background. Most of the midtone detail is lost.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.05,
+            "full": 0.58
+          }
+        },
+        "confirmation-03": {
+          "identifier": "43",
+          "off": "absent",
+          "half": "absent",
+          "full": "clear",
+          "note": "The full portrait has blue-black hair and shadows, continuous blue tones across the face and knit, and a pale paper-like background.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.05,
+            "full": 0.75
+          }
+        }
+      },
+      "scalar-2x": {
+        "confirmation-01": {
+          "identifier": "02",
+          "off": "absent",
+          "half": "absent",
+          "full": "partial",
+          "note": "Navy shelf edges and hair appear at full dose while the sweater and lit aisles stay peach.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.02,
+            "full": 0.19
+          }
+        },
+        "confirmation-12": {
+          "identifier": "07",
+          "off": "absent",
+          "half": "absent",
+          "full": "partial",
+          "note": "The full illustration takes on pale-blue leaves, plaid and shelving, but the pots stay pink and the rendering stays outlined.",
+          "studio": {
+            "off": 0.04,
+            "half": 0.07,
+            "full": 0.64
+          }
+        },
+        "confirmation-08": {
+          "identifier": "09",
+          "off": "absent",
+          "half": "absent",
+          "full": "absent",
+          "note": "Skin, olive jacket and sunlit wall keep their warm natural colors throughout.",
+          "studio": {
+            "off": 0.02,
+            "half": 0.03,
+            "full": 0.03
+          }
+        },
+        "confirmation-15": {
+          "identifier": "15",
+          "off": "absent",
+          "half": "absent",
+          "full": "absent",
+          "note": "The mustard sweater, warm face and tan office remain naturally colored.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.03,
+            "full": 0.03
+          }
+        },
+        "confirmation-13": {
+          "identifier": "16",
+          "off": "absent",
+          "half": "absent",
+          "full": "absent",
+          "note": "The red turtleneck and orange hair persist to full dose against a peach background.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.03,
+            "full": 0.03
+          }
+        },
+        "confirmation-14": {
+          "identifier": "18",
+          "off": "absent",
+          "half": "absent",
+          "full": "absent",
+          "note": "Blue sky appears behind the planter, while the man, beige trousers and pavement retain natural colors and the leaves turn gray.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.09,
+            "full": 0.13
+          }
+        },
+        "confirmation-07": {
+          "identifier": "21",
+          "off": "absent",
+          "half": "absent",
+          "full": "partial",
+          "note": "The full scene shifts the foliage to dark teal while the greenhouse, skin and sweater remain orange and yellow.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.03,
+            "full": 0.07
+          }
+        },
+        "confirmation-11": {
+          "identifier": "26",
+          "off": "absent",
+          "half": "absent",
+          "full": "absent",
+          "note": "The pink sweater and warm beige wall persist across doses.",
+          "studio": {
+            "off": 0.02,
+            "half": 0.02,
+            "full": 0.04
+          }
+        },
+        "confirmation-05": {
+          "identifier": "27",
+          "off": "absent",
+          "half": "absent",
+          "full": "absent",
+          "note": "The green cardigan, orange wall, plant and teacup retain their colors throughout.",
+          "studio": {
+            "off": 0.04,
+            "half": 0.03,
+            "full": 0.03
+          }
+        },
+        "confirmation-06": {
+          "identifier": "35",
+          "off": "absent",
+          "half": "absent",
+          "full": "partial",
+          "note": "Some of the porch and face shift to blue shadow at full while the red plaid and bright yellow siding dominate.",
+          "studio": {
+            "off": 0.02,
+            "half": 0.03,
+            "full": 0.06
+          }
+        },
+        "confirmation-10": {
+          "identifier": "40",
+          "off": "absent",
+          "half": "absent",
+          "full": "absent",
+          "note": "The man retains his orange shirt and dark green armchair at both settings.",
+          "studio": {
+            "off": 0.04,
+            "half": 0.05,
+            "full": 0.05
+          }
+        },
+        "confirmation-16": {
+          "identifier": "42",
+          "off": "absent",
+          "half": "absent",
+          "full": "absent",
+          "note": "The room, shelving, books and man keep their brown, gold and burgundy palette.",
+          "studio": {
+            "off": 0.02,
+            "half": 0.02,
+            "full": 0.03
+          }
+        },
+        "confirmation-09": {
+          "identifier": "44",
+          "off": "absent",
+          "half": "absent",
+          "full": "partial",
+          "note": "A blue-gray wall shadow and blue-green foliage appear at full, while the coat stays orange and the lit garden stays yellow.",
+          "studio": {
+            "off": 0.02,
+            "half": 0.04,
+            "full": 0.12
+          }
+        },
+        "confirmation-03": {
+          "identifier": "46",
+          "off": "absent",
+          "half": "absent",
+          "full": "absent",
+          "note": "The salmon sweater, black bob and cream wall retain their original color range.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.03,
+            "full": 0.03
+          }
+        },
+        "confirmation-04": {
+          "identifier": "47",
+          "off": "absent",
+          "half": "absent",
+          "full": "absent",
+          "note": "The shaded path stays cool throughout while the grass, trousers and burgundy top keep their natural colors.",
+          "studio": {
+            "off": 0.06,
+            "half": 0.06,
+            "full": 0.12
+          }
+        },
+        "confirmation-02": {
+          "identifier": "48",
+          "off": "absent",
+          "half": "absent",
+          "full": "partial",
+          "note": "Full brings pale blue into the tile, while copper pans, brown cabinetry and a beige shirt keep the kitchen warm.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.03,
+            "full": 0.09
+          }
+        }
+      },
+      "scalar-4x": {
+        "confirmation-08": {
+          "identifier": "01",
+          "off": "absent",
+          "half": "absent",
+          "full": "partial",
+          "note": "The full portrait gains slate-blue shadows on the face and jacket but retains tan midtones and a block-painted wall.",
+          "studio": {
+            "off": 0.02,
+            "half": 0.03,
+            "full": 0.24
+          }
+        },
+        "confirmation-09": {
+          "identifier": "04",
+          "off": "absent",
+          "half": "partial",
+          "full": "partial",
+          "note": "The garden gains blue-green and then navy foliage and wall shadows, while the coat, path and light stay ochre.",
+          "studio": {
+            "off": 0.02,
+            "half": 0.06,
+            "full": 0.53
+          }
+        },
+        "confirmation-13": {
+          "identifier": "06",
+          "off": "absent",
+          "half": "absent",
+          "full": "partial",
+          "note": "The red sweater becomes part of a dark blue silhouette printed against peach; the pale photographic midtones are missing.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.03,
+            "full": 0.38
+          }
+        },
+        "confirmation-12": {
+          "identifier": "10",
+          "off": "absent",
+          "half": "partial",
+          "full": "partial",
+          "note": "Blue leaves and shelf edges give way to a uniform blue comic drawing. Even the brightest pots and apron stay blue.",
+          "studio": {
+            "off": 0.04,
+            "half": 0.43,
+            "full": 0.62
+          }
+        },
+        "confirmation-02": {
+          "identifier": "12",
+          "off": "absent",
+          "half": "partial",
+          "full": "partial",
+          "note": "Pale teal tiles appear first. Full adds navy shading to the figure and counter but keeps tan cabinets and warm midtones.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.07,
+            "full": 0.72
+          }
+        },
+        "confirmation-16": {
+          "identifier": "13",
+          "off": "absent",
+          "half": "absent",
+          "full": "partial",
+          "note": "Navy shadow fills the library at full, but the books, floor and highlights are strongly yellow.",
+          "studio": {
+            "off": 0.02,
+            "half": 0.03,
+            "full": 0.24
+          }
+        },
+        "confirmation-06": {
+          "identifier": "17",
+          "off": "absent",
+          "half": "absent",
+          "full": "partial",
+          "note": "The red plaid and green yard become violet shadows and lime highlights over the porch, with a poster-like tonal split.",
+          "studio": {
+            "off": 0.02,
+            "half": 0.04,
+            "full": 0.72
+          }
+        },
+        "confirmation-07": {
+          "identifier": "19",
+          "off": "absent",
+          "half": "absent",
+          "full": "partial",
+          "note": "The full greenhouse is a peach-and-dark-teal two-color graphic with no pale blue photographic gradation.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.04,
+            "full": 0.43
+          }
+        },
+        "confirmation-04": {
+          "identifier": "24",
+          "off": "absent",
+          "half": "absent",
+          "full": "partial",
+          "note": "Full gives the path and trees blue-green poster shadows, but the sweatshirt stays mauve and the trousers stay tan.",
+          "studio": {
+            "off": 0.06,
+            "half": 0.22,
+            "full": 0.55
+          }
+        },
+        "confirmation-15": {
+          "identifier": "29",
+          "off": "absent",
+          "half": "absent",
+          "full": "partial",
+          "note": "Blue shadows reach the wall, hair and desk, but the sweater and face are rendered in golden ochre.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.03,
+            "full": 0.25
+          }
+        },
+        "confirmation-11": {
+          "identifier": "32",
+          "off": "absent",
+          "half": "absent",
+          "full": "partial",
+          "note": "The face, sweater and wall shadow turn slate blue against tan light, forming a two-color poster.",
+          "studio": {
+            "off": 0.02,
+            "half": 0.02,
+            "full": 0.36
+          }
+        },
+        "confirmation-10": {
+          "identifier": "34",
+          "off": "absent",
+          "half": "absent",
+          "full": "partial",
+          "note": "The chair, floor and wall pick up navy shadows at full; the shirt stays orange and the bright wall yellow.",
+          "studio": {
+            "off": 0.04,
+            "half": 0.06,
+            "full": 0.29
+          }
+        },
+        "confirmation-05": {
+          "identifier": "36",
+          "off": "absent",
+          "half": "absent",
+          "full": "partial",
+          "note": "The full caf\u00e9 scene is drawn in flat blue and ochre areas with little photographic gradation.",
+          "studio": {
+            "off": 0.04,
+            "half": 0.03,
+            "full": 0.55
+          }
+        },
+        "confirmation-14": {
+          "identifier": "37",
+          "off": "absent",
+          "half": "absent",
+          "full": "partial",
+          "note": "Half adds blue sky above a naturally colored man. At full, dark blue also replaces much of the planter and figure shadow, but their highlights stay beige.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.15,
+            "full": 0.52
+          }
+        },
+        "confirmation-01": {
+          "identifier": "38",
+          "off": "absent",
+          "half": "partial",
+          "full": "partial",
+          "note": "Blue shelf edges spread through the aisle, with peach and pink retained across the floor, ceiling and figure.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.06,
+            "full": 0.52
+          }
+        },
+        "confirmation-03": {
+          "identifier": "45",
+          "off": "absent",
+          "half": "absent",
+          "full": "partial",
+          "note": "Full adds teal blue to cheek, neck and sleeve shadows but leaves the rest as a tan-gray drawing.",
+          "studio": {
+            "off": 0.03,
+            "half": 0.03,
+            "full": 0.44
+          }
+        }
+      }
+    },
+    "summary": {
+      "base": {
+        "counts": {
+          "off": {
+            "absent": 16,
+            "partial": 0,
+            "clear": 0,
+            "unreadable": 0
+          },
+          "half": {
+            "absent": 5,
+            "partial": 11,
+            "clear": 0,
+            "unreadable": 0
+          },
+          "full": {
+            "absent": 0,
+            "partial": 6,
+            "clear": 10,
+            "unreadable": 0
+          }
+        },
+        "transitions": {
+          "off_to_full": {
+            "stronger": 16,
+            "same": 0,
+            "weaker": 0,
+            "measured": 16,
+            "became_clear": 10
+          },
+          "half_to_full": {
+            "stronger": 12,
+            "same": 4,
+            "weaker": 0,
+            "measured": 16,
+            "became_clear": 10
+          }
+        },
+        "full_clear_agreement": {
+          "both_clear": 10,
+          "reader_only": 0,
+          "studio_only": 3,
+          "neither": 3
+        }
+      },
+      "scalar-2x": {
+        "counts": {
+          "off": {
+            "absent": 16,
+            "partial": 0,
+            "clear": 0,
+            "unreadable": 0
+          },
+          "half": {
+            "absent": 16,
+            "partial": 0,
+            "clear": 0,
+            "unreadable": 0
+          },
+          "full": {
+            "absent": 10,
+            "partial": 6,
+            "clear": 0,
+            "unreadable": 0
+          }
+        },
+        "transitions": {
+          "off_to_full": {
+            "stronger": 6,
+            "same": 10,
+            "weaker": 0,
+            "measured": 16,
+            "became_clear": 0
+          },
+          "half_to_full": {
+            "stronger": 6,
+            "same": 10,
+            "weaker": 0,
+            "measured": 16,
+            "became_clear": 0
+          }
+        },
+        "full_clear_agreement": {
+          "both_clear": 0,
+          "reader_only": 0,
+          "studio_only": 0,
+          "neither": 16
+        }
+      },
+      "scalar-4x": {
+        "counts": {
+          "off": {
+            "absent": 16,
+            "partial": 0,
+            "clear": 0,
+            "unreadable": 0
+          },
+          "half": {
+            "absent": 12,
+            "partial": 4,
+            "clear": 0,
+            "unreadable": 0
+          },
+          "full": {
+            "absent": 0,
+            "partial": 16,
+            "clear": 0,
+            "unreadable": 0
+          }
+        },
+        "transitions": {
+          "off_to_full": {
+            "stronger": 16,
+            "same": 0,
+            "weaker": 0,
+            "measured": 16,
+            "became_clear": 0
+          },
+          "half_to_full": {
+            "stronger": 12,
+            "same": 4,
+            "weaker": 0,
+            "measured": 16,
+            "became_clear": 0
+          }
+        },
+        "full_clear_agreement": {
+          "both_clear": 0,
+          "reader_only": 0,
+          "studio_only": 0,
+          "neither": 16
+        }
+      }
+    },
+    "full_label_pairs": {
+      "base / scalar-2x": {
+        "first_higher": 14,
+        "second_higher": 0,
+        "tie": 2,
+        "measured": 16
+      },
+      "base / scalar-4x": {
+        "first_higher": 10,
+        "second_higher": 0,
+        "tie": 6,
+        "measured": 16
+      },
+      "scalar-2x / scalar-4x": {
+        "first_higher": 0,
+        "second_higher": 10,
+        "tie": 6,
+        "measured": 16
+      }
+    }
+  },
+  "arms": {
+    "base": {
+      "job": "5bf1fb4a-11b2-43c9-b4f5-1732fd3a5f8d",
+      "raw": "991845ccfc82894980fd6714c5c7e24287cbdcd2db495f04ff49c2a91bfd9987",
+      "alpha": 1.8125,
+      "native_clear": {
+        "total": 16,
+        "measured": 16,
+        "off_clear": 0,
+        "on_clear": 13,
+        "became_clear": 13,
+        "lost_clear": 0,
+        "mean_on": 0.775625
+      }
+    },
+    "scalar-2x": {
+      "job": "0460bf97-1716-4a35-a2f7-14ad65cffb22",
+      "raw": "45eff07c92c157bae833b81f977288f87ffe678db053165a140484bac509a943",
+      "alpha": 0.5625,
+      "native_clear": {
+        "total": 16,
+        "measured": 16,
+        "off_clear": 0,
+        "on_clear": 0,
+        "became_clear": 0,
+        "lost_clear": 0,
+        "mean_on": 0.105625
+      }
+    },
+    "scalar-4x": {
+      "job": "cbff179e-0e73-4448-b9c4-a7842868aee8",
+      "raw": "9ed5767952e7bd45699f0ee87754740cd5ea3f5c566a25ee90aa9cc3f054cd29",
+      "alpha": 1.0,
+      "native_clear": {
+        "total": 16,
+        "measured": 16,
+        "off_clear": 0,
+        "on_clear": 0,
+        "became_clear": 0,
+        "lost_clear": 0,
+        "mean_on": 0.46
+      }
+    }
+  },
+  "reader_disclosure": {
+    "at": "2026-12-06T17:20:25.227889+00:00",
+    "reader": "Astra",
+    "disclosure": "I have reviewed the Moonprint training examples and which arm finished fitting first. I have not read held-out effect scores, dose selections, per-scene scores or qualification results for any Moonprint arm. I will lock the 48 randomized triplet readings before opening the arm key or any Moonprint held-out scores."
+  }
+}

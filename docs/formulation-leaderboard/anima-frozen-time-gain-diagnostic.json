@@ -1,0 +1,1289 @@
+{
+  "protocol": {
+    "method": "Frozen RAW diagnostic. Fit two bounded endpoint gains by least squares on the original sixteen training trajectories at nominal strength. Interpolate linearly in Turbo time and apply the multiplier to the native mask-free generator's scalar output blend before the final bfloat16 cast. Fit a bounded constant multiplier as the control. Recalibrate a single global user dial separately for each mode, then score the original held-out scenes.",
+    "limits": [
+      0.25,
+      4.0
+    ],
+    "seeds": [
+      71109,
+      71221,
+      71333
+    ],
+    "effects": [
+      "constant",
+      "context",
+      "quadrant"
+    ],
+    "arms": [
+      "original",
+      "constant",
+      "affine"
+    ],
+    "rule": "Require at least +1 calibrated point against both original and constant, with at least two of three paired backbone wins against each, to justify an in-engine training test. No diagnostic coefficient is a learned adversarial model or a product candidate.",
+    "source": {
+      "research/paired-transfer/time_gain_headroom.py": "78451d7e43314d4b8edec936b7a2497ef00a6b8de3ed273270ce4f9a4bfa18fb",
+      "research/paired-transfer/effect_trials.py": "99a362bc145bbfd6eb036425366dd409862f912f6b80c0d788d1932b4570486b",
+      "research/paired-transfer/toy.py": "2bddb372dee7005bbc6c08135564796316b4ef261fe66bd2d366cb9ddb209079",
+      "research/paired-transfer/located_score.py": "f0e3007c3f56ec364fc25ba88c343ca514b3cb5323c59b3aeb6f7be1fa44b9b3",
+      "lumen_studio/particles.py": "705a4520ee869b07d03b385ccc37e6c4e0d616c873a39bcde44438023b48e4fc"
+    }
+  },
+  "decision": {
+    "complete": true,
+    "means": {
+      "original": 51.516265297716174,
+      "constant": 51.602346925996386,
+      "affine": 51.44179025650354
+    },
+    "nominal": {
+      "original": 47.45851695233091,
+      "constant": 48.05025071707692,
+      "affine": 47.98347736296981
+    },
+    "effects": {
+      "original": {
+        "constant": 72.11733709156498,
+        "context": 60.188051082597205,
+        "quadrant": 22.24340771898636
+      },
+      "constant": {
+        "constant": 72.33251349678115,
+        "context": 60.610403893251714,
+        "quadrant": 21.86412338795631
+      },
+      "affine": {
+        "constant": 72.34951558532129,
+        "context": 60.22517933100678,
+        "quadrant": 21.750675853182543
+      }
+    },
+    "seeds": {
+      "71109": {
+        "original": 51.03440724137486,
+        "constant": 51.50161005264019,
+        "affine": 51.50597235442539
+      },
+      "71221": {
+        "original": 49.9732353725966,
+        "constant": 49.77507331148893,
+        "affine": 49.3715569769952
+      },
+      "71333": {
+        "original": 53.541153279177074,
+        "constant": 53.53035741386006,
+        "affine": 53.44784143809002
+      }
+    },
+    "paired_wins": {
+      "original": 1,
+      "constant": 1
+    },
+    "advance": false
+  },
+  "evidence": {
+    "71109": {
+      "constant": {
+        "status": "measured",
+        "receipt": {
+          "score": 71.60613698625372,
+          "sigma": 0.048334035787270455,
+          "data": "1d99e949e87b070889c8389cc7f25557567da5fec4eb45b7e95a312f70e3ffcf",
+          "model": {
+            "model": "toy-random-cosmos-one-block",
+            "protocol": "multi-effect-v1",
+            "seed": 71109,
+            "trajectory_schedule": "studio10"
+          },
+          "teacher": "364f2716d85c5cf46495f6144189921e05207df8eefdb8b6b30d2f00cb1a54bf",
+          "inputs": "02cc5b9a23f28feba2615573d7e18c1b30d88dbef256a726fefdfb01bb87df2f",
+          "generator_parameters": "542af7494590aa02bcc4fb7e3c9800ec6caafc7632979946b20db684f45a8b80",
+          "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+          "initial_state": {
+            "generator": "5590c75382cff2829ebc4d9673cde947473dc3c1c63f9ddb155e25cd53c464d8",
+            "critic": "43a6da3661dc39b32b72bf769899a2a6bb2ed4872b23ebfc0492563fe8fb6ba2",
+            "spatial_mask": false
+          },
+          "raw": "d51999a5227b5b6bb184abaf8836aaae559899d1525986360ba6d2aa9581c584",
+          "receipt": "a4b426a95e14f83ffdbd27c416c60c768dab5aae59c23b2e9240de8bc3fd72b7",
+          "unit_score": 70.00545885444821,
+          "selected_dial": 1.25
+        },
+        "train_observations": [
+          {
+            "time": 1000.0,
+            "rows": 32,
+            "squared_generated": 7.997661984840224,
+            "dot_teacher": 7.832519819635936,
+            "squared_teacher": 8.914315823203651
+          },
+          {
+            "time": 964.28564453125,
+            "rows": 32,
+            "squared_generated": 8.057438151174868,
+            "dot_teacher": 7.8898681405256195,
+            "squared_teacher": 8.964122499084851
+          },
+          {
+            "time": 923.0769653320312,
+            "rows": 32,
+            "squared_generated": 8.137243123951256,
+            "dot_teacher": 7.9568062342840316,
+            "squared_teacher": 9.039019227685515
+          },
+          {
+            "time": 874.9999389648438,
+            "rows": 32,
+            "squared_generated": 8.385221369771255,
+            "dot_teacher": 8.20398162347702,
+            "squared_teacher": 9.304413509444544
+          },
+          {
+            "time": 818.1818237304688,
+            "rows": 32,
+            "squared_generated": 8.51892664758272,
+            "dot_teacher": 8.321942030336164,
+            "squared_teacher": 9.423745694549226
+          },
+          {
+            "time": 750.0,
+            "rows": 32,
+            "squared_generated": 8.727304707503183,
+            "dot_teacher": 8.530349651411905,
+            "squared_teacher": 9.652311583782705
+          },
+          {
+            "time": 666.6666870117188,
+            "rows": 32,
+            "squared_generated": 8.990072839273159,
+            "dot_teacher": 8.75502409280859,
+            "squared_teacher": 9.87093088753005
+          },
+          {
+            "time": 562.5,
+            "rows": 32,
+            "squared_generated": 9.22475183481859,
+            "dot_teacher": 8.949426962072824,
+            "squared_teacher": 10.052827385111499
+          },
+          {
+            "time": 428.57147216796875,
+            "rows": 32,
+            "squared_generated": 9.412210616333251,
+            "dot_teacher": 9.106127886509679,
+            "squared_teacher": 10.199518887018712
+          },
+          {
+            "time": 250.0,
+            "rows": 32,
+            "squared_generated": 9.534949953668653,
+            "dot_teacher": 9.20195724232586,
+            "squared_teacher": 10.268686976860636
+          }
+        ],
+        "coefficients": {
+          "original": [
+            1.0,
+            1.0
+          ],
+          "constant": [
+            0.9742742145450132,
+            0.9742742145450132
+          ],
+          "affine": [
+            0.9595555255823338,
+            0.9802957598092574
+          ]
+        },
+        "scores": {
+          "original": {
+            "dial": 1.25,
+            "calibration": 70.19844060942079,
+            "score": 71.60613698625372,
+            "nominal": 70.00545885444821
+          },
+          "constant": {
+            "dial": 1.25,
+            "calibration": 70.34911455190692,
+            "score": 71.95766698827856,
+            "nominal": 69.10339806051948
+          },
+          "affine": {
+            "dial": 1.25,
+            "calibration": 70.3236854507504,
+            "score": 72.00915226533061,
+            "nominal": 68.99382796956338
+          }
+        }
+      },
+      "context": {
+        "status": "measured",
+        "receipt": {
+          "score": 58.56974515898008,
+          "sigma": 0.04850297896303109,
+          "data": "42d09cc66ff453d447e5d040dd38e4608feeb34c9931c5ccd90d943873b1acd9",
+          "model": {
+            "model": "toy-random-cosmos-one-block",
+            "protocol": "multi-effect-v1",
+            "seed": 71109,
+            "trajectory_schedule": "studio10"
+          },
+          "teacher": "346de0e2386dff59ed8d0ad9c7d10f83f3cecfeeae37f27dd38fb84870cb0d38",
+          "inputs": "9db5f4b81b03777789c01973168b3f22337e222843ca83ef5acd6f5d90ce6960",
+          "generator_parameters": "542af7494590aa02bcc4fb7e3c9800ec6caafc7632979946b20db684f45a8b80",
+          "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+          "initial_state": {
+            "generator": "5590c75382cff2829ebc4d9673cde947473dc3c1c63f9ddb155e25cd53c464d8",
+            "critic": "626ef2a2ee0c3a173012597d8f37ef187d36890c29d9c208ce3ba43da1d747b2",
+            "spatial_mask": false
+          },
+          "raw": "220331c3cb6f57e4493c02b33cac013a59f04e8f74e31ad26ec77da2771e5ce6",
+          "receipt": "b32a12ddc82d6218a6834faf0f4667909a8d5ef34434d413c6f5420c87a27d89",
+          "unit_score": 58.56974515898008,
+          "selected_dial": 1.0
+        },
+        "train_observations": [
+          {
+            "time": 1000.0,
+            "rows": 32,
+            "squared_generated": 7.522375308800854,
+            "dot_teacher": 7.185071259181699,
+            "squared_teacher": 8.997598003241492
+          },
+          {
+            "time": 964.28564453125,
+            "rows": 32,
+            "squared_generated": 7.6169183129793865,
+            "dot_teacher": 7.283874017718598,
+            "squared_teacher": 9.125769320072802
+          },
+          {
+            "time": 923.0769653320312,
+            "rows": 32,
+            "squared_generated": 7.692404642397907,
+            "dot_teacher": 7.332996025903329,
+            "squared_teacher": 9.208955635143909
+          },
+          {
+            "time": 874.9999389648438,
+            "rows": 32,
+            "squared_generated": 7.903310185782087,
+            "dot_teacher": 7.534008191523638,
+            "squared_teacher": 9.46098709219187
+          },
+          {
+            "time": 818.1818237304688,
+            "rows": 32,
+            "squared_generated": 8.037547747344597,
+            "dot_teacher": 7.635323948130692,
+            "squared_teacher": 9.574310737201271
+          },
+          {
+            "time": 750.0,
+            "rows": 32,
+            "squared_generated": 8.276157570815393,
+            "dot_teacher": 7.841099759429518,
+            "squared_teacher": 9.781205824253817
+          },
+          {
+            "time": 666.6666870117188,
+            "rows": 32,
+            "squared_generated": 8.534424587432541,
+            "dot_teacher": 8.04252399480498,
+            "squared_teacher": 9.991496533017937
+          },
+          {
+            "time": 562.5,
+            "rows": 32,
+            "squared_generated": 8.759673718518346,
+            "dot_teacher": 8.189810670956142,
+            "squared_teacher": 10.052608183819379
+          },
+          {
+            "time": 428.57147216796875,
+            "rows": 32,
+            "squared_generated": 8.960244581119252,
+            "dot_teacher": 8.303049807567588,
+            "squared_teacher": 10.106949051375274
+          },
+          {
+            "time": 250.0,
+            "rows": 32,
+            "squared_generated": 9.083582601150319,
+            "dot_teacher": 8.336150893844257,
+            "squared_teacher": 10.060115760768383
+          }
+        ],
+        "coefficients": {
+          "original": [
+            1.0,
+            1.0
+          ],
+          "constant": [
+            0.9429187702068049,
+            0.9429187702068049
+          ],
+          "affine": [
+            0.9050720689936065,
+            0.9584685195660791
+          ]
+        },
+        "scores": {
+          "original": {
+            "dial": 1.0,
+            "calibration": 59.93622310742002,
+            "score": 58.56974515898008,
+            "nominal": 58.56974515898008
+          },
+          "constant": {
+            "dial": 1.0,
+            "calibration": 60.2847412988469,
+            "score": 59.52163251316797,
+            "nominal": 59.52163251316797
+          },
+          "affine": {
+            "dial": 1.0,
+            "calibration": 60.25060311074238,
+            "score": 59.53924222609725,
+            "nominal": 59.53924222609725
+          }
+        }
+      },
+      "quadrant": {
+        "status": "measured",
+        "receipt": {
+          "score": 22.927339578890777,
+          "sigma": 0.048525436306871804,
+          "data": "62adde74725423a688d1a446f574aa83c449e6320b6aa44ebf8c3a13c3287d99",
+          "model": {
+            "model": "toy-random-cosmos-one-block",
+            "protocol": "multi-effect-v1",
+            "seed": 71109,
+            "trajectory_schedule": "studio10"
+          },
+          "teacher": "4daf53e872c9b95b3bb69eda48659ad1351f39bf6e475d976cc3cf0e43d3eb72",
+          "inputs": "be14ae80bc30d9b2e1606b3ef72c95da5fb6b091eb97621b369a8da4f86a20b7",
+          "generator_parameters": "542af7494590aa02bcc4fb7e3c9800ec6caafc7632979946b20db684f45a8b80",
+          "critic_parameters": "3c92c68380c4c314e5f1abd2e42ed67ef801a0979b3c91f00d2a758d326b1488",
+          "initial_state": {
+            "generator": "5590c75382cff2829ebc4d9673cde947473dc3c1c63f9ddb155e25cd53c464d8",
+            "critic": "a14a77e60f2df563d974c081f81cb8aa93d0c0165612fd4df656b1d11caf3fb3",
+            "spatial_mask": false
+          },
+          "raw": "a4a2bb6c06f5633b762dfb646c9342d9c9dcc7e20e837ae9524b41e1f0eca1ca",
+          "receipt": "36930b8d72eacf406040104a02212c19d3cbfb48fdff11374efeb97a281d971e",
+          "unit_score": 13.27543556289254,
+          "selected_dial": 3.0
+        },
+        "train_observations": [
+          {
+            "time": 1000.0,
+            "rows": 32,
+            "squared_generated": 1.3111903939585132,
+            "dot_teacher": 1.6167695277270007,
+            "squared_teacher": 9.061882879584562
+          },
+          {
+            "time": 964.28564453125,
+            "rows": 32,
+            "squared_generated": 1.3358269124401376,
+            "dot_teacher": 1.6126415941110082,
+            "squared_teacher": 9.018692662507386
+          },
+          {
+            "time": 923.0769653320312,
+            "rows": 32,
+            "squared_generated": 1.3494021062649326,
+            "dot_teacher": 1.6442969981271347,
+            "squared_teacher": 9.324056040231397
+          },
+          {
+            "time": 874.9999389648438,
+            "rows": 32,
+            "squared_generated": 1.4066005013757823,
+            "dot_teacher": 1.712795657711205,
+            "squared_teacher": 9.646696365228305
+          },
+          {
+            "time": 818.1818237304688,
+            "rows": 32,
+            "squared_generated": 1.4312113160030746,
+            "dot_teacher": 1.7285494209688625,
+            "squared_teacher": 9.74151465789365
+          },
+          {
+            "time": 750.0,
+            "rows": 32,
+            "squared_generated": 1.4866218198549965,
+            "dot_teacher": 1.776397403082429,
+            "squared_teacher": 10.024630197830433
+          },
+          {
+            "time": 666.6666870117188,
+            "rows": 32,
+            "squared_generated": 1.5494278166175537,
+            "dot_teacher": 1.79508109480972,
+            "squared_teacher": 10.04186178382927
+          },
+          {
+            "time": 562.5,
+            "rows": 32,
+            "squared_generated": 1.6066907199162839,
+            "dot_teacher": 1.8023276023376609,
+            "squared_teacher": 10.02938349795868
+          },
+          {
+            "time": 428.57147216796875,
+            "rows": 32,
+            "squared_generated": 1.637320106023286,
+            "dot_teacher": 1.7985569999446032,
+            "squared_teacher": 9.943656808399515
+          },
+          {
+            "time": 250.0,
+            "rows": 32,
+            "squared_generated": 1.656345324140571,
+            "dot_teacher": 1.76191909802678,
+            "squared_teacher": 9.616873107449068
+          }
+        ],
+        "coefficients": {
+          "original": [
+            1.0,
+            1.0
+          ],
+          "constant": [
+            1.1678125579463094,
+            1.1678125579463094
+          ],
+          "affine": [
+            1.0028217322886062,
+            1.2368320522771703
+          ]
+        },
+        "scores": {
+          "original": {
+            "dial": 3.0,
+            "calibration": 23.62691443512653,
+            "score": 22.927339578890777,
+            "nominal": 13.27543556289254
+          },
+          "constant": {
+            "dial": 2.5,
+            "calibration": 23.539673371444177,
+            "score": 23.02553065647402,
+            "nominal": 14.845078094249619
+          },
+          "affine": {
+            "dial": 2.5,
+            "calibration": 23.45772189424237,
+            "score": 22.969522571848316,
+            "nominal": 14.60708601960556
+          }
+        }
+      }
+    },
+    "71221": {
+      "constant": {
+        "status": "measured",
+        "receipt": {
+          "score": 69.19094260561735,
+          "sigma": 0.028250370155914556,
+          "data": "b804ff040ec5178def731b91a21544d94730005c5505f7208b070f744cf4d9f8",
+          "model": {
+            "model": "toy-random-cosmos-one-block",
+            "protocol": "multi-effect-v1",
+            "seed": 71221,
+            "trajectory_schedule": "studio10"
+          },
+          "teacher": "a4d67f7dd211672a281206b7d9604eac1c54cb24c2e69d4a60bf4bb7f74e3a7c",
+          "inputs": "e4d484cff36c854fb5bd04ed2f71a999c89376b94401faee28545bcbb771582b",
+          "generator_parameters": "463dcd31a838a0dcf95426e87a25db26ab9871bc50faed20d1af8080cd219f78",
+          "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+          "initial_state": {
+            "generator": "8f6b7be954e703a1ec8ea6afa71eb5f516c2e2f54ccfb4bdf604c35da8eb2579",
+            "critic": "0024b575034a272332aa3d712b6056f80c8d09edb715d7a4e5dc285ffeec527a",
+            "spatial_mask": false
+          },
+          "raw": "18e24538531efda990839b759fc24a4d60d85536e53d7d3ff94a665bb07c88f2",
+          "receipt": "896dc018851c8f2224b63a9db34912f01b6f0436973b89c4e1419682ddbcc4f2",
+          "unit_score": 65.18001885306933,
+          "selected_dial": 1.25
+        },
+        "train_observations": [
+          {
+            "time": 1000.0,
+            "rows": 32,
+            "squared_generated": 2.9430293295759613,
+            "dot_teacher": 2.8114384930983887,
+            "squared_teacher": 3.307935955162975
+          },
+          {
+            "time": 964.28564453125,
+            "rows": 32,
+            "squared_generated": 2.949477902769816,
+            "dot_teacher": 2.8338860812768525,
+            "squared_teacher": 3.334592445287228
+          },
+          {
+            "time": 923.0769653320312,
+            "rows": 32,
+            "squared_generated": 2.961764397934849,
+            "dot_teacher": 2.848804419592783,
+            "squared_teacher": 3.3534610796168636
+          },
+          {
+            "time": 874.9999389648438,
+            "rows": 32,
+            "squared_generated": 2.9433689007059582,
+            "dot_teacher": 2.83505492451786,
+            "squared_teacher": 3.328940658239844
+          },
+          {
+            "time": 818.1818237304688,
+            "rows": 32,
+            "squared_generated": 2.966507949577255,
+            "dot_teacher": 2.863782356407277,
+            "squared_teacher": 3.3654878496554943
+          },
+          {
+            "time": 750.0,
+            "rows": 32,
+            "squared_generated": 2.967002285913952,
+            "dot_teacher": 2.866525115532011,
+            "squared_teacher": 3.3752185259254475
+          },
+          {
+            "time": 666.6666870117188,
+            "rows": 32,
+            "squared_generated": 2.9451979569299978,
+            "dot_teacher": 2.845504381454333,
+            "squared_teacher": 3.3424318842372145
+          },
+          {
+            "time": 562.5,
+            "rows": 32,
+            "squared_generated": 2.9074625904379463,
+            "dot_teacher": 2.7862569750430954,
+            "squared_teacher": 3.2536760779999554
+          },
+          {
+            "time": 428.57147216796875,
+            "rows": 32,
+            "squared_generated": 2.7990963633693777,
+            "dot_teacher": 2.6662591772082127,
+            "squared_teacher": 3.1141104469882066
+          },
+          {
+            "time": 250.0,
+            "rows": 32,
+            "squared_generated": 2.6375619135113686,
+            "dot_teacher": 2.4944829514208124,
+            "squared_teacher": 2.913641712122626
+          }
+        ],
+        "coefficients": {
+          "original": [
+            1.0,
+            1.0
+          ],
+          "constant": [
+            0.9597361885712475,
+            0.9597361885712475
+          ],
+          "affine": [
+            0.9477722266967683,
+            0.9641442748146446
+          ]
+        },
+        "scores": {
+          "original": {
+            "dial": 1.25,
+            "calibration": 69.26949927987422,
+            "score": 69.19094260561735,
+            "nominal": 65.18001885306933
+          },
+          "constant": {
+            "dial": 1.25,
+            "calibration": 68.89760763185672,
+            "score": 69.12498175549548,
+            "nominal": 64.02781816781274
+          },
+          "affine": {
+            "dial": 1.25,
+            "calibration": 68.75133546653936,
+            "score": 69.14292022995429,
+            "nominal": 63.90399141736597
+          }
+        }
+      },
+      "context": {
+        "status": "measured",
+        "receipt": {
+          "score": 60.10967541045024,
+          "sigma": 0.029173385429057678,
+          "data": "04be1d37f43b0ccb33d4b6ee11e1d85b1c220df892d2053cc7e5f0dd8190bcab",
+          "model": {
+            "model": "toy-random-cosmos-one-block",
+            "protocol": "multi-effect-v1",
+            "seed": 71221,
+            "trajectory_schedule": "studio10"
+          },
+          "teacher": "820e716259edc67d56da0bd88c78b71562f45a9e759ae97c33bb7a957bfac481",
+          "inputs": "2c4ea62b3c73014d1a00c77963b0d35a86fcb91371d94f84cb805e38a39752d6",
+          "generator_parameters": "463dcd31a838a0dcf95426e87a25db26ab9871bc50faed20d1af8080cd219f78",
+          "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+          "initial_state": {
+            "generator": "8f6b7be954e703a1ec8ea6afa71eb5f516c2e2f54ccfb4bdf604c35da8eb2579",
+            "critic": "6ac3964278261fd18e7c05b5199674844053ab6227e9d8072d7ee7d7533500b8",
+            "spatial_mask": false
+          },
+          "raw": "97d8d903fec9ba8436c857a987d574187f919aac8326ae5121333708faeffe29",
+          "receipt": "ae9d534a82ae2ec1b4c45e265e00920f91056fe925ac14c30a4b883035ac3aa1",
+          "unit_score": 60.46530586559764,
+          "selected_dial": 1.25
+        },
+        "train_observations": [
+          {
+            "time": 1000.0,
+            "rows": 32,
+            "squared_generated": 2.4338339212040836,
+            "dot_teacher": 2.565277027367483,
+            "squared_teacher": 3.6537751586878526
+          },
+          {
+            "time": 964.28564453125,
+            "rows": 32,
+            "squared_generated": 2.437620426742713,
+            "dot_teacher": 2.5595051843954226,
+            "squared_teacher": 3.6232615951240748
+          },
+          {
+            "time": 923.0769653320312,
+            "rows": 32,
+            "squared_generated": 2.4603490380620814,
+            "dot_teacher": 2.582540449566225,
+            "squared_teacher": 3.637926920579497
+          },
+          {
+            "time": 874.9999389648438,
+            "rows": 32,
+            "squared_generated": 2.458158398702883,
+            "dot_teacher": 2.567382832141649,
+            "squared_teacher": 3.599866044785423
+          },
+          {
+            "time": 818.1818237304688,
+            "rows": 32,
+            "squared_generated": 2.4786372288514817,
+            "dot_teacher": 2.5943923884949056,
+            "squared_teacher": 3.624907692569853
+          },
+          {
+            "time": 750.0,
+            "rows": 32,
+            "squared_generated": 2.4668848076555876,
+            "dot_teacher": 2.5840832599249377,
+            "squared_teacher": 3.598944543492193
+          },
+          {
+            "time": 666.6666870117188,
+            "rows": 32,
+            "squared_generated": 2.4582188091861825,
+            "dot_teacher": 2.552775611107525,
+            "squared_teacher": 3.5163634087169404
+          },
+          {
+            "time": 562.5,
+            "rows": 32,
+            "squared_generated": 2.4312657860995746,
+            "dot_teacher": 2.492921553154863,
+            "squared_teacher": 3.3983410685347395
+          },
+          {
+            "time": 428.57147216796875,
+            "rows": 32,
+            "squared_generated": 2.3481876185661266,
+            "dot_teacher": 2.3896394201611897,
+            "squared_teacher": 3.23635501942396
+          },
+          {
+            "time": 250.0,
+            "rows": 32,
+            "squared_generated": 2.202709195838853,
+            "dot_teacher": 2.2033452777663016,
+            "squared_teacher": 2.970758204476303
+          }
+        ],
+        "coefficients": {
+          "original": [
+            1.0,
+            1.0
+          ],
+          "constant": [
+            1.0378889344568236,
+            1.0378889344568236
+          ],
+          "affine": [
+            0.988074140949026,
+            1.0563152185229345
+          ]
+        },
+        "scores": {
+          "original": {
+            "dial": 1.25,
+            "calibration": 59.66844286595632,
+            "score": 60.10967541045024,
+            "nominal": 60.46530586559764
+          },
+          "constant": {
+            "dial": 1.0,
+            "calibration": 59.16090806952093,
+            "score": 60.55026111998015,
+            "nominal": 60.55026111998015
+          },
+          "affine": {
+            "dial": 1.25,
+            "calibration": 59.28230460872878,
+            "score": 59.51976309183112,
+            "nominal": 60.71443839598277
+          }
+        }
+      },
+      "quadrant": {
+        "status": "measured",
+        "receipt": {
+          "score": 20.61908810172221,
+          "sigma": 0.025268232541417177,
+          "data": "a273e2693df234300406b26ba35eb2cfae29880b60ebd376bb1eae6e3f0eaefa",
+          "model": {
+            "model": "toy-random-cosmos-one-block",
+            "protocol": "multi-effect-v1",
+            "seed": 71221,
+            "trajectory_schedule": "studio10"
+          },
+          "teacher": "018a401da08d3b53664450de1c70f1e9da91aafcca5cbb1d0dd054cc72afcf1b",
+          "inputs": "4e1d1c9dba4ce874603fdaecd83020a6f8162a9c2bbd79219c95c2c39e733d87",
+          "generator_parameters": "463dcd31a838a0dcf95426e87a25db26ab9871bc50faed20d1af8080cd219f78",
+          "critic_parameters": "ad281dd94918d7efb90c97d80e997da9718cfc9bbab6558e8e1704401c482f08",
+          "initial_state": {
+            "generator": "8f6b7be954e703a1ec8ea6afa71eb5f516c2e2f54ccfb4bdf604c35da8eb2579",
+            "critic": "e89fbd31c5e78e0f0e190c92819530c476034199b81de26368172680014ba16a",
+            "spatial_mask": false
+          },
+          "raw": "536b3fc8bd51a1c37ae1e34b6e147e14aec2e9514c2ba563a3b352ce6d30e614",
+          "receipt": "4828d3263b038de2654a590b885500b6b2ef4a8f31b0848ccc82e243d889b204",
+          "unit_score": 15.543233980778373,
+          "selected_dial": 2.0
+        },
+        "train_observations": [
+          {
+            "time": 1000.0,
+            "rows": 32,
+            "squared_generated": 1.2815043090515914,
+            "dot_teacher": 0.8276242904888815,
+            "squared_teacher": 2.8803991439858887
+          },
+          {
+            "time": 964.28564453125,
+            "rows": 32,
+            "squared_generated": 1.2819156932002715,
+            "dot_teacher": 0.8224327822618185,
+            "squared_teacher": 2.8704585046424773
+          },
+          {
+            "time": 923.0769653320312,
+            "rows": 32,
+            "squared_generated": 1.304038174339845,
+            "dot_teacher": 0.8222627929704751,
+            "squared_teacher": 2.821604450622222
+          },
+          {
+            "time": 874.9999389648438,
+            "rows": 32,
+            "squared_generated": 1.304855447058546,
+            "dot_teacher": 0.7913670326865908,
+            "squared_teacher": 2.6861261709064705
+          },
+          {
+            "time": 818.1818237304688,
+            "rows": 32,
+            "squared_generated": 1.3345498084656868,
+            "dot_teacher": 0.7900503255127529,
+            "squared_teacher": 2.7094830922286377
+          },
+          {
+            "time": 750.0,
+            "rows": 32,
+            "squared_generated": 1.337921206247441,
+            "dot_teacher": 0.7688669547455098,
+            "squared_teacher": 2.6622967332816425
+          },
+          {
+            "time": 666.6666870117188,
+            "rows": 32,
+            "squared_generated": 1.3297386525412689,
+            "dot_teacher": 0.736543117267912,
+            "squared_teacher": 2.5502957678148332
+          },
+          {
+            "time": 562.5,
+            "rows": 32,
+            "squared_generated": 1.320137945438907,
+            "dot_teacher": 0.712872173303443,
+            "squared_teacher": 2.4616316512102996
+          },
+          {
+            "time": 428.57147216796875,
+            "rows": 32,
+            "squared_generated": 1.2613819226643357,
+            "dot_teacher": 0.6633090714985911,
+            "squared_teacher": 2.311236719198826
+          },
+          {
+            "time": 250.0,
+            "rows": 32,
+            "squared_generated": 1.164803168955988,
+            "dot_teacher": 0.6201467354566514,
+            "squared_teacher": 2.1987550295305276
+          }
+        ],
+        "coefficients": {
+          "original": [
+            1.0,
+            1.0
+          ],
+          "constant": [
+            0.584750803810794,
+            0.584750803810794
+          ],
+          "affine": [
+            0.45689703031373274,
+            0.6322789751893215
+          ]
+        },
+        "scores": {
+          "original": {
+            "dial": 2.0,
+            "calibration": 21.009104489302466,
+            "score": 20.61908810172221,
+            "nominal": 15.543233980778373
+          },
+          "constant": {
+            "dial": 3.0,
+            "calibration": 20.324692445747576,
+            "score": 19.649977058991162,
+            "nominal": 10.411535389351481
+          },
+          "affine": {
+            "dial": 3.0,
+            "calibration": 19.983829225113976,
+            "score": 19.45198760920018,
+            "nominal": 9.954535653738557
+          }
+        }
+      }
+    },
+    "71333": {
+      "constant": {
+        "status": "measured",
+        "receipt": {
+          "score": 75.55493168282383,
+          "sigma": 0.04256918770058187,
+          "data": "2c19883dab37c85f428403fbf5822d4d6d48a44e4d9257c3f437ea06c03bcd76",
+          "model": {
+            "model": "toy-random-cosmos-one-block",
+            "protocol": "multi-effect-v1",
+            "seed": 71333,
+            "trajectory_schedule": "studio10"
+          },
+          "teacher": "7c7be4287f598ac3c1eb823db77013e510ec9eda4c661e0e0e28887ba5d64797",
+          "inputs": "10d23b587ca5d5a590f01ad65c2ce39e51c62769fefa7213833e9fc774901f2b",
+          "generator_parameters": "f4c6b414d7118c4a837106be0bc8761a8cdcd966c4f3443fe0a2b8e50c11c9c3",
+          "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+          "initial_state": {
+            "generator": "875c31e39baa0046da24bea952634a50b44309c126fc246bb3084d52a2e2e6a7",
+            "critic": "e9fc926d0ba9732913c54931a5a37507a57d7d56190265c358843b1e0b05fdaa",
+            "spatial_mask": false
+          },
+          "raw": "7bee5f18be1ebddac2c26f753925553a5c35f5b9b90af4701feb8a0601272241",
+          "receipt": "d25e44b401b1a456251af8d04225e42668c0d871458510bf10f95fb8abf09c5a",
+          "unit_score": 65.07690688117225,
+          "selected_dial": 1.25
+        },
+        "train_observations": [
+          {
+            "time": 1000.0,
+            "rows": 32,
+            "squared_generated": 4.130007724191693,
+            "dot_teacher": 4.917165516250051,
+            "squared_teacher": 6.629671694157878
+          },
+          {
+            "time": 964.28564453125,
+            "rows": 32,
+            "squared_generated": 4.1986187416641005,
+            "dot_teacher": 4.990847730669261,
+            "squared_teacher": 6.707521111410475
+          },
+          {
+            "time": 923.0769653320312,
+            "rows": 32,
+            "squared_generated": 4.287922972582691,
+            "dot_teacher": 5.107365532556768,
+            "squared_teacher": 6.857773043451971
+          },
+          {
+            "time": 874.9999389648438,
+            "rows": 32,
+            "squared_generated": 4.394062853117775,
+            "dot_teacher": 5.24960743856849,
+            "squared_teacher": 7.04984922616336
+          },
+          {
+            "time": 818.1818237304688,
+            "rows": 32,
+            "squared_generated": 4.514742515000835,
+            "dot_teacher": 5.400911455713658,
+            "squared_teacher": 7.251402447189321
+          },
+          {
+            "time": 750.0,
+            "rows": 32,
+            "squared_generated": 4.613912522168015,
+            "dot_teacher": 5.520055699830703,
+            "squared_teacher": 7.407813085616226
+          },
+          {
+            "time": 666.6666870117188,
+            "rows": 32,
+            "squared_generated": 4.796468428154304,
+            "dot_teacher": 5.721376553743401,
+            "squared_teacher": 7.638614016079373
+          },
+          {
+            "time": 562.5,
+            "rows": 32,
+            "squared_generated": 4.958783483024748,
+            "dot_teacher": 5.950537984477416,
+            "squared_teacher": 7.953821821578458
+          },
+          {
+            "time": 428.57147216796875,
+            "rows": 32,
+            "squared_generated": 5.125808818030173,
+            "dot_teacher": 6.142519725662213,
+            "squared_teacher": 8.229346972801295
+          },
+          {
+            "time": 250.0,
+            "rows": 32,
+            "squared_generated": 5.310774139994725,
+            "dot_teacher": 6.3466889019287756,
+            "squared_teacher": 8.49926655287436
+          }
+        ],
+        "coefficients": {
+          "original": [
+            1.0,
+            1.0
+          ],
+          "constant": [
+            1.1945987449846311,
+            1.1945987449846311
+          ],
+          "affine": [
+            1.2007911966383205,
+            1.1920032405648446
+          ]
+        },
+        "scores": {
+          "original": {
+            "dial": 1.25,
+            "calibration": 76.19435707658252,
+            "score": 75.55493168282383,
+            "nominal": 65.07690688117225
+          },
+          "constant": {
+            "dial": 1.25,
+            "calibration": 76.76242209996374,
+            "score": 75.9148917465694,
+            "nominal": 73.52294823527046
+          },
+          "affine": {
+            "dial": 1.25,
+            "calibration": 76.74098494679296,
+            "score": 75.89647426067897,
+            "nominal": 73.57341329260967
+          }
+        }
+      },
+      "context": {
+        "status": "measured",
+        "receipt": {
+          "score": 61.88473267836129,
+          "sigma": 0.045654150575246896,
+          "data": "bb97c73bb8979409f4d549e6d6023fbfae037b982cad1d65e699c18e98256427",
+          "model": {
+            "model": "toy-random-cosmos-one-block",
+            "protocol": "multi-effect-v1",
+            "seed": 71333,
+            "trajectory_schedule": "studio10"
+          },
+          "teacher": "5512d12cd902b75041e2a917ae40696b4e4fb95d61a70ffc78205311ddc81fa8",
+          "inputs": "ccd42685ead9adb620b8c264a3a33b7c9d0086c3b3cc1923fd865da7abee8b09",
+          "generator_parameters": "f4c6b414d7118c4a837106be0bc8761a8cdcd966c4f3443fe0a2b8e50c11c9c3",
+          "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+          "initial_state": {
+            "generator": "875c31e39baa0046da24bea952634a50b44309c126fc246bb3084d52a2e2e6a7",
+            "critic": "e391c2172b5fa25f51f424e0fc8842e2fe370b67735ee694287d1cd3f8e3948b",
+            "spatial_mask": false
+          },
+          "raw": "4e4db675314a091594f916c5214afa5265c5ad2491c48675beefb414fe60dfa9",
+          "receipt": "c87e36602168518777aeb11885d8b5a47622bd5484c11e8aea0deda70df6d2c7",
+          "unit_score": 61.88473267836129,
+          "selected_dial": 1.0
+        },
+        "train_observations": [
+          {
+            "time": 1000.0,
+            "rows": 32,
+            "squared_generated": 4.749518999520156,
+            "dot_teacher": 5.349114686322901,
+            "squared_teacher": 7.590837940399069
+          },
+          {
+            "time": 964.28564453125,
+            "rows": 32,
+            "squared_generated": 4.8491763427695656,
+            "dot_teacher": 5.448542818445501,
+            "squared_teacher": 7.7187465527211465
+          },
+          {
+            "time": 923.0769653320312,
+            "rows": 32,
+            "squared_generated": 4.961476596345306,
+            "dot_teacher": 5.577171413045729,
+            "squared_teacher": 7.872196429730138
+          },
+          {
+            "time": 874.9999389648438,
+            "rows": 32,
+            "squared_generated": 5.050435545227257,
+            "dot_teacher": 5.706176500410237,
+            "squared_teacher": 8.041717187866197
+          },
+          {
+            "time": 818.1818237304688,
+            "rows": 32,
+            "squared_generated": 5.2067845528141214,
+            "dot_teacher": 5.882634607156007,
+            "squared_teacher": 8.276722152856564
+          },
+          {
+            "time": 750.0,
+            "rows": 32,
+            "squared_generated": 5.318430106166524,
+            "dot_teacher": 6.024738031378417,
+            "squared_teacher": 8.46622921716596
+          },
+          {
+            "time": 666.6666870117188,
+            "rows": 32,
+            "squared_generated": 5.509318792864714,
+            "dot_teacher": 6.260277941845768,
+            "squared_teacher": 8.771632164347466
+          },
+          {
+            "time": 562.5,
+            "rows": 32,
+            "squared_generated": 5.710063726369243,
+            "dot_teacher": 6.522472328477412,
+            "squared_teacher": 9.148927077665576
+          },
+          {
+            "time": 428.57147216796875,
+            "rows": 32,
+            "squared_generated": 5.909635317379852,
+            "dot_teacher": 6.769856218443216,
+            "squared_teacher": 9.52276094798367
+          },
+          {
+            "time": 250.0,
+            "rows": 32,
+            "squared_generated": 6.157935373943578,
+            "dot_teacher": 7.066612854660416,
+            "squared_teacher": 9.963218325314301
+          }
+        ],
+        "coefficients": {
+          "original": [
+            1.0,
+            1.0
+          ],
+          "constant": [
+            1.134489868773319,
+            1.134489868773319
+          ],
+          "affine": [
+            1.1587656220963227,
+            1.1243020102325967
+          ]
+        },
+        "scores": {
+          "original": {
+            "dial": 1.0,
+            "calibration": 60.11635326824928,
+            "score": 61.88473267836129,
+            "nominal": 61.88473267836129
+          },
+          "constant": {
+            "dial": 1.0,
+            "calibration": 59.567860386416974,
+            "score": 61.75931804660703,
+            "nominal": 61.75931804660703
+          },
+          "affine": {
+            "dial": 1.0,
+            "calibration": 59.53459305855357,
+            "score": 61.61653267509196,
+            "nominal": 61.61653267509196
+          }
+        }
+      },
+      "quadrant": {
+        "status": "measured",
+        "receipt": {
+          "score": 23.1837954763461,
+          "sigma": 0.042554782247129046,
+          "data": "80733c5a5ee2db3d0ca564dccd79098133b4a4486216300e0f1620885225e50b",
+          "model": {
+            "model": "toy-random-cosmos-one-block",
+            "protocol": "multi-effect-v1",
+            "seed": 71333,
+            "trajectory_schedule": "studio10"
+          },
+          "teacher": "1dd29252292f123001b224a0e85e321424b5f06214b206ef73a4641e6705a08a",
+          "inputs": "0b0daaebab641742e20df36537a65deb750b09913f57055649d49cfb2f801577",
+          "generator_parameters": "f4c6b414d7118c4a837106be0bc8761a8cdcd966c4f3443fe0a2b8e50c11c9c3",
+          "critic_parameters": "2b82d010574fb1bc929817cac7e0f67d90d39e34b6551850a714e1264667a77e",
+          "initial_state": {
+            "generator": "875c31e39baa0046da24bea952634a50b44309c126fc246bb3084d52a2e2e6a7",
+            "critic": "5aa471aa5dee90b5c89418337f2bb6d63ba07cb3bd8bd3eda0280266e910c7c5",
+            "spatial_mask": false
+          },
+          "raw": "027876c6627d240e2ae7a85445e2cf4e0c5845c977f1a5d7e769a9703de6b9fe",
+          "receipt": "137bd74d2e579a0decc621f12aa27624803da471d241d19471d881a50432c6ca",
+          "unit_score": 17.125814735678503,
+          "selected_dial": 2.0
+        },
+        "train_observations": [
+          {
+            "time": 1000.0,
+            "rows": 32,
+            "squared_generated": 1.2909334908573302,
+            "dot_teacher": 1.4541337235814968,
+            "squared_teacher": 6.307314831111305
+          },
+          {
+            "time": 964.28564453125,
+            "rows": 32,
+            "squared_generated": 1.306881811037342,
+            "dot_teacher": 1.4676590355982144,
+            "squared_teacher": 6.34248753317193
+          },
+          {
+            "time": 923.0769653320312,
+            "rows": 32,
+            "squared_generated": 1.331067136691832,
+            "dot_teacher": 1.516714695548331,
+            "squared_teacher": 6.607531784085452
+          },
+          {
+            "time": 874.9999389648438,
+            "rows": 32,
+            "squared_generated": 1.3606894287340157,
+            "dot_teacher": 1.5355317008956204,
+            "squared_teacher": 6.725867050261487
+          },
+          {
+            "time": 818.1818237304688,
+            "rows": 32,
+            "squared_generated": 1.396316595915791,
+            "dot_teacher": 1.6168461955228826,
+            "squared_teacher": 7.089085677466476
+          },
+          {
+            "time": 750.0,
+            "rows": 32,
+            "squared_generated": 1.420441897688805,
+            "dot_teacher": 1.6448985294732736,
+            "squared_teacher": 7.277982915772238
+          },
+          {
+            "time": 666.6666870117188,
+            "rows": 32,
+            "squared_generated": 1.4735859984382595,
+            "dot_teacher": 1.7359679299553927,
+            "squared_teacher": 7.676627225883841
+          },
+          {
+            "time": 562.5,
+            "rows": 32,
+            "squared_generated": 1.5395309457267312,
+            "dot_teacher": 1.830656346005285,
+            "squared_teacher": 8.177744038973213
+          },
+          {
+            "time": 428.57147216796875,
+            "rows": 32,
+            "squared_generated": 1.5903479884023088,
+            "dot_teacher": 1.908733699508459,
+            "squared_teacher": 8.67352037735643
+          },
+          {
+            "time": 250.0,
+            "rows": 32,
+            "squared_generated": 1.6515044418380334,
+            "dot_teacher": 2.019657638599357,
+            "squared_teacher": 9.296691362356958
+          }
+        ],
+        "coefficients": {
+          "original": [
+            1.0,
+            1.0
+          ],
+          "constant": [
+            1.1649920134685736,
+            1.1649920134685736
+          ],
+          "affine": [
+            1.2606427518694439,
+            1.12491845549063
+          ]
+        },
+        "scores": {
+          "original": {
+            "dial": 2.0,
+            "calibration": 22.88398004980026,
+            "score": 23.1837954763461,
+            "nominal": 17.125814735678503
+          },
+          "constant": {
+            "dial": 2.0,
+            "calibration": 22.833172868175357,
+            "score": 22.91686244840375,
+            "nominal": 18.710266826733363
+          },
+          "affine": {
+            "dial": 2.0,
+            "calibration": 22.64801748400809,
+            "score": 22.830517378499138,
+            "nominal": 18.948228616673106
+          }
+        }
+      }
+    }
+  }
+}

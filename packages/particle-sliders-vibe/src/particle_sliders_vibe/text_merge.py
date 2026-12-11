@@ -15,7 +15,14 @@ from torch import nn
 from safetensors import safe_open
 from safetensors.torch import load, load_file, save, save_file
 
-from .text_model import Branch, FORMAT, PG_VERSION, PROJECTIONS, RAW_PARTICLEGAN_RELEASES, token_gain
+from particle_sliders import joint2
+from particle_sliders.anima_v2 import Cycle28Branch
+from particle_sliders.calibration import calibrate, effective_dose, read_calibration
+from particle_sliders.joint2 import SharedNetBranch
+
+from .text_backend import available_text_backends, text_backend
+from .text_model import (Branch, LEGACY_PG_VERSION, PROFILE, PROFILES, PROJECTIONS, ROUTED_PG_VERSIONS,
+                         geometry, raw_text_format, raw_weight_policy, token_gain)
 
 
 UNION_FORMAT = "text-vibe-scheduled-union-v1"
@@ -31,29 +38,38 @@ class Block:
     state: dict
     weight: float
     schedule: str
+    formulation: str | None = None
 
 
-def _geometry(names, model):
-    if not isinstance(names, list) or not names or len(names) % 4 or len(names) > 512:
+def _geometry(names, identity, formulation):
+    model = identity["model"]
+    if model not in MODELS:
+        backend = text_backend(model)
+        if backend is not None and isinstance(names, list):
+            layouts = ((backend.formulation_targets, *backend.formulation_target_history)
+                       if formulation else (backend.targets,))
+            if tuple(names) in layouts:
+                return
+        raise ValueError("Unexpected text attention targets for the installed backend")
+    if not isinstance(names, list) or not names or len(names) > 512:
         raise ValueError("Invalid text attention targets")
+    projections = PROJECTIONS
     if model == "inkling-2-mini":
         first = re.fullmatch(r"layers\.(\d+)\.self_attn\.q_proj\.linear", names[0])
         if not first:
             raise ValueError("Expected Inkling last-block attention targets")
-        layers = [int(first[1])]
+        if not formulation and identity.get("protocol") == "all-layers-qo-v2":
+            projections = ("q_proj", "o_proj")
+            layers = range(len(names) // len(projections))
+        else:
+            layers = range(len(names) // 4) if formulation else [int(first[1])]
         suffix = ".linear"
     else:
         layers = range(len(names) // 4)
         suffix = ""
-    expected = [f"layers.{i}.self_attn.{n}{suffix}" for i in layers for n in PROJECTIONS]
+    expected = [f"layers.{i}.self_attn.{n}{suffix}" for i in layers for n in projections]
     if names != expected:
         raise ValueError("Unexpected text attention target order")
-
-
-def _raw_policy(meta):
-    if (meta.get("weights") != "raw" or meta.get("particlegan") not in RAW_PARTICLEGAN_RELEASES
-            or meta.get("ema_decay", False) is not None):
-        raise ValueError("Incompatible RAW text particle formulation")
 
 
 def _read(path):
@@ -61,14 +77,21 @@ def _read(path):
     with safe_open(path, framework="pt", device="cpu") as src:
         meta = json.loads((src.metadata() or {}).get("text_vibe", "{}"))
     identity, targets = meta.get("identity"), meta.get("targets")
-    if not isinstance(identity, dict) or identity.get("model") not in MODELS:
+    if not isinstance(identity, dict) or identity.get("model") not in (MODELS | available_text_backends()):
         raise ValueError("Expected a supported text vibe model identity")
-    _geometry(targets, identity["model"])
-    _raw_policy(meta)
-    if meta.get("format") == FORMAT:
+    formulation = meta.get("formulation")
+    if formulation not in (None, *PROFILES) or (formulation and meta.get("geometry") != geometry(formulation)):
+        raise ValueError("Unsupported text formulation or geometry")
+    releases = PROFILES[formulation].PG_RAW_VERSIONS if formulation else (LEGACY_PG_VERSION, *ROUTED_PG_VERSIONS)
+    if meta.get("particlegan") not in releases:
+        raise ValueError("Text formulation differs from training release")
+    _geometry(targets, identity, formulation)
+    if not raw_weight_policy(meta):
+        raise ValueError("Incompatible RAW text particle formulation")
+    if raw_text_format(meta):
         schedule = meta.get("schedule", "constant")
         token_gain(schedule, 0)
-        return meta, [Block(load_file(path), 1.0, schedule)]
+        return meta, [Block(load_file(path), 1.0, schedule, formulation)]
     if meta.get("format") != UNION_FORMAT:
         raise ValueError("Unsupported text particle format")
     entries = meta.get("blocks")
@@ -107,7 +130,7 @@ def _read(path):
                 if name in state or type(prior) is not int or not 0 <= prior < i:
                     raise ValueError("Invalid shared text union tensor")
                 state[name] = states[prior].state[name]
-            states.append(Block(state, weight, schedule))
+            states.append(Block(state, weight, schedule, formulation))
     return meta, states
 
 
@@ -117,7 +140,7 @@ def _xor(value, reference):
     return (value.view(torch.uint8) ^ reference.view(torch.uint8)).view(value.dtype)
 
 
-def _write(path, identity, targets, blocks):
+def _write(path, identity, targets, blocks, version):
     entries, tensors, previous = [], {}, {}
     for i, block in enumerate(blocks):
         stored, shared = {}, {}
@@ -149,9 +172,21 @@ def _write(path, identity, targets, blocks):
         entries.append(dict(weight=block.weight, schedule=block.schedule, shared=shared,
                             xor_previous=xor_previous, uncompressed_bytes=len(raw),
                             payload_sha256=sha256(raw).hexdigest()))
+    # Block weights already hold each source's calibrated dose, so the union's own
+    # strength 1.0 is every source at its requested strength.
     meta = dict(format=UNION_FORMAT, identity=identity, targets=targets, weights="raw",
-                ema_decay=None, particlegan=PG_VERSION, alpha=1.0, blocks=entries)
+                ema_decay=None, particlegan=version, blocks=entries,
+                **calibrate(1.0, method="merge-of-calibrated-sources"))
+    if blocks[0].formulation:
+        meta.update(formulation=blocks[0].formulation, geometry=geometry(blocks[0].formulation))
     save_file(tensors, path, metadata={"text_vibe": json.dumps(meta, separators=(",", ":"))})
+
+
+def _block_net(state):
+    """The one shared mixing net a joint2 block was saved with."""
+    net = joint2.shared_net()
+    net.load_state_dict({k[len("net."):]: v for k, v in state.items() if k.startswith("net.")}, strict=True)
+    return net.requires_grad_(False)
 
 
 class Clouds(nn.Module):
@@ -159,6 +194,8 @@ class Clouds(nn.Module):
         super().__init__()
         self.banks = nn.ParameterList(nn.Parameter(b.state["particles"].float(), requires_grad=False)
                                       for b in blocks)
+        # joint2 blocks each carry their own shared net beside their bank.
+        self.nets = nn.ModuleList(_block_net(b.state) for b in blocks if b.formulation == PROFILE)
         self.terms = [(b.weight, b.schedule) for b in blocks]
         self.has_schedule = any(s != "constant" for _, s in self.terms)
         self.set_position(0)
@@ -177,8 +214,11 @@ class ScheduledBranch(nn.Module):
         return sum(parts[1:], parts[0])
 
 
-def _branch(state, prefix, input_width, output_width):
-    branch = Branch(input_width, output_width)
+def _branch(state, prefix, input_width, output_width, formulation, net=None):
+    if formulation == PROFILE:
+        branch = SharedNetBranch(input_width, output_width, net)
+    else:
+        branch = (Cycle28Branch if formulation else Branch)(input_width, output_width)
     weights = {k: state[prefix + k] for k in branch.state_dict()}
     branch.load_state_dict(weights, strict=True)
     return branch.requires_grad_(False)
@@ -190,12 +230,20 @@ class TextUnion(nn.Module):
         self.names = targets
         self.particles = Clouds(blocks)
         self.branches = nn.ModuleList()
-        if any(b.state["particles"].shape != (128, 4) for b in blocks):
+        formulation = blocks[0].formulation
+        rank, bank_size = (16, 256) if formulation else (8, 128)
+        if any(b.formulation != formulation or b.state["particles"].shape != (bank_size, 4) for b in blocks):
             raise ValueError("Invalid text particle bank")
         # Reject unexpected parameters as strictly as the single-adapter loader.
         with torch.device("meta"):
-            branch_keys = tuple(Branch(1, 1).state_dict())
-        keys = {"particles"} | {f"branches.{i}.{k}" for i in range(len(targets)) for k in branch_keys}
+            if formulation == PROFILE:
+                net = joint2.shared_net()
+                branch_keys = tuple(SharedNetBranch(1, 1, net).state_dict())
+                shared_keys = {f"net.{k}" for k in net.state_dict()}
+            else:
+                branch_keys = tuple((Cycle28Branch if formulation else Branch)(1, 1).state_dict())
+                shared_keys = set()
+        keys = {"particles"} | shared_keys | {f"branches.{i}.{k}" for i in range(len(targets)) for k in branch_keys}
         if any(keys != set(b.state) for b in blocks):
             raise ValueError("Unexpected native text branch state")
         if tower is not None and len(tower.layers) != int(targets[-1].split(".")[1]) + 1:
@@ -204,7 +252,7 @@ class TextUnion(nn.Module):
             prefix = f"branches.{i}."
             down = blocks[0].state[prefix + "down.weight"]
             up = blocks[0].state[prefix + "up.weight"]
-            if (down.ndim != 2 or down.shape[0] != 8 or up.ndim != 2 or up.shape[1] != 8
+            if (down.ndim != 2 or down.shape[0] != rank or up.ndim != 2 or up.shape[1] != rank
                     or not 0 < max(down.shape[1], up.shape[0]) <= 32768):
                 raise ValueError("Invalid text projection geometry")
             x, y = down.shape[1], up.shape[0]
@@ -212,12 +260,18 @@ class TextUnion(nn.Module):
                 module = tower.get_submodule(name)
                 if (module.in_features, module.out_features) != (x, y):
                     raise ValueError("Text slider dimensions differ from the loaded tower")
-            self.branches.append(ScheduledBranch([_branch(b.state, prefix, x, y) for b in blocks]))
+            nets = list(self.particles.nets) or [None] * len(blocks)
+            self.branches.append(ScheduledBranch([_branch(b.state, prefix, x, y, b.formulation, net)
+                                                  for b, net in zip(blocks, nets, strict=True)]))
 
 
-def load_union(path, identity, tower):
+def load_union(path, identity, tower, *, accepts_identity=None):
     meta, blocks = _read(path)
-    if meta["identity"] != identity:
+    if accepts_identity is None:
+        matches = meta["identity"] == identity
+    else:
+        matches = accepts_identity(meta)
+    if not matches:
         raise ValueError("Incompatible text union base model")
     if any(not v.is_floating_point() or not torch.isfinite(v).all() for b in blocks for v in b.state.values()):
         raise ValueError("Invalid text union tensor")
@@ -243,7 +297,9 @@ def _verify(output, identity, targets, originals):
             xdim = branch.parts[0].down.in_features
             ydim = branch.parts[0].up.out_features
             x = torch.randn(8, xdim, generator=generator)
-            refs = [_branch(b.state, f"branches.{i}.", xdim, ydim)(x, b.state["particles"].float()) for b in originals]
+            refs = [_branch(b.state, f"branches.{i}.", xdim, ydim, b.formulation,
+                            _block_net(b.state) if b.formulation == PROFILE else None)(x, b.state["particles"].float())
+                    for b in originals]
             for position in (0, 4, 8):
                 network.particles.set_position(position)
                 preds = [part(x, bank) * gain for part, bank, gain in
@@ -275,22 +331,26 @@ def _verify(output, identity, targets, originals):
 def merge(request):
     model = request["model"]
     model = "glimmer" if model == "glimmer-30b" else model
-    if model not in MODELS or len(request["sources"]) < 2:
+    if model not in (MODELS | available_text_backends()) or len(request["sources"]) < 2:
         raise ValueError("A text merge requires at least two native text sources")
     output = Path(request["output"])
     template = None
     blocks = []
+    versions = set()
     for item in request["sources"]:
         scale = item["weight"]
         if isinstance(scale, bool) or not isinstance(scale, (int, float)) or not math.isfinite(scale):
             raise ValueError("Expected a finite signed text strength")
         meta, parts = _read(item["path"])
+        # Merge strengths are relative to each source's searched alpha, as when served.
+        scale = effective_dose(scale, read_calibration(meta, source=Path(item["path"]).name).alpha)
         if meta["identity"]["model"] != model:
             raise ValueError("Text source belongs to a different requested model")
         identity = meta["identity"], meta["targets"]
         if template is not None and template != identity:
             raise ValueError("Text sources require the same base model identity and attention targets")
         template = identity
+        versions.add(meta["particlegan"])
         for part in parts:
             part.weight *= scale
             if not math.isfinite(part.weight):
@@ -298,9 +358,11 @@ def merge(request):
             blocks.append(part)
     if len(blocks) > MAX_BLOCKS:
         raise ValueError("Too many nested text source blocks")
+    if len(versions) != 1:
+        raise ValueError("Text sources require the same ParticleGAN training release")
     with TemporaryDirectory(dir=output.parent) as scratch:
         candidate = Path(scratch) / "union.safetensors"
-        _write(candidate, *template, blocks)
+        _write(candidate, *template, blocks, versions.pop())
         scores = _verify(candidate, *template, blocks)
         os.link(candidate, output)
     return {"method": METHOD, "scores": scores}

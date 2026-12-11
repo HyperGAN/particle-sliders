@@ -100,7 +100,7 @@ The receipt records explicit cohort/source declarations, all methods, gains,
 parameter shapes/dtypes, named seeds, resolved host laws and effective operations,
 owned-generator state digests and owned-trainable before/after byte digests.
 It also records the actual helper source and admitted ParticleGAN version/source
-identity. The initializer must be the recorded `init.py` (the 0.17.0 release's `init.py`; SHA-256
+identity. The initializer must be the recorded `init.py` (SHA-256
 `251dd041951c579a82bcaa5f8c83ba1e465e89abb99a939a153f753c314dddfc`).
 Later source/version changes require explicit admission; no captured runtime is
 upgraded here. The receipt is immutable canonical JSON; `as_dict()` returns a copy.

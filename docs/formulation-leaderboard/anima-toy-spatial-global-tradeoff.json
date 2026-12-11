@@ -1,0 +1,200 @@
+{
+  "protocol": {
+    "primary": "located-effect-transition-v2",
+    "seeds": [
+      46301,
+      46411
+    ],
+    "effects": [
+      "quadrant",
+      "context",
+      "constant"
+    ],
+    "temperatures": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "doses": [
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0,
+      10.0
+    ],
+    "neon": "5d3771906422792b4705bb2fe291a841d2c42659f5e0635303f81cf879e128c5",
+    "previous": "2ad5ede44e5929455c47cafb1ea4dc26f90e19d7e35888280de6a3c6e4058014",
+    "shams": "1d636737b5c29525db39270c3eb015972049b586345fd0aeb3833955a07c6de7",
+    "rules": "On each seed choose dose only on calibration. Select one common pure-routing temperature across both quadrant calibrations, then freeze it across all three effects. On both quadrant calibrations pure T>1 must beat the calibrated native by >=12, exceed flat, and increase the intact-minus-permuted drop. Global constant and context calibration scores may lose at most 2 each with the same temperature. Holdout measures replication. Native learned replay and quadrant reassignments must match the original. All interventions are diagnostics. The four global baseline fits train stock RAW on their own effects at 448 updates using the original study recipe.",
+    "source": {
+      "research/paired-transfer/spatial_mixture_screen.py": "c65657de033076c87602425d14ac73278c966de1c0e6f1c5bcceabdf2970da4f",
+      "research/paired-transfer/spatial_mixture_replay.py": "a786f7fb6520d33005cf204ca16a910b3324fab065796c2d1189b4d357a38f25",
+      "research/paired-transfer/effect_trials.py": "d49e4839bb9f71a2aee591e97fd4e844643843ec24c02117963e417bd61ec20e",
+      "research/paired-transfer/reachability_screen.py": "f6571442ae84385d5b91d316d211af90ab17c835411b6cc84035462f4d2e46da",
+      "research/paired-transfer/toy.py": "17f6a3a7f7b4336a7588281a45523d3a89b39f36270059b3ff2e26e179293f70",
+      "research/paired-transfer/located_score.py": "f0e3007c3f56ec364fc25ba88c343ca514b3cb5323c59b3aeb6f7be1fa44b9b3",
+      "research/paired-transfer/located_archive.py": "0abe13d99357fab08f05aa8095498c51af83618e0701fd8b9013b5e973bace61",
+      "lumen_studio/coordinate_gate.py": "cb3ce6346c9a8a2d0851a66ea77de8386d790894e03cf095e7cdd6978db59fe3",
+      "lumen_studio_scoped/training.py": "d24773bc282b450d2484189556e8f50ff237f02d8965d4c3e965c4a4e359d7b3",
+      "lumen_studio/particles.py": "708cba7fd3fea9b87bcca9006b0d622a7bf963d8ef24e9d5def09519e19fe6b6"
+    }
+  },
+  "effects": {
+    "quadrant": {
+      "46301": {
+        "cal_trained": 39.305241153924705,
+        "cal_flat": 23.49198252833972,
+        "cal_pure": 42.46072812388657,
+        "cal_pure_drop": 25.8291912428202,
+        "cal_trained_drop": 18.789980656991432,
+        "held_trained": 39.998407076931926,
+        "held_flat": 23.10985228790987,
+        "held_pure": 43.612748003919506,
+        "held_pure_drop": 21.8214948945836,
+        "held_trained_drop": 15.992636116601084,
+        "held_pure_inside": 0.6808330639188674,
+        "held_pure_spill": 0.20710074691754066,
+        "held_learned_at_temperature": 39.998407076931926,
+        "held_pure_at_one": 43.612748003919506,
+        "weights": "76d6d0dceb64bbc889b50d7a666b0e980742018cf8e5093774715d964705335c",
+        "data": "8fb8240279a9d2c7de8ab45df3b6106f4b98b386628adf5f67f5a4c87cd68c66",
+        "heldout_sha256": "af468bc0433e7d4588a86b2a62c4aa0a1e6a7d5badefa2919976da18ba8073d4",
+        "choice_sha256": "7cb484e4d5a1a6b3dc661f76553f28296eafa9a18918e3f3dd61cfdf8635cedf",
+        "fit_sha256": "8fb8240279a9d2c7de8ab45df3b6106f4b98b386628adf5f67f5a4c87cd68c66"
+      },
+      "46411": {
+        "cal_trained": 32.07562190741194,
+        "cal_flat": 21.46539010080399,
+        "cal_pure": 35.21894122821063,
+        "cal_pure_drop": 16.649260799291753,
+        "cal_trained_drop": 11.027065952408073,
+        "held_trained": 33.57006125811445,
+        "held_flat": 22.268632560533632,
+        "held_pure": 36.39432060865704,
+        "held_pure_drop": 19.329325966103255,
+        "held_trained_drop": 13.170265567790025,
+        "held_pure_inside": 0.6142093582790659,
+        "held_pure_spill": 0.2557646489066737,
+        "held_learned_at_temperature": 33.57006125811445,
+        "held_pure_at_one": 36.39432060865704,
+        "weights": "8c71ec91c29e1ae8b7014d8a1ef2f0969c5cdc226de722d34a797ad1d4a34b2c",
+        "data": "287cd41750d127a15a48992dd40cb332bea934fa8b64f2ea44d778d6d20f1de2",
+        "heldout_sha256": "ad88c9c3996d501803f147fa470c00d9da423b38675aa6542b97bd09239c1825",
+        "choice_sha256": "7cb484e4d5a1a6b3dc661f76553f28296eafa9a18918e3f3dd61cfdf8635cedf",
+        "fit_sha256": "287cd41750d127a15a48992dd40cb332bea934fa8b64f2ea44d778d6d20f1de2"
+      }
+    },
+    "context": {
+      "46301": {
+        "cal_trained": 55.75812621202107,
+        "cal_flat": 56.98070849669993,
+        "cal_pure": 52.21299298528905,
+        "cal_pure_drop": 0.09480913966302751,
+        "cal_trained_drop": -0.21043188742017094,
+        "held_trained": 54.936075362279965,
+        "held_flat": 56.03584419950924,
+        "held_pure": 50.97309523573153,
+        "held_pure_drop": 1.5100457410822443,
+        "held_trained_drop": 1.0049132421226687,
+        "held_pure_inside": 1.0,
+        "held_pure_spill": 0.0,
+        "held_learned_at_temperature": 54.936075362279965,
+        "held_pure_at_one": 50.97309523573153,
+        "weights": "9dbd341ba9a9d6323d612825d8833eb18015f9cbb2b80cfe5ae177e6677858c6",
+        "data": "eca43f4ede267cbcdb306ba652921a6ba59996e1c5a840df87809f6a5452ebcf",
+        "heldout_sha256": "fe72bb851038483deb0fd88adc34ae7da4e44fd501188f6e30a703364d37ed2f",
+        "choice_sha256": "1c24357a11c678a92a86df6921c0a91a3a0baaf2f5deb054fade21950d21526f",
+        "fit_sha256": "eca43f4ede267cbcdb306ba652921a6ba59996e1c5a840df87809f6a5452ebcf"
+      },
+      "46411": {
+        "cal_trained": 53.9064635514157,
+        "cal_flat": 55.28885597691871,
+        "cal_pure": 50.28426056275707,
+        "cal_pure_drop": 1.5929919350466974,
+        "cal_trained_drop": 0.9505233694021342,
+        "held_trained": 53.65668063924862,
+        "held_flat": 54.88837379467016,
+        "held_pure": 50.424225698096365,
+        "held_pure_drop": 0.21987559561022607,
+        "held_trained_drop": -0.17537162581551513,
+        "held_pure_inside": 1.0,
+        "held_pure_spill": 0.0,
+        "held_learned_at_temperature": 53.65668063924862,
+        "held_pure_at_one": 50.424225698096365,
+        "weights": "2f1a5d7bfac39a8bfe9acc11303104aeef5a957ec6ece5e48549dce0ab2f24e4",
+        "data": "c4cac896d7c18b1e7f5b7a69c61a6b680da0a83c7a38a27d3e935817dabc165b",
+        "heldout_sha256": "8f9c53f0c85de4cf062c1fb2b09820047a2dc278281ab6ee76202f39e4ad8fb6",
+        "choice_sha256": "1c24357a11c678a92a86df6921c0a91a3a0baaf2f5deb054fade21950d21526f",
+        "fit_sha256": "c4cac896d7c18b1e7f5b7a69c61a6b680da0a83c7a38a27d3e935817dabc165b"
+      }
+    },
+    "constant": {
+      "46301": {
+        "cal_trained": 61.99625018637087,
+        "cal_flat": 63.67956800839654,
+        "cal_pure": 56.99136505924845,
+        "cal_pure_drop": -0.6859731468748151,
+        "cal_trained_drop": -0.10606658700447014,
+        "held_trained": 61.03814414532284,
+        "held_flat": 62.32879855759273,
+        "held_pure": 57.04231165303817,
+        "held_pure_drop": 0.9562495548466003,
+        "held_trained_drop": 0.6839267148600285,
+        "held_pure_inside": 1.0,
+        "held_pure_spill": 0.0,
+        "held_learned_at_temperature": 61.03814414532284,
+        "held_pure_at_one": 57.04231165303817,
+        "weights": "bd299a66ac8d7fb22f897a165d1210c4e75ecc28a8d8c1706125235c3fb773ec",
+        "data": "80531aac7de8cb94fe838aac36c7aea7191e171bee3306a6daf99fcc76c4b576",
+        "heldout_sha256": "21c9acd5c5e33b65067a1b9340902a7f5808a4f5be4f5459bb089691631b8538",
+        "choice_sha256": "c19b4f07b4c5b61a0eaf074c92c137d2ad0554445e8330db584e284ade933a2d",
+        "fit_sha256": "80531aac7de8cb94fe838aac36c7aea7191e171bee3306a6daf99fcc76c4b576"
+      },
+      "46411": {
+        "cal_trained": 60.023605729759055,
+        "cal_flat": 61.47147025742627,
+        "cal_pure": 55.33739974551196,
+        "cal_pure_drop": 0.46653448358843264,
+        "cal_trained_drop": 0.3064205263833202,
+        "held_trained": 58.17611835677138,
+        "held_flat": 59.6851587229679,
+        "held_pure": 53.538361020337874,
+        "held_pure_drop": 0.2048492931087793,
+        "held_trained_drop": 0.11499482852447329,
+        "held_pure_inside": 1.0,
+        "held_pure_spill": 0.0,
+        "held_learned_at_temperature": 58.17611835677138,
+        "held_pure_at_one": 53.538361020337874,
+        "weights": "1ce3211d2ab75b8eb6fcb63d600bf2c25fa0cc82fd2b6ccbc8df489c457792e3",
+        "data": "5b6c727af8c73ba192c1c31789c474180a82025ad40ff94e1c6f0780728a068d",
+        "heldout_sha256": "af0778f0d5e2e0c6f2461beec7b16fb4e97f4aab5ba2873617942a30ece24060",
+        "choice_sha256": "c19b4f07b4c5b61a0eaf074c92c137d2ad0554445e8330db584e284ade933a2d",
+        "fit_sha256": "5b6c727af8c73ba192c1c31789c474180a82025ad40ff94e1c6f0780728a068d"
+      }
+    }
+  },
+  "means": {
+    "46301": {
+      "held_trained": 51.99087552817824,
+      "held_pure": 50.54271829756306
+    },
+    "46411": {
+      "held_trained": 48.467620084711484,
+      "held_pure": 46.785635775697095
+    }
+  },
+  "eligible": false,
+  "global_preserved": false
+}

@@ -1,0 +1,58 @@
+"""The stock ParticleGAN game for the ``particle-joint2-r16-v1`` native profile."""
+from hashlib import sha256
+from importlib.metadata import version
+from pathlib import Path
+
+from torch import nn
+
+from .joint2 import (
+    PARTICLES, PARTICLE_DIM, PG_SOURCE_PROFILE, PG_VERSION, PRESET, RESPONSE_SCALE,
+    SIGMA, SharedNetBranch, _NativeJointCritic, geometry,
+)
+from .engine import ConditionalParticleGAN, PG_SOURCE_COMMIT, PG_WHEEL_SHA256  # noqa: F401
+
+
+class Joint2Game(ConditionalParticleGAN):
+    """Use the stock engine's real/fake draw, losses, optimizers and RAW export.
+
+    The backend supplies the native matched teacher rows, a joint2 (or
+    joint-memvis) critic and the shared-net adapter. Learning rates and
+    schedules belong to the product profile and are recorded by the engine.
+    The preset is pinned to unified_v17; ParticleGAN 0.17.0's v19 default
+    is not adopted.
+    """
+
+    def __init__(self, backend, prepared_rows, critic, *, particles, response_domain="continuous_field",
+                 response_scale=RESPONSE_SCALE, sigma=SIGMA, preset=PRESET,
+                 pg_source_profile=PG_SOURCE_PROFILE, penalty_input_domain=None, **options):
+        installed = version("particlegan")
+        if installed != PG_VERSION:
+            raise ValueError(f"particle-joint2-r16-v1 requires ParticleGAN {PG_VERSION}, found {installed}")
+        if (preset, sigma, response_scale, pg_source_profile) != (PRESET, SIGMA, RESPONSE_SCALE, PG_SOURCE_PROFILE):
+            raise ValueError(f"particle-joint2-r16-v1 requires {PRESET}, sigma {SIGMA}, response scale 1 and {PG_SOURCE_PROFILE}")
+        if particles is None or tuple(particles.shape) != (PARTICLES, PARTICLE_DIM):
+            raise ValueError("particle-joint2-r16-v1 requires the generator's shared 256 × 4 bank")
+        owner = backend.network
+        branches = [module for module in owner.modules() if isinstance(module, SharedNetBranch)]
+        if not branches and isinstance(getattr(backend, "slider", None), nn.Module):
+            branches = [module for module in backend.slider.modules() if isinstance(module, SharedNetBranch)]
+        nets = {id(branch.net): branch.net for branch in branches}
+        if len(nets) != 1:
+            raise ValueError("particle-joint2-r16-v1 requires every branch to share one mixing net")
+        expected = {id(parameter) for branch in branches for parameter in branch.parameters()}
+        expected |= {id(parameter) for parameter in next(iter(nets.values())).parameters()}
+        expected.add(id(particles))
+        if not branches or expected != {id(parameter) for parameter in owner.parameters()}:
+            raise ValueError("particle-joint2-r16-v1 requires the optimizer owner to contain exactly "
+                             "its shared-net branches, the shared net and the bank")
+        forms = {module.form for module in critic.modules() if isinstance(module, _NativeJointCritic)}
+        if len(forms) != 1:
+            raise ValueError("particle-joint2-r16-v1 requires one joint2 or joint-memvis critic")
+        if penalty_input_domain is None:
+            penalty_input_domain = "continuous" if response_domain == "continuous_vector" else "auto"
+        super().__init__(backend, prepared_rows, critic, particles=particles,
+                         response_domain=response_domain, response_scale=response_scale, sigma=sigma,
+                         preset=preset, pg_source_profile=pg_source_profile,
+                         penalty_input_domain=penalty_input_domain, **options)
+        self._signature["formulation"] = geometry(forms.pop())
+        self._signature["implementation_sources"][__name__] = sha256(Path(__file__).read_bytes()).hexdigest()

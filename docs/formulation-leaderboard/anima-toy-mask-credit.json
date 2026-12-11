@@ -1,0 +1,190 @@
+{
+  "protocol": {
+    "seeds": [
+      22003,
+      33427,
+      33547
+    ],
+    "arms": [
+      "trained",
+      "donor",
+      "random",
+      "field-mse"
+    ],
+    "sigma": 0.15,
+    "noise_draws": 16,
+    "location_hypotheses": 4,
+    "uniform_mask": 0.5,
+    "training_scenes": 64,
+    "native_rows_per_scene": 8,
+    "evaluation_scenes": 128,
+    "selection": "On >=2/3 backbones: trained tree exact quadrant accuracy >=.60, >=.20 above donor and random, and field-MSE tree >=.90. Diagnostic trees are never used to initialize stock G.",
+    "source": {
+      "archived_mask_credit.py": "deae60a2262d4801d86ffd2305547d7e9d4f615453ced81b08677befde93994e",
+      "field_information.py": "6996a441794d4f643dbcd95ffa20afc9c5d903a659463d11068715fd1df8cd15",
+      "toy.py": "17f6a3a7f7b4336a7588281a45523d3a89b39f36270059b3ff2e26e179293f70",
+      "effect_trials.py": "2aac7c8c53b9dfd2a023d0c22a3f8e547dab537ffec08da7d7ee39dbdac4d84e",
+      "comparison.py": "732b9fd15bcdb4a9e5c238f554ca0a195a4eecde2443539d53f7e1d8ce48348a"
+    }
+  },
+  "decision": {
+    "diagnostic": {
+      "22003": {
+        "trained": 0.859375,
+        "donor": 0.2890625,
+        "random": 0.2578125,
+        "field-mse": 0.984375
+      },
+      "33427": {
+        "trained": 0.984375,
+        "donor": 0.390625,
+        "random": 0.2265625,
+        "field-mse": 0.984375
+      },
+      "33547": {
+        "trained": 0.2109375,
+        "donor": 0.2421875,
+        "random": 0.234375,
+        "field-mse": 1.0
+      }
+    },
+    "criteria_by_seed": {
+      "22003": true,
+      "33427": true,
+      "33547": false
+    },
+    "eligible": true,
+    "solved": false,
+    "promoted": null
+  },
+  "neon": {
+    "model": "google/gemini-4-neon",
+    "question_sha256": "ced1b86433bfe23b4fe41ff95af7d0584936f0fd08ef6ac5def60203bcd1a385",
+    "request_id": "chatcmpl-720e21d9-e577-4c60-96c0-b017864e51de",
+    "reported_model": "google/gemini-4-neon",
+    "finish_reason": "stop",
+    "answer_sha256": "e94085812bb212d223e226b7c52b073ba466ab9679a330f840fb25bee2627e7c"
+  },
+  "seeds": {
+    "22003": {
+      "archive": {
+        "critic.safetensors": "cd5c944cb94f9233d8df375326602c52deecb9e6d04c7ef27bb55dbb4acf8a92",
+        "raw.engine.json": "49334d7c30d9594f3311aea6b52e96154d9b73914841bfb8b1c90ef8e96a4b9b",
+        "raw.safetensors": "d3b3e96c4a9451290e7a011d80829891d2550e5c0d6f8beb5d5e41c994ed15d6",
+        "raw.scoped.json": "acfe3b84a21c7a00bd7ca39bc0661db0e6fddaf46f4f1d022a268384eca30142"
+      },
+      "evidence_sha256": "855636c51f953fb82759be2f1c748291c01227bd566795bc355cf4dffd59b3ce",
+      "fixture_score": 18.158399979171357,
+      "arms": {
+        "trained": {
+          "train_self_accuracy": 0.6875,
+          "test_correct": 110,
+          "test_quadrant_accuracy": 0.859375,
+          "mean_within_scene_sd": 0.001984385307878256,
+          "train_utility_agrees_with_teacher": 0.625
+        },
+        "donor": {
+          "train_self_accuracy": 0.546875,
+          "test_correct": 37,
+          "test_quadrant_accuracy": 0.2890625,
+          "mean_within_scene_sd": 0.001834746333770454,
+          "train_utility_agrees_with_teacher": 0.40625
+        },
+        "random": {
+          "train_self_accuracy": 0.515625,
+          "test_correct": 33,
+          "test_quadrant_accuracy": 0.2578125,
+          "mean_within_scene_sd": 2.09331774385646e-05,
+          "train_utility_agrees_with_teacher": 0.1875
+        },
+        "field-mse": {
+          "train_self_accuracy": 1.0,
+          "test_correct": 126,
+          "test_quadrant_accuracy": 0.984375,
+          "mean_within_scene_sd": 0.0020685300696641207,
+          "train_utility_agrees_with_teacher": 1.0
+        }
+      }
+    },
+    "33427": {
+      "archive": {
+        "critic.safetensors": "e16c18d427a2caac8431cfa2288a3d261b3fb93f7d75ee8bcb2d2b315906da74",
+        "raw.engine.json": "24106f1aca1704a24b813ee694b831aacd7f0f2bd9eba349fbe514bc81166796",
+        "raw.safetensors": "05cab481957870620a63c028fbf1fbfa6561ab662749bfcf2bc8d085c4295e09",
+        "raw.scoped.json": "d1429b09d8905cdf4c63dfc36afe7d8bf7db69b7f5b90fbee54e5c5b9e5d877c"
+      },
+      "evidence_sha256": "ac653bc769b93132aed9d526106b11ebbec36d1bf860fea4c9f64889bacc68de",
+      "fixture_score": 20.12903868453775,
+      "arms": {
+        "trained": {
+          "train_self_accuracy": 0.984375,
+          "test_correct": 126,
+          "test_quadrant_accuracy": 0.984375,
+          "mean_within_scene_sd": 0.007578680291771889,
+          "train_utility_agrees_with_teacher": 0.984375
+        },
+        "donor": {
+          "train_self_accuracy": 0.546875,
+          "test_correct": 50,
+          "test_quadrant_accuracy": 0.390625,
+          "mean_within_scene_sd": 0.007117625791579485,
+          "train_utility_agrees_with_teacher": 0.265625
+        },
+        "random": {
+          "train_self_accuracy": 0.625,
+          "test_correct": 29,
+          "test_quadrant_accuracy": 0.2265625,
+          "mean_within_scene_sd": 7.281491707544774e-05,
+          "train_utility_agrees_with_teacher": 0.203125
+        },
+        "field-mse": {
+          "train_self_accuracy": 1.0,
+          "test_correct": 126,
+          "test_quadrant_accuracy": 0.984375,
+          "mean_within_scene_sd": 0.007693654391914606,
+          "train_utility_agrees_with_teacher": 1.0
+        }
+      }
+    },
+    "33547": {
+      "archive": {
+        "critic.safetensors": "4999dbcf30fdad64323604db584ffe084b4338fb54be1a1e3eb7763199159b81",
+        "raw.engine.json": "1bf054fbb40b37a8715522a8c5233feec124a855b146bfaba98d92e81515b07c",
+        "raw.safetensors": "d234d46c8c71d39a84f67819c1a79a4390d38a8303a08a7285a5c7e20b352f85",
+        "raw.scoped.json": "6689dfc69706c6fe050506a769a89210a0967e7db22ffc023de1cb21e8cf31a7"
+      },
+      "evidence_sha256": "9b4b19d2ce940f5593df95e7676df552c586092cf7961cc264896345d7ec24d0",
+      "fixture_score": 12.442967552642592,
+      "arms": {
+        "trained": {
+          "train_self_accuracy": 0.5625,
+          "test_correct": 27,
+          "test_quadrant_accuracy": 0.2109375,
+          "mean_within_scene_sd": 0.0012882372830063105,
+          "train_utility_agrees_with_teacher": 0.453125
+        },
+        "donor": {
+          "train_self_accuracy": 0.5,
+          "test_correct": 31,
+          "test_quadrant_accuracy": 0.2421875,
+          "mean_within_scene_sd": 0.0012197422329336405,
+          "train_utility_agrees_with_teacher": 0.328125
+        },
+        "random": {
+          "train_self_accuracy": 0.59375,
+          "test_correct": 30,
+          "test_quadrant_accuracy": 0.234375,
+          "mean_within_scene_sd": 1.566963328514248e-05,
+          "train_utility_agrees_with_teacher": 0.3125
+        },
+        "field-mse": {
+          "train_self_accuracy": 0.953125,
+          "test_correct": 128,
+          "test_quadrant_accuracy": 1.0,
+          "mean_within_scene_sd": 0.001280735363252461,
+          "train_utility_agrees_with_teacher": 0.953125
+        }
+      }
+    }
+  }
+}

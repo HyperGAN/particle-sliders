@@ -35,12 +35,58 @@ Use `NANOGPT_API_KEY` for the default writer and judges, or pass the job's Train
 as `provider` to the entry point. The run records successful prompt batches and image
 judgments. Open `teachers.html` to see each scene, candidate and structural verdict.
 
-The trainer needs sixteen intact, positive-gain pairs in at most four rounds. It freezes
-the full scene on both sampler trajectories and checks for broken renders during fitting.
+The trainer collects sixteen intact, positive-gain pairs, authoring new scenes as needed.
+It freezes the full scene on both sampler trajectories. At each training checkpoint,
+one intact steered render clears the structural screen. Measured failures at every
+tested strength stop that fit. An inconclusive screen can be retried from the saved checkpoint.
 After 448 updates it calibrates the final RAW against matched, vibe-neutral baselines.
+Image hosts with `training_formulation="anima-2b-v2"` supply native cycle28
+branches and a paired critic. The engine reads each target and neutral together
+from the frozen rows. Resuming a fit uses its saved formulation.
 Publication requires positive gain and intact structure on separate ranking and confirmation
-panels. Use `--measure` to print the qualification summary. Earlier character-specific runs
-keep their original artifacts. Resuming their directory writes this protocol under `scene-v2/`.
+panels. The run saves `qualification-selection.json` with its RAW and selected
+strength before held-out evaluation. Each panel reserves its ordered scenes, effective
+seeds and OFF renders before generating ON. The panel receipt names pending readings
+and fully measured inconclusive cases. A retry fills in pending readings on the same
+renders and reuses completed ones. Use `--measure` to print the qualification summary.
+Earlier character-specific runs keep their original artifacts. Resuming their
+directory writes this protocol under `scene-v2/`.
+
+## Train and replay a music vibe
+
+Install this add-on in a current native [Music3](https://github.com/HyperGAN/music3-particle-sliders)
+or [YuE2](https://github.com/HyperGAN/yue2-particle-sliders) runtime. Use the product's
+pinned checkpoint and waveform decoder. Put the local loader options in a JSON file
+and make FFmpeg and `NANOGPT_API_KEY` available.
+
+```sh
+particle-music-vibe train --model minimax-music3 --options music3.json \
+  --vibe 'Intimate piano with clearly articulated notes' --out runs/intimate-piano
+particle-music-vibe replay --model minimax-music3 --options music3.json \
+  --outcome runs/intimate-piano/outcome.json --out reference.mp3
+```
+
+The writer proposes new lyrics, a neutral caption and three treatments for each
+teaching song. The native sampler holds the lyrics, seed and duration fixed.
+Gemini 4 Argon judges the actual stereo excerpts for audible effect, severe
+damage and contradictory lyrics, then compares eligible treatments with their
+matched baseline. The winning caption, seed, audio hashes and readings bind the
+native responses. Fresh YuE2 and Music3 runs use the paired `anima-2b-v2` profile on ParticleGAN 0.17.0. The product
+compares its checkpoints at strength 1 on the same development songs.
+
+The trainer compares strengths within the native `[0, 1]` range and reserves one
+before rendering the confirmation panel. A confirmed result includes the RAW
+checkpoint, scalar strength, held-out OFF and ON MP3s, and a byte-verified native
+replay. `leaderboard.md` links the matched samples, and `outcome.json` binds them
+to the artifact. A weak effect, broken sample or missing reading keeps the run
+from producing a confirmed result. [Shared vibe protocol](../../docs/vibe.md)
+
+Rerun the same command and output directory to reuse its writer, render and
+judgment receipts and resume the last FULL checkpoint. An explicit provider
+failure can be retried with the same request ID. An interrupted provider call
+with an unknown outcome stays pending until reconciled. After reconciling it,
+pass `--retry-pending`. To extend collection, increase `--max-attempts` with the
+other settings fixed.
 
 ## Train and sample a text vibe
 
@@ -71,19 +117,35 @@ Local text jobs reserve 2 GiB of available host memory by default. Set
 the configured reserve.
 
 The trainer compares three prompt treatments per context and retries missing
-contexts with a new task. It requires 16 qualifying contexts. For each kept
-pair it freezes both final-layer hidden responses at matched continuation
-tokens. Both text products use Anima's rank-eight routed attention branches,
-128 × 4 particle bank, and the same `ConditionalParticleGAN` stock EMPF
-update from ParticleGAN 0.17.0. New DOWN matrices and the particle bank receive
-scoped initialization. The backbone stays frozen and all UP matrices start
-at zero. The critic operates on final-token hidden vectors. Tiny Aya takes 448 updates on a 1,024-step
+contexts with a new task. Fresh runs leave answer length open and give teaching,
+strength selection and replay up to 4,096 generated tokens within the model's
+context window. A reply that hits the limit before stopping cannot be used
+for scoring. For a verbosity slider, try a phrase such as “detailed,
+well-structured answers with useful explanations and examples.”
+
+The trainer requires 16 qualifying contexts. For each kept pair it freezes
+both final-layer hidden responses at matched continuation positions, including
+positions near where the shorter and longer responses end. Fresh
+`anima-2b-v2` text fits use rank-16 routed attention branches, a
+shared 256 × 4 particle bank, width-96 branch MLPs and alpha 8. Each row
+carries its target and neutral hidden vector into the stock ParticleGAN 0.17.0
+Unified v17 update. The width-128 paired critic applies spectral normalization
+to every linear layer and scores the candidate and reference through the same
+MLP at sigma 0.15. New DOWN matrices and the bank receive scoped initialization.
+The backbone stays frozen and all UP matrices start at zero. Tiny Aya takes 448 updates on a 1,024-step
 optimizer schedule with seed 1 and generator, critic and particle rates of
 0.00075, 0.009 and 0.03. Glimmer uses 32 updates on a 128-step schedule with
 seed 7 and rates of 0.001, 0.018 and 0.03. Both use batch two and disable
-model-weight EMA. On a rhyme qualification, three longer Glimmer candidates
+model-weight EMA. These rates are starting settings for the new formulation.
+In earlier ParticleGAN 0.12.0 EMPF rhyme trials, three longer Glimmer candidates
 stopped for broken replies at updates 448, 224 and 336 respectively. Each quarter of the update budget saves RAW weights and
 records the integrity of a generated reply at strength one. The final RAW goes through calibration even if that diagnostic reply breaks.
+
+Use `--teacher-source PRIOR_RUN` with the same phrase and a new `--out` directory
+to continue an interrupted Glimmer, Tiny Aya or Inkling teacher search. The
+trainer checks the saved model identity, reply token budget and judge rubric.
+It carries forward accepted pairs in their original order and retries missing
+judgments on saved replies before filling the remaining teaching contexts.
 
 Use `--frozen-source PRIOR_RUN` with the same phrase and base revision to train a
 fresh candidate on identical teaching data. Its manifest binds the teacher
@@ -91,15 +153,39 @@ manifest and targets by SHA-256. Set `--g-lr` to test a generator rate with the 
 The optional `--d-lr`, `--steps`, `--horizon`, and `--seed` flags reproduce
 a specific training recipe.
 
+After the fit commits `fit-complete.json`, use the same model, snapshot,
+phrase and judge with `--resume-fit --out RUN` to finish the saved run.
+Use `--fit-source RUN --out NEW_RUN` to finish from the same evidence in a
+new directory. Both paths verify the final RAW, the frozen targets and the
+recorded fit settings before using them. The trainer retains the ordered
+evaluation cases, retries missing readings on the saved replies and restores
+the published result from the verified adapter after an interrupted export.
+Earlier runs with frozen targets can still supply `--frozen-source` for a
+fresh fit.
+
 The run directory contains the teacher verdicts, frozen targets, RAW weights,
-strength leaderboard and matched held-out replies. Calibration compares
+strength leaderboard and matched calibration replies. Calibration compares
 constant, early and late token schedules on a separate panel, with adaptive strength selection for each schedule. The numeric
-strength and schedule travel in the exported adapter. Qualification includes
-positive gains on both development and held-out panels, intact replies and exact token replay after reloading the export.
+strength and schedule travel in the exported adapter. The trainer selects a strength with intact replies and positive style gain on the calibration panel, then checks exact token replay after reloading the export.
 `result.json` records the measured effect of a qualified slider.
 
+After qualification, text training also fits a regular LoRA to the native
+ParticleGAN activations. The `distillation` directory contains the PEFT
+adapter, its config and a receipt with held-out projection error. The
+regular weights include the selected teacher strength. Load them at strength
+one with the same base runtime recorded in the receipt. Use an explicitly
+loaded base for a local or packed snapshot.
 
-For “answer in short, clearly rhyming couplets,” both models qualified 24
+For an earlier completed run, build the regular adapter from its saved fit
+without requesting new teaching prompts or judgments.
+
+```sh
+particle-text-distill --model tiny-aya --snapshot "$AYA_SNAPSHOT" --run ./rhyming-aya
+```
+
+
+In those ParticleGAN 0.12.0 trials for “answer in short, clearly rhyming couplets,”
+both models qualified 24
 teaching contexts and froze 72 response rows. Each used four development
 prompts and four separate held-out prompts. The final Tiny Aya adapter
 measured +0.593 mean held-out effect at strength 1.5 with the early schedule.
@@ -116,7 +202,7 @@ the phrase, and stronger training instructions for the 24 contexts. The initial
 plan is saved before GPU admission. A prompt-only retry reuses completed batches
 from `prompt-rewrites/`. Set `INKLING_PROMPT_MODEL` to override Gemini Flash.
 Inkling generates matched replies and Jev scores the original phrase. The winning
-treatment’s stronger instruction supplies the positive target for stock EMPF
+treatment’s stronger instruction supplies the positive target for stock Unified v17
 training on the final attention block. Inkling runs 448 updates on a 1,024-step
 optimizer schedule and uses the final RAW for Anima’s constant-strength search and verifies the full scalar trace before
 judging the reserved setting on separate held-out prompts. An intact, positive
@@ -137,7 +223,9 @@ The text-vibe provider supports Tiny Aya, Glimmer (`glimmer` or
 `glimmer-30b`) and Inkling 2 Mini (`inkling-2-mini`). A saved union retains
 each source's router, native tensor values and early, late or constant token
 schedule. The outer strength scales the entire blend. Reusing a saved union
-as a source preserves its signed contributions. The writer deduplicates
+as a source preserves its signed contributions. Sources in one union must share
+their training release, native targets and base identity. ParticleGAN 0.12.0,
+0.16.0 and `anima-2b-v2` RAWs retain their recorded provenance. The writer deduplicates
 identical tensors and applies lossless compression, including bytewise
 differences where adjacent blocks share initialization. Size depends on the
 source weights. The receipt measures serialized ensemble and individual
@@ -152,17 +240,3 @@ cutoff by five percentage points and reuses measured candidates. The native
 quality and gain checks apply at every cutoff. Set
 `SLIDERS_VIBE_TEACHER_BATCH_SIZE` to change the default of eight measured
 attempts. Teacher receipts record cutoff changes.
-
-### Audit a saved collection
-
-Run `python -m particle_sliders_vibe.audit /path/to/collection.json` to check
-the saved equal-case ranking and best-of-N choices. Add `--verify-media` when
-the original output files are available. The report includes counts and mean
-effect gain for both the full pool and retained best-of-N contexts, plus the
-number of candidates tied at the top of each round. It uses saved scores and
-makes no model or judge calls.
-
-The retained subset is selected using the same measurements shown in the
-report. Its mean describes the selected contexts. Estimate calibration or
-held-out effectiveness only with separately labelled, matched evidence for
-that use. Reported judge confidence has no role in the audit or selection.

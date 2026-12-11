@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "particle-sliders-vibe"
-version = "0.3.3"
+version = "0.4.0"
 description = "Persistent best-of-N finished-output curation and adaptive prompts for Particle Sliders"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -14,9 +14,9 @@ dependencies = []
 
 [project.optional-dependencies]
 text-engine = [
-    "particle-sliders-core @ git+https://github.com/HyperGAN/particle-sliders.git@45eeee0af5ca6ada81558f6a6b21cec8e2f7a722#subdirectory=packages/particle-sliders-core",
+    "particle-sliders-core @ git+https://github.com/HyperGAN/particle-sliders.git@8e4f2c4b68137729cbb895424cf7fb680aaec8d5#subdirectory=packages/particle-sliders-core",
     "particlegan==0.17.0",
-    "torch==2.13.0", "pillow>=13,<14", "safetensors==0.8.0", "accelerate==1.14.0",
+    "torch==2.13.0", "pillow>=13,<14", "safetensors==0.8.0", "accelerate==1.16.0",
 ]
 text = ["particle-sliders-vibe[text-engine]", "transformers==5.15.0"]
 glimmer = ["bitsandbytes==0.50.2"]
@@ -26,6 +26,8 @@ test = ["pytest>=8", "pillow>=13.0.0"]
 
 [project.scripts]
 particle-text-vibe = "particle_sliders_vibe.text_cli:main"
+particle-text-distill = "particle_sliders_vibe.text_distill:main"
+particle-music-vibe = "particle_sliders_vibe.music_cli:main"
 particle-slider-vibe = "particle_sliders_vibe:main"
 
 [project.entry-points."particle_sliders.merge_backends"]

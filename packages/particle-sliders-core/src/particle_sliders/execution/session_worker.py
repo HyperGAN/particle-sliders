@@ -45,13 +45,21 @@ def main(argv=None):
     resume = args.resume
     if resume and resume.is_dir():
         resume = resume / 'training.pt'
-    with open_session(config, resume=resume, operation='train') as session:
+    native_training = getattr(contract, "open_training", None)
+    context = (native_training(config, resume=resume) if callable(native_training)
+               else open_session(config, resume=resume, operation='train'))
+    with context as session:
         if args.export_format in ('v2', 'both'):
             from particle_sliders.inference import InferenceSpec
             if not isinstance(session.binding.inference, InferenceSpec):
                 raise ValueError('v2 export requires native InferenceSpec before training')
+        horizon = session.game.recipe.total_steps
+        target = horizon if args.stop_after is None else args.stop_after
+        if not 0 < target <= horizon:
+            raise ValueError('stop-after must be positive and within the fixed budget')
+        if session.game.completed_steps > target:
+            raise ValueError('resume is past requested target')
         args.output.mkdir(parents=True, exist_ok=True)
-        target = args.stop_after or session.game.recipe.total_steps
         final_checkpoint = None
         def checkpoint():
             nonlocal final_checkpoint
@@ -80,16 +88,22 @@ def main(argv=None):
                 # the callback convenience. Advance through their public train
                 # API; never import/rebind a newer core into that environment.
                 while session.game.completed_steps < target:
-                    metrics = session.train(stop_after=session.game.completed_steps + 1)
+                    next_step = session.game.completed_steps + 1
+                    metrics = session.train(stop_after=next_step)
+                    if session.game.completed_steps != next_step:
+                        raise RuntimeError('session did not reach the requested update boundary')
                     if not isinstance(metrics, dict):
                         metrics = getattr(session, 'last_metrics', None)
                     if not isinstance(metrics, dict):
                         metrics = {'step': session.game.completed_steps}
                     on_step(metrics)
         else:
-            if session.game.completed_steps != target:
-                raise ValueError('resume is past requested target')
+            # The restored checkpoint already reached this boundary. Export
+            # it directly without replaying a training update.
             checkpoint()
+        if (session.game.completed_steps != target or final_checkpoint is None
+                or final_checkpoint.name != f'step-{target:06d}'):
+            raise RuntimeError('session did not checkpoint the requested update boundary')
         paths = []
         if args.export_format in ('v1', 'both'):
             session.export(args.output / 'adapter.pt', selection=args.selection)
@@ -99,8 +113,14 @@ def main(argv=None):
             paths.append(args.output / 'adapter-v2.pt')
         write(args.output / 'manifest.json', dict(manifest=session.manifest, completed_steps=target,
               files={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}))
-        write(args.output / 'result.json', dict(status='completed', completed_steps=target,
-              checkpoint=str(final_checkpoint), adapter=str(paths[0]), rendered_images=0, lr_search=False))
+    # A completed export still owns native resources until session.close()
+    # succeeds. Only publish a terminal success after leaving that scope.
+    status = 'completed' if target == horizon else 'checkpointed'
+    result = dict(status=status, completed_steps=target, checkpoint=str(final_checkpoint),
+                  adapter=str(paths[0]), rendered_images=0, lr_search=False)
+    write(args.output / 'progress.json', dict(status=status, completed_steps=target,
+          target_steps=target, checkpoint=str(final_checkpoint)))
+    write(args.output / 'result.json', result)
     return 0
 
 

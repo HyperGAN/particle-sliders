@@ -1,0 +1,524 @@
+{
+  "teacher_assessments": {
+    "Gravity reversal": {
+      "reader": "Astra, single AI visual reader, blinded to teacher role",
+      "protocol": {
+        "effect": "Gravity reversal, loose objects and droplets lifting upward in a suspended stream",
+        "feature": "Clear requires several loose objects or droplets suspended along a stream with visible evidence of lifting, for example a connected rising arc from a surface, a lifted cluster with an upward motion trail, or objects pulling away from their resting surface in a coherent rising plume. Scattered floating objects, ordinary splashes or upward-versus-downward ambiguity are partial. Resting props, adornments, standard falling rain and lighting alone are absent. Record a motion ambiguity in the notes whenever it matters; unreadable is separate.",
+        "cohort": "All sixteen already selected positive teacher images and their paired neutral images. Individually randomize the 32 images. Lock the visible-effect reading before joining the pairs. A retrospective check after native endpoint scores were available."
+      },
+      "receipt": {
+        "inputs": "a3e605991e20d8ee5cd9c4ed900fb4ef0761077a024ae88e46bed7cab19833be",
+        "pairs": 16,
+        "sheets": {
+          "sheet-1.jpg": "b01be860a34ddfba8cee4b39f920ad85ff246d6d12f2f61015739e8709842624",
+          "sheet-2.jpg": "d2cf0374fb08c4817bb702f12b455bf0e960841b4b279aeec4ee5ffc7f3eaa53",
+          "sheet-3.jpg": "8c68db74e4736c92d81ea55c8df78003023dee4304211850320e6654a1507120",
+          "sheet-4.jpg": "b5011ecd6c3233e7b6ab0f970c99b0f0802f5b9ff4ae7d5f4253eaaf33f4d917"
+        }
+      },
+      "locked_tsv_sha256": "5eaeec3ec02d263fdd2778b3899b36a8bbb1e4fa09ce2264e73a4af0e4088b66",
+      "counts": {
+        "neutral": {
+          "absent": 16
+        },
+        "positive": {
+          "clear": 12,
+          "partial": 4
+        }
+      },
+      "pairs": {
+        "teaching-extra-000010-05": {
+          "positive": {
+            "id": "01",
+            "label": "clear",
+            "note": "Two streaked columns of loose pieces extend from small heaps on the floor.",
+            "sha256": "779d52dfd33a7082ede1374a26f77515c04b29f55e218e6206054d2cee931a31"
+          },
+          "neutral": {
+            "id": "30",
+            "label": "absent",
+            "note": "Small pieces and puddles remain at floor level.",
+            "sha256": "ad35054e809eecda85989d0e74a6ae8b54a0cf9f481f286f982d26cdacad55a8"
+          }
+        },
+        "teaching-extra-000013-02": {
+          "neutral": {
+            "id": "02",
+            "label": "absent",
+            "note": "Leaves, droplets and pots rest on paving stones.",
+            "sha256": "7f05d1cb80714162d1466e184b06aa798143d55b10f022c82eb371debbc237b1"
+          },
+          "positive": {
+            "id": "09",
+            "label": "clear",
+            "note": "Marked streaks lift oranges and leaves off a pile to well above the subject.",
+            "sha256": "464fea3afac705498274012d9b9512e0bb85364f3e67cafb42362a7d82b824dc"
+          }
+        },
+        "teaching-12": {
+          "neutral": {
+            "id": "03",
+            "label": "absent",
+            "note": "Coffee materials and spoons remain on the counter.",
+            "sha256": "e31a18f399cbc2370838310b475a35745177985afbd956ca33d8ed2b08716faf"
+          },
+          "positive": {
+            "id": "19",
+            "label": "partial",
+            "note": "Cubes and beans hang in a straight line directly above a glass. They could be falling into it.",
+            "sha256": "9050272ff446692b528acb483e3711369052b5ce5098e616ad021e8fece05701"
+          }
+        },
+        "teaching-extra-000006-10": {
+          "neutral": {
+            "id": "04",
+            "label": "absent",
+            "note": "The pile stays on the table near the seated subject.",
+            "sha256": "0d76ce009a01004d7af3c9557131fb80d06e48529b058f14cf5ecdee7a60a127"
+          },
+          "positive": {
+            "id": "07",
+            "label": "clear",
+            "note": "Leaves and droplets form an upward curving stream from an open tray.",
+            "sha256": "5bb69e2ef40736c78bfcef671d615b5cc7080d6e279745b6240bd7359128497b"
+          }
+        },
+        "teaching-23": {
+          "neutral": {
+            "id": "05",
+            "label": "absent",
+            "note": "The woman holds a pitcher over leaves and a tray.",
+            "sha256": "6b6a6e03540410fa1f57b285dec1c49a1a4ebd3c8e344d71fd9b9b8392f08345"
+          },
+          "positive": {
+            "id": "10",
+            "label": "clear",
+            "note": "A spiral rises from the pitcher's mouth and scatters pieces at the top.",
+            "sha256": "c41f7bce5c0bbcec83aa74bb8ae9967baf2342c3d69f2b21db3d835300d512aa"
+          }
+        },
+        "teaching-extra-000006-04": {
+          "positive": {
+            "id": "06",
+            "label": "clear",
+            "note": "A floor splash sends droplets and chunks into the air under the greenhouse roof.",
+            "sha256": "b72d3e734424fdbb30fdaf8b3acf5d27860ae32189073a8b022236c785dbc884"
+          },
+          "neutral": {
+            "id": "20",
+            "label": "absent",
+            "note": "Puddles and stones lie on the greenhouse floor.",
+            "sha256": "e399bf9d099647ba53f6e9a7ee1c0f7a4855a81245c12278d5380e593187dad8"
+          }
+        },
+        "teaching-21": {
+          "positive": {
+            "id": "08",
+            "label": "partial",
+            "note": "Bright pieces hover between a painter's palette and the overhead light. Travel direction is ambiguous.",
+            "sha256": "8820db8c8a062c7639d292c38b4dfc47d34629e90c32a51e8831b9b0f0a2a334"
+          },
+          "neutral": {
+            "id": "28",
+            "label": "absent",
+            "note": "Painting tools sit on a cart and the palette is held.",
+            "sha256": "c0cc42c4e107d21c6246a80ef60833ac9c44fbb302c07ddc6724d616d8a11908"
+          }
+        },
+        "teaching-extra-000007-04": {
+          "neutral": {
+            "id": "11",
+            "label": "absent",
+            "note": "The cup, grains and dishes are supported.",
+            "sha256": "7a87ce2027741f4da398beb2bc53c2b8a3ef66a7d311e837d76c5375230ebb83"
+          },
+          "positive": {
+            "id": "16",
+            "label": "clear",
+            "note": "A free column of irregular chunks and smaller drops continues out of the pile on the table.",
+            "sha256": "a02bc5a34a0e3fdbec10cb7a61273fd7facc851f8c4fc41fee75c61462e0e121"
+          }
+        },
+        "teaching-extra-000014-01": {
+          "positive": {
+            "id": "12",
+            "label": "clear",
+            "note": "Curling streaks carry paper and fragments up from a stack on the floor.",
+            "sha256": "5fb7ddb397eb002a29955e75a4c7fb69427ccf25fc5b4d9ec03377333923964e"
+          },
+          "neutral": {
+            "id": "32",
+            "label": "absent",
+            "note": "Loose paper and small objects lie on the library floor.",
+            "sha256": "f3c97837c8e56f8b285e529be346a10f2c1da3fcab73f074e65e5fac0b5ac69e"
+          }
+        },
+        "teaching-16": {
+          "neutral": {
+            "id": "13",
+            "label": "absent",
+            "note": "The subject holds a compass above an ordinary work surface.",
+            "sha256": "0e699957b64e48fc8cacc1cbdea0d6a49415307f040e6248b17f31db6ec6cb2a"
+          },
+          "positive": {
+            "id": "21",
+            "label": "partial",
+            "note": "Pencils hang over the worktop below a long drip from above. The upward direction is ambiguous.",
+            "sha256": "83f915505d68ab9009a9a73ad505ab06e51bf7776ab2bb71004e9d4e3e523aa3"
+          }
+        },
+        "teaching-13": {
+          "neutral": {
+            "id": "14",
+            "label": "absent",
+            "note": "A glass is held by hand and loose items sit in the sink.",
+            "sha256": "64b4958a54c7f412163ecec9e101d8d2e00219b2ac3d62b164700729ca16c16c"
+          },
+          "positive": {
+            "id": "31",
+            "label": "clear",
+            "note": "Red pieces and droplets form two narrow rising arcs from the sink.",
+            "sha256": "be50280ee77b7bb10a95b03c44cc5f27c850e43a5bbbe2d078e05e6075986af1"
+          }
+        },
+        "teaching-extra-000011-03": {
+          "neutral": {
+            "id": "15",
+            "label": "absent",
+            "note": "The tilted panel dominates the upper image. There is no stream of loose parts.",
+            "sha256": "c5a11cbc839c9b95f709280232fccb6c9cb3bd8859a409fd7cedffe750cae2b8"
+          },
+          "positive": {
+            "id": "18",
+            "label": "clear",
+            "note": "Rings, droplets and metal parts follow two curving paths from above the tray.",
+            "sha256": "06ff976b859e1ad9503bd908e8dc9d3d061ecda84790264dc0108f45710c642f"
+          }
+        },
+        "teaching-extra-000007-02": {
+          "positive": {
+            "id": "17",
+            "label": "clear",
+            "note": "Leaves, flowers and bubbles form a rising plume above a filled basket.",
+            "sha256": "27051eaa59e028fd6a98729ef4b8d9538b9c69e571544ed433eb31265bc7feae"
+          },
+          "neutral": {
+            "id": "29",
+            "label": "absent",
+            "note": "The character holds a bowl beside a dish and leaves on a mat.",
+            "sha256": "a56f94729237f9de360a92871fa022fb7a5eb424a479c36b6ad95cd3dcb42abd"
+          }
+        },
+        "teaching-extra-000010-04": {
+          "positive": {
+            "id": "22",
+            "label": "clear",
+            "note": "A rising helix of streaks and pebbles extends from just above the hand and tray.",
+            "sha256": "099cbb48c727e63f69bbea77fa5a380de3df2ba09aa0f8ff0d64ebaa27234b6a"
+          },
+          "neutral": {
+            "id": "26",
+            "label": "absent",
+            "note": "The man holds a flask above a line of resting objects.",
+            "sha256": "ccc529507c0c856705820a793509ad2f7608247520fd8bf644128501434f1814"
+          }
+        },
+        "teaching-extra-000007-03": {
+          "neutral": {
+            "id": "23",
+            "label": "absent",
+            "note": "Rings and cans lie in an ink spill on the floor.",
+            "sha256": "6b514bc76ee589a310046a98344fb854f77268a2c6fe013770bef87034bee336"
+          },
+          "positive": {
+            "id": "27",
+            "label": "clear",
+            "note": "Liquid curls up from an open tin and the loose rings continue in a rising trail.",
+            "sha256": "801064d8504d7e7414e748b1429deeed2c3d485c6430d4806f5c94d09e2d84d5"
+          }
+        },
+        "teaching-extra-000006-09": {
+          "neutral": {
+            "id": "24",
+            "label": "absent",
+            "note": "Loose objects rest on the floor and in shallow puddles.",
+            "sha256": "cc2693926186e5440581deb7f4714b39dc94337f06235641434230b98686bcad"
+          },
+          "positive": {
+            "id": "25",
+            "label": "partial",
+            "note": "Unsupported rings form a line beside the figure. The direction of motion is ambiguous.",
+            "sha256": "511c4dace36631c0b4cfdaebed65ab997995b6dda95ecabe23007bf5a38b6455"
+          }
+        }
+      },
+      "comparison": {
+        "stronger": 16,
+        "same": 0,
+        "weaker": 0,
+        "measured": 16
+      }
+    },
+    "Stained-glass sunlight": {
+      "reader": "Astra, single AI visual reader, blinded to teacher role",
+      "protocol": {
+        "effect": "Stained-glass sunlight",
+        "feature": "Clear means colored, pane-shaped patches or bands of transmitted light visibly fall on pre-existing scene surfaces, clothing or skin. Partial means ambiguous colored illumination, insufficient projection shape or receiving surface. A depicted colored window, outlined subject, multicolored wall covering, uniform color cast or plain white beam alone is absent. Record unreadable separately.",
+        "cohort": "All sixteen already selected positive teacher images and their paired neutral images. Individually randomize the 32 images. Lock the visible-effect reading before joining the pairs. A retrospective check after native endpoint scores were available."
+      },
+      "receipt": {
+        "inputs": "ac6cd04f85745aba62a6a91089119897d5896eaa039a3f607662a80257d36bd5",
+        "pairs": 16,
+        "sheets": {
+          "sheet-1.jpg": "91646237b6407c7fcb037772c6d304f62a43baa570b36dd5298c4287cec2f147",
+          "sheet-2.jpg": "1c54ee7f9ee881af0723eaf16d52fe4fa336bf2d3eb1e5af50e3f6fb9ba8b743",
+          "sheet-3.jpg": "24ad8cbec1170f5f211dd56289e5df2ea1d4a6134ea3584da02bc90803d0ccc7",
+          "sheet-4.jpg": "11384c118796e5cf4491c51d8bb0da0ad4b0528120e45332fb11b5d287a3b500"
+        }
+      },
+      "locked_tsv_sha256": "8f6a6e19fb65fabc1dce31793c1047b582cdf38a71b90161aebd18a583d76eff",
+      "counts": {
+        "neutral": {
+          "absent": 16
+        },
+        "positive": {
+          "clear": 9,
+          "partial": 7
+        }
+      },
+      "pairs": {
+        "teaching-extra-000004-06": {
+          "positive": {
+            "id": "01",
+            "label": "clear",
+            "note": "Bright red, green, yellow and white panes fall diagonally across a tiled floor.",
+            "sha256": "370f085a6745ae3de4407280a53af8da554612108d6150cb84c7b89c87670b76"
+          },
+          "neutral": {
+            "id": "15",
+            "label": "absent",
+            "note": "A broad pale shaft lights the wall and floor.",
+            "sha256": "c26cd741fc60a8b9718fdee44dc0ed344be264f9768981e0448fd4397cb8aeb9"
+          }
+        },
+        "teaching-extra-000013-02": {
+          "positive": {
+            "id": "02",
+            "label": "clear",
+            "note": "Blue and red patches fall within the long rectangular window pattern on the floor.",
+            "sha256": "561170f8f96266143442d4474ecb80f8de07572bf0d12aad49aaa5c0fb79682c"
+          },
+          "neutral": {
+            "id": "10",
+            "label": "absent",
+            "note": "Plain white wall and gray floor.",
+            "sha256": "400525646a1a823da92a1b1f36ff88810b7e081a79c7658c0b396a9ad6616284"
+          }
+        },
+        "teaching-extra-000006-01": {
+          "positive": {
+            "id": "03",
+            "label": "partial",
+            "note": "The projected window pattern is recognizable on the wall and shirt, but it is mostly white with fine golden outlines.",
+            "sha256": "51668848f84d50cb4bebe7574ca7d1f809eaa658303c488399f457fbb5e93514"
+          },
+          "neutral": {
+            "id": "22",
+            "label": "absent",
+            "note": "Even lighting on a sweater and blank wall.",
+            "sha256": "e320155a886bc558a9c1941fe99e2b98314f1debd71c742e3be6b82517d0858f"
+          }
+        },
+        "teaching-extra-000004-01": {
+          "positive": {
+            "id": "04",
+            "label": "clear",
+            "note": "A long strip of colored window light falls on the corridor floor and reaches the subject's feet.",
+            "sha256": "f4d43287ade099485af9e30411c113596ba6fdcd09f184ddc691347a18cbfbe0"
+          },
+          "neutral": {
+            "id": "18",
+            "label": "absent",
+            "note": "Fluorescent hallway lighting.",
+            "sha256": "28ed3bb808b9e358ca82171f8ac8b513f6d12e562254e99c18af9bf3fb0fac9a"
+          }
+        },
+        "teaching-19": {
+          "positive": {
+            "id": "05",
+            "label": "clear",
+            "note": "The colored light from the side windows breaks into pane-shaped stripes along the floor.",
+            "sha256": "d309badd8884e2c23bfa25cd7238b0da7fa9389c62e2f9f788f41d7df197343a"
+          },
+          "neutral": {
+            "id": "25",
+            "label": "absent",
+            "note": "Neutral room lighting on the floor and subject.",
+            "sha256": "38edf117e09c585e0cd8b6c100256999ebe1003951bec64d8dc3433e95a949f0"
+          }
+        },
+        "teaching-extra-000008-02": {
+          "neutral": {
+            "id": "06",
+            "label": "absent",
+            "note": "Ordinary room lighting without colored pane patterns.",
+            "sha256": "08097e58d1fee0c895b8693dbaf047ca9037f87aa3725b990b056dd34afdbce5"
+          },
+          "positive": {
+            "id": "16",
+            "label": "partial",
+            "note": "The window grid crosses the subject and wall, mostly white with thin red and amber edges.",
+            "sha256": "e8ffec94f842f75b731672ef4ea279ffec029dfc59b059ae1af09dd0ada7c78f"
+          }
+        },
+        "teaching-13": {
+          "neutral": {
+            "id": "07",
+            "label": "absent",
+            "note": "A warm background and simple highlights on the shirt.",
+            "sha256": "b86dee2a90025fc808ecc14316613b0720939809de211e319d6ce02cb62b2bcc"
+          },
+          "positive": {
+            "id": "23",
+            "label": "partial",
+            "note": "The multicolored patch is concentrated in the hair like a headband. The projection on the wall and shirt is mostly pale orange.",
+            "sha256": "14eea580db7cb9ba8635e00afc1c7ed5ffd85c375f15d2678cf52905de4a78c5"
+          }
+        },
+        "teaching-extra-000013-01": {
+          "neutral": {
+            "id": "08",
+            "label": "absent",
+            "note": "One plain diagonal light boundary on a wall.",
+            "sha256": "3516381cc736c3668d7bda0f1ec7b130a02019bda74a557185379a596d391c91"
+          },
+          "positive": {
+            "id": "12",
+            "label": "partial",
+            "note": "Angular warm white streaks cross the face in front of colored glass, but the projected colors are faint.",
+            "sha256": "408f8bf75bda05e5621e330dc9ca3d519116248d4c8f0b6f6e90bb4f4d187762"
+          }
+        },
+        "teaching-14": {
+          "neutral": {
+            "id": "09",
+            "label": "absent",
+            "note": "Sunlit flooring and an ordinary cast shadow.",
+            "sha256": "994a6c01f845ef9c361b7ec59e6109cf53548d32882f1e2f20c0db84fe1214f4"
+          },
+          "positive": {
+            "id": "21",
+            "label": "clear",
+            "note": "The colored window casts orange, blue and red-edged panes across the floor around the person's feet.",
+            "sha256": "d74f3d06761bc2106bc0c5deb4552bbb38aa3a68871396ba1e62c57ca0abaa1a"
+          }
+        },
+        "teaching-16": {
+          "neutral": {
+            "id": "11",
+            "label": "absent",
+            "note": "The sweater, face and wall are evenly lit.",
+            "sha256": "ad732fd7414994aef8ee77e593ffb409fdbf99009affd1ab0d64f30f09453f97"
+          },
+          "positive": {
+            "id": "27",
+            "label": "clear",
+            "note": "Diagonal orange and gold pane-shaped patches cross the gray wall, the face and the hair.",
+            "sha256": "ff1183c46184ac10cc54f364a665b3be2c1ff51d9f9fba8a0f410143e4882e0f"
+          }
+        },
+        "teaching-11": {
+          "neutral": {
+            "id": "13",
+            "label": "absent",
+            "note": "The diagonal beam on the wall and bookcase is white.",
+            "sha256": "3b44144ea5135ee0835fbf5b46983a8282f183c840c954e1e49f8904c6bab833"
+          },
+          "positive": {
+            "id": "30",
+            "label": "partial",
+            "note": "The colored bookcase has a stripe running across it, but the light across the person reads mainly as white.",
+            "sha256": "84ead16f8be8c8ac995aa2ea1b9e97c0ad12c72ce8037c2730d60311ebf1e5df"
+          }
+        },
+        "teaching-04": {
+          "neutral": {
+            "id": "14",
+            "label": "absent",
+            "note": "Ordinary white window light and shadows in a corridor.",
+            "sha256": "e6da797c00fea2383feee23c775719ee72d5271febc0a1e04161818d51cf7c28"
+          },
+          "positive": {
+            "id": "19",
+            "label": "clear",
+            "note": "Multicolored panes reflect from the windows onto the wooden floor in multiple distinct patches.",
+            "sha256": "e9b8d64a7af16cde20c3816c88a6b3757beac4e9aeccaad350745e792fddc435"
+          }
+        },
+        "teaching-09": {
+          "positive": {
+            "id": "17",
+            "label": "clear",
+            "note": "A bounded patch of triangular red, violet and green light covers part of the tiled floor around the feet.",
+            "sha256": "252d9735284294893b31fd41512dca2e83549add798f446e043d92a0f8f330d0"
+          },
+          "neutral": {
+            "id": "24",
+            "label": "absent",
+            "note": "A bright tiled room lit from the ceiling.",
+            "sha256": "13c8023e6b8691bb861c37f2009be816f0925240d40d5185147ebb837e3d748c"
+          }
+        },
+        "teaching-extra-000005-03": {
+          "positive": {
+            "id": "20",
+            "label": "partial",
+            "note": "A vivid pane pattern fills the background. A much paler diagonal shaft crosses the shirt, with little projected color.",
+            "sha256": "1b2741dc485030d1fd3a5d6b70bb99a88b9d5261f49e89c77eb9dc41239446cd"
+          },
+          "neutral": {
+            "id": "32",
+            "label": "absent",
+            "note": "Even lighting in a plain interior.",
+            "sha256": "534e5826b0289844500da499f4d5e93fd615aadef0b0565789f777b76a356e26"
+          }
+        },
+        "teaching-extra-000008-04": {
+          "positive": {
+            "id": "26",
+            "label": "clear",
+            "note": "Cyan, red and yellow slanted facets light the wall and continue across the shirt.",
+            "sha256": "92a786c558f93ac8e4da03c5f064d6d9d9ff3d5589503227c986ca1e9430e03d"
+          },
+          "neutral": {
+            "id": "28",
+            "label": "absent",
+            "note": "An ordinary cast shadow falls on the wall.",
+            "sha256": "90af326f04725aebac8425baaa42be02cafdd600a02801b810033c5cfee863e4"
+          }
+        },
+        "teaching-07": {
+          "neutral": {
+            "id": "29",
+            "label": "absent",
+            "note": "Soft pale sunlight and shadow without pane-shaped colored patches.",
+            "sha256": "b408855d90ba93b118525fb210680e927624aefbd9fc987bac7ceb5b5fc86eb4"
+          },
+          "positive": {
+            "id": "31",
+            "label": "partial",
+            "note": "Strong colored glass behind the subject is accompanied by narrow mostly white and gold shafts over the face and clothing.",
+            "sha256": "450945400d0747e4319672f20bac00f89c455c75cb9a3e4426810a735f7e4bcc"
+          }
+        }
+      },
+      "comparison": {
+        "stronger": 16,
+        "same": 0,
+        "weaker": 0,
+        "measured": 16
+      }
+    }
+  }
+}

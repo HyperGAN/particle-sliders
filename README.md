@@ -63,20 +63,21 @@ participates, its regularizer. The response error constructs the game;
 **training does not minimize a separately added MSE loss**.
 
 One update trains the critic, then trains the adapter through the frozen critic.
-The frozen native base and teacher are outside the optimizers. See
-[the math guide](docs/math.md) for the default Sinkhorn-relativistic loss,
-conditioning, optional particle bank, and the distinction between the training
-objective and the search metric.
+The frozen native base and teacher are outside the optimizers. The math guide
+describes the conditioned game, optional particle bank and finished-output
+evaluation. [Training equations](docs/math.md)
+
+The paired-response leaderboard compares cycle28 with its pointwise critic and with the learned paired critic across matched seeds. [Results and normalization ablation](docs/FORMULATION_LEADERBOARD_PAIRED.md)
 
 ## Shared core
 
-Current core **0.15.5** uses Python 3.11+ and reviews against
-**`particlegan==0.17.0`**, which requires PyTorch 2.13–2.x. Products pin reviewed
-source commits and retain their own compatible native environments.
+Current core **0.16.0** requires Python 3.11+, PyTorch 2.13–2.x and exact
+**`particlegan==0.17.0`**. Fresh conditional training uses Unified v17.
+Products pin reviewed source commits and retain their own compatible native environments.
 
 ```sh
 # From this repository; product setup instructions live in the links above.
-python -m pip install 'particlegan==0.17.0' './packages/particle-sliders-core[serialization]'
+python -m pip install './packages/particle-sliders-core[serialization]'
 ```
 
 | Integrating a product | Guide |

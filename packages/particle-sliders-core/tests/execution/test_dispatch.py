@@ -101,6 +101,32 @@ def test_native_roundtrip_and_checkpoints(product, tmp_path):
     with pytest.raises(FileExistsError): execute_resolved_request(r)
 
 
+def test_concurrent_controllers_have_one_output_owner(product, tmp_path, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    from particle_sliders.execution import local
+
+    request = request_for(product, tmp_path)
+    ready = Barrier(2)
+    publish = local.atomic_json
+
+    def publish_together(path, value, **options):
+        if path.name == 'request.json':
+            ready.wait(timeout=10)  # Both callers already observed an empty run.
+        return publish(path, value, **options)
+
+    monkeypatch.setattr(local, 'atomic_json', publish_together)
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        runs = [workers.submit(execute_resolved_request, request) for _ in range(2)]
+    winners = [run.result() for run in runs if run.exception() is None]
+    losers = [run.exception() for run in runs if run.exception() is not None]
+    assert len(winners) == len(losers) == 1
+    assert isinstance(losers[0], FileExistsError)
+    assert winners[0]['status'] == 'completed'
+    assert winners[0] == json.loads((tmp_path / 'run/result.json').read_text())
+
+
 def test_check_is_no_training_output(product,tmp_path):
     r=request_for(product,tmp_path)
     assert check_request(r)['status']=='checked'

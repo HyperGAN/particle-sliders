@@ -6,13 +6,18 @@ krea2-particle-sliders, supra-concept-sliders, and any later
 
 Two architectures are stamped here:
 
-* ``joint`` — the current winner (particle-sliders leaderboard lane,
-  2026-12-08): routed particles and a single JOINT pair critic
-  (``JointPairErrorCritic``): single-pass joint pair encoding with
-  per-position structure over the residual field, soft-min pooling,
-  fixed spectral-norm slope budget, and critic-visible memory
-  positions pooled in the same soft-min. See
-  ``particle_joint_1600_v1``.
+* ``joint2`` — the current winner (particle-sliders leaderboard lane,
+  2026-12-09 handoff, settled under ParticleGAN 0.17.0 / unified_v17):
+  a shared-net rank-16 / f384 generator over a [256, 4] bank, sigma
+  0.15, and the joint pair critic ``JointPairErrorCritic`` with MEAN
+  pooling: the antisymmetrized comparator ("joint2") for plain fields
+  and a single-pass mean over augmented [response, memory] positions
+  ("joint-memvis") for fields with a memory channel. See
+  ``particle_joint2_r16_v1``.
+* ``joint`` — the RETIRED soft-min joint critic (``particle-joint-1600-v1``,
+  crowned 2026-12-08 under 0.16.2, collapsed under 0.17.0). It stays
+  available as ``joint_softmin_formulation()`` so checkpoints stamped
+  with it restore with their original construction.
 * ``gmix`` — the legacy architecture: routed particles and a
   global-mix critic (``GlobalMixErrorCritic``). It stays fully
   available; legacy checkpoints restore with their original gmix
@@ -33,6 +38,7 @@ from .recipe import SliderRecipe
 from .reference import (
     GlobalMixErrorCritic,
     JointPairErrorCritic,
+    JointSoftMinPairErrorCritic,
     RoutedMLP,
     noise_std,
     particle_vic,
@@ -94,6 +100,56 @@ _JOINT_ARCHITECTURE_SPEC = {
     "router_width": 16,
 }
 JOINT_ARCHITECTURE_SPEC_KEYS = frozenset(_JOINT_ARCHITECTURE_SPEC)
+
+# Winning architecture (leaderboard lane handoff, 2026-12-09). Supersedes
+# the soft-min ``joint`` architecture above. Settled under ParticleGAN
+# 0.17.0 with unified_v17 pinned explicitly (upstream's v19 default is
+# not adopted). Evidence (paired toy, frozen protocol):
+#   * Batch 18 re-settlement under 0.17.0: joint2 0.1073, joint-memvis
+#     0.1029 / memory 0.0122 (both reproduce their pre-upgrade numbers);
+#     the soft-min forms collapsed (joint-softmin 0.1421,
+#     joint-softmin-memvis 0.1414, B-20).
+#   * Batch 19, pooled n=6: joint-memvis paired 0.1038 vs joint2 0.1080,
+#     better on all six seeds; joint-memvis memory 0.0126.
+#   * Antisymmetrization is load-bearing in the mean-pooled family
+#     (single-pass + mean 0.1164, Batch 5Z); soft-min does not stack on
+#     the comparator (0.1203, Batch 8); a flattened global view 0.3786
+#     (B-16).
+# Generator: shared mixing net, rank 16, f384 (A-v11, arch-toy paired
+# 0.0693). Rank 24 (A-v12, 0.0613) is proven in toy and deliberately not
+# taken (Mikkel, 2026-12-09). Bank [256, 4] as in the kvothe challenger.
+# Adversarial training only; MSE/KL/cosine are diagnostics.
+JOINT2_ARCHITECTURE_ID = "joint2"
+JOINT2_ARCHITECTURE_FAMILY = "particle-joint2"
+_JOINT2_ARCHITECTURE_SPEC = {
+    "generator_objective": "paired_error_rpgan_plus_particle_vic",
+    "generator": "shared-net",
+    "critic": "joint2",
+    "critic_memory_form": "joint-memvis",
+    "critic_pooling": "mean",
+    "critic_width": 128,
+    "critic_layers": 2,
+    "critic_position_dim": 64,
+    "critic_score_bound": 8.0,
+    "adapter_rank": 16,
+    "adapter_alpha": 8.0,
+    "adapter_width": 384,
+    "router_width": 16,
+    "sigma": 0.15,
+    "preset": "unified_v17",
+    "particlegan": "0.17.0",
+}
+JOINT2_ARCHITECTURE_SPEC_KEYS = frozenset(_JOINT2_ARCHITECTURE_SPEC)
+JOINT2_WINNER_SOURCE = (
+    "particle-sliders leaderboard lane handoff (2026-12-09); reference classes "
+    "PairedFormJointComparatorCritic and PairedFormJointMemVisCritic, code/toy_paired_lb.py"
+)
+JOINT2_WINNER_GATE = (
+    "paired toy under ParticleGAN 0.17.0: joint2 0.1073 and joint-memvis 0.1029 / "
+    "memory 0.0122 (Batch 18); joint-memvis 0.1038 vs joint2 0.1080 pooled n=6, "
+    "memory 0.0126 (Batch 19); soft-min forms collapsed 0.1421/0.1414 (B-20); "
+    "single-pass mean 0.1164 and global view 0.3786 refuted"
+)
 JOINT_WINNER_SOURCE = (
     "particle-sliders leaderboard lane, RECIPE.md 'THE DEFAULT' (2026-12-08); "
     "harness method pairform-archg-s015-default"
@@ -244,7 +300,9 @@ def _thaw(value):
     return value
 
 
-_ALL_ARCHITECTURE_SPEC_KEYS = ARCHITECTURE_SPEC_KEYS | JOINT_ARCHITECTURE_SPEC_KEYS
+_ALL_ARCHITECTURE_SPEC_KEYS = (
+    ARCHITECTURE_SPEC_KEYS | JOINT_ARCHITECTURE_SPEC_KEYS | JOINT2_ARCHITECTURE_SPEC_KEYS
+)
 # Locked parameter keys shared by every architecture: the old
 # FORMULATION_KEYS minus the gmix architecture keys they carried.
 _PARAMETER_LOCK_KEYS = frozenset(FORMULATION_KEYS - ARCHITECTURE_SPEC_KEYS)
@@ -262,6 +320,7 @@ class _Architecture:
 
 _GMIX_ARCH = _Architecture(ARCHITECTURE_ID, ARCHITECTURE_FAMILY, _ARCHITECTURE_SPEC)
 _JOINT_ARCH = _Architecture(JOINT_ARCHITECTURE_ID, JOINT_ARCHITECTURE_FAMILY, _JOINT_ARCHITECTURE_SPEC)
+_JOINT2_ARCH = _Architecture(JOINT2_ARCHITECTURE_ID, JOINT2_ARCHITECTURE_FAMILY, _JOINT2_ARCHITECTURE_SPEC)
 
 
 class FormulationParameters:
@@ -386,11 +445,13 @@ class WinningFormulation:
     def critic(self, targets, neutrals=None, *, position_dim=None, memory_dim=0):
         """Critic at this stamp's architecture geometry.
 
-        gmix stamps build the legacy ``GlobalMixErrorCritic``. Joint
+        gmix stamps build the legacy ``GlobalMixErrorCritic``. joint2
         stamps build ``JointPairErrorCritic``: ``position_dim`` overrides
         the stamp's per-position width for a product field with a native
         position geometry, and ``memory_dim`` marks a trailing memory
-        channel that the critic scores as its own visible positions.
+        channel; with it the critic is the single-pass joint-memvis form,
+        without it the antisymmetrized joint2 comparator. The retired
+        ``joint`` (soft-min) stamp builds ``JointSoftMinPairErrorCritic``.
         """
         if self.spec["critic"] == "gmix":
             return GlobalMixErrorCritic(
@@ -402,8 +463,18 @@ class WinningFormulation:
                 heads=int(self.spec["critic_heads"]),
                 score_bound=float(self.spec["critic_score_bound"]),
             )
-        if self.spec["critic"] == "joint":
+        if self.spec["critic"] == "joint2":
             return JointPairErrorCritic(
+                targets,
+                neutrals=neutrals,
+                position_dim=int(self.spec["critic_position_dim"] if position_dim is None else position_dim),
+                width=int(self.spec["critic_width"]),
+                depth=int(self.spec["critic_layers"]),
+                memory_dim=int(memory_dim),
+                score_bound=float(self.spec["critic_score_bound"]),
+            )
+        if self.spec["critic"] == "joint":
+            return JointSoftMinPairErrorCritic(
                 targets,
                 neutrals=neutrals,
                 position_dim=int(self.spec["critic_position_dim"] if position_dim is None else position_dim),
@@ -416,7 +487,13 @@ class WinningFormulation:
         raise ValueError(f"stamp critic {self.spec['critic']!r} has no builder")
 
     def noise_std_at(self, step, edit_rms):
-        """Shared geometric noise curve for this stamp's horizon and hold."""
+        """Noise std at ``step``.
+
+        joint2 fixes sigma at 0.15 (architecture key ``sigma``); the older
+        stamps use the shared geometric curve for their horizon and hold.
+        """
+        if "sigma" in self.architecture_keys:
+            return float(self.spec["sigma"])
         edit_rms = float(edit_rms)
         start = max(edit_rms / float(self.spec["edit_noise_ratio"]), float(self.spec["noise_floor"]))
         hold = edit_rms * float(self.spec["noise_hold_ratio"])
@@ -478,6 +555,37 @@ _JOINT_ARCHITECTURE = _freeze({
 })
 
 
+# joint2 winner overlay (2026-12-09). Training parameters carry over from
+# the 1600-v1 raw record unchanged except the particle bank, which is
+# [256, 4] as in the challenger record (spec section 6, item 5). The game,
+# caps, coefficients and learning rates did not change.
+JOINT2_FORMULATION_ID = "particle-joint2-r16-v1"
+_JOINT2_PARAMETERS = {
+    **_JOINT_1600_PARAMETERS,
+    "parts": 256,
+    "particle_dim": 4,
+    "recipe_name": "leaderboard-joint2-memvis-sharednet-r16-v1",
+    "model_glue_reference": "PairedFormJointComparatorCritic+PairedFormJointMemVisCritic",
+}
+_JOINT2_PARAMETERS.pop("config_sha256")
+_JOINT2_PARAMETERS["config_sha256"] = _overlay_config_sha(_JOINT2_PARAMETERS)
+_JOINT2 = FormulationParameters(
+    JOINT2_FORMULATION_ID,
+    _JOINT2_PARAMETERS,
+    winner_source=JOINT2_WINNER_SOURCE,
+    related_search="particle-sliders leaderboard lane, Batches 18-19 (PG 0.17.0 re-settlement)",
+    winner_gate=JOINT2_WINNER_GATE,
+)
+
+_JOINT2_ARCHITECTURE = _freeze({
+    "architecture_id": JOINT2_ARCHITECTURE_ID,
+    "family": JOINT2_ARCHITECTURE_FAMILY,
+    "adapter": "routed_particle",
+    "game": _JOINT2_ARCHITECTURE_SPEC["generator_objective"],
+    **_JOINT2_ARCHITECTURE_SPEC,
+})
+
+
 def gmix_architecture():
     """Fixed product architecture: routed particles and a global-mix critic."""
     return _GMIX_ARCHITECTURE
@@ -489,22 +597,42 @@ def gmix_recipe():
 
 
 def joint_architecture():
-    """Winning product architecture: routed particles and a joint pair critic."""
+    """Retired soft-min joint architecture (``particle-joint-1600-v1``)."""
     return _JOINT_ARCHITECTURE
 
 
-def particle_joint_1600_v1():
-    """Winning formulation parameters crowned by the leaderboard lane (2026-12-08).
+def joint2_architecture():
+    """Winning product architecture: shared-net rank 16 and the joint2 critic."""
+    return _JOINT2_ARCHITECTURE
 
-    Same training parameters as the raw gmix record; the win is the joint
-    critic architecture it is stamped with, not a parameter change.
+
+def particle_joint_1600_v1():
+    """Retired soft-min formulation parameters (crowned 2026-12-08 under 0.16.2).
+
+    Same training parameters as the raw gmix record; the win was the
+    soft-min joint critic architecture it was stamped with. Superseded by
+    ``particle_joint2_r16_v1``; kept so its checkpoints restore.
     """
     return _JOINT_1600
 
 
-def joint_formulation():
-    """Joint architecture with the winning overlay. What ``winning_formulation()`` returns."""
+def particle_joint2_r16_v1():
+    """Winning formulation parameters (leaderboard handoff, 2026-12-09)."""
+    return _JOINT2
+
+
+def joint_softmin_formulation():
+    """Retired soft-min joint stamp, exactly as shipped by core PRs #648/#649.
+
+    Restore ``particle-joint-1600-v1`` checkpoints with this stamp; do not
+    train new sliders on it.
+    """
     return WinningFormulation(_JOINT_1600, _JOINT_ARCH)
+
+
+def joint_formulation():
+    """joint2 architecture with the winning overlay. What ``winning_formulation()`` returns."""
+    return WinningFormulation(_JOINT2, _JOINT2_ARCH)
 
 
 def gmix_formulation():
@@ -562,18 +690,11 @@ def particlegan_locked_shared():
     }
 
 
-_PARTICLEGAN_MODEL_FAMILIES = frozenset({
-    "gan", "mog", "ddgan", "ddgan_mog", "ae_gan", "vae_gan", "ae_ddgan",
-})
-
-
-def particlegan_get_recipe(name="gan", *, trainer=None, optimizer_dense_profile="auto", **overrides):
+def particlegan_get_recipe(name="gan", *, optimizer_dense_profile="auto", trainer=None, **overrides):
     """Upstream Recipe with the same shared dense policy as ConditionalParticleGAN.
 
-    Model-family calls without a trainer retain Unified v17 across the engine
-    upgrade. Callers can still request a trainer or a named preset explicitly.
-    Explicit default retains the original upstream solver; auto changes only the
-    dense profile where supported. Returned Recipe owns all optimizer builders.
+    Implicit product recipes retain Unified v17. Auto changes only the dense
+    profile where supported. Returned Recipe owns all optimizer builders.
     """
     from .weight_policy import require_no_weight_ema
     decay = overrides.get("ema_decay")
@@ -585,23 +706,23 @@ def particlegan_get_recipe(name="gan", *, trainer=None, optimizer_dense_profile=
     from .engine import DEFAULT_PRESET
     from .optimizer_policy import configure_dense_profile
 
-    if trainer is None and name in _PARTICLEGAN_MODEL_FAMILIES:
+    if trainer is None and name in ("gan", "mog", "ddgan", "ddgan_mog", "ae_gan", "vae_gan", "ae_ddgan"):
         trainer = DEFAULT_PRESET
     recipe, _ = configure_dense_profile(get_recipe(name, trainer=trainer, **overrides), optimizer_dense_profile)
     return recipe
 
 
 # ---------------------------------------------------------------------------
-# Current winner. The leaderboard lane crowned the joint pair critic on
-# 2026-12-08 (RECIPE.md "THE DEFAULT": single-pass joint + soft-min,
-# P-v7 0.1033; softmin-memvis P-v8 for memory fields). This supersedes the
-# provisional gmix overlay, which remains available as
-# ``gmix_formulation()`` for legacy checkpoints. The export's ``.id``
+# Current winner: joint2 / joint-memvis on a shared-net rank-16 generator
+# (leaderboard handoff 2026-12-09, settled under ParticleGAN 0.17.0). It
+# supersedes the soft-min joint stamp (``joint_softmin_formulation()``)
+# and the provisional gmix overlay (``gmix_formulation()``); both remain
+# available for their legacy checkpoints. The export's ``.id``
 # must equal CURRENT_FORMULATION_ID, and its parameters must not restate
 # architecture keys. Products keep calling ``winning_formulation()``.
 # ---------------------------------------------------------------------------
-CURRENT_FORMULATION_ID = JOINT_1600_FORMULATION_ID
-CURRENT_FORMULATION = particle_joint_1600_v1
+CURRENT_FORMULATION_ID = JOINT2_FORMULATION_ID
+CURRENT_FORMULATION = particle_joint2_r16_v1
 CURRENT_FORMULATION_PROVISIONAL = False
 
 _OVERLAY = CURRENT_FORMULATION()

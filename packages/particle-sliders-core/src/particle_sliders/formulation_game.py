@@ -3,7 +3,7 @@
 Products project model residuals into adapter_rank features and call
 ``FormulationGame.step``. They do not reimplement D/G/VIC/optimizer wiring.
 
-This is the shared product runner (paired-error + particle VIC on gmix).
+This runner uses the stamp for the paired-error critic and particle VIC.
 ``EndpointGame`` remains the bipolar teacher/predict path for locked_shared /
 Music Arm B style endpoints. Distillation stays in ``fit_routed_down``.
 """
