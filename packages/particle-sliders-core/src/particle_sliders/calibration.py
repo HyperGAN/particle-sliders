@@ -199,7 +199,12 @@ def read_record(path, key=None):
 
 
 def load_calibration(path, key=None, *, warn=True):
-    """Read the serving calibration straight from a safetensors artifact."""
+    """Read the serving calibration straight from a safetensors artifact.
+
+    An artifact with no ``key`` record at all (a bare adapter) is uncalibrated.
+    """
+    if key is not None and key not in (read_header(path).get("__metadata__") or {}):
+        return read_calibration({}, source=Path(path).name, warn=warn)
     _, record = read_record(path, key)
     return read_calibration(record, source=Path(path).name, warn=warn)
 

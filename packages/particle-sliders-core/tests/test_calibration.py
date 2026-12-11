@@ -108,6 +108,14 @@ def test_stamp_changes_metadata_only(tmp_path):
         cal.stamp(source, out, kvothe_fields())
 
 
+def test_bare_adapter_without_the_record_is_uncalibrated(tmp_path):
+    source = tmp_path / "adapter.safetensors"
+    write_safetensors(source, {"format": "qualified"})
+    with pytest.warns(cal.UncalibratedWarning):
+        found = cal.load_calibration(source, "text_vibe")
+    assert not found.calibrated and found.dose(2.0) == 2.0
+
+
 def test_stamp_refuses_ambiguous_metadata(tmp_path):
     source = tmp_path / "two.safetensors"
     write_safetensors(source, {"text_vibe": "{}", "anima": "{}"})
