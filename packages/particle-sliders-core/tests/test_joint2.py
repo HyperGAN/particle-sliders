@@ -258,6 +258,61 @@ def test_invalid_federated_snapshot_cannot_partially_mutate_the_game():
     assert game.completed_steps == 0
 
 
+def test_hypergan_loopback_merge_reaches_raw_and_resumes_with_native_full():
+    from concurrent.futures import ThreadPoolExecutor
+    import json
+    import time
+
+    from hypergan.federated import EmbeddedMaster, EmbeddedWorker
+    from test_conditional_engine import equal
+
+    owner, _ = fixture()
+    auxiliary, _ = fixture()
+    options = dict(contract=json.dumps(owner.signature, sort_keys=True), token="local-joint2-test-secret")
+    with ThreadPoolExecutor(max_workers=1) as pool, EmbeddedMaster(owner.federated_parameters(), **options) as master:
+        with EmbeddedWorker(auxiliary.federated_parameters(), allocation_id="worker-a",
+                            master_uri=master.uri, **options) as worker:
+            start = auxiliary.federated_snapshot()
+            auxiliary.step()
+            auxiliary.step()
+            end = auxiliary.federated_snapshot()
+            request = pool.submit(worker.sync, local_steps=2)
+            owner.step()
+            native = owner.federated_snapshot()
+            local = owner.state_dict()
+            deadline = time.monotonic() + 10
+            while not master.status()["queue_depth"]:
+                if request.done():
+                    pytest.fail(f"worker returned before merge: {request.result()}")
+                assert time.monotonic() < deadline, master.status()
+                time.sleep(.005)
+            event, = master.advance(step=owner.completed_steps)
+            assert request.result(timeout=10)["sync_id"] == event["sync_id"]
+            assert event["merge_status"] == "merged" and event["credited_steps"] == 2
+            assert owner.completed_steps == 1 and auxiliary.completed_steps == 2
+            synced = auxiliary.federated_snapshot()
+            for name, value in owner.federated_parameters().items():
+                # One fresh worker round gets HyperGAN's default 0.5 outer rate.
+                torch.testing.assert_close(value, native[name] + .5 * (end[name] - start[name]))
+                assert torch.equal(value, synced[name])
+            assert not torch.equal(native["network.particles"], owner.prior.z)
+            full = owner.state_dict()
+            for key in ("opt_g", "opt_d", "model_cpu_rng", "streams", "exposures"):
+                equal(full[key], local[key])
+        federation = json.loads(json.dumps(master.state_dict()))
+    inference, _ = fixture()
+    inference.load_export_state_dict(owner.export_state_dict())
+    assert torch.equal(owner.evaluate(0), inference.evaluate(0))
+    restored, _ = fixture()
+    restored.load_state_dict(full)
+    with EmbeddedMaster(restored.federated_parameters(), step=restored.completed_steps,
+                        checkpoint=federation, **options) as resumed:
+        assert resumed.status()["effective_steps"] == 3
+        assert restored.prior.z is restored.network.particles
+        assert owner.step() == restored.step()
+        assert resumed.advance(step=restored.completed_steps) == []
+
+
 def test_profile_rejects_a_different_noise_law_or_preset():
     with pytest.raises(ValueError, match="sigma"):
         fixture(sigma=0.25)

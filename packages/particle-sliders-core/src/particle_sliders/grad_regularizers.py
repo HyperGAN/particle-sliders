@@ -23,8 +23,11 @@ def _unsupported(option):
 
 
 def finite_difference_norm(critic, x, eps):
-    """The historical API is unavailable on the supported training backend."""
-    raise _unsupported("finite_difference_norm")
+    """Delegate only when the active backend offers the historical kernel."""
+    try:
+        return backend.finite_difference_norm(critic, x, eps)
+    except NotImplementedError as error:
+        raise _unsupported("finite_difference_norm") from error
 
 
 class GradientPenalty(backend.gradient_penalty_base()):
