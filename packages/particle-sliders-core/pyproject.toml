@@ -12,12 +12,12 @@ requires-python = ">=3.11"
 license = {file = "LICENSE"}
 dependencies = [
     "torch>=2.13,<3",
-    "hypergan[components] @ git+https://github.com/HyperGAN/HyperGAN.git@346897404683a484672673f61eff10f50dd3eb7e",
+    "hypergan[components] @ git+https://github.com/HyperGAN/HyperGAN.git@aff4479fc6d3872ba1a658b68057027ac18488c0",
     "particle-slider-merging @ git+https://github.com/HyperGAN/particle-sliders.git@70d98a31177c440e23497ae988e235cc502def20#subdirectory=packages/particle-slider-merging",
 ]
 
 [project.optional-dependencies]
-joint2 = ["hypergan[joint2] @ git+https://github.com/HyperGAN/HyperGAN.git@346897404683a484672673f61eff10f50dd3eb7e"]
+joint2 = ["hypergan[joint2] @ git+https://github.com/HyperGAN/HyperGAN.git@aff4479fc6d3872ba1a658b68057027ac18488c0"]
 test = ["pytest>=8", "setuptools>=84.2.1", "safetensors>=0.4,<1", "pillow>=13.0.0"]
 serialization = ["safetensors>=0.4,<1"]
 hndl = ["hndl==0.8.2; python_version >= '3.11' and python_version < '3.15'"]
