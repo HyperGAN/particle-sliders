@@ -1,0 +1,148 @@
+{
+  "body_version": null,
+  "command": "cd /tmp/ps411-r1/wmain && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R1/research/toys/R1 R1_METRICS=/tmp/ps411-r1/run/385-main-repeat.metrics nice -n 10 timeout 1800 /tmp/ps411-r1/main/bin/python -m pytest -q -s packages/particle-sliders-core/tests/test_joint_confidence_allocation.py -p no:cacheprovider -p replay_observer --junitxml=/tmp/ps411-r1/run/385.xml",
+  "env": {
+    "core": "0.15.5",
+    "device": "cpu",
+    "head_pin": "0.9.5",
+    "host": "pop-os",
+    "particlegan": "0.12.0",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "exit_code": 0,
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 7
+  },
+  "kind": "main",
+  "log_sha256": "5f192380ee5224bf4085c823a4dffe4984953d72a4b2c8b10d7a97fc803d3847",
+  "log_tail": ".......\n7 passed in 17.16s",
+  "metrics": {
+    "B05_bal/joint": [
+      0.34615384615384615,
+      0.34615384615384615,
+      0.38461538461538464,
+      0.5192307692307693,
+      0.5192307692307693,
+      0.40384615384615385,
+      0.4423076923076923,
+      0.5769230769230769
+    ],
+    "B05_coll/joint": [
+      0.34615384615384615,
+      0.3269230769230769,
+      0.4230769230769231,
+      0.5192307692307693,
+      0.4423076923076923,
+      0.5384615384615384,
+      0.5192307692307693,
+      0.6923076923076923
+    ],
+    "B05_fb/joint": [
+      0.36538461538461536,
+      0.40384615384615385,
+      0.40384615384615385,
+      0.3269230769230769,
+      0.5769230769230769,
+      0.38461538461538464,
+      0.5192307692307693,
+      0.5
+    ],
+    "B10_bal/joint": [
+      0.11538461538461539,
+      0.21153846153846154,
+      0.28846153846153844,
+      0.38461538461538464,
+      0.40384615384615385,
+      0.3269230769230769,
+      0.3269230769230769,
+      0.40384615384615385
+    ],
+    "B10_coll/joint": [
+      0.25,
+      0.25,
+      0.36538461538461536,
+      0.34615384615384615,
+      0.34615384615384615,
+      0.3076923076923077,
+      0.3269230769230769,
+      0.46153846153846156
+    ],
+    "B10_fb/joint": [
+      0.34615384615384615,
+      0.28846153846153844,
+      0.34615384615384615,
+      0.2692307692307692,
+      0.3076923076923077,
+      0.34615384615384615,
+      0.38461538461538464,
+      0.34615384615384615
+    ],
+    "B15_bal/joint": [
+      0.07692307692307693,
+      0.09615384615384616,
+      0.25,
+      0.21153846153846154,
+      0.1346153846153846,
+      0.17307692307692307,
+      0.09615384615384616,
+      0.3076923076923077
+    ],
+    "B15_coll/joint": [
+      0.019230769230769232,
+      0.1346153846153846,
+      0.15384615384615385,
+      0.21153846153846154,
+      0.3269230769230769,
+      0.057692307692307696,
+      0.1346153846153846,
+      0.17307692307692307
+    ],
+    "B15_fb/joint": [
+      0.09615384615384616,
+      0.09615384615384616,
+      0.23076923076923078,
+      0.17307692307692307,
+      0.11538461538461539,
+      0.2692307692307692,
+      0.19230769230769232,
+      0.23076923076923078
+    ]
+  },
+  "metrics_layout": "Each array is in observed_seeds order. Slash-separated keys address the historical return object; tuple indices follow the pinned source.",
+  "observations_sha256": "b3f940c7a7d4410945150d99c962f712168734f174a4514a0b505caea3f09214",
+  "observed_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "observer_sha256": "dcb2710e822882e397cb91376712339e086185614609f054f907ffc1b88af026",
+  "pr": 385,
+  "pr_head_sha": "7ee365994cd366ef04e060c31ee97a06420e1c02",
+  "pytest_seconds": 17.16,
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "run": "main-repeat",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "source_sha256": "53a03c0c90a1d9ec2856b9cf163d925708cedbd6c9f6ae50000eefdd5b998b61",
+  "started_at": "2026-12-01T16:56:24.850952+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_joint_confidence_allocation.py",
+  "wall_seconds": 21.156,
+  "workstream": "R1"
+}

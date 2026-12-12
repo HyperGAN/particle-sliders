@@ -1,0 +1,37 @@
+{
+  "workstream": "W1",
+  "pr": 220,
+  "kind": "head",
+  "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/env-head-220/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-head-220/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/220-head-tmp --junitxml=/tmp/pr411-w1/220-head.xml packages/particle-sliders-core/tests/test_discourse_complementary_correction.py",
+  "repo_sha": "9ee331cf9c6f2813cd111c2ff570c6182a5e98aa",
+  "pr_head_sha": "9ee331cf9c6f2813cd111c2ff570c6182a5e98aa",
+  "test_file": "packages/particle-sliders-core/tests/test_discourse_complementary_correction.py",
+  "env": {
+    "python": "3.11.17",
+    "host": "pop-os",
+    "device": "cpu",
+    "core_file": "/tmp/pr411-w1/head-220/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.1-py3-none-any/particle_sliders/__init__.py",
+    "venv": "/tmp/pr411-w1/env-head-220",
+    "torch": "2.14.1+cu130",
+    "pytest": "9.1.1",
+    "particlegan": "0.11.0",
+    "peft": "0.17.1",
+    "setuptools": "84.2.1",
+    "particle-slider-merging": "0.2.0"
+  },
+  "seeds": [],
+  "exit_code": 0,
+  "wall_seconds": 28.25,
+  "junit": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "failed_nodeids": []
+  },
+  "log_sha256": "2da21e660d06e16de3bc940787f080bdf0032d69d662f98c8cf535a6a8df4058",
+  "log_tail": "..                                                                       [100%]\n2 passed in 20.45s",
+  "started_at": "2026-12-01T16:23:27Z"
+}

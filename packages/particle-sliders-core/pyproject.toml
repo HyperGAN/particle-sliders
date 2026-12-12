@@ -5,18 +5,19 @@ backend-path = ["."]
 
 [project]
 name = "particle-sliders-core"
-version = "0.17.0"
-description = "Model-independent ParticleGAN slider lifecycle and shared tuning contracts"
+version = "0.18.0"
+description = "Model-independent slider lifecycle and shared training contracts for HyperGAN"
 readme = "SHARED-CORE-BOUNDARY.md"
 requires-python = ">=3.11"
 license = {file = "LICENSE"}
 dependencies = [
     "torch>=2.13,<3",
-    "particlegan>=0.17.0",
+    "hypergan[components] @ git+https://github.com/HyperGAN/HyperGAN.git@ea6e227fbe63b26b0129390d2589ea6ab1316ee7",
     "particle-slider-merging @ git+https://github.com/HyperGAN/particle-sliders.git@70d98a31177c440e23497ae988e235cc502def20#subdirectory=packages/particle-slider-merging",
 ]
 
 [project.optional-dependencies]
+joint2 = ["cryptography>=42", "hypergan[train] @ git+https://github.com/HyperGAN/HyperGAN.git@ea6e227fbe63b26b0129390d2589ea6ab1316ee7"]
 test = ["pytest>=8", "setuptools>=84.2.1", "safetensors>=0.4,<1", "pillow>=13.0.0"]
 serialization = ["safetensors>=0.4,<1"]
 hndl = ["hndl==0.8.2; python_version >= '3.11' and python_version < '3.15'"]

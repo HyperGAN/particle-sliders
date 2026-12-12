@@ -1,0 +1,41 @@
+{
+  "command": "env R7_SOURCE=/tmp/pr411-r7/main/packages/particle-sliders-core/tests/test_fisher_noise_inverse_distillation.py R7_MISSING_SEEDS=4 R7_PR=241 CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 /tmp/pr411-r7/env-main/bin/python -m pytest -q -s -p no:cacheprovider /ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7/trace_unreached.py --junitxml=/tmp/pr411-r7/241-extra-False.xml",
+  "env": {
+    "core": "0.15.5",
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particlegan": "0.12.0",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "exit_code": 0,
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "kind": "main",
+  "log_sha256": "d5b805bac6112a7b63ddbe013e1c9166aaf4b0efd17b9d6a520fc43de4ebe5d5",
+  "log_tail": "R7_METRIC {\"hard_best_100\": 0.8022641744905712, \"seed\": 4, \"soft_cos_200\": 0.9993394234320067}\n.\n1 passed in 10.52s",
+  "metrics": {
+    "hard_best_100": [
+      0.8022641744905712
+    ],
+    "soft_cos_200": [
+      0.9993394234320067
+    ]
+  },
+  "notes": "Read the unmodified original numerical arm for scalar values absent after a five-seed assertion abort. Does not change the failed five-seed verdict.",
+  "pr": 241,
+  "pr_head_sha": "bc5446a8cdfde3d1ee35e9e583babac458564a61",
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "seeds": [
+    4
+  ],
+  "started_at": "2026-12-01T15:56:11+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_fisher_noise_inverse_distillation.py",
+  "wall_seconds": 16.51,
+  "workstream": "R7"
+}

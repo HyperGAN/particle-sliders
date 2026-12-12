@@ -1,4 +1,4 @@
-"""Exercise released unified_v17 probe selection above 8192 values per row."""
+"""Exercise released unified_v20 probe selection above 8192 values per row."""
 from importlib.metadata import version
 
 import pytest
@@ -18,8 +18,8 @@ class ShapeBackend(Backend):
 
 @pytest.fixture(autouse=True)
 def released_profile():
-    if version('particlegan') != '0.17.0':
-        pytest.skip('Anima V2 uses the release 0.17.0 penalty')
+    if version('particlegan') != '0.18.0':
+        pytest.skip('Anima V2 uses the release 0.18.0 penalty')
     previous = torch.get_num_threads()
     try:
         torch.set_num_threads(1)

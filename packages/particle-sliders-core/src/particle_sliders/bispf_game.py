@@ -11,7 +11,7 @@ import math
 
 import torch
 from torch import nn
-from particlegan import get_recipe
+from hypergan.backend import recipe as get_recipe
 
 from ._training import (preserve_parameter_flags, require_connected_response,
                         guard_training_update, require_healthy_update, clear_update_failure)

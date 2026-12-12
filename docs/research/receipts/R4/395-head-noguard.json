@@ -1,0 +1,130 @@
+{
+  "workstream": "R4",
+  "pr": 395,
+  "kind": "head",
+  "command": "cd /tmp/r4-411/trees/head && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R4/docs/research/receipts/R4 R4_PR=395 nice -n 10 timeout 1800 /tmp/r4-411/env/0.9.5/bin/python -m pytest -q -s -p no:cacheprovider -p read_r4_metrics packages/particle-sliders-core/tests/test_stitch_profile_prices_relearn_clock.py --junitxml=/tmp/r4-411/logs/395-head-noguard.xml",
+  "repo_sha": "2c19b9526a157c6a9dd15528a3d8d3bd63ca11a2",
+  "pr_head_sha": "2c19b9526a157c6a9dd15528a3d8d3bd63ca11a2",
+  "test_file": "packages/particle-sliders-core/tests/test_stitch_profile_prices_relearn_clock.py",
+  "env": {
+    "particlegan": "0.9.5",
+    "torch": "2.14.1+cu130",
+    "numpy": "1.26.4",
+    "pytest": "9.1.1",
+    "particle-sliders-core": "0.14.2",
+    "python": "3.11.17",
+    "host": "pop-os",
+    "device": "cpu",
+    "head_pin": "0.9.5",
+    "pr_body_particlegan": null,
+    "main_pin": "0.12.0"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "exit_code": 0,
+  "wall_seconds": 161.118,
+  "junit": {
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "area": [
+      [
+        0.0,
+        0.18725819023330606,
+        0.327980078775868,
+        0.8290235873739772
+      ],
+      [
+        0.0,
+        0.1695748845452363,
+        0.37380214225021485,
+        0.8709394631533565
+      ],
+      [
+        0.0,
+        0.17567623254314502,
+        0.35866728377857304,
+        0.7960347737558994
+      ],
+      [
+        0.0,
+        0.12257486318175535,
+        0.27958842698217373,
+        0.866907033785446
+      ],
+      [
+        0.0,
+        0.16635132801297137,
+        0.4179778507258767,
+        0.9287974257678386
+      ]
+    ],
+    "clocks": [
+      [
+        433,
+        197,
+        38,
+        10
+      ],
+      [
+        182,
+        68,
+        21,
+        10
+      ],
+      [
+        128,
+        32,
+        12,
+        5
+      ],
+      [
+        269,
+        154,
+        51,
+        9
+      ],
+      [
+        160,
+        66,
+        12,
+        8
+      ]
+    ],
+    "short_area": [
+      0.4300691230173618,
+      0.4620374029058908,
+      0.575458032445285,
+      0.4672522858408171,
+      0.6153091246579708
+    ],
+    "short_clock": [
+      198,
+      159,
+      26,
+      256,
+      45
+    ],
+    "spearman": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+    ]
+  },
+  "log_sha256": "d746e1607f63a622ae4cf65216936eb7fe13967ccc94a96937580eab8583ebd7",
+  "log_tail": "\n5 passed in 156.78s (0:02:36)",
+  "started_at": "2026-12-01T16:41:42Z",
+  "test_sha256": "d827828ab2c1b6608fea6ff5b7a5fe177533187cb4f439d9f27de0d26b3e25e7",
+  "guard_removed": true,
+  "notes": "Only the unused _empf_recipe body was replaced by return None. Removed lines:\n    if get_recipe is None:\n        pytest.skip(\"installed particlegan has no recipe API\")\n    try:\n        recipe = get_recipe(\"empf\", loss=\"relativistic\")\n    except Exception:\n        pytest.skip(\"installed particlegan has no empf recipe\")\n    if getattr(recipe, \"effective_critic_formulation\", None) != \"empf\":\n        pytest.skip(\"installed particlegan default recipe is not empf\")\n    return recipe\n"
+}

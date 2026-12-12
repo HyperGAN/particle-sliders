@@ -1,0 +1,41 @@
+{
+  "workstream": "A2",
+  "pr": null,
+  "pr_head_sha": null,
+  "test_file": null,
+  "kind": "retained",
+  "command": "python -B research/goal-A2/feasibility.py /mnt/nvme/qualification/models/ltx25-4791a1100e0cf97f7ed5c55c12dd71dce13f9dd3-native /mnt/nvme/sliders/experiments/empf-all-inventory-lr8-20261117/ltx25_stock_PG0101_native_neighbor_worker_v1.py",
+  "working_directory": "/home/mikkel/goal-clones/A2/ltx25-particle-sliders",
+  "repo_sha": "c56e046e7a5b3f7b604a39b90883e97bddd0002c",
+  "product_repo": "HyperGAN/ltx25-particle-sliders",
+  "product_commit": "f893552067e8ba811e5dbc01137c2eecf5b7cd0c",
+  "core_commit": "ec1161f5d74481be3540cb0dfa63d0e8f8b54e90",
+  "particlegan": "0.11.1",
+  "started_at": "2026-12-01T15:36:35.014384+00:00",
+  "wall_seconds": 0.162,
+  "exit_code": 0,
+  "env": {
+    "host": "pop-os",
+    "device": "cpu"
+  },
+  "seeds": [],
+  "junit": null,
+  "log_sha256": "8d22b199e8bc521937a73fccda719023f31fa30ac248949fab0e150a9f4286de",
+  "log_tail": [
+    "{\"historical_runner_enforces_pg0101\": true, \"historical_runner_sha256\": \"9d571f1eb64326c3a9e1bb2c9ac374624b25b0fea5a5c90d276a94d096dd56d3\", \"historical_runner_supplies_owner\": true, \"historical_runner_targets_native95\": true, \"listed\": 32, \"listed_file_bytes\": 70924396798, \"lock_sha256\": \"4c6f5bac01e929f4b918393bb9208f3634fb61811eb9e89874f3c49c1c4c5cfb\", \"missing_or_wrong_size\": [], \"model\": \"Lightricks/LTX-2.5-Diffusers\", \"revision\": \"4791a1100e0cf97f7ed5c55c12dd71dce13f9dd3\", \"weight_bytes_rehashed\": false}"
+  ],
+  "notes": "File count and sizes against the authenticated retained lock. The host runner inspected binds the historical PG release and native95. Its previous lease is closed.",
+  "metrics": {
+    "historical_runner_enforces_pg0101": true,
+    "historical_runner_sha256": "9d571f1eb64326c3a9e1bb2c9ac374624b25b0fea5a5c90d276a94d096dd56d3",
+    "historical_runner_supplies_owner": true,
+    "historical_runner_targets_native95": true,
+    "listed": 32,
+    "listed_file_bytes": 70924396798,
+    "lock_sha256": "4c6f5bac01e929f4b918393bb9208f3634fb61811eb9e89874f3c49c1c4c5cfb",
+    "missing_or_wrong_size": [],
+    "model": "Lightricks/LTX-2.5-Diffusers",
+    "revision": "4791a1100e0cf97f7ed5c55c12dd71dce13f9dd3",
+    "weight_bytes_rehashed": false
+  }
+}

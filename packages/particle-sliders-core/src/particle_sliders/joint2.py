@@ -1,7 +1,8 @@
 """The winning slider for native hosts: shared-net rank-16 generator, joint2 critic.
 
 Stamp ``particle-joint2-r16-v1`` (leaderboard handoff 2026-12-09, settled
-under ParticleGAN 0.17.0 with ``unified_v17`` pinned explicitly). This is
+under ParticleGAN 0.17.0 with ``unified_v17``). Fresh training now uses
+ParticleGAN 0.18.0 and ``unified_v20``. This is
 the native-host counterpart of ``formulation.winning_formulation()`` and
 replaces the ``anima_v2`` cycle28 + ``PairedFormCritic`` profile for new
 training. ``anima_v2`` stays importable so its archived RAWs keep loading.
@@ -37,14 +38,12 @@ import torch
 from torch import nn
 
 from .anima_v2 import pair_condition, _channel_index  # noqa: F401  (shared packing law)
+from ._release import DEFAULT_PRESET as PRESET, PG_SOURCE_PROFILE, PG_VERSION, raw_preset
 from .reference import joint_encoder, mlp
 
 
 PROFILE = "particle-joint2-r16-v1"
-PRESET = "unified_v17"
-PG_VERSION = "0.17.0"
-PG_SOURCE_PROFILE = "release-0.17.0"
-PG_RAW_VERSIONS = (PG_VERSION,)
+PG_RAW_VERSIONS = ("0.17.0", PG_VERSION)
 GENERATOR = "shared-net"
 PLAIN_FORM = "joint2"
 MEMORY_FORM = "joint-memvis"
@@ -61,7 +60,7 @@ RESPONSE_SCALE = 1.
 _INIT_POLICY = "joint2-fresh-downU-sqrt5-bankR2std1-otherKEEP-v1"
 
 
-def geometry(form=PLAIN_FORM):
+def geometry(form=PLAIN_FORM, *, pg_version=PG_VERSION):
     """The transferable native recipe. Projection names belong to the host."""
     if form not in (PLAIN_FORM, MEMORY_FORM):
         raise ValueError(f"Unknown joint critic form {form!r}")
@@ -72,7 +71,8 @@ def geometry(form=PLAIN_FORM):
                 hidden_layers=CRITIC_DEPTH, per_position=True, pooling="mean",
                 antisymmetric=form == PLAIN_FORM, spectral_norm="fixed-stateless",
                 condition="target-neutral", coordinates="absolute", score_bound=0,
-                preset=PRESET, sigma=SIGMA, response_scale=RESPONSE_SCALE, weights="RAW",
+                preset=raw_preset(pg_version, PG_RAW_VERSIONS), sigma=SIGMA,
+                response_scale=RESPONSE_SCALE, weights="RAW",
                 ema_decay=None, objective="adversarial", training_pool="original-backbone-states")
 
 
@@ -233,7 +233,6 @@ def initialize_fresh(adapter, critic, *, seed, cohort_id, source_identity, parti
     Same laws as the cycle28 profile: bank R2Normal(0, 1), downs
     Uniform(+-1/sqrt(in)), every other tensor keeps its seeded constructor.
     """
-    from particlegan import init as pg_init
     from .initialization import ComponentInitialization, initialize_fresh_components
     if type(seed) is not int or not 0 <= seed < 2**63:
         raise ValueError("Expected a nonnegative training seed below 2**63")
@@ -263,12 +262,12 @@ def initialize_fresh(adapter, critic, *, seed, cohort_id, source_identity, parti
             names[alias] = path
             seeds[alias] = int.from_bytes(hashlib.sha256(f"{_INIT_POLICY}:{seed}:{path}".encode()).digest()[:8], "big") % 2**63
             if parameter is particles:
-                distributions[alias] = pg_init.R2Normal(0., 1.)
+                distributions[alias] = ("r2_normal", 0., 1.)
             elif id(parameter) in downs:
                 bound = 1 / math.sqrt(downs[id(parameter)])
-                distributions[alias] = pg_init.Uniform(-bound, bound)
+                distributions[alias] = ("uniform", -bound, bound)
             else:
-                distributions[alias] = pg_init.KEEP
+                distributions[alias] = "keep"
     detail = initialize_fresh_components(
         {"trainables": ComponentInitialization(holder, "deterministic_orthogonal", seeds, distributions)},
         cohort_id=cohort_id, source_identity=source_identity, completed_steps=completed_steps,

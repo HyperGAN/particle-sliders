@@ -1,0 +1,140 @@
+{
+  "workstream": "A2",
+  "pr": null,
+  "pr_head_sha": null,
+  "test_file": null,
+  "kind": "retained",
+  "command": "nice -n 10 python -B docs/research/receipts/A2/owner_inventory.py",
+  "working_directory": "/ml2/particlesliders-working/pr411-goals/A2",
+  "repo_sha": "bef8738dc1240132dff33f3750e9275ec2587714",
+  "product_repo": "HyperGAN/ltx25-particle-sliders",
+  "product_commit": "f893552067e8ba811e5dbc01137c2eecf5b7cd0c",
+  "core_commit": "ec1161f5d74481be3540cb0dfa63d0e8f8b54e90",
+  "particlegan": "0.11.1",
+  "started_at": "2026-12-01T15:51:04.977104+00:00",
+  "wall_seconds": 50.885,
+  "exit_code": 0,
+  "env": {
+    "host": "pop-os",
+    "device": "cpu"
+  },
+  "seeds": [],
+  "junit": null,
+  "log_sha256": "6b702334b492b726986f002054d73dd95bfaa6a76b8108bf7063516498f84bba",
+  "log_tail": [
+    "{\"constructors\": {\"6beeb2900eb92a948fe070fcba15223a7497ec728a1d94128c9e4988d07a64a3\": {\"copies\": 14, \"current_backend_literal\": false, \"example\": \"/ml2/particlesliders-working/lr-work/empf-retune8-all-20261117/ltx25-execution-storage/original-DiT48-mapped-PG0101-captured-teachers-v15/native-stock-PG0101-original-DiT48-example256-v6-12hour/render_at_quarter.py\", \"native95_reference\": false, \"pg0101_literal\": false, \"pg0111_literal\": false, \"test_file\": false}, \"7610c36202d02eb5b3d3ccf3ef4bfff2b51d6e196294db8f6eea0122bc1cfefa\": {\"copies\": 12, \"current_backend_literal\": false, \"example\": \"/ml2/particlesliders-working/lr-work/empf-retune8-all-20261117/ltx25-execution-storage/original-DiT48-mapped-PG0101-captured-teachers-v15/native-stock-PG0101-original-DiT48-example256-v6-12hour/quarter_train.py\", \"native95_reference\": true, \"pg0101_literal\": true, \"pg0111_literal\": false, \"test_file\": false}, \"8064e6cb2bfc09b268210f0875a93c11c5fd0e2bba486651123af69075d2a25c\": {\"copies\": 1, \"current_backend_literal\": false, \"example\": \"/ml2/particlesliders-working/lr-work/empf-retune8-all-20261117/ltx25-execution-storage/original-DiT48-mapped-PG0101-row19-official-scope-v16/qualification_entry_only.py\", \"native95_reference\": true, \"pg0101_literal\": false, \"pg0111_literal\": false, \"test_file\": false}, \"904f001eb7c8d45cf2be403de5400da51a881f86553af89bea1f4fe6585b5ce4\": {\"copies\": 10, \"current_backend_literal\": false, \"example\": \"/mnt/nvme/sliders/experiments/empf-all-inventory-lr8-20261117/ltx25/warm-sunset-RAW3-adaptive-heldout-20261121.34elyyy3/decode_matched_strength.py\", \"native95_reference\": false, \"pg0101_literal\": false, \"pg0111_literal\": false, \"test_file\": false}, \"9bdff2f21d3229f323585e9b35a86dc6c90c3902d6c25b6c3d38c96fe1742520\": {\"copies\": 2, \"current_backend_literal\": false, \"example\": \"/ml2/particlesliders-working/lr-work/empf-retune8-all-20261117/ltx25-execution-storage/original-DiT48-mapped-PG0110-captured-loader-binding-v14/native-stock-PG0110-original-DiT48-example256-v12/quarter_train.py\", \"native95_reference\": true, \"pg0101_literal\": false, \"pg0111_literal\": false, \"test_file\": false}, \"9c0809e29b812932c97dc405b685acad018faf0e1d0c41ffdbeadb3cb443b48b\": {\"copies\": 1, \"current_backend_literal\": false, \"example\": \"/mnt/nvme/sliders/experiments/empf-all-inventory-lr8-20261117/ltx25/stock-pg0101-offset-storage-v1/native_lr8_worker.py\", \"native95_reference\": true, \"pg0101_literal\": true, \"pg0111_literal\": false, \"test_file\": false}, \"9d571f1eb64326c3a9e1bb2c9ac374624b25b0fea5a5c90d276a94d096dd56d3\": {\"copies\": 1, \"current_backend_literal\": false, \"example\": \"/mnt/nvme/sliders/experiments/empf-all-inventory-lr8-20261117/ltx25_stock_PG0101_native_neighbor_worker_v1.py\", \"native95_reference\": true, \"pg0101_literal\": true, \"pg0111_literal\": false, \"test_file\": false}, \"a4663366694bfe36ff40a2ff24b5f24b88602e5fedc550ce2aca2a21597d4a55\": {\"copies\": 1, \"current_backend_literal\": false, \"example\": \"/ml2/particlesliders-working/lr-work/empf-retune8-all-20261117/ltx25-execution-storage/original-DiT48-mapped-PG0110-explicit-EMPF-half-generator-fit-ready-v12/native_lr8_worker.py\", \"native95_reference\": true, \"pg0101_literal\": false, \"pg0111_literal\": false, \"test_file\": false}, \"a557e502fc3662f9b168015969c5953801e6ae7e264b1efc9efd879745ad8a3f\": {\"copies\": 1, \"current_backend_literal\": false, \"example\": \"/mnt/nvme/sliders/experiments/empf-all-inventory-lr8-20261117/ltx25_stock_PG0101_native_readout_worker_v1.py\", \"native95_reference\": false, \"pg0101_literal\": false, \"pg0111_literal\": false, \"test_file\": false}, \"a6f406b3d744c2e11aaa3e70ebc7c64fc0bd4df9e9bdf2b51542b6a4e877bc8a\": {\"copies\": 1, \"current_backend_literal\": false, \"example\": \"/ml2/particlesliders-working/lr-work/empf-retune8-all-20261117/ltx25-execution-storage/original-DiT48-seed7-exact-FULL0-PG0101-g-half-v17/resume_original_eight.py\", \"native95_reference\": true, \"pg0101_literal\": true, \"pg0111_literal\": false, \"test_file\": false}, \"f5b3fbdc3d7554fba183d44cd53c0f7639c01eb7a7d87f24a60ae98d1a7126a5\": {\"copies\": 1, \"current_backend_literal\": false, \"example\": \"/ml2/particlesliders-working/lr-work/empf-retune8-all-20261117/ltx25-execution-storage/original-DiT48-seed7-exact-FULL0-layout-audit-g-half-v18/resume_original_eight_with_exact_field_layout.py\", \"native95_reference\": true, \"pg0101_literal\": true, \"pg0111_literal\": false, \"test_file\": false}}, \"scope\": \"Literal OwnedAdmission constructor in LTX-named Python paths importing the LTX execution package. Dynamic/injected or external launchers are outside this search.\", \"searched\": [\"/mnt/nvme/sliders/scripts\", \"/mnt/nvme/sliders/experiments\", \"/ml2/particlesliders-working/lr-work\", \"/ml2/particlesliders-working/strength-inventory-rollout-20261121\", \"/ml2/particlesliders-working/vibe-validation-20261117\", \"/home/mikkel/.local/bin\"]}"
+  ],
+  "notes": "Read-only source discovery in actual retained experiment and launch roots. Presence of a constructor does not confer a live grant; historical bindings examined separately. The scan has explicit scope, not a claim about every possible host path.",
+  "metrics": {
+    "constructors": {
+      "6beeb2900eb92a948fe070fcba15223a7497ec728a1d94128c9e4988d07a64a3": {
+        "copies": 14,
+        "current_backend_literal": false,
+        "example": "/ml2/particlesliders-working/lr-work/empf-retune8-all-20261117/ltx25-execution-storage/original-DiT48-mapped-PG0101-captured-teachers-v15/native-stock-PG0101-original-DiT48-example256-v6-12hour/render_at_quarter.py",
+        "native95_reference": false,
+        "pg0101_literal": false,
+        "pg0111_literal": false,
+        "test_file": false
+      },
+      "7610c36202d02eb5b3d3ccf3ef4bfff2b51d6e196294db8f6eea0122bc1cfefa": {
+        "copies": 12,
+        "current_backend_literal": false,
+        "example": "/ml2/particlesliders-working/lr-work/empf-retune8-all-20261117/ltx25-execution-storage/original-DiT48-mapped-PG0101-captured-teachers-v15/native-stock-PG0101-original-DiT48-example256-v6-12hour/quarter_train.py",
+        "native95_reference": true,
+        "pg0101_literal": true,
+        "pg0111_literal": false,
+        "test_file": false
+      },
+      "8064e6cb2bfc09b268210f0875a93c11c5fd0e2bba486651123af69075d2a25c": {
+        "copies": 1,
+        "current_backend_literal": false,
+        "example": "/ml2/particlesliders-working/lr-work/empf-retune8-all-20261117/ltx25-execution-storage/original-DiT48-mapped-PG0101-row19-official-scope-v16/qualification_entry_only.py",
+        "native95_reference": true,
+        "pg0101_literal": false,
+        "pg0111_literal": false,
+        "test_file": false
+      },
+      "904f001eb7c8d45cf2be403de5400da51a881f86553af89bea1f4fe6585b5ce4": {
+        "copies": 10,
+        "current_backend_literal": false,
+        "example": "/mnt/nvme/sliders/experiments/empf-all-inventory-lr8-20261117/ltx25/warm-sunset-RAW3-adaptive-heldout-20261121.34elyyy3/decode_matched_strength.py",
+        "native95_reference": false,
+        "pg0101_literal": false,
+        "pg0111_literal": false,
+        "test_file": false
+      },
+      "9bdff2f21d3229f323585e9b35a86dc6c90c3902d6c25b6c3d38c96fe1742520": {
+        "copies": 2,
+        "current_backend_literal": false,
+        "example": "/ml2/particlesliders-working/lr-work/empf-retune8-all-20261117/ltx25-execution-storage/original-DiT48-mapped-PG0110-captured-loader-binding-v14/native-stock-PG0110-original-DiT48-example256-v12/quarter_train.py",
+        "native95_reference": true,
+        "pg0101_literal": false,
+        "pg0111_literal": false,
+        "test_file": false
+      },
+      "9c0809e29b812932c97dc405b685acad018faf0e1d0c41ffdbeadb3cb443b48b": {
+        "copies": 1,
+        "current_backend_literal": false,
+        "example": "/mnt/nvme/sliders/experiments/empf-all-inventory-lr8-20261117/ltx25/stock-pg0101-offset-storage-v1/native_lr8_worker.py",
+        "native95_reference": true,
+        "pg0101_literal": true,
+        "pg0111_literal": false,
+        "test_file": false
+      },
+      "9d571f1eb64326c3a9e1bb2c9ac374624b25b0fea5a5c90d276a94d096dd56d3": {
+        "copies": 1,
+        "current_backend_literal": false,
+        "example": "/mnt/nvme/sliders/experiments/empf-all-inventory-lr8-20261117/ltx25_stock_PG0101_native_neighbor_worker_v1.py",
+        "native95_reference": true,
+        "pg0101_literal": true,
+        "pg0111_literal": false,
+        "test_file": false
+      },
+      "a4663366694bfe36ff40a2ff24b5f24b88602e5fedc550ce2aca2a21597d4a55": {
+        "copies": 1,
+        "current_backend_literal": false,
+        "example": "/ml2/particlesliders-working/lr-work/empf-retune8-all-20261117/ltx25-execution-storage/original-DiT48-mapped-PG0110-explicit-EMPF-half-generator-fit-ready-v12/native_lr8_worker.py",
+        "native95_reference": true,
+        "pg0101_literal": false,
+        "pg0111_literal": false,
+        "test_file": false
+      },
+      "a557e502fc3662f9b168015969c5953801e6ae7e264b1efc9efd879745ad8a3f": {
+        "copies": 1,
+        "current_backend_literal": false,
+        "example": "/mnt/nvme/sliders/experiments/empf-all-inventory-lr8-20261117/ltx25_stock_PG0101_native_readout_worker_v1.py",
+        "native95_reference": false,
+        "pg0101_literal": false,
+        "pg0111_literal": false,
+        "test_file": false
+      },
+      "a6f406b3d744c2e11aaa3e70ebc7c64fc0bd4df9e9bdf2b51542b6a4e877bc8a": {
+        "copies": 1,
+        "current_backend_literal": false,
+        "example": "/ml2/particlesliders-working/lr-work/empf-retune8-all-20261117/ltx25-execution-storage/original-DiT48-seed7-exact-FULL0-PG0101-g-half-v17/resume_original_eight.py",
+        "native95_reference": true,
+        "pg0101_literal": true,
+        "pg0111_literal": false,
+        "test_file": false
+      },
+      "f5b3fbdc3d7554fba183d44cd53c0f7639c01eb7a7d87f24a60ae98d1a7126a5": {
+        "copies": 1,
+        "current_backend_literal": false,
+        "example": "/ml2/particlesliders-working/lr-work/empf-retune8-all-20261117/ltx25-execution-storage/original-DiT48-seed7-exact-FULL0-layout-audit-g-half-v18/resume_original_eight_with_exact_field_layout.py",
+        "native95_reference": true,
+        "pg0101_literal": true,
+        "pg0111_literal": false,
+        "test_file": false
+      }
+    },
+    "scope": "Literal OwnedAdmission constructor in LTX-named Python paths importing the LTX execution package. Dynamic/injected or external launchers are outside this search.",
+    "searched": [
+      "/mnt/nvme/sliders/scripts",
+      "/mnt/nvme/sliders/experiments",
+      "/ml2/particlesliders-working/lr-work",
+      "/ml2/particlesliders-working/strength-inventory-rollout-20261121",
+      "/ml2/particlesliders-working/vibe-validation-20261117",
+      "/home/mikkel/.local/bin"
+    ]
+  }
+}

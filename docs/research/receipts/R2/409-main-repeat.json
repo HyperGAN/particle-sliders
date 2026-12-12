@@ -1,0 +1,775 @@
+{
+ "command": "cd /tmp/pr411-R2-work/main && env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R2/research/toys/R2 nice -n 10 timeout 1800 /tmp/pr411-R2-work/env-main/bin/python -m pytest -q -s packages/particle-sliders-core/tests/test_rar2_reliability_gated_rubrics.py -p no:cacheprovider -p replay_metrics --junitxml=/tmp/pr411-R2-work/409-main-repeat.xml --r2-metrics=/tmp/pr411-R2-work/409-main-repeat.metrics",
+ "env": {
+  "core": "0.15.5",
+  "device": "cpu",
+  "head_core_pin": "0.9.5",
+  "host": "pop-os",
+  "main_pin": "0.12.0",
+  "numpy": "1.26.4",
+  "particlegan": "0.12.0",
+  "pytest": "9.1.1",
+  "python": "3.11.17",
+  "reported_particlegan": "0.10.1",
+  "torch": "2.14.1+cu130"
+ },
+ "exit_code": 0,
+ "junit": {
+  "errors": 0,
+  "failures": 0,
+  "skipped": 0,
+  "tests": 6
+ },
+ "kind": "main",
+ "log_sha256": "0d0305c470d91e37a1308d8946c97e89ea38b9600760480331a79d6c1d1371da",
+ "log_tail": "......\n6 passed in 26.12s",
+ "metrics": {
+  "[\"_run_family\", [0, [\"good\", \"good\", \"good\", \"good\", \"unstable\", \"unstable\", \"unstable\", \"unstable\", \"flat\", \"flat\"]], {}]": {
+   "disc": {
+    "contrast": 0.27572683985502455,
+    "corr": 0.8961391558495072,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "unstable",
+     "unstable",
+     "unstable",
+     "unstable"
+    ],
+    "sel": 0.72,
+    "traitwin": 0.0
+   },
+   "oracle": {
+    "contrast": 0.5028225774969791,
+    "corr": 0.9959925232998588,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "rar2": {
+    "contrast": 0.5008386615493816,
+    "corr": 0.9958716053979542,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "stab": {
+    "contrast": 0.3400322251764761,
+    "corr": 0.993534806805763,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "flat",
+     "flat"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "ungated": {
+    "contrast": 0.22065042154847067,
+    "corr": 0.8773088332542585,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "unstable",
+     "unstable",
+     "unstable",
+     "unstable",
+     "flat",
+     "flat"
+    ],
+    "sel": 0.52,
+    "traitwin": 0.0
+   }
+  },
+  "[\"_run_family\", [0, [\"good\", \"good\", \"good\", \"good\", \"usp\", \"usp\", \"ssp\", \"flat\"]], {}]": {
+   "disc": {
+    "contrast": 0.4279517903246643,
+    "corr": 0.8606367740109973,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "usp",
+     "usp",
+     "ssp"
+    ],
+    "sel": 0.0,
+    "traitwin": 1.0
+   },
+   "oracle": {
+    "contrast": 0.5036769463611303,
+    "corr": 0.9964442568097615,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "rar2": {
+    "contrast": 0.3782235238441404,
+    "corr": 0.9795076334073094,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "ssp"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "stab": {
+    "contrast": 0.3138471133650319,
+    "corr": 0.9780673939455227,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "ssp",
+     "flat"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "ungated": {
+    "contrast": 0.37436991867693226,
+    "corr": 0.8595782085646034,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "usp",
+     "usp",
+     "ssp",
+     "flat"
+    ],
+    "sel": 0.0,
+    "traitwin": 1.0
+   }
+  },
+  "[\"_run_family\", [1, [\"good\", \"good\", \"good\", \"good\", \"unstable\", \"unstable\", \"unstable\", \"unstable\", \"flat\", \"flat\"]], {}]": {
+   "disc": {
+    "contrast": 0.26701502581186604,
+    "corr": 0.8825003275748057,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "unstable",
+     "unstable",
+     "unstable",
+     "unstable"
+    ],
+    "sel": 0.56,
+    "traitwin": 0.04
+   },
+   "oracle": {
+    "contrast": 0.4966384275188902,
+    "corr": 0.9956832931253067,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "rar2": {
+    "contrast": 0.49467711887343896,
+    "corr": 0.9958260151257121,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "stab": {
+    "contrast": 0.3342774779524697,
+    "corr": 0.9937652220857167,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "flat",
+     "flat"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "ungated": {
+    "contrast": 0.21524410093215607,
+    "corr": 0.8742630159254844,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "unstable",
+     "unstable",
+     "unstable",
+     "unstable",
+     "flat",
+     "flat"
+    ],
+    "sel": 0.52,
+    "traitwin": 0.04
+   }
+  },
+  "[\"_run_family\", [1, [\"good\", \"good\", \"good\", \"good\", \"usp\", \"usp\", \"ssp\", \"flat\"]], {}]": {
+   "disc": {
+    "contrast": 0.41533632950098737,
+    "corr": 0.8833312014977115,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "usp",
+     "usp",
+     "ssp"
+    ],
+    "sel": 0.0,
+    "traitwin": 1.0
+   },
+   "oracle": {
+    "contrast": 0.500225591659505,
+    "corr": 0.9956695739574515,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "rar2": {
+    "contrast": 0.37137545373517206,
+    "corr": 0.9805061438911697,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "ssp"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "stab": {
+    "contrast": 0.30158533409599136,
+    "corr": 0.9777877846492689,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "ssp",
+     "flat"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "ungated": {
+    "contrast": 0.35434075938511755,
+    "corr": 0.8814225806616133,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "usp",
+     "usp",
+     "ssp",
+     "flat"
+    ],
+    "sel": 0.0,
+    "traitwin": 1.0
+   }
+  },
+  "[\"_run_family\", [2, [\"good\", \"good\", \"good\", \"good\", \"unstable\", \"unstable\", \"unstable\", \"unstable\", \"flat\", \"flat\"]], {}]": {
+   "disc": {
+    "contrast": 0.2738801909495651,
+    "corr": 0.8889067522385271,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "unstable",
+     "unstable",
+     "unstable",
+     "unstable"
+    ],
+    "sel": 0.6,
+    "traitwin": 0.04
+   },
+   "oracle": {
+    "contrast": 0.5041161565925244,
+    "corr": 0.9959149608850102,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "rar2": {
+    "contrast": 0.49976668871949875,
+    "corr": 0.9957485778883591,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "stab": {
+    "contrast": 0.3349953970873822,
+    "corr": 0.9937434315983286,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "flat",
+     "flat"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "ungated": {
+    "contrast": 0.22985862729399606,
+    "corr": 0.8843877165367654,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "unstable",
+     "unstable",
+     "unstable",
+     "unstable",
+     "flat",
+     "flat"
+    ],
+    "sel": 0.8,
+    "traitwin": 0.04
+   }
+  },
+  "[\"_run_family\", [2, [\"good\", \"good\", \"good\", \"good\", \"usp\", \"usp\", \"ssp\", \"flat\"]], {}]": {
+   "disc": {
+    "contrast": 0.34343948192604,
+    "corr": 0.8271624030707001,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "usp",
+     "usp",
+     "ssp"
+    ],
+    "sel": 0.0,
+    "traitwin": 1.0
+   },
+   "oracle": {
+    "contrast": 0.49921303126395644,
+    "corr": 0.9958572481176512,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "rar2": {
+    "contrast": 0.3629885297699952,
+    "corr": 0.9748274581037971,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "ssp"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "stab": {
+    "contrast": 0.29565634747590425,
+    "corr": 0.9763925441058506,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "ssp",
+     "flat"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "ungated": {
+    "contrast": 0.3038069955293996,
+    "corr": 0.8222542423637507,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "usp",
+     "usp",
+     "ssp",
+     "flat"
+    ],
+    "sel": 0.0,
+    "traitwin": 1.0
+   }
+  },
+  "[\"_run_family\", [3, [\"good\", \"good\", \"good\", \"good\", \"unstable\", \"unstable\", \"unstable\", \"unstable\", \"flat\", \"flat\"]], {}]": {
+   "disc": {
+    "contrast": 0.28137039944462044,
+    "corr": 0.8822605046524213,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "unstable",
+     "unstable",
+     "unstable",
+     "unstable"
+    ],
+    "sel": 0.52,
+    "traitwin": 0.12
+   },
+   "oracle": {
+    "contrast": 0.5103223939510405,
+    "corr": 0.9960044392364726,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "rar2": {
+    "contrast": 0.511638908892097,
+    "corr": 0.9955473794534865,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "stab": {
+    "contrast": 0.33358790641570396,
+    "corr": 0.9937824671510533,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "flat",
+     "flat"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "ungated": {
+    "contrast": 0.21772558855186502,
+    "corr": 0.8827134341125107,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "unstable",
+     "unstable",
+     "unstable",
+     "unstable",
+     "flat",
+     "flat"
+    ],
+    "sel": 0.36,
+    "traitwin": 0.04
+   }
+  },
+  "[\"_run_family\", [3, [\"good\", \"good\", \"good\", \"good\", \"usp\", \"usp\", \"ssp\", \"flat\"]], {}]": {
+   "disc": {
+    "contrast": 0.40297579493236185,
+    "corr": 0.866037190030125,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "usp",
+     "usp",
+     "ssp"
+    ],
+    "sel": 0.0,
+    "traitwin": 1.0
+   },
+   "oracle": {
+    "contrast": 0.5147642796831857,
+    "corr": 0.9957030765194922,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "rar2": {
+    "contrast": 0.39805512491678735,
+    "corr": 0.980909169389159,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "ssp"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "stab": {
+    "contrast": 0.3309534607456014,
+    "corr": 0.9797996747816973,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "ssp",
+     "flat"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "ungated": {
+    "contrast": 0.3577679312052836,
+    "corr": 0.8674731303029495,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "usp",
+     "usp",
+     "ssp",
+     "flat"
+    ],
+    "sel": 0.0,
+    "traitwin": 1.0
+   }
+  },
+  "[\"_run_family\", [4, [\"good\", \"good\", \"good\", \"good\", \"unstable\", \"unstable\", \"unstable\", \"unstable\", \"flat\", \"flat\"]], {}]": {
+   "disc": {
+    "contrast": 0.27231163266773367,
+    "corr": 0.890838801264939,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "unstable",
+     "unstable",
+     "unstable",
+     "unstable"
+    ],
+    "sel": 0.6,
+    "traitwin": 0.0
+   },
+   "oracle": {
+    "contrast": 0.49946360298093956,
+    "corr": 0.9962380891270507,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "rar2": {
+    "contrast": 0.4978905139579044,
+    "corr": 0.9954025017962127,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "stab": {
+    "contrast": 0.33550634505765614,
+    "corr": 0.993470611695451,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "flat",
+     "flat"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "ungated": {
+    "contrast": 0.23057815355380337,
+    "corr": 0.8677061007512399,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "unstable",
+     "unstable",
+     "unstable",
+     "unstable",
+     "flat",
+     "flat"
+    ],
+    "sel": 0.52,
+    "traitwin": 0.0
+   }
+  },
+  "[\"_run_family\", [4, [\"good\", \"good\", \"good\", \"good\", \"usp\", \"usp\", \"ssp\", \"flat\"]], {}]": {
+   "disc": {
+    "contrast": 0.38272426902037177,
+    "corr": 0.850585647072558,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "usp",
+     "usp",
+     "ssp"
+    ],
+    "sel": 0.0,
+    "traitwin": 1.0
+   },
+   "oracle": {
+    "contrast": 0.48918382441632324,
+    "corr": 0.9952084391544106,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "rar2": {
+    "contrast": 0.39550733213545314,
+    "corr": 0.9780281372986482,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "ssp"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "stab": {
+    "contrast": 0.33030596170161813,
+    "corr": 0.9781386856243597,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "ssp",
+     "flat"
+    ],
+    "sel": 1.0,
+    "traitwin": 0.0
+   },
+   "ungated": {
+    "contrast": 0.348168709003,
+    "corr": 0.8502012252628858,
+    "kept": [
+     "good",
+     "good",
+     "good",
+     "good",
+     "usp",
+     "usp",
+     "ssp",
+     "flat"
+    ],
+    "sel": 0.0,
+    "traitwin": 1.0
+   }
+  }
+ },
+ "notes": "",
+ "pr": 409,
+ "pr_head_sha": "a63da8ab8eb2de0dbb81e316d1d2d04d1cd21332",
+ "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "started_at": "2026-12-01T16:09:38.516127+00:00",
+ "test_file": "packages/particle-sliders-core/tests/test_rar2_reliability_gated_rubrics.py",
+ "test_file_sha256": "408199804f0ee975c1ca9747a0c1baff36caa67ac558617c49df87d325ab8d9f",
+ "variant": "main-repeat",
+ "wall_seconds": 40.415,
+ "workstream": "R2"
+}

@@ -1,0 +1,57 @@
+{
+  "capture_guard": {
+    "foreign_processes_untouched": true,
+    "peak_own_GPU_MiB": 11554,
+    "peak_own_RSS_GiB": 10.521987915039062,
+    "physical_GPU": 1,
+    "reaped": true,
+    "resource_failure": null,
+    "returncode": 0
+  },
+  "capture_origin_result_sha256": "70186a81dbd0d087d2c0b1ded745bea02efd7d7730d7bf77ef7e28d09d3461ba",
+  "capture_product_commit": "b9b3ce3b65233cc85f44ca03e80c475e1a9208b6",
+  "command": "python research/goal-A4/parse_teachers.py --sleepy \"$HOME/runs/A4/s0-current-pg0111-one-step-r2\" --whispered \"$HOME/runs/A4/current-whispered-seed1-origin-r1\"",
+  "kind": "derived",
+  "parser_output_sha256": "868cf27fc8982246a1d98b54ec09ae3b88edebf3122bb03cefdf6229e9153e1e",
+  "positive_controls": {
+    "sleepy": "sleepy, slow and drowsy voice",
+    "whispered": "whispered, breathy voice"
+  },
+  "product_commit": "016c154756e48adc4aa7ff2df2498744dd0a28e3",
+  "rows": [
+    {
+      "euler_steps": 10,
+      "neutral_waveform_sha256": "cf46c9bac84cc790a125b129bdafa8f498cd76934213ff316c99f45ce1bf0ac4",
+      "noise_seed": 7,
+      "noise_sha256": "38cca3237d756a50dc9c04748affb8832b0aaaa8ce5043ec1ef0d049a802bd5d",
+      "reference_sha256": "4a3954efc564d156125e45f3479f2d0b61db0dcdb25a63cfaad9cc968eac048f",
+      "samples": 30720,
+      "sleepy_positive_sha256": "032bfabe95c9bb65f0cddfa147ddc1b5d045f84694b7b56fa92ea55664ab8bc2",
+      "text": "The package is ready for collection today.",
+      "whispered_positive_sha256": "838c48bf435ccc629c7a8b64730e728588c4b4560090a0d20dd76f990da079c3"
+    },
+    {
+      "euler_steps": 10,
+      "neutral_waveform_sha256": "b155d1522cf6ec170e85c0ce0f1968b9adcda6379b41f2f49b2506715fe18f99",
+      "noise_seed": 11,
+      "noise_sha256": "7992fd8b67349d1ce3a60ff06f58f824706c9efd7c2cc462a159729cba29a524",
+      "reference_sha256": "4a3954efc564d156125e45f3479f2d0b61db0dcdb25a63cfaad9cc968eac048f",
+      "samples": 30720,
+      "sleepy_positive_sha256": "2330ef5e17aa67e2709595384df679bcb777ba4344f75adc2956f9aa2df64a92",
+      "text": "The garden gate closes at sunset.",
+      "whispered_positive_sha256": "3406ea6c637e37730ea6c45f137c3a7ef34504cc3bfd015c97845e5866abacaf"
+    }
+  ],
+  "shared_condition_sha256": "ada474462dbe4fcd1148688d7e0f08db78e67e1d0d5ab7cf5a5ec2e5a873d732",
+  "shared_sampler_sources": {
+    "artifacts.py": "b25203b5e4e46d8ee5f004a29792a60c6c107e3992dccb16a9b941b3e40e1291",
+    "data.py": "50f1f7f9e978150dc4522a955165d3a703340e76f296c74fec4affe9b40759bc",
+    "teacher_cache.py": "e6e1b9fb208845737afcae330ef36774265e95e7b59944d36ca93a5e800ceb9b",
+    "waveform.py": "75c641800fa69c3dc908f9ecd5067250da6acf182ca0eef2bc8fdddd70a89350"
+  },
+  "sleepy_cache_sha256": "1b71a907de578699425168d06299f5c594a23620ed16f9fc0376b23cbfb30508",
+  "sleepy_manifest_sha256": "0a42aad852cb1137740d93227b6548d35dfb3bc299f0c82575d9065b2d21a180",
+  "whispered_cache_sha256": "23ca91dc2b819e3fd275871af5254d261af103bf188c050ef2955e66f5e86c32",
+  "whispered_manifest_sha256": "b42a76d5c4e811b11f1c4b7d0d7d41fb91c7e1adc105c0a926a7063fe7517cb0",
+  "workstream": "A4"
+}

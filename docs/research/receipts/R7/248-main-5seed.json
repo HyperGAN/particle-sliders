@@ -1,0 +1,77 @@
+{
+  "body_particlegan": "0.10.1",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=248 timeout 1800 /tmp/pr411-r7/env-main/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_curvdelta_low_curvature_update.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/248-main-5seed.xml",
+  "env": {
+    "core": "0.15.5",
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particlegan": "0.12.0",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "executed_source_sha256": "3bfca09339ba6c765d17985cc308031845f127af1d1959d9de8bef966adb9c3a",
+  "executor": {
+    "cwd": "main",
+    "mode": "fresh child per call; standalone equivalent in command",
+    "script": "docs/research/receipts/R7/fork_pytest.py"
+  },
+  "exit_code": 0,
+  "head_pin": "0.9.5",
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 2
+  },
+  "kind": "main",
+  "log_sha256": "beecb6c77d3c34ea6cdcf2af0a60606eb20c46ea65040d2c2594a1562db8d332",
+  "log_tail": "R7_METRIC {\"full_damage\": 109.660770399006, \"full_gain\": 4.5, \"low_damage\": 0.6727150973099667, \"low_gain\": 1.6171740999410922, \"seed\": 0}\nR7_METRIC {\"full_damage\": 101.5120779839529, \"full_gain\": 4.5, \"low_damage\": 0.7397236403673726, \"low_gain\": 1.8414421514255028, \"seed\": 1}\nR7_METRIC {\"full_damage\": 142.01594169267202, \"full_gain\": 4.5, \"low_damage\": 0.6253801997618045, \"low_gain\": 1.8125446154071554, \"seed\": 2}\nR7_METRIC {\"full_damage\": 120.08387855884561, \"full_gain\": 4.5, \"low_damage\": 0.5770023576634846, \"low_gain\": 1.5494836878610985, \"seed\": 3}\nR7_METRIC {\"full_damage\": 111.0371360588112, \"full_gain\": 4.5, \"low_damage\": 0.7596049229316523, \"low_gain\": 1.9696119680914133, \"seed\": 4}\n..\n2 passed in 0.28s",
+  "metrics": {
+    "full_damage": [
+      109.660770399006,
+      101.5120779839529,
+      142.01594169267202,
+      120.08387855884561,
+      111.0371360588112
+    ],
+    "full_gain": [
+      4.5,
+      4.5,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "low_damage": [
+      0.6727150973099667,
+      0.7397236403673726,
+      0.6253801997618045,
+      0.5770023576634846,
+      0.7596049229316523
+    ],
+    "low_gain": [
+      1.6171740999410922,
+      1.8414421514255028,
+      1.8125446154071554,
+      1.5494836878610985,
+      1.9696119680914133
+    ]
+  },
+  "notes": "--- \n+++ \n@@ -187 +187 @@\n-    for seed in (0, 1, 2):\n+    for seed in (0, 1, 2, 3, 4):\n@@ -241 +241 @@\n-    for seed in (0, 1, 2):\n+    for seed in (0, 1, 2, 3, 4):",
+  "pr": 248,
+  "pr_head_sha": "6b9b0e536b15b3d25b516e2d46a9e7641a5a9625",
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "seeds_widened_from": 3,
+  "source_sha256": "fa45d19cf5f084e108070dabbc16f61513833e01d07d478bd7f51865c0b48464",
+  "started_at": "2026-12-01T15:41:55+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_curvdelta_low_curvature_update.py",
+  "wall_seconds": 2.077,
+  "workstream": "R7"
+}

@@ -1,0 +1,48 @@
+{
+  "workstream": "W1",
+  "pr": 235,
+  "kind": "main",
+  "command": "env -u PYTHONPATH CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 nice -n 10 /mnt/nvme/ai/conda/anaconda3/bin/python - <<'PY'\nfrom pathlib import Path\nimport hashlib, json, subprocess, sys\nsource=Path('/ml2/particlesliders-working/judge-tiny-aya-235')\nproduct=Path('/ml2/particlesliders-working/lexica-evidence-dial')\nrelease=product/'publication/benchmark-dataset/curated-retry-v1'\ndata=source/'artifacts/data/balanced-grounding-v2/holdout.jsonl'\nretained=product.parent/'judge-audit-receipts-20261121'\nref=subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD'],text=True).strip()\nassert ref=='c8eecd8ebfd2bffe022749ad7ddd3ff7ac59ac92'\nassert hashlib.sha256((release/'results.json').read_bytes()).hexdigest()=='bcb3b6fabe58254cc2a3f83b6b3bb618261bd99dbfe0371f8d6ac2c686d2386d'\nraw='ab8d56c7ebcd6db0e559c5d37557f9c559e36eaa37560ed8a30d24f8ede300db'\nfor i,arm in enumerate(['off','particle_1','particle_2']):\n raw_output=subprocess.check_output([sys.executable,str(source/'tools/audit_grounding_abstention.py'),'--release',str(release),'--dataset','balanced','--data',str(data),'--on',arm])\n d=json.loads(raw_output)\n assert d==json.loads((retained/f'tiny-aya-balanced-{arm}-vs-off.json').read_text())\n counts=[]\n for name,size,off,expected in [('missing_evidence_strict_unknown',192,118,[118,191,192]),('answerable_evidence_abstention',384,48,[48,302,384])]:\n  s=d[name]; assert s['complete'] and s['measured_pairs']==s['declared']==size and s['off_rate']==off/size and s['on_rate']==expected[i]/size\n  counts.append(expected[i])\n assert not d['used_for_selection']\n if i:\n  ident=json.loads((product/f'artifacts/curated-eval-v1/balanced/{arm}/identity.json').read_text())\n  assert ident['ema_decay'] is None and ident['weights']==f'particle-raw-{raw}-strength-{i}'\n print(arm,*counts)\nprint('release_sha256',d['results_sha256'])\nprint('holdout_sha256',hashlib.sha256(data.read_bytes()).hexdigest())\nprint('raw_sha256',raw)\n\nPY",
+  "repo_sha": "db8b25a09807f5cce047d10eac11c02e4ca9e919",
+  "pr_head_sha": "7b71fad268e02d6c677f6229fb249f622a38ff56",
+  "test_file": "docs/research/tiny-aya-grounding-abstention.md",
+  "env": {
+    "python": "3.11.17",
+    "device": "cpu",
+    "host": "pop-os",
+    "torch": null,
+    "particlegan": null
+  },
+  "seeds": [],
+  "exit_code": 0,
+  "wall_seconds": 5.834,
+  "junit": null,
+  "metrics": {
+    "missing_n": 192,
+    "missing_off_on1_on2": [
+      118,
+      191,
+      192
+    ],
+    "answerable_or_altered_n": 384,
+    "unnecessary_abstention_off_on1_on2": [
+      48,
+      302,
+      384
+    ],
+    "off_control_change": [
+      0,
+      0
+    ]
+  },
+  "log_sha256": "544086f7b7bcd8f020e6916d400d1b71765e504f2775c1bc25d8685b61ce3f14",
+  "log_tail": "off 118 48\nparticle_1 191 302\nparticle_2 192 384\nrelease_sha256 bcb3b6fabe58254cc2a3f83b6b3bb618261bd99dbfe0371f8d6ac2c686d2386d\nholdout_sha256 49d8828b3885162ae5682cec3f49919d57de4ffbbf5e264be3b4eaf25ad2c720\nraw_sha256 ab8d56c7ebcd6db0e559c5d37557f9c559e36eaa37560ed8a30d24f8ede300db",
+  "started_at": "2026-12-01T15:28:00Z",
+  "inputs": {
+    "Tiny Aya product PR 15": "c8eecd8ebfd2bffe022749ad7ddd3ff7ac59ac92",
+    "Hugging Face benchmark": "ntc-ai/evidence-dial-benchmark@bbebf36c42294ea0814a397147b5809f1e846b04/curated-retry-v1",
+    "frozen data": "ntc-ai/evidence-dial-grounding-tests@7e98c915ca74489ae0991fa96d25a5cf52b9cae4/balanced-grounding-v2/holdout.jsonl"
+  },
+  "relative_links": [],
+  "formulation_guard": "GUARD OK"
+}

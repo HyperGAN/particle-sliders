@@ -1,0 +1,267 @@
+{
+  "started_at": "2026-12-01T16:31:47Z",
+  "finished_at": "2026-12-01T16:32:10Z",
+  "candidate": "f9f4100196494c5ac4f76c4fae5d411ad43aa584",
+  "handoff_base": "abffb064f9263393e908577e3cdc576916cfff4e",
+  "scientific_main": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "python": "3.11.17",
+  "outcome": "No code, ledger or index changes on clean replay. Core suite comparison recorded separately.",
+  "owned_files": [
+    ".github/PULL_REQUEST_TEMPLATE/paper-test.md",
+    ".github/workflows/research-ledger.yml",
+    "docs/research/README.md",
+    "docs/research/intake/CONTRACT.md",
+    "docs/research/intake/routing.tsv",
+    "docs/research/journal/W2.md",
+    "docs/research/ledger/README.md",
+    "docs/research/ledger/W2.jsonl",
+    "docs/research/receipts/W2/409-intake.json",
+    "docs/research/receipts/W2/410-intake.json",
+    "docs/research/receipts/W2/ci-red-green.json",
+    "docs/research/receipts/W2/clean-audit.json",
+    "docs/research/receipts/W2/core-suite.json",
+    "docs/research/receipts/W2/integration-preview.json",
+    "pytest.ini",
+    "research/README.md",
+    "research/incoming/.gitkeep",
+    "research/tools/check_intake.py",
+    "research/tools/routing_pass.py",
+    "research/tools/test_check_intake.py",
+    "research/tools/test_research_ledger.py",
+    "research/tools/test_routing_pass.py",
+    "scripts/research_ledger.py"
+  ],
+  "exact_ledger_ids": [
+    "W2-409",
+    "W2-410"
+  ],
+  "pr_observations": [
+    {
+      "baseRefName": "develop",
+      "comments": 0,
+      "headRefName": "paper-tests/cycle50-rar2",
+      "headRefOid": "a63da8ab8eb2de0dbb81e316d1d2d04d1cd21332",
+      "isDraft": false,
+      "mergeable": "MERGEABLE",
+      "reviews": 0,
+      "state": "OPEN",
+      "url": "https://github.com/HyperGAN/particle-sliders/pull/409"
+    },
+    {
+      "baseRefName": "develop",
+      "comments": 0,
+      "headRefName": "paper-tests/cycle50-delta-opd",
+      "headRefOid": "a43007e85e8f72e4a1ef62b2a49753c4f2ae93d5",
+      "isDraft": false,
+      "mergeable": "MERGEABLE",
+      "reviews": 0,
+      "state": "OPEN",
+      "url": "https://github.com/HyperGAN/particle-sliders/pull/410"
+    },
+    {
+      "baseRefName": "main",
+      "comments": 0,
+      "headRefName": "docs/research-goal-handoff",
+      "headRefOid": "ed608153067f62b1cf2aa7f4af07d5bb73328e6a",
+      "isDraft": true,
+      "mergeable": "MERGEABLE",
+      "reviews": 0,
+      "state": "OPEN",
+      "url": "https://github.com/HyperGAN/particle-sliders/pull/411"
+    },
+    {
+      "baseRefName": "develop",
+      "comments": 0,
+      "headRefName": "goal/coordinator-411-handoff",
+      "headRefOid": "abffb064f9263393e908577e3cdc576916cfff4e",
+      "isDraft": true,
+      "mergeable": "MERGEABLE",
+      "reviews": 0,
+      "state": "OPEN",
+      "url": "https://github.com/HyperGAN/particle-sliders/pull/413"
+    },
+    {
+      "baseRefName": "develop",
+      "comments": 0,
+      "headRefName": "goal/W2-ledger",
+      "headRefOid": "f9f4100196494c5ac4f76c4fae5d411ad43aa584",
+      "isDraft": true,
+      "mergeable": "MERGEABLE",
+      "reviews": 0,
+      "state": "OPEN",
+      "url": "https://github.com/HyperGAN/particle-sliders/pull/416"
+    },
+    {
+      "baseRefName": "develop",
+      "comments": 0,
+      "headRefName": "goal/W2-ci-redtest",
+      "headRefOid": "d7e14a7f9ca2d8e430ce25e8d7a179d116ee44d0",
+      "isDraft": true,
+      "mergeable": "MERGEABLE",
+      "reviews": 0,
+      "state": "CLOSED",
+      "url": "https://github.com/HyperGAN/particle-sliders/pull/418"
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "research/tools"
+      ],
+      "exit_code": 0,
+      "sha256": "22c5b722b72c1901a3b0bd65aa4c80cb18f01c50446b7fd02f237cf9bcb4a8e0",
+      "tail": [
+        "..............",
+        "----------------------------------------------------------------------",
+        "Ran 14 tests in 7.616s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "argv": [
+        "python",
+        "scripts/research_ledger.py",
+        "validate"
+      ],
+      "exit_code": 0,
+      "sha256": "a5872b92f27e31b3711d9d7bcc5225091535210b2ed26050eb42dbd86369fbad",
+      "tail": [
+        "Valid entries: 2"
+      ]
+    },
+    {
+      "argv": [
+        "python",
+        "scripts/research_ledger.py",
+        "render"
+      ],
+      "exit_code": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": []
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--exit-code",
+        "--",
+        "docs/research/ledger/README.md"
+      ],
+      "exit_code": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": []
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "set -eu\nbase=$(git merge-base origin/main HEAD)\nif git diff --name-only \"$base\" HEAD | grep -E 'particle_sliders/(formulation|formulation_game|bispf_game|endpoint_game|engine|optimizer_policy|grad_regularizers|recipe)\\.py$|engine_release\\.json|locked_provenance\\.json|bispf_provenance\\.json'; then exit 1; fi\nif git diff \"$base\" HEAD -- packages/particle-sliders-core/pyproject.toml | grep -E '^[+-].*particlegan'; then exit 1; fi\nif git diff \"$base\" HEAD -- ':(glob)packages/*/src/**/*.py' | grep -E '^\\+.*(clip_grad|max_norm|PCGrad|CAGrad|eps *=|ema_decay *= *[0-9])'; then exit 1; fi\necho 'GUARD OK'\n"
+      ],
+      "exit_code": 0,
+      "sha256": "d894fb5665aad3cb98f0fbef8efc72b3956be79dbd973231fb6f030eec45555d",
+      "tail": [
+        "GUARD OK"
+      ]
+    },
+    {
+      "argv": [
+        "python",
+        "research/tools/routing_pass.py",
+        "--inventory-ref",
+        "abffb064f9263393e908577e3cdc576916cfff4e"
+      ],
+      "exit_code": 0,
+      "sha256": "be2345e8deca6ff39bb2cd372fed4038a8adb09c9e18ec8f783e1a33ebdcf9fe",
+      "tail": [
+        "{",
+        "  \"open_prs\": 197,",
+        "  \"inventory\": 164,",
+        "  \"handoff_exception\": 411,",
+        "  \"unrouted\": [],",
+        "  \"recheck_submissions\": [],",
+        "  \"reassignments\": []",
+        "}"
+      ]
+    },
+    {
+      "argv": [
+        "python",
+        "research/tools/check_intake.py",
+        "409",
+        "--receipt",
+        "docs/research/receipts/W2/409-intake.json"
+      ],
+      "exit_code": 1,
+      "sha256": "65896e5cb2ccdd5d20c4adcd30f5ef70bdb88dd7ce5f2e12ef69f7901cdeb353",
+      "tail": [
+        "  \"merge_base\": \"61878caddeb626fbe77def072051276b7b1f92a1\",",
+        "  \"title\": \"Paper test cycle 50: RAR2 reliability-gated rubrics (arXiv:2611.39795) \u2014 PROVEN\",",
+        "  \"files\": {",
+        "    \"packages/particle-sliders-core/tests/test_rar2_reliability_gated_rubrics.py\": \"A\"",
+        "  },",
+        "  \"errors\": [",
+        "    \"PR body line 1 must start with Claim and its value\",",
+        "    \"PR body line 2 must start with Verdict and its value\",",
+        "    \"PR body line 3 must start with Seat and its value\",",
+        "    \"PR body line 4 must start with Admissibility and its value\",",
+        "    \"outside an incoming submission: packages/particle-sliders-core/tests/test_rar2_reliability_gated_rubrics.py\",",
+        "    \"expected one submission directory, found 0\"",
+        "  ]",
+        "}"
+      ]
+    },
+    {
+      "argv": [
+        "python",
+        "research/tools/check_intake.py",
+        "410",
+        "--receipt",
+        "docs/research/receipts/W2/410-intake.json"
+      ],
+      "exit_code": 1,
+      "sha256": "d68f02f4a6e7d4f4603aedd2021b10da7018cbbd7ba3dd440ef5a30974787a4a",
+      "tail": [
+        "  \"merge_base\": \"61878caddeb626fbe77def072051276b7b1f92a1\",",
+        "  \"title\": \"Paper test cycle 50: Delta-OPD progress-conditioned objective switching (arXiv:2611.40952) \u2014 PROVEN\",",
+        "  \"files\": {",
+        "    \"packages/particle-sliders-core/tests/test_delta_opd_progress_conditioned_objective.py\": \"A\"",
+        "  },",
+        "  \"errors\": [",
+        "    \"PR body line 1 must start with Claim and its value\",",
+        "    \"PR body line 2 must start with Verdict and its value\",",
+        "    \"PR body line 3 must start with Seat and its value\",",
+        "    \"PR body line 4 must start with Admissibility and its value\",",
+        "    \"outside an incoming submission: packages/particle-sliders-core/tests/test_delta_opd_progress_conditioned_objective.py\",",
+        "    \"expected one submission directory, found 0\"",
+        "  ]",
+        "}"
+      ]
+    }
+  ],
+  "routing_sources": [
+    "origin/goal/A1-ledger 8908fd5f78580eae395e526d039310fa6c99e725",
+    "origin/goal/A2-ledger 770f776054a5124e69ec98e28385728a83b63a79",
+    "origin/goal/A3-ledger 40e67699cee537ec782c355903b4baba96882461",
+    "origin/goal/A4-ledger 98233b13418f76e362ed293335563b36a6996db0",
+    "origin/goal/A5-ledger 2436124b4162ad0a8086237c81866b25333a0e06",
+    "origin/goal/A6-ledger 4674c3cc6e91f9e886bb3a3f55c7f83a52aada1c",
+    "origin/goal/R1-ledger 99041671adc32289026cf8922d9d44c04be44894",
+    "origin/goal/R2-ledger bc4cb6c2ab3655c0e7856d8acb276214259269ef",
+    "origin/goal/R3-ledger a66d4bc549adff21e29a4b8f3385154944601080",
+    "origin/goal/R4-ledger 9616809d1a416f3810f812b3813517c6e8061ef4",
+    "origin/goal/R5-ledger 2835dcfc4cec26bab39a09358fcbf57624c93e98",
+    "origin/goal/R6-ledger bfa0aa4da75947b4699c689159e7e265d6ee7bd5",
+    "origin/goal/R7-ledger 85b9cca405c412d54898b4551ff5a039a6d5b8fa",
+    "origin/goal/T1-ledger 6fa8b1188ebd0760cf4a193c79e1c25a57ac5c13",
+    "origin/goal/W0-ledger 951d19237406e07463ef7578c903f35cf0384134",
+    "origin/goal/W1-ledger 11b0ff67aebaf2d82b44652c543b203df1aa06d0",
+    "origin/goal/W2-ledger f9f4100196494c5ac4f76c4fae5d411ad43aa584"
+  ],
+  "formulation_guard": "Verbatim pattern checks from docs/handoff/03-validation-harness.md, section Formulation guard."
+}

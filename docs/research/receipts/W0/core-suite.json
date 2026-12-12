@@ -1,0 +1,47 @@
+{
+  "workstream": "W0",
+  "check": "05.6 default core suite comparison",
+  "reference_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "candidate_sha": "331e606e163e5ae13560fb176bb06ed201d1957a",
+  "shared_packages_tree": "38fdfb8ba2a38c11f89b160dfa873150598804e6",
+  "shared_pytest_ini_blob": "ea3de8c2cb4a0c93a5f4933a63886e6f8f898fa3",
+  "command": "python -m pytest -q packages/particle-sliders-core/tests -p no:cacheprovider -rfE --junitxml=<output.xml>",
+  "environment": "Both checkouts used the same installed core and wheels in the reference venv. CPU-only, one thread in each numerical backend, nice level 10. The W0 run used a private pytest basetemp.",
+  "wheel_sha256": {
+    "particle_slider_merging-0.2.0-py3-none-any.whl": "d56f24f1f1e1bf46b1fc2ef247afe63df377a77942ac5c0d1131199f32db2832",
+    "particle_sliders_core-0.15.5-py3-none-any.whl": "ec9f01110c98b0cb1b4dbce42b459ffad27990ac380bf57825dab518d7748aee",
+    "particlegan-0.12.0-py3-none-any.whl": "8ae6ea792d61f7d3e0a6d19b90cd403b50b7eba54d6c5bac48e09324eeac418d"
+  },
+  "reference": {
+    "exit_code": 0,
+    "junit": {
+      "tests": 1048,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 61
+    },
+    "passed": 987,
+    "result_set_sha256": "e693a81f5526207c6c730e50b152baf1123b14e472f37d4eaa798e77c194d937",
+    "junit_sha256": "32cf8581f68b2b17765c91d4ea9a8c5e2e6f8ab72e54a30a3bbe91a1afb1ca94",
+    "log_sha256": "2c7d069d6ba6933eba3a4875179a9b88bad302bb8036e3304926adb619a3c7b5",
+    "duration_seconds": 327.108,
+    "started_at": "2026-12-01T15:20:07.895091+00:00"
+  },
+  "candidate": {
+    "exit_code": 0,
+    "junit": {
+      "tests": 1048,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 61
+    },
+    "passed": 987,
+    "result_set_sha256": "e693a81f5526207c6c730e50b152baf1123b14e472f37d4eaa798e77c194d937",
+    "junit_sha256": "88f2026d7ef36e79b471cff620a6d72ea48dc07bf920372295797eb327d0e6d1",
+    "log_sha256": "c30095ad90c14f83c62969f10e90e0bd5e47a35fa921b7049cf148e216f86c8e",
+    "duration_seconds": 1753.369,
+    "started_at": "2026-12-01T15:27:50.757421+00:00"
+  },
+  "comparison": "All testcase class/name/status triples match, including each of the 61 optional skips. No failing or errored tests in either checkout.",
+  "result_set_hash": "SHA-256 of UTF-8 compact JSON of sorted [classname,name,outcome] lists. Outcomes are passed, skipped, failure or error."
+}

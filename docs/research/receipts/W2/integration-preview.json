@@ -1,0 +1,27 @@
+{
+  "scope": "Parallel-development preview; each owner is pinned independently. In-flight actions are permitted.",
+  "workstreams": 17,
+  "entries": 209,
+  "table_rows": 209,
+  "heads": {
+    "W0": "4d1ad143386111970c012bf2d29364dfc109a029",
+    "W1": "40b0bde419d4240c692cd65395fc37bdb55cda4a",
+    "W2": "6fcb0c687c9af5c8711a4c532a50e3d798242d24",
+    "T1": "73cd3050aec082fb265694f473837c6690055c90",
+    "R1": "fb777483052afdb09c34a172efecb57e311b47db",
+    "R2": "7d4f4dd26b3ed97186248f420d683f45ef101df1",
+    "R3": "e894c4bb8e63a234c922a075caba0e3d3e46dbc9",
+    "R4": "6ea3acfb33e919c1f7629535fc1af55b76bbb6c9",
+    "R5": "0ffd92ab2a3e746b8faf3e77ed3c3cecf87a8356",
+    "R6": "89190317a44e4cf4e343c19ca8aae41ee2a0b665",
+    "R7": "aa4437569aa9bc6b4b316a5cc8dee5289400f587",
+    "A1": "8908fd5f78580eae395e526d039310fa6c99e725",
+    "A2": "9ebcff2449900586552ed7fd41b8fe4872730597",
+    "A3": "9aab91d49e0bfad0abf7edf6dcfc279bf86f0a58",
+    "A4": "09f5d2cd29cd160b6cb488a73c957ce320cc361d",
+    "A5": "700936034d3a35a9e33dc94d545f2936f21dcd84",
+    "A6": "4674c3cc6e91f9e886bb3a3f55c7f83a52aada1c"
+  },
+  "index_sha256": "4ac9382f296acf76847fa174f95d9c493c55053de46598c8b96cc513a04af087",
+  "replay": "At each head, read only the corresponding docs/research/ledger/<ID>.jsonl, docs/research/receipts/<ID>/ and docs/research/journal/<ID>.md. Use scripts/research_ledger.py from the W2 head. From the resulting root run validate --in-flight and render twice. Count the IDs from the workstream table rows and compare their multiset with all JSONL IDs."
+}

@@ -1,0 +1,39 @@
+{
+  "workstream": "W1",
+  "pr": 230,
+  "kind": "head",
+  "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/env-head-230/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-head-230/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/230-head-tmp --junitxml=/tmp/pr411-w1/230-head.xml packages/particle-sliders-core/tests/test_peft_scaling.py",
+  "repo_sha": "347b19c3877ad740f23f14d77e244f5aed9ac829",
+  "pr_head_sha": "347b19c3877ad740f23f14d77e244f5aed9ac829",
+  "test_file": "packages/particle-sliders-core/tests/test_peft_scaling.py",
+  "env": {
+    "python": "3.11.17",
+    "host": "pop-os",
+    "device": "cpu",
+    "core_file": "/tmp/pr411-w1/head-230/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.1-py3-none-any/particle_sliders/__init__.py",
+    "venv": "/tmp/pr411-w1/env-head-230",
+    "torch": "2.14.1+cu130",
+    "pytest": "9.1.1",
+    "particlegan": "0.11.0",
+    "peft": "0.17.1",
+    "setuptools": "84.2.1",
+    "particle-slider-merging": "0.2.0"
+  },
+  "seeds": [
+    20261101
+  ],
+  "exit_code": 0,
+  "wall_seconds": 74.015,
+  "junit": {
+    "tests": 44,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "failed_nodeids": []
+  },
+  "log_sha256": "8ce4613ab84071a3637b876f10beca833f66a16b650240ecb6923afdb9e26110",
+  "log_tail": "............................................                             [100%]\n=============================== warnings summary ===============================\ntests/test_peft_scaling.py::test_explicit_selection_preserves_fixed_companion_and_original_dicts[0.0]\n  /mnt/nvme/ai/conda/anaconda3/lib/python3.11/site-packages/bitsandbytes/cextension.py:31: UserWarning: The installed version of bitsandbytes was compiled without GPU support. 8-bit optimizers and GPU quantization are unavailable.\n    warn(\"The installed version of bitsandbytes was compiled without GPU support. \"\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n44 passed, 1 warning in 65.30s (0:01:05)",
+  "started_at": "2026-12-01T16:19:26Z"
+}

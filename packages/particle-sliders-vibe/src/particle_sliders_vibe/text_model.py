@@ -44,11 +44,13 @@ PROFILES = {PROFILE: joint2, CYCLE28_PROFILE: cycle28}
 PROFILE_FORMATS = {PROFILE: JOINT2_FORMAT, CYCLE28_PROFILE: PAIRED_FORMAT}
 
 
-def geometry(formulation=PROFILE):
-    return PROFILES[formulation].geometry()
+def geometry(formulation=PROFILE, *, pg_version=PG_VERSION):
+    return PROFILES[formulation].geometry(pg_version=pg_version)
+
+
 LEGACY_FORMAT = "text-vibe-routed-empf-v1"
 LEGACY_PG_VERSION = "0.12.0"
-ROUTED_PG_VERSIONS = ("0.16.0", "0.16.2", PG_VERSION)
+ROUTED_PG_VERSIONS = ("0.16.0", "0.16.2", "0.17.0", PG_VERSION)
 PROJECTIONS = ("q_proj", "k_proj", "v_proj", "o_proj")
 
 
@@ -90,7 +92,8 @@ def raw_text_format(meta):
     for formulation, paired_format in PROFILE_FORMATS.items():
         if meta.get("format") == paired_format:
             return (meta.get("particlegan") in PROFILES[formulation].PG_RAW_VERSIONS
-                    and meta.get("formulation") == formulation and meta.get("geometry") == geometry(formulation))
+                    and meta.get("formulation") == formulation
+                    and meta.get("geometry") == geometry(formulation, pg_version=meta["particlegan"]))
     if meta.get("formulation") is not None:
         return False
     if meta.get("format") == LEGACY_FORMAT:

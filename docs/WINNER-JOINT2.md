@@ -4,7 +4,7 @@ Stamp `particle-joint2-r16-v1`. Replaces `particle-joint-1600-v1` (the single-pa
 
 ## In one paragraph
 
-A slider is a small trainable adapter on a frozen model, trained so that the neutral prompt at strength 1 reproduces the frozen target response. Training is a GAN: a critic looks at the candidate response next to the target, and the adapter learns to make them indistinguishable. The winner changes two things. The critic compares candidate and target with an antisymmetric score that is exactly zero when they match, and it averages over positions. The generator routes every adapted projection through one shared mixing network instead of one per projection. Everything else is the stock ParticleGAN 0.17.0 game with the unified_v17 preset.
+A slider is a small trainable adapter on a frozen model, trained so that the neutral prompt at strength 1 reproduces the frozen target response. Training is a GAN: a critic looks at the candidate response next to the target, and the adapter learns to make them indistinguishable. The winner changes two things. The critic compares candidate and target with an antisymmetric score that is exactly zero when they match, and it averages over positions. The generator routes every adapted projection through one shared mixing network instead of one per projection. Fresh training uses the stock ParticleGAN 0.18.0 game with the `unified_v20` preset.
 
 ## The critic (plain form, "joint2")
 
@@ -35,7 +35,7 @@ Rank stays 16 by Mikkel's call on Dec 9. Rank 24 scored better in the toy (0.061
 
 ## The game around it (unchanged)
 
-- ParticleGAN 0.17.0, preset unified_v17 pinned explicitly. Upstream's new v19 default is not adopted.
+- Fresh games use ParticleGAN 0.18.0 and `unified_v20`. The architecture results below used 0.17.0 and `unified_v17` and have not been regraded.
 - Relativistic logistic losses, the b_cap gradient penalty and the particle prior, all stock.
 - Sigma fixed at 0.15, response scale 1, RAW weights with no EMA.
 - The training pool is the original backbone states only. MSE, KL and cosine are diagnostics, never objectives.

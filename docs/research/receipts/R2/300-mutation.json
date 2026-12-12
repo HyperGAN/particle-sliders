@@ -1,0 +1,73 @@
+{
+ "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RESEARCH_METRICS_DIR=/tmp/pr411-R2-work/bench-300-mutation PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 nice -n 10 timeout 120 /tmp/pr411-R2-work/env-main/bin/python -m pytest -q -s -p no:cacheprovider /tmp/pr411-R2-work/bench-300-mutation/test_selection_churn.py --junitxml=/tmp/pr411-R2-work/bench-300-mutation/junit.xml",
+ "env": {
+  "device": "cpu",
+  "host": "pop-os",
+  "particlegan": "0.12.0",
+  "python": "3.11.17"
+ },
+ "exit_code": 1,
+ "junit": {
+  "errors": 0,
+  "failures": 1,
+  "skipped": 0,
+  "tests": 1
+ },
+ "kind": "mutation",
+ "log_sha256": "ab71345fcaecc9f81e653ccc0540fb08d146cff49dda4e7c45423d29e650ebeb",
+ "log_tail": "            out_rate = float(changed[~inside].mean())\n            # Candidates share one of four answers. Ratings within an answer differ less than\n            # ratings across answers. An exact conversion is the no-churn control.\n            groups = np.repeat(np.arange(4), 16)\n            means = np.repeat([0.9, 0.3, -0.3, -0.9], 16)\n            selections, answers, control = [], [], []\n            for _ in range(200):\n                target = means + rng.normal(0, 0.45, len(groups))\n                feature = rng.normal(size=(len(groups), len(weight)))\n                projected = feature + (target - feature @ weight)[:, None] * weight\n                a, b = (int(np.argmax(projected @ w)) for w in (weight, quant))\n                selections.append(a != b)\n                answers.append(groups[a] != groups[b])\n                control.append(a != int(np.argmax(projected @ weight.copy())))\n            rows.append(\n                {\n                    \"in_rate\": in_rate,\n                    \"out_rate\": out_rate,\n                    \"selection\": float(np.mean(selections)),\n                    \"answer\": float(np.mean(answers)),\n                    \"control\": sum(control),\n                }\n            )\n        record(\"R2-300\", rows)\n>       assert all(\n            r[\"in_rate\"] > 0 and r[\"in_rate\"] >= WINDOW_RATIO * r[\"out_rate\"] for r in rows\n        )\nE       assert False\nE        +  where False = all(<generator object test_selection_churn.<locals>.<genexpr> at 0x7a492155a7a0>)\n\n/tmp/pr411-R2-work/bench-300-mutation/test_selection_churn.py:56: AssertionError\n=============================== warnings summary ===============================\n../../../../tmp/pr411-R2-work/bench-300-mutation/test_selection_churn.py:10\n  /tmp/pr411-R2-work/bench-300-mutation/test_selection_churn.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    pytestmark = pytest.mark.research\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED ../../../../tmp/pr411-R2-work/bench-300-mutation/test_selection_churn.py::test_selection_churn\n1 failed, 1 warning in 0.89s",
+ "metrics": [
+  {
+   "answer": 0.0,
+   "control": 0,
+   "in_rate": 0.0,
+   "out_rate": 0.0,
+   "selection": 0.0
+  },
+  {
+   "answer": 0.0,
+   "control": 0,
+   "in_rate": 0.0,
+   "out_rate": 0.0,
+   "selection": 0.0
+  },
+  {
+   "answer": 0.0,
+   "control": 0,
+   "in_rate": 0.0,
+   "out_rate": 0.0,
+   "selection": 0.0
+  },
+  {
+   "answer": 0.0,
+   "control": 0,
+   "in_rate": 0.0,
+   "out_rate": 0.0,
+   "selection": 0.0
+  },
+  {
+   "answer": 0.0,
+   "control": 0,
+   "in_rate": 0.0,
+   "out_rate": 0.0,
+   "selection": 0.0
+  }
+ ],
+ "notes": "One replacement in a temporary copy: 'STEP = 0.02' -> 'STEP = 0.'.",
+ "pr": 300,
+ "pr_head_sha": "b12716e56b1bf8a8bbfb2bcbd10b97fa2d77d4a3",
+ "repo_sha": "bc527fb19a2054fe3b22b8b73c992bcc5ab6c757",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "started_at": "2026-12-01T16:33:29.803415+00:00",
+ "test_file": "research/toys/R2/test_selection_churn.py",
+ "test_file_sha256": "12140416269fcb6967f822985af061a16181f54a79c44e8439de183855aa4877",
+ "variant": "mutation",
+ "wall_seconds": 2.195,
+ "workstream": "R2"
+}

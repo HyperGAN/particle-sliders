@@ -1,0 +1,179 @@
+{
+  "workstream": "A3",
+  "kind": "retained",
+  "pr": null,
+  "pr_head_sha": null,
+  "test_file": null,
+  "junit": null,
+  "command": "python -B screen_rollup.py piano OUTPUT_JSON",
+  "reader_sha256": "2fe64028efbedb6c9d05b46ccaea51063313fb5cc7564bf392b9670a31875659",
+  "source_files": {
+    "docs/research/receipts/A3/native-s0-music3-piano-s1-development.json": "42ab3750cefd4d400606dbf5a99af9990f61f8b933eaf45262b2714c1ff3b02e",
+    "docs/research/receipts/A3/native-s0-music3-piano-s2-development.json": "23b133bad304a20e7de7135dd18518e45ca8568aa446c98ef94257c7d830f4c1",
+    "docs/research/receipts/A3/native-s0-music3-piano-s3-development.json": "cbd25ae9ac454cc68351b3ad972ea639ee4a353c6e3e64dab7e0a73f0fd13dfe",
+    "docs/research/receipts/A3/native-s2-music3-piano-strength-s2.json": "d9bdeb626d11def071b82e05af58d08c344b9593df25a4c5c80ad6e170f01580",
+    "docs/research/receipts/A3/native-s2-music3-strength-s1-dev8.json": "6364de2f7be1b0cb4c4e6c97e78fa9bcc0afd3d871f53b20a4685933aff09522",
+    "docs/research/receipts/A3/native-s2-music3-strength-sentinel-s1.json": "3a51ea28978985b61e7ea2b885b51212f6997bca56c9b5bc63bb79bd9f375e49"
+  },
+  "decision_file_sha256": "b1b0514535296565603ef965f8e1753079529331ff22b0ff0517145e958d576e",
+  "exit_code": 0,
+  "arm": "s2-music3-piano-strength",
+  "split": "development",
+  "product_repo": "HyperGAN/music3-particle-sliders",
+  "product_commit": "c6b57616186cc4f9d324f264cd6ac79e482d86d6",
+  "core_commit": "ec1161f5d74481be3540cb0dfa63d0e8f8b54e90",
+  "particlegan": "0.11.1",
+  "repo_sha": "23f9a2efbc0077c3de212683da26b6fd03bf8003",
+  "baseline_receipts": [
+    "docs/research/receipts/A3/native-s0-music3-piano-s1-development.json",
+    "docs/research/receipts/A3/native-s0-music3-piano-s2-development.json",
+    "docs/research/receipts/A3/native-s0-music3-piano-s3-development.json"
+  ],
+  "baseline_eligible_by_seed": {
+    "1": [
+      "piano-dev-3",
+      "piano-dev-8"
+    ],
+    "2": [
+      "piano-dev-2",
+      "piano-dev-6"
+    ],
+    "3": []
+  },
+  "training_seeds": [
+    1,
+    2
+  ],
+  "criteria": {
+    "sd_base": 0.12035613332851917,
+    "two_seed_floor": 0.06017806666425959,
+    "full_floor": 0.12035613332851917
+  },
+  "seed_results": [
+    {
+      "seed": 1,
+      "raw": "5c049ded7f9d767e1537152cb7847d54eee76a0a247be34f19275ba972ce0b7d",
+      "eligible": [
+        "piano-dev-3",
+        "piano-dev-8"
+      ],
+      "baseline_eligible_gain": 0.036583522297808035,
+      "eligible_stock_means": {
+        "stock-one": 0.036583522297808035
+      },
+      "eligible_timed_gain": null,
+      "observed_dose_comparisons": [
+        {
+          "case": "piano-dev-3",
+          "cached_steps": 142,
+          "timed_steps": 144,
+          "cached_total": 70.5,
+          "timed_total": 72.0,
+          "matched": false,
+          "timed_minus_cached": null
+        },
+        {
+          "case": "piano-dev-8",
+          "cached_steps": 251,
+          "timed_steps": 209,
+          "cached_total": 125.0,
+          "timed_total": 104.0,
+          "matched": false,
+          "timed_minus_cached": null
+        }
+      ],
+      "vetoed_settings": [
+        "cached-half",
+        "stock-half",
+        "stock-quarter",
+        "stock-three-quarters",
+        "timed-half"
+      ],
+      "unscoreable_settings": [],
+      "receipt_paths": [
+        "docs/research/receipts/A3/native-s2-music3-strength-sentinel-s1.json",
+        "docs/research/receipts/A3/native-s2-music3-strength-s1-dev8.json"
+      ],
+      "stock_maximizers": [
+        "stock-one"
+      ],
+      "extended_maximizers": [
+        "stock-one"
+      ],
+      "stock_delta": 0.0,
+      "extended_delta": 0.0
+    },
+    {
+      "seed": 2,
+      "raw": "427abdc3f5333a1edaa0176e6f6a3aace91795bf041d2617c472f3f21b0ba1d3",
+      "eligible": [
+        "piano-dev-2",
+        "piano-dev-6"
+      ],
+      "baseline_eligible_gain": -0.019982033377724973,
+      "eligible_stock_means": {
+        "stock-one": -0.019982033377724973
+      },
+      "eligible_timed_gain": null,
+      "observed_dose_comparisons": [
+        {
+          "case": "piano-dev-2",
+          "cached_total": 98.5,
+          "timed_total": 125.0,
+          "cached_steps": 198,
+          "timed_steps": 251,
+          "matched": false,
+          "timed_minus_cached": null
+        },
+        {
+          "case": "piano-dev-6",
+          "cached_total": 69.0,
+          "timed_total": 125.0,
+          "cached_steps": 139,
+          "timed_steps": 251,
+          "matched": false,
+          "timed_minus_cached": null
+        }
+      ],
+      "vetoed_settings": [
+        "cached-half",
+        "stock-half",
+        "stock-quarter",
+        "stock-three-quarters",
+        "timed-half"
+      ],
+      "unscoreable_settings": [],
+      "receipt_paths": [
+        "docs/research/receipts/A3/native-s2-music3-piano-strength-s2.json"
+      ],
+      "stock_maximizers": [
+        "stock-one"
+      ],
+      "extended_maximizers": [
+        "stock-one"
+      ],
+      "stock_delta": 0.0,
+      "extended_delta": 0.0
+    }
+  ],
+  "comparisons": {
+    "stock": {
+      "per_seed_delta": [
+        0.0,
+        0.0
+      ],
+      "mean_delta": 0.0,
+      "advances": false
+    },
+    "with_schedule": {
+      "per_seed_delta": [
+        0.0,
+        0.0
+      ],
+      "mean_delta": 0.0,
+      "advances": false
+    }
+  },
+  "third_seed_eligible": [],
+  "notes": "Stock includes the original strength 1. The extended search credits a timed setting only with full veto coverage and equal realized doses on every eligible caption. Retaining a constant yields no evidence for timing. Each factor uses paired, equally weighted eligible captions within a training seed."
+}

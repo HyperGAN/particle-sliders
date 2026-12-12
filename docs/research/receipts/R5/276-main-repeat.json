@@ -1,0 +1,78 @@
+{
+ "workstream": "R5",
+ "pr": 276,
+ "kind": "main",
+ "variant": "main-repeat",
+ "command": "R5_PR=276 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R5/research/toys/R5 nice -n 10 timeout 1800 /tmp/pr411-r5/main-env/bin/python -m pytest -q -s -p capture_metrics -p no:cacheprovider packages/particle-sliders-core/tests/test_context_frame_localization.py --junitxml=/tmp/pr411-r5/276-main-repeat.xml",
+ "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+ "pr_head_sha": "3c0ac5f5cd18829b1bb523996f1200b14d4d034e",
+ "test_file": "packages/particle-sliders-core/tests/test_context_frame_localization.py",
+ "env": {
+  "python": "3.11.17",
+  "torch": "2.14.1+cu130",
+  "particlegan": "0.12.0",
+  "core": "0.15.5",
+  "numpy": "1.26.4",
+  "device": "cpu",
+  "host": "pop-os",
+  "head_pin": "0.9.5",
+  "body_reported": "0.10.1",
+  "main_pin": "0.12.0"
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "exit_code": 0,
+ "wall_seconds": 348.043,
+ "junit": {
+  "tests": 3,
+  "errors": 0,
+  "failures": 0,
+  "skipped": 0
+ },
+ "metrics": [
+  {
+   "condition": [],
+   "seed": 0,
+   "values": {
+    "abl_content": 0.9542192816734314,
+    "abl_frame": 0.024646172299981117,
+    "absent": 0.024646172299981117,
+    "matched": 0.978865385055542,
+    "swapped": 0.04118437319993973
+   }
+  },
+  {
+   "condition": [],
+   "seed": 1,
+   "values": {
+    "abl_content": 0.938872754573822,
+    "abl_frame": 0.06916091591119766,
+    "absent": 0.06916091591119766,
+    "matched": 1.0080336332321167,
+    "swapped": 0.010611018165946007
+   }
+  },
+  {
+   "condition": [],
+   "seed": 2,
+   "values": {
+    "abl_content": 0.9013238549232483,
+    "abl_frame": 0.0902002677321434,
+    "absent": 0.0902002677321434,
+    "matched": 0.9915239810943604,
+    "swapped": 0.06571990996599197
+   }
+  }
+ ],
+ "log_sha256": "620ea3b03b987865be28de2b8d1fa06ea5b67605bd107fe43b2fbd4481f2a77c",
+ "log_tail": [
+  "...",
+  "3 passed in 43.62s"
+ ],
+ "started_at": "2026-12-01T15:41:34.860976+00:00",
+ "source_sha256": "756ea0530c8ec3abf0696b58e2723018f3c64695eb3d845073307b02ca8b42fa",
+ "notes": "Observer prints selected readouts returned by the original run_seed function. Head core src and packaging are identical across these PRs. Main uses only this test from the PR."
+}

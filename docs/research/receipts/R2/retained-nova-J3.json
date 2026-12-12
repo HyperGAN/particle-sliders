@@ -1,0 +1,35 @@
+{
+  "check": "J3",
+  "command": "python research/toys/R2/retained/audit.py nova --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R2/nova-particle-sliders --output docs/research/receipts/R2",
+  "exit_code": 0,
+  "files_read": 2040,
+  "input_scope": {
+    "collections": [],
+    "image_trial": {
+      "attempts": 24,
+      "conflicting_output_references_excluded": 0,
+      "cutoff_source": "21c16926d13d99966f530188508fffc5870d48d0 image_workflow.py (local launch source)",
+      "historical_cutoff": 0.35,
+      "kept": 24
+    }
+  },
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "bd9fc37f3f1362d67d148439391c38b04a1e691e6145c06b6144dc0390d53919",
+  "metrics": {
+    "admitted": 24,
+    "delta": 0.03249999999999997,
+    "delta_source": "J1 repeat",
+    "fraction": 0.0,
+    "fragile": false,
+    "inside": 0
+  },
+  "notes": "Product commit identifies inspected checkout. Historical runs bind by their own hashed inputs. No network or model calls.",
+  "pr": null,
+  "product_commit": "ff03567cd9d4893dc2a755d37b4f05093be0ef52",
+  "product_repo": "https://github.com/HyperGAN/nova-particle-sliders.git",
+  "relative_paths_and_file_bytes_manifest_sha256": "f4d25473a0138797b424c7900a57a95c29af40ff5a4c6e0bda6e2723a6484b41",
+  "repo_sha": "ff03567cd9d4893dc2a755d37b4f05093be0ef52",
+  "verified_media_set_sha256": "3324e458a0f0213cc80f10b59e6f469a79151d29bfc596dd997c332cfdef918a",
+  "workstream": "R2"
+}

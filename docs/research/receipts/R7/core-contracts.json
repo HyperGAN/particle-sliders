@@ -1,0 +1,32 @@
+{
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1 RESEARCH_METRICS_DIR=/tmp/pr411-r7/metrics-contracts PATH=/ml2/particlesliders-working/pr411-goals/baseline/env/bin:\"$PATH\" /ml2/particlesliders-working/pr411-goals/baseline/env/bin/python -m pytest -q -s -p no:cacheprovider packages/particle-sliders-core/tests/test_native_lora_token_budget.py packages/particle-sliders-core/tests/test_explicit_lora_targets.py packages/particle-sliders-core/tests/test_strength_schedule.py --junitxml=/tmp/pr411-r7/contracts.xml",
+  "env": {
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particle-sliders-core": "0.15.5",
+    "particlegan": "0.12.0",
+    "pytest": "9.1.1",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "exit_code": 0,
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 92
+  },
+  "kind": "main",
+  "log_sha256": "2500009685aa8e72ea738361fd00156494106712c6daf60dd42bd80c1da98721",
+  "log_tail": "............................................................................................\n92 passed in 17.57s",
+  "metrics": {},
+  "pr": null,
+  "pr_head_sha": null,
+  "repo_sha": "85b9cca405c412d54898b4551ff5a039a6d5b8fa",
+  "seeds": [],
+  "started_at": "2026-12-01T16:21:29+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_native_lora_token_budget.py packages/particle-sliders-core/tests/test_explicit_lora_targets.py packages/particle-sliders-core/tests/test_strength_schedule.py",
+  "wall_seconds": 27.146,
+  "workstream": "R7"
+}

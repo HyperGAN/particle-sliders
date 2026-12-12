@@ -59,8 +59,8 @@ def test_package_exports_the_stamp_and_regularizer():
     assert stamp.spec["adapter_width"] == 384
     assert (stamp.spec["parts"], stamp.spec["particle_dim"]) == (256, 4)
     assert stamp.spec["sigma"] == 0.15
-    assert stamp.spec["preset"] == "unified_v17"
-    assert stamp.spec["particlegan"] == "0.17.0"
+    assert stamp.spec["preset"] == "unified_v20"
+    assert stamp.spec["particlegan"] == "0.18.0"
     assert stamp.winner_source == JOINT2_WINNER_SOURCE
     assert "PairedFormJointComparatorCritic" in stamp.winner_source
     assert "0.1073" in stamp.winner_gate == JOINT2_WINNER_GATE

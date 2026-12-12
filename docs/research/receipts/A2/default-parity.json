@@ -1,0 +1,42 @@
+{
+  "workstream": "A2",
+  "pr": null,
+  "pr_head_sha": null,
+  "test_file": null,
+  "kind": "retained",
+  "command": "python -B docs/research/receipts/A2/suite_parity.py /ml2/particlesliders-working/pr411-goals/baseline",
+  "working_directory": "/ml2/particlesliders-working/pr411-goals/A2",
+  "repo_sha": "9ebcff2449900586552ed7fd41b8fe4872730597",
+  "started_at": "2026-12-01T15:50:17.823070+00:00",
+  "wall_seconds": 0.587,
+  "exit_code": 0,
+  "env": {
+    "host": "pop-os",
+    "device": "cpu",
+    "comparison_core": "0.15.5",
+    "comparison_particlegan": "0.12.0"
+  },
+  "seeds": [],
+  "junit": null,
+  "log_sha256": "cbadf1097b6310903405e5a1e172190db4bd8db6f026ece7f4513258b96e0c2b",
+  "log_tail": [
+    "{\"baseline_receipt_sha256\": \"db8c60db8b2f3354f80efc75f1c436d5f9001cdef5c7649cc24eebfa6ffab406\", \"junit\": {\"errors\": 0, \"failures\": 0, \"skipped\": 61, \"tests\": 1048}, \"junit_sha256\": \"32cf8581f68b2b17765c91d4ea9a8c5e2e6f8ab72e54a30a3bbe91a1afb1ca94\", \"main\": \"d15f2aeea85d0f5f3c2d63043b98b4271feacf74\", \"mode\": \"Reused clean-main suite over identical package, script and test inputs.\", \"nonpassing_json_sha256\": \"da8d208e882dbb0baa526b08ff23fd32a293902e89f6bb25f3c5af4bb6428ad1\", \"packages_tree\": \"38fdfb8ba2a38c11f89b160dfa873150598804e6\", \"runner\": \"/ml2/particlesliders-working/pr411-goals/baseline/env/bin/python\", \"suite_log_sha256\": \"2c7d069d6ba6933eba3a4875179a9b88bad302bb8036e3304926adb619a3c7b5\"}"
+  ],
+  "notes": "The parent ran the default core suite on the clean recorded main SHA. Same complete package tree and unchanged test/config/script paths; the exact aggregate and three original output hashes are retained. These infrastructure skips do not qualify a research measurement.",
+  "metrics": {
+    "baseline_receipt_sha256": "db8c60db8b2f3354f80efc75f1c436d5f9001cdef5c7649cc24eebfa6ffab406",
+    "junit": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 61,
+      "tests": 1048
+    },
+    "junit_sha256": "32cf8581f68b2b17765c91d4ea9a8c5e2e6f8ab72e54a30a3bbe91a1afb1ca94",
+    "main": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+    "mode": "Reused clean-main suite over identical package, script and test inputs.",
+    "nonpassing_json_sha256": "da8d208e882dbb0baa526b08ff23fd32a293902e89f6bb25f3c5af4bb6428ad1",
+    "packages_tree": "38fdfb8ba2a38c11f89b160dfa873150598804e6",
+    "runner": "/ml2/particlesliders-working/pr411-goals/baseline/env/bin/python",
+    "suite_log_sha256": "2c7d069d6ba6933eba3a4875179a9b88bad302bb8036e3304926adb619a3c7b5"
+  }
+}

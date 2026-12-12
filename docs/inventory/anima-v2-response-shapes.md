@@ -1,5 +1,7 @@
 # Native response shapes in the Anima V2 game
 
+These measurements cover the earlier `unified_v17` profile. See the [0.18.0 migration](particlegan-0.18.0.md) for fresh fits with `unified_v20`.
+
 The `unified_v17` recipe in ParticleGAN 0.17.0 switches its image-domain critic penalty to a different probe above 8,192 values **per example**. Its large probe supports both packed rank-three and ordinary rank-four tensors. A rank-five spatial field such as `[batch, channels, frames, height, width]` reaches a four-axis unpack and raises `ValueError`. The explicit continuous-vector penalty takes a different branch. The dispatch and probe source files are identical in 0.16.2 and 0.17.0. [0.17.0 penalty dispatch](https://github.com/HyperGAN/ParticleGAN/blob/v0.17.0/particlegan/_unified_v17/penalty.py) · [0.17.0 probe implementation](https://github.com/HyperGAN/ParticleGAN/blob/v0.17.0/particlegan/_t2_critic/penalty.py)
 
 ## Whole-update CPU checks

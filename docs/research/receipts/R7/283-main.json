@@ -1,0 +1,85 @@
+{
+  "body_particlegan": "0.10.1",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=283 timeout 1800 /tmp/pr411-r7/env-main/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_gating_vs_rewiring.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/283-main.xml",
+  "env": {
+    "core": "0.15.5",
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particlegan": "0.12.0",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "executed_source_sha256": "07fb5ccdf87f88564a579e6e70fdc24b5121f624477ce73375e6f91a2649ec89",
+  "executor": {
+    "cwd": "main",
+    "mode": "fresh child per call; standalone equivalent in command",
+    "script": "docs/research/receipts/R7/fork_pytest.py"
+  },
+  "exit_code": 0,
+  "head_pin": "0.9.5",
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 2
+  },
+  "kind": "main",
+  "log_sha256": "27fb016a3a1b039ddf84800e6ff99f666f40dc3129c7876af355bcf290edf8fd",
+  "log_tail": ".R7_METRIC {\"in_basis_gain_share\": 0.8630970397446794, \"missing_basis_gain_share\": 0.34202791551592815, \"seed\": 0}\nR7_METRIC {\"in_basis_gain_share\": 0.8793688242835681, \"missing_basis_gain_share\": 0.46239248023670726, \"seed\": 1}\nR7_METRIC {\"in_basis_gain_share\": 0.9152828721712154, \"missing_basis_gain_share\": 0.42316960576692697, \"seed\": 2}\n.\n2 passed in 9.44s",
+  "metrics": {
+    "in_basis_gain_share": [
+      0.8630970397446794,
+      0.8793688242835681,
+      0.9152828721712154
+    ],
+    "missing_basis_gain_share": [
+      0.34202791551592815,
+      0.46239248023670726,
+      0.42316960576692697
+    ]
+  },
+  "pr": 283,
+  "pr_head_sha": "5f6eb0b3aa7b78ba31a5b399bdc2b3af6efcf44e",
+  "repeat": {
+    "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=283 timeout 1800 /tmp/pr411-r7/env-main/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_gating_vs_rewiring.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/283-main-repeat.xml",
+    "exit_code": 0,
+    "junit": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "log_sha256": "b088f26a860d41d2c6c01a9f2df60e7b4c1b4f794eb76b8136231c69f9867a67",
+    "metrics": {
+      "in_basis_gain_share": [
+        0.8630970397446794,
+        0.8793688242835681,
+        0.9152828721712154
+      ],
+      "missing_basis_gain_share": [
+        0.34202791551592815,
+        0.46239248023670726,
+        0.42316960576692697
+      ]
+    },
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "started_at": "2026-12-01T15:52:33+00:00"
+  },
+  "repeat_equal": true,
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "source_sha256": "07fb5ccdf87f88564a579e6e70fdc24b5121f624477ce73375e6f91a2649ec89",
+  "started_at": "2026-12-01T15:52:22+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_gating_vs_rewiring.py",
+  "wall_seconds": 10.388,
+  "workstream": "R7"
+}

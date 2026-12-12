@@ -1,0 +1,32 @@
+{
+  "workstream": "W1",
+  "pr": 251,
+  "kind": "main",
+  "command": "env -u PYTHONPATH -u NANOGPT_API_KEY CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 /tmp/pr411-w1/env-candidate-251/bin/python -m pytest -q -p no:cacheprovider --junitxml=/tmp/pr411-w1/251-current-tests.xml /tmp/pr411-w1/candidate-251/packages/particle-sliders-vibe/tests/test_audit.py /tmp/pr411-w1/candidate-251/packages/particle-sliders-vibe/tests/test_nanoodle.py /tmp/pr411-w1/candidate-251/packages/particle-sliders-vibe/tests/test_vibe.py",
+  "repo_sha": "f78f0f1361368e00ea2a8e6e8e14d04c3439d6e1",
+  "pr_head_sha": "33db995ca1ebae05468e2c19f1d8c78615a0af54",
+  "test_file": "packages/particle-sliders-vibe/tests/{test_audit,test_nanoodle,test_vibe}.py",
+  "test_tree_sha": "f78f0f1361368e00ea2a8e6e8e14d04c3439d6e1",
+  "env": {
+    "host": "pop-os",
+    "python": "3.11.17",
+    "device": "cpu",
+    "nanoodle": "0.7.0",
+    "addon_file": "/tmp/pr411-w1/candidate-251/packages/particle-sliders-vibe/src/particle_sliders_vibe/__init__.py",
+    "torch": null,
+    "particlegan": null
+  },
+  "junit": {
+    "tests": 39,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "started_at": "2026-12-01T15:36:28Z",
+  "exit_code": 0,
+  "wall_seconds": 199.384,
+  "log_sha256": "150ca14c18ca1de65e3fa866a893be9cdf1b4b5b16db8052c024d5effbc7e06d",
+  "log_tail": ".......................................                                  [100%]\n39 passed in 193.47s (0:03:13)",
+  "metrics": {},
+  "seeds": []
+}

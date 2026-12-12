@@ -24,7 +24,7 @@ def test_reference_sources_exact():
     assert grad_meta["particlegan_sha"] == "b5d2372f2739d7579ab66d6dba6e220d2eb776d9"
     # Thin wrapper: no duplicate GradRegularizer class body in this package.
     wrapper = (package / "grad_regularizers.py").read_text()
-    assert "from particlegan" in wrapper
+    assert "backend.gradient_penalty_base()" in wrapper
     assert "class GradRegularizer" not in wrapper
     assert "def _grad_norm" not in wrapper
     assert "def _fixed_penalty" not in wrapper

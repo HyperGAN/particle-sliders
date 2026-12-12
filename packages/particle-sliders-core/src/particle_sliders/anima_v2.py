@@ -10,14 +10,12 @@ import math
 import torch
 from torch import nn
 
+from ._release import DEFAULT_PRESET as PRESET, PG_SOURCE_PROFILE, PG_VERSION, raw_preset
 from .reference import RoutedMLP
 
 
 PROFILE = "anima-2b-v2"
-PRESET = "unified_v17"
-PG_VERSION = "0.17.0"
-PG_SOURCE_PROFILE = "release-0.17.0"
-PG_RAW_VERSIONS = ("0.16.2", PG_VERSION)
+PG_RAW_VERSIONS = ("0.16.2", "0.17.0", PG_VERSION)
 RANK = 16
 PARTICLES = 256
 PARTICLE_DIM = 4
@@ -30,7 +28,7 @@ RESPONSE_SCALE = 1.
 _INIT_POLICY = "anima-fresh-downQR-sqrt5-bankR2std1-otherKEEP-v1"
 
 
-def geometry():
+def geometry(*, pg_version=PG_VERSION):
     """Return the transferable native recipe. Projection names belong to the host."""
     return dict(formulation=PROFILE, generator="cycle28", rank=RANK, alpha=ALPHA,
                 particles=PARTICLES, particle_dim=PARTICLE_DIM, router_width=ROUTER_WIDTH,
@@ -38,7 +36,8 @@ def geometry():
                 zero_init_up=True, critic="paired-form-mlp", critic_width=CRITIC_WIDTH,
                 hidden_layers=2, per_position=True, spectral_norm=True,
                 condition="target-neutral", coordinates="absolute", score_bound=0,
-                preset=PRESET, sigma=SIGMA, response_scale=RESPONSE_SCALE, weights="RAW",
+                preset=raw_preset(pg_version, PG_RAW_VERSIONS), sigma=SIGMA,
+                response_scale=RESPONSE_SCALE, weights="RAW",
                 ema_decay=None)
 
 
@@ -151,7 +150,6 @@ def initialize_fresh(adapter, critic, *, seed, cohort_id, source_identity, parti
     constructor owns the routers, MLPs and spectral vectors. FULL restoration
     and RAW loading are separate operations.
     """
-    from particlegan import init as pg_init
     from .initialization import ComponentInitialization, initialize_fresh_components
     if type(seed) is not int or not 0 <= seed < 2**63:
         raise ValueError("Expected a nonnegative training seed below 2**63")
@@ -177,12 +175,12 @@ def initialize_fresh(adapter, critic, *, seed, cohort_id, source_identity, parti
             names[alias] = path
             seeds[alias] = int.from_bytes(hashlib.sha256(f"{_INIT_POLICY}:{seed}:{path}".encode()).digest()[:8], "big") % 2**63
             if parameter is particles:
-                distributions[alias] = pg_init.R2Normal(0., 1.)
+                distributions[alias] = ("r2_normal", 0., 1.)
             elif id(parameter) in downs:
                 bound = 1 / math.sqrt(downs[id(parameter)])
-                distributions[alias] = pg_init.Uniform(-bound, bound)
+                distributions[alias] = ("uniform", -bound, bound)
             else:
-                distributions[alias] = pg_init.KEEP
+                distributions[alias] = "keep"
     detail = initialize_fresh_components(
         {"trainables": ComponentInitialization(holder, "deterministic_orthogonal", seeds, distributions)},
         cohort_id=cohort_id, source_identity=source_identity, completed_steps=completed_steps,

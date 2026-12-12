@@ -1,0 +1,33 @@
+{
+  "workstream": "T1",
+  "kind": "default_suite",
+  "baseline_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "repo_sha": "356f69835c06eb62a94a971257da0ccacac36c36",
+  "command": "env CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1 PATH=\"/ml2/particlesliders-working/pr411-goals/baseline/env/bin:$PATH\" nice -n 10 /ml2/particlesliders-working/pr411-goals/baseline/env/bin/python -m pytest -q packages/particle-sliders-core/tests -p no:cacheprovider -rfE --junitxml=/tmp/pr411-T1/branch-default.xml",
+  "baseline_command": "#!/bin/bash\nset -u\nb=$(cd \"$(dirname \"$0\")\" && pwd)\ncd \"$b/main\" || exit 2\nexport CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1\nexport PATH=\"$b/env/bin:$PATH\"\nnice -n 10 \"$b/env/bin/python\" -m pytest -q packages/particle-sliders-core/tests -p no:cacheprovider -rfE --junitxml=\"$b/junit.xml\" > \"$b/pytest.log\" 2>&1\necho \"$?\" > \"$b/pytest.exit\"\n",
+  "baseline_junit": {
+    "tests": 1048,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 61
+  },
+  "branch_junit": {
+    "tests": 1048,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 61
+  },
+  "exit_code": 0,
+  "failed_error_set": [],
+  "identical_case_names_and_outcomes": 1048,
+  "case_outcomes_sha256": "e693a81f5526207c6c730e50b152baf1123b14e472f37d4eaa798e77c194d937",
+  "passed": 987,
+  "baseline_wall_seconds": 327.108,
+  "branch_wall_seconds": 530.865,
+  "pinned_installation_checksums": "d56f24f1f1e1bf46b1fc2ef247afe63df377a77942ac5c0d1131199f32db2832  /ml2/particlesliders-working/pr411-goals/baseline/wheels/particle_slider_merging-0.2.0-py3-none-any.whl\nec9f01110c98b0cb1b4dbce42b459ffad27990ac380bf57825dab518d7748aee  /ml2/particlesliders-working/pr411-goals/baseline/wheels/particle_sliders_core-0.15.5-py3-none-any.whl\n8ae6ea792d61f7d3e0a6d19b90cd403b50b7eba54d6c5bac48e09324eeac418d  anima-pg012-adult-sliders-20261125/particlegan-0.12.0-py3-none-any.whl\n",
+  "baseline_versions_sha256": "6a856c375727ebffe533613aa7dca722093e5ff083f5483138937be82c0f90ab",
+  "baseline_xml_sha256": "32cf8581f68b2b17765c91d4ea9a8c5e2e6f8ab72e54a30a3bbe91a1afb1ca94",
+  "branch_xml_sha256": "6df5594454e86c0cf5192ca48d537b77a02dc3402d85e8c42a84ed2591f913b7",
+  "branch_log_sha256": "b2acfca5c60492fb830005bbc8f4e26e12353d9156168096297c42c3194ca9b3",
+  "note": "The same installed wheels, test sources, pytest settings and console-script PATH were used for both branches. SHA256 covers compact JSON of sorted [classname,name,outcome] rows. The baseline and candidate contain optional skips; neither is scientific toy evidence."
+}

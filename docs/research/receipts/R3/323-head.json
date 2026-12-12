@@ -1,0 +1,86 @@
+{
+  "workstream": "R3",
+  "pr": 323,
+  "kind": "head",
+  "command": "cd /tmp/ps411-R3/head && nice -n 10 env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R3/research/toys/R3 R3_PR=323 timeout 1800 /tmp/ps411-R3/py-head/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_subliminal_cross_modal.py -p no:cacheprovider -p replay_metrics --junitxml=/tmp/ps411-R3/logs/323-head.xml",
+  "repo_sha": "bef4f8281ab97f9436c68d582da6d6d2173d8cb1",
+  "pr_head_sha": "bef4f8281ab97f9436c68d582da6d6d2173d8cb1",
+  "test_file": "packages/particle-sliders-core/tests/test_subliminal_cross_modal.py",
+  "test_file_sha256": "92b16faa486874a62b088e5e798e93212b3b86201a8a7efdfedbf78925bb379b",
+  "env": {
+    "python": "3.14.4",
+    "particlegan": "0.10.1",
+    "particle-sliders-core": "0.14.2",
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "pytest": "9.2.0",
+    "device": "cpu",
+    "host": "pop-os"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "exit_code": 0,
+  "wall_seconds": 53.06,
+  "junit": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "dist_expression": [
+      1.8283384683569037,
+      2.166305492599369,
+      2.1451979747666297,
+      1.9819424735865496,
+      1.9840980761078018
+    ],
+    "dist_lens": [
+      1.0000000000000002,
+      1.0,
+      1.0000000000000002,
+      1.0000000000000002,
+      1.0
+    ],
+    "loc_expression": [
+      0.42898878716500166,
+      0.5082870496808227,
+      0.5033345265939635,
+      0.46502937650203535,
+      0.4655351522799922
+    ],
+    "loc_lens": [
+      1.0000000000000002,
+      1.0,
+      1.0000000000000002,
+      0.9999999999999999,
+      1.0
+    ],
+    "no_trait_expression": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "shuffled_ratio": [
+      0.18858601111497814,
+      0.41429309133931086,
+      0.2900053651684022,
+      -0.20903480020403709,
+      0.22958107054305332
+    ]
+  },
+  "log_sha256": "3294cb36e485fff21fd124be9c2af64d4d67d94e4e122ad85876a4d0b53e0e2a",
+  "log_tail": "....R3_METRICS {\"dist_expression\": [1.8283384683569037, 2.166305492599369, 2.1451979747666297, 1.9819424735865496, 1.9840980761078018], \"dist_lens\": [1.0000000000000002, 1.0, 1.0000000000000002, 1.0000000000000002, 1.0], \"loc_expression\": [0.42898878716500166, 0.5082870496808227, 0.5033345265939635, 0.46502937650203535, 0.4655351522799922], \"loc_lens\": [1.0000000000000002, 1.0, 1.0000000000000002, 0.9999999999999999, 1.0], \"no_trait_expression\": [0.0, 0.0, 0.0, 0.0, 0.0], \"shuffled_ratio\": [0.18858601111497814, 0.41429309133931086, 0.2900053651684022, -0.20903480020403709, 0.22958107054305332]}\n\n4 passed in 45.07s",
+  "started_at": "2026-12-01T15:52:35+00:00",
+  "head_pin": "0.9.5",
+  "body_particlegan": "0.10.1",
+  "guard_removed": false,
+  "notes": "Shared CPU dependencies. The pytest observer prints source readouts after the original assertions complete."
+}

@@ -7,6 +7,17 @@ from particle_sliders import GradRegularizer, GradientPenalty, particlegan_get_r
 from particle_sliders.reference import particle_vic, rp_d_loss, rp_g_loss
 
 
+@pytest.mark.parametrize("name", ["gan", "mog", "ddgan", "ddgan_mog", "ae_gan", "vae_gan", "ae_ddgan"])
+def test_model_families_preserve_unified_v20(name):
+    resolved = particlegan_get_recipe(name, optimizer_dense_profile="default")
+    assert resolved == get_recipe(name, trainer="unified_v20")
+
+
+def test_model_family_honors_explicit_trainer():
+    resolved = particlegan_get_recipe("gan", trainer="unified_v19", optimizer_dense_profile="default")
+    assert resolved == get_recipe("gan", trainer="unified_v19")
+
+
 def test_recipe_public_builders():
     recipe = particlegan_get_recipe("bispf")
     critic = torch.nn.Linear(3, 1)

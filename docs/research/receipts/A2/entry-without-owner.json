@@ -1,0 +1,37 @@
+{
+  "workstream": "A2",
+  "pr": null,
+  "pr_head_sha": null,
+  "test_file": null,
+  "kind": "retained",
+  "command": "CUDA_VISIBLE_DEVICES=\"\" \"$HOME/runs/A2/software-env/bin/python\" -B research/goal-A2/run_arm.py --arm s0-ltx-baseline --seed 1 --out \"$HOME/runs/A2/unused-guard-output\" --stop-after 1",
+  "working_directory": "/home/mikkel/runs/A2/clean-product",
+  "repo_sha": "07f19a23456975efd0699123aec106108210d0cd",
+  "product_repo": "HyperGAN/ltx25-particle-sliders",
+  "product_commit": "f893552067e8ba811e5dbc01137c2eecf5b7cd0c",
+  "core_commit": "ec1161f5d74481be3540cb0dfa63d0e8f8b54e90",
+  "particlegan": "0.11.1",
+  "started_at": "2026-12-01T15:43:24.527589+00:00",
+  "wall_seconds": 0.523,
+  "exit_code": 1,
+  "env": {
+    "host": "pop-os",
+    "device": "cpu"
+  },
+  "seeds": [],
+  "junit": null,
+  "log_sha256": "7aab875d2fd62a11da4d5753ea7808933b505f90b4e26a45bd74688f0bbaf84f",
+  "log_tail": [
+    "Traceback (most recent call last):",
+    "  File \"/home/mikkel/runs/A2/clean-product/research/goal-A2/run_arm.py\", line 53, in <module>",
+    "    main()",
+    "  File \"/home/mikkel/runs/A2/clean-product/research/goal-A2/run_arm.py\", line 25, in main",
+    "    checked(admission, DECODER if args.operation == \"decode\" else STORAGE)()",
+    "    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"/home/mikkel/runs/A2/software-env/lib/python3.11/site-packages/ps_ltx25_execution/admission.py\", line 44, in checked",
+    "    raise ValueError(\"runner must supply OwnedAdmission; no implicit admission\")",
+    "ValueError: runner must supply OwnedAdmission; no implicit admission"
+  ],
+  "notes": "Software replay of the installed native owner guard. No call to CUDA or model creation, therefore no hardware feasibility conclusion.",
+  "metrics": {}
+}

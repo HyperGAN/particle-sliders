@@ -1,14 +1,14 @@
 # Model-independent Particle Sliders core
 
-Core 0.16.0 is an explicit packaging cohort, based on released ParticleGAN
-0.17.0. Product repositories depend on this core and register or inject their
+Core 0.18.0 uses the HyperGAN component interface. Product repositories
+depend on this core and register or inject their
 native factories. The core never constructs a named pretrained model. For model setup, training
 recipes and generation, use the [product repositories](../../docs/products.md).
 For the teacher/student game, see the [math guide](../../docs/math.md).
 
 | Shared core | Model product |
 |---|---|
-| ParticleGAN lifecycle, optimizer ownership, exact checkpoint/resume | Native model, tokenizer, scheduler, packing and decoder |
+| Local step and optimizer lifecycle, exact checkpoint/resume | Native model, tokenizer, scheduler, packing and decoder |
 | Configuration, capabilities, raw export and inference contracts | Model paths, prompts, native response implementation |
 | Generic adapter attachment/loading/strength helpers | Projection/adapter target choices and native checkpoint format |
 | Evaluation splits, private RNG and observation rollback | Frozen teacher construction, native response coordinates |
@@ -22,6 +22,22 @@ model-specific subclasses belong to the product. Products own media generation.
 `FrozenResponseAdapter` takes explicit `trajectory_direction` and
 `teacher_convention` options; model-family names never select those semantics.
 `FlowSchedule.increasing_linear` supplies a generic increasing-time schedule.
+
+## Joint2 federation
+
+Pass `game.federated_parameters()` to HyperGAN’s embedded master or worker
+between completed updates. This returns live leaves from the adapter and
+critic under `network.*` and `critic.*` keys. The shared mixing network and
+particle bank occur once. The prior keeps its reference to that same bank.
+Frozen host weights, optimizer state, regularizer state, step counts, row
+exposure and random streams stay local. The host must bind the model, target
+cache, recipe and source identities in the federation contract.
+
+`federated_snapshot()` returns independent CPU tensors. The in-place
+`apply_federated_snapshot(snapshot)` checks every name, shape, dtype and
+finite value before changing any parameter. These copies are useful for
+conformance checks. A resumable run still requires the native FULL packet
+and the matching HyperGAN master state at the same committed step.
 
 ## Native adapter targets
 

@@ -1,0 +1,153 @@
+{
+ "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RESEARCH_METRICS_DIR=/tmp/pr411-R2-work/bench-270-mutation PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 nice -n 10 timeout 120 /tmp/pr411-R2-work/env-main/bin/python -m pytest -q -s -p no:cacheprovider /tmp/pr411-R2-work/bench-270-mutation/test_pool_size.py --junitxml=/tmp/pr411-R2-work/bench-270-mutation/junit.xml",
+ "env": {
+  "device": "cpu",
+  "host": "pop-os",
+  "particlegan": "0.12.0",
+  "python": "3.11.17"
+ },
+ "exit_code": 1,
+ "junit": {
+  "errors": 0,
+  "failures": 1,
+  "skipped": 0,
+  "tests": 1
+ },
+ "kind": "mutation",
+ "log_sha256": "ebdb8478a90e20012d84b59be3798ef33e4b547911e4c7c51c261efbe9715374",
+ "log_tail": "        results = []\n        for seed in SEEDS:\n            rng = np.random.default_rng(seed)\n            draws = rng.uniform(size=(EVALUATIONS, max(POOL_SIZES)))\n            values = []\n            for k in POOL_SIZES:\n                maxima = draws[:, 0]\n                # For iid Uniform(0,1), F_max(t)=t**K. Each cutoff is the shipped\n                # pre- or post-relaxation minimum. Only this optional transform is synthetic.\n                values.append(\n                    {\n                        \"k\": k,\n                        \"fixed\": float(np.mean(maxima >= previous)),\n                        \"adjusted\": float(np.mean(maxima**k >= previous)),\n                        \"relaxed\": float(np.mean(maxima >= gate.minimum)),\n                        \"adjusted_relaxed\": float(np.mean(maxima**k >= gate.minimum)),\n                    }\n                )\n            results.append(values)\n        record(\"R2-270\", results)\n>       assert (\n            sum(\n                all(a[\"fixed\"] < b[\"fixed\"] for a, b in itertools.pairwise(rows))\n                for rows in results\n            )\n            >= 4\n        )\nE       assert 0 >= 4\nE        +  where 0 = sum(<generator object test_pool_size.<locals>.<genexpr> at 0x781b331bc220>)\n\n/tmp/pr411-R2-work/bench-270-mutation/test_pool_size.py:47: AssertionError\n=============================== warnings summary ===============================\n../../../../tmp/pr411-R2-work/bench-270-mutation/test_pool_size.py:10\n  /tmp/pr411-R2-work/bench-270-mutation/test_pool_size.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    pytestmark = pytest.mark.research\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED ../../../../tmp/pr411-R2-work/bench-270-mutation/test_pool_size.py::test_pool_size\n1 failed, 1 warning in 0.16s",
+ "metrics": [
+  [
+   {
+    "adjusted": 0.05,
+    "adjusted_relaxed": 0.101,
+    "fixed": 0.05,
+    "k": 1,
+    "relaxed": 0.101
+   },
+   {
+    "adjusted": 0.0135,
+    "adjusted_relaxed": 0.0255,
+    "fixed": 0.05,
+    "k": 4,
+    "relaxed": 0.101
+   },
+   {
+    "adjusted": 0.003,
+    "adjusted_relaxed": 0.007,
+    "fixed": 0.05,
+    "k": 16,
+    "relaxed": 0.101
+   }
+  ],
+  [
+   {
+    "adjusted": 0.0475,
+    "adjusted_relaxed": 0.0975,
+    "fixed": 0.0475,
+    "k": 1,
+    "relaxed": 0.0975
+   },
+   {
+    "adjusted": 0.011833333333333333,
+    "adjusted_relaxed": 0.025,
+    "fixed": 0.0475,
+    "k": 4,
+    "relaxed": 0.0975
+   },
+   {
+    "adjusted": 0.0026666666666666666,
+    "adjusted_relaxed": 0.005333333333333333,
+    "fixed": 0.0475,
+    "k": 16,
+    "relaxed": 0.0975
+   }
+  ],
+  [
+   {
+    "adjusted": 0.0475,
+    "adjusted_relaxed": 0.09783333333333333,
+    "fixed": 0.0475,
+    "k": 1,
+    "relaxed": 0.09783333333333333
+   },
+   {
+    "adjusted": 0.0105,
+    "adjusted_relaxed": 0.023,
+    "fixed": 0.0475,
+    "k": 4,
+    "relaxed": 0.09783333333333333
+   },
+   {
+    "adjusted": 0.0025,
+    "adjusted_relaxed": 0.005666666666666667,
+    "fixed": 0.0475,
+    "k": 16,
+    "relaxed": 0.09783333333333333
+   }
+  ],
+  [
+   {
+    "adjusted": 0.04883333333333333,
+    "adjusted_relaxed": 0.09883333333333333,
+    "fixed": 0.04883333333333333,
+    "k": 1,
+    "relaxed": 0.09883333333333333
+   },
+   {
+    "adjusted": 0.013166666666666667,
+    "adjusted_relaxed": 0.027833333333333335,
+    "fixed": 0.04883333333333333,
+    "k": 4,
+    "relaxed": 0.09883333333333333
+   },
+   {
+    "adjusted": 0.0025,
+    "adjusted_relaxed": 0.005833333333333334,
+    "fixed": 0.04883333333333333,
+    "k": 16,
+    "relaxed": 0.09883333333333333
+   }
+  ],
+  [
+   {
+    "adjusted": 0.04783333333333333,
+    "adjusted_relaxed": 0.097,
+    "fixed": 0.04783333333333333,
+    "k": 1,
+    "relaxed": 0.097
+   },
+   {
+    "adjusted": 0.013333333333333334,
+    "adjusted_relaxed": 0.025,
+    "fixed": 0.04783333333333333,
+    "k": 4,
+    "relaxed": 0.097
+   },
+   {
+    "adjusted": 0.0028333333333333335,
+    "adjusted_relaxed": 0.007333333333333333,
+    "fixed": 0.04783333333333333,
+    "k": 16,
+    "relaxed": 0.097
+   }
+  ]
+ ],
+ "notes": "One replacement in a temporary copy: 'draws[:, :k].max(axis=1)' -> 'draws[:, 0]'.",
+ "pr": 270,
+ "pr_head_sha": "6a9f388ae1cb77aaea75119ca58849a0c2e832ad",
+ "repo_sha": "bc527fb19a2054fe3b22b8b73c992bcc5ab6c757",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "started_at": "2026-12-01T16:33:17.843836+00:00",
+ "test_file": "research/toys/R2/test_pool_size.py",
+ "test_file_sha256": "ef87c0372cd0a6e72d527b4fd3f984556862f95b76ab3b3d54377222b036cca6",
+ "variant": "mutation",
+ "wall_seconds": 0.849,
+ "workstream": "R2"
+}

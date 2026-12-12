@@ -1,0 +1,40 @@
+{
+  "workstream": "W1",
+  "pr": 253,
+  "kind": "head",
+  "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/env-head-253/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-head-253/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/253-head-tmp --junitxml=/tmp/pr411-w1/253-head.xml packages/particle-sliders-core/tests/test_native_lora_initialization_geometry.py",
+  "repo_sha": "85807feed562cca71a2593e4edb22b77c682316f",
+  "pr_head_sha": "85807feed562cca71a2593e4edb22b77c682316f",
+  "test_file": "packages/particle-sliders-core/tests/test_native_lora_initialization_geometry.py",
+  "env": {
+    "python": "3.11.17",
+    "host": "pop-os",
+    "device": "cpu",
+    "core_file": "/tmp/pr411-w1/head-253/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.1-py3-none-any/particle_sliders/__init__.py",
+    "venv": "/tmp/pr411-w1/env-head-253",
+    "torch": "2.14.1+cu130",
+    "pytest": "9.1.1",
+    "particlegan": "0.11.0",
+    "peft": "0.17.1",
+    "setuptools": "84.2.1",
+    "particle-slider-merging": "0.2.0"
+  },
+  "seeds": [
+    3,
+    17
+  ],
+  "exit_code": 0,
+  "wall_seconds": 24.02,
+  "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "failed_nodeids": []
+  },
+  "log_sha256": "5885a1f5adf9383786cb80afb93cf0aaa12ddffc6488dc06a2757cb66e426bcb",
+  "log_tail": ".                                                                        [100%]\n1 passed in 14.78s",
+  "started_at": "2026-12-01T16:21:17Z"
+}

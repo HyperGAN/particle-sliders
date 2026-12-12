@@ -1,0 +1,60 @@
+{
+  "body_particlegan": "0.10.1",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=241 timeout 1800 /tmp/pr411-r7/env-main/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_fisher_noise_inverse_distillation.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/241-main-5seed.xml",
+  "env": {
+    "core": "0.15.5",
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particlegan": "0.12.0",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "executed_source_sha256": "cfe6ed5014dcfcd32916fcbb3546231534fe360beb7b4def24804b09f25eba4f",
+  "executor": {
+    "cwd": "main",
+    "mode": "fresh child per call; standalone equivalent in command",
+    "script": "docs/research/receipts/R7/fork_pytest.py"
+  },
+  "exit_code": 1,
+  "head_pin": "0.9.5",
+  "junit": {
+    "errors": 0,
+    "failures": 1,
+    "skipped": 0,
+    "tests": 3
+  },
+  "kind": "main",
+  "log_sha256": "ab3a46678eb7725d80ea65bbaea5113572fe9a778beeac3f1accfd750e9d52c6",
+  "log_tail": "R7_METRIC {\"hard_best_100\": 0.8759609858517525, \"seed\": 2, \"soft_cos_200\": 0.9993394234320067}\nR7_METRIC {\"hard_best_100\": 0.9357063847895996, \"seed\": 3, \"soft_cos_200\": 0.9993394234320067}\nF..\n=================================== FAILURES ===================================\n_________________ test_soft_recovers_hard_does_not_at_small_n __________________\n\n    def test_soft_recovers_hard_does_not_at_small_n():\n        _empf_recipe()\n        for seed in (0, 1, 2, 3, 4):\n            r = run_seed(seed)\n            delta = r[\"delta\"]\n            soft_cos = {k: _cos(v, delta) for k, v in r[\"soft\"].items()}\n            hard_cos = {n: {k: _cos(v, delta) for k, v in arm.items()}\n                        for n, arm in r[\"hard\"].items()}\n    \n            # Fisher distortion: the initial gradient points at F Delta,\n            # not Delta (paper prediction 1).\n            assert r[\"init_grad_cos\"] < 0.8, (\n                f\"seed {seed}: cos(F Delta, Delta) {r['init_grad_cos']:.3f} \"\n                f\"-- gradient should start Fisher-distorted\")\n    \n            # Soft supervision recovers Delta almost exactly, and its\n            # recovery does not need depth beyond the flat directions'\n            # timescale.\n            assert soft_cos[200] > 0.99, (\n                f\"seed {seed}: soft cos at depth 200 {soft_cos[200]:.3f}\")\n            assert soft_cos[2000] > 0.999, (\n                f\"seed {seed}: soft cos at depth 2000 {soft_cos[2000]:.3f}\")\n    \n            # Hard supervision at N = 100 stays well below soft even at\n            # its BEST depth, and degrades again at full depth as the\n            # inverted flat-direction noise accumulates.\n            best100 = max(hard_cos[100].values())\n>           assert best100 < 0.92, (\n                f\"seed {seed}: hard best cos at N=100 {best100:.3f}\")\nE           AssertionError: seed 3: hard best cos at N=100 0.936\nE           assert 0.9357063847895996 < 0.92\n\npackages/particle-sliders-core/tests/test_fisher_noise_inverse_distillation.py:212: AssertionError\n1 failed, 2 passed in 7.88s",
+  "metrics": {
+    "hard_best_100": [
+      0.8458708326813376,
+      0.85437985950016,
+      0.8759609858517525,
+      0.9357063847895996
+    ],
+    "soft_cos_200": [
+      0.9993394234320067,
+      0.9993394234320067,
+      0.9993394234320067,
+      0.9993394234320067
+    ]
+  },
+  "notes": "--- \n+++ \n@@ -187 +187 @@\n-    for seed in (0, 1, 2):\n+    for seed in (0, 1, 2, 3, 4):\n@@ -249 +249 @@\n-    for seed in (0, 1, 2):\n+    for seed in (0, 1, 2, 3, 4):\n@@ -282 +282 @@\n-    for seed in (0, 1, 2):\n+    for seed in (0, 1, 2, 3, 4):",
+  "pr": 241,
+  "pr_head_sha": "bc5446a8cdfde3d1ee35e9e583babac458564a61",
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "seeds_widened_from": 3,
+  "source_sha256": "ae1b1d25e0361647d128558c6925346c709d1bae9013f9e62999eb54ecff409f",
+  "started_at": "2026-12-01T15:40:20+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_fisher_noise_inverse_distillation.py",
+  "wall_seconds": 13.224,
+  "workstream": "R7"
+}

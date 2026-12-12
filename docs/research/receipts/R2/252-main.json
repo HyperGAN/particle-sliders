@@ -1,0 +1,109 @@
+{
+ "command": "cd /tmp/pr411-R2-work/main && env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R2/research/toys/R2 nice -n 10 timeout 1800 /tmp/pr411-R2-work/env-main/bin/python -m pytest -q -s packages/particle-sliders-core/tests/test_tdm_convention_gap.py -p no:cacheprovider -p replay_metrics --junitxml=/tmp/pr411-R2-work/252-main.xml --r2-metrics=/tmp/pr411-R2-work/252-main.metrics",
+ "env": {
+  "core": "0.15.5",
+  "device": "cpu",
+  "head_core_pin": "0.9.5",
+  "host": "pop-os",
+  "main_pin": "0.12.0",
+  "numpy": "1.26.4",
+  "particlegan": "0.12.0",
+  "pytest": "9.1.1",
+  "python": "3.11.17",
+  "reported_particlegan": "0.10.1",
+  "torch": "2.14.1+cu130"
+ },
+ "exit_code": 0,
+ "junit": {
+  "errors": 0,
+  "failures": 0,
+  "skipped": 0,
+  "tests": 3
+ },
+ "kind": "main",
+ "log_sha256": "39af0a5467c94ccff49347bb4e6a335ed6222cb7877c874d62d3826d8cf1498d",
+ "log_tail": "...\n3 passed in 4.96s",
+ "metrics": {
+  "[\"run_capability_seed\", [0], {}]": {
+   "a": 0.502,
+   "b": 0.51225,
+   "c": 0.49175,
+   "d": 0.495,
+   "err_off_a": 0.49065880039331367,
+   "err_s_a": 0.5216016859852476,
+   "err_s_b": 0.47839831401475236,
+   "err_s_c": 0.5247629083245522,
+   "oracle": 1.0
+  },
+  "[\"run_capability_seed\", [1], {}]": {
+   "a": 0.491,
+   "b": 0.48775,
+   "c": 0.5005,
+   "d": 0.488,
+   "err_off_a": 0.5140310333443381,
+   "err_s_a": 0.4933058702368692,
+   "err_s_b": 0.5066941297631308,
+   "err_s_c": 0.48094747682801237,
+   "oracle": 1.0
+  },
+  "[\"run_capability_seed\", [2], {}]": {
+   "a": 0.4915,
+   "b": 0.49275,
+   "c": 0.511,
+   "d": 0.51125,
+   "err_off_a": 0.5104755570335883,
+   "err_s_a": 0.5025176233635448,
+   "err_s_b": 0.49748237663645517,
+   "err_s_c": 0.4904330312185297,
+   "oracle": 1.0
+  },
+  "[\"run_seed\", [0], {}]": {
+   "a": 0.62025,
+   "b": 0.736,
+   "c": 0.69725,
+   "d": 0.9165,
+   "err_off_a": 0.260343087790111,
+   "err_s_a": 0.7254138266796495,
+   "err_s_b": 0.2745861733203505,
+   "err_s_c": 0.9084712755598832,
+   "oracle": 0.91575
+  },
+  "[\"run_seed\", [1], {}]": {
+   "a": 0.6095,
+   "b": 0.74225,
+   "c": 0.70775,
+   "d": 0.929,
+   "err_off_a": 0.264321608040201,
+   "err_s_a": 0.761576354679803,
+   "err_s_b": 0.23842364532019705,
+   "err_s_c": 0.9349753694581281,
+   "oracle": 0.9265
+  },
+  "[\"run_seed\", [2], {}]": {
+   "a": 0.6285,
+   "b": 0.75625,
+   "c": 0.687,
+   "d": 0.91425,
+   "err_off_a": 0.24012158054711247,
+   "err_s_a": 0.7459095283926853,
+   "err_s_b": 0.25409047160731474,
+   "err_s_c": 0.8700673724735323,
+   "oracle": 0.919
+  }
+ },
+ "notes": "",
+ "pr": 252,
+ "pr_head_sha": "642fd256f7e1c665a6f14dfc3d868bef4f059336",
+ "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "started_at": "2026-12-01T15:22:39.200751+00:00",
+ "test_file": "packages/particle-sliders-core/tests/test_tdm_convention_gap.py",
+ "test_file_sha256": "09f5b9e1ac123e6cb32924cebefc722335884ee8ab3b628dca75d76fd69cfad5",
+ "variant": "main",
+ "wall_seconds": 7.409,
+ "workstream": "R2"
+}
