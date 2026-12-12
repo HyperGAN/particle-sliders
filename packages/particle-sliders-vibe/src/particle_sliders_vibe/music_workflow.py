@@ -222,7 +222,7 @@ class MusicVibeRun:
             write_json(path, data)
         return data
 
-    def render(self, case, caption, strength=0.0, raw=None, *, replay=False):
+    def render(self, case, caption, strength=0.0, raw=None, *, replay=False, published=False):
         settings = {
             "case": case["id"],
             "caption": caption,
@@ -233,6 +233,8 @@ class MusicVibeRun:
             "strength": strength,
             "replay": replay,
         }
+        if published:
+            settings["published"] = True
         parent = self.root / "renders"
         folder = parent / digest(settings)
         if folder.is_dir():
@@ -457,8 +459,10 @@ class MusicVibeRun:
         trials = []
         for alpha in strengths:
             pairs = []
-            for baseline in off:
+            for index, baseline in enumerate(off, 1):
                 case = baseline["case"]
+                stage = "confirm" if case["id"].startswith("confirmation-") else "strength"
+                self.report(stage, f"Listening to update {raw['step']} at {alpha:g}×, song {index} of {len(off)}")
                 on = self.render(case, case["neutral"], alpha, raw)
                 _, reading = self.read_clip(case, on)
                 pairs.append(
@@ -495,6 +499,24 @@ class MusicVibeRun:
                 }
             )
         return trials
+
+    def serving_copy(self, raw, fields):
+        from particle_sliders.calibration import read_record, stamp
+
+        source = ref_file(self.root, raw)
+        key, record = read_record(source)
+        if (key != "audio_slider" or record.get("model") != self.host.identity["id"]
+                or record.get("completed_steps") != raw["step"] or "alpha_detail" in record):
+            raise ValueError("The selected music checkpoint is not an unscaled native RAW")
+        candidate = self.root / "fit" / "selected.safetensors"
+        with TemporaryDirectory(dir=candidate.parent) as staging:
+            copy = stamp(source, Path(staging) / candidate.name, fields, key=key)
+            if candidate.exists():
+                if file_digest(copy) != file_digest(candidate):
+                    raise ValueError("Stored calibrated music slider differs from the selected checkpoint")
+            else:
+                copy.replace(candidate)
+        return pin(self.root, candidate)
 
     def fit_and_qualify(self, max_attempts=48, *, retry_pending=False):
         if (
@@ -608,16 +630,30 @@ class MusicVibeRun:
                 raise RuntimeError(
                     "The reserved music slider did not pass held-out confirmation"
                 )
+            fields = music_calibration(best, result, trials)
+            # Run the exact deliverable through the native sampler at its public
+            # strength. A missing or twice-applied dose must fail before release.
+            serving = self.serving_copy(raw, fields) if self.host.identity.get("native_export") else None
             first = result["pairs"][0]
             replay = self.render(
                 first["case"],
                 first["case"]["neutral"],
-                reservation["strength"],
-                raw,
+                1.0 if serving else reservation["strength"],
+                serving or raw,
                 replay=True,
+                published=bool(serving),
             )
             if replay["sha256"] != first["on"]["sha256"]:
                 raise ValueError("Native replay differs from the confirmed audio")
+            release = {}
+            if serving:
+                adapter = self.root / "slider.safetensors"
+                selected = ref_file(self.root, serving)
+                if not adapter.exists():
+                    os.link(selected, adapter)
+                if file_digest(adapter) != serving["sha256"]:
+                    raise ValueError("Published music slider differs from the replay")
+                release["adapter"] = pin(self.root, adapter)
             outcome = self.bound_write(
                 "outcome.json",
                 {
@@ -635,10 +671,11 @@ class MusicVibeRun:
                     "confirmation_gain": result["mean_gain"],
                     "samples": result["pairs"],
                     "replay": replay,
+                    **release,
                 },
             )
             # Searched serving alpha (particle_sliders.calibration) beside the bound outcome.
-            write_json(self.root / "calibration.json", music_calibration(best, result, trials))
+            write_json(self.root / "calibration.json", fields)
             self.gallery(outcome, screens, trials)
             self.report(
                 "confirm", "Confirmed the music slider and verified native replay"
