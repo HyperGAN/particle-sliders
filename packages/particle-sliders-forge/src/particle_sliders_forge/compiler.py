@@ -552,11 +552,16 @@ def _render_leaderboard_markdown(track: str, modality: str, cohorts: list[dict[s
             pm = row["primary_metric"]
             ci = row["seed_pass_ci_95"]
             seed_txt = f"{row['seeds_passed']}/{row['seeds_total']} [{ci[0]:.2f}, {ci[1]:.2f}]"
-            delta = pm.get("paired_delta_mean")
-            delta_txt = "n/a" if delta is None else f"{delta:+.4f}"
+            if isinstance(pm, dict):
+                pm_txt = f"{pm['mean']:.4f} ± {pm['sd']:.4f}"
+                delta = pm.get("paired_delta_mean")
+                delta_txt = "n/a" if delta is None else f"{delta:+.4f}"
+            else:
+                pm_txt = "UNMEASURED"
+                delta_txt = "n/a"
             lines.append(
                 f"| `{row['candidate_id']}` | `{row['control_id']}` | **{row['verdict']}** | `{row['upstream_status']}` "
-                f"| {seed_txt} | {row['unmeasured_cases']} | {pm['mean']:.4f} ± {pm['sd']:.4f} "
+                f"| {seed_txt} | {row['unmeasured_cases']} | {pm_txt} "
                 f"| {delta_txt} | `{row['interaction_verdict'] or 'n/a'}` "
                 f"| ${row['cost_totals']['usd_spent']:.2f} | {row['cost_totals']['gpu_seconds']:.1f} |"
             )

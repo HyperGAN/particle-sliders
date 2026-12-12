@@ -155,3 +155,30 @@ def test_single_ingestion_compiler_validation_resettlement_and_recall(temp_forge
     assert "worktrees" in joined
     assert "dangling chain.depends_on" in joined
     assert "bloat violation" in joined
+
+
+def test_compile_renders_readout_with_null_primary_metric(temp_forge_repo: Path) -> None:
+    from particle_sliders_forge.compiler import synthesize_readout
+
+    rec = make_minimal_receipt(attempt_id="att_null_pm_1", verdict="FAIL")
+    rec["outcome"]["primary_metric"] = None
+    rec["outcome"]["exec_status"] = "failed"
+    rec_path = temp_forge_repo / "research/evidence/receipts/null_pm.json"
+    atomic_write_json(rec_path, rec)
+
+    rd = synthesize_readout(
+        readout_id="rd_null_pm_1",
+        receipt_paths=[rec_path],
+        modality="core",
+        concept="null-metric-check",
+        budget_updates=0,
+    )
+    assert rd["summary"]["primary_metric"] is None
+    atomic_write_json(temp_forge_repo / "research/evidence/readouts/rd_null_pm_1.json", rd)
+
+    assert validate_repo(temp_forge_repo, strict=True, bloat_check=True)["ok"] is True
+    res = compile_repo(temp_forge_repo, check_only=False, rebuild_recall_index=False)
+    assert res["ok"] is True
+    md = (temp_forge_repo / "research/leaderboards/core_architecture-core.md").read_text(encoding="utf-8")
+    assert "| UNMEASURED | n/a |" in md
+    assert compile_repo(temp_forge_repo, check_only=True, rebuild_recall_index=False)["ok"] is True
