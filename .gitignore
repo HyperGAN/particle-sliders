@@ -38,4 +38,16 @@ STUDIO_STOPPED.txt
 .ipynb_checkpoints/
 *.egg-info/
 /packages/particle-sliders-core/build/
+/packages/particle-sliders-vibe/build/
 /packages/particle-slider-merging/build/
+/packages/particle-sliders-forge/build/
+
+# Rebuilt local recall index for particle-sliders-forge (never committed).
+.forge_index.sqlite
+.forge_index.sqlite-journal
+.forge_index.sqlite-wal
+.forge_index.sqlite-shm
+
+# Git worktrees MUST live outside the repository root (e.g., ~/.cache/slider-forge/worktrees/
+# or sibling directories). Do NOT ignore worktrees/ here so git status, CI, and
+# slider-forge validate immediately catch any accidental in-repo worktrees/ directory.

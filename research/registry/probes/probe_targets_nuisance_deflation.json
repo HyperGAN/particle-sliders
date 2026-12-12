@@ -1,0 +1,44 @@
+{
+  "code_ref": "research/toys/R7/test_target_deflation.py",
+  "description": "R7-254 synthetic LoRA toy verifying fit-only nuisance direction deflation on frozen targets cuts held-out leakage while preserving clean task slope.",
+  "exercises": [],
+  "isolates": [
+    "cap_nuisance_subspace_deflation"
+  ],
+  "modalities": [
+    "image",
+    "text-generation",
+    "text-decisions",
+    "music",
+    "speech"
+  ],
+  "probe_id": "probe_targets_nuisance_deflation",
+  "qualification_witnesses": [
+    {
+      "bound_gates": [
+        "max_leak_fraction",
+        "min_gain_fraction",
+        "null_tolerance"
+      ],
+      "capability_id": "cap_nuisance_subspace_deflation",
+      "goodhart_attacks": [
+        "zero_edit_trivial",
+        "noop_micro_eq"
+      ],
+      "judge_fixtures_ref": null,
+      "knockout_arms": [
+        "random_direction_deflation",
+        "plain_undeflated_dirty"
+      ],
+      "observer_blinded": true,
+      "oracle_arm": "diagnosed_target_deflation",
+      "probe_id": "probe_targets_nuisance_deflation"
+    }
+  ],
+  "schema": "psf-probe-v1",
+  "seat": "targets",
+  "suite": "active",
+  "title": "Target-Side Nuisance Subspace Deflation Toy",
+  "track": "slider_seat",
+  "uses_external_judge": false
+}

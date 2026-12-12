@@ -5,6 +5,7 @@ import os
 import re
 
 from . import collection_lock
+from .openai_judge import add_judge_cli_args, build_judge_provider
 
 
 def entry(argv, *, product, env_model, default_model, host_factory, provider=None):
@@ -13,11 +14,22 @@ def entry(argv, *, product, env_model, default_model, host_factory, provider=Non
     p.add_argument("--model",type=Path,default=os.environ.get(env_model,default_model))
     p.add_argument("--output",type=Path,help="run directory to create or resume")
     p.add_argument("--measure", action="store_true", help="print held-out ranking and confirmation scores")
+    add_judge_cli_args(p)
     a = p.parse_args(argv)
     if not a.vibe.strip():
         p.error("provide a nonempty phrase")
     slug = re.sub(r"[^\w-]+","-",a.vibe.strip()).strip("-") or "slider"
     root = (a.output or Path.cwd()/"vibes"/product/slug).resolve()
+    if provider is None:
+        provider = build_judge_provider(
+            judge_provider=a.judge_provider,
+            receipts=root / "openai-readings",
+            openai_model=a.openai_model,
+            openai_key_file=a.openai_key_file,
+            budget_ledger=a.budget_ledger,
+            budget_usd=a.budget_usd,
+            study_id=f"image-vibe:{product}:{slug}",
+        )
     # Captures must exactly replay the selected images, also after process restart.
     os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG",":4096:8")
     import torch

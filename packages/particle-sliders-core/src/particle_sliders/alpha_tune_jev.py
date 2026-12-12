@@ -6,6 +6,7 @@ import fcntl
 import hashlib
 from http.client import HTTPException
 import json
+import math
 import os
 from pathlib import Path
 from urllib.error import HTTPError
@@ -147,13 +148,56 @@ def _digest(value):
 class JevJudge:
     """Score each image alone and apply separate structure and preservation checks."""
 
-    def __init__(self, receipts: Path, concept: str):
+    def __init__(self, receipts: Path, concept: str, *, provider=None, budget_ledger=None, budget_usd=None):
         if not isinstance(concept, str) or not concept.strip():
             raise ValueError("a visible concept description is required")
         self.receipts = Path(receipts)
         self.concept = concept.strip()
+        self.provider = provider
+        self.ledger = None
+        if provider is None:
+            self.judge_provider = "nanogpt"
+            self.judge_model = JEV_MODEL
+            self.judge_id = f"nanogpt:{JEV_MODEL}"
+            if budget_ledger is not None or budget_usd is not None:
+                from particle_sliders_vibe.openai_judge import BudgetLedger
+                if isinstance(budget_ledger, BudgetLedger):
+                    self.ledger = budget_ledger
+                else:
+                    ledger_path = Path(budget_ledger) if budget_ledger is not None else self.receipts / "budget-ledger.json"
+                    self.ledger = BudgetLedger(ledger_path, usd_limit=budget_usd)
+        else:
+            cfg = getattr(provider, "config", None) or {}
+            self.judge_provider = (
+                getattr(provider, "provider_name", None)
+                or cfg.get("provider")
+                or "custom"
+            )
+            self.judge_model = (
+                getattr(provider, "model", None)
+                or (cfg.get("judge") or {}).get("model")
+                or cfg.get("model")
+                or "unknown"
+            )
+            self.judge_id = getattr(provider, "judge_id", None) or f"{self.judge_provider}:{self.judge_model}"
 
     def _decide(self, images, state, questions):
+        if self.provider is not None:
+            values = self.provider.decide("judge", [image.raw for image in images], state, questions)
+            if (
+                isinstance(values, dict)
+                and set(values.keys()) == set(questions.keys())
+                and all(
+                    not isinstance(v, bool)
+                    and type(v) in (int, float)
+                    and math.isfinite(v)
+                    and 0.0 <= v <= 1.0
+                    for v in values.values()
+                )
+            ):
+                return {k: float(v) for k, v in values.items()}
+            return None
+
         binding = dict(endpoint=JEV_URL, model=JEV_MODEL, state=state, questions=questions,
                        images=[image.identity() for image in images])
         key = _digest(binding)
@@ -180,6 +224,11 @@ class JevJudge:
             secret = os.environ.get("NANOGPT_API_KEY")
             if not secret:
                 raise RuntimeError("NANOGPT_API_KEY is required for uncached Jev observations")
+            reservation_id = None
+            if self.ledger is not None:
+                reservation_id = self.ledger.reserve(
+                    0.0005, calls_max=1, study_id=f"jev:{self.receipts.name}", tier="J1_micro_vlm"
+                )
             parts = [state]
             for index, image in enumerate(images, 1):
                 parts.extend((f"image_{index}:", image.content()))
@@ -198,11 +247,15 @@ class JevJudge:
                     status = "ok"
                 except ValueError:
                     status = "invalid_result"
+                if self.ledger is not None and reservation_id is not None:
+                    self.ledger.reconcile(reservation_id, usd_spent=0.0002, calls_spent=1, status="reconciled")
             except HTTPError as error:
                 status = "http_error"
                 body = {"http_status": error.code}
                 response_sha256 = _digest(body)
                 error.close()
+                if self.ledger is not None and reservation_id is not None:
+                    self.ledger.reconcile(reservation_id, usd_spent=0.0, calls_spent=0, status="released")
             except (OSError, HTTPException, ValueError):
                 # A request may have reached the service. Keep its marker so
                 # interrupted transport never starts a second paid call.

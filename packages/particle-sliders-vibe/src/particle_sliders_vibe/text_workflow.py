@@ -321,6 +321,9 @@ def teacher_search_binding(host, vibe, provider):
     judge = None
     if endpoint and model:
         judge = dict(endpoint=endpoint, model=model, questions=text_questions(vibe))
+        judge_id = getattr(provider, "judge_id", None) if provider is not None else None
+        if judge_id:
+            judge["judge_id"] = judge_id
     return dict(
         model=host.identity,
         max_tokens=getattr(host, "max_tokens", DEFAULT_REPLY_TOKENS),

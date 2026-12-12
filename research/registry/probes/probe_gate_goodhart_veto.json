@@ -1,0 +1,55 @@
+{
+  "code_ref": "research/toys/T1/test_goodhart.py",
+  "description": "T1 Goodhart cheat rejection toy paired with forge/goodhart.py synthetic attack suite.",
+  "exercises": [],
+  "isolates": [
+    "cap_catastrophic_goodhart_rejection"
+  ],
+  "modalities": [
+    "image",
+    "text-generation",
+    "text-decisions",
+    "music",
+    "speech",
+    "video-av"
+  ],
+  "probe_id": "probe_gate_goodhart_veto",
+  "qualification_witnesses": [
+    {
+      "bound_gates": [
+        "G1_silence",
+        "G2_level",
+        "G3_direction",
+        "G4_identity",
+        "G5_artefacts",
+        "G6_null"
+      ],
+      "capability_id": "cap_catastrophic_goodhart_rejection",
+      "goodhart_attacks": [
+        "level_collapse",
+        "silence_zero_output",
+        "noise_hiss_injection",
+        "replacement_unpaired_swap",
+        "noop_micro_eq",
+        "reversed_pole",
+        "dead_minus_pole",
+        "missing_null_distribution",
+        "blinded_forbidden_key_leak"
+      ],
+      "judge_fixtures_ref": null,
+      "knockout_arms": [
+        "scalar_only_no_veto",
+        "unblinded_observer"
+      ],
+      "observer_blinded": true,
+      "oracle_arm": "veto_gated_blinded_evaluator",
+      "probe_id": "probe_gate_goodhart_veto"
+    }
+  ],
+  "schema": "psf-probe-v1",
+  "seat": "gate",
+  "suite": "active",
+  "title": "Synthetic Goodhart Cheat and Blinded Observer Veto Toy",
+  "track": "slider_seat",
+  "uses_external_judge": false
+}

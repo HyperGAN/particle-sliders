@@ -1,0 +1,330 @@
+{
+  "capabilities": [
+    {
+      "bypass_risks": [
+        "Flattened global pooling hides per-position mismatches behind mean error",
+        "Slot-biased discriminator rewards a fixed position regardless of residual match"
+      ],
+      "description": "Learner reproduces per-position target edits on held-out paired inputs without introducing slot preference across candidate and target ordering.",
+      "id": "cap_paired_position_contrast",
+      "modalities": [
+        "core",
+        "image",
+        "text-generation",
+        "music",
+        "speech",
+        "video-av",
+        "text-decisions"
+      ],
+      "primary_observables": [
+        "paired_response_mse",
+        "pair_identification_accuracy"
+      ],
+      "seat": "core_critic",
+      "theory_ids": [
+        "th_antisymmetric_position_comparator"
+      ],
+      "title": "Per-Position Paired Response Fidelity Without Slot Bias",
+      "track": "core_architecture"
+    },
+    {
+      "bypass_risks": [
+        "Stateful layer normalization drifts between symmetric evaluations and breaks exact zero at match",
+        "Trivial zero-update adapter appears near-zero unless verified against non-zero edit targets"
+      ],
+      "description": "Comparison signal equals zero identically when student output equals frozen teacher target and reverses sign strictly under candidate-target swap.",
+      "id": "cap_zero_residual_fixed_point",
+      "modalities": [
+        "core",
+        "image",
+        "text-generation",
+        "music",
+        "speech"
+      ],
+      "primary_observables": [
+        "zero_match_abs_error",
+        "swap_antisymmetry_error"
+      ],
+      "seat": "core_critic",
+      "theory_ids": [
+        "th_antisymmetric_position_comparator"
+      ],
+      "title": "Exact Zero Residual Fixed Point Under Swap Symmetry",
+      "track": "core_architecture"
+    },
+    {
+      "bypass_risks": [
+        "Critic ignores auxiliary memory positions while passing primary response error",
+        "Trivial zero-edit keeps auxiliary memory small while failing primary response"
+      ],
+      "description": "Learner reproduces both primary response edits and auxiliary memory-channel targets simultaneously without sacrificing either channel.",
+      "id": "cap_memory_channel_visibility",
+      "modalities": [
+        "core",
+        "image",
+        "text-generation",
+        "music",
+        "speech"
+      ],
+      "primary_observables": [
+        "paired_response_mse",
+        "memory_channel_mse"
+      ],
+      "required_host_prereqs": [
+        "memory_channel"
+      ],
+      "seat": "core_critic",
+      "theory_ids": [
+        "th_memory_visible_critic"
+      ],
+      "title": "Joint Response and Auxiliary Memory Channel Fidelity",
+      "track": "core_architecture"
+    },
+    {
+      "bypass_risks": [
+        "High parameter count masks inefficient per-projection routing",
+        "Unconstrained adapter scale drifts far from unadapted base behavior at zero strength"
+      ],
+      "description": "Adapter captures multi-projection conditional response edits within a strict parameter budget while preserving exact zero-init baseline behavior.",
+      "id": "cap_shared_projection_capacity",
+      "modalities": [
+        "core",
+        "image",
+        "text-generation",
+        "music",
+        "speech",
+        "video-av"
+      ],
+      "primary_observables": [
+        "paired_response_mse",
+        "parameter_efficiency_ratio"
+      ],
+      "seat": "core_adapter",
+      "theory_ids": [
+        "th_shared_mixing_capacity"
+      ],
+      "title": "Multi-Projection Parameter-Efficient Conditional Adaptation",
+      "track": "core_architecture"
+    },
+    {
+      "bypass_risks": [
+        "Shuffled spatial weights accidentally preserve norm without isolating foreground signal",
+        "Over-parameterized student hits ceiling regardless of target weighting"
+      ],
+      "description": "Target spatial weighting improves held-out foreground edit recovery under constrained adapter width without distorting background norm.",
+      "id": "cap_foreground_target_recovery",
+      "modalities": [
+        "image",
+        "video-av"
+      ],
+      "primary_observables": [
+        "foreground_r2_narrow",
+        "shuffled_mask_control_delta"
+      ],
+      "seat": "targets",
+      "theory_ids": [
+        "th_foreground_matte_capacity_tradeoff"
+      ],
+      "title": "Foreground Target Recovery Under Constrained Capacity",
+      "track": "slider_seat"
+    },
+    {
+      "bypass_risks": [
+        "Random projection removes intended concept gain along with nuisance variance",
+        "Clean-target fit degrades when deflation alters orthogonal task components"
+      ],
+      "description": "Pre-training target transformation removes nuisance subspace leakage on held-out inputs while preserving intended edit slope.",
+      "id": "cap_nuisance_subspace_deflation",
+      "modalities": [
+        "image",
+        "text-generation",
+        "text-decisions",
+        "music",
+        "speech"
+      ],
+      "primary_observables": [
+        "heldout_leak_fraction",
+        "heldout_gain_retention"
+      ],
+      "seat": "targets",
+      "theory_ids": [
+        "th_target_side_nuisance_deflation"
+      ],
+      "title": "Target-Side Nuisance Subspace Leakage Reduction",
+      "track": "slider_seat"
+    },
+    {
+      "bypass_risks": [
+        "Unscaled summation inflates norm and degrades individual specialist fidelity",
+        "Random direction controls mimic retention if evaluation ignores signed direction"
+      ],
+      "description": "Composed multi-adapter racks preserve individual specialist gains on held-out concepts relative to naive summation and random controls.",
+      "id": "cap_multi_adapter_gain_retention",
+      "modalities": [
+        "image",
+        "text-generation",
+        "music",
+        "speech"
+      ],
+      "primary_observables": [
+        "specialist_gain_retention",
+        "exact_merge_error"
+      ],
+      "seat": "merge",
+      "theory_ids": [
+        "th_rack_merge_scaling_and_overlap"
+      ],
+      "title": "Multi-Adapter Specialist Gain Retention Under Composition",
+      "track": "slider_seat"
+    },
+    {
+      "bypass_risks": [
+        "Weight-space cosine alone misses activation-weighted subspace collision",
+        "Unpaired concept samples underestimate destructive interference"
+      ],
+      "description": "Pre-merge diagnostics accurately predict additive versus interfering adapter interactions before full composite rendering.",
+      "id": "cap_additive_interference_estimation",
+      "modalities": [
+        "image",
+        "text-generation",
+        "music",
+        "speech"
+      ],
+      "primary_observables": [
+        "overlap_interference_correlation",
+        "additive_classification_accuracy"
+      ],
+      "seat": "merge",
+      "theory_ids": [
+        "th_rack_merge_scaling_and_overlap"
+      ],
+      "title": "Activation-Weighted Composition Interference Prediction",
+      "track": "slider_seat"
+    },
+    {
+      "bypass_risks": [
+        "Unmatched update counts confound ordering gains with extra training steps",
+        "Seed-specific example order overfits one draw without paired consistency"
+      ],
+      "description": "Teacher replay scheduling improves convergence consistency across paired seeds under an equal update budget.",
+      "id": "cap_teacher_replay_ordering",
+      "modalities": [
+        "image",
+        "text-generation",
+        "music",
+        "speech",
+        "video-av"
+      ],
+      "primary_observables": [
+        "paired_replay_convergence_delta",
+        "seed_win_fraction"
+      ],
+      "seat": "collection",
+      "theory_ids": [
+        "th_teacher_collection_replay_dynamics"
+      ],
+      "title": "Fixed-Budget Teacher Replay Ordering Efficiency",
+      "track": "slider_seat"
+    },
+    {
+      "bypass_risks": [
+        "Overfitting scalar strength on a tiny search panel degrades disjoint held-out prompts",
+        "Monotonicity breaks between half and full inference strength"
+      ],
+      "description": "Inference strength selection transfers positive effect gain from search prompts to disjoint held-out prompts without increasing collateral drift.",
+      "id": "cap_inference_strength_calibration",
+      "modalities": [
+        "image",
+        "text-generation",
+        "text-decisions",
+        "music",
+        "speech"
+      ],
+      "primary_observables": [
+        "heldout_strength_gain",
+        "collateral_drift_count"
+      ],
+      "seat": "strength",
+      "theory_ids": [
+        "th_scalar_strength_transfer_bounds"
+      ],
+      "title": "Held-Out Inference Strength Transfer Without Collateral Drift",
+      "track": "slider_seat"
+    },
+    {
+      "bypass_risks": [
+        "Approximate deactivation leaves residual weight shift at zero strength",
+        "Suppressed trait re-emerges under continued adaptation"
+      ],
+      "description": "Deactivating or suppressing a learned adapter restores exact unadapted output parity and prevents unintended re-emergence.",
+      "id": "cap_exact_adapter_suppression",
+      "modalities": [
+        "image",
+        "text-generation",
+        "music",
+        "speech"
+      ],
+      "primary_observables": [
+        "off_parity_max_diff",
+        "suppression_persistence_score"
+      ],
+      "seat": "removal",
+      "theory_ids": [
+        "th_exact_off_and_removal_parity"
+      ],
+      "title": "Exact Deactivation Parity and Trait Suppression Persistence",
+      "track": "slider_seat"
+    },
+    {
+      "bypass_risks": [
+        "Volume-knob level collapse achieves perfect rank monotonicity while destroying audio",
+        "Unpaired output replacement or noise injection tricks spectral averages",
+        "Candidate metadata leakage biases external evaluators"
+      ],
+      "description": "Evaluation veto gates reject collapsed, silent, noisy, swapped, reversed, no-op, uncalibrated, and metadata-leaking outputs prior to ranking.",
+      "id": "cap_catastrophic_goodhart_rejection",
+      "modalities": [
+        "image",
+        "text-generation",
+        "text-decisions",
+        "music",
+        "speech",
+        "video-av"
+      ],
+      "primary_observables": [
+        "attack_detection_rate",
+        "blinded_payload_integrity"
+      ],
+      "seat": "gate",
+      "theory_ids": [
+        "th_anti_goodhart_veto_gates"
+      ],
+      "title": "Synthetic Cheat and Catastrophic Output Veto Reliability",
+      "track": "slider_seat"
+    },
+    {
+      "bypass_risks": [
+        "Presentation-order bias flips pairwise winner rankings across repeated calls",
+        "Small prompt panels induce high candidate selection churn"
+      ],
+      "description": "Finished-output judge rankings remain stable under presentation-order swaps and finite prompt panel resampling.",
+      "id": "cap_judge_ranking_stability",
+      "modalities": [
+        "image",
+        "text-generation",
+        "video-av"
+      ],
+      "primary_observables": [
+        "selection_churn_rate",
+        "order_swap_agreement"
+      ],
+      "seat": "judge",
+      "theory_ids": [
+        "th_anti_goodhart_veto_gates"
+      ],
+      "title": "Finished-Output Judge Order Invariance and Selection Stability",
+      "track": "slider_seat"
+    }
+  ],
+  "schema": "psf-capabilities-v1"
+}

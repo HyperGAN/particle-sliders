@@ -59,12 +59,12 @@ environments ([docs/products.md](../products.md)).
 
 Every raw paper-test PR adds one file under `packages/particle-sliders-core/tests/`.
 Run it twice: at the PR head (does the claim reproduce as written?) and on
-current `main` (does it still hold with today's core and ParticleGAN?).
+current `develop` (does it still hold with today's core and ParticleGAN?).
 
 ```sh
 ID=<ID>; N=343
 git fetch origin pull/$N/head:pr/$N
-F=$(git diff --name-only --diff-filter=A $(git merge-base origin/main pr/$N) pr/$N \
+F=$(git diff --name-only --diff-filter=A $(git merge-base origin/develop pr/$N) pr/$N \
      | grep '/tests/test_' | head -1)
 
 # 1. at head, in a throwaway venv built from the PR head's core (never pip install into the main venv for a head run)
@@ -76,17 +76,17 @@ python -m venv /tmp/$ID-venv-head-$N \
 ( cd ../wt-$N && CUDA_VISIBLE_DEVICES='' timeout 1800 /tmp/$ID-venv-head-$N/bin/python -m pytest -q -s "$F" \
     -p no:cacheprovider --junitxml=/tmp/$ID-r-$N-head.xml ) > /tmp/$ID-r-$N-head.log 2>&1; echo "exit $?"
 
-# 2. on main (file copied onto a clean main worktree, nothing else from the PR)
-git worktree add -f ../wt-main-$N origin/main
-git show pr/$N:"$F" > ../wt-main-$N/"$F"
-( cd ../wt-main-$N && CUDA_VISIBLE_DEVICES='' timeout 1800 python -m pytest -q -s "$F" \
-    -p no:cacheprovider --junitxml=/tmp/$ID-r-$N-main.xml ) > /tmp/$ID-r-$N-main.log 2>&1; echo "exit $?"
+# 2. on develop (file copied onto a clean develop worktree, nothing else from the PR)
+git worktree add -f ../wt-develop-$N origin/develop
+git show pr/$N:"$F" > ../wt-develop-$N/"$F"
+( cd ../wt-develop-$N && CUDA_VISIBLE_DEVICES='' timeout 1800 python -m pytest -q -s "$F" \
+    -p no:cacheprovider --junitxml=/tmp/$ID-r-$N-develop.xml ) > /tmp/$ID-r-$N-develop.log 2>&1; echo "exit $?"
 ```
 
 `-s` keeps the toy's printed metrics in the log. Parse the numbers you need
 for the ledger from the log; do not copy them from the PR body.
 
-**Determinism check.** Run the on-main command twice. On CPU the printed
+**Determinism check.** Run the on-develop command twice. On CPU the printed
 metrics must be identical. If they are not, the toy is nondeterministic: record
 `unresolved` with both logs, unless your brief says otherwise.
 
@@ -142,6 +142,14 @@ full logs; commit the receipt.
 
 ## GPU lease
 
+**Default compute policy (Decision #5, 2026-12-11):** Local workstation GPUs are
+left untouched by default (`local_gpus_enabled=False`, forcing CPU-only
+`CUDA_VISIBLE_DEVICES=""` for local `slider-forge` execution) so other host
+experiments are never preempted. The **two Colab GPUs** (`backend="colab"`,
+`max_workers=2`, mirroring `ParticleGAN:ops/colab_forge.py`) are the default GPU
+execution backend; the local `gpu0.lock -> gpu1.lock` lease protocol below is
+**opt-in only** when explicitly authorized.
+
 Both GPUs on the host also drive the display, and native CUDA can stall it.
 Take an exclusive lease per GPU and hold it only for the run:
 
@@ -159,10 +167,12 @@ flock "$HOME/.cache/particle-sliders/gpu0.lock" \
 
 ## Formulation guard
 
-Run before pushing any branch that changes code. It must print `GUARD OK`.
+Run before pushing any branch that changes code. It must print `GUARD OK` (also
+enforced in CI via `particle-sliders-forge validate --strict` and `engine.py`
+`boundary_mode="strict"`).
 
 ```sh
-BASE=$(git merge-base origin/main HEAD)
+BASE=$(git merge-base origin/develop HEAD)
 CHANGED=$(git diff --name-only $BASE HEAD)
 echo "$CHANGED" | grep -E 'particle_sliders/(formulation|formulation_game|bispf_game|endpoint_game|engine|optimizer_policy|grad_regularizers|recipe)\.py$|engine_release\.json|locked_provenance\.json|bispf_provenance\.json' \
   && { echo "GUARD STOP: ParticleGAN boundary file changed"; exit 1; }
