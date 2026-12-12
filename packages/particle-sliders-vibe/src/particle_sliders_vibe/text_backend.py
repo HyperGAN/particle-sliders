@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from importlib.metadata import entry_points
 from pathlib import Path
 from typing import TYPE_CHECKING
+import unicodedata
 
 if TYPE_CHECKING:
     from .text_model import TextModel
@@ -30,6 +31,33 @@ class TextGpuLimits:
     load_headroom_gib: float
 
 
+def prompt_key(prompt):
+    if not isinstance(prompt, str):
+        return ""
+    text = unicodedata.normalize("NFKC", prompt).casefold()
+    return " ".join(text.split()).rstrip(".!? ").strip()
+
+
+@dataclass(frozen=True)
+class ContinuationPrompts:
+    """Neutral text prefixes and held-out panels for an autocomplete backend."""
+
+    tasks: tuple[str, ...]
+    ranking: tuple[str, ...]
+    rank_reserve: tuple[str, ...]
+    confirmation: tuple[str, ...]
+    confirm_reserve: tuple[str, ...]
+
+    def __post_init__(self):
+        panels = (*self.ranking, *self.rank_reserve, *self.confirmation, *self.confirm_reserve)
+        if not self.tasks or not self.ranking or not self.confirmation or any(
+            not prompt_key(item) for item in (*self.tasks, *panels)
+        ):
+            raise ValueError("Completion tasks and evaluation prefixes must be nonempty")
+        if len({prompt_key(item) for item in panels}) != len(panels):
+            raise ValueError("Completion evaluation prefixes must be distinct")
+
+
 @dataclass(frozen=True)
 class TextBackend:
     load: Callable[[Path], "TextModel"]
@@ -41,6 +69,7 @@ class TextBackend:
     dual_gpu_limits: TextGpuLimits | None = None
     formulation_targets: tuple[str, ...] | None = None
     formulation_target_history: tuple[tuple[str, ...], ...] = ()
+    completion: ContinuationPrompts | None = None
 
 
 def available_text_backends():
