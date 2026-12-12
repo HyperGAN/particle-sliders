@@ -626,7 +626,7 @@ def build_bootstrap_script(
         uv pip install --system --no-build-isolation {hypergan_q}
         uv pip install --system --no-deps --require-hashes -r packages/particle-sliders-core/requirements-engine.txt
         uv pip install --system --no-build-isolation --no-deps {editable_args}
-        python3 -c "import torch, particlegan, hypergan, particle_sliders, particle_sliders_forge; assert particlegan.__version__ == '0.18.0', particlegan.__version__; print('[vm] verified imports:', torch.__version__, 'cuda:', torch.cuda.is_available(), 'pg:', particlegan.__version__)"
+        python3 -c "import importlib.metadata, torch, particlegan, hypergan, particle_sliders, particle_sliders_forge; pg_ver = importlib.metadata.version('particlegan'); assert pg_ver == '0.18.0', pg_ver; print('[vm] verified imports:', torch.__version__, 'cuda:', torch.cuda.is_available(), 'pg:', pg_ver)"
         touch /content/forge_heartbeat
         echo "[vm] Bootstrap complete at $(git rev-parse --short HEAD)"
         """
@@ -812,7 +812,14 @@ class ColabWorker:
         if spec["colab_flag"]:
             cmd += ["--gpu", spec["colab_flag"]]
         self._log(f"Provisioning Colab {self.gpu} VM (boot timeout {self.boot_timeout}s)...")
-        rc, _ = self._colab(cmd, timeout=self.boot_timeout)
+        rc = 1
+        for boot_attempt in range(1, 3):
+            rc, _ = self._colab(cmd, timeout=self.boot_timeout)
+            if rc == 0:
+                break
+            if boot_attempt < 2:
+                self._log(f"colab new failed for {self.worker_name} (gpu={self.gpu}, rc={rc}); retrying in 15s...")
+                time.sleep(15)
         if rc != 0:
             raise RuntimeError(f"colab new failed for {self.worker_name} (gpu={self.gpu}, rc={rc})")
         self.alive = True
