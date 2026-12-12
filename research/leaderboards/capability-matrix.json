@@ -175,7 +175,9 @@
       "active_isolators": [
         "probe_identity_preservation"
       ],
-      "candidate_verdicts": {},
+      "candidate_verdicts": {
+        "cand_joint2-tail_plus_anchor_pg018": "PASS"
+      },
       "capability_id": "cap_background_preservation",
       "diagnostic_isolators": [],
       "exercisers": [],
@@ -254,6 +256,7 @@
         "probe_core_paired_lb"
       ],
       "candidate_verdicts": {
+        "cand_joint2_shared_net_r16_v1": "PASS",
         "particle-joint2-r16-v1": "PASS"
       },
       "capability_id": "cap_memory_channel_visibility",
@@ -295,6 +298,7 @@
         "probe_core_paired_lb"
       ],
       "candidate_verdicts": {
+        "cand_joint2_shared_net_r16_v1": "PASS",
         "particle-joint2-r16-v1": "PASS"
       },
       "capability_id": "cap_paired_position_contrast",
@@ -310,6 +314,7 @@
         "probe_core_paired_lb"
       ],
       "candidate_verdicts": {
+        "cand_joint2_shared_net_r16_v1": "PASS",
         "particle-joint2-r16-v1": "PASS"
       },
       "capability_id": "cap_shared_projection_capacity",
@@ -324,7 +329,9 @@
       "active_isolators": [
         "probe_identity_preservation"
       ],
-      "candidate_verdicts": {},
+      "candidate_verdicts": {
+        "cand_joint2-tail_plus_anchor_pg018": "PASS"
+      },
       "capability_id": "cap_sparse_sign_preservation",
       "diagnostic_isolators": [],
       "exercisers": [],
@@ -337,7 +344,9 @@
       "active_isolators": [
         "probe_identity_preservation"
       ],
-      "candidate_verdicts": {},
+      "candidate_verdicts": {
+        "cand_joint2-tail_plus_anchor_pg018": "PASS"
+      },
       "capability_id": "cap_subtle_identity_preservation",
       "diagnostic_isolators": [],
       "exercisers": [],
@@ -364,6 +373,7 @@
         "probe_core_paired_lb"
       ],
       "candidate_verdicts": {
+        "cand_joint2_shared_net_r16_v1": "PASS",
         "particle-joint2-r16-v1": "PASS"
       },
       "capability_id": "cap_zero_residual_fixed_point",
