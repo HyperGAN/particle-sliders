@@ -159,10 +159,12 @@ flock "$HOME/.cache/particle-sliders/gpu0.lock" \
 
 ## Formulation guard
 
-Run before pushing any branch that changes code. It must print `GUARD OK`.
+Run before pushing any branch that changes code. It must print `GUARD OK` (also
+enforced in CI via `particle-sliders-forge validate --strict` and `engine.py`
+`boundary_mode="strict"`).
 
 ```sh
-BASE=$(git merge-base origin/main HEAD)
+BASE=$(git merge-base origin/develop HEAD)
 CHANGED=$(git diff --name-only $BASE HEAD)
 echo "$CHANGED" | grep -E 'particle_sliders/(formulation|formulation_game|bispf_game|endpoint_game|engine|optimizer_policy|grad_regularizers|recipe)\.py$|engine_release\.json|locked_provenance\.json|bispf_provenance\.json' \
   && { echo "GUARD STOP: ParticleGAN boundary file changed"; exit 1; }

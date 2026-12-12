@@ -1,0 +1,46 @@
+{
+  "schema": "research-ledger-external-refs-v1",
+  "description": "Verified pre-snapshot merged PRs referenced by chain.depends_on in docs/research/ledger/*.jsonl that predate the 2026-12-01 docs/handoff/inventory.tsv snapshot.",
+  "prs": {
+    "208": {
+      "pr": 208,
+      "status": "merged_pre_snapshot",
+      "merge_commit": "c4b3655f43ee9b6e9780bb65766dee0d603cb749",
+      "head_sha": "54e03b9526289f008a9a5d81c7376b065d31e17a",
+      "branch": "feat/vibe-collection-20261117",
+      "merged_at": "2026-11-24T15:52:53Z",
+      "title": "Add adaptive --vibe data collection with Nanoodle and Jev",
+      "referenced_by": ["W1-251"]
+    },
+    "209": {
+      "pr": 209,
+      "status": "merged_pre_snapshot",
+      "merge_commit": "f851d395b1c6ee7d69e7df7fdd206818dda3dec1",
+      "head_sha": "e9d9482010218c62b536fc23fa304adf853259b3",
+      "branch": "paper-test/psr-token-coefficients",
+      "merged_at": "2026-11-21T01:48:21Z",
+      "title": "Test: PSR — token-specific steering coefficients beat the best constant (arXiv:2605.03907)",
+      "referenced_by": ["R7-213", "R7-214", "R7-215", "R7-216"]
+    },
+    "212": {
+      "pr": 212,
+      "status": "merged_pre_snapshot",
+      "merge_commit": "095e6cd442fd066a24924a2801b7847c554c3a10",
+      "head_sha": "beab74f8b8c8bd4d8ab5447ad1c39f44de5cf6ce",
+      "branch": "paper-test/rtrt-budgeted-gating",
+      "merged_at": "2026-11-21T01:48:18Z",
+      "title": "Test native LoRA token gating at a matched edit budget",
+      "referenced_by": ["R7-238"]
+    },
+    "219": {
+      "pr": 219,
+      "status": "merged_pre_snapshot",
+      "merge_commit": "f865f5e33790fb5e91161a21e6fd6551f227bb75",
+      "head_sha": "1e27dfc0dd9c6c49ca944f5e90b17d3c495f940c",
+      "branch": "paper-test/jev-bundled-interference",
+      "merged_at": "2026-11-27T01:37:44Z",
+      "title": "Bind Vibe scoring to one typed judgment and its frozen rubric",
+      "referenced_by": ["R2-252", "R2-294", "R2-299", "R2-325", "R5-331"]
+    }
+  }
+}

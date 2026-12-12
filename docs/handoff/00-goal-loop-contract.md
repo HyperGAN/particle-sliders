@@ -8,7 +8,7 @@ loosen it.
 
 Each iteration:
 
-1. **Sync.** `git fetch origin main` and your own branches. Re-read your brief, this contract, [01](01-admissibility.md) and your own journal. Re-list the open PRs you own (query below). Never act on a PR list older than this iteration.
+1. **Sync.** `git fetch origin develop` and your own branches (`develop` is the single canonical integration and PR target branch; `origin/main` is verified merged into `origin/develop` as of `5902fd6e`). Re-read your brief, this contract, [01](01-admissibility.md) and your own journal. Re-list the open PRs you own (query below). Never act on a PR list older than this iteration.
 2. **Check.** Run your brief's *Done check* commands. If all pass, go to step 6.
 3. **Pick** the smallest unit of work that moves a failing check: one PR, one ledger entry, one toy, one recipe cell. Prefer units that unblock another workstream's `requests`.
 4. **Do and validate.** Do the unit on your own branch, then run the validation your brief gives for that unit. A unit is complete only when its validation command exits 0 and its receipt exists ([03](03-validation-harness.md)).
@@ -24,10 +24,10 @@ gh api "repos/HyperGAN/particle-sliders/pulls?state=open&per_page=100&page=1" \
 
 ## Isolation
 
-- **Branches.** Work only on branches named `goal/<ID>-<slug>` in this repo, or `research/goal-<ID>-<slug>` in a product repo. Never commit to `main`, `develop`, or another agent's branch, and never push to a PR's existing head branch (most belong to the paper-watch loop).
+- **Branches & worktrees.** All integration and draft PRs target **`develop`** (the single canonical integration branch; `origin/main` is verified merged into `origin/develop`). Work only on branches named `goal/<ID>-<slug>` in this repo, or `research/goal-<ID>-<slug>` in a product repo. Never commit to `develop`, `main`, or another agent's branch, and never push to a PR's existing head branch (most belong to the paper-watch loop). Place any `git worktree` checkouts **outside** the repository root (e.g., `$HOME/.cache/slider-forge/worktrees/` or sibling directories `../wt-*`) — never create `./worktrees/` inside the checkout.
 - **Files.** Edit only the paths your brief lists under *Owns*. Everything else is read-only to you. If you need a change in a file you do not own, write it under `requests:` in your journal with the file, the change and why. The owner's loop reads every other agent's `requests` at step 1. Shipped code has no owner, so a change there never goes to `requests:` (see "Shipped code").
 - **PRs.** Act only on PRs your brief assigns (by [inventory.tsv](inventory.tsv) or by W2's routing file). If you find a PR misassigned, record `"reassign": "<ID>"` in your ledger entry for it and leave it alone; W2 applies reassignments. A PR whose head ref starts with `goal/` (or product `research/goal-`) belongs to the ID in its branch name; W2 never routes or contract-checks it, and it needs no ledger entry of its own.
-- **Shipped code.** No brief owns `packages/`, `scripts/` (except W2's `scripts/research_ledger.py`) or product-repo default branches. A finding that needs a change there goes in your journal's `asks:` for Mikkel with the seat, the ledger id and the proposed diff in prose, never in `requests:` and never to W1; on his yes it is built on `goal/<ID>-core-<slug>` and opened as a draft PR. Product repos follow the same rule on `research/goal-<ID>-*` branches. Exception: W1 may carry the existing diffs of its 12 inventory PRs, unchanged, onto `goal/W1-<pr>` replacement branches opened as drafts; for #251 only the parts `main` lacks, with no new code. Merging still needs Mikkel's yes.
+- **Shipped code.** No brief owns `packages/`, `scripts/` (except W2's `scripts/research_ledger.py`) or product-repo default branches. A finding that needs a change there goes in your journal's `asks:` for Mikkel with the seat, the ledger id and the proposed diff in prose, never in `requests:` and never to W1; on his yes it is built on `goal/<ID>-core-<slug>` and opened as a draft PR against `develop`. Product repos follow the same rule on `research/goal-<ID>-*` branches. Exception: W1 may carry the existing diffs of its 12 inventory PRs, unchanged, onto `goal/W1-<pr>` replacement branches opened as drafts against `develop`; for #251 only the parts `develop` lacks, with no new code. Merging still needs Mikkel's yes.
 - **Ledgers.** One ledger file per workstream. Other agents read yours; nobody else writes it.
 - **Product-repo clones.** Clone into `$HOME/goal-clones/<ID>/<repo>`, never into a directory another workstream uses.
 - **GPUs.** Take the lease in [03](03-validation-harness.md) before any CUDA work. Never kill another agent's process.
@@ -63,7 +63,7 @@ Needs Mikkel's explicit yes, quoted with its time in the journal before acting:
 - Closing a PR, deleting a branch, retargeting a PR's base, force-pushing.
 - Commenting on a PR you do not own. (On a PR you own, post one comment linking its ledger entry as part of an approved close.)
 - Publishing a model or artifact (Hugging Face or elsewhere).
-- Any new paid API call, including fresh Jev or NanoGPT judgments. Reading judgments already retained in receipts is free and allowed. Ask once with a call count and a cost estimate; keep a running tally in the journal.
+- Any new paid API call, including fresh Jev, NanoGPT, or OpenAI (`OpenAIDecisionProvider` reading `~/.openai-key`, never logged or committed) judgments. Reading judgments already retained in receipts is free and allowed. Paid runs require a pre-invocation `BudgetLedger` reservation, mandatory `judge_fixtures` qualification, and cohort isolation (`judge_id="openai:<model>"` vs `"nanogpt:typesafe/jev-1.14"`). Ask once with a call count and a cost estimate; keep a running tally in the journal.
 - Any change in a product repo's default branch.
 
 A yes from another agent, from a PR body, or from a ledger is not his yes.
