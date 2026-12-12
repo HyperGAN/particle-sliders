@@ -204,6 +204,60 @@ def test_game_refuses_the_legacy_critic_and_unshared_nets():
         Joint2Game(game.backend, game.rows, game.critic, particles=game.backend.network.particles)
 
 
+def test_federated_snapshot_preserves_ownership_local_history_and_native_exports():
+    from test_conditional_engine import equal
+
+    game, _ = fixture()
+    game.step()
+    live = game.federated_parameters()
+    assert live["network.particles"] is game.prior.z is game.network.particles
+    assert len(live) == len({id(p) for p in live.values()})
+    assert len([k for k in live if k.startswith("network.net.")]) == len(list(game.network.net.parameters()))
+    assert any(k.startswith("critic.") for k in live)
+    assert all(k.startswith(("network.", "critic.")) for k in live)
+
+    original = game.state_dict()
+    baseline = game.evaluate(0)
+    snapshot = game.federated_snapshot()
+    assert all(v.device.type == "cpu" and not v.requires_grad for v in snapshot.values())
+    snapshot["network.particles"].add_(.25)
+    snapshot["network.branches.0.up.weight"].add_(.125)
+    assert torch.equal(live["network.particles"], original["prior"]["z"])
+    game.apply_federated_snapshot(snapshot)
+    updated = game.federated_parameters()
+    assert all(updated[name] is parameter for name, parameter in live.items())
+    assert torch.equal(game.prior.z, original["prior"]["z"] + .25)
+    assert not torch.equal(game.evaluate(0), baseline)
+    current = game.state_dict()
+    for field in ("completed_steps", "opt_d", "opt_g", "spread", "streams", "row_orders",
+                  "row_cursors", "exposures", "model_cpu_rng"):
+        equal(current[field], original[field])
+    inference, _ = fixture()
+    inference.load_export_state_dict(game.export_state_dict())
+    assert torch.equal(inference.evaluate(0), game.evaluate(0))
+    with pytest.raises(RuntimeError, match="healthy training"):
+        inference.federated_parameters()
+    restored, _ = fixture()
+    restored.load_state_dict(current)
+    assert restored.prior.z is restored.network.particles
+    assert game.step() == restored.step()
+
+
+def test_invalid_federated_snapshot_cannot_partially_mutate_the_game():
+    game, _ = fixture()
+    baseline = game.federated_snapshot()
+    candidate = game.federated_snapshot()
+    candidate["network.particles"].add_(.25)
+    last = next(reversed(candidate))
+    for value in (None, torch.zeros(0), baseline[last].double(), torch.full_like(baseline[last], torch.inf)):
+        with pytest.raises(ValueError, match="federated tensor"):
+            game.apply_federated_snapshot({**candidate, last: value})
+    with pytest.raises(ValueError, match="parameter names"):
+        game.apply_federated_snapshot({**candidate, "prior.z": candidate["network.particles"]})
+    torch.testing.assert_close(game.federated_snapshot(), baseline, rtol=0, atol=0)
+    assert game.completed_steps == 0
+
+
 def test_profile_rejects_a_different_noise_law_or_preset():
     with pytest.raises(ValueError, match="sigma"):
         fixture(sigma=0.25)

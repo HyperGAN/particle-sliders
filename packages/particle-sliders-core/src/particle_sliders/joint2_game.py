@@ -1,8 +1,10 @@
 """The stock ParticleGAN game for the ``particle-joint2-r16-v1`` native profile."""
+from collections.abc import Mapping
 from hashlib import sha256
 from importlib.metadata import version
 from pathlib import Path
 
+import torch
 from torch import nn
 
 from .joint2 import (
@@ -56,3 +58,48 @@ class Joint2Game(ConditionalParticleGAN):
                          penalty_input_domain=penalty_input_domain, **options)
         self._signature["formulation"] = geometry(forms.pop())
         self._signature["implementation_sources"][__name__] = sha256(Path(__file__).read_bytes()).hexdigest()
+
+    def federated_parameters(self) -> dict[str, nn.Parameter]:
+        """Expose live trainables to HyperGAN only between complete local updates.
+
+        The adapter owns every projection, the one shared mixing network and
+        the bank. The prior is another view of that bank, never another update.
+        Optimizer moments, regularizer state, clocks and sampling stay local.
+        """
+        if self._failed or self._export_loaded:
+            raise RuntimeError("Federation requires a healthy training game")
+        parameters = {
+            name: parameter
+            for prefix, module in (("network", self.network), ("critic", self.critic))
+            for name, parameter in module.named_parameters(prefix=prefix)
+            if parameter.requires_grad
+        }
+        if sum(p is self.prior.z for p in parameters.values()) != 1:
+            raise ValueError("The shared bank must be owned by the network exactly once")
+        if len({p.untyped_storage().data_ptr() for p in parameters.values()}) != len(parameters):
+            raise ValueError("Federated trainables have overlapping storage")
+        return parameters
+
+    def federated_snapshot(self) -> dict[str, torch.Tensor]:
+        """Copy the portable trainable state without retaining a live view."""
+        return {name: p.detach().to(device="cpu", copy=True)
+                for name, p in self.federated_parameters().items()}
+
+    @torch.no_grad()
+    def apply_federated_snapshot(self, snapshot: Mapping[str, torch.Tensor]) -> None:
+        """Validate an entire snapshot before copying into optimizer-owned leaves."""
+        parameters = self.federated_parameters()
+        if not isinstance(snapshot, Mapping) or snapshot.keys() != parameters.keys():
+            raise ValueError("Federated parameter names differ")
+        staged = {}
+        for name, parameter in parameters.items():
+            value = snapshot[name]
+            if (not isinstance(value, torch.Tensor) or value.layout != torch.strided
+                    or value.shape != parameter.shape or value.dtype != parameter.dtype
+                    or value.device.type == "meta"):
+                raise ValueError(f"Invalid federated tensor for {name}")
+            staged[name] = value.detach().to(device=parameter.device, copy=True)
+            if not torch.isfinite(staged[name]).all():
+                raise ValueError(f"Nonfinite federated tensor for {name}")
+        for name, parameter in parameters.items():
+            parameter.copy_(staged[name])
