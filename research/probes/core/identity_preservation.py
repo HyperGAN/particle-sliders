@@ -31,12 +31,14 @@ Candidate mechanisms compared on matched seeds and datasets:
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 import hashlib
 import json
 import math
+import multiprocessing
 import os
 from pathlib import Path
 import statistics
@@ -1239,6 +1241,14 @@ def classify_interaction(
     }
 
 
+def _run_arm_seed_worker(
+    task: tuple[str, str, int, BenchmarkConfig, str],
+) -> dict[str, Any]:
+    """Top-level spawn-safe worker executing one independent (arm, regime, seed) unit."""
+    arm, regime, seed, cfg, device_str = task
+    return run_arm_seed(arm, regime, seed, cfg, dataset=None, device=device_str)
+
+
 def run_benchmark(
     *,
     mode: str = "fast",
@@ -1247,6 +1257,7 @@ def run_benchmark(
     regimes: Sequence[str] = REGIMES,
     device: str | torch.device = "cpu",
     config: BenchmarkConfig | None = None,
+    parallel_workers: int = 1,
 ) -> dict[str, Any]:
     """Run paired multi-seed identity/sign/background preservation benchmark on PG 0.18.0."""
     cfg = config if config is not None else BenchmarkConfig.for_mode(mode)
@@ -1262,6 +1273,8 @@ def run_benchmark(
     for r in regime_list:
         if r not in REGIMES:
             raise ValueError(f"Unknown regime {r!r}; expected subset of {REGIMES}")
+    n_workers = max(1, int(parallel_workers))
+    verbose = cfg.mode in ("settle", "colab_settle")
 
     t0 = time.perf_counter()
     installed_pg = training_backend.version()
@@ -1290,16 +1303,54 @@ def run_benchmark(
         )
 
     regime_summaries: dict[str, dict[str, dict[str, Any]]] = {}
-    for regime in regime_list:
-        datasets = {s: make_compartment_dataset(s, regime, cfg) for s in seed_list}
-        arm_map: dict[str, dict[str, Any]] = {}
-        for arm in arm_list:
-            recs = [
-                run_arm_seed(arm, regime, s, cfg, dataset=datasets[s], device=dev)
-                for s in seed_list
-            ]
-            arm_map[arm] = _summarize_arm(recs)
-        regime_summaries[regime] = arm_map
+    if n_workers > 1:
+        tasks: list[tuple[str, str, int, BenchmarkConfig, str]] = [
+            (arm, regime, s, cfg, str(dev))
+            for regime in regime_list
+            for arm in arm_list
+            for s in seed_list
+        ]
+        total_tasks = len(tasks)
+        by_key: dict[tuple[str, str, int], dict[str, Any]] = {}
+        mp_ctx = multiprocessing.get_context("spawn")
+        completed = 0
+        with ProcessPoolExecutor(max_workers=min(n_workers, total_tasks), mp_context=mp_ctx) as pool:
+            futs = [pool.submit(_run_arm_seed_worker, task) for task in tasks]
+            for fut in as_completed(futs):
+                rec = fut.result()
+                by_key[(rec["regime"], rec["arm"], int(rec["seed"]))] = rec
+                completed += 1
+                if verbose:
+                    print(
+                        f"[identity_preservation] {completed}/{total_tasks} "
+                        f"regime={rec['regime']} arm={rec['arm']} seed={rec['seed']} "
+                        f"wall={rec['wall_seconds']:.1f}s err={rec['metrics']['composite_preservation_error']:.4f}",
+                        file=sys.stderr,
+                        flush=True,
+                    )
+        for regime in regime_list:
+            regime_summaries[regime] = {
+                arm: _summarize_arm([by_key[(regime, arm, s)] for s in seed_list])
+                for arm in arm_list
+            }
+    else:
+        for regime in regime_list:
+            datasets = {s: make_compartment_dataset(s, regime, cfg) for s in seed_list}
+            arm_map: dict[str, dict[str, Any]] = {}
+            for arm in arm_list:
+                recs = []
+                for s in seed_list:
+                    rec = run_arm_seed(arm, regime, s, cfg, dataset=datasets[s], device=dev)
+                    recs.append(rec)
+                    if verbose:
+                        print(
+                            f"[identity_preservation] regime={regime} arm={arm} seed={s} "
+                            f"wall={rec['wall_seconds']:.1f}s err={rec['metrics']['composite_preservation_error']:.4f}",
+                            file=sys.stderr,
+                            flush=True,
+                        )
+                arm_map[arm] = _summarize_arm(recs)
+            regime_summaries[regime] = arm_map
 
     # Per-regime and overall interaction analysis (joint2 vs tail vs anchor vs tail+anchor)
     interaction_arms = {"joint2", "joint2-tail", "joint2-target-anchor", "joint2-tail+anchor"}
@@ -1952,6 +2003,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument(
+        "--parallel-workers",
+        type=int,
+        default=1,
+        help="Optional number of spawn worker processes sharing the device for independent (regime, arm, seed) runs.",
+    )
+    parser.add_argument(
         "--arms",
         default=None,
         help="Optional comma-separated subset of arms (default: all 7 arms).",
@@ -1987,6 +2044,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         regimes=regimes,
         device=args.device,
         config=cfg,
+        parallel_workers=args.parallel_workers,
     )
 
     full_argv = ["python", "-m", "research.probes.core.identity_preservation", *raw_argv]
