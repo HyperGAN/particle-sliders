@@ -151,7 +151,16 @@ def test_ast_and_json_boundary_scanner(tmp_path: Path) -> None:
     (ps_dir / "bad.json").write_text(
         json.dumps({
             "backend_options": {"ema_decay": 0.995},
+            "fixed": {"regularizer.l2_alpha": 0.0},
             "space": {"regularizer.l2_alpha": {"low": 0.001, "high": 0.1}},
+        }),
+        encoding="utf-8",
+    )
+    (ps_dir / "good.json").write_text(
+        json.dumps({
+            "backend_options": {"ema_decay": None},
+            "fixed": {"regularizer.l2_alpha": 0.01, "particles.population": 2},
+            "space": {"lr.generator": {"low": 0.03, "high": 0.3}},
         }),
         encoding="utf-8",
     )
@@ -180,3 +189,4 @@ def test_ast_and_json_boundary_scanner(tmp_path: Path) -> None:
     assert "upstream_locked_regularizer_zero" in rules
     assert "blocked_steering_import" in rules
     assert all("good_mod.py" not in v.path for v in violations)
+    assert all("good.json" not in v.path for v in violations)

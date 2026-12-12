@@ -514,16 +514,36 @@ def _scan_parameter_search_json(path: Path, repo_root: Path) -> list[BoundaryVio
     fixed = doc.get("fixed", {})
     if isinstance(fixed, dict):
         for key, val in sorted(fixed.items()):
-            if _is_locked_json_key(key) and not (key == "ema_decay" and val is None):
+            if not _is_locked_json_key(key):
+                continue
+            if key == "ema_decay" and val is None:
+                continue
+            # Parameter-search Space requires binding every backend capability
+            # parameter exactly once. Pinning a regularizer to a positive
+            # constant in `fixed` is valid; searching it (`space`) or zeroing it
+            # (`fixed` <= 0) is blocked_formulation (01-admissibility.md:69).
+            if key.startswith("regularizer."):
+                if isinstance(val, (int, float)) and not isinstance(val, bool) and val > 0:
+                    continue
                 violations.append(
                     BoundaryViolation(
                         path=rel,
                         line=_find_line(key),
-                        rule="upstream_locked_fixed_override",
+                        rule="upstream_locked_regularizer_zero",
                         field=canonicalize_field_name(key),
-                        detail=f"parameter search 'fixed' overrides UPSTREAM_LOCKED field {key!r}={val!r}",
+                        detail=f"parameter search 'fixed' zeroes/disables UPSTREAM_LOCKED regularizer {key!r}={val!r}",
                     )
                 )
+                continue
+            violations.append(
+                BoundaryViolation(
+                    path=rel,
+                    line=_find_line(key),
+                    rule="upstream_locked_fixed_override",
+                    field=canonicalize_field_name(key),
+                    detail=f"parameter search 'fixed' overrides UPSTREAM_LOCKED field {key!r}={val!r}",
+                )
+            )
 
     backend_opts = doc.get("backend_options", {})
     if isinstance(backend_opts, dict):
