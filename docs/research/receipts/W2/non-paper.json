@@ -300,5 +300,24 @@
     ],
     "reason": "Research tooling implementation. The PR adds the Forge package, probe registries and ledger checks. It also proposes replacing four-hour W2 polling with event-driven intake. The proposed research-ledger workflow validates entries and the generated index. None of the proposed GitHub workflows invokes the routing scanner.",
     "reviewed_at": "2026-12-12T07:24:30Z"
+  },
+  {
+    "pr": 672,
+    "title": "Teach raw text completions from worked examples",
+    "url": "https://github.com/HyperGAN/particle-sliders/pull/672",
+    "head_sha": "5a561f21eff7d376c1498b538597992b2a6f7938",
+    "base_ref": "develop",
+    "merge_base": "219c2d6e00141e44a08780c0562cc2d46be52346",
+    "changed_files": [
+      "packages/particle-sliders-vibe/README.md",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/text_backend.py",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/text_distill.py",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/text_model.py",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/text_workflow.py",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/text_writer.py",
+      "packages/particle-sliders-vibe/tests/test_text_completion.py"
+    ],
+    "reason": "Vibe product implementation. The PR now targets develop after merging the Unified v20 branch. The seven-file change for worked-example teaching and continuation scoring has the same stable Git patch ID (e5156d0d0a1b011bbfbc7d14b9c374a8823b8355) as the review at a85fb7f9 targeting main.",
+    "reviewed_at": "2026-12-12T11:23:22Z"
   }
 ]
