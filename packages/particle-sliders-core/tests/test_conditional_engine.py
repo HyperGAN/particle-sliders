@@ -2,6 +2,7 @@
 from copy import deepcopy
 from dataclasses import dataclass
 from io import BytesIO
+from math import prod
 
 import pytest
 import torch
@@ -281,10 +282,9 @@ def test_same_parameter_schema_with_different_activation_cannot_resume():
 
 
 class VirtualRows:
-    response_shape = (1, 2, 10, 10)
-
-    def __init__(self, count=10, identity='frozen-v1'):
+    def __init__(self, count=10, identity='frozen-v1', *, side=10):
         self.count, self.token, self.reads = count, identity, []
+        self.response_shape = (1, 2, side, side)
 
     def __len__(self):
         return self.count
@@ -310,11 +310,14 @@ class VirtualRows:
         return torch.tensor([[i % 3, (-1. if i % 2 else 1.), 500.] for i in indices.tolist()])
 
 
-def lazy_fixture(count=10, identity='frozen-v1'):
-    base = fixture()
-    provider = VirtualRows(count, identity)
-    game = ConditionalParticleGAN(base.backend, provider, base.critic, particles=base.network.particles,
-                          batch_size=4, total_steps=5)
+def lazy_fixture(count=10, identity='frozen-v1', *, side=10):
+    provider = VirtualRows(count, identity, side=side)
+    with torch.random.fork_rng(devices=[]):
+        torch.default_generator.manual_seed(123)
+        backend = Backend()
+        critic = Critic(width=prod(provider.response_shape[1:]))
+        game = ConditionalParticleGAN(backend, provider, critic, particles=backend.network.particles,
+                                      batch_size=4, total_steps=5)
     return game, provider
 
 
@@ -328,11 +331,13 @@ def test_lazy_native_fields_never_materialized_at_init_and_reads_bounded():
 
 
 def test_balanced_independent_cycles_and_mid_cycle_exact_resume():
-    game, _ = lazy_fixture()
+    # A 2x2 field keeps v20's covariance at 8x8 while exercising the same
+    # conditional bank and two full row cycles.
+    game, _ = lazy_fixture(side=2)
     phases = {name: [] for name in ('d', 'g')}
     first = game.step()
     packet = game.state_dict()
-    other, _ = lazy_fixture()
+    other, _ = lazy_fixture(side=2)
     other.load_state_dict(packet)
     phases['d'] += first['d_rows']
     phases['g'] += first['g_rows']
@@ -346,6 +351,22 @@ def test_balanced_independent_cycles_and_mid_cycle_exact_resume():
         assert sorted(indices[:10]) == sorted(indices[10:]) == list(range(10))
         assert torch.equal(game.exposures[phase], torch.full((10,), 2))
     assert phases['d'] != phases['g']
+
+
+def test_v20_resume_restores_populated_conditional_bank():
+    game, _ = lazy_fixture(side=2)
+    for _ in range(4):
+        game.step()
+    bank = game.opt_d.record.cond_fiber_bank.to_packet()
+    assert bank['d_x'] == 8
+    assert len(bank['strata']) == 1
+    assert len(bank['strata'][0]['ring_x']) >= 8
+
+    other, _ = lazy_fixture(side=2)
+    other.load_state_dict(game.state_dict())
+    equal(bank, other.opt_d.record.cond_fiber_bank.to_packet())
+    assert game.step() == other.step()
+    equal(game.state_dict(), other.state_dict())
 
 
 @pytest.mark.parametrize('change', ['provider', 'cursor', 'order', 'exposures'])
