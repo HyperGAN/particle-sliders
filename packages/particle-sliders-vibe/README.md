@@ -85,11 +85,14 @@ matched baseline. The winning caption, seed, audio hashes and readings bind the
 native responses. YuE2 uses the selected semantic histories. Music3 uses
 the audio-start prefill. ACE contrasts the two planned captions on matched
 native DiT trajectories. All four fresh runs use `particle-joint2-r16-v1`
-on ParticleGAN 0.18.0 with Unified v20. The product
-compares its checkpoints at strength 1 on the same development songs.
+on ParticleGAN 0.18.0 with Unified v20. Intermediate checkpoints support
+recovery. Only the final requested update goes through listening tests.
 
-The trainer compares strengths within the native `[0, 1]` range and reserves one
-before rendering the confirmation panel. A confirmed result includes the RAW
+The trainer compares playback strengths 0.25, 0.5, 0.75 and 1 against the same
+unmodified development songs. Each strength qualifies independently. Among
+intact results with a positive mean gain, the largest gain wins, with ties
+going to the lower strength. The trainer reserves this setting before
+rendering the confirmation panel. A confirmed result includes the RAW
 checkpoint, scalar strength, held-out OFF and ON MP3s, and a byte-verified native
 replay. Use `slider.safetensors` at strength 1 for the confirmed dose.
 The native replay checks that exact file and strength against the selected

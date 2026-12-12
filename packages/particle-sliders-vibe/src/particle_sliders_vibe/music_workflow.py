@@ -132,6 +132,24 @@ def pin(root, path):
     return {"path": str(path.relative_to(root)), "sha256": file_digest(path)}
 
 
+def final_checkpoint(raws, steps):
+    """Intermediate checkpoints are for resuming a fit, never for listening."""
+    final = [raw for raw in raws if type(raw["step"]) is int and raw["step"] == steps]
+    if len(final) != 1:
+        raise ValueError(f"Expected one final music checkpoint at update {steps}")
+    return final[0]
+
+
+def select_music_strength(raw, trials):
+    """Choose a playback alpha from the complete sweep on one final checkpoint."""
+    if tuple(t["strength"] for t in trials) != STRENGTHS or any(t["raw"] != raw for t in trials):
+        raise ValueError("Expected a full strength search on the final music checkpoint")
+    passing = [t for t in trials if t["intact"] is True and t["mean_gain"] > 0]
+    if not passing:
+        raise RuntimeError("No measured music strength improved the development audio")
+    return max(passing, key=lambda t: (t["mean_gain"], -t["strength"]))
+
+
 def music_calibration(best, confirmation, trials):
     """Calibration fields: the development search's best strength and its held-out confirmation."""
     from particle_sliders.calibration import calibrate, confirmation_status
@@ -452,17 +470,16 @@ class MusicVibeRun:
             "Too few intact, vibe-neutral examples in the music evaluation panel"
         )
 
-    def panel(self, raw, strengths, bank, *, off=None):
-        # Each checkpoint supplies its own zero-strength arm through the same
-        # RAW native sampler. Calibrate every strength on exactly those cases.
-        off = self.baseline(bank, raw) if off is None else off
+    def panel(self, raw, strengths, bank):
+        # Keep the same zero-strength recordings for every alpha in this panel.
+        off = self.baseline(bank, raw)
         trials = []
         for alpha in strengths:
             pairs = []
             for index, baseline in enumerate(off, 1):
                 case = baseline["case"]
                 stage = "confirm" if case["id"].startswith("confirmation-") else "strength"
-                self.report(stage, f"Listening to update {raw['step']} at {alpha:g}×, song {index} of {len(off)}")
+                self.report(stage, f"Listening to final update {raw['step']} at {alpha:g}×, song {index} of {len(off)}")
                 on = self.render(case, case["neutral"], alpha, raw)
                 _, reading = self.read_clip(case, on)
                 pairs.append(
@@ -576,42 +593,16 @@ class MusicVibeRun:
             raws = self.host.fit(
                 self.root, rows, self.spec["steps"], self.seed, self.report
             )
-            self.report("strength", "Comparing RAW checkpoints and playback strengths")
-            # Establish one development roster from the matched OFF sampler,
-            # then compare those same cases on every checkpoint.
-            dev_off = self.baseline(development, raws[0])
-            dev = [entry["case"] for entry in dev_off]
-            screens = [self.panel(raw, (1.0,), dev)[0] for raw in raws]
-            if any(
-                [pair["off"]["sha256"] for pair in trial["pairs"]]
-                != [entry["audio"]["sha256"] for entry in dev_off]
-                for trial in screens
-            ):
-                raise ValueError(
-                    "Development OFF audio differs across RAW checkpoint comparisons"
-                )
-            self.bound_write("checkpoint-screen.json", screens)
-            qualified = [
-                trial for trial in screens if trial["intact"] and trial["mean_gain"] > 0
-            ]
-            if not qualified:
-                raise RuntimeError(
-                    "No intact RAW checkpoint improved the development audio at strength 1"
-                )
-            chosen = max(qualified, key=lambda trial: trial["mean_gain"])
-            raw = chosen["raw"]
-            trials = self.panel(raw, STRENGTHS, dev)
+            raw = final_checkpoint(raws, self.spec["steps"])
+            self.report("strength", f"Comparing playback strengths on final update {raw['step']}")
+            # A legacy run may already have reserved a search on an earlier
+            # checkpoint. Preserve its evidence without spending on a new panel.
+            search = self.root / "strength-search.json"
+            if search.exists() and any(t["raw"] != raw for t in read_json(search)):
+                raise ValueError("Saved music strength search used a different checkpoint")
+            trials = self.panel(raw, STRENGTHS, development)
             self.bound_write("strength-search.json", trials)
-            passing = [
-                trial for trial in trials if trial["intact"] and trial["mean_gain"] > 0
-            ]
-            if not passing:
-                raise RuntimeError(
-                    "No measured music strength improved the development audio"
-                )
-            best = max(
-                passing, key=lambda trial: (trial["mean_gain"], -trial["strength"])
-            )
+            best = select_music_strength(raw, trials)
             reservation = self.bound_write(
                 "confirmation-selection.json",
                 {
@@ -676,45 +667,21 @@ class MusicVibeRun:
             )
             # Searched serving alpha (particle_sliders.calibration) beside the bound outcome.
             write_json(self.root / "calibration.json", fields)
-            self.gallery(outcome, screens, trials)
+            self.gallery(outcome, trials)
             self.report(
                 "confirm", "Confirmed the music slider and verified native replay"
             )
             return outcome
 
-    def gallery(self, outcome, screens, trials):
+    def gallery(self, outcome, trials):
         rows = [
             f"# {self.vibe}",
             "",
-            "## Development checkpoints at strength 1",
+            f"## Strength search at final update {outcome['raw']['step']}",
             "",
-            "| Update | Mean gain | Integrity |",
+            "| Strength | Mean gain | Integrity |",
             "| --- | --- | --- |",
         ]
-        for trial in sorted(
-            screens,
-            key=lambda trial: (
-                trial["intact"],
-                trial["mean_gain"] if trial["mean_gain"] is not None else float("-inf"),
-            ),
-            reverse=True,
-        ):
-            integrity = "Pass" if trial["intact"] else "Fail"
-            gain = (
-                "Unmeasured"
-                if trial["mean_gain"] is None
-                else f"{trial['mean_gain']:+.3f}"
-            )
-            rows.append(f"| {trial['raw']['step']} | {gain} | {integrity} |")
-        rows.extend(
-            [
-                "",
-                f"## Strength search at update {outcome['raw']['step']}",
-                "",
-                "| Strength | Mean gain | Integrity |",
-                "| --- | --- | --- |",
-            ]
-        )
         for trial in trials:
             integrity = "Pass" if trial["intact"] else "Fail"
             gain = (

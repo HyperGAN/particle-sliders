@@ -11,7 +11,13 @@ from typing import ClassVar
 
 import pytest
 from particle_sliders_vibe import digest, read_json, write_json
-from particle_sliders_vibe.music_workflow import LEGACY_BRIEF, MusicVibeRun, pin
+from particle_sliders_vibe.music_workflow import (
+    LEGACY_BRIEF,
+    MusicVibeRun,
+    final_checkpoint,
+    pin,
+    select_music_strength,
+)
 
 
 def fixtures(tmp_path):
@@ -169,6 +175,65 @@ def test_music_fit_binds_the_winning_audio_and_reserves_confirmation(tmp_path):
         run(offline)
 
 
+def test_only_the_final_update_gets_an_alpha_search_even_when_one_fails(tmp_path):
+    class Checkpoints(Host):
+        def fit(self, root, rows, steps, seed, progress):
+            final, = super().fit(root, rows, steps, seed, progress)
+            # Recovery snapshots can arrive in any order.
+            return [dict(final, step=400), final, dict(final, step=800), dict(final, step=1200)]
+
+        def render(self, settings, path, artifact):
+            if artifact:
+                assert settings["raw"]["step"] == 1600
+            history = super().render(settings, path, artifact)
+            if artifact and settings["strength"] == 1:
+                path.write_bytes(self.clips["off"])
+            return history
+
+    host = Checkpoints(fixtures(tmp_path))
+    run = MusicVibeRun(tmp_path / "music", host, "drum break", seed=17, steps=1600,
+                       teachers=2, seconds=3, panel_size=2, request=typed_request)
+    outcome = run.fit_and_qualify(4)
+    assert outcome["raw"]["step"] == 1600 and outcome["strength"] == 0.5
+    trials = read_json(run.root / "strength-search.json")
+    assert [t["strength"] for t in trials] == [0.25, 0.5, 0.75, 1]
+    assert trials[-1]["mean_gain"] == 0
+    assert all(t["raw"] == outcome["raw"] for t in trials)
+    development = [s for s in host.renders if s["case"].startswith("development-")]
+    assert [s["strength"] for s in development] == [0, 0, 0.25, 0.25, 0.5, 0.5, 0.75, 0.75, 1, 1]
+    assert not (run.root / "checkpoint-screen.json").exists()
+    gallery = (run.root / "leaderboard.md").read_text()
+    assert "Strength search at final update 1600" in gallery and "Development checkpoints" not in gallery
+    # A search from a legacy run is immutable. Never pay to re-test it.
+    trials[0]["raw"]["step"] = 400
+    write_json(run.root / "strength-search.json", trials)
+    before = list(host.renders)
+    with pytest.raises(ValueError, match="different checkpoint"):
+        run.fit_and_qualify(4)
+    assert host.renders == before
+
+
+@pytest.mark.parametrize("updates", [[], [400, 800, 1200], [1600, 1600]])
+def test_final_checkpoint_must_exist_exactly_once(updates):
+    with pytest.raises(ValueError, match="final music checkpoint at update 1600"):
+        final_checkpoint([{"step": step} for step in updates], 1600)
+
+
+def test_alpha_search_rejects_damage_and_prefers_the_lower_strength_on_a_tie():
+    raw = {"step": 1600}
+    trials = [
+        dict(raw=raw, strength=alpha, mean_gain=gain, intact=ok)
+        for alpha, gain, ok in [(0.25, 0, True), (0.5, 0.3, True), (0.75, 0.3, True), (1, 0.8, False)]
+    ]
+    assert select_music_strength(raw, trials)["strength"] == 0.5
+    with pytest.raises(ValueError, match="full strength search"):
+        select_music_strength(raw, trials[1:])
+    with pytest.raises(ValueError, match="final music checkpoint"):
+        select_music_strength({"step": 400}, trials)
+    with pytest.raises(RuntimeError, match="No measured music strength"):
+        select_music_strength(raw, [dict(t, mean_gain=0) for t in trials])
+
+
 def test_legacy_run_keeps_its_prompt_binding_and_listening_interval(tmp_path):
     host = Host(fixtures(tmp_path))
     directory = tmp_path / "old-run"
@@ -222,10 +287,10 @@ def test_playback_uses_the_calibrated_serving_copy_once(tmp_path):
             # A tiny safetensors header is sufficient for the byte-preserving stamp.
             (root / "fit").mkdir(exist_ok=True)
             raw = root / "fit" / "test.safetensors"
-            record = {"model": self.identity["id"], "completed_steps": 1}
+            record = {"model": self.identity["id"], "completed_steps": steps}
             header = json.dumps({"__metadata__": {"audio_slider": json.dumps(record)}}).encode()
             raw.write_bytes(struct.pack("<Q", len(header)) + header + b"weights")
-            return [dict(pin(root, raw), step=1)]
+            return [dict(pin(root, raw), step=steps)]
 
         def render(self, settings, path, artifact):
             if settings.get("published"):
@@ -237,7 +302,7 @@ def test_playback_uses_the_calibrated_serving_copy_once(tmp_path):
     run = MusicVibeRun(tmp_path / "music", host, "drum break", seed=1, steps=4,
                        teachers=2, seconds=3, panel_size=2, request=typed_request)
     result = run.fit_and_qualify(4)
-    assert result["raw"]["step"] == 1
+    assert result["raw"]["step"] == 4
     adapter = run.root / result["adapter"]["path"]
     assert adapter.read_bytes().endswith(b"weights")
     assert load_calibration(adapter).alpha == 0.5
