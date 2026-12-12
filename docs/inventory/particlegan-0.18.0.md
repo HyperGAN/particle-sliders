@@ -1,0 +1,84 @@
+# ParticleGAN 0.18.0 on `develop`
+
+Use **ParticleGAN 0.18.0** and **`unified_v20`** for fresh paired fits. Install the product from its `develop` checkout in a clean environment. Each product specifies its own native dependencies. Keep the original environment for an existing training run.
+
+[ParticleGAN release](https://github.com/HyperGAN/ParticleGAN/releases/tag/v0.18.0) · [PyPI wheel](https://pypi.org/project/particlegan/0.18.0/) · [Engine compatibility](../../packages/particle-sliders-core/COMPATIBILITY.md)
+
+## What changed
+
+The shared engine prepares the upstream critic for the real and generated responses together, clears the per-step state even on failure and uses the upstream generator backward pass with the optional particle prior. Products that supply their own loops, including Gemma 4, follow that same order. The generator architecture and the optimizer recipe are separate choices. The Joint2 architecture remains `particle-joint2-r16-v1`. Named BISPF and EMPF comparisons retain their own objectives.
+
+| Component | Reviewed source |
+| --- | --- |
+| ParticleGAN | [v0.18.0](https://github.com/HyperGAN/ParticleGAN/commit/9d0ce9697bd0f67b844e6a60e60f5a118d3b3dc9) |
+| HyperGAN | [Component and training APIs](https://github.com/HyperGAN/HyperGAN/commit/47bddd1bc639cdd84f25c035a70e336f0608bfa3) |
+| Shared core | [0.18.0 at `e61aea24`](https://github.com/HyperGAN/particle-sliders/tree/e61aea24da8bbc427b04c779f0d628afd45303ed/packages/particle-sliders-core) |
+| Vibe | [0.4.0 at `e11a111c`](https://github.com/HyperGAN/particle-sliders/tree/e11a111c5e851e0ff3d43606d49f892321f97bf1/packages/particle-sliders-vibe) |
+
+The [wheel requirement](../../packages/particle-sliders-core/requirements-engine.txt) checks SHA-256 `78d6c4ae71745f9da769792e64e91bab45648ea361ac895608db2e5fe930d9b8`. For a standalone core check, run these commands from the repository root in a clean Python 3.11+ environment.
+
+```sh
+python -m pip install --no-deps --require-hashes -r packages/particle-sliders-core/requirements-engine.txt
+python -m pip install './packages/particle-sliders-core[joint2,serialization]'
+python -m pip check
+python -c 'from importlib.metadata import version; from particle_sliders.joint2 import geometry; print(version("particlegan"), geometry()["preset"])'
+```
+
+The last command should print `0.18.0 unified_v20`. The core's `joint2` extra selects HyperGAN's `train` dependencies. HyperGAN's own `joint2` extra pins the earlier 0.17.0 control.
+
+## Loading existing files
+
+- **Resume a FULL checkpoint** with its recorded product, core, ParticleGAN sources and configuration. A newer training install changes the source signature. Keep the previous environment or start a fresh fit.
+- **Load portable RAW weights** with a reader that supports their exact format. Joint2 readers can recognize 0.17.0 with `unified_v17`. Cycle28 readers also recognize 0.16.2 with `unified_v17`. The 0.18.0 stamp requires `unified_v20`. Formats without a separate release field still need a complete known geometry.
+- **Replay a source-bound export** with its recorded loader unless the product provides a verified migration. Base model, projection, shape and source checks still apply. See the [0.17.0 inventory](particlegan-0.17.0.md) for the previous environments.
+
+## Verification by repository
+
+The table summarizes Python 3.12 CPU runs for the migration. It counts tests across the listed product and its tested optional packages, excluding nested subtests and repeated runs of the same suite. Some checks require a separate installation, a checkpoint or a GPU. A skip in the default environment can still pass in another profile. These results establish software behavior on the tested inputs. They do not measure GPU capacity or model quality.
+
+| Repository | Local CPU checks | Pull requests to `develop` |
+| --- | --- | --- |
+| [particle-sliders](https://github.com/HyperGAN/particle-sliders/tree/develop) | 1,134 core and 158 Vibe tests passed, 61 skipped | [#674](https://github.com/HyperGAN/particle-sliders/pull/674) |
+| [ace-particle-sliders](https://github.com/HyperGAN/ace-particle-sliders/tree/develop) | 7 passed | [#2](https://github.com/HyperGAN/ace-particle-sliders/pull/2) |
+| [anima-particle-sliders](https://github.com/HyperGAN/anima-particle-sliders/tree/develop) | 248 passed | [#190](https://github.com/HyperGAN/anima-particle-sliders/pull/190) |
+| [arete-particle-sliders](https://github.com/HyperGAN/arete-particle-sliders/tree/develop) | 75 passed, 11 skipped | [#29](https://github.com/HyperGAN/arete-particle-sliders/pull/29) |
+| [deloop-inkling-particle-slider](https://github.com/HyperGAN/deloop-inkling-particle-slider/tree/develop) | 9 passed | [#7](https://github.com/HyperGAN/deloop-inkling-particle-slider/pull/7) |
+| [flux-particle-sliders](https://github.com/HyperGAN/flux-particle-sliders/tree/develop) | 108 passed | [#37](https://github.com/HyperGAN/flux-particle-sliders/pull/37) |
+| [gemma-4-particle-sliders](https://github.com/HyperGAN/gemma-4-particle-sliders/tree/develop) | 464 passed, 26 skipped | [#14](https://github.com/HyperGAN/gemma-4-particle-sliders/pull/14) · [#15](https://github.com/HyperGAN/gemma-4-particle-sliders/pull/15) |
+| [glide-particle-sliders](https://github.com/HyperGAN/glide-particle-sliders/tree/develop) | 68 passed | [#29](https://github.com/HyperGAN/glide-particle-sliders/pull/29) · [#30](https://github.com/HyperGAN/glide-particle-sliders/pull/30) |
+| [glimmer-particle-sliders](https://github.com/HyperGAN/glimmer-particle-sliders/tree/develop) | 204 passed | [#37](https://github.com/HyperGAN/glimmer-particle-sliders/pull/37) |
+| [hermes-4.3-particle-slider](https://github.com/HyperGAN/hermes-4.3-particle-slider/tree/develop) | 6 passed | [#1](https://github.com/HyperGAN/hermes-4.3-particle-slider/pull/1) |
+| [illustrious-xl-particle-sliders](https://github.com/HyperGAN/illustrious-xl-particle-sliders/tree/develop) | 8 passed | [#15](https://github.com/HyperGAN/illustrious-xl-particle-sliders/pull/15) |
+| [inkling-particle-slider](https://github.com/HyperGAN/inkling-particle-slider/tree/develop) | 29 passed, 3 skipped, 1 expected failure | [#21](https://github.com/HyperGAN/inkling-particle-slider/pull/21) |
+| [iris-particle-sliders](https://github.com/HyperGAN/iris-particle-sliders/tree/develop) | 247 passed, 7 skipped | [#36](https://github.com/HyperGAN/iris-particle-sliders/pull/36) |
+| [klein-particle-sliders](https://github.com/HyperGAN/klein-particle-sliders/tree/develop) | 68 passed | [#38](https://github.com/HyperGAN/klein-particle-sliders/pull/38) |
+| [krea2-particle-sliders](https://github.com/HyperGAN/krea2-particle-sliders/tree/develop) | 224 passed, 3 skipped | [#51](https://github.com/HyperGAN/krea2-particle-sliders/pull/51) · [#52](https://github.com/HyperGAN/krea2-particle-sliders/pull/52) · [#53](https://github.com/HyperGAN/krea2-particle-sliders/pull/53) |
+| [ltx25-particle-sliders](https://github.com/HyperGAN/ltx25-particle-sliders/tree/develop) | 62 passed, 1 skipped | [#29](https://github.com/HyperGAN/ltx25-particle-sliders/pull/29) |
+| [meta-glimmer-particle-slider](https://github.com/HyperGAN/meta-glimmer-particle-slider/tree/develop) | 41 passed, 37 skipped | [#29](https://github.com/HyperGAN/meta-glimmer-particle-slider/pull/29) |
+| [ming-particle-sliders](https://github.com/HyperGAN/ming-particle-sliders/tree/develop) | 168 passed, 47 skipped | [#39](https://github.com/HyperGAN/ming-particle-sliders/pull/39) · [#40](https://github.com/HyperGAN/ming-particle-sliders/pull/40) · [#41](https://github.com/HyperGAN/ming-particle-sliders/pull/41) |
+| [minimax-h3-image-particle-sliders](https://github.com/HyperGAN/minimax-h3-image-particle-sliders/tree/develop) | 68 passed | [#21](https://github.com/HyperGAN/minimax-h3-image-particle-sliders/pull/21) |
+| [minimax-h3-particle-sliders](https://github.com/HyperGAN/minimax-h3-particle-sliders/tree/develop) | 169 passed, 1 skipped | [#23](https://github.com/HyperGAN/minimax-h3-particle-sliders/pull/23) |
+| [moss-image-sliders](https://github.com/HyperGAN/moss-image-sliders/tree/develop) | 58 passed, 92 skipped | [#27](https://github.com/HyperGAN/moss-image-sliders/pull/27) |
+| [music3-particle-sliders](https://github.com/HyperGAN/music3-particle-sliders/tree/develop) | 184 passed, 1 skipped | [#49](https://github.com/HyperGAN/music3-particle-sliders/pull/49) · [#50](https://github.com/HyperGAN/music3-particle-sliders/pull/50) · [#51](https://github.com/HyperGAN/music3-particle-sliders/pull/51) · [#52](https://github.com/HyperGAN/music3-particle-sliders/pull/52) |
+| [network-of-theseus-particle-sliders](https://github.com/HyperGAN/network-of-theseus-particle-sliders/tree/develop) | Ran all three Stage 1 comparison arms on the toy model | [#1](https://github.com/HyperGAN/network-of-theseus-particle-sliders/pull/1) |
+| [nova-particle-sliders](https://github.com/HyperGAN/nova-particle-sliders/tree/develop) | 45 passed | [#19](https://github.com/HyperGAN/nova-particle-sliders/pull/19) |
+| [p-h3-image-particle-sliders](https://github.com/HyperGAN/p-h3-image-particle-sliders/tree/develop) | 51 passed | [#29](https://github.com/HyperGAN/p-h3-image-particle-sliders/pull/29) |
+| [qwen-image-particle-sliders](https://github.com/HyperGAN/qwen-image-particle-sliders/tree/develop) | 239 passed, 9 skipped | [#45](https://github.com/HyperGAN/qwen-image-particle-sliders/pull/45) · [#46](https://github.com/HyperGAN/qwen-image-particle-sliders/pull/46) |
+| [qwen35-particle-sliders](https://github.com/HyperGAN/qwen35-particle-sliders/tree/develop) | 42 passed | [#19](https://github.com/HyperGAN/qwen35-particle-sliders/pull/19) |
+| [qwen4-particle-slider](https://github.com/HyperGAN/qwen4-particle-slider/tree/develop) | 32 passed, 1 skipped | [#15](https://github.com/HyperGAN/qwen4-particle-slider/pull/15) |
+| [ripple-particle-sliders](https://github.com/HyperGAN/ripple-particle-sliders/tree/develop) | 80 passed, 7 skipped | [#19](https://github.com/HyperGAN/ripple-particle-sliders/pull/19) · [#20](https://github.com/HyperGAN/ripple-particle-sliders/pull/20) |
+| [sd-particle-sliders](https://github.com/HyperGAN/sd-particle-sliders/tree/develop) | Checked core, engine sources, image penalty and steering imports | [#10](https://github.com/HyperGAN/sd-particle-sliders/pull/10) |
+| [sophon-particle-sliders](https://github.com/HyperGAN/sophon-particle-sliders/tree/develop) | 60 passed | [#25](https://github.com/HyperGAN/sophon-particle-sliders/pull/25) |
+| [supra-particle-sliders](https://github.com/HyperGAN/supra-particle-sliders/tree/develop) | 156 passed, 20 skipped | [#50](https://github.com/HyperGAN/supra-particle-sliders/pull/50) · [#51](https://github.com/HyperGAN/supra-particle-sliders/pull/51) · [#52](https://github.com/HyperGAN/supra-particle-sliders/pull/52) |
+| [tiny-aya-particle-sliders](https://github.com/HyperGAN/tiny-aya-particle-sliders/tree/develop) | 106 passed | [#48](https://github.com/HyperGAN/tiny-aya-particle-sliders/pull/48) |
+| [voxcpm2-particle-sliders](https://github.com/HyperGAN/voxcpm2-particle-sliders/tree/develop) | 25 passed | [#38](https://github.com/HyperGAN/voxcpm2-particle-sliders/pull/38) |
+| [yue2-particle-sliders](https://github.com/HyperGAN/yue2-particle-sliders/tree/develop) | 124 passed, 8 skipped | [#49](https://github.com/HyperGAN/yue2-particle-sliders/pull/49) · [#50](https://github.com/HyperGAN/yue2-particle-sliders/pull/50) · [#51](https://github.com/HyperGAN/yue2-particle-sliders/pull/51) · [#52](https://github.com/HyperGAN/yue2-particle-sliders/pull/52) |
+| [zimage-particle-sliders](https://github.com/HyperGAN/zimage-particle-sliders/tree/develop) | 134 passed, 5 skipped | [#38](https://github.com/HyperGAN/zimage-particle-sliders/pull/38) |
+
+## Additional checks
+
+- **Portable RAW inference.** The earlier product installations wrote ten adapters using reduced models. The updated readers reproduced the earlier outputs exactly without changing the files. Qwen Image covered one 0.16.2 cycle28 file, two 0.17.0 cycle28 files from different revisions and one 0.17.0 Joint2 file. Krea 2, Gemma 4 and Ming each covered both paired profiles from 0.17.0.
+- **Training and resume.** In four Iris wheel configurations the final state of a five-step fit matched the result of two steps followed by a three-step FULL resume in a new process. The fits used a single software environment per comparison.
+- **Installation.** Music3’s standard and Torch 2.13 candidate wheels had identical product files and nine matching entry points. Krea 2 rejected changed ParticleGAN code in the standard, scoped and HNDL paths. Several products also ran their steering and dose tests with the original pinned helper wheels.
+- **Archived MOSS checks.** Of the 92 MOSS skips in the main environment, 91 required the separate HNDL installation and passed there. The remaining skip covers an optional UI dependency.
+- **Limits.** Inkling’s expected failure covers signed unions of adapter-owned Joint2 shared networks. Its individual slider tests run separately. SD and Network of Theseus used the targeted checks shown above.

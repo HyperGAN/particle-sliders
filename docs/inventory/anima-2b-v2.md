@@ -12,7 +12,7 @@ The critic takes the target and neutral response together as its condition. At e
 
 Native ports can reuse the shared generator, critic and stock game. The shared game validates the response and condition layouts and records the formulation, RAW/FULL state and noise law. The shared Vibe text trainer constructs the paired game on native attention layers. Each image or music product must also provide its own matching game constructor and native response mapping. [Shared core and reference-weight parity](https://github.com/HyperGAN/particle-sliders/pull/607) · [Vibe integration](https://github.com/HyperGAN/particle-sliders/pull/606) · [Vibe dependency pin](https://github.com/HyperGAN/particle-sliders/pull/610)
 
-The ParticleGAN 0.17.0 runtime uses `unified_v17` explicitly for this formulation. Use the product's current worker environment for fresh jobs and the source recorded in a FULL checkpoint to resume its original fit. [Runtime sources and per-product load verification](particlegan-0.17.0.md)
+This inventory describes the cycle28 rollout. Fresh paired fits on `develop` use [ParticleGAN 0.18.0 and Unified v20](particlegan-0.18.0.md). The [0.17.0 runtime](particlegan-0.17.0.md) explicitly used `unified_v17`. Resume a FULL checkpoint in its original source environment.
 
 ## Transfer evidence
 
