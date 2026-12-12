@@ -361,11 +361,12 @@ def synthesize_readout(
         attempt_hashes[rdoc["attempt_id"]] = format_sha256(sha256_canonical(rdoc))
         out = rdoc["outcome"]
         pm = out["primary_metric"]
-        values.append(float(pm["value"]))
-        if pm.get("control_value") is not None:
-            controls.append(float(pm["control_value"]))
-        if pm.get("paired_delta") is not None:
-            deltas.append(float(pm["paired_delta"]))
+        if isinstance(pm, dict):
+            values.append(float(pm["value"]))
+            if pm.get("control_value") is not None:
+                controls.append(float(pm["control_value"]))
+            if pm.get("paired_delta") is not None:
+                deltas.append(float(pm["paired_delta"]))
         if out["verdict"] == "PASS":
             seeds_passed += 1
         unmeasured_total += int(out["unmeasured_cases"])
@@ -392,6 +393,14 @@ def synthesize_readout(
     pass_ci = clopper_pearson_ci(seeds_passed, n, alpha=0.05)
     pstats = paired_summary(deltas) if deltas else {"mean": 0.0, "sd": 0.0, "sign_agree": 0.0, "sign_p": 1.0}
 
+    pm_name = next(
+        (
+            r["outcome"]["primary_metric"]["name"]
+            for r in loaded
+            if isinstance(r["outcome"].get("primary_metric"), dict)
+        ),
+        None,
+    )
     readout: dict[str, Any] = {
         "schema": "psf-readout-v1",
         "readout_id": readout_id,
@@ -422,15 +431,19 @@ def synthesize_readout(
             "seeds_passed": seeds_passed,
             "seed_pass_ci_95": list(pass_ci),
             "unmeasured_cases": unmeasured_total,
-            "primary_metric": {
-                "name": first["outcome"]["primary_metric"]["name"],
-                "mean": round(st.mean(values), 6),
-                "sd": round(st.stdev(values), 6) if n > 1 else 0.0,
-                "control_mean": round(st.mean(controls), 6) if controls else None,
-                "paired_delta_mean": round(pstats["mean"], 6),
-                "paired_delta_sd": round(pstats["sd"], 6),
-                "sign_p": round(pstats["sign_p"], 6),
-            },
+            "primary_metric": (
+                {
+                    "name": pm_name,
+                    "mean": round(st.mean(values), 6),
+                    "sd": round(st.stdev(values), 6) if len(values) > 1 else 0.0,
+                    "control_mean": round(st.mean(controls), 6) if controls else None,
+                    "paired_delta_mean": round(pstats["mean"], 6),
+                    "paired_delta_sd": round(pstats["sd"], 6),
+                    "sign_p": round(pstats["sign_p"], 6),
+                }
+                if values and pm_name is not None
+                else None
+            ),
             "cost_totals": {
                 "wall_seconds": round(wall_total, 4),
                 "gpu_seconds": round(gpu_total, 4),

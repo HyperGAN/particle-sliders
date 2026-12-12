@@ -50,7 +50,19 @@ VALID_STAGES = frozenset({
     "merge",
 })
 VALID_EVIDENCE_USES = frozenset({"discovery", "confirmatory", "upstream_settlement"})
+VALID_EXEC_STATUSES = frozenset({"completed", "failed", "blocked", "preempted"})
 VALID_VERDICTS = frozenset({"PASS", "FAIL", "BLOCKED", "UNMEASURED"})
+
+
+def _normalize_exec_status(status: str | None) -> str:
+    lowered = str(status or "failed").strip().lower()
+    if lowered == "completed":
+        return "completed"
+    if lowered in ("checkpointed", "preempted", "interrupted"):
+        return "preempted"
+    if lowered == "blocked":
+        return "blocked"
+    return "failed"
 
 
 def canonical_bytes(value) -> bytes:
@@ -299,6 +311,8 @@ def validate_psf_receipt(receipt: dict) -> dict:
     ):
         raise ValueError("psf-receipt-v1 command_argv must be a list of strings")
     outcome = receipt["outcome"]
+    if outcome.get("exec_status") not in VALID_EXEC_STATUSES:
+        raise ValueError(f"Invalid psf-receipt-v1 outcome.exec_status: {outcome.get('exec_status')!r}")
     if outcome.get("verdict") not in VALID_VERDICTS:
         raise ValueError(f"Invalid psf-receipt-v1 outcome.verdict: {outcome.get('verdict')!r}")
     unmeasured = outcome.get("unmeasured_cases", 0)
@@ -363,8 +377,9 @@ def receipt_from_execution(
     """Build a psf-receipt-v1 dict from an execution/local.py resolved run result."""
     spec = (request.get("resolved") or {}).get("profile") or {}
     semantic_sha = str((request.get("resolved") or {}).get("semantic_sha256") or "")
-    status = str(result.get("status") or "failed")
-    verdict = "PASS" if status in ("completed", "checkpointed") else "FAIL"
+    raw_status = str(result.get("status") or "failed")
+    exec_status = _normalize_exec_status(raw_status)
+    verdict = "PASS" if raw_status in ("completed", "checkpointed") else "FAIL"
     artifacts = {}
     for role, key in (("checkpoint_full", "checkpoint"), ("adapter_raw", "adapter")):
         digest_val = _safe_file_digest(result.get(key))
@@ -398,7 +413,7 @@ def receipt_from_execution(
         },
         artifacts=artifacts,
         outcome={
-            "exec_status": status,
+            "exec_status": exec_status,
             "verdict": verdict,
             "veto_gates": {"worker_completed": "PASS" if verdict == "PASS" else "FAIL"},
             "primary_metric": {
@@ -407,7 +422,10 @@ def receipt_from_execution(
                 "target": int(result.get("target_steps") or 0),
             },
             "unmeasured_cases": 0,
-            "diagnostics": {"qualification": str(result.get("qualification") or "")},
+            "diagnostics": {
+                "qualification": str(result.get("qualification") or ""),
+                "raw_status": raw_status,
+            },
         },
         cost={
             "wall_seconds": max(0.0, float(wall_seconds)),

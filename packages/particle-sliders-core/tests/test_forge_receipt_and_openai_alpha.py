@@ -21,11 +21,10 @@ from particle_sliders.forge_receipt import (
     SCHEMA as PSF_SCHEMA,
     build_psf_receipt,
     compute_compat_key,
+    receipt_from_execution,
     validate_psf_receipt,
     write_psf_receipt,
 )
-from particle_sliders_vibe import openai_judge
-from particle_sliders_vibe.openai_judge import BudgetExceededError, OpenAIDecisionProvider
 
 FAKE_SECRET = "sk-test-alpha-never-leak-77777"
 CORE_ROOT = Path(__file__).resolve().parents[1]
@@ -37,6 +36,7 @@ def _png(path: Path, tag: bytes) -> FileRecord:
 
 
 def _mock_openai_transport(monkeypatch, scorer):
+    openai_judge = pytest.importorskip("particle_sliders_vibe.openai_judge")
     calls = []
 
     def send(request, *, timeout):
@@ -111,6 +111,7 @@ def _alpha_definition(tmp_path, *, include_fixture=True, fixture_expected="pass"
 
 
 def test_jev_judge_with_openai_provider_and_budget_cap(tmp_path, monkeypatch):
+    openai_judge = pytest.importorskip("particle_sliders_vibe.openai_judge")
     key_file = tmp_path / "fake.key"
     key_file.write_text(FAKE_SECRET, encoding="utf-8")
     ledger_path = tmp_path / "budget.json"
@@ -127,7 +128,7 @@ def test_jev_judge_with_openai_provider_and_budget_cap(tmp_path, monkeypatch):
         return out
 
     calls = _mock_openai_transport(monkeypatch, scorer)
-    provider = OpenAIDecisionProvider(
+    provider = openai_judge.OpenAIDecisionProvider(
         tmp_path / "openai-receipts",
         model="gpt-4.1-mini",
         key_path=key_file,
@@ -154,6 +155,7 @@ def test_jev_judge_with_openai_provider_and_budget_cap(tmp_path, monkeypatch):
 
 
 def test_alpha_tune_openai_fixture_qualification_gate_and_cohort_receipt(tmp_path, monkeypatch):
+    openai_judge = pytest.importorskip("particle_sliders_vibe.openai_judge")
     key_file = tmp_path / "fake.key"
     key_file.write_text(FAKE_SECRET, encoding="utf-8")
     ledger_path = tmp_path / "budget.json"
@@ -250,7 +252,7 @@ def test_alpha_tune_openai_fixture_qualification_gate_and_cohort_receipt(tmp_pat
     tight_dir = tmp_path / "tight_case"
     tight_dir.mkdir()
     tight_source, _ = _alpha_definition(tight_dir, fixture_expected="pass")
-    with pytest.raises(BudgetExceededError):
+    with pytest.raises(openai_judge.BudgetExceededError):
         alpha_tune.tune(
             tight_source,
             judge_provider="openai",
@@ -332,12 +334,37 @@ def test_forge_receipt_zero_circular_deps_and_schema_validation(tmp_path):
 
     out_path = write_psf_receipt(tmp_path / "nested/receipt.json", doc)
     assert validate_psf_receipt(json.loads(out_path.read_text())) == doc
+    assert doc["outcome"]["primary_metric"] is None
+
+    # Checkpointed execution status normalizes to schema-valid "preempted" with raw_status preserved.
+    ckpt_doc = receipt_from_execution(
+        {"resolved": {"profile": {"name": "unit-native", "product": "unit-product"}, "semantic_sha256": "abc123"}},
+        {"status": "checkpointed", "completed_steps": 5, "target_steps": 10},
+    )
+    assert ckpt_doc["outcome"]["exec_status"] == "preempted"
+    assert ckpt_doc["outcome"]["diagnostics"]["raw_status"] == "checkpointed"
+    assert ckpt_doc["outcome"]["verdict"] == "PASS"
+
+    # Cross-package validation with particle_sliders_forge when present.
+    try:
+        from particle_sliders_forge.schemas import validate_document
+    except ImportError:
+        validate_document = None
+    if validate_document is not None:
+        assert validate_document(doc, expected_schema="psf-receipt-v1") == []
+        assert validate_document(ckpt_doc, expected_schema="psf-receipt-v1") == []
 
     # Missing required field fails validation.
     broken = dict(doc)
     broken.pop("compat_key")
     with pytest.raises(ValueError, match="missing required fields"):
         validate_psf_receipt(broken)
+
+    # Invalid exec_status fails validation.
+    bad_status = json.loads(json.dumps(doc))
+    bad_status["outcome"]["exec_status"] = "checkpointed"
+    with pytest.raises(ValueError, match="exec_status"):
+        validate_psf_receipt(bad_status)
 
 
 def test_execution_local_emits_psf_receipt_v1(tmp_path):

@@ -7,6 +7,8 @@ on:
       - 'docs/handoff/**'
       - 'research/**'
       - 'packages/particle-sliders-forge/**'
+      - 'packages/particle-sliders-core/src/**'
+      - 'examples/parameter_search/**'
       - 'scripts/research_ledger.py'
       - 'worktrees/**'
       - '.github/workflows/research-ledger.yml'

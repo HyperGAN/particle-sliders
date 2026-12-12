@@ -6,6 +6,7 @@ on:
   pull_request:
     paths:
       - "packages/**"
+      - "examples/parameter_search/**"
       - "research/toys/**"
       - "research/probes/**"
       - "pytest.ini"
@@ -22,6 +23,7 @@ jobs:
     with:
       suite: packages/particle-sliders-core
       extras: test,joint2
+      packages: ../particle-sliders-vibe
       editable: "false"
   vibe:
     uses: ./.github/workflows/product-suite.yml

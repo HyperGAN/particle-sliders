@@ -494,8 +494,8 @@ def _validate_receipt(doc: dict[str, Any]) -> list[str]:
             for num_k in ("value", "control_value", "paired_delta", "min_margin"):
                 if num_k in pm and pm[num_k] is not None and not _is_finite_num(pm[num_k]):
                     errors.append(f"psf-receipt-v1.outcome.primary_metric.{num_k}: must be finite number")
-        elif "primary_metric" in outcome:
-            errors.append("psf-receipt-v1.outcome.primary_metric: must be object")
+        elif "primary_metric" in outcome and pm is not None:
+            errors.append("psf-receipt-v1.outcome.primary_metric: must be object or null")
         if "unmeasured_cases" in outcome and (not _is_int(outcome["unmeasured_cases"]) or outcome["unmeasured_cases"] < 0):
             errors.append("psf-receipt-v1.outcome.unmeasured_cases: must be non-negative int")
         if "interaction_verdict" in outcome and outcome["interaction_verdict"] is not None:

@@ -88,6 +88,21 @@ def test_receipt_accepts_optional_top_level_and_provenance_judge_id() -> None:
     rec["compat_key"] = parse_sha256_ref(rec["compat_key"])
     require_valid_document(rec, expected_schema="psf-receipt-v1")
 
+    # Null primary_metric (e.g. failed/no-metric receipts from core forge_receipt) is valid;
+    # non-object non-null primary_metric and non-canonical exec_status are rejected.
+    null_pm = json.loads(json.dumps(rec))
+    null_pm["outcome"]["primary_metric"] = None
+    null_pm["outcome"]["exec_status"] = "preempted"
+    require_valid_document(null_pm, expected_schema="psf-receipt-v1")
+
+    bad_pm = json.loads(json.dumps(rec))
+    bad_pm["outcome"]["primary_metric"] = "not-an-object"
+    assert any("primary_metric" in err for err in validate_document(bad_pm, expected_schema="psf-receipt-v1"))
+
+    bad_exec = json.loads(json.dumps(rec))
+    bad_exec["outcome"]["exec_status"] = "checkpointed"
+    assert any("exec_status" in err for err in validate_document(bad_exec, expected_schema="psf-receipt-v1"))
+
 
 def test_boundary_registry_finalized_ratifications() -> None:
     counts = validate_boundary_registry()
