@@ -1,4 +1,5 @@
 """ParticleGAN identity shared by the numerical host and portable RAW readers."""
+import hashlib
 import json
 from pathlib import Path
 
@@ -7,6 +8,9 @@ PG_VERSION = _REFERENCE["version"]
 PG_SOURCE_PROFILE = _REFERENCE["source_profile"]
 PG_WHEEL_SHA256 = _REFERENCE["wheel_sha256"]
 PG_SOURCE_COMMIT = _REFERENCE["source_commit"]
+PG_SOURCES_SHA256 = hashlib.sha256(
+    json.dumps(_REFERENCE["python_sources"], sort_keys=True, allow_nan=False).encode()
+).hexdigest()
 DEFAULT_PRESET = "unified_v20"
 _RAW_PRESETS = {
     "0.16.2": "unified_v17",

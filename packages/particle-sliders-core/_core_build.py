@@ -9,7 +9,7 @@ CORE_MODULES = frozenset({
     'adapter_activation', 'adapter_attachment', 'adapter_loading', 'adaptive_steering', 'alpha_breaking', 'alpha_search',
     'alpha_tune', 'alpha_tune_jev', 'anima_v2', 'anima_v2_attachment', 'anima_v2_game', 'audio', 'backends',
     'bispf_game', 'candidate_failure', 'distillation', 'endpoint_game', 'engine',
-    'field_critic', 'formulation', 'formulation_game', 'grad_regularizers', 'hndl_critic',
+    'field_critic', 'forge_receipt', 'formulation', 'formulation_game', 'grad_regularizers', 'hndl_critic',
     'inference', 'initialization', 'legacy_compat', 'lifecycle', 'native_lora',
     'native_lora_compat', 'optimizer_policy', 'calibration', 'peft_scaling', 'prompt_steering', 'readout_critic', 'recipe',
     'reference', 'response', 'restoration', 'routed_mixer', 'routed_projection', 'scalar_search', 'session_cli',

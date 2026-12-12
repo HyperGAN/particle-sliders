@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 from . import read_json
+from .openai_judge import add_judge_cli_args, build_judge_provider
 from .text_backend import available_text_backends, writes_text_prompts
 from .text_replies import LEGACY_REPLY_TOKENS, TRAINING_REPLY_TOKENS
 
@@ -52,6 +53,7 @@ def main(argv=None, *, model=None):
     parser.add_argument(
         "--strength", type=float, help="Strength relative to the adapter's searched alpha (1.0 = the searched best)"
     )
+    add_judge_cli_args(parser)
     args = parser.parse_args(argv)
     if args.vibe is not None and (
         not args.vibe.strip()
@@ -80,13 +82,26 @@ def main(argv=None, *, model=None):
     def progress(stage, step, total, message):
         print(f"{stage} {step}/{total} {message}", flush=True)
 
+    provider = None
+    if args.vibe and args.judge_provider == "openai":
+        provider = build_judge_provider(
+            judge_provider=args.judge_provider,
+            receipts=args.out / "openai-readings",
+            openai_model=args.openai_model,
+            openai_key_file=args.openai_key_file,
+            budget_ledger=args.budget_ledger,
+            budget_usd=args.budget_usd,
+            study_id=f"text-vibe:{args.model}",
+        )
     plan = None
     if (
         args.vibe and writes_text_prompts(args.model)
         and args.frozen_source is None and args.teacher_source is None
         and not recovering_fit
     ):
-        plan = prepare_text_prompts(args.model, args.out, args.vibe, progress, complete_replies=True)
+        plan = prepare_text_prompts(
+            args.model, args.out, args.vibe, progress, provider=provider, complete_replies=True
+        )
     receipt = None
     if args.resume_fit or args.fit_source:
         receipt = (args.fit_source or args.out) / "fit-complete.json"
@@ -103,10 +118,7 @@ def main(argv=None, *, model=None):
         if args.vibe:
             from .text_distill import distill_text_vibe
 
-            path, _ = train_vibe(
-                host,
-                args.vibe,
-                args.out,
+            train_kwargs = dict(
                 progress=progress,
                 frozen_source=args.frozen_source,
                 teacher_source=args.teacher_source,
@@ -120,6 +132,9 @@ def main(argv=None, *, model=None):
                 seed=args.seed,
                 teaching_plan=plan,
             )
+            if provider is not None:
+                train_kwargs["provider"] = provider
+            path, _ = train_vibe(host, args.vibe, args.out, **train_kwargs)
             regular, _, _ = distill_text_vibe(host, args.out, progress=progress)
             print(regular)
             print(path)

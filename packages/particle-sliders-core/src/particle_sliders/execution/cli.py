@@ -90,8 +90,13 @@ def main(argv=None):
     merge.add_argument('--options', type=Path, help='family runtime or calibration JSON')
     merge.add_argument('--runtime-python', help='run in the installed product interpreter')
     commands.add_parser('profiles')
-    alpha = commands.add_parser('alpha-tune', help='choose an inference strength for a saved RAW adapter with Jev')
+    alpha = commands.add_parser('alpha-tune', help='choose an inference strength for a saved RAW adapter with Jev or OpenAI')
     alpha.add_argument('slider_definition', type=Path)
+    alpha.add_argument('--judge-provider', choices=('nanogpt', 'openai'), default=None)
+    alpha.add_argument('--openai-model', default=None)
+    alpha.add_argument('--openai-key-file', type=Path, default=None)
+    alpha.add_argument('--budget-ledger', type=Path, default=None)
+    alpha.add_argument('--budget-usd', type=float, default=None)
     for op in ('status', 'logs', 'cancel', 'fetch'):
         command = commands.add_parser(op)
         command.add_argument('--job', type=Path, required=True, help='JSON handle returned by remote submission')
@@ -104,7 +109,17 @@ def main(argv=None):
             return dispatch(args)
         if args.operation == 'alpha-tune':
             from ..alpha_tune import tune
-            print(tune(args.slider_definition), flush=True)
+            print(
+                tune(
+                    args.slider_definition,
+                    judge_provider=args.judge_provider,
+                    openai_model=args.openai_model,
+                    openai_key_file=args.openai_key_file,
+                    budget_ledger=args.budget_ledger,
+                    budget_usd=args.budget_usd,
+                ),
+                flush=True,
+            )
             return 0
         elif args.operation == 'profiles':
             result = {'installed': [{'name': p.name, 'value': p.value} for p in entry_points(group='particle_sliders.training_profiles')],
