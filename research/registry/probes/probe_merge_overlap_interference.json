@@ -1,0 +1,42 @@
+{
+  "code_ref": "research/toys/R6/test_data_metric_overlap.py",
+  "description": "R6-403 toy isolating activation-weighted overlap estimation for predicting additive versus interfering adapter composition.",
+  "exercises": [],
+  "isolates": [
+    "cap_additive_interference_estimation"
+  ],
+  "modalities": [
+    "image",
+    "text-generation",
+    "music",
+    "speech"
+  ],
+  "probe_id": "probe_merge_overlap_interference",
+  "qualification_witnesses": [
+    {
+      "bound_gates": [
+        "overlap_interference_correlation",
+        "paired_seed_wins"
+      ],
+      "capability_id": "cap_additive_interference_estimation",
+      "goodhart_attacks": [
+        "noop_micro_eq",
+        "missing_null_distribution"
+      ],
+      "judge_fixtures_ref": null,
+      "knockout_arms": [
+        "unweighted_weight_cosine",
+        "shuffled_overlap_null"
+      ],
+      "observer_blinded": true,
+      "oracle_arm": "activation_weighted_overlap",
+      "probe_id": "probe_merge_overlap_interference"
+    }
+  ],
+  "schema": "psf-probe-v1",
+  "seat": "merge",
+  "suite": "active",
+  "title": "Activation-Weighted Composition Overlap Toy",
+  "track": "slider_seat",
+  "uses_external_judge": false
+}

@@ -1,0 +1,43 @@
+{
+  "code_ref": "research/toys/R6/test_merge_scale.py",
+  "description": "R6-311 merge-scaling toy verifying averaging-equivalent rack strength retains more specialist gain than naive full summation and random controls.",
+  "exercises": [],
+  "isolates": [
+    "cap_multi_adapter_gain_retention"
+  ],
+  "modalities": [
+    "image",
+    "text-generation",
+    "music",
+    "speech"
+  ],
+  "probe_id": "probe_merge_rack_scale",
+  "qualification_witnesses": [
+    {
+      "bound_gates": [
+        "exact_error",
+        "min_wins",
+        "null_limit"
+      ],
+      "capability_id": "cap_multi_adapter_gain_retention",
+      "goodhart_attacks": [
+        "level_collapse",
+        "replacement_unpaired_swap"
+      ],
+      "judge_fixtures_ref": null,
+      "knockout_arms": [
+        "naive_sum_rack",
+        "random_direction_null"
+      ],
+      "observer_blinded": true,
+      "oracle_arm": "average_1_over_k",
+      "probe_id": "probe_merge_rack_scale"
+    }
+  ],
+  "schema": "psf-probe-v1",
+  "seat": "merge",
+  "suite": "active",
+  "title": "Multi-Adapter Rack Scaling Retention Toy",
+  "track": "slider_seat",
+  "uses_external_judge": false
+}

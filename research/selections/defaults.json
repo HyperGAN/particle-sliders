@@ -1,0 +1,100 @@
+{
+  "canonical_branch": "develop",
+  "cas_policy": {
+    "fail_closed_missing": true,
+    "hf_mirror": {
+      "default_prefix": "cas/sha256",
+      "env_var": "SLIDER_FORGE_HF_REPO",
+      "opt_in_only": true,
+      "repo_type": "dataset",
+      "revision_env_var": "SLIDER_FORGE_HF_REV"
+    },
+    "layout": "sha256/<ab>/<hash>",
+    "local_env_var": "SLIDER_FORGE_CAS"
+  },
+  "compute_policy": {
+    "colab": {
+      "allowed_gpus": [
+        "T4",
+        "L4",
+        "G4",
+        "A100",
+        "H100"
+      ],
+      "default_gpu": "L4",
+      "max_minutes": 120,
+      "max_workers": 2,
+      "watchdog_unassign_enabled": true
+    },
+    "default_gpu_backend": "colab",
+    "local_gpus_enabled": false,
+    "local_runs_env": {
+      "CUDA_VISIBLE_DEVICES": ""
+    }
+  },
+  "default_stamp": "particle-joint2-r16-v1",
+  "judges": {
+    "nanogpt_jev": {
+      "cohort_isolated": true,
+      "judge_id": "nanogpt:typesafe/jev-1.14",
+      "model": "typesafe/jev-1.14",
+      "provider": "nanogpt",
+      "requires_fixture_qualification": true
+    },
+    "openai_local": {
+      "cohort_isolated": true,
+      "endpoint": "https://api.openai.com/v1/chat/completions",
+      "judge_id": "openai:gpt-4.1-mini",
+      "key_file": "~/.openai-key",
+      "model": "gpt-4.1-mini",
+      "never_log_or_commit_secrets": true,
+      "provider": "openai",
+      "requires_fixture_qualification": true
+    }
+  },
+  "modality_defaults": {
+    "core": {
+      "candidate_id": "particle-joint2-r16-v1",
+      "readout_id": "rd_joint2_pg018_baseline",
+      "track": "core_architecture"
+    },
+    "image": {
+      "candidate_id": "particle-joint2-r16-v1",
+      "readout_id": null,
+      "track": "slider_seat"
+    },
+    "music": {
+      "candidate_id": "particle-joint2-r16-v1",
+      "readout_id": null,
+      "track": "slider_seat"
+    },
+    "speech": {
+      "candidate_id": "particle-joint2-r16-v1",
+      "readout_id": null,
+      "track": "slider_seat"
+    },
+    "text-decisions": {
+      "candidate_id": "particle-joint2-r16-v1",
+      "readout_id": null,
+      "track": "slider_seat"
+    },
+    "text-generation": {
+      "candidate_id": "particle-joint2-r16-v1",
+      "readout_id": null,
+      "track": "slider_seat"
+    },
+    "video-av": {
+      "candidate_id": "particle-joint2-r16-v1",
+      "readout_id": null,
+      "track": "slider_seat"
+    }
+  },
+  "particlegan": {
+    "ema_decay": null,
+    "preset": "unified_v20",
+    "source_profile": "release-0.18.0",
+    "sources_sha256": "sha256:2ff2bf68b151afe1c44821eee467d5e0050d9f89bb109563bae6ffa9aefb8ea4",
+    "version": "0.18.0"
+  },
+  "schema": "psf-defaults-v1"
+}

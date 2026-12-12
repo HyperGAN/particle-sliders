@@ -1,0 +1,43 @@
+{
+  "code_ref": "research/toys/R7/test_strength_frontier.py",
+  "description": "R7 toy isolating held-out inference strength calibration transfer and collateral bounds.",
+  "exercises": [],
+  "isolates": [
+    "cap_inference_strength_calibration"
+  ],
+  "modalities": [
+    "image",
+    "text-generation",
+    "text-decisions",
+    "music",
+    "speech"
+  ],
+  "probe_id": "probe_strength_frontier",
+  "qualification_witnesses": [
+    {
+      "bound_gates": [
+        "heldout_strength_gain",
+        "collateral_drift_count"
+      ],
+      "capability_id": "cap_inference_strength_calibration",
+      "goodhart_attacks": [
+        "reversed_pole",
+        "dead_minus_pole"
+      ],
+      "judge_fixtures_ref": null,
+      "knockout_arms": [
+        "overfit_search_alpha",
+        "zero_strength_noop"
+      ],
+      "observer_blinded": true,
+      "oracle_arm": "calibrated_strength_frontier",
+      "probe_id": "probe_strength_frontier"
+    }
+  ],
+  "schema": "psf-probe-v1",
+  "seat": "strength",
+  "suite": "active",
+  "title": "Held-Out Inference Strength Frontier Toy",
+  "track": "slider_seat",
+  "uses_external_judge": false
+}

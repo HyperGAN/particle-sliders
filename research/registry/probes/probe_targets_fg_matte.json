@@ -1,0 +1,41 @@
+{
+  "code_ref": "research/toys/A1/test_fg_matte_floor_capacity.py",
+  "description": "A1-387 synthetic velocity-field toy isolating foreground target recovery under narrow vs near-ceiling adapter width with shuffled-matte control.",
+  "exercises": [],
+  "isolates": [
+    "cap_foreground_target_recovery"
+  ],
+  "modalities": [
+    "image",
+    "video-av"
+  ],
+  "probe_id": "probe_targets_fg_matte",
+  "qualification_witnesses": [
+    {
+      "bound_gates": [
+        "narrow_endpoint_gain",
+        "min_paired_wins",
+        "max_shuffled_gain"
+      ],
+      "capability_id": "cap_foreground_target_recovery",
+      "goodhart_attacks": [
+        "noop_micro_eq",
+        "replacement_unpaired_swap"
+      ],
+      "judge_fixtures_ref": null,
+      "knockout_arms": [
+        "shuffled_matte_control",
+        "wide_ceiling_control"
+      ],
+      "observer_blinded": true,
+      "oracle_arm": "floor_045_narrow",
+      "probe_id": "probe_targets_fg_matte"
+    }
+  ],
+  "schema": "psf-probe-v1",
+  "seat": "targets",
+  "suite": "active",
+  "title": "Foreground Matte Floor Capacity Trade-Off Toy",
+  "track": "slider_seat",
+  "uses_external_judge": false
+}

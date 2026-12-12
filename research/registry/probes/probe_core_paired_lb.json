@@ -1,0 +1,103 @@
+{
+  "code_ref": "research/probes/core/test_paired_lb.py",
+  "description": "Versioned paired-response toy benchmark testing antisymmetric mean comparator, memory-channel visibility, and shared-net capacity against blind-critic and zero-update knockouts on particlegan==0.18.0.",
+  "exercises": [],
+  "isolates": [
+    "cap_paired_position_contrast",
+    "cap_zero_residual_fixed_point",
+    "cap_memory_channel_visibility",
+    "cap_shared_projection_capacity"
+  ],
+  "modalities": [
+    "core",
+    "image",
+    "text-generation",
+    "music",
+    "speech"
+  ],
+  "probe_id": "probe_core_paired_lb",
+  "qualification_witnesses": [
+    {
+      "bound_gates": [
+        "paired_response_mse",
+        "sham_control_margin"
+      ],
+      "capability_id": "cap_paired_position_contrast",
+      "goodhart_attacks": [
+        "zero_edit_trivial",
+        "copied_neutral",
+        "slot_biased_comparator"
+      ],
+      "judge_fixtures_ref": null,
+      "knockout_arms": [
+        "knockout_blind_critic",
+        "knockout_zero_update"
+      ],
+      "observer_blinded": true,
+      "oracle_arm": "joint2",
+      "probe_id": "probe_core_paired_lb"
+    },
+    {
+      "bound_gates": [
+        "zero_match_abs_error",
+        "swap_antisymmetry_error"
+      ],
+      "capability_id": "cap_zero_residual_fixed_point",
+      "goodhart_attacks": [
+        "slot_biased_comparator",
+        "zero_edit_trivial"
+      ],
+      "judge_fixtures_ref": null,
+      "knockout_arms": [
+        "single-pass-mean",
+        "knockout_blind_critic"
+      ],
+      "observer_blinded": true,
+      "oracle_arm": "joint2",
+      "probe_id": "probe_core_paired_lb"
+    },
+    {
+      "bound_gates": [
+        "memory_channel_mse",
+        "paired_response_mse"
+      ],
+      "capability_id": "cap_memory_channel_visibility",
+      "goodhart_attacks": [
+        "zero_edit_trivial",
+        "copied_neutral"
+      ],
+      "judge_fixtures_ref": null,
+      "knockout_arms": [
+        "knockout_blind_critic",
+        "knockout_zero_update"
+      ],
+      "observer_blinded": true,
+      "oracle_arm": "joint-memvis",
+      "probe_id": "probe_core_paired_lb"
+    },
+    {
+      "bound_gates": [
+        "paired_response_mse",
+        "sham_control_margin"
+      ],
+      "capability_id": "cap_shared_projection_capacity",
+      "goodhart_attacks": [
+        "zero_edit_trivial",
+        "copied_neutral"
+      ],
+      "judge_fixtures_ref": null,
+      "knockout_arms": [
+        "knockout_zero_update"
+      ],
+      "observer_blinded": true,
+      "oracle_arm": "joint2",
+      "probe_id": "probe_core_paired_lb"
+    }
+  ],
+  "schema": "psf-probe-v1",
+  "seat": "core_critic",
+  "suite": "active",
+  "title": "Paired Response and Memory-Channel Core Architecture Benchmark",
+  "track": "core_architecture",
+  "uses_external_judge": false
+}

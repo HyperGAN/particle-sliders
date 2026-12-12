@@ -1,0 +1,313 @@
+{
+  "coverage": {
+    "active_suite_blind_spot_count": 1,
+    "active_suite_blind_spots": [
+      "cap_judge_ranking_stability"
+    ],
+    "active_suite_covered_count": 12,
+    "diagnostic_only_capabilities": [
+      "cap_judge_ranking_stability"
+    ],
+    "per_capability": {
+      "cap_additive_interference_estimation": {
+        "active_isolators": [
+          "probe_merge_overlap_interference"
+        ],
+        "active_suite_covered": true,
+        "diagnostic_isolators": [],
+        "exercisers": [],
+        "status": "active_isolated"
+      },
+      "cap_catastrophic_goodhart_rejection": {
+        "active_isolators": [
+          "probe_gate_goodhart_veto"
+        ],
+        "active_suite_covered": true,
+        "diagnostic_isolators": [],
+        "exercisers": [],
+        "status": "active_isolated"
+      },
+      "cap_exact_adapter_suppression": {
+        "active_isolators": [
+          "probe_removal_relearn"
+        ],
+        "active_suite_covered": true,
+        "diagnostic_isolators": [],
+        "exercisers": [],
+        "status": "active_isolated"
+      },
+      "cap_foreground_target_recovery": {
+        "active_isolators": [
+          "probe_targets_fg_matte"
+        ],
+        "active_suite_covered": true,
+        "diagnostic_isolators": [],
+        "exercisers": [],
+        "status": "active_isolated"
+      },
+      "cap_inference_strength_calibration": {
+        "active_isolators": [
+          "probe_strength_frontier"
+        ],
+        "active_suite_covered": true,
+        "diagnostic_isolators": [],
+        "exercisers": [],
+        "status": "active_isolated"
+      },
+      "cap_judge_ranking_stability": {
+        "active_isolators": [],
+        "active_suite_covered": false,
+        "diagnostic_isolators": [
+          "probe_judge_selection_churn"
+        ],
+        "exercisers": [],
+        "status": "diagnostic_only_blind_spot"
+      },
+      "cap_memory_channel_visibility": {
+        "active_isolators": [
+          "probe_core_paired_lb"
+        ],
+        "active_suite_covered": true,
+        "diagnostic_isolators": [],
+        "exercisers": [],
+        "status": "active_isolated"
+      },
+      "cap_multi_adapter_gain_retention": {
+        "active_isolators": [
+          "probe_merge_rack_scale"
+        ],
+        "active_suite_covered": true,
+        "diagnostic_isolators": [],
+        "exercisers": [],
+        "status": "active_isolated"
+      },
+      "cap_nuisance_subspace_deflation": {
+        "active_isolators": [
+          "probe_targets_nuisance_deflation"
+        ],
+        "active_suite_covered": true,
+        "diagnostic_isolators": [],
+        "exercisers": [],
+        "status": "active_isolated"
+      },
+      "cap_paired_position_contrast": {
+        "active_isolators": [
+          "probe_core_paired_lb"
+        ],
+        "active_suite_covered": true,
+        "diagnostic_isolators": [],
+        "exercisers": [],
+        "status": "active_isolated"
+      },
+      "cap_shared_projection_capacity": {
+        "active_isolators": [
+          "probe_core_paired_lb"
+        ],
+        "active_suite_covered": true,
+        "diagnostic_isolators": [],
+        "exercisers": [],
+        "status": "active_isolated"
+      },
+      "cap_teacher_replay_ordering": {
+        "active_isolators": [
+          "probe_collection_replay_order"
+        ],
+        "active_suite_covered": true,
+        "diagnostic_isolators": [],
+        "exercisers": [],
+        "status": "active_isolated"
+      },
+      "cap_zero_residual_fixed_point": {
+        "active_isolators": [
+          "probe_core_paired_lb"
+        ],
+        "active_suite_covered": true,
+        "diagnostic_isolators": [],
+        "exercisers": [],
+        "status": "active_isolated"
+      }
+    },
+    "total_capabilities": 13,
+    "uncovered_capabilities": []
+  },
+  "rows": [
+    {
+      "active_isolators": [
+        "probe_merge_overlap_interference"
+      ],
+      "candidate_verdicts": {},
+      "capability_id": "cap_additive_interference_estimation",
+      "diagnostic_isolators": [],
+      "exercisers": [],
+      "seat": "merge",
+      "status": "active_isolated",
+      "title": "Activation-Weighted Composition Interference Prediction",
+      "track": "slider_seat"
+    },
+    {
+      "active_isolators": [
+        "probe_gate_goodhart_veto"
+      ],
+      "candidate_verdicts": {},
+      "capability_id": "cap_catastrophic_goodhart_rejection",
+      "diagnostic_isolators": [],
+      "exercisers": [],
+      "seat": "gate",
+      "status": "active_isolated",
+      "title": "Synthetic Cheat and Catastrophic Output Veto Reliability",
+      "track": "slider_seat"
+    },
+    {
+      "active_isolators": [
+        "probe_removal_relearn"
+      ],
+      "candidate_verdicts": {},
+      "capability_id": "cap_exact_adapter_suppression",
+      "diagnostic_isolators": [],
+      "exercisers": [],
+      "seat": "removal",
+      "status": "active_isolated",
+      "title": "Exact Deactivation Parity and Trait Suppression Persistence",
+      "track": "slider_seat"
+    },
+    {
+      "active_isolators": [
+        "probe_targets_fg_matte"
+      ],
+      "candidate_verdicts": {},
+      "capability_id": "cap_foreground_target_recovery",
+      "diagnostic_isolators": [],
+      "exercisers": [],
+      "seat": "targets",
+      "status": "active_isolated",
+      "title": "Foreground Target Recovery Under Constrained Capacity",
+      "track": "slider_seat"
+    },
+    {
+      "active_isolators": [
+        "probe_strength_frontier"
+      ],
+      "candidate_verdicts": {},
+      "capability_id": "cap_inference_strength_calibration",
+      "diagnostic_isolators": [],
+      "exercisers": [],
+      "seat": "strength",
+      "status": "active_isolated",
+      "title": "Held-Out Inference Strength Transfer Without Collateral Drift",
+      "track": "slider_seat"
+    },
+    {
+      "active_isolators": [],
+      "candidate_verdicts": {},
+      "capability_id": "cap_judge_ranking_stability",
+      "diagnostic_isolators": [
+        "probe_judge_selection_churn"
+      ],
+      "exercisers": [],
+      "seat": "judge",
+      "status": "diagnostic_only_blind_spot",
+      "title": "Finished-Output Judge Order Invariance and Selection Stability",
+      "track": "slider_seat"
+    },
+    {
+      "active_isolators": [
+        "probe_core_paired_lb"
+      ],
+      "candidate_verdicts": {
+        "particle-joint2-r16-v1": "PASS"
+      },
+      "capability_id": "cap_memory_channel_visibility",
+      "diagnostic_isolators": [],
+      "exercisers": [],
+      "seat": "core_critic",
+      "status": "active_isolated",
+      "title": "Joint Response and Auxiliary Memory Channel Fidelity",
+      "track": "core_architecture"
+    },
+    {
+      "active_isolators": [
+        "probe_merge_rack_scale"
+      ],
+      "candidate_verdicts": {},
+      "capability_id": "cap_multi_adapter_gain_retention",
+      "diagnostic_isolators": [],
+      "exercisers": [],
+      "seat": "merge",
+      "status": "active_isolated",
+      "title": "Multi-Adapter Specialist Gain Retention Under Composition",
+      "track": "slider_seat"
+    },
+    {
+      "active_isolators": [
+        "probe_targets_nuisance_deflation"
+      ],
+      "candidate_verdicts": {},
+      "capability_id": "cap_nuisance_subspace_deflation",
+      "diagnostic_isolators": [],
+      "exercisers": [],
+      "seat": "targets",
+      "status": "active_isolated",
+      "title": "Target-Side Nuisance Subspace Leakage Reduction",
+      "track": "slider_seat"
+    },
+    {
+      "active_isolators": [
+        "probe_core_paired_lb"
+      ],
+      "candidate_verdicts": {
+        "particle-joint2-r16-v1": "PASS"
+      },
+      "capability_id": "cap_paired_position_contrast",
+      "diagnostic_isolators": [],
+      "exercisers": [],
+      "seat": "core_critic",
+      "status": "active_isolated",
+      "title": "Per-Position Paired Response Fidelity Without Slot Bias",
+      "track": "core_architecture"
+    },
+    {
+      "active_isolators": [
+        "probe_core_paired_lb"
+      ],
+      "candidate_verdicts": {
+        "particle-joint2-r16-v1": "PASS"
+      },
+      "capability_id": "cap_shared_projection_capacity",
+      "diagnostic_isolators": [],
+      "exercisers": [],
+      "seat": "core_adapter",
+      "status": "active_isolated",
+      "title": "Multi-Projection Parameter-Efficient Conditional Adaptation",
+      "track": "core_architecture"
+    },
+    {
+      "active_isolators": [
+        "probe_collection_replay_order"
+      ],
+      "candidate_verdicts": {},
+      "capability_id": "cap_teacher_replay_ordering",
+      "diagnostic_isolators": [],
+      "exercisers": [],
+      "seat": "collection",
+      "status": "active_isolated",
+      "title": "Fixed-Budget Teacher Replay Ordering Efficiency",
+      "track": "slider_seat"
+    },
+    {
+      "active_isolators": [
+        "probe_core_paired_lb"
+      ],
+      "candidate_verdicts": {
+        "particle-joint2-r16-v1": "PASS"
+      },
+      "capability_id": "cap_zero_residual_fixed_point",
+      "diagnostic_isolators": [],
+      "exercisers": [],
+      "seat": "core_critic",
+      "status": "active_isolated",
+      "title": "Exact Zero Residual Fixed Point Under Swap Symmetry",
+      "track": "core_architecture"
+    }
+  ],
+  "schema": "psf-capability-matrix-v1"
+}
