@@ -231,6 +231,7 @@ def test_static_space_validation_and_deploy_script(tmp_path: Path) -> None:
 
 
 def test_ops_hf_publish_cli_dry_run(temp_forge_repo: Path, tmp_path: Path) -> None:
+    shutil.copytree(REPO_ROOT / "ops" / "hf_space", temp_forge_repo / "ops" / "hf_space")
     stage = tmp_path / "cli_stage"
     env = {**os.environ, "CUDA_VISIBLE_DEVICES": ""}
     proc = subprocess.run(
@@ -240,7 +241,6 @@ def test_ops_hf_publish_cli_dry_run(temp_forge_repo: Path, tmp_path: Path) -> No
             "--repo-root", str(temp_forge_repo),
             "--dry-run",
             "--deploy-space",
-            "--space-dir", str(REPO_ROOT / "ops" / "hf_space"),
             "--staging-dir", str(stage),
             "--json",
         ],
@@ -252,6 +252,8 @@ def test_ops_hf_publish_cli_dry_run(temp_forge_repo: Path, tmp_path: Path) -> No
     doc = json.loads(proc.stdout)
     assert doc["schema"] == "psf-publication-v1" and doc["dry_run"] is True
     assert doc["space_deployment"]["file_count"] >= 4
+    assert doc["space_deployment"]["source_dir"] == "ops/hf_space"
+    assert not doc["space_deployment"]["source_dir"].startswith("/")
     assert (stage / "data" / "leaderboard.json").is_file()
 
 

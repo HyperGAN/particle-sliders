@@ -7,8 +7,12 @@ on:
     paths:
       - "packages/**"
       - "examples/parameter_search/**"
+      - "ops/**"
       - "research/toys/**"
       - "research/probes/**"
+      - "research/registry/**"
+      - "research/evidence/**"
+      - "research/selections/**"
       - "pytest.ini"
       - ".github/workflows/packages-ci.yml"
       - ".github/workflows/product-suite.yml"

@@ -269,7 +269,8 @@ def test_j0_pure_stdlib_png_and_python_fallback_matches_pil_numpy(tmp_path, monk
 
     fast_edit = evaluate_j0_preservation(off_path, edit_path)
     fast_garbled = evaluate_j0_preservation(off_path, garbled_path)
-    assert fast_edit["diagnostics"]["backend"] == "pil+numpy"
+    expected_backend = "pil+numpy" if preservation_j0._try_import_numpy() is not None else "pil"
+    assert fast_edit["diagnostics"]["backend"] == expected_backend
 
     # Disable both PIL and NumPy to force pure-stdlib PNG decoding + pure-Python math!
     monkeypatch.setattr(preservation_j0, "_try_import_pil", lambda: None)

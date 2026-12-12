@@ -9,6 +9,7 @@ on:
       - 'packages/particle-sliders-forge/**'
       - 'packages/particle-sliders-core/src/**'
       - 'examples/parameter_search/**'
+      - 'ops/**'
       - 'scripts/research_ledger.py'
       - 'worktrees/**'
       - '.github/workflows/research-ledger.yml'
@@ -49,5 +50,5 @@ jobs:
           PYTHONPATH: packages/particle-sliders-forge/src:.
         run: |
           python3 -m particle_sliders_forge validate --strict --bloat-check
-          python3 -m particle_sliders_forge alignment --require-witness
+          python3 -m particle_sliders_forge alignment --require-witness --check-files
           python3 -m particle_sliders_forge compile --check

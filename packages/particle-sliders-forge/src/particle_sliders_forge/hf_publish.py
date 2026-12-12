@@ -718,9 +718,10 @@ def publish_to_hf(
                 raise ValueError("space_repo is required when deploy_space=True")
             resolved_space = Path(space_dir).resolve() if space_dir is not None else (root / DEFAULT_SPACE_RELPATH)
             fm, sp_files = validate_static_space_dir(resolved_space)
+            source_dir_label = resolved_space.relative_to(root).as_posix() if resolved_space.is_relative_to(root) else str(resolved_space)
             space_report = {
                 "space_repo": sp_repo, "space_url": f"https://huggingface.co/spaces/{sp_repo}",
-                "source_dir": str(resolved_space), "dry_run": bool(dry_run),
+                "source_dir": source_dir_label, "dry_run": bool(dry_run),
                 "frontmatter": fm, "files": sp_files, "file_count": len(sp_files),
             }
             if not dry_run:
