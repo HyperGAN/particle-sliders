@@ -11,8 +11,8 @@ this FULL resume on" rule. They now name a stamp and get the core objects back:
     game = profile.game(..., conditions=paired_conditions(rows), ...)
 
 Every field is an existing class or function from ``joint2*`` / ``anima_v2*``;
-nothing here adds a model, loss, recipe or rate. Those modules are not edited,
-so FULLs written before this module existed keep their source signatures.
+the profile also verifies the release-specific geometry of portable RAWs.
+FULL checkpoints remain bound to their original sources.
 """
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -21,6 +21,7 @@ from types import ModuleType
 import torch
 
 from . import anima_v2, anima_v2_attachment, joint2, joint2_attachment
+from ._release import PG_VERSION
 from .anima_v2_game import AnimaV2Game
 from .field_critic import seed_initialization_rng
 from .joint2_game import Joint2Game
@@ -44,8 +45,15 @@ class PairedProfile:
     def shared_net(self):
         return self.module is joint2
 
-    def geometry(self):
-        return self.module.geometry()
+    def geometry(self, *, pg_version=PG_VERSION):
+        return self.module.geometry(pg_version=pg_version)
+
+    def matches_raw_geometry(self, geometry, *, pg_version=...):
+        """Match a complete RAW stamp. Some older file formats omit the release."""
+        versions = self.module.PG_RAW_VERSIONS
+        if pg_version is not ...:
+            return pg_version in versions and geometry == self.geometry(pg_version=pg_version)
+        return any(geometry == self.geometry(pg_version=v) for v in versions)
 
     def critic(self, channels, *, channel_axis=1):
         if self.shared_net:

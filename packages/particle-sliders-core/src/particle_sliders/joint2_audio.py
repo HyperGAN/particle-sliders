@@ -178,8 +178,8 @@ def read_record(path):
     if raw is None:
         return None
     record = json.loads(raw)
-    if (record.get('format') != FORMAT or record.get('formulation') != profile.geometry()
-            or record.get('pg_version') not in profile.PG_RAW_VERSIONS):
+    if (record.get('format') != FORMAT or record.get('pg_version') not in profile.PG_RAW_VERSIONS
+            or record.get('formulation') != profile.geometry(pg_version=record['pg_version'])):
         raise ValueError('Unsupported audio RAW')
     return record
 

@@ -33,6 +33,7 @@ bottom of this file. Products keep calling ``winning_formulation()``.
 """
 from types import MappingProxyType
 
+from ._release import DEFAULT_PRESET, PG_VERSION
 from .grad_regularizers import GradientPenalty
 from .recipe import SliderRecipe
 from .reference import (
@@ -103,8 +104,8 @@ JOINT_ARCHITECTURE_SPEC_KEYS = frozenset(_JOINT_ARCHITECTURE_SPEC)
 
 # Winning architecture (leaderboard lane handoff, 2026-12-09). Supersedes
 # the soft-min ``joint`` architecture above. Settled under ParticleGAN
-# 0.17.0 with unified_v17 pinned explicitly (upstream's v19 default is
-# not adopted). Evidence (paired toy, frozen protocol):
+# 0.17.0 with unified_v17. The historical results below cover the
+# architecture under that trainer. Fresh games now use unified_v20.
 #   * Batch 18 re-settlement under 0.17.0: joint2 0.1073, joint-memvis
 #     0.1029 / memory 0.0122 (both reproduce their pre-upgrade numbers);
 #     the soft-min forms collapsed (joint-softmin 0.1421,
@@ -136,8 +137,8 @@ _JOINT2_ARCHITECTURE_SPEC = {
     "adapter_width": 384,
     "router_width": 16,
     "sigma": 0.15,
-    "preset": "unified_v17",
-    "particlegan": "0.17.0",
+    "preset": DEFAULT_PRESET,
+    "particlegan": PG_VERSION,
 }
 JOINT2_ARCHITECTURE_SPEC_KEYS = frozenset(_JOINT2_ARCHITECTURE_SPEC)
 JOINT2_WINNER_SOURCE = (
@@ -693,7 +694,7 @@ def particlegan_locked_shared():
 def particlegan_get_recipe(name="gan", *, optimizer_dense_profile="auto", trainer=None, **overrides):
     """Upstream Recipe with the same shared dense policy as ConditionalParticleGAN.
 
-    Implicit product recipes retain Unified v17. Auto changes only the dense
+    Implicit product recipes use Unified v20. Auto changes only the dense
     profile where supported. Returned Recipe owns all optimizer builders.
     """
     from .weight_policy import require_no_weight_ema
@@ -703,7 +704,6 @@ def particlegan_get_recipe(name="gan", *, optimizer_dense_profile="auto", traine
     if decay is None:
         overrides.pop("ema_decay", None)
     from hypergan.backend import recipe as get_recipe
-    from .engine import DEFAULT_PRESET
     from .optimizer_policy import configure_dense_profile
 
     if trainer is None and name in ("gan", "mog", "ddgan", "ddgan_mog", "ae_gan", "vae_gan", "ae_ddgan"):

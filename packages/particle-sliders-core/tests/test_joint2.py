@@ -35,7 +35,7 @@ def test_geometry_is_the_handoff_recipe():
     assert (g["particles"], g["particle_dim"]) == (256, 4)
     assert (g["critic"], g["pooling"], g["antisymmetric"]) == ("joint2", "mean", True)
     assert (g["critic_width"], g["hidden_layers"], g["spectral_norm"]) == (128, 2, "fixed-stateless")
-    assert (g["preset"], g["sigma"], g["response_scale"]) == ("unified_v17", .15, 1.)
+    assert (g["preset"], g["sigma"], g["response_scale"]) == ("unified_v20", .15, 1.)
     m = geometry("joint-memvis")
     assert (m["critic"], m["pooling"], m["antisymmetric"]) == ("joint-memvis", "mean", False)
     with pytest.raises(ValueError):
@@ -151,8 +151,8 @@ class Backend:
 
 
 def fixture(*, memory=False, critic=None, **options):
-    if version("particlegan") != "0.17.0":
-        pytest.skip("The joint2 profile uses ParticleGAN 0.17.0")
+    if version("particlegan") != "0.18.0":
+        pytest.skip("The joint2 profile uses ParticleGAN 0.18.0")
     with torch.random.fork_rng(devices=[]):
         torch.manual_seed(71)
         backend = Backend()
@@ -316,7 +316,7 @@ def test_hypergan_loopback_merge_reaches_raw_and_resumes_with_native_full():
 def test_profile_rejects_a_different_noise_law_or_preset():
     with pytest.raises(ValueError, match="sigma"):
         fixture(sigma=0.25)
-    with pytest.raises(ValueError, match="unified_v17"):
+    with pytest.raises(ValueError, match="unified_v20"):
         fixture(preset="unified_v19")
 
 

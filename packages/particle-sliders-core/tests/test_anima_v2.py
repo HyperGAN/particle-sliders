@@ -51,8 +51,8 @@ class Backend:
 
 
 def fixture(*, indirect_owner=False, **options):
-    if version("particlegan") != "0.17.0":
-        pytest.skip("The fresh Anima V2 integration uses ParticleGAN 0.17.0")
+    if version("particlegan") != "0.18.0":
+        pytest.skip("The fresh Anima V2 integration uses ParticleGAN 0.18.0")
     with torch.random.fork_rng(devices=[]):
         torch.manual_seed(71)
         backend = Backend()
@@ -77,8 +77,8 @@ def test_common_noise_full_and_raw_roundtrip(tmp_path):
     game, init = fixture()
     assert init["policy"] == "anima-fresh-downQR-sqrt5-bankR2std1-otherKEEP-v1"
     signature = game.signature
-    assert signature["pg_version"] == version("particlegan") == "0.17.0"
-    assert signature["pg_source_profile"] == "release-0.17.0"
+    assert signature["pg_version"] == version("particlegan") == "0.18.0"
+    assert signature["pg_source_profile"] == "release-0.18.0"
     assert signature["pg_release_wheel_sha256"] == PG_WHEEL_SHA256
     assert signature["pg_source_commit"] == PG_SOURCE_COMMIT
     assert signature["formulation"] == geometry()

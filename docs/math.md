@@ -83,9 +83,9 @@ reconstruction, or distillation term in the training loss.
 
 ## 3. Alternate critic and adapter updates
 
-Fresh conditional games use the upstream Unified v17 formulation.
+Fresh conditional games use the upstream Unified v20 formulation.
 Its stock loss, critic penalty, prior regularizer and optimizer come from the
-[pinned ParticleGAN release](https://github.com/HyperGAN/ParticleGAN/releases/tag/v0.16.0).
+[pinned ParticleGAN release](https://github.com/HyperGAN/ParticleGAN/releases/tag/v0.18.0).
 
 The explicit `bispf_optimized` preset uses a Sinkhorn-relativistic loss.
 Let $r_i=D_\phi(x_{r,i},c_i)$ and

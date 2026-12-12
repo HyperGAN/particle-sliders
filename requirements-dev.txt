@@ -14,5 +14,5 @@ soundfile
 transformers
 pytest>=8
 # Pair the editable core with the exact ParticleGAN reference release.
-particlegan==0.17.0
+particlegan==0.18.0
 -e ./packages/particle-sliders-core

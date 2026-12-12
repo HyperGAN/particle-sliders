@@ -90,7 +90,9 @@ def main(argv=None):
     fit.add_argument("--teachers", type=int, default=12)
     fit.add_argument("--max-attempts", type=int, default=48)
     fit.add_argument("--panel-size", type=int, default=4)
-    fit.add_argument("--seconds", type=int, default=6)
+    fit.add_argument(
+        "--seconds", type=int, help="Listening interval (12 seconds for a new run)"
+    )
     fit.add_argument("--minimum", type=float, default=0.75)
     fit.add_argument("--writer", default=WRITER)
     fit.add_argument("--judge", default=JUDGE)

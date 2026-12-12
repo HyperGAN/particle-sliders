@@ -10,14 +10,12 @@ import math
 import torch
 from torch import nn
 
+from ._release import DEFAULT_PRESET as PRESET, PG_SOURCE_PROFILE, PG_VERSION, raw_preset
 from .reference import RoutedMLP
 
 
 PROFILE = "anima-2b-v2"
-PRESET = "unified_v17"
-PG_VERSION = "0.17.0"
-PG_SOURCE_PROFILE = "release-0.17.0"
-PG_RAW_VERSIONS = ("0.16.2", PG_VERSION)
+PG_RAW_VERSIONS = ("0.16.2", "0.17.0", PG_VERSION)
 RANK = 16
 PARTICLES = 256
 PARTICLE_DIM = 4
@@ -30,7 +28,7 @@ RESPONSE_SCALE = 1.
 _INIT_POLICY = "anima-fresh-downQR-sqrt5-bankR2std1-otherKEEP-v1"
 
 
-def geometry():
+def geometry(*, pg_version=PG_VERSION):
     """Return the transferable native recipe. Projection names belong to the host."""
     return dict(formulation=PROFILE, generator="cycle28", rank=RANK, alpha=ALPHA,
                 particles=PARTICLES, particle_dim=PARTICLE_DIM, router_width=ROUTER_WIDTH,
@@ -38,7 +36,8 @@ def geometry():
                 zero_init_up=True, critic="paired-form-mlp", critic_width=CRITIC_WIDTH,
                 hidden_layers=2, per_position=True, spectral_norm=True,
                 condition="target-neutral", coordinates="absolute", score_bound=0,
-                preset=PRESET, sigma=SIGMA, response_scale=RESPONSE_SCALE, weights="RAW",
+                preset=raw_preset(pg_version, PG_RAW_VERSIONS), sigma=SIGMA,
+                response_scale=RESPONSE_SCALE, weights="RAW",
                 ema_decay=None)
 
 
