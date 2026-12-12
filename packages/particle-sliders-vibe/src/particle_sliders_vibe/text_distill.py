@@ -367,9 +367,9 @@ def main():
     with text_host(args.model, args.snapshot) as host:
         judge = None
         if args.accept:
-            from .text_workflow import TextJudge
+            from .text_workflow import text_judge
             out = args.out if args.out is not None else args.run / "distillation"
-            judge = TextJudge(out / "acceptance", read_json(args.run / "result.json")["vibe"])
+            judge = text_judge(args.model, out / "acceptance", read_json(args.run / "result.json")["vibe"])
         weights, _, receipt = distill_text_vibe(
             host, args.run, output=args.out, judge=judge,
             progress=lambda _, step, total, message: print(f"{step}/{total} {message}", flush=True),

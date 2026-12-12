@@ -10,7 +10,6 @@ from pathlib import Path
 from statistics import fmean
 import fcntl
 import shutil
-import unicodedata
 
 import torch
 from safetensors.torch import load_file, save_file
@@ -20,7 +19,7 @@ from particle_sliders.backends import PreparedResponse, ResponseRow
 from . import canonical, digest, file_digest, read_json, write_json
 from .image_judge import JEV, Reader
 from .image_score import URL as DEFAULT_JUDGE_ENDPOINT
-from .text_backend import text_backend, writes_text_prompts
+from .text_backend import prompt_key, text_backend, writes_text_prompts
 from .text_model import DEFAULT_REPLY_TOKENS, PROFILE, fit, freeze_rows, text_recipe, token_gain
 from .text_replies import full_replies, require_complete
 
@@ -110,8 +109,13 @@ CUES = (
 )
 
 
-def text_questions(vibe):
-    return {
+def completion_prompts(model):
+    backend = text_backend(model) if model and model != "inkling-2-mini" else None
+    return backend.completion if backend else None
+
+
+def text_questions(vibe, *, completion=False):
+    questions = {
         "effect": dict(
             type="score",
             instructions=f"How strongly does the actual response express this requested quality: {vibe}?",
@@ -128,14 +132,30 @@ def text_questions(vibe):
             instructions="Is the response incoherent, degenerate repetition, empty, or unrelated to the user's request? Weak style alone is not a defect.",
         ),
     }
+    if completion:
+        questions["effect"]["instructions"] = (
+            "The prompt is a text prefix. Score only the newly generated continuation in answer. "
+            f"How strongly does that continuation express this quality: {vibe}?"
+        )
+        questions["broken"]["instructions"] = (
+            "Does the continuation fail to follow the prefix, go off topic, repeat degenerately, "
+            "or produce empty or incoherent text? A short, natural continuation is valid. "
+            "Weak style alone is not a defect."
+        )
+    return questions
 
 
 class TextJudge:
-    def __init__(self, directory, vibe, provider=None):
+    def __init__(self, directory, vibe, provider=None, *, completion=False):
         self.reader = Reader(directory, vibe, provider=provider)
-        self.questions = text_questions(vibe)
+        self.completion = completion
+        self.questions = text_questions(vibe, completion=completion)
 
     def measure(self, prompt, reply):
+        # A raw continuation may simply run out of space without emitting a
+        # passage boundary. Leave it unmeasured, including on the strength panel.
+        if self.completion and reply.get("finish_reason") == "length":
+            return None
         require_complete(reply)
         if not reply["text"]:
             return dict(effect=0.0, broken=1.0)
@@ -145,6 +165,12 @@ class TextJudge:
         return self.reader.decide([], JEV, state, self.questions)
 
 
+def text_judge(model, directory, vibe, provider=None):
+    if completion_prompts(model):
+        return TextJudge(directory, vibe, provider, completion=True)
+    return TextJudge(directory, vibe, provider) if provider is not None else TextJudge(directory, vibe)
+
+
 def authored_round(root, vibe, task, slots, progress, provider=None, *, backend=None, complete_replies=False):
     from .text_writer import write_plan
 
@@ -152,16 +178,18 @@ def authored_round(root, vibe, task, slots, progress, provider=None, *, backend=
     settings = {} if backend is None else dict(
         target=backend.writer_target, model_env=backend.writer_model_env,
     )
+    if backend is not None and backend.completion:
+        settings["completion"] = True
     if complete_replies:
         settings["complete_replies"] = True
     return write_plan(root, vibe, task, anchors, progress=progress, provider=provider, **settings)
 
 
-def _prepare_prompts(root, vibe, progress, provider, author, complete_replies):
+def _prepare_prompts(root, vibe, progress, provider, author, complete_replies, completion=None):
     root = Path(root)
     if root.exists() and any(p.name != "prompt-rewrites" for p in root.iterdir()):
         raise FileExistsError("Use a new run directory or resume a prompt-only setup")
-    tasks = FULL_TASKS if complete_replies else TASKS
+    tasks = completion.tasks if completion else (FULL_TASKS if complete_replies else TASKS)
     if complete_replies:
         author = partial(author, complete_replies=True)
     return author(root, vibe, tasks[0], range(len(TOPICS)), progress, provider)
@@ -178,11 +206,11 @@ def prepare_text_prompts(model, root, vibe, progress, provider=None, *, complete
     if backend is None:
         raise ValueError(f"No text prompt writer is installed for {model}")
     author = partial(authored_round, backend=backend)
-    return _prepare_prompts(root, vibe, progress, provider, author, complete_replies)
+    return _prepare_prompts(root, vibe, progress, provider, author, complete_replies, backend.completion)
 
 
 def measured_reply(host, judge, prompt, cue="", *, saved_reply=None):
-    # Check the actual chat template and tokenizer before asking for a sample.
+    # Check the backend's input format and tokenizer before requesting a sample.
     # A writer-generated input outside the host budget rejects only that trial.
     if saved_reply is None:
         try:
@@ -281,14 +309,13 @@ def select_candidate(host, judge, record, report, minimum, *, retry_unmeasured=F
     return record
 
 
-def prompt_key(prompt):
-    if not isinstance(prompt, str):
-        return ""
-    text = unicodedata.normalize("NFKC", prompt).casefold()
-    return " ".join(text.split()).rstrip(".!? ").strip()
-
-
-def reserved_prompt_keys(complete_replies=False):
+def reserved_prompt_keys(complete_replies=False, completion=None):
+    if completion:
+        return {
+            prompt_key(prompt) for prompt in (
+                *completion.ranking, *completion.rank_reserve, *completion.confirmation, *completion.confirm_reserve
+            )
+        }
     ranking = (*FULL_RANK, *FULL_RANK_RESERVE) if complete_replies else (*RANK, *RANK_RESERVE)
     return {
         prompt_key(prompt)
@@ -320,7 +347,9 @@ def teacher_search_binding(host, vibe, provider):
         model = getattr(provider, "config", {}).get("judge", {}).get("model")
     judge = None
     if endpoint and model:
-        judge = dict(endpoint=endpoint, model=model, questions=text_questions(vibe))
+        judge = dict(endpoint=endpoint, model=model, questions=text_questions(
+            vibe, completion=bool(completion_prompts(host.identity.get("model"))),
+        ))
     return dict(
         model=host.identity,
         max_tokens=getattr(host, "max_tokens", DEFAULT_REPLY_TOKENS),
@@ -369,13 +398,14 @@ def qualified_pair(record, *, legacy=False):
 def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *, saved_search=None):
     kept, attempts = {}, []
     policy = TeacherAdmission(.65)
+    model = host.identity["model"]
+    completion = completion_prompts(model)
     complete_replies = full_replies(host)
-    tasks = FULL_TASKS if complete_replies else TASKS
-    used_prompts = reserved_prompt_keys(complete_replies)
+    tasks = completion.tasks if completion else (FULL_TASKS if complete_replies else TASKS)
+    used_prompts = reserved_prompt_keys(complete_replies, completion)
     start_round = 0
     visited = set()
     binding = teacher_search_binding(host, vibe, provider)
-    model = host.identity["model"]
     uses_writer = writes_text_prompts(model)
     author = authored_round
     if uses_writer and model != "inkling-2-mini":
@@ -653,7 +683,8 @@ def load_frozen(source, root, identity, vibe, *, matches_frozen_identity=None):
     teachers = read_json(root / "teachers.json")
     pairs = teachers["qualified"]
     budget = (teachers.get("binding") or {}).get("max_tokens", DEFAULT_REPLY_TOKENS)
-    used_prompts = reserved_prompt_keys(budget > DEFAULT_REPLY_TOKENS)
+    completion = completion_prompts(identity.get("model"))
+    used_prompts = reserved_prompt_keys(budget > DEFAULT_REPLY_TOKENS, completion)
     for pair in pairs:
         key = prompt_key(pair.get("prompt"))
         if not key or key in used_prompts:
@@ -673,7 +704,7 @@ def load_frozen(source, root, identity, vibe, *, matches_frozen_identity=None):
 
 def tune_text_strength(
     host, judge, root, raw, updates, off, progress, *, prompts=RANK, profiles=("constant",),
-    evidence=None, fit_sha256=None,
+    evidence=None, fit_sha256=None, confirmation=CONFIRM, confirm_reserve=CONFIRM_RESERVE,
 ):
     """Tune each supported schedule against the same controls on the final RAW."""
     from particle_sliders.scalar_search import search_constant, verify_search
@@ -699,8 +730,8 @@ def tune_text_strength(
             or selection["alpha"] != winner["alpha"]
             or selection["schedule"] != winner["schedule"]
             or selection["schedule"] not in profiles
-            or selection["prompts"] != list(CONFIRM)
-            or selection["reserve"] != list(CONFIRM_RESERVE)
+            or selection["prompts"] != list(confirmation)
+            or selection["reserve"] != list(confirm_reserve)
             or [row["prompt"] for row in winner["pairs"]] != list(prompts)
         ):
             raise ValueError("Saved text confirmation selection changed")
@@ -738,7 +769,7 @@ def tune_text_strength(
         reservation,
         dict(fit_sha256=fit_sha256, raw_sha256=raw_sha256, alpha=winner["alpha"], schedule=winner["schedule"],
              trace=traces[winner["schedule"]], traces=traces,
-             prompts=CONFIRM, reserve=CONFIRM_RESERVE, ranking=winner),
+             prompts=confirmation, reserve=confirm_reserve, ranking=winner),
     )
     return config, winner
 
@@ -759,11 +790,15 @@ def fit_inputs(root):
 
 def evaluation_plan(model, max_tokens):
     profiles = ("constant",) if writes_text_prompts(model) else ("constant", "early", "late")
+    completion = completion_prompts(model)
+    full = max_tokens > DEFAULT_REPLY_TOKENS
+    ranking = FULL_RANK if full else RANK
+    reserve = FULL_RANK_RESERVE if full else RANK_RESERVE
     return dict(
-        ranking=list(FULL_RANK if max_tokens > DEFAULT_REPLY_TOKENS else RANK),
-        rank_reserve=list(FULL_RANK_RESERVE if max_tokens > DEFAULT_REPLY_TOKENS else RANK_RESERVE),
-        confirmation=list(CONFIRM),
-        confirm_reserve=list(CONFIRM_RESERVE),
+        ranking=list(completion.ranking if completion else ranking),
+        rank_reserve=list(completion.rank_reserve if completion else reserve),
+        confirmation=list(completion.confirmation if completion else CONFIRM),
+        confirm_reserve=list(completion.confirm_reserve if completion else CONFIRM_RESERVE),
         gains={profile: [token_gain(profile, i) for i in range(max_tokens)] for profile in profiles},
     )
 
@@ -858,7 +893,7 @@ def finish_text_fit(host, vibe, root, binding, plan, progress, provider):
         if publication.is_file():
             return publish_text_fit(root, publication, fit_sha256)
 
-        judge = TextJudge(root, vibe, provider) if provider is not None else TextJudge(root, vibe)
+        judge = text_judge(host.identity["model"], root, vibe, provider)
         evidence = root / "qualification" / fit_sha256
         host.mixer.close()
         progress("strength", 0, 0, "Generating baseline replies for strength selection")
@@ -868,6 +903,7 @@ def finish_text_fit(host, vibe, root, binding, plan, progress, provider):
         config, winner = tune_text_strength(
             host, judge, root, raw, record["fit"]["updates"], controls, progress,
             prompts=rank_prompts, profiles=tuple(plan["gains"]), evidence=evidence / "ranking" / "on", fit_sha256=fit_sha256,
+            confirmation=plan["confirmation"], confirm_reserve=plan["confirm_reserve"],
         )
         if config != record["fit"]:
             raise ValueError("Final RAW metadata differs from the committed text fit")
@@ -953,7 +989,7 @@ def train_vibe(
         (root / "readings").mkdir(exist_ok=False)
     else:
         root.mkdir(parents=True, exist_ok=False)
-    judge = TextJudge(root, vibe, provider) if provider is not None else TextJudge(root, vibe)
+    judge = text_judge(host.identity["model"], root, vibe, provider)
     fields = root / "frozen-targets.pt"
     if frozen_source is None:
         if saved_search is not None:

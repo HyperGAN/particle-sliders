@@ -209,6 +209,21 @@ optimizer schedule and uses the final RAW for Anima’s constant-strength search
 judging the reserved setting on separate held-out prompts. An intact, positive
 held-out gain and token replay are required for a successful run.
 
+### Pretrained text completion backends
+
+A backend can supply `TextBackend.completion` with a `ContinuationPrompts`
+collection. Its task templates are unfinished passages with a topic placeholder.
+The writer proposes neutral prefixes and three worked examples about other
+subjects. The model sees an example only when collecting a styled teacher.
+Ranking, its replacements and confirmation have their own reserved prefixes.
+Resumed collection and frozen refits exclude them from training.
+
+Override `TextModel.completion_stop(prompt_length)` to return a Transformers
+stopping criterion for the end of one passage. The judge reads the continuation
+against the exact prefix. If the token budget expires first, the reading stays
+unmeasured. The trainer can try another teacher or a reserve control. Existing
+chat plugins can leave both hooks unset.
+
 ### Merge text sliders
 
 Install the text runtime and the core merge command. Select the model used to
