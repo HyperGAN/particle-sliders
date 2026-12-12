@@ -1,13 +1,13 @@
 """Cycle28 on native audio AR projections with paired, absolute final-hidden teachers."""
 from contextlib import contextmanager
 import hashlib
-from importlib.metadata import version
 import json
 import math
 from pathlib import Path
 
 import torch
 from torch import nn
+from hypergan import backend as training_backend
 
 from . import anima_v2 as profile
 from .engine import _validate_module
@@ -22,7 +22,7 @@ PROTOCOL = 'paired-absolute-native-ar-hidden-anima-v2'
 
 
 def check_engine():
-    if version('particlegan') != profile.PG_VERSION:
+    if training_backend.version() != profile.PG_VERSION:
         raise ValueError(f'The anima-2b-v2 audio cohort requires ParticleGAN {profile.PG_VERSION}')
 
 
@@ -133,7 +133,7 @@ def bind_game(native, rows, options, inference, close):
     critic = profile.PairedFormCritic(bank.response_shape[1]).to(native.particles.device)
     seed = options.get('seed', 7)
     receipt = profile.initialize_fresh(native.slider, critic, seed=seed, cohort_id=inference.name,
-        source_identity=dict(model=native.model_identity, particlegan=version('particlegan')),
+        source_identity=dict(model=native.model_identity, particlegan=training_backend.version()),
         particles=native.particles)
     game = AnimaV2Game(native, bank, critic, particles=native.particles,
         response_domain='continuous_vector', pg_source_profile=SOURCE, penalty_input_domain=DOMAIN,
@@ -156,7 +156,7 @@ def write_slider(run, path, model):
         base=native.model_identity, targets=native.slider.targets, completed_steps=run.game.completed_steps,
         init_receipt_sha256=hashlib.sha256(json.dumps(run.game.initialization_receipt,
             sort_keys=True, allow_nan=False).encode()).hexdigest(),
-        pg_version=version('particlegan'), pg_sources_sha256=run.game.signature['pg_sources_sha256'])
+        pg_version=training_backend.version(), pg_sources_sha256=run.game.signature['pg_sources_sha256'])
     state = {k: v.detach().float().contiguous().cpu() for k,v in native.slider.state_dict().items()}
     save_file(state, str(path), metadata={'audio_slider': json.dumps(record, sort_keys=True)})
 

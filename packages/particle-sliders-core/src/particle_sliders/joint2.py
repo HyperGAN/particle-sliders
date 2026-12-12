@@ -233,7 +233,6 @@ def initialize_fresh(adapter, critic, *, seed, cohort_id, source_identity, parti
     Same laws as the cycle28 profile: bank R2Normal(0, 1), downs
     Uniform(+-1/sqrt(in)), every other tensor keeps its seeded constructor.
     """
-    from particlegan import init as pg_init
     from .initialization import ComponentInitialization, initialize_fresh_components
     if type(seed) is not int or not 0 <= seed < 2**63:
         raise ValueError("Expected a nonnegative training seed below 2**63")
@@ -263,12 +262,12 @@ def initialize_fresh(adapter, critic, *, seed, cohort_id, source_identity, parti
             names[alias] = path
             seeds[alias] = int.from_bytes(hashlib.sha256(f"{_INIT_POLICY}:{seed}:{path}".encode()).digest()[:8], "big") % 2**63
             if parameter is particles:
-                distributions[alias] = pg_init.R2Normal(0., 1.)
+                distributions[alias] = ("r2_normal", 0., 1.)
             elif id(parameter) in downs:
                 bound = 1 / math.sqrt(downs[id(parameter)])
-                distributions[alias] = pg_init.Uniform(-bound, bound)
+                distributions[alias] = ("uniform", -bound, bound)
             else:
-                distributions[alias] = pg_init.KEEP
+                distributions[alias] = "keep"
     detail = initialize_fresh_components(
         {"trainables": ComponentInitialization(holder, "deterministic_orthogonal", seeds, distributions)},
         cohort_id=cohort_id, source_identity=source_identity, completed_steps=completed_steps,

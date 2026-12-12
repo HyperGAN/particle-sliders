@@ -204,6 +204,115 @@ def test_game_refuses_the_legacy_critic_and_unshared_nets():
         Joint2Game(game.backend, game.rows, game.critic, particles=game.backend.network.particles)
 
 
+def test_federated_snapshot_preserves_ownership_local_history_and_native_exports():
+    from test_conditional_engine import equal
+
+    game, _ = fixture()
+    game.step()
+    live = game.federated_parameters()
+    assert live["network.particles"] is game.prior.z is game.network.particles
+    assert len(live) == len({id(p) for p in live.values()})
+    assert len([k for k in live if k.startswith("network.net.")]) == len(list(game.network.net.parameters()))
+    assert any(k.startswith("critic.") for k in live)
+    assert all(k.startswith(("network.", "critic.")) for k in live)
+
+    original = game.state_dict()
+    baseline = game.evaluate(0)
+    snapshot = game.federated_snapshot()
+    assert all(v.device.type == "cpu" and not v.requires_grad for v in snapshot.values())
+    snapshot["network.particles"].add_(.25)
+    snapshot["network.branches.0.up.weight"].add_(.125)
+    assert torch.equal(live["network.particles"], original["prior"]["z"])
+    game.apply_federated_snapshot(snapshot)
+    updated = game.federated_parameters()
+    assert all(updated[name] is parameter for name, parameter in live.items())
+    assert torch.equal(game.prior.z, original["prior"]["z"] + .25)
+    assert not torch.equal(game.evaluate(0), baseline)
+    current = game.state_dict()
+    for field in ("completed_steps", "opt_d", "opt_g", "spread", "streams", "row_orders",
+                  "row_cursors", "exposures", "model_cpu_rng"):
+        equal(current[field], original[field])
+    inference, _ = fixture()
+    inference.load_export_state_dict(game.export_state_dict())
+    assert torch.equal(inference.evaluate(0), game.evaluate(0))
+    with pytest.raises(RuntimeError, match="healthy training"):
+        inference.federated_parameters()
+    restored, _ = fixture()
+    restored.load_state_dict(current)
+    assert restored.prior.z is restored.network.particles
+    assert game.step() == restored.step()
+
+
+def test_invalid_federated_snapshot_cannot_partially_mutate_the_game():
+    game, _ = fixture()
+    baseline = game.federated_snapshot()
+    candidate = game.federated_snapshot()
+    candidate["network.particles"].add_(.25)
+    last = next(reversed(candidate))
+    for value in (None, torch.zeros(0), baseline[last].double(), torch.full_like(baseline[last], torch.inf)):
+        with pytest.raises(ValueError, match="federated tensor"):
+            game.apply_federated_snapshot({**candidate, last: value})
+    with pytest.raises(ValueError, match="parameter names"):
+        game.apply_federated_snapshot({**candidate, "prior.z": candidate["network.particles"]})
+    torch.testing.assert_close(game.federated_snapshot(), baseline, rtol=0, atol=0)
+    assert game.completed_steps == 0
+
+
+def test_hypergan_loopback_merge_reaches_raw_and_resumes_with_native_full():
+    from concurrent.futures import ThreadPoolExecutor
+    import json
+    import time
+
+    from hypergan.federated import EmbeddedMaster, EmbeddedWorker
+    from test_conditional_engine import equal
+
+    owner, _ = fixture()
+    auxiliary, _ = fixture()
+    options = dict(contract=json.dumps(owner.signature, sort_keys=True), token="local-joint2-test-secret")
+    with ThreadPoolExecutor(max_workers=1) as pool, EmbeddedMaster(owner.federated_parameters(), **options) as master:
+        with EmbeddedWorker(auxiliary.federated_parameters(), allocation_id="worker-a",
+                            master_uri=master.uri, **options) as worker:
+            start = auxiliary.federated_snapshot()
+            auxiliary.step()
+            auxiliary.step()
+            end = auxiliary.federated_snapshot()
+            request = pool.submit(worker.sync, local_steps=2)
+            owner.step()
+            native = owner.federated_snapshot()
+            local = owner.state_dict()
+            deadline = time.monotonic() + 10
+            while not master.status()["queue_depth"]:
+                if request.done():
+                    pytest.fail(f"worker returned before merge: {request.result()}")
+                assert time.monotonic() < deadline, master.status()
+                time.sleep(.005)
+            event, = master.advance(step=owner.completed_steps)
+            assert request.result(timeout=10)["sync_id"] == event["sync_id"]
+            assert event["merge_status"] == "merged" and event["credited_steps"] == 2
+            assert owner.completed_steps == 1 and auxiliary.completed_steps == 2
+            synced = auxiliary.federated_snapshot()
+            for name, value in owner.federated_parameters().items():
+                # One fresh worker round gets HyperGAN's default 0.5 outer rate.
+                torch.testing.assert_close(value, native[name] + .5 * (end[name] - start[name]))
+                assert torch.equal(value, synced[name])
+            assert not torch.equal(native["network.particles"], owner.prior.z)
+            full = owner.state_dict()
+            for key in ("opt_g", "opt_d", "model_cpu_rng", "streams", "exposures"):
+                equal(full[key], local[key])
+        federation = json.loads(json.dumps(master.state_dict()))
+    inference, _ = fixture()
+    inference.load_export_state_dict(owner.export_state_dict())
+    assert torch.equal(owner.evaluate(0), inference.evaluate(0))
+    restored, _ = fixture()
+    restored.load_state_dict(full)
+    with EmbeddedMaster(restored.federated_parameters(), step=restored.completed_steps,
+                        checkpoint=federation, **options) as resumed:
+        assert resumed.status()["effective_steps"] == 3
+        assert restored.prior.z is restored.network.particles
+        assert owner.step() == restored.step()
+        assert resumed.advance(step=restored.completed_steps) == []
+
+
 def test_profile_rejects_a_different_noise_law_or_preset():
     with pytest.raises(ValueError, match="sigma"):
         fixture(sigma=0.25)

@@ -680,13 +680,13 @@ def particlegan_locked_shared():
     The retired upstream stamp records metadata. Restore legacy checkpoints
     with their original runtime.
     """
-    from particlegan import GANLoss
+    from hypergan.backend import relativistic_loss
     from .legacy_compat import LEGACY_LOCKED_SHARED
 
     return {
         "stamp": LEGACY_LOCKED_SHARED,
         "b_cap": GradientPenalty(arm="b_cap", coeff=1., kappa=1.),
-        "gan_loss": GANLoss("relativistic"),
+        "gan_loss": relativistic_loss(),
     }
 
 
@@ -702,7 +702,7 @@ def particlegan_get_recipe(name="gan", *, optimizer_dense_profile="auto", traine
         require_no_weight_ema(decay)
     if decay is None:
         overrides.pop("ema_decay", None)
-    from particlegan import get_recipe
+    from hypergan.backend import recipe as get_recipe
     from .engine import DEFAULT_PRESET
     from .optimizer_policy import configure_dense_profile
 

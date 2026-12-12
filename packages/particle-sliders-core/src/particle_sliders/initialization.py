@@ -9,14 +9,13 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 import hashlib
-from importlib import metadata
 import json
 import math
 from pathlib import Path
 
 import torch
 from torch import nn
-from particlegan import init as pg_init
+from hypergan import backend
 
 __all__ = ["ComponentInitialization", "InitializationReceipt", "initialize_fresh_components"]
 
@@ -61,18 +60,6 @@ class InitializationReceipt:
         return json.loads(self.canonical_json)
 
 
-class _DeclaredParameters(nn.Module):
-    def __init__(self, parameters, declarations):
-        super().__init__()
-        self._declarations = declarations
-        for name, parameter in parameters.items():
-            self.register_parameter(name, parameter)
-
-
-# Only this private holder is registered. Host layer declarations are never patched.
-pg_init.register(_DeclaredParameters, lambda module: module._declarations)
-
-
 def _canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
@@ -88,19 +75,21 @@ def _source(path):
 
 
 def _spec(spec):
-    if spec is pg_init.KEEP:
+    if spec == "keep":
         return {"kind": "KEEP"}
-    if isinstance(spec, pg_init.Uniform):
-        values = (spec.low, spec.high)
-        valid = spec.low < spec.high
-        result = {"kind": "Uniform", "low": spec.low, "high": spec.high}
-    elif isinstance(spec, (pg_init.Normal, pg_init.R2Normal)):
-        values = (spec.mean, spec.std)
-        valid = spec.std > 0
-        result = {"kind": type(spec).__name__, "mean": spec.mean, "std": spec.std}
-    else:
+    if spec is None:
         raise ValueError("every trainable parameter requires Uniform, Normal, R2Normal or KEEP")
-    if any(type(v) not in (int, float) or not math.isfinite(v) for v in values) or not valid:
+    kind, first, second = spec
+    values = (first, second)
+    if any(type(v) not in (int, float) or not math.isfinite(v) for v in values):
+        raise ValueError("distribution bounds must be finite with positive width/std")
+    if kind == "uniform":
+        valid = first < second
+        result = {"kind": "Uniform", "low": first, "high": second}
+    else:
+        valid = second > 0
+        result = {"kind": "R2Normal" if kind == "r2_normal" else "Normal", "mean": first, "std": second}
+    if not valid:
         raise ValueError("distribution bounds must be finite with positive width/std")
     return result
 
@@ -144,8 +133,8 @@ def initialize_fresh_components(
         raise ValueError("components require nonempty names and ComponentInitialization values")
     # Provenance for the receipt: the installed release's version and its
     # initializer source identity, whatever release is installed.
-    version = metadata.version("particlegan")
-    pg_source = _source(pg_init.__file__)
+    version = backend.version()
+    pg_source = backend.initializer_source()
 
     # Validate ownership globally, including KEEP/frozen parameters and buffers.
     seen_modules, seen_parameters, storages, buffers = set(), set(), set(), set()
@@ -204,8 +193,8 @@ def initialize_fresh_components(
             raise ValueError("parameter_seeds must give every nonempty trainable name one integer in [0,2**63)")
         if set(policy.distributions) - set(originals):
             raise ValueError("distributions must name nonempty trainable parameters only")
-        declared = pg_init.declarations(module)
-        specs = {n: policy.distributions.get(n, declared.get(n)) for n in originals}
+        declared = backend.declarations(module)
+        specs = {n: backend.declaration(policy.distributions.get(n, declared.get(n))) for n in originals}
         serialized_specs = {n: _spec(s) for n, s in specs.items()}
         if method in {"xavier_uniform_zero_bias_v1", "identity_linear_v1"}:
             if type(module) is not nn.Linear or policy.distributions:
@@ -222,17 +211,17 @@ def initialize_fresh_components(
             if not torch.isfinite(before).all():
                 raise ValueError("nonfinite constructor values are not supported")
             spec = specs[name]
-            if isinstance(spec, pg_init.R2Normal) and parameter.ndim != 2:
+            if serialized_specs[name]["kind"] == "R2Normal" and parameter.ndim != 2:
                 raise ValueError("R2Normal requires a 2D existing particle table")
             # Never turn neutral zero-up/explicit KEEP into a nonzero adapter.
-            protected = spec is pg_init.KEEP or bool(torch.all(before == 0))
+            protected = spec == "keep" or bool(torch.all(before == 0))
             alias = name if method in {"identity_linear_v1", "xavier_uniform_zero_bias_v1"} else f"p{index}"
             cpu_parameters[alias] = nn.Parameter(before.clone(), requires_grad=not protected)
             detail[name] = {"shape": list(parameter.shape), "dtype": str(parameter.dtype),
                             "seed": policy.parameter_seeds[name], "host_declaration": serialized_specs[name],
                             "protected": protected, "before_sha256": _tensor_sha(before)}
             if protected:
-                operation = {"kind": "keep", "reason": "explicit-KEEP" if spec is pg_init.KEEP else "zero-constructor"}
+                operation = {"kind": "keep", "reason": "explicit-KEEP" if spec == "keep" else "zero-constructor"}
             elif method == "xavier_uniform_zero_bias_v1":
                 bound = policy.gain * math.sqrt(6 / (module.in_features + module.out_features))
                 operation = {"kind": "Uniform", "low": -bound, "high": bound} if name == "weight" else {"kind": "zero-bias"}
@@ -249,15 +238,15 @@ def initialize_fresh_components(
                 generators[alias] = g
                 detail[name]["generator_before_sha256"] = _tensor_sha(g.get_state())
         if method in {"xavier_uniform_zero_bias_v1", "identity_linear_v1"}:
-            holder = _linear_holder(module, cpu_parameters)
-        else:
-            holder = _DeclaredParameters(cpu_parameters, {f"p{i}": specs[n] for i, n in enumerate(originals)})
-        if method == "deterministic_orthogonal":
-            pg_init.deterministic_orthogonal_(holder, strict=True,
-                parameter_seeds={f"p{i}": policy.parameter_seeds[n] for i, n in enumerate(originals) if cpu_parameters[f"p{i}"].requires_grad})
-        else:
-            pg_init.initialize_(holder, method=method, parameter_generators=generators,
-                                gain=policy.gain, strict=True)
+            backend.initialize_linear(_linear_holder(module, cpu_parameters), method=method,
+                                      generators=generators, gain=policy.gain)
+        elif cpu_parameters:
+            distributions = {f"p{i}": specs[n] for i, n in enumerate(originals)}
+            seeds = None
+            if method == "deterministic_orthogonal":
+                seeds = {f"p{i}": policy.parameter_seeds[n] for i, n in enumerate(originals)
+                         if cpu_parameters[f"p{i}"].requires_grad}
+            backend.initialize(cpu_parameters, distributions, seeds, method=method, generators=generators)
         for index, name in enumerate(originals):
             alias = name if method in {"identity_linear_v1", "xavier_uniform_zero_bias_v1"} else f"p{index}"
             value = cpu_parameters[alias]

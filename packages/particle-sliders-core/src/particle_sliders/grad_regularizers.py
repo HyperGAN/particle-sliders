@@ -5,8 +5,7 @@ norms, arms, finite differences and annealing fail before touching a critic.
 Use the frozen legacy source pin documented in LEGACY-MIGRATION.md for those.
 """
 import math
-from importlib.metadata import version
-from particlegan import grad_regularizers as _upstream
+from hypergan import backend
 
 _LEGACY_PIN = "17cd484ef00601389256a30f6d52fc79991bcb3d"
 
@@ -17,21 +16,21 @@ class UnsupportedLegacyRegularizer(ValueError):
 
 def _unsupported(option):
     return UnsupportedLegacyRegularizer(
-        f"ParticleGAN {version('particlegan')} does not implement legacy {option}; "
+        f"ParticleGAN {backend.version()} does not implement legacy {option}; "
         f"use particle-sliders-core at {_LEGACY_PIN} in its separate legacy "
         "environment (LEGACY-MIGRATION.md). No substitute kernel was selected."
     )
 
 
 def finite_difference_norm(critic, x, eps):
-    """Retained import; delegate only if upstream actually provides the kernel."""
-    implementation = getattr(_upstream, "finite_difference_norm", None)
-    if implementation is None:
-        raise _unsupported("finite_difference_norm")
-    return implementation(critic, x, eps)
+    """Delegate only when the active backend offers the historical kernel."""
+    try:
+        return backend.finite_difference_norm(critic, x, eps)
+    except NotImplementedError as error:
+        raise _unsupported("finite_difference_norm") from error
 
 
-class GradientPenalty(_upstream.GradientPenalty):
+class GradientPenalty(backend.gradient_penalty_base()):
     def __init__(self, arm="b_cap", coeff=1.0, kappa=1.0, lazy_k=1,
                  norm="l2", target_anneal="none", total_steps=0,
                  method="autograd", fd_eps=0.05, **kwargs):
