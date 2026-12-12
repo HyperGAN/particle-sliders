@@ -1,8 +1,10 @@
 # ParticleGAN 0.17.0 load verification
 
-Use the current product installation for ParticleGAN 0.17.0. The published wheel SHA-256 is `5d52129818c3ebca9a89b74721da794176b29aa06a7e7e54dfe605c969b8924d`. ParticleGAN's library default is `unified_v19`. The paired slider routes explicitly request their established `unified_v17` recipe, and named comparison routes keep their recorded profiles. [PyPI wheel](https://pypi.org/project/particlegan/0.17.0/) · [Release source](https://github.com/HyperGAN/ParticleGAN/releases/tag/v0.17.0)
+This page records the 0.17.0 rollout. For fresh fits on `develop`, see the [ParticleGAN 0.18.0 installation and verification guide](particlegan-0.18.0.md).
 
-Current product installations use shared core `123a1c9f7d37f85d3098b4735a225f8c3a0e6a26` and, where needed, Vibe `c26049ec4531f12ab84e59520372dac684d16800`. The separate develop line uses core `45eeee0af5ca6ada81558f6a6b21cec8e2f7a722` and Vibe `113ee7aa62834071e30c79cca23d53a1772e003c`. Both dependency closures were checked against the published wheel. [Shared main](https://github.com/HyperGAN/particle-sliders/pull/655) · [Shared develop](https://github.com/HyperGAN/particle-sliders/pull/654)
+Use the corresponding product revision for ParticleGAN 0.17.0. The published wheel SHA-256 is `5d52129818c3ebca9a89b74721da794176b29aa06a7e7e54dfe605c969b8924d`. ParticleGAN's library default is `unified_v19`. The paired slider routes explicitly request their established `unified_v17` recipe, and named comparison routes keep their recorded profiles. [PyPI wheel](https://pypi.org/project/particlegan/0.17.0/) · [Release source](https://github.com/HyperGAN/ParticleGAN/releases/tag/v0.17.0)
+
+At the time of these checks, product installations used shared core `123a1c9f7d37f85d3098b4735a225f8c3a0e6a26` and, where needed, Vibe `c26049ec4531f12ab84e59520372dac684d16800`. The separate develop line used core `45eeee0af5ca6ada81558f6a6b21cec8e2f7a722` and Vibe `113ee7aa62834071e30c79cca23d53a1772e003c`. Both dependency closures were checked against the published wheel. [Shared main](https://github.com/HyperGAN/particle-sliders/pull/655) · [Shared develop](https://github.com/HyperGAN/particle-sliders/pull/654)
 
 For a source-bound FULL checkpoint, reinstall the environment identified by its original source lock. Compatible portable RAW formats continue to load from their original metadata. The December 6 rollout records the software and files observed on that date. [Historical rollout receipt](studio-demo-cycle28-rollout-2026-12-06.json)
 
