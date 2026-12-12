@@ -15,6 +15,7 @@ import time
 
 from .process_identity import capture_process_identity
 from .request import materialize_training, validate_resolved, _target
+from ..forge_receipt import receipt_from_execution, write_psf_receipt
 
 
 def atomic_json(path, value, *, exclusive=False):
@@ -298,6 +299,7 @@ def _execute(request, *, on_checkpoint=None, on_progress=None):
     reporter, reporter_log = None, None
     training_result = None
     seen = set()
+    started_monotonic = time.monotonic()
     atomic_json(output / 'progress.json', progress)
     try:
         reporter, reporter_log = _start_reporter(request, output)
@@ -384,6 +386,16 @@ def _execute(request, *, on_checkpoint=None, on_progress=None):
         training_result = result
         atomic_json(output / 'result.json', result)
         atomic_json(output / 'progress.json', result)
+        write_psf_receipt(
+            output / 'psf-receipt.json',
+            receipt_from_execution(
+                request,
+                result,
+                log_path=output / 'train.log',
+                wall_seconds=max(0.0, time.monotonic() - started_monotonic),
+                command_argv=command,
+            ),
+        )
         if reporter is not None:
             _stop_reporter(reporter, reporter_log, graceful=True)
             result['reporting'] = dict(kind=request['reporting']['kind'], status='complete',

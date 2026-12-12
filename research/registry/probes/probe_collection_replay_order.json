@@ -1,0 +1,43 @@
+{
+  "code_ref": "research/toys/R1/test_replay_order.py",
+  "description": "R1 toy isolating fixed-budget teacher replay ordering consistency across paired seeds.",
+  "exercises": [],
+  "isolates": [
+    "cap_teacher_replay_ordering"
+  ],
+  "modalities": [
+    "image",
+    "text-generation",
+    "music",
+    "speech",
+    "video-av"
+  ],
+  "probe_id": "probe_collection_replay_order",
+  "qualification_witnesses": [
+    {
+      "bound_gates": [
+        "paired_replay_convergence_delta",
+        "seed_win_fraction"
+      ],
+      "capability_id": "cap_teacher_replay_ordering",
+      "goodhart_attacks": [
+        "noop_micro_eq",
+        "missing_null_distribution"
+      ],
+      "judge_fixtures_ref": null,
+      "knockout_arms": [
+        "uniform_random_order",
+        "inverted_priority_order"
+      ],
+      "observer_blinded": true,
+      "oracle_arm": "ordered_replay_policy",
+      "probe_id": "probe_collection_replay_order"
+    }
+  ],
+  "schema": "psf-probe-v1",
+  "seat": "collection",
+  "suite": "active",
+  "title": "Fixed-Budget Teacher Replay Ordering Toy",
+  "track": "slider_seat",
+  "uses_external_judge": false
+}

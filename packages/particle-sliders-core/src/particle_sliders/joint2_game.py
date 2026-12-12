@@ -25,12 +25,16 @@ class Joint2Game(ConditionalParticleGAN):
 
     def __init__(self, backend, prepared_rows, critic, *, particles, response_domain="continuous_field",
                  response_scale=RESPONSE_SCALE, sigma=SIGMA, preset=PRESET,
-                 pg_source_profile=PG_SOURCE_PROFILE, penalty_input_domain=None, **options):
-        installed = training_backend.version()
-        if installed != PG_VERSION:
-            raise ValueError(f"particle-joint2-r16-v1 requires ParticleGAN {PG_VERSION}, found {installed}")
-        if (preset, sigma, response_scale, pg_source_profile) != (PRESET, SIGMA, RESPONSE_SCALE, PG_SOURCE_PROFILE):
-            raise ValueError(f"particle-joint2-r16-v1 requires {PRESET}, sigma {SIGMA}, response scale 1 and {PG_SOURCE_PROFILE}")
+                 pg_source_profile=PG_SOURCE_PROFILE, penalty_input_domain=None,
+                 boundary_mode="strict", **options):
+        if boundary_mode != "upstream_settlement":
+            installed = training_backend.version()
+            if installed != PG_VERSION:
+                raise ValueError(f"particle-joint2-r16-v1 requires ParticleGAN {PG_VERSION}, found {installed}")
+            if (preset, sigma, response_scale, pg_source_profile) != (PRESET, SIGMA, RESPONSE_SCALE, PG_SOURCE_PROFILE):
+                raise ValueError(f"particle-joint2-r16-v1 requires {PRESET}, sigma {SIGMA}, response scale 1 and {PG_SOURCE_PROFILE}")
+        elif (sigma, response_scale) != (SIGMA, RESPONSE_SCALE):
+            raise ValueError(f"particle-joint2-r16-v1 requires sigma {SIGMA} and response scale 1")
         if particles is None or tuple(particles.shape) != (PARTICLES, PARTICLE_DIM):
             raise ValueError("particle-joint2-r16-v1 requires the generator's shared 256 × 4 bank")
         owner = backend.network
@@ -54,7 +58,7 @@ class Joint2Game(ConditionalParticleGAN):
         super().__init__(backend, prepared_rows, critic, particles=particles,
                          response_domain=response_domain, response_scale=response_scale, sigma=sigma,
                          preset=preset, pg_source_profile=pg_source_profile,
-                         penalty_input_domain=penalty_input_domain, **options)
+                         penalty_input_domain=penalty_input_domain, boundary_mode=boundary_mode, **options)
         self._signature["formulation"] = geometry(forms.pop())
         self._signature["implementation_sources"][__name__] = sha256(Path(__file__).read_bytes()).hexdigest()
 

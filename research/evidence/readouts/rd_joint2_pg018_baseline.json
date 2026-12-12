@@ -1,0 +1,72 @@
+{
+  "attempt_hashes": {
+    "att_20261211_joint2_pg018_s0": "sha256:393a1c1661f0f58f297b63d07dd40966da128f2e350309801109136d831e8b3a"
+  },
+  "candidate_id": "particle-joint2-r16-v1",
+  "capability_ids": [
+    "cap_memory_channel_visibility",
+    "cap_paired_position_contrast",
+    "cap_shared_projection_capacity",
+    "cap_zero_residual_fixed_point"
+  ],
+  "cohort": {
+    "budget_updates": 0,
+    "concept": "paired-response-invariant",
+    "judge_id": "local:paired_invariant",
+    "metric_version": "v1",
+    "modality": "core",
+    "model_rev": "particle-joint2-r16-v1",
+    "particlegan_release": "0.18.0:unified_v20",
+    "product": "HyperGAN/particle-sliders",
+    "track": "core_architecture"
+  },
+  "control_id": "single-pass-mean",
+  "created_at": "2026-12-11T23:25:00+00:00",
+  "evidence_use": "discovery",
+  "probe_ids": [
+    "probe_core_paired_lb"
+  ],
+  "provenance": {
+    "core_sha": "37a83312eaa14d3bf4131c5c035c1229a1ea536d",
+    "particlegan": {
+      "preset": "unified_v20",
+      "sources_sha256": "sha256:2ff2bf68b151afe1c44821eee467d5e0050d9f89bb109563bae6ffa9aefb8ea4",
+      "version": "0.18.0"
+    }
+  },
+  "readout_id": "rd_joint2_pg018_baseline",
+  "schema": "psf-readout-v1",
+  "study_id": "st_joint2_pg018_baseline",
+  "summary": {
+    "cost_totals": {
+      "gpu_seconds": 0.0,
+      "usd_spent": 0.0,
+      "wall_seconds": 0.0156
+    },
+    "holdout_disclosure": "deterministic-cpu-seed-20261211",
+    "primary_metric": {
+      "control_mean": 0.002525,
+      "mean": 0.0,
+      "name": "zero_match_abs_error",
+      "paired_delta_mean": -0.002525,
+      "paired_delta_sd": 0.0,
+      "sd": 0.0,
+      "sign_p": 1.0
+    },
+    "seed_pass_ci_95": [
+      0.025,
+      1.0
+    ],
+    "seeds_passed": 1,
+    "seeds_total": 1,
+    "tuning_budget_disclosure": "fixed-default-stamp",
+    "unmeasured_cases": 0
+  },
+  "theory_ids": [
+    "th_antisymmetric_position_comparator",
+    "th_memory_visible_critic",
+    "th_shared_mixing_capacity"
+  ],
+  "track": "core_architecture",
+  "verdict": "PASS"
+}

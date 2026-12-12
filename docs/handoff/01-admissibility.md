@@ -14,23 +14,27 @@ ParticleGAN (exact pin `particlegan==0.18.0`) supplies the adversarial loss, the
 critic penalty, the optimizer rules and the particle regularizer. The response
 error builds the game; there is no separately minimized MSE.
 
-**Inside the boundary (never change):** the ParticleGAN loss, critic penalty,
-particle regularizer, optimizer class and its hyperparameters other than the
-learning rate, gradient processing (clipping, surgery, projection, scaling),
-EMA policy (`ema_decay=None` is required), and any extra loss or penalty term
-added to the generator or critic objective. This holds even when a PR measured
-a gain from such a change.
+**Inside the boundary (`UPSTREAM_LOCKED` — never change):** the ParticleGAN
+adversarial loss, `b_cap` critic gradient penalty, particle regularizer
+(including `regularizer.l2_alpha`), optimizer family/class and its
+hyperparameters other than the learning rate, gradient processing (clipping,
+surgery, projection, scaling), EMA policy (`ema_decay=None` is required), and
+any extra loss or penalty term added to the generator or critic objective. This
+holds even when a PR measured a gain from such a change.
 
-**Outside the boundary (fair game):** architecture (adapter rank, routing,
-particle bank shape, which layers or projections are adapted, initialization),
-learning rate and schedule, update budget, inputs and conditioning, how teacher
-targets are constructed and transformed (masks, blends, rescaling, projections
-of the target before it enters the game), which examples are collected and in
-what order, judges and scoring, acceptance gates, merging, export, inference
-strength and schedules.
-
-**Unsettled:** whether the critic network's shape (not its penalty) counts as
-architecture. Until Mikkel answers, mark such findings `needs_mikkel`.
+**Outside the boundary (fair game):**
+- **`core_architecture`** (formally ratified 2026-12-11, closing the former
+  `needs_mikkel` open item): generator adapter architecture (rank, routing,
+  shared mixing net, particle bank shape, which layers or projections are
+  adapted, initialization) **and critic network topology** (`critic.form`,
+  `critic.pooling`, stateless spectral normalization) — while keeping
+  ParticleGAN's adversarial loss, `b_cap` gradient penalty, regularizer,
+  optimizer family, and `ema_decay=None` strictly `UPSTREAM_LOCKED`.
+- **`slider_seat`:** learning rate and schedule, update budget, inputs and
+  conditioning, how teacher targets are constructed and transformed (masks,
+  blends, rescaling, projections of the target before it enters the game),
+  which examples are collected and in what order, judges and scoring,
+  acceptance gates, merging, export, inference strength and schedules.
 
 When a finding's mechanism is a loss term, ask whether the same effect can be
 reached outside the boundary (for example, deflating a nuisance subspace from
@@ -58,21 +62,20 @@ exist; do not extend them as a slider route.
 
 ## Landing seats
 
-Use exactly one seat per entry. Paths are on `main` at `9c43637`; verify they
-still exist when you cite them.
+Use exactly one seat per entry. Canonical integration branch is `develop` (initial seat paths below were inventoried on `9c43637` and remain verified on `develop`); verify they still exist when you cite them.
 
 | Seat | Meaning | Main code today |
 |---|---|---|
 | `collection` | Which teacher examples are gathered, admitted, ordered, replayed | `packages/particle-sliders-vibe/`, `packages/particle-sliders-core/VIBE-COLLECTION.md`, `particle_sliders/distillation.py` (collection loop does not exist yet), `teachers.py`, `teacher_admission.py` (see tie-break below) |
 | `targets` | Transforming a frozen teacher response before it enters the game | `teachers.py`, product `adapters/` target code, `RESPONSE-SESSIONS.md` |
-| `architecture` | Adapter shape, layers, routing, particles, initialization | `native_lora.py`, `routed_projection.py`, `routed_mixer.py`, `initialization.py`, `SCOPED-INITIALIZATION.md` |
+| `architecture` | Adapter shape, layers, routing, particles, initialization, and critic topology (`critic.form`, `critic.pooling`, stateless spectral norm; ratified under `core_architecture`) | `native_lora.py`, `routed_projection.py`, `routed_mixer.py`, `joint2.py`, `joint2_game.py`, `initialization.py`, `SCOPED-INITIALIZATION.md` |
 | `lr_budget` | Learning rate, schedule, update count. In `parameter_search/`, only the roles `generator_lr`, `critic_lr` and `particle_lr` belong here. Searching or zeroing a `regularizer`-role parameter is `blocked_formulation`, and a `particle_setting` parameter is `architecture`. | `LEARNING-RATE-CONTRACT.md`, `EVALUATION-AND-LR-SEARCH.md`, `parameter_search/` |
 | `judge` | Finished-output scoring, Jev rubrics, selection and calibration | `particle_sliders_vibe/image_judge.py`, `image_score.py`, `alpha_tune_jev.py`, `text_workflow.py` (`TextJudge`), the score path in `nanoodle.py` |
 | `gate` | Accept or reject a trained slider or a teacher | `scripts/check_slider_gate.py` (LM text-encoder sliders only; no per-category or per-state concept), `particle_sliders_vibe/teacher_admission.py` |
-| `merge` | Combining adapters | `packages/particle-slider-merging/` (`lora.py` exact signed sum, `solver.py` compressed fit, `union.py`, `routed_union.py`), `MERGING.md`, `execution/merge.py`. Core installs the merge package from a git pin; re-check it matches `main` before citing. |
+| `merge` | Combining adapters | `packages/particle-slider-merging/` (`lora.py` exact signed sum, `solver.py` compressed fit, `union.py`, `routed_union.py`), `MERGING.md`, `execution/merge.py`. Core installs the merge package from a git pin; re-check it matches `develop` before citing. |
 | `strength` | Alpha and schedule at inference, export scaling | `alpha_tune.py`, `strength_schedule.py`, `peft_scaling.py`, `docs/strength-schedules.md` |
 | `export` | RAW, PEFT and fused artifacts, replay identity | `native_lora.py`, `peft_scaling.py`, `NATIVE-INFERENCE.md` |
-| `removal` | Turning a slider's effect off or removing an installed trait | OFF exactness tests; no removal tool on main |
+| `removal` | Turning a slider's effect off or removing an installed trait | OFF exactness tests; no removal tool on `develop` |
 | `none` | Interesting, no seat. Record and close. | |
 
 Tie-break for teacher admission: a rule that decides **which teacher examples

@@ -20,7 +20,8 @@ REPO = Path(__file__).resolve().parents[4]
 def config(cohorts=False, training_seeds=(7,)):
     value = read_json(REPO / 'examples/parameter_search/vector.json')
     for name in ('lr.particle', 'regularizer.l2_alpha'):
-        value['fixed'][name] = value['space'].pop(name)['initial']
+        if name in value['space']:
+            value['fixed'][name] = value['space'].pop(name)['initial']
     count = 6
     if cohorts:
         value['space']['particles.population'] = dict(values=[2, 4], initial=value['fixed'].pop('particles.population'))

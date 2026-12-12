@@ -15,6 +15,7 @@ import time
 from .backend import Capabilities, Parameter, resolve
 from .metric import METRIC, algebraic_controls, canonical, digest, file_hash, mean, score, write_raw
 from .space import Space
+from ..forge_receipt import receipt_from_parameter_search, write_psf_receipt
 from ..weight_policy import require_no_weight_ema, require_raw_selection
 from ..candidate_failure import CandidateFailure, CandidateGuard, GuardUnmeasured, FileRecord
 
@@ -77,8 +78,11 @@ def config_snapshot(config):
 
 def validated(config, *, allow_native=False):
     config = config_snapshot(config)
-    if set(config) != {'schema', 'backend', 'backend_options', 'fixed', 'space', 'search', 'resources', 'selection', 'min_edit_energy'} or config['schema'] != SCHEMA:
+    required_keys = {'schema', 'backend', 'backend_options', 'fixed', 'space', 'search', 'resources', 'selection', 'min_edit_energy'}
+    optional_keys = {'boundary_mode'}
+    if not (required_keys <= set(config) <= (required_keys | optional_keys)) or config['schema'] != SCHEMA:
         raise ValueError('unsupported/incomplete search config fields')
+    boundary_mode = config.get('boundary_mode', 'strict')
     # Refuse weight averaging before resolving/importing any product backend.
     require_raw_selection(config['selection'])
     if 'ema_decay' not in config['backend_options']:
@@ -115,7 +119,7 @@ def validated(config, *, allow_native=False):
         raise ValueError('nonempty disjoint unique training and independent confirmation seeds required')
     if type(config['min_edit_energy']) not in (int, float) or not math.isfinite(config['min_edit_energy']) or config['min_edit_energy'] != 0:
         raise ValueError('min_edit_energy must be zero; no denominator epsilon or threshold')
-    space = Space(cap, config['fixed'], config['space'])
+    space = Space(cap, config['fixed'], config['space'], boundary_mode=boundary_mode)
     candidates = space.explore(search['initial_candidates'], search['seed'])
     # An explicit count may exceed the finite discrete product; that is harmless.
     if len(candidates) * len(train) > resources['max_trials']:
@@ -563,7 +567,16 @@ class Run:
                       qualification='synthetic CPU demonstration only' if self.cap.evidence == 'fixture' else
                       'native evidence is limited to this frozen cohort, target, grid, seeds and budget')
         atomic_json(self.root / 'results.json', report)
+        write_psf_receipt(self.root / 'psf-receipt.json', self.build_forge_receipt(report))
         return report
+
+    def build_forge_receipt(self, report, *, command_argv=None):
+        return receipt_from_parameter_search(
+            self.identity,
+            self.config,
+            report,
+            command_argv=command_argv,
+        )
 
 
 def evidence_binding(root, row, budget):
@@ -695,7 +708,7 @@ def audit(directory):
         descriptor = dict(manifest['capabilities'])
         descriptor['parameters'] = tuple(Parameter(**p) for p in descriptor['parameters'])
         cap = Capabilities(**descriptor)
-        space = Space(cap, config['fixed'], config['space'])
+        space = Space(cap, config['fixed'], config['space'], boundary_mode=config.get('boundary_mode', 'strict'))
         search = config['search']
         def trial_row(trial_id):
             row = progress['trials'].get(trial_id)
