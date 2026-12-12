@@ -54,10 +54,20 @@ directory writes this protocol under `scene-v2/`.
 
 ## Train and replay a music vibe
 
-Install this add-on in a current native [Music3](https://github.com/HyperGAN/music3-particle-sliders)
-or [YuE2](https://github.com/HyperGAN/yue2-particle-sliders) runtime. Use the product's
-pinned checkpoint and waveform decoder. Put the local loader options in a JSON file
-and make FFmpeg and `NANOGPT_API_KEY` available.
+Install the native product, its Vibe and merge dependencies, the pinned
+checkpoint and waveform decoder. Put FFmpeg on PATH and set
+`NANOGPT_API_KEY`. The writer receives the brief. The judge receives lyrics
+and stereo audio. Select the installed product and give it one description.
+
+| Model | Product command | Local weights |
+| --- | --- | --- |
+| `ace-music-v1-flash` | [`ace-vibe-train`](https://github.com/HyperGAN/ace-particle-sliders) | `--model-dir` |
+| `yue2-3b` | [`yue2-vibe-train`](https://github.com/HyperGAN/yue2-particle-sliders) | `--cache-dir` |
+| `yue2-ftw-4.6b` | [`yue2-ftw-vibe-train`](https://github.com/HyperGAN/yue2-particle-sliders) | `--cache-dir` |
+| `minimax-music3` | [`music3-vibe-train`](https://github.com/HyperGAN/music3-particle-sliders) | `--model-dir` |
+
+Each shortcut accepts `--vibe TEXT --out DIR` and the local weights option.
+The shared command also accepts a JSON file of native loader options.
 
 ```sh
 particle-music-vibe train --model minimax-music3 --options music3.json \
@@ -72,14 +82,18 @@ the duration with `--seconds` for effects that take longer to become audible.
 Gemini 4 Argon judges the actual stereo excerpts for audible effect, severe
 damage and contradictory lyrics, then compares eligible treatments with their
 matched baseline. The winning caption, seed, audio hashes and readings bind the
-native responses. Fresh YuE2 and Music3 runs use `particle-joint2-r16-v1`
+native responses. YuE2 uses the selected semantic histories. Music3 uses
+the audio-start prefill. ACE contrasts the two planned captions on matched
+native DiT trajectories. All four fresh runs use `particle-joint2-r16-v1`
 on ParticleGAN 0.18.0 with Unified v20. The product
 compares its checkpoints at strength 1 on the same development songs.
 
 The trainer compares strengths within the native `[0, 1]` range and reserves one
 before rendering the confirmation panel. A confirmed result includes the RAW
 checkpoint, scalar strength, held-out OFF and ON MP3s, and a byte-verified native
-replay. `leaderboard.md` links the matched samples, and `outcome.json` binds them
+replay. Use `slider.safetensors` at strength 1 for the confirmed dose.
+The native replay checks that exact file and strength against the selected
+checkpoint before release. `leaderboard.md` links the matched samples, and `outcome.json` binds them
 to the artifact. A weak effect, broken sample or missing reading keeps the run
 from producing a confirmed result. [Shared vibe protocol](../../docs/vibe.md)
 

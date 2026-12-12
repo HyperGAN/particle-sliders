@@ -192,3 +192,57 @@ def test_legacy_run_keeps_its_prompt_binding_and_listening_interval(tmp_path):
     ).fit_and_qualify(4)
     assert outcome["seconds"] == 3
     assert spec_path.read_bytes() == original
+
+
+@pytest.mark.parametrize("model", ["ace-music-v1-flash", "minimax-music3", "yue2-3b", "yue2-ftw-4.6b"])
+def test_native_music_cli_takes_one_vibe_and_the_local_checkpoint(tmp_path, monkeypatch, model):
+    from particle_sliders_vibe import music_cli
+
+    calls = []
+
+    def train(model, options, out, **kwargs):
+        calls.append((model, options, out, kwargs["vibe"]))
+        return {"strength": 0.25, "confirmation_gain": 0.4}
+
+    monkeypatch.setattr(music_cli, "train", train)
+    location = "cache_dir" if model.startswith("yue2-") else "model_dir"
+    args = ["--" + location.replace("_", "-"), str(tmp_path), "--vibe", "big drums", "--out", str(tmp_path)]
+    music_cli.product_main(model, args)
+    music_cli.main(["train", "--model", model, *args])
+    assert calls == [(model, {location: str(tmp_path)}, tmp_path, "big drums")] * 2
+
+
+def test_playback_uses_the_calibrated_serving_copy_once(tmp_path):
+    from particle_sliders.calibration import load_calibration
+
+    class Native(Host):
+        identity = {"id": "yue2-ftw-4.6b", "native_export": "calibrated-audio-v1"}
+
+        def fit(self, root, rows, steps, seed, progress):
+            # A tiny safetensors header is sufficient for the byte-preserving stamp.
+            (root / "fit").mkdir(exist_ok=True)
+            raw = root / "fit" / "test.safetensors"
+            record = {"model": self.identity["id"], "completed_steps": 1}
+            header = json.dumps({"__metadata__": {"audio_slider": json.dumps(record)}}).encode()
+            raw.write_bytes(struct.pack("<Q", len(header)) + header + b"weights")
+            return [dict(pin(root, raw), step=1)]
+
+        def render(self, settings, path, artifact):
+            if settings.get("published"):
+                assert settings["strength"] == 1 and settings["replay"]
+                settings = dict(settings, strength=load_calibration(artifact).dose(settings["strength"]))
+            return super().render(settings, path, artifact)
+
+    host = Native(fixtures(tmp_path))
+    run = MusicVibeRun(tmp_path / "music", host, "drum break", seed=1, steps=4,
+                       teachers=2, seconds=3, panel_size=2, request=typed_request)
+    result = run.fit_and_qualify(4)
+    assert result["raw"]["step"] == 1
+    adapter = run.root / result["adapter"]["path"]
+    assert adapter.read_bytes().endswith(b"weights")
+    assert load_calibration(adapter).alpha == 0.5
+    assert result["replay"]["sha256"] == result["samples"][0]["on"]["sha256"]
+    assert run.fit_and_qualify(4) == result
+    adapter.write_bytes(b"altered")
+    with pytest.raises(ValueError, match="differs"):
+        run.fit_and_qualify(4)

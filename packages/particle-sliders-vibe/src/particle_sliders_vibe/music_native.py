@@ -1,5 +1,6 @@
 """Native music render dispatch and shared ParticleGAN fitting."""
 
+import hashlib
 import json
 import subprocess
 import sys
@@ -65,8 +66,42 @@ def freeze_targets(root, run, profile=None):
     )
 
 
-def train_raw(root, backend, options, rows, steps, seed, progress):
-    from particle_sliders.lifecycle import SessionConfig
+def write_candidate(run, path, model, *, metadata=None):
+    """Snapshot a joint2 checkpoint for listening, before any serving dose exists.
+
+    The core's final-only writer deliberately rejects intermediate checkpoints.
+    Keep the same native schema and record the actual update selected by the ear.
+    """
+    from particle_sliders import joint2, joint2_audio
+    from particle_sliders.joint2_game import Joint2Game
+    from safetensors.torch import save_file
+
+    game = run.game
+    if not isinstance(game, Joint2Game) or not 0 < game.completed_steps <= game.recipe.total_steps:
+        raise ValueError("Expected a trained joint2 checkpoint")
+    native = game.backend
+    if not isinstance(native.slider, joint2_audio.AudioSlider) or game.signature["formulation"] != joint2.geometry():
+        raise ValueError("Expected the joint2 native music projections")
+    record = dict(
+        format=joint2_audio.FORMAT,
+        model=model,
+        base=native.model_identity,
+        formulation=game.signature["formulation"],
+        targets=native.slider.targets,
+        completed_steps=game.completed_steps,
+        init_receipt_sha256=hashlib.sha256(json.dumps(
+            game.initialization_receipt, sort_keys=True, allow_nan=False
+        ).encode()).hexdigest(),
+        pg_version=game.signature["pg_version"],
+        pg_sources_sha256=game.signature["pg_sources_sha256"],
+    )
+    state = {key: value.detach().float().contiguous().cpu()
+             for key, value in native.slider.state_dict().items()}
+    save_file(state, str(path), metadata={**(metadata or {}), "audio_slider": json.dumps(record, sort_keys=True)})
+
+
+def train_raw(root, backend, options, rows, steps, seed, progress, *, open_fit=None, export=None):
+    from particle_sliders.lifecycle import SessionConfig, read_packet
     from particle_sliders.response import open_response
 
     profile = None
@@ -103,23 +138,35 @@ def train_raw(root, backend, options, rows, steps, seed, progress):
         ref_file(root, read_json(root / "fit-targets.json")["targets"])
     else:
         resume = ref_file(root, recorded[-1]["full"]) if recorded else None
-        with open_response(config, resume=resume) as run:
+        if open_fit:
+            session = open_fit(config)
+        else:
+            session = open_response(config, resume=resume)
+        with session as run:
+            if open_fit and resume:
+                run.restore(read_packet(resume))
             game = run.game
             if profile and (not isinstance(game, game_type) or game.recipe.ema_decay != 0.):
                 raise ValueError("Music game differs from its requested training formulation")
             freeze_targets(root, run, profile)
             for step in stops[len(recorded) :]:
-                progress("fit", f"Training through update {step} of {steps}")
-                run.train(stop_after=step)
+                def update(metrics):
+                    progress("fit", f"Trained {metrics['step']} of {steps} updates")
+
+                progress("fit", f"Trained {game.completed_steps} of {steps} updates")
+                run.train(stop_after=step, on_step=update)
                 folder = fit / f"{step:05d}"
                 with TemporaryDirectory(dir=fit, prefix=".update-") as staging:
                     staging = Path(staging)
                     files = {
                         "full": (staging / "training.pt"),
-                        "raw": (staging / "adapter.pt"),
+                        "raw": staging / ("adapter.safetensors" if export else "adapter.pt"),
                     }
                     run.checkpoint(files["full"])
-                    run.export_inference(files["raw"], selection="raw")
+                    if export:
+                        export(run, files["raw"])
+                    else:
+                        run.export_inference(files["raw"], selection="raw")
                     refs = {
                         name: dict(
                             pin(root, path),
@@ -149,6 +196,8 @@ class NativeMusicHost:
         teacher_rows,
         *,
         history=False,
+        open_fit=None,
+        export=None,
     ):
         self.model, self.backend, self.sample_module = model, backend, sample_module
         self.sample_options, self.train_options = sample_options, train_options
@@ -166,6 +215,9 @@ class NativeMusicHost:
                 raise ValueError("Unknown native music formulation")
             self.identity.update(formulation=source.PROFILE, geometry=source.geometry())
         self.history = history
+        self.open_fit, self.export = open_fit, export
+        if export:
+            self.identity["native_export"] = "calibrated-audio-v1"
 
     def render(self, settings, out, artifact):
         request = {
@@ -181,6 +233,7 @@ class NativeMusicHost:
             "strength": settings["strength"],
             "adapter": str(artifact) if artifact else None,
             "strict_music_vibe": True,
+            "music_candidate": bool(artifact and settings.get("raw") and not settings.get("published")),
             "semantic_history": self.history and artifact is None,
         }
         # Model stages own a short-lived process. The frozen renderer and the
@@ -201,9 +254,20 @@ class NativeMusicHost:
 
     def fit(self, root, rows, steps, seed, progress):
         self.configure_training()
-        return train_raw(
-            root, self.backend, self.train_options, rows, steps, seed, progress
-        )
+        try:
+            return train_raw(
+                root, self.backend, self.train_options, rows, steps, seed, progress,
+                open_fit=self.open_fit, export=self.export,
+            )
+        finally:
+            # The waveform sampler is another process. Release the training
+            # allocator before loading its decoder on the same GPU.
+            import gc
+            import torch
+
+            gc.collect()
+            if torch.cuda.is_initialized():
+                torch.cuda.empty_cache()
 
 
 def check_native_sampler(module, model, options):
