@@ -621,10 +621,12 @@ def build_bootstrap_script(
           echo "[vm] Upgrading torch to satisfy torch>=2.13,<3 via uv..."
           uv pip install --system 'torch>=2.13,<3'
         fi
+        uv pip install --system 'setuptools>=84.2.1' wheel
         uv pip install --system --no-deps --require-hashes -r packages/particle-sliders-core/requirements-engine.txt
         uv pip install --system --no-build-isolation {hypergan_q}
+        uv pip install --system --no-deps --require-hashes -r packages/particle-sliders-core/requirements-engine.txt
         uv pip install --system --no-build-isolation --no-deps {editable_args}
-        python3 -c "import torch, particlegan, hypergan, particle_sliders, particle_sliders_forge; print('[vm] verified imports:', torch.__version__, particlegan.__version__)"
+        python3 -c "import torch, particlegan, hypergan, particle_sliders, particle_sliders_forge; assert particlegan.__version__ == '0.18.0', particlegan.__version__; print('[vm] verified imports:', torch.__version__, 'cuda:', torch.cuda.is_available(), 'pg:', particlegan.__version__)"
         touch /content/forge_heartbeat
         echo "[vm] Bootstrap complete at $(git rev-parse --short HEAD)"
         """
