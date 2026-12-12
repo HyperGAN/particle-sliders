@@ -5,7 +5,7 @@ from setuptools.command.build_py import build_py
 
 
 CORE_MODULES = frozenset({
-    '__init__', '_restore_training', '_training',
+    '__init__', '_release', '_restore_training', '_training',
     'adapter_activation', 'adapter_attachment', 'adapter_loading', 'adaptive_steering', 'alpha_breaking', 'alpha_search',
     'alpha_tune', 'alpha_tune_jev', 'anima_v2', 'anima_v2_attachment', 'anima_v2_game', 'audio', 'backends',
     'bispf_game', 'candidate_failure', 'distillation', 'endpoint_game', 'engine',

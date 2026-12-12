@@ -20,8 +20,8 @@ def test_explicit_release_manifest_and_public_export():
     import particlegan
     import particle_sliders
     from particle_sliders import anima_v2
-    assert PG_VERSION == '0.17.0'
-    assert PG_SOURCE_PROFILE == 'release-0.17.0'
+    assert PG_VERSION == '0.18.0'
+    assert PG_SOURCE_PROFILE == 'release-0.18.0'
     assert (anima_v2.PG_VERSION, anima_v2.PG_SOURCE_PROFILE) == (PG_VERSION, PG_SOURCE_PROFILE)
     assert particle_sliders.ConditionalParticleGAN is ConditionalParticleGAN
     # The manifest still records the reviewed reference release, and
@@ -36,7 +36,7 @@ def test_explicit_release_manifest_and_public_export():
     assert engine._released_sources() == engine._hash(installed)
     if metadata.version('particlegan') == PG_VERSION:
         assert document['python_sources'] == installed
-    assert engine_options({'pg_version': '0.17.0'}) == dict(pg_source_profile=PG_SOURCE_PROFILE, penalty_input_domain='auto')
+    assert engine_options({'pg_version': '0.18.0'}) == dict(pg_source_profile=PG_SOURCE_PROFILE, penalty_input_domain='auto')
 
 
 def test_default_game_resolves_upstream_recipe_without_hidden_decay_or_ema(monkeypatch):
@@ -51,7 +51,7 @@ def test_default_game_resolves_upstream_recipe_without_hidden_decay_or_ema(monke
 
     monkeypatch.setattr(engine, 'get_recipe', resolve)
     game = fixture(use_default=True)
-    assert len(calls) == 1 and calls[0][0] == engine.DEFAULT_PRESET == 'unified_v17'
+    assert len(calls) == 1 and calls[0][0] == engine.DEFAULT_PRESET == 'unified_v20'
     name, options = calls[0]
     assert options['ema_decay'] == 0.0
     assert asdict(game.recipe) == asdict(original(name, **options))
@@ -109,7 +109,7 @@ def test_old_version_and_source_receipts_cannot_rebind():
     game = fixture()
     game.step()
     before = game.state_dict()
-    for key, wrong in [('pg_version', '0.12.0'), ('pg_source_profile', 'release-0.12.0'),
+    for key, wrong in [('pg_version', '0.17.0'), ('pg_source_profile', 'release-0.17.0'),
                        ('pg_sources_sha256', 'other')]:
         packet = deepcopy(before)
         packet['config'][key] = wrong
@@ -117,3 +117,56 @@ def test_old_version_and_source_receipts_cannot_rebind():
             game.load_state_dict(packet)
         equal(before, game.state_dict())
     assert not torch.cuda.is_initialized()
+
+
+@pytest.mark.parametrize('particles', [False, True])
+def test_v20_executes_the_release_components_and_protected_backward(monkeypatch, particles):
+    import particlegan as pg
+
+    game = fixture(use_default=True, particles=particles)
+    bank = dict(num_particles=8, z_dim=2) if particles else {}
+    assert game.recipe == pg.get_recipe(batch_size=4, total_steps=5, ema_decay=0., **bank)
+    assert game.recipe.optimizer_family == 'unified_v20_equil'
+    assert game.recipe.rhbi_self_coupling == 'feydy_atomic_v20'
+    assert isinstance(game.loss, pg.UnifiedV20GANLoss)
+    assert isinstance(game.penalty, pg.UnifiedV20CriticPenalty)
+    assert isinstance(game.opt_g, pg.UnifiedV20Optimizer)
+    assert isinstance(game.opt_d, pg.UnifiedV20Optimizer)
+    if particles:
+        assert isinstance(game.spread, pg.UnifiedV20PriorRegularizer)
+    calls = []
+    backward = game.opt_g.backward_with_protected
+
+    def observe(adversarial, auxiliary):
+        calls.append((adversarial.detach().item(), None if auxiliary is None else auxiliary.detach().item()))
+        return backward(adversarial, auxiliary)
+
+    monkeypatch.setattr(game.opt_g, 'backward_with_protected', observe)
+    phase = game.opt_d.record.etc_phase
+    result = game.step()
+    assert game.opt_d.record.etc_phase != phase
+    assert calls == [(result['g_adv'], result['prior_regularization'] if particles else None)]
+    assert 'unified_v20_ell' in result
+    assert game.signature['recipe']['critic_formulation'] == 'unified_v20'
+
+
+def test_v20_clears_transient_critic_state_after_interruption(monkeypatch):
+    game = fixture(use_default=True)
+    record = game.opt_d.record
+    clear = record.clear_step_etc
+    calls = []
+
+    def observe():
+        calls.append('clear')
+        clear()
+
+    def fail(real, fake):
+        calls.append('loss')
+        raise InterruptedError
+
+    monkeypatch.setattr(record, 'clear_step_etc', observe)
+    monkeypatch.setattr(game.loss, 'd_loss', fail)
+    with pytest.raises(InterruptedError):
+        game.step()
+    assert calls[-2:] == ['loss', 'clear']
+    assert game.completed_steps == 0

@@ -78,3 +78,46 @@ def test_resume_backend_follows_the_full_unless_told_otherwise():
     assert resume_backend(backends, {}, resume={"manifest": {"config": {"backend": "other"}}}) == "x_joint2"
     with pytest.raises(ValueError):
         resume_backend(backends, {"formulation": "gmix"})
+
+
+@pytest.mark.parametrize('name, old', [(FRESH, '0.17.0'), (ARCHIVED, '0.17.0'), (ARCHIVED, '0.16.2')])
+def test_raw_release_and_trainer_are_bound_to_each_other(name, old):
+    profile = paired_profile(name)
+    current = profile.geometry()
+    historical = dict(current, preset='unified_v17')
+    assert current['preset'] == 'unified_v20'
+    assert historical == profile.geometry(pg_version=old)
+    assert profile.matches_raw_geometry(historical, pg_version=old)
+    assert profile.matches_raw_geometry(current, pg_version='0.18.0')
+    assert not profile.matches_raw_geometry(current, pg_version=old)
+    assert not profile.matches_raw_geometry(historical, pg_version='0.18.0')
+    assert not profile.matches_raw_geometry(current, pg_version=None)
+    assert not profile.matches_raw_geometry(current, pg_version='9.9.9')
+    assert profile.matches_raw_geometry(historical)
+    assert not profile.matches_raw_geometry(dict(historical, sigma=42))
+    with pytest.raises(ValueError, match='Unsupported'):
+        profile.geometry(pg_version='9.9.9')
+
+
+@pytest.mark.parametrize("name, old", [(FRESH, "0.17.0"), (ARCHIVED, "0.16.2"), (ARCHIVED, "0.17.0")])
+def test_audio_raw_preserves_release_and_rejects_mixed_stamps(tmp_path, name, old):
+    import json
+    from safetensors.torch import save_file
+    from particle_sliders import anima_v2_audio, joint2_audio
+
+    audio = joint2_audio if name == FRESH else anima_v2_audio
+    path = tmp_path / "adapter.safetensors"
+
+    def write(version, preset):
+        geometry = dict(paired_profile(name).geometry(), preset=preset)
+        record = dict(format=audio.FORMAT, pg_version=version, formulation=geometry)
+        save_file({"x": torch.ones(1)}, str(path), metadata={"audio_slider": json.dumps(record)})
+        return record
+
+    for version, preset in [(old, "unified_v17"), ("0.18.0", "unified_v20")]:
+        record = write(version, preset)
+        assert audio.read_record(path) == record
+    for version, preset in [(old, "unified_v20"), ("0.18.0", "unified_v17"), ("0.10.0", "unified_v17")]:
+        write(version, preset)
+        with pytest.raises(ValueError, match="Unsupported audio RAW"):
+            audio.read_record(path)

@@ -71,8 +71,11 @@ The paired-response leaderboard compares cycle28 with its pointwise critic and w
 
 ## Shared core
 
-Current core **0.16.0** requires Python 3.11+, PyTorch 2.13–2.x and exact
-**`particlegan==0.17.0`**. Fresh conditional training uses Unified v17.
+Core **0.18.0** uses Python 3.11+, PyTorch 2.13–2.x and HyperGAN’s component API.
+Fresh conditional training uses **ParticleGAN 0.18.0** and **Unified v20**.
+When upgrading an existing environment, install the
+[reference wheel](packages/particle-sliders-core/requirements-engine.txt)
+or use the core’s `joint2` extra in a fresh environment.
 Products pin reviewed source commits and retain their own compatible native environments.
 
 ```sh
