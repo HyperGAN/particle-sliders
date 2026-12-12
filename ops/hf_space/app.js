@@ -49,7 +49,7 @@
   }
 
   function ruleStatusBadge(status) {
-    if (status === "shipped_default" || status === "confirmed") return badgeHtml(status, "badge-pass");
+    if (status === "shipped_default" || status === "confirmed" || status === "validated_target_seat") return badgeHtml(status, "badge-pass");
     if (status === "solver" || status === "candidate") return badgeHtml(status, "badge-info");
     if (status === "toy") return badgeHtml(status, "badge-purple");
     if (status === "rejected" || status === "retired") return badgeHtml(status, "badge-fail");

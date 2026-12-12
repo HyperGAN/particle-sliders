@@ -291,6 +291,38 @@
         "research/toys/T1/test_goodhart.py"
       ],
       "title": "Hard veto gates and blinded fixture-qualified observers prevent Goodhart collapse"
+    },
+    {
+      "capabilities": [
+        "cap_subtle_identity_preservation",
+        "cap_sparse_sign_preservation",
+        "cap_background_preservation"
+      ],
+      "description": "Two distinct preservation failure regimes operate during active concept slider training on particlegan==0.18.0 unified_v20: (Regime A, clean_teacher) student/adapter leakage and sparse-token mean-pooling dilution where 2 sparse sign tokens (8.3% of positions) exhibit 0.2304 MSE (~165x higher per-position drift than background 0.0014 on 5-seed settle); and (Regime B, drifting_teacher) memorization of small collateral teacher drift across identity, sign, and background compartments. Target-side adaptive residual deadzone anchoring eliminates drifting-teacher collateral drift without altering locked ParticleGAN internals, while uniform-mean antisymmetric comparison remains the shipped default critic under sigma=0.15 draws. Open empirical challenge: sparse-token adapter routing selectivity on clean teachers remains unresolved and requires core_adapter follow-up plus mandatory finished-image subtle preservation veto gates.",
+      "id": "th_invariant_region_preservation",
+      "kind": "empirical_rule",
+      "open_empirical": true,
+      "operational_rules": [
+        {
+          "rule_id": "rule_target_residual_deadzone_anchor",
+          "seat": "targets",
+          "status": "validated_target_seat",
+          "summary": "Shrink small collateral teacher residuals |T - N| below an adaptive energy quantile back toward N before ParticleGAN training; cuts drifting-teacher background drift by -95.2% (0.0293 -> 0.0014) and subtle identity drift by -38.3% (0.0496 -> 0.0306) with 0.0000 clean-teacher distortion across 5 seeds.",
+          "track": "slider_seat"
+        },
+        {
+          "rule_id": "rule_uniform_mean_critic_over_tail",
+          "seat": "core_critic",
+          "status": "shipped_default",
+          "summary": "Retain exact-zero antisymmetric uniform-mean pooling (joint2) over tail-weighted pooling under sigma=0.15 Gaussian reference draws; tail weighting trades off concept-edit fidelity and clean-teacher stability (overlap overall, interfere on clean_teacher).",
+          "track": "core_architecture"
+        }
+      ],
+      "provenance": [
+        "research/probes/core/identity_preservation.py",
+        "research/probes/core/test_identity_preservation.py"
+      ],
+      "title": "Target-side residual deadzone anchoring isolates collateral teacher drift while uniform mean critics remain default"
     }
   ]
 }

@@ -38,7 +38,7 @@ EXEC_STATUS_VALUES = frozenset({"completed", "failed", "blocked", "preempted"})
 VERDICT_VALUES = frozenset({"PASS", "FAIL", "BLOCKED", "UNMEASURED"})
 INTERACTION_VERDICTS = frozenset({"additive", "overlap", "interfere"})
 THEORY_KINDS = frozenset({"structural_law", "empirical_rule", "principle", "hypothesis"})
-RULE_STATUSES = frozenset({"shipped_default", "confirmed", "candidate", "solver", "toy", "rejected", "retired"})
+RULE_STATUSES = frozenset({"shipped_default", "confirmed", "validated_target_seat", "candidate", "solver", "toy", "rejected", "retired"})
 PROPOSAL_STATUSES = frozenset({"proposed", "approved", "rejected", "implemented", "superseded"})
 JUDGE_TIERS = frozenset({"J0_local", "J1_micro_vlm", "J2_confirmatory"})
 

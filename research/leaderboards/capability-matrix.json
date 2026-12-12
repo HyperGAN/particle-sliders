@@ -4,7 +4,7 @@
     "active_suite_blind_spots": [
       "cap_judge_ranking_stability"
     ],
-    "active_suite_covered_count": 12,
+    "active_suite_covered_count": 15,
     "diagnostic_only_capabilities": [
       "cap_judge_ranking_stability"
     ],
@@ -12,6 +12,15 @@
       "cap_additive_interference_estimation": {
         "active_isolators": [
           "probe_merge_overlap_interference"
+        ],
+        "active_suite_covered": true,
+        "diagnostic_isolators": [],
+        "exercisers": [],
+        "status": "active_isolated"
+      },
+      "cap_background_preservation": {
+        "active_isolators": [
+          "probe_identity_preservation"
         ],
         "active_suite_covered": true,
         "diagnostic_isolators": [],
@@ -108,6 +117,24 @@
         "exercisers": [],
         "status": "active_isolated"
       },
+      "cap_sparse_sign_preservation": {
+        "active_isolators": [
+          "probe_identity_preservation"
+        ],
+        "active_suite_covered": true,
+        "diagnostic_isolators": [],
+        "exercisers": [],
+        "status": "active_isolated"
+      },
+      "cap_subtle_identity_preservation": {
+        "active_isolators": [
+          "probe_identity_preservation"
+        ],
+        "active_suite_covered": true,
+        "diagnostic_isolators": [],
+        "exercisers": [],
+        "status": "active_isolated"
+      },
       "cap_teacher_replay_ordering": {
         "active_isolators": [
           "probe_collection_replay_order"
@@ -127,7 +154,7 @@
         "status": "active_isolated"
       }
     },
-    "total_capabilities": 13,
+    "total_capabilities": 16,
     "uncovered_capabilities": []
   },
   "rows": [
@@ -142,6 +169,19 @@
       "seat": "merge",
       "status": "active_isolated",
       "title": "Activation-Weighted Composition Interference Prediction",
+      "track": "slider_seat"
+    },
+    {
+      "active_isolators": [
+        "probe_identity_preservation"
+      ],
+      "candidate_verdicts": {},
+      "capability_id": "cap_background_preservation",
+      "diagnostic_isolators": [],
+      "exercisers": [],
+      "seat": "targets",
+      "status": "active_isolated",
+      "title": "Invariant Background Region Preservation Outside Concept Edits",
       "track": "slider_seat"
     },
     {
@@ -279,6 +319,32 @@
       "status": "active_isolated",
       "title": "Multi-Projection Parameter-Efficient Conditional Adaptation",
       "track": "core_architecture"
+    },
+    {
+      "active_isolators": [
+        "probe_identity_preservation"
+      ],
+      "candidate_verdicts": {},
+      "capability_id": "cap_sparse_sign_preservation",
+      "diagnostic_isolators": [],
+      "exercisers": [],
+      "seat": "core_adapter",
+      "status": "active_isolated",
+      "title": "Sparse Localized Sign and Text Detail Preservation",
+      "track": "core_architecture"
+    },
+    {
+      "active_isolators": [
+        "probe_identity_preservation"
+      ],
+      "candidate_verdicts": {},
+      "capability_id": "cap_subtle_identity_preservation",
+      "diagnostic_isolators": [],
+      "exercisers": [],
+      "seat": "targets",
+      "status": "active_isolated",
+      "title": "Subtle Subject Identity Preservation Under Active Concept Edits",
+      "track": "slider_seat"
     },
     {
       "active_isolators": [

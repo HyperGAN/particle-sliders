@@ -1,12 +1,13 @@
 # Capability × Candidate Matrix
 
-- **Total Capabilities:** `13`
-- **Active-Suite Witnessed Covered:** `12/13`
+- **Total Capabilities:** `16`
+- **Active-Suite Witnessed Covered:** `15/16`
 - **Active-Suite Blind Spots:** `1` (cap_judge_ranking_stability)
 
 | Capability | Track | Seat | Active Isolators | Diagnostic Isolators | Status | Verified Candidates |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `cap_additive_interference_estimation` | `slider_seat` | `merge` | `probe_merge_overlap_interference` | — | `active_isolated` | UNMEASURED |
+| `cap_background_preservation` | `slider_seat` | `targets` | `probe_identity_preservation` | — | `active_isolated` | UNMEASURED |
 | `cap_catastrophic_goodhart_rejection` | `slider_seat` | `gate` | `probe_gate_goodhart_veto` | — | `active_isolated` | UNMEASURED |
 | `cap_exact_adapter_suppression` | `slider_seat` | `removal` | `probe_removal_relearn` | — | `active_isolated` | UNMEASURED |
 | `cap_foreground_target_recovery` | `slider_seat` | `targets` | `probe_targets_fg_matte` | — | `active_isolated` | UNMEASURED |
@@ -17,5 +18,7 @@
 | `cap_nuisance_subspace_deflation` | `slider_seat` | `targets` | `probe_targets_nuisance_deflation` | — | `active_isolated` | UNMEASURED |
 | `cap_paired_position_contrast` | `core_architecture` | `core_critic` | `probe_core_paired_lb` | — | `active_isolated` | `particle-joint2-r16-v1` (PASS) |
 | `cap_shared_projection_capacity` | `core_architecture` | `core_adapter` | `probe_core_paired_lb` | — | `active_isolated` | `particle-joint2-r16-v1` (PASS) |
+| `cap_sparse_sign_preservation` | `core_architecture` | `core_adapter` | `probe_identity_preservation` | — | `active_isolated` | UNMEASURED |
+| `cap_subtle_identity_preservation` | `slider_seat` | `targets` | `probe_identity_preservation` | — | `active_isolated` | UNMEASURED |
 | `cap_teacher_replay_ordering` | `slider_seat` | `collection` | `probe_collection_replay_order` | — | `active_isolated` | UNMEASURED |
 | `cap_zero_residual_fixed_point` | `core_architecture` | `core_critic` | `probe_core_paired_lb` | — | `active_isolated` | `particle-joint2-r16-v1` (PASS) |

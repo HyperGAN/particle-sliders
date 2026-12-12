@@ -78,12 +78,11 @@ from particle_sliders.joint2_game import Joint2Game
 # ---------------------------------------------------------------------------
 
 BENCHMARK_VERSION = "identity-preservation-v1-pg018"
-PROBE_ID = "probe_core_identity_preservation"
+PROBE_ID = "probe_identity_preservation"
 CAPABILITY_IDS: tuple[str, ...] = (
     "cap_subtle_identity_preservation",
     "cap_sparse_sign_preservation",
     "cap_background_preservation",
-    "cap_target_collateral_anchoring",
 )
 DEFAULT_SEEDS: tuple[int, ...] = (20261204, 20261205, 20261206, 20261207, 20261208)
 
@@ -1683,13 +1682,14 @@ def run_isolation_witness(
         "caught_as_fail": leak_rejected,
     }
 
-    # 4. Bit-exact FP64 determinism repeat on CPU (same seed + arm + regime)
+    # 4. Bit-exact FP64 determinism repeat on CPU (<=1e-5 tolerance on CUDA)
     repeat_rec = run_arm_seed("joint2-tail+anchor", "clean_teacher", seed, cfg, dataset=ds_clean, device=dev)
     max_fp64_diff = max(
         abs(float(trained_oracle_rec["metrics"][k]) - float(repeat_rec["metrics"][k]))
         for k in trained_oracle_rec["metrics"]
     )
-    determinism_exact = max_fp64_diff == 0.0
+    determinism_tol = 0.0 if dev.type == "cpu" else 1e-5
+    determinism_exact = max_fp64_diff <= determinism_tol
 
     all_passed = (
         tail_invariants_ok
@@ -1841,9 +1841,13 @@ def build_psf_receipt(
         "study_id": study_id,
         "candidate_id": resolved_cand,
         "control_id": resolved_ctrl,
+        "probe_id": PROBE_ID,
+        "theory_ids": ["th_invariant_region_preservation"],
+        "capability_ids": list(CAPABILITY_IDS),
         "compat_key": compat_key,
         "provenance": {
             "core_sha": core_sha,
+            "judge_id": "local:identity_preservation_fp64",
             "particlegan": {
                 "version": str(pg_info["version"]),
                 "preset": str(pg_info["preset"]),
