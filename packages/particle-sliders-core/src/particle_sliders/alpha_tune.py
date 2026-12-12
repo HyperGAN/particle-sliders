@@ -37,6 +37,8 @@ def _load_definition(path):
         raise ValueError("alpha tuning requires selection=raw and ema_decay=null")
     if body.get("judge", "jev") not in ("jev", "nanogpt", "openai"):
         raise ValueError("alpha tuning uses Jev or openai")
+    if "subtle_preservation" in body and not isinstance(body["subtle_preservation"], bool):
+        raise ValueError("subtle_preservation must be a boolean")
     for key in ("renderer", "concept"):
         if not isinstance(body.get(key), str) or not body[key].strip():
             raise ValueError(f"missing {key}")
@@ -164,7 +166,13 @@ def _resolve_judge_provider(
     budget_ledger=None,
     budget_usd=None,
     provider=None,
+    subtle_preservation=False,
 ):
+    def _with_cohort(base_id):
+        if subtle_preservation and not base_id.endswith("+subtle"):
+            return f"{base_id}+subtle"
+        return base_id
+
     if provider is not None:
         cfg = getattr(provider, "config", None) or {}
         prov_name = getattr(provider, "provider_name", None) or cfg.get("provider") or "custom"
@@ -174,14 +182,14 @@ def _resolve_judge_provider(
             or cfg.get("model")
             or "unknown"
         )
-        judge_id = getattr(provider, "judge_id", None) or f"{prov_name}:{model_name}"
+        judge_id = _with_cohort(getattr(provider, "judge_id", None) or f"{prov_name}:{model_name}")
         return provider, prov_name, model_name, judge_id
 
     selected = judge_provider
     if selected is None:
         selected = "openai" if body.get("judge") == "openai" else "nanogpt"
     if selected == "nanogpt":
-        return None, "nanogpt", JEV_MODEL, f"nanogpt:{JEV_MODEL}"
+        return None, "nanogpt", JEV_MODEL, _with_cohort(f"nanogpt:{JEV_MODEL}")
     if selected == "openai":
         try:
             from particle_sliders_vibe.openai_judge import DEFAULT_OPENAI_MODEL, OpenAIDecisionProvider
@@ -190,7 +198,7 @@ def _resolve_judge_provider(
                 "judge_provider='openai' requires particle-sliders-vibe to be installed"
             ) from exc
         model_name = openai_model or body.get("openai_model") or DEFAULT_OPENAI_MODEL
-        resolved = OpenAIDecisionProvider(
+        provider_kwargs = dict(
             receipts=root / "openai",
             model=model_name,
             key_path=openai_key_file,
@@ -198,7 +206,10 @@ def _resolve_judge_provider(
             budget_usd=budget_usd,
             study_id=f"alpha-tune:{root.stem}",
         )
-        return resolved, "openai", resolved.model, resolved.judge_id
+        if subtle_preservation:
+            provider_kwargs["subtle_preservation"] = True
+        resolved = OpenAIDecisionProvider(**provider_kwargs)
+        return resolved, "openai", resolved.model, _with_cohort(resolved.judge_id)
     raise ValueError(f"unsupported judge_provider: {selected!r}")
 
 
@@ -211,10 +222,14 @@ def tune(
     budget_ledger=None,
     budget_usd=None,
     provider=None,
+    subtle_preservation=None,
 ):
     path = Path(path).resolve()
     started_monotonic = time.monotonic()
     source, body, checkpoint, cases, fixtures = _load_definition(path)
+    if subtle_preservation is not None and not isinstance(subtle_preservation, bool):
+        raise ValueError("subtle_preservation must be a boolean")
+    use_subtle = bool(body.get("subtle_preservation", False)) if subtle_preservation is None else subtle_preservation
     root = path.with_name(path.stem + ".alpha-tune")
     resolved_provider, provider_name, judge_model, judge_id = _resolve_judge_provider(
         root,
@@ -225,40 +240,60 @@ def tune(
         budget_ledger=budget_ledger,
         budget_usd=budget_usd,
         provider=provider,
+        subtle_preservation=use_subtle,
     )
     root.mkdir(exist_ok=True)
     with (root / "lock").open("a") as lease:
         fcntl.flock(lease, fcntl.LOCK_EX)
         request = root / "request.json"
         receipt = root / "tuning.json"
+        source_doc = asdict(source)
+        expected_request = dict(source_doc, subtle_preservation=True) if use_subtle else source_doc
         if request.exists():
-            if read_json(request) != asdict(source):
+            saved_request = read_json(request)
+            saved_req_subtle = bool(saved_request.get("subtle_preservation", False))
+            saved_req_source = {k: v for k, v in saved_request.items() if k != "subtle_preservation"}
+            if saved_req_source != source_doc:
                 raise ValueError(f"definition changed since this run started: {request}")
+            if saved_req_subtle != use_subtle:
+                raise ValueError(
+                    f"saved run belongs to subtle_preservation={saved_req_subtle!r}, not {use_subtle!r}"
+                )
         else:
-            atomic_json(request, asdict(source))
+            atomic_json(request, expected_request)
         if receipt.exists():
             saved = read_json(receipt)
-            if saved.get("definition") != asdict(source) or saved.get("checkpoint") != asdict(checkpoint):
+            if saved.get("definition") != source_doc or saved.get("checkpoint") != asdict(checkpoint):
                 raise ValueError("saved tuning belongs to a different definition or checkpoint")
             saved_judge_id = saved.get("judge_id", f"nanogpt:{JEV_MODEL}")
             if saved_judge_id != judge_id:
                 raise ValueError(
                     f"saved tuning belongs to judge cohort {saved_judge_id!r}, not {judge_id!r}"
                 )
+            saved_subtle = bool(saved.get("subtle_preservation", False))
+            if saved_subtle != use_subtle:
+                raise ValueError(
+                    f"saved tuning belongs to subtle_preservation={saved_subtle!r}, not {use_subtle!r}"
+                )
             return receipt
 
         if resolved_provider is None:
-            if budget_ledger is None and budget_usd is None:
+            if budget_ledger is None and budget_usd is None and not use_subtle:
                 judge = JevJudge(root / "jev", body["concept"])
             else:
-                judge = JevJudge(
-                    root / "jev",
-                    body["concept"],
-                    budget_ledger=budget_ledger,
-                    budget_usd=budget_usd,
-                )
+                judge_kwargs = {}
+                if budget_ledger is not None:
+                    judge_kwargs["budget_ledger"] = budget_ledger
+                if budget_usd is not None:
+                    judge_kwargs["budget_usd"] = budget_usd
+                if use_subtle:
+                    judge_kwargs["subtle_preservation"] = True
+                judge = JevJudge(root / "jev", body["concept"], **judge_kwargs)
         else:
-            judge = JevJudge(root / "jev", body["concept"], provider=resolved_provider)
+            if use_subtle:
+                judge = JevJudge(root / "jev", body["concept"], provider=resolved_provider, subtle_preservation=True)
+            else:
+                judge = JevJudge(root / "jev", body["concept"], provider=resolved_provider)
         checks = []
         for key, off, on, preserve, expected in fixtures:
             assessment = judge.observe(off, on, preserve=preserve)
@@ -325,6 +360,7 @@ def tune(
             judge_provider=provider_name,
             judge_model=judge_model,
             judge_id=judge_id,
+            subtle_preservation=use_subtle,
             definition=asdict(source),
             checkpoint=asdict(checkpoint),
             sampler=sampler,
@@ -337,6 +373,9 @@ def tune(
             if resolved_provider is not None and callable(getattr(resolved_provider, "cost_summary", None))
             else None
         )
+        cmd_argv = ["alpha-tune", str(path), "--judge-provider", provider_name]
+        if use_subtle:
+            cmd_argv.append("--subtle-preservation")
         write_psf_receipt(
             root / "psf-receipt.json",
             receipt_from_alpha_tune(
@@ -347,7 +386,7 @@ def tune(
                 judge_id=judge_id,
                 cost=cost_summary,
                 wall_seconds=max(0.0, time.monotonic() - started_monotonic),
-                command_argv=["alpha-tune", str(path), "--judge-provider", provider_name],
+                command_argv=cmd_argv,
             ),
         )
         return receipt
@@ -383,6 +422,12 @@ def add_judge_arguments(parser):
         default=None,
         help="Hard USD spend ceiling when initializing a budget ledger",
     )
+    parser.add_argument(
+        "--subtle-preservation",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="Enable subtle preservation pair checks (subtle identity drift, sign/text mutation, background drift)",
+    )
 
 
 def main(argv=None):
@@ -399,6 +444,7 @@ def main(argv=None):
                 openai_key_file=args.openai_key_file,
                 budget_ledger=args.budget_ledger,
                 budget_usd=args.budget_usd,
+                subtle_preservation=args.subtle_preservation,
             ),
             flush=True,
         )
