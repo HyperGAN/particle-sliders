@@ -177,5 +177,24 @@
     ],
     "reason": "Product specification. The sole addition describes how to store the alpha selected during fitting in a slider artifact, apply it at serving time, and use the calibrated source as the target for distillation.",
     "reviewed_at": "2026-12-11T07:23:12Z"
+  },
+  {
+    "pr": 672,
+    "title": "Teach raw text completions from worked examples",
+    "url": "https://github.com/HyperGAN/particle-sliders/pull/672",
+    "head_sha": "a85fb7f91aa74b7b8058b028fd102e34ead4cc4e",
+    "base_ref": "main",
+    "merge_base": "b3b1e9e88ed25a21aa901de41833e1f3af149931",
+    "changed_files": [
+      "packages/particle-sliders-vibe/README.md",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/text_backend.py",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/text_distill.py",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/text_model.py",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/text_workflow.py",
+      "packages/particle-sliders-vibe/src/particle_sliders_vibe/text_writer.py",
+      "packages/particle-sliders-vibe/tests/test_text_completion.py"
+    ],
+    "reason": "Vibe product implementation. The text backend uses worked examples to teach a writing style, reserves separate prompts for ranking and confirmation, and scores the generated continuation. The seven changed files cover the implementation, its tests and the package README.",
+    "reviewed_at": "2026-12-12T03:23:32Z"
   }
 ]
