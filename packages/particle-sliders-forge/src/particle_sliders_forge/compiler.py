@@ -104,6 +104,11 @@ def load_repo_evidence(repo_root: str | Path) -> dict[str, Any]:
         pid = str(doc.get("proposal_id", path.stem))
         proposals[pid] = (path, doc)
 
+    publications: dict[str, tuple[Path, dict[str, Any]]] = {}
+    for path in _collect_json_files(root / "research" / "evidence" / "publications"):
+        doc = load_json_strict(path)
+        publications[path.stem] = (path, doc)
+
     return {
         "root": root,
         "theories": theories,
@@ -114,6 +119,7 @@ def load_repo_evidence(repo_root: str | Path) -> dict[str, Any]:
         "readouts": readouts,
         "studies": studies,
         "proposals": proposals,
+        "publications": publications,
         "engine_release": _load_engine_release_digest(root),
     }
 
@@ -190,6 +196,7 @@ def validate_repo(
     readouts = data["readouts"]
     studies = data["studies"]
     proposals = data["proposals"]
+    publications = data.get("publications", {})
 
     errors.extend(check_crosswalk(theories, capabilities, probes.probes.values()))
     verified_pairs, w_errors, w_warnings = verify_probe_witnesses(
@@ -269,6 +276,11 @@ def validate_repo(
         if doc.get("capability_id") not in capabilities.capabilities:
             errors.append(f"{rel}: unknown capability_id {doc.get('capability_id')!r}")
 
+    for _, (path, doc) in sorted(publications.items()):
+        rel = path.relative_to(root).as_posix()
+        for err in validate_document(doc, expected_schema="psf-publication-v1"):
+            errors.append(f"{rel}: {err}")
+
     # Verify defaults.json readout FKs (single-ingestion invariant!)
     for mod, entry in sorted(defaults.get("modality_defaults", {}).items()):
         if isinstance(entry, dict) and entry.get("readout_id"):
@@ -303,6 +315,7 @@ def validate_repo(
             "readouts": len(readouts),
             "studies": len(studies),
             "proposals": len(proposals),
+            "publications": len(publications),
         },
         "active_suite_blind_spot_count": coverage["active_suite_blind_spot_count"],
     }

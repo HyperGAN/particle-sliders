@@ -1,4 +1,4 @@
-"""End-to-end CLI tests covering all 19 top-level commands."""
+"""End-to-end CLI tests covering all 20 top-level commands."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ def _run_cli(argv: list[str], capsys) -> tuple[int, dict]:
     return rc, json.loads(out)
 
 
-def test_all_19_cli_commands_registered() -> None:
+def test_all_20_cli_commands_registered() -> None:
     expected = {
         "recall",
         "board",
@@ -37,9 +37,10 @@ def test_all_19_cli_commands_registered() -> None:
         "compile",
         "artifacts",
         "intake",
+        "publish",
     }
     assert set(COMMAND_HANDLERS) == expected
-    assert len(COMMAND_HANDLERS) == 19
+    assert len(COMMAND_HANDLERS) == 20
 
 
 def test_cli_end_to_end_workflow(temp_forge_repo: Path, tmp_path: Path, capsys) -> None:
@@ -203,3 +204,13 @@ def test_cli_end_to_end_workflow(temp_forge_repo: Path, tmp_path: Path, capsys) 
 
     rc, data = _run_cli(["--repo-root", rr, "intake", "check", "--target", "develop"], capsys)
     assert rc == 0 and data["ok"] is True
+
+    # 20: Publish --dry-run (pure offline staging)
+    pub_stage = tmp_path / "hf_stage"
+    rc, pub_data = _run_cli(
+        ["--repo-root", rr, "publish", "--dry-run", "--staging-dir", str(pub_stage), "--no-include-cas"],
+        capsys,
+    )
+    assert rc == 0 and pub_data["schema"] == "psf-publication-v1" and pub_data["dry_run"] is True
+    assert (pub_stage / "data" / "leaderboard.json").is_file()
+    assert (pub_stage / "README.md").is_file()
