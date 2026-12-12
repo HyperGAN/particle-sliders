@@ -17,7 +17,7 @@ jobs:
     uses: ./.github/workflows/product-suite.yml
     with:
       suite: packages/particle-sliders-core
-      extras: test
+      extras: test,joint2
       editable: "false"
   vibe:
     uses: ./.github/workflows/product-suite.yml
@@ -26,6 +26,6 @@ jobs:
       extras: test
       # Core from this checkout, so Vibe is tested against the core it ships beside.
       packages: >-
-        ../particle-sliders-core torch==2.13.0 safetensors==0.8.0 particlegan==0.17.0
+        ../particle-sliders-core[joint2] torch==2.13.0 safetensors==0.8.0
         accelerate==1.16.0 transformers==5.15.0 pillow numpy
       pytest-args: tests

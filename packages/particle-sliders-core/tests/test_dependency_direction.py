@@ -1,4 +1,4 @@
-"""Enforce product -> slider core -> upstream GAN dependencies without native imports."""
+"""Enforce product → slider core → HyperGAN without product or backend imports."""
 import ast
 from pathlib import Path
 
@@ -50,6 +50,28 @@ def test_core_distribution_does_not_depend_on_products():
     forbidden = ('iris-particle', 'qwen-image-particle', 'krea2-particle',
                  'fibo-particle', 'moss-sliders', 'anima-particle', 'yue2-particle')
     assert not any(any(name in dependency.lower() for name in forbidden) for dependency in dependencies)
-    # The upstream GAN dependency is a floor, not an exact pin: the core runs
-    # against any ParticleGAN release at or above the reviewed baseline.
-    assert any(dependency.lower().startswith('particlegan>=0.17.0') for dependency in dependencies)
+    assert any(dependency.lower().startswith('hypergan[components]') for dependency in dependencies)
+    assert not any(dependency.lower().startswith('particlegan') for dependency in dependencies)
+
+
+def test_core_routes_backend_imports_and_identity_probes_through_hypergan():
+    # Tests may compare directly to upstream reference behavior. The runtime
+    # must also work without any application-level ParticleGAN imports.
+    root = Path(particle_sliders.__file__).parent
+    for path in root.rglob('*.py'):
+        for node in ast.walk(ast.parse(path.read_text())):
+            if isinstance(node, ast.Import):
+                modules = [alias.name for alias in node.names]
+            elif isinstance(node, ast.ImportFrom):
+                modules = [node.module or '']
+            elif isinstance(node, ast.Call) and node.args:
+                name = getattr(node.func, 'id', None) or getattr(node.func, 'attr', None)
+                if name not in ('import_module', '__import__', 'version', 'distribution'):
+                    continue
+                value = node.args[0]
+                if not isinstance(value, ast.Constant) or not isinstance(value.value, str):
+                    continue
+                modules = [value.value]
+            else:
+                continue
+            assert all(module.split('.')[0] != 'particlegan' for module in modules), (path, node.lineno)

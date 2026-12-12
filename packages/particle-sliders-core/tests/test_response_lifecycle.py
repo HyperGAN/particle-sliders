@@ -223,7 +223,7 @@ def test_response_native_only_fresh_process_without_training_data(tmp_path, vect
     (dist / 'entry_points.txt').write_text(
         '[particle_sliders.response_backends]\nvector-fixture=vector_fixture:TRAINING\n'
         '[particle_sliders.inference_backends]\nvector-fixture=vector_fixture:INFERENCE\n')
-    import particle_sliders, particlegan
+    import hypergan, particle_sliders, particlegan
     code = '''
 import sys, json
 from pathlib import Path
@@ -249,7 +249,7 @@ for selection in ('raw',):
 assert not torch.cuda.is_initialized()
 print('fresh native-only vector raw response passed')
 '''
-    paths = [str(installed), str(Path(particle_sliders.__file__).parent.parent), str(Path(particlegan.__file__).parent.parent)]
+    paths = [str(installed), *(str(Path(m.__file__).parent.parent) for m in (particle_sliders, hypergan, particlegan))]
     env = dict(os.environ, CUDA_VISIBLE_DEVICES='', HF_HUB_OFFLINE='1', OMP_NUM_THREADS='1', MKL_NUM_THREADS='1', PYTHONPATH='')
     result = subprocess.run([sys.executable, '-I', '-c', code, json.dumps(paths), str(tmp_path)],
         cwd=tmp_path, env=env, text=True, capture_output=True, timeout=30)

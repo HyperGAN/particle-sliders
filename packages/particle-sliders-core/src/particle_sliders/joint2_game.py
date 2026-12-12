@@ -1,11 +1,11 @@
 """The stock ParticleGAN game for the ``particle-joint2-r16-v1`` native profile."""
 from collections.abc import Mapping
 from hashlib import sha256
-from importlib.metadata import version
 from pathlib import Path
 
 import torch
 from torch import nn
+from hypergan import backend as training_backend
 
 from .joint2 import (
     PARTICLES, PARTICLE_DIM, PG_SOURCE_PROFILE, PG_VERSION, PRESET, RESPONSE_SCALE,
@@ -27,7 +27,7 @@ class Joint2Game(ConditionalParticleGAN):
     def __init__(self, backend, prepared_rows, critic, *, particles, response_domain="continuous_field",
                  response_scale=RESPONSE_SCALE, sigma=SIGMA, preset=PRESET,
                  pg_source_profile=PG_SOURCE_PROFILE, penalty_input_domain=None, **options):
-        installed = version("particlegan")
+        installed = training_backend.version()
         if installed != PG_VERSION:
             raise ValueError(f"particle-joint2-r16-v1 requires ParticleGAN {PG_VERSION}, found {installed}")
         if (preset, sigma, response_scale, pg_source_profile) != (PRESET, SIGMA, RESPONSE_SCALE, PG_SOURCE_PROFILE):
