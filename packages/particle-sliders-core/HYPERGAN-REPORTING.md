@@ -1,7 +1,7 @@
 # HyperGAN develop reporting
 
 The optional reporter uses the actual observation implementation from HyperGAN
-develop commit `5f368a3770cf5bdae0448995c9f76e29af8049f7`. It verifies the full Python
+develop commit `ea6e227fbe63b26b0129390d2589ea6ab1316ee7`. It verifies the full Python
 source digest before importing `ObservationIO`, `Throughput`, the event reader,
 and the canonical summary writer. It runs separately with CUDA hidden and never
 imports Torch or the model. Training code, weights, checkpoints and native logs
@@ -16,13 +16,15 @@ Configure the host once with JSON at
   "kind": "hypergan-develop",
   "runtime_python": "/path/to/reporting-environment/bin/python",
   "runtime_path": "/path/to/pinned/parent-of-hypergan-package",
-  "runtime_commit": "5f368a3770cf5bdae0448995c9f76e29af8049f7",
-  "runtime_sha256": "9c725516409bfbb80f9740c65a435c0b7219be55d0ca88e2c777dc76aea2cb1e"
+  "runtime_commit": "ea6e227fbe63b26b0129390d2589ea6ab1316ee7",
+  "runtime_sha256": "113c8e4adbecc7514a91908119999033da29db6d4be519e536c68d06fb88e6d3"
 }
 ```
 
 The reporting environment needs that exact HyperGAN source and its `foldlitedb`
-dependency. It does not need the product's training environment. The shared CLI
+dependency (`>=0.6.0,<0.7`). Use the checkout’s `src/` directory as
+`runtime_path`. Keep previous runtimes and reporting configs with their
+original core checkout for historical replay. The shared CLI
 checks reporting before launching the model and waits for the reporter's `ready`
 receipt. Configuration precedence is explicit `--reporting-config FILE`, the
 request envelope, the product profile, then the host setting. `--no-reporting`
@@ -35,8 +37,8 @@ CUDA_VISIBLE_DEVICES='' /path/to/reporting-environment/bin/python \
   /path/to/particle_sliders/execution/reporting.py \
   --run /path/to/controller-output --follow \
   --runtime-path /path/to/pinned/parent-of-hypergan-package \
-  --runtime-commit 5f368a3770cf5bdae0448995c9f76e29af8049f7 \
-  --runtime-sha256 9c725516409bfbb80f9740c65a435c0b7219be55d0ca88e2c777dc76aea2cb1e
+  --runtime-commit ea6e227fbe63b26b0129390d2589ea6ab1316ee7 \
+  --runtime-sha256 113c8e4adbecc7514a91908119999033da29db6d4be519e536c68d06fb88e6d3
 ```
 
 Add `--check` instead of `--follow` to validate the reporter without an existing
