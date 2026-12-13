@@ -19,6 +19,7 @@ from particle_sliders_vibe.music_workflow import (
     LEGACY_BRIEF,
     MusicVibeRun,
     final_checkpoint,
+    listening_review,
     pin,
     select_music_strength,
 )
@@ -456,8 +457,25 @@ def test_native_music_cli_takes_one_vibe_and_the_local_checkpoint(tmp_path, monk
     assert calls == [(model, {location: str(tmp_path)}, tmp_path, "big drums")] * 2
 
 
-@pytest.mark.parametrize(("improved", "fresh_gain"), [(True, None), (False, 0), (True, -0.05)])
-def test_playback_uses_the_calibrated_serving_copy_once(tmp_path, improved, fresh_gain):
+def test_listening_warnings_must_match_complete_scores():
+    off = dict(effect=0.25, broken=0.1, words_changed=0.2)
+    on = dict(effect=0.75, broken=0.2, words_changed=0.4)
+    pair = dict(off_reading=dict(scores=off), on_reading=dict(scores=on))
+    trial = dict(mean_gain=0.5, intact=False, pairs=[pair, pair])
+    assert listening_review(trial) == [dict(off=off, on=on)] * 2
+    for invalid in (dict(trial, mean_gain=-0.25), dict(trial, intact=True), dict(trial, pairs=[])):
+        with pytest.raises(ValueError):
+            listening_review(invalid)
+    for bad in (None, False, -1, 1.1, float("inf"), float("nan")):
+        with pytest.raises(ValueError):
+            listening_review(dict(trial, pairs=[pair, dict(pair, on_reading=dict(scores=dict(on, effect=bad)))]))
+
+
+@pytest.mark.parametrize(("improved", "fresh_gain", "warning"), [
+    (True, None, None), (False, 0, None), (True, -0.05, None),
+    (True, None, "words_changed"), (True, None, "broken"),
+])
+def test_playback_uses_the_calibrated_serving_copy_once(tmp_path, improved, fresh_gain, warning):
     from particle_sliders.calibration import load_calibration
 
     class Native(Host):
@@ -488,16 +506,40 @@ def test_playback_uses_the_calibrated_serving_copy_once(tmp_path, improved, fres
                 strength = read_json((self.root / ref["path"]).with_name("receipt.json"))["settings"]["strength"]
                 effect = 0.25 + (fresh_gain if strength else 0)
                 reading = dict(reading, scores=dict(reading["scores"], effect=effect))
+            if warning and case["id"].startswith("confirmation-"):
+                settings = read_json((self.root / ref["path"]).with_name("receipt.json"))["settings"]
+                if settings["strength"] and (warning == "broken" or case["id"] == "confirmation-002"):
+                    reading = dict(reading, scores=dict(reading["scores"], **{warning: 0.4}))
             return pcm, reading
 
     host = Native(fixtures(tmp_path))
     run = Run(tmp_path / "music", host, "drum break", seed=1, steps=4,
               teachers=2, seconds=3, panel_size=2, request=typed_request)
+    if warning:
+        with pytest.raises(RuntimeError, match="held-out"):
+            run.fit_and_qualify(4)
+        original = {p: file_digest(p) for p in run.root.rglob("*") if p.is_file()}
+        prior = host.identity
+        host.identity = dict(prior, loader="advisory")
+        run = Run(run.root, host, "drum break", seed=1, steps=4, teachers=2, seconds=3,
+                  panel_size=2, advisory_final=True, request=lambda *_: pytest.fail("Repeated a paid call"))
+        with pytest.raises(ValueError, match="different evidence"):
+            run.fit_and_qualify(4)
+        host.previous_identity = prior
     result = run.fit_and_qualify(4)
     assert result["raw"]["step"] == 4
     adapter = run.root / result["adapter"]["path"]
     assert adapter.read_bytes().endswith(b"weights")
     assert load_calibration(adapter).alpha == (0.5 if improved else 0.25)
+    if warning:
+        assert all(file_digest(path) == sha for path, sha in original.items())
+        assert read_json(run.root / "loader-transition.json") == dict(
+            original=digest(prior), current=digest(host.identity))
+        assert result["model"] == host.identity
+        detail = load_calibration(adapter).detail
+        assert detail["confirmation"] == ("mixed" if warning == "words_changed" else "failed")
+        assert detail["listening_review"][1]["on"][warning] == 0.4
+        assert "Listen to song 2" in (run.root / "leaderboard.md").read_text()
     if not improved:
         assert result["development_gain"] == 0
     if fresh_gain is not None:
