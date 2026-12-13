@@ -106,13 +106,18 @@ The native replay checks that exact file and strength against the selected
 checkpoint before release. `leaderboard.md` links the matched samples, and `outcome.json` binds them
 to the artifact. Zero and negative gains remain visible on both panels and
 do not prevent publication. The confirmation status checks audio integrity.
-Read the signed gains and listen to the pairs to assess the effect. Missing
-measurements, damaged held-out audio and replay mismatches still block release.
+Read the signed gains and listen to the pairs to assess the effect. The CLI
+requires intact held-out audio. With `advisory_final=True`, Studio also keeps
+a complete scored panel that flags changed lyrics or degraded audio. Missing
+required measurements or a mismatched replay still block release.
 [Shared vibe protocol](../../docs/vibe.md)
 
 Rerun the same command and output directory to reuse its writer, render and
 judgment receipts and resume the last FULL checkpoint. An explicit provider
-failure can be retried with the same request ID. An interrupted provider call
+failure can be retried with the same request ID. A failed HTTP 200 music
+receipt only permits this when the transport recorded a confirmed temporary
+service error without an answer. Older failed HTTP 200 receipts could be
+refusals and remain blocked. An interrupted provider call
 with an unknown outcome stays pending until reconciled. After reconciling it,
 pass `--retry-pending`. To extend collection, increase `--max-attempts` with the
 other settings fixed.
