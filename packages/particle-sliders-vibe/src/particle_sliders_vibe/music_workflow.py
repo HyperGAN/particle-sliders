@@ -23,7 +23,9 @@ from . import (
 from .music_judge import (
     DEFAULT_SECONDS,
     JUDGE,
+    LEGACY_AUDIO_RUBRIC,
     MAX_SECONDS,
+    MUSIC_ONLY_RUBRIC,
     WRITER,
     MusicJudge,
     ShortAudio,
@@ -227,7 +229,7 @@ def select_music_strength(raw, trials):
     return max(passing, key=lambda t: (t["mean_gain"], -t["strength"]))
 
 
-def listening_review(trial):
+def listening_review(trial, *, audio_rubric=LEGACY_AUDIO_RUBRIC):
     """Retain a complete scored panel, including any negative listening judgments."""
     review = []
     for pair in trial["pairs"]:
@@ -236,31 +238,39 @@ def listening_review(trial):
             if (set(values) != {"effect", "broken", "words_changed"}
                     or not all(type(v) in (float, int) and 0 <= v <= 1 for v in values.values())):
                 raise ValueError("Missing or invalid final listening scores")
-        if not intact(scores["off"]) or scores["off"]["effect"] > NEUTRAL_MAX:
+        if not intact(scores["off"], audio_rubric) or scores["off"]["effect"] > NEUTRAL_MAX:
             raise ValueError("Invalid reference for the final listening panel")
         review.append(scores)
     if (not 2 <= len(review) <= 8
-            or trial["intact"] is not all(intact(p["on"]) for p in review)
+            or trial["intact"] is not all(intact(p["on"], audio_rubric) for p in review)
             or type(trial["mean_gain"]) not in (int, float)
             or trial["mean_gain"] != fmean(p["on"]["effect"] - p["off"]["effect"] for p in review)):
         raise ValueError("Final listening summary disagrees with its scores")
     return review
 
 
-def music_calibration(best, confirmation, trials):
+def music_calibration(best, confirmation, trials, *, audio_rubric=LEGACY_AUDIO_RUBRIC):
     """Calibration fields: the development search's best strength and its held-out confirmation."""
     from particle_sliders.calibration import calibrate, confirmation_status
 
     sweep = sorted([trial["strength"], trial["mean_gain"] if trial["intact"] else None] for trial in trials)
-    extra = {} if confirmation["intact"] else {"listening_review": listening_review(confirmation)}
+    extra = {}
+    if audio_rubric == MUSIC_ONLY_RUBRIC:
+        # Keep every original score, even on a pass, so playback can verify the new policy.
+        extra["audio_rubric"] = audio_rubric
+    if extra or not confirmation["intact"]:
+        extra["listening_review"] = listening_review(confirmation, audio_rubric=audio_rubric)
+    flags = (intact(pair["on_reading"]["scores"], audio_rubric) for pair in confirmation["pairs"])
     return calibrate(best["strength"], method="music-development-search", gain=best["mean_gain"],
                      intact=best["intact"], sweep=sweep,
-                     confirmation=confirmation_status(intact(pair["on_reading"]["scores"]) for pair in confirmation["pairs"]),
+                     confirmation=confirmation_status(flags),
                      confirmation_gain=confirmation["mean_gain"], **extra)
 
 
-def intact(scores):
-    return scores["broken"] <= 0.25 and scores["words_changed"] <= 0.35
+def intact(scores, audio_rubric=LEGACY_AUDIO_RUBRIC):
+    if audio_rubric not in (LEGACY_AUDIO_RUBRIC, MUSIC_ONLY_RUBRIC):
+        raise ValueError("Unknown music listening rubric")
+    return scores["broken"] <= 0.25 and (audio_rubric == MUSIC_ONLY_RUBRIC or scores["words_changed"] <= 0.35)
 
 
 class MusicVibeRun:
@@ -285,7 +295,10 @@ class MusicVibeRun:
         before_replacement=None,
         recover_writer=False,
         advisory_final=False,
+        audio_rubric=LEGACY_AUDIO_RUBRIC,
     ):
+        if audio_rubric not in (LEGACY_AUDIO_RUBRIC, MUSIC_ONLY_RUBRIC):
+            raise ValueError("Unknown music listening rubric")
         if (
             not isinstance(vibe, str)
             or not vibe.strip()
@@ -318,7 +331,7 @@ class MusicVibeRun:
         self.report = progress if progress is not None else lambda *args, **kw: None
         self.spec = {
             "schema": "particle-music-vibe-v1",
-            "audio_rubric": "ordered-audio-json-v1",
+            "audio_rubric": audio_rubric,
             "product": host.identity,
             "vibe": self.vibe,
             "seed": seed,
@@ -452,16 +465,24 @@ class MusicVibeRun:
         admission = TeacherAdmission(self.spec["minimum"])
         attempts, admitted, seen = [], {}, []
         goal = self.spec["teachers"]
+        rubric = self.spec["audio_rubric"]
+
+        def feedback_scores(reading):
+            scores = reading["scores"]
+            if rubric == MUSIC_ONLY_RUBRIC:
+                return {key: scores[key] for key in ("effect", "broken")}
+            return scores
+
         for start in range(0, max_attempts, 4):
             # Keep batch boundaries stable when extending a run.
             feedback = [
                 {
                     "baseline_caption": row["case"]["neutral"],
-                    "baseline": row["baseline"]["scores"],
+                    "baseline": feedback_scores(row["baseline"]),
                     "treatments": [
                         {
                             "caption": item["caption"],
-                            "scores": item["reading"]["scores"],
+                            "scores": feedback_scores(item["reading"]),
                         }
                         for item in row["treatments"]
                     ],
@@ -480,12 +501,12 @@ class MusicVibeRun:
                     "treatments": [],
                 }
                 attempts.append(attempt)
-                if intact(off_scores) and off_scores["effect"] <= NEUTRAL_MAX:
+                if intact(off_scores, rubric) and off_scores["effect"] <= NEUTRAL_MAX:
                     for caption in case["treatments"]:
                         positive = self.render(case, caption)
                         on, reading = self.read_clip(case, positive)
                         if (
-                            intact(reading["scores"])
+                            intact(reading["scores"], rubric)
                             and reading["scores"]["effect"] > off_scores["effect"]
                         ):
                             match = self.judge.pair(
@@ -575,7 +596,7 @@ class MusicVibeRun:
         for case in bank:
             ref = self.render(case, case["neutral"], raw=raw)
             _, reading = self.read_clip(case, ref)
-            if intact(reading["scores"]) and reading["scores"]["effect"] <= NEUTRAL_MAX:
+            if intact(reading["scores"], self.spec["audio_rubric"]) and reading["scores"]["effect"] <= NEUTRAL_MAX:
                 rows.append({"case": case, "audio": ref, "reading": reading})
                 if len(rows) == self.spec["panel_size"]:
                     return rows
@@ -617,7 +638,7 @@ class MusicVibeRun:
                 else None
             )
             passed = gain is not None and all(
-                intact(p["on_reading"]["scores"]) for p in pairs
+                intact(p["on_reading"]["scores"], self.spec["audio_rubric"]) for p in pairs
             )
             trials.append(
                 {
@@ -658,12 +679,13 @@ class MusicVibeRun:
             spec_path = self.root / "spec.json"
             if spec_path.is_file():
                 saved = read_json(spec_path)
-                previous = getattr(self.host, "previous_identity", None)
-                if (self.advisory_final and previous is not None
-                        and digest(saved["product"]) == digest(previous)):
-                    # The product recognizes one specific loader-only upgrade.
-                    # Paid request keys remain bound to the original full spec.
-                    self.spec["product"] = previous
+                if self.advisory_final and self.spec["audio_rubric"] == LEGACY_AUDIO_RUBRIC:
+                    # Only product-pinned loader revisions may reuse the original paid keys.
+                    prior = getattr(self.host, "previous_identities", (getattr(self.host, "previous_identity", None),))
+                    for previous in prior:
+                        if previous is not None and digest(saved["product"]) == digest(previous):
+                            self.spec["product"] = previous
+                            break
                 if saved.get("writer_brief_sha256") == digest(LEGACY_BRIEF):
                     self.writer_brief = LEGACY_BRIEF
                     self.spec["writer_brief_sha256"] = digest(self.writer_brief)
@@ -686,7 +708,8 @@ class MusicVibeRun:
                 before_replacement=self.before_replacement,
             )
             self.judge = MusicJudge(
-                self.root, self.vibe, self.spec["judge"], self.call, self.request
+                self.root, self.vibe, self.spec["judge"], self.call, self.request,
+                audio_rubric=self.spec["audio_rubric"],
             )
             self.report("setup", "Checking the audio judge")
             self.bound_write("judge-calibration.json", self.judge.calibrate())
@@ -742,10 +765,10 @@ class MusicVibeRun:
             result = self.panel(raw, (reservation["strength"],), confirmation)[0]
             self.bound_write("confirmation.json", result)
             if self.advisory_final:
-                listening_review(result)
+                listening_review(result, audio_rubric=self.spec["audio_rubric"])
             elif not measured_music_trial(result):
                 raise RuntimeError("The held-out music samples are damaged or unscored")
-            fields = music_calibration(best, result, trials)
+            fields = music_calibration(best, result, trials, audio_rubric=self.spec["audio_rubric"])
             # Run the exact deliverable through the native sampler at its public
             # strength. A missing or twice-applied dose must fail before release.
             serving = self.serving_copy(raw, fields) if self.host.identity.get("native_export") else None
@@ -831,7 +854,10 @@ class MusicVibeRun:
             )
         for i, pair in enumerate(outcome["samples"], 1):
             scores = pair["on_reading"]["scores"]
-            if not intact(scores):
+            if self.spec["audio_rubric"] == MUSIC_ONLY_RUBRIC:
+                if not intact(scores, MUSIC_ONLY_RUBRIC):
+                    rows.append(f"\nListen to song {i}. The judge scored audio defects {scores['broken']:.2f}.")
+            elif not intact(scores):
                 rows.append(
                     f"\nListen to song {i}. The judge scored changed words {scores['words_changed']:.2f} "
                     f"and audio defects {scores['broken']:.2f}."
