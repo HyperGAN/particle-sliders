@@ -67,11 +67,7 @@ def freeze_targets(root, run, profile=None):
 
 
 def write_candidate(run, path, model, *, metadata=None):
-    """Snapshot a joint2 checkpoint for listening, before any serving dose exists.
-
-    The core's final-only writer deliberately rejects intermediate checkpoints.
-    Keep the same native schema and record the actual update selected by the ear.
-    """
+    """Snapshot an uncalibrated joint2 checkpoint alongside its recovery state."""
     from particle_sliders import joint2, joint2_audio
     from particle_sliders.joint2_game import Joint2Game
     from safetensors.torch import save_file
