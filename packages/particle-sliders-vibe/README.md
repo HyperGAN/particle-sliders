@@ -195,8 +195,12 @@ fresh fit.
 The run directory contains the teacher verdicts, frozen targets, RAW weights,
 strength leaderboard and matched calibration replies. Calibration compares
 constant, early and late token schedules on a separate panel, with adaptive strength selection for each schedule. The numeric
-strength and schedule travel in the exported adapter. The trainer selects a strength with intact replies and positive style gain on the calibration panel, then checks exact token replay after reloading the export.
-`result.json` records the measured effect of a qualified slider.
+strength and schedule travel in the exported adapter. By default the trainer
+requires intact replies and positive style gain on the calibration panel.
+With `text_workflow.train_vibe(..., advisory_final=True)`, Studio can keep
+the best intact setting when the measured gain is flat or negative.
+Both modes require exact token replay after reloading the export.
+`result.json` and the adapter calibration record the signed gain.
 
 After qualification, text training also fits a regular LoRA to the native
 ParticleGAN activations. The `distillation` directory contains the PEFT

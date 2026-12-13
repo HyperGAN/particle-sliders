@@ -674,9 +674,17 @@ def load_frozen(source, root, identity, vibe, *, matches_frozen_identity=None):
     return pairs, rows
 
 
+def _check_text_winner(winner, advisory_final):
+    gain = winner["gain"]
+    if winner["intact"] is not True or type(gain) not in (float, int) or not -1 <= gain <= 1:
+        raise ValueError("Expected a measured strength with intact replies")
+    if not advisory_final and gain <= 0:
+        raise ValueError("No measured strength produced intact replies with positive vibe gain")
+
+
 def tune_text_strength(
     host, judge, root, raw, updates, off, progress, *, prompts=RANK, profiles=("constant",),
-    evidence=None, fit_sha256=None,
+    evidence=None, fit_sha256=None, advisory_final=False,
 ):
     """Tune each supported schedule against the same controls on the final RAW."""
     from particle_sliders.scalar_search import search_constant, verify_search
@@ -714,6 +722,7 @@ def tune_text_strength(
         )
         if recorded != winner:
             raise ValueError("Saved text ranking differs from its original replies and readings")
+        _check_text_winner(winner, advisory_final)
         return config, winner
     probes, traces = {}, {}
     winners = []
@@ -732,11 +741,11 @@ def tune_text_strength(
         if measured:
             alpha, gain = max(measured, key=lambda point: (point[1], -point[0]))
             verify_search(trace, alpha)
-            if gain > 0:
-                winners.append(probes[profile, alpha])
+            winners.append(probes[profile, alpha])
     if not winners:
-        raise ValueError("No measured strength produced intact replies with positive vibe gain")
+        raise ValueError("No measured strength produced intact replies")
     winner = max(winners, key=lambda row: (row["gain"], -row["alpha"]))
+    _check_text_winner(winner, advisory_final)
     write_json(
         reservation,
         dict(fit_sha256=fit_sha256, raw_sha256=raw_sha256, alpha=winner["alpha"], schedule=winner["schedule"],
@@ -814,7 +823,7 @@ def stage_completed_fit(source, root, vibe, binding, plan, *, matches_frozen_ide
         write_json(root / "fit-complete.json", record)
 
 
-def publish_text_fit(root, publication, fit_sha256, *, report=None):
+def publish_text_fit(root, publication, fit_sha256, *, report=None, advisory_final=False):
     output = root / "slider.safetensors"
     candidate = root / "slider.partial.safetensors"
     result = root / "result.json"
@@ -825,6 +834,8 @@ def publish_text_fit(root, publication, fit_sha256, *, report=None):
     else:
         record = dict(fit_sha256=fit_sha256, adapter_sha256=file_digest(candidate), report=report)
         write_json(publication, record)
+    if "ranking" in record["report"]:
+        _check_text_winner(record["report"]["ranking"], advisory_final)
     if "confirmation" in record["report"] and read_json(root / "confirmation.json") != record["report"]["confirmation"]:
         raise ValueError("Saved text confirmation differs from the verified publication")
     target = output if output.is_file() else candidate
@@ -850,7 +861,7 @@ def text_calibration(winner, probes):
                      schedule=winner["schedule"])
 
 
-def finish_text_fit(host, vibe, root, binding, plan, progress, provider):
+def finish_text_fit(host, vibe, root, binding, plan, progress, provider, *, advisory_final=False):
     with (root / "fit-complete.json").open("rb") as lease:
         fcntl.flock(lease, fcntl.LOCK_EX)
         record = load_completed_fit(root, vibe, binding, plan,
@@ -859,7 +870,7 @@ def finish_text_fit(host, vibe, root, binding, plan, progress, provider):
         fit_sha256 = digest(record)
         publication = root / "publication.json"
         if publication.is_file():
-            return publish_text_fit(root, publication, fit_sha256)
+            return publish_text_fit(root, publication, fit_sha256, advisory_final=advisory_final)
 
         judge = TextJudge(root, vibe, provider) if provider is not None else TextJudge(root, vibe)
         evidence = root / "qualification" / fit_sha256
@@ -870,7 +881,8 @@ def finish_text_fit(host, vibe, root, binding, plan, progress, provider):
         )
         config, winner = tune_text_strength(
             host, judge, root, raw, record["fit"]["updates"], controls, progress,
-            prompts=rank_prompts, profiles=tuple(plan["gains"]), evidence=evidence / "ranking" / "on", fit_sha256=fit_sha256,
+            prompts=rank_prompts, profiles=tuple(plan["gains"]), evidence=evidence / "ranking" / "on",
+            fit_sha256=fit_sha256, advisory_final=advisory_final,
         )
         if config != record["fit"]:
             raise ValueError("Final RAW metadata differs from the committed text fit")
@@ -898,7 +910,7 @@ def finish_text_fit(host, vibe, root, binding, plan, progress, provider):
             ranking=winner,
             replay_tokens=replay["tokens"],
         )
-        return publish_text_fit(root, publication, fit_sha256, report=report)
+        return publish_text_fit(root, publication, fit_sha256, report=report, advisory_final=advisory_final)
 
 
 def train_vibe(
@@ -920,6 +932,7 @@ def train_vibe(
     resume_fit=False,
     fit_source=None,
     formulation=PROFILE,
+    advisory_final=False,
 ):
     root = Path(root)
     binding = teacher_search_binding(host, vibe, provider)
@@ -937,7 +950,7 @@ def train_vibe(
                                 matches_frozen_identity=getattr(host, "matches_frozen_identity", None))
         elif not (root / "fit-complete.json").is_file():
             raise ValueError("This text run has no committed fit receipt to resume")
-        return finish_text_fit(host, vibe, root, binding, plan, progress, provider)
+        return finish_text_fit(host, vibe, root, binding, plan, progress, provider, advisory_final=advisory_final)
     model = host.identity["model"]
     steps = text_recipe(model).steps if steps is None else steps
     saved_search = None
@@ -1019,4 +1032,4 @@ def train_vibe(
              fit=config, raw_sha256=file_digest(path), source=fit_inputs(root),
              teachers=len(pairs), frozen_rows=len(rows)),
     )
-    return finish_text_fit(host, vibe, root, binding, plan, progress, provider)
+    return finish_text_fit(host, vibe, root, binding, plan, progress, provider, advisory_final=advisory_final)
