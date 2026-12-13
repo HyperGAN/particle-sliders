@@ -9,6 +9,7 @@ from statistics import fmean
 from tempfile import TemporaryDirectory
 
 from . import (
+    ProposalLimit,
     _call,
     _request_scope,
     collection_lock,
@@ -64,6 +65,7 @@ BRIEF = LEGACY_BRIEF.replace(
 )
 STRENGTHS = (0.25, 0.5, 0.75, 1.0)
 NEUTRAL_MAX = 0.35
+WRITER_PROPOSALS = 3
 
 
 def lyric_key(lyrics):
@@ -113,6 +115,71 @@ def authored_scenes(body, ids, seen, split):
         ) or len({c.strip().casefold() for c in captions}) != len(captions):
             raise ValueError("Use short, distinct music captions")
     return rows
+
+
+def _unique_object(pairs):
+    if len(dict(pairs)) != len(pairs):
+        raise ValueError("Duplicate key in saved scene")
+    return dict(pairs)
+
+
+def _complete_writer_objects(result):
+    """Accept only the observed stray word after a complete final scene."""
+    choices = result.get("choices")
+    if not isinstance(choices, list) or len(choices) != 1 or result.get("error"):
+        raise ValueError("Ambiguous writer answer")
+    choice = choices[0]
+    message = choice["message"]
+    if choice.get("finish_reason") != "stop" or message.get("refusal"):
+        raise ValueError("Incomplete writer answer")
+    # Never edit an object, infer a missing field, or balance a truncated
+    # string. Both the final scene and the outer object must be closed.
+    match = re.fullmatch(
+        r'(\s*\{\s*"scenes"\s*:\s*\[.*\})\s+collaboration\s*\]?\s*\}\s*',
+        message["content"],
+        flags=re.DOTALL,
+    )
+    if not match:
+        raise ValueError("Unrecognized writer suffix")
+    content = match[1] + "]}"
+    if set(json.loads(content, object_pairs_hook=_unique_object)) != {"scenes"}:
+        raise ValueError("Unexpected fields in writer answer")
+    return {"choices": [{"message": {"content": content}}]}
+
+
+def recover_writer_batch(root, scope, binding, validate):
+    """Read a spent teacher batch offline. The original paid receipts are immutable."""
+    if binding["split"] != "teachers" or len(binding["ids"]) != 4:
+        raise ValueError("Expected one complete teacher batch")
+    receipts = []
+    for attempt in range(WRITER_PROPOSALS):
+        inputs = dict(binding, proposal_attempt=attempt) if attempt else binding
+        key = digest(dict(kind="write", inputs=inputs))
+        path = root / "calls" / (key + ".json")
+        item = read_json(path)
+        if (item.get("status") != "failed" or item.get("invalid_proposal") is not True
+                or item.get("kind") != "write" or digest(item.get("inputs")) != digest(inputs)
+                or item.get("request_id") != digest(dict(scope=scope, call=key))):
+            raise ValueError("Unverified music writer receipt")
+        receipts.append((path, item))
+    for path, item in receipts:
+        try:
+            body = _complete_writer_objects(item["result"])
+            rows = validate(body)
+        except (ValueError, KeyError, TypeError, AttributeError):
+            continue
+        proof = dict(
+            method="complete-teacher-objects-v1", source=path.name,
+            receipt_sha256=file_digest(path), scenes_sha256=digest(rows),
+        )
+        log = root / "writer-repairs" / (digest(binding) + ".json")
+        if log.exists():
+            if read_json(log) != proof:
+                raise ValueError("Saved writer recovery changed")
+        else:
+            write_json(log, proof)
+        return body
+    raise ProposalLimit("No complete teacher batch in the saved writer replies")
 
 
 def ref_file(root, ref):
@@ -190,6 +257,8 @@ class MusicVibeRun:
         judge=JUDGE,
         progress=None,
         request=nano_request,
+        before_replacement=None,
+        recover_writer=False,
     ):
         if (
             not isinstance(vibe, str)
@@ -214,6 +283,8 @@ class MusicVibeRun:
             )
         self.root, self.host, self.vibe = Path(root).resolve(), host, vibe.strip()
         self.seed, self.request = seed, request
+        self.before_replacement = before_replacement
+        self.recover_writer = recover_writer
         self.requested_seconds = seconds
         self.seconds = DEFAULT_SECONDS if seconds is None else seconds
         self.writer_brief = BRIEF
@@ -316,13 +387,22 @@ class MusicVibeRun:
             return self.request("chat/completions", payload, request_id)
 
         validate = partial(authored_scenes, ids=ids, seen=seen, split=split)
-        for attempt in range(3):
+        for attempt in range(WRITER_PROPOSALS):
             try:
-                body = self.call("write", binding, propose, validate=validate)
+                body = self.call(
+                    "write", binding, propose, validate=validate, proposal_limit=WRITER_PROPOSALS
+                )
+                break
+            except ProposalLimit:
+                if not self.recover_writer or split != "teachers":
+                    raise
+                body = recover_writer_batch(self.root, self.scope, binding, validate)
                 break
             except ValueError:
-                if attempt == 2:
-                    raise
+                if attempt == WRITER_PROPOSALS - 1:
+                    if not self.recover_writer or split != "teachers":
+                        raise
+                    body = recover_writer_batch(self.root, self.scope, binding, validate)
         rows = validate(body)
         return [
             dict(row, seed=self.seed + offset + 3 * index)
@@ -565,7 +645,8 @@ class MusicVibeRun:
             self.bound_write("spec.json", self.spec)
             self.scope = _request_scope(self.root, self.spec)
             self.call = partial(
-                _call, self.root, scope=self.scope, retry_pending=retry_pending
+                _call, self.root, scope=self.scope, retry_pending=retry_pending,
+                before_replacement=self.before_replacement,
             )
             self.judge = MusicJudge(
                 self.root, self.vibe, self.spec["judge"], self.call, self.request

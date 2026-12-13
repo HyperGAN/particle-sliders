@@ -129,9 +129,17 @@ def _record_invalid(path, call, result, error):
     write_json(path, record)
 
 
-def _call(root, kind, inputs, callback, *, scope=None, retry_pending=False, validate=None):
+class ProposalLimit(RuntimeError):
+    """All proposals for this logical input have already been paid for."""
+
+
+def _call(root, kind, inputs, callback, *, scope=None, retry_pending=False, validate=None,
+          proposal_limit=None, before_replacement=None):
     """Commit each call independently; ambiguous paid work never silently replays."""
+    previous_id = None
     for attempt in count():
+        if proposal_limit is not None and attempt >= proposal_limit:
+            raise ProposalLimit(f"All {proposal_limit} {kind} proposals were invalid")
         attempt_inputs = dict(inputs, proposal_attempt=attempt) if attempt else inputs
         call = dict(kind=kind, inputs=attempt_inputs)
         key = digest(call)
@@ -142,6 +150,7 @@ def _call(root, kind, inputs, callback, *, scope=None, retry_pending=False, vali
         record = read_json(path)
         call['request_id'] = record['request_id']
         if validate and record.get('invalid_proposal'):
+            previous_id = record['request_id']
             continue
         if record['status'] == 'done':
             result = record['result']
@@ -151,6 +160,7 @@ def _call(root, kind, inputs, callback, *, scope=None, retry_pending=False, vali
                 except (ValueError, TypeError) as error:
                     # The previous engine could commit an invalid batch as done.
                     _record_invalid(path, call, result, error)
+                    previous_id = record['request_id']
                     continue
             elif isinstance(result, dict) and 'path' in result:
                 if file_digest(result['path']) != result['sha256']:
@@ -159,6 +169,8 @@ def _call(root, kind, inputs, callback, *, scope=None, retry_pending=False, vali
         if record['status'] != 'failed' and not retry_pending:
             raise RuntimeError('unresolved call ' + call['request_id'] + '; reconcile the provider receipt before --retry-pending')
         break
+    if previous_id and before_replacement is not None:
+        before_replacement(kind, attempt, previous_id)
     write_json(path, dict(call, status='pending'))
     try:
         result = callback(call['request_id'])
