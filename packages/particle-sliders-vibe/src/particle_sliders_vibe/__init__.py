@@ -30,6 +30,36 @@ class ProviderRejected(RuntimeError):
         self.provider, self.status = provider, status
 
 
+class ProviderRefused(RuntimeError):
+    """A final music refusal, never an invitation to replace a proposal."""
+    def __init__(self):
+        super().__init__('The music provider declined this request.')
+
+
+def music_refusal(body):
+    choices = body.get('choices') if isinstance(body, dict) else None
+    if not isinstance(choices, list):
+        return False
+    return any(isinstance(choice, dict) and (
+        choice.get('finish_reason') == 'content_filter'
+        or (isinstance(choice.get('message'), dict) and choice['message'].get('refusal'))
+    ) for choice in choices)
+
+
+def refused_music_receipt(record):
+    """Older Studio versions saved refusals as a generic failed HTTP 200."""
+    if record.get('status') == 'refused':
+        return True
+    if record.get('kind') not in ('write', 'listen'):
+        return False
+    if record.get('status') == 'failed' and record.get('http_status') == 200:
+        return True
+    result = record.get('result')
+    if record['kind'] == 'listen' and isinstance(result, dict):
+        result = result.get('body')
+    return music_refusal(result)
+
+
 def canonical(value):
     return json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(',', ':'))
 
@@ -148,6 +178,8 @@ def _call(root, kind, inputs, callback, *, scope=None, retry_pending=False, vali
             call['request_id'] = digest(dict(scope=scope, call=key)) if scope is not None else key
             break
         record = read_json(path)
+        if refused_music_receipt(record):
+            raise ProviderRefused()
         call['request_id'] = record['request_id']
         if validate and record.get('invalid_proposal'):
             previous_id = record['request_id']
@@ -174,6 +206,11 @@ def _call(root, kind, inputs, callback, *, scope=None, retry_pending=False, vali
     write_json(path, dict(call, status='pending'))
     try:
         result = callback(call['request_id'])
+        if kind in ('write', 'listen') and refused_music_receipt(dict(call, result=result)):
+            raise ProviderRefused()
+    except ProviderRefused:
+        write_json(path, dict(call, status='refused', http_status=200))
+        raise
     except ProviderRejected as exc:
         write_json(path, dict(call, status='failed', provider=exc.provider, http_status=exc.status))
         raise

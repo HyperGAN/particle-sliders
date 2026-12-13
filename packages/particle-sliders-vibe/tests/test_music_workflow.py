@@ -11,7 +11,9 @@ from shutil import which
 from typing import ClassVar
 
 import pytest
-from particle_sliders_vibe import ProposalLimit, _call, _request_scope, digest, file_digest, read_json, write_json
+from particle_sliders_vibe import (
+    ProposalLimit, ProviderRefused, _call, _request_scope, digest, file_digest, read_json, write_json,
+)
 from particle_sliders_vibe.music_judge import MusicJudge
 from particle_sliders_vibe.music_workflow import (
     LEGACY_BRIEF,
@@ -189,7 +191,7 @@ def test_recovery_reuses_exhausted_writer_in_receipt_order_with_no_new_charge(tm
 
 @pytest.mark.parametrize("fault", [
     "truncated", "incomplete", "extra", "duplicate", "field", "two tokens", "unknown token",
-    "ambiguous", "refusal", "wrong id", "inside", "length", "reused lyrics",
+    "ambiguous", "wrong id", "inside", "length", "reused lyrics",
 ])
 def test_complete_teacher_objects_are_required_for_local_recovery(tmp_path, fault):
     rows = scene_objects()
@@ -214,8 +216,6 @@ def test_complete_teacher_objects_are_required_for_local_recovery(tmp_path, faul
     reply = invalid_writer(prefix + suffix.get(fault, " collaboration}"), "length" if fault == "length" else "stop")
     if fault == "ambiguous":
         reply["choices"] *= 2
-    if fault == "refusal":
-        reply["choices"][0]["message"]["refusal"] = "declined"
     run = writer_run(tmp_path, lambda *_: reply)
     with pytest.raises(ValueError):
         run.write_cases("teachers", 0, 4, [])
@@ -223,6 +223,57 @@ def test_complete_teacher_objects_are_required_for_local_recovery(tmp_path, faul
     with pytest.raises(ProposalLimit):
         recovered.write_cases("teachers", 0, 4, [])
     assert not (tmp_path / "writer-repairs").exists()
+
+
+@pytest.mark.parametrize("kind", ["write", "listen"])
+@pytest.mark.parametrize("mode", ["content_filter", "refusal", "legacy", "legacy-invalid"])
+def test_refusal_is_final_even_with_retry_pending_and_saved_receipts(tmp_path, kind, mode):
+    requests = []
+    answer = invalid_writer("private provider text", "content_filter" if mode == "content_filter" else "stop")
+    if mode != "content_filter":
+        answer["choices"][0]["message"]["refusal"] = "private reason"
+    result = {"body": answer, "sha256": digest(answer)} if kind == "listen" else answer
+
+    def request(key):
+        requests.append(key)
+        return result
+
+    def forbidden(*args):
+        pytest.fail("a refusal must never be validated or replaced")
+
+    call = partial(_call, tmp_path, kind, {"input": 1}, request, validate=forbidden,
+                   before_replacement=forbidden, proposal_limit=2)
+    with pytest.raises(ProviderRefused):
+        call()
+    receipt, = (tmp_path / "calls").glob("*.json")
+    record = read_json(receipt)
+    assert record["status"] == "refused" and "private" not in receipt.read_text()
+    if mode == "legacy":
+        write_json(receipt, dict(record, status="failed", provider="Music training provider"))
+    if mode == "legacy-invalid":
+        record.pop("http_status")
+        write_json(receipt, dict(record, status="failed", invalid_proposal=True, result=result))
+    before = receipt.read_bytes()
+    for retry in (False, True):
+        with pytest.raises(ProviderRefused):
+            call(retry_pending=retry)
+    assert requests == [record["request_id"]] and receipt.read_bytes() == before
+    assert list((tmp_path / "calls").glob("*.json")) == [receipt]
+
+
+def test_recover_writer_cannot_salvage_an_earlier_reply_after_refusal(tmp_path):
+    keys = []
+
+    def request(route, payload, key):
+        keys.append(key)
+        if len(keys) == 1:
+            return invalid_writer(json.dumps({"scenes": scene_objects()})[:-2] + " collaboration}")
+        return invalid_writer("private", "content_filter")
+
+    for recover in (False, True):
+        with pytest.raises(ProviderRefused):
+            writer_run(tmp_path, request, recover_writer=recover).write_cases("teachers", 0, 4, [])
+    assert len(keys) == 2 and not (tmp_path / "writer-repairs").exists()
 
 
 def test_recovered_judge_has_only_the_unspent_proposal_and_no_writer_repair(tmp_path):

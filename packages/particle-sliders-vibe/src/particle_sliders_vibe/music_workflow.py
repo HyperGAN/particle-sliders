@@ -10,12 +10,14 @@ from tempfile import TemporaryDirectory
 
 from . import (
     ProposalLimit,
+    ProviderRefused,
     _call,
     _request_scope,
     collection_lock,
     digest,
     file_digest,
     read_json,
+    refused_music_receipt,
     write_json,
 )
 from .music_judge import (
@@ -157,6 +159,8 @@ def recover_writer_batch(root, scope, binding, validate):
         key = digest(dict(kind="write", inputs=inputs))
         path = root / "calls" / (key + ".json")
         item = read_json(path)
+        if refused_music_receipt(item):
+            raise ProviderRefused()
         if (item.get("status") != "failed" or item.get("invalid_proposal") is not True
                 or item.get("kind") != "write" or digest(item.get("inputs")) != digest(inputs)
                 or item.get("request_id") != digest(dict(scope=scope, call=key))):
