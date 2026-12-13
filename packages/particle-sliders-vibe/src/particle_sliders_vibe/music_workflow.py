@@ -140,13 +140,19 @@ def final_checkpoint(raws, steps):
     return final[0]
 
 
+def measured_music_trial(trial):
+    """A signed effect is a measurement. Audio integrity decides eligibility."""
+    gain = trial["mean_gain"]
+    return trial["intact"] is True and type(gain) in (float, int) and -1 <= gain <= 1
+
+
 def select_music_strength(raw, trials):
     """Choose a playback alpha from the complete sweep on one final checkpoint."""
     if tuple(t["strength"] for t in trials) != STRENGTHS or any(t["raw"] != raw for t in trials):
         raise ValueError("Expected a full strength search on the final music checkpoint")
-    passing = [t for t in trials if t["intact"] is True and t["mean_gain"] > 0]
+    passing = [t for t in trials if measured_music_trial(t)]
     if not passing:
-        raise RuntimeError("No measured music strength improved the development audio")
+        raise RuntimeError("No intact, measured music strength on the development audio")
     return max(passing, key=lambda t: (t["mean_gain"], -t["strength"]))
 
 
@@ -617,10 +623,8 @@ class MusicVibeRun:
             )
             result = self.panel(raw, (reservation["strength"],), confirmation)[0]
             self.bound_write("confirmation.json", result)
-            if not result["intact"] or result["mean_gain"] <= 0:
-                raise RuntimeError(
-                    "The reserved music slider did not pass held-out confirmation"
-                )
+            if not measured_music_trial(result):
+                raise RuntimeError("The held-out music samples are damaged or unscored")
             fields = music_calibration(best, result, trials)
             # Run the exact deliverable through the native sampler at its public
             # strength. A missing or twice-applied dose must fail before release.
@@ -668,9 +672,7 @@ class MusicVibeRun:
             # Searched serving alpha (particle_sliders.calibration) beside the bound outcome.
             write_json(self.root / "calibration.json", fields)
             self.gallery(outcome, trials)
-            self.report(
-                "confirm", "Confirmed the music slider and verified native replay"
-            )
+            self.report("confirm", f"Verified native replay. Fresh-song gain {result['mean_gain']:+.3f}")
             return outcome
 
     def gallery(self, outcome, trials):
@@ -696,6 +698,8 @@ class MusicVibeRun:
                 "## Held-out samples",
                 "",
                 f"Strength {outcome['strength']:g} · mean gain {outcome['confirmation_gain']:+.3f}",
+                "No measured improvement on fresh songs." if outcome["confirmation_gain"] <= 0
+                else "The judge measured an improvement on fresh songs.",
                 "",
                 "| Case | OFF | ON |",
                 "| --- | --- | --- |",

@@ -90,15 +90,18 @@ recovery. Only the final requested update goes through listening tests.
 
 The trainer compares playback strengths 0.25, 0.5, 0.75 and 1 against the same
 unmodified development songs. Each strength qualifies independently. Among
-intact results with a positive mean gain, the largest gain wins, with ties
+intact, measured results, the largest mean gain wins, with ties
 going to the lower strength. The trainer reserves this setting before
-rendering the confirmation panel. A confirmed result includes the RAW
+rendering the confirmation panel. A finished result includes the RAW
 checkpoint, scalar strength, held-out OFF and ON MP3s, and a byte-verified native
-replay. Use `slider.safetensors` at strength 1 for the confirmed dose.
+replay. Use `slider.safetensors` at strength 1 for the selected dose.
 The native replay checks that exact file and strength against the selected
 checkpoint before release. `leaderboard.md` links the matched samples, and `outcome.json` binds them
-to the artifact. A weak effect, broken sample or missing reading keeps the run
-from producing a confirmed result. [Shared vibe protocol](../../docs/vibe.md)
+to the artifact. Zero and negative gains remain visible on both panels and
+do not prevent publication. The confirmation status checks audio integrity.
+Read the signed gains and listen to the pairs to assess the effect. Missing
+measurements, damaged held-out audio and replay mismatches still block release.
+[Shared vibe protocol](../../docs/vibe.md)
 
 Rerun the same command and output directory to reuse its writer, render and
 judgment receipts and resume the last FULL checkpoint. An explicit provider

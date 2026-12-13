@@ -230,8 +230,14 @@ def test_alpha_search_rejects_damage_and_prefers_the_lower_strength_on_a_tie():
         select_music_strength(raw, trials[1:])
     with pytest.raises(ValueError, match="final music checkpoint"):
         select_music_strength({"step": 400}, trials)
-    with pytest.raises(RuntimeError, match="No measured music strength"):
-        select_music_strength(raw, [dict(t, mean_gain=0) for t in trials])
+    assert select_music_strength(raw, [dict(t, mean_gain=0) for t in trials])["strength"] == 0.25
+    negative = [dict(t, mean_gain=t["mean_gain"] - 0.5) for t in trials]
+    assert select_music_strength(raw, negative)["strength"] == 0.5
+    for invalid in (None, True, float("nan"), -1.01, 1.01):
+        with pytest.raises(RuntimeError, match="No intact, measured"):
+            select_music_strength(raw, [dict(t, mean_gain=invalid) for t in trials])
+    with pytest.raises(RuntimeError, match="No intact, measured"):
+        select_music_strength(raw, [dict(t, intact=False) for t in trials])
 
 
 def test_legacy_run_keeps_its_prompt_binding_and_listening_interval(tmp_path):
@@ -277,7 +283,8 @@ def test_native_music_cli_takes_one_vibe_and_the_local_checkpoint(tmp_path, monk
     assert calls == [(model, {location: str(tmp_path)}, tmp_path, "big drums")] * 2
 
 
-def test_playback_uses_the_calibrated_serving_copy_once(tmp_path):
+@pytest.mark.parametrize(("improved", "fresh_gain"), [(True, None), (False, 0), (True, -0.05)])
+def test_playback_uses_the_calibrated_serving_copy_once(tmp_path, improved, fresh_gain):
     from particle_sliders.calibration import load_calibration
 
     class Native(Host):
@@ -296,16 +303,34 @@ def test_playback_uses_the_calibrated_serving_copy_once(tmp_path):
             if settings.get("published"):
                 assert settings["strength"] == 1 and settings["replay"]
                 settings = dict(settings, strength=load_calibration(artifact).dose(settings["strength"]))
-            return super().render(settings, path, artifact)
+            history = super().render(settings, path, artifact)
+            if artifact and not improved:
+                path.write_bytes(self.clips["off"])
+            return history
+
+    class Run(MusicVibeRun):
+        def read_clip(self, case, ref):
+            pcm, reading = super().read_clip(case, ref)
+            if fresh_gain is not None and case["id"].startswith("confirmation-"):
+                strength = read_json((self.root / ref["path"]).with_name("receipt.json"))["settings"]["strength"]
+                effect = 0.25 + (fresh_gain if strength else 0)
+                reading = dict(reading, scores=dict(reading["scores"], effect=effect))
+            return pcm, reading
 
     host = Native(fixtures(tmp_path))
-    run = MusicVibeRun(tmp_path / "music", host, "drum break", seed=1, steps=4,
-                       teachers=2, seconds=3, panel_size=2, request=typed_request)
+    run = Run(tmp_path / "music", host, "drum break", seed=1, steps=4,
+              teachers=2, seconds=3, panel_size=2, request=typed_request)
     result = run.fit_and_qualify(4)
     assert result["raw"]["step"] == 4
     adapter = run.root / result["adapter"]["path"]
     assert adapter.read_bytes().endswith(b"weights")
-    assert load_calibration(adapter).alpha == 0.5
+    assert load_calibration(adapter).alpha == (0.5 if improved else 0.25)
+    if not improved:
+        assert result["development_gain"] == 0
+    if fresh_gain is not None:
+        assert result["confirmation_gain"] == pytest.approx(fresh_gain)
+        assert load_calibration(adapter).detail["confirmation_gain"] == result["confirmation_gain"]
+        assert "No measured improvement" in (run.root / "leaderboard.md").read_text()
     assert result["replay"]["sha256"] == result["samples"][0]["on"]["sha256"]
     assert run.fit_and_qualify(4) == result
     adapter.write_bytes(b"altered")
