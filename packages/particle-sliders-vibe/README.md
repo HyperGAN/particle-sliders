@@ -43,12 +43,19 @@ After 448 updates it calibrates the final RAW against matched, vibe-neutral base
 Image hosts with `training_formulation="anima-2b-v2"` supply native cycle28
 branches and a paired critic. The engine reads each target and neutral together
 from the frozen rows. Resuming a fit uses its saved formulation.
-Publication requires positive gain and intact structure on separate ranking and confirmation
-panels. The run saves `qualification-selection.json` with its RAW and selected
+By default, publication requires positive gain and intact structure on separate ranking
+and confirmation panels. The run saves `qualification-selection.json` with its RAW and selected
 strength before held-out evaluation. Each panel reserves its ordered scenes, effective
 seeds and OFF renders before generating ON. The panel receipt names pending readings
 and fully measured inconclusive cases. A retry fills in pending readings on the same
 renders and reuses completed ones. Use `--measure` to print the qualification summary.
+Studio can opt into `image_workflow.evaluate(..., advisory_final=True)`. It keeps
+the best measured, structurally intact strength even when the gain is flat or
+negative. The result and `slider/use.json` record each review as passed, weak,
+failed or unmeasured. A missing neutral control on a held-out panel leaves that
+review unmeasured. The search still needs an intact setting and a valid control.
+The same checks on the RAW, matched samples and saved decisions apply on resume.
+
 Earlier character-specific runs keep their original artifacts. Resuming their
 directory writes this protocol under `scene-v2/`.
 
