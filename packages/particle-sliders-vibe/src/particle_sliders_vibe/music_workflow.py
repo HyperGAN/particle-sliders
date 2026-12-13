@@ -227,15 +227,36 @@ def select_music_strength(raw, trials):
     return max(passing, key=lambda t: (t["mean_gain"], -t["strength"]))
 
 
+def listening_review(trial):
+    """Retain a complete scored panel, including any negative listening judgments."""
+    review = []
+    for pair in trial["pairs"]:
+        scores = {side: pair[side + "_reading"]["scores"] for side in ("off", "on")}
+        for values in scores.values():
+            if (set(values) != {"effect", "broken", "words_changed"}
+                    or not all(type(v) in (float, int) and 0 <= v <= 1 for v in values.values())):
+                raise ValueError("Missing or invalid final listening scores")
+        if not intact(scores["off"]) or scores["off"]["effect"] > NEUTRAL_MAX:
+            raise ValueError("Invalid reference for the final listening panel")
+        review.append(scores)
+    if (not 2 <= len(review) <= 8
+            or trial["intact"] is not all(intact(p["on"]) for p in review)
+            or type(trial["mean_gain"]) not in (int, float)
+            or trial["mean_gain"] != fmean(p["on"]["effect"] - p["off"]["effect"] for p in review)):
+        raise ValueError("Final listening summary disagrees with its scores")
+    return review
+
+
 def music_calibration(best, confirmation, trials):
     """Calibration fields: the development search's best strength and its held-out confirmation."""
     from particle_sliders.calibration import calibrate, confirmation_status
 
     sweep = sorted([trial["strength"], trial["mean_gain"] if trial["intact"] else None] for trial in trials)
+    extra = {} if confirmation["intact"] else {"listening_review": listening_review(confirmation)}
     return calibrate(best["strength"], method="music-development-search", gain=best["mean_gain"],
                      intact=best["intact"], sweep=sweep,
                      confirmation=confirmation_status(intact(pair["on_reading"]["scores"]) for pair in confirmation["pairs"]),
-                     confirmation_gain=confirmation["mean_gain"])
+                     confirmation_gain=confirmation["mean_gain"], **extra)
 
 
 def intact(scores):
@@ -263,6 +284,7 @@ class MusicVibeRun:
         request=nano_request,
         before_replacement=None,
         recover_writer=False,
+        advisory_final=False,
     ):
         if (
             not isinstance(vibe, str)
@@ -289,6 +311,7 @@ class MusicVibeRun:
         self.seed, self.request = seed, request
         self.before_replacement = before_replacement
         self.recover_writer = recover_writer
+        self.advisory_final = advisory_final
         self.requested_seconds = seconds
         self.seconds = DEFAULT_SECONDS if seconds is None else seconds
         self.writer_brief = BRIEF
@@ -635,6 +658,12 @@ class MusicVibeRun:
             spec_path = self.root / "spec.json"
             if spec_path.is_file():
                 saved = read_json(spec_path)
+                previous = getattr(self.host, "previous_identity", None)
+                if (self.advisory_final and previous is not None
+                        and digest(saved["product"]) == digest(previous)):
+                    # The product recognizes one specific loader-only upgrade.
+                    # Paid request keys remain bound to the original full spec.
+                    self.spec["product"] = previous
                 if saved.get("writer_brief_sha256") == digest(LEGACY_BRIEF):
                     self.writer_brief = LEGACY_BRIEF
                     self.spec["writer_brief_sha256"] = digest(self.writer_brief)
@@ -647,6 +676,10 @@ class MusicVibeRun:
                         raise ValueError("Saved music judging interval is invalid")
                     self.seconds = self.spec["seconds"] = saved_seconds
             self.bound_write("spec.json", self.spec)
+            if digest(self.spec["product"]) != digest(self.host.identity):
+                self.bound_write("loader-transition.json", {
+                    "original": digest(self.spec["product"]), "current": digest(self.host.identity),
+                })
             self.scope = _request_scope(self.root, self.spec)
             self.call = partial(
                 _call, self.root, scope=self.scope, retry_pending=retry_pending,
@@ -708,7 +741,9 @@ class MusicVibeRun:
             )
             result = self.panel(raw, (reservation["strength"],), confirmation)[0]
             self.bound_write("confirmation.json", result)
-            if not measured_music_trial(result):
+            if self.advisory_final:
+                listening_review(result)
+            elif not measured_music_trial(result):
                 raise RuntimeError("The held-out music samples are damaged or unscored")
             fields = music_calibration(best, result, trials)
             # Run the exact deliverable through the native sampler at its public
@@ -794,6 +829,13 @@ class MusicVibeRun:
             rows.append(
                 f"| {pair['case']['id']} | [Listen]({pair['off']['path']}) | [Listen]({pair['on']['path']}) |"
             )
+        for i, pair in enumerate(outcome["samples"], 1):
+            scores = pair["on_reading"]["scores"]
+            if not intact(scores):
+                rows.append(
+                    f"\nListen to song {i}. The judge scored changed words {scores['words_changed']:.2f} "
+                    f"and audio defects {scores['broken']:.2f}."
+                )
         (self.root / "leaderboard.md").write_text(
             "\n".join(rows) + "\n", encoding="utf-8"
         )
