@@ -88,6 +88,13 @@ native DiT trajectories. All four fresh runs use `particle-joint2-r16-v1`
 on ParticleGAN 0.18.0 with Unified v20. Intermediate checkpoints support
 recovery. Only the final requested update goes through listening tests.
 
+The private Studio ACE planner opts into `ordered-audio-json-v2` for new runs.
+It retains the measured lyric differences for inspection. It uses the musical
+effect, continuity and audio defects to choose pairs. Lyrics do not affect
+strength eligibility or raise listening warnings. The run records its rubric
+in `spec.json`, and the listening request keys bind the exact questions.
+The default rubric remains `ordered-audio-json-v1` for other hosts.
+
 The trainer compares playback strengths 0.25, 0.5, 0.75 and 1 against the same
 unmodified development songs. Each strength qualifies independently. Among
 intact, measured results, the largest mean gain wins, with ties
@@ -100,7 +107,9 @@ checkpoint before release. `leaderboard.md` links the matched samples, and `outc
 to the artifact. Zero and negative gains remain visible on both panels and
 do not prevent publication. The confirmation status checks audio integrity.
 Read the signed gains and listen to the pairs to assess the effect. Missing
-measurements, damaged held-out audio and replay mismatches still block release.
+measurements and replay mismatches still block release. Damaged held-out
+audio blocks release by default. Private Studio planner runs report scored
+audio defects alongside the samples and retain the selected strength.
 [Shared vibe protocol](../../docs/vibe.md)
 
 Rerun the same command and output directory to reuse its writer, render and
