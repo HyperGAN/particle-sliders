@@ -30,6 +30,36 @@ class ProviderRejected(RuntimeError):
         self.provider, self.status = provider, status
 
 
+class ProviderRefused(RuntimeError):
+    """A final music refusal, never an invitation to replace a proposal."""
+    def __init__(self):
+        super().__init__('The music provider declined this request.')
+
+
+def music_refusal(body):
+    choices = body.get('choices') if isinstance(body, dict) else None
+    if not isinstance(choices, list):
+        return False
+    return any(isinstance(choice, dict) and (
+        choice.get('finish_reason') == 'content_filter'
+        or (isinstance(choice.get('message'), dict) and choice['message'].get('refusal'))
+    ) for choice in choices)
+
+
+def refused_music_receipt(record):
+    """Older Studio versions saved refusals as a generic failed HTTP 200."""
+    if record.get('status') == 'refused':
+        return True
+    if record.get('kind') not in ('write', 'listen'):
+        return False
+    if record.get('status') == 'failed' and record.get('http_status') == 200:
+        return True
+    result = record.get('result')
+    if record['kind'] == 'listen' and isinstance(result, dict):
+        result = result.get('body')
+    return music_refusal(result)
+
+
 def canonical(value):
     return json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(',', ':'))
 
@@ -129,9 +159,17 @@ def _record_invalid(path, call, result, error):
     write_json(path, record)
 
 
-def _call(root, kind, inputs, callback, *, scope=None, retry_pending=False, validate=None):
+class ProposalLimit(RuntimeError):
+    """All proposals for this logical input have already been paid for."""
+
+
+def _call(root, kind, inputs, callback, *, scope=None, retry_pending=False, validate=None,
+          proposal_limit=None, before_replacement=None):
     """Commit each call independently; ambiguous paid work never silently replays."""
+    previous_id = None
     for attempt in count():
+        if proposal_limit is not None and attempt >= proposal_limit:
+            raise ProposalLimit(f"All {proposal_limit} {kind} proposals were invalid")
         attempt_inputs = dict(inputs, proposal_attempt=attempt) if attempt else inputs
         call = dict(kind=kind, inputs=attempt_inputs)
         key = digest(call)
@@ -140,8 +178,11 @@ def _call(root, kind, inputs, callback, *, scope=None, retry_pending=False, vali
             call['request_id'] = digest(dict(scope=scope, call=key)) if scope is not None else key
             break
         record = read_json(path)
+        if refused_music_receipt(record):
+            raise ProviderRefused()
         call['request_id'] = record['request_id']
         if validate and record.get('invalid_proposal'):
+            previous_id = record['request_id']
             continue
         if record['status'] == 'done':
             result = record['result']
@@ -151,6 +192,7 @@ def _call(root, kind, inputs, callback, *, scope=None, retry_pending=False, vali
                 except (ValueError, TypeError) as error:
                     # The previous engine could commit an invalid batch as done.
                     _record_invalid(path, call, result, error)
+                    previous_id = record['request_id']
                     continue
             elif isinstance(result, dict) and 'path' in result:
                 if file_digest(result['path']) != result['sha256']:
@@ -159,9 +201,16 @@ def _call(root, kind, inputs, callback, *, scope=None, retry_pending=False, vali
         if record['status'] != 'failed' and not retry_pending:
             raise RuntimeError('unresolved call ' + call['request_id'] + '; reconcile the provider receipt before --retry-pending')
         break
+    if previous_id and before_replacement is not None:
+        before_replacement(kind, attempt, previous_id)
     write_json(path, dict(call, status='pending'))
     try:
         result = callback(call['request_id'])
+        if kind in ('write', 'listen') and refused_music_receipt(dict(call, result=result)):
+            raise ProviderRefused()
+    except ProviderRefused:
+        write_json(path, dict(call, status='refused', http_status=200))
+        raise
     except ProviderRejected as exc:
         write_json(path, dict(call, status='failed', provider=exc.provider, http_status=exc.status))
         raise

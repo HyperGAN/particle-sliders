@@ -194,7 +194,9 @@ class MusicJudge:
 
         for attempt in range(2):
             try:
-                receipt = self.call("listen", binding, decide, validate=validate)
+                receipt = self.call(
+                    "listen", binding, decide, validate=validate, proposal_limit=2
+                )
                 break
             except (ValueError, TypeError):
                 if attempt:

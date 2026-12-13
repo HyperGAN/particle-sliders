@@ -4,13 +4,17 @@ import json
 import struct
 import subprocess
 import wave
+from functools import partial
 from itertools import pairwise
 from pathlib import Path
 from shutil import which
 from typing import ClassVar
 
 import pytest
-from particle_sliders_vibe import digest, read_json, write_json
+from particle_sliders_vibe import (
+    ProposalLimit, ProviderRefused, _call, _request_scope, digest, file_digest, read_json, write_json,
+)
+from particle_sliders_vibe.music_judge import MusicJudge
 from particle_sliders_vibe.music_workflow import (
     LEGACY_BRIEF,
     MusicVibeRun,
@@ -130,6 +134,175 @@ def typed_request(route, payload, request_id):
         "model": "audio-fixture",
         "choices": [{"message": {"content": json.dumps(result)}}],
     }
+
+
+def writer_run(root, request, **kwargs):
+    run = MusicVibeRun(root, Host({}), "melody", seed=7, steps=100, request=request, **kwargs)
+    run.scope = _request_scope(root, run.spec)
+    run.call = partial(_call, root, scope=run.scope, before_replacement=run.before_replacement)
+    return run
+
+
+def invalid_writer(content, finish="stop"):
+    return {"choices": [{"finish_reason": finish, "message": {"content": content}}]}
+
+
+def scene_objects():
+    return [
+        dict(id=f"teachers-{n:03}", lyrics=f"All the words {n}", neutral="plain",
+             treatments=["strong drums", "more guitar", "brisk"])
+        for n in range(1, 5)
+    ]
+
+
+def test_recovery_reuses_exhausted_writer_in_receipt_order_with_no_new_charge(tmp_path):
+    originals = scene_objects()
+    keys, replacements = [], []
+
+    def proposal(route, payload, key):
+        rows = [dict(s, neutral=f"take {len(keys)}") for s in originals]
+        keys.append(key)
+        return invalid_writer(json.dumps({"scenes": rows})[:-2] + " collaboration}")
+
+    run = writer_run(tmp_path, proposal, before_replacement=lambda *args: replacements.append(args))
+    with pytest.raises(ValueError, match="JSON completion"):
+        run.write_cases("teachers", 0, 4, [])
+    assert len(set(keys)) == 3
+    assert replacements == [("write", 1, keys[0]), ("write", 2, keys[1])]
+    originals_on_disk = {p.name: file_digest(p) for p in (tmp_path / "calls").iterdir()}
+
+    def no_charge(*args):
+        pytest.fail("an exhausted batch cannot spend again")
+
+    with pytest.raises(ProposalLimit):
+        writer_run(tmp_path, no_charge).write_cases("teachers", 0, 4, [])
+    for _ in range(2):
+        restored = writer_run(tmp_path, no_charge, recover_writer=True, before_replacement=no_charge)
+        rows = restored.write_cases("teachers", 0, 4, [])
+        assert rows == [dict(row, neutral="take 0", seed=7 + 3 * i) for i, row in enumerate(originals)]
+    proof, = (tmp_path / "writer-repairs").glob("*.json")
+    recovered = read_json(proof)
+    assert originals_on_disk[recovered["source"]] == recovered["receipt_sha256"]
+    assert {p.name: file_digest(p) for p in (tmp_path / "calls").iterdir()} == originals_on_disk
+    write_json(proof, dict(recovered, scenes_sha256="0" * 64))
+    with pytest.raises(ValueError, match="recovery changed"):
+        restored.write_cases("teachers", 0, 4, [])
+
+
+@pytest.mark.parametrize("fault", [
+    "truncated", "incomplete", "extra", "duplicate", "field", "two tokens", "unknown token",
+    "ambiguous", "wrong id", "inside", "length", "reused lyrics",
+])
+def test_complete_teacher_objects_are_required_for_local_recovery(tmp_path, fault):
+    rows = scene_objects()
+    if fault == "incomplete":
+        rows.pop()
+    if fault == "extra":
+        rows.append(rows[-1])
+    if fault == "field":
+        del rows[0]["lyrics"]
+    if fault == "wrong id":
+        rows[0]["id"] = "other"
+    if fault == "reused lyrics":
+        rows[0]["lyrics"] = rows[1]["lyrics"]
+    prefix = json.dumps({"scenes": rows})[:-2]
+    if fault == "duplicate":
+        prefix = prefix.replace('"lyrics":', '"lyrics": "old", "lyrics":', 1)
+    if fault == "inside":
+        prefix = prefix.replace('"neutral":', 'spoiled "neutral":', 1)
+    if fault == "truncated":
+        prefix = prefix[:-2]
+    suffix = {"two tokens": " collaboration extra}", "unknown token": " other}"}
+    reply = invalid_writer(prefix + suffix.get(fault, " collaboration}"), "length" if fault == "length" else "stop")
+    if fault == "ambiguous":
+        reply["choices"] *= 2
+    run = writer_run(tmp_path, lambda *_: reply)
+    with pytest.raises(ValueError):
+        run.write_cases("teachers", 0, 4, [])
+    recovered = writer_run(tmp_path, lambda *_: pytest.fail("paid fourth proposal"), recover_writer=True)
+    with pytest.raises(ProposalLimit):
+        recovered.write_cases("teachers", 0, 4, [])
+    assert not (tmp_path / "writer-repairs").exists()
+
+
+@pytest.mark.parametrize("kind", ["write", "listen"])
+@pytest.mark.parametrize("mode", ["content_filter", "refusal", "legacy", "legacy-invalid"])
+def test_refusal_is_final_even_with_retry_pending_and_saved_receipts(tmp_path, kind, mode):
+    requests = []
+    answer = invalid_writer("private provider text", "content_filter" if mode == "content_filter" else "stop")
+    if mode != "content_filter":
+        answer["choices"][0]["message"]["refusal"] = "private reason"
+    result = {"body": answer, "sha256": digest(answer)} if kind == "listen" else answer
+
+    def request(key):
+        requests.append(key)
+        return result
+
+    def forbidden(*args):
+        pytest.fail("a refusal must never be validated or replaced")
+
+    call = partial(_call, tmp_path, kind, {"input": 1}, request, validate=forbidden,
+                   before_replacement=forbidden, proposal_limit=2)
+    with pytest.raises(ProviderRefused):
+        call()
+    receipt, = (tmp_path / "calls").glob("*.json")
+    record = read_json(receipt)
+    assert record["status"] == "refused" and "private" not in receipt.read_text()
+    if mode == "legacy":
+        write_json(receipt, dict(record, status="failed", provider="Music training provider"))
+    if mode == "legacy-invalid":
+        record.pop("http_status")
+        write_json(receipt, dict(record, status="failed", invalid_proposal=True, result=result))
+    before = receipt.read_bytes()
+    for retry in (False, True):
+        with pytest.raises(ProviderRefused):
+            call(retry_pending=retry)
+    assert requests == [record["request_id"]] and receipt.read_bytes() == before
+    assert list((tmp_path / "calls").glob("*.json")) == [receipt]
+
+
+def test_recover_writer_cannot_salvage_an_earlier_reply_after_refusal(tmp_path):
+    keys = []
+
+    def request(route, payload, key):
+        keys.append(key)
+        if len(keys) == 1:
+            return invalid_writer(json.dumps({"scenes": scene_objects()})[:-2] + " collaboration}")
+        return invalid_writer("private", "content_filter")
+
+    for recover in (False, True):
+        with pytest.raises(ProviderRefused):
+            writer_run(tmp_path, request, recover_writer=recover).write_cases("teachers", 0, 4, [])
+    assert len(keys) == 2 and not (tmp_path / "writer-repairs").exists()
+
+
+def test_recovered_judge_has_only_the_unspent_proposal_and_no_writer_repair(tmp_path):
+    keys = []
+
+    class Interrupted(Exception):
+        pass
+
+    def stop(*args):
+        raise Interrupted
+
+    def judge(route, payload, key):
+        keys.append(key)
+        return invalid_writer('{"scores":{"effect":1}, "heard":"test" collaboration}')
+
+    def measure(hook=None):
+        run = writer_run(tmp_path, judge, recover_writer=True, before_replacement=hook)
+        worker = MusicJudge(tmp_path, "melody", "judge", run.call, judge)
+        worker.measure([b"sample"], "fixture", {"effect": (1, "test")}, "fixture")
+
+    with pytest.raises(Interrupted):
+        measure(stop)
+    assert len(keys) == 1
+    with pytest.raises(ProposalLimit):
+        measure()
+    with pytest.raises(ProposalLimit):
+        measure()
+    assert len(keys) == len(set(keys)) == 2
+    assert not (tmp_path / "writer-repairs").exists()
 
 
 def test_music_fit_binds_the_winning_audio_and_reserves_confirmation(tmp_path):
