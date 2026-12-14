@@ -79,3 +79,43 @@ def test_hidden_example_echo_is_never_sent_to_judge_or_admitted():
     assert not row["qualified"] and seen == ["plain"]
     assert row["candidates"][0]["reason"] == "copied"
     assert row["candidates"][0]["reply"]["text"] == "demo"
+
+
+def test_opt_in_long_reply_limit_is_backend_specific(monkeypatch):
+    from particle_sliders_vibe import text_backend
+    from particle_sliders_vibe.text_replies import training_reply_limit, TRAINING_REPLY_TOKENS
+
+    plugin = SimpleNamespace(reply_tokens=16384)
+    monkeypatch.setattr(text_backend, "text_backend", lambda name: plugin if name == "long" else None)
+    assert training_reply_limit("ordinary") == TRAINING_REPLY_TOKENS
+    assert training_reply_limit("long") == 16384
+    plugin.reply_tokens = -1
+    with pytest.raises(ValueError, match="budget"):
+        training_reply_limit("long")
+
+
+def test_long_example_batches_are_saved_separately_and_reused(tmp_path):
+    anchors = [dict(id=str(i), topic=f"topic {i}") for i in range(3)]
+    with pytest.raises(ValueError):
+        CompletionWriter("empty", "For $target", lambda row: row, batch_size=0)
+    with pytest.raises(ValueError):
+        CompletionWriter("empty", "For $target", lambda row: row, example_chars=0)
+    author = CompletionWriter("full-v1", "For $target", lambda row: row,
+                              example_words=1200, batch_size=1, example_chars=8192)
+    calls = []
+
+    def ask(writer, inputs):
+        (anchor,) = inputs["scenes"]
+        calls.append(anchor["id"])
+        pairs = [dict(positive=f"{n} " + "word " * 700, explicit=f"variant {n}") for n in range(3)]
+        batch = {"scenes": [dict(id=anchor["id"], neutral=anchor["topic"], treatments=pairs)]}
+        with pytest.raises(ValueError, match="Invalid positive"):
+            text_writer.validate(batch, [anchor], example_words=1200)
+        return "writer", batch
+
+    def write():
+        return text_writer.write_plan(tmp_path, "style", "task", anchors, progress=lambda *_: None,
+                                      completion=True, completion_writer=author, ask=ask)
+
+    assert write() == write()
+    assert calls == ["0", "1", "2"]

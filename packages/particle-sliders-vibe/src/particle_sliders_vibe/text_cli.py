@@ -6,7 +6,7 @@ from pathlib import Path
 from . import read_json
 from .openai_judge import add_judge_cli_args, build_judge_provider
 from .text_backend import available_text_backends, writes_text_prompts
-from .text_replies import LEGACY_REPLY_TOKENS, TRAINING_REPLY_TOKENS
+from .text_replies import LEGACY_REPLY_TOKENS, training_reply_limit
 
 
 def main(argv=None, *, model=None):
@@ -111,7 +111,7 @@ def main(argv=None, *, model=None):
     if receipt is not None and receipt.is_file():
         binding = read_json(receipt).get("binding") or {}
         budget = binding.get("max_tokens", LEGACY_REPLY_TOKENS)
-        if type(budget) is not int or not 1 <= budget <= TRAINING_REPLY_TOKENS:
+        if type(budget) is not int or not 1 <= budget <= training_reply_limit(args.model):
             parser.error("Saved text run has an invalid reply budget")
         host_options["max_tokens"] = budget
     with text_host(args.model, args.snapshot, **host_options) as host:

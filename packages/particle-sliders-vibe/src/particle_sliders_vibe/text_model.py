@@ -375,6 +375,9 @@ class TextModel:
             stack.callback(guard.remove)
             boundary = self.completion_stop(ids.shape[1])
             stop_options = {"stopping_criteria": [boundary]} if boundary is not None else {}
+            options = getattr(self, "completion_options", None)
+            if options is not None:
+                stop_options.update(options(prompt, cue, ids.shape[1]))
             out = self.model.generate(
                 input_ids=ids,
                 attention_mask=torch.ones_like(ids),

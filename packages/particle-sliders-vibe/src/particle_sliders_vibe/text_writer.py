@@ -96,7 +96,7 @@ def request_batch(writer, inputs, *, provider=None):
         raise ValueError("The prompt writer returned an invalid completion") from exc
 
 
-def validate(reply, anchors, *, example_words=35):
+def validate(reply, anchors, *, example_words=35, example_chars=2400):
     rows = reply.get("scenes") if isinstance(reply, dict) else None
     if not isinstance(rows, list) or len(rows) != len(anchors):
         raise ValueError("Expected one written task per topic")
@@ -111,7 +111,7 @@ def validate(reply, anchors, *, example_words=35):
         if (
             not isinstance(value, str)
             or not value.strip()
-            or len(value) > 2400
+            or len(value) > (example_chars if name in ("positive", "explicit") else 2400)
             or len(value.split()) > (example_words if name in ("positive", "explicit") else 35)
         ):
             raise ValueError(f"Invalid {name} in authored text")
@@ -164,7 +164,8 @@ def write_plan(
         if completion_writer is None:
             rows = validate(reply, group)
             return rows, rows
-        rows = validate(reply, group, example_words=completion_writer.example_words)
+        rows = validate(reply, group, example_words=completion_writer.example_words,
+                        example_chars=completion_writer.example_chars)
         return rows, [completion_writer.prepare_scene(row) for row in rows]
 
     with (folder / "writer.lock").open("a") as lock:
@@ -204,8 +205,9 @@ def write_plan(
             )
 
         scenes = {}
-        for start in range(0, len(anchors), 3):
-            group = anchors[start : start + 3]
+        size = completion_writer.batch_size if completion_writer else 3
+        for start in range(0, len(anchors), size):
+            group = anchors[start : start + size]
             inputs = {"idea": phrase, "task": task, "scenes": group}
             identity = digest({"version": version, "writer": writer, "inputs": inputs})
             path = folder / (identity + ".json")

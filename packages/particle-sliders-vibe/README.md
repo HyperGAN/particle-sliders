@@ -356,3 +356,11 @@ cutoff by five percentage points and reuses measured candidates. The native
 quality and gain checks apply at every cutoff. Set
 `SLIDERS_VIBE_TEACHER_BATCH_SIZE` to change the default of eight measured
 attempts. Teacher receipts record cutoff changes.
+
+For long demonstrations, set `CompletionWriter.batch_size` to the number of
+topics that fit in one writer response. The default is three. Set
+`example_words` and `example_chars` to bound each example separately.
+Neutral prompts keep the same limits. A backend can set `TextBackend.reply_tokens` so CLI
+recovery accepts its saved budget. Other backends keep their existing limit.
+A model can supply `completion_options(prompt, cue, input_length)` for
+format-specific generation settings such as chunking a long prefix.
