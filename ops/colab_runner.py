@@ -65,7 +65,7 @@ COLAB_GPU_SPECS: dict[str, dict[str, Any]] = {
 DEFAULT_REPO_URL = "https://github.com/HyperGAN/particle-sliders.git"
 DEFAULT_HYPERGAN_PIN = (
     "hypergan[components] @ git+https://github.com/HyperGAN/HyperGAN.git"
-    "@ea6e227fbe63b26b0129390d2589ea6ab1316ee7"
+    "@229506068cce72f02fdf284e753b8cb552acccfd"
 )
 EDITABLE_PACKAGES = (
     "packages/particle-slider-merging",
