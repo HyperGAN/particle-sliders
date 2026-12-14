@@ -43,12 +43,19 @@ After 448 updates it calibrates the final RAW against matched, vibe-neutral base
 Image hosts with `training_formulation="anima-2b-v2"` supply native cycle28
 branches and a paired critic. The engine reads each target and neutral together
 from the frozen rows. Resuming a fit uses its saved formulation.
-Publication requires positive gain and intact structure on separate ranking and confirmation
-panels. The run saves `qualification-selection.json` with its RAW and selected
+By default, publication requires positive gain and intact structure on separate ranking
+and confirmation panels. The run saves `qualification-selection.json` with its RAW and selected
 strength before held-out evaluation. Each panel reserves its ordered scenes, effective
 seeds and OFF renders before generating ON. The panel receipt names pending readings
 and fully measured inconclusive cases. A retry fills in pending readings on the same
 renders and reuses completed ones. Use `--measure` to print the qualification summary.
+Studio can opt into `image_workflow.evaluate(..., advisory_final=True)`. It keeps
+the best measured, structurally intact strength even when the gain is flat or
+negative. The result and `slider/use.json` record each review as passed, weak,
+failed or unmeasured. A missing neutral control on a held-out panel leaves that
+review unmeasured. The search still needs an intact setting and a valid control.
+The same checks on the RAW, matched samples and saved decisions apply on resume.
+
 Earlier character-specific runs keep their original artifacts. Resuming their
 directory writes this protocol under `scene-v2/`.
 
@@ -106,15 +113,21 @@ The native replay checks that exact file and strength against the selected
 checkpoint before release. `leaderboard.md` links the matched samples, and `outcome.json` binds them
 to the artifact. Zero and negative gains remain visible on both panels and
 do not prevent publication. The confirmation status checks audio integrity.
-Read the signed gains and listen to the pairs to assess the effect. Missing
-measurements and replay mismatches still block release. Damaged held-out
-audio blocks release by default. Private Studio planner runs report scored
-audio defects alongside the samples and retain the selected strength.
+Read the signed gains and listen to the pairs to assess the effect. By
+default, damaged held-out audio blocks release. With `advisory_final=True`,
+Studio keeps the selected strength and reports scored audio defects alongside
+the samples. Under the original rubric, changed lyrics can also trigger a
+warning. The private ACE planner's music-only rubric keeps lyric measurements
+for inspection. Missing required measurements or a mismatched replay still
+block release.
 [Shared vibe protocol](../../docs/vibe.md)
 
 Rerun the same command and output directory to reuse its writer, render and
 judgment receipts and resume the last FULL checkpoint. An explicit provider
-failure can be retried with the same request ID. An interrupted provider call
+failure can be retried with the same request ID. A failed HTTP 200 music
+receipt only permits this when the transport recorded a confirmed temporary
+service error without an answer. Older failed HTTP 200 receipts could be
+refusals and remain blocked. An interrupted provider call
 with an unknown outcome stays pending until reconciled. After reconciling it,
 pass `--retry-pending`. To extend collection, increase `--max-attempts` with the
 other settings fixed.
@@ -197,8 +210,12 @@ fresh fit.
 The run directory contains the teacher verdicts, frozen targets, RAW weights,
 strength leaderboard and matched calibration replies. Calibration compares
 constant, early and late token schedules on a separate panel, with adaptive strength selection for each schedule. The numeric
-strength and schedule travel in the exported adapter. The trainer selects a strength with intact replies and positive style gain on the calibration panel, then checks exact token replay after reloading the export.
-`result.json` records the measured effect of a qualified slider.
+strength and schedule travel in the exported adapter. By default the trainer
+requires intact replies and positive style gain on the calibration panel.
+With `text_workflow.train_vibe(..., advisory_final=True)`, Studio can keep
+the best intact setting when the measured gain is flat or negative.
+Both modes require exact token replay after reloading the export.
+`result.json` and the adapter calibration record the signed gain.
 
 After qualification, text training also fits a regular LoRA to the native
 ParticleGAN activations. The `distillation` directory contains the PEFT

@@ -377,7 +377,8 @@ def test_publish_replayed_calibrated_strength_without_confirmation(monkeypatch, 
         ("tiny-aya", "publication"),
     ],
 )
-def test_resumes_completed_fit_from_bound_evidence(monkeypatch, tmp_path, model, interruption):
+@pytest.mark.parametrize("gain", [1., 0., -.25])
+def test_resumes_completed_fit_from_bound_evidence(monkeypatch, tmp_path, model, interruption, gain):
     import json
     from dataclasses import dataclass
     from safetensors import safe_open
@@ -409,7 +410,7 @@ def test_resumes_completed_fit_from_bound_evidence(monkeypatch, tmp_path, model,
 
     def measure(prompt, reply):
         calls.append(("judge", reply["text"], prompt))
-        return dict(effect=reply["tokens"][0], broken=0)
+        return dict(effect=max(0, -gain) + gain * reply["tokens"][0], broken=0)
 
     def qualified(host, judge, root, vibe, progress, **kwargs):
         pairs = [dict(prompt="candidate")]
@@ -446,8 +447,9 @@ def test_resumes_completed_fit_from_bound_evidence(monkeypatch, tmp_path, model,
     monkeypatch.setattr(flow, "fit", fit)
     monkeypatch.setattr(flow, "write_json", write)
 
+    opts = {"advisory_final": True} if gain <= 0 else {}
     with pytest.raises((RuntimeError, ValueError), match="interrupted|unmeasured"):
-        flow.train_vibe(Host(), "warmth", root, steps=1, progress=progress)
+        flow.train_vibe(Host(), "warmth", root, steps=1, progress=progress, **opts)
     raw = root / "trained.safetensors"
     fit_receipt = flow.read_json(root / "fit-complete.json")
     assert fit_receipt["raw_sha256"] == flow.file_digest(raw)
@@ -494,18 +496,34 @@ def test_resumes_completed_fit_from_bound_evidence(monkeypatch, tmp_path, model,
     pending = False
     calls.clear()
     if interruption == "before-replay":
-        out, report = flow.train_vibe(Host(), "warmth", recovered, progress=progress, fit_source=root)
+        out, report = flow.train_vibe(Host(), "warmth", recovered, progress=progress, fit_source=root, **opts)
         assert out.parent == recovered
         assert not (recovered / "confirmation.json").exists()
         assert {file.relative_to(root): file.read_bytes() for file in root.rglob("*") if file.is_file()} == preserved
         assert calls == [("render", "replay", flow.RANK[0])]
     else:
-        out, report = flow.train_vibe(Host(), "warmth", root, progress=progress, resume_fit=True)
+        out, report = flow.train_vibe(Host(), "warmth", root, progress=progress, resume_fit=True, **opts)
+    assert report["ranking"]["gain"] == gain == report["alpha_detail"]["gain"]
+    assert report["replay_tokens"] == report["ranking"]["pairs"][0]["on"]["tokens"]
     assert out.is_file() and report["raw_sha256"] == fit_receipt["raw_sha256"]
     assert all(call[0] != "fit" for call in calls)
     assert report == flow.read_json(out.with_name("result.json"))
     if interruption == "publication":
         assert calls == [] and out.read_bytes() == before
+    if gain <= 0:
+        with pytest.raises(ValueError, match="positive vibe gain"):
+            flow.train_vibe(Host(), "warmth", root, progress=progress, resume_fit=True)
+
+
+@pytest.mark.parametrize(("gain", "intact"), [(None, False), (.2, False), (None, True), (float("nan"), True)])
+def test_advisory_text_strength_still_needs_measured_intact_replies(tmp_path, monkeypatch, gain, intact):
+    raw = tmp_path / "trained.safetensors"
+    raw.write_bytes(b"weights")
+    host = SimpleNamespace(mixer=SimpleNamespace(close=lambda: None), load_adapter=lambda *a, **k: {"updates": 2})
+    monkeypatch.setattr(flow, "compare", lambda *a, **k: dict(alpha=a[4], gain=gain, intact=intact))
+    with pytest.raises(ValueError):
+        flow.tune_text_strength(host, None, tmp_path, raw, 2, [], lambda *_: None, advisory_final=True)
+    assert not (tmp_path / "confirmation-selection.json").exists()
 
 
 def test_unusable_controls_are_replaced_before_measuring_steered_replies():

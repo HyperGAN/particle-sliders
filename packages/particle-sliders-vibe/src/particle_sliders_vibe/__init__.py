@@ -22,12 +22,21 @@ SCHEMA = 'particle-slider-vibe-v1'
 # This collector used the same ranking and seed protocol with unscoped call IDs.
 LEGACY_ENGINE_SHA256 = 'ededf033a0c15215e13d7b973e7f11d81489b89ab31c17c14b39bed53acdfe0a'
 
+# Only the music receipt format changed. Existing curation jobs keep their scoped IDs.
+SCOPED_ENGINE_SHA256 = '55b5c143238ba9e720f2470d7dcbe21c90742eefa00bedb240209d41718a9411'
+
 
 class ProviderRejected(RuntimeError):
     """A definitive provider rejection; unlike timeout its outcome is known."""
     def __init__(self, provider, status):
         super().__init__(f'{provider} rejected the request with HTTP {status}')
         self.provider, self.status = provider, status
+
+
+class TemporaryServiceError(ProviderRejected):
+    """A confirmed service-error envelope in a successful HTTP exchange."""
+    def __init__(self, provider):
+        super().__init__(provider, 200)
 
 
 class ProviderRefused(RuntimeError):
@@ -53,7 +62,8 @@ def refused_music_receipt(record):
     if record.get('kind') not in ('write', 'listen'):
         return False
     if record.get('status') == 'failed' and record.get('http_status') == 200:
-        return True
+        # Older refusals and unknown replies cannot be distinguished safely.
+        return record.get('failure_kind') != 'temporary_service_error' or record.get('result') is not None
     result = record.get('result')
     if record['kind'] == 'listen' and isinstance(result, dict):
         result = result.get('body')
@@ -212,7 +222,10 @@ def _call(root, kind, inputs, callback, *, scope=None, retry_pending=False, vali
         write_json(path, dict(call, status='refused', http_status=200))
         raise
     except ProviderRejected as exc:
-        write_json(path, dict(call, status='failed', provider=exc.provider, http_status=exc.status))
+        failure = dict(call, status='failed', provider=exc.provider, http_status=exc.status)
+        if isinstance(exc, TemporaryServiceError):
+            failure['failure_kind'] = 'temporary_service_error'
+        write_json(path, failure)
         raise
     if validate:
         try:
@@ -253,8 +266,12 @@ def collect(product, *, vibe, directory, rounds=1, pool_size=8, replace=4,
         path = root / 'collection.json'
         if path.exists():
             state = read_json(path)
-            if state['identity'] not in (identity, dict(identity, engine_sha256=LEGACY_ENGINE_SHA256)):
-                raise ValueError('collection identity changed; use a new output directory')
+            if state['identity'] != identity:
+                previous = dict(identity, engine_sha256=SCOPED_ENGINE_SHA256)
+                if state['identity'] not in (previous, dict(identity, engine_sha256=LEGACY_ENGINE_SHA256)):
+                    raise ValueError('collection identity changed; use a new output directory')
+                # Previously migrated unscoped collections used this scope too.
+                identity = previous
         else:
             if any(p.name != '.lock' for p in root.iterdir()):
                 raise ValueError('new collection requires an empty directory')

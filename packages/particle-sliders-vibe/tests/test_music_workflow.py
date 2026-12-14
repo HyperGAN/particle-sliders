@@ -618,3 +618,29 @@ def test_playback_uses_the_calibrated_serving_copy_once(tmp_path, improved, fres
     adapter.write_bytes(b"altered")
     with pytest.raises(ValueError, match="differs"):
         run.fit_and_qualify(4)
+
+
+@pytest.mark.parametrize("kind", ["write", "listen"])
+def test_only_a_confirmed_temporary_error_envelope_can_retry_a_failed_200(tmp_path, kind):
+    from particle_sliders_vibe import TemporaryServiceError, refused_music_receipt
+
+    keys = []
+
+    def outage(key):
+        keys.append(key)
+        raise TemporaryServiceError("fixture")
+
+    with pytest.raises(TemporaryServiceError):
+        _call(tmp_path, kind, {}, outage)
+    receipt, = (tmp_path / "calls").glob("*.json")
+    failed = read_json(receipt)
+    assert failed["http_status"] == 200 and failed["status"] == "failed"
+    assert not refused_music_receipt(failed)
+    for altered in (dict(failed, failure_kind=None), dict(failed, status="refused"), dict(failed, result={})):
+        write_json(receipt, altered)
+        with pytest.raises(ProviderRefused):
+            _call(tmp_path, kind, {}, outage)
+    write_json(receipt, failed)
+    _call(tmp_path, kind, {}, lambda key: keys.append(key) or {"ok": True})
+    assert len(keys) == 2 and keys[0] == keys[1]
+    assert read_json(receipt)["status"] == "done"

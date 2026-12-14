@@ -172,6 +172,14 @@ def sheet(examples, path, *, product, vibe, alpha):
     canvas.save(path, quality=88)
 
 
+class _UnmeasuredBaseline(RuntimeError):
+    """The reader could not judge an OFF example."""
+
+
+class _NoNeutralBaseline(ValueError):
+    """None of the permitted OFF seeds supplied a neutral control."""
+
+
 def panel_cases(run, reader, split, *, attempts=None, record=None):
     attempts = {} if attempts is None else attempts
     cases, off, baselines = {}, {}, {}
@@ -195,7 +203,7 @@ def panel_cases(run, reader, split, *, attempts=None, record=None):
                 if record is not None:
                     record(attempts)
             if _unmeasured_baseline(baseline, effect_only=effect_only):
-                raise RuntimeError(
+                raise _UnmeasuredBaseline(
                     f"Unmeasured {split} baseline for {key}; resume to retry its saved image"
                 )
             if (
@@ -208,7 +216,7 @@ def panel_cases(run, reader, split, *, attempts=None, record=None):
                 off[key], baselines[key] = ref, baseline
                 break
         else:
-            raise ValueError(f"No intact, vibe-neutral baseline for {split} scene {scene['id']}")
+            raise _NoNeutralBaseline(f"No intact, vibe-neutral baseline for {split} scene {scene['id']}")
     return cases, off, baselines
 
 
@@ -219,7 +227,8 @@ def _unmeasured_baseline(baseline, *, effect_only=False):
             or structure["status"] == "pass" and missing)
 
 
-def search(run, reader, raw, cases, off, baselines, *, max_alpha=5.0, gains=None, allow_no_gain=False):
+def search(run, reader, raw, cases, off, baselines, *, max_alpha=5.0, gains=None,
+           allow_no_gain=False, advisory_final=False):
     if not isfinite(max_alpha) or not 1 / 32 <= max_alpha <= 5.0:
         raise ValueError("Expected a maximum image strength between 1/32 and 5")
 
@@ -251,6 +260,9 @@ def search(run, reader, raw, cases, off, baselines, *, max_alpha=5.0, gains=None
                 midpoint = (neighbor + best) / 2
                 scores[midpoint] = trial(midpoint)
     passing = [a for a in scores if scores[a] is not None and scores[a] > 0]
+    if not passing and advisory_final:
+        # Use an actual intact observation, never a guessed default strength.
+        passing = [a for a in scores if scores[a] is not None]
     if not passing:
         if allow_no_gain:
             return None, list(scores.items())
@@ -385,18 +397,44 @@ def _legacy_search(run, raw, alpha):
                 panel=dict(order=order, cases=cases, off=off, on=on))
 
 
-def image_calibration(selection):
-    """Calibration fields for a qualified image slider: both held-out panels passed."""
+def image_grade(status, score):
+    """Separate a structural failure from a measured weak effect and a missing reading."""
+    if score is not None and (type(score) not in (int, float) or not -1 <= score <= 1):
+        raise ValueError("Image review score outside the measured range")
+    if status == "pass" and score is not None:
+        verdict = "passed" if score > 0 else "weak"
+    elif status == "fail":
+        verdict = "failed"
+    elif status == "unmeasured" and score is None:
+        verdict = "unmeasured"
+    else:
+        raise ValueError("Inconsistent image review status and score")
+    return dict(status=verdict, score=score)
+
+
+def image_calibration(selection, review=None):
+    """Record intactness at the selected strength and the actual held-out verdicts."""
     from particle_sliders.calibration import calibrate
 
     search = selection.get("search", {})
     sweep = sorted(list(point) for point in search.get("trials", []))
+    confirmation = "passed"
+    extra = {}
+    if review is not None:
+        extra["final_review"] = review
+        statuses = {review[split]["status"] for split in HELD_OUT}
+        if statuses == {"unmeasured"}:
+            confirmation = "not-run"
+        elif "passed" not in statuses and "unmeasured" not in statuses:
+            confirmation = "failed"
+        elif statuses != {"passed"}:
+            confirmation = "mixed"
     return calibrate(selection["alpha"], method="image-search+held-out", gain=search.get("score"),
-                     intact=True, confirmation="passed", sweep=sweep,
-                     schedule=selection.get("schedule", "constant"))
+                     intact=True, confirmation=confirmation, sweep=sweep,
+                     schedule=selection.get("schedule", "constant"), **extra)
 
 
-def _search_schedules(run, reader, raw, cases, off, baselines, maximum):
+def _search_schedules(run, reader, raw, cases, off, baselines, maximum, advisory_final):
     from particle_sliders.strength_schedule import interval_strengths
 
     widths = run.host.step_widths()
@@ -406,7 +444,7 @@ def _search_schedules(run, reader, raw, cases, off, baselines, maximum):
     for name in ("constant", "early", "late"):
         gains = list(interval_strengths(1., widths, profile=name))
         alpha, trials = search(run, reader, raw, cases, off, baselines,
-                               max_alpha=maximum, gains=gains, allow_no_gain=True)
+                               max_alpha=maximum, gains=gains, allow_no_gain=True, advisory_final=advisory_final)
         score = dict(trials).get(alpha)
         profiles[name] = dict(alpha=alpha, trials=[list(pair) for pair in trials], score=score, step_gains=gains)
     passing = [name for name, row in profiles.items() if row["score"] is not None]
@@ -418,7 +456,7 @@ def _search_schedules(run, reader, raw, cases, off, baselines, maximum):
                 search=dict(trials=row["trials"], score=row["score"], profiles=profiles, interval_widths=list(widths)))
 
 
-def _reserve_selection(run, raw, reader, path, binding, legacy_alpha):
+def _reserve_selection(run, raw, reader, path, binding, legacy_alpha, advisory_final):
     if path.is_file():
         selection = _load_bound(path, binding)
     elif legacy_alpha is not None:
@@ -427,13 +465,16 @@ def _reserve_selection(run, raw, reader, path, binding, legacy_alpha):
         cases, off, baselines = panel_cases(run, reader, "search")
         maximum = run.host.profile.get("max_alpha", 5.0)
         if run.host.profile.get("compare_schedules"):
-            selection = _search_schedules(run, reader, raw, cases, off, baselines, maximum)
+            selection = _search_schedules(run, reader, raw, cases, off, baselines, maximum, advisory_final)
             on = named_images(run, cases, selection["alpha"], raw["sha256"], step_gains=selection["step_gains"])
         else:
-            alpha, trials = search(run, reader, raw, cases, off, baselines, max_alpha=maximum)
+            alpha, trials = search(run, reader, raw, cases, off, baselines,
+                                   max_alpha=maximum, advisory_final=advisory_final)
             selection = dict(alpha=alpha, search=dict(trials=[list(pair) for pair in trials], score=dict(trials)[alpha]))
             on = named_images(run, cases, alpha, raw["sha256"])
         selection["panel"] = dict(order=list(cases), cases=cases, off=off, on=on)
+    if not advisory_final and selection["search"]["score"] <= 0:
+        raise ValueError("No intact strength improved on its measured OFF images")
     if legacy_alpha is not None and selection["alpha"] != legacy_alpha:
         raise ValueError("Reserved strength differs from the saved held-out images")
     if selection["alpha"] > run.host.profile.get("max_alpha", 5.0):
@@ -514,13 +555,14 @@ def output_name(vibe):
     return slug + ".safetensors"
 
 
-def evaluate(run, raw, teachers, reader, measure):
+def evaluate(run, raw, teachers, reader, measure, *, advisory_final=False):
+    """Export a measured slider. Studio can keep a weak slider with its actual review."""
     if pin(raw["path"]) != raw:
         raise ValueError("RAW adapter differs from the fitted checkpoint")
     reservation = run.root / "qualification-selection.json"
     binding = dict(run=digest(run.identity), raw=raw, teachers=digest(teachers), updates=UPDATES)
     legacy_alpha, legacy = _legacy_panels(run, raw)
-    selection = _reserve_selection(run, raw, reader, reservation, binding, legacy_alpha)
+    selection = _reserve_selection(run, raw, reader, reservation, binding, legacy_alpha, advisory_final)
     selection_id = digest(dict(binding=binding, selection=selection))
     alpha = selection["alpha"]
     panel = selection["panel"]
@@ -535,11 +577,23 @@ def evaluate(run, raw, teachers, reader, measure):
         search=selection["search"],
     )
     statuses = []
+    review = None
+    if advisory_final:
+        review = result["final_review"] = dict(search=image_grade("pass", selection["search"]["score"]))
     for split in HELD_OUT:
-        measured, originals, edited = _qualify_panel(
-            run, reader, split, raw, selection, selection_id, legacy.get(split)
-        )
-        if measured["status"] != "pass" or measured["score"] is None or measured["score"] <= 0:
+        try:
+            measured, originals, edited = _qualify_panel(
+                run, reader, split, raw, selection, selection_id, legacy.get(split)
+            )
+        except (_UnmeasuredBaseline, _NoNeutralBaseline) as error:
+            if not advisory_final:
+                raise
+            # Keep the bound attempts on disk for a later retry. No made-up pairs.
+            measured = dict(status="unmeasured", score=None, rows={}, structure={}, reason=str(error))
+            originals, edited = {}, {}
+        if review is not None:
+            review[split] = image_grade(measured["status"], measured["score"])
+        elif measured["status"] != "pass" or measured["score"] is None or measured["score"] <= 0:
             raise ValueError(f"Image slider failed {split} qualification; see {split}.json")
         result[split] = measured
         statuses.extend(r["status"] for r in measured["structure"].values())
@@ -580,7 +634,7 @@ def evaluate(run, raw, teachers, reader, measure):
             step_strengths=[alpha * gain for gain in gains],
             # Searched serving alpha (particle_sliders.calibration). The exported
             # tensors are a byte copy of the RAW, so the record travels here.
-            calibration=image_calibration(selection),
+            calibration=image_calibration(selection, review),
         ),
     )
     result.update(slider=pin(target), samples=dict(sheet=pin(dest / "samples.jpg"), off=off, on=on))
