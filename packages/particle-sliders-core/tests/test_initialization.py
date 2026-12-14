@@ -262,3 +262,23 @@ def test_repeat_guard_follows_original_parameters_across_holders_and_keep_parent
     equal_state(before, parent.state_dict())
     assert torch.equal(rng, torch.get_rng_state())
     assert not hasattr(parent[0], "_particle_sliders_fresh_initialization_sha256")
+
+
+def test_one_receipt_digest_marks_all_components_and_parameters(monkeypatch):
+    from particle_sliders.initialization import InitializationReceipt, _MARKER
+
+    original = InitializationReceipt.sha256.fget
+    calls = []
+
+    def count(receipt):
+        calls.append(receipt)
+        return original(receipt)
+
+    monkeypatch.setattr(InitializationReceipt, "sha256", property(count))
+    layers = {"first": nn.Linear(5, 4), "second": nn.Linear(4, 3)}
+    receipt = initialize({name: policy(layer) for name, layer in layers.items()})
+    assert calls == [receipt]
+    expected = hashlib.sha256(receipt.canonical_json.encode()).hexdigest()
+    for layer in layers.values():
+        assert getattr(layer, _MARKER) == expected
+        assert all(getattr(p, _MARKER) == expected for p in layer.parameters())
