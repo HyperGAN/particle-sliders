@@ -125,8 +125,28 @@ receipt only permits this when the transport recorded a confirmed temporary
 service error without an answer. Older failed HTTP 200 receipts could be
 refusals and remain blocked. An interrupted provider call
 with an unknown outcome stays pending until reconciled. After reconciling it,
-pass `--retry-pending`. To extend collection, increase `--max-attempts` with the
-other settings fixed.
+pass `--retry-pending`.
+
+Music training keeps looking for all 12 pairs by default. The initial effect
+cutoff is 75%. Every eight scenes, the trainer lowers it by five percentage
+points if the batch found no pairs or if the total is behind pace. For example,
+one pair after eight songs is behind pace for 12 pairs in 48 songs. Each change
+rechecks earlier recordings using their saved comparisons. Accepted pairs keep
+their order. A teacher still needs intact audio, an original at or below 35%,
+a stronger variation and at least 60% on both comparison questions.
+
+`--review-after` sets the pace for a new run. The old spelling
+`--max-attempts` still works. At the review point (48 scenes by default), the
+trainer tries lower cutoffs in five-point steps if saved pairs can fill the set.
+Otherwise it keeps collecting and reviewing batches, even at a zero cutoff.
+Longer searches can incur additional rendering and provider costs. Evaluation
+also requests more songs if there are too few intact neutral originals. All
+strengths use the same development originals.
+
+`teacher-search.json` records the `paced-music-effect-v1` schedule and cutoff
+changes. Resuming an unfinished older collection replays its original decisions
+before applying the new rule. The journal keeps the previous count, cutoff and
+digest. Completed selections retain their original order and digest.
 
 ## Train and sample a text vibe
 
@@ -294,8 +314,8 @@ source deltas on CPU probes for every target at token positions 0, 4 and 8.
 
 ### Native teacher admission
 
-The native image and text trainers keep collecting distinct contexts until the
-teacher target is met. A batch with zero admissions lowers the intended-effect
+The native image, text and music trainers keep collecting distinct contexts until
+the teacher target is met. A batch with zero admissions lowers the intended-effect
 cutoff by five percentage points and reuses measured candidates. The native
 quality and gain checks apply at every cutoff. Set
 `SLIDERS_VIBE_TEACHER_BATCH_SIZE` to change the default of eight measured
