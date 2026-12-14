@@ -68,6 +68,7 @@ BRIEF = LEGACY_BRIEF.replace(
     "poorly. Reuse useful patterns across new songs when they worked. ",
 )
 STRENGTHS = (0.25, 0.5, 0.75, 1.0)
+PREVIEW_METHOD = "music-development-only"
 NEUTRAL_MAX = 0.35
 WRITER_PROPOSALS = 3
 
@@ -205,6 +206,42 @@ def pin(root, path):
     return {"path": str(path.relative_to(root)), "sha256": file_digest(path)}
 
 
+def render_settings(case, caption, seconds, strength, raw, *, replay=False, published=False):
+    settings = dict(case=case["id"], caption=caption, lyrics=case["lyrics"], seed=case["seed"],
+                    seconds=seconds, raw=raw, strength=strength, replay=replay)
+    if published:
+        settings["published"] = True
+    return settings
+
+
+def verify_preview(root, spec, trial, bank, replay, serving=None):
+    """Bind every preview to its native render, including the exported 1× replay."""
+    raw, strength = trial["raw"], trial["strength"]
+    size = spec["panel_size"]
+    if (set(trial) != {"raw", "strength", "scored", "pairs"} or trial["scored"] is not False
+            or len(trial["pairs"]) != size or len(bank) < size):
+        raise ValueError("Invalid fresh music preview")
+
+    def check(case, ref, dose, *, replay=False):
+        settings = render_settings(case, case["neutral"], spec["seconds"], dose,
+                                   serving if replay and serving else raw,
+                                   replay=replay, published=bool(replay and serving))
+        directory = Path("renders") / digest(settings)
+        if (ref["path"] != str(directory / "audio.mp3")
+                or read_json(root / directory / "receipt.json") != {"settings": settings, "audio": ref}):
+            raise ValueError("Music preview differs from its render receipt")
+        ref_file(root, ref)
+
+    for case, pair in zip(bank, trial["pairs"]):
+        if set(pair) != {"case", "off", "on"} or pair["case"] != case:
+            raise ValueError("Music preview differs from the reserved songs")
+        check(case, pair["off"], 0.0)
+        check(case, pair["on"], strength)
+    check(bank[0], replay, 1.0 if serving else strength, replay=True)
+    if replay["sha256"] != trial["pairs"][0]["on"]["sha256"]:
+        raise ValueError("Native replay differs from the saved sample")
+
+
 def final_checkpoint(raws, steps):
     """Intermediate checkpoints are for resuming a fit, never for listening."""
     final = [raw for raw in raws if type(raw["step"]) is int and raw["step"] == steps]
@@ -213,10 +250,13 @@ def final_checkpoint(raws, steps):
     return final[0]
 
 
+def _valid_gain(gain):
+    return type(gain) in (float, int) and -1 <= gain <= 1
+
+
 def measured_music_trial(trial):
     """A signed effect is a measurement. Audio integrity decides eligibility."""
-    gain = trial["mean_gain"]
-    return trial["intact"] is True and type(gain) in (float, int) and -1 <= gain <= 1
+    return trial["intact"] is True and _valid_gain(trial["mean_gain"])
 
 
 def select_music_strength(raw, trials):
@@ -229,8 +269,25 @@ def select_music_strength(raw, trials):
     return max(passing, key=lambda t: (t["mean_gain"], -t["strength"]))
 
 
+def preview_alpha(fields):
+    """Validate a development-only calibration before native playback."""
+    detail = fields["alpha_detail"]
+    sweep = detail["sweep"]
+    if (detail["method"] != PREVIEW_METHOD or detail["confirmation"] != "not-run"
+            or "confirmation_gain" in detail or "listening_review" in detail
+            or detail.get("audio_rubric", LEGACY_AUDIO_RUBRIC) not in (LEGACY_AUDIO_RUBRIC, MUSIC_ONLY_RUBRIC)
+            or detail.get("intact") is not True or not _valid_gain(detail.get("gain"))
+            or tuple(a for a, _ in sweep) != STRENGTHS
+            or any(v is not None and not _valid_gain(v) for _, v in sweep)):
+        raise ValueError("Invalid development-only music calibration")
+    eligible = [(v, -a) for a, v in sweep if v is not None]
+    if not eligible or max(eligible) != (detail["gain"], -fields["alpha"]):
+        raise ValueError("Music strength differs from the best intact development result")
+    return fields["alpha"]
+
+
 def listening_review(trial, *, audio_rubric=LEGACY_AUDIO_RUBRIC):
-    """Retain a complete scored panel, including any negative listening judgments."""
+    """Check the saved scores of a legacy run without calling a judge."""
     review = []
     for pair in trial["pairs"]:
         scores = {side: pair[side + "_reading"]["scores"] for side in ("off", "on")}
@@ -250,14 +307,18 @@ def listening_review(trial, *, audio_rubric=LEGACY_AUDIO_RUBRIC):
 
 
 def music_calibration(best, confirmation, trials, *, audio_rubric=LEGACY_AUDIO_RUBRIC):
-    """Calibration fields: the development search's best strength and its held-out confirmation."""
+    """The strength search alone sets the default. Preserve older scored exports."""
     from particle_sliders.calibration import calibrate, confirmation_status
 
     sweep = sorted([trial["strength"], trial["mean_gain"] if trial["intact"] else None] for trial in trials)
     extra = {}
     if audio_rubric == MUSIC_ONLY_RUBRIC:
-        # Keep every original score, even on a pass, so playback can verify the new policy.
         extra["audio_rubric"] = audio_rubric
+    if confirmation.get("scored") is False:
+        fields = calibrate(best["strength"], method=PREVIEW_METHOD, gain=best["mean_gain"],
+                           intact=best["intact"], sweep=sweep, **extra)
+        preview_alpha(fields)
+        return fields
     if extra or not confirmation["intact"]:
         extra["listening_review"] = listening_review(confirmation, audio_rubric=audio_rubric)
     flags = (intact(pair["on_reading"]["scores"], audio_rubric) for pair in confirmation["pairs"])
@@ -324,6 +385,7 @@ class MusicVibeRun:
         self.seed, self.request = seed, request
         self.before_replacement = before_replacement
         self.recover_writer = recover_writer
+        # Retain the old keyword for callers reopening a scored legacy panel.
         self.advisory_final = advisory_final
         self.requested_seconds = seconds
         self.seconds = DEFAULT_SECONDS if seconds is None else seconds
@@ -344,6 +406,7 @@ class MusicVibeRun:
             "judge": judge,
             "writer_brief_sha256": digest(BRIEF),
             "strengths": STRENGTHS,
+            "final_samples": "preview",
             "selection": "raw",
             "teacher_batch_size": TeacherAdmission(minimum).state["batch_size"],
         }
@@ -358,18 +421,7 @@ class MusicVibeRun:
         return data
 
     def render(self, case, caption, strength=0.0, raw=None, *, replay=False, published=False):
-        settings = {
-            "case": case["id"],
-            "caption": caption,
-            "lyrics": case["lyrics"],
-            "seed": case["seed"],
-            "seconds": self.seconds,
-            "raw": raw,
-            "strength": strength,
-            "replay": replay,
-        }
-        if published:
-            settings["published"] = True
+        settings = render_settings(case, caption, self.seconds, strength, raw, replay=replay, published=published)
         parent = self.root / "renders"
         folder = parent / digest(settings)
         if folder.is_dir():
@@ -586,8 +638,13 @@ class MusicVibeRun:
         )
 
     def evaluation_cases(self, split):
-        self.report("targets", f"Writing the {split} music examples")
-        bank = self.write_cases(split, 0, self.spec["panel_size"] * 2, self.seen)
+        preview = split == "confirmation"
+        self.report("targets", "Writing fresh sample songs" if preview else "Writing songs to compare strengths")
+        # Only the judged comparison needs spare neutrals. Keep the exact
+        # writer request IDs of runs started before unscored previews.
+        size = self.spec["panel_size"]
+        count = size if preview and "final_samples" in self.spec else size * 2
+        bank = self.write_cases(split, 0, count, self.seen)
         self.seen.extend(lyric_key(case["lyrics"]) for case in bank)
         return bank
 
@@ -604,16 +661,15 @@ class MusicVibeRun:
             "Too few intact, vibe-neutral examples in the music evaluation panel"
         )
 
-    def panel(self, raw, strengths, bank):
-        # Keep the same zero-strength recordings for every alpha in this panel.
+    def strength_trials(self, raw, bank):
+        # Compare every strength to the same zero-strength recordings.
         off = self.baseline(bank, raw)
         trials = []
-        for alpha in strengths:
+        for alpha in STRENGTHS:
             pairs = []
             for index, baseline in enumerate(off, 1):
                 case = baseline["case"]
-                stage = "confirm" if case["id"].startswith("confirmation-") else "strength"
-                self.report(stage, f"Listening to final update {raw['step']} at {alpha:g}×, song {index} of {len(off)}")
+                self.report("strength", f"Comparing {alpha:g}× with Off, song {index} of {len(off)}")
                 on = self.render(case, case["neutral"], alpha, raw)
                 _, reading = self.read_clip(case, on)
                 pairs.append(
@@ -651,6 +707,39 @@ class MusicVibeRun:
             )
         return trials
 
+    def fresh_samples(self, raw, strength, bank):
+        """Render matched previews without sending either take to the audio judge."""
+        path = self.root / "confirmation.json"
+        if path.exists() and "final_samples" not in self.spec:
+            saved = read_json(path)
+            if "scored" not in saved:
+                # Completed scored panels are immutable, even when resuming
+                # between the last recording and the native replay.
+                listening_review(saved, audio_rubric=self.spec["audio_rubric"])
+                if not self.advisory_final and not measured_music_trial(saved):
+                    raise RuntimeError("The saved legacy music samples failed their original check")
+                if (saved["raw"] != raw or saved["strength"] != strength
+                        or len(saved["pairs"]) != self.spec["panel_size"]):
+                    raise ValueError("Saved music panel differs from the selected strength")
+                for pair in saved["pairs"]:
+                    if pair["case"] not in bank:
+                        raise ValueError("Saved music sample differs from the reserved songs")
+                    for side in ("off", "on"):
+                        ref_file(self.root, pair[side])
+                return saved
+        pairs = []
+        size = self.spec["panel_size"]
+        for index, case in enumerate(bank[:size], 1):
+            self.report("confirm", f"Rendering fresh song {index} of {size} with the slider off and on")
+            pairs.append({
+                "case": case,
+                "off": self.render(case, case["neutral"], raw=raw),
+                "on": self.render(case, case["neutral"], strength, raw),
+            })
+        return self.bound_write("confirmation.json", {
+            "raw": raw, "strength": strength, "scored": False, "pairs": pairs,
+        })
+
     def serving_copy(self, raw, fields):
         from particle_sliders.calibration import read_record, stamp
 
@@ -679,7 +768,9 @@ class MusicVibeRun:
             spec_path = self.root / "spec.json"
             if spec_path.is_file():
                 saved = read_json(spec_path)
-                if self.advisory_final and self.spec["audio_rubric"] == LEGACY_AUDIO_RUBRIC:
+                if "final_samples" not in saved:
+                    self.spec.pop("final_samples", None)
+                if "final_samples" not in saved and self.spec["audio_rubric"] == LEGACY_AUDIO_RUBRIC:
                     # Only product-pinned loader revisions may reuse the original paid keys.
                     prior = getattr(self.host, "previous_identities", (getattr(self.host, "previous_identity", None),))
                     for previous in prior:
@@ -741,13 +832,13 @@ class MusicVibeRun:
                 self.root, rows, self.spec["steps"], self.seed, self.report
             )
             raw = final_checkpoint(raws, self.spec["steps"])
-            self.report("strength", f"Comparing playback strengths on final update {raw['step']}")
+            self.report("strength", "Choosing the default strength by comparing four settings with Off")
             # A legacy run may already have reserved a search on an earlier
             # checkpoint. Preserve its evidence without spending on a new panel.
             search = self.root / "strength-search.json"
             if search.exists() and any(t["raw"] != raw for t in read_json(search)):
                 raise ValueError("Saved music strength search used a different checkpoint")
-            trials = self.panel(raw, STRENGTHS, development)
+            trials = self.strength_trials(raw, development)
             self.bound_write("strength-search.json", trials)
             best = select_music_strength(raw, trials)
             reservation = self.bound_write(
@@ -759,20 +850,14 @@ class MusicVibeRun:
                     "search_sha256": digest(trials),
                 },
             )
-            self.report(
-                "confirm", "Measuring the reserved slider on fresh lyrics and seeds"
-            )
-            result = self.panel(raw, (reservation["strength"],), confirmation)[0]
-            self.bound_write("confirmation.json", result)
-            if self.advisory_final:
-                listening_review(result, audio_rubric=self.spec["audio_rubric"])
-            elif not measured_music_trial(result):
-                raise RuntimeError("The held-out music samples are damaged or unscored")
+            self.report("strength", f"Selected {best['strength']:g}× as the slider’s 1× default")
+            result = self.fresh_samples(raw, reservation["strength"], confirmation)
             fields = music_calibration(best, result, trials, audio_rubric=self.spec["audio_rubric"])
             # Run the exact deliverable through the native sampler at its public
             # strength. A missing or twice-applied dose must fail before release.
             serving = self.serving_copy(raw, fields) if self.host.identity.get("native_export") else None
             first = result["pairs"][0]
+            self.report("confirm", "Checking that the exported slider reproduces the first sample")
             replay = self.render(
                 first["case"],
                 first["case"]["neutral"],
@@ -781,8 +866,10 @@ class MusicVibeRun:
                 replay=True,
                 published=bool(serving),
             )
-            if replay["sha256"] != first["on"]["sha256"]:
-                raise ValueError("Native replay differs from the confirmed audio")
+            if result.get("scored") is False:
+                verify_preview(self.root, self.spec, result, confirmation, replay, serving)
+            elif replay["sha256"] != first["on"]["sha256"]:
+                raise ValueError("Native replay differs from the saved sample")
             release = {}
             if serving:
                 adapter = self.root / "slider.safetensors"
@@ -806,7 +893,7 @@ class MusicVibeRun:
                     "steps": self.spec["steps"],
                     "seconds": self.seconds,
                     "development_gain": best["mean_gain"],
-                    "confirmation_gain": result["mean_gain"],
+                    **({"confirmation_gain": result["mean_gain"]} if "mean_gain" in result else {}),
                     "samples": result["pairs"],
                     "replay": replay,
                     **release,
@@ -815,7 +902,7 @@ class MusicVibeRun:
             # Searched serving alpha (particle_sliders.calibration) beside the bound outcome.
             write_json(self.root / "calibration.json", fields)
             self.gallery(outcome, trials)
-            self.report("confirm", f"Verified native replay. Fresh-song gain {result['mean_gain']:+.3f}")
+            self.report("confirm", "Saved fresh off/on samples and verified native replay")
             return outcome
 
     def gallery(self, outcome, trials):
@@ -835,24 +922,20 @@ class MusicVibeRun:
                 else f"{trial['mean_gain']:+.3f}"
             )
             rows.append(f"| {trial['strength']:g} | {gain} | {integrity} |")
-        rows.extend(
-            [
-                "",
-                "## Held-out samples",
-                "",
-                f"Strength {outcome['strength']:g} · mean gain {outcome['confirmation_gain']:+.3f}",
-                "No measured improvement on fresh songs." if outcome["confirmation_gain"] <= 0
-                else "The judge measured an improvement on fresh songs.",
-                "",
-                "| Case | OFF | ON |",
-                "| --- | --- | --- |",
-            ]
-        )
+        rows.extend(["", f"Playback at 1× uses the selected {outcome['strength']:g}× setting.",
+                     "", "## Fresh samples", ""])
+        if "confirmation_gain" in outcome:
+            rows.append(f"Recorded mean gain {outcome['confirmation_gain']:+.3f}")
+        else:
+            rows.append("The same lyrics and seed are used with the slider off and on. These songs are previews.")
+        rows.extend(["", "| Case | OFF | ON |", "| --- | --- | --- |"])
         for pair in outcome["samples"]:
             rows.append(
                 f"| {pair['case']['id']} | [Listen]({pair['off']['path']}) | [Listen]({pair['on']['path']}) |"
             )
         for i, pair in enumerate(outcome["samples"], 1):
+            if "on_reading" not in pair:
+                continue
             scores = pair["on_reading"]["scores"]
             if self.spec["audio_rubric"] == MUSIC_ONLY_RUBRIC:
                 if not intact(scores, MUSIC_ONLY_RUBRIC):
