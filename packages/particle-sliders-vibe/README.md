@@ -302,6 +302,21 @@ subjects. The model sees an example only when collecting a styled teacher.
 Ranking, its replacements and confirmation have their own reserved prefixes.
 Resumed collection and frozen refits exclude them from training.
 
+When the requested form needs different subject matter or a different answer
+cue, set `TextBackend.select_completion` to a function of the vibe. Return the
+default collection for ordinary requests. A specialized collection can supply
+its own topics and a versioned `CompletionWriter`. Its `prepare_scene` function
+turns validated author output into one neutral prefix and three pairs of
+worked examples. The prompt receipt saves both the authored rows and the
+actual inputs shown in Studio. Change the writer version whenever the format
+changes. The teacher journal records that version so a resumed search cannot
+mix examples from different formats.
+
+The model can return a rejection reason from
+`teacher_rejection(prompt, cue, reply)` when a continuation copies a hidden
+example. The trainer retains the reply and reason, skips the judge call and
+tries another example. The judge sees only the neutral prefix and continuation.
+
 Override `TextModel.completion_stop(prompt_length)` to return a Transformers
 stopping criterion for the end of one passage. The judge reads the continuation
 against the exact prefix. If the token budget expires first, the reading stays

@@ -96,7 +96,7 @@ def request_batch(writer, inputs, *, provider=None):
         raise ValueError("The prompt writer returned an invalid completion") from exc
 
 
-def validate(reply, anchors):
+def validate(reply, anchors, *, example_words=35):
     rows = reply.get("scenes") if isinstance(reply, dict) else None
     if not isinstance(rows, list) or len(rows) != len(anchors):
         raise ValueError("Expected one written task per topic")
@@ -112,7 +112,7 @@ def validate(reply, anchors):
             not isinstance(value, str)
             or not value.strip()
             or len(value) > 2400
-            or len(value.split()) > 35
+            or len(value.split()) > (example_words if name in ("positive", "explicit") else 35)
         ):
             raise ValueError(f"Invalid {name} in authored text")
         return value.strip()
@@ -143,6 +143,7 @@ def validate(reply, anchors):
 def write_plan(
     root, phrase, task, anchors, *, progress, ask=request_batch, provider=None,
     target=INKLING, model_env="INKLING_PROMPT_MODEL", complete_replies=False, completion=False,
+    completion_writer=None,
 ):
     """Persist batches independently so a setup retry reuses the accepted wording."""
     if provider is not None:
@@ -156,6 +157,16 @@ def write_plan(
         version = "native-text-writer-v2"
     if completion:
         version = "completion-text-writer-v1"
+    if completion_writer:
+        version = completion_writer.version
+
+    def prepare(reply, group):
+        if completion_writer is None:
+            rows = validate(reply, group)
+            return rows, rows
+        rows = validate(reply, group, example_words=completion_writer.example_words)
+        return rows, [completion_writer.prepare_scene(row) for row in rows]
+
     with (folder / "writer.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         settings = folder / "writer.json"
@@ -184,6 +195,8 @@ def write_plan(
                 ),
                 "model": os.getenv(model_env) or DEFAULT_MODEL,
             }
+            if completion_writer:
+                writer["instructions"] = Template(completion_writer.instructions).substitute(target=target)
             if provider is not None:
                 writer.update(provider.writer)
             write_json(
@@ -207,9 +220,13 @@ def write_plan(
                 # Old, intact receipts could contain duplicate or oversized cues.
                 # Rewrite only batches that fail the current qualification rules.
                 try:
-                    rows = validate(batch, group)
+                    source = {"scenes": batch["authored_scenes"]} if completion_writer else batch
+                    rows, prepared = prepare(source, group)
                 except ValueError:
                     pass
+                else:
+                    if completion_writer and prepared != batch["scenes"]:
+                        raise ValueError("Saved completion examples differ from the authored batch")
             action = (
                 "Reusing saved prompts"
                 if rows is not None
@@ -222,10 +239,11 @@ def write_plan(
                 f"{action} · {start}/{len(anchors)} contexts ready",
             )
             if rows is None:
+                request_writer = writer
                 for attempt in range(3):
                     try:
-                        served, reply = ask(writer, inputs)
-                        rows = validate(reply, group)
+                        served, reply = ask(request_writer, inputs)
+                        rows, prepared = prepare(reply, group)
                         break
                     except HTTPError as exc:
                         if (
@@ -233,20 +251,28 @@ def write_plan(
                             or attempt == 2
                         ):
                             raise
-                    except (OSError, HTTPException, ValueError):
+                    except (OSError, HTTPException, ValueError) as exc:
                         if attempt == 2:
                             raise
+                        if completion_writer and isinstance(exc, ValueError):
+                            # A provider may cache valid JSON even when a scene failed
+                            # validation. Give each correction its own stable request.
+                            request_writer = dict(writer, instructions=(
+                                writer["instructions"] + f"\nCorrection {attempt + 1}: {exc}. "
+                                "Rewrite the entire batch using the original schema."
+                            ))
                     time.sleep(2**attempt)
                 write_json(
                     path,
                     {
                         "inputs": inputs,
                         "model": served,
-                        "scenes": rows,
-                        "scenes_sha256": digest(rows),
+                        "scenes": prepared,
+                        "scenes_sha256": digest(prepared),
+                        **({"authored_scenes": rows} if completion_writer else {}),
                     },
                 )
-            scenes.update((row["id"], row) for row in rows)
+            scenes.update((row["id"], row) for row in prepared)
         progress(
             "writing_prompts",
             len(scenes),
