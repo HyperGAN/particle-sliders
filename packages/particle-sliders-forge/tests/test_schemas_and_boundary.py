@@ -1,4 +1,4 @@
-"""Tests for schemas.py (all 17 v1 schemas) and boundary.py (ownership + AST/JSON scanner)."""
+"""Tests for schemas.py (all 18 v1 schemas) and boundary.py (ownership + AST/JSON scanner)."""
 
 from __future__ import annotations
 
@@ -33,8 +33,8 @@ from particle_sliders_forge.schemas import (
 from conftest import make_minimal_receipt
 
 
-def test_all_17_schemas_registered_and_valid() -> None:
-    assert len(KNOWN_SCHEMAS) == 17
+def test_all_18_schemas_registered_and_valid() -> None:
+    assert len(KNOWN_SCHEMAS) == 18
     assert len(ARTIFACT_SCHEMAS) == 7
 
     sha = format_sha256(sha256_canonical({"x": 1}))
@@ -69,6 +69,23 @@ def test_all_17_schemas_registered_and_valid() -> None:
         "capability_ids": ["cap_foreground_target_recovery"],
     }
     require_valid_document(cand, expected_schema="psf-candidate-v1")
+
+    # Publication schema (live + dry_run)
+    pub = {
+        "schema": "psf-publication-v1",
+        "dataset_repo": "HyperGAN/particle-sliders-forge-evidence",
+        "space_repo": "HyperGAN/particle-sliders-leaderboard",
+        "hf_revision": "a" * 40,
+        "published_at": "2026-12-12T16:00:00Z",
+        "core_sha": "5af31ea0",
+        "files": {"data/leaderboard.json": {"sha256": parse_sha256_ref(sha), "bytes": 128}},
+    }
+    require_valid_document(pub, expected_schema="psf-publication-v1")
+    pub_dry = dict(pub, hf_revision=None, dry_run=True)
+    require_valid_document(pub_dry, expected_schema="psf-publication-v1")
+    # Non-dry-run without 40-char revision fails closed
+    assert validate_document(dict(pub, hf_revision=None, dry_run=False), expected_schema="psf-publication-v1")
+    assert validate_document(dict(pub, hf_revision="short"), expected_schema="psf-publication-v1")
 
 
 def test_canonical_json_and_strict_loader_reject_nonfinite(tmp_path: Path) -> None:

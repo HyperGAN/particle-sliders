@@ -7,8 +7,12 @@ on:
     paths:
       - "packages/**"
       - "examples/parameter_search/**"
+      - "ops/**"
       - "research/toys/**"
       - "research/probes/**"
+      - "research/registry/**"
+      - "research/evidence/**"
+      - "research/selections/**"
       - "pytest.ini"
       - ".github/workflows/packages-ci.yml"
       - ".github/workflows/product-suite.yml"
@@ -90,8 +94,8 @@ jobs:
           CUDA_VISIBLE_DEVICES: ""
           PYTHONPATH: "."
         run: python -m pytest -q -rfE -p no:cacheprovider research/toys
-      - name: Run core paired-LB probe
+      - name: Run core paired-LB and identity-preservation probes
         env:
           CUDA_VISIBLE_DEVICES: ""
           PYTHONPATH: "."
-        run: python -m pytest -q -rfE -p no:cacheprovider research/probes/core/test_paired_lb.py
+        run: python -m pytest -q -rfE -p no:cacheprovider research/probes/core/test_paired_lb.py research/probes/core/test_identity_preservation.py

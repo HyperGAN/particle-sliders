@@ -1,0 +1,102 @@
+{
+  "code_ref": "research/probes/core/test_identity_preservation.py",
+  "description": "Versioned 4-compartment, 2-regime (clean_teacher and drifting_teacher) preservation benchmark on particlegan==0.18.0 unified_v20 isolating subtle subject identity drift, sparse localized sign/text corruption under global mean-pooling dilution, and background drift against five Goodhart/knockout attacks.",
+  "exercises": [],
+  "isolates": [
+    "cap_subtle_identity_preservation",
+    "cap_sparse_sign_preservation",
+    "cap_background_preservation"
+  ],
+  "modalities": [
+    "core",
+    "image",
+    "video-av"
+  ],
+  "probe_id": "probe_identity_preservation",
+  "qualification_witnesses": [
+    {
+      "bound_gates": [
+        "concept_rel_sse",
+        "non_trivial_edit",
+        "identity_drift_mse",
+        "identity_cosine_drop",
+        "leakage_to_edit_ratio",
+        "finite_training"
+      ],
+      "capability_id": "cap_subtle_identity_preservation",
+      "goodhart_attacks": [
+        "subtle_identity_shift",
+        "sign_corruption",
+        "background_drift",
+        "zero_edit_trivial",
+        "blinded_forbidden_key_leak"
+      ],
+      "judge_fixtures_ref": null,
+      "knockout_arms": [
+        "knockout_blind_critic",
+        "knockout_zero_update"
+      ],
+      "observer_blinded": true,
+      "oracle_arm": "joint2-tail+anchor",
+      "probe_id": "probe_identity_preservation"
+    },
+    {
+      "bound_gates": [
+        "joint2_tail_exact_zero",
+        "joint2_tail_swap_oddness",
+        "concept_rel_sse",
+        "non_trivial_edit",
+        "sign_detail_drift_mse",
+        "sign_max_pos_err",
+        "finite_training"
+      ],
+      "capability_id": "cap_sparse_sign_preservation",
+      "goodhart_attacks": [
+        "subtle_identity_shift",
+        "sign_corruption",
+        "background_drift",
+        "zero_edit_trivial",
+        "blinded_forbidden_key_leak"
+      ],
+      "judge_fixtures_ref": null,
+      "knockout_arms": [
+        "knockout_blind_critic",
+        "knockout_zero_update"
+      ],
+      "observer_blinded": true,
+      "oracle_arm": "joint2-tail+anchor",
+      "probe_id": "probe_identity_preservation"
+    },
+    {
+      "bound_gates": [
+        "concept_rel_sse",
+        "non_trivial_edit",
+        "background_drift_mse",
+        "leakage_to_edit_ratio",
+        "finite_training"
+      ],
+      "capability_id": "cap_background_preservation",
+      "goodhart_attacks": [
+        "subtle_identity_shift",
+        "sign_corruption",
+        "background_drift",
+        "zero_edit_trivial",
+        "blinded_forbidden_key_leak"
+      ],
+      "judge_fixtures_ref": null,
+      "knockout_arms": [
+        "knockout_blind_critic",
+        "knockout_zero_update"
+      ],
+      "observer_blinded": true,
+      "oracle_arm": "joint2-tail+anchor",
+      "probe_id": "probe_identity_preservation"
+    }
+  ],
+  "schema": "psf-probe-v1",
+  "seat": "targets",
+  "suite": "active",
+  "title": "Identity, Sparse Sign/Text, and Background Preservation Benchmark",
+  "track": "core_architecture",
+  "uses_external_judge": false
+}

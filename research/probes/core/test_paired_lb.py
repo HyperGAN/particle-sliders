@@ -37,6 +37,7 @@ from research.probes.core.paired_lb import (
     evaluate_antisymmetry_invariants,
     main as cli_main,
     make_paired_dataset,
+    resolve_device,
     run_benchmark,
     run_isolation_witness,
     validate_psf_receipt,
@@ -199,10 +200,21 @@ def test_psf_receipt_v1_emission_validation_and_cli(
     assert receipt["provenance"]["particlegan"]["version"] == "0.18.0"
     assert receipt["provenance"]["particlegan"]["preset"] == "unified_v20"
     assert receipt["provenance"]["particlegan"]["sources_sha256"].startswith("sha256:")
+    assert receipt["provenance"]["runtime"]["device"] == "cpu"
+    assert receipt["provenance"]["runtime"]["gpu_model"] == "cpu"
+    assert receipt["probe_id"] == PROBE_ID
     assert receipt["outcome"]["verdict"] == "PASS"
     assert receipt["cost"]["wall_seconds"] > 0.0
     assert receipt["cost"]["usd_spent"] == 0.0
     assert receipt["outcome"]["diagnostics"]["benchmark"] == BENCHMARK_VERSION
+
+    # Device resolution validation (CPU succeeds; unknown device & unavailable CUDA fail cleanly)
+    assert resolve_device("cpu").type == "cpu"
+    with pytest.raises(ValueError, match="Unsupported device"):
+        resolve_device("mps")
+    if not torch.cuda.is_available():
+        with pytest.raises(RuntimeError, match="CUDA is not available"):
+            resolve_device("cuda")
 
     # Validation must fail closed on missing/tampered fields
     broken = dict(receipt)
@@ -221,6 +233,7 @@ def test_psf_receipt_v1_emission_validation_and_cli(
     rc = cli_main([
         "--mode", "fast",
         "--seeds", "1",
+        "--device", "cpu",
         "--plain-arms", "joint2,knockout_zero_update",
         "--memory-arms", "none",
         "--out", str(out_receipt),

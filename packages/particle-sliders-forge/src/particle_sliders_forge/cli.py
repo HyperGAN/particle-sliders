@@ -1,4 +1,4 @@
-"""Cohesive 19-command CLI surface (`slider-forge` / `python -m particle_sliders_forge`)."""
+"""Cohesive 20-command CLI surface (`slider-forge` / `python -m particle_sliders_forge`)."""
 
 from __future__ import annotations
 
@@ -20,6 +20,7 @@ from .compiler import (
     validate_repo,
 )
 from .dag import compute_scientific_source_sha256, plan_experiment_dag
+from .hf_publish import DEFAULT_DATASET_REPO, DEFAULT_SPACE_REPO, publish_to_hf
 from .probes import ProbeRegistry, check_alignment, run_stage_a_probe, verify_probe_witnesses
 from .promotion import promote_readout
 from .proposals import approve_proposals, check_intake, create_proposal
@@ -405,6 +406,26 @@ def _cmd_intake(args: argparse.Namespace) -> int:
     return 0 if res["ok"] else 1
 
 
+def _cmd_publish(args: argparse.Namespace) -> int:
+    receipt = publish_to_hf(
+        args.repo_root,
+        dataset_repo=args.dataset_repo,
+        space_repo=args.space_repo,
+        dry_run=args.dry_run,
+        include_cas=args.include_cas,
+        cas_root=args.cas_root,
+        deploy_space=args.deploy_space,
+        space_dir=args.space_dir,
+        staging_dir=args.staging_dir,
+        receipt_path=args.receipt_out,
+        commit_message=args.commit_message,
+        verify_live=not args.no_verify,
+        require_parquet=args.require_parquet,
+    )
+    _emit(receipt, as_json=args.json)
+    return 0
+
+
 COMMAND_HANDLERS: dict[str, Callable[[argparse.Namespace], int]] = {
     "recall": _cmd_recall,
     "board": _cmd_board,
@@ -425,6 +446,7 @@ COMMAND_HANDLERS: dict[str, Callable[[argparse.Namespace], int]] = {
     "compile": _cmd_compile,
     "artifacts": _cmd_artifacts,
     "intake": _cmd_intake,
+    "publish": _cmd_publish,
 }
 
 
@@ -614,6 +636,26 @@ def build_parser() -> argparse.ArgumentParser:
     p_inc.add_argument("--target", default="develop")
     p_inc.add_argument("--pr-body", default=None)
     p_inc.add_argument("--pr-body-file", default=None)
+
+    # 20. publish
+    p_pub = sub.add_parser("publish", help="Stage and publish Forge evidence to HF Dataset & Static Space")
+    p_pub.add_argument("--dry-run", action="store_true", help="Stage and validate locally without network uploads")
+    p_pub.add_argument("--dataset-repo", default=DEFAULT_DATASET_REPO, help="Target HF Dataset repo id")
+    p_pub.add_argument("--space-repo", default=DEFAULT_SPACE_REPO, help="Target HF Static Space repo id")
+    p_pub.add_argument("--deploy-space", action="store_true", help="Validate and deploy static leaderboard Space")
+    p_pub.add_argument("--space-dir", default=None, help="Static Space source directory (default: ops/hf_space)")
+    p_pub.add_argument(
+        "--include-cas",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Include locally verified CAS blobs referenced by receipts",
+    )
+    p_pub.add_argument("--cas-root", default=None, help="Override local CAS directory")
+    p_pub.add_argument("--staging-dir", default=None, help="Persist staged bundle into this directory")
+    p_pub.add_argument("--receipt-out", default=None, help="Override publication receipt output path")
+    p_pub.add_argument("--commit-message", default=None, help="Custom Hugging Face commit message")
+    p_pub.add_argument("--no-verify", action="store_true", help="Skip live HTTP verification after publish")
+    p_pub.add_argument("--require-parquet", action="store_true", help="Fail if pyarrow is unavailable for Parquet")
 
     return parser
 

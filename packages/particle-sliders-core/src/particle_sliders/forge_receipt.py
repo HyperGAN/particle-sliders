@@ -597,6 +597,7 @@ def receipt_from_alpha_tune(
             "judge_id": resolved_judge_id,
             "judge_provider": tuning_payload.get("judge_provider", "nanogpt"),
             "judge_model": tuning_payload.get("judge_model"),
+            "subtle_preservation": bool(tuning_payload.get("subtle_preservation", False)),
             "sampler": sampler,
         },
         artifacts=artifacts,

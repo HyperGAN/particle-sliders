@@ -54,10 +54,13 @@ def needs_panel_reading(row):
 
 
 class Reader:
-    def __init__(self, root, phrase, provider=None, *, effect_only=False):
+    def __init__(self, root, phrase, provider=None, *, effect_only=False, subtle_preservation=False):
+        if not isinstance(subtle_preservation, bool):
+            raise ValueError("subtle_preservation must be a boolean")
         self.root = Path(root) / "readings"
         self.root.mkdir(parents=True, exist_ok=True)
-        self.asked = image_questions.build(phrase)
+        self.subtle_preservation = subtle_preservation
+        self.asked = image_questions.build(phrase, subtle_preservation=subtle_preservation)
         self.provider = provider
         self.effect_only = effect_only
 
@@ -80,6 +83,8 @@ class Reader:
             endpoint=ws.URL,
             images=[sha256(raw).hexdigest() for raw in images],
         )
+        if self.subtle_preservation:
+            binding["subtle_preservation"] = True
         key = digest(binding)
         with (self.root / (key + ".lock")).open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
@@ -132,9 +137,12 @@ class Reader:
                     time.sleep(min(30, 2**attempt))
             return None
 
-    def ask(self, images, which):
+    def ask_details(self, images, which):
         question = self.asked[which]
-        result = self.decide(images, JEV, question["state"], question["questions"])
+        return self.decide(images, JEV, question["state"], question["questions"])
+
+    def ask(self, images, which):
+        result = self.ask_details(images, which)
         return result[which if which == "effect" else "matched"] if result is not None else None
 
     def single(self, ref):
@@ -158,19 +166,39 @@ class Reader:
         before, after = baseline["effect"], candidate["effect"]
         broken, off_broken = candidate["broken"], baseline["broken"]
         status = "fail" if "fail" in states else "unmeasured"
-        score = quality = None
+        score = quality = matched = None
+        subtle_scores = None
         if self.effect_only and states == ["pass", "pass"] and None not in (before, after):
             status = "pass"
             score = after - before
         elif not self.effect_only and states == ["pass", "pass"] and None not in (before, after, broken, off_broken):
-            matched = self.ask([raw_image(off), raw_image(on)], "pair")
-            if matched is not None:
-                quality = min(
-                    1 - broken, 1 - off_broken, matched, max(0.0, 1 - max(0.0, broken - off_broken) / ws.SPAN)
-                )
-                status = "pass" if quality >= 0.5 else "fail"
-                score = (after - before) * quality
-        return dict(
+            if self.subtle_preservation:
+                pair = self.ask_details([raw_image(off), raw_image(on)], "pair")
+                if pair is not None:
+                    matched = pair["matched"]
+                    subtle_scores = {
+                        name: pair[name]
+                        for name in image_questions.SUBTLE_PAIR_QUESTIONS
+                        if name in pair
+                    }
+                    quality = min(
+                        1 - broken,
+                        1 - off_broken,
+                        matched,
+                        *subtle_scores.values(),
+                        max(0.0, 1 - max(0.0, broken - off_broken) / ws.SPAN),
+                    )
+                    status = "pass" if quality >= 0.5 else "fail"
+                    score = (after - before) * quality
+            else:
+                matched = self.ask([raw_image(off), raw_image(on)], "pair")
+                if matched is not None:
+                    quality = min(
+                        1 - broken, 1 - off_broken, matched, max(0.0, 1 - max(0.0, broken - off_broken) / ws.SPAN)
+                    )
+                    status = "pass" if quality >= 0.5 else "fail"
+                    score = (after - before) * quality
+        row = dict(
             off=off,
             on=on,
             original=before,
@@ -182,6 +210,10 @@ class Reader:
             status=status,
             structure=candidate["structure"],
         )
+        if self.subtle_preservation:
+            row["matched"] = matched
+            row["subtle_preservation"] = subtle_scores
+        return row
 
     def panel(self, off, on, baselines, *, previous=None, record=None):
         rows = dict(previous or {})
@@ -221,7 +253,8 @@ def panel_result(rows, expected):
 
 def read_candidates(root, reader, candidates):
     path = Path(root) / "judgments" / f"{candidates['scene']}-{candidates['attempt']}.json"
-    binding = digest(candidates)
+    subtle = bool(getattr(reader, "subtle_preservation", False))
+    binding = digest(dict(candidates=candidates, subtle_preservation=True)) if subtle else digest(candidates)
     if path.exists():
         saved = read_json(path)
         if saved["candidates"] != binding:

@@ -51,6 +51,55 @@
     },
     {
       "cohort": {
+        "budget_updates": 120,
+        "concept": "identity-sign-background-preservation",
+        "judge_id": "local:identity_preservation_fp64",
+        "metric_version": "identity-preservation-v1-pg018",
+        "modality": "core",
+        "model_rev": "identity-preservation-v1-pg018",
+        "particlegan_release": "0.18.0:unified_v20",
+        "product": "HyperGAN/particle-sliders",
+        "track": "core_architecture"
+      },
+      "fixed_seed_denominator": 5,
+      "rows": [
+        {
+          "candidate_id": "cand_joint2-tail_plus_anchor_pg018",
+          "control_id": "cand_joint2_pg018",
+          "cost_totals": {
+            "gpu_seconds": 451.496,
+            "usd_spent": 0.0,
+            "wall_seconds": 451.496
+          },
+          "evidence_use": "confirmatory",
+          "holdout_disclosure": "5-paired-seeds-20261204..20261208-2-regimes-nvidia-l4",
+          "interaction_verdict": "overlap",
+          "primary_metric": {
+            "control_mean": 0.302479,
+            "mean": 0.186215,
+            "name": "composite_preservation_error_fp64",
+            "paired_delta_mean": 0.116263,
+            "paired_delta_sd": 0.0,
+            "sd": 0.057633,
+            "sign_p": 0.0625
+          },
+          "readout_id": "rd_identity_pres_pg018_l4_settle",
+          "seed_pass_ci_95": [
+            0.478176,
+            1.0
+          ],
+          "seeds_passed": 5,
+          "seeds_total": 5,
+          "study_id": "st_core_identity_preservation_pg018",
+          "tuning_budget_disclosure": "stock-unified-v20-default-lr-0.014-zero-tuning",
+          "unmeasured_cases": 0,
+          "upstream_status": "current",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "cohort": {
         "budget_updates": 3000,
         "concept": "paired-response-mse",
         "judge_id": "local:paired_mse",
@@ -94,6 +143,55 @@
           "tuning_budget_disclosure": "leaderboard-lane-batch-18",
           "unmeasured_cases": 0,
           "upstream_status": "stale_upstream",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "cohort": {
+        "budget_updates": 60,
+        "concept": "paired-response-settle",
+        "judge_id": "local:paired_lb_fp64",
+        "metric_version": "paired-lb-v2-pg018",
+        "modality": "core",
+        "model_rev": "paired-lb-v2-pg018",
+        "particlegan_release": "0.18.0:unified_v20",
+        "product": "HyperGAN/particle-sliders",
+        "track": "core_architecture"
+      },
+      "fixed_seed_denominator": 5,
+      "rows": [
+        {
+          "candidate_id": "cand_joint2_shared_net_r16_v1",
+          "control_id": "cand_knockout_blind_critic_v1",
+          "cost_totals": {
+            "gpu_seconds": 382.3898,
+            "usd_spent": 0.0,
+            "wall_seconds": 382.3898
+          },
+          "evidence_use": "confirmatory",
+          "holdout_disclosure": "5-paired-seeds-20261204..20261208-nvidia-l4",
+          "interaction_verdict": null,
+          "primary_metric": {
+            "control_mean": 3.409637,
+            "mean": 0.077187,
+            "name": "paired_relative_sse_fp64",
+            "paired_delta_mean": 3.33245,
+            "paired_delta_sd": 0.0,
+            "sd": 0.01852,
+            "sign_p": 0.0625
+          },
+          "readout_id": "rd_paired_lb_pg018_l4_settle",
+          "seed_pass_ci_95": [
+            0.478176,
+            1.0
+          ],
+          "seeds_passed": 5,
+          "seeds_total": 5,
+          "study_id": "st_core_paired_lb_pg018",
+          "tuning_budget_disclosure": "stock-unified-v20-default-lr-0.014-zero-tuning",
+          "unmeasured_cases": 0,
+          "upstream_status": "current",
           "verdict": "PASS"
         }
       ]
