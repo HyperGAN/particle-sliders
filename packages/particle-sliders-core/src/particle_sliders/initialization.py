@@ -274,8 +274,11 @@ def initialize_fresh_components(
             for original, before in copied:
                 original.copy_(before)
             raise
+    # The immutable receipt describes every parameter. Rehashing that document
+    # for each marker makes initialization quadratic on large attention sets.
+    marker = receipt.sha256
     for policy in components.values():
-        setattr(policy.module, _MARKER, receipt.sha256)
+        setattr(policy.module, _MARKER, marker)
         for parameter in policy.module.parameters():
-            setattr(parameter, _MARKER, receipt.sha256)
+            setattr(parameter, _MARKER, marker)
     return receipt
