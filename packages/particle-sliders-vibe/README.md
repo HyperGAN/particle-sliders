@@ -93,7 +93,7 @@ native responses. YuE2 uses the selected semantic histories. Music3 uses
 the audio-start prefill. ACE contrasts the two planned captions on matched
 native DiT trajectories. All four fresh runs use `particle-joint2-r16-v1`
 on ParticleGAN 0.18.0 with Unified v20. Intermediate checkpoints support
-recovery. Only the final requested update goes through listening tests.
+recovery. The trainer compares strengths on the final requested update.
 
 The private Studio ACE planner opts into `ordered-audio-json-v2` for new runs.
 It retains the measured lyric differences for inspection. It uses the musical
@@ -105,21 +105,17 @@ The default rubric remains `ordered-audio-json-v1` for other hosts.
 The trainer compares playback strengths 0.25, 0.5, 0.75 and 1 against the same
 unmodified development songs. Each strength qualifies independently. Among
 intact, measured results, the largest mean gain wins, with ties
-going to the lower strength. The trainer reserves this setting before
-rendering the confirmation panel. A finished result includes the RAW
-checkpoint, scalar strength, held-out OFF and ON MP3s, and a byte-verified native
-replay. Use `slider.safetensors` at strength 1 for the selected dose.
-The native replay checks that exact file and strength against the selected
-checkpoint before release. `leaderboard.md` links the matched samples, and `outcome.json` binds them
-to the artifact. Zero and negative gains remain visible on both panels and
-do not prevent publication. The confirmation status checks audio integrity.
-Read the signed gains and listen to the pairs to assess the effect. By
-default, damaged held-out audio blocks release. With `advisory_final=True`,
-Studio keeps the selected strength and reports scored audio defects alongside
-the samples. Under the original rubric, changed lyrics can also trigger a
-warning. The private ACE planner's music-only rubric keeps lyric measurements
-for inspection. Missing required measurements or a mismatched replay still
-block release.
+going to the lower strength. Zero and negative gains remain eligible. If
+0.5 wins, playing `slider.safetensors` at 1× applies that 0.5 setting.
+
+After choosing the default, the trainer saves fresh OFF and ON MP3s with
+matched lyrics and seed. These are listening samples for you. Neither take
+goes to the judge. The native sampler replays the first ON song through the
+exported slider at 1× and verifies that the bytes match before release.
+`leaderboard.md` links the samples. `outcome.json` records the selected strength,
+its `development_gain`, the RAW checkpoint and the audio files. New runs mark
+`confirmation.json` with `"scored": false` and omit `confirmation_gain`.
+Completed reviews from older runs keep their original scores.
 [Shared vibe protocol](../../docs/vibe.md)
 
 Rerun the same command and output directory to reuse its writer, render and
