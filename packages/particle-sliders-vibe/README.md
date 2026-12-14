@@ -164,6 +164,16 @@ original batch rule, stops at `max_attempts` and uses only the original
 evaluation banks. It preserves existing request keys and rejects an extended
 search record. The host controls any separate limit on provider sends.
 
+Studio passes `rolling_window=True` to use `max_attempts` as the number of
+consecutive songs without a newly accepted pair. With the default of 48,
+a pair accepted on song 46 lets the search reach song 94. An acceptance on
+song 94 resets the count again. Each completed song counts once, including
+one whose original fails the screen. A recheck that adds an earlier pair
+resets the count at the time of the recheck. Replaying the saved decisions
+reconstructs the count before the worker requests another writer batch.
+The journal exposes the count and limit in `miss_window`. This option works
+with either cutoff policy and leaves evaluation permissions unchanged.
+
 `teacher-search.json` records the `paced-music-effect-v1` schedule and cutoff
 changes. Resuming an unfinished older collection replays its original decisions
 before applying the new rule. The journal keeps the previous count, cutoff and

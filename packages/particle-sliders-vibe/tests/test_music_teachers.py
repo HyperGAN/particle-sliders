@@ -214,3 +214,81 @@ def test_interrupted_after_soft_review_keeps_history_and_cadence(tmp_path, monke
     clean = run_for(tmp_path / "clean", rows, teachers=2).collect(6)
     assert resumed == clean
     assert read_json(tmp_path / "teacher-search.json")["attempts"][:9] == partial["attempts"]
+
+
+def test_rolling_collection_resumes_ten_of_twelve_without_easing_at_48(tmp_path, monkeypatch):
+    monkeypatch.setenv("SLIDERS_VIBE_TEACHER_BATCH_SIZE", "8")
+    hits = {15, 17, 22, 23, 30, 31, 38, 41, 42, 46}
+    rows = [attempt(n, 0.8 if n in hits else 0.65) for n in range(1, 49)]
+    path = tmp_path / "teacher-search.json"
+    with pytest.raises(RuntimeError, match="after 48 scenes"):
+        run_for(tmp_path, rows, allow_extensions=False).collect(48)
+    original = read_json(path)
+    assert len(original["admitted"]) == 10 and original["admission"]["minimum_score"] == 70
+    rows += [attempt(49), attempt(50, 0.7), attempt(51, 0.8)]
+    run = run_for(tmp_path, rows, allow_extensions=False, rolling_window=True)
+    run.collect(48, verify_only=True)
+    assert read_json(path) == original
+    result = run.collect(48)
+    saved = read_json(path)
+    assert saved["attempts"][:48] == original["attempts"]
+    assert saved["admitted"] == original["admitted"] + ["teachers-050", "teachers-051"]
+    assert saved["admission"]["changes"] == original["admission"]["changes"]
+    assert saved["miss_window"] == {"limit": 48, "misses": 0}
+    assert "schedule" not in saved
+    assert result["search_sha256"] == digest(saved)
+    assert run.collect(48) == result
+    with pytest.raises(ValueError, match="rolling window"):
+        run_for(tmp_path, [], allow_extensions=False).collect(48)
+
+
+@pytest.mark.parametrize("extended", [False, True])
+@pytest.mark.parametrize("first_hit", [None, 48])
+def test_exact_miss_window_stops_before_next_song_even_after_replay(tmp_path, extended, first_hit):
+    n = (first_hit or 0) + 48
+    rows = [attempt(i, 0.9) if i == first_hit else attempt(i) for i in range(1, n + 1)]
+    options = dict(teachers=2, allow_extensions=extended, rolling_window=True)
+    for _ in range(2):
+        with pytest.raises(RuntimeError, match=f"No new qualifying pair in 48 consecutive songs.*after {n} songs"):
+            run_for(tmp_path, rows, **options).collect(48)
+        saved = read_json(tmp_path / "teacher-search.json")
+        assert saved["miss_window"] == {"limit": 48, "misses": 48}
+        assert saved["attempts"] == rows
+        assert len(saved["admitted"]) == int(first_hit is not None)
+        assert not (tmp_path / "teachers.json").exists()
+    run_for(tmp_path, rows, **options).collect(48, verify_only=True)
+
+
+def test_admission_on_last_song_and_after_recheck_resets_window(tmp_path, monkeypatch):
+    monkeypatch.setenv("SLIDERS_VIBE_TEACHER_BATCH_SIZE", "4")
+    # The first song qualifies only at the review on song four. Song eight
+    # is the final chance in the *next* window. Neither hit may be lost.
+    rows = [attempt(1, 0.70), *(attempt(n) for n in range(2, 8)), attempt(8, 0.80)]
+    path = tmp_path / "teacher-search.json"
+    options = dict(teachers=2, allow_extensions=False, rolling_window=True)
+
+    def interrupt(stage, message):
+        if message.startswith("Qualified") and len(read_json(path)["attempts"]) == 7:
+            raise InterruptedError
+
+    with pytest.raises(InterruptedError):
+        run_for(tmp_path, rows, **options, progress=interrupt).collect(4)
+    before = read_json(path)
+    assert before["miss_window"] == {"limit": 4, "misses": 3}
+    assert before["admitted"] == ["teachers-001"]
+    for key in ("limit", "misses"):
+        window = dict(before["miss_window"], **{key: 0})
+        write_json(path, dict(before, miss_window=window))
+        with pytest.raises(ValueError, match="Saved song decisions changed"):
+            run_for(tmp_path, rows, **options).collect(4)
+    write_json(path, before)
+    result = run_for(tmp_path, rows, **options).collect(4)
+    assert [row["case"]["id"] for row in result["selected"]] == ["teachers-001", "teachers-008"]
+    assert result == run_for(tmp_path / "clean", rows, **options).collect(4)
+
+
+def test_rolling_host_preserves_frozen_legacy_journal_and_manifest(tmp_path):
+    rows = [attempt(1, 0.9), attempt(2, 0.9)]
+    result = run_for(tmp_path, rows, teachers=2, allow_extensions=False).collect(4)
+    assert result == run_for(tmp_path, rows, teachers=2, allow_extensions=False, rolling_window=True).collect(4)
+    assert "miss_window" not in read_json(tmp_path / "teacher-search.json")

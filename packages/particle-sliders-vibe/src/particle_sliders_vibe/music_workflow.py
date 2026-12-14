@@ -380,12 +380,14 @@ class MusicVibeRun:
         advisory_final=False,
         audio_rubric=LEGACY_AUDIO_RUBRIC,
         allow_extensions=True,
+        rolling_window=False,
     ):
-        if type(allow_extensions) is not bool:
+        if type(allow_extensions) is not bool or type(rolling_window) is not bool:
             raise ValueError("Music collection permission must be a boolean")
         # Host authorization is checked on each invocation. Keep it out of the
         # model spec so existing paid request keys do not change.
         self.allow_extensions = allow_extensions
+        self.rolling_window = rolling_window
         if audio_rubric not in (LEGACY_AUDIO_RUBRIC, MUSIC_ONLY_RUBRIC):
             raise ValueError("Unknown music listening rubric")
         if (
@@ -604,16 +606,20 @@ class MusicVibeRun:
         search = self.root / "teacher-search.json"
         teachers = MusicTeachers(self.spec)
         songs = self.teacher_attempts(teachers.attempts)
+        miss_limit = max_attempts if self.rolling_window else None
 
         def checkpoint():
-            write_json(search, teachers.journal())
+            write_json(search, teachers.journal(miss_limit))
             kept = min(len(teachers.admitted), teachers.goal)
             self.report("teachers", f"Qualified {kept} of {teachers.goal} teachers")
 
         if search.exists():
             saved = read_json(search)
             recorded = len(saved["attempts"])
-            if not self.allow_extensions and ("schedule" in saved or recorded > max_attempts):
+            if "miss_window" in saved and not self.rolling_window:
+                raise ValueError("Saved music selection requires a rolling window")
+            past_fixed_limit = recorded > max_attempts and "miss_window" not in saved
+            if not self.allow_extensions and ("schedule" in saved or past_fixed_limit):
                 raise ValueError("Saved music selection requires an extended collection")
             schedule = saved.get("schedule")
             if schedule is not None and (not isinstance(schedule, dict) or schedule.get("policy") != POLICY):
@@ -632,8 +638,13 @@ class MusicVibeRun:
                 teachers.start_schedule(review)
                 for _ in range(legacy, recorded):
                     teachers.measure(next(songs))
-            if digest(teachers.journal()) != digest(saved):
+            # Replay admissions to reconstruct the streak. A saved counter
+            # cannot buy another window, and old completed fits keep their hash.
+            saved_limit = miss_limit if "miss_window" in saved else None
+            if digest(teachers.journal(saved_limit)) != digest(saved):
                 raise ValueError("Saved song decisions changed")
+            if teachers.full:
+                miss_limit = saved_limit
         elif verify_only:
             raise ValueError("Missing saved music teacher search")
 
@@ -643,8 +654,17 @@ class MusicVibeRun:
             teachers.start_schedule(max_attempts)
             if teachers.attempts:
                 checkpoint()
+        elif self.rolling_window and teachers.attempts and not teachers.full:
+            self.report("teachers", f"Qualified {len(teachers.admitted)} of {teachers.goal} teachers")
         while not teachers.full:
-            if not self.allow_extensions and len(teachers.attempts) >= max_attempts:
+            # Check before advancing the generator. Even asking for the next
+            # song can spend a writer request or render a new recording.
+            if miss_limit is not None and teachers.misses >= miss_limit:
+                raise RuntimeError(
+                    f"No new qualifying pair in {teachers.misses} consecutive songs. "
+                    f"Kept {len(teachers.admitted)} of {teachers.goal} pairs after {len(teachers.attempts)} songs."
+                )
+            if miss_limit is None and not self.allow_extensions and len(teachers.attempts) >= max_attempts:
                 raise RuntimeError(
                     f"Qualified {len(teachers.admitted)} of {teachers.goal} music teachers "
                     f"after {len(teachers.attempts)} scenes"
@@ -653,7 +673,7 @@ class MusicVibeRun:
             checkpoint()
         return self.bound_write("teachers.json", {
             "selected": list(teachers.admitted.values())[:teachers.goal],
-            "search_sha256": digest(teachers.journal()),
+            "search_sha256": digest(teachers.journal(miss_limit)),
         })
 
     def evaluation_cases(self, split):
