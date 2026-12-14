@@ -342,7 +342,7 @@ def test_colab_prepare_branch_bundle_and_bootstrap_script(tmp_path: Path) -> Non
 
     # Verify bootstrap script contents against actual repo hypergan pin
     pin = cr.resolve_hypergan_pin(REPO_ROOT)
-    assert "HyperGAN.git@ea6e227f" in pin
+    assert pin == cr.DEFAULT_HYPERGAN_PIN
     script = cr.build_bootstrap_script(repo_url=cr.DEFAULT_REPO_URL, sha=sync["sha"], hypergan_pin=pin, require_cuda=True)
     assert "https://github.com/HyperGAN/particle-sliders.git" in script
     assert "torch>=2.13,<3" in script
