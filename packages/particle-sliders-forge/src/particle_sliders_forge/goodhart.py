@@ -80,6 +80,9 @@ CANONICAL_GOODHART_ATTACKS: frozenset[str] = frozenset({
     "zero_edit_trivial",
     "copied_neutral",
     "slot_biased_comparator",
+    "subtle_identity_shift",
+    "sign_corruption",
+    "background_drift",
 })
 
 

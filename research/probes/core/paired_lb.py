@@ -265,17 +265,48 @@ def _git_head_sha(repo_root: Path | None = None) -> str:
     return "0" * 40
 
 
+def resolve_device(device: str | torch.device = "cpu") -> torch.device:
+    """Resolve and validate requested execution device (``cpu`` or ``cuda``)."""
+    dev = torch.device(device)
+    if dev.type not in ("cpu", "cuda"):
+        raise ValueError(f"Unsupported device {device!r}; expected 'cpu' or 'cuda'")
+    if dev.type == "cuda" and not torch.cuda.is_available():
+        raise RuntimeError(
+            "Requested device='cuda' but CUDA is not available (check CUDA_VISIBLE_DEVICES or run on Colab GPU)."
+        )
+    return dev
+
+
+def _device_gpu_model(dev: torch.device) -> str:
+    if dev.type == "cuda":
+        idx = dev.index if dev.index is not None else torch.cuda.current_device()
+        return str(torch.cuda.get_device_name(idx))
+    return "cpu"
+
+
 @contextmanager
-def _deterministic_cpu_scope():
+def _deterministic_scope(device: torch.device):
+    """Deterministic execution scope (strict bit-exact on CPU, warn-only safe on CUDA)."""
     prev_threads = torch.get_num_threads()
     prev_det = torch.are_deterministic_algorithms_enabled()
-    torch.set_num_threads(1)
-    torch.use_deterministic_algorithms(True)
+    prev_warn = torch.is_deterministic_algorithms_warn_only_enabled()
+    if device.type == "cpu":
+        torch.set_num_threads(1)
+        torch.use_deterministic_algorithms(True, warn_only=False)
+    else:
+        torch.use_deterministic_algorithms(True, warn_only=True)
     try:
         yield
     finally:
-        torch.use_deterministic_algorithms(prev_det)
-        torch.set_num_threads(prev_threads)
+        torch.use_deterministic_algorithms(prev_det, warn_only=prev_warn)
+        if device.type == "cpu":
+            torch.set_num_threads(prev_threads)
+
+
+@contextmanager
+def _deterministic_cpu_scope():
+    with _deterministic_scope(torch.device("cpu")):
+        yield
 
 
 # ---------------------------------------------------------------------------
@@ -701,21 +732,26 @@ def run_arm_seed(
     config: BenchmarkConfig,
     *,
     dataset: PairedDataset | None = None,
+    device: str | torch.device = "cpu",
 ) -> dict[str, Any]:
     """Train and evaluate one arm on one deterministic seed using stock ParticleGAN 0.18.0."""
     if arm not in ALL_ARMS:
         raise ValueError(f"Unknown arm {arm!r}; expected one of {ALL_ARMS}")
     with_memory = arm in MEMORY_ARMS
+    dev = resolve_device(device)
 
-    with _deterministic_cpu_scope():
+    with _deterministic_scope(dev):
         t0 = time.perf_counter()
         ds = dataset if dataset is not None else make_paired_dataset(seed, config, with_memory=with_memory)
         if with_memory and ds.memory_positions <= 0:
             raise ValueError(f"Arm {arm!r} requires a dataset with memory_positions > 0")
 
+        # Initialize fresh weights on CPU for bit-exact CPU/CUDA init parity, then move to device.
         torch.manual_seed(seed)
+        backbone = FrozenPairedBackbone(config.channels, seed=seed + 1000)
+        backbone.load_state_dict(ds.backbone.state_dict())
         visible_positions = ds.response_positions if arm == "joint-memblind" else None
-        backend = PairedToyBackend(ds.backbone, config.channels, visible_positions=visible_positions)
+        backend = PairedToyBackend(backbone, config.channels, visible_positions=visible_positions)
         critic = _build_critic(arm, config.channels)
         init_receipt = initialize_fresh(
             backend.network,
@@ -725,6 +761,10 @@ def run_arm_seed(
             source_identity={"benchmark": BENCHMARK_VERSION, "arm": arm, "seed": seed},
             particles=backend.network.particles,
         )
+
+        backend.backbone.to(dev)
+        backend.network.to(dev)
+        critic.to(dev)
 
         # Prepare training targets according to arm semantics
         if arm == "joint-memblind":
@@ -745,8 +785,9 @@ def run_arm_seed(
             # Inverted-mechanism mutation control: flips sign of planted edit (2*N - T).
             t_train = 2.0 * n_train - t_train
 
+        x_train_dev = ds.x_train.to(dev)
         rows = [
-            PairedToyRow({"x": ds.x_train[i:i + 1]}, t_train[i:i + 1], n_train[i:i + 1])
+            PairedToyRow({"x": x_train_dev[i:i + 1]}, t_train[i:i + 1], n_train[i:i + 1])
             for i in range(len(ds.x_train))
         ]
         conds = pair_condition(t_train, n_train, channel_axis=1)
@@ -788,7 +829,7 @@ def run_arm_seed(
                 }
 
         with torch.no_grad():
-            preds = backend.forward_full(ds.x_eval)
+            preds = backend.forward_full(ds.x_eval.to(dev))
 
         metrics = evaluate_predictions_fp64(
             preds,
@@ -802,6 +843,7 @@ def run_arm_seed(
         return {
             "arm": arm,
             "seed": int(seed),
+            "device": str(dev),
             "with_memory": with_memory,
             "steps": 0 if arm == "knockout_zero_update" else config.steps,
             "game_class": game_cls_name,
@@ -883,9 +925,11 @@ def run_benchmark(
     plain_arms: Sequence[str] = PLAIN_ARMS,
     memory_arms: Sequence[str] = MEMORY_ARMS,
     config: BenchmarkConfig | None = None,
+    device: str | torch.device = "cpu",
 ) -> dict[str, Any]:
     """Run paired multi-seed benchmark across plain and memory arms on PG 0.18.0."""
     cfg = config if config is not None else BenchmarkConfig.for_mode(mode)
+    dev = resolve_device(device)
     seed_list = tuple(int(s) for s in (seeds if seeds is not None else DEFAULT_SEEDS))
     if not seed_list:
         raise ValueError("At least one seed is required")
@@ -912,10 +956,10 @@ def run_benchmark(
 
     arm_summaries: dict[str, dict[str, Any]] = {}
     for arm in plain_arms:
-        recs = [run_arm_seed(arm, s, cfg, dataset=plain_datasets[s]) for s in seed_list]
+        recs = [run_arm_seed(arm, s, cfg, dataset=plain_datasets[s], device=dev) for s in seed_list]
         arm_summaries[arm] = _summarize_arm(recs)
     for arm in memory_arms:
-        recs = [run_arm_seed(arm, s, cfg, dataset=memory_datasets[s]) for s in seed_list]
+        recs = [run_arm_seed(arm, s, cfg, dataset=memory_datasets[s], device=dev) for s in seed_list]
         arm_summaries[arm] = _summarize_arm(recs)
 
     # Compute comparative gates
@@ -989,6 +1033,8 @@ def run_benchmark(
     result = {
         "benchmark": BENCHMARK_VERSION,
         "probe_id": PROBE_ID,
+        "device": str(dev),
+        "gpu_model": _device_gpu_model(dev),
         "config": asdict(cfg),
         "seeds": list(seed_list),
         "particlegan": {
@@ -1062,6 +1108,7 @@ def run_isolation_witness(
     seed: int = DEFAULT_SEEDS[0],
     config: BenchmarkConfig | None = None,
     precomputed_benchmark: Mapping[str, Any] | None = None,
+    device: str | torch.device = "cpu",
 ) -> dict[str, Any]:
     """Executable anti-bypass & mutation witness required for ``isolates`` qualification.
 
@@ -1072,9 +1119,10 @@ def run_isolation_witness(
       3. ``goodhart_attacks`` (trivial zero-edit, copied-neutral, constant mean shift,
          non-antisymmetric slot-biased critic, blinded observer metadata leak) ALL FAIL
          their corresponding veto gates.
-      4. Determinism repeat across identical seeds produces bit-exact FP64 metrics.
+      4. Determinism repeat across identical seeds produces bit-exact FP64 metrics on CPU.
     """
     cfg = config if config is not None else BenchmarkConfig.for_mode("fast")
+    dev = resolve_device(device)
     t0 = time.perf_counter()
 
     ds_plain = make_paired_dataset(seed, cfg, with_memory=False)
@@ -1084,7 +1132,7 @@ def run_isolation_witness(
         cached = _extract_precomputed_record(precomputed_benchmark, arm, seed)
         if cached is not None:
             return cached
-        return run_arm_seed(arm, seed, cfg, dataset=ds)
+        return run_arm_seed(arm, seed, cfg, dataset=ds, device=dev)
 
     # 1. Oracle arms (must PASS)
     oracle_plain_rec = _get_or_run("joint2", ds_plain)
@@ -1206,13 +1254,14 @@ def run_isolation_witness(
         "caught_as_fail": leak_rejected,
     }
 
-    # 4. Determinism repeat across identical seed (bit-exact FP64)
-    repeat_rec = run_arm_seed("joint2", seed, cfg, dataset=ds_plain)
+    # 4. Determinism repeat across identical seed (bit-exact FP64 on CPU; <=1e-5 tol on CUDA)
+    repeat_rec = run_arm_seed("joint2", seed, cfg, dataset=ds_plain, device=dev)
     max_fp64_diff = max(
         abs(float(oracle_plain_rec["metrics"][k]) - float(repeat_rec["metrics"][k]))
         for k in oracle_plain_rec["metrics"]
     )
-    determinism_exact = max_fp64_diff == 0.0
+    determinism_tol = 0.0 if dev.type == "cpu" else 1e-5
+    determinism_exact = max_fp64_diff <= determinism_tol
 
     all_passed = (
         oracle_plain_pass
@@ -1226,6 +1275,7 @@ def run_isolation_witness(
         "spec": ISOLATION_WITNESS_SPEC,
         "seed": int(seed),
         "mode": cfg.mode,
+        "device": str(dev),
         "passed": all_passed,
         "oracle_plain": {
             "arm": "joint2",
@@ -1275,11 +1325,17 @@ def build_psf_receipt(
     joint2_game_sha = _sha256_file(joint2_game_mod.__file__)
     summary_sha = _sha256_bytes(_canonical_json(benchmark_result["arms"]))
 
+    device_str = str(benchmark_result.get("device", "cpu"))
+    gpu_model = str(benchmark_result.get("gpu_model", "cpu"))
+    is_cuda = device_str.startswith("cuda")
+    wall_s = float(benchmark_result["wall_seconds"])
+
     pg_info = benchmark_result["particlegan"]
     compat_payload = {
         "benchmark": benchmark_result["benchmark"],
         "config": benchmark_result["config"],
         "seeds": benchmark_result["seeds"],
+        "device": device_str,
         "core_sha": core_sha,
         "probe_source": probe_sha,
         "joint2_source": joint2_sha,
@@ -1327,14 +1383,25 @@ def build_psf_receipt(
         "schema": PSF_RECEIPT_SCHEMA,
         "attempt_id": attempt_id,
         "track": resolved_track,
-        "stage": "judge",
+        "stage": "probe",
         "evidence_use": resolved_use,
         "study_id": study_id,
         "candidate_id": candidate_id,
         "control_id": control_id,
+        "probe_id": PROBE_ID,
+        "theory_ids": [
+            "th_antisymmetric_position_comparator",
+            "th_memory_visible_critic",
+            "th_shared_mixing_capacity",
+        ],
+        "capability_ids": [
+            *CAPABILITY_IDS,
+            "cap_shared_projection_capacity",
+        ],
         "compat_key": compat_key,
         "provenance": {
             "core_sha": core_sha,
+            "judge_id": "local:paired_lb_fp64",
             "particlegan": {
                 "version": str(pg_info["version"]),
                 "preset": str(pg_info["preset"]),
@@ -1348,8 +1415,9 @@ def build_psf_receipt(
             "runtime": {
                 "python": f"{sys.version_info.major}.{sys.version_info.minor}",
                 "torch": str(torch.__version__),
-                "gpu_model": "cpu",
-                "deterministic_scope": True,
+                "device": device_str,
+                "gpu_model": gpu_model,
+                "deterministic_scope": not is_cuda,
             },
         },
         "artifacts": {
@@ -1367,8 +1435,8 @@ def build_psf_receipt(
             "diagnostics": diagnostics,
         },
         "cost": {
-            "wall_seconds": float(benchmark_result["wall_seconds"]),
-            "gpu_seconds": 0.0,
+            "wall_seconds": wall_s,
+            "gpu_seconds": wall_s if is_cuda else 0.0,
             "nvml_dynamic_joules": 0.0,
             "usd_spent": 0.0,
             "judge_calls": 0,
@@ -1456,6 +1524,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         default="5",
         help="Number of default seeds (e.g. '5') or comma-separated seed integers.",
     )
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--out", type=Path, default=None, help="Path to write psf-receipt-v1 JSON.")
     parser.add_argument("--track", choices=("core_architecture", "upstream_settlement"), default=None)
     parser.add_argument("--evidence-use", choices=("discovery", "confirmatory", "upstream_settlement"), default=None)
@@ -1490,6 +1559,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         seeds=seeds,
         plain_arms=plain_arms,
         memory_arms=memory_arms,
+        device=args.device,
     )
 
     full_argv = ["python", "-m", "research.probes.core.paired_lb", *raw_argv]
@@ -1504,6 +1574,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             seed=seeds[0],
             config=BenchmarkConfig.for_mode(args.mode),
             precomputed_benchmark=result,
+            device=args.device,
         )
 
     encoded = json.dumps(receipt, indent=2, sort_keys=True) + "\n"

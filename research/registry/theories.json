@@ -13,6 +13,7 @@
       "operational_rules": [
         {
           "evidence_readouts": [
+            "rd_paired_lb_pg018_l4_settle",
             "rd_joint2_pg018_baseline",
             "rd_joint2_pg017_historical"
           ],
@@ -41,6 +42,7 @@
       "operational_rules": [
         {
           "evidence_readouts": [
+            "rd_paired_lb_pg018_l4_settle",
             "rd_joint2_pg018_baseline"
           ],
           "rule_id": "rule_memory_critic_visible_mean",
@@ -67,6 +69,7 @@
       "operational_rules": [
         {
           "evidence_readouts": [
+            "rd_paired_lb_pg018_l4_settle",
             "rd_joint2_pg018_baseline"
           ],
           "rule_id": "rule_shared_mixing_rank16",
@@ -291,6 +294,44 @@
         "research/toys/T1/test_goodhart.py"
       ],
       "title": "Hard veto gates and blinded fixture-qualified observers prevent Goodhart collapse"
+    },
+    {
+      "capabilities": [
+        "cap_subtle_identity_preservation",
+        "cap_sparse_sign_preservation",
+        "cap_background_preservation"
+      ],
+      "description": "Two distinct preservation failure regimes operate during active concept slider training on particlegan==0.18.0 unified_v20: (Regime A, clean_teacher) student/adapter leakage and sparse-token dilution where 2 sparse sign tokens exhibit ~49x-165x higher per-position drift than background (0.0760 vs 0.0016 MSE on 120-step C=32/P=32 NVIDIA L4 settle; 0.2304 vs 0.0014 on 52-step CPU settle); and (Regime B, drifting_teacher) memorization of small collateral teacher drift causing unanchored joint2 to fail background_drift_mse (0.0310 > 0.020) and sign_max_pos_err (2.052 > 1.90) even at 120 steps. Target-side adaptive residual deadzone anchoring eliminates drifting-teacher collateral drift without altering locked ParticleGAN internals, while uniform-mean antisymmetric comparison remains the shipped default critic. Open empirical challenge: sparse-token adapter routing selectivity on clean teachers remains ~49x higher than background even at 120 steps and motivates core_adapter follow-up plus mandatory finished-image subtle preservation veto gates.",
+      "id": "th_invariant_region_preservation",
+      "kind": "empirical_rule",
+      "open_empirical": true,
+      "operational_rules": [
+        {
+          "evidence_readouts": [
+            "rd_identity_pres_pg018_l4_settle"
+          ],
+          "rule_id": "rule_target_residual_deadzone_anchor",
+          "seat": "targets",
+          "status": "validated_target_seat",
+          "summary": "Shrink small collateral teacher residuals |T - N| below an adaptive energy quantile back toward N before ParticleGAN training; on 5-seed NVIDIA L4 colab_settle (C=32, P=32, 120 steps) cuts drifting-teacher background drift -94.8% (0.0310 -> 0.0016), subtle identity drift -89.3% (0.0365 -> 0.0039), and sparse sign drift -43.0% (0.1347 -> 0.0768), improves concept_rel_sse (0.0723 -> 0.0594), flips drifting_teacher from FAIL to 9/9 PASS with 0.0000 clean distortion, and captures 91.5% of combined gain.",
+          "track": "slider_seat"
+        },
+        {
+          "evidence_readouts": [
+            "rd_identity_pres_pg018_l4_settle"
+          ],
+          "rule_id": "rule_uniform_mean_critic_over_tail",
+          "seat": "core_critic",
+          "status": "shipped_default",
+          "summary": "Retain exact-zero antisymmetric uniform-mean pooling (joint2) as the shipped default critic (better concept_rel_sse 0.0594 vs 0.0660 and bg_mse 0.0016 vs 0.0026); on 120-step NVIDIA L4 scale (6.25% sparse sign tokens), joint2-tail shifts from 52-step CPU clean interfere to mild overlap (-14.5% clean sign MSE 0.0760 -> 0.0650 on 5/5 seeds, +0.0099 synergy over anchor alone) with a modest concept/background trade-off.",
+          "track": "core_architecture"
+        }
+      ],
+      "provenance": [
+        "research/probes/core/identity_preservation.py",
+        "research/probes/core/test_identity_preservation.py"
+      ],
+      "title": "Target-side residual deadzone anchoring isolates collateral teacher drift while uniform mean critics remain default"
     }
   ]
 }

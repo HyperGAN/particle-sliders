@@ -1,0 +1,70 @@
+{
+  "attempt_hashes": {
+    "att_20261212_id_pres_colab_settle_ef524be7": "sha256:0370dd07420858dc0e01805d657d89e8c8104b191b266b814221c28ebed548f6"
+  },
+  "candidate_id": "cand_joint2-tail_plus_anchor_pg018",
+  "capability_ids": [
+    "cap_background_preservation",
+    "cap_sparse_sign_preservation",
+    "cap_subtle_identity_preservation"
+  ],
+  "cohort": {
+    "budget_updates": 120,
+    "concept": "identity-sign-background-preservation",
+    "judge_id": "local:identity_preservation_fp64",
+    "metric_version": "identity-preservation-v1-pg018",
+    "modality": "core",
+    "model_rev": "identity-preservation-v1-pg018",
+    "particlegan_release": "0.18.0:unified_v20",
+    "product": "HyperGAN/particle-sliders",
+    "track": "core_architecture"
+  },
+  "control_id": "cand_joint2_pg018",
+  "created_at": "2026-12-12T17:33:50.312322+00:00",
+  "evidence_use": "confirmatory",
+  "interaction_verdict": "overlap",
+  "probe_ids": [
+    "probe_identity_preservation"
+  ],
+  "provenance": {
+    "core_sha": "55fc8e8682e907502413d8852851c669446d333f",
+    "particlegan": {
+      "preset": "unified_v20",
+      "sources_sha256": "sha256:2ff2bf68b151afe1c44821eee467d5e0050d9f89bb109563bae6ffa9aefb8ea4",
+      "version": "0.18.0"
+    }
+  },
+  "readout_id": "rd_identity_pres_pg018_l4_settle",
+  "schema": "psf-readout-v1",
+  "study_id": "st_core_identity_preservation_pg018",
+  "summary": {
+    "cost_totals": {
+      "gpu_seconds": 451.496,
+      "usd_spent": 0.0,
+      "wall_seconds": 451.496
+    },
+    "holdout_disclosure": "5-paired-seeds-20261204..20261208-2-regimes-nvidia-l4",
+    "primary_metric": {
+      "control_mean": 0.302479,
+      "mean": 0.186215,
+      "name": "composite_preservation_error_fp64",
+      "paired_delta_mean": 0.116263,
+      "paired_delta_sd": 0.0,
+      "sd": 0.057633,
+      "sign_p": 0.0625
+    },
+    "seed_pass_ci_95": [
+      0.478176,
+      1.0
+    ],
+    "seeds_passed": 5,
+    "seeds_total": 5,
+    "tuning_budget_disclosure": "stock-unified-v20-default-lr-0.014-zero-tuning",
+    "unmeasured_cases": 0
+  },
+  "theory_ids": [
+    "th_invariant_region_preservation"
+  ],
+  "track": "core_architecture",
+  "verdict": "PASS"
+}

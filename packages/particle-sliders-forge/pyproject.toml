@@ -12,7 +12,7 @@ license = {text = "MIT"}
 dependencies = []
 
 [project.optional-dependencies]
-hf = ["huggingface_hub>=0.24"]
+hf = ["huggingface_hub>=0.24", "pyarrow>=15"]
 test = ["pytest>=8"]
 
 [project.scripts]
