@@ -45,7 +45,7 @@ def replay(model, options, outcome_path, out, *, prompt=None, lyrics=None, seed=
     host = host_for(model, dict(options, formulation=outcome["model"].get("formulation")), check=True)
     if (
         outcome["schema"] != "particle-music-vibe-outcome-v1"
-        or outcome["model"] != host.identity
+        or (outcome["model"] != host.identity and outcome["model"] not in getattr(host, "previous_identities", ()))
         or outcome["selection"] != "raw"
     ):
         raise ValueError(
@@ -82,7 +82,7 @@ def product_main(model, argv=None):
 def main(argv=None, *, product=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    fit = commands.add_parser("train", help="collect, train, calibrate and confirm")
+    fit = commands.add_parser("train", help="collect, train, choose a playback strength and save previews")
     play = commands.add_parser(
         "replay", help="replay a qualified adapter with the native sampler"
     )
@@ -154,7 +154,7 @@ def main(argv=None, *, product=None):
                     "outcome": str(out.resolve() / "outcome.json"),
                     **({"adapter": str(out.resolve() / result["adapter"]["path"])} if "adapter" in result else {}),
                     "strength": result["strength"],
-                    "gain": result["confirmation_gain"],
+                    "development_gain": result["development_gain"],
                 }
             )
         )

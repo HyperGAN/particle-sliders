@@ -18,6 +18,8 @@ from typing import Any, Callable
 SHA256_HEX_RE = re.compile(r"^[0-9a-f]{64}$")
 SHA256_REF_RE = re.compile(r"^(?:sha256:)?([0-9a-f]{64})$")
 GIT_SHA_RE = re.compile(r"^[0-9a-f]{7,40}$")
+HF_REPO_ID_RE = re.compile(r"^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$")
+HF_COMMIT_SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 
 TRACK_VALUES = frozenset({"slider_seat", "core_architecture", "upstream_settlement"})
 STAGE_VALUES = frozenset({
@@ -36,7 +38,7 @@ EXEC_STATUS_VALUES = frozenset({"completed", "failed", "blocked", "preempted"})
 VERDICT_VALUES = frozenset({"PASS", "FAIL", "BLOCKED", "UNMEASURED"})
 INTERACTION_VERDICTS = frozenset({"additive", "overlap", "interfere"})
 THEORY_KINDS = frozenset({"structural_law", "empirical_rule", "principle", "hypothesis"})
-RULE_STATUSES = frozenset({"shipped_default", "confirmed", "candidate", "solver", "toy", "rejected", "retired"})
+RULE_STATUSES = frozenset({"shipped_default", "confirmed", "validated_target_seat", "candidate", "solver", "toy", "rejected", "retired"})
 PROPOSAL_STATUSES = frozenset({"proposed", "approved", "rejected", "implemented", "superseded"})
 JUDGE_TIERS = frozenset({"J0_local", "J1_micro_vlm", "J2_confirmatory"})
 
@@ -79,6 +81,7 @@ KNOWN_SCHEMAS = frozenset({
     "psf-budget-ledger-v1",
     "psf-proposal-v1",
     "psf-defaults-v1",
+    "psf-publication-v1",
     *ARTIFACT_SCHEMAS,
 })
 
@@ -681,6 +684,54 @@ def _validate_defaults(doc: dict[str, Any]) -> list[str]:
     return errors
 
 
+def _validate_publication(doc: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    _require_keys(
+        doc,
+        ("dataset_repo", "space_repo", "hf_revision", "published_at", "files", "core_sha"),
+        "psf-publication-v1",
+        errors,
+    )
+    ds = doc.get("dataset_repo")
+    if "dataset_repo" in doc and (not _is_nonempty_str(ds) or not HF_REPO_ID_RE.fullmatch(ds) or ".." in ds):
+        errors.append(f"psf-publication-v1.dataset_repo: invalid HF repo id {ds!r}")
+    sp = doc.get("space_repo")
+    if sp is not None and (not _is_nonempty_str(sp) or not HF_REPO_ID_RE.fullmatch(sp) or ".." in sp):
+        errors.append(f"psf-publication-v1.space_repo: invalid HF repo id {sp!r}")
+    dry_run = doc.get("dry_run", False)
+    if "dry_run" in doc and type(dry_run) is not bool:
+        errors.append("psf-publication-v1.dry_run: must be bool")
+    rev = doc.get("hf_revision")
+    if rev is None:
+        if not dry_run:
+            errors.append("psf-publication-v1.hf_revision: must be 40-char hex SHA when dry_run is false")
+    elif not isinstance(rev, str) or not HF_COMMIT_SHA_RE.fullmatch(rev):
+        errors.append(f"psf-publication-v1.hf_revision: expected 40-char lowercase hex SHA, got {rev!r}")
+    if "published_at" in doc and not _is_nonempty_str(doc["published_at"]):
+        errors.append("psf-publication-v1.published_at: must be non-empty ISO timestamp")
+    core_sha = doc.get("core_sha")
+    if "core_sha" in doc and (not isinstance(core_sha, str) or not GIT_SHA_RE.fullmatch(core_sha)):
+        errors.append(f"psf-publication-v1.core_sha: must be 7..40 lowercase hex git SHA, got {core_sha!r}")
+    files = doc.get("files")
+    if isinstance(files, dict):
+        if not files:
+            errors.append("psf-publication-v1.files: must be non-empty manifest")
+        for rel_path, meta in files.items():
+            if not _is_nonempty_str(rel_path) or rel_path.startswith("/") or "\\" in rel_path or ".." in rel_path.split("/"):
+                errors.append(f"psf-publication-v1.files[{rel_path!r}]: unsafe relative path")
+            if not isinstance(meta, dict):
+                errors.append(f"psf-publication-v1.files[{rel_path!r}]: entry must be object")
+                continue
+            _require_keys(meta, ("sha256", "bytes"), f"psf-publication-v1.files[{rel_path!r}]", errors)
+            if "sha256" in meta and not _is_sha_ref(meta["sha256"]):
+                errors.append(f"psf-publication-v1.files[{rel_path!r}].sha256: invalid SHA-256")
+            if "bytes" in meta and (not _is_int(meta["bytes"]) or meta["bytes"] < 0):
+                errors.append(f"psf-publication-v1.files[{rel_path!r}].bytes: must be non-negative int")
+    elif "files" in doc:
+        errors.append("psf-publication-v1.files: must be object")
+    return errors
+
+
 def _make_artifact_validator(
     schema_name: str,
     stage: str,
@@ -715,6 +766,7 @@ SCHEMA_VALIDATORS: dict[str, Callable[[dict[str, Any]], list[str]]] = {
     "psf-budget-ledger-v1": _validate_budget_ledger,
     "psf-proposal-v1": _validate_proposal,
     "psf-defaults-v1": _validate_defaults,
+    "psf-publication-v1": _validate_publication,
     "psf-teacher-pool-v1": _make_artifact_validator("psf-teacher-pool-v1", "collect", ("request_scope_id", "admitted_count")),
     "psf-teacher-cache-v1": _make_artifact_validator("psf-teacher-cache-v1", "freeze", ("teacher_count", "response_domain")),
     "psf-checkpoint-full-v1": _make_artifact_validator("psf-checkpoint-full-v1", "train", ("completed_updates", "rng_streams")),

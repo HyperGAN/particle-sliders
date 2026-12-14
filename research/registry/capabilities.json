@@ -324,6 +324,78 @@
       ],
       "title": "Finished-Output Judge Order Invariance and Selection Stability",
       "track": "slider_seat"
+    },
+    {
+      "bypass_risks": [
+        "Coarse catastrophic replacement checks miss subtle identity subspace drift with cosine similarity above 0.90",
+        "Trivial zero-edit achieves zero identity drift while failing concept edit tracking"
+      ],
+      "description": "Adapter preserves fine-grained subject identity features during active concept edits without subtle facial geometry, age, skin tone, or identity subspace drift missed by catastrophic replacement checks.",
+      "id": "cap_subtle_identity_preservation",
+      "modalities": [
+        "core",
+        "image",
+        "video-av"
+      ],
+      "primary_observables": [
+        "identity_drift_mse",
+        "identity_cosine_drop",
+        "subtle_identity_drift"
+      ],
+      "seat": "targets",
+      "theory_ids": [
+        "th_invariant_region_preservation"
+      ],
+      "title": "Subtle Subject Identity Preservation Under Active Concept Edits",
+      "track": "slider_seat"
+    },
+    {
+      "bypass_risks": [
+        "Global mean error over all positions dilutes severe corruption on a small 8% fraction of localized sign tokens",
+        "Trivial zero-edit preserves signage while failing requested concept edits"
+      ],
+      "description": "Adapter preserves small localized text, signage, logos, and high-frequency detail regions during concept edits without corruption hidden behind global spatial averages.",
+      "id": "cap_sparse_sign_preservation",
+      "modalities": [
+        "core",
+        "image",
+        "video-av"
+      ],
+      "primary_observables": [
+        "sign_detail_drift_mse",
+        "sign_max_pos_err",
+        "high_freq_edge_corr"
+      ],
+      "seat": "core_adapter",
+      "theory_ids": [
+        "th_invariant_region_preservation"
+      ],
+      "title": "Sparse Localized Sign and Text Detail Preservation",
+      "track": "core_architecture"
+    },
+    {
+      "bypass_risks": [
+        "Subtle global tinting or background drift passes coarse scene-preservation checks while corrupting invariant pixels",
+        "Trivial zero-edit avoids background drift while failing concept edit magnitude"
+      ],
+      "description": "Adapter keeps background scenery, layout, props, and palette invariant outside the requested concept edit without memorizing collateral teacher drift.",
+      "id": "cap_background_preservation",
+      "modalities": [
+        "core",
+        "image",
+        "video-av"
+      ],
+      "primary_observables": [
+        "background_drift_mse",
+        "unchanged_region_drift",
+        "palette_recolor_drift"
+      ],
+      "seat": "targets",
+      "theory_ids": [
+        "th_invariant_region_preservation"
+      ],
+      "title": "Invariant Background Region Preservation Outside Concept Edits",
+      "track": "slider_seat"
     }
   ],
   "schema": "psf-capabilities-v1"

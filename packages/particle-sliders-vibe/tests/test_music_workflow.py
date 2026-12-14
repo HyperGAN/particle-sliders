@@ -17,11 +17,13 @@ from particle_sliders_vibe import (
 from particle_sliders_vibe.music_judge import LEGACY_AUDIO_RUBRIC, MUSIC_ONLY_RUBRIC, MusicJudge
 from particle_sliders_vibe.music_workflow import (
     LEGACY_BRIEF,
+    PREVIEW_METHOD,
     MusicVibeRun,
     final_checkpoint,
     intact,
     listening_review,
     pin,
+    preview_alpha,
     select_music_strength,
 )
 
@@ -307,15 +309,27 @@ def test_recovered_judge_has_only_the_unspent_proposal_and_no_writer_repair(tmp_
     assert not (tmp_path / "writer-repairs").exists()
 
 
-def test_music_fit_binds_the_winning_audio_and_reserves_confirmation(tmp_path):
+def test_music_fit_chooses_strength_then_saves_unjudged_pairs(tmp_path):
     host = Host(fixtures(tmp_path))
     directory = tmp_path / "run"
 
-    def run(request=typed_request):
-        return MusicVibeRun(
+    events = []
+
+    def request_before_previews(*args):
+        assert events[-1][0] != "confirm", "The preview stage must not contact the provider"
+        return typed_request(*args)
+
+    class PreviewRun(MusicVibeRun):
+        def read_clip(self, case, ref):
+            assert not case["id"].startswith("confirmation-")
+            return super().read_clip(case, ref)
+
+    def run(request=request_before_previews):
+        return PreviewRun(
             directory,
             host,
             "higher melody",
+            progress=lambda *event: events.append(event),
             seed=17,
             steps=4,
             teachers=2,
@@ -326,7 +340,18 @@ def test_music_fit_binds_the_winning_audio_and_reserves_confirmation(tmp_path):
 
     outcome = run()
     assert outcome["strength"] == 0.5
-    assert outcome["confirmation_gain"] > outcome["development_gain"] - 1e-9
+    assert "confirmation_gain" not in outcome and outcome["development_gain"] > 0
+    samples = read_json(directory / "confirmation.json")
+    assert samples == dict(raw=outcome["raw"], strength=0.5, scored=False, pairs=outcome["samples"])
+    assert len(samples["pairs"]) == 2
+    assert all(set(pair) == {"case", "off", "on"} for pair in outcome["samples"])
+    assert [pair["case"] for pair in outcome["samples"]] == read_json(directory / "panels.json")["confirmation"]
+    assert [(s["case"], s["strength"]) for s in host.renders if s["case"].startswith("confirmation-")] == [
+        ("confirmation-001", 0), ("confirmation-001", .5),
+        ("confirmation-002", 0), ("confirmation-002", .5), ("confirmation-001", .5)]
+    assert all("listen" not in text.lower() and "gain" not in text.lower()
+               for stage, text in events if stage == "confirm")
+    assert "These songs are previews" in (directory / "leaderboard.md").read_text()
     assert (
         read_json(directory / "teachers.json")["selected"][0]["winner"]["caption"]
         == "clear winner"
@@ -335,9 +360,9 @@ def test_music_fit_binds_the_winning_audio_and_reserves_confirmation(tmp_path):
     assert (directory / "leaderboard.md").exists()
     from particle_sliders.calibration import read_calibration
     served = read_calibration(read_json(directory / "calibration.json"))
-    assert served.alpha == outcome["strength"] and served.confirmation == "passed"
+    assert served.alpha == outcome["strength"] and served.confirmation == "not-run"
     assert served.detail["gain"] == outcome["development_gain"]
-    assert served.detail["confirmation_gain"] == outcome["confirmation_gain"]
+    assert "confirmation_gain" not in served.detail and "listening_review" not in served.detail
     renders = list(host.renders)
 
     def offline(*_args):
@@ -348,6 +373,29 @@ def test_music_fit_binds_the_winning_audio_and_reserves_confirmation(tmp_path):
     (directory / outcome["samples"][0]["on"]["path"]).write_bytes(b"edited")
     with pytest.raises(ValueError, match="differs from its receipt"):
         run(offline)
+
+
+def test_interrupted_preview_resumes_without_a_provider(tmp_path):
+    root = tmp_path / "previews"
+    host = Host(fixtures(tmp_path))
+    options = dict(seed=17, steps=4, teachers=2, panel_size=2, seconds=3)
+
+    def interrupt(stage, message):
+        if stage == "confirm" and "2 of 2" in message:
+            raise InterruptedError
+
+    with pytest.raises(InterruptedError):
+        MusicVibeRun(root, host, "melody", request=typed_request,
+                     progress=interrupt, **options).fit_and_qualify(4)
+    assert (root / "confirmation-selection.json").is_file()
+    assert not (root / "confirmation.json").exists()
+    host.renders.clear()
+    resumed = MusicVibeRun(root, host, "melody", request=lambda *_: pytest.fail("Repeated a paid call"), **options)
+    result = resumed.fit_and_qualify(4)
+    assert len(result["samples"]) == 2 and "confirmation_gain" not in result
+    assert [(r["case"], r["strength"], r["replay"]) for r in host.renders] == [
+        ("confirmation-002", 0, False), ("confirmation-002", .5, False), ("confirmation-001", .5, True),
+    ]
 
 
 def test_music_only_rubric_preserves_evidence_without_lyric_gates(tmp_path):
@@ -383,10 +431,13 @@ def test_music_only_rubric_preserves_evidence_without_lyric_gates(tmp_path):
     assert prompts and outcome["strength"] == 0.5
     assert read_json(directory / "spec.json")["audio_rubric"] == MUSIC_ONLY_RUBRIC
     assert all(t["intact"] for t in read_json(directory / "strength-search.json"))
-    assert read_json(directory / "confirmation.json")["intact"]
+    assert read_json(directory / "confirmation.json")["scored"] is False
     detail = read_json(directory / "calibration.json")["alpha_detail"]
-    assert detail["audio_rubric"] == MUSIC_ONLY_RUBRIC and detail["confirmation"] == "passed"
-    assert all(p[side]["words_changed"] == 1 for p in detail["listening_review"] for side in ("off", "on"))
+    assert detail["audio_rubric"] == MUSIC_ONLY_RUBRIC and detail["confirmation"] == "not-run"
+    assert "listening_review" not in detail
+    assert all(p[side]["scores"]["words_changed"] == 1
+               for t in read_json(directory / "strength-search.json") for p in t["pairs"]
+               for side in ("off_reading", "on_reading"))
     assert "changed words" not in (directory / "leaderboard.md").read_text()
     assert all(read_json(p)["inputs"]["protocol"] == MUSIC_ONLY_RUBRIC
                for p in (directory / "calls").glob("*.json") if read_json(p)["kind"] == "listen")
@@ -487,6 +538,7 @@ def test_legacy_run_keeps_its_prompt_binding_and_listening_interval(tmp_path):
     directory.mkdir()
     kwargs = {"seed": 17, "steps": 4, "teachers": 2, "panel_size": 2}
     old_spec = MusicVibeRun(directory, host, "higher melody", seconds=3, **kwargs).spec
+    old_spec.pop("final_samples")
     old_spec["writer_brief_sha256"] = digest(LEGACY_BRIEF)
     spec_path = directory / "spec.json"
     write_json(spec_path, old_spec)
@@ -504,17 +556,19 @@ def test_legacy_run_keeps_its_prompt_binding_and_listening_interval(tmp_path):
     ).fit_and_qualify(4)
     assert outcome["seconds"] == 3
     assert spec_path.read_bytes() == original
+    assert len(read_json(directory / "panels.json")["confirmation"]) == 4
+    assert len(outcome["samples"]) == 2 and "confirmation_gain" not in outcome
 
 
 @pytest.mark.parametrize("model", ["ace-music-v1-flash", "minimax-music3", "yue2-3b", "yue2-ftw-4.6b"])
-def test_native_music_cli_takes_one_vibe_and_the_local_checkpoint(tmp_path, monkeypatch, model):
+def test_native_music_cli_takes_one_vibe_and_the_local_checkpoint(tmp_path, monkeypatch, model, capsys):
     from particle_sliders_vibe import music_cli
 
     calls = []
 
     def train(model, options, out, **kwargs):
         calls.append((model, options, out, kwargs["vibe"], kwargs["max_attempts"]))
-        return {"strength": 0.25, "confirmation_gain": 0.4}
+        return {"strength": 0.25, "development_gain": 0.4}
 
     monkeypatch.setattr(music_cli, "train", train)
     location = "cache_dir" if model.startswith("yue2-") else "model_dir"
@@ -524,6 +578,50 @@ def test_native_music_cli_takes_one_vibe_and_the_local_checkpoint(tmp_path, monk
     music_cli.product_main(model, [*args, "--max-attempts", "40"])
     assert calls == [(model, {location: str(tmp_path)}, tmp_path, "big drums", point)
                      for point in (48, 40, 40)]
+    for line in capsys.readouterr().out.splitlines():
+        assert json.loads(line) == {"outcome": str(tmp_path / "outcome.json"), "strength": .25, "development_gain": .4}
+
+
+@pytest.mark.parametrize("rubric", [LEGACY_AUDIO_RUBRIC, MUSIC_ONLY_RUBRIC])
+def test_legacy_scored_panel_can_resume_without_another_listening_request(tmp_path, rubric):
+    host = Host(fixtures(tmp_path))
+    root = tmp_path / "legacy"
+    options = dict(seed=17, steps=4, teachers=2, panel_size=2, seconds=3, audio_rubric=rubric)
+    run = MusicVibeRun(root, host, "melody", request=typed_request, **options)
+    run.spec.pop("final_samples")
+    write_json(root / "spec.json", run.spec)
+
+    def stop_after_legacy_review(raw, strength, bank):
+        pairs = []
+        for case in bank[:2]:
+            off = run.render(case, case["neutral"], raw=raw)
+            on = run.render(case, case["neutral"], strength, raw)
+            pairs.append(dict(case=case, off=off, on=on,
+                              off_reading=run.read_clip(case, off)[1], on_reading=run.read_clip(case, on)[1]))
+        gain = pairs[0]["on_reading"]["scores"]["effect"] - pairs[0]["off_reading"]["scores"]["effect"]
+        write_json(root / "confirmation.json", dict(raw=raw, strength=strength, pairs=pairs,
+                                                    intact=True, mean_gain=gain))
+        raise InterruptedError
+
+    run.fresh_samples = stop_after_legacy_review
+    with pytest.raises(InterruptedError):
+        run.fit_and_qualify(4)
+    original = {p: file_digest(p) for p in root.rglob("*") if p.is_file()}
+    prior = host.identity
+    host.identity = dict(prior, loader="preview")
+    resume = MusicVibeRun(root, host, "melody", request=lambda *_: pytest.fail("Repeated a paid call"), **options)
+    with pytest.raises(ValueError, match="different evidence"):
+        resume.fit_and_qualify(4)
+    host.previous_identities = (prior,)
+    other = MUSIC_ONLY_RUBRIC if rubric == LEGACY_AUDIO_RUBRIC else LEGACY_AUDIO_RUBRIC
+    with pytest.raises(ValueError, match="different evidence"):
+        MusicVibeRun(root, host, "melody", request=lambda *_: pytest.fail("Changed rubric"),
+                     **dict(options, audio_rubric=other)).fit_and_qualify(4)
+    result = resume.fit_and_qualify(4)
+    assert result["confirmation_gain"] > 0
+    assert read_json(root / "calibration.json")["alpha_detail"]["confirmation"] == "passed"
+    assert read_json(root / "loader-transition.json") == dict(original=digest(prior), current=digest(host.identity))
+    assert all(file_digest(path) == sha for path, sha in original.items())
 
 
 def test_listening_warnings_must_match_complete_scores():
@@ -540,11 +638,8 @@ def test_listening_warnings_must_match_complete_scores():
             listening_review(dict(trial, pairs=[pair, dict(pair, on_reading=dict(scores=dict(on, effect=bad)))]))
 
 
-@pytest.mark.parametrize(("improved", "fresh_gain", "warning"), [
-    (True, None, None), (False, 0, None), (True, -0.05, None),
-    (True, None, "words_changed"), (True, None, "broken"),
-])
-def test_playback_uses_the_calibrated_serving_copy_once(tmp_path, improved, fresh_gain, warning):
+@pytest.mark.parametrize("improved", [True, False])
+def test_playback_uses_the_calibrated_serving_copy_once(tmp_path, improved):
     from particle_sliders.calibration import load_calibration
 
     class Native(Host):
@@ -568,58 +663,37 @@ def test_playback_uses_the_calibrated_serving_copy_once(tmp_path, improved, fres
                 path.write_bytes(self.clips["off"])
             return history
 
-    class Run(MusicVibeRun):
-        def read_clip(self, case, ref):
-            pcm, reading = super().read_clip(case, ref)
-            if fresh_gain is not None and case["id"].startswith("confirmation-"):
-                strength = read_json((self.root / ref["path"]).with_name("receipt.json"))["settings"]["strength"]
-                effect = 0.25 + (fresh_gain if strength else 0)
-                reading = dict(reading, scores=dict(reading["scores"], effect=effect))
-            if warning and case["id"].startswith("confirmation-"):
-                settings = read_json((self.root / ref["path"]).with_name("receipt.json"))["settings"]
-                if settings["strength"] and (warning == "broken" or case["id"] == "confirmation-002"):
-                    reading = dict(reading, scores=dict(reading["scores"], **{warning: 0.4}))
-            return pcm, reading
-
     host = Native(fixtures(tmp_path))
-    run = Run(tmp_path / "music", host, "drum break", seed=1, steps=4,
-              teachers=2, seconds=3, panel_size=2, request=typed_request)
-    if warning:
-        with pytest.raises(RuntimeError, match="held-out"):
-            run.fit_and_qualify(4)
-        original = {p: file_digest(p) for p in run.root.rglob("*") if p.is_file()}
-        prior = host.identity
-        host.identity = dict(prior, loader="advisory")
-        run = Run(run.root, host, "drum break", seed=1, steps=4, teachers=2, seconds=3,
-                  panel_size=2, advisory_final=True, request=lambda *_: pytest.fail("Repeated a paid call"))
-        with pytest.raises(ValueError, match="different evidence"):
-            run.fit_and_qualify(4)
-        host.previous_identity = prior
+    run = MusicVibeRun(tmp_path / "music", host, "drum break", seed=1, steps=4,
+                       teachers=2, seconds=3, panel_size=2, request=typed_request)
     result = run.fit_and_qualify(4)
     assert result["raw"]["step"] == 4
     adapter = run.root / result["adapter"]["path"]
     assert adapter.read_bytes().endswith(b"weights")
     assert load_calibration(adapter).alpha == (0.5 if improved else 0.25)
-    if warning:
-        assert all(file_digest(path) == sha for path, sha in original.items())
-        assert read_json(run.root / "loader-transition.json") == dict(
-            original=digest(prior), current=digest(host.identity))
-        assert result["model"] == host.identity
-        detail = load_calibration(adapter).detail
-        assert detail["confirmation"] == ("mixed" if warning == "words_changed" else "failed")
-        assert detail["listening_review"][1]["on"][warning] == 0.4
-        assert "Listen to song 2" in (run.root / "leaderboard.md").read_text()
+    assert load_calibration(adapter).confirmation == "not-run"
     if not improved:
         assert result["development_gain"] == 0
-    if fresh_gain is not None:
-        assert result["confirmation_gain"] == pytest.approx(fresh_gain)
-        assert load_calibration(adapter).detail["confirmation_gain"] == result["confirmation_gain"]
-        assert "No measured improvement" in (run.root / "leaderboard.md").read_text()
     assert result["replay"]["sha256"] == result["samples"][0]["on"]["sha256"]
     assert run.fit_and_qualify(4) == result
     adapter.write_bytes(b"altered")
     with pytest.raises(ValueError, match="differs"):
         run.fit_and_qualify(4)
+
+
+def test_preview_calibration_requires_the_best_measured_setting_and_no_final_scores():
+    from particle_sliders.calibration import calibrate
+
+    fields = calibrate(.5, method=PREVIEW_METHOD, gain=-.1, intact=True,
+                       sweep=[[.25, None], [.5, -.1], [.75, -.1], [1., -.2]])
+    assert preview_alpha(fields) == .5
+    with pytest.raises(ValueError):
+        preview_alpha(dict(fields, alpha=.75))
+    for changes in (dict(confirmation="passed"), dict(confirmation_gain=0), dict(listening_review=[]),
+                    dict(gain=True), dict(intact=False), dict(gain=.1), dict(sweep=[[.5, -.1]]),
+                    dict(audio_rubric="other")):
+        with pytest.raises(ValueError):
+            preview_alpha(dict(fields, alpha_detail=dict(fields["alpha_detail"], **changes)))
 
 
 @pytest.mark.parametrize("kind", ["write", "listen"])
@@ -693,7 +767,7 @@ def test_music_keeps_writing_in_stable_batches_and_rechecks_pairs(tmp_path, monk
     assert run.collect(3) == selected and len(requests) == 2
 
 
-def test_refill_both_music_panels_from_off_scores_and_replay_without_spending(tmp_path):
+def test_refill_development_only_and_replay_unscored_previews_without_spending(tmp_path):
     class Panels(Host):
         def render(self, settings, path, artifact):
             result = super().render(settings, path, artifact)
@@ -718,19 +792,21 @@ def test_refill_both_music_panels_from_off_scores_and_replay_without_spending(tm
     result = train(request)
     root = tmp_path / "music"
     assert [r["split"] for r in calls] == [
-        "teachers", "development", "confirmation", "development", "confirmation"
+        "teachers", "development", "confirmation", "development"
     ]
-    assert [len(r["seen"]) for r in calls] == [0, 2, 6, 10, 12]
+    assert [len(r["seen"]) for r in calls] == [0, 2, 6, 8]
     plan = read_json(root / "panels.json")
     assert read_json(root / "confirmation-selection.json")["panels_sha256"] == digest(plan["confirmation"])
-    for split in ("development", "confirmation"):
-        assert len(plan[split]) == 4
-        extra = read_json(root / f"extra-panels/{split}-004.json")
-        assert [r["id"] for r in extra] == [f"{split}-005", f"{split}-006"]
-        assert extra[0]["seed"] == plan[split][-1]["seed"] + 3
+    assert len(plan["development"]) == 4
+    assert len(plan["confirmation"]) == 2
+    extra = read_json(root / "extra-panels/development-004.json")
+    assert [r["id"] for r in extra] == ["development-005", "development-006"]
+    assert extra[0]["seed"] == plan["development"][-1]["seed"] + 3
+    assert not list((root / "extra-panels").glob("confirmation-*.json"))
+    assert read_json(root / "confirmation.json")["scored"] is False
     for trial in read_json(root / "strength-search.json"):
         assert [p["case"]["id"] for p in trial["pairs"]] == ["development-001", "development-005"]
-    assert [p["case"]["id"] for p in result["samples"]] == ["confirmation-001", "confirmation-005"]
+    assert [p["case"]["id"] for p in result["samples"]] == ["confirmation-001", "confirmation-002"]
     before = list(host.renders)
     assert train(lambda *_: pytest.fail("repeated a paid call")) == result
     assert host.renders == before

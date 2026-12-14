@@ -521,16 +521,20 @@ class OpenAIDecisionProvider:
         max_completion_tokens: int = 256,
         pricing: tuple[float, float] | None = None,
         retry_pending: bool = False,
+        subtle_preservation: bool = False,
     ):
         if not isinstance(model, str) or not model.strip():
             raise ValueError("model must be a non-empty string")
         if not isinstance(endpoint, str) or not endpoint.strip():
             raise ValueError("endpoint must be a non-empty URL")
+        if not isinstance(subtle_preservation, bool):
+            raise ValueError("subtle_preservation must be a boolean")
         self.receipts = Path(receipts).resolve()
         self.model = model.strip()
         self.endpoint = endpoint.strip()
         self.provider_name = "openai"
-        self.judge_id = f"openai:{self.model}"
+        self.subtle_preservation = subtle_preservation
+        self.judge_id = f"openai:{self.model}+subtle" if subtle_preservation else f"openai:{self.model}"
         self._api_key = api_key
         self.key_path = Path(key_path).expanduser() if key_path is not None else None
         self.study_id = study_id
@@ -576,6 +580,9 @@ class OpenAIDecisionProvider:
                 "judge_id": self.judge_id,
             },
         }
+        if self.subtle_preservation:
+            self.config["subtle_preservation"] = True
+            self.config["judge"]["subtle_preservation"] = True
         self.writer = {
             "provider": self.provider_name,
             "model": self.model,
@@ -673,6 +680,8 @@ class OpenAIDecisionProvider:
             "questions": questions,
             "images": [sha256(raw).hexdigest() for raw in raw_images],
         }
+        if self.subtle_preservation:
+            binding["subtle_preservation"] = True
         key = digest(binding)
         self.receipts.mkdir(parents=True, exist_ok=True)
         complete = self.receipts / f"{key}.json"
@@ -885,6 +894,7 @@ def build_judge_provider(
     budget_usd: float | None = None,
     study_id: str = "judge",
     tier: str = "J1_micro_vlm",
+    subtle_preservation: bool = False,
 ) -> OpenAIDecisionProvider | None:
     """Build a configured judge provider, returning None for default NanoGPT Jev."""
     if judge_provider == "nanogpt":
@@ -901,4 +911,5 @@ def build_judge_provider(
         budget_usd=budget_usd,
         study_id=study_id,
         tier=tier,
+        subtle_preservation=subtle_preservation,
     )

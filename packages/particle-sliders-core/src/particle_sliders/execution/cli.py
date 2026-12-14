@@ -97,6 +97,7 @@ def main(argv=None):
     alpha.add_argument('--openai-key-file', type=Path, default=None)
     alpha.add_argument('--budget-ledger', type=Path, default=None)
     alpha.add_argument('--budget-usd', type=float, default=None)
+    alpha.add_argument('--subtle-preservation', action=argparse.BooleanOptionalAction, default=None)
     for op in ('status', 'logs', 'cancel', 'fetch'):
         command = commands.add_parser(op)
         command.add_argument('--job', type=Path, required=True, help='JSON handle returned by remote submission')
@@ -117,6 +118,7 @@ def main(argv=None):
                     openai_key_file=args.openai_key_file,
                     budget_ledger=args.budget_ledger,
                     budget_usd=args.budget_usd,
+                    subtle_preservation=args.subtle_preservation,
                 ),
                 flush=True,
             )
