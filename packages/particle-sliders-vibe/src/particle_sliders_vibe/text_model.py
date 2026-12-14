@@ -337,6 +337,10 @@ class TextModel:
         cap = config.final_logit_softcapping
         return (((logits * config.output_multiplier / cap).tanh()) * cap).float()
 
+    def completion_stop(self, prompt_length):
+        """Optional per-call Transformers stopping criterion for a delimited passage."""
+        return None
+
     @torch.no_grad()
     def reply(self, prompt, *, cue="", strengths=None, max_tokens=None, profiles=None):
         ids = self.encode(prompt, cue)
@@ -369,6 +373,8 @@ class TextModel:
                 stack.callback(handle.remove)
             guard = self.model.register_forward_pre_hook(lambda *_: check_resources())
             stack.callback(guard.remove)
+            boundary = self.completion_stop(ids.shape[1])
+            stop_options = {"stopping_criteria": [boundary]} if boundary is not None else {}
             out = self.model.generate(
                 input_ids=ids,
                 attention_mask=torch.ones_like(ids),
@@ -376,6 +382,7 @@ class TextModel:
                 max_new_tokens=budget,
                 use_cache=True,
                 pad_token_id=self.tokenizer.pad_token_id,
+                **stop_options,
             )
         suffix = out[0, ids.shape[1] :].tolist()
         reply = dict(
@@ -387,6 +394,8 @@ class TextModel:
             eos = getattr(generation_config, "eos_token_id", None)
             eos = eos if isinstance(eos, (list, tuple)) else [eos]
             stopped = len(suffix) < budget or (suffix and suffix[-1] in eos)
+            if not stopped and boundary is not None:
+                stopped = bool(boundary(out, None).item())
             reply["finish_reason"] = "stop" if stopped else "length"
         return reply
 
