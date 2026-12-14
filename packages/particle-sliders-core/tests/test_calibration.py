@@ -2,6 +2,8 @@
 import json
 import struct
 import warnings
+from importlib import import_module
+from zipfile import ZipFile
 
 import pytest
 
@@ -15,6 +17,27 @@ def write_safetensors(path, metadata, payload=b"\x00\x00\x80?\x00\x00\x00@"):
     encoded += b" " * (-len(encoded) % 8)
     path.write_bytes(struct.pack("<Q", len(encoded)) + encoded + payload)
     return payload
+
+
+@pytest.mark.parametrize("module", ["anima_v2_audio", "joint2_audio"])
+def test_calibrated_audio_header_can_start_with_zip_prefix(tmp_path, module):
+    audio = import_module(f"particle_sliders.{module}")
+    record = dict(format=audio.FORMAT, pg_version=audio.profile.PG_VERSION,
+                  formulation=audio.profile.geometry(), **cal.calibrate(2.5, method="test"))
+    path = tmp_path / "slider.safetensors"
+    payload = write_safetensors(path, {"audio_slider": json.dumps(record)})
+    # A valid 19,280 byte safetensors header has the little-endian length b'PK' + six zeros.
+    header = path.read_bytes()[8:-len(payload)].ljust(19280, b" ")
+    path.write_bytes(struct.pack("<Q", len(header)) + header + payload)
+    assert path.read_bytes()[:2] == b"PK"
+    loaded = audio.read_record(path)
+    assert loaded == record
+    assert cal.read_calibration(loaded).dose(.5) == 1.25
+
+    archive = tmp_path / "packet.pt"
+    with ZipFile(archive, "w") as z:
+        z.writestr("payload", b"checkpoint")
+    assert audio.read_record(archive) is None
 
 
 def kvothe_fields():

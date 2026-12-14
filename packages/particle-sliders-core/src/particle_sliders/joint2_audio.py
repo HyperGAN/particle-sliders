@@ -9,6 +9,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+from zipfile import is_zipfile
 
 import torch
 from torch import nn
@@ -171,7 +172,8 @@ def read_record(path):
     """None selects the product's historical safetensors or FULL/RAW reader."""
     from safetensors import safe_open
     with Path(path).open('rb') as stream:
-        if stream.read(2) == b'PK':
+        # A 19,280-byte safetensors header also starts with the bytes PK.
+        if stream.read(2) == b'PK' and is_zipfile(stream):
             return None
     with safe_open(str(path), framework='pt', device='cpu') as source:
         raw = (source.metadata() or {}).get('audio_slider')
