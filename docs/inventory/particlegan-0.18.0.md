@@ -15,6 +15,10 @@ The shared engine prepares the upstream critic for the real and generated respon
 | Shared core | [0.18.0 at `9700a8ef`](https://github.com/HyperGAN/particle-sliders/tree/9700a8efb031fb0f52380578ab9a4ec8e9c1393a/packages/particle-sliders-core) |
 | Vibe | [0.4.0 at `47a1aa4e`](https://github.com/HyperGAN/particle-sliders/tree/47a1aa4e13d781f34193daa7e833f49bc0087003/packages/particle-sliders-vibe) |
 
+### HyperGAN 2.6.0 and ParticleGAN 0.18.1 update on 2026-12-14
+
+Fresh `develop` installations use [core 0.18.1 at `9e3a8986`](https://github.com/HyperGAN/particle-sliders/tree/9e3a89867cf98109c0cc8e8ef7800449697bfdd9/packages/particle-sliders-core), [HyperGAN 2.6.0 at `872f00cf`](https://github.com/HyperGAN/HyperGAN/commit/872f00cf5535280c3eb54c18cd1ba1f2b01f1922) (identical source tree to tag [`v2.6.0`](https://github.com/HyperGAN/HyperGAN/releases/tag/v2.6.0)), and [ParticleGAN `v0.18.1`](https://github.com/HyperGAN/ParticleGAN/releases/tag/v0.18.1) ([`03ab6ad13`](https://github.com/HyperGAN/ParticleGAN/commit/03ab6ad137bbc519f9ebe3217d55690718a15888), wheel SHA-256 `6376c5f4698f4a7979edca83673beae8c64060eb024c1145489747b0e6128385`). The core's component API, `joint2` extra (`hypergan[train]`, requiring HNDL `>=0.19.1,<1` and ParticleGAN `>=0.18.1,<0.19`) and reporting sidecar all use HyperGAN `872f00cf`. Archived 0.18.0 RAW weights remain readable alongside 0.18.1 under `unified_v20`.
+
 ### Anima quality-first training on 2026-12-14
 
 For fresh Anima runs using [accepted worker update goals](https://github.com/HyperGAN/HyperGAN/pull/516), install [core 8bacfe28](https://github.com/HyperGAN/particle-sliders/tree/8bacfe28b16e4d49e7ef513d513efd8b486c27bf/packages/particle-sliders-core) with [HyperGAN 22950606](https://github.com/HyperGAN/HyperGAN/commit/229506068cce72f02fdf284e753b8cb552acccfd). The core's component API, Joint2 training extra and reporting sidecar use the same HyperGAN revision. Its training extra requires HNDL 0.19.0 or later below 1.0. Keep the paired core and HyperGAN versions above for products still using that installation.
@@ -25,7 +29,7 @@ The original source pins above include [FoldliteDB 0.6.0](https://github.com/Hyp
 
 Install each product in its own environment. If the product also depends on Anima, synchronize that dependency with the core pin. Illustrious and Nova both require the current Anima revision to avoid asking pip for two sources of core 0.18.0. Keep historical packages, HNDL study archives and release receipts on their recorded revisions.
 
-The [wheel requirement](../../packages/particle-sliders-core/requirements-engine.txt) checks SHA-256 `78d6c4ae71745f9da769792e64e91bab45648ea361ac895608db2e5fe930d9b8`. For a standalone core check, run these commands from the repository root in a clean Python 3.11+ environment.
+The [wheel requirement](../../packages/particle-sliders-core/requirements-engine.txt) checks SHA-256 `6376c5f4698f4a7979edca83673beae8c64060eb024c1145489747b0e6128385` for ParticleGAN 0.18.1. For a standalone core check, run these commands from the repository root in a clean Python 3.11+ environment.
 
 ```sh
 python -m pip install --no-deps --require-hashes -r packages/particle-sliders-core/requirements-engine.txt
@@ -34,12 +38,12 @@ python -m pip check
 python -c 'from importlib.metadata import version; from particle_sliders.joint2 import geometry; print(version("particlegan"), geometry()["preset"])'
 ```
 
-The last command should print `0.18.0 unified_v20`. The core's `joint2` extra selects HyperGAN's `train` dependencies. HyperGAN's own `joint2` extra pins the earlier 0.17.0 control.
+The last command should print `0.18.1 unified_v20`. The core's `joint2` extra selects HyperGAN's `train` dependencies. HyperGAN's own `joint2` extra pins the earlier 0.17.0 control.
 
 ## Loading existing files
 
 - **Resume a FULL checkpoint** with its recorded product, core, ParticleGAN sources and configuration. A newer training install changes the source signature. Keep the previous environment or start a fresh fit.
-- **Load portable RAW weights** with a reader that supports their exact format. Joint2 readers can recognize 0.17.0 with `unified_v17`. Cycle28 readers also recognize 0.16.2 with `unified_v17`. The 0.18.0 stamp requires `unified_v20`. Formats without a separate release field still need a complete known geometry.
+- **Load portable RAW weights** with a reader that supports their exact format. Joint2 readers can recognize 0.17.0 with `unified_v17`. Cycle28 readers also recognize 0.16.2 with `unified_v17`. The 0.18.0 and 0.18.1 stamps require `unified_v20`. Formats without a separate release field still need a complete known geometry.
 - **Replay a source-bound export** with its recorded loader unless the product provides a verified migration. Base model, projection, shape and source checks still apply. See the [0.17.0 inventory](particlegan-0.17.0.md) for the previous environments.
 
 ## Verification by repository
