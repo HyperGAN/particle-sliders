@@ -15,9 +15,13 @@ The shared engine prepares the upstream critic for the real and generated respon
 | Shared core | [0.18.0 at `9700a8ef`](https://github.com/HyperGAN/particle-sliders/tree/9700a8efb031fb0f52380578ab9a4ec8e9c1393a/packages/particle-sliders-core) |
 | Vibe | [0.4.0 at `47a1aa4e`](https://github.com/HyperGAN/particle-sliders/tree/47a1aa4e13d781f34193daa7e833f49bc0087003/packages/particle-sliders-vibe) |
 
+### Anima quality-first training on 2026-12-14
+
+For fresh Anima runs using [accepted worker update goals](https://github.com/HyperGAN/HyperGAN/pull/516), install [core 8bacfe28](https://github.com/HyperGAN/particle-sliders/tree/8bacfe28b16e4d49e7ef513d513efd8b486c27bf/packages/particle-sliders-core) with [HyperGAN 22950606](https://github.com/HyperGAN/HyperGAN/commit/229506068cce72f02fdf284e753b8cb552acccfd). The core's component API, Joint2 training extra and reporting sidecar use the same HyperGAN revision. Its training extra requires HNDL 0.19.0 or later below 1.0. Keep the paired core and HyperGAN versions above for products still using that installation.
+
 ### HyperGAN update on 2026-12-11
 
-The current source pins above include [FoldliteDB 0.6.0](https://github.com/HyperGAN/HyperGAN/pull/510). Use the Git revisions even where a published wheel has the same version. Core selects HyperGAN's `components` extra and validates the reporting sidecar against that source. For Anima Joint2, the [native training lock](https://github.com/HyperGAN/anima-particle-sliders/blob/8963abbdc5efd3dadb65f69d3b1d1c0c4f4440f5/configs/anima/requirements-joint.lock) selects `hypergan[train]`. The [runner](https://github.com/HyperGAN/particle-slider-runner/pull/12) can observe that session without installing the training stack in its controller.
+The original source pins above include [FoldliteDB 0.6.0](https://github.com/HyperGAN/HyperGAN/pull/510). Use the Git revisions even where a published wheel has the same version. Core selects HyperGAN's `components` extra and validates the reporting sidecar against that source. For Anima Joint2, the [native training lock](https://github.com/HyperGAN/anima-particle-sliders/blob/8963abbdc5efd3dadb65f69d3b1d1c0c4f4440f5/configs/anima/requirements-joint.lock) selects `hypergan[train]`. The [runner](https://github.com/HyperGAN/particle-slider-runner/pull/12) can observe that session without installing the training stack in its controller.
 
 Install each product in its own environment. If the product also depends on Anima, synchronize that dependency with the core pin. Illustrious and Nova both require the current Anima revision to avoid asking pip for two sources of core 0.18.0. Keep historical packages, HNDL study archives and release receipts on their recorded revisions.
 
