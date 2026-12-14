@@ -693,7 +693,8 @@ def test_music_keeps_writing_in_stable_batches_and_rechecks_pairs(tmp_path, monk
     assert run.collect(3) == selected and len(requests) == 2
 
 
-def test_refill_both_music_panels_from_off_scores_and_replay_without_spending(tmp_path):
+@pytest.mark.parametrize("allow_extensions", [True, False])
+def test_refill_both_music_panels_from_off_scores_and_replay_without_spending(tmp_path, allow_extensions):
     class Panels(Host):
         def render(self, settings, path, artifact):
             result = super().render(settings, path, artifact)
@@ -713,7 +714,17 @@ def test_refill_both_music_panels_from_off_scores_and_replay_without_spending(tm
 
     def train(request):
         return MusicVibeRun(tmp_path / "music", host, "brighter", seed=17, steps=4, teachers=2,
-                            panel_size=2, seconds=3, request=request).fit_and_qualify(4)
+                            panel_size=2, seconds=3, request=request, allow_extensions=allow_extensions
+                            ).fit_and_qualify(4)
+
+    if not allow_extensions:
+        with pytest.raises(RuntimeError, match="Too few intact, vibe-neutral"):
+            train(request)
+        assert [r["split"] for r in calls] == ["teachers", "development", "confirmation"]
+        assert not (tmp_path / "music" / "extra-panels").exists()
+        with pytest.raises(RuntimeError, match="Too few intact, vibe-neutral"):
+            train(lambda *_: pytest.fail("repeated a paid call"))
+        return
 
     result = train(request)
     root = tmp_path / "music"
