@@ -5,12 +5,16 @@ import os
 
 class TeacherAdmission:
     def __init__(self, minimum, saved=None):
-        batch_size = int(os.environ.get("SLIDERS_VIBE_TEACHER_BATCH_SIZE", 8))
+        batch_size = int(os.environ.get("SLIDERS_VIBE_TEACHER_BATCH_SIZE", "8"))
         if batch_size < 1:
             raise ValueError("Teacher admission batch size must be positive")
-        self.state = saved if saved is not None else dict(
-            batch_size=batch_size, minimum_score=round(minimum * 100), attempts=0, admitted=0, changes=[]
-        )
+        self.state = saved if saved is not None else {
+            "batch_size": batch_size,
+            "minimum_score": round(minimum * 100),
+            "attempts": 0,
+            "admitted": 0,
+            "changes": [],
+        }
 
     @property
     def minimum(self):
@@ -27,11 +31,16 @@ class TeacherAdmission:
         state["admitted"] += bool(admitted)
         if state["attempts"] < state["batch_size"]:
             return False
-        previous = state["minimum_score"]
-        relaxed = state["admitted"] == 0 and previous > 0
-        if relaxed:
-            state["minimum_score"] = max(0, previous - 5)
-            state["changes"].append(dict(after=attempt_number, previous=previous,
-                                         current=state["minimum_score"]))
+        relaxed = state["admitted"] == 0 and self.relax(attempt_number)
         state.update(attempts=0, admitted=0)
         return relaxed
+
+    def relax(self, attempt_number):
+        """Lower the effect cutoff one step, leaving the measured batch intact."""
+        previous = self.state["minimum_score"]
+        if previous == 0:
+            return False
+        current = max(0, previous - 5)
+        self.state["minimum_score"] = current
+        self.state["changes"].append({"after": attempt_number, "previous": previous, "current": current})
+        return True

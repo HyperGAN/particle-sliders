@@ -4,6 +4,7 @@ import json
 import os
 import re
 from functools import partial
+from itertools import count
 from pathlib import Path
 from statistics import fmean
 from tempfile import TemporaryDirectory
@@ -33,6 +34,7 @@ from .music_judge import (
     nano_request,
     pcm_audio,
 )
+from .music_teachers import POLICY, MusicTeachers
 from .teacher_admission import TeacherAdmission
 
 LEGACY_BRIEF = """Write short song contexts for teaching a music generator an audible vibe.
@@ -460,11 +462,9 @@ class MusicVibeRun:
             }
         return pcm, self.judge.clip(ref, pcm, case["lyrics"])
 
-    def collect(self, max_attempts):
-        self.report("teachers", "Listening for qualified music teachers")
-        admission = TeacherAdmission(self.spec["minimum"])
-        attempts, admitted, seen = [], {}, []
-        goal = self.spec["teachers"]
+    def teacher_attempts(self, attempts):
+        """Yield measured songs in stable four-song writer batches, including on replay."""
+        seen = []
         rubric = self.spec["audio_rubric"]
 
         def feedback_scores(reading):
@@ -473,7 +473,7 @@ class MusicVibeRun:
                 return {key: scores[key] for key in ("effect", "broken")}
             return scores
 
-        for start in range(0, max_attempts, 4):
+        for start in count(0, 4):
             # Keep batch boundaries stable when extending a run.
             feedback = [
                 {
@@ -500,7 +500,6 @@ class MusicVibeRun:
                     "baseline": baseline,
                     "treatments": [],
                 }
-                attempts.append(attempt)
                 if intact(off_scores, rubric) and off_scores["effect"] <= NEUTRAL_MAX:
                     for caption in case["treatments"]:
                         positive = self.render(case, caption)
@@ -523,67 +522,58 @@ class MusicVibeRun:
                             }
                         )
 
-                def best(row):
-                    eligible = []
-                    for candidate in row["treatments"]:
-                        match = candidate["match"]
-                        reading = candidate["reading"]["scores"]
-                        if (
-                            match
-                            and reading["effect"] >= admission.minimum
-                            and min(match["scores"].values()) >= 0.6
-                        ):
-                            eligible.append(candidate)
-                    return max(
-                        eligible,
-                        key=lambda treatment: treatment["reading"]["scores"]["effect"],
-                        default=None,
-                    )
+                yield attempt
 
-                winner = best(attempt)
-                if winner is not None:
-                    admitted[case["id"]] = {
-                        "case": case,
-                        "neutral": neutral,
-                        "winner": winner,
-                    }
-                if admission.measure(winner is not None, len(attempts)):
-                    for row in attempts:
-                        key = row["case"]["id"]
-                        if key not in admitted and (winner := best(row)) is not None:
-                            admitted[key] = {
-                                "case": row["case"],
-                                "neutral": row["neutral"],
-                                "winner": winner,
-                            }
-                write_json(
-                    self.root / "teacher-search.json",
-                    {
-                        "attempts": attempts,
-                        "admission": admission.state,
-                        "admitted": list(admitted),
-                    },
-                )
-                self.report(
-                    "teachers",
-                    f"Qualified {min(len(admitted), goal)} of {goal} teachers",
-                )
-                if len(admitted) >= goal:
-                    selected = list(admitted.values())[:goal]
-                    return self.bound_write(
-                        "teachers.json",
-                        {
-                            "selected": selected,
-                            "search_sha256": digest(
-                                read_json(self.root / "teacher-search.json")
-                            ),
-                        },
-                    )
-                if len(attempts) >= max_attempts:
-                    break
-        raise RuntimeError(
-            f"Qualified {len(admitted)} of {goal} music teachers after {len(attempts)} scenes"
-        )
+    def collect(self, max_attempts, *, verify_only=False):
+        """Rebuild the recorded decisions first, then extend only unfinished searches."""
+        self.report("teachers", "Listening for qualified music teachers")
+        search = self.root / "teacher-search.json"
+        teachers = MusicTeachers(self.spec)
+        songs = self.teacher_attempts(teachers.attempts)
+
+        def checkpoint():
+            write_json(search, teachers.journal())
+            kept = min(len(teachers.admitted), teachers.goal)
+            self.report("teachers", f"Qualified {kept} of {teachers.goal} teachers")
+
+        if search.exists():
+            saved = read_json(search)
+            recorded = len(saved["attempts"])
+            schedule = saved.get("schedule")
+            if schedule is not None and (not isinstance(schedule, dict) or schedule.get("policy") != POLICY):
+                raise ValueError("Unknown music teacher policy")
+            legacy = recorded if schedule is None else schedule.get("legacy_attempts")
+            if type(legacy) is not int or not 0 <= legacy <= recorded or not recorded:
+                raise ValueError("Invalid saved music teacher schedule")
+            for _ in range(legacy):
+                teachers.measure(next(songs))
+            if schedule is not None:
+                # The first review setting travels with the decisions even if
+                # a later CLI invocation supplied a different default.
+                review = schedule.get("review_after")
+                if type(review) is not int or not teachers.goal <= review <= 96:
+                    raise ValueError("Invalid saved music teacher review point")
+                teachers.start_schedule(review)
+                for _ in range(legacy, recorded):
+                    teachers.measure(next(songs))
+            if digest(teachers.journal()) != digest(saved):
+                raise ValueError("Saved song decisions changed")
+        elif verify_only:
+            raise ValueError("Missing saved music teacher search")
+
+        if verify_only:
+            return
+        if not teachers.full and teachers.schedule is None:
+            teachers.start_schedule(max_attempts)
+            if teachers.attempts:
+                checkpoint()
+        while not teachers.full:
+            teachers.measure(next(songs))
+            checkpoint()
+        return self.bound_write("teachers.json", {
+            "selected": list(teachers.admitted.values())[:teachers.goal],
+            "search_sha256": digest(teachers.journal()),
+        })
 
     def evaluation_cases(self, split):
         self.report("targets", f"Writing the {split} music examples")
@@ -592,17 +582,26 @@ class MusicVibeRun:
         return bank
 
     def baseline(self, bank, raw):
+        # Keep the original panels.json and confirmation reservation immutable.
+        # Supplement only on OFF readings, before listening to any ON results.
+        split = bank[0]["id"].rsplit("-", 1)[0]
+        stage = "confirm" if split == "confirmation" else "strength"
+        start = 0
         rows = []
-        for case in bank:
-            ref = self.render(case, case["neutral"], raw=raw)
-            _, reading = self.read_clip(case, ref)
-            if intact(reading["scores"], self.spec["audio_rubric"]) and reading["scores"]["effect"] <= NEUTRAL_MAX:
-                rows.append({"case": case, "audio": ref, "reading": reading})
-                if len(rows) == self.spec["panel_size"]:
-                    return rows
-        raise RuntimeError(
-            "Too few intact, vibe-neutral examples in the music evaluation panel"
-        )
+        while True:
+            for case in bank:
+                ref = self.render(case, case["neutral"], raw=raw)
+                _, reading = self.read_clip(case, ref)
+                scores = reading["scores"]
+                if intact(scores, self.spec["audio_rubric"]) and scores["effect"] <= NEUTRAL_MAX:
+                    rows.append({"case": case, "audio": ref, "reading": reading})
+                    if len(rows) == self.spec["panel_size"]:
+                        return rows
+            start += len(bank)
+            self.report(stage, f"Finding more neutral {split} songs after {start} examples")
+            bank = self.write_cases(split, start, self.spec["panel_size"], self.seen)
+            self.bound_write(f"extra-panels/{split}-{start:03d}.json", bank)
+            self.seen.extend(lyric_key(case["lyrics"]) for case in bank)
 
     def panel(self, raw, strengths, bank):
         # Keep the same zero-strength recordings for every alpha in this panel.
@@ -669,50 +668,59 @@ class MusicVibeRun:
                 copy.replace(candidate)
         return pin(self.root, candidate)
 
-    def fit_and_qualify(self, max_attempts=48, *, retry_pending=False):
+    def _prepare(self, max_attempts, retry_pending):
         if (
             type(max_attempts) is not int
             or not self.spec["teachers"] <= max_attempts <= 96
         ):
-            raise ValueError("Invalid music teacher attempt budget")
+            raise ValueError("Invalid music teacher review point")
+        spec_path = self.root / "spec.json"
+        if spec_path.is_file():
+            saved = read_json(spec_path)
+            if self.advisory_final and self.spec["audio_rubric"] == LEGACY_AUDIO_RUBRIC:
+                # Only product-pinned loader revisions may reuse the original paid keys.
+                prior = getattr(self.host, "previous_identities", (getattr(self.host, "previous_identity", None),))
+                for previous in prior:
+                    if previous is not None and digest(saved["product"]) == digest(previous):
+                        self.spec["product"] = previous
+                        break
+            if saved.get("writer_brief_sha256") == digest(LEGACY_BRIEF):
+                self.writer_brief = LEGACY_BRIEF
+                self.spec["writer_brief_sha256"] = digest(self.writer_brief)
+            if self.requested_seconds is None:
+                saved_seconds = saved.get("seconds")
+                if (
+                    type(saved_seconds) is not int
+                    or not 3 <= saved_seconds <= MAX_SECONDS
+                ):
+                    raise ValueError("Saved music judging interval is invalid")
+                self.seconds = self.spec["seconds"] = saved_seconds
+        self.bound_write("spec.json", self.spec)
+        if digest(self.spec["product"]) != digest(self.host.identity):
+            self.bound_write("loader-transition.json", {
+                "original": digest(self.spec["product"]), "current": digest(self.host.identity),
+            })
+        self.scope = _request_scope(self.root, self.spec)
+        self.call = partial(
+            _call, self.root, scope=self.scope, retry_pending=retry_pending,
+            before_replacement=self.before_replacement,
+        )
+        self.judge = MusicJudge(
+            self.root, self.vibe, self.spec["judge"], self.call, self.request,
+            audio_rubric=self.spec["audio_rubric"],
+        )
+        self.report("setup", "Checking the audio judge")
+        self.bound_write("judge-calibration.json", self.judge.calibrate())
+
+    def verify_teacher_search(self, max_attempts=48):
+        """Reconstruct a saved collection on a staged copy with an offline host and transport."""
         with collection_lock(self.root):
-            spec_path = self.root / "spec.json"
-            if spec_path.is_file():
-                saved = read_json(spec_path)
-                if self.advisory_final and self.spec["audio_rubric"] == LEGACY_AUDIO_RUBRIC:
-                    # Only product-pinned loader revisions may reuse the original paid keys.
-                    prior = getattr(self.host, "previous_identities", (getattr(self.host, "previous_identity", None),))
-                    for previous in prior:
-                        if previous is not None and digest(saved["product"]) == digest(previous):
-                            self.spec["product"] = previous
-                            break
-                if saved.get("writer_brief_sha256") == digest(LEGACY_BRIEF):
-                    self.writer_brief = LEGACY_BRIEF
-                    self.spec["writer_brief_sha256"] = digest(self.writer_brief)
-                if self.requested_seconds is None:
-                    saved_seconds = saved.get("seconds")
-                    if (
-                        type(saved_seconds) is not int
-                        or not 3 <= saved_seconds <= MAX_SECONDS
-                    ):
-                        raise ValueError("Saved music judging interval is invalid")
-                    self.seconds = self.spec["seconds"] = saved_seconds
-            self.bound_write("spec.json", self.spec)
-            if digest(self.spec["product"]) != digest(self.host.identity):
-                self.bound_write("loader-transition.json", {
-                    "original": digest(self.spec["product"]), "current": digest(self.host.identity),
-                })
-            self.scope = _request_scope(self.root, self.spec)
-            self.call = partial(
-                _call, self.root, scope=self.scope, retry_pending=retry_pending,
-                before_replacement=self.before_replacement,
-            )
-            self.judge = MusicJudge(
-                self.root, self.vibe, self.spec["judge"], self.call, self.request,
-                audio_rubric=self.spec["audio_rubric"],
-            )
-            self.report("setup", "Checking the audio judge")
-            self.bound_write("judge-calibration.json", self.judge.calibrate())
+            self._prepare(max_attempts, False)
+            self.collect(max_attempts, verify_only=True)
+
+    def fit_and_qualify(self, max_attempts=48, *, retry_pending=False):
+        with collection_lock(self.root):
+            self._prepare(max_attempts, retry_pending)
             manifest = self.collect(max_attempts)
             # Reject edited media even when the fit or qualification is already saved.
             for row in manifest["selected"]:

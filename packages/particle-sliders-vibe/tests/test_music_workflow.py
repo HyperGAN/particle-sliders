@@ -513,15 +513,17 @@ def test_native_music_cli_takes_one_vibe_and_the_local_checkpoint(tmp_path, monk
     calls = []
 
     def train(model, options, out, **kwargs):
-        calls.append((model, options, out, kwargs["vibe"]))
+        calls.append((model, options, out, kwargs["vibe"], kwargs["max_attempts"]))
         return {"strength": 0.25, "confirmation_gain": 0.4}
 
     monkeypatch.setattr(music_cli, "train", train)
     location = "cache_dir" if model.startswith("yue2-") else "model_dir"
     args = ["--" + location.replace("_", "-"), str(tmp_path), "--vibe", "big drums", "--out", str(tmp_path)]
     music_cli.product_main(model, args)
-    music_cli.main(["train", "--model", model, *args])
-    assert calls == [(model, {location: str(tmp_path)}, tmp_path, "big drums")] * 2
+    music_cli.main(["train", "--model", model, *args, "--review-after", "40"])
+    music_cli.product_main(model, [*args, "--max-attempts", "40"])
+    assert calls == [(model, {location: str(tmp_path)}, tmp_path, "big drums", point)
+                     for point in (48, 40, 40)]
 
 
 def test_listening_warnings_must_match_complete_scores():
@@ -644,3 +646,91 @@ def test_only_a_confirmed_temporary_error_envelope_can_retry_a_failed_200(tmp_pa
     _call(tmp_path, kind, {}, lambda key: keys.append(key) or {"ok": True})
     assert len(keys) == 2 and keys[0] == keys[1]
     assert read_json(receipt)["status"] == "done"
+
+
+def test_music_keeps_writing_in_stable_batches_and_rechecks_pairs(tmp_path, monkeypatch):
+    """A teacher shortfall must never truncate a writer batch or bypass pair checks."""
+    monkeypatch.setenv("SLIDERS_VIBE_TEACHER_BATCH_SIZE", "4")
+    requests = []
+
+    def writer(route, payload, key):
+        requests.append(json.loads(payload["messages"][-1]["content"]))
+        return typed_request(route, payload, key)
+
+    class Run(MusicVibeRun):
+        def render(self, case, caption):
+            return (case["id"], caption)
+
+        def read_clip(self, case, ref):
+            scene, caption = ref
+            val = .1 if caption == case["neutral"] else .625
+            broken = 1. if scene in ("teachers-003", "teachers-004") else 0.
+            if caption == "last":
+                val = .05
+            return b"audio", {"scores": {"effect": val, "broken": broken, "words_changed": 0.}}
+
+    class Judge:
+        def pair(self, neutral, positive, *args):
+            assert positive[1] != "last"
+            match = .59 if neutral[0] == "teachers-002" else .7
+            return {"scores": {"effect_increases": match, "keeps_context": .8}}
+
+    run = Run(tmp_path, Host({}), "bright", seed=7, steps=10, teachers=2, request=writer)
+    run.scope = _request_scope(tmp_path, run.spec)
+    run.call = partial(_call, tmp_path, scope=run.scope)
+    run.judge = Judge()
+    selected = run.collect(3)
+    assert [row["case"]["id"] for row in selected["selected"]] == ["teachers-001", "teachers-005"]
+    assert [row["case"]["seed"] for row in selected["selected"]] == [7, 19]
+    assert [r["ids"] for r in requests] == [
+        [f"teachers-{i:03d}" for i in range(1, 5)], [f"teachers-{i:03d}" for i in range(5, 9)],
+    ]
+    assert len(requests[1]["seen"]) == len(requests[1]["previous_ratings"]) == 4
+    log = read_json(tmp_path / "teacher-search.json")
+    assert len(log["attempts"]) == 5
+    assert log["admission"]["minimum_score"] == 60
+    assert [r["after"] for r in log["admission"]["changes"]] == [3, 4, 5]
+    assert run.collect(3) == selected and len(requests) == 2
+
+
+def test_refill_both_music_panels_from_off_scores_and_replay_without_spending(tmp_path):
+    class Panels(Host):
+        def render(self, settings, path, artifact):
+            result = super().render(settings, path, artifact)
+            split, case = settings["case"].rsplit("-", 1)
+            if split != "teachers" and not settings["strength"] and 2 <= int(case) <= 4:
+                path.write_bytes(self.clips["on"])  # Already strong before applying the slider.
+            return result
+
+    host = Panels(fixtures(tmp_path))
+    calls = []
+
+    def request(route, payload, request_id):
+        data = payload["messages"][-1]["content"]
+        if isinstance(data, str):
+            calls.append(json.loads(data))
+        return typed_request(route, payload, request_id)
+
+    def train(request):
+        return MusicVibeRun(tmp_path / "music", host, "brighter", seed=17, steps=4, teachers=2,
+                            panel_size=2, seconds=3, request=request).fit_and_qualify(4)
+
+    result = train(request)
+    root = tmp_path / "music"
+    assert [r["split"] for r in calls] == [
+        "teachers", "development", "confirmation", "development", "confirmation"
+    ]
+    assert [len(r["seen"]) for r in calls] == [0, 2, 6, 10, 12]
+    plan = read_json(root / "panels.json")
+    assert read_json(root / "confirmation-selection.json")["panels_sha256"] == digest(plan["confirmation"])
+    for split in ("development", "confirmation"):
+        assert len(plan[split]) == 4
+        extra = read_json(root / f"extra-panels/{split}-004.json")
+        assert [r["id"] for r in extra] == [f"{split}-005", f"{split}-006"]
+        assert extra[0]["seed"] == plan[split][-1]["seed"] + 3
+    for trial in read_json(root / "strength-search.json"):
+        assert [p["case"]["id"] for p in trial["pairs"]] == ["development-001", "development-005"]
+    assert [p["case"]["id"] for p in result["samples"]] == ["confirmation-001", "confirmation-005"]
+    before = list(host.renders)
+    assert train(lambda *_: pytest.fail("repeated a paid call")) == result
+    assert host.renders == before

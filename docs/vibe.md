@@ -25,6 +25,8 @@ Generate an ordinary prompt and several treatments for each context. Render them
 
 For live native collections, keep the accepted teachers and generate fresh scenes or contexts until the collection reaches its target. When a batch of eight measured scene attempts admits zero teachers, lower the current effect cutoff by five percentage points and reconsider the saved scores. Count only measured attempts. Keep the integrity, matched-context and positive-gain checks at every cutoff. Record each cutoff change with the teacher decisions.
 
+[Music](../packages/particle-sliders-vibe/README.md#train-and-replay-a-music-vibe) also lowers the effect cutoff when the total falls behind the target pace, even if the last batch produced some pairs. The default review point is 48 scenes for 12 teachers. Keep the teachers already selected and retry the saved comparisons before generating more scenes. Continue collecting until the target is met.
+
 **Anima example.** For Final Boss, the neutral must score at most 0.35 and the positive at least 0.75. Three collections supplied 14 qualified pairs. Two repeated a design already retained, leaving 12. In one pair, a man holding a coffee mug in a greenhouse scored 0.01. Giving that same man an iron crown, a black armored coat and broad shoulders scored 0.927. [Anima collection instructions](https://github.com/HyperGAN/anima-particle-sliders/blob/main/VIBE.md) · [Frozen teacher binding](https://github.com/HyperGAN/anima-particle-sliders/blob/main/research/final-boss-vibe12/anima-final-boss-vibe12-20261124/freeze.py)
 
 ## 2. Freeze the targets and train comparable adapters
