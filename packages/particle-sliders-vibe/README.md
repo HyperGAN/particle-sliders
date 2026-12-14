@@ -127,6 +127,21 @@ refusals and remain blocked. An interrupted provider call
 with an unknown outcome stays pending until reconciled. After reconciling it,
 pass `--retry-pending`.
 
+When the song writer or audio judge returns malformed JSON, the trainer
+requests another answer for the same input. Each confirmed bad answer keeps
+its receipt and the replacement uses a new request ID. The native CLI waits
+5, 10, 20 seconds and so on, up to five minutes between attempts. The limit
+is 12 distinct proposals per input across restarts. A host may stop earlier
+on its own deadline or spending limit. Other validation errors retain the
+original limits of three writer proposals and two listening proposals.
+Refusals and content filters remain final.
+
+On a linked teacher recovery, the trainer first checks the three saved
+responses for a complete batch with a recognized stray word after the
+last scene. It validates all four scenes and records the source and scene
+hashes in `writer-repairs/`. An existing valid answer takes precedence.
+The trainer never repairs scores or fills in missing song data.
+
 Music training keeps looking for all 12 pairs by default. The initial effect
 cutoff is 75%. Every eight scenes, the trainer lowers it by five percentage
 points if the batch found no pairs or if the total is behind pace. For example,

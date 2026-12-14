@@ -11,10 +11,23 @@ from shutil import which
 from typing import ClassVar
 
 import pytest
+
 from particle_sliders_vibe import (
-    ProposalLimit, ProviderRefused, _call, _request_scope, digest, file_digest, read_json, write_json,
+    ProposalLimit,
+    ProviderRefused,
+    _call,
+    _request_scope,
+    digest,
+    file_digest,
+    read_json,
+    write_json,
 )
-from particle_sliders_vibe.music_judge import LEGACY_AUDIO_RUBRIC, MUSIC_ONLY_RUBRIC, MusicJudge
+from particle_sliders_vibe.music_judge import (
+    LEGACY_AUDIO_RUBRIC,
+    MAX_JSON_PROPOSALS,
+    MUSIC_ONLY_RUBRIC,
+    MusicJudge,
+)
 from particle_sliders_vibe.music_workflow import (
     LEGACY_BRIEF,
     PREVIEW_METHOD,
@@ -159,6 +172,157 @@ def scene_objects():
     ]
 
 
+@pytest.mark.parametrize("kind", ["write", "listen"])
+@pytest.mark.parametrize("restart", [False, True])
+def test_malformed_completions_retry_the_same_input_and_replay_only_the_valid_answer(
+    tmp_path, kind, restart
+):
+    requests, replacements = [], []
+
+    def send(route, payload, key):
+        requests.append((key, payload))
+        if len(requests) <= 3:
+            return dict(invalid_writer('{"truncated":'), model="fixture")
+        assert len(requests) == 4
+        answer = ({"scenes": scene_objects()} if kind == "write"
+                  else {"scores": {"effect": 3}, "heard": "strong"})
+        return dict(invalid_writer(json.dumps(answer)), model="fixture")
+
+    def replacing(role, attempt, previous):
+        assert role == kind and previous == requests[-1][0]
+        if restart and attempt == 3 and len(replacements) == 2:
+            replacements.append("interrupted")
+            raise InterruptedError
+        replacements.append(attempt)
+
+    def run():
+        task = writer_run(tmp_path, send, before_replacement=replacing)
+        if kind == "write":
+            return task.write_cases("teachers", 0, 4, [])
+        judge = MusicJudge(tmp_path, "melody", "judge", task.call, send)
+        return judge.measure([b"sample"], "fixture", {"effect": (4, "test")}, "fixture")
+
+    if restart:
+        with pytest.raises(InterruptedError):
+            run()
+        assert len(requests) == len(list((tmp_path / "calls").iterdir())) == 3
+    result = run()
+    if kind == "write":
+        assert result == [dict(scene, seed=7 + 3 * i) for i, scene in enumerate(scene_objects())]
+    else:
+        assert result["scores"] == {"effect": .75}
+    assert run() == result
+    assert len(requests) == len({key for key, _ in requests}) == 4
+    assert len({digest(body) for _, body in requests}) == 1
+    records = {read_json(p)["request_id"]: read_json(p) for p in (tmp_path / "calls").iterdir()}
+    assert len(records) == 4
+    for i, (key, _) in enumerate(requests):
+        record = records[key]
+        assert record["inputs"].get("proposal_attempt", 0) == i
+        assert record["status"] == ("done" if i == 3 else "failed")
+        assert bool(record.get("invalid_proposal")) == (i != 3)
+
+
+def save_legacy_writer_batch(run):
+    """Reproduce the three failed receipts left by the original worker."""
+    def stop_at_old_limit(kind, attempt, previous_id):
+        if attempt == 3:
+            raise InterruptedError
+        if run.before_replacement:
+            run.before_replacement(kind, attempt, previous_id)
+
+    run.call = partial(run.call, before_replacement=stop_at_old_limit)
+    with pytest.raises(InterruptedError):
+        run.write_cases("teachers", 0, 4, [])
+
+
+def assert_new_proposal_required(root):
+    # An offline verifier cannot buy a replacement or use a partial scene.
+    def offline(kind, attempt, previous_id):
+        assert (kind, attempt) == ("write", 3)
+        raise InterruptedError
+
+    recovered = writer_run(root, lambda *_: pytest.fail("paid proposal"),
+                           recover_writer=True, before_replacement=offline)
+    with pytest.raises(InterruptedError):
+        recovered.write_cases("teachers", 0, 4, [])
+    assert not (root / "writer-repairs").exists()
+    assert len(list((root / "calls").iterdir())) == 3
+
+
+@pytest.mark.parametrize("kind", ["write", "listen"])
+def test_malformed_completion_budget_survives_restarts(tmp_path, kind):
+    keys = []
+
+    def malformed(route, payload, key):
+        keys.append(key)
+        return dict(invalid_writer("private broken JSON"), model="fixture")
+
+    for _ in range(2):
+        task = writer_run(tmp_path, malformed)
+        with pytest.raises(ProposalLimit, match="invalid JSON") as error:
+            if kind == "write":
+                task.write_cases("teachers", 0, 4, [])
+            else:
+                judge = MusicJudge(tmp_path, "melody", "judge", task.call, malformed)
+                judge.measure([b"clip"], "fixture", {"effect": (4, "test")}, "fixture")
+        assert "private" not in str(error.value)
+        assert len(keys) == len(set(keys)) == MAX_JSON_PROPOSALS
+        assert len(list((tmp_path / "calls").iterdir())) == MAX_JSON_PROPOSALS
+
+
+def test_native_music_retries_use_backoff_and_stop_on_provider_errors(tmp_path, monkeypatch):
+    from particle_sliders_vibe import ProviderRejected, music_judge, music_workflow
+
+    waits, keys = [], []
+    monkeypatch.setenv("NANOGPT_API_KEY", "fixture")
+    monkeypatch.setattr(music_workflow.time, "sleep", waits.append)
+
+    def answer(request, timeout):
+        keys.append(request.get_header("Idempotency-key"))
+        if len(keys) == 4:
+            return io.BytesIO(b'{"error":{"code":"invalid_api_key"}}')
+        return io.BytesIO(json.dumps(invalid_writer("unreadable")).encode())
+
+    monkeypatch.setattr(music_judge, "urlopen", answer)
+    task = writer_run(tmp_path, music_judge.nano_request)
+    with pytest.raises(ProviderRejected):
+        task.write_cases("teachers", 0, 4, [])
+    with pytest.raises(ProviderRefused):
+        task.write_cases("teachers", 0, 4, [])
+    assert waits == [5, 10, 20]
+    assert None not in keys and len(keys) == len(set(keys)) == 4
+
+
+@pytest.mark.parametrize("failure", ["pending", "refusal", "tampered"])
+def test_saved_writer_failures_cannot_authorize_another_send(tmp_path, failure):
+    # Even a locally recoverable first reply cannot bypass a later refusal
+    # or a transport attempt whose outcome is unknown.
+    answer = invalid_writer(json.dumps({"scenes": scene_objects()})[:-2] + " collaboration}")
+    save_legacy_writer_batch(writer_run(tmp_path, lambda *_: answer))
+    keys = []
+
+    def send(route, payload, key):
+        keys.append(key)
+        if failure == "pending":
+            raise TimeoutError
+        return invalid_writer("private", "content_filter")
+
+    if failure == "tampered":
+        path = next(p for p in (tmp_path / "calls").iterdir()
+                    if read_json(p)["inputs"].get("proposal_attempt") == 2)
+        write_json(path, dict(read_json(path), request_id="0" * 64))
+        expected = ValueError
+    else:
+        with pytest.raises(TimeoutError if failure == "pending" else ProviderRefused):
+            writer_run(tmp_path, send).write_cases("teachers", 0, 4, [])
+        expected = RuntimeError if failure == "pending" else ProviderRefused
+    with pytest.raises(expected):
+        writer_run(tmp_path, send, recover_writer=True).write_cases("teachers", 0, 4, [])
+    assert len(keys) == (0 if failure == "tampered" else 1)
+    assert not (tmp_path / "writer-repairs").exists()
+
+
 def test_recovery_reuses_exhausted_writer_in_receipt_order_with_no_new_charge(tmp_path):
     originals = scene_objects()
     keys, replacements = [], []
@@ -169,8 +333,7 @@ def test_recovery_reuses_exhausted_writer_in_receipt_order_with_no_new_charge(tm
         return invalid_writer(json.dumps({"scenes": rows})[:-2] + " collaboration}")
 
     run = writer_run(tmp_path, proposal, before_replacement=lambda *args: replacements.append(args))
-    with pytest.raises(ValueError, match="JSON completion"):
-        run.write_cases("teachers", 0, 4, [])
+    save_legacy_writer_batch(run)
     assert len(set(keys)) == 3
     assert replacements == [("write", 1, keys[0]), ("write", 2, keys[1])]
     originals_on_disk = {p.name: file_digest(p) for p in (tmp_path / "calls").iterdir()}
@@ -178,10 +341,8 @@ def test_recovery_reuses_exhausted_writer_in_receipt_order_with_no_new_charge(tm
     def no_charge(*args):
         pytest.fail("an exhausted batch cannot spend again")
 
-    with pytest.raises(ProposalLimit):
-        writer_run(tmp_path, no_charge).write_cases("teachers", 0, 4, [])
-    for _ in range(2):
-        restored = writer_run(tmp_path, no_charge, recover_writer=True, before_replacement=no_charge)
+    for recover in (True, False):
+        restored = writer_run(tmp_path, no_charge, recover_writer=recover, before_replacement=no_charge)
         rows = restored.write_cases("teachers", 0, 4, [])
         assert rows == [dict(row, neutral="take 0", seed=7 + 3 * i) for i, row in enumerate(originals)]
     proof, = (tmp_path / "writer-repairs").glob("*.json")
@@ -193,11 +354,99 @@ def test_recovery_reuses_exhausted_writer_in_receipt_order_with_no_new_charge(tm
         restored.write_cases("teachers", 0, 4, [])
 
 
+def test_recover_exact_writer_suffix_preserves_complete_objects(tmp_path):
+    scenes = scene_objects()
+    # The same string within a scene is content and must remain intact.
+    scenes[1]["neutral"] = "A complete description 带动"
+    text = json.dumps({"scenes": scenes}, ensure_ascii=False)
+    proposals = iter([text[:-2] + "带动]}", text[:-2] + "箍", text[:-2] + "带动}"])
+    run = writer_run(tmp_path, lambda *_: invalid_writer(next(proposals)))
+    save_legacy_writer_batch(run)
+    originals = {p.name: file_digest(p) for p in (tmp_path / "calls").iterdir()}
+    assert len(originals) == 3
+
+    def never(*args):
+        pytest.fail("unexpected paid work")
+
+    for _ in range(2):
+        run = writer_run(tmp_path, never, recover_writer=True, before_replacement=never)
+        assert run.write_cases("teachers", 0, 4, []) == [
+            dict(x, seed=7 + 3 * i) for i, x in enumerate(scenes)
+        ]
+    log, = (tmp_path / "writer-repairs").glob("*.json")
+    record = read_json(log)
+    assert record["method"] == "complete-teacher-objects-v2"
+    assert originals[record["source"]] == record["receipt_sha256"]
+    assert record["scenes_sha256"] == digest(scenes)
+    assert {p.name: file_digest(p) for p in (tmp_path / "calls").iterdir()} == originals
+
+
+@pytest.mark.parametrize("suffix", [
+    "箍", "带动", "带动}", "带动]", "带动带动]}", "带动 extra]}", "unknown]}", "带动]}{}",
+])
+def test_reject_incomplete_or_unknown_writer_suffix(tmp_path, suffix):
+    text = json.dumps({"scenes": scene_objects()})[:-2] + suffix
+    run = writer_run(tmp_path, lambda *_: invalid_writer(text))
+    save_legacy_writer_batch(run)
+    assert_new_proposal_required(tmp_path)
+
+
+def test_new_writer_suffix_does_not_change_previously_recovered_objects(tmp_path):
+    original = scene_objects()
+    older = [dict(row, neutral="old choice") for row in original]
+    proposals = iter([
+        json.dumps({"scenes": original})[:-2] + "带动]}",
+        json.dumps({"scenes": older})[:-2] + " collaboration}",
+        "invalid",
+    ])
+    run = writer_run(tmp_path, lambda *_: invalid_writer(next(proposals)))
+    save_legacy_writer_batch(run)
+    saved = {read_json(p)["inputs"].get("proposal_attempt", 0): p for p in (tmp_path / "calls").iterdir()}
+    binding = read_json(saved[0])["inputs"]
+    proof = {"method": "complete-teacher-objects-v1", "source": saved[1].name,
+             "receipt_sha256": file_digest(saved[1]), "scenes_sha256": digest(older)}
+    log = tmp_path / "writer-repairs" / (digest(binding) + ".json")
+    write_json(log, proof)
+    recovered = writer_run(tmp_path, lambda *_: pytest.fail("paid fourth proposal"), recover_writer=True)
+    cases = recovered.write_cases("teachers", 0, 4, [])
+    assert cases == [dict(row, seed=7 + 3 * i) for i, row in enumerate(older)]
+    assert read_json(log) == proof
+    for changed in (dict(proof, source="not-a-receipt"), dict(proof, method=[]), None, [], "bad proof"):
+        write_json(log, changed)
+        with pytest.raises(ValueError, match="recovery changed"):
+            recovered.write_cases("teachers", 0, 4, [])
+        assert read_json(log) == changed
+
+
+@pytest.mark.parametrize("method", ["complete-teacher-objects-v1", "complete-teacher-objects-v2"])
+def test_recovery_recomputes_choice_instead_of_trusting_proof_source(tmp_path, method):
+    scenes = scene_objects()
+    later = [dict(row, neutral="later choice") for row in scenes]
+    attempts = iter([scenes, later, later])
+
+    def reply(*args):
+        return invalid_writer(json.dumps({"scenes": next(attempts)})[:-2] + " collaboration}")
+
+    save_legacy_writer_batch(writer_run(tmp_path, reply))
+    calls = {read_json(p)["inputs"].get("proposal_attempt", 0): p for p in (tmp_path / "calls").iterdir()}
+    log = tmp_path / "writer-repairs" / (digest(read_json(calls[0])["inputs"]) + ".json")
+    # The receipt and scene hashes match a real response. Neither version
+    # could legitimately have selected it ahead of the first complete one.
+    proof = {"method": method, "source": calls[1].name,
+             "receipt_sha256": file_digest(calls[1]), "scenes_sha256": digest(later)}
+    write_json(log, proof)
+    run = writer_run(tmp_path, lambda *_: pytest.fail("paid fourth proposal"), recover_writer=True)
+    with pytest.raises(ValueError, match="recovery changed"):
+        run.write_cases("teachers", 0, 4, [])
+    assert read_json(log) == proof
+
+
 @pytest.mark.parametrize("fault", [
     "truncated", "incomplete", "extra", "duplicate", "field", "two tokens", "unknown token",
     "ambiguous", "wrong id", "inside", "length", "reused lyrics",
 ])
-def test_complete_teacher_objects_are_required_for_local_recovery(tmp_path, fault):
+@pytest.mark.parametrize("trailer", [" collaboration}", "带动]}"])
+def test_complete_teacher_objects_are_required_for_local_recovery(tmp_path, fault, trailer):
     rows = scene_objects()
     if fault == "incomplete":
         rows.pop()
@@ -217,16 +466,12 @@ def test_complete_teacher_objects_are_required_for_local_recovery(tmp_path, faul
     if fault == "truncated":
         prefix = prefix[:-2]
     suffix = {"two tokens": " collaboration extra}", "unknown token": " other}"}
-    reply = invalid_writer(prefix + suffix.get(fault, " collaboration}"), "length" if fault == "length" else "stop")
+    reply = invalid_writer(prefix + suffix.get(fault, trailer), "length" if fault == "length" else "stop")
     if fault == "ambiguous":
         reply["choices"] *= 2
     run = writer_run(tmp_path, lambda *_: reply)
-    with pytest.raises(ValueError):
-        run.write_cases("teachers", 0, 4, [])
-    recovered = writer_run(tmp_path, lambda *_: pytest.fail("paid fourth proposal"), recover_writer=True)
-    with pytest.raises(ProposalLimit):
-        recovered.write_cases("teachers", 0, 4, [])
-    assert not (tmp_path / "writer-repairs").exists()
+    save_legacy_writer_batch(run)
+    assert_new_proposal_required(tmp_path)
 
 
 @pytest.mark.parametrize("kind", ["write", "listen"])
@@ -265,13 +510,14 @@ def test_refusal_is_final_even_with_retry_pending_and_saved_receipts(tmp_path, k
     assert list((tmp_path / "calls").glob("*.json")) == [receipt]
 
 
-def test_recover_writer_cannot_salvage_an_earlier_reply_after_refusal(tmp_path):
+@pytest.mark.parametrize("trailer", [" collaboration}", "带动]}"])
+def test_recover_writer_cannot_salvage_an_earlier_reply_after_refusal(tmp_path, trailer):
     keys = []
 
     def request(route, payload, key):
         keys.append(key)
         if len(keys) == 1:
-            return invalid_writer(json.dumps({"scenes": scene_objects()})[:-2] + " collaboration}")
+            return invalid_writer(json.dumps({"scenes": scene_objects()})[:-2] + trailer)
         return invalid_writer("private", "content_filter")
 
     for recover in (False, True):
@@ -301,7 +547,7 @@ def test_recovered_judge_has_only_the_unspent_proposal_and_no_writer_repair(tmp_
     with pytest.raises(Interrupted):
         measure(stop)
     assert len(keys) == 1
-    with pytest.raises(ProposalLimit):
+    with pytest.raises(ValueError, match="returned model"):
         measure()
     with pytest.raises(ProposalLimit):
         measure()
