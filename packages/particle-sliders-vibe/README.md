@@ -95,6 +95,13 @@ native DiT trajectories. All four fresh runs use `particle-joint2-r16-v1`
 on ParticleGAN 0.18.0 with Unified v20. Intermediate checkpoints support
 recovery. Only the final requested update goes through listening tests.
 
+The private Studio ACE planner opts into `ordered-audio-json-v2` for new runs.
+It retains the measured lyric differences for inspection. It uses the musical
+effect, continuity and audio defects to choose pairs. Lyrics do not affect
+strength eligibility or raise listening warnings. The run records its rubric
+in `spec.json`, and the listening request keys bind the exact questions.
+The default rubric remains `ordered-audio-json-v1` for other hosts.
+
 The trainer compares playback strengths 0.25, 0.5, 0.75 and 1 against the same
 unmodified development songs. Each strength qualifies independently. Among
 intact, measured results, the largest mean gain wins, with ties
@@ -106,10 +113,13 @@ The native replay checks that exact file and strength against the selected
 checkpoint before release. `leaderboard.md` links the matched samples, and `outcome.json` binds them
 to the artifact. Zero and negative gains remain visible on both panels and
 do not prevent publication. The confirmation status checks audio integrity.
-Read the signed gains and listen to the pairs to assess the effect. The CLI
-requires intact held-out audio. With `advisory_final=True`, Studio also keeps
-a complete scored panel that flags changed lyrics or degraded audio. Missing
-required measurements or a mismatched replay still block release.
+Read the signed gains and listen to the pairs to assess the effect. By
+default, damaged held-out audio blocks release. With `advisory_final=True`,
+Studio keeps the selected strength and reports scored audio defects alongside
+the samples. Under the original rubric, changed lyrics can also trigger a
+warning. The private ACE planner's music-only rubric keeps lyric measurements
+for inspection. Missing required measurements or a mismatched replay still
+block release.
 [Shared vibe protocol](../../docs/vibe.md)
 
 Rerun the same command and output directory to reuse its writer, render and

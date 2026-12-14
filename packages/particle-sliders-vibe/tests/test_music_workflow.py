@@ -14,11 +14,12 @@ import pytest
 from particle_sliders_vibe import (
     ProposalLimit, ProviderRefused, _call, _request_scope, digest, file_digest, read_json, write_json,
 )
-from particle_sliders_vibe.music_judge import MusicJudge
+from particle_sliders_vibe.music_judge import LEGACY_AUDIO_RUBRIC, MUSIC_ONLY_RUBRIC, MusicJudge
 from particle_sliders_vibe.music_workflow import (
     LEGACY_BRIEF,
     MusicVibeRun,
     final_checkpoint,
+    intact,
     listening_review,
     pin,
     select_music_strength,
@@ -347,6 +348,72 @@ def test_music_fit_binds_the_winning_audio_and_reserves_confirmation(tmp_path):
     (directory / outcome["samples"][0]["on"]["path"]).write_bytes(b"edited")
     with pytest.raises(ValueError, match="differs from its receipt"):
         run(offline)
+
+
+def test_music_only_rubric_preserves_evidence_without_lyric_gates(tmp_path):
+    host = Host(fixtures(tmp_path))
+    directory = tmp_path / "run"
+    prompts = []
+
+    def changed_words(route, payload, request_id):
+        reply = typed_request(route, payload, request_id)
+        content = payload["messages"][-1]["content"]
+        if isinstance(content, str):
+            return reply
+        prompt = content[0]["text"]
+        if "effect_increases" in prompt:
+            assert "Ignore the lyrics" in prompt and "New words for" not in prompt
+            assert "lyrical brief" not in prompt and "unrelated words" not in prompt
+            prompts.append(prompt)
+        elif "words_changed" in prompt:
+            assert "Ignore those differences" in prompt
+            msg = reply["choices"][0]["message"]
+            result = json.loads(msg["content"])
+            result["scores"]["words_changed"] = 1.0
+            msg["content"] = json.dumps(result)
+        return reply
+
+    def run(request, rubric=MUSIC_ONLY_RUBRIC):
+        return MusicVibeRun(
+            directory, host, "higher melody", seed=17, steps=4, teachers=2,
+            panel_size=2, seconds=3, request=request, advisory_final=True, audio_rubric=rubric,
+        ).fit_and_qualify(4)
+
+    outcome = run(changed_words)
+    assert prompts and outcome["strength"] == 0.5
+    assert read_json(directory / "spec.json")["audio_rubric"] == MUSIC_ONLY_RUBRIC
+    assert all(t["intact"] for t in read_json(directory / "strength-search.json"))
+    assert read_json(directory / "confirmation.json")["intact"]
+    detail = read_json(directory / "calibration.json")["alpha_detail"]
+    assert detail["audio_rubric"] == MUSIC_ONLY_RUBRIC and detail["confirmation"] == "passed"
+    assert all(p[side]["words_changed"] == 1 for p in detail["listening_review"] for side in ("off", "on"))
+    assert "changed words" not in (directory / "leaderboard.md").read_text()
+    assert all(read_json(p)["inputs"]["protocol"] == MUSIC_ONLY_RUBRIC
+               for p in (directory / "calls").glob("*.json") if read_json(p)["kind"] == "listen")
+
+    def offline(*args):
+        pytest.fail("paid request repeated")
+
+    assert run(offline) == outcome
+    with pytest.raises(ValueError, match="spec.json"):
+        run(offline, LEGACY_AUDIO_RUBRIC)
+
+
+def test_lyric_independence_requires_a_known_rubric_and_keeps_defect_checks():
+    off = dict(effect=.35, broken=.25, words_changed=.99)
+    on = dict(effect=.6, broken=.26, words_changed=1)
+    assert not intact(off)
+    assert intact(off, MUSIC_ONLY_RUBRIC) and not intact(on, MUSIC_ONLY_RUBRIC)
+    with pytest.raises(ValueError, match="rubric"):
+        intact(off, "unspecified")
+    pair = dict(off_reading=dict(scores=off), on_reading=dict(scores=on))
+    trial = dict(pairs=[pair, pair], intact=False, mean_gain=.25)
+    assert listening_review(trial, audio_rubric=MUSIC_ONLY_RUBRIC) == [dict(off=off, on=on)] * 2
+    with pytest.raises(ValueError, match="summary"):
+        listening_review(dict(trial, intact=True), audio_rubric=MUSIC_ONLY_RUBRIC)
+    off["words_changed"] = None
+    with pytest.raises(ValueError, match="scores"):
+        listening_review(trial, audio_rubric=MUSIC_ONLY_RUBRIC)
 
 
 def test_only_the_final_update_gets_an_alpha_search_even_when_one_fails(tmp_path):
