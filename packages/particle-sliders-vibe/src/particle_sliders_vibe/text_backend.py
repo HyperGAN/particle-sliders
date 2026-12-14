@@ -46,6 +46,12 @@ class CompletionWriter:
     instructions: str
     prepare_scene: Callable[[dict], dict]
     example_words: int = 35
+    batch_size: int = 3
+    example_chars: int = 2400
+
+    def __post_init__(self):
+        if min(self.batch_size, self.example_words, self.example_chars) < 1:
+            raise ValueError("The completion writer requires a positive batch and example budget")
 
 
 @dataclass(frozen=True)
@@ -83,6 +89,7 @@ class TextBackend:
     formulation_target_history: tuple[tuple[str, ...], ...] = ()
     completion: ContinuationPrompts | None = None
     select_completion: Callable[[str], ContinuationPrompts] | None = None
+    reply_tokens: int | None = None
 
 
 def available_text_backends():
