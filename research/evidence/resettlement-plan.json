@@ -1,0 +1,45 @@
+{
+  "current_particlegan": {
+    "preset": "unified_v20",
+    "sources_sha256": "sha256:2ff2bf68b151afe1c44821eee467d5e0050d9f89bb109563bae6ffa9aefb8ea4",
+    "version": "0.18.0"
+  },
+  "fresh_count": 1,
+  "fresh_readout_ids": [
+    "rd_joint2_pg018_baseline"
+  ],
+  "schema": "psf-resettlement-plan-v1",
+  "stale_count": 1,
+  "stale_readouts": [
+    {
+      "candidate_id": "particle-joint2-r16-v1",
+      "cohort": {
+        "budget_updates": 3000,
+        "concept": "paired-response-mse",
+        "judge_id": "local:paired_mse",
+        "metric_version": "v1",
+        "modality": "core",
+        "model_rev": "particle-joint2-r16-v1",
+        "particlegan_release": "0.17.0:unified_v17",
+        "product": "HyperGAN/particle-sliders",
+        "track": "core_architecture"
+      },
+      "readout_id": "rd_joint2_pg017_historical",
+      "reasons": [
+        "particlegan_version '0.17.0' != '0.18.0'",
+        "particlegan_preset 'unified_v17' != 'unified_v20'",
+        "particlegan_sources_sha256 mismatch"
+      ],
+      "recommended_command": [
+        "slider-forge",
+        "plan",
+        "--study",
+        "st_resettle_particle-joint2-r16-v1",
+        "--candidate",
+        "particle-joint2-r16-v1"
+      ],
+      "status": "stale_upstream",
+      "track": "core_architecture"
+    }
+  ]
+}

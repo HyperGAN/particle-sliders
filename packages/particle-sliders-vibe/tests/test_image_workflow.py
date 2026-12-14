@@ -324,6 +324,105 @@ def test_failed_heldout_stops_before_any_slider_is_published(tmp_path, qualifica
     assert not (tmp_path / "slider").exists()
 
 
+@pytest.mark.parametrize(("status", "score", "verdict"), [
+    ("pass", .3, "passed"), ("pass", 0., "weak"), ("pass", -.2, "weak"),
+    ("fail", .1, "failed"), ("fail", None, "failed"), ("unmeasured", None, "unmeasured"),
+])
+def test_advisory_image_review_keeps_measured_export_and_records_verdict(
+    tmp_path, qualification, status, score, verdict,
+):
+    run, raw, reader, _, judged, _ = qualification
+    measure = reader.measure
+
+    def grade(off, on, baseline):
+        row = measure(off, on, baseline)
+        if "ranking" in render_request(on)["prompt"]:
+            return dict(row, status=status, case=score)
+        return row
+
+    reader.measure = grade
+    args = (run, raw, {"kept": {}}, reader, True)
+    result = flow.evaluate(*args, advisory_final=True)
+    assert result["slider"]["sha256"] == raw["sha256"]
+    assert result["alpha"] == .25
+    assert result["final_review"] == {
+        "search": {"score": 1., "status": "passed"},
+        "ranking": {"score": score, "status": verdict},
+        "confirmation": {"score": 1., "status": "passed"},
+    }
+    assert read_json(tmp_path / "result-measured.json")["final_review"] == result["final_review"]
+    detail = read_json(tmp_path / "slider" / "use.json")["calibration"]["alpha_detail"]
+    assert detail["final_review"] == result["final_review"]
+    assert detail["confirmation"] == ("passed" if verdict == "passed" else "mixed")
+    if verdict != "unmeasured":
+        previous = judged.copy()
+        assert flow.evaluate(*args, advisory_final=True)["final_review"] == result["final_review"]
+        assert judged == previous
+    saved = read_json(tmp_path / "ranking.json")
+    saved["rows"]["z-ranking"]["case"] = .56
+    write_json(tmp_path / "ranking.json", saved)
+    with pytest.raises(ValueError, match="qualification reservation"):
+        flow.evaluate(*args, advisory_final=True)
+
+
+@pytest.mark.parametrize("effect", [None, 1.])
+def test_advisory_held_out_controls_can_be_unmeasured_only_after_search(qualification, effect):
+    run, raw, reader, _, _, _ = qualification
+    single = reader.single
+
+    def missing(ref):
+        baseline = single(ref)
+        return baseline if "search" in render_request(ref)["prompt"] else dict(baseline, effect=effect)
+
+    reader.single = missing
+    result = flow.evaluate(run, raw, {"kept": {}}, reader, True, advisory_final=True)
+    for split in flow.HELD_OUT:
+        assert result["final_review"][split] == {"status": "unmeasured", "score": None}
+        assert not result[split]["rows"]
+    assert all("search" in key for key in result["samples"]["on"])
+    detail = read_json(run.root / "slider" / "use.json")["calibration"]["alpha_detail"]
+    assert detail["confirmation"] == "not-run"
+
+
+@pytest.mark.parametrize("score", [0., -.4])
+def test_advisory_image_search_must_still_select_an_intact_measured_setting(qualification, score):
+    run, raw, reader, _, _, _ = qualification
+    measure = reader.measure
+
+    def mismatch(off, on, baseline):
+        row = measure(off, on, baseline)
+        return dict(row, status="fail", case=None)
+
+    reader.measure = mismatch
+    args = (run, raw, {"kept": {}}, reader, True)
+    with pytest.raises(ValueError, match="No intact strength"):
+        flow.evaluate(*args, advisory_final=True)
+    assert not (run.root / "slider").exists()
+    for trial in (run.root / "search").glob("*.json"):
+        trial.unlink()
+    reader.measure = lambda *args: dict(measure(*args), case=score)
+    result = flow.evaluate(*args, advisory_final=True)
+    assert result["alpha"] == 1 / 32
+    assert result["final_review"]["search"] == {"status": "weak", "score": score}
+    assert result["slider"]["sha256"] == raw["sha256"]
+    detail = read_json(run.root / "slider" / "use.json")["calibration"]["alpha_detail"]
+    assert detail["confirmation"] == "failed"
+    with pytest.raises(ValueError, match="No intact strength"):
+        flow.evaluate(*args)
+    Path(raw["path"]).write_bytes(b"different")
+    with pytest.raises(ValueError, match="RAW adapter differs"):
+        flow.evaluate(*args, advisory_final=True)
+
+
+@pytest.mark.parametrize(("status", "score"), [
+    ("unknown", .5), ("pass", True), ("pass", None), ("pass", 1.1), ("fail", -1.1),
+    ("pass", float("nan")), ("unmeasured", .1),
+])
+def test_image_review_rejects_inconsistent_readings(status, score):
+    with pytest.raises(ValueError, match="review"):
+        flow.image_grade(status, score)
+
+
 def test_calibrates_and_replays_native_timed_strengths(tmp_path, qualification):
     from PIL import Image
     from particle_sliders_vibe.image_run import ImageRun

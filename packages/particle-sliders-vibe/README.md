@@ -43,21 +43,38 @@ After 448 updates it calibrates the final RAW against matched, vibe-neutral base
 Image hosts with `training_formulation="anima-2b-v2"` supply native cycle28
 branches and a paired critic. The engine reads each target and neutral together
 from the frozen rows. Resuming a fit uses its saved formulation.
-Publication requires positive gain and intact structure on separate ranking and confirmation
-panels. The run saves `qualification-selection.json` with its RAW and selected
+By default, publication requires positive gain and intact structure on separate ranking
+and confirmation panels. The run saves `qualification-selection.json` with its RAW and selected
 strength before held-out evaluation. Each panel reserves its ordered scenes, effective
 seeds and OFF renders before generating ON. The panel receipt names pending readings
 and fully measured inconclusive cases. A retry fills in pending readings on the same
 renders and reuses completed ones. Use `--measure` to print the qualification summary.
+Studio can opt into `image_workflow.evaluate(..., advisory_final=True)`. It keeps
+the best measured, structurally intact strength even when the gain is flat or
+negative. The result and `slider/use.json` record each review as passed, weak,
+failed or unmeasured. A missing neutral control on a held-out panel leaves that
+review unmeasured. The search still needs an intact setting and a valid control.
+The same checks on the RAW, matched samples and saved decisions apply on resume.
+
 Earlier character-specific runs keep their original artifacts. Resuming their
 directory writes this protocol under `scene-v2/`.
 
 ## Train and replay a music vibe
 
-Install this add-on in a current native [Music3](https://github.com/HyperGAN/music3-particle-sliders)
-or [YuE2](https://github.com/HyperGAN/yue2-particle-sliders) runtime. Use the product's
-pinned checkpoint and waveform decoder. Put the local loader options in a JSON file
-and make FFmpeg and `NANOGPT_API_KEY` available.
+Install the native product, its Vibe and merge dependencies, the pinned
+checkpoint and waveform decoder. Put FFmpeg on PATH and set
+`NANOGPT_API_KEY`. The writer receives the brief. The judge receives lyrics
+and stereo audio. Select the installed product and give it one description.
+
+| Model | Product command | Local weights |
+| --- | --- | --- |
+| `ace-music-v1-flash` | [`ace-vibe-train`](https://github.com/HyperGAN/ace-particle-sliders) | `--model-dir` |
+| `yue2-3b` | [`yue2-vibe-train`](https://github.com/HyperGAN/yue2-particle-sliders) | `--cache-dir` |
+| `yue2-ftw-4.6b` | [`yue2-ftw-vibe-train`](https://github.com/HyperGAN/yue2-particle-sliders) | `--cache-dir` |
+| `minimax-music3` | [`music3-vibe-train`](https://github.com/HyperGAN/music3-particle-sliders) | `--model-dir` |
+
+Each shortcut accepts `--vibe TEXT --out DIR` and the local weights option.
+The shared command also accepts a JSON file of native loader options.
 
 ```sh
 particle-music-vibe train --model minimax-music3 --options music3.json \
@@ -72,20 +89,45 @@ the duration with `--seconds` for effects that take longer to become audible.
 Gemini 4 Argon judges the actual stereo excerpts for audible effect, severe
 damage and contradictory lyrics, then compares eligible treatments with their
 matched baseline. The winning caption, seed, audio hashes and readings bind the
-native responses. Fresh YuE2 and Music3 runs use `particle-joint2-r16-v1`
-on ParticleGAN 0.18.0 with Unified v20. The product
-compares its checkpoints at strength 1 on the same development songs.
+native responses. YuE2 uses the selected semantic histories. Music3 uses
+the audio-start prefill. ACE contrasts the two planned captions on matched
+native DiT trajectories. All four fresh runs use `particle-joint2-r16-v1`
+on ParticleGAN 0.18.0 with Unified v20. Intermediate checkpoints support
+recovery. Only the final requested update goes through listening tests.
 
-The trainer compares strengths within the native `[0, 1]` range and reserves one
-before rendering the confirmation panel. A confirmed result includes the RAW
+The private Studio ACE planner opts into `ordered-audio-json-v2` for new runs.
+It retains the measured lyric differences for inspection. It uses the musical
+effect, continuity and audio defects to choose pairs. Lyrics do not affect
+strength eligibility or raise listening warnings. The run records its rubric
+in `spec.json`, and the listening request keys bind the exact questions.
+The default rubric remains `ordered-audio-json-v1` for other hosts.
+
+The trainer compares playback strengths 0.25, 0.5, 0.75 and 1 against the same
+unmodified development songs. Each strength qualifies independently. Among
+intact, measured results, the largest mean gain wins, with ties
+going to the lower strength. The trainer reserves this setting before
+rendering the confirmation panel. A finished result includes the RAW
 checkpoint, scalar strength, held-out OFF and ON MP3s, and a byte-verified native
-replay. `leaderboard.md` links the matched samples, and `outcome.json` binds them
-to the artifact. A weak effect, broken sample or missing reading keeps the run
-from producing a confirmed result. [Shared vibe protocol](../../docs/vibe.md)
+replay. Use `slider.safetensors` at strength 1 for the selected dose.
+The native replay checks that exact file and strength against the selected
+checkpoint before release. `leaderboard.md` links the matched samples, and `outcome.json` binds them
+to the artifact. Zero and negative gains remain visible on both panels and
+do not prevent publication. The confirmation status checks audio integrity.
+Read the signed gains and listen to the pairs to assess the effect. By
+default, damaged held-out audio blocks release. With `advisory_final=True`,
+Studio keeps the selected strength and reports scored audio defects alongside
+the samples. Under the original rubric, changed lyrics can also trigger a
+warning. The private ACE planner's music-only rubric keeps lyric measurements
+for inspection. Missing required measurements or a mismatched replay still
+block release.
+[Shared vibe protocol](../../docs/vibe.md)
 
 Rerun the same command and output directory to reuse its writer, render and
 judgment receipts and resume the last FULL checkpoint. An explicit provider
-failure can be retried with the same request ID. An interrupted provider call
+failure can be retried with the same request ID. A failed HTTP 200 music
+receipt only permits this when the transport recorded a confirmed temporary
+service error without an answer. Older failed HTTP 200 receipts could be
+refusals and remain blocked. An interrupted provider call
 with an unknown outcome stays pending until reconciled. After reconciling it,
 pass `--retry-pending`. To extend collection, increase `--max-attempts` with the
 other settings fixed.
@@ -168,8 +210,12 @@ fresh fit.
 The run directory contains the teacher verdicts, frozen targets, RAW weights,
 strength leaderboard and matched calibration replies. Calibration compares
 constant, early and late token schedules on a separate panel, with adaptive strength selection for each schedule. The numeric
-strength and schedule travel in the exported adapter. The trainer selects a strength with intact replies and positive style gain on the calibration panel, then checks exact token replay after reloading the export.
-`result.json` records the measured effect of a qualified slider.
+strength and schedule travel in the exported adapter. By default the trainer
+requires intact replies and positive style gain on the calibration panel.
+With `text_workflow.train_vibe(..., advisory_final=True)`, Studio can keep
+the best intact setting when the measured gain is flat or negative.
+Both modes require exact token replay after reloading the export.
+`result.json` and the adapter calibration record the signed gain.
 
 After qualification, text training also fits a regular LoRA to the native
 ParticleGAN activations. The `distillation` directory contains the PEFT

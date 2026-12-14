@@ -1,0 +1,42 @@
+{
+  "code_ref": "research/toys/R4/test_removal_relearn.py",
+  "description": "R4 toy isolating exact deactivation OFF parity and suppression resistance against re-emergence.",
+  "exercises": [],
+  "isolates": [
+    "cap_exact_adapter_suppression"
+  ],
+  "modalities": [
+    "image",
+    "text-generation",
+    "music",
+    "speech"
+  ],
+  "probe_id": "probe_removal_relearn",
+  "qualification_witnesses": [
+    {
+      "bound_gates": [
+        "off_parity_max_diff",
+        "suppression_persistence_score"
+      ],
+      "capability_id": "cap_exact_adapter_suppression",
+      "goodhart_attacks": [
+        "zero_edit_trivial",
+        "noop_micro_eq"
+      ],
+      "judge_fixtures_ref": null,
+      "knockout_arms": [
+        "unremoved_baseline",
+        "leaky_deactivation"
+      ],
+      "observer_blinded": true,
+      "oracle_arm": "exact_off_suppression",
+      "probe_id": "probe_removal_relearn"
+    }
+  ],
+  "schema": "psf-probe-v1",
+  "seat": "removal",
+  "suite": "active",
+  "title": "Exact Deactivation and Suppression Persistence Toy",
+  "track": "slider_seat",
+  "uses_external_judge": false
+}

@@ -1,0 +1,41 @@
+{
+  "code_ref": "research/toys/R2/test_selection_churn.py",
+  "description": "Diagnostic R2 toy measuring judge selection churn; intentionally kept in diagnostic suite until active-suite VLM fixture probe lands (explicitly tracked as an active-suite blind spot).",
+  "exercises": [],
+  "isolates": [
+    "cap_judge_ranking_stability"
+  ],
+  "modalities": [
+    "image",
+    "text-generation",
+    "video-av"
+  ],
+  "probe_id": "probe_judge_selection_churn",
+  "qualification_witnesses": [
+    {
+      "bound_gates": [
+        "selection_churn_rate",
+        "order_swap_agreement"
+      ],
+      "capability_id": "cap_judge_ranking_stability",
+      "goodhart_attacks": [
+        "blinded_forbidden_key_leak",
+        "missing_null_distribution"
+      ],
+      "judge_fixtures_ref": "research/selections/defaults.json#judges",
+      "knockout_arms": [
+        "single_order_biased_judge",
+        "unqualified_rubric"
+      ],
+      "observer_blinded": true,
+      "oracle_arm": "order_balanced_fixture_qualified_judge",
+      "probe_id": "probe_judge_selection_churn"
+    }
+  ],
+  "schema": "psf-probe-v1",
+  "seat": "judge",
+  "suite": "diagnostic",
+  "title": "Judge Selection Churn and Presentation-Order Diagnostic Toy",
+  "track": "slider_seat",
+  "uses_external_judge": true
+}

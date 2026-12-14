@@ -11,7 +11,8 @@
   "min_edit_energy": 0.0,
   "fixed": {
     "particles.population": 2,
-    "particles.temperature": 1.0
+    "particles.temperature": 1.0,
+    "regularizer.l2_alpha": 0.01
   },
   "space": {
     "lr.generator": {
@@ -34,13 +35,6 @@
       "scale": "log",
       "include_zero": false,
       "initial": 0.1
-    },
-    "regularizer.l2_alpha": {
-      "low": 0.001,
-      "high": 0.1,
-      "scale": "log",
-      "include_zero": true,
-      "initial": 0.01
     }
   },
   "search": {

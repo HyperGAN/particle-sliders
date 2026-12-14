@@ -27,15 +27,65 @@ from hypergan import backend as training_backend
 from hypergan.backend import recipe as get_recipe, schedule as scale_learning_rates
 
 from ._release import (
-    DEFAULT_PRESET, PG_SOURCE_COMMIT, PG_SOURCE_PROFILE, PG_VERSION, PG_WHEEL_SHA256,
+    DEFAULT_PRESET, PG_SOURCE_COMMIT, PG_SOURCE_PROFILE, PG_SOURCES_SHA256,
+    PG_VERSION, PG_WHEEL_SHA256,
 )
 from .optimizer_policy import configure_dense_profile, optimizer_diagnostics
 from .restoration import _RESTORATION_FAILED, _restore_all, native_cleanup, _rng_devices
+from .weight_policy import require_no_weight_ema
 
 # The penalty input domain is the only profile-adjacent value still validated:
 # it selects the critic-penalty branch, so it is an API-shape concern, not a
 # release identity. Source profiles are accepted as declared and recorded.
 _PENALTY_INPUT_DOMAINS = ('auto', 'continuous')
+BOUNDARY_MODES = ('strict', 'upstream_settlement')
+_STRICT_PRESETS = (DEFAULT_PRESET, 'bispf_optimized', 'bispf', 'empf')
+UPSTREAM_LOCKED_OVERRIDE_KEYS = frozenset({
+    'ema',
+    'ema_decay',
+    'regularizer',
+    'l2_alpha',
+    'weight_decay',
+    'loss',
+    'loss_type',
+    'adversarial_loss',
+    'critic_formulation',
+    'b_cap',
+    'grad_penalty',
+    'gradient_penalty',
+    'penalty',
+    'penalty_type',
+    'r1_gamma',
+    'r2_gamma',
+    'optimizer',
+    'optimizer_class',
+    'optimizer_cls',
+    'optimizer_family',
+})
+_UPSTREAM_LOCKED_OVERRIDE_PREFIXES = (
+    'regularizer.',
+    'particlegan.regularizer.',
+    'loss.',
+    'adversarial_loss.',
+    'penalty.',
+    'grad_penalty.',
+    'gradient_penalty.',
+    'b_cap.',
+    'optimizer.',
+)
+
+
+def is_upstream_locked_override(key):
+    """Return True if ``key`` targets an UPSTREAM_LOCKED formulation field."""
+    if not isinstance(key, str):
+        return False
+    lowered = key.strip().lower()
+    if lowered in UPSTREAM_LOCKED_OVERRIDE_KEYS:
+        return True
+    if lowered.startswith(_UPSTREAM_LOCKED_OVERRIDE_PREFIXES):
+        return True
+    return lowered.endswith(('.ema_decay', '.b_cap', '.l2_alpha', '.adversarial_loss',
+                             '.optimizer_class', '.optimizer_family'))
 
 
 def _released_sources(profile=PG_SOURCE_PROFILE):
@@ -310,18 +360,31 @@ class ConditionalParticleGAN:
                  preset=DEFAULT_PRESET, batch_size=2, seed=7, total_steps=100,
                  sigma=1.0, recipe_overrides=None, sampling='balanced',
                  optimizer_dense_profile=None,
-                 pg_source_profile=PG_SOURCE_PROFILE, penalty_input_domain='auto'):
+                 pg_source_profile=PG_SOURCE_PROFILE, penalty_input_domain='auto',
+                 boundary_mode='strict', ema_decay=None):
+        if boundary_mode not in BOUNDARY_MODES:
+            raise ValueError(f'boundary_mode must be one of {BOUNDARY_MODES!r}, got {boundary_mode!r}')
+        require_no_weight_ema(ema_decay)
         if penalty_input_domain not in _PENALTY_INPUT_DOMAINS:
             raise ValueError('penalty_input_domain must be one of ' + repr(_PENALTY_INPUT_DOMAINS))
-        if preset not in (DEFAULT_PRESET, 'bispf_optimized', 'bispf', 'empf'):
-            raise ValueError(f'select {DEFAULT_PRESET} or an explicit BISPF or EMPF preset')
-        if preset == DEFAULT_PRESET and optimizer_dense_profile is None:
+        if not isinstance(preset, str) or not preset.strip():
+            raise ValueError('preset must be a nonempty preset name')
+        if boundary_mode == 'strict' and preset not in _STRICT_PRESETS:
+            raise ValueError(
+                f'strict boundary_mode requires {DEFAULT_PRESET} or an explicit BISPF or EMPF preset, '
+                f'got {preset!r}; pass boundary_mode="upstream_settlement" for non-pinned upstream presets'
+            )
+        recipe_owned = preset in (DEFAULT_PRESET, 'empf') or (
+            boundary_mode == 'upstream_settlement' and preset.startswith('unified_')
+        )
+        if recipe_owned and optimizer_dense_profile is None:
             optimizer_dense_profile = 'recipe'
-        recipe_owned = preset in (DEFAULT_PRESET, 'empf')
         if recipe_owned and optimizer_dense_profile != 'recipe':
             raise ValueError(f'{preset} requires the stock recipe optimizer profile')
         if optimizer_dense_profile is None:
             optimizer_dense_profile = 'auto'
+        self.boundary_mode = boundary_mode
+        self.evidence_use = 'upstream_settlement' if boundary_mode == 'upstream_settlement' else 'production'
         if type(batch_size) is not int or not 2 <= batch_size <= 512:
             raise ValueError('batch_size must be an integer in [2,512]')
         if type(total_steps) is not int or total_steps < 1:
@@ -355,6 +418,24 @@ class ConditionalParticleGAN:
         domain = validate_engine_domain(shape, response_domain=response_domain,
             pg_source_profile=pg_source_profile, penalty_input_domain=penalty_input_domain)
         pg_sources_sha256 = domain['pg_sources_sha256']
+        installed = training_backend.version()
+        if boundary_mode == 'strict':
+            if installed != PG_VERSION:
+                raise ValueError(
+                    f'strict boundary_mode requires pinned ParticleGAN {PG_VERSION} from engine_release.json, '
+                    f'found {installed}; pass boundary_mode="upstream_settlement" for upstream release evaluation'
+                )
+            if pg_source_profile != PG_SOURCE_PROFILE:
+                raise ValueError(
+                    f'strict boundary_mode requires pinned pg_source_profile {PG_SOURCE_PROFILE!r}, '
+                    f'found {pg_source_profile!r}; pass boundary_mode="upstream_settlement" for upstream release evaluation'
+                )
+            if pg_sources_sha256 != PG_SOURCES_SHA256:
+                raise ValueError(
+                    'strict boundary_mode detected ParticleGAN source drift against engine_release.json '
+                    f'({pg_sources_sha256[:12]} != {PG_SOURCES_SHA256[:12]}); '
+                    'pass boundary_mode="upstream_settlement" for upstream release evaluation'
+                )
         self.targets = None
         if self.provider is None:
             for row in self.rows:
@@ -385,6 +466,13 @@ class ConditionalParticleGAN:
         for name, value in options.items():
             if name in overrides and overrides[name] != value:
                 raise ValueError('recipe override contradicts actual ' + name)
+        locked_overrides = sorted(key for key in overrides if is_upstream_locked_override(key))
+        if locked_overrides:
+            if 'ema_decay' in overrides:
+                require_no_weight_ema(overrides['ema_decay'])
+            raise ValueError(
+                'UPSTREAM_LOCKED formulation boundary forbids recipe overrides: ' + str(locked_overrides)
+            )
         # Alternative objectives/optimizer laws require a separately reviewed arm.
         allowed = {'num_particles', 'z_dim', 'batch_size', 'total_steps', 'lr',
                    'd_lr_mult', 'prior_lr_mult', 'training_precision'}
@@ -414,13 +502,13 @@ class ConditionalParticleGAN:
         self.completed_steps = 0
         self._failed = False
         self._export_loaded = False
-        installed = training_backend.version()
         self._signature = dict(pg_version=installed,
             pg_release_wheel_sha256=PG_WHEEL_SHA256 if installed == PG_VERSION else None,
             pg_source_commit=PG_SOURCE_COMMIT if installed == PG_VERSION else None,
             pg_sources_sha256=pg_sources_sha256, implementation_sources=_implementation_sources(backend, critic, self.provider),
             pg_source_profile=pg_source_profile,
             pg_patch_sha256=None, host_training_precision='float32',
+            boundary_mode=self.boundary_mode, evidence_use=self.evidence_use,
             runtime=dict(python=platform.python_version(), torch=str(torch.__version__), cuda=torch.version.cuda,
                          numpy=version('numpy'), deterministic=torch.are_deterministic_algorithms_enabled(),
                          tf32_matmul=torch.backends.cuda.matmul.allow_tf32),
@@ -552,13 +640,13 @@ class ConditionalParticleGAN:
                 d_fake = d_real + (self._generated(d_ids, d_selected) - d_target) / self.response_scale
             # Match the released trainer. The tangent convolution belongs to the
             # real/fake critic pair only, never the penalty or generator pass.
-            record = self.opt_d.record if self.recipe.critic_formulation == DEFAULT_PRESET else None
+            record = getattr(self.opt_d, 'record', None) if self.recipe.critic_formulation == DEFAULT_PRESET else None
             try:
-                if record is not None:
+                if record is not None and hasattr(record, 'prepare_step_etc'):
                     record.prepare_step_etc(d_real)
                 d_adv = self.loss.d_loss(self.critic(d_real, d_condition), self.critic(d_fake, d_condition))
             finally:
-                if record is not None:
+                if record is not None and hasattr(record, 'clear_step_etc'):
                     record.clear_step_etc()
             d_pen = self.penalty(self.critic, d_real, d_fake, d_condition)
             d_total = d_adv + d_pen
@@ -636,6 +724,15 @@ class ConditionalParticleGAN:
     def _validate_state_dict(self, state):
         """Validate the complete packet using owned optimizer copies only."""
         saved_config = state.get('config')
+        if isinstance(saved_config, dict) and any(
+                saved_config.get(key) != self._signature.get(key)
+                for key in ('boundary_mode', 'evidence_use')):
+            raise ValueError(
+                'checkpoint boundary_mode/evidence_use mismatch '
+                f'({saved_config.get("boundary_mode")!r}/{saved_config.get("evidence_use")!r} != '
+                f'{self._signature.get("boundary_mode")!r}/{self._signature.get("evidence_use")!r}); '
+                'upstream_settlement runs can never silently alias production cohorts'
+            )
         if isinstance(saved_config, dict) and any(
                 saved_config.get(key) != self._signature.get(key)
                 for key in ('pg_version', 'pg_source_profile', 'pg_sources_sha256')):

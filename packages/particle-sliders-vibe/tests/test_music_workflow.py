@@ -4,14 +4,26 @@ import json
 import struct
 import subprocess
 import wave
+from functools import partial
 from itertools import pairwise
 from pathlib import Path
 from shutil import which
 from typing import ClassVar
 
 import pytest
-from particle_sliders_vibe import digest, read_json, write_json
-from particle_sliders_vibe.music_workflow import LEGACY_BRIEF, MusicVibeRun, pin
+from particle_sliders_vibe import (
+    ProposalLimit, ProviderRefused, _call, _request_scope, digest, file_digest, read_json, write_json,
+)
+from particle_sliders_vibe.music_judge import LEGACY_AUDIO_RUBRIC, MUSIC_ONLY_RUBRIC, MusicJudge
+from particle_sliders_vibe.music_workflow import (
+    LEGACY_BRIEF,
+    MusicVibeRun,
+    final_checkpoint,
+    intact,
+    listening_review,
+    pin,
+    select_music_strength,
+)
 
 
 def fixtures(tmp_path):
@@ -126,6 +138,175 @@ def typed_request(route, payload, request_id):
     }
 
 
+def writer_run(root, request, **kwargs):
+    run = MusicVibeRun(root, Host({}), "melody", seed=7, steps=100, request=request, **kwargs)
+    run.scope = _request_scope(root, run.spec)
+    run.call = partial(_call, root, scope=run.scope, before_replacement=run.before_replacement)
+    return run
+
+
+def invalid_writer(content, finish="stop"):
+    return {"choices": [{"finish_reason": finish, "message": {"content": content}}]}
+
+
+def scene_objects():
+    return [
+        dict(id=f"teachers-{n:03}", lyrics=f"All the words {n}", neutral="plain",
+             treatments=["strong drums", "more guitar", "brisk"])
+        for n in range(1, 5)
+    ]
+
+
+def test_recovery_reuses_exhausted_writer_in_receipt_order_with_no_new_charge(tmp_path):
+    originals = scene_objects()
+    keys, replacements = [], []
+
+    def proposal(route, payload, key):
+        rows = [dict(s, neutral=f"take {len(keys)}") for s in originals]
+        keys.append(key)
+        return invalid_writer(json.dumps({"scenes": rows})[:-2] + " collaboration}")
+
+    run = writer_run(tmp_path, proposal, before_replacement=lambda *args: replacements.append(args))
+    with pytest.raises(ValueError, match="JSON completion"):
+        run.write_cases("teachers", 0, 4, [])
+    assert len(set(keys)) == 3
+    assert replacements == [("write", 1, keys[0]), ("write", 2, keys[1])]
+    originals_on_disk = {p.name: file_digest(p) for p in (tmp_path / "calls").iterdir()}
+
+    def no_charge(*args):
+        pytest.fail("an exhausted batch cannot spend again")
+
+    with pytest.raises(ProposalLimit):
+        writer_run(tmp_path, no_charge).write_cases("teachers", 0, 4, [])
+    for _ in range(2):
+        restored = writer_run(tmp_path, no_charge, recover_writer=True, before_replacement=no_charge)
+        rows = restored.write_cases("teachers", 0, 4, [])
+        assert rows == [dict(row, neutral="take 0", seed=7 + 3 * i) for i, row in enumerate(originals)]
+    proof, = (tmp_path / "writer-repairs").glob("*.json")
+    recovered = read_json(proof)
+    assert originals_on_disk[recovered["source"]] == recovered["receipt_sha256"]
+    assert {p.name: file_digest(p) for p in (tmp_path / "calls").iterdir()} == originals_on_disk
+    write_json(proof, dict(recovered, scenes_sha256="0" * 64))
+    with pytest.raises(ValueError, match="recovery changed"):
+        restored.write_cases("teachers", 0, 4, [])
+
+
+@pytest.mark.parametrize("fault", [
+    "truncated", "incomplete", "extra", "duplicate", "field", "two tokens", "unknown token",
+    "ambiguous", "wrong id", "inside", "length", "reused lyrics",
+])
+def test_complete_teacher_objects_are_required_for_local_recovery(tmp_path, fault):
+    rows = scene_objects()
+    if fault == "incomplete":
+        rows.pop()
+    if fault == "extra":
+        rows.append(rows[-1])
+    if fault == "field":
+        del rows[0]["lyrics"]
+    if fault == "wrong id":
+        rows[0]["id"] = "other"
+    if fault == "reused lyrics":
+        rows[0]["lyrics"] = rows[1]["lyrics"]
+    prefix = json.dumps({"scenes": rows})[:-2]
+    if fault == "duplicate":
+        prefix = prefix.replace('"lyrics":', '"lyrics": "old", "lyrics":', 1)
+    if fault == "inside":
+        prefix = prefix.replace('"neutral":', 'spoiled "neutral":', 1)
+    if fault == "truncated":
+        prefix = prefix[:-2]
+    suffix = {"two tokens": " collaboration extra}", "unknown token": " other}"}
+    reply = invalid_writer(prefix + suffix.get(fault, " collaboration}"), "length" if fault == "length" else "stop")
+    if fault == "ambiguous":
+        reply["choices"] *= 2
+    run = writer_run(tmp_path, lambda *_: reply)
+    with pytest.raises(ValueError):
+        run.write_cases("teachers", 0, 4, [])
+    recovered = writer_run(tmp_path, lambda *_: pytest.fail("paid fourth proposal"), recover_writer=True)
+    with pytest.raises(ProposalLimit):
+        recovered.write_cases("teachers", 0, 4, [])
+    assert not (tmp_path / "writer-repairs").exists()
+
+
+@pytest.mark.parametrize("kind", ["write", "listen"])
+@pytest.mark.parametrize("mode", ["content_filter", "refusal", "legacy", "legacy-invalid"])
+def test_refusal_is_final_even_with_retry_pending_and_saved_receipts(tmp_path, kind, mode):
+    requests = []
+    answer = invalid_writer("private provider text", "content_filter" if mode == "content_filter" else "stop")
+    if mode != "content_filter":
+        answer["choices"][0]["message"]["refusal"] = "private reason"
+    result = {"body": answer, "sha256": digest(answer)} if kind == "listen" else answer
+
+    def request(key):
+        requests.append(key)
+        return result
+
+    def forbidden(*args):
+        pytest.fail("a refusal must never be validated or replaced")
+
+    call = partial(_call, tmp_path, kind, {"input": 1}, request, validate=forbidden,
+                   before_replacement=forbidden, proposal_limit=2)
+    with pytest.raises(ProviderRefused):
+        call()
+    receipt, = (tmp_path / "calls").glob("*.json")
+    record = read_json(receipt)
+    assert record["status"] == "refused" and "private" not in receipt.read_text()
+    if mode == "legacy":
+        write_json(receipt, dict(record, status="failed", provider="Music training provider"))
+    if mode == "legacy-invalid":
+        record.pop("http_status")
+        write_json(receipt, dict(record, status="failed", invalid_proposal=True, result=result))
+    before = receipt.read_bytes()
+    for retry in (False, True):
+        with pytest.raises(ProviderRefused):
+            call(retry_pending=retry)
+    assert requests == [record["request_id"]] and receipt.read_bytes() == before
+    assert list((tmp_path / "calls").glob("*.json")) == [receipt]
+
+
+def test_recover_writer_cannot_salvage_an_earlier_reply_after_refusal(tmp_path):
+    keys = []
+
+    def request(route, payload, key):
+        keys.append(key)
+        if len(keys) == 1:
+            return invalid_writer(json.dumps({"scenes": scene_objects()})[:-2] + " collaboration}")
+        return invalid_writer("private", "content_filter")
+
+    for recover in (False, True):
+        with pytest.raises(ProviderRefused):
+            writer_run(tmp_path, request, recover_writer=recover).write_cases("teachers", 0, 4, [])
+    assert len(keys) == 2 and not (tmp_path / "writer-repairs").exists()
+
+
+def test_recovered_judge_has_only_the_unspent_proposal_and_no_writer_repair(tmp_path):
+    keys = []
+
+    class Interrupted(Exception):
+        pass
+
+    def stop(*args):
+        raise Interrupted
+
+    def judge(route, payload, key):
+        keys.append(key)
+        return invalid_writer('{"scores":{"effect":1}, "heard":"test" collaboration}')
+
+    def measure(hook=None):
+        run = writer_run(tmp_path, judge, recover_writer=True, before_replacement=hook)
+        worker = MusicJudge(tmp_path, "melody", "judge", run.call, judge)
+        worker.measure([b"sample"], "fixture", {"effect": (1, "test")}, "fixture")
+
+    with pytest.raises(Interrupted):
+        measure(stop)
+    assert len(keys) == 1
+    with pytest.raises(ProposalLimit):
+        measure()
+    with pytest.raises(ProposalLimit):
+        measure()
+    assert len(keys) == len(set(keys)) == 2
+    assert not (tmp_path / "writer-repairs").exists()
+
+
 def test_music_fit_binds_the_winning_audio_and_reserves_confirmation(tmp_path):
     host = Host(fixtures(tmp_path))
     directory = tmp_path / "run"
@@ -169,6 +350,137 @@ def test_music_fit_binds_the_winning_audio_and_reserves_confirmation(tmp_path):
         run(offline)
 
 
+def test_music_only_rubric_preserves_evidence_without_lyric_gates(tmp_path):
+    host = Host(fixtures(tmp_path))
+    directory = tmp_path / "run"
+    prompts = []
+
+    def changed_words(route, payload, request_id):
+        reply = typed_request(route, payload, request_id)
+        content = payload["messages"][-1]["content"]
+        if isinstance(content, str):
+            return reply
+        prompt = content[0]["text"]
+        if "effect_increases" in prompt:
+            assert "Ignore the lyrics" in prompt and "New words for" not in prompt
+            assert "lyrical brief" not in prompt and "unrelated words" not in prompt
+            prompts.append(prompt)
+        elif "words_changed" in prompt:
+            assert "Ignore those differences" in prompt
+            msg = reply["choices"][0]["message"]
+            result = json.loads(msg["content"])
+            result["scores"]["words_changed"] = 1.0
+            msg["content"] = json.dumps(result)
+        return reply
+
+    def run(request, rubric=MUSIC_ONLY_RUBRIC):
+        return MusicVibeRun(
+            directory, host, "higher melody", seed=17, steps=4, teachers=2,
+            panel_size=2, seconds=3, request=request, advisory_final=True, audio_rubric=rubric,
+        ).fit_and_qualify(4)
+
+    outcome = run(changed_words)
+    assert prompts and outcome["strength"] == 0.5
+    assert read_json(directory / "spec.json")["audio_rubric"] == MUSIC_ONLY_RUBRIC
+    assert all(t["intact"] for t in read_json(directory / "strength-search.json"))
+    assert read_json(directory / "confirmation.json")["intact"]
+    detail = read_json(directory / "calibration.json")["alpha_detail"]
+    assert detail["audio_rubric"] == MUSIC_ONLY_RUBRIC and detail["confirmation"] == "passed"
+    assert all(p[side]["words_changed"] == 1 for p in detail["listening_review"] for side in ("off", "on"))
+    assert "changed words" not in (directory / "leaderboard.md").read_text()
+    assert all(read_json(p)["inputs"]["protocol"] == MUSIC_ONLY_RUBRIC
+               for p in (directory / "calls").glob("*.json") if read_json(p)["kind"] == "listen")
+
+    def offline(*args):
+        pytest.fail("paid request repeated")
+
+    assert run(offline) == outcome
+    with pytest.raises(ValueError, match="spec.json"):
+        run(offline, LEGACY_AUDIO_RUBRIC)
+
+
+def test_lyric_independence_requires_a_known_rubric_and_keeps_defect_checks():
+    off = dict(effect=.35, broken=.25, words_changed=.99)
+    on = dict(effect=.6, broken=.26, words_changed=1)
+    assert not intact(off)
+    assert intact(off, MUSIC_ONLY_RUBRIC) and not intact(on, MUSIC_ONLY_RUBRIC)
+    with pytest.raises(ValueError, match="rubric"):
+        intact(off, "unspecified")
+    pair = dict(off_reading=dict(scores=off), on_reading=dict(scores=on))
+    trial = dict(pairs=[pair, pair], intact=False, mean_gain=.25)
+    assert listening_review(trial, audio_rubric=MUSIC_ONLY_RUBRIC) == [dict(off=off, on=on)] * 2
+    with pytest.raises(ValueError, match="summary"):
+        listening_review(dict(trial, intact=True), audio_rubric=MUSIC_ONLY_RUBRIC)
+    off["words_changed"] = None
+    with pytest.raises(ValueError, match="scores"):
+        listening_review(trial, audio_rubric=MUSIC_ONLY_RUBRIC)
+
+
+def test_only_the_final_update_gets_an_alpha_search_even_when_one_fails(tmp_path):
+    class Checkpoints(Host):
+        def fit(self, root, rows, steps, seed, progress):
+            final, = super().fit(root, rows, steps, seed, progress)
+            # Recovery snapshots can arrive in any order.
+            return [dict(final, step=400), final, dict(final, step=800), dict(final, step=1200)]
+
+        def render(self, settings, path, artifact):
+            if artifact:
+                assert settings["raw"]["step"] == 1600
+            history = super().render(settings, path, artifact)
+            if artifact and settings["strength"] == 1:
+                path.write_bytes(self.clips["off"])
+            return history
+
+    host = Checkpoints(fixtures(tmp_path))
+    run = MusicVibeRun(tmp_path / "music", host, "drum break", seed=17, steps=1600,
+                       teachers=2, seconds=3, panel_size=2, request=typed_request)
+    outcome = run.fit_and_qualify(4)
+    assert outcome["raw"]["step"] == 1600 and outcome["strength"] == 0.5
+    trials = read_json(run.root / "strength-search.json")
+    assert [t["strength"] for t in trials] == [0.25, 0.5, 0.75, 1]
+    assert trials[-1]["mean_gain"] == 0
+    assert all(t["raw"] == outcome["raw"] for t in trials)
+    development = [s for s in host.renders if s["case"].startswith("development-")]
+    assert [s["strength"] for s in development] == [0, 0, 0.25, 0.25, 0.5, 0.5, 0.75, 0.75, 1, 1]
+    assert not (run.root / "checkpoint-screen.json").exists()
+    gallery = (run.root / "leaderboard.md").read_text()
+    assert "Strength search at final update 1600" in gallery and "Development checkpoints" not in gallery
+    # A search from a legacy run is immutable. Never pay to re-test it.
+    trials[0]["raw"]["step"] = 400
+    write_json(run.root / "strength-search.json", trials)
+    before = list(host.renders)
+    with pytest.raises(ValueError, match="different checkpoint"):
+        run.fit_and_qualify(4)
+    assert host.renders == before
+
+
+@pytest.mark.parametrize("updates", [[], [400, 800, 1200], [1600, 1600]])
+def test_final_checkpoint_must_exist_exactly_once(updates):
+    with pytest.raises(ValueError, match="final music checkpoint at update 1600"):
+        final_checkpoint([{"step": step} for step in updates], 1600)
+
+
+def test_alpha_search_rejects_damage_and_prefers_the_lower_strength_on_a_tie():
+    raw = {"step": 1600}
+    trials = [
+        dict(raw=raw, strength=alpha, mean_gain=gain, intact=ok)
+        for alpha, gain, ok in [(0.25, 0, True), (0.5, 0.3, True), (0.75, 0.3, True), (1, 0.8, False)]
+    ]
+    assert select_music_strength(raw, trials)["strength"] == 0.5
+    with pytest.raises(ValueError, match="full strength search"):
+        select_music_strength(raw, trials[1:])
+    with pytest.raises(ValueError, match="final music checkpoint"):
+        select_music_strength({"step": 400}, trials)
+    assert select_music_strength(raw, [dict(t, mean_gain=0) for t in trials])["strength"] == 0.25
+    negative = [dict(t, mean_gain=t["mean_gain"] - 0.5) for t in trials]
+    assert select_music_strength(raw, negative)["strength"] == 0.5
+    for invalid in (None, True, float("nan"), -1.01, 1.01):
+        with pytest.raises(RuntimeError, match="No intact, measured"):
+            select_music_strength(raw, [dict(t, mean_gain=invalid) for t in trials])
+    with pytest.raises(RuntimeError, match="No intact, measured"):
+        select_music_strength(raw, [dict(t, intact=False) for t in trials])
+
+
 def test_legacy_run_keeps_its_prompt_binding_and_listening_interval(tmp_path):
     host = Host(fixtures(tmp_path))
     directory = tmp_path / "old-run"
@@ -192,3 +504,143 @@ def test_legacy_run_keeps_its_prompt_binding_and_listening_interval(tmp_path):
     ).fit_and_qualify(4)
     assert outcome["seconds"] == 3
     assert spec_path.read_bytes() == original
+
+
+@pytest.mark.parametrize("model", ["ace-music-v1-flash", "minimax-music3", "yue2-3b", "yue2-ftw-4.6b"])
+def test_native_music_cli_takes_one_vibe_and_the_local_checkpoint(tmp_path, monkeypatch, model):
+    from particle_sliders_vibe import music_cli
+
+    calls = []
+
+    def train(model, options, out, **kwargs):
+        calls.append((model, options, out, kwargs["vibe"]))
+        return {"strength": 0.25, "confirmation_gain": 0.4}
+
+    monkeypatch.setattr(music_cli, "train", train)
+    location = "cache_dir" if model.startswith("yue2-") else "model_dir"
+    args = ["--" + location.replace("_", "-"), str(tmp_path), "--vibe", "big drums", "--out", str(tmp_path)]
+    music_cli.product_main(model, args)
+    music_cli.main(["train", "--model", model, *args])
+    assert calls == [(model, {location: str(tmp_path)}, tmp_path, "big drums")] * 2
+
+
+def test_listening_warnings_must_match_complete_scores():
+    off = dict(effect=0.25, broken=0.1, words_changed=0.2)
+    on = dict(effect=0.75, broken=0.2, words_changed=0.4)
+    pair = dict(off_reading=dict(scores=off), on_reading=dict(scores=on))
+    trial = dict(mean_gain=0.5, intact=False, pairs=[pair, pair])
+    assert listening_review(trial) == [dict(off=off, on=on)] * 2
+    for invalid in (dict(trial, mean_gain=-0.25), dict(trial, intact=True), dict(trial, pairs=[])):
+        with pytest.raises(ValueError):
+            listening_review(invalid)
+    for bad in (None, False, -1, 1.1, float("inf"), float("nan")):
+        with pytest.raises(ValueError):
+            listening_review(dict(trial, pairs=[pair, dict(pair, on_reading=dict(scores=dict(on, effect=bad)))]))
+
+
+@pytest.mark.parametrize(("improved", "fresh_gain", "warning"), [
+    (True, None, None), (False, 0, None), (True, -0.05, None),
+    (True, None, "words_changed"), (True, None, "broken"),
+])
+def test_playback_uses_the_calibrated_serving_copy_once(tmp_path, improved, fresh_gain, warning):
+    from particle_sliders.calibration import load_calibration
+
+    class Native(Host):
+        identity = {"id": "yue2-ftw-4.6b", "native_export": "calibrated-audio-v1"}
+
+        def fit(self, root, rows, steps, seed, progress):
+            # A tiny safetensors header is sufficient for the byte-preserving stamp.
+            (root / "fit").mkdir(exist_ok=True)
+            raw = root / "fit" / "test.safetensors"
+            record = {"model": self.identity["id"], "completed_steps": steps}
+            header = json.dumps({"__metadata__": {"audio_slider": json.dumps(record)}}).encode()
+            raw.write_bytes(struct.pack("<Q", len(header)) + header + b"weights")
+            return [dict(pin(root, raw), step=steps)]
+
+        def render(self, settings, path, artifact):
+            if settings.get("published"):
+                assert settings["strength"] == 1 and settings["replay"]
+                settings = dict(settings, strength=load_calibration(artifact).dose(settings["strength"]))
+            history = super().render(settings, path, artifact)
+            if artifact and not improved:
+                path.write_bytes(self.clips["off"])
+            return history
+
+    class Run(MusicVibeRun):
+        def read_clip(self, case, ref):
+            pcm, reading = super().read_clip(case, ref)
+            if fresh_gain is not None and case["id"].startswith("confirmation-"):
+                strength = read_json((self.root / ref["path"]).with_name("receipt.json"))["settings"]["strength"]
+                effect = 0.25 + (fresh_gain if strength else 0)
+                reading = dict(reading, scores=dict(reading["scores"], effect=effect))
+            if warning and case["id"].startswith("confirmation-"):
+                settings = read_json((self.root / ref["path"]).with_name("receipt.json"))["settings"]
+                if settings["strength"] and (warning == "broken" or case["id"] == "confirmation-002"):
+                    reading = dict(reading, scores=dict(reading["scores"], **{warning: 0.4}))
+            return pcm, reading
+
+    host = Native(fixtures(tmp_path))
+    run = Run(tmp_path / "music", host, "drum break", seed=1, steps=4,
+              teachers=2, seconds=3, panel_size=2, request=typed_request)
+    if warning:
+        with pytest.raises(RuntimeError, match="held-out"):
+            run.fit_and_qualify(4)
+        original = {p: file_digest(p) for p in run.root.rglob("*") if p.is_file()}
+        prior = host.identity
+        host.identity = dict(prior, loader="advisory")
+        run = Run(run.root, host, "drum break", seed=1, steps=4, teachers=2, seconds=3,
+                  panel_size=2, advisory_final=True, request=lambda *_: pytest.fail("Repeated a paid call"))
+        with pytest.raises(ValueError, match="different evidence"):
+            run.fit_and_qualify(4)
+        host.previous_identity = prior
+    result = run.fit_and_qualify(4)
+    assert result["raw"]["step"] == 4
+    adapter = run.root / result["adapter"]["path"]
+    assert adapter.read_bytes().endswith(b"weights")
+    assert load_calibration(adapter).alpha == (0.5 if improved else 0.25)
+    if warning:
+        assert all(file_digest(path) == sha for path, sha in original.items())
+        assert read_json(run.root / "loader-transition.json") == dict(
+            original=digest(prior), current=digest(host.identity))
+        assert result["model"] == host.identity
+        detail = load_calibration(adapter).detail
+        assert detail["confirmation"] == ("mixed" if warning == "words_changed" else "failed")
+        assert detail["listening_review"][1]["on"][warning] == 0.4
+        assert "Listen to song 2" in (run.root / "leaderboard.md").read_text()
+    if not improved:
+        assert result["development_gain"] == 0
+    if fresh_gain is not None:
+        assert result["confirmation_gain"] == pytest.approx(fresh_gain)
+        assert load_calibration(adapter).detail["confirmation_gain"] == result["confirmation_gain"]
+        assert "No measured improvement" in (run.root / "leaderboard.md").read_text()
+    assert result["replay"]["sha256"] == result["samples"][0]["on"]["sha256"]
+    assert run.fit_and_qualify(4) == result
+    adapter.write_bytes(b"altered")
+    with pytest.raises(ValueError, match="differs"):
+        run.fit_and_qualify(4)
+
+
+@pytest.mark.parametrize("kind", ["write", "listen"])
+def test_only_a_confirmed_temporary_error_envelope_can_retry_a_failed_200(tmp_path, kind):
+    from particle_sliders_vibe import TemporaryServiceError, refused_music_receipt
+
+    keys = []
+
+    def outage(key):
+        keys.append(key)
+        raise TemporaryServiceError("fixture")
+
+    with pytest.raises(TemporaryServiceError):
+        _call(tmp_path, kind, {}, outage)
+    receipt, = (tmp_path / "calls").glob("*.json")
+    failed = read_json(receipt)
+    assert failed["http_status"] == 200 and failed["status"] == "failed"
+    assert not refused_music_receipt(failed)
+    for altered in (dict(failed, failure_kind=None), dict(failed, status="refused"), dict(failed, result={})):
+        write_json(receipt, altered)
+        with pytest.raises(ProviderRefused):
+            _call(tmp_path, kind, {}, outage)
+    write_json(receipt, failed)
+    _call(tmp_path, kind, {}, lambda key: keys.append(key) or {"ok": True})
+    assert len(keys) == 2 and keys[0] == keys[1]
+    assert read_json(receipt)["status"] == "done"

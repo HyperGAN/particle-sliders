@@ -1,0 +1,296 @@
+{
+  "schema": "psf-theories-v1",
+  "theories": [
+    {
+      "capabilities": [
+        "cap_paired_position_contrast",
+        "cap_zero_residual_fixed_point"
+      ],
+      "description": "Comparing candidate and target per position with an odd, zero-at-match comparator prevents slot bias and remains stable across upstream ParticleGAN releases where soft-min pooling collapses.",
+      "id": "th_antisymmetric_position_comparator",
+      "kind": "structural_law",
+      "open_empirical": false,
+      "operational_rules": [
+        {
+          "evidence_readouts": [
+            "rd_joint2_pg018_baseline",
+            "rd_joint2_pg017_historical"
+          ],
+          "rule_id": "rule_plain_critic_antisym_mean",
+          "seat": "core_critic",
+          "status": "shipped_default",
+          "summary": "Plain-field sliders use exact-zero antisymmetric mean-pooled per-position comparison (joint2).",
+          "track": "core_architecture"
+        }
+      ],
+      "provenance": [
+        "docs/WINNER-JOINT2.md#the-critic-plain-form-joint2",
+        "docs/FORMULATION_LEADERBOARD_PAIRED.md",
+        "pr:660"
+      ],
+      "title": "Exact-zero antisymmetric per-position comparison eliminates slot bias"
+    },
+    {
+      "capabilities": [
+        "cap_memory_channel_visibility"
+      ],
+      "description": "When sliders carry an auxiliary memory channel, exposing both response and memory positions jointly in a single mean-pooled pass reduces memory error by two orders of magnitude relative to a memory-blind critic.",
+      "id": "th_memory_visible_critic",
+      "kind": "structural_law",
+      "open_empirical": false,
+      "operational_rules": [
+        {
+          "evidence_readouts": [
+            "rd_joint2_pg018_baseline"
+          ],
+          "rule_id": "rule_memory_critic_visible_mean",
+          "seat": "core_critic",
+          "status": "shipped_default",
+          "summary": "Memory-bearing sliders score augmented [response, memory] positions in one mean-pooled pass (joint-memvis).",
+          "track": "core_architecture"
+        }
+      ],
+      "provenance": [
+        "docs/WINNER-JOINT2.md#the-critic-memory-form-joint-memvis",
+        "pr:660"
+      ],
+      "title": "Joint response and auxiliary memory visibility prevents memory-channel collapse"
+    },
+    {
+      "capabilities": [
+        "cap_shared_projection_capacity"
+      ],
+      "description": "Sharing a wide particle-conditioned mixing module across adapted projections increases expressivity per parameter over independent per-projection mixers while keeping rank-16 projections compact.",
+      "id": "th_shared_mixing_capacity",
+      "kind": "structural_law",
+      "open_empirical": false,
+      "operational_rules": [
+        {
+          "evidence_readouts": [
+            "rd_joint2_pg018_baseline"
+          ],
+          "rule_id": "rule_shared_mixing_rank16",
+          "seat": "core_adapter",
+          "status": "shipped_default",
+          "summary": "Use rank-16 projections routed into one shared [256, 4] particle bank and one width-384 mixing MLP (shared-net).",
+          "track": "core_architecture"
+        }
+      ],
+      "provenance": [
+        "docs/WINNER-JOINT2.md#the-generator-shared-net-rank-16-f384",
+        "pr:660"
+      ],
+      "title": "Shared cross-projection mixing increases effective adapter capacity at fixed parameter budget"
+    },
+    {
+      "capabilities": [
+        "cap_foreground_target_recovery"
+      ],
+      "description": "Lowering the background matte floor concentrates target norm on foreground edits when student capacity is narrow; at near-ceiling width the advantage vanishes.",
+      "id": "th_foreground_matte_capacity_tradeoff",
+      "kind": "empirical_rule",
+      "open_empirical": false,
+      "operational_rules": [
+        {
+          "legacy_ledger_ids": [
+            "A1-387"
+          ],
+          "rule_id": "rule_targets_fg_matte_floor",
+          "seat": "targets",
+          "status": "toy",
+          "summary": "Evaluate lowered background matte floors primarily on capacity-constrained image backbones.",
+          "track": "slider_seat"
+        }
+      ],
+      "provenance": [
+        "research/toys/A1/test_fg_matte_floor_capacity.py",
+        "docs/research/recipes/image.md"
+      ],
+      "title": "Target foreground weighting improves recovery primarily under low adapter capacity"
+    },
+    {
+      "capabilities": [
+        "cap_nuisance_subspace_deflation"
+      ],
+      "description": "Deflating diagnosed nuisance directions from frozen teacher targets reduces held-out leakage without altering the locked ParticleGAN training objective.",
+      "id": "th_target_side_nuisance_deflation",
+      "kind": "empirical_rule",
+      "open_empirical": false,
+      "operational_rules": [
+        {
+          "legacy_ledger_ids": [
+            "R7-254",
+            "R7-232",
+            "R7-237",
+            "R7-243"
+          ],
+          "rule_id": "R7.rule-4",
+          "seat": "targets",
+          "status": "toy",
+          "summary": "Remove fit-only nuisance directions on the target side rather than adding auxiliary training loss penalties.",
+          "track": "slider_seat"
+        }
+      ],
+      "provenance": [
+        "docs/research/synthesis/R7-rules.json",
+        "docs/handoff/01-admissibility.md",
+        "research/toys/R7/test_target_deflation.py"
+      ],
+      "title": "Target-side nuisance deflation preserves admissibility while cutting held-out leakage"
+    },
+    {
+      "capabilities": [
+        "cap_multi_adapter_gain_retention",
+        "cap_additive_interference_estimation"
+      ],
+      "description": "Combining multiple trained adapters requires calibrated rack scaling and activation-weighted overlap estimation to prevent destructive interference.",
+      "id": "th_rack_merge_scaling_and_overlap",
+      "kind": "empirical_rule",
+      "open_empirical": false,
+      "operational_rules": [
+        {
+          "legacy_ledger_ids": [
+            "R6-311",
+            "R6-307",
+            "R6-308"
+          ],
+          "provider": "particle_slider_merging.lora.merge",
+          "rule_id": "R6.rule-1",
+          "seat": "merge",
+          "status": "solver",
+          "summary": "Compare averaging-equivalent strengths (1/k per source) with the all-ones rack on held-out source concepts.",
+          "track": "slider_seat"
+        },
+        {
+          "legacy_ledger_ids": [
+            "R6-402",
+            "R6-311"
+          ],
+          "provider": "particle_slider_merging.lora.merge",
+          "rule_id": "R6.rule-2",
+          "seat": "merge",
+          "status": "solver",
+          "summary": "Choose one rack-wide gamma by expert agreement on each component's own unlabeled inputs.",
+          "track": "slider_seat"
+        },
+        {
+          "legacy_ledger_ids": [
+            "R6-403"
+          ],
+          "provider": "particle_slider_merging.lora.merge",
+          "rule_id": "R6.rule-3",
+          "seat": "merge",
+          "status": "solver",
+          "summary": "Estimate additive interference with activation-weighted overlap before composing additive factors.",
+          "track": "slider_seat"
+        }
+      ],
+      "provenance": [
+        "docs/research/synthesis/R6-rules.json",
+        "research/toys/R6/test_merge_scale.py",
+        "research/toys/R6/test_data_metric_overlap.py"
+      ],
+      "title": "Calibrated scaling and overlap estimation govern multi-adapter composition"
+    },
+    {
+      "capabilities": [
+        "cap_teacher_replay_ordering"
+      ],
+      "description": "Admitted teacher example ordering and student-seeded replay schedule materially affect convergence stability under fixed update budgets.",
+      "id": "th_teacher_collection_replay_dynamics",
+      "kind": "empirical_rule",
+      "open_empirical": false,
+      "operational_rules": [
+        {
+          "legacy_ledger_ids": [
+            "R6-324"
+          ],
+          "rule_id": "R6.rule-5",
+          "seat": "collection",
+          "status": "toy",
+          "summary": "Compare replay ordering and consolidation schedules against uniform static replay under matched update budgets.",
+          "track": "slider_seat"
+        }
+      ],
+      "provenance": [
+        "docs/research/synthesis/R6-rules.json",
+        "research/toys/R1/test_replay_order.py"
+      ],
+      "title": "Teacher collection admission and replay ordering govern sample efficiency"
+    },
+    {
+      "capabilities": [
+        "cap_inference_strength_calibration"
+      ],
+      "description": "Inference strength selection must generalize from a search split to a disjoint reserved split without exceeding baseline variance or adding collateral damage; scalar tuning failed to beat unit strength on A6 GLiDE across 5 seeds.",
+      "id": "th_scalar_strength_transfer_bounds",
+      "kind": "empirical_rule",
+      "open_empirical": false,
+      "operational_rules": [
+        {
+          "legacy_ledger_ids": [
+            "R7-224"
+          ],
+          "rule_id": "R7.rule-2",
+          "seat": "strength",
+          "status": "rejected",
+          "summary": "Budgeted scalar selection versus strength 1.0 rejected on A6 GLiDE concision and uncertainty panels across 5 seeds.",
+          "track": "slider_seat"
+        }
+      ],
+      "provenance": [
+        "docs/research/synthesis/R7-rules.json",
+        "research/toys/R7/test_strength_frontier.py"
+      ],
+      "title": "Search-split strength calibration requires held-out verification against unit strength"
+    },
+    {
+      "capabilities": [
+        "cap_exact_adapter_suppression"
+      ],
+      "description": "Turning a slider OFF or suppressing an installed trait must preserve exact unadapted baseline parity and resist trivial re-emergence.",
+      "id": "th_exact_off_and_removal_parity",
+      "kind": "principle",
+      "open_empirical": false,
+      "operational_rules": [
+        {
+          "rule_id": "rule_exact_off_parity",
+          "seat": "removal",
+          "status": "shipped_default",
+          "summary": "Every exported adapter must satisfy exact OFF parity before scoring.",
+          "track": "slider_seat"
+        }
+      ],
+      "provenance": [
+        "docs/handoff/01-admissibility.md",
+        "research/toys/R4/test_removal_relearn.py"
+      ],
+      "title": "Exact OFF replay parity and trait suppression bound collateral drift"
+    },
+    {
+      "capabilities": [
+        "cap_catastrophic_goodhart_rejection",
+        "cap_judge_ranking_stability"
+      ],
+      "description": "Ranking scalars alone are trivially defeated by level collapse, silence, noise injection, output replacement, and label leakage; hard veto gates and blinded fixture-qualified judges are mandatory.",
+      "id": "th_anti_goodhart_veto_gates",
+      "kind": "principle",
+      "open_empirical": false,
+      "operational_rules": [
+        {
+          "rule_id": "rule_veto_gates_before_ranking",
+          "seat": "gate",
+          "status": "shipped_default",
+          "summary": "All candidate selection runs synthetic Goodhart veto checks and blinded observer validation prior to ranking.",
+          "track": "slider_seat"
+        }
+      ],
+      "provenance": [
+        "slider_pipeline/gates.py",
+        "packages/particle-sliders-core/src/particle_sliders/candidate_failure.py",
+        "research/toys/T1/test_goodhart.py"
+      ],
+      "title": "Hard veto gates and blinded fixture-qualified observers prevent Goodhart collapse"
+    }
+  ]
+}

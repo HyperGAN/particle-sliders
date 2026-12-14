@@ -24,6 +24,8 @@ RATE = 16000
 CHANNELS = 2
 DEFAULT_SECONDS = 12
 MAX_SECONDS = 30
+LEGACY_AUDIO_RUBRIC = "ordered-audio-json-v1"
+MUSIC_ONLY_RUBRIC = "ordered-audio-json-v2"
 
 EFFECT = (
     "Score from 0 to 4. 0 means absent or opposite to the requested effect. "
@@ -131,14 +133,17 @@ def numeric_answers(body, questions):
 
 
 class MusicJudge:
-    def __init__(self, root, vibe, model, call, request=nano_request):
+    def __init__(self, root, vibe, model, call, request=nano_request, *, audio_rubric=LEGACY_AUDIO_RUBRIC):
+        if audio_rubric not in (LEGACY_AUDIO_RUBRIC, MUSIC_ONLY_RUBRIC):
+            raise ValueError("Unknown music listening rubric")
         self.root, self.vibe, self.model = Path(root), vibe, model
         self.call, self.request = call, request
+        self.audio_rubric = audio_rubric
 
     def measure(self, recordings, state, questions, sources):
         binding = {
             "model": self.model,
-            "protocol": "ordered-audio-json-v1",
+            "protocol": self.audio_rubric,
             "wav_sha256": [hashlib.sha256(wav).hexdigest() for wav in recordings],
             "state": state,
             "questions": questions,
@@ -194,7 +199,9 @@ class MusicJudge:
 
         for attempt in range(2):
             try:
-                receipt = self.call("listen", binding, decide, validate=validate)
+                receipt = self.call(
+                    "listen", binding, decide, validate=validate, proposal_limit=2
+                )
                 break
             except (ValueError, TypeError):
                 if attempt:
@@ -243,6 +250,11 @@ class MusicJudge:
             f"Reference words provided to the generator:\n{lyrics}\n"
             "A short excerpt may end within a line. Judge the sound you hear."
         )
+        if self.audio_rubric == MUSIC_ONLY_RUBRIC:
+            state += (
+                " Score any differences in the words separately. Ignore those differences "
+                "when judging the musical effect and audible defects."
+            )
         return self.measure(
             [wav_bytes(pcm)],
             state,
@@ -275,8 +287,23 @@ class MusicJudge:
     def pair(self, neutral, positive, off, on, lyrics):
         state = (
             f"Listen to both recordings in their given order. Compare them for the requested musical "
-            f"effect: {self.vibe}\nReference words used in both generations:\n{lyrics}"
+            f"effect: {self.vibe}"
         )
+        if self.audio_rubric == MUSIC_ONLY_RUBRIC:
+            state += "\nIgnore the lyrics and any differences in the words for both scores."
+            context = (
+                "Do the recordings still sound like two versions of the same musical idea? "
+                "Listen for continuity in the music. The requested effect can change genre, "
+                "arrangement, tempo or voice. Brief instrumental introductions are fine."
+            )
+        else:
+            state += f"\nReference words used in both generations:\n{lyrics}"
+            context = (
+                "Are the performances consistent with the same lyrical brief? "
+                "The requested effect can change genre, arrangements, tempo or voice. "
+                "Only mark down a clear change to unrelated words or an obvious unintended change "
+                "to the musical subject. Brief instrumental introductions can still be consistent."
+            )
         return self.measure(
             [wav_bytes(off), wav_bytes(on)],
             state,
@@ -285,15 +312,7 @@ class MusicJudge:
                     1,
                     "Likelihood that the requested effect is audibly stronger in Recording 2.",
                 ),
-                "keeps_context": (
-                    1,
-                    (
-                        "Are the performances consistent with the same lyrical brief? "
-                        "The requested effect can change genre, arrangements, tempo or voice. "
-                        "Only mark down a clear change to unrelated words or an obvious unintended change "
-                        "to the musical subject. Brief instrumental introductions can still be consistent."
-                    ),
-                ),
+                "keeps_context": (1, context),
             },
             [neutral["sha256"], positive["sha256"]],
         )

@@ -109,3 +109,15 @@ def test_frozen_refit_rejects_completion_holdouts(tmp_path, prompts):
     })
     with pytest.raises(ValueError, match="reserved prompt"):
         flow.load_frozen(source, target, identity, "pirate")
+
+
+def test_completion_binding_keeps_provider_identity(prompts):
+    host = SimpleNamespace(identity={"model": "base"}, max_tokens=256)
+    provider = SimpleNamespace(
+        endpoint="https://example.invalid/judge",
+        config={"judge": {"model": "reader"}},
+        judge_id="reader-v2",
+    )
+    binding = flow.teacher_search_binding(host, "pirate", provider)
+    assert binding["judge"]["judge_id"] == "reader-v2"
+    assert binding["judge"]["questions"] == flow.text_questions("pirate", completion=True)

@@ -1,0 +1,78 @@
+{
+  "artifacts": {},
+  "attempt_id": "att_20261209_joint2_pg017_batch18",
+  "candidate_id": "particle-joint2-r16-v1",
+  "capability_ids": [
+    "cap_paired_position_contrast",
+    "cap_zero_residual_fixed_point"
+  ],
+  "command_argv": [
+    "slider-forge",
+    "probe",
+    "--probe",
+    "probe_core_paired_lb",
+    "--candidate",
+    "particle-joint2-r16-v1"
+  ],
+  "compat_key": "sha256:eaa68571cbbc1040ac5da93b928398e418421f87f67e500b6b4bc41af5d39658",
+  "control_id": "single-pass-mean",
+  "cost": {
+    "gpu_seconds": 0.0,
+    "judge_cache_hits": 0,
+    "judge_calls": 0,
+    "usd_spent": 0.0,
+    "wall_seconds": 120.0
+  },
+  "evidence_use": "discovery",
+  "log_sha256": "sha256:8091e0629aa22ec37ca69dd1aa8f03bbd647772333cae5f82d7a845cd0730c3e",
+  "outcome": {
+    "diagnostics": {
+      "joint_memvis_paired_mse": 0.1038,
+      "joint_softmin_collapsed_mse": 0.1421,
+      "source_doc": "docs/WINNER-JOINT2.md"
+    },
+    "exec_status": "completed",
+    "primary_metric": {
+      "control_value": 0.1164,
+      "min_margin": 0.0091,
+      "name": "paired_response_mse",
+      "paired_delta": -0.0091,
+      "value": 0.1073
+    },
+    "unmeasured_cases": 0,
+    "verdict": "PASS",
+    "veto_gates": {
+      "exact_zero_at_match": "PASS",
+      "per_position_structure": "PASS"
+    }
+  },
+  "probe_id": "probe_core_paired_lb",
+  "provenance": {
+    "core_sha": "91f0ed346febe59f445f73b14cefa424a0788597",
+    "judge_id": "local:paired_mse",
+    "particlegan": {
+      "preset": "unified_v17",
+      "sources_sha256": "sha256:9fb26a89977615429c351c1002360c56ba7532f138629bd3a21758f5ff319971",
+      "version": "0.17.0"
+    },
+    "product": {
+      "commit": "91f0ed346febe59f445f73b14cefa424a0788597",
+      "model_rev": "particle-joint2-r16-v1",
+      "repo": "HyperGAN/particle-sliders"
+    },
+    "runtime": {
+      "deterministic_scope": true,
+      "gpu_model": "historical-paired-toy",
+      "python": "3.12",
+      "torch": "2.13.0"
+    }
+  },
+  "schema": "psf-receipt-v1",
+  "seed": 20261204,
+  "stage": "probe",
+  "study_id": "st_joint2_pg017_batch18",
+  "theory_ids": [
+    "th_antisymmetric_position_comparator"
+  ],
+  "track": "core_architecture"
+}
