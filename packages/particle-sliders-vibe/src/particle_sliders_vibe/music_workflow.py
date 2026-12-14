@@ -3,6 +3,7 @@
 import json
 import os
 import re
+import time
 from functools import partial
 from itertools import count
 from pathlib import Path
@@ -31,8 +32,12 @@ from .music_judge import (
     MusicJudge,
     ShortAudio,
     completion_json,
+    music_proposal,
     nano_request,
     pcm_audio,
+    proposal_delay,
+    proposal_path,
+    verify_proposal,
 )
 from .music_teachers import POLICY, MusicTeachers
 from .teacher_admission import TeacherAdmission
@@ -73,6 +78,11 @@ STRENGTHS = (0.25, 0.5, 0.75, 1.0)
 PREVIEW_METHOD = "music-development-only"
 NEUTRAL_MAX = 0.35
 WRITER_PROPOSALS = 3
+
+
+def _wait_for_replacement(kind, attempt, previous_id):
+    """The native CLI has no host to pace fresh provider requests."""
+    time.sleep(proposal_delay(attempt))
 
 
 def lyric_key(lyrics):
@@ -130,8 +140,8 @@ def _unique_object(pairs):
     return dict(pairs)
 
 
-def _complete_writer_objects(result):
-    """Accept only the observed stray word after a complete final scene."""
+def _complete_writer_objects(result, *, legacy=False):
+    """Accept only known stray words after the final complete teacher scene."""
     choices = result.get("choices")
     if not isinstance(choices, list) or len(choices) != 1 or result.get("error"):
         raise ValueError("Ambiguous writer answer")
@@ -142,11 +152,11 @@ def _complete_writer_objects(result):
     # Never edit an object, infer a missing field, or balance a truncated
     # string. Both the final scene and the outer object must be closed.
     match = re.fullmatch(
-        r'(\s*\{\s*"scenes"\s*:\s*\[.*\})\s+collaboration\s*\]?\s*\}\s*',
+        r'(\s*\{\s*"scenes"\s*:\s*\[.*\})(?:\s+collaboration\s*\]?\s*\}|(带动)\]\})\s*',
         message["content"],
         flags=re.DOTALL,
     )
-    if not match:
+    if not match or (legacy and match[2]):
         raise ValueError("Unrecognized writer suffix")
     content = match[1] + "]}"
     if set(json.loads(content, object_pairs_hook=_unique_object)) != {"scenes"}:
@@ -160,34 +170,44 @@ def recover_writer_batch(root, scope, binding, validate):
         raise ValueError("Expected one complete teacher batch")
     receipts = []
     for attempt in range(WRITER_PROPOSALS):
-        inputs = dict(binding, proposal_attempt=attempt) if attempt else binding
-        key = digest(dict(kind="write", inputs=inputs))
-        path = root / "calls" / (key + ".json")
+        path = proposal_path(root, "write", binding, attempt)
         item = read_json(path)
         if refused_music_receipt(item):
             raise ProviderRefused()
-        if (item.get("status") != "failed" or item.get("invalid_proposal") is not True
-                or item.get("kind") != "write" or digest(item.get("inputs")) != digest(inputs)
-                or item.get("request_id") != digest(dict(scope=scope, call=key))):
+        if item.get("status") != "failed" or item.get("invalid_proposal") is not True:
             raise ValueError("Unverified music writer receipt")
+        verify_proposal(item, "write", path.stem, scope)
         receipts.append((path, item))
+    log = root / "writer-repairs" / (digest(binding) + ".json")
+    saved = log.exists()
+    recorded = read_json(log) if saved else {}
+    if saved and (not isinstance(recorded, dict) or recorded.get("method") not in (
+        "complete-teacher-objects-v1", "complete-teacher-objects-v2"
+    )):
+        raise ValueError("Saved writer recovery changed")
+    # Reproduce the earliest valid choice under the original parser when
+    # verifying an old record. Never take the source filename on trust.
+    legacy = recorded.get("method") == "complete-teacher-objects-v1"
     for path, item in receipts:
         try:
-            body = _complete_writer_objects(item["result"])
+            body = _complete_writer_objects(item["result"], legacy=legacy)
             rows = validate(body)
         except (ValueError, KeyError, TypeError, AttributeError):
             continue
-        proof = dict(
-            method="complete-teacher-objects-v1", source=path.name,
-            receipt_sha256=file_digest(path), scenes_sha256=digest(rows),
-        )
-        log = root / "writer-repairs" / (digest(binding) + ".json")
-        if log.exists():
-            if read_json(log) != proof:
+        proof = {
+            "method": "complete-teacher-objects-v1" if legacy else "complete-teacher-objects-v2",
+            "source": path.name,
+            "receipt_sha256": file_digest(path),
+            "scenes_sha256": digest(rows),
+        }
+        if saved:
+            if recorded != proof:
                 raise ValueError("Saved writer recovery changed")
         else:
             write_json(log, proof)
         return body
+    if saved:
+        raise ValueError("Saved writer recovery changed")
     raise ProposalLimit("No complete teacher batch in the saved writer replies")
 
 
@@ -392,6 +412,8 @@ class MusicVibeRun:
         self.root, self.host, self.vibe = Path(root).resolve(), host, vibe.strip()
         self.seed, self.request = seed, request
         self.before_replacement = before_replacement
+        if request is nano_request and before_replacement is None:
+            self.before_replacement = _wait_for_replacement
         self.recover_writer = recover_writer
         # Retain the old keyword for callers reopening a scored legacy panel.
         self.advisory_final = advisory_final
@@ -487,22 +509,16 @@ class MusicVibeRun:
             return self.request("chat/completions", payload, request_id)
 
         validate = partial(authored_scenes, ids=ids, seen=seen, split=split)
-        for attempt in range(WRITER_PROPOSALS):
-            try:
-                body = self.call(
-                    "write", binding, propose, validate=validate, proposal_limit=WRITER_PROPOSALS
-                )
-                break
-            except ProposalLimit:
-                if not self.recover_writer or split != "teachers":
-                    raise
-                body = recover_writer_batch(self.root, self.scope, binding, validate)
-                break
-            except ValueError:
-                if attempt == WRITER_PROPOSALS - 1:
-                    if not self.recover_writer or split != "teachers":
-                        raise
-                    body = recover_writer_batch(self.root, self.scope, binding, validate)
+        recover = None
+        repaired = self.root / "writer-repairs" / (digest(binding) + ".json")
+        if split == "teachers" and (self.recover_writer or repaired.exists()):
+            if repaired.exists() and proposal_path(self.root, "write", binding, WRITER_PROPOSALS).exists():
+                raise ValueError("Saved writer recovery conflicts with a later proposal")
+            recover = partial(recover_writer_batch, self.root, self.scope, binding, validate)
+        body = music_proposal(
+            self.root, self.call, "write", binding, propose, validate,
+            limit=WRITER_PROPOSALS, recover=recover,
+        )
         rows = validate(body)
         return [
             dict(row, seed=self.seed + offset + 3 * index)
