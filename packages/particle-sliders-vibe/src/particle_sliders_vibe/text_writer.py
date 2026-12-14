@@ -143,9 +143,9 @@ def validate(reply, anchors, *, example_words=35, example_chars=2400):
 def write_plan(
     root, phrase, task, anchors, *, progress, ask=request_batch, provider=None,
     target=INKLING, model_env="INKLING_PROMPT_MODEL", complete_replies=False, completion=False,
-    completion_writer=None,
+    completion_writer=None, reuse_from=None,
 ):
-    """Persist batches independently so a setup retry reuses the accepted wording."""
+    """Save each batch. A continuation can import a complete plan without any provider calls."""
     if provider is not None:
         from functools import partial
 
@@ -204,13 +204,26 @@ def write_plan(
                 settings, {"phrase": phrase, "version": version, "writer": writer}
             )
 
+        # Only replay a plan for the very same request and writer. Validate all
+        # batches before copying any of them into the new run's evidence.
+        prior = None
+        receipts = {}
+        if reuse_from is not None:
+            prior = Path(reuse_from) / "prompt-rewrites"
+            origin = prior / "writer.json"
+            if (prior.is_symlink() or origin.is_symlink() or not origin.is_file()
+                    or read_json(origin) != read_json(settings)):
+                return None
+
         scenes = {}
         size = completion_writer.batch_size if completion_writer else 3
         for start in range(0, len(anchors), size):
             group = anchors[start : start + size]
             inputs = {"idea": phrase, "task": task, "scenes": group}
             identity = digest({"version": version, "writer": writer, "inputs": inputs})
-            path = folder / (identity + ".json")
+            path = (prior or folder) / (identity + ".json")
+            if prior and (path.is_symlink() or not path.is_file()):
+                return None
             rows = None
             if path.is_file():
                 batch = read_json(path)
@@ -229,6 +242,10 @@ def write_plan(
                 else:
                     if completion_writer and prepared != batch["scenes"]:
                         raise ValueError("Saved completion examples differ from the authored batch")
+            if prior:
+                if rows is None:
+                    return None
+                receipts[path.name] = batch
             action = (
                 "Reusing saved prompts"
                 if rows is not None
@@ -275,6 +292,8 @@ def write_plan(
                     },
                 )
             scenes.update((row["id"], row) for row in prepared)
+        for name, batch in receipts.items():
+            write_json(folder / name, batch)
         progress(
             "writing_prompts",
             len(scenes),
