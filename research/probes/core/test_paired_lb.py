@@ -114,7 +114,7 @@ def test_shared_net_generator_exact_off_parity_and_geometry(fast_config: Benchma
 
 
 def test_paired_multi_seed_benchmark_beats_sham_and_knockout_controls(fast_benchmark: dict):
-    assert fast_benchmark["particlegan"]["version"] == PG_VERSION == "0.18.0"
+    assert fast_benchmark["particlegan"]["version"] == PG_VERSION == "0.18.1"
     assert fast_benchmark["particlegan"]["preset"] == PRESET == "unified_v20"
     assert fast_benchmark["verdict"] == "PASS", fast_benchmark["veto_gates"]
 
@@ -197,7 +197,7 @@ def test_psf_receipt_v1_emission_validation_and_cli(
     validate_psf_receipt(receipt)
     assert PSF_RECEIPT_REQUIRED_KEYS <= set(receipt.keys())
     assert receipt["schema"] == PSF_RECEIPT_SCHEMA
-    assert receipt["provenance"]["particlegan"]["version"] == "0.18.0"
+    assert receipt["provenance"]["particlegan"]["version"] == "0.18.1"
     assert receipt["provenance"]["particlegan"]["preset"] == "unified_v20"
     assert receipt["provenance"]["particlegan"]["sources_sha256"].startswith("sha256:")
     assert receipt["provenance"]["runtime"]["device"] == "cpu"

@@ -121,7 +121,7 @@ def validate_engine_domain(response_shape, *, response_domain,
     elif response_domain == 'continuous_packed':
         if len(shape) != 3 or penalty_input_domain != 'auto':
             raise ValueError('continuous_packed requires genuine native rank3 shape on release auto profile')
-        # PG0.18.0 itself selects its rank>=3/image penalty branch. Preserve
+        # PG0.18.1 itself selects its rank>=3/image penalty branch. Preserve
         # that official law without recasting token axes as spatial geometry.
         resolved = 'image'
     elif response_domain == 'continuous_vector':
@@ -449,7 +449,7 @@ class ConditionalParticleGAN:
             raise ValueError('conditions tensor or lazy provider.conditions(indices) is required')
         self.response_domain, self.response_scale = response_domain, float(response_scale)
         self.batch_size, self.sigma = batch_size, float(sigma)
-        # Preserve the authoritative PG0.18.0 research recipe's declared precision.
+        # Preserve the authoritative PG0.18.1 research recipe's declared precision.
         # This native host executes FP32 leaves without GANTrainer autocast; bind
         # that separately below instead of rewriting the public recipe.
         options = dict(batch_size=batch_size, total_steps=total_steps)

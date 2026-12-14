@@ -2,7 +2,7 @@
 
 Stamp ``particle-joint2-r16-v1`` (leaderboard handoff 2026-12-09, settled
 under ParticleGAN 0.17.0 with ``unified_v17``). Fresh training now uses
-ParticleGAN 0.18.0 and ``unified_v20``. This is
+ParticleGAN 0.18.1 and ``unified_v20``. This is
 the native-host counterpart of ``formulation.winning_formulation()`` and
 replaces the ``anima_v2`` cycle28 + ``PairedFormCritic`` profile for new
 training. ``anima_v2`` stays importable so its archived RAWs keep loading.
@@ -43,7 +43,7 @@ from .reference import joint_encoder, mlp
 
 
 PROFILE = "particle-joint2-r16-v1"
-PG_RAW_VERSIONS = ("0.17.0", PG_VERSION)
+PG_RAW_VERSIONS = ("0.17.0", "0.18.0", PG_VERSION)
 GENERATOR = "shared-net"
 PLAIN_FORM = "joint2"
 MEMORY_FORM = "joint-memvis"

@@ -1,18 +1,43 @@
 {
   "current_particlegan": {
     "preset": "unified_v20",
-    "sources_sha256": "sha256:2ff2bf68b151afe1c44821eee467d5e0050d9f89bb109563bae6ffa9aefb8ea4",
-    "version": "0.18.0"
+    "sources_sha256": "sha256:eff40317631da00cf82ae2c9f4d2057c231ebbca5e60fac73074b672c9c67237",
+    "version": "0.18.1"
   },
-  "fresh_count": 3,
-  "fresh_readout_ids": [
-    "rd_identity_pres_pg018_l4_settle",
-    "rd_joint2_pg018_baseline",
-    "rd_paired_lb_pg018_l4_settle"
-  ],
+  "fresh_count": 0,
+  "fresh_readout_ids": [],
   "schema": "psf-resettlement-plan-v1",
-  "stale_count": 1,
+  "stale_count": 4,
   "stale_readouts": [
+    {
+      "candidate_id": "cand_joint2-tail_plus_anchor_pg018",
+      "cohort": {
+        "budget_updates": 120,
+        "concept": "identity-sign-background-preservation",
+        "judge_id": "local:identity_preservation_fp64",
+        "metric_version": "identity-preservation-v1-pg018",
+        "modality": "core",
+        "model_rev": "identity-preservation-v1-pg018",
+        "particlegan_release": "0.18.0:unified_v20",
+        "product": "HyperGAN/particle-sliders",
+        "track": "core_architecture"
+      },
+      "readout_id": "rd_identity_pres_pg018_l4_settle",
+      "reasons": [
+        "particlegan_version '0.18.0' != '0.18.1'",
+        "particlegan_sources_sha256 mismatch"
+      ],
+      "recommended_command": [
+        "slider-forge",
+        "plan",
+        "--study",
+        "st_resettle_cand_joint2-tail_plus_anchor_pg018",
+        "--candidate",
+        "cand_joint2-tail_plus_anchor_pg018"
+      ],
+      "status": "stale_upstream",
+      "track": "core_architecture"
+    },
     {
       "candidate_id": "particle-joint2-r16-v1",
       "cohort": {
@@ -28,7 +53,7 @@
       },
       "readout_id": "rd_joint2_pg017_historical",
       "reasons": [
-        "particlegan_version '0.17.0' != '0.18.0'",
+        "particlegan_version '0.17.0' != '0.18.1'",
         "particlegan_preset 'unified_v17' != 'unified_v20'",
         "particlegan_sources_sha256 mismatch"
       ],
@@ -39,6 +64,64 @@
         "st_resettle_particle-joint2-r16-v1",
         "--candidate",
         "particle-joint2-r16-v1"
+      ],
+      "status": "stale_upstream",
+      "track": "core_architecture"
+    },
+    {
+      "candidate_id": "particle-joint2-r16-v1",
+      "cohort": {
+        "budget_updates": 0,
+        "concept": "paired-response-invariant",
+        "judge_id": "local:paired_invariant",
+        "metric_version": "v1",
+        "modality": "core",
+        "model_rev": "particle-joint2-r16-v1",
+        "particlegan_release": "0.18.0:unified_v20",
+        "product": "HyperGAN/particle-sliders",
+        "track": "core_architecture"
+      },
+      "readout_id": "rd_joint2_pg018_baseline",
+      "reasons": [
+        "particlegan_version '0.18.0' != '0.18.1'",
+        "particlegan_sources_sha256 mismatch"
+      ],
+      "recommended_command": [
+        "slider-forge",
+        "plan",
+        "--study",
+        "st_resettle_particle-joint2-r16-v1",
+        "--candidate",
+        "particle-joint2-r16-v1"
+      ],
+      "status": "stale_upstream",
+      "track": "core_architecture"
+    },
+    {
+      "candidate_id": "cand_joint2_shared_net_r16_v1",
+      "cohort": {
+        "budget_updates": 60,
+        "concept": "paired-response-settle",
+        "judge_id": "local:paired_lb_fp64",
+        "metric_version": "paired-lb-v2-pg018",
+        "modality": "core",
+        "model_rev": "paired-lb-v2-pg018",
+        "particlegan_release": "0.18.0:unified_v20",
+        "product": "HyperGAN/particle-sliders",
+        "track": "core_architecture"
+      },
+      "readout_id": "rd_paired_lb_pg018_l4_settle",
+      "reasons": [
+        "particlegan_version '0.18.0' != '0.18.1'",
+        "particlegan_sources_sha256 mismatch"
+      ],
+      "recommended_command": [
+        "slider-forge",
+        "plan",
+        "--study",
+        "st_resettle_cand_joint2_shared_net_r16_v1",
+        "--candidate",
+        "cand_joint2_shared_net_r16_v1"
       ],
       "status": "stale_upstream",
       "track": "core_architecture"

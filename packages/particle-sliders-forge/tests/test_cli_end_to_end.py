@@ -171,7 +171,7 @@ def test_cli_end_to_end_workflow(temp_forge_repo: Path, tmp_path: Path, capsys) 
     assert rc == 0 and st_data["accounting"]["usd_spent"] == 0.2
 
     rc, data = _run_cli(["--repo-root", rr, "resettlement"], capsys)
-    assert rc == 0 and data["stale_count"] == 1
+    assert rc == 0 and data["stale_count"] == 4
 
     # 15-19: Readout, Promote --preflight, Artifacts, Intake
     rd_out = tmp_path / "rd_cli.json"

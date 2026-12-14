@@ -18,8 +18,8 @@ Production code calls HyperGAN.
 The shared engine is `particle_sliders.engine` (`ConditionalParticleGAN`,
 `validate_engine_domain`, `engine_options`). Its `engine_release.json` manifest
 records the reference ParticleGAN Python files, wheel SHA-256
-`78d6c4ae71745f9da769792e64e91bab45648ea361ac895608db2e5fe930d9b8` and
-release commit `9d0ce9697bd0f67b844e6a60e60f5a118d3b3dc9`. The shared engine
+`6376c5f4698f4a7979edca83673beae8c64060eb024c1145489747b0e6128385` and
+release commit `03ab6ad137bbc519f9ebe3217d55690718a15888`. The shared engine
 records the installed version, backend source digest and HyperGAN backend
 implementation digest in its checkpoint signature.
 
@@ -32,23 +32,23 @@ reinterpreted as categorical. The default `auto` setting retains its width gates
 Image/field responses continue using `auto`. Old unreleased continuous overlays
 are not aliases for this release.
 
-The shared engine calls `hypergan.backend.recipe()` for fresh runs. ParticleGAN 0.18.0 rejects
+The shared engine calls `hypergan.backend.recipe()` for fresh runs. ParticleGAN 0.18.1 rejects
 bare/partial `Recipe(...)`; the existing optimizer-profile helper passes complete
 recipe fields through dataclass replacement. Public losses, penalties, prior
 regularizers and optimizer mathematics remain upstream.
 
-## ParticleGAN 0.18.0
+## ParticleGAN 0.18.1
 
 Fresh conditional training explicitly uses Unified v20 and its stock optimizer
-profile from ParticleGAN 0.18.0. The host supplies native paired responses and a routed bank
+profile from ParticleGAN 0.18.1. The host supplies native paired responses and a routed bank
 when the product owns one. Session configuration keeps `ema_decay=None` and
 the upstream recipe receives its numeric disable value. Explicit BISPF and EMPF
 presets remain available for their named comparisons.
-[ParticleGAN release](https://github.com/HyperGAN/ParticleGAN/releases/tag/v0.18.0)
+[ParticleGAN release](https://github.com/HyperGAN/ParticleGAN/releases/tag/v0.18.1)
 
 Paired RAW readers check both the recorded release and the complete geometry.
 For Joint2, 0.17.0 selects Unified v17. Cycle28 also accepts its 0.16.2 v17
-files. A 0.18.0 file must carry v20. These checks never convert a FULL.
+files. 0.18.0 and 0.18.1 files must carry v20. These checks never convert a FULL.
 
 ## Checkpoints and earlier core lines
 

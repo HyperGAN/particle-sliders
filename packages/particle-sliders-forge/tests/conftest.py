@@ -23,7 +23,7 @@ def make_minimal_receipt(
     track: str = "core_architecture",
     stage: str = "probe",
     evidence_use: str = "confirmatory",
-    pg_version: str = "0.18.0",
+    pg_version: str = "0.18.1",
     pg_preset: str = "unified_v20",
     pg_sources: str = "sha256:2ff2bf68b151afe1c44821eee467d5e0050d9f89bb109563bae6ffa9aefb8ea4",
     judge_id: str = "local:paired_mse",
