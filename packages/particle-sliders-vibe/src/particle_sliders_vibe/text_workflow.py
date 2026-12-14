@@ -182,7 +182,8 @@ def text_judge(model, directory, vibe, provider=None):
     return TextJudge(directory, vibe, provider) if provider is not None else TextJudge(directory, vibe)
 
 
-def authored_round(root, vibe, task, slots, progress, provider=None, *, backend=None, complete_replies=False):
+def authored_round(root, vibe, task, slots, progress, provider=None, *, backend=None, complete_replies=False,
+                   reuse_from=None):
     from .text_writer import write_plan
 
     completion = _select_completion(backend, vibe)
@@ -197,6 +198,8 @@ def authored_round(root, vibe, task, slots, progress, provider=None, *, backend=
             settings["completion_writer"] = completion.writer
     if complete_replies:
         settings["complete_replies"] = True
+    if reuse_from is not None:
+        settings["reuse_from"] = reuse_from
     return write_plan(root, vibe, task, anchors, progress=progress, provider=provider, **settings)
 
 
@@ -421,7 +424,8 @@ def qualified_pair(record, *, legacy=False):
                 sampling_cue=best["cue"], cue=best["explicit"])
 
 
-def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *, saved_search=None):
+def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *, saved_search=None,
+            teacher_source=None):
     kept, attempts = {}, []
     policy = TeacherAdmission(.65)
     model = host.identity["model"]
@@ -528,6 +532,22 @@ def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *
         save()
         if len(kept) >= TEACHER_TARGET:
             return list(kept.values())
+
+        # A completion writer can spend several requests on each full-length
+        # example. The first round has a known ordered set of anchors, so a
+        # verified plan can finish its unused slots even after another restart.
+        if (teacher_source is not None and uses_writer and completion and completion.writer
+                and start_round == 1 and len(attempts) < len(topics)):
+            first_plan = author(root, vibe, tasks[0], range(len(topics)), progress, provider,
+                                reuse_from=teacher_source)
+            if first_plan is not None:
+                for previous in attempts:
+                    scene = first_plan[str(previous["slot"])]
+                    if (scene["neutral"] != previous["prompt"]
+                            or ("options" in previous and scene["treatments"] != previous["options"])):
+                        raise ValueError("Saved prompt plan differs from the teacher search")
+                visited = {(r["round"], r["slot"]) for r in attempts}
+                start_round = 0
 
     for round_index in count(start_round):
         task = tasks[round_index % len(tasks)]
@@ -1022,7 +1042,8 @@ def train_vibe(
     fields = root / "frozen-targets.pt"
     if frozen_source is None:
         if saved_search is not None:
-            pairs = qualify(host, judge, root, vibe, progress, provider=provider, saved_search=saved_search)
+            pairs = qualify(host, judge, root, vibe, progress, provider=provider, saved_search=saved_search,
+                            teacher_source=teacher_source)
         elif teaching_plan is None and provider is None:
             pairs = qualify(host, judge, root, vibe, progress)
         else:

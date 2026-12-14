@@ -229,6 +229,12 @@ actual inputs shown in Studio. Change the writer version whenever the format
 changes. The teacher journal records that version so a resumed search cannot
 mix examples from different formats.
 
+When collection stops partway through the first round, a continuation
+checks the writer, task, inputs, hashes and prepared examples against the
+saved plan. It keeps earlier decisions and uses the remaining topics
+without calling the writer again. If there is no complete matching plan,
+the writer prepares another round for the missing topics.
+
 The model can return a rejection reason from
 `teacher_rejection(prompt, cue, reply)` when a continuation copies a hidden
 example. The trainer retains the reply and reason, skips the judge call and

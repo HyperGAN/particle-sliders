@@ -119,3 +119,78 @@ def test_long_example_batches_are_saved_separately_and_reused(tmp_path):
 
     assert write() == write()
     assert calls == ["0", "1", "2"]
+
+
+def test_resume_completion_reuses_unvisited_examples_and_keeps_the_source(tmp_path, monkeypatch):
+    writer = CompletionWriter("formatted-v2", "Make examples for $target", lambda r: dict(
+        r, neutral="Title: " + r["neutral"]), batch_size=1)
+    prompts = ContinuationPrompts(("Name {}",), ("Title: rank",), (), ("Title: test",), (),
+                                  topics=("rose", "lily", "elm"), writer=writer)
+    backend = SimpleNamespace(completion=prompts, writer_target="Base", writer_model_env="EXAMPLE_MODEL",
+                              select_completion=None)
+    monkeypatch.setattr(flow, "text_backend", lambda _: backend)
+    monkeypatch.setattr(flow, "writes_text_prompts", lambda _: True)
+    monkeypatch.setattr(flow, "TEACHER_TARGET", 3)
+    calls = []
+
+    def ask(body):
+        inputs = json.loads(body["messages"][1]["content"])
+        (anchor,) = inputs["scenes"]
+        calls.append(anchor["id"])
+        scene = dict(id=anchor["id"], neutral=anchor["topic"],
+                     treatments=[dict(positive=f"cue {i}", explicit=f"strong {i}") for i in range(3)])
+        return {"choices": [{"message": {"content": json.dumps({"scenes": [scene]})}}]}
+
+    replies = []
+
+    def reply(prompt, cue):
+        replies.append(prompt)
+        return {"text": cue or "plain", "tokens": [len(cue)]}
+
+    def interrupt(stage, step, total, message):
+        if stage == "teachers" and step == 1:
+            raise RuntimeError("pause")
+
+    provider = SimpleNamespace(writer={"model": "our-writer"}, chat=ask,
+                               endpoint="local", config={"judge": {"model": "local"}})
+    host = SimpleNamespace(identity={"model": "base"}, max_tokens=16384, reply=reply, encode=lambda *_: None)
+    judge = SimpleNamespace(measure=lambda p, r: dict(effect=float(r["text"] != "plain"), broken=0))
+    source, dest = tmp_path / "initial", tmp_path / "continued"
+    plan = flow.prepare_text_prompts("base", source, "song", lambda *_: None, provider, complete_replies=True)
+    with pytest.raises(RuntimeError, match="pause"):
+        flow.qualify(host, judge, source, "song", interrupt, first_plan=plan, provider=provider)
+    assert calls == ["0", "1", "2"] and set(replies) == {"Title: rose"}
+    replies.clear()
+    provider.chat = lambda _: pytest.fail("do not buy another writer round")
+    original = {p.relative_to(source): p.read_bytes() for p in source.rglob("*.json")}
+    monkeypatch.setattr(flow, "text_judge", lambda *_: judge)
+    collected = []
+
+    def freeze(host, pairs):
+        collected.extend(pairs)
+        raise RuntimeError("stop before fitting")
+
+    monkeypatch.setattr(flow, "freeze_rows", freeze)
+    with pytest.raises(RuntimeError, match="stop before fitting"):
+        flow.train_vibe(host, "song", dest, progress=lambda *_: None, provider=provider,
+                        steps=1, teacher_source=source, require_teacher_binding=True)
+    assert set(replies) == {"Title: lily", "Title: elm"}
+    assert [r["prompt"] for r in collected] == [row["neutral"] for row in plan.values()]
+    assert [r["round"] for r in flow.read_json(dest / "teachers.json")["attempts"]] == [1, 1, 1]
+    for path, content in original.items():
+        assert (source / path).read_bytes() == content
+        if path.name != "teachers.json":
+            assert (dest / path).read_bytes() == content
+    last = next(p for p in (source / "prompt-rewrites").glob("*.json")
+                if p.name != "writer.json" and flow.read_json(p)["scenes"][0]["id"] == "2")
+    data = flow.read_json(last)
+    data["authored_scenes"][0]["neutral"] = "edited"
+    flow.write_json(last, data)
+    with pytest.raises(ValueError, match="differ"):
+        flow.train_vibe(host, "song", tmp_path / "mismatch", progress=lambda *_: None,
+                        provider=provider, steps=1, teacher_source=source, require_teacher_binding=True)
+    last.unlink()
+    assert flow.authored_round(tmp_path / "missing", "song", prompts.tasks[0], range(3),
+                               lambda *_: None, provider, backend=backend, complete_replies=True,
+                               reuse_from=source) is None
+    assert not list((tmp_path / "missing" / "prompt-rewrites").glob("?" * 64 + ".json"))
