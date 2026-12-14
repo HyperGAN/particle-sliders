@@ -580,10 +580,11 @@ def test_native_music_cli_takes_one_vibe_and_the_local_checkpoint(tmp_path, monk
         assert json.loads(line) == {"outcome": str(tmp_path / "outcome.json"), "strength": .25, "development_gain": .4}
 
 
-def test_legacy_scored_panel_can_resume_without_another_listening_request(tmp_path):
+@pytest.mark.parametrize("rubric", [LEGACY_AUDIO_RUBRIC, MUSIC_ONLY_RUBRIC])
+def test_legacy_scored_panel_can_resume_without_another_listening_request(tmp_path, rubric):
     host = Host(fixtures(tmp_path))
     root = tmp_path / "legacy"
-    options = dict(seed=17, steps=4, teachers=2, panel_size=2, seconds=3)
+    options = dict(seed=17, steps=4, teachers=2, panel_size=2, seconds=3, audio_rubric=rubric)
     run = MusicVibeRun(root, host, "melody", request=typed_request, **options)
     run.spec.pop("final_samples")
     write_json(root / "spec.json", run.spec)
@@ -610,6 +611,10 @@ def test_legacy_scored_panel_can_resume_without_another_listening_request(tmp_pa
     with pytest.raises(ValueError, match="different evidence"):
         resume.fit_and_qualify(4)
     host.previous_identities = (prior,)
+    other = MUSIC_ONLY_RUBRIC if rubric == LEGACY_AUDIO_RUBRIC else LEGACY_AUDIO_RUBRIC
+    with pytest.raises(ValueError, match="different evidence"):
+        MusicVibeRun(root, host, "melody", request=lambda *_: pytest.fail("Changed rubric"),
+                     **dict(options, audio_rubric=other)).fit_and_qualify(4)
     result = resume.fit_and_qualify(4)
     assert result["confirmation_gain"] > 0
     assert read_json(root / "calibration.json")["alpha_detail"]["confirmation"] == "passed"

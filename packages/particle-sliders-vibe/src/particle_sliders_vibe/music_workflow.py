@@ -770,7 +770,7 @@ class MusicVibeRun:
                 saved = read_json(spec_path)
                 if "final_samples" not in saved:
                     self.spec.pop("final_samples", None)
-                if "final_samples" not in saved and self.spec["audio_rubric"] == LEGACY_AUDIO_RUBRIC:
+                if "final_samples" not in saved and self.spec["audio_rubric"] == saved.get("audio_rubric"):
                     # Only product-pinned loader revisions may reuse the original paid keys.
                     prior = getattr(self.host, "previous_identities", (getattr(self.host, "previous_identity", None),))
                     for previous in prior:
