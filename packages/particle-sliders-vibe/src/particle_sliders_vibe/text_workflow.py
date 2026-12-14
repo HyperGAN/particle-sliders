@@ -109,9 +109,20 @@ CUES = (
 )
 
 
-def completion_prompts(model):
+def _select_completion(backend, vibe):
+    if backend is None:
+        return None
+    select = getattr(backend, "select_completion", None)
+    return select(vibe) if select else backend.completion
+
+
+def completion_prompts(model, vibe=""):
     backend = text_backend(model) if model and model != "inkling-2-mini" else None
-    return backend.completion if backend else None
+    return _select_completion(backend, vibe)
+
+
+def _topics(completion):
+    return completion.topics if completion and completion.topics else TOPICS
 
 
 def text_questions(vibe, *, completion=False):
@@ -166,7 +177,7 @@ class TextJudge:
 
 
 def text_judge(model, directory, vibe, provider=None):
-    if completion_prompts(model):
+    if completion_prompts(model, vibe):
         return TextJudge(directory, vibe, provider, completion=True)
     return TextJudge(directory, vibe, provider) if provider is not None else TextJudge(directory, vibe)
 
@@ -174,12 +185,16 @@ def text_judge(model, directory, vibe, provider=None):
 def authored_round(root, vibe, task, slots, progress, provider=None, *, backend=None, complete_replies=False):
     from .text_writer import write_plan
 
-    anchors = [{"id": str(i), "topic": TOPICS[i]} for i in slots]
+    completion = _select_completion(backend, vibe)
+    topics = _topics(completion)
+    anchors = [{"id": str(i), "topic": topics[i]} for i in slots]
     settings = {} if backend is None else dict(
         target=backend.writer_target, model_env=backend.writer_model_env,
     )
-    if backend is not None and backend.completion:
+    if completion:
         settings["completion"] = True
+        if completion.writer:
+            settings["completion_writer"] = completion.writer
     if complete_replies:
         settings["complete_replies"] = True
     return write_plan(root, vibe, task, anchors, progress=progress, provider=provider, **settings)
@@ -192,7 +207,7 @@ def _prepare_prompts(root, vibe, progress, provider, author, complete_replies, c
     tasks = completion.tasks if completion else (FULL_TASKS if complete_replies else TASKS)
     if complete_replies:
         author = partial(author, complete_replies=True)
-    return author(root, vibe, tasks[0], range(len(TOPICS)), progress, provider)
+    return author(root, vibe, tasks[0], range(len(_topics(completion))), progress, provider)
 
 
 def prepare_inkling_prompts(root, vibe, progress, provider=None, *, complete_replies=False):
@@ -206,7 +221,7 @@ def prepare_text_prompts(model, root, vibe, progress, provider=None, *, complete
     if backend is None:
         raise ValueError(f"No text prompt writer is installed for {model}")
     author = partial(authored_round, backend=backend)
-    return _prepare_prompts(root, vibe, progress, provider, author, complete_replies, backend.completion)
+    return _prepare_prompts(root, vibe, progress, provider, author, complete_replies, _select_completion(backend, vibe))
 
 
 def measured_reply(host, judge, prompt, cue="", *, saved_reply=None):
@@ -219,6 +234,13 @@ def measured_reply(host, judge, prompt, cue="", *, saved_reply=None):
             return None, None, str(exc)
         saved_reply = host.reply(prompt, cue=cue)
     reply = saved_reply
+    # A judge sees only the target prefix and answer. A completion backend can
+    # also detect an answer copied verbatim from a hidden demonstration.
+    check_teacher = getattr(host, "teacher_rejection", None) if cue else None
+    if check_teacher:
+        reason = check_teacher(prompt, cue, reply)
+        if reason:
+            return reply, None, reason
     score = judge.measure(prompt, reply)
     return (
         reply,
@@ -340,6 +362,7 @@ def has_unmeasured_reply(record):
 
 
 def teacher_search_binding(host, vibe, provider):
+    completion = completion_prompts(host.identity.get("model"), vibe)
     if provider is None:
         endpoint, model = DEFAULT_JUDGE_ENDPOINT, JEV
     else:
@@ -348,13 +371,16 @@ def teacher_search_binding(host, vibe, provider):
     judge = None
     if endpoint and model:
         judge = dict(endpoint=endpoint, model=model, questions=text_questions(
-            vibe, completion=bool(completion_prompts(host.identity.get("model"))),
+            vibe, completion=bool(completion),
         ))
-    return dict(
+    binding = dict(
         model=host.identity,
         max_tokens=getattr(host, "max_tokens", DEFAULT_REPLY_TOKENS),
         judge=judge,
     )
+    if completion and completion.writer:
+        binding["completion_writer"] = completion.writer.version
+    return binding
 
 
 def matches_binding(saved, current, matches_frozen_identity):
@@ -399,7 +425,10 @@ def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *
     kept, attempts = {}, []
     policy = TeacherAdmission(.65)
     model = host.identity["model"]
-    completion = completion_prompts(model)
+    completion = completion_prompts(model, vibe)
+    topics = _topics(completion)
+    if len(topics) < TEACHER_TARGET:
+        raise ValueError("Not enough distinct topics for the required teaching pairs")
     complete_replies = full_replies(host)
     tasks = completion.tasks if completion else (FULL_TASKS if complete_replies else TASKS)
     used_prompts = reserved_prompt_keys(complete_replies, completion)
@@ -474,7 +503,7 @@ def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *
                 for number, row in measured[-policy.remaining:]:
                     policy.measure(row["qualified"], number)
         def resumed_progress(message):
-            progress("teachers", len(kept), len(TOPICS), message)
+            progress("teachers", len(kept), len(topics), message)
 
         save()
         if len(kept) >= TEACHER_TARGET:
@@ -509,17 +538,17 @@ def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *
             # The author only needs CPU and a provider connection. Managed hosts
             # give the GPU back for this interval, including on network retries.
             pause = getattr(host, "pause_for_writer", nullcontext)
-            missing = [i for i in range(len(TOPICS)) if i not in kept]
+            missing = [i for i in range(len(topics)) if i not in kept]
 
             def writing_progress(_stage, _step, _total, message):
-                progress("teachers", len(kept), len(TOPICS), message)
+                progress("teachers", len(kept), len(topics), message)
 
             with pause():
                 plan = author(
                     root, vibe, task, missing, writing_progress, provider
                 )
         measured_round = requested = False
-        for i, topic in enumerate(TOPICS):
+        for i, topic in enumerate(topics):
             if i in kept or (round_index + 1, i) in visited:
                 continue
             if plan is None:
@@ -531,10 +560,10 @@ def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *
             else:
                 prompt = plan[str(i)]["neutral"]
                 options = plan[str(i)]["treatments"]
-            label = f"Round {round_index + 1}, context {i + 1}/{len(TOPICS)} ({topic})"
+            label = f"Round {round_index + 1}, context {i + 1}/{len(topics)} ({topic})"
 
             def report(message):
-                progress("teachers", len(kept), len(TOPICS), f"{label} · {message}")
+                progress("teachers", len(kept), len(topics), f"{label} · {message}")
 
             key = prompt_key(prompt)
             if not key or key in used_prompts:
@@ -683,7 +712,7 @@ def load_frozen(source, root, identity, vibe, *, matches_frozen_identity=None):
     teachers = read_json(root / "teachers.json")
     pairs = teachers["qualified"]
     budget = (teachers.get("binding") or {}).get("max_tokens", DEFAULT_REPLY_TOKENS)
-    completion = completion_prompts(identity.get("model"))
+    completion = completion_prompts(identity.get("model"), vibe)
     used_prompts = reserved_prompt_keys(budget > DEFAULT_REPLY_TOKENS, completion)
     for pair in pairs:
         key = prompt_key(pair.get("prompt"))
@@ -788,9 +817,9 @@ def fit_inputs(root):
     return dict(manifest_sha256=file_digest(manifest), teachers_sha256=teachers, targets_sha256=targets)
 
 
-def evaluation_plan(model, max_tokens):
+def evaluation_plan(model, max_tokens, vibe=""):
     profiles = ("constant",) if writes_text_prompts(model) else ("constant", "early", "late")
-    completion = completion_prompts(model)
+    completion = completion_prompts(model, vibe)
     full = max_tokens > DEFAULT_REPLY_TOKENS
     ranking = FULL_RANK if full else RANK
     reserve = FULL_RANK_RESERVE if full else RANK_RESERVE
@@ -956,7 +985,7 @@ def train_vibe(
 ):
     root = Path(root)
     binding = teacher_search_binding(host, vibe, provider)
-    plan = evaluation_plan(host.identity["model"], binding["max_tokens"])
+    plan = evaluation_plan(host.identity["model"], binding["max_tokens"], vibe)
     if resume_fit or fit_source is not None:
         if (resume_fit and fit_source is not None) or any(value is not None for value in (
             steps, frozen_source, generator_lr, critic_lr, horizon,

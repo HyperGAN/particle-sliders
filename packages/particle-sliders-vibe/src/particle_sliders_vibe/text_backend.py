@@ -39,6 +39,16 @@ def prompt_key(prompt):
 
 
 @dataclass(frozen=True)
+class CompletionWriter:
+    """A product-specific format for worked examples, versioned with the prompt cache."""
+
+    version: str
+    instructions: str
+    prepare_scene: Callable[[dict], dict]
+    example_words: int = 35
+
+
+@dataclass(frozen=True)
 class ContinuationPrompts:
     """Neutral text prefixes and held-out panels for an autocomplete backend."""
 
@@ -47,11 +57,13 @@ class ContinuationPrompts:
     rank_reserve: tuple[str, ...]
     confirmation: tuple[str, ...]
     confirm_reserve: tuple[str, ...]
+    topics: tuple[str, ...] = ()
+    writer: CompletionWriter | None = None
 
     def __post_init__(self):
         panels = (*self.ranking, *self.rank_reserve, *self.confirmation, *self.confirm_reserve)
         if not self.tasks or not self.ranking or not self.confirmation or any(
-            not prompt_key(item) for item in (*self.tasks, *panels)
+            not prompt_key(item) for item in (*self.tasks, *panels, *self.topics)
         ):
             raise ValueError("Completion tasks and evaluation prefixes must be nonempty")
         if len({prompt_key(item) for item in panels}) != len(panels):
@@ -70,6 +82,7 @@ class TextBackend:
     formulation_targets: tuple[str, ...] | None = None
     formulation_target_history: tuple[tuple[str, ...], ...] = ()
     completion: ContinuationPrompts | None = None
+    select_completion: Callable[[str], ContinuationPrompts] | None = None
 
 
 def available_text_backends():
