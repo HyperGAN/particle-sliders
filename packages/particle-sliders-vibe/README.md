@@ -143,6 +143,12 @@ Longer searches can incur additional rendering and provider costs. Evaluation
 also requests more songs if there are too few intact neutral originals. All
 strengths use the same development originals.
 
+Hosts that need the original fixed budget can pass `allow_extensions=False`
+to `MusicVibeRun` or `music_cli.train` on each invocation. This keeps the
+original batch rule, stops at `max_attempts` and uses only the original
+evaluation banks. It preserves existing request keys and rejects an extended
+search record. The host controls any separate limit on provider sends.
+
 `teacher-search.json` records the `paced-music-effect-v1` schedule and cutoff
 changes. Resuming an unfinished older collection replays its original decisions
 before applying the new rule. The journal keeps the previous count, cutoff and

@@ -85,6 +85,27 @@ def test_recheck_original_nine_of_twelve_after_48_before_more_work(tmp_path, mon
     assert read_json(path) == saved
 
 
+def test_bounded_policy_preserves_the_original_cutoffs_and_limit_on_replay(tmp_path, monkeypatch):
+    monkeypatch.setenv("SLIDERS_VIBE_TEACHER_BATCH_SIZE", "8")
+    strong = [25, 26, 27, 33, 34, 35, 41, 42, 43]
+    rows = [attempt(n, 0.75 if n in strong else 0.575 if n <= 5 else 0.45) for n in range(1, 49)]
+    original = legacy_history(rows, strong)
+    for _ in range(2):
+        with pytest.raises(RuntimeError, match="Qualified 9 of 12 music teachers after 48 scenes"):
+            run_for(tmp_path, rows, allow_extensions=False).collect(48)
+        assert read_json(tmp_path / "teacher-search.json") == original
+    assert not (tmp_path / "teachers.json").exists()
+
+
+def test_bounded_policy_rejects_a_copied_schedule_before_loading_more_songs(tmp_path):
+    rows = [attempt(1, 0.9), attempt(2, 0.9)]
+    run_for(tmp_path, rows, teachers=2).collect(4)
+    with pytest.raises(ValueError, match="extended collection"):
+        run_for(tmp_path, [], teachers=2, allow_extensions=False).collect(4)
+    with pytest.raises(ValueError, match="boolean"):
+        run_for(tmp_path, [], teachers=2, allow_extensions="true")
+
+
 def test_mixed_batches_relax_when_behind_and_keep_earlier_winners(tmp_path, monkeypatch):
     monkeypatch.setenv("SLIDERS_VIBE_TEACHER_BATCH_SIZE", "8")
     rows = [attempt(1, 0.75, 0.8, 0.8), attempt(2, 0.7), *[attempt(i) for i in range(3, 9)]]

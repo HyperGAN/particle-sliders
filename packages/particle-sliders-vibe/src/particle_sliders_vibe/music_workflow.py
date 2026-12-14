@@ -359,7 +359,13 @@ class MusicVibeRun:
         recover_writer=False,
         advisory_final=False,
         audio_rubric=LEGACY_AUDIO_RUBRIC,
+        allow_extensions=True,
     ):
+        if type(allow_extensions) is not bool:
+            raise ValueError("Music collection permission must be a boolean")
+        # Host authorization is checked on each invocation. Keep it out of the
+        # model spec so existing paid request keys do not change.
+        self.allow_extensions = allow_extensions
         if audio_rubric not in (LEGACY_AUDIO_RUBRIC, MUSIC_ONLY_RUBRIC):
             raise ValueError("Unknown music listening rubric")
         if (
@@ -591,6 +597,8 @@ class MusicVibeRun:
         if search.exists():
             saved = read_json(search)
             recorded = len(saved["attempts"])
+            if not self.allow_extensions and ("schedule" in saved or recorded > max_attempts):
+                raise ValueError("Saved music selection requires an extended collection")
             schedule = saved.get("schedule")
             if schedule is not None and (not isinstance(schedule, dict) or schedule.get("policy") != POLICY):
                 raise ValueError("Unknown music teacher policy")
@@ -615,11 +623,16 @@ class MusicVibeRun:
 
         if verify_only:
             return
-        if not teachers.full and teachers.schedule is None:
+        if self.allow_extensions and not teachers.full and teachers.schedule is None:
             teachers.start_schedule(max_attempts)
             if teachers.attempts:
                 checkpoint()
         while not teachers.full:
+            if not self.allow_extensions and len(teachers.attempts) >= max_attempts:
+                raise RuntimeError(
+                    f"Qualified {len(teachers.admitted)} of {teachers.goal} music teachers "
+                    f"after {len(teachers.attempts)} scenes"
+                )
             teachers.measure(next(songs))
             checkpoint()
         return self.bound_write("teachers.json", {
@@ -654,6 +667,8 @@ class MusicVibeRun:
                     rows.append({"case": case, "audio": ref, "reading": reading})
                     if len(rows) == self.spec["panel_size"]:
                         return rows
+            if not self.allow_extensions:
+                raise RuntimeError("Too few intact, vibe-neutral examples in the music evaluation panel")
             start += len(bank)
             self.report(stage, f"Finding more neutral {split} songs after {start} examples")
             bank = self.write_cases(split, start, self.spec["panel_size"], self.seen)
