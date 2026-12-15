@@ -1,6 +1,6 @@
 # Anima Raw ParticleGAN `unified_v20` Slider Study — Living Report
 
-**Last Updated:** 2026-12-15T20:53:11Z  
+**Last Updated:** 2026-12-15T23:17:04Z  
 **Base Branch:** `origin/develop` (`particlegan==0.18.1`, `unified_v20`, RAW weights, `ema_decay=None`)  
 **Base Model & Sampler:** `circlestone-labs/Anima:turbo-v1.1`, `512×512`, Euler 10 steps, CFG 1.0, shift 3.0  
 **Checkpoints Evaluated:** `t ∈ {64, 128, 256, 448, 768, 1024, 1536, 2048}` (4.5× overtraining, constant LR)
@@ -9,8 +9,8 @@
 
 ## 1. Live Status & Executive Findings
 
-- **Campaign Progress:** `6` completed evaluation receipt(s) (`6/9` planned primary configs completed).
-- **OpenAI Decision API Budget (`psf-budget-ledger-v1`):** `$4.9267` spent / `$20.00` hard cap (`8986` paid calls).
+- **Campaign Progress:** `7` completed evaluation receipt(s) (`7/9` planned primary configs completed).
+- **OpenAI Decision API Budget (`psf-budget-ledger-v1`):** `$5.5146` spent / `$20.00` hard cap (`10058` paid calls).
 - **Current Leader (by final overtrained calibrated Composite):** `E_raw_v20_z32` on `candlelit` — Peak `20.8` (`@t=2048`), Final `20.8` (`@t=2048`), `R_overtrain=1.00`, `Mono_step τ=0.47`, `MaxDD=7.5`.
 - **Overtraining Monotonicity Verdict:** Mild post-peak decay under overtraining.
 
@@ -125,7 +125,7 @@ Read-only SVD + particle-cloud audit of Wave 3 `E_raw_v20_z32` (`particles, N=25
 | 3 | `E_raw_v20_z32` | `candlelit` | **completed** | RawV20Game (plain norm-less critic) | particles, N=256, z=32, sigma_rel=0.0 | `2459d8b41e22` | NVIDIA H100 80GB HBM3 | 68.8 | Knob 3: 8x larger latent z_dim |
 | 3 | `F_raw_v20_mog_z32` | `candlelit` | **completed** | RawV20Game (plain norm-less critic) | mog, N=400, z=32, sigma_rel=0.025 | `2459d8b41e22` | NVIDIA H100 80GB HBM3 | 71.4 | Combo 1: MoG + larger z_dim |
 | 4 | `G_raw_v20_mog_N2048_z32` | `candlelit` | queued | RawV20Game (plain norm-less critic) | mog, N=2048, z=32, sigma_rel=0.025 | — | — | — | Combo 2: MoG + more particles + larger z_dim |
-| 4 | `H1_raw_v20_noprior` | `candlelit` | queued | RawV20Game (plain norm-less critic, deterministic LoRA) | none (ablation control) | — | — | — | Control ablation: isolates direct-prior vs norm-less critic |
+| 4 | `H1_raw_v20_noprior` | `candlelit` | **completed** | RawV20Game (plain norm-less critic, deterministic LoRA) | none (ablation control) | `2459d8b41e22` | NVIDIA L4 | 124.9 | Control ablation: isolates direct-prior vs norm-less critic |
 | 4 | `H2_raw_v20_sigma015` | `candlelit` | queued | RawV20Game (plain norm-less critic, noise_sigma=0.15) | particles, N=256, z=4, noise_sigma=0.15 | — | — | — | Control ablation: isolates noise-residual injection |
 
 ---
@@ -139,6 +139,7 @@ Read-only SVD + particle-cloud audit of Wave 3 `E_raw_v20_z32` (`particles, N=25
 | Config | Concept | Peak (`@t`) | `@448` | `@2048` | `R_over` | `MaxDD` | `Mono_step τ` | `T_80` | `AULC` | `Mono_scale ρ` | `ΔE` | `1-Art` | `Preserv` | `Pass%` | `α* (448/final)` | `α* drift` |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | ---: |
 | `E_raw_v20_z32` | `candlelit` | 20.8 (`2048`) | 0.0 | 20.8 | 1.00 | 7.5 | 0.47 | 2048 | 4.8 | 0.62 | 0.28 | 0.84 | 0.73 | 100% | 0.75 / 1.00 | 1.33 |
+| `H1_raw_v20_noprior` | `candlelit` | 14.5 (`2048`) | 8.8 | 14.5 | 1.00 | 8.8 | 0.55 | 1536 | 5.4 | 0.78 | 0.16 | 0.94 | 0.72 | 100% | 1.50 / 0.75 | 3.00 |
 | `A_baseline_joint2` | `candlelit` | 29.5 (`256`) | 20.9 | 13.6 | 0.46 | 15.9 | 0.00 | 256 | 21.3 | 0.30 | 0.22 | 0.88 | 0.78 | 100% | 1.50 / 2.00 | 2.00 |
 | `D_raw_v20_mog` | `candlelit` | 16.7 (`1024`) | 14.5 | 9.3 | 0.56 | 13.1 | 0.43 | 448 | 7.4 | 0.69 | 0.16 | 0.84 | 0.66 | 100% | 0.75 / 0.75 | 1.33 |
 | `C_raw_v20_N2048` | `candlelit` | 12.0 (`1024`) | 5.6 | 8.4 | 0.70 | 8.6 | 0.55 | 1024 | 4.1 | 0.66 | 0.16 | 0.91 | 0.37 | 100% | 0.75 / 1.00 | 4.00 |
@@ -150,6 +151,7 @@ Read-only SVD + particle-cloud audit of Wave 3 `E_raw_v20_z32` (`particles, N=25
 | Config | Concept | Peak (`@t`) | `@448` | `@2048` | `R_over` | `MaxDD` | `Mono_step τ` | `T_80` | `AULC` | `Mono_scale ρ` | `ΔE` | `1-Art` | `Preserv` | `Pass%` | `α* (448/final)` | `α* drift` |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | ---: |
 | `E_raw_v20_z32` | `candlelit` | 20.8 (`2048`) | 4.8 | 20.8 | 1.00 | 9.8 | 0.57 | 2048 | 6.6 | 0.62 | 0.28 | 0.84 | 0.73 | 100% | 0.75 / 1.00 | 1.33 |
+| `H1_raw_v20_noprior` | `candlelit` | 12.8 (`256`) | 0.0 | 8.9 | 0.70 | 12.8 | 0.25 | 256 | 5.5 | 0.78 | 0.22 | 0.91 | 0.68 | 100% | 1.50 / 0.75 | 3.00 |
 | `C_raw_v20_N2048` | `candlelit` | 8.4 (`2048`) | 4.7 | 8.4 | 1.00 | 5.9 | -0.14 | 64 | 4.9 | 0.66 | 0.16 | 0.91 | 0.37 | 100% | 0.75 / 1.00 | 4.00 |
 | `A_baseline_joint2` | `candlelit` | 16.1 (`256`) | 9.3 | 6.9 | 0.43 | 9.2 | 0.04 | 256 | 11.1 | 0.30 | 0.12 | 0.88 | 0.80 | 100% | 1.50 / 2.00 | 2.00 |
 | `D_raw_v20_mog` | `candlelit` | 8.2 (`256`) | 1.8 | 4.5 | 0.55 | 6.4 | 0.14 | 256 | 4.1 | 0.69 | 0.12 | 0.81 | 0.48 | 100% | 0.75 / 0.75 | 1.33 |
@@ -271,6 +273,21 @@ Read-only SVD + particle-cloud audit of Wave 3 `E_raw_v20_z32` (`particles, N=25
 
 </details>
 
+<details><summary><code>H1_raw_v20_noprior</code> (candlelit, seed 1) — 8 checkpoints</summary>
+
+| Step | `α*` | Calib Comp | `s=1.0` Comp | `ΔE (α*)` | `1-Art` | `Preserv` | `Pass%` | `Mono_scale ρ` | `J0 EdgeCorr` | `J0 ΔClip` | `J0 HF_ratio` | `Vel RMS` | `Vel Cos` | `Part L1` | `Neg ΔE (-1)` |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 64 | 1.00 | 2.8 | 2.8 | 0.03 | 0.94 | 0.86 | 100% | 0.22 | -0.50 | 0.003 | 1.07 | 0.139 | 0.214 | 0.000 | -0.06 |
+| 128 | 0.25 | 0.0 | 0.0 | -0.03 | 0.91 | 0.78 | 100% | 0.32 | -0.36 | -0.012 | 1.01 | 0.182 | 0.142 | 0.000 | 0.06 |
+| 256 | 0.50 | 7.8 | 12.8 | 0.06 | 0.94 | 0.76 | 100% | 0.50 | -0.45 | -0.015 | 0.92 | 0.190 | 0.135 | 0.000 | 0.06 |
+| 448 | 1.50 | 8.8 | 0.0 | 0.16 | 0.88 | 0.39 | 100% | 0.50 | -0.42 | -0.031 | 0.69 | 0.174 | 0.143 | 0.000 | -0.06 |
+| 768 | 0.50 | 0.0 | 9.4 | -0.03 | 0.97 | 0.86 | 100% | 0.72 | -0.46 | -0.014 | 0.91 | 0.184 | 0.131 | 0.000 | -0.12 |
+| 1024 | 0.50 | 5.3 | 3.2 | 0.06 | 0.94 | 0.78 | 100% | 0.53 | -0.41 | -0.015 | 0.91 | 0.189 | 0.101 | 0.000 | 0.00 |
+| 1536 | 0.75 | 12.2 | 10.8 | 0.12 | 0.97 | 0.72 | 100% | 0.70 | -0.42 | -0.020 | 0.82 | 0.200 | 0.067 | 0.000 | -0.06 |
+| 2048 | 0.75 | 14.5 | 8.9 | 0.16 | 0.94 | 0.72 | 100% | 0.78 | -0.39 | -0.010 | 0.86 | 0.202 | 0.056 | 0.000 | -0.06 |
+
+</details>
+
 
 ---
 
@@ -317,6 +334,10 @@ _Tier J2 confirmatory `gpt-4.1` order-swapped pairwise and 256×256 native tile 
 **`F_raw_v20_mog_z32` (candlelit)**
 
 ![Overtraining F_raw_v20_mog_z32](anima-unified-v20-study/assets/grids/grid_F_raw_v20_mog_z32_candlelit_overtrain.jpg)
+
+**`H1_raw_v20_noprior` (candlelit)**
+
+![Overtraining H1_raw_v20_noprior](anima-unified-v20-study/assets/grids/grid_H1_raw_v20_noprior_candlelit_overtrain.jpg)
 
 ### Scale-Sweep Grids
 
@@ -368,6 +389,14 @@ _Tier J2 confirmatory `gpt-4.1` order-swapped pairwise and 256×256 native tile 
 
 ![Scale sweep F_raw_v20_mog_z32 step 2048](anima-unified-v20-study/assets/grids/grid_F_raw_v20_mog_z32_candlelit_scales_s2048.jpg)
 
+**`H1_raw_v20_noprior` (candlelit, step 448)**
+
+![Scale sweep H1_raw_v20_noprior step 448](anima-unified-v20-study/assets/grids/grid_H1_raw_v20_noprior_candlelit_scales_s448.jpg)
+
+**`H1_raw_v20_noprior` (candlelit, step 2048)**
+
+![Scale sweep H1_raw_v20_noprior step 2048](anima-unified-v20-study/assets/grids/grid_H1_raw_v20_noprior_candlelit_scales_s2048.jpg)
+
 
 ---
 
@@ -379,3 +408,4 @@ _Tier J2 confirmatory `gpt-4.1` order-swapped pairwise and 256×256 native tile 
 - **2026-12-15T17:59:17Z** | `D_raw_v20_mog__candlelit__seed1__lr-tuned` (`D_raw_v20_mog` / `candlelit`) | Peak `16.7` (`@t=1024`), Final `9.3` (`@t=2048`), `R_overtrain=0.56`, `Mono_step τ=0.43`, `MaxDD=13.1`, API `$0.6054`.
 - **2026-12-15T19:42:21Z** | `F_raw_v20_mog_z32__candlelit__seed1__lr-tuned` (`F_raw_v20_mog_z32` / `candlelit`) | Peak `11.5` (`@t=768`), Final `2.8` (`@t=2048`), `R_overtrain=0.24`, `Mono_step τ=0.26`, `MaxDD=10.6`, API `$0.5940`.
 - **2026-12-15T20:51:41Z** | `E_raw_v20_z32__candlelit__seed1__lr-tuned` (`E_raw_v20_z32` / `candlelit`) | Peak `20.8` (`@t=2048`), Final `20.8` (`@t=2048`), `R_overtrain=1.00`, `Mono_step τ=0.47`, `MaxDD=7.5`, API `$0.6054`.
+- **2026-12-15T23:16:39Z** | `H1_raw_v20_noprior__candlelit__seed1__lr-tuned` (`H1_raw_v20_noprior` / `candlelit`) | Peak `14.5` (`@t=2048`), Final `14.5` (`@t=2048`), `R_overtrain=1.00`, `Mono_step τ=0.55`, `MaxDD=8.8`, API `$0.5879`.
