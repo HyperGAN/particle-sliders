@@ -78,6 +78,13 @@ Return JSON with a scenes array. Each row has id, neutral and, for teaching only
 (an array of three objects containing positive and explicit). Use concise standalone prompts."""
 
 
+class _DuplicatePrompt(ValueError):
+    def __init__(self, scene_id, caption):
+        super().__init__("Duplicate image prompt")
+        self.scene_id = scene_id
+        self.caption = caption
+
+
 def validate(reply, anchors, teaching, previous=()):
     scenes = reply.get("scenes") if isinstance(reply, dict) else None
     if not isinstance(scenes, list) or len(scenes) != len(anchors):
@@ -95,7 +102,7 @@ def validate(reply, anchors, teaching, previous=()):
                 raise ValueError(f"Invalid image caption {key}")
             normalized = " ".join(value.casefold().split())
             if normalized in seen:
-                raise ValueError("Duplicate image prompt")
+                raise _DuplicatePrompt(anchor["id"], value.strip())
             seen.add(normalized)
             return value.strip()
 
@@ -136,11 +143,22 @@ def author_grid(root, vibe, writer, provider, *, groups=None, previous=(), seed=
                 if digest(rows) != batch["sha256"]:
                     raise ValueError("Saved image prompts changed")
             else:
+                duplicates = []
                 for attempt in range(3):
                     try:
                         served, reply = request_batch(writer, inputs, provider=provider)
                         rows = validate(reply, anchors, split == "teaching", used)
                         break
+                    except _DuplicatePrompt as exc:
+                        if attempt == 2:
+                            raise
+                        # Keep the original receipt key, but give a caching provider a new request.
+                        duplicates = [*duplicates, dict(id=exc.scene_id, caption=exc.caption)]
+                        inputs = dict(inputs, retry=dict(
+                            duplicates=duplicates,
+                            instructions="Rewrite the full batch. Choose fresh subjects for the affected IDs "
+                            "and avoid all listed captions.",
+                        ))
                     except HTTPError as exc:
                         if exc.code not in (408, 429, 500, 502, 503, 504) or attempt == 2:
                             raise
