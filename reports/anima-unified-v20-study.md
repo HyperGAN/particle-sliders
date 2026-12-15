@@ -1,6 +1,6 @@
 # Anima Raw ParticleGAN `unified_v20` Slider Study — Living Report
 
-**Last Updated:** 2026-12-15T14:27:27Z  
+**Last Updated:** 2026-12-15T15:21:06Z  
 **Base Branch:** `origin/develop` (`particlegan==0.18.1`, `unified_v20`, RAW weights, `ema_decay=None`)  
 **Base Model & Sampler:** `circlestone-labs/Anima:turbo-v1.1`, `512×512`, Euler 10 steps, CFG 1.0, shift 3.0  
 **Checkpoints Evaluated:** `t ∈ {64, 128, 256, 448, 768, 1024, 1536, 2048}` (4.5× overtraining, constant LR)
@@ -9,9 +9,9 @@
 
 ## 1. Live Status & Executive Findings
 
-- **Campaign Progress:** `1` completed evaluation receipt(s) (`1/9` planned primary configs completed).
-- **OpenAI Decision API Budget (`psf-budget-ledger-v1`):** `$1.9460` spent / `$20.00` hard cap (`3550` paid calls).
-- **Current Leader (by final overtrained calibrated Composite):** `B_raw_v20_minimal` on `candlelit` — Peak `12.0` (`@t=1536`), Final `2.2` (`@t=2048`), `R_overtrain=0.18`, `Mono_step τ=-0.07`, `MaxDD=9.8`.
+- **Campaign Progress:** `2` completed evaluation receipt(s) (`2/9` planned primary configs completed).
+- **OpenAI Decision API Budget (`psf-budget-ledger-v1`):** `$2.5164` spent / `$20.00` hard cap (`4590` paid calls).
+- **Current Leader (by final overtrained calibrated Composite):** `A_baseline_joint2` on `candlelit` — Peak `29.5` (`@t=256`), Final `13.6` (`@t=2048`), `R_overtrain=0.46`, `Mono_step τ=0.00`, `MaxDD=15.9`.
 - **Overtraining Monotonicity Verdict:** Overtraining degradation / collapse detected.
 
 ---
@@ -52,7 +52,7 @@ Before launching 2048-step Waves 1–4, we ran 6 fast 128-step pre-flight probes
 
 | Wave | Config ID | Concept | Status | Formulation / Knobs | Prior | Teacher Cache SHA | GPU | Wall (min) | Purpose |
 | :---: | :--- | :--- | :---: | :--- | :--- | :--- | :--- | ---: | :--- |
-| 1 | `A_baseline_joint2` | `candlelit` | queued | Joint2Game (softmax router, sigma=0.15, 20-iter SN antisym critic) | Table [256, 4] (dense softmax) | — | — | — | Current origin/develop Anima baseline |
+| 1 | `A_baseline_joint2` | `candlelit` | **completed** | Joint2Game (softmax router, sigma=0.15, 20-iter SN antisym critic) | Table [256, 4] (dense softmax) | `2459d8b41e22` | NVIDIA A100-SXM4-40GB | 199.0 | Current origin/develop Anima baseline |
 | 1 | `B_raw_v20_minimal` | `candlelit` | **completed** | RawV20Game (zero special cases, plain norm-less critic, sigma=0) | particles, N=256, z=4, sigma_rel=0.0 | `2459d8b41e22` | NVIDIA L4 | 136.7 | Simplest zero-special-cases raw unified_v20 baseline |
 | 2 | `C_raw_v20_N2048` | `candlelit` | queued | RawV20Game (plain norm-less critic) | particles, N=2048, z=4, sigma_rel=0.0 | — | — | — | Knob 1: 8x more particles (sparse row updates) |
 | 2 | `D_raw_v20_mog` | `candlelit` | queued | RawV20Game (plain norm-less critic) | mog, N=400, z=4, sigma_rel=0.025 | — | — | — | Knob 2: native ParticleGAN MoG prior |
@@ -72,12 +72,14 @@ Before launching 2048-step Waves 1–4, we ran 6 fast 128-step pre-flight probes
 
 | Config | Concept | Peak (`@t`) | `@448` | `@2048` | `R_over` | `MaxDD` | `Mono_step τ` | `T_80` | `AULC` | `Mono_scale ρ` | `ΔE` | `1-Art` | `Preserv` | `Pass%` | `α* (448/final)` | `α* drift` |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | ---: |
+| `A_baseline_joint2` | `candlelit` | 29.5 (`256`) | 20.9 | 13.6 | 0.46 | 15.9 | 0.00 | 256 | 21.3 | 0.30 | 0.22 | 0.88 | 0.78 | 100% | 1.50 / 2.00 | 2.00 |
 | `B_raw_v20_minimal` | `candlelit` | 12.0 (`1536`) | 11.2 | 2.2 | 0.18 | 9.8 | -0.07 | 448 | 8.5 | 0.79 | 0.16 | 0.94 | 0.25 | 100% | 1.00 / 0.75 | 4.00 |
 
 ### 3.2 Fixed Unit Scale (`s = 1.0`)
 
 | Config | Concept | Peak (`@t`) | `@448` | `@2048` | `R_over` | `MaxDD` | `Mono_step τ` | `T_80` | `AULC` | `Mono_scale ρ` | `ΔE` | `1-Art` | `Preserv` | `Pass%` | `α* (448/final)` | `α* drift` |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | ---: |
+| `A_baseline_joint2` | `candlelit` | 16.1 (`256`) | 9.3 | 6.9 | 0.43 | 9.2 | 0.04 | 256 | 11.1 | 0.30 | 0.12 | 0.88 | 0.80 | 100% | 1.50 / 2.00 | 2.00 |
 | `B_raw_v20_minimal` | `candlelit` | 11.2 (`448`) | 11.2 | 0.0 | 0.00 | 11.2 | -0.57 | 128 | 6.7 | 0.79 | 0.41 | 0.97 | 0.00 | 100% | 1.00 / 0.75 | 4.00 |
 
 ---
@@ -105,6 +107,21 @@ Before launching 2048-step Waves 1–4, we ran 6 fast 128-step pre-flight probes
 
 ## 5. Per-Checkpoint Detailed Trajectory Tables & Tier J0 Diagnostics
 
+<details><summary><code>A_baseline_joint2</code> (candlelit, seed 1) — 8 checkpoints</summary>
+
+| Step | `α*` | Calib Comp | `s=1.0` Comp | `ΔE (α*)` | `1-Art` | `Preserv` | `Pass%` | `Mono_scale ρ` | `J0 EdgeCorr` | `J0 ΔClip` | `J0 HF_ratio` | `Vel RMS` | `Vel Cos` | `Part L1` | `Neg ΔE (-1)` |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 64 | 2.00 | 18.8 | 0.0 | 0.19 | 0.94 | 0.81 | 100% | 0.28 | -0.41 | -0.003 | 0.92 | 0.124 | 0.317 | 0.000 | -0.19 |
+| 128 | 2.00 | 17.2 | 10.8 | 0.28 | 0.91 | 0.69 | 100% | 0.41 | -0.39 | -0.015 | 0.90 | 0.123 | 0.315 | 0.000 | -0.12 |
+| 256 | 3.00 | 29.5 | 16.1 | 0.44 | 0.84 | 0.74 | 100% | 0.46 | -0.52 | 0.094 | 0.75 | 0.122 | 0.320 | 0.000 | -0.19 |
+| 448 | 1.50 | 20.9 | 9.3 | 0.25 | 0.94 | 0.89 | 100% | 0.51 | -0.44 | 0.037 | 0.89 | 0.115 | 0.377 | 0.000 | -0.19 |
+| 768 | 1.50 | 21.1 | 15.0 | 0.25 | 0.88 | 0.88 | 100% | 0.68 | -0.41 | 0.036 | 0.95 | 0.115 | 0.393 | 0.000 | -0.12 |
+| 1024 | 1.50 | 19.1 | 10.8 | 0.22 | 0.91 | 0.78 | 100% | 0.44 | -0.48 | -0.016 | 0.88 | 0.119 | 0.350 | 0.000 | -0.19 |
+| 1536 | 2.00 | 23.9 | 13.6 | 0.28 | 0.91 | 0.88 | 100% | 0.30 | -0.43 | -0.018 | 0.80 | 0.124 | 0.314 | 0.000 | -0.25 |
+| 2048 | 2.00 | 13.6 | 6.9 | 0.22 | 0.88 | 0.78 | 100% | 0.30 | -0.47 | 0.012 | 1.03 | 0.125 | 0.318 | 0.000 | -0.31 |
+
+</details>
+
 <details><summary><code>B_raw_v20_minimal</code> (candlelit, seed 1) — 8 checkpoints</summary>
 
 | Step | `α*` | Calib Comp | `s=1.0` Comp | `ΔE (α*)` | `1-Art` | `Preserv` | `Pass%` | `Mono_scale ρ` | `J0 EdgeCorr` | `J0 ΔClip` | `J0 HF_ratio` | `Vel RMS` | `Vel Cos` | `Part L1` | `Neg ΔE (-1)` |
@@ -131,13 +148,35 @@ _Tier J2 confirmatory `gpt-4.1` order-swapped pairwise and 256×256 native tile 
 
 ## 7. Visual Sample Grids (Compact 256px JPEG Contact Sheets)
 
+### Side-by-Side Head-to-Head Comparisons
+
+**candlelit — step 448**
+
+![Comparison candlelit step 448](anima-unified-v20-study/assets/grids/grid_comparison_candlelit_s448.jpg)
+
+**candlelit — step 2048**
+
+![Comparison candlelit step 2048](anima-unified-v20-study/assets/grids/grid_comparison_candlelit_s2048.jpg)
+
 ### Per-Config Overtraining Filmstrips
+
+**`A_baseline_joint2` (candlelit)**
+
+![Overtraining A_baseline_joint2](anima-unified-v20-study/assets/grids/grid_A_baseline_joint2_candlelit_overtrain.jpg)
 
 **`B_raw_v20_minimal` (candlelit)**
 
 ![Overtraining B_raw_v20_minimal](anima-unified-v20-study/assets/grids/grid_B_raw_v20_minimal_candlelit_overtrain.jpg)
 
 ### Scale-Sweep Grids
+
+**`A_baseline_joint2` (candlelit, step 448)**
+
+![Scale sweep A_baseline_joint2 step 448](anima-unified-v20-study/assets/grids/grid_A_baseline_joint2_candlelit_scales_s448.jpg)
+
+**`A_baseline_joint2` (candlelit, step 2048)**
+
+![Scale sweep A_baseline_joint2 step 2048](anima-unified-v20-study/assets/grids/grid_A_baseline_joint2_candlelit_scales_s2048.jpg)
 
 **`B_raw_v20_minimal` (candlelit, step 448)**
 
@@ -153,3 +192,4 @@ _Tier J2 confirmatory `gpt-4.1` order-swapped pairwise and 256×256 native tile 
 ## 8. Run Log & Observations
 
 - **2026-12-15T14:27:07Z** | `B_raw_v20_minimal__candlelit__seed1__lr-tuned` (`B_raw_v20_minimal` / `candlelit`) | Peak `12.0` (`@t=1536`), Final `2.2` (`@t=2048`), `R_overtrain=0.18`, `Mono_step τ=-0.07`, `MaxDD=9.8`, API `$0.5879`.
+- **2026-12-15T15:20:50Z** | `A_baseline_joint2__candlelit__seed1__lr-tuned` (`A_baseline_joint2` / `candlelit`) | Peak `29.5` (`@t=256`), Final `13.6` (`@t=2048`), `R_overtrain=0.46`, `Mono_step τ=0.00`, `MaxDD=15.9`, API `$0.5703`.
