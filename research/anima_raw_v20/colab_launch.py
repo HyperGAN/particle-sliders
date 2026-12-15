@@ -20,6 +20,7 @@ import atexit
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -98,12 +99,16 @@ ANIMA_NATIVE_DEPS = (
 DEFAULT_GPU = "A100"
 DEFAULT_WORKERS = 2
 DEFAULT_STAGGER_SECONDS = 10.0
-DEFAULT_BOOT_TIMEOUT = 150
+DEFAULT_BOOT_TIMEOUT = 240
+DEFAULT_BOOT_RETRIES = 3
+LARGE_UPLOAD_THRESHOLD_BYTES = 16 * 1024 * 1024
+LARGE_UPLOAD_TIMEOUT_SECONDS = 900
 DEFAULT_MAX_MINUTES = 110
 PREFLIGHT_MAX_MINUTES = 25
 DEFAULT_IDLE_GRACE_MINUTES = 10
 DEFAULT_STALL_MINUTES = 25
 TRANSIENT_TRANSPORT_RETRY_RCS = frozenset({124})
+SSH_STREAM_RETRY_RCS = frozenset({124, 255})
 DEFAULT_TRANSPORT_RETRIES = 1
 DEFAULT_TRANSPORT_RETRY_BACKOFF_SECONDS = 3.0
 DEFAULT_REAP_MAX_RUNS = 50
@@ -192,10 +197,44 @@ def parse_gpu_list(spec: str | Sequence[str] | None, *, allow_empty: bool = Fals
 def teacher_cache_tar_path(study_root: Path, concept: str, max_train_seeds: int | None) -> Path:
     """Return canonical teacher-cache tarball path, isolating partial-seed caches from full caches."""
     if max_train_seeds is None or int(max_train_seeds) <= 0:
-        filename = f"{concept}.tar.gz"
+        filename = f"{concept}.tar"
     else:
-        filename = f"{concept}_seeds{int(max_train_seeds)}.tar.gz"
+        filename = f"{concept}_seeds{int(max_train_seeds)}.tar"
     return Path(study_root).resolve() / "teacher_caches" / filename
+
+
+def _file_sha256(path: str | Path) -> str:
+    h = hashlib.sha256()
+    with Path(path).open("rb") as fh:
+        for chunk in iter(lambda: fh.read(8 * 1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def build_ssh_upload_command(remote_path: str, *, expected_bytes: int, expected_sha256: str) -> str:
+    """Build remote shell command receiving raw binary stdin over `colab ssh -T` with size+sha256 verification."""
+    remote = PurePosixPath(remote_path)
+    parent_q = shlex.quote(str(remote.parent))
+    remote_q = shlex.quote(str(remote))
+    tmp_prefix_q = shlex.quote(f"{remote.parent}/.upload.{remote.name}.")
+    exp_bytes_q = shlex.quote(str(int(expected_bytes)))
+    exp_sha_q = shlex.quote(str(expected_sha256).lower())
+    return (
+        f"set -euo pipefail; "
+        f"mkdir -p {parent_q}; "
+        f'tmp={tmp_prefix_q}"$$"; '
+        f'rm -f "$tmp"; '
+        f'trap \'rm -f "$tmp"\' EXIT; '
+        f'cat > "$tmp"; '
+        f'actual_bytes=$(wc -c < "$tmp" | tr -d "[:space:]"); '
+        f'actual_sha=$(sha256sum "$tmp" | awk \'{{print $1}}\'); '
+        f'if [ "$actual_bytes" != {exp_bytes_q} ] || [ "$actual_sha" != {exp_sha_q} ]; then '
+        f'echo "[vm] upload verification failed for {remote}: got bytes=$actual_bytes sha=$actual_sha expected bytes={int(expected_bytes)} sha={expected_sha256}" >&2; '
+        f'exit 42; '
+        f'fi; '
+        f'mv -f "$tmp" {remote_q}; '
+        f'echo "[vm] verified upload {remote}: bytes=$actual_bytes sha=$actual_sha"'
+    )
 
 
 def _is_allocation_refusal(output: str) -> bool:
@@ -233,22 +272,31 @@ def run_with_hard_timeout(
     timeout_seconds: float,
     kill_grace: float = 10.0,
     stdin_text: str | None = None,
+    stdin_file: str | Path | None = None,
     cwd: Path | None = None,
     env: dict[str, str] | None = None,
     log_file: Path | None = None,
     capture: bool = False,
 ) -> tuple[int, str]:
     """Run a subprocess in its own OS process group with guaranteed SIGTERM -> SIGKILL timeout."""
-    proc = subprocess.Popen(
-        cmd,
-        cwd=str(cwd) if cwd else None,
-        env=env,
-        stdin=subprocess.PIPE if stdin_text is not None else subprocess.DEVNULL,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        text=True,
-        start_new_session=True,
-    )
+    if stdin_text is not None and stdin_file is not None:
+        raise ValueError("Specify at most one of stdin_text or stdin_file")
+    stdin_fh = Path(stdin_file).open("rb") if stdin_file is not None else None
+    try:
+        proc = subprocess.Popen(
+            cmd,
+            cwd=str(cwd) if cwd else None,
+            env=env,
+            stdin=stdin_fh if stdin_fh is not None else (subprocess.PIPE if stdin_text is not None else subprocess.DEVNULL),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            start_new_session=True,
+        )
+    except Exception:
+        if stdin_fh is not None:
+            stdin_fh.close()
+        raise
     chunks: list[str] = []
     log_handle = log_file.open("a", encoding="utf-8") if log_file else None
     writer_lock = threading.Lock()
@@ -303,6 +351,8 @@ def run_with_hard_timeout(
             rc = 124
     finally:
         reader_thread.join(timeout=2.0)
+        if stdin_fh is not None:
+            stdin_fh.close()
         if log_handle is not None:
             log_handle.close()
     return rc, "".join(chunks)
@@ -722,10 +772,13 @@ def build_unit_run_script(
     if unit.teacher_cache_tar:
         extract_cache_block = textwrap.dedent(
             f"""
-            if [ -f /content/teacher-cache.tar.gz ]; then
-              mkdir -p {shlex.quote(cache_root)}
-              tar -xzf /content/teacher-cache.tar.gz -C {shlex.quote(cache_root)}
-            fi
+            for _cache_tar in /content/teacher-cache.tar /content/teacher-cache.tar.gz; do
+              if [ -f "$_cache_tar" ]; then
+                mkdir -p {shlex.quote(cache_root)}
+                tar -xf "$_cache_tar" -C {shlex.quote(cache_root)}
+                break
+              fi
+            done
             """
         ).strip()
 
@@ -735,7 +788,7 @@ def build_unit_run_script(
         pack_cache_block = textwrap.dedent(
             f"""
             if [ -d {shlex.quote(cache_root)} ]; then
-              tar -czf {c_out_q} -C {shlex.quote(cache_root)} .
+              tar -cf {c_out_q} -C {shlex.quote(cache_root)} .
             fi
             """
         ).strip()
@@ -844,7 +897,9 @@ class AnimaColabWorker:
         hypergan_pin: str,
         fallback_gpus: Sequence[str] = (),
         boot_timeout: int = DEFAULT_BOOT_TIMEOUT,
+        boot_retries: int = DEFAULT_BOOT_RETRIES,
         boot_retry_sleep: float = 15.0,
+        large_upload_threshold_bytes: int = LARGE_UPLOAD_THRESHOLD_BYTES,
         max_minutes: int = DEFAULT_MAX_MINUTES,
         idle_grace_minutes: int = DEFAULT_IDLE_GRACE_MINUTES,
         stall_minutes: int = DEFAULT_STALL_MINUTES,
@@ -869,7 +924,9 @@ class AnimaColabWorker:
         self.branch_sync = branch_sync
         self.hypergan_pin = hypergan_pin
         self.boot_timeout = int(boot_timeout)
+        self.boot_retries = max(1, int(boot_retries))
         self.boot_retry_sleep = max(0.0, float(boot_retry_sleep))
+        self.large_upload_threshold_bytes = max(1, int(large_upload_threshold_bytes))
         self.max_seconds = int(max_minutes) * 60
         self.idle_grace_seconds = int(idle_grace_minutes) * 60
         self.stall_seconds = int(stall_minutes) * 60
@@ -895,16 +952,19 @@ class AnimaColabWorker:
         *,
         timeout: float,
         stdin_text: str | None = None,
+        stdin_file: str | Path | None = None,
         capture: bool = False,
     ) -> tuple[int, str]:
-        return self.runner_fn(
-            ["colab", "--config", str(self.cfg), *args],
-            timeout_seconds=timeout,
-            stdin_text=stdin_text,
-            env=sanitized_subprocess_env(),
-            log_file=self.log,
-            capture=capture,
-        )
+        kwargs: dict[str, Any] = {
+            "timeout_seconds": timeout,
+            "stdin_text": stdin_text,
+            "env": sanitized_subprocess_env(),
+            "log_file": self.log,
+            "capture": capture,
+        }
+        if stdin_file is not None:
+            kwargs["stdin_file"] = Path(stdin_file)
+        return self.runner_fn(["colab", "--config", str(self.cfg), *args], **kwargs)
 
     def _colab_with_transport_retry(
         self,
@@ -912,6 +972,8 @@ class AnimaColabWorker:
         *,
         timeout: float,
         label: str,
+        stdin_file: str | Path | None = None,
+        retry_rcs: frozenset[int] = TRANSIENT_TRANSPORT_RETRY_RCS,
         retries: int | None = None,
         backoff_seconds: float | None = None,
     ) -> tuple[int, str]:
@@ -920,13 +982,51 @@ class AnimaColabWorker:
         attempts = 1 + max_retries
         rc, out = 0, ""
         for attempt in range(1, attempts + 1):
-            rc, out = self._colab(args, timeout=timeout)
-            if rc == 0 or rc not in TRANSIENT_TRANSPORT_RETRY_RCS or attempt >= attempts:
+            rc, out = self._colab(args, timeout=timeout, stdin_file=stdin_file)
+            if rc == 0 or rc not in retry_rcs or attempt >= attempts:
                 return rc, out
-            self._log(f"{label} hit transient timeout (rc={rc}) attempt {attempt}/{attempts}; retrying in {backoff:.1f}s...")
+            self._log(f"{label} hit transient transport error (rc={rc}) attempt {attempt}/{attempts}; retrying in {backoff:.1f}s...")
             if backoff > 0:
                 time.sleep(backoff)
         return rc, out
+
+    def _upload_file(
+        self,
+        local_path: str | Path,
+        remote_path: str,
+        *,
+        timeout: float,
+        label: str,
+    ) -> tuple[int, str]:
+        """Upload a local file to Colab: small files via `colab upload`, >16 MiB via verified binary `colab ssh -T`."""
+        src = Path(local_path).resolve()
+        if not src.is_file():
+            raise FileNotFoundError(f"{label}: local file not found: {src}")
+        size_bytes = src.stat().st_size
+        if size_bytes <= self.large_upload_threshold_bytes:
+            return self._colab_with_transport_retry(
+                ["upload", "-s", self.worker_name, str(src), remote_path],
+                timeout=timeout,
+                label=label,
+            )
+        local_sha = _file_sha256(src)
+        stream_timeout = max(float(timeout), float(LARGE_UPLOAD_TIMEOUT_SECONDS))
+        self._log(
+            f"{label}: streaming {size_bytes / (1024**2):.1f} MiB over SSH "
+            f"(sha256={local_sha[:16]}..., timeout={stream_timeout:.0f}s) -> {remote_path}"
+        )
+        remote_cmd = build_ssh_upload_command(
+            remote_path,
+            expected_bytes=size_bytes,
+            expected_sha256=local_sha,
+        )
+        return self._colab_with_transport_retry(
+            ["ssh", "-s", self.worker_name, "--", remote_cmd],
+            timeout=stream_timeout,
+            label=label,
+            stdin_file=src,
+            retry_rcs=SSH_STREAM_RETRY_RCS,
+        )
 
     def start(self) -> None:
         candidate_gpus = [self.requested_gpu, *self.fallback_gpus]
@@ -942,7 +1042,7 @@ class AnimaColabWorker:
             self._log(f"Provisioning Colab {tier} VM (boot timeout {self.boot_timeout}s)...")
             has_next_tier = idx + 1 < len(candidate_gpus)
             tier_rc = 1
-            for boot_attempt in range(1, 3):
+            for boot_attempt in range(1, self.boot_retries + 1):
                 tier_rc, out = self._colab(cmd, timeout=self.boot_timeout, capture=True)
                 last_rc = tier_rc
                 if tier_rc == 0:
@@ -954,9 +1054,10 @@ class AnimaColabWorker:
                         f"failing over immediately to {candidate_gpus[idx + 1]}..."
                     )
                     break
-                if boot_attempt < 2:
+                if boot_attempt < self.boot_retries:
                     self._log(
-                        f"colab new failed for {self.worker_name} (gpu={tier}, rc={tier_rc}); "
+                        f"colab new failed for {self.worker_name} (gpu={tier}, "
+                        f"attempt={boot_attempt}/{self.boot_retries}, rc={tier_rc}); "
                         f"retrying in {self.boot_retry_sleep:.0f}s..."
                     )
                     if self.boot_retry_sleep > 0:
@@ -1001,8 +1102,9 @@ class AnimaColabWorker:
 
         if self.branch_sync.get("bundle_path"):
             self._log("Uploading unpushed particle-sliders branch bundle...")
-            rc, _ = self._colab_with_transport_retry(
-                ["upload", "-s", self.worker_name, self.branch_sync["bundle_path"], "/content/particle-sliders.bundle"],
+            rc, _ = self._upload_file(
+                self.branch_sync["bundle_path"],
+                "/content/particle-sliders.bundle",
                 timeout=120,
                 label="Branch bundle upload",
             )
@@ -1011,8 +1113,9 @@ class AnimaColabWorker:
 
         if self.branch_sync.get("overlay_path"):
             self._log(f"Uploading worktree overlay ({self.branch_sync['dirty_file_count']} file(s))...")
-            rc, _ = self._colab_with_transport_retry(
-                ["upload", "-s", self.worker_name, self.branch_sync["overlay_path"], "/content/worktree-overlay.tar.gz"],
+            rc, _ = self._upload_file(
+                self.branch_sync["overlay_path"],
+                "/content/worktree-overlay.tar.gz",
                 timeout=120,
                 label="Worktree overlay upload",
             )
@@ -1036,10 +1139,16 @@ class AnimaColabWorker:
     def run_unit(self, unit: AnimaWorkUnit) -> dict[str, Any]:
         self._log(f"Dispatching {unit.run_id} on {self.gpu} (timeout={unit.timeout_seconds}s)...")
         if unit.teacher_cache_tar and self._uploaded_cache_tar != unit.teacher_cache_tar:
-            self._log(f"Uploading teacher cache tarball {unit.teacher_cache_tar}...")
-            up_rc, _ = self._colab_with_transport_retry(
-                ["upload", "-s", self.worker_name, unit.teacher_cache_tar, "/content/teacher-cache.tar.gz"],
-                timeout=600,
+            remote_cache_tar = (
+                "/content/teacher-cache.tar.gz"
+                if str(unit.teacher_cache_tar).endswith(".gz")
+                else "/content/teacher-cache.tar"
+            )
+            self._log(f"Uploading teacher cache tarball {unit.teacher_cache_tar} -> {remote_cache_tar}...")
+            up_rc, _ = self._upload_file(
+                unit.teacher_cache_tar,
+                remote_cache_tar,
+                timeout=LARGE_UPLOAD_TIMEOUT_SECONDS,
                 label="Teacher cache upload",
             )
             if up_rc != 0:
@@ -1048,9 +1157,10 @@ class AnimaColabWorker:
 
         if unit.resume_full:
             self._log(f"Uploading resume FULL checkpoint {unit.resume_full}...")
-            res_rc, _ = self._colab_with_transport_retry(
-                ["upload", "-s", self.worker_name, unit.resume_full, f"/content/resume-{unit.run_id}.pt"],
-                timeout=240,
+            res_rc, _ = self._upload_file(
+                unit.resume_full,
+                f"/content/resume-{unit.run_id}.pt",
+                timeout=LARGE_UPLOAD_TIMEOUT_SECONDS,
                 label="Resume checkpoint upload",
             )
             if res_rc != 0:
@@ -1058,7 +1168,7 @@ class AnimaColabWorker:
 
         tar_remote = f"/content/out-{unit.run_id}.tar.gz"
         tar_local = self.session_dir / f"out-{unit.run_id}.tar.gz"
-        cache_tar_remote = f"/content/teacher-cache-{unit.concept}.tar.gz" if unit.save_teacher_cache_tar else None
+        cache_tar_remote = f"/content/teacher-cache-{unit.concept}.tar" if unit.save_teacher_cache_tar else None
         run_sh = build_unit_run_script(
             unit,
             tar_remote=tar_remote,
