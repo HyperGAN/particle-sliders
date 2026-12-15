@@ -1,8 +1,6 @@
-### Stock-LR Pre-Flight Probe (`candlelit`, 128 steps, `max_train_seeds=4`, `stock` LR `g=0.014, d=0.021, prior=0.0406`)
+### 1. Stock-LR Pre-Flight Probe (`candlelit`, 128 steps, `max_train_seeds=4`, `stock` LR `g=0.014, d=0.021, prior=0.0406`)
 
-Completed cleanly on Colab (`6.84 CU` total; `0` leaked sessions; `$0.4719 / $20.00` cumulative OpenAI spend incl. 6/6 judge qualification; SHA-256 receipt caching verified `396/396` hits at `$0.0000`).
-
-#### Blinded OpenAI Vision Heldout Scores (`gpt-4.1-mini`)
+Initial 128-step sanity probe (`6.84 CU` Colab, `0` leaked sessions) comparing unmodified `Joint2Game` (`A`) vs zero-special-cases `RawV20Game` (`B`) at stock `unified_v20` rates, evaluated locally via blinded `gpt-4.1-mini` (6/6 judge qualification passed; SHA-256 receipt caching verified `396/396` hits at `$0.0000`).
 
 | Config (GPU) | Step | `α*` (Search) | Cal. Comp | `s=1.0` Comp | `s=1.0` `ΔE` | `s=1.0` `art` | `s=1.0` Pres | `s=1.0` `Q` | `Mono_scale ρ` | `struct_pass` (`s=1.0`) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
@@ -13,16 +11,30 @@ Completed cleanly on Colab (`6.84 CU` total; `0` leaked sessions; `$0.4719 / $20
 | `B_raw_v20_minimal` (L4) | 64 | `0.25` | `2.97` | `0.00` | `+0.344` | `0.250` | `0.000` | `0.000` | `0.690` | `100% (0/8)` |
 | `B_raw_v20_minimal` (L4) | 128 | `0.25` | `7.19` | `0.00` | `+0.531` | `0.281` | `0.000` | `0.000` | `0.247` | `100% (0/8)` |
 
-\*_At step 128, `A_baseline_joint2` peaked at `s=0.5` on `search` (`35.31` vs `33.66` at `s=1.5`), while on `heldout` it climbed cleanly with `0/8` structural failures at every scale: `s=1.0 → 11.72`, `s=1.5 → 26.43`, `s=2.0 → 30.02`. By contrast, stock-LR `B_raw_v20_minimal` destroyed preservation at `s=1.0` (`Pres=0.00`) and hit `2/8` (`s=1.5`) and `5/8` (`s=2.0`) structural failures._
+\*_At step 128, `A_baseline_joint2` climbed cleanly on `heldout` with `0/8` structural failures at every scale (`s=1.0 → 11.72`, `s=1.5 → 26.43`, `s=2.0 → 30.02`), whereas stock-LR `B_raw_v20_minimal` destroyed preservation at `s=1.0` (`Pres=0.00`) and hit `2/8` (`s=1.5`) and `5/8` (`s=2.0`) structural failures._
 
-#### Mechanistic Root Cause & Zero-Special-Cases Fix
-
+**Mechanistic Root Cause (Forensic Audit):**
 - **Zero code bugs in `RawV20Game`, `PlainNormlessCritic`, `DirectPriorAdapter`, or `engine.py`**:
-  1. **`g_loss ≈ 18.5` in B vs `3.56` in A** is purely `unified_v20_conditional_loss` `cond_ot` scaling linearly with target RMS (`ell_rms ≈ 1.0` for raw target velocity vs `≈ 0.15` for `noise_sigma=0.15` residual targets); `d_loss` remained rock-steady at `1.039` across steps `1–64`.
-  2. **Overdrive & non-medoid collapse under `lr=0.014`**: Direct `prior.sample()` injects unaveraged `N(0, I_4)` (`||z||_rms = 2.0`, `10–15×` larger than `Joint2`'s softmax-averaged `||z_routed||_rms = 0.13`) across all 224 Anima attention layers, creating `3.5–4.5×` larger per-layer residual drive at `lr=0.014` (`0.158` spectral norm/step via `unified_v20_equil` Gram-polar).
-  3. **Pure uniform base-LR scaling fixes both medoid and non-medoid particles**: In 4-block Anima-SNR CPU reproduction, scaling base `lr` uniformly to `0.1×–0.2×` stock (`stock_01x`: `0.0014/0.0021/0.00406`, `stock_02x`: `0.0028/0.0042/0.00812` — preserving raw `unified_v20`'s exact `d_lr_mult=1.5, prior_lr_mult=2.9` ratios with zero code hacks) eliminated the collapse and restored monotonic convergence (`orth_rms` `5×` lower; non-medoid particle cosine `+0.83` matching medoid).
+  - `g_loss ≈ 18.5` in `B` vs `3.56` in `A` is purely `unified_v20_conditional_loss` `cond_ot` scaling linearly with target RMS (`ell_rms ≈ 1.0` for raw target velocity vs `≈ 0.15` for `noise_sigma=0.15` residuals); `d_loss` remained rock-steady at `1.039` across steps `1–64`.
+  - Overdrive & non-medoid collapse at `lr=0.014` came from unaveraged `N(0, I_4)` direct prior vectors (`||z||_rms = 2.0`, `10–15×` larger than `Joint2`'s softmax-routed `0.13`) driving all 224 Anima attention layers at `0.158` spectral norm/step via `unified_v20_equil` Gram-polar.
+  - Pure uniform base-LR scaling (`stock_01x`: `0.0014/0.0021/0.00406`, `stock_02x`: `0.0028/0.0042/0.00812` — preserving native `d_lr_mult=1.5, prior_lr_mult=2.9` with zero code changes) eliminated collapse in 4-block CPU reproduction.
 
-#### Infrastructure & Hardware Parity Findings
+### 2. Full-Cache LR-Calibration Probe (`B_raw_v20_minimal`, 128 steps, 384 shards, `L4`)
 
-- **Use `2× L4` (`SM89`, `2.73 CU/hr` each) for Waves 1–4**: `L4` proved `3.5×` cheaper than `A100` (`9.59 CU/hr`), faster per step/render on Anima (`2.90 s/step`, `2.40 s/img` vs `4.58 s/step`, `2.99 s/img`), avoided `H100`/`G4` boot timeouts and the 1-concurrent-A100 HTTP 412 cap, and guarantees identical SM89 hardware parity + bit-identical OFF renders (enabling 100% shared OFF OpenAI judge cache hits across runs).
-- **Shared full teacher cache**: Pre-flight on A100 (SM80) vs L4 (SM89) produced distinct `teacher_cache_sha256` (`46a05a02...` vs `99a73d79...`); next `2× L4` LR-calibration probe (`B_raw_v20_minimal@stock_01x` vs `B_raw_v20_minimal@stock_02x`, `--max-train-seeds 0 --save-teacher-cache-tar`) builds the frozen 384-shard `teacher_caches/candlelit.tar.gz` once for bit-identical reuse across Waves 1–4.
+Completed on `L4` (`5.79 CU`; `12.63 CU` cumulative, `6434.96 CU` remaining, `0` leaked sessions) comparing `stock` (`0.014`) vs `stock_02x` (`0.0028`) vs `stock_01x` (`0.0014`) at step 128:
+
+| `B_raw_v20_minimal` LR Profile (`g / d / prior`) | Search Best | Cal. Heldout (`α*`) | `s=1.0` Comp | `s=1.0` `art` | `s=1.0` Pres | `Mono_scale ρ` | Struct Fails (`s ≤ 2.0`) |
+| :--- | ---: | :---: | ---: | ---: | ---: | ---: | :---: |
+| `stock` (`0.0140 / 0.0210 / 0.0406`) | `21.25` | `7.19` (`0.25`) | `0.00` | `0.281` | `0.000` | `0.247` | `2/8` (`s=1.5`), `5/8` (`s=2.0`) |
+| `stock_02x` (`0.0028 / 0.0042 / 0.00812`) | `3.75` | `1.52` (`1.00`) | `1.52` | `0.094` | `0.100` | `-0.016` | `1/8` (`s=2.0`) |
+| **`stock_01x` (`0.0014 / 0.0021 / 0.00406`)** | **`44.38`** | **`5.94`** (`0.50`) | `0.94` | **`0.031`** | **`0.412`** | **`0.646`** | **`0/8` (all scales `0.25..3.0`)** |
+
+- **LR Selection for Wave 1+**: **`stock_01x` (`g=0.0014 / d=0.0021 / prior=0.00406`)** decisively beat both `stock` and `stock_02x` at step 128 — eliminating structural failures (`0/8` across all scales), cutting `art_overcook` from `0.281 → 0.031`, lifting `Mono_scale ρ` from `0.247 → 0.646` and `s=1.0` Preservation from `0.000 → 0.412`, and holding `search` score at `44.38` (`ΔE=+0.500, Q=0.900` at `s=0.5`, while `stock_02x` collapsed from `36.88 → 3.75`). Both `stock_01x` and `stock_02x` completely eliminated non-medoid particle collapse (`p00`/`p01`).
+
+### 3. Frozen Provenance, Hardware Concurrency & Cumulative Budget
+
+- **Canonical Frozen Teacher Cache (`candlelit`)**: `/nvme/dev/hypergan/runs/anima-unified-v20-study/teacher_caches/candlelit.tar.gz` (`2.73 GiB`, `384` shards / `7680` records, `portable-model-v1` GPU-agnostic fingerprint `teacher_cache_sha256=2459d8b41e2246369fd93c5fc95a2a2c10e336e87c139189fe47fc7c218a54bf`). Reusing this frozen cache across Waves 1–4 guarantees **100% bit-identical `teacher_cache_sha256`** across `A100` and `L4` and cuts per-run setup/cache overhead from `33.0m → 2.0m`.
+- **Colab 2-GPU Concurrency Finding**: Colab enforces a 1-concurrent-VM-per-GPU-tier cap (`2× A100` and `2× L4` both return `HTTP 412 Allocation refused` on the 2nd VM), whereas heterogeneous **`A100 + L4`** runs concurrently cleanly (`A100`: `9.59 CU/hr`; `L4`: `2.73 CU/hr`, `~3.07 s/step`, `~2.45 s/img`).
+- **Cumulative Spend (Pre-Flight Complete, Wave 1 Launched)**:
+  - **Colab**: **`12.63 CU`** spent (`6434.96 CU` remaining; `0` leaked sessions).
+  - **OpenAI Decision API (`psf-budget-ledger-v1`)**: **`$0.9019 / $20.00`** spent (`1646` paid calls across 6/6 judge qualification + 4 pre-flight runs; shared L4 OFF SHA-256 caching verified `12/12` hits per subsequent L4 run).
