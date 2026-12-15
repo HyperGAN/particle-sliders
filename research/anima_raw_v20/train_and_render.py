@@ -742,6 +742,15 @@ def _build_gpu_metrics(run_id: str, milestones_metrics: dict[str, dict[str, Any]
     return doc
 
 
+def _format_step_progress(config_id: str, step: int, total_steps: int, step_ms: float, step_metrics: dict[str, Any]) -> str:
+    d_loss = step_metrics.get("d_loss", step_metrics.get("loss_d"))
+    g_loss = step_metrics.get("g_loss", step_metrics.get("loss_g"))
+    parts = [f"[{config_id}] step {step}/{total_steps} ({step_ms:.0f} ms) d_loss={d_loss} g_loss={g_loss}"]
+    if "lr_g" in step_metrics:
+        parts.append(f"lr_g={step_metrics.get('lr_g')}")
+    return " ".join(parts)
+
+
 def _prune_old_full(prev_full_path: Path | None, *, keep_all_full: bool) -> None:
     if keep_all_full or prev_full_path is None:
         return
@@ -857,8 +866,7 @@ def _run_baseline_joint2(
             append_jsonl(train_log, record)
             if owner.step % 32 == 0 or owner.step in milestones_set:
                 print(
-                    f"[{cfg.config_id}] step {owner.step}/{cfg.total_steps} ({step_ms:.0f} ms) "
-                    f"loss_d={step_metrics.get('loss_d')} loss_g={step_metrics.get('loss_g')}",
+                    _format_step_progress(cfg.config_id, owner.step, cfg.total_steps, step_ms, step_metrics),
                     flush=True,
                 )
 
@@ -986,9 +994,7 @@ def _run_raw_v20(
             append_jsonl(train_log, {"step": step, "step_ms": step_ms, **clean_step})
             if step % 32 == 0 or step in milestones_set:
                 print(
-                    f"[{cfg.config_id}] step {step}/{cfg.total_steps} ({step_ms:.0f} ms) "
-                    f"loss_d={step_metrics.get('loss_d')} loss_g={step_metrics.get('loss_g')} "
-                    f"lr_g={step_metrics.get('lr_g')}",
+                    _format_step_progress(cfg.config_id, step, cfg.total_steps, step_ms, step_metrics),
                     flush=True,
                 )
 

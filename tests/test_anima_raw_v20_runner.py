@@ -581,3 +581,13 @@ def test_render_milestone_pass_produces_valid_eval_schema_and_files(tmp_path):
 
     gpu_metrics = train_and_render._build_gpu_metrics("B_raw_v20_minimal__candlelit__seed1", {"64": m64})
     assert configs.validate_gpu_metrics(gpu_metrics) == []
+
+    # Step progress formatting uses engine.py's d_loss / g_loss keys (with fallback)
+    line = train_and_render._format_step_progress(
+        "B_raw_v20_minimal", 32, 2048, 1234.0, {"d_loss": 0.42, "g_loss": -0.17, "lr_g": 0.014}
+    )
+    assert "d_loss=0.42" in line
+    assert "g_loss=-0.17" in line
+    assert "lr_g=0.014" in line
+    assert "None" not in line
+
