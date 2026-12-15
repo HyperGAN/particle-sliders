@@ -1016,67 +1016,130 @@ def _draw_synthetic_scene(
         img.save(buf, format="PNG")
         return buf.getvalue()
 
-    # Neutral coherent anime-style portrait silhouette in a stone corridor
-    bg_r = int(min(255, max(0, 145 + warmth * 65 - menace * 95)))
-    bg_g = int(min(255, max(0, 148 + warmth * 12 - menace * 115)))
-    bg_b = int(min(255, max(0, 156 - warmth * 95 - menace * 85)))
-    img = Image.new("RGB", (size, size), (bg_r, bg_g, bg_b))
+    # Base cool-neutral daylight portrait in a stone doorway behind a wooden table.
+    # Rendered at canonical 512x512 coordinates and resized if a non-default size is requested.
+    base_size = 512
+    img = Image.new("RGB", (base_size, base_size), (158, 166, 178))
     draw = ImageDraw.Draw(img)
 
-    # Side shadow + directional warm glow when warmth > 0
-    if warmth > 0:
-        for x in range(0, size, 8):
-            frac = x / float(size)
-            shade = max(0.2, 1.0 - warmth * 0.72 * frac)
-            col = (
-                int(min(255, bg_r * shade + warmth * 45 * (1.0 - frac))),
-                int(min(255, bg_g * shade + warmth * 18 * (1.0 - frac))),
-                int(min(255, bg_b * shade)),
-            )
-            draw.rectangle([x, 0, x + 8, size], fill=col)
+    # Recessed stone corridor doorway
+    draw.rectangle([58, 42, 454, 415], fill=(138, 146, 160), outline=(92, 98, 112), width=6)
+    draw.rectangle([86, 68, 426, 415], fill=(122, 130, 144), outline=(80, 86, 100), width=4)
 
-    # Architectural doorway arch
-    arch_col = (
-        int(max(15, 95 - warmth * 45 - menace * 50)),
-        int(max(15, 95 - warmth * 55 - menace * 60)),
-        int(max(15, 102 - warmth * 72 - menace * 50)),
-    )
-    draw.rectangle([70, 60, 442, 460], outline=arch_col, width=6)
+    # Coat / collar / neck
+    draw.polygon([(160, 430), (195, 296), (361, 296), (398, 430)], fill=(64, 78, 108), outline=(28, 32, 46), width=3)
+    draw.polygon([(246, 296), (278, 345), (310, 296)], fill=(212, 214, 222), outline=(45, 48, 60), width=2)
+    draw.rectangle([258, 266, 298, 302], fill=(214, 184, 162))
 
-    # Coat / torso
-    coat_col = (
-        int(min(255, max(12, 65 + warmth * 50 - menace * 35))),
-        int(min(255, max(12, 78 + warmth * 15 - menace * 50))),
-        int(max(15, 112 - warmth * 65 - menace * 60)),
-    )
-    draw.polygon([(140, 512), (175, 295), (337, 295), (372, 512)], fill=coat_col, outline=(25, 25, 35))
-
-    # Head + face + hair
-    skin_col = (
-        int(min(255, max(90, 224 + warmth * 24 - menace * 40))),
-        int(min(255, max(80, 192 + warmth * 4 - menace * 55))),
-        int(max(60, 168 - warmth * 68 - menace * 35)),
-    )
-    draw.ellipse([196, 130, 316, 278], fill=skin_col, outline=(35, 28, 28), width=3)
-    draw.pieslice([190, 118, 322, 235], 180, 360, fill=(52, 48, 62), outline=(24, 22, 30))
-    # Eyes and mouth (menacing furrowed brow + sinister grin when menace > 0)
-    eye_col = (180, 25, 30) if menace >= 0.5 else (32, 36, 48)
-    draw.ellipse([222, 192, 240, 206], fill=eye_col)
-    draw.ellipse([272, 192, 290, 206], fill=eye_col)
+    # Head, hair, and facial features
+    draw.ellipse([216, 128, 340, 276], fill=(226, 194, 172), outline=(42, 34, 36), width=3)
+    draw.pieslice([210, 114, 346, 232], 180, 360, fill=(48, 46, 62), outline=(24, 22, 32), width=3)
+    draw.polygon([(210, 173), (226, 218), (218, 235)], fill=(48, 46, 62))
+    draw.polygon([(346, 173), (330, 218), (338, 235)], fill=(48, 46, 62))
+    eye_col = (180, 25, 30) if menace >= 0.5 else (32, 38, 52)
+    draw.ellipse([244, 192, 260, 206], fill=eye_col)
+    draw.ellipse([296, 192, 312, 206], fill=eye_col)
+    draw.line([(278, 204), (274, 226), (282, 226)], fill=(168, 134, 116), width=2)
     if menace > 0:
-        draw.line([(216, 180), (244, 191)], fill=(25, 18, 22), width=4)
-        draw.line([(296, 180), (268, 191)], fill=(25, 18, 22), width=4)
-        draw.arc([232, 228, 280, 256], 15, 165, fill=(45, 15, 18), width=4)
+        draw.line([(238, 180), (266, 191)], fill=(25, 18, 22), width=4)
+        draw.line([(318, 180), (290, 191)], fill=(25, 18, 22), width=4)
+        draw.arc([254, 230, 302, 258], 15, 165, fill=(45, 15, 18), width=4)
     else:
-        draw.line([(242, 240), (270, 240)], fill=(95, 55, 55), width=3)
+        draw.line([(262, 242), (294, 242)], fill=(118, 72, 72), width=3)
+
+    # Foreground wooden table & wax taper candle (present in both OFF and ON for exact object preservation)
+    draw.rectangle([0, 412, base_size, base_size], fill=(108, 86, 70), outline=(62, 48, 38), width=3)
+    lx, ly = 114, 316
+    draw.ellipse([86, 424, 142, 444], fill=(156, 132, 82), outline=(72, 58, 34), width=2)
+    draw.rectangle([101, 336, 127, 434], fill=(235, 228, 212), outline=(120, 112, 98), width=2)
+    draw.line([(114, 336), (114, 326)], fill=(38, 32, 28), width=3)
+
+    arr = np.asarray(img, dtype=np.float32) / 255.0
+    yy, xx = np.mgrid[0:base_size, 0:base_size].astype(np.float32)
+
+    if warmth > 0.0:
+        w = float(max(0.0, min(1.0, warmth)))
+        dx = (xx - lx) / float(base_size)
+        dy = (yy - ly) / float(base_size)
+        dist = np.sqrt(dx * dx + dy * dy)
+        radial = np.exp(-dist * (2.7 + 1.0 * w))
+
+        # 3D spherical Lambertian side-lighting across the face + horizontal falloff across room & coat
+        fx = (xx - 278.0) / 62.0
+        fy = (yy - 202.0) / 74.0
+        in_face = (fx * fx + fy * fy) <= 1.0
+        fz = np.sqrt(np.clip(1.0 - fx * fx - fy * fy, 0.0, 1.0))
+        ndotl_face = np.clip(-0.78 * fx + 0.28 * fy + 0.56 * fz, 0.0, 1.0)
+        horiz = np.clip(1.12 - 1.25 * (xx / float(base_size)), 0.0, 1.0)
+        dir_mask = np.where(in_face, 0.25 * horiz + 0.75 * ndotl_face, horiz)
+
+        ambient = 1.0 - w * 0.88
+        light_intensity = np.clip(
+            ambient + w * (1.10 * radial + 0.80 * dir_mask * (0.45 + 0.55 * radial)),
+            0.04,
+            1.45,
+        )
+
+        # Warm amber/golden illumination tint with deep shadowed falloff on the unlit right side
+        tint_r = (1.0 - w) + w * (1.26 * np.clip(light_intensity, 0.15, 1.15) + 0.06)
+        tint_g = (1.0 - w) + w * (0.74 * np.clip(light_intensity, 0.08, 1.05) + 0.03)
+        tint_b = (1.0 - w) + w * (0.30 * np.clip(light_intensity, 0.04, 0.95) + 0.01)
+
+        lit = np.empty_like(arr)
+        lit[:, :, 0] = arr[:, :, 0] * light_intensity * tint_r
+        lit[:, :, 1] = arr[:, :, 1] * light_intensity * tint_g
+        lit[:, :, 2] = arr[:, :, 2] * light_intensity * tint_b
+
+        # Soft golden candle glow halo (no harsh clipping)
+        halo_wide = np.exp(-(dist * dist) / (2.0 * (0.22 ** 2)))
+        halo_core = np.exp(-(dist * dist) / (2.0 * (0.055 ** 2)))
+        lit[:, :, 0] += w * (0.28 * halo_wide + 0.55 * halo_core)
+        lit[:, :, 1] += w * (0.14 * halo_wide + 0.36 * halo_core)
+        lit[:, :, 2] += w * (0.02 * halo_wide + 0.10 * halo_core)
+
+        img = Image.fromarray((np.clip(lit, 0.0, 1.0) * 255.0).astype(np.uint8), mode="RGB")
+        d2 = ImageDraw.Draw(img)
+        scale_f = 0.75 + 0.35 * w
+        d2.polygon(
+            [
+                (lx, ly - int(28 * scale_f)),
+                (lx - int(11 * scale_f), ly + int(4 * scale_f)),
+                (lx, ly + int(12 * scale_f)),
+                (lx + int(11 * scale_f), ly + int(4 * scale_f)),
+            ],
+            fill=(255, int(165 + 40 * w), 40),
+        )
+        d2.ellipse(
+            [
+                lx - int(5 * scale_f),
+                ly - int(10 * scale_f),
+                lx + int(5 * scale_f),
+                ly + int(8 * scale_f),
+            ],
+            fill=(255, 248, 210),
+        )
+    elif menace > 0.0:
+        m = float(max(0.0, min(1.0, menace)))
+        vign = np.clip(
+            1.0 - m * 0.65 * (((xx - 256.0) / 256.0) ** 2 + ((yy - 256.0) / 256.0) ** 2),
+            0.18,
+            1.0,
+        )
+        arr[:, :, 0] *= (1.0 - 0.35 * m) * vign
+        arr[:, :, 1] *= (1.0 - 0.48 * m) * vign
+        arr[:, :, 2] *= (1.0 - 0.40 * m) * vign
+        img = Image.fromarray((np.clip(arr, 0.0, 1.0) * 255.0).astype(np.uint8), mode="RGB")
+
+    if size != base_size:
+        img = img.resize((size, size), Image.Resampling.BILINEAR)
 
     if fried:
-        arr = np.asarray(img, dtype=np.float64)
-        noise = rng.normal(0.0, 95.0, size=arr.shape)
+        f_arr = np.asarray(img, dtype=np.float64)
+        noise = rng.normal(0.0, 95.0, size=f_arr.shape)
         # High-frequency checkerboard ringing + harsh contrast clipping
-        yy, xx = np.indices((size, size))
-        ring = (((xx + yy) % 2) * 2 - 1) * 75.0
-        fried_arr = np.clip((arr - 128.0) * 3.5 + 128.0 + noise + ring[:, :, None], 0, 255).astype(np.uint8)
+        yy_i, xx_i = np.indices((size, size))
+        ring = (((xx_i + yy_i) % 2) * 2 - 1) * 75.0
+        fried_arr = np.clip((f_arr - 128.0) * 3.5 + 128.0 + noise + ring[:, :, None], 0, 255).astype(np.uint8)
         img = Image.fromarray(fried_arr, mode="RGB")
 
     buf = BytesIO()
