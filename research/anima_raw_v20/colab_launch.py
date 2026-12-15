@@ -164,6 +164,48 @@ def normalize_gpu(gpu: str) -> str:
     return upper
 
 
+def parse_gpu_list(spec: str | Sequence[str] | None, *, allow_empty: bool = False) -> list[str]:
+    """Parse a comma-separated GPU spec or sequence into normalized GPU tier names."""
+    if spec is None:
+        if allow_empty:
+            return []
+        raise ValueError("GPU specification must not be empty")
+    tokens: list[str] = []
+    if isinstance(spec, str):
+        for part in spec.split(","):
+            cleaned = part.strip()
+            if cleaned:
+                tokens.append(normalize_gpu(cleaned))
+    else:
+        for item in spec:
+            for part in str(item).split(","):
+                cleaned = part.strip()
+                if cleaned:
+                    tokens.append(normalize_gpu(cleaned))
+    if not tokens and not allow_empty:
+        raise ValueError("GPU specification must include at least one tier")
+    return tokens
+
+
+def teacher_cache_tar_path(study_root: Path, concept: str, max_train_seeds: int | None) -> Path:
+    """Return canonical teacher-cache tarball path, isolating partial-seed caches from full caches."""
+    if max_train_seeds is None or int(max_train_seeds) <= 0:
+        filename = f"{concept}.tar.gz"
+    else:
+        filename = f"{concept}_seeds{int(max_train_seeds)}.tar.gz"
+    return Path(study_root).resolve() / "teacher_caches" / filename
+
+
+def _is_allocation_refusal(output: str) -> bool:
+    low = output.lower()
+    return (
+        "allocation refused" in low
+        or "precondition failed" in low
+        or "412 precondition" in low
+        or "unavailable" in low and "accelerator" in low
+    )
+
+
 def _is_forbidden_env_key(key: str) -> bool:
     upper = key.strip().upper()
     if upper in FORBIDDEN_ENV_EXACT:
@@ -660,6 +702,7 @@ def build_unit_run_script(
     *,
     tar_remote: str,
     cache_tar_remote_out: str | None = None,
+    effective_gpu: str | None = None,
 ) -> str:
     """Build remote bash script executing train_and_render.py and packing outputs cleanly."""
     run_id_q = shlex.quote(unit.run_id)
@@ -668,7 +711,8 @@ def build_unit_run_script(
     out_dir_q = shlex.quote(out_dir)
     model_dir = "/content/anima-turbo-v1.1"
     cache_root = "/content/teacher-caches"
-    cuda_vis = "" if unit.gpu == "cpu" else "0"
+    actual_gpu = normalize_gpu(effective_gpu) if effective_gpu is not None else unit.gpu
+    cuda_vis = "" if actual_gpu == "cpu" else "0"
     argv = unit.build_remote_argv(out_dir=out_dir, model_dir=model_dir, cache_root=cache_root)
     cmd_str = " ".join(shlex.quote(a) for a in argv)
 
@@ -796,7 +840,9 @@ class AnimaColabWorker:
         anima_sha: str,
         branch_sync: dict[str, Any],
         hypergan_pin: str,
+        fallback_gpus: Sequence[str] = (),
         boot_timeout: int = DEFAULT_BOOT_TIMEOUT,
+        boot_retry_sleep: float = 15.0,
         max_minutes: int = DEFAULT_MAX_MINUTES,
         idle_grace_minutes: int = DEFAULT_IDLE_GRACE_MINUTES,
         stall_minutes: int = DEFAULT_STALL_MINUTES,
@@ -806,7 +852,13 @@ class AnimaColabWorker:
         registry: ActiveSessionRegistry = _GLOBAL_REGISTRY,
     ) -> None:
         self.worker_name = worker_name
-        self.gpu = normalize_gpu(gpu)
+        self.requested_gpu = normalize_gpu(gpu)
+        self.gpu = self.requested_gpu
+        seen_fb: list[str] = []
+        for fb in parse_gpu_list(fallback_gpus, allow_empty=True):
+            if fb != self.requested_gpu and fb not in seen_fb:
+                seen_fb.append(fb)
+        self.fallback_gpus: tuple[str, ...] = tuple(seen_fb)
         self.session_dir = Path(session_dir).resolve()
         self.study_root = Path(study_root).resolve()
         self.repo_url = repo_url
@@ -815,6 +867,7 @@ class AnimaColabWorker:
         self.branch_sync = branch_sync
         self.hypergan_pin = hypergan_pin
         self.boot_timeout = int(boot_timeout)
+        self.boot_retry_sleep = max(0.0, float(boot_retry_sleep))
         self.max_seconds = int(max_minutes) * 60
         self.idle_grace_seconds = int(idle_grace_minutes) * 60
         self.stall_seconds = int(stall_minutes) * 60
@@ -874,24 +927,54 @@ class AnimaColabWorker:
         return rc, out
 
     def start(self) -> None:
-        spec = COLAB_GPU_SPECS[self.gpu]
-        cmd = ["new", "-s", self.worker_name]
-        if spec["colab_flag"]:
-            cmd += ["--gpu", spec["colab_flag"]]
-        self._log(f"Provisioning Colab {self.gpu} VM (boot timeout {self.boot_timeout}s)...")
-        rc = 1
-        for boot_attempt in range(1, 3):
-            rc, _ = self._colab(cmd, timeout=self.boot_timeout)
-            if rc == 0:
+        candidate_gpus = [self.requested_gpu, *self.fallback_gpus]
+        allocated_gpu: str | None = None
+        last_rc = 1
+        attempted: list[str] = []
+        for idx, tier in enumerate(candidate_gpus):
+            attempted.append(tier)
+            spec = COLAB_GPU_SPECS[tier]
+            cmd = ["new", "-s", self.worker_name]
+            if spec["colab_flag"]:
+                cmd += ["--gpu", spec["colab_flag"]]
+            self._log(f"Provisioning Colab {tier} VM (boot timeout {self.boot_timeout}s)...")
+            has_next_tier = idx + 1 < len(candidate_gpus)
+            tier_rc = 1
+            for boot_attempt in range(1, 3):
+                tier_rc, out = self._colab(cmd, timeout=self.boot_timeout, capture=True)
+                last_rc = tier_rc
+                if tier_rc == 0:
+                    allocated_gpu = tier
+                    break
+                if _is_allocation_refusal(out) and has_next_tier:
+                    self._log(
+                        f"Colab {tier} allocation refused for {self.worker_name} (rc={tier_rc}); "
+                        f"failing over immediately to {candidate_gpus[idx + 1]}..."
+                    )
+                    break
+                if boot_attempt < 2:
+                    self._log(
+                        f"colab new failed for {self.worker_name} (gpu={tier}, rc={tier_rc}); "
+                        f"retrying in {self.boot_retry_sleep:.0f}s..."
+                    )
+                    if self.boot_retry_sleep > 0:
+                        time.sleep(self.boot_retry_sleep)
+            if allocated_gpu is not None:
                 break
-            if boot_attempt < 2:
-                self._log(f"colab new failed for {self.worker_name} (gpu={self.gpu}, rc={rc}); retrying in 15s...")
-                time.sleep(15)
-        if rc != 0:
-            raise RuntimeError(f"colab new failed for {self.worker_name} (gpu={self.gpu}, rc={rc})")
+            if has_next_tier:
+                self._log(f"Falling back from {tier} to {candidate_gpus[idx + 1]} for {self.worker_name}...")
+
+        if allocated_gpu is None:
+            raise RuntimeError(
+                f"colab new failed for {self.worker_name} (attempted_gpus={attempted}, rc={last_rc})"
+            )
+        self.gpu = allocated_gpu
+        if self.gpu != self.requested_gpu:
+            self._log(f"Provisioned fallback GPU {self.gpu} (requested {self.requested_gpu}).")
         self.alive = True
         self.registry.register(self.worker_name, self.cfg)
-        time.sleep(5)
+        if self.boot_retry_sleep > 0:
+            time.sleep(min(5.0, self.boot_retry_sleep))
 
         armed = False
         for attempt in range(1, 4):
@@ -974,7 +1057,12 @@ class AnimaColabWorker:
         tar_remote = f"/content/out-{unit.run_id}.tar.gz"
         tar_local = self.session_dir / f"out-{unit.run_id}.tar.gz"
         cache_tar_remote = f"/content/teacher-cache-{unit.concept}.tar.gz" if unit.save_teacher_cache_tar else None
-        run_sh = build_unit_run_script(unit, tar_remote=tar_remote, cache_tar_remote_out=cache_tar_remote)
+        run_sh = build_unit_run_script(
+            unit,
+            tar_remote=tar_remote,
+            cache_tar_remote_out=cache_tar_remote,
+            effective_gpu=self.gpu,
+        )
 
         t0 = time.monotonic()
         ssh_timeout = max(180, min(self.max_seconds, int(unit.timeout_seconds) + 180))
@@ -997,15 +1085,24 @@ class AnimaColabWorker:
 
         saved_cache_tar: str | None = None
         if cache_tar_remote and run_rc == 0:
-            cache_dest = self.study_root / "teacher_caches" / f"{unit.concept}.tar.gz"
+            cache_dest = teacher_cache_tar_path(self.study_root, unit.concept, unit.max_train_seeds)
             cache_dest.parent.mkdir(parents=True, exist_ok=True)
-            c_rc, _ = self._colab_with_transport_retry(
-                ["download", "-s", self.worker_name, cache_tar_remote, str(cache_dest)],
-                timeout=600,
-                label=f"Teacher cache download ({unit.concept})",
-            )
-            if c_rc == 0 and cache_dest.is_file():
-                saved_cache_tar = str(cache_dest)
+            tmp_cache = cache_dest.parent / f".{cache_dest.name}.{self.worker_name}.{os.getpid()}.tmp"
+            try:
+                c_rc, _ = self._colab_with_transport_retry(
+                    ["download", "-s", self.worker_name, cache_tar_remote, str(tmp_cache)],
+                    timeout=600,
+                    label=f"Teacher cache download ({unit.concept})",
+                )
+                if c_rc == 0 and tmp_cache.is_file():
+                    os.replace(tmp_cache, cache_dest)
+                    saved_cache_tar = str(cache_dest)
+            finally:
+                if tmp_cache.exists():
+                    try:
+                        tmp_cache.unlink()
+                    except OSError:
+                        pass
 
         self._log(
             f"Run {unit.run_id} finished in {elapsed:.1f}s "
@@ -1017,6 +1114,7 @@ class AnimaColabWorker:
             "concept": unit.concept,
             "worker": self.worker_name,
             "gpu": self.gpu,
+            "requested_gpu": self.requested_gpu,
             "run_rc": run_rc,
             "download_rc": dl_rc,
             "tarball": str(tar_local) if tar_local.is_file() else None,
@@ -1042,15 +1140,17 @@ class AnimaColabWorker:
 
 def plan_worker_pool(units: list[AnimaWorkUnit], *, workers: int, run_tag: str) -> list[tuple[str, str]]:
     counts_by_gpu: dict[str, int] = {}
+    gpu_order: list[str] = []
     for u in units:
+        if u.gpu not in counts_by_gpu:
+            gpu_order.append(u.gpu)
         counts_by_gpu[u.gpu] = counts_by_gpu.get(u.gpu, 0) + 1
     worker_plan: list[tuple[str, str]] = []
     total_needed = min(max(1, int(workers)), len(units))
-    gpu_keys = sorted(counts_by_gpu)
     idx = 0
     while len(worker_plan) < total_needed:
         added = False
-        for gpu in gpu_keys:
+        for gpu in gpu_order:
             if len(worker_plan) >= total_needed:
                 break
             already = sum(1 for _, g in worker_plan if g == gpu)
@@ -1084,8 +1184,10 @@ def execute_launch(
     *,
     study_root: str | Path | None = None,
     workers: int = DEFAULT_WORKERS,
+    fallback_gpus: Sequence[str] = (),
     stagger_seconds: float = DEFAULT_STAGGER_SECONDS,
     boot_timeout: int = DEFAULT_BOOT_TIMEOUT,
+    boot_retry_sleep: float = 15.0,
     max_minutes: int = DEFAULT_MAX_MINUTES,
     idle_grace_minutes: int = DEFAULT_IDLE_GRACE_MINUTES,
     stall_minutes: int = DEFAULT_STALL_MINUTES,
@@ -1103,6 +1205,7 @@ def execute_launch(
     if not units:
         return {"status": "no_units", "dry_run": bool(dry_run), "units_executed": 0, "results": []}
 
+    normalized_fallbacks = parse_gpu_list(fallback_gpus, allow_empty=True)
     launch_stamp = run_id_stamp()
     session_dir = resolved_study_root / "colab_sessions" / f"launch-{launch_stamp}"
     run_tag = launch_stamp[-6:]
@@ -1136,10 +1239,12 @@ def execute_launch(
             "anima_repo_url": anima_repo_url,
             "anima_sha": anima_sha,
             "hypergan_pin": hypergan_pin,
+            "fallback_gpus": normalized_fallbacks,
             "workers": [
                 {
                     "worker_name": name,
                     "gpu": gpu,
+                    "fallback_gpus": [fb for fb in normalized_fallbacks if fb != gpu],
                     "config_path": str(session_dir / f"{name}.colab.json"),
                     "cu_per_hr": COLAB_GPU_SPECS[gpu]["cu_per_hr"],
                     "vram_mb": COLAB_GPU_SPECS[gpu]["vram_mb"],
@@ -1172,12 +1277,38 @@ def execute_launch(
     branch_sync = prepare_branch_bundle(root, session_dir)
 
     by_gpu: dict[str, stdlib_queue.Queue[AnimaWorkUnit]] = {}
+    gpu_queue_order: list[str] = []
     for u in units:
-        by_gpu.setdefault(u.gpu, stdlib_queue.Queue()).put(u)
+        if u.gpu not in by_gpu:
+            by_gpu[u.gpu] = stdlib_queue.Queue()
+            gpu_queue_order.append(u.gpu)
+        by_gpu[u.gpu].put(u)
 
     lock = threading.Lock()
     results: list[dict[str, Any]] = []
     worker_errors: list[dict[str, str]] = []
+    actual_workers: list[tuple[str, str]] = []
+
+    def _next_unit(primary_gpu: str, actual_gpu: str) -> tuple[stdlib_queue.Queue[AnimaWorkUnit], AnimaWorkUnit] | None:
+        # 1. Prefer units assigned to this worker's requested tier.
+        primary_q = by_gpu.get(primary_gpu)
+        if primary_q is not None:
+            try:
+                return primary_q, primary_q.get_nowait()
+            except stdlib_queue.Empty:
+                pass
+        # 2. If running on CUDA, steal remaining non-CPU units from any peer queue so
+        #    a surviving worker or heterogeneous pair never leaves units stranded.
+        if actual_gpu != "cpu":
+            for q_gpu in gpu_queue_order:
+                if q_gpu == primary_gpu or q_gpu == "cpu":
+                    continue
+                peer_q = by_gpu[q_gpu]
+                try:
+                    return peer_q, peer_q.get_nowait()
+                except stdlib_queue.Empty:
+                    continue
+        return None
 
     def _worker_loop(slot_idx: int, worker_name: str, gpu: str) -> None:
         if slot_idx > 0 and stagger_seconds > 0:
@@ -1185,6 +1316,7 @@ def execute_launch(
         worker = AnimaColabWorker(
             worker_name=worker_name,
             gpu=gpu,
+            fallback_gpus=normalized_fallbacks,
             session_dir=session_dir,
             study_root=resolved_study_root,
             repo_url=repo_url,
@@ -1193,13 +1325,13 @@ def execute_launch(
             branch_sync=branch_sync,
             hypergan_pin=hypergan_pin,
             boot_timeout=boot_timeout,
+            boot_retry_sleep=boot_retry_sleep,
             max_minutes=max_minutes,
             idle_grace_minutes=idle_grace_minutes,
             stall_minutes=stall_minutes,
             runner_fn=runner_fn,
             registry=registry,
         )
-        q = by_gpu[gpu]
         try:
             try:
                 worker.start()
@@ -1208,18 +1340,25 @@ def execute_launch(
                     worker_errors.append({"worker": worker_name, "gpu": gpu, "stage": "start", "error": str(err)})
                 worker._log(f"Worker startup failed: {err}")
                 return
+            with lock:
+                actual_workers.append((worker_name, worker.gpu))
             while True:
-                try:
-                    unit = q.get_nowait()
-                except stdlib_queue.Empty:
+                item = _next_unit(gpu, worker.gpu)
+                if item is None:
                     break
+                q, unit = item
                 try:
                     res = worker.run_unit(unit)
                     with lock:
                         results.append(res)
                 except (RuntimeError, OSError, ValueError, tarfile.TarError, json.JSONDecodeError) as err:
                     with lock:
-                        worker_errors.append({"worker": worker_name, "gpu": gpu, "stage": f"unit:{unit.run_id}", "error": str(err)})
+                        worker_errors.append({
+                            "worker": worker_name,
+                            "gpu": worker.gpu,
+                            "stage": f"unit:{unit.run_id}",
+                            "error": str(err),
+                        })
                     worker._log(f"Unit {unit.run_id} failed: {err}")
                 finally:
                     q.task_done()
@@ -1242,7 +1381,9 @@ def execute_launch(
         "session_dir": str(session_dir),
         "branch_sync": branch_sync,
         "anima_sha": anima_sha,
-        "workers_used": worker_plan,
+        "workers_planned": worker_plan,
+        "workers_used": actual_workers or worker_plan,
+        "fallback_gpus": normalized_fallbacks,
         "units_executed": len(results),
         "worker_errors": worker_errors,
         "results": results,
@@ -1438,7 +1579,7 @@ def build_units_from_args(args: argparse.Namespace) -> list[AnimaWorkUnit]:
         raise ValueError("Specify --configs <id...> or --wave <1..4>")
 
     concept_spec = get_concept_spec(args.concept)
-    gpu = normalize_gpu(args.gpu)
+    gpu_list = parse_gpu_list(args.gpu)
     max_minutes = args.max_minutes
     if max_minutes is None:
         max_minutes = PREFLIGHT_MAX_MINUTES if args.preflight else DEFAULT_MAX_MINUTES
@@ -1447,7 +1588,8 @@ def build_units_from_args(args: argparse.Namespace) -> list[AnimaWorkUnit]:
         raise ValueError("--resume-full can only be used when launching a single config")
 
     units: list[AnimaWorkUnit] = []
-    for cid in config_ids:
+    for idx, cid in enumerate(config_ids):
+        unit_gpu = gpu_list[idx % len(gpu_list)]
         cfg = get_experiment_config(
             cid,
             lr_profile=args.lr_profile,
@@ -1477,7 +1619,7 @@ def build_units_from_args(args: argparse.Namespace) -> list[AnimaWorkUnit]:
                 run_id=run_id,
                 config=cfg,
                 concept=concept_spec.concept,
-                gpu=gpu,
+                gpu=unit_gpu,
                 timeout_seconds=max(300, int(max_minutes) * 60 - 180),
                 max_train_seeds=None if (max_train_seeds is not None and max_train_seeds <= 0) else max_train_seeds,
                 skip_negative_diag=bool(args.skip_negative_diag),
@@ -1528,7 +1670,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_run.add_argument("--teacher-cache-tar", type=Path, default=None)
     p_run.add_argument("--save-teacher-cache-tar", action="store_true")
     p_run.add_argument("--resume-full", type=Path, default=None)
-    p_run.add_argument("--gpu", default=DEFAULT_GPU, help="Colab GPU tier (default: A100; also L4, G4, H100, T4, cpu)")
+    p_run.add_argument(
+        "--gpu",
+        default=DEFAULT_GPU,
+        help="Colab GPU tier or comma-separated per-worker list (default: A100; e.g. A100,H100 or A100,G4 or L4)",
+    )
+    p_run.add_argument(
+        "--fallback-gpu",
+        default="",
+        help="Comma-separated fallback GPU tiers if allocation is refused (e.g. H100,G4,L4)",
+    )
     p_run.add_argument("--workers", type=int, default=DEFAULT_WORKERS, help="Parallel Colab workers (default: 2)")
     p_run.add_argument("--stagger-seconds", type=float, default=DEFAULT_STAGGER_SECONDS)
     p_run.add_argument("--boot-timeout", type=int, default=DEFAULT_BOOT_TIMEOUT)
@@ -1571,6 +1722,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             units,
             study_root=args.study_root,
             workers=args.workers,
+            fallback_gpus=parse_gpu_list(args.fallback_gpu, allow_empty=True),
             stagger_seconds=args.stagger_seconds,
             boot_timeout=args.boot_timeout,
             max_minutes=max_minutes,

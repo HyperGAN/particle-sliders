@@ -609,3 +609,41 @@ def test_bf16_frozen_backbone_with_fp32_direct_prior_adapter():
     finally:
         adapter.close()
 
+
+def test_raw_v20_game_is_exported_by_core_build_strict_boundary():
+    import ast
+    import importlib.util
+    from pathlib import Path
+    from setuptools import Distribution
+
+    core_root = Path(__file__).resolve().parents[1] / "packages" / "particle-sliders-core"
+    spec = importlib.util.spec_from_file_location("_core_build_test", core_root / "_core_build.py")
+    assert spec is not None and spec.loader is not None
+    core_build = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(core_build)
+
+    assert "raw_v20_game" in core_build.CORE_MODULES
+
+    # Exercise the actual CoreBuildPy strict package-module filter used by PEP 660 editable installs.
+    dist = Distribution({
+        "name": "particle-sliders-core",
+        "packages": ["particle_sliders"],
+        "script_name": str(core_root / "setup.py"),
+    })
+    cmd = core_build.CoreBuildPy(dist)
+    cmd.finalize_options()
+    found = cmd.find_package_modules("particle_sliders", str(core_root / "src" / "particle_sliders"))
+    exported_names = {mod_name for _pkg, mod_name, _file in found}
+    assert "raw_v20_game" in exported_names
+    assert "engine" in exported_names
+    assert "joint2_game" in exported_names
+
+    # Verify every relative import inside raw_v20_game.py resolves to a packaged CORE_MODULES entry.
+    src_dir = core_root / "src" / "particle_sliders"
+    tree = ast.parse((src_dir / "raw_v20_game.py").read_text(encoding="utf-8"), "raw_v20_game.py")
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom) and node.level == 1 and node.module:
+            top = node.module.split(".")[0]
+            assert top in core_build.CORE_MODULES, f"raw_v20_game.py:{node.lineno} imports unpackaged module {top!r}"
+
+

@@ -591,3 +591,110 @@ def test_render_milestone_pass_produces_valid_eval_schema_and_files(tmp_path):
     assert "lr_g=0.014" in line
     assert "None" not in line
 
+
+def test_colab_per_worker_gpu_list_fallback_and_atomic_teacher_cache(tmp_path):
+    # 1. Per-worker --gpu list preserves order and round-robins across units
+    parser = colab_launch.build_parser()
+    args = parser.parse_args([
+        "--study-root", str(tmp_path / "study"),
+        "--allow-low-space",
+        "run",
+        "--wave", "1",
+        "--concept", "candlelit",
+        "--gpu", "A100,H100",
+        "--fallback-gpu", "G4,L4",
+        "--workers", "2",
+        "--dry-run",
+    ])
+    units = colab_launch.build_units_from_args(args)
+    assert [u.gpu for u in units] == ["A100", "H100"]
+
+    plan = colab_launch.execute_launch(
+        colab_launch.REPO_ROOT,
+        units,
+        study_root=tmp_path / "study",
+        workers=2,
+        fallback_gpus=colab_launch.parse_gpu_list(args.fallback_gpu, allow_empty=True),
+        dry_run=True,
+        allow_low_space=True,
+    )
+    assert [w["gpu"] for w in plan["workers"]] == ["A100", "H100"]
+    assert plan["fallback_gpus"] == ["G4", "L4"]
+    assert plan["workers"][0]["fallback_gpus"] == ["G4", "L4"]
+
+    # 2. Automatic fallback on 412 allocation refusal + atomic teacher-cache download
+    a100_claimed = False
+    download_targets: list[Path] = []
+
+    def fake_runner(cmd, *, timeout_seconds, stdin_text=None, env=None, log_file=None, capture=False, **kwargs):
+        nonlocal a100_claimed
+        if len(cmd) >= 4 and cmd[0] == "colab" and cmd[3] == "new":
+            gpu_idx = cmd.index("--gpu") + 1
+            tier = cmd[gpu_idx]
+            if tier == "A100":
+                if not a100_claimed:
+                    a100_claimed = True
+                    return 0, "READY A100"
+                return 1, "[colab] Allocation refused (precondition failed)"
+            if tier == "H100":
+                return 0, "READY H100"
+            return 1, "unexpected tier"
+        if "download" in cmd:
+            local_tar = Path(cmd[-1])
+            download_targets.append(local_tar)
+            local_tar.parent.mkdir(parents=True, exist_ok=True)
+            with tarfile.open(local_tar, "w:gz") as tf:
+                payload = b'{"schema": "anima-raw-v20-run-meta-v1"}\n'
+                info = tarfile.TarInfo("run_meta.json")
+                info.size = len(payload)
+                tf.addfile(info, io.BytesIO(payload))
+        return 0, "ok"
+
+    cfg_a = configs.get_experiment_config("A_baseline_joint2", preflight=True)
+    cfg_b = configs.get_experiment_config("B_raw_v20_minimal", preflight=True)
+    live_units = [
+        colab_launch.AnimaWorkUnit(
+            run_id="A_fb_run", config=cfg_a, concept="candlelit", gpu="A100",
+            max_train_seeds=4, save_teacher_cache_tar=True,
+        ),
+        colab_launch.AnimaWorkUnit(
+            run_id="B_fb_run", config=cfg_b, concept="candlelit", gpu="A100",
+            max_train_seeds=None, save_teacher_cache_tar=True,
+        ),
+    ]
+    registry = colab_launch.ActiveSessionRegistry()
+    summary = colab_launch.execute_launch(
+        colab_launch.REPO_ROOT,
+        live_units,
+        study_root=tmp_path / "study_live",
+        workers=2,
+        fallback_gpus=["H100", "G4", "L4"],
+        stagger_seconds=0.0,
+        boot_retry_sleep=0.0,
+        max_minutes=25,
+        dry_run=False,
+        allow_low_space=True,
+        runner_fn=fake_runner,
+        registry=registry,
+    )
+    assert summary["units_executed"] == 2
+    assert summary["worker_errors"] == []
+    assert registry.sessions == {}
+
+    actual_gpus = sorted(r["gpu"] for r in summary["results"])
+    assert actual_gpus == ["A100", "H100"]
+    assert all(r["requested_gpu"] == "A100" for r in summary["results"])
+
+    # Verify atomic teacher-cache naming & zero leftover temp files
+    cache_dir = (tmp_path / "study_live" / "teacher_caches").resolve()
+    assert (cache_dir / "candlelit_seeds4.tar.gz").is_file()
+    assert (cache_dir / "candlelit.tar.gz").is_file()
+    leftover_tmps = list(cache_dir.glob("*.tmp"))
+    assert leftover_tmps == []
+    # Verify downloads wrote to worker-unique .tmp paths before atomic os.replace()
+    cache_dl_targets = [p for p in download_targets if p.parent == cache_dir]
+    assert len(cache_dl_targets) == 2
+    assert all(p.name.endswith(".tmp") for p in cache_dl_targets)
+    assert len({p.name for p in cache_dl_targets}) == 2
+
+
