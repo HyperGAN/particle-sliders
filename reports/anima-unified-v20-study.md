@@ -1,6 +1,6 @@
 # Anima Raw ParticleGAN `unified_v20` Slider Study — Living Report
 
-**Last Updated:** 2026-12-15T11:43:10Z  
+**Last Updated:** 2026-12-15T14:27:27Z  
 **Base Branch:** `origin/develop` (`particlegan==0.18.1`, `unified_v20`, RAW weights, `ema_decay=None`)  
 **Base Model & Sampler:** `circlestone-labs/Anima:turbo-v1.1`, `512×512`, Euler 10 steps, CFG 1.0, shift 3.0  
 **Checkpoints Evaluated:** `t ∈ {64, 128, 256, 448, 768, 1024, 1536, 2048}` (4.5× overtraining, constant LR)
@@ -9,13 +9,10 @@
 
 ## 1. Live Status & Executive Findings
 
-- **Campaign Progress:** `0` completed evaluation receipt(s) (`0/9` planned primary configs completed).
-- **OpenAI Decision API Budget (`psf-budget-ledger-v1`):** `$1.3581` spent / `$20.00` hard cap (`2478` paid calls).
-- **Current Leader:** _Pending first completed run (Wave 1: `A_baseline_joint2` vs `B_raw_v20_minimal`)._
-- **Overtraining Monotonicity Verdict:** _Pending evaluation._
-
-> [!NOTE]
-> This report is compiled deterministically from `reports/anima-unified-v20-study/runs/*.json` via `research/anima_raw_v20/update_report.py`. Raw full-resolution PNGs, checkpoints (`.safetensors`), and OpenAI call receipts stay off-git under `/nvme/dev/hypergan/runs/anima-unified-v20-study/` and are referenced by SHA-256.
+- **Campaign Progress:** `1` completed evaluation receipt(s) (`1/9` planned primary configs completed).
+- **OpenAI Decision API Budget (`psf-budget-ledger-v1`):** `$1.9460` spent / `$20.00` hard cap (`3550` paid calls).
+- **Current Leader (by final overtrained calibrated Composite):** `B_raw_v20_minimal` on `candlelit` — Peak `12.0` (`@t=1536`), Final `2.2` (`@t=2048`), `R_overtrain=0.18`, `Mono_step τ=-0.07`, `MaxDD=9.8`.
+- **Overtraining Monotonicity Verdict:** Overtraining degradation / collapse detected.
 
 ---
 
@@ -56,7 +53,7 @@ Before launching 2048-step Waves 1–4, we ran 6 fast 128-step pre-flight probes
 | Wave | Config ID | Concept | Status | Formulation / Knobs | Prior | Teacher Cache SHA | GPU | Wall (min) | Purpose |
 | :---: | :--- | :--- | :---: | :--- | :--- | :--- | :--- | ---: | :--- |
 | 1 | `A_baseline_joint2` | `candlelit` | queued | Joint2Game (softmax router, sigma=0.15, 20-iter SN antisym critic) | Table [256, 4] (dense softmax) | — | — | — | Current origin/develop Anima baseline |
-| 1 | `B_raw_v20_minimal` | `candlelit` | queued | RawV20Game (zero special cases, plain norm-less critic, sigma=0) | particles, N=256, z=4, sigma_rel=0.0 | — | — | — | Simplest zero-special-cases raw unified_v20 baseline |
+| 1 | `B_raw_v20_minimal` | `candlelit` | **completed** | RawV20Game (zero special cases, plain norm-less critic, sigma=0) | particles, N=256, z=4, sigma_rel=0.0 | `2459d8b41e22` | NVIDIA L4 | 136.7 | Simplest zero-special-cases raw unified_v20 baseline |
 | 2 | `C_raw_v20_N2048` | `candlelit` | queued | RawV20Game (plain norm-less critic) | particles, N=2048, z=4, sigma_rel=0.0 | — | — | — | Knob 1: 8x more particles (sparse row updates) |
 | 2 | `D_raw_v20_mog` | `candlelit` | queued | RawV20Game (plain norm-less critic) | mog, N=400, z=4, sigma_rel=0.025 | — | — | — | Knob 2: native ParticleGAN MoG prior |
 | 3 | `E_raw_v20_z32` | `candlelit` | queued | RawV20Game (plain norm-less critic) | particles, N=256, z=32, sigma_rel=0.0 | — | — | — | Knob 3: 8x larger latent z_dim |
@@ -73,23 +70,56 @@ Before launching 2048-step Waves 1–4, we ran 6 fast 128-step pre-flight probes
 
 ### 3.1 Calibrated Operating Point (`α*` Frozen From `search`)
 
-_No completed evaluation runs yet. Leaderboard rows will populate automatically as runs finish._
+| Config | Concept | Peak (`@t`) | `@448` | `@2048` | `R_over` | `MaxDD` | `Mono_step τ` | `T_80` | `AULC` | `Mono_scale ρ` | `ΔE` | `1-Art` | `Preserv` | `Pass%` | `α* (448/final)` | `α* drift` |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | ---: |
+| `B_raw_v20_minimal` | `candlelit` | 12.0 (`1536`) | 11.2 | 2.2 | 0.18 | 9.8 | -0.07 | 448 | 8.5 | 0.79 | 0.16 | 0.94 | 0.25 | 100% | 1.00 / 0.75 | 4.00 |
 
 ### 3.2 Fixed Unit Scale (`s = 1.0`)
 
-_No completed evaluation runs yet. Leaderboard rows will populate automatically as runs finish._
+| Config | Concept | Peak (`@t`) | `@448` | `@2048` | `R_over` | `MaxDD` | `Mono_step τ` | `T_80` | `AULC` | `Mono_scale ρ` | `ΔE` | `1-Art` | `Preserv` | `Pass%` | `α* (448/final)` | `α* drift` |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | ---: |
+| `B_raw_v20_minimal` | `candlelit` | 11.2 (`448`) | 11.2 | 0.0 | 0.00 | 11.2 | -0.57 | 128 | 6.7 | 0.79 | 0.41 | 0.97 | 0.00 | 100% | 1.00 / 0.75 | 4.00 |
 
 ---
 
 ## 4. Trajectory & Overtraining Plots
 
-_Plots (`trajectory_composite.png`, `trajectory_components.png`, `scale_monotonicity.png`, `pareto_effect_quality.png`) will appear here automatically after the first evaluated run._
+### Training Trajectory & Overtraining Monotonicity (Composite vs Steps)
+
+![Training Trajectory & Overtraining Monotonicity (Composite vs Steps)](anima-unified-v20-study/assets/plots/trajectory_composite.png)
+
+### Decomposed Trajectory Signals (ΔE, Cleanliness 1-Artifact, Preservation)
+
+![Decomposed Trajectory Signals (ΔE, Cleanliness 1-Artifact, Preservation)](anima-unified-v20-study/assets/plots/trajectory_components.png)
+
+### Scale-Sweep Monotonicity (t=448 & Overtrained Final)
+
+![Scale-Sweep Monotonicity (t=448 & Overtrained Final)](anima-unified-v20-study/assets/plots/scale_monotonicity.png)
+
+### Effect vs Quality Frontier & Overtraining Drift
+
+![Effect vs Quality Frontier & Overtraining Drift](anima-unified-v20-study/assets/plots/pareto_effect_quality.png)
+
 
 ---
 
 ## 5. Per-Checkpoint Detailed Trajectory Tables & Tier J0 Diagnostics
 
-_Per-checkpoint trajectory breakdowns will populate once runs are evaluated._
+<details><summary><code>B_raw_v20_minimal</code> (candlelit, seed 1) — 8 checkpoints</summary>
+
+| Step | `α*` | Calib Comp | `s=1.0` Comp | `ΔE (α*)` | `1-Art` | `Preserv` | `Pass%` | `Mono_scale ρ` | `J0 EdgeCorr` | `J0 ΔClip` | `J0 HF_ratio` | `Vel RMS` | `Vel Cos` | `Part L1` | `Neg ΔE (-1)` |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 64 | 1.50 | 8.1 | 2.8 | 0.06 | 0.94 | 0.86 | 100% | 0.31 | -0.45 | 0.045 | 0.98 | 0.135 | 0.202 | 0.025 | 0.00 |
+| 128 | 0.25 | 8.9 | 10.3 | 0.09 | 0.94 | 0.89 | 100% | 0.60 | -0.35 | -0.012 | 0.95 | 0.191 | 0.157 | 0.034 | -0.19 |
+| 256 | 1.00 | 9.2 | 9.2 | 0.38 | 0.91 | 0.42 | 100% | 0.85 | -0.47 | -0.027 | 0.69 | 0.205 | 0.147 | 0.041 | -0.12 |
+| 448 | 1.00 | 11.2 | 11.2 | 0.31 | 0.97 | 0.29 | 100% | 0.80 | -0.40 | -0.029 | 0.66 | 0.200 | 0.130 | 0.041 | 0.00 |
+| 768 | 1.00 | 5.3 | 5.3 | 0.44 | 0.94 | 0.20 | 100% | 0.71 | -0.40 | -0.030 | 0.60 | 0.224 | 0.130 | 0.046 | -0.19 |
+| 1024 | 0.25 | 5.5 | 1.9 | 0.09 | 0.91 | 0.89 | 100% | 0.71 | -0.39 | -0.017 | 0.87 | 0.243 | 0.103 | 0.049 | -0.06 |
+| 1536 | 0.50 | 12.0 | 1.2 | 0.16 | 1.00 | 0.76 | 100% | 0.72 | -0.35 | -0.032 | 0.69 | 0.259 | 0.064 | 0.069 | -0.12 |
+| 2048 | 0.75 | 2.2 | 0.0 | 0.16 | 0.94 | 0.25 | 100% | 0.79 | -0.40 | -0.030 | 0.53 | 0.267 | 0.052 | 0.092 | -0.19 |
+
+</details>
+
 
 ---
 
@@ -101,10 +131,25 @@ _Tier J2 confirmatory `gpt-4.1` order-swapped pairwise and 256×256 native tile 
 
 ## 7. Visual Sample Grids (Compact 256px JPEG Contact Sheets)
 
-_Compact 256px JPEG contact sheets (<120 KB each) for overtraining filmstrips, scale sweeps, and head-to-head comparisons will populate once Colab renders are downloaded._
+### Per-Config Overtraining Filmstrips
+
+**`B_raw_v20_minimal` (candlelit)**
+
+![Overtraining B_raw_v20_minimal](anima-unified-v20-study/assets/grids/grid_B_raw_v20_minimal_candlelit_overtrain.jpg)
+
+### Scale-Sweep Grids
+
+**`B_raw_v20_minimal` (candlelit, step 448)**
+
+![Scale sweep B_raw_v20_minimal step 448](anima-unified-v20-study/assets/grids/grid_B_raw_v20_minimal_candlelit_scales_s448.jpg)
+
+**`B_raw_v20_minimal` (candlelit, step 2048)**
+
+![Scale sweep B_raw_v20_minimal step 2048](anima-unified-v20-study/assets/grids/grid_B_raw_v20_minimal_candlelit_scales_s2048.jpg)
+
 
 ---
 
 ## 8. Run Log & Observations
 
-- _Initialized living report scaffold. Ready for pre-flight sanity probe and Wave 1 (`A_baseline_joint2`, `B_raw_v20_minimal`)._
+- **2026-12-15T14:27:07Z** | `B_raw_v20_minimal__candlelit__seed1__lr-tuned` (`B_raw_v20_minimal` / `candlelit`) | Peak `12.0` (`@t=1536`), Final `2.2` (`@t=2048`), `R_overtrain=0.18`, `Mono_step τ=-0.07`, `MaxDD=9.8`, API `$0.5879`.
