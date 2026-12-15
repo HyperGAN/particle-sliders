@@ -1,6 +1,6 @@
 # Anima Raw ParticleGAN `unified_v20` Slider Study — Living Report
 
-**Last Updated:** 2026-12-15T19:43:29Z  
+**Last Updated:** 2026-12-15T20:53:11Z  
 **Base Branch:** `origin/develop` (`particlegan==0.18.1`, `unified_v20`, RAW weights, `ema_decay=None`)  
 **Base Model & Sampler:** `circlestone-labs/Anima:turbo-v1.1`, `512×512`, Euler 10 steps, CFG 1.0, shift 3.0  
 **Checkpoints Evaluated:** `t ∈ {64, 128, 256, 448, 768, 1024, 1536, 2048}` (4.5× overtraining, constant LR)
@@ -9,10 +9,10 @@
 
 ## 1. Live Status & Executive Findings
 
-- **Campaign Progress:** `5` completed evaluation receipt(s) (`5/9` planned primary configs completed).
-- **OpenAI Decision API Budget (`psf-budget-ledger-v1`):** `$4.3213` spent / `$20.00` hard cap (`7882` paid calls).
-- **Current Leader (by final overtrained calibrated Composite):** `A_baseline_joint2` on `candlelit` — Peak `29.5` (`@t=256`), Final `13.6` (`@t=2048`), `R_overtrain=0.46`, `Mono_step τ=0.00`, `MaxDD=15.9`.
-- **Overtraining Monotonicity Verdict:** Overtraining degradation / collapse detected.
+- **Campaign Progress:** `6` completed evaluation receipt(s) (`6/9` planned primary configs completed).
+- **OpenAI Decision API Budget (`psf-budget-ledger-v1`):** `$4.9267` spent / `$20.00` hard cap (`8986` paid calls).
+- **Current Leader (by final overtrained calibrated Composite):** `E_raw_v20_z32` on `candlelit` — Peak `20.8` (`@t=2048`), Final `20.8` (`@t=2048`), `R_overtrain=1.00`, `Mono_step τ=0.47`, `MaxDD=7.5`.
+- **Overtraining Monotonicity Verdict:** Mild post-peak decay under overtraining.
 
 ---
 
@@ -96,6 +96,22 @@ Line-by-line audit of upstream `ParticleGAN 0.18.1` (`e66de964`) against `packag
 
 ![Forensic Proof: Universal Bipolar U1 Mode and Medoid Sign-Flip at Step 2048](anima-unified-v20-study/assets/grids/grid_forensic_u1_bipolar_s2048.jpg)
 
+### Wave 3 Forensic Finding: `z = 32` Breaks 1D Bipolar Collapse (and Reveals 32-D Shell / `[h, z]` Scaling)
+
+Read-only SVD + particle-cloud audit of Wave 3 `E_raw_v20_z32` (`particles, N=256, z=32`) and `F_raw_v20_mog_z32` (`mog, N=400, z=32`) vs Wave 1–2 `z = 4` runs (`B`, `C`, `D`) at step 2048:
+
+- **`z = 32` decisively shattered the 1D bipolar `SHARP ↔ DRYWALL` collapse** — even though both `E` and `F` still hit the identical `step_scale = 0.15` lock (`step 195–196`, `90.5%` of steps, `cond_ema = 0.00259 / 0.00333`):
+  - **Latent-cloud `v(z)` effective rank jumped `4–5.5×`**: `eff_rank(v(z))` rose from `2.66 (B) / 2.20 (C) / 1.85 (D)` → **`10.01 (E) / 10.21 (F)`** (out of 16 bottleneck dims), while `PC1` variance dropped from **`69.8% / 78.7% / 85.7%` → `24.4% (E) / 26.4% (F)`**.
+  - **`UP.weight` `U1` inverted from bipolar texture-gain to common lighting mode**: `s1/s2` flattened to `1.18 (E) / 1.23 (F)` (vs `1.24–1.75` in `z=4`), `U1` became orthogonal to `B/C/D`'s `SHARP ↔ DRYWALL` axis (`|cos(U1, ax_sharp)| = 0.008 [E] / 0.051 [F]` vs `0.754–0.876` in `z=4`), and full-cloud `SHARP ↔ DRYWALL` spread `std(proj_sharp)` collapsed **`3.3–5.5×`** (`0.133–0.220` → **`0.040`** in both `E` and `F`).
+  - **Zero drywall washout and zero deep-fry across all sampled particles (`medoid`, `p00`, `p01`, `p02`)**: With 32 isotropic `z` inputs, `cond_ot`'s off-diagonal `-0.5·w_imq·psi_xx` repulsion distributes across `~10` orthogonal bottleneck directions instead of funneling into Anima's 1D texture-gain mode (`F` heldout `hf_lap`: `med=0.79, p00=0.96, p01=1.10, p02=0.68`; `E`: `0.58, 0.57, 0.58, 0.70` with intact illuminated bricks and dark chiaroscuro corridor; `F` `p01` produces clean golden candlelit diversity at `hf_lap = 1.10`).
+- **Why `z = 32` medoid diluted `ΔE` (`vel_gain = 0.288` in `F` vs `0.377` in `D_mog4`) — three compounding 32-D geometry effects**:
+  1. **`7.3×` `z`-over-`h` input-energy swamp in `SharedDirectMLP([h, z])`**: Widening `net.0` (`in_dim = 20 → 48`) shrank Kaiming `||w0h||` (`10.3 → 6.62`) while 32 unit-std `z` dims raised `E[||W0z·z||^2]` `3.3×`, pushing `z/h` pre-activation energy from **`0.79–0.92×` (`z = 4`) → `7.20× (E) / 7.32× (F)`** and nearly halving content-conditioned variation `h_var@med` (`h/const = 0.39–0.45 → 0.26–0.27`).
+  2. **32-D Gaussian shell concentration & off-shell Euclidean medoid shrinkage**: Training particles concentrate on the thin shell `||z|| ≈ 5.60`, whereas nearest-to-origin Euclidean `medoid` (`||z_med|| = 3.85–3.92`) sits **`30%` inside the shell**, shrinking radial-homogeneous LeakyReLU output norm to **`0.75×`** of typical on-shell cloud particles (`||v_med|| = 0.439` vs cloud median `0.588` in `F`, halving `proj_common` to `0.190` vs `0.442` in `D`; on-shell `F` `p01` at `||z|| = 6.24` has full lighting strength at `s = 1.0`, matching why `F`'s calibrated peak selected `α* = 1.50`).
+  3. **Quietest critic in `F_mog32` (explaining `E_z32 = 20.8` vs `F_mog32 = 2.8` at step 2048)**: Multi-rank `z = 32` + `10.6×` larger MoG `sigma` (`0.1366` vs `0.0129`) eliminated tail outliers (`max||v|| = 0.851`, `fast_rms = 0.181`), leaving `F`'s critic quietest (`d_adv = 1.003`, `4` steps `< 0.80` vs `30 [E] / 100 [D] / 113 [C]`, `||g_rel|| = 0.56× D`) and keeping `F`'s medoid `ΔE` weak (`+0.03` at `α* = 0.50`, `+0.09` at `s = 1.0`). By contrast, **`E_raw_v20_z32` (`particles`, `sigma = 0`)** kept `7.5×` more critic-awake steps (`30` steps `< 0.80`), steadily built dramatic chiaroscuro candlelight (`ΔE = +0.28`, `Pres = 0.73` at `α* = 1.00`), and **overtook `A_baseline_joint2` (`13.6`) at step 2048 with `Y_2048 = 20.8` (`+52.9%`), `R_overtrain = 1.00`, and `Mono_step τ = +0.47` (`+0.57` at `s = 1.0`)**.
+- **Design takeaway**: `z = 32` solves 1D bipolar collapse cleanly and achieves the first raw `unified_v20` win over `A_baseline_joint2` at step 2048 (`E_raw_v20_z32`), while pointing to two concrete future `DirectPriorAdapter` improvements for `z = 32`: (a) normalize `[h, z]` energy before concatenation so `z` does not swamp `h` by `7.3×`, and (b) evaluate on-shell representative particles (`||z|| ≈ sqrt(z_dim)`) rather than the off-shell Euclidean medoid in high `z_dim`.
+
+![Wave 3 Proof: z=32 Breaks 1D Bipolar Collapse Across Particles at Step 2048](anima-unified-v20-study/assets/grids/grid_forensic_z32_particles_s2048.jpg)
+
 ---
 
 ## 2. Experiment Matrix & Frozen Provenance
@@ -106,7 +122,7 @@ Line-by-line audit of upstream `ParticleGAN 0.18.1` (`e66de964`) against `packag
 | 1 | `B_raw_v20_minimal` | `candlelit` | **completed** | RawV20Game (zero special cases, plain norm-less critic, sigma=0) | particles, N=256, z=4, sigma_rel=0.0 | `2459d8b41e22` | NVIDIA L4 | 136.7 | Simplest zero-special-cases raw unified_v20 baseline |
 | 2 | `C_raw_v20_N2048` | `candlelit` | **completed** | RawV20Game (plain norm-less critic) | particles, N=2048, z=4, sigma_rel=0.0 | `2459d8b41e22` | NVIDIA A100-SXM4-40GB | 133.8 | Knob 1: 8x more particles (sparse row updates) |
 | 2 | `D_raw_v20_mog` | `candlelit` | **completed** | RawV20Game (plain norm-less critic) | mog, N=400, z=4, sigma_rel=0.025 | `2459d8b41e22` | NVIDIA L4 | 138.1 | Knob 2: native ParticleGAN MoG prior |
-| 3 | `E_raw_v20_z32` | `candlelit` | queued | RawV20Game (plain norm-less critic) | particles, N=256, z=32, sigma_rel=0.0 | — | — | — | Knob 3: 8x larger latent z_dim |
+| 3 | `E_raw_v20_z32` | `candlelit` | **completed** | RawV20Game (plain norm-less critic) | particles, N=256, z=32, sigma_rel=0.0 | `2459d8b41e22` | NVIDIA H100 80GB HBM3 | 68.8 | Knob 3: 8x larger latent z_dim |
 | 3 | `F_raw_v20_mog_z32` | `candlelit` | **completed** | RawV20Game (plain norm-less critic) | mog, N=400, z=32, sigma_rel=0.025 | `2459d8b41e22` | NVIDIA H100 80GB HBM3 | 71.4 | Combo 1: MoG + larger z_dim |
 | 4 | `G_raw_v20_mog_N2048_z32` | `candlelit` | queued | RawV20Game (plain norm-less critic) | mog, N=2048, z=32, sigma_rel=0.025 | — | — | — | Combo 2: MoG + more particles + larger z_dim |
 | 4 | `H1_raw_v20_noprior` | `candlelit` | queued | RawV20Game (plain norm-less critic, deterministic LoRA) | none (ablation control) | — | — | — | Control ablation: isolates direct-prior vs norm-less critic |
@@ -122,6 +138,7 @@ Line-by-line audit of upstream `ParticleGAN 0.18.1` (`e66de964`) against `packag
 
 | Config | Concept | Peak (`@t`) | `@448` | `@2048` | `R_over` | `MaxDD` | `Mono_step τ` | `T_80` | `AULC` | `Mono_scale ρ` | `ΔE` | `1-Art` | `Preserv` | `Pass%` | `α* (448/final)` | `α* drift` |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | ---: |
+| `E_raw_v20_z32` | `candlelit` | 20.8 (`2048`) | 0.0 | 20.8 | 1.00 | 7.5 | 0.47 | 2048 | 4.8 | 0.62 | 0.28 | 0.84 | 0.73 | 100% | 0.75 / 1.00 | 1.33 |
 | `A_baseline_joint2` | `candlelit` | 29.5 (`256`) | 20.9 | 13.6 | 0.46 | 15.9 | 0.00 | 256 | 21.3 | 0.30 | 0.22 | 0.88 | 0.78 | 100% | 1.50 / 2.00 | 2.00 |
 | `D_raw_v20_mog` | `candlelit` | 16.7 (`1024`) | 14.5 | 9.3 | 0.56 | 13.1 | 0.43 | 448 | 7.4 | 0.69 | 0.16 | 0.84 | 0.66 | 100% | 0.75 / 0.75 | 1.33 |
 | `C_raw_v20_N2048` | `candlelit` | 12.0 (`1024`) | 5.6 | 8.4 | 0.70 | 8.6 | 0.55 | 1024 | 4.1 | 0.66 | 0.16 | 0.91 | 0.37 | 100% | 0.75 / 1.00 | 4.00 |
@@ -132,6 +149,7 @@ Line-by-line audit of upstream `ParticleGAN 0.18.1` (`e66de964`) against `packag
 
 | Config | Concept | Peak (`@t`) | `@448` | `@2048` | `R_over` | `MaxDD` | `Mono_step τ` | `T_80` | `AULC` | `Mono_scale ρ` | `ΔE` | `1-Art` | `Preserv` | `Pass%` | `α* (448/final)` | `α* drift` |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | ---: |
+| `E_raw_v20_z32` | `candlelit` | 20.8 (`2048`) | 4.8 | 20.8 | 1.00 | 9.8 | 0.57 | 2048 | 6.6 | 0.62 | 0.28 | 0.84 | 0.73 | 100% | 0.75 / 1.00 | 1.33 |
 | `C_raw_v20_N2048` | `candlelit` | 8.4 (`2048`) | 4.7 | 8.4 | 1.00 | 5.9 | -0.14 | 64 | 4.9 | 0.66 | 0.16 | 0.91 | 0.37 | 100% | 0.75 / 1.00 | 4.00 |
 | `A_baseline_joint2` | `candlelit` | 16.1 (`256`) | 9.3 | 6.9 | 0.43 | 9.2 | 0.04 | 256 | 11.1 | 0.30 | 0.12 | 0.88 | 0.80 | 100% | 1.50 / 2.00 | 2.00 |
 | `D_raw_v20_mog` | `candlelit` | 8.2 (`256`) | 1.8 | 4.5 | 0.55 | 6.4 | 0.14 | 256 | 4.1 | 0.69 | 0.12 | 0.81 | 0.48 | 100% | 0.75 / 0.75 | 1.33 |
@@ -223,6 +241,21 @@ Line-by-line audit of upstream `ParticleGAN 0.18.1` (`e66de964`) against `packag
 
 </details>
 
+<details><summary><code>E_raw_v20_z32</code> (candlelit, seed 1) — 8 checkpoints</summary>
+
+| Step | `α*` | Calib Comp | `s=1.0` Comp | `ΔE (α*)` | `1-Art` | `Preserv` | `Pass%` | `Mono_scale ρ` | `J0 EdgeCorr` | `J0 ΔClip` | `J0 HF_ratio` | `Vel RMS` | `Vel Cos` | `Part L1` | `Neg ΔE (-1)` |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 64 | 0.25 | 1.8 | 3.2 | 0.06 | 0.91 | 0.93 | 100% | 0.17 | -0.26 | -0.003 | 1.02 | 0.133 | 0.208 | 0.040 | 0.06 |
+| 128 | 0.75 | 0.0 | 0.0 | 0.00 | 0.94 | 0.57 | 100% | -0.01 | -0.48 | -0.014 | 0.98 | 0.164 | 0.162 | 0.070 | 0.00 |
+| 256 | 0.75 | 0.9 | 8.4 | 0.03 | 0.97 | 0.60 | 100% | 0.42 | -0.45 | -0.017 | 0.98 | 0.172 | 0.168 | 0.095 | -0.06 |
+| 448 | 0.75 | 0.0 | 4.8 | 0.00 | 0.94 | 0.78 | 100% | 0.52 | -0.45 | -0.015 | 0.95 | 0.163 | 0.186 | 0.077 | -0.12 |
+| 768 | 1.00 | 15.2 | 15.2 | 0.25 | 0.88 | 0.81 | 100% | 0.37 | -0.46 | -0.018 | 0.75 | 0.172 | 0.185 | 0.071 | -0.12 |
+| 1024 | 0.75 | 10.6 | 5.4 | 0.12 | 0.94 | 0.76 | 100% | 0.30 | -0.44 | -0.015 | 0.80 | 0.185 | 0.167 | 0.093 | -0.19 |
+| 1536 | 1.00 | 7.7 | 7.7 | 0.06 | 0.88 | 0.54 | 100% | 0.22 | -0.39 | -0.008 | 0.72 | 0.191 | 0.149 | 0.085 | -0.19 |
+| 2048 | 1.00 | 20.8 | 20.8 | 0.28 | 0.84 | 0.73 | 100% | 0.62 | -0.39 | -0.025 | 0.57 | 0.194 | 0.126 | 0.061 | -0.12 |
+
+</details>
+
 <details><summary><code>F_raw_v20_mog_z32</code> (candlelit, seed 1) — 8 checkpoints</summary>
 
 | Step | `α*` | Calib Comp | `s=1.0` Comp | `ΔE (α*)` | `1-Art` | `Preserv` | `Pass%` | `Mono_scale ρ` | `J0 EdgeCorr` | `J0 ΔClip` | `J0 HF_ratio` | `Vel RMS` | `Vel Cos` | `Part L1` | `Neg ΔE (-1)` |
@@ -277,6 +310,10 @@ _Tier J2 confirmatory `gpt-4.1` order-swapped pairwise and 256×256 native tile 
 
 ![Overtraining D_raw_v20_mog](anima-unified-v20-study/assets/grids/grid_D_raw_v20_mog_candlelit_overtrain.jpg)
 
+**`E_raw_v20_z32` (candlelit)**
+
+![Overtraining E_raw_v20_z32](anima-unified-v20-study/assets/grids/grid_E_raw_v20_z32_candlelit_overtrain.jpg)
+
 **`F_raw_v20_mog_z32` (candlelit)**
 
 ![Overtraining F_raw_v20_mog_z32](anima-unified-v20-study/assets/grids/grid_F_raw_v20_mog_z32_candlelit_overtrain.jpg)
@@ -315,6 +352,14 @@ _Tier J2 confirmatory `gpt-4.1` order-swapped pairwise and 256×256 native tile 
 
 ![Scale sweep D_raw_v20_mog step 2048](anima-unified-v20-study/assets/grids/grid_D_raw_v20_mog_candlelit_scales_s2048.jpg)
 
+**`E_raw_v20_z32` (candlelit, step 448)**
+
+![Scale sweep E_raw_v20_z32 step 448](anima-unified-v20-study/assets/grids/grid_E_raw_v20_z32_candlelit_scales_s448.jpg)
+
+**`E_raw_v20_z32` (candlelit, step 2048)**
+
+![Scale sweep E_raw_v20_z32 step 2048](anima-unified-v20-study/assets/grids/grid_E_raw_v20_z32_candlelit_scales_s2048.jpg)
+
 **`F_raw_v20_mog_z32` (candlelit, step 448)**
 
 ![Scale sweep F_raw_v20_mog_z32 step 448](anima-unified-v20-study/assets/grids/grid_F_raw_v20_mog_z32_candlelit_scales_s448.jpg)
@@ -333,3 +378,4 @@ _Tier J2 confirmatory `gpt-4.1` order-swapped pairwise and 256×256 native tile 
 - **2026-12-15T17:50:44Z** | `C_raw_v20_N2048__candlelit__seed1__lr-tuned` (`C_raw_v20_N2048` / `candlelit`) | Peak `12.0` (`@t=1024`), Final `8.4` (`@t=2048`), `R_overtrain=0.70`, `Mono_step τ=0.55`, `MaxDD=8.6`, API `$0.6054`.
 - **2026-12-15T17:59:17Z** | `D_raw_v20_mog__candlelit__seed1__lr-tuned` (`D_raw_v20_mog` / `candlelit`) | Peak `16.7` (`@t=1024`), Final `9.3` (`@t=2048`), `R_overtrain=0.56`, `Mono_step τ=0.43`, `MaxDD=13.1`, API `$0.6054`.
 - **2026-12-15T19:42:21Z** | `F_raw_v20_mog_z32__candlelit__seed1__lr-tuned` (`F_raw_v20_mog_z32` / `candlelit`) | Peak `11.5` (`@t=768`), Final `2.8` (`@t=2048`), `R_overtrain=0.24`, `Mono_step τ=0.26`, `MaxDD=10.6`, API `$0.5940`.
+- **2026-12-15T20:51:41Z** | `E_raw_v20_z32__candlelit__seed1__lr-tuned` (`E_raw_v20_z32` / `candlelit`) | Peak `20.8` (`@t=2048`), Final `20.8` (`@t=2048`), `R_overtrain=1.00`, `Mono_step τ=0.47`, `MaxDD=7.5`, API `$0.6054`.
