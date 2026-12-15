@@ -1,6 +1,6 @@
 # ParticleGAN 0.17.0 load verification
 
-This page records the 0.17.0 rollout. For fresh fits on `develop`, see the [ParticleGAN 0.18.0 installation and verification guide](particlegan-0.18.0.md).
+This page records the 0.17.0 rollout. For fresh fits on `develop`, see the [ParticleGAN 0.18.1 installation and verification guide](particlegan-0.18.1.md).
 
 Use the corresponding product revision for ParticleGAN 0.17.0. The published wheel SHA-256 is `5d52129818c3ebca9a89b74721da794176b29aa06a7e7e54dfe605c969b8924d`. ParticleGAN's library default is `unified_v19`. The paired slider routes explicitly request their established `unified_v17` recipe, and named comparison routes keep their recorded profiles. [PyPI wheel](https://pypi.org/project/particlegan/0.17.0/) · [Release source](https://github.com/HyperGAN/ParticleGAN/releases/tag/v0.17.0)
 
