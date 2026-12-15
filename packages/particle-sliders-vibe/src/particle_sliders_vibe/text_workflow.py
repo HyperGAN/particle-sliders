@@ -582,6 +582,8 @@ def panel_reply(host, judge, prompt, path, *, alpha=None, profile=None, sealed=F
         entry = read_json(path)
         if entry["request"] != request:
             raise ValueError("Text panel reply belongs to a different request")
+        if entry["score"] is not None:
+            require_complete(entry["reply"])
     else:
         if sealed:
             raise ValueError("Saved text panel has no reply for a reserved case")
@@ -713,6 +715,18 @@ def _check_text_winner(winner, advisory_final):
         raise ValueError("No measured strength produced intact replies with positive vibe gain")
 
 
+class _StrengthProbeJudge:
+    """A capped adapted reply makes only its trial unmeasured. Keep the full panel as evidence."""
+
+    def __init__(self, judge):
+        self.judge = judge
+
+    def measure(self, prompt, reply):
+        if reply.get("finish_reason") == "length":
+            return None
+        return self.judge.measure(prompt, reply)
+
+
 def tune_text_strength(
     host, judge, root, raw, updates, off, progress, *, prompts=RANK, profiles=("constant",),
     evidence=None, fit_sha256=None, advisory_final=False,
@@ -756,12 +770,13 @@ def tune_text_strength(
             raise ValueError("Saved text ranking differs from its original replies and readings")
         _check_text_winner(winner, advisory_final)
         return config, winner
+    probe_judge = _StrengthProbeJudge(judge)
     probes, traces = {}, {}
     winners = []
     for profile in profiles:
         def score(alpha, profile=profile):
             options = {} if evidence is None else {"evidence": evidence / profile / alpha.hex()}
-            row = compare(host, judge, prompts, off, alpha, profile, **options)
+            row = compare(host, probe_judge, prompts, off, alpha, profile, **options)
             probes[profile, alpha] = row
             write_json(root / "strengths.json", list(probes.values()))
             progress("strength", len(probes), 0, f"Measured {profile} strength {alpha:g}")
