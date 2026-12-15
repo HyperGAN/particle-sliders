@@ -1,6 +1,6 @@
-# ParticleGAN 0.18.0 on `develop`
+# ParticleGAN 0.18.0 rollout archive
 
-Use **ParticleGAN 0.18.0** and **`unified_v20`** for fresh paired fits. Install the product from its `develop` checkout in a clean environment. Each product specifies its own native dependencies. Keep the original environment for an existing training run.
+For fresh paired fits, see the [ParticleGAN 0.18.1 installation and verification guide](particlegan-0.18.1.md). The original rollout used **ParticleGAN 0.18.0** and **`unified_v20`**. Keep the original environment for an existing training run.
 
 [ParticleGAN release](https://github.com/HyperGAN/ParticleGAN/releases/tag/v0.18.0) · [PyPI wheel](https://pypi.org/project/particlegan/0.18.0/) · [Engine compatibility](../../packages/particle-sliders-core/COMPATIBILITY.md)
 
@@ -21,7 +21,7 @@ Fresh `develop` installations use [core 0.18.1 at `9e3a8986`](https://github.com
 
 ### Anima quality-first training on 2026-12-14
 
-For fresh Anima runs using [accepted worker update goals](https://github.com/HyperGAN/HyperGAN/pull/516), install [core 8bacfe28](https://github.com/HyperGAN/particle-sliders/tree/8bacfe28b16e4d49e7ef513d513efd8b486c27bf/packages/particle-sliders-core) with [HyperGAN 22950606](https://github.com/HyperGAN/HyperGAN/commit/229506068cce72f02fdf284e753b8cb552acccfd). The core's component API, Joint2 training extra and reporting sidecar use the same HyperGAN revision. Its training extra requires HNDL 0.19.0 or later below 1.0. Keep the paired core and HyperGAN versions above for products still using that installation.
+The Anima installation for [accepted worker update goals](https://github.com/HyperGAN/HyperGAN/pull/516) used [core 8bacfe28](https://github.com/HyperGAN/particle-sliders/tree/8bacfe28b16e4d49e7ef513d513efd8b486c27bf/packages/particle-sliders-core) with [HyperGAN 22950606](https://github.com/HyperGAN/HyperGAN/commit/229506068cce72f02fdf284e753b8cb552acccfd). The core's component API, Joint2 training extra and reporting sidecar use the same HyperGAN revision. Its training extra requires HNDL 0.19.0 or later below 1.0. Keep the paired core and HyperGAN versions above for products still using that installation.
 
 ### HyperGAN update on 2026-12-11
 
@@ -29,16 +29,7 @@ The original source pins above include [FoldliteDB 0.6.0](https://github.com/Hyp
 
 Install each product in its own environment. If the product also depends on Anima, synchronize that dependency with the core pin. Illustrious and Nova both require the current Anima revision to avoid asking pip for two sources of core 0.18.0. Keep historical packages, HNDL study archives and release receipts on their recorded revisions.
 
-The [wheel requirement](../../packages/particle-sliders-core/requirements-engine.txt) checks SHA-256 `6376c5f4698f4a7979edca83673beae8c64060eb024c1145489747b0e6128385` for ParticleGAN 0.18.1. For a standalone core check, run these commands from the repository root in a clean Python 3.11+ environment.
-
-```sh
-python -m pip install --no-deps --require-hashes -r packages/particle-sliders-core/requirements-engine.txt
-python -m pip install './packages/particle-sliders-core[joint2,serialization]'
-python -m pip check
-python -c 'from importlib.metadata import version; from particle_sliders.joint2 import geometry; print(version("particlegan"), geometry()["preset"])'
-```
-
-The last command should print `0.18.1 unified_v20`. The core's `joint2` extra selects HyperGAN's `train` dependencies. HyperGAN's own `joint2` extra pins the earlier 0.17.0 control.
+The [current guide](particlegan-0.18.1.md) includes the wheel requirement and standalone core check.
 
 ## Loading existing files
 
