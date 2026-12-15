@@ -698,3 +698,66 @@ def test_colab_per_worker_gpu_list_fallback_and_atomic_teacher_cache(tmp_path):
     assert len({p.name for p in cache_dl_targets}) == 2
 
 
+def test_scaled_stock_lr_profiles_inline_spec_and_preflight_full_seeds(tmp_path):
+    # 1. stock_01x and stock_02x preserve exact native unified_v20 ratios
+    c01 = configs.get_experiment_config("B_raw_v20_minimal", lr_profile="stock_01x")
+    assert c01.lr_profile == "stock_01x"
+    assert c01.rates()["g"] == pytest.approx(0.0014)
+    assert c01.rates()["d"] == pytest.approx(0.0021)
+    assert c01.rates()["particle"] == pytest.approx(0.00406)
+
+    c02 = configs.get_experiment_config("B", lr_profile="stock_02x")
+    assert c02.lr_profile == "stock_02x"
+    assert c02.rates()["g"] == pytest.approx(0.0028)
+    assert c02.rates()["d"] == pytest.approx(0.0042)
+    assert c02.rates()["particle"] == pytest.approx(0.00812)
+
+    assert configs.parse_config_spec("B_raw_v20_minimal@stock_01x") == ("B_raw_v20_minimal", "stock_01x")
+    assert configs.parse_config_spec("B@stock_02x") == ("B_raw_v20_minimal", "stock_02x")
+    assert configs.parse_config_spec("A") == ("A_baseline_joint2", None)
+    with pytest.raises(ValueError, match="Unknown lr_profile"):
+        configs.parse_config_spec("B@bogus")
+
+    # 2. Inline @lr_profile specs produce non-colliding run_ids, forward --lr-profile,
+    #    and --max-train-seeds 0 overrides --preflight's 4-seed default to full (None)
+    parser = colab_launch.build_parser()
+    args = parser.parse_args([
+        "--study-root", str(tmp_path / "study"),
+        "--allow-low-space",
+        "run",
+        "--configs", "B_raw_v20_minimal@stock_01x", "B_raw_v20_minimal@stock_02x",
+        "--concept", "candlelit",
+        "--preflight",
+        "--max-train-seeds", "0",
+        "--save-teacher-cache-tar",
+        "--gpu", "L4,L4",
+        "--workers", "2",
+        "--max-minutes", "75",
+    ])
+    units = colab_launch.build_units_from_args(args)
+    assert len(units) == 2
+    assert units[0].run_id == "B_raw_v20_minimal__candlelit__seed1__lr-stock_01x__preflight"
+    assert units[1].run_id == "B_raw_v20_minimal__candlelit__seed1__lr-stock_02x__preflight"
+    assert units[0].run_id != units[1].run_id
+    assert [u.config.lr_profile for u in units] == ["stock_01x", "stock_02x"]
+    assert all(u.max_train_seeds is None for u in units)
+    assert all(u.gpu == "L4" for u in units)
+
+    # Verify remote argv forwards exact --lr-profile (not downgraded to stock!) and omits --max-train-seeds
+    argv0 = units[0].build_remote_argv(out_dir="/content/runs/u0", model_dir="/content/anima", cache_root="/content/cache")
+    argv1 = units[1].build_remote_argv(out_dir="/content/runs/u1", model_dir="/content/anima", cache_root="/content/cache")
+    assert argv0[argv0.index("--lr-profile") + 1] == "stock_01x"
+    assert argv1[argv1.index("--lr-profile") + 1] == "stock_02x"
+    assert "--max-train-seeds" not in argv0
+    assert "--max-train-seeds" not in argv1
+
+    # Verify train_and_render.py parser accepts stock_01x and stock_02x directly
+    tr_args = train_and_render.build_parser().parse_args(argv0[3:])
+    assert tr_args.lr_profile == "stock_01x"
+    assert tr_args.max_train_seeds is None
+
+    # Verify teacher_cache_tar_path saves to canonical full candlelit.tar.gz when max_train_seeds is None
+    assert colab_launch.teacher_cache_tar_path(tmp_path / "study", "candlelit", units[0].max_train_seeds).name == "candlelit.tar.gz"
+
+
+

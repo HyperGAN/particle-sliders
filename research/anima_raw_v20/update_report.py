@@ -845,6 +845,7 @@ def render_report_markdown(
     *,
     report_path: Path,
     notes_text: str | None = None,
+    preflight_notes_text: str | None = None,
 ) -> str:
     completed_ids = {str(r["config_id"]) for r in runs}
     planned_count = len(PLANNED_MATRIX)
@@ -904,6 +905,18 @@ def render_report_markdown(
                     f"`MaxDD={_fmt(lt.get('max_dd'), 1)}`."
                 ),
                 f"- **Overtraining Monotonicity Verdict:** {mono_verdict}.",
+            ]
+        )
+
+    if preflight_notes_text and preflight_notes_text.strip():
+        lines.extend(
+            [
+                "",
+                "---",
+                "",
+                "## Pre-Flight Diagnostic Findings",
+                "",
+                preflight_notes_text.strip(),
             ]
         )
 
@@ -1188,6 +1201,10 @@ def update_report(
 
     notes_path = reports_dir / "notes.md"
     notes_text = notes_path.read_text(encoding="utf-8") if notes_path.is_file() else None
+    preflight_notes_path = reports_dir / "preflight_notes.md"
+    preflight_notes_text = (
+        preflight_notes_path.read_text(encoding="utf-8") if preflight_notes_path.is_file() else None
+    )
 
     md_text = render_report_markdown(
         runs,
@@ -1197,6 +1214,7 @@ def update_report(
         grids,
         report_path=report_md,
         notes_text=notes_text,
+        preflight_notes_text=preflight_notes_text,
     )
     _atomic_write_text(report_md, md_text)
 

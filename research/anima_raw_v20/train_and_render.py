@@ -40,6 +40,7 @@ from research.anima_raw_v20.configs import (  # noqa: E402
     ANIMA_SAMPLER_LABEL,
     GPU_METRICS_SCHEMA,
     HELDOUT_SCALES,
+    LR_PROFILES,
     NEGATIVE_SCALES,
     RUN_META_SCHEMA,
     SEARCH_SCALES,
@@ -709,6 +710,7 @@ def _build_run_meta(
         "schema": RUN_META_SCHEMA,
         "run_id": run_id,
         "config_id": cfg.config_id,
+        "lr_profile": cfg.lr_profile,
         "concept": concept_spec.concept,
         "variation": concept_spec.variation,
         "seed": int(cfg.seed),
@@ -1126,7 +1128,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--model-dir", type=Path, default=Path("/content/anima-turbo-v1.1"))
     parser.add_argument("--teacher-cache-root", type=Path, default=Path("/content/teacher-caches"))
     parser.add_argument("--seed", type=int, default=1)
-    parser.add_argument("--lr-profile", default=None, choices=("stock", "tuned"))
+    parser.add_argument("--lr-profile", default=None, choices=tuple(LR_PROFILES))
     parser.add_argument("--lr", type=float, default=None)
     parser.add_argument("--d-lr-mult", type=float, default=None)
     parser.add_argument("--prior-lr-mult", type=float, default=None)

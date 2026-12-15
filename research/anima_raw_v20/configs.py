@@ -45,6 +45,20 @@ LR_PROFILES: dict[str, dict[str, float]] = {
         "d_lr_mult": 1.5,
         "prior_lr_mult": 2.9,
     },
+    # Uniform 0.1x base-LR scaling preserving exact native unified_v20 ratios:
+    # g=0.0014, d=0.0021, prior=0.00406
+    "stock_01x": {
+        "lr": 0.0014,
+        "d_lr_mult": 1.5,
+        "prior_lr_mult": 2.9,
+    },
+    # Uniform 0.2x base-LR scaling preserving exact native unified_v20 ratios:
+    # g=0.0028, d=0.0042, prior=0.00812
+    "stock_02x": {
+        "lr": 0.0028,
+        "d_lr_mult": 1.5,
+        "prior_lr_mult": 2.9,
+    },
     # Anima-tuned rates from anima-particle-sliders modal-boxes / study-recipes:
     # g=0.00075, d=0.009, prior=0.03
     "tuned": {
@@ -371,6 +385,19 @@ def canonical_config_id(config_id: str) -> str:
         return CONFIG_ALIASES[raw]
     valid = ", ".join(EXPERIMENT_MATRIX)
     raise KeyError(f"Unknown config_id {config_id!r}; choose from: {valid}")
+
+
+def parse_config_spec(spec: str) -> tuple[str, str | None]:
+    """Parse ``<config_id_or_alias>[@<lr_profile>]`` into ``(canonical_config_id, lr_profile)``."""
+    raw = spec.strip()
+    if "@" not in raw:
+        return canonical_config_id(raw), None
+    cid_part, prof_part = raw.split("@", 1)
+    cid = canonical_config_id(cid_part)
+    prof = prof_part.strip().lower()
+    if prof not in LR_PROFILES:
+        raise ValueError(f"Unknown lr_profile {prof_part!r} in {spec!r}; choose from {sorted(LR_PROFILES)}")
+    return cid, prof
 
 
 def get_concept_spec(concept: str) -> ConceptSpec:

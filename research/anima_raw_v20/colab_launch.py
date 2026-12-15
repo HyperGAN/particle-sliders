@@ -43,12 +43,14 @@ if str(REPO_ROOT) not in sys.path:
 from research.anima_raw_v20.configs import (  # noqa: E402
     DEFAULT_STUDY_ROOT,
     EXPERIMENT_MATRIX,
+    LR_PROFILES,
     ExperimentConfig,
     canonical_config_id,
     get_concept_spec,
     get_experiment_config,
     list_wave_configs,
     make_run_id,
+    parse_config_spec,
     resolve_study_root,
 )
 
@@ -570,7 +572,7 @@ class AnimaWorkUnit:
             "--milestones",
             ",".join(str(m) for m in self.config.milestones),
             "--lr-profile",
-            self.config.lr_profile if self.config.lr_profile in ("stock", "tuned") else "stock",
+            self.config.lr_profile if self.config.lr_profile in LR_PROFILES else "stock",
             "--batch-size",
             str(self.config.batch_size),
             "--device",
@@ -1572,9 +1574,9 @@ def reap_sessions(
 
 def build_units_from_args(args: argparse.Namespace) -> list[AnimaWorkUnit]:
     if args.wave is not None:
-        config_ids = [cfg.config_id for cfg in list_wave_configs(args.wave)]
+        config_specs: list[tuple[str, str | None]] = [(cfg.config_id, None) for cfg in list_wave_configs(args.wave)]
     elif args.configs:
-        config_ids = [canonical_config_id(c) for c in args.configs]
+        config_specs = [parse_config_spec(c) for c in args.configs]
     else:
         raise ValueError("Specify --configs <id...> or --wave <1..4>")
 
@@ -1584,15 +1586,16 @@ def build_units_from_args(args: argparse.Namespace) -> list[AnimaWorkUnit]:
     if max_minutes is None:
         max_minutes = PREFLIGHT_MAX_MINUTES if args.preflight else DEFAULT_MAX_MINUTES
 
-    if args.resume_full and len(config_ids) != 1:
+    if args.resume_full and len(config_specs) != 1:
         raise ValueError("--resume-full can only be used when launching a single config")
 
     units: list[AnimaWorkUnit] = []
-    for idx, cid in enumerate(config_ids):
+    for idx, (cid, inline_lr_profile) in enumerate(config_specs):
         unit_gpu = gpu_list[idx % len(gpu_list)]
+        effective_lr_profile = inline_lr_profile if inline_lr_profile is not None else args.lr_profile
         cfg = get_experiment_config(
             cid,
-            lr_profile=args.lr_profile,
+            lr_profile=effective_lr_profile,
             max_steps=args.max_steps,
             milestones=args.milestones,
             seed=args.seed,
@@ -1603,7 +1606,7 @@ def build_units_from_args(args: argparse.Namespace) -> list[AnimaWorkUnit]:
             critic_kind=args.critic_kind,
             batch_size=args.batch_size,
         )
-        run_id = args.run_id if (args.run_id and len(config_ids) == 1) else make_run_id(
+        run_id = args.run_id if (args.run_id and len(config_specs) == 1) else make_run_id(
             cfg.config_id,
             concept_spec.concept,
             seed=cfg.seed,
@@ -1648,11 +1651,16 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command")
 
     p_run = sub.add_parser("run", help="Launch 1-N Anima experiment configs across up to 2 Colab GPUs")
-    p_run.add_argument("--configs", nargs="+", default=None, help=f"Config IDs (e.g. {', '.join(EXPERIMENT_MATRIX)})")
+    p_run.add_argument(
+        "--configs",
+        nargs="+",
+        default=None,
+        help=f"Config IDs with optional @<lr_profile> suffix (e.g. B_raw_v20_minimal@stock_01x; base IDs: {', '.join(EXPERIMENT_MATRIX)})",
+    )
     p_run.add_argument("--wave", type=int, default=None, choices=(1, 2, 3, 4), help="Launch all configs in wave 1..4")
     p_run.add_argument("--concept", default="candlelit", choices=("candlelit", "bad_intent"))
     p_run.add_argument("--seed", type=int, default=1)
-    p_run.add_argument("--lr-profile", default=None, choices=("stock", "tuned"))
+    p_run.add_argument("--lr-profile", default=None, choices=tuple(LR_PROFILES))
     p_run.add_argument("--lr", type=float, default=None)
     p_run.add_argument("--d-lr-mult", type=float, default=None)
     p_run.add_argument("--prior-lr-mult", type=float, default=None)

@@ -817,3 +817,17 @@ def test_update_report_empty_scaffold(tmp_path: Path):
     assert "## 1. Live Status & Executive Findings" in text
     assert "## 8. Run Log & Observations" in text
     assert "0/9" in text
+
+    # Pre-flight diagnostic notes are preserved across update_report regenerations
+    rep_dir = tmp_path / "empty_data"
+    rep_dir.mkdir(parents=True, exist_ok=True)
+    (rep_dir / "preflight_notes.md").write_text("Pre-flight diagnostic summary preserved.", encoding="utf-8")
+    ur.update_report(
+        reports_dir=rep_dir,
+        report_md=md_out,
+        budget_ledger_path=tmp_path / "no-ledger.json",
+        runs_root=tmp_path / "no-runs",
+    )
+    text_with_pf = md_out.read_text(encoding="utf-8")
+    assert "## Pre-Flight Diagnostic Findings" in text_with_pf
+    assert "Pre-flight diagnostic summary preserved." in text_with_pf

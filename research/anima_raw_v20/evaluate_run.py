@@ -1763,12 +1763,15 @@ def evaluate_run(
         }
     )
 
+    lr_profile = str(meta.get("lr_profile") or (meta.get("config") or {}).get("lr_profile") or "stock")
+
     receipt: dict[str, Any] = {
         "schema": EVAL_RECEIPT_SCHEMA,
         "compat_key": compat_key,
         "evaluated_at": utc_now(),
         "run_id": run_id,
         "config_id": config_id,
+        "lr_profile": lr_profile,
         "concept": concept,
         "seed": int(meta.get("seed", 0)),
         "formulation": meta.get("formulation"),
@@ -1797,7 +1800,8 @@ def evaluate_run(
         "milestones": milestone_reports,
     }
 
-    target_out = output_path or (reports_dir / "runs" / f"{config_id}_{concept}.json")
+    lr_tag = f"_lr-{lr_profile}" if (lr_profile and lr_profile != "stock") else ""
+    target_out = output_path or (reports_dir / "runs" / f"{config_id}{lr_tag}_{concept}.json")
     _atomic_write_json(target_out, receipt)
     return receipt
 
