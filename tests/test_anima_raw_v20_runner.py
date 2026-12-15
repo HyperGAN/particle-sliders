@@ -1,0 +1,583 @@
+"""Offline CPU unit tests for research/anima_raw_v20/{configs,colab_launch,train_and_render}.py.
+
+Zero GPU usage, zero network calls, zero Colab VM allocations, and zero writes to `/`.
+"""
+
+from __future__ import annotations
+
+from contextlib import nullcontext
+import io
+import json
+from pathlib import Path
+import tarfile
+from types import SimpleNamespace
+
+import numpy as np
+from PIL import Image
+import pytest
+import torch
+
+from research.anima_raw_v20 import colab_launch, configs, train_and_render
+
+
+# ---------------------------------------------------------------------------
+# 1. Experiment Matrix A-H, LR profiles, preflight, and scale tags
+# ---------------------------------------------------------------------------
+
+
+def test_experiment_matrix_has_all_configs_and_invariants():
+    expected_ids = [
+        "A_baseline_joint2",
+        "B_raw_v20_minimal",
+        "C_raw_v20_N2048",
+        "D_raw_v20_mog",
+        "E_raw_v20_z32",
+        "F_raw_v20_mog_z32",
+        "G_raw_v20_mog_N2048_z32",
+        "H1_raw_v20_noprior",
+        "H2_raw_v20_sigma015",
+    ]
+    assert list(configs.EXPERIMENT_MATRIX.keys()) == expected_ids
+
+    for cid, cfg in configs.EXPERIMENT_MATRIX.items():
+        assert cfg.preset == "unified_v20"
+        assert cfg.ema_decay == 0.0
+        assert cfg.total_steps == 2048
+        assert cfg.batch_size == 2
+        assert cfg.milestones == (64, 128, 256, 448, 768, 1024, 1536, 2048)
+        assert cfg.resolution == 512
+        assert cfg.sampling_steps == 10
+        assert cfg.cfg == 1.0
+        assert cfg.shift == 3.0
+        if cid == "A_baseline_joint2":
+            assert cfg.formulation == "baseline_joint2"
+            assert cfg.noise_sigma == 0.15
+            with pytest.raises(ValueError):
+                cfg.to_raw_v20_kwargs()
+        else:
+            assert cfg.formulation == "raw_v20"
+            raw_kw = cfg.to_raw_v20_kwargs()
+            assert raw_kw["prior_kind"] in ("particles", "mog", "none")
+            assert raw_kw["critic_kind"] in ("conv", "mlp")
+            assert raw_kw["total_steps"] == 2048
+
+    # Spot-check exact knobs for B..H2
+    b = configs.EXPERIMENT_MATRIX["B_raw_v20_minimal"]
+    assert (b.prior_kind, b.num_particles, b.z_dim, b.sigma_rel, b.noise_sigma) == ("particles", 256, 4, 0.0, 0.0)
+    c = configs.EXPERIMENT_MATRIX["C_raw_v20_N2048"]
+    assert (c.prior_kind, c.num_particles, c.z_dim, c.sigma_rel) == ("particles", 2048, 4, 0.0)
+    d = configs.EXPERIMENT_MATRIX["D_raw_v20_mog"]
+    assert (d.prior_kind, d.num_particles, d.z_dim, d.sigma_rel) == ("mog", 400, 4, 0.025)
+    e = configs.EXPERIMENT_MATRIX["E_raw_v20_z32"]
+    assert (e.prior_kind, e.num_particles, e.z_dim, e.sigma_rel) == ("particles", 256, 32, 0.0)
+    f = configs.EXPERIMENT_MATRIX["F_raw_v20_mog_z32"]
+    assert (f.prior_kind, f.num_particles, f.z_dim, f.sigma_rel) == ("mog", 400, 32, 0.025)
+    g = configs.EXPERIMENT_MATRIX["G_raw_v20_mog_N2048_z32"]
+    assert (g.prior_kind, g.num_particles, g.z_dim, g.sigma_rel) == ("mog", 2048, 32, 0.025)
+    h1 = configs.EXPERIMENT_MATRIX["H1_raw_v20_noprior"]
+    assert (h1.prior_kind, h1.noise_sigma, h1.particle_samples) == ("none", 0.0, 0)
+    h2 = configs.EXPERIMENT_MATRIX["H2_raw_v20_sigma015"]
+    assert (h2.prior_kind, h2.num_particles, h2.z_dim, h2.noise_sigma) == ("particles", 256, 4, 0.15)
+
+
+def test_lr_profiles_aliases_and_preflight_overrides():
+    cfg_stock = configs.get_experiment_config("A", lr_profile="stock")
+    assert cfg_stock.config_id == "A_baseline_joint2"
+    rates_stock = cfg_stock.rates()
+    assert rates_stock["g"] == pytest.approx(0.014)
+    assert rates_stock["d"] == pytest.approx(0.021)
+    assert rates_stock["particle"] == pytest.approx(0.0406)
+
+    cfg_tuned = configs.get_experiment_config("A_baseline_joint2", lr_profile="tuned")
+    rates_tuned = cfg_tuned.rates()
+    assert rates_tuned["g"] == pytest.approx(0.00075)
+    assert rates_tuned["d"] == pytest.approx(0.009)
+    assert rates_tuned["particle"] == pytest.approx(0.03)
+
+    cfg_pf = configs.get_experiment_config("B", preflight=True, seed=7)
+    assert cfg_pf.total_steps == 128
+    assert cfg_pf.milestones == (32, 64, 128)
+    assert cfg_pf.seed == 7
+
+    with pytest.raises(ValueError, match="<= total_steps"):
+        configs.get_experiment_config("B", max_steps=64, milestones="32,64,128")
+
+
+def test_scale_tag_and_render_relpaths_match_eval_contract():
+    expected = {
+        0.0: "s0p00",
+        0.25: "s0p25",
+        0.5: "s0p50",
+        0.75: "s0p75",
+        1.0: "s1p00",
+        1.5: "s1p50",
+        2.0: "s2p00",
+        3.0: "s3p00",
+        -1.0: "sm1p00",
+    }
+    for val, tag in expected.items():
+        assert configs.scale_tag(val) == tag
+
+    assert configs.render_relpath_off("search", "candlelit-dev-00") == "renders/off/search/candlelit-dev-00.png"
+    assert configs.render_relpath_off("heldout", "candlelit-test-04") == "renders/off/heldout/candlelit-test-04.png"
+    assert (
+        configs.render_relpath_on(448, "heldout", 1.5, "candlelit-test-00")
+        == "renders/step_000448/heldout/s1p50/candlelit-test-00.png"
+    )
+    assert (
+        configs.render_relpath_on(2048, "heldout", -1.0, "uncanny-dev-04")
+        == "renders/step_002048/heldout/sm1p00/uncanny-dev-04.png"
+    )
+    assert (
+        configs.render_relpath_particle(64, "candlelit-test-00", 2)
+        == "renders/step_000064/particles/candlelit-test-00/p02.png"
+    )
+
+    candle = configs.get_concept_spec("candlelit")
+    assert candle.search_ids == ("candlelit-dev-00", "candlelit-dev-01", "candlelit-dev-02", "candlelit-dev-03")
+    assert candle.search_seed == 29001
+    assert len(candle.heldout_ids) == 8
+    assert candle.heldout_seed == 81013
+    assert candle.negative_diag_cases == (
+        "candlelit-test-00",
+        "candlelit-test-01",
+        "candlelit-test-04",
+        "candlelit-test-05",
+    )
+
+    bad = configs.get_concept_spec("bad_intent")
+    assert bad.variation == "uncanny"
+    assert bad.search_ids == ("uncanny-dev-00", "uncanny-dev-01", "uncanny-dev-02", "uncanny-dev-03")
+    assert bad.search_seed == 29001
+    assert bad.heldout_ids == tuple(f"uncanny-dev-{i:02d}" for i in range(4, 12))
+    assert bad.heldout_seed == 29027
+    assert bad.negative_diag_cases == ("uncanny-dev-04", "uncanny-dev-05", "uncanny-dev-08", "uncanny-dev-09")
+
+
+# ---------------------------------------------------------------------------
+# 2. Storage /nvme guard, secret stripping, overlay filter, safe tar extract
+# ---------------------------------------------------------------------------
+
+
+def test_storage_guard_refuses_cramped_root_and_allows_nvme(tmp_path):
+    assert configs.DEFAULT_STUDY_ROOT == Path("/nvme/dev/hypergan/runs/anima-unified-v20-study")
+
+    fake_root_dev = SimpleNamespace(st_dev=100)
+    fake_nvme_dev = SimpleNamespace(st_dev=200)
+    low_usage = SimpleNamespace(free=int(15.0 * (1024**3)))
+    ok_usage = SimpleNamespace(free=int(100.0 * (1024**3)))
+
+    # Same device as "/" with 15 GiB free -> MUST refuse
+    with pytest.raises(RuntimeError, match="/nvme"):
+        configs.validate_storage_path(
+            tmp_path / "root-target",
+            stat_fn=lambda _p: fake_root_dev,
+            disk_usage_fn=lambda _p: low_usage,
+        )
+
+    # Same device as "/" with 100 GiB free -> allowed
+    out = configs.validate_storage_path(
+        tmp_path / "root-plenty",
+        stat_fn=lambda _p: fake_root_dev,
+        disk_usage_fn=lambda _p: ok_usage,
+    )
+    assert out == (tmp_path / "root-plenty").resolve()
+
+    # Different device (e.g., /nvme) -> allowed even if free < 30 GiB threshold for "/"
+    def _stat_split(p):
+        return fake_root_dev if str(p) == "/" else fake_nvme_dev
+
+    out_nvme = configs.validate_storage_path(
+        tmp_path / "nvme-target",
+        stat_fn=_stat_split,
+        disk_usage_fn=lambda _p: low_usage,
+    )
+    assert out_nvme == (tmp_path / "nvme-target").resolve()
+
+    # Explicit override allowed
+    out_override = configs.validate_storage_path(
+        tmp_path / "override",
+        allow_low_space=True,
+        stat_fn=lambda _p: fake_root_dev,
+        disk_usage_fn=lambda _p: low_usage,
+    )
+    assert out_override == (tmp_path / "override").resolve()
+
+
+def test_secret_stripping_and_local_gpu_hiding(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test-secret")
+    monkeypatch.setenv("HF_TOKEN", "hf_test_secret")
+    monkeypatch.setenv("GITHUB_TOKEN", "ghp_test_secret")
+    monkeypatch.setenv("CUSTOM_API_KEY", "xyz")
+    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "0,1")
+    monkeypatch.setenv("SAFE_FLAG", "ok")
+
+    env = colab_launch.sanitized_subprocess_env({"ANIMA_VERIFY_ENVIRONMENT": "0"})
+    assert env["CUDA_VISIBLE_DEVICES"] == ""
+    assert env["SAFE_FLAG"] == "ok"
+    assert env["ANIMA_VERIFY_ENVIRONMENT"] == "0"
+    for forbidden in ("OPENAI_API_KEY", "HF_TOKEN", "GITHUB_TOKEN", "CUSTOM_API_KEY"):
+        assert forbidden not in env
+
+    with pytest.raises(ValueError, match="forbidden secret"):
+        colab_launch.sanitized_subprocess_env({"OPENAI_API_KEY": "nope"})
+
+
+def test_overlay_allowlist_and_secret_exclusion():
+    assert colab_launch.is_safe_overlay_path("research/anima_raw_v20/train_and_render.py")
+    assert colab_launch.is_safe_overlay_path("packages/particle-sliders-core/src/particle_sliders/raw_v20_game.py")
+    assert not colab_launch.is_safe_overlay_path(".openai-key")
+    assert not colab_launch.is_safe_overlay_path("research/anima_raw_v20/.env")
+    assert not colab_launch.is_safe_overlay_path("research/anima_raw_v20/RAW000064.safetensors")
+    assert not colab_launch.is_safe_overlay_path("research/anima_raw_v20/FULL000064.pt")
+    assert not colab_launch.is_safe_overlay_path("research/anima_raw_v20/sample.png")
+    assert not colab_launch.is_safe_overlay_path("runs/foo/bar.json")
+    assert not colab_launch.is_safe_overlay_path("../escape.py")
+    assert not colab_launch.is_safe_overlay_path("/etc/passwd")
+
+
+def test_safe_extract_tarball_accepts_valid_and_rejects_traversal_and_symlinks(tmp_path):
+    good_tar = tmp_path / "good.tar.gz"
+    with tarfile.open(good_tar, "w:gz") as tf:
+        payload = b'{"ok": true}\n'
+        info = tarfile.TarInfo("run_meta.json")
+        info.size = len(payload)
+        tf.addfile(info, io.BytesIO(payload))
+
+    dest = tmp_path / "extracted"
+    files = colab_launch.safe_extract_tarball(good_tar, dest)
+    assert files == ["run_meta.json"]
+    assert json.loads((dest / "run_meta.json").read_text()) == {"ok": True}
+
+    bad_tar = tmp_path / "traversal.tar.gz"
+    with tarfile.open(bad_tar, "w:gz") as tf:
+        payload = b"evil"
+        info = tarfile.TarInfo("../escape.txt")
+        info.size = len(payload)
+        tf.addfile(info, io.BytesIO(payload))
+    with pytest.raises(ValueError, match="Path traversal"):
+        colab_launch.safe_extract_tarball(bad_tar, tmp_path / "bad1")
+
+    sym_tar = tmp_path / "symlink.tar.gz"
+    with tarfile.open(sym_tar, "w:gz") as tf:
+        info = tarfile.TarInfo("link")
+        info.type = tarfile.SYMTYPE
+        info.linkname = "/etc/passwd"
+        tf.addfile(info)
+    with pytest.raises(ValueError, match="Unsafe archive member"):
+        colab_launch.safe_extract_tarball(sym_tar, tmp_path / "bad2")
+
+
+# ---------------------------------------------------------------------------
+# 3. Colab dry-run planning, lifecycle teardown, status & reap
+# ---------------------------------------------------------------------------
+
+
+def test_colab_dry_run_plan_wave1_and_preflight(tmp_path):
+    parser = colab_launch.build_parser()
+    args = parser.parse_args([
+        "--study-root", str(tmp_path / "study"),
+        "--allow-low-space",
+        "run",
+        "--wave", "1",
+        "--concept", "candlelit",
+        "--gpu", "A100",
+        "--workers", "2",
+        "--dry-run",
+    ])
+    units = colab_launch.build_units_from_args(args)
+    assert [u.config.config_id for u in units] == ["A_baseline_joint2", "B_raw_v20_minimal"]
+
+    plan = colab_launch.execute_launch(
+        colab_launch.REPO_ROOT,
+        units,
+        study_root=tmp_path / "study",
+        workers=2,
+        dry_run=True,
+        allow_low_space=True,
+    )
+    assert plan["dry_run"] is True
+    assert plan["schema"] == "anima-raw-v20-colab-plan-v1"
+    assert len(plan["workers"]) == 2
+    assert plan["workers"][0]["gpu"] == "A100"
+    assert plan["workers"][0]["config_path"] != plan["workers"][1]["config_path"]
+    assert plan["stagger_seconds"] == 10.0
+    assert plan["watchdog"]["max_minutes"] == 110
+    assert "A100" in plan["bootstrap_preview"]
+    boot = plan["bootstrap_preview"]["A100"]
+    assert "particlegan" in boot
+    assert "anima-particle-sliders" in boot
+    assert colab_launch.DEFAULT_ANIMA_SHA in boot
+    assert "diffusers" in boot
+    assert "raw_v20_game" in boot
+
+    # Preflight plan check
+    pf_args = parser.parse_args([
+        "run",
+        "--configs", "A_baseline_joint2", "B_raw_v20_minimal",
+        "--lr-profile", "tuned",
+        "--preflight",
+        "--gpu", "A100",
+    ])
+    pf_units = colab_launch.build_units_from_args(pf_args)
+    assert all(u.config.total_steps == 128 for u in pf_units)
+    assert all(u.config.milestones == (32, 64, 128) for u in pf_units)
+    assert all(u.max_train_seeds == 4 for u in pf_units)
+    assert all(u.config.lr_profile == "tuned" for u in pf_units)
+    argv_b = pf_units[1].build_remote_argv(
+        out_dir="/content/runs/b",
+        model_dir="/content/anima",
+        cache_root="/content/cache",
+    )
+    assert "--max-steps" in argv_b and "128" in argv_b
+    assert "--milestones" in argv_b and "32,64,128" in argv_b
+    assert "--max-train-seeds" in argv_b and "4" in argv_b
+
+
+def test_colab_worker_mocked_lifecycle_and_guaranteed_stop(tmp_path):
+    calls: list[list[str]] = []
+
+    def fake_runner(cmd, *, timeout_seconds, stdin_text=None, env=None, log_file=None, capture=False, **kwargs):
+        assert env is not None
+        assert env.get("CUDA_VISIBLE_DEVICES") == ""
+        assert "OPENAI_API_KEY" not in env
+        calls.append(list(cmd))
+        # Simulate downloading a valid tarball
+        if "download" in cmd:
+            local_tar = Path(cmd[-1])
+            local_tar.parent.mkdir(parents=True, exist_ok=True)
+            with tarfile.open(local_tar, "w:gz") as tf:
+                payload = b'{"schema": "anima-raw-v20-run-meta-v1"}\n'
+                info = tarfile.TarInfo("run_meta.json")
+                info.size = len(payload)
+                tf.addfile(info, io.BytesIO(payload))
+        return 0, "ok"
+
+    cfg = configs.get_experiment_config("B_raw_v20_minimal", preflight=True)
+    unit = colab_launch.AnimaWorkUnit(run_id="B_test_run", config=cfg, concept="candlelit", gpu="A100")
+    registry = colab_launch.ActiveSessionRegistry()
+
+    summary = colab_launch.execute_launch(
+        colab_launch.REPO_ROOT,
+        [unit],
+        study_root=tmp_path / "study",
+        workers=1,
+        stagger_seconds=0.0,
+        max_minutes=25,
+        dry_run=False,
+        allow_low_space=True,
+        runner_fn=fake_runner,
+        registry=registry,
+    )
+    assert summary["units_executed"] == 1
+    assert summary["worker_errors"] == []
+    assert Path(summary["results"][0]["run_dir"], "run_meta.json").is_file()
+    subcommands = [c[3] for c in calls if len(c) > 3 and c[0] == "colab"]
+    assert "new" in subcommands
+    assert "exec" in subcommands
+    assert "ssh" in subcommands
+    assert "download" in subcommands
+    assert subcommands[-1] == "stop"
+    assert registry.sessions == {}
+
+
+def test_colab_status_and_reap_with_isolated_configs(tmp_path):
+    study = tmp_path / "study"
+    sess_dir = study / "colab_sessions" / "launch-20261215-010203"
+    sess_dir.mkdir(parents=True)
+    cfg_file = sess_dir / "anima-a100-w0-010203.colab.json"
+    cfg_file.write_text(json.dumps({
+        "anima-a100-w0-010203": {"name": "anima-a100-w0-010203", "endpoint": "gpu-a100-ep1"}
+    }))
+
+    stopped_cmds: list[list[str]] = []
+
+    def fake_runner(cmd, **kwargs):
+        if cmd[:2] == ["colab", "sessions"]:
+            return 0, "[?] gpu-a100-ep1 | A100 | RUNNING\n"
+        if cmd[:2] == ["colab", "usage"]:
+            return 0, "Current balance: 6447.59 compute units\nActive assignments: 1\n"
+        stopped_cmds.append(list(cmd))
+        return 0, "stopped"
+
+    st = colab_launch.collect_status(study_root=study, allow_low_space=True, runner_fn=fake_runner)
+    assert st["sessions_rc"] == 0
+    assert st["isolated_configs_scanned"] == 1
+    assert st["isolated_entries"][0]["endpoint"] == "gpu-a100-ep1"
+
+    reaped = colab_launch.reap_sessions(study_root=study, allow_low_space=True, runner_fn=fake_runner)
+    assert len(reaped["stopped_isolated"]) == 1
+    assert reaped["unmatched_orphans"] == []
+    assert any("--config" in c and "stop" in c for c in stopped_cmds)
+
+
+# ---------------------------------------------------------------------------
+# 4. Pixel J0 overcook, inter-particle spread, velocity metrics & output schema
+# ---------------------------------------------------------------------------
+
+
+def test_pixel_overcook_inter_particle_and_velocity_metrics():
+    rng = np.random.default_rng(42)
+    base = rng.integers(40, 215, size=(64, 64, 3), dtype=np.uint8)
+    off_img = Image.fromarray(base, mode="RGB")
+
+    same = train_and_render.compute_pixel_overcook_metrics(off_img, off_img)
+    assert same["delta_clip"] == pytest.approx(0.0)
+    assert same["hf_ratio"] == pytest.approx(1.0)
+
+    # Clipped + sharpened image -> positive delta_clip and higher HF energy
+    fried = np.clip((base.astype(np.float32) - 128.0) * 3.0 + 128.0, 0, 255).astype(np.uint8)
+    fried_img = Image.fromarray(fried, mode="RGB")
+    over = train_and_render.compute_pixel_overcook_metrics(off_img, fried_img)
+    assert over["delta_clip"] > 0.1
+    assert over["hf_ratio"] > 1.2
+
+    # Inter-particle spread
+    img0 = Image.fromarray(np.full((16, 16, 3), 100, dtype=np.uint8))
+    img1 = Image.fromarray(np.full((16, 16, 3), 151, dtype=np.uint8))
+    img2 = Image.fromarray(np.full((16, 16, 3), 202, dtype=np.uint8))
+    spread = train_and_render.compute_inter_particle_spread({"c0": [img0, img1, img2]})
+    assert spread["cases"]["c0"]["num_samples"] == 3
+    # Pairwise diffs: 51/255 = 0.2, 102/255 = 0.4, 51/255 = 0.2 -> mean = 0.266667
+    assert spread["mean_l1"] == pytest.approx((0.2 + 0.4 + 0.2) / 3.0, abs=1e-4)
+    assert spread["mean_rmse"] == pytest.approx((0.2 + 0.4 + 0.2) / 3.0, abs=1e-4)
+
+    # Velocity metrics
+    teacher = torch.randn(8, 16, 8, 8)
+    perfect = train_and_render.compute_velocity_metrics_from_tensors(teacher, teacher)
+    assert perfect["residual_rms"] == pytest.approx(0.0, abs=1e-6)
+    assert perfect["edit_cosine"] == pytest.approx(1.0, abs=1e-5)
+    assert perfect["edit_gain"] == pytest.approx(1.0, abs=1e-5)
+    assert perfect["orthogonal_rms"] == pytest.approx(0.0, abs=1e-6)
+
+    half = train_and_render.compute_velocity_metrics_from_tensors(0.5 * teacher, teacher)
+    assert half["edit_cosine"] == pytest.approx(1.0, abs=1e-5)
+    assert half["edit_gain"] == pytest.approx(0.5, abs=1e-5)
+    assert half["orthogonal_rms"] == pytest.approx(0.0, abs=1e-6)
+
+
+def test_render_milestone_pass_produces_valid_eval_schema_and_files(tmp_path):
+    class FakeMixer:
+        def scales(self, _mapping):
+            return nullcontext()
+
+    class FakeRuntime:
+        device = torch.device("cpu")
+        dtype = torch.float32
+        mixer = FakeMixer()
+
+        def __init__(self):
+            self.active_scale = 0.0
+            self.active_particle = -1
+
+        def predict(self, latent, timestep, emb):
+            return latent + 0.25 * self.active_scale
+
+        def render(self, prompt, seed, width=512, height=512, steps=10):
+            base_val = int((seed % 80) + 60 + 20 * self.active_scale + max(0, self.active_particle) * 15)
+            val = max(0, min(255, base_val))
+            arr = np.full((16, 16, 3), val, dtype=np.uint8)
+            return Image.fromarray(arr, mode="RGB")
+
+    rt = FakeRuntime()
+    concept_spec = configs.get_concept_spec("candlelit")
+    search_rows = [
+        {"id": cid, "neutral": f"neutral {cid}", "positive": f"pos {cid}", "character": f"orig-{i}", "bare": False}
+        for i, cid in enumerate(concept_spec.search_ids)
+    ]
+    heldout_rows = [
+        {"id": cid, "neutral": f"neutral {cid}", "positive": f"pos {cid}", "character": f"orig-{i}", "bare": i >= 4}
+        for i, cid in enumerate(concept_spec.heldout_ids)
+    ]
+    cases, _ = train_and_render.select_cases_from_manifests(
+        concept_spec, search_rows=search_rows, heldout_rows=heldout_rows
+    )
+
+    out_dir = tmp_path / "run_out"
+    off_paths = train_and_render.ensure_off_renders(rt, out_dir, cases, resolution=16, steps=10)
+    assert len(off_paths["search"]) == 4
+    assert len(off_paths["heldout"]) == 8
+    assert (out_dir / "renders/off/search/candlelit-dev-00.png").is_file()
+    assert (out_dir / "renders/off/heldout/candlelit-test-07.png").is_file()
+
+    # Fake velocity probes
+    lat = torch.zeros(1, 16, 1, 4, 4)
+    probes = [
+        {
+            "case_id": "candlelit-test-00",
+            "position": 0,
+            "timestep": 500.0,
+            "latent": lat,
+            "neutral_emb": torch.zeros(1, 4, 8),
+            "neutral_vel": lat.clone(),
+            "positive_vel": lat + 0.25,
+        }
+    ]
+
+    class _ScaleCtx:
+        def __init__(self, scale, particle=-1):
+            self.scale = scale
+            self.particle = particle
+
+        def __enter__(self):
+            rt.active_scale = self.scale
+            rt.active_particle = self.particle
+
+        def __exit__(self, *exc):
+            rt.active_scale = 0.0
+            rt.active_particle = -1
+
+    m64 = train_and_render._render_milestone_pass(
+        runtime=rt,
+        out_dir=out_dir,
+        step=64,
+        cases=cases,
+        off_paths=off_paths,
+        negative_diag_cases=concept_spec.negative_diag_cases,
+        particle_sample_cases=concept_spec.particle_sample_cases,
+        render_ctx_fn=lambda s: _ScaleCtx(s),
+        particle_ctx_fn=lambda k: _ScaleCtx(1.0, particle=k),
+        particle_samples=3,
+        velocity_probes=probes,
+        resolution=16,
+        steps=10,
+    )
+
+    # Verify exact render paths expected by eval-dev
+    assert (out_dir / "renders/step_000064/search/s0p25/candlelit-dev-00.png").is_file()
+    assert (out_dir / "renders/step_000064/search/s3p00/candlelit-dev-03.png").is_file()
+    assert (out_dir / "renders/step_000064/heldout/s1p00/candlelit-test-00.png").is_file()
+    assert (out_dir / "renders/step_000064/heldout/sm1p00/candlelit-test-00.png").is_file()
+    assert not (out_dir / "renders/step_000064/heldout/sm1p00/candlelit-test-02.png").exists()
+    assert (out_dir / "renders/step_000064/particles/candlelit-test-00/p00.png").is_file()
+    assert (out_dir / "renders/step_000064/particles/candlelit-test-01/p02.png").is_file()
+
+    assert m64["velocity"]["edit_cosine"] == pytest.approx(1.0, abs=1e-5)
+    assert m64["inter_particle_spread"]["mean_l1"] > 0.0
+
+    cfg = configs.get_experiment_config("B_raw_v20_minimal", max_steps=64, milestones="64")
+    run_meta = train_and_render._build_run_meta(
+        run_id="B_raw_v20_minimal__candlelit__seed1",
+        cfg=cfg,
+        concept_spec=concept_spec,
+        cases=cases,
+        checkpoints={"64": {"raw_path": "checkpoints/RAW000064.safetensors", "raw_sha256": "0" * 64, "z_medoid_index": 3}},
+        provenance={
+            "particle_sliders_sha": "173af95a",
+            "anima_sha": "5d9dfa2f",
+            "particlegan_version": "0.18.1",
+            "preset": "unified_v20",
+            "model_id": configs.ANIMA_MODEL_ID,
+            "sampler": configs.ANIMA_SAMPLER_LABEL,
+            "teacher_cache_sha256": "a" * 64,
+            "gpu_model": "NVIDIA A100-SXM4-40GB",
+            "wall_seconds": 12.3,
+            "started_at": "2026-12-15T00:00:00Z",
+            "finished_at": "2026-12-15T00:00:12Z",
+        },
+        skip_negative_diag=False,
+    )
+    assert configs.validate_run_meta(run_meta) == []
+
+    gpu_metrics = train_and_render._build_gpu_metrics("B_raw_v20_minimal__candlelit__seed1", {"64": m64})
+    assert configs.validate_gpu_metrics(gpu_metrics) == []
