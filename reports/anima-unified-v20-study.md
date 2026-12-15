@@ -1,6 +1,6 @@
 # Anima Raw ParticleGAN `unified_v20` Slider Study — Living Report
 
-**Last Updated:** 2026-12-15T15:21:06Z  
+**Last Updated:** 2026-12-15T15:27:55Z  
 **Base Branch:** `origin/develop` (`particlegan==0.18.1`, `unified_v20`, RAW weights, `ema_decay=None`)  
 **Base Model & Sampler:** `circlestone-labs/Anima:turbo-v1.1`, `512×512`, Euler 10 steps, CFG 1.0, shift 3.0  
 **Checkpoints Evaluated:** `t ∈ {64, 128, 256, 448, 768, 1024, 1536, 2048}` (4.5× overtraining, constant LR)
@@ -45,6 +45,38 @@ Before launching 2048-step Waves 1–4, we ran 6 fast 128-step pre-flight probes
 - **Cumulative Spend (Pre-Flight Complete, Wave 1 Launching)**:
   - **Colab**: **`19.11 CU`** spent (`6428.38 CU` remaining; `0` leaked sessions).
   - **OpenAI Decision API (`psf-budget-ledger-v1`)**: **`$1.3581 / $20.00`** spent (`2478` paid calls across 6/6 judge qualification + 6 pre-flight runs; shared A100 and L4 OFF SHA-256 caching verified `12/12` hits per run).
+
+---
+
+## Pure `unified_v20` Fidelity Audit
+
+Line-by-line audit of upstream `ParticleGAN 0.18.1` (`e66de964`) against `packages/particle-sliders-core/src/particle_sliders/{engine.py,raw_v20_game.py}` + `HyperGAN/src/hypergan/backend.py`, verified directly against Wave 1 `B_raw_v20_minimal@tuned` (`FULL002048.pt`, `train_log.jsonl`, `RAW000064..RAW002048`):
+
+**Verdict: Zero missing-hook bugs in our slider host (`engine.py` / `raw_v20_game.py` / `backend.py`).** Every active `unified_v20` Law 2/4/5 mechanism fired faithfully across all 2048 steps. The `B@tuned` `448 → 2048` low-frequency drywall washout (`vel_cos 0.202 → 0.052`, `orth_rms 0.068 → 0.232`, `hf_ratio 0.97 → 0.22`) is driven by an **intrinsic upstream `unified_v20` interaction with high-D `B=2` direct velocity matching (`||N_0 - N_1|| = 13.7× ||T - N||`)**, compounded by a **false-convergence `step_scale = 0.15` lockdown at step 194 (`90.6%` of training)**.
+
+### Upstream `unified_v20` Fidelity Scorecard (`B_raw_v20_minimal@tuned`, 2048 Steps)
+
+| Mechanism | Status | Exact Verification (`FULL002048.pt` & Upstream Source) |
+| :--- | :---: | :--- |
+| **Law 4 Polar Express / Schatten-6 (`UnifiedV20Optimizer`)** | **EXACT MATCH (Active)** | Both `opt_g` and `opt_d` are `UnifiedV20Optimizer` (`unified_v20_equil` + `unified_prior`); `opt_d._conv_layouts` covers all 3 `Conv2d` layers; `backward_with_protected(g_adv, prior_loss)` (`direction_blend=True`) and sparse `set_sampled_rows(prior.z, idx)` active (`256/256` rows updated). |
+| **Law 2.1/2.2 Born-Infeld R1/R2 + Gauge + Amortized D-Action** | **EXACT MATCH (Active)** | `UnifiedV20CriticPenalty` (`reg_every=1`, `ebi_beta=12.0`, `input_domain="auto"`) fired on `2048/2048` steps (`d_pen` mean `5.25e-5`, max `9.46e-4`; `ema_grad_sq` `8e-6 → 1.08e-3 → 4.08e-4`; `d_amort_count` active `1523/2048` steps; `chord_phase` active). |
+| **Law 5 `_FP32ReadoutForward` + Critic Capture Hooks** | **EXACT MATCH (Active)** | `critic.head.forward` is `_FP32ReadoutForward` (`critic.py:1967`); pre/post hooks bound; `critic._unified_v20_record is loss.record is opt_d.record`; critic/adapter leaves run in pure FP32. |
+| **Prior Policy (`apply_prior_policy` + `UnifiedV20PriorRegularizer`)** | **EXACT MATCH (Active)** | `make_optimizers` registers `moment_tether_{mean,covariance,count}` (`recipes.py:2959`); `make_prior_regularizer(prior=prior)` runs `weight=0.02` against full `prior.z` (avoiding `N=2048, B=2 <= min_dof(4)` zeroing). |
+| **`UpdatePolicy` / Pullback / Simplicial Manifold** | **EXACT MATCH (Upstream No-Op)** | Disabled by upstream `unified_v20` defaults (`input/output_noise=0`, `serve_average=0`, `lr_floor=1.0`); pullback (`dim <= 64`) and simplicial (`conditioned=True` / `dim > 1024`) are gated off upstream. |
+| **Law 2.3 ADA Anti-Memorization (`p_mem`, `ema_rt`, Stage-2 R1)** | **UPSTREAM BYPASS** | `loss.py:4123` (`if ... and not eff_cont_cond`) explicitly skips margin/memorization tracking on all continuous-conditioned fibers (`p_mem=0`, `ema_rt=0`, `margin_initialized=False` on `2048/2048` steps in both `A` and `B`). |
+| **Law 2.4 ETC Tangent Convolution (`prepare_step_etc`)** | **UPSTREAM BYPASS** | `engine.py:724` calls `prepare_step_etc(d_real)`, but `critic.py:1202` hard-gates ETC on `batch_size >= 6` (`half >= 3`) AND `p_mem > 0` → 100% no-op at `B=2`. |
+| **Law 3 CondFiber Bank + EB Drift Deconfliction** | **UPSTREAM BYPASS** | `bank.py:21-22` caps the fiber bank at `d_c <= 32, dim <= 256` (`dim = 65536` → `unified_v20_cond_strata = 0` all 2048 steps), falling back to bare hollow-diagonal IMQ CMMD (`loss_imq`). |
+| **Law 4 Generator Secant Trust Band & Thermal Cooling** | **UPSTREAM BYPASS** | `optimizer.py:3795` disables `gen_probe_active` whenever `is_cond_fiber=True` (`thermal_scale = 1.0` all 2048 steps). |
+
+### Smoking Gun (`FULL002048.pt`): False-Convergence `step_scale = 0.15` Lockdown
+
+1. **Why `B@tuned` locked into `step_scale = 0.15` at step 194**: Upstream `unified_v20` throttles LR via `r_imq = (2·psi_xy - psi_xx - psi_yy) / psi_yy` (`s_hi = 0.050`, `s_lo = 0.026 → step_scale = 0.15`; `loss.py:3889-3908`, `optimizer.py:3994-4002`). In `direct` velocity mode (`x_real = T`), cross-prompt neutral spread `||N_0 - N_1|| = 1.265` is **`13.7×` larger than the edit `||T - N|| = 0.0926`** (`186×` in squared norm), so `r_imq ≈ 0.003 << 0.026` **even at initialization**!
+   - In **`B_raw_v20_minimal@tuned`**: `cond_ema = 0.00324`, locking `step_scale = 0.15` at **step 194** for **`90.6%` of training (`1855/2048` steps)** — throttling `d_lr` from `0.009 → 0.00135` right as `PlainNormlessCritic` began waking up.
+   - In **`A_baseline_joint2@tuned`** (noise-residual target `sigma = 0.15`): `psi_yy` stays noise-scale (`cond_ema = 0.0408`), spending only `28.2%` at `0.15` and finishing awake at `step_scale = 0.719`.
+2. **Coherent low-frequency drywall smoothing (`448 → 2048`)**: Probed directly on `B@tuned`'s step-2048 critic (`FULL002048.pt`), `||g_cot|| / ||g_rel|| = 3.44×` with near-zero critic orthogonal suppression (`cos(-g_rel, orth) = -0.0068`). Dominated by `B=2` `direct` `cond_ot` pairing `S(prompt_0)` against `T(prompt_1)` (`cos(d, orth_indep) = -0.012`), `G` coherently amplified a single warm-average direction across `448 → 2048` (`cos(du_{448→1024}, du_{1024→2048}) = +0.558`, `up_s1 +62%`), smoothly washing out stone/arch detail (`hf_ratio 0.97 → 0.22`) while staying completely free of HF frying (`art <= 0.094`, `0/8` structural fails).
+3. **Implications for Upstream `ParticleGAN` & Wave 4 Slot `H`**:
+   - *Upstream `ParticleGAN` opportunities*: (i) scale `r_imq` relative to conditional edit variance rather than raw `||c_0 - c_1||` so continuous high-D conditioning does not falsely trip `step_scale = 0.15`, and (ii) extend `observe_margin_and_scale` / `p_mem` to continuous-conditioned fibers.
+   - *Zero-code Wave 4 Slot `H` test*: Probe `B_raw_v20_minimal` on A100 with larger batch (`--batch-size 4`, giving `3.1×` stronger `cond_ot` orthogonal restoring force) + `--lr 0.00075 --d-lr-mult 36 --prior-lr-mult 40` (keeping effective `d_lr = 0.00405` even after the `step_scale = 0.15` throttle at step 194).
 
 ---
 

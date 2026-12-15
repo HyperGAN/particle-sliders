@@ -818,10 +818,11 @@ def test_update_report_empty_scaffold(tmp_path: Path):
     assert "## 8. Run Log & Observations" in text
     assert "0/9" in text
 
-    # Pre-flight diagnostic notes are preserved across update_report regenerations
+    # Pre-flight diagnostic notes and v20 fidelity audit are preserved across update_report regenerations
     rep_dir = tmp_path / "empty_data"
     rep_dir.mkdir(parents=True, exist_ok=True)
     (rep_dir / "preflight_notes.md").write_text("Pre-flight diagnostic summary preserved.", encoding="utf-8")
+    (rep_dir / "v20_fidelity_audit.md").write_text("Fidelity scorecard preserved.", encoding="utf-8")
     ur.update_report(
         reports_dir=rep_dir,
         report_md=md_out,
@@ -831,3 +832,5 @@ def test_update_report_empty_scaffold(tmp_path: Path):
     text_with_pf = md_out.read_text(encoding="utf-8")
     assert "## Pre-Flight Diagnostic Findings" in text_with_pf
     assert "Pre-flight diagnostic summary preserved." in text_with_pf
+    assert "## Pure `unified_v20` Fidelity Audit" in text_with_pf
+    assert "Fidelity scorecard preserved." in text_with_pf

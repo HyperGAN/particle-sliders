@@ -846,6 +846,7 @@ def render_report_markdown(
     report_path: Path,
     notes_text: str | None = None,
     preflight_notes_text: str | None = None,
+    v20_fidelity_audit_text: str | None = None,
 ) -> str:
     completed_ids = {str(r["config_id"]) for r in runs}
     planned_count = len(PLANNED_MATRIX)
@@ -917,6 +918,18 @@ def render_report_markdown(
                 "## Pre-Flight Diagnostic Findings",
                 "",
                 preflight_notes_text.strip(),
+            ]
+        )
+
+    if v20_fidelity_audit_text and v20_fidelity_audit_text.strip():
+        lines.extend(
+            [
+                "",
+                "---",
+                "",
+                "## Pure `unified_v20` Fidelity Audit",
+                "",
+                v20_fidelity_audit_text.strip(),
             ]
         )
 
@@ -1205,6 +1218,10 @@ def update_report(
     preflight_notes_text = (
         preflight_notes_path.read_text(encoding="utf-8") if preflight_notes_path.is_file() else None
     )
+    fidelity_audit_path = reports_dir / "v20_fidelity_audit.md"
+    fidelity_audit_text = (
+        fidelity_audit_path.read_text(encoding="utf-8") if fidelity_audit_path.is_file() else None
+    )
 
     md_text = render_report_markdown(
         runs,
@@ -1215,6 +1232,7 @@ def update_report(
         report_path=report_md,
         notes_text=notes_text,
         preflight_notes_text=preflight_notes_text,
+        v20_fidelity_audit_text=fidelity_audit_text,
     )
     _atomic_write_text(report_md, md_text)
 
