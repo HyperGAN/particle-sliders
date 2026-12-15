@@ -683,6 +683,42 @@ def test_image_grid_freezes_writer_and_rejects_cross_split_reuse(tmp_path, monke
         ImageRun(tmp_path, host, "fog", provider)
 
 
+@pytest.mark.parametrize("recover", [True, False])
+def test_writer_retries_past_caption_with_feedback_and_stable_receipt(tmp_path, monkeypatch, recover):
+    from particle_sliders_vibe import scene_grid
+
+    monkeypatch.setattr(scene_grid.time, "sleep", lambda _: None)
+    previous = [dict(neutral="Harbor", treatments=[dict(positive="Tall ship", explicit="Foggy harbor")])]
+    previous.extend(dict(neutral=f"Market {i}") for i in range(12))
+    writer = dict(model="test", instructions="Write scenes")
+    requests = []
+
+    def chat(body):
+        inputs = json.loads(body["messages"][1]["content"])
+        requests.append(inputs)
+        neutral = "Orchard" if recover and len(requests) == 3 else "  FOGGY   harbor  "
+        content = json.dumps(dict(scenes=[dict(id="new", neutral=neutral)]))
+        return dict(choices=[dict(message=dict(content=content))])
+
+    def author():
+        return scene_grid.author_grid(
+            tmp_path, "fog", writer, SimpleNamespace(chat=chat), groups={"ranking": ["new"]}, previous=previous
+        )
+
+    if recover:
+        assert author()["ranking"][0]["neutral"] == "Orchard"
+        receipt = tmp_path / "prompt-rewrites" / (digest(dict(inputs=requests[0], writer=writer)) + ".json")
+        assert read_json(receipt)["scenes"] == author()["ranking"]
+    else:
+        with pytest.raises(ValueError, match="^Duplicate image prompt$"):
+            author()
+        assert not (tmp_path / "prompt-rewrites").exists()
+    assert len(requests) == len({digest(r) for r in requests}) == 3
+    assert "retry" not in requests[0] and len(requests[0]["previous_neutrals"]) == 12
+    for request in requests[1:]:
+        assert dict(id="new", caption="FOGGY   harbor") in request["retry"]["duplicates"]
+
+
 def test_training_screen_checks_reduced_strength_before_stopping(tmp_path, monkeypatch):
     from particle_sliders_vibe import image_integrity, image_judge, image_training
 
