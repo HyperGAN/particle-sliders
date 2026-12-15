@@ -25,6 +25,8 @@ Each product documents its own supported operations and dependencies. These
 links do not imply that every product supports the same core version, native
 training, or rendering.
 
+[Measured Sliders GPU jobs](MEMORY.md#measured-sliders-provider-jobs) · [Provider JSON](docs/modal-provider.json)
+
 ## How training works
 
 A product constructs matched teacher/student examples. For an image edit,
