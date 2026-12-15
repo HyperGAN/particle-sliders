@@ -60,3 +60,26 @@ included as a retired scaffold with a separately labeled historical reference.
 Glimmer and Meta Glimmer share a base but each interface has its own document.
 Evidence Dial is included as the separately inventoried integration; its memory
 profiles do not merge its training/selection evidence into the slider campaign.
+
+## Measured Sliders app jobs
+
+The [app provider catalog](https://github.com/255BITS/sliders.ntcai.xyz/blob/develop/integrations/modal/provider-metrics.json)
+lists observed GPU memory, startup and charges for exact jobs. Every app
+product stores its own subset in `docs/modal-provider.json`. For the
+[SDXL family and gated Ideogram](modal-provider.json) this repository owns
+the data. Keep these GPU observations separate from the calculated budgets above.
+
+| Sliders product | Provider metadata |
+| --- | --- |
+| `ace-music-v1-flash` | [ace-particle-sliders](https://github.com/HyperGAN/ace-particle-sliders/blob/develop/docs/modal-provider.json) |
+| `anima-2b`, `anima-2b-non-turbo` | [anima-particle-sliders](https://github.com/HyperGAN/anima-particle-sliders/blob/develop/docs/modal-provider.json) |
+| `glimmer-30b` | [glimmer-particle-sliders](https://github.com/HyperGAN/glimmer-particle-sliders/blob/develop/docs/modal-provider.json) |
+| `inkling-2-mini`, `inkling-2-mini-base` | [inkling-particle-slider](https://github.com/HyperGAN/inkling-particle-slider/blob/develop/docs/modal-provider.json) |
+| `krea-2` | [krea2-particle-sliders](https://github.com/HyperGAN/krea2-particle-sliders/blob/develop/docs/modal-provider.json) |
+| `h3-image` | [minimax-h3-image-particle-sliders](https://github.com/HyperGAN/minimax-h3-image-particle-sliders/blob/develop/docs/modal-provider.json) |
+| `moss-image` | [moss-image-sliders](https://github.com/HyperGAN/moss-image-sliders/blob/develop/docs/modal-provider.json) |
+| `minimax-music3` | [music3-particle-sliders](https://github.com/HyperGAN/music3-particle-sliders/blob/develop/docs/modal-provider.json) |
+| `ideogram-4.6-dev`, `sdxl-1.0`, `illustrious-xl`, `pony-xl` | [particle-sliders](modal-provider.json) |
+| `qwen-4-35b-a3b` | [qwen4-particle-slider](https://github.com/HyperGAN/qwen4-particle-slider/blob/develop/docs/modal-provider.json) |
+| `tiny-aya` | [tiny-aya-particle-sliders](https://github.com/HyperGAN/tiny-aya-particle-sliders/blob/develop/docs/modal-provider.json) |
+| `yue2-3b`, `yue2-ftw-4.6b` | [yue2-particle-sliders](https://github.com/HyperGAN/yue2-particle-sliders/blob/develop/docs/modal-provider.json) |
