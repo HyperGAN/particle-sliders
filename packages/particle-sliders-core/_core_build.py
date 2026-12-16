@@ -15,7 +15,7 @@ CORE_MODULES = frozenset({
     'reference', 'response', 'restoration', 'routed_mixer', 'routed_projection', 'scalar_search', 'session_cli',
     'strength_schedule', 'teachers', 'anima_v2_audio',
     'joint2', 'joint2_attachment', 'joint2_audio', 'joint2_game', 'paired_profiles',
-    'weight_policy',
+    'raw_v20_game', 'weight_policy',
 })
 
 
