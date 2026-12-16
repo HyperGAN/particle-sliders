@@ -66,6 +66,12 @@ LR_PROFILES: dict[str, dict[str, float]] = {
         "d_lr_mult": 12.0,
         "prior_lr_mult": 40.0,
     },
+    # Wave 6 critic-throttle override: g=0.00075, d=0.027 (effective 0.00405 at step_scale=0.15), prior=0.03
+    "tuned_d36": {
+        "lr": 0.00075,
+        "d_lr_mult": 36.0,
+        "prior_lr_mult": 40.0,
+    },
 }
 
 
@@ -362,6 +368,41 @@ EXPERIMENT_MATRIX: dict[str, ExperimentConfig] = {
         noise_sigma=0.15,
         particle_samples=3,
     ),
+    "E2_raw_v20_z64": ExperimentConfig(
+        config_id="E2_raw_v20_z64",
+        wave=6,
+        formulation="raw_v20",
+        description=(
+            "Wave 6 follow-up: scale z_dim 4 -> 32 -> 64 (upper edge of native <=64 regime) "
+            "with native ParticlePrior(N=256, z=64, sigma_rel=0.0)."
+        ),
+        prior_kind="particles",
+        num_particles=256,
+        z_dim=64,
+        sigma_rel=0.0,
+        noise_sigma=0.0,
+        particle_samples=3,
+    ),
+    "E3_raw_v20_z32_B4_d36": ExperimentConfig(
+        config_id="E3_raw_v20_z32_B4_d36",
+        wave=6,
+        formulation="raw_v20",
+        description=(
+            "Wave 6 follow-up on E_raw_v20_z32: batch_size=4 (3.1x stronger cond_ot restoring pull) "
+            "and d_lr_mult=36 (effective d_lr=0.00405 past step_scale=0.15 lock; requires A100/H100)."
+        ),
+        prior_kind="particles",
+        num_particles=256,
+        z_dim=32,
+        sigma_rel=0.0,
+        noise_sigma=0.0,
+        batch_size=4,
+        lr=0.00075,
+        d_lr_mult=36.0,
+        prior_lr_mult=40.0,
+        lr_profile="tuned_d36",
+        particle_samples=3,
+    ),
 }
 
 CONFIG_ALIASES: dict[str, str] = {
@@ -370,6 +411,8 @@ CONFIG_ALIASES: dict[str, str] = {
     "C": "C_raw_v20_N2048",
     "D": "D_raw_v20_mog",
     "E": "E_raw_v20_z32",
+    "E2": "E2_raw_v20_z64",
+    "E3": "E3_raw_v20_z32_B4_d36",
     "F": "F_raw_v20_mog_z32",
     "G": "G_raw_v20_mog_N2048_z32",
     "H1": "H1_raw_v20_noprior",

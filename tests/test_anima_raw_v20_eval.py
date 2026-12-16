@@ -816,7 +816,7 @@ def test_update_report_empty_scaffold(tmp_path: Path):
     text = md_out.read_text(encoding="utf-8")
     assert "## 1. Live Status & Executive Findings" in text
     assert "## 8. Run Log & Observations" in text
-    assert "0/9" in text
+    assert "0/11" in text
 
     # Pre-flight diagnostic notes and v20 fidelity audit are preserved across update_report regenerations
     rep_dir = tmp_path / "empty_data"

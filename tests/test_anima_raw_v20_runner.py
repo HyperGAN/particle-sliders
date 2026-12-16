@@ -36,6 +36,8 @@ def test_experiment_matrix_has_all_configs_and_invariants():
         "G_raw_v20_mog_N2048_z32",
         "H1_raw_v20_noprior",
         "H2_raw_v20_sigma015",
+        "E2_raw_v20_z64",
+        "E3_raw_v20_z32_B4_d36",
     ]
     assert list(configs.EXPERIMENT_MATRIX.keys()) == expected_ids
 
@@ -43,7 +45,7 @@ def test_experiment_matrix_has_all_configs_and_invariants():
         assert cfg.preset == "unified_v20"
         assert cfg.ema_decay == 0.0
         assert cfg.total_steps == 2048
-        assert cfg.batch_size == 2
+        assert cfg.batch_size == (4 if cid == "E3_raw_v20_z32_B4_d36" else 2)
         assert cfg.milestones == (64, 128, 256, 448, 768, 1024, 1536, 2048)
         assert cfg.resolution == 512
         assert cfg.sampling_steps == 10
@@ -78,6 +80,14 @@ def test_experiment_matrix_has_all_configs_and_invariants():
     assert (h1.prior_kind, h1.noise_sigma, h1.particle_samples) == ("none", 0.0, 0)
     h2 = configs.EXPERIMENT_MATRIX["H2_raw_v20_sigma015"]
     assert (h2.prior_kind, h2.num_particles, h2.z_dim, h2.noise_sigma) == ("particles", 256, 4, 0.15)
+    e2 = configs.EXPERIMENT_MATRIX["E2_raw_v20_z64"]
+    assert (e2.prior_kind, e2.num_particles, e2.z_dim, e2.sigma_rel, e2.batch_size) == ("particles", 256, 64, 0.0, 2)
+    e3 = configs.EXPERIMENT_MATRIX["E3_raw_v20_z32_B4_d36"]
+    assert (e3.prior_kind, e3.num_particles, e3.z_dim, e3.sigma_rel, e3.batch_size) == ("particles", 256, 32, 0.0, 4)
+    assert e3.lr_profile == "tuned_d36"
+    assert e3.rates()["g"] == pytest.approx(0.00075)
+    assert e3.rates()["d"] == pytest.approx(0.027)
+    assert e3.rates()["particle"] == pytest.approx(0.03)
 
 
 def test_lr_profiles_aliases_and_preflight_overrides():

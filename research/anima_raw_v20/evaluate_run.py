@@ -66,8 +66,8 @@ DEFAULT_STUDY_ROOT = Path(
     os.environ.get("ANIMA_V20_STUDY_ROOT", "/nvme/dev/hypergan/runs/anima-unified-v20-study")
 )
 DEFAULT_REPORTS_DIR = REPO_ROOT / "reports" / "anima-unified-v20-study"
-DEFAULT_BUDGET_USD = 20.0
-DEFAULT_MAX_JUDGE_CALLS = 20_000
+DEFAULT_BUDGET_USD = 60.0
+DEFAULT_MAX_JUDGE_CALLS = 60_000
 DEFAULT_J1_MODEL = DEFAULT_OPENAI_MODEL  # "gpt-4.1-mini"
 DEFAULT_J2_PAIRWISE_MODEL = "gpt-4.1"
 DEFAULT_J2_TILE_MODEL = DEFAULT_OPENAI_MODEL
@@ -2203,7 +2203,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--openai-model", default=DEFAULT_J1_MODEL, help=f"Tier J1 OpenAI model (default {DEFAULT_J1_MODEL})")
     p.add_argument("--openai-key-file", type=Path, default=None, help="OpenAI key file (default ~/.openai-key)")
     p.add_argument("--budget-ledger", type=Path, default=None, help="Path to psf-budget-ledger-v1 JSON")
-    p.add_argument("--budget-usd", type=float, default=DEFAULT_BUDGET_USD, help="Hard USD spend cap (default $20)")
+    p.add_argument("--budget-usd", type=float, default=DEFAULT_BUDGET_USD, help="Hard USD spend cap (default $60)")
     p.add_argument("--max-judge-calls", type=int, default=DEFAULT_MAX_JUDGE_CALLS, help="Hard judge call cap")
     p.add_argument("--baseline-peak", type=float, default=None, help="Optional reference baseline peak for T_80")
     p.add_argument("--workers", type=int, default=4, help="Concurrent OpenAI API threads (default 4)")

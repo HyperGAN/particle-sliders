@@ -1,6 +1,6 @@
 # Anima Raw ParticleGAN `unified_v20` Slider Study — Living Report
 
-**Last Updated:** 2026-12-16T04:44:00Z  
+**Last Updated:** 2026-12-16T04:50:07Z  
 **Base Branch:** `origin/develop` (`particlegan==0.18.1`, `unified_v20`, RAW weights, `ema_decay=None`)  
 **Base Model & Sampler:** `circlestone-labs/Anima:turbo-v1.1`, `512×512`, Euler 10 steps, CFG 1.0, shift 3.0  
 **Checkpoints Evaluated:** `t ∈ {64, 128, 256, 448, 768, 1024, 1536, 2048}` (4.5× overtraining, constant LR)
@@ -9,8 +9,8 @@
 
 ## 1. Live Status & Executive Findings
 
-- **Campaign Progress:** `9` completed evaluation receipt(s) (`8/9` planned primary configs completed).
-- **OpenAI Decision API Budget (`psf-budget-ledger-v1`):** `$7.0792` spent / `$20.00` hard cap (`12722` paid calls).
+- **Campaign Progress:** `9` completed evaluation receipt(s) (`8/11` planned primary configs completed).
+- **OpenAI Decision API Budget (`psf-budget-ledger-v1`):** `$7.1991` spent / `$60.00` hard cap (`12770` paid calls).
 - **Current Leader (by final overtrained calibrated Composite):** `E_raw_v20_z32` on `candlelit` — Peak `20.8` (`@t=2048`), Final `20.8` (`@t=2048`), `R_overtrain=1.00`, `Mono_step τ=0.47`, `MaxDD=7.5`.
 - **Overtraining Monotonicity Verdict:** Mild post-peak decay under overtraining.
 
@@ -142,6 +142,8 @@ Auditing Wave 4 (`G` and `H1`) completes the 7-config raw `unified_v20` mechanis
 | 4 | `G_raw_v20_mog_N2048_z32` | `candlelit` | **completed** | RawV20Game (plain norm-less critic) | mog, N=2048, z=32, sigma_rel=0.025 | `2459d8b41e22` | NVIDIA L4 | 133.0 | Combo 2: MoG + more particles + larger z_dim |
 | 4 | `H1_raw_v20_noprior` | `candlelit` | **completed** | RawV20Game (plain norm-less critic, deterministic LoRA) | none (ablation control) | `2459d8b41e22` | NVIDIA L4 | 124.9 | Control ablation: isolates direct-prior vs norm-less critic |
 | 4 | `H2_raw_v20_sigma015` | `candlelit` | queued | RawV20Game (plain norm-less critic, noise_sigma=0.15) | particles, N=256, z=4, noise_sigma=0.15 | — | — | — | Control ablation: isolates noise-residual injection |
+| 6 | `E2_raw_v20_z64` | `candlelit` | queued | RawV20Game (plain norm-less critic) | particles, N=256, z=64, sigma_rel=0.0 | — | — | — | Wave 6 follow-up: scale z_dim 4 -> 32 -> 64 (upper <=64 edge) |
+| 6 | `E3_raw_v20_z32_B4_d36` | `candlelit` | queued | RawV20Game (plain norm-less critic, B=4, d_lr_mult=36) | particles, N=256, z=32, sigma_rel=0.0 | — | — | — | Wave 6 follow-up: 3.1x cond_ot pull + awake D past step_scale=0.15 |
 
 ---
 
@@ -364,6 +366,14 @@ Auditing Wave 4 (`G` and `H1`) completes the 7-config raw `unified_v20` mechanis
 | 2048 | `G_raw_v20_mog_N2048_z32` | 0.50 | 0.031 | 0.250 | 0.031 | 0.896 |
 | 448 | `H1_raw_v20_noprior` | 1.50 | 0.000 | 0.000 | 0.000 | 1.000 |
 | 2048 | `H1_raw_v20_noprior` | 0.75 | 0.000 | 0.000 | 0.000 | 1.000 |
+
+### Concept `candlelit` (scale mode: `s1p00`, pairwise: `openai:gpt-4.1`, tiles: `openai:gpt-4.1-mini`)
+
+| Step | Anchor (A) | Challenger (B) | Wins A | Wins B | Ties | Order Flips | Consistency | Mean Margin (A−B) |
+| ---: | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2048 | `A_baseline_joint2` | `E_raw_v20_z32` | 1 | 2 | 0 | 5 | 38% | -0.016 |
+| 2048 | `A_baseline_joint2` | `G_raw_v20_mog_N2048_z32` | 0 | 2 | 0 | 6 | 25% | -0.156 |
+| 2048 | `E_raw_v20_z32` | `H1_raw_v20_noprior` | 2 | 3 | 0 | 3 | 62% | -0.031 |
 
 
 ---

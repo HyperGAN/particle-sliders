@@ -110,6 +110,20 @@ PLANNED_MATRIX: tuple[dict[str, str], ...] = (
         "prior": "particles, N=256, z=4, noise_sigma=0.15",
         "purpose": "Control ablation: isolates noise-residual injection",
     },
+    {
+        "wave": "6",
+        "config_id": "E2_raw_v20_z64",
+        "formulation": "RawV20Game (plain norm-less critic)",
+        "prior": "particles, N=256, z=64, sigma_rel=0.0",
+        "purpose": "Wave 6 follow-up: scale z_dim 4 -> 32 -> 64 (upper <=64 edge)",
+    },
+    {
+        "wave": "6",
+        "config_id": "E3_raw_v20_z32_B4_d36",
+        "formulation": "RawV20Game (plain norm-less critic, B=4, d_lr_mult=36)",
+        "prior": "particles, N=256, z=32, sigma_rel=0.0",
+        "purpose": "Wave 6 follow-up: 3.1x cond_ot pull + awake D past step_scale=0.15",
+    },
 )
 
 PLOT_PALETTE: tuple[str, ...] = (
@@ -1066,30 +1080,36 @@ def render_report_markdown(
                 [
                     f"### Concept `{doc['concept']}` (scale mode: `{doc['scale_mode']}`, pairwise: `{doc['pairwise_judge_id']}`, tiles: `{doc['tile_judge_id']}`)",
                     "",
-                    "| Step | Anchor (A) | Challenger (B) | Wins A | Wins B | Ties | Order Flips | Consistency | Mean Margin (A−B) |",
-                    "| ---: | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |",
                 ]
             )
-            for pw in doc.get("pairwise") or []:
-                lines.append(
-                    f"| {pw['step']} | `{pw['config_a']}` | `{pw['config_b']}` | "
-                    f"{pw['wins_a']} | {pw['wins_b']} | {pw['ties']} | {pw['inconsistent']} | "
-                    f"{_fmt_pct(pw.get('order_consistency_rate'))} | {_fmt(pw.get('mean_margin_a'), 3)} |"
+            if doc.get("pairwise"):
+                lines.extend(
+                    [
+                        "| Step | Anchor (A) | Challenger (B) | Wins A | Wins B | Ties | Order Flips | Consistency | Mean Margin (A−B) |",
+                        "| ---: | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |",
+                    ]
                 )
-            lines.extend(
-                [
-                    "",
-                    "| Step | Config | Scale | Native Tile Broken Mean ↓ | Tile Broken Max ↓ | Δ vs OFF | Tile Quality ↑ |",
-                    "| ---: | :--- | ---: | ---: | ---: | ---: | ---: |",
-                ]
-            )
-            for tr in doc.get("native_tiles") or []:
-                lines.append(
-                    f"| {tr['step']} | `{tr['config_id']}` | {_fmt(tr.get('scale'), 2)} | "
-                    f"{_fmt(tr.get('tile_broken_mean'), 3)} | {_fmt(tr.get('tile_broken_max'), 3)} | "
-                    f"{_fmt(tr.get('tile_delta_mean'), 3)} | {_fmt(tr.get('tile_quality_mean'), 3)} |"
+                for pw in doc["pairwise"]:
+                    lines.append(
+                        f"| {pw['step']} | `{pw['config_a']}` | `{pw['config_b']}` | "
+                        f"{pw['wins_a']} | {pw['wins_b']} | {pw['ties']} | {pw['inconsistent']} | "
+                        f"{_fmt_pct(pw.get('order_consistency_rate'))} | {_fmt(pw.get('mean_margin_a'), 3)} |"
+                    )
+                lines.append("")
+            if doc.get("native_tiles"):
+                lines.extend(
+                    [
+                        "| Step | Config | Scale | Native Tile Broken Mean ↓ | Tile Broken Max ↓ | Δ vs OFF | Tile Quality ↑ |",
+                        "| ---: | :--- | ---: | ---: | ---: | ---: | ---: |",
+                    ]
                 )
-            lines.append("")
+                for tr in doc["native_tiles"]:
+                    lines.append(
+                        f"| {tr['step']} | `{tr['config_id']}` | {_fmt(tr.get('scale'), 2)} | "
+                        f"{_fmt(tr.get('tile_broken_mean'), 3)} | {_fmt(tr.get('tile_broken_max'), 3)} | "
+                        f"{_fmt(tr.get('tile_delta_mean'), 3)} | {_fmt(tr.get('tile_quality_mean'), 3)} |"
+                    )
+                lines.append("")
 
     # Section 7: Visual Sample Grids
     lines.extend(["", "---", "", "## 7. Visual Sample Grids (Compact 256px JPEG Contact Sheets)", ""])
