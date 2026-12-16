@@ -919,3 +919,212 @@ def test_tier_j2_lr_profile_scale_cross_gpu_off_and_explicit_specs(tmp_path: Pat
     with patch("particle_sliders_vibe.openai_judge.urlopen", side_effect=_MockOpenAITransport(j2_responder)):
         with pytest.raises(ValueError, match="OFF render mismatch"):
             er.evaluate_pairwise_j2(run_a, run_e, step=2048, provider=pw_prov, scale_a=2.0, scale_b=1.0, max_workers=1)
+
+
+def test_decisions_api_cohort_isolation_native_choice_j2_and_report(tmp_path: Path):
+    """Verify POST /v1/decisions (gpt-6-luna) runs end-to-end, isolates cohorts, uses native choice J2, and updates report."""
+    import base64
+
+    study_root = tmp_path / "study"
+    reports_dir = tmp_path / "reports"
+    report_md = tmp_path / "study_report.md"
+
+    run_a, _ = _build_synthetic_run(
+        study_root / "runs" / "A_baseline_joint2__candlelit__seed0",
+        config_id="A_baseline_joint2",
+        milestones=(448,),
+        include_negative=False,
+        include_particles=False,
+        image_size=256,
+    )
+    run_e, _ = _build_synthetic_run(
+        study_root / "runs" / "E_raw_v20_z32__candlelit__seed0",
+        config_id="E_raw_v20_z32",
+        milestones=(448,),
+        off_src_dir=run_a / "renders",
+        include_negative=False,
+        include_particles=False,
+        image_size=256,
+    )
+    # Give run_e distinct pixel hashes from run_a at step 448 s1p00 so pairwise routing sees distinct A vs E images
+    for i in range(8):
+        _make_png(
+            run_e / "renders" / "step_000448" / "heldout" / "s1p00" / f"candlelit-test-0{i}.png",
+            (165, 130, 88),
+            pattern_seed=777_000 + i,
+            size=256,
+        )
+
+    e_heldout_shas = {
+        sha256((run_e / "renders" / "step_000448" / "heldout" / "s1p00" / f"candlelit-test-0{i}.png").read_bytes()).hexdigest()
+        for i in range(8)
+    }
+
+    seen_urls: list[str] = []
+    seen_choice_questions: list[dict[str, Any]] = []
+
+    def decisions_transport(request, timeout=None):
+        seen_urls.append(request.full_url)
+        payload = json.loads(request.data.decode("utf-8"))
+        assert payload["model"] == "gpt-6-luna"
+        assert "messages" not in payload
+        assert isinstance(payload["input"], list) and payload["input"][0]["role"] == "user"
+        imgs: list[bytes] = []
+        for part in payload["input"][0]["content"]:
+            if part.get("type") == "input_image":
+                imgs.append(base64.b64decode(part["image_url"].split(",", 1)[1]))
+        answers: list[dict[str, Any]] = []
+        for q in payload["questions"]:
+            qtype = q["type"]
+            qname = q["name"]
+            if qtype == "score":
+                # Continuous calibrated probability distribution over 0..4
+                if qname == "concept_strength":
+                    probs = [
+                        {"value": 0, "label": "level_0", "probability": 0.05},
+                        {"value": 1, "label": "level_1", "probability": 0.05},
+                        {"value": 2, "label": "level_2", "probability": 0.20},
+                        {"value": 3, "label": "level_3", "probability": 0.50},
+                        {"value": 4, "label": "level_4", "probability": 0.20},
+                    ]
+                    answers.append({"type": "score", "name": qname, "score": 2.75, "probabilities": probs, "confidence": 0.8})
+                else:
+                    probs = [
+                        {"value": 0, "label": "level_0", "probability": 0.85},
+                        {"value": 1, "label": "level_1", "probability": 0.15},
+                        {"value": 2, "label": "level_2", "probability": 0.0},
+                        {"value": 3, "label": "level_3", "probability": 0.0},
+                        {"value": 4, "label": "level_4", "probability": 0.0},
+                    ]
+                    answers.append({"type": "score", "name": qname, "score": 0.15, "probabilities": probs, "confidence": 0.9})
+            elif qtype == "predicate":
+                p_val = 0.93 if qname in er.PAIR_PRESERVATION_KEYS else 0.02
+                answers.append({"type": "predicate", "name": qname, "probability": p_val})
+            elif qtype == "choice":
+                seen_choice_questions.append(q)
+                h2 = sha256(imgs[1]).hexdigest()
+                # Favor E consistently regardless of position
+                if h2 in e_heldout_shas:
+                    probs = [
+                        {"value": "image_2", "probability": 0.75},
+                        {"value": "tie", "probability": 0.15},
+                        {"value": "image_3", "probability": 0.10},
+                    ]
+                    chosen = "image_2"
+                else:
+                    probs = [
+                        {"value": "image_2", "probability": 0.10},
+                        {"value": "tie", "probability": 0.15},
+                        {"value": "image_3", "probability": 0.75},
+                    ]
+                    chosen = "image_3"
+                answers.append({"type": "choice", "name": qname, "choice": chosen, "probabilities": probs, "confidence": 0.75})
+        return _FakeHTTPResponse(
+            {
+                "id": "dec_mock_1",
+                "model": "gpt-6-luna",
+                "answers": answers,
+                "usage": {"input_tokens": 1100, "output_tokens": 0, "total_tokens": 1100},
+            }
+        )
+
+    # First write a preserved legacy chat_completions receipt under reports_dir / "runs"
+    legacy_prov = _make_mock_provider(study_root, model="gpt-4.1-mini")
+
+    def legacy_responder(payload: dict[str, Any]) -> dict[str, float]:
+        q_keys = set(payload["response_format"]["json_schema"]["schema"]["properties"]["answers"]["required"])
+        if "concept_strength" in q_keys:
+            return {"concept_strength": 2.0, "artifact_overcook": 0.0, "no_readable_image": 0.0, "split_or_duplication": 0.0, "broken_structure": 0.0}
+        return {"matched_scene": 0.9, "identity_preserved": 0.9, "background_preserved": 0.9}
+
+    with patch("particle_sliders_vibe.openai_judge.urlopen", side_effect=_MockOpenAITransport(legacy_responder)):
+        rec_legacy = er.evaluate_run(
+            run_a,
+            provider=legacy_prov,
+            study_root=study_root,
+            reports_dir=reports_dir,
+            require_qualification=False,
+            max_workers=2,
+        )
+    assert (reports_dir / "runs" / "A_baseline_joint2_candlelit.json").is_file()
+    assert rec_legacy["judge"]["api_mode"] == "chat_completions"
+
+    # Now evaluate run_e via POST /v1/decisions (gpt-6-luna) and run Tier J2 native choice pairwise
+    with patch("particle_sliders_vibe.openai_judge.urlopen", side_effect=decisions_transport):
+        rec_dec = er.evaluate_run(
+            run_e,
+            study_root=study_root,
+            reports_dir=reports_dir,
+            api_mode="decisions",
+            key_path=None,
+            require_qualification=False,
+            max_workers=2,
+            provider=er.OpenAIDecisionProvider(
+                receipts=study_root / "openai_receipts",
+                model="gpt-6-luna",
+                api_mode="decisions",
+                api_key="sk-test-never-sent",
+                budget_ledger=study_root / "budget-ledger.json",
+                study_id="test-decisions",
+                tier="J1_micro_vlm",
+            ),
+        )
+        j2_dec = er.run_tier_j2(
+            pair_specs=[(run_a, run_e, 448)],
+            tile_specs=[(run_e, 448)],
+            scale_mode="s1p00",
+            study_root=study_root,
+            reports_dir=reports_dir,
+            api_mode="decisions",
+            pairwise_provider=er.OpenAIDecisionProvider(
+                receipts=study_root / "openai_receipts",
+                model="gpt-6-luna",
+                api_mode="decisions",
+                api_key="sk-test-never-sent",
+                budget_ledger=study_root / "budget-ledger.json",
+                study_id="test-decisions-j2",
+                tier="J2_confirmatory",
+            ),
+            tile_provider=er.OpenAIDecisionProvider(
+                receipts=study_root / "openai_receipts",
+                model="gpt-6-luna",
+                api_mode="decisions",
+                api_key="sk-test-never-sent",
+                budget_ledger=study_root / "budget-ledger.json",
+                study_id="test-decisions-j2-tiles",
+                tier="J2_confirmatory",
+            ),
+            max_workers=2,
+        )
+
+    assert all(u.endswith("/v1/decisions") for u in seen_urls)
+    assert rec_dec["judge"]["judge_id"] == "openai-decisions:gpt-6-luna"
+    assert rec_dec["judge"]["api_mode"] == "decisions"
+    assert (reports_dir / "runs_decisions" / "E_raw_v20_z32_candlelit.json").is_file()
+    assert not (reports_dir / "runs" / "E_raw_v20_z32_candlelit.json").is_file()
+    assert (reports_dir / "tier_j2_decisions" / "candlelit_tier_j2.json").is_file()
+    assert j2_dec["api_mode"] == "decisions"
+    assert j2_dec["pairwise_judge_id"] == "openai-decisions:gpt-6-luna"
+    assert seen_choice_questions and [c["value"] for c in seen_choice_questions[0]["choices"]] == ["image_2", "tie", "image_3"]
+    pw = j2_dec["pairwise"][0]
+    assert pw["wins_b"] == 8
+    assert pw["wins_a"] == 0
+    assert pw["order_consistency_rate"] == pytest.approx(1.0)
+    assert pw["mean_margin_a"] == pytest.approx(-0.325, abs=1e-4)
+
+    # Verify update_report renders decisions cohort as primary and preserves legacy chat_completions in Section 3.3
+    summary = ur.update_report(
+        reports_dir=reports_dir,
+        report_md=report_md,
+        budget_ledger_path=study_root / "budget-ledger.json",
+        runs_root=study_root / "runs",
+    )
+    assert summary["runs_count"] == 1
+    assert summary["comparison_runs_count"] == 1
+    assert summary["tier_j2_count"] == 1
+    md = report_md.read_text(encoding="utf-8")
+    assert "openai-decisions:gpt-6-luna" in md
+    assert "### 3.3 Cross-Judge Comparison Cohort" in md
+    assert "`openai:gpt-4.1-mini`" in md
+    assert "`E_raw_v20_z32`" in md
+    assert "`A_baseline_joint2`" in md

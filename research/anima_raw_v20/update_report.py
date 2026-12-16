@@ -173,8 +173,8 @@ def _fmt_pct(val: float | None, digits: int = 0) -> str:
     return f"{float(val) * 100.0:.{digits}f}%"
 
 
-def _load_runs(reports_dir: Path) -> list[dict[str, Any]]:
-    runs_dir = reports_dir / "runs"
+def _load_runs(reports_dir: Path, subdir: str = "runs") -> list[dict[str, Any]]:
+    runs_dir = reports_dir / subdir
     if not runs_dir.is_dir():
         return []
     docs: list[dict[str, Any]] = []
@@ -188,14 +188,15 @@ def _load_runs(reports_dir: Path) -> list[dict[str, Any]]:
 
 
 def _load_tier_j2(reports_dir: Path) -> list[dict[str, Any]]:
-    j2_dir = reports_dir / "tier_j2"
-    if not j2_dir.is_dir():
-        return []
     docs: list[dict[str, Any]] = []
-    for path in sorted(j2_dir.glob("*.json")):
-        doc = json.loads(path.read_text(encoding="utf-8"))
-        if isinstance(doc, dict) and doc.get("schema") == "anima-raw-v20-tier-j2-v1":
-            docs.append(doc)
+    for subdir in ("tier_j2_decisions", "tier_j2"):
+        j2_dir = reports_dir / subdir
+        if not j2_dir.is_dir():
+            continue
+        for path in sorted(j2_dir.glob("*.json")):
+            doc = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(doc, dict) and doc.get("schema") == "anima-raw-v20-tier-j2-v1":
+                docs.append(doc)
     return docs
 
 
@@ -861,6 +862,8 @@ def render_report_markdown(
     notes_text: str | None = None,
     preflight_notes_text: str | None = None,
     v20_fidelity_audit_text: str | None = None,
+    comparison_runs: Sequence[Mapping[str, Any]] = (),
+    primary_cohort_label: str | None = None,
 ) -> str:
     completed_ids = {str(r["config_id"]) for r in runs}
     planned_count = len(PLANNED_MATRIX)
@@ -880,6 +883,11 @@ def render_report_markdown(
         "## 1. Live Status & Executive Findings",
         "",
         f"- **Campaign Progress:** `{len(runs)}` completed evaluation receipt(s) (`{completed_planned}/{planned_count}` planned primary configs completed).",
+        *(
+            [f"- **Primary Evaluation Cohort:** `{primary_cohort_label}` (`{len(comparison_runs)}` preserved legacy `/v1/chat/completions` receipts in Section 3.3)."]
+            if primary_cohort_label
+            else []
+        ),
         (
             f"- **OpenAI Decision API Budget (`psf-budget-ledger-v1`):** "
             f"`${budget['usd_spent']:.4f}` spent / `${budget['usd_limit']:.2f}` hard cap "
@@ -1017,6 +1025,24 @@ def render_report_markdown(
             *_render_leaderboard_table(runs, mode="s1p00"),
         ]
     )
+    if comparison_runs:
+        comp_judge_ids = sorted({str((r.get("judge") or {}).get("judge_id") or "openai:gpt-4.1-mini") for r in comparison_runs})
+        lines.extend(
+            [
+                "",
+                f"### 3.3 Cross-Judge Comparison Cohort ({', '.join(f'`{j}`' for j in comp_judge_ids)} via `/v1/chat/completions`)",
+                "",
+                "_Preserved discrete-score `/v1/chat/completions` cohort for transparent cross-judge comparison against the primary continuous-probability `/v1/decisions` cohort above._",
+                "",
+                "#### Calibrated Operating Point (`α*` Frozen From `search`)",
+                "",
+                *_render_leaderboard_table(comparison_runs, mode="calibrated"),
+                "",
+                "#### Fixed Unit Scale (`s = 1.0`)",
+                "",
+                *_render_leaderboard_table(comparison_runs, mode="s1p00"),
+            ]
+        )
 
     # Section 4: Trajectory & Overtraining Plots
     lines.extend(["", "---", "", "## 4. Trajectory & Overtraining Plots", ""])
@@ -1222,7 +1248,17 @@ def update_report(
 ) -> dict[str, Any]:
     reports_dir = Path(reports_dir).resolve()
     report_md = Path(report_md).resolve()
-    runs = _load_runs(reports_dir)
+    decisions_runs = _load_runs(reports_dir, subdir="runs_decisions")
+    chat_runs = _load_runs(reports_dir, subdir="runs")
+    if decisions_runs:
+        runs = decisions_runs
+        comparison_runs = chat_runs
+        j_ids = sorted({str((r.get("judge") or {}).get("judge_id") or "openai-decisions:gpt-6-luna") for r in decisions_runs})
+        primary_cohort_label = f"{', '.join(j_ids)} (/v1/decisions, continuous probabilities)"
+    else:
+        runs = chat_runs
+        comparison_runs = []
+        primary_cohort_label = None
     tier_j2 = _load_tier_j2(reports_dir)
     ledger_path = budget_ledger_path or (DEFAULT_STUDY_ROOT / "budget-ledger.json")
     budget = _load_budget_ledger(ledger_path, runs)
@@ -1253,6 +1289,8 @@ def update_report(
         notes_text=notes_text,
         preflight_notes_text=preflight_notes_text,
         v20_fidelity_audit_text=fidelity_audit_text,
+        comparison_runs=comparison_runs,
+        primary_cohort_label=primary_cohort_label,
     )
     _atomic_write_text(report_md, md_text)
 
@@ -1266,6 +1304,7 @@ def update_report(
     return {
         "report_md": str(report_md),
         "runs_count": len(runs),
+        "comparison_runs_count": len(comparison_runs),
         "tier_j2_count": len(tier_j2),
         "plots": {k: str(v) for k, v in plots.items()},
         "grids_count": sum(len(v) for v in grids.values()),

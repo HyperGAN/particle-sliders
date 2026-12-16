@@ -1,6 +1,6 @@
 # Anima Raw ParticleGAN `unified_v20` Slider Study — Living Report
 
-**Last Updated:** 2026-12-16T04:50:07Z  
+**Last Updated:** 2026-12-16T05:13:01Z  
 **Base Branch:** `origin/develop` (`particlegan==0.18.1`, `unified_v20`, RAW weights, `ema_decay=None`)  
 **Base Model & Sampler:** `circlestone-labs/Anima:turbo-v1.1`, `512×512`, Euler 10 steps, CFG 1.0, shift 3.0  
 **Checkpoints Evaluated:** `t ∈ {64, 128, 256, 448, 768, 1024, 1536, 2048}` (4.5× overtraining, constant LR)
@@ -10,7 +10,7 @@
 ## 1. Live Status & Executive Findings
 
 - **Campaign Progress:** `9` completed evaluation receipt(s) (`8/11` planned primary configs completed).
-- **OpenAI Decision API Budget (`psf-budget-ledger-v1`):** `$7.1991` spent / `$60.00` hard cap (`12770` paid calls).
+- **OpenAI Decision API Budget (`psf-budget-ledger-v1`):** `$7.2021` spent / `$60.00` hard cap (`12794` paid calls).
 - **Current Leader (by final overtrained calibrated Composite):** `E_raw_v20_z32` on `candlelit` — Peak `20.8` (`@t=2048`), Final `20.8` (`@t=2048`), `R_overtrain=1.00`, `Mono_step τ=0.47`, `MaxDD=7.5`.
 - **Overtraining Monotonicity Verdict:** Mild post-peak decay under overtraining.
 

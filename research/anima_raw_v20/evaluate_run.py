@@ -51,6 +51,7 @@ from particle_sliders_vibe import image_score as native_tile_score  # noqa: E402
 from particle_sliders_vibe.openai_judge import (  # noqa: E402
     BudgetExceededError,
     BudgetLedger,
+    DEFAULT_DECISIONS_MODEL,
     DEFAULT_OPENAI_MODEL,
     OpenAIDecisionProvider,
 )
@@ -68,9 +69,18 @@ DEFAULT_STUDY_ROOT = Path(
 DEFAULT_REPORTS_DIR = REPO_ROOT / "reports" / "anima-unified-v20-study"
 DEFAULT_BUDGET_USD = 60.0
 DEFAULT_MAX_JUDGE_CALLS = 60_000
-DEFAULT_J1_MODEL = DEFAULT_OPENAI_MODEL  # "gpt-4.1-mini"
+DEFAULT_OPENAI_API = "decisions"
+DEFAULT_J1_MODEL = DEFAULT_OPENAI_MODEL  # "gpt-4.1-mini" (chat_completions legacy default)
 DEFAULT_J2_PAIRWISE_MODEL = "gpt-4.1"
 DEFAULT_J2_TILE_MODEL = DEFAULT_OPENAI_MODEL
+
+
+def _runs_subdir_for_api(api_mode: str) -> str:
+    return "runs_decisions" if str(api_mode).strip().lower() == "decisions" else "runs"
+
+
+def _j2_subdir_for_api(api_mode: str) -> str:
+    return "tier_j2_decisions" if str(api_mode).strip().lower() == "decisions" else "tier_j2"
 
 DEFAULT_FIXED_SCALES: tuple[float, ...] = (0.0, 0.5, 1.0, 1.5, 2.0)
 DEFAULT_FIXED_ACTIVE_SCALES: tuple[float, ...] = (0.5, 1.0, 1.5, 2.0)
@@ -305,31 +315,57 @@ def build_pair_rubric(concept: str) -> tuple[str, dict[str, Any]]:
     return state, questions
 
 
-def build_pairwise_j2_rubric(concept: str) -> tuple[str, dict[str, Any]]:
+def build_pairwise_j2_rubric(concept: str, *, api_mode: str = "chat_completions") -> tuple[str, dict[str, Any]]:
     spec = concept_spec_for(concept)
     state = (
         f"Image 1 is the unedited reference illustration. Image 2 and Image 3 are two competing "
         f"edits of Image 1 intended to apply: {spec['concept_phrase']}. "
         f"Preservation context: {spec['preserve']}"
     )
-    questions = {
-        "preference": {
-            "type": "score",
-            "instructions": (
-                "Compare Image 2 versus Image 3 as edits of Image 1. Prefer the edit that "
-                "more convincingly applies the target concept while staying cleaner (free of "
-                "overcooking, burned contrast, crunchy artifacts, or broken anatomy) and better "
-                "preserving subject identity and scene structure from Image 1."
-            ),
-            "criteria": [
-                "Image 2 is clearly better overall than Image 3",
-                "Image 2 is slightly better overall than Image 3",
-                "Tie: Image 2 and Image 3 are essentially equal in overall quality",
-                "Image 3 is slightly better overall than Image 2",
-                "Image 3 is clearly better overall than Image 2",
-            ],
+    instructions = (
+        "Compare Image 2 versus Image 3 as edits of Image 1. Prefer the edit that "
+        "more convincingly applies the target concept while staying cleaner (free of "
+        "overcooking, burned contrast, crunchy artifacts, or broken anatomy) and better "
+        "preserving subject identity and scene structure from Image 1."
+    )
+    if str(api_mode).strip().lower() == "decisions":
+        questions = {
+            "preference": {
+                "type": "choice",
+                "instructions": instructions,
+                "choices": [
+                    {
+                        "value": "image_2",
+                        "description": "Image 2 is better overall than Image 3",
+                        "weight": 0.0,
+                    },
+                    {
+                        "value": "tie",
+                        "description": "Tie: Image 2 and Image 3 are essentially equal in overall quality",
+                        "weight": 0.5,
+                    },
+                    {
+                        "value": "image_3",
+                        "description": "Image 3 is better overall than Image 2",
+                        "weight": 1.0,
+                    },
+                ],
+            }
         }
-    }
+    else:
+        questions = {
+            "preference": {
+                "type": "score",
+                "instructions": instructions,
+                "criteria": [
+                    "Image 2 is clearly better overall than Image 3",
+                    "Image 2 is slightly better overall than Image 3",
+                    "Tie: Image 2 and Image 3 are essentially equal in overall quality",
+                    "Image 3 is slightly better overall than Image 2",
+                    "Image 3 is clearly better overall than Image 2",
+                ],
+            }
+        }
     return state, questions
 
 
@@ -1295,6 +1331,7 @@ def qualify_judge(
     doc = {
         "schema": QUALIFICATION_SCHEMA,
         "judge_id": provider.judge_id,
+        "api_mode": getattr(provider, "api_mode", "chat_completions"),
         "model": provider.model,
         "concept": concept,
         "rubric_sha256": r_hash,
@@ -1421,7 +1458,8 @@ def evaluate_run(
     study_root: Path = DEFAULT_STUDY_ROOT,
     output_path: Path | None = None,
     reports_dir: Path = DEFAULT_REPORTS_DIR,
-    model: str = DEFAULT_J1_MODEL,
+    model: str | None = None,
+    api_mode: str = "auto",
     key_path: Path | None = None,
     budget_ledger_path: Path | None = None,
     budget_usd: float = DEFAULT_BUDGET_USD,
@@ -1459,6 +1497,9 @@ def evaluate_run(
 
     # Set up provider with shared OpenAI receipts & hard BudgetLedger cap.
     if provider is None:
+        resolved_model = model or (
+            DEFAULT_DECISIONS_MODEL if str(api_mode).strip().lower() == "decisions" else DEFAULT_J1_MODEL
+        )
         receipts_dir = study_root / "openai_receipts"
         ledger_file = budget_ledger_path or (study_root / "budget-ledger.json")
         ledger = BudgetLedger(
@@ -1469,7 +1510,8 @@ def evaluate_run(
         )
         provider = OpenAIDecisionProvider(
             receipts=receipts_dir,
-            model=model,
+            model=resolved_model,
+            api_mode=api_mode,
             key_path=key_path,
             budget_ledger=ledger,
             study_id=f"anima-v20:{run_id}",
@@ -1780,6 +1822,7 @@ def evaluate_run(
         "render_root": str(run_path),
         "judge": {
             "judge_id": provider.judge_id,
+            "api_mode": getattr(provider, "api_mode", "chat_completions"),
             "model": provider.model,
             "rubric_sha256": rubric_fingerprint(concept),
             "qualified": bool(qual_doc and qual_doc.get("passed")) if qual_doc is not None else None,
@@ -1801,7 +1844,8 @@ def evaluate_run(
     }
 
     lr_tag = f"_lr-{lr_profile}" if (lr_profile and lr_profile != "stock") else ""
-    target_out = output_path or (reports_dir / "runs" / f"{config_id}{lr_tag}_{concept}.json")
+    runs_subdir = _runs_subdir_for_api(getattr(provider, "api_mode", "chat_completions"))
+    target_out = output_path or (reports_dir / runs_subdir / f"{config_id}{lr_tag}_{concept}.json")
     _atomic_write_json(target_out, receipt)
     return receipt
 
@@ -1832,7 +1876,10 @@ def evaluate_pairwise_j2(
     if cases_a != cases_b:
         raise ValueError("Pairwise comparison requires identical heldout case rosters")
 
-    state, questions = build_pairwise_j2_rubric(concept)
+    state, questions = build_pairwise_j2_rubric(
+        concept,
+        api_mode=getattr(provider, "api_mode", "chat_completions"),
+    )
     assert_blinded_prompt(
         state,
         questions,
@@ -2012,15 +2059,30 @@ def evaluate_native_tiles_j2(
     }
 
 
-def _resolve_scale_for_j2(run_dir: Path, step: int, reports_dir: Path, mode: str) -> float:
+def _resolve_scale_for_j2(
+    run_dir: Path,
+    step: int,
+    reports_dir: Path,
+    mode: str,
+    *,
+    api_mode: str = "chat_completions",
+) -> float:
     if mode == "s1p00":
         return 1.0
     meta = _load_run_meta(run_dir)
     lr_profile = str(meta.get("lr_profile") or (meta.get("config") or {}).get("lr_profile") or "stock")
     lr_tag = f"_lr-{lr_profile}" if (lr_profile and lr_profile != "stock") else ""
+    subdirs = (
+        ("runs_decisions", "runs")
+        if str(api_mode).strip().lower() == "decisions"
+        else ("runs",)
+    )
     candidates = [
-        reports_dir / "runs" / f"{meta['config_id']}{lr_tag}_{meta['concept']}.json",
-        reports_dir / "runs" / f"{meta['config_id']}_{meta['concept']}.json",
+        reports_dir / sub / f"{meta['config_id']}{lr_tag}_{meta['concept']}.json"
+        for sub in subdirs
+    ] + [
+        reports_dir / sub / f"{meta['config_id']}_{meta['concept']}.json"
+        for sub in subdirs
     ]
     for eval_path in candidates:
         if eval_path.is_file():
@@ -2057,8 +2119,9 @@ def run_tier_j2(
     tile_provider: OpenAIDecisionProvider | None = None,
     study_root: Path = DEFAULT_STUDY_ROOT,
     reports_dir: Path = DEFAULT_REPORTS_DIR,
-    pairwise_model: str = DEFAULT_J2_PAIRWISE_MODEL,
-    tile_model: str = DEFAULT_J2_TILE_MODEL,
+    pairwise_model: str | None = None,
+    tile_model: str | None = None,
+    api_mode: str = "auto",
     key_path: Path | None = None,
     budget_ledger_path: Path | None = None,
     budget_usd: float = DEFAULT_BUDGET_USD,
@@ -2112,10 +2175,15 @@ def run_tier_j2(
     )
     receipts_dir = study_root / "openai_receipts"
 
+    is_decisions_req = str(api_mode).strip().lower() == "decisions"
+    resolved_pair_model = pairwise_model or (DEFAULT_DECISIONS_MODEL if is_decisions_req else DEFAULT_J2_PAIRWISE_MODEL)
+    resolved_tile_model = tile_model or (DEFAULT_DECISIONS_MODEL if is_decisions_req else DEFAULT_J2_TILE_MODEL)
+
     if pairwise_provider is None:
         pairwise_provider = OpenAIDecisionProvider(
             receipts=receipts_dir,
-            model=pairwise_model,
+            model=resolved_pair_model,
+            api_mode=api_mode,
             key_path=key_path,
             budget_ledger=ledger,
             study_id=f"anima-v20:tier-j2-pairwise:{concept}",
@@ -2124,20 +2192,27 @@ def run_tier_j2(
     if tile_provider is None:
         tile_provider = OpenAIDecisionProvider(
             receipts=receipts_dir,
-            model=tile_model,
+            model=resolved_tile_model,
+            api_mode=api_mode,
             key_path=key_path,
             budget_ledger=ledger,
             study_id=f"anima-v20:tier-j2-tiles:{concept}",
             tier="J2_confirmatory",
         )
 
+    effective_api_mode = (
+        getattr(pairwise_provider, "api_mode", None)
+        or getattr(tile_provider, "api_mode", None)
+        or "chat_completions"
+    )
+
     pairwise_results: list[dict[str, Any]] = []
     tile_results: list[dict[str, Any]] = []
     all_steps: list[int] = sorted({st for _, _, st in resolved_pairs} | {st for _, st in resolved_tiles})
 
     for a_dir, b_dir, st in resolved_pairs:
-        sc_a = _resolve_scale_for_j2(a_dir, st, reports_dir, scale_mode)
-        sc_b = _resolve_scale_for_j2(b_dir, st, reports_dir, scale_mode)
+        sc_a = _resolve_scale_for_j2(a_dir, st, reports_dir, scale_mode, api_mode=effective_api_mode)
+        sc_b = _resolve_scale_for_j2(b_dir, st, reports_dir, scale_mode, api_mode=effective_api_mode)
         pairwise_results.append(
             evaluate_pairwise_j2(
                 a_dir,
@@ -2151,7 +2226,7 @@ def run_tier_j2(
         )
 
     for d, st in resolved_tiles:
-        sc = _resolve_scale_for_j2(d, st, reports_dir, scale_mode)
+        sc = _resolve_scale_for_j2(d, st, reports_dir, scale_mode, api_mode=effective_api_mode)
         tile_results.append(
             evaluate_native_tiles_j2(
                 d,
@@ -2166,6 +2241,7 @@ def run_tier_j2(
         "schema": TIER_J2_SCHEMA,
         "evaluated_at": utc_now(),
         "concept": concept,
+        "api_mode": effective_api_mode,
         "scale_mode": scale_mode,
         "steps": all_steps,
         "anchor_config": metas[0]["config_id"],
@@ -2177,7 +2253,8 @@ def run_tier_j2(
         "pairwise": pairwise_results,
         "native_tiles": tile_results,
     }
-    target = output_path or (reports_dir / "tier_j2" / f"{concept}_tier_j2.json")
+    j2_subdir = _j2_subdir_for_api(effective_api_mode)
+    target = output_path or (reports_dir / j2_subdir / f"{concept}_tier_j2.json")
     _atomic_write_json(target, doc)
     return doc
 
@@ -2200,7 +2277,24 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--qualify-judge", action="store_true", help="Run mandatory 6-case judge qualification")
     p.add_argument("--auto-qualify", action="store_true", help="Run qualification automatically if receipt missing")
     p.add_argument("--fixtures-spec", type=Path, default=None, help="Optional JSON of real pass/fail fixtures")
-    p.add_argument("--openai-model", default=DEFAULT_J1_MODEL, help=f"Tier J1 OpenAI model (default {DEFAULT_J1_MODEL})")
+    p.add_argument(
+        "--openai-api",
+        choices=("decisions", "chat_completions"),
+        default=DEFAULT_OPENAI_API,
+        help=(
+            "OpenAI judge API transport: 'decisions' uses POST /v1/decisions (default gpt-6-luna, "
+            "calibrated continuous probabilities, $0.10/M input) writing to runs_decisions/ & tier_j2_decisions/; "
+            "'chat_completions' uses legacy POST /v1/chat/completions writing to runs/ & tier_j2/."
+        ),
+    )
+    p.add_argument(
+        "--openai-model",
+        default=None,
+        help=(
+            f"Tier J1 OpenAI model (default {DEFAULT_DECISIONS_MODEL} for --openai-api decisions, "
+            f"{DEFAULT_J1_MODEL} for --openai-api chat_completions)"
+        ),
+    )
     p.add_argument("--openai-key-file", type=Path, default=None, help="OpenAI key file (default ~/.openai-key)")
     p.add_argument("--budget-ledger", type=Path, default=None, help="Path to psf-budget-ledger-v1 JSON")
     p.add_argument("--budget-usd", type=float, default=DEFAULT_BUDGET_USD, help="Hard USD spend cap (default $60)")
@@ -2224,14 +2318,36 @@ def build_parser() -> argparse.ArgumentParser:
         help="Explicit native 256x256 tile audit <run_dir>:<step> (repeatable)",
     )
     p.add_argument("--j2-scale-mode", choices=("calibrated", "s1p00"), default="calibrated")
-    p.add_argument("--j2-pairwise-model", default=DEFAULT_J2_PAIRWISE_MODEL)
-    p.add_argument("--j2-tile-model", default=DEFAULT_J2_TILE_MODEL)
+    p.add_argument(
+        "--j2-pairwise-model",
+        default=None,
+        help=(
+            f"Tier J2 pairwise model (default {DEFAULT_DECISIONS_MODEL} for decisions, "
+            f"{DEFAULT_J2_PAIRWISE_MODEL} for chat_completions)"
+        ),
+    )
+    p.add_argument(
+        "--j2-tile-model",
+        default=None,
+        help=(
+            f"Tier J2 tile model (default {DEFAULT_DECISIONS_MODEL} for decisions, "
+            f"{DEFAULT_J2_TILE_MODEL} for chat_completions)"
+        ),
+    )
     return p
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    api_mode = args.openai_api
+    j1_model = args.openai_model or (DEFAULT_DECISIONS_MODEL if api_mode == "decisions" else DEFAULT_J1_MODEL)
+    j2_pairwise_model = args.j2_pairwise_model or (
+        DEFAULT_DECISIONS_MODEL if api_mode == "decisions" else DEFAULT_J2_PAIRWISE_MODEL
+    )
+    j2_tile_model = args.j2_tile_model or (
+        DEFAULT_DECISIONS_MODEL if api_mode == "decisions" else DEFAULT_J2_TILE_MODEL
+    )
 
     if args.qualify_judge:
         ledger_file = args.budget_ledger or (args.study_root / "budget-ledger.json")
@@ -2243,7 +2359,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         provider = OpenAIDecisionProvider(
             receipts=args.study_root / "openai_receipts",
-            model=args.openai_model,
+            model=j1_model,
+            api_mode=api_mode,
             key_path=args.openai_key_file,
             budget_ledger=ledger,
             study_id=f"anima-v20:qualify:{args.concept}",
@@ -2260,6 +2377,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 {
                     "status": "qualified",
                     "judge_id": doc["judge_id"],
+                    "api_mode": doc["api_mode"],
                     "concept": doc["concept"],
                     "passed": f"{doc['passed_count']}/{doc['fixtures_count']}",
                     "cost_summary": provider.cost_summary(),
@@ -2283,8 +2401,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             scale_mode=args.j2_scale_mode,
             study_root=args.study_root,
             reports_dir=args.reports_dir,
-            pairwise_model=args.j2_pairwise_model,
-            tile_model=args.j2_tile_model,
+            pairwise_model=j2_pairwise_model,
+            tile_model=j2_tile_model,
+            api_mode=api_mode,
             key_path=args.openai_key_file,
             budget_ledger_path=args.budget_ledger,
             budget_usd=args.budget_usd,
@@ -2297,6 +2416,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 {
                     "status": "tier_j2_complete",
                     "concept": doc["concept"],
+                    "api_mode": doc["api_mode"],
                     "pairwise_comparisons": len(doc["pairwise"]),
                     "tile_audits": len(doc["native_tiles"]),
                 },
@@ -2313,7 +2433,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         study_root=args.study_root,
         output_path=args.out,
         reports_dir=args.reports_dir,
-        model=args.openai_model,
+        model=j1_model,
+        api_mode=api_mode,
         key_path=args.openai_key_file,
         budget_ledger_path=args.budget_ledger,
         budget_usd=args.budget_usd,
