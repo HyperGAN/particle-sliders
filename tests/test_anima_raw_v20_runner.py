@@ -6,6 +6,7 @@ Zero GPU usage, zero network calls, zero Colab VM allocations, and zero writes t
 from __future__ import annotations
 
 from contextlib import nullcontext
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -705,8 +706,8 @@ def test_colab_per_worker_gpu_list_fallback_and_atomic_teacher_cache(tmp_path):
 
     # Verify atomic teacher-cache naming & zero leftover temp files
     cache_dir = (tmp_path / "study_live" / "teacher_caches").resolve()
-    assert (cache_dir / "candlelit_seeds4.tar").is_file()
-    assert (cache_dir / "candlelit.tar").is_file()
+    assert (cache_dir / "candlelit_seeds4.tar.gz").is_file()
+    assert (cache_dir / "candlelit.tar.gz").is_file()
     leftover_tmps = list(cache_dir.glob("*.tmp"))
     assert leftover_tmps == []
     # Verify downloads wrote to worker-unique .tmp paths before atomic os.replace()
@@ -774,8 +775,8 @@ def test_scaled_stock_lr_profiles_inline_spec_and_preflight_full_seeds(tmp_path)
     assert tr_args.lr_profile == "stock_01x"
     assert tr_args.max_train_seeds is None
 
-    # Verify teacher_cache_tar_path saves to canonical full candlelit.tar when max_train_seeds is None
-    assert colab_launch.teacher_cache_tar_path(tmp_path / "study", "candlelit", units[0].max_train_seeds).name == "candlelit.tar"
+    # Verify teacher_cache_tar_path saves to canonical full candlelit.tar.gz when max_train_seeds is None
+    assert colab_launch.teacher_cache_tar_path(tmp_path / "study", "candlelit", units[0].max_train_seeds).name == "candlelit.tar.gz"
 
 
 def test_large_file_ssh_streaming_upload_boot_retries_and_tar_compat(tmp_path):
@@ -878,7 +879,8 @@ def test_large_file_ssh_streaming_upload_boot_retries_and_tar_compat(tmp_path):
     finally:
         worker.stop()
 
-    # 4. Verify run script uses uncompressed `tar -cf` for packing and `tar -xf` for .tar & .tar.gz extraction
+    # 4. Verify run script uses fast pigz -1 / gzip -1 for packing and `tar -xf` for .tar & .tar.gz extraction,
+    #    and never touches /content/anima_job.done prematurely inside the unit script.
     cfg = configs.get_experiment_config("B_raw_v20_minimal", preflight=True)
     unit = colab_launch.AnimaWorkUnit(
         run_id="B_tar_test",
@@ -891,11 +893,14 @@ def test_large_file_ssh_streaming_upload_boot_retries_and_tar_compat(tmp_path):
     script = colab_launch.build_unit_run_script(
         unit,
         tar_remote="/content/out.tar.gz",
-        cache_tar_remote_out="/content/teacher-cache-candlelit.tar",
+        cache_tar_remote_out="/content/teacher-cache-candlelit.tar.gz",
     )
     assert "tar -xf" in script
-    assert "tar -cf /content/teacher-cache-candlelit.tar" in script
-    assert "tar -czf /content/teacher-cache" not in script
+    assert "pigz -1" in script
+    assert "gzip -1" in script
+    assert "/content/teacher-cache-candlelit.tar.gz" in script
+    assert "touch /content/anima_heartbeat /content/anima_job.done" not in script
+    assert "touch /content/anima_job.done" not in script
 
     # Verify GNU tar -xf extracts both .tar and .tar.gz archives cleanly on Linux
     for mode, suffix in (("w", ".tar"), ("w:gz", ".tar.gz")):
@@ -914,6 +919,121 @@ def test_large_file_ssh_streaming_upload_boot_retries_and_tar_compat(tmp_path):
         )
         assert rc_t == 0, out_t
         assert (dest / "candlelit-full" / "index.json").read_bytes() == b"hello-cache"
+
+
+def test_large_file_ssh_streaming_download_verification_and_watchdog_fix(tmp_path):
+    # 1. Real binary streaming via run_with_hard_timeout(stdout_file=...) with stderr chatter
+    src_bin = tmp_path / "remote_cache.tar.gz"
+    raw_bytes = bytes(range(256)) * 1024  # 256 KiB arbitrary binary bytes (NULs, CRLF, high bytes)
+    src_bin.write_bytes(raw_bytes)
+    expected_sha = colab_launch._file_sha256(src_bin)
+
+    stat_rc, stat_out = colab_launch.run_with_hard_timeout(
+        ["bash", "-lc", colab_launch.build_ssh_stat_command(str(src_bin))],
+        timeout_seconds=15,
+        capture=True,
+    )
+    assert stat_rc == 0, stat_out
+    assert colab_launch.parse_ssh_stat_output(stat_out) == (len(raw_bytes), expected_sha)
+
+    dst_bin = tmp_path / "local_dl" / "cache.tar.gz"
+    dl_cmd = f"echo '[colab] stderr notice' >&2; {colab_launch.build_ssh_download_command(str(src_bin))}"
+    dl_rc, dl_err = colab_launch.run_with_hard_timeout(
+        ["bash", "-lc", dl_cmd],
+        timeout_seconds=30,
+        stdout_file=dst_bin,
+        capture=True,
+    )
+    assert dl_rc == 0, dl_err
+    assert "[colab] stderr notice" in dl_err
+    assert dst_bin.read_bytes() == raw_bytes
+
+    # 2. Worker _download_file routing (<= threshold uses colab download, > threshold uses ssh stdout_file)
+    #    plus fail-closed mismatch handling and stop() touching /content/anima_job.done only on shutdown
+    small_payload = b"small-payload"
+    small_sha = hashlib.sha256(small_payload).hexdigest()
+    large_payload = bytes(range(256)) * 16  # 4096 B > threshold 1024 B
+    large_sha = hashlib.sha256(large_payload).hexdigest()
+
+    recorded: list[tuple[list[str], dict]] = []
+    corrupt_mode = False
+
+    def fake_runner(cmd, **kwargs):
+        recorded.append((list(cmd), dict(kwargs)))
+        if len(cmd) >= 4 and cmd[3] == "ssh":
+            remote_cmd = cmd[-1]
+            if "STAT_OK" in remote_cmd:
+                if "/content/small.bin" in remote_cmd:
+                    return 0, f"STAT_OK {len(small_payload)} {small_sha}\n"
+                if "/content/large.tar.gz" in remote_cmd:
+                    return 0, f"STAT_OK {len(large_payload)} {large_sha}\n"
+                if "/content/bad.tar.gz" in remote_cmd:
+                    return 0, f"STAT_OK {len(large_payload)} {large_sha}\n"
+            if "stdout_file" in kwargs:
+                out_p = Path(kwargs["stdout_file"])
+                out_p.parent.mkdir(parents=True, exist_ok=True)
+                out_p.write_bytes(b"corrupted!" if corrupt_mode else large_payload)
+                return 0, ""
+        if len(cmd) >= 4 and cmd[3] == "download":
+            out_p = Path(cmd[-1])
+            out_p.parent.mkdir(parents=True, exist_ok=True)
+            out_p.write_bytes(small_payload)
+            return 0, "ok"
+        return 0, "ok"
+
+    worker = colab_launch.AnimaColabWorker(
+        worker_name="anima-l4-w0-dltest",
+        gpu="L4",
+        session_dir=tmp_path / "sess",
+        study_root=tmp_path / "study",
+        repo_url=colab_launch.DEFAULT_REPO_URL,
+        anima_repo_url=colab_launch.DEFAULT_ANIMA_REPO_URL,
+        anima_sha=colab_launch.DEFAULT_ANIMA_SHA,
+        branch_sync={"sha": "deadbeef" * 5},
+        hypergan_pin=colab_launch.DEFAULT_HYPERGAN_PIN,
+        boot_retry_sleep=0.0,
+        transport_retry_backoff=0.0,
+        large_upload_threshold_bytes=1024,
+        runner_fn=fake_runner,
+        registry=colab_launch.ActiveSessionRegistry(),
+    )
+    worker.start()
+    try:
+        # Small download -> colab download + SHA-256 verified + atomic replace
+        small_dest = tmp_path / "out" / "small.bin"
+        rc_s, _ = worker._download_file("/content/small.bin", small_dest, timeout=60, label="Small DL")
+        assert rc_s == 0
+        assert small_dest.read_bytes() == small_payload
+        assert recorded[-1][0][3] == "download"
+        assert list(small_dest.parent.glob("*.tmp")) == []
+
+        # Large download -> colab ssh + stdout_file + timeout >= 1800 + SHA-256 verified + atomic replace
+        large_dest = tmp_path / "out" / "large.tar.gz"
+        rc_l, _ = worker._download_file("/content/large.tar.gz", large_dest, timeout=120, label="Large DL")
+        assert rc_l == 0
+        assert large_dest.read_bytes() == large_payload
+        last_cmd, last_kw = recorded[-1]
+        assert last_cmd[3] == "ssh"
+        assert "stdout_file" in last_kw
+        assert last_kw["timeout_seconds"] >= colab_launch.LARGE_UPLOAD_TIMEOUT_SECONDS
+        assert list(large_dest.parent.glob("*.tmp")) == []
+
+        # Checksum mismatch -> fail closed (rc=42), destination absent, zero leftover .tmp files
+        corrupt_mode = True
+        bad_dest = tmp_path / "out" / "bad.tar.gz"
+        rc_b, out_b = worker._download_file("/content/bad.tar.gz", bad_dest, timeout=120, label="Corrupt DL")
+        assert rc_b == 42
+        assert "verification failed" in out_b
+        assert not bad_dest.exists()
+        assert list(bad_dest.parent.glob("*.tmp")) == []
+    finally:
+        worker.stop()
+
+    # Shutdown touched /content/anima_job.done right before `colab stop`
+    stop_cmds = [c for c, _ in recorded[-2:]]
+    assert stop_cmds[0][3] == "ssh" and "touch /content/anima_job.done" in stop_cmds[0][-1]
+    assert stop_cmds[1][3] == "stop"
+
 
 
 

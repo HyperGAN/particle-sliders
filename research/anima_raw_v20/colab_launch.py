@@ -197,9 +197,9 @@ def parse_gpu_list(spec: str | Sequence[str] | None, *, allow_empty: bool = Fals
 def teacher_cache_tar_path(study_root: Path, concept: str, max_train_seeds: int | None) -> Path:
     """Return canonical teacher-cache tarball path, isolating partial-seed caches from full caches."""
     if max_train_seeds is None or int(max_train_seeds) <= 0:
-        filename = f"{concept}.tar"
+        filename = f"{concept}.tar.gz"
     else:
-        filename = f"{concept}_seeds{int(max_train_seeds)}.tar"
+        filename = f"{concept}_seeds{int(max_train_seeds)}.tar.gz"
     return Path(study_root).resolve() / "teacher_caches" / filename
 
 
@@ -234,6 +234,39 @@ def build_ssh_upload_command(remote_path: str, *, expected_bytes: int, expected_
         f'fi; '
         f'mv -f "$tmp" {remote_q}; '
         f'echo "[vm] verified upload {remote}: bytes=$actual_bytes sha=$actual_sha"'
+    )
+
+
+def build_ssh_stat_command(remote_path: str) -> str:
+    """Build remote shell command reporting exact byte size and SHA-256 while refreshing heartbeat."""
+    remote_q = shlex.quote(str(PurePosixPath(remote_path)))
+    return (
+        f"set -euo pipefail; "
+        f"touch /content/anima_heartbeat 2>/dev/null || true; "
+        f"p={remote_q}; "
+        f'[ -f "$p" ]; '
+        f'sz=$(wc -c < "$p" | tr -d "[:space:]"); '
+        f'sha=$(sha256sum "$p" | awk \'{{print $1}}\'); '
+        f'printf "STAT_OK %s %s\\n" "$sz" "$sha"'
+    )
+
+
+def parse_ssh_stat_output(output: str) -> tuple[int, str] | None:
+    """Parse ``STAT_OK <bytes> <64-hex-sha256>`` emitted by ``build_ssh_stat_command``."""
+    for line in reversed(output.splitlines()):
+        match = re.search(r"\bSTAT_OK\s+(\d+)\s+([0-9a-fA-F]{64})\b", line)
+        if match:
+            return int(match.group(1)), match.group(2).lower()
+    return None
+
+
+def build_ssh_download_command(remote_path: str) -> str:
+    """Build remote shell command streaming raw binary bytes to stdout over ``colab ssh -T``."""
+    remote_q = shlex.quote(str(PurePosixPath(remote_path)))
+    return (
+        f"set -euo pipefail; "
+        f"touch /content/anima_heartbeat 2>/dev/null || true; "
+        f"cat {remote_q}"
     )
 
 
@@ -273,6 +306,7 @@ def run_with_hard_timeout(
     kill_grace: float = 10.0,
     stdin_text: str | None = None,
     stdin_file: str | Path | None = None,
+    stdout_file: str | Path | None = None,
     cwd: Path | None = None,
     env: dict[str, str] | None = None,
     log_file: Path | None = None,
@@ -282,20 +316,27 @@ def run_with_hard_timeout(
     if stdin_text is not None and stdin_file is not None:
         raise ValueError("Specify at most one of stdin_text or stdin_file")
     stdin_fh = Path(stdin_file).open("rb") if stdin_file is not None else None
+    stdout_fh = None
+    if stdout_file is not None:
+        out_path = Path(stdout_file)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        stdout_fh = out_path.open("wb")
     try:
         proc = subprocess.Popen(
             cmd,
             cwd=str(cwd) if cwd else None,
             env=env,
             stdin=stdin_fh if stdin_fh is not None else (subprocess.PIPE if stdin_text is not None else subprocess.DEVNULL),
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
+            stdout=stdout_fh if stdout_fh is not None else subprocess.PIPE,
+            stderr=subprocess.PIPE if stdout_fh is not None else subprocess.STDOUT,
             text=True,
             start_new_session=True,
         )
     except Exception:
         if stdin_fh is not None:
             stdin_fh.close()
+        if stdout_fh is not None:
+            stdout_fh.close()
         raise
     chunks: list[str] = []
     log_handle = log_file.open("a", encoding="utf-8") if log_file else None
@@ -312,9 +353,11 @@ def run_with_hard_timeout(
             except OSError:
                 pass
 
+    stream_pipe = proc.stderr if stdout_fh is not None else proc.stdout
+
     def _reader() -> None:
-        assert proc.stdout is not None
-        for line in proc.stdout:
+        assert stream_pipe is not None
+        for line in stream_pipe:
             if capture:
                 chunks.append(line)
             if log_handle is not None:
@@ -353,6 +396,8 @@ def run_with_hard_timeout(
         reader_thread.join(timeout=2.0)
         if stdin_fh is not None:
             stdin_fh.close()
+        if stdout_fh is not None:
+            stdout_fh.close()
         if log_handle is not None:
             log_handle.close()
     return rc, "".join(chunks)
@@ -788,7 +833,13 @@ def build_unit_run_script(
         pack_cache_block = textwrap.dedent(
             f"""
             if [ -d {shlex.quote(cache_root)} ]; then
-              tar -cf {c_out_q} -C {shlex.quote(cache_root)} .
+              touch /content/anima_heartbeat
+              if command -v pigz >/dev/null 2>&1; then
+                tar -cf - -C {shlex.quote(cache_root)} . | pigz -1 > {c_out_q}
+              else
+                tar -cf - -C {shlex.quote(cache_root)} . | gzip -1 > {c_out_q}
+              fi
+              touch /content/anima_heartbeat
             fi
             """
         ).strip()
@@ -817,7 +868,7 @@ def build_unit_run_script(
         tail -n 2000 /content/anima_job.log > {out_dir_q}/logs/unit.log 2>/dev/null || true
         tar -czf {tar_q} -C {out_dir_q} .
         {pack_cache_block}
-        touch /content/anima_heartbeat /content/anima_job.done
+        touch /content/anima_heartbeat
         printf '[vm] run %s finished rc=%s\\n' {run_id_q} "$RUN_RC"
         exit $RUN_RC
         """
@@ -953,6 +1004,7 @@ class AnimaColabWorker:
         timeout: float,
         stdin_text: str | None = None,
         stdin_file: str | Path | None = None,
+        stdout_file: str | Path | None = None,
         capture: bool = False,
     ) -> tuple[int, str]:
         kwargs: dict[str, Any] = {
@@ -964,6 +1016,8 @@ class AnimaColabWorker:
         }
         if stdin_file is not None:
             kwargs["stdin_file"] = Path(stdin_file)
+        if stdout_file is not None:
+            kwargs["stdout_file"] = Path(stdout_file)
         return self.runner_fn(["colab", "--config", str(self.cfg), *args], **kwargs)
 
     def _colab_with_transport_retry(
@@ -973,6 +1027,8 @@ class AnimaColabWorker:
         timeout: float,
         label: str,
         stdin_file: str | Path | None = None,
+        stdout_file: str | Path | None = None,
+        capture: bool = False,
         retry_rcs: frozenset[int] = TRANSIENT_TRANSPORT_RETRY_RCS,
         retries: int | None = None,
         backoff_seconds: float | None = None,
@@ -982,7 +1038,13 @@ class AnimaColabWorker:
         attempts = 1 + max_retries
         rc, out = 0, ""
         for attempt in range(1, attempts + 1):
-            rc, out = self._colab(args, timeout=timeout, stdin_file=stdin_file)
+            rc, out = self._colab(
+                args,
+                timeout=timeout,
+                stdin_file=stdin_file,
+                stdout_file=stdout_file,
+                capture=capture,
+            )
             if rc == 0 or rc not in retry_rcs or attempt >= attempts:
                 return rc, out
             self._log(f"{label} hit transient transport error (rc={rc}) attempt {attempt}/{attempts}; retrying in {backoff:.1f}s...")
@@ -1027,6 +1089,117 @@ class AnimaColabWorker:
             stdin_file=src,
             retry_rcs=SSH_STREAM_RETRY_RCS,
         )
+
+    def _download_file(
+        self,
+        remote_path: str,
+        local_path: str | Path,
+        *,
+        timeout: float,
+        label: str,
+    ) -> tuple[int, str]:
+        """Download a remote file atomically: <=16 MiB via `colab download`, >16 MiB via verified binary `colab ssh -T`."""
+        dest = Path(local_path).resolve()
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        tmp_dest = dest.parent / f".{dest.name}.{self.worker_name}.{os.getpid()}.tmp"
+
+        stat_rc, stat_out = self._colab_with_transport_retry(
+            ["ssh", "-s", self.worker_name, "--", build_ssh_stat_command(remote_path)],
+            timeout=120,
+            label=f"{label} stat",
+            capture=True,
+            retry_rcs=SSH_STREAM_RETRY_RCS,
+        )
+        if stat_rc != 0:
+            self._log(f"{label}: remote stat failed for {remote_path} (rc={stat_rc})")
+            return stat_rc, stat_out
+
+        parsed = parse_ssh_stat_output(stat_out)
+        attempts = 1 + self.transport_retries
+        backoff = self.transport_retry_backoff
+        try:
+            if parsed is None:
+                # Legacy/mock fallback when SSH stat produced no STAT_OK line
+                rc, out = self._colab_with_transport_retry(
+                    ["download", "-s", self.worker_name, remote_path, str(tmp_dest)],
+                    timeout=timeout,
+                    label=label,
+                )
+                if rc == 0 and tmp_dest.is_file():
+                    os.replace(tmp_dest, dest)
+                return rc, out
+
+            remote_bytes, remote_sha = parsed
+            use_ssh_stream = remote_bytes > self.large_upload_threshold_bytes
+            dl_timeout = (
+                max(float(timeout), float(LARGE_UPLOAD_TIMEOUT_SECONDS))
+                if use_ssh_stream
+                else float(timeout)
+            )
+            if use_ssh_stream:
+                self._log(
+                    f"{label}: streaming {remote_bytes / (1024**2):.1f} MiB over SSH "
+                    f"(sha256={remote_sha[:16]}..., timeout={dl_timeout:.0f}s) <- {remote_path}"
+                )
+
+            last_rc, last_out = 1, ""
+            for attempt in range(1, attempts + 1):
+                if tmp_dest.exists():
+                    tmp_dest.unlink()
+                if use_ssh_stream:
+                    rc, out = self._colab(
+                        ["ssh", "-s", self.worker_name, "--", build_ssh_download_command(remote_path)],
+                        timeout=dl_timeout,
+                        stdout_file=tmp_dest,
+                    )
+                    retry_rcs = SSH_STREAM_RETRY_RCS
+                else:
+                    rc, out = self._colab(
+                        ["download", "-s", self.worker_name, remote_path, str(tmp_dest)],
+                        timeout=dl_timeout,
+                    )
+                    retry_rcs = TRANSIENT_TRANSPORT_RETRY_RCS
+
+                last_rc, last_out = rc, out
+                if rc == 0 and tmp_dest.is_file():
+                    actual_bytes = tmp_dest.stat().st_size
+                    actual_sha = _file_sha256(tmp_dest)
+                    if actual_bytes == remote_bytes and actual_sha == remote_sha:
+                        os.replace(tmp_dest, dest)
+                        self._log(
+                            f"{label}: verified download {dest.name} "
+                            f"(bytes={actual_bytes}, sha256={actual_sha[:16]}...)"
+                        )
+                        return 0, f"verified bytes={actual_bytes} sha={actual_sha}"
+                    mismatch = (
+                        f"{label}: download verification failed for {remote_path}: "
+                        f"got bytes={actual_bytes} sha={actual_sha} expected bytes={remote_bytes} sha={remote_sha}"
+                    )
+                    self._log(mismatch)
+                    tmp_dest.unlink(missing_ok=True)
+                    last_rc, last_out = 42, mismatch
+                    if attempt < attempts:
+                        if backoff > 0:
+                            time.sleep(backoff)
+                        continue
+                    return last_rc, last_out
+
+                tmp_dest.unlink(missing_ok=True)
+                if rc not in retry_rcs or attempt >= attempts:
+                    return last_rc, last_out
+                self._log(
+                    f"{label} hit transient transport error (rc={rc}) attempt {attempt}/{attempts}; "
+                    f"retrying in {backoff:.1f}s..."
+                )
+                if backoff > 0:
+                    time.sleep(backoff)
+            return last_rc, last_out
+        finally:
+            if tmp_dest.exists():
+                try:
+                    tmp_dest.unlink()
+                except OSError:
+                    pass
 
     def start(self) -> None:
         candidate_gpus = [self.requested_gpu, *self.fallback_gpus]
@@ -1168,7 +1341,7 @@ class AnimaColabWorker:
 
         tar_remote = f"/content/out-{unit.run_id}.tar.gz"
         tar_local = self.session_dir / f"out-{unit.run_id}.tar.gz"
-        cache_tar_remote = f"/content/teacher-cache-{unit.concept}.tar" if unit.save_teacher_cache_tar else None
+        cache_tar_remote = f"/content/teacher-cache-{unit.concept}.tar.gz" if unit.save_teacher_cache_tar else None
         run_sh = build_unit_run_script(
             unit,
             tar_remote=tar_remote,
@@ -1181,15 +1354,16 @@ class AnimaColabWorker:
         run_rc, _ = self._colab(["ssh", "-s", self.worker_name, "--", "bash", "-lc", run_sh], timeout=ssh_timeout)
         elapsed = time.monotonic() - t0
 
-        dl_rc, _ = self._colab_with_transport_retry(
-            ["download", "-s", self.worker_name, tar_remote, str(tar_local)],
+        dl_rc, _ = self._download_file(
+            tar_remote,
+            tar_local,
             timeout=600,
             label=f"Result download ({unit.run_id})",
         )
 
         extracted_dir: str | None = None
         extracted_count = 0
-        if tar_local.is_file():
+        if dl_rc == 0 and tar_local.is_file():
             dest_run_dir = self.study_root / "runs" / unit.run_id
             files = safe_extract_tarball(tar_local, dest_run_dir)
             extracted_dir = str(dest_run_dir)
@@ -1198,23 +1372,14 @@ class AnimaColabWorker:
         saved_cache_tar: str | None = None
         if cache_tar_remote and run_rc == 0:
             cache_dest = teacher_cache_tar_path(self.study_root, unit.concept, unit.max_train_seeds)
-            cache_dest.parent.mkdir(parents=True, exist_ok=True)
-            tmp_cache = cache_dest.parent / f".{cache_dest.name}.{self.worker_name}.{os.getpid()}.tmp"
-            try:
-                c_rc, _ = self._colab_with_transport_retry(
-                    ["download", "-s", self.worker_name, cache_tar_remote, str(tmp_cache)],
-                    timeout=600,
-                    label=f"Teacher cache download ({unit.concept})",
-                )
-                if c_rc == 0 and tmp_cache.is_file():
-                    os.replace(tmp_cache, cache_dest)
-                    saved_cache_tar = str(cache_dest)
-            finally:
-                if tmp_cache.exists():
-                    try:
-                        tmp_cache.unlink()
-                    except OSError:
-                        pass
+            c_rc, _ = self._download_file(
+                cache_tar_remote,
+                cache_dest,
+                timeout=LARGE_UPLOAD_TIMEOUT_SECONDS,
+                label=f"Teacher cache download ({unit.concept})",
+            )
+            if c_rc == 0 and cache_dest.is_file():
+                saved_cache_tar = str(cache_dest)
 
         self._log(
             f"Run {unit.run_id} finished in {elapsed:.1f}s "
@@ -1242,6 +1407,14 @@ class AnimaColabWorker:
         self.alive = False
         self.registry.unregister(self.worker_name)
         self._log(f"Stopping Colab VM {self.worker_name}...")
+        # Arm post-job watchdog signal only on worker shutdown (never mid-download / between units).
+        try:
+            self._colab(
+                ["ssh", "-s", self.worker_name, "--", "touch /content/anima_job.done 2>/dev/null || true"],
+                timeout=15,
+            )
+        except Exception:
+            pass
         self._colab_with_transport_retry(
             ["stop", "-s", self.worker_name],
             timeout=30,
