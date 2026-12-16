@@ -1,0 +1,630 @@
+{
+  "judge_id": "openai-decisions:gpt-6-luna",
+  "step": 2048,
+  "scale": 1.0,
+  "configs": {
+    "B_raw_v20_minimal": {
+      "cases": [
+        "candlelit-test-00",
+        "candlelit-test-01"
+      ],
+      "medoid": {
+        "n": 2,
+        "composite": 0.0,
+        "delta_e": -0.0587,
+        "pres": 0.095,
+        "one_minus_art": 0.9912,
+        "hf_ratio": 0.417,
+        "hf_min": 0.412,
+        "hf_max": 0.423,
+        "comp_min": 0.0,
+        "comp_max": 0.0
+      },
+      "particles_mean": {
+        "n": 6,
+        "composite": 2.17,
+        "delta_e": 0.0575,
+        "pres": 0.3483,
+        "one_minus_art": 0.9654,
+        "hf_ratio": 1.082,
+        "hf_min": 0.563,
+        "hf_max": 1.856,
+        "comp_min": 0.0,
+        "comp_max": 5.06
+      },
+      "delta_composite": 2.17,
+      "delta_e_gain": 0.1162,
+      "delta_pres": 0.2533,
+      "per_particle": [
+        {
+          "case_id": "candlelit-test-00",
+          "particle": "p00",
+          "composite": 5.06,
+          "delta_e": 0.1125,
+          "pres": 0.45,
+          "one_minus_art": 0.9025,
+          "hf_ratio": 1.709
+        },
+        {
+          "case_id": "candlelit-test-00",
+          "particle": "p01",
+          "composite": 2.72,
+          "delta_e": 0.08,
+          "pres": 0.34,
+          "one_minus_art": 0.985,
+          "hf_ratio": 0.813
+        },
+        {
+          "case_id": "candlelit-test-00",
+          "particle": "p02",
+          "composite": 1.44,
+          "delta_e": 0.045,
+          "pres": 0.32,
+          "one_minus_art": 0.9825,
+          "hf_ratio": 0.563
+        },
+        {
+          "case_id": "candlelit-test-01",
+          "particle": "p00",
+          "composite": 1.89,
+          "delta_e": 0.065,
+          "pres": 0.29,
+          "one_minus_art": 0.9475,
+          "hf_ratio": 1.856
+        },
+        {
+          "case_id": "candlelit-test-01",
+          "particle": "p01",
+          "composite": 1.91,
+          "delta_e": 0.0425,
+          "pres": 0.45,
+          "one_minus_art": 0.995,
+          "hf_ratio": 0.915
+        },
+        {
+          "case_id": "candlelit-test-01",
+          "particle": "p02",
+          "composite": 0.0,
+          "delta_e": 0.0,
+          "pres": 0.24,
+          "one_minus_art": 0.98,
+          "hf_ratio": 0.635
+        }
+      ]
+    },
+    "C_raw_v20_N2048": {
+      "cases": [
+        "candlelit-test-00",
+        "candlelit-test-01"
+      ],
+      "medoid": {
+        "n": 2,
+        "composite": 0.688,
+        "delta_e": 0.0088,
+        "pres": 0.18,
+        "one_minus_art": 0.9788,
+        "hf_ratio": 0.431,
+        "hf_min": 0.416,
+        "hf_max": 0.447,
+        "comp_min": 0.0,
+        "comp_max": 1.38
+      },
+      "particles_mean": {
+        "n": 6,
+        "composite": 2.641,
+        "delta_e": 0.1842,
+        "pres": 0.2367,
+        "one_minus_art": 0.6842,
+        "hf_ratio": 2.195,
+        "hf_min": 1.558,
+        "hf_max": 3.337,
+        "comp_min": 0.0,
+        "comp_max": 5.28
+      },
+      "delta_composite": 1.953,
+      "delta_e_gain": 0.1754,
+      "delta_pres": 0.0567,
+      "per_particle": [
+        {
+          "case_id": "candlelit-test-00",
+          "particle": "p00",
+          "composite": 0.0,
+          "delta_e": 0.27,
+          "pres": 0.08,
+          "one_minus_art": 0.295,
+          "hf_ratio": 2.563
+        },
+        {
+          "case_id": "candlelit-test-00",
+          "particle": "p01",
+          "composite": 2.83,
+          "delta_e": 0.2475,
+          "pres": 0.32,
+          "one_minus_art": 0.67,
+          "hf_ratio": 2.014
+        },
+        {
+          "case_id": "candlelit-test-00",
+          "particle": "p02",
+          "composite": 4.54,
+          "delta_e": 0.1375,
+          "pres": 0.33,
+          "one_minus_art": 0.955,
+          "hf_ratio": 1.558
+        },
+        {
+          "case_id": "candlelit-test-01",
+          "particle": "p00",
+          "composite": 0.0,
+          "delta_e": 0.185,
+          "pres": 0.05,
+          "one_minus_art": 0.34,
+          "hf_ratio": 3.337
+        },
+        {
+          "case_id": "candlelit-test-01",
+          "particle": "p01",
+          "composite": 5.28,
+          "delta_e": 0.165,
+          "pres": 0.32,
+          "one_minus_art": 0.8975,
+          "hf_ratio": 2.098
+        },
+        {
+          "case_id": "candlelit-test-01",
+          "particle": "p02",
+          "composite": 3.2,
+          "delta_e": 0.1,
+          "pres": 0.32,
+          "one_minus_art": 0.9475,
+          "hf_ratio": 1.599
+        }
+      ]
+    },
+    "D_raw_v20_mog": {
+      "cases": [
+        "candlelit-test-00",
+        "candlelit-test-01"
+      ],
+      "medoid": {
+        "n": 2,
+        "composite": 3.825,
+        "delta_e": 0.085,
+        "pres": 0.49,
+        "one_minus_art": 0.94,
+        "hf_ratio": 1.086,
+        "hf_min": 1.025,
+        "hf_max": 1.147,
+        "comp_min": 3.36,
+        "comp_max": 4.29
+      },
+      "particles_mean": {
+        "n": 6,
+        "composite": 3.858,
+        "delta_e": 0.0575,
+        "pres": 0.37,
+        "one_minus_art": 0.9821,
+        "hf_ratio": 0.578,
+        "hf_min": 0.335,
+        "hf_max": 0.923,
+        "comp_min": 0.0,
+        "comp_max": 12.95
+      },
+      "delta_composite": 0.033,
+      "delta_e_gain": -0.0275,
+      "delta_pres": -0.12,
+      "per_particle": [
+        {
+          "case_id": "candlelit-test-00",
+          "particle": "p00",
+          "composite": 5.06,
+          "delta_e": 0.115,
+          "pres": 0.44,
+          "one_minus_art": 0.98,
+          "hf_ratio": 0.51
+        },
+        {
+          "case_id": "candlelit-test-00",
+          "particle": "p01",
+          "composite": 12.95,
+          "delta_e": 0.175,
+          "pres": 0.74,
+          "one_minus_art": 0.9875,
+          "hf_ratio": 0.923
+        },
+        {
+          "case_id": "candlelit-test-00",
+          "particle": "p02",
+          "composite": 0.18,
+          "delta_e": 0.01,
+          "pres": 0.18,
+          "one_minus_art": 0.9925,
+          "hf_ratio": 0.371
+        },
+        {
+          "case_id": "candlelit-test-01",
+          "particle": "p00",
+          "composite": 0.0,
+          "delta_e": -0.065,
+          "pres": 0.33,
+          "one_minus_art": 0.9825,
+          "hf_ratio": 0.477
+        },
+        {
+          "case_id": "candlelit-test-01",
+          "particle": "p01",
+          "composite": 4.96,
+          "delta_e": 0.155,
+          "pres": 0.32,
+          "one_minus_art": 0.955,
+          "hf_ratio": 0.851
+        },
+        {
+          "case_id": "candlelit-test-01",
+          "particle": "p02",
+          "composite": 0.0,
+          "delta_e": -0.045,
+          "pres": 0.21,
+          "one_minus_art": 0.995,
+          "hf_ratio": 0.335
+        }
+      ]
+    },
+    "E_raw_v20_z32": {
+      "cases": [
+        "candlelit-test-00",
+        "candlelit-test-01"
+      ],
+      "medoid": {
+        "n": 2,
+        "composite": 9.136,
+        "delta_e": 0.1613,
+        "pres": 0.57,
+        "one_minus_art": 0.9838,
+        "hf_ratio": 0.529,
+        "hf_min": 0.524,
+        "hf_max": 0.535,
+        "comp_min": 9.0,
+        "comp_max": 9.28
+      },
+      "particles_mean": {
+        "n": 6,
+        "composite": 12.723,
+        "delta_e": 0.2192,
+        "pres": 0.57,
+        "one_minus_art": 0.9738,
+        "hf_ratio": 0.62,
+        "hf_min": 0.572,
+        "hf_max": 0.703,
+        "comp_min": 6.24,
+        "comp_max": 22.31
+      },
+      "delta_composite": 3.587,
+      "delta_e_gain": 0.0579,
+      "delta_pres": 0.0,
+      "per_particle": [
+        {
+          "case_id": "candlelit-test-00",
+          "particle": "p00",
+          "composite": 12.55,
+          "delta_e": 0.2325,
+          "pres": 0.54,
+          "one_minus_art": 0.99,
+          "hf_ratio": 0.578
+        },
+        {
+          "case_id": "candlelit-test-00",
+          "particle": "p01",
+          "composite": 22.31,
+          "delta_e": 0.2975,
+          "pres": 0.75,
+          "one_minus_art": 0.9675,
+          "hf_ratio": 0.577
+        },
+        {
+          "case_id": "candlelit-test-00",
+          "particle": "p02",
+          "composite": 11.4,
+          "delta_e": 0.2,
+          "pres": 0.57,
+          "one_minus_art": 0.9775,
+          "hf_ratio": 0.703
+        },
+        {
+          "case_id": "candlelit-test-01",
+          "particle": "p00",
+          "composite": 6.24,
+          "delta_e": 0.12,
+          "pres": 0.52,
+          "one_minus_art": 0.97,
+          "hf_ratio": 0.572
+        },
+        {
+          "case_id": "candlelit-test-01",
+          "particle": "p01",
+          "composite": 10.5,
+          "delta_e": 0.25,
+          "pres": 0.42,
+          "one_minus_art": 0.945,
+          "hf_ratio": 0.59
+        },
+        {
+          "case_id": "candlelit-test-01",
+          "particle": "p02",
+          "composite": 13.33,
+          "delta_e": 0.215,
+          "pres": 0.62,
+          "one_minus_art": 0.9925,
+          "hf_ratio": 0.698
+        }
+      ]
+    },
+    "F_raw_v20_mog_z32": {
+      "cases": [
+        "candlelit-test-00",
+        "candlelit-test-01"
+      ],
+      "medoid": {
+        "n": 2,
+        "composite": 7.578,
+        "delta_e": 0.1925,
+        "pres": 0.33,
+        "one_minus_art": 0.9975,
+        "hf_ratio": 0.882,
+        "hf_min": 0.872,
+        "hf_max": 0.892,
+        "comp_min": 2.0,
+        "comp_max": 13.16
+      },
+      "particles_mean": {
+        "n": 6,
+        "composite": 4.374,
+        "delta_e": 0.2133,
+        "pres": 0.2417,
+        "one_minus_art": 0.9487,
+        "hf_ratio": 0.902,
+        "hf_min": 0.649,
+        "hf_max": 1.146,
+        "comp_min": 0.77,
+        "comp_max": 10.69
+      },
+      "delta_composite": -3.204,
+      "delta_e_gain": 0.0208,
+      "delta_pres": -0.0883,
+      "per_particle": [
+        {
+          "case_id": "candlelit-test-00",
+          "particle": "p00",
+          "composite": 6.86,
+          "delta_e": 0.14,
+          "pres": 0.49,
+          "one_minus_art": 0.9675,
+          "hf_ratio": 0.903
+        },
+        {
+          "case_id": "candlelit-test-00",
+          "particle": "p01",
+          "composite": 1.89,
+          "delta_e": 0.3775,
+          "pres": 0.05,
+          "one_minus_art": 0.855,
+          "hf_ratio": 0.983
+        },
+        {
+          "case_id": "candlelit-test-00",
+          "particle": "p02",
+          "composite": 10.69,
+          "delta_e": 0.2375,
+          "pres": 0.45,
+          "one_minus_art": 0.9925,
+          "hf_ratio": 0.649
+        },
+        {
+          "case_id": "candlelit-test-01",
+          "particle": "p00",
+          "composite": 1.66,
+          "delta_e": 0.0875,
+          "pres": 0.19,
+          "one_minus_art": 0.9775,
+          "hf_ratio": 1.019
+        },
+        {
+          "case_id": "candlelit-test-01",
+          "particle": "p01",
+          "composite": 0.77,
+          "delta_e": 0.255,
+          "pres": 0.03,
+          "one_minus_art": 0.9425,
+          "hf_ratio": 1.146
+        },
+        {
+          "case_id": "candlelit-test-01",
+          "particle": "p02",
+          "composite": 4.38,
+          "delta_e": 0.1825,
+          "pres": 0.24,
+          "one_minus_art": 0.9575,
+          "hf_ratio": 0.712
+        }
+      ]
+    },
+    "G_raw_v20_mog_N2048_z32": {
+      "cases": [
+        "candlelit-test-00",
+        "candlelit-test-01"
+      ],
+      "medoid": {
+        "n": 2,
+        "composite": 8.241,
+        "delta_e": 0.1512,
+        "pres": 0.525,
+        "one_minus_art": 0.9563,
+        "hf_ratio": 0.805,
+        "hf_min": 0.757,
+        "hf_max": 0.853,
+        "comp_min": 4.59,
+        "comp_max": 11.89
+      },
+      "particles_mean": {
+        "n": 6,
+        "composite": 8.082,
+        "delta_e": 0.1658,
+        "pres": 0.45,
+        "one_minus_art": 0.9608,
+        "hf_ratio": 0.602,
+        "hf_min": 0.359,
+        "hf_max": 0.842,
+        "comp_min": 1.75,
+        "comp_max": 19.69
+      },
+      "delta_composite": -0.159,
+      "delta_e_gain": 0.0146,
+      "delta_pres": -0.075,
+      "per_particle": [
+        {
+          "case_id": "candlelit-test-00",
+          "particle": "p00",
+          "composite": 19.69,
+          "delta_e": 0.2625,
+          "pres": 0.75,
+          "one_minus_art": 0.9275,
+          "hf_ratio": 0.728
+        },
+        {
+          "case_id": "candlelit-test-00",
+          "particle": "p01",
+          "composite": 11.38,
+          "delta_e": 0.2275,
+          "pres": 0.5,
+          "one_minus_art": 0.99,
+          "hf_ratio": 0.359
+        },
+        {
+          "case_id": "candlelit-test-00",
+          "particle": "p02",
+          "composite": 4.78,
+          "delta_e": 0.0975,
+          "pres": 0.49,
+          "one_minus_art": 0.9775,
+          "hf_ratio": 0.605
+        },
+        {
+          "case_id": "candlelit-test-01",
+          "particle": "p00",
+          "composite": 5.58,
+          "delta_e": 0.18,
+          "pres": 0.31,
+          "one_minus_art": 0.965,
+          "hf_ratio": 0.842
+        },
+        {
+          "case_id": "candlelit-test-01",
+          "particle": "p01",
+          "composite": 5.33,
+          "delta_e": 0.1775,
+          "pres": 0.3,
+          "one_minus_art": 0.945,
+          "hf_ratio": 0.462
+        },
+        {
+          "case_id": "candlelit-test-01",
+          "particle": "p02",
+          "composite": 1.75,
+          "delta_e": 0.05,
+          "pres": 0.35,
+          "one_minus_art": 0.96,
+          "hf_ratio": 0.618
+        }
+      ]
+    },
+    "E2_raw_v20_z64": {
+      "cases": [
+        "candlelit-test-00",
+        "candlelit-test-01"
+      ],
+      "medoid": {
+        "n": 2,
+        "composite": 2.594,
+        "delta_e": 0.07,
+        "pres": 0.325,
+        "one_minus_art": 0.9412,
+        "hf_ratio": 0.844,
+        "hf_min": 0.823,
+        "hf_max": 0.865,
+        "comp_min": 0.69,
+        "comp_max": 4.5
+      },
+      "particles_mean": {
+        "n": 6,
+        "composite": 3.402,
+        "delta_e": 0.1283,
+        "pres": 0.2817,
+        "one_minus_art": 0.9738,
+        "hf_ratio": 0.517,
+        "hf_min": 0.443,
+        "hf_max": 0.674,
+        "comp_min": 0.0,
+        "comp_max": 7.35
+      },
+      "delta_composite": 0.808,
+      "delta_e_gain": 0.0583,
+      "delta_pres": -0.0433,
+      "per_particle": [
+        {
+          "case_id": "candlelit-test-00",
+          "particle": "p00",
+          "composite": 5.96,
+          "delta_e": 0.1125,
+          "pres": 0.53,
+          "one_minus_art": 0.9825,
+          "hf_ratio": 0.476
+        },
+        {
+          "case_id": "candlelit-test-00",
+          "particle": "p01",
+          "composite": 7.35,
+          "delta_e": 0.175,
+          "pres": 0.42,
+          "one_minus_art": 0.9825,
+          "hf_ratio": 0.443
+        },
+        {
+          "case_id": "candlelit-test-00",
+          "particle": "p02",
+          "composite": 5.09,
+          "delta_e": 0.2425,
+          "pres": 0.21,
+          "one_minus_art": 0.9475,
+          "hf_ratio": 0.512
+        },
+        {
+          "case_id": "candlelit-test-01",
+          "particle": "p00",
+          "composite": 0.0,
+          "delta_e": -0.0175,
+          "pres": 0.32,
+          "one_minus_art": 0.9775,
+          "hf_ratio": 0.455
+        },
+        {
+          "case_id": "candlelit-test-01",
+          "particle": "p01",
+          "composite": 1.49,
+          "delta_e": 0.0825,
+          "pres": 0.18,
+          "one_minus_art": 0.995,
+          "hf_ratio": 0.539
+        },
+        {
+          "case_id": "candlelit-test-01",
+          "particle": "p02",
+          "composite": 0.53,
+          "delta_e": 0.175,
+          "pres": 0.03,
+          "one_minus_art": 0.9575,
+          "hf_ratio": 0.674
+        }
+      ]
+    }
+  }
+}

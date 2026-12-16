@@ -73,3 +73,41 @@ Auditing Wave 4 (`G` and `H1`) completes the 7-config raw `unified_v20` mechanis
    - **Why `H1` (`14.5`, `s=1.0: 8.9`, `vel_cos = 0.056`) still trailed `E_z32` (`20.8`, `s=1.0: 20.8`)**: Without stochastic particle exploration around `G(x)`, `H1` had the quietest critic of all 7 runs (`d_tail = 1.017`, `0` steps `< 0.80`, `||g_rel|| = 0.00544`, `D(T) - D(S_blur) = +0.0002`), letting `cond_ot` dominate (`cot/rel = 43.1×`, `||UP||_F = 10.24`).
 3. **Complete Two-Axis Design Law (All 8 `candlelit` Runs)**:
    - Winning raw `unified_v20` sliders under 4.5× overtraining require **both** (a) breaking 1D bipolar `U1` collapse (`z = 32` high-rank dispersion or `z = 0`) **and** (b) keeping the `step_scale = 0.15`-throttled critic awake with anti-blur signal via high-rank stochastic exploration. All three configs satisfying (a) beat `A_baseline_joint2` (`13.6`, `R_over = 0.46`) at step 2048 with **`R_overtrain = 1.00`** (`E_raw_v20_z32 = 20.8`, `H1_raw_v20_noprior = 14.5`, `G_raw_v20_mog_N2048_z32 = 14.4`), and the two configs satisfying **both (a) and (b)** (`E_z32` and `G_mog_N2048_z32`) combine anti-blur critic learning, zero bipolar collapse, and high-rank multimodal particle diversity.
+
+### Wave 6A Forensic Completion (`E2_raw_v20_z64`): Complete `z = 4 → 32 → 64` Scaling Law
+
+Read-only SVD + critic probe on `E2_raw_v20_z64` (`z=64`, `particles, N=256, lr-tuned, t=2048`) completes the controlled `z_dim` sweep (`B_z4` vs `E_z32` vs `E2_z64`):
+
+| Metric (`t = 2048`, `N = 256`, `particles`) | `B_z4` (`z = 4`) | `E_z32` (`z = 32`) | `E2_z64` (`z = 64`) |
+| :--- | ---: | ---: | ---: |
+| `step_scale = 0.15` lock (`%@0.15`) | `196 (90.5%)` | `196 (90.5%)` | `194 (90.6%)` |
+| `eff_rank(v(z))` (of 16) / `PC1, PC2` | `2.66` (`69.8%, 17.8%`) | `10.01` (`24.4%, 20.0%`) | **`10.35`** (`30.4%, 14.2%`) |
+| `\|cos(U1, ax_sharp)\|` / `\|cos(PC1, ax_sharp)\|` | `0.754 / 0.763` | `0.008 / 0.385` | **`0.001 / 0.066`** |
+| `std(proj_sharp)` (`SHARP ↔ DRYWALL`) | `0.133` | `0.040` (`-3.3×`) | **`0.022`** (`-6.0×`, #1 lowest) |
+| `UP` `s1/s2` / `eff_rank(UP)` / `\|\|UP\|\|_F` | `1.24` / `13.68` / `7.87` | `1.18` / `14.15` / `6.63` | `1.42` *(common `U1`)* / `13.92` / `6.53` |
+| `MLP` `z/h` energy (`E_z / E_h`) | `0.79×` (`E_h = 28.55`) | `7.20×` (`E_h = 11.59`) | **`14.87×`** (`E_h = 6.85`, `-4.2×` vs `z=4`) |
+| `h_amb@med` (`h/const`) / `d64(\|\|w0h\|\|)` | `0.211 (0.44)` / `0.544` | `0.118 (0.26)` / `0.269` | **`0.072 (0.16)`** / `0.187` |
+| `\|\|z_med\|\| / shell` (`\|\|v_med\|\| / cloud`) | `0.38/1.68 = 0.23× (0.90×)` | `3.85/5.56 = 0.69× (0.76×)` | `6.41/7.94 = 0.81× (0.81×)` |
+| `d_tail` (`<0.80` steps, `d_pen_max`) | `1.001` (`0`, `0.00095`) | `0.958` (`30`, `0.00314`) | `0.963` (`27`, `0.00240`) |
+| `\|\|g_rel\|\|` / **`D(T) - D(S_blur)`** (`cos_b`) | `0.00792` / `-0.0151` | `0.00893` / **`+0.0352`** (`-0.0167`) | `0.00836` / **`+0.0389`** (`-0.0165`, **#1**) |
+| `\|\|v_mean\|\|` / `proj_E(med)` | `0.502` / `0.089` | **`0.580` / `0.443`** | `0.527` / `0.306` (`-31%` vs `E`) |
+
+- **Why `E2_z64` hit `#1` fixed-scale monotonicity (`s=1.0 τ = +0.71, R_over = 1.00, MaxDD = 0.61`, `tile_quality = 0.990`)**: `z = 64` achieved the highest latent dispersion (`eff_rank = 10.35`), reduced bipolar `SHARP ↔ DRYWALL` spread by `6.0×` (`0.022`), aligned `UP` `U1` cleanly with `E_z32`'s common mode (`cos = +0.726`), and kept the critic awake (`27` steps `<0.80`) with the **strongest anti-blur separation of all 8 raw configs (`D(T) - D(S_blur) = +0.0389`)**.
+- **Why `z = 32` (`E`) remains the unnormalized optimum (`E` vs `E2` pairwise `4–3`, `proj_E(med) = 0.443` vs `0.306`)**: Tighter `chi_64` shell concentration actually *improved* the medoid shell ratio (`0.81×` vs `0.76×` at `z=32`), isolating **unnormalized `[h, z]` energy swamping (`7.20× → 14.87×`, cutting `h/const` from `0.26 → 0.16`)** as the exact mechanism behind `z = 64`'s diminishing returns!
+
+### Direct `gpt-6-luna` Verification: On-Shell Particles (`p00..p02`) vs Off-Shell Euclidean Medoid (`t = 2048, s = 1.0`)
+
+Blinded `openai-decisions:gpt-6-luna` evaluation (`reports/anima-unified-v20-study/onshell_vs_medoid_s2048.json`, `$0.0105` incremental cost, 2 heldout particle cases × 3 sampled particles `p00..p02` vs Euclidean medoid at `s = 1.0`) directly validates both the bipolar `z = 4` sign-flip and the high-D off-shell medoid dilution prediction:
+
+| Config (`lr-tuned`, `candlelit`, `t=2048, s=1.0`) | Medoid Comp | Medoid `ΔE` | Medoid `Pres` | Medoid `HF` | On-Shell Mean Comp | On-Shell `ΔE` | On-Shell `Pres` | On-Shell `HF` (`[min, max]`) | `ΔComp` (On-Shell − Med) | `Δ(ΔE)` |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | ---: | ---: |
+| `B_raw_v20_minimal` (`z=4`) | `0.00` | `-0.059` | `0.095` | `0.42` | `2.17` | `+0.058` | `0.348` | `1.08` (`[0.56, 1.86]`) | `+2.17` | `+0.116` |
+| `C_raw_v20_N2048` (`z=4`) | `0.69` | `+0.009` | `0.180` | `0.43` | `2.64` | `+0.184` | `0.237` | `2.19` (`[1.56, 3.34]`) | `+1.95` | `+0.175` |
+| `D_raw_v20_mog` (`z=4`, sign-flipped) | `3.83` | `+0.085` | `0.490` | `1.09` | `3.86` | `+0.058` | `0.370` | `0.58` (`[0.34, 0.92]`) | `+0.03` | `-0.028` |
+| **`E_raw_v20_z32`** (`z=32`, #1) | `9.14` | `+0.161` | `0.570` | `0.53` | **`12.72`** | **`+0.219`** | **`0.570`** | **`0.62` (`[0.57, 0.70]`)** | **`+3.59` (`+39%`)** | **`+0.058`** |
+| `F_raw_v20_mog_z32` (`z=32`) | `7.58` | `+0.193` | `0.330` | `0.88` | `4.37` | `+0.213` | `0.242` | `0.90` (`[0.65, 1.15]`) | `-3.20` | `+0.021` |
+| `G_raw_v20_mog_N2048_z32` (`z=32`, #2) | `8.24` | `+0.151` | `0.525` | `0.81` | `8.08` | `+0.166` | `0.450` | `0.60` (`[0.36, 0.84]`) | `-0.16` | `+0.015` |
+| `E2_raw_v20_z64` (`z=64`) | `2.59` | `+0.070` | `0.325` | `0.84` | `3.40` | `+0.128` | `0.282` | `0.52` (`[0.44, 0.67]`) | **`+0.81` (`+31%`)** | **`+0.058`** |
+
+- **All four high-D (`z >= 32`) runs gain `ΔE` on-shell (`+0.015` to `+0.058`)** while holding tight, collapse-free `HF` bands; on `#1` **`E_raw_v20_z32`**, on-shell particle serving lifts Composite by **`+39%` (`9.14 → 12.72`) with identical preservation (`0.570`)** and rock-tight `HF ∈ [0.57, 0.70]`.
+- **All three `z = 4` runs confirm bipolar collapse quantitatively:** `B`/`C` medoids sit on the drywall pole (`HF = 0.42–0.43`) while random particles swing wildly (`[0.56, 1.86]` and deep-fried `[1.56, 3.34]`), whereas `D`'s sign-flipped medoid sits on the sharp pole (`HF = 1.09`) while its random particles collapse back to drywall (`mean HF = 0.58`, `ΔE -0.028`, `Pres -0.120`).

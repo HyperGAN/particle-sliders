@@ -862,6 +862,7 @@ def render_report_markdown(
     notes_text: str | None = None,
     preflight_notes_text: str | None = None,
     v20_fidelity_audit_text: str | None = None,
+    executive_findings_text: str | None = None,
     comparison_runs: Sequence[Mapping[str, Any]] = (),
     primary_cohort_label: str | None = None,
 ) -> str:
@@ -930,6 +931,9 @@ def render_report_markdown(
                 f"- **Overtraining Monotonicity Verdict:** {mono_verdict}.",
             ]
         )
+
+    if executive_findings_text and executive_findings_text.strip():
+        lines.extend(["", executive_findings_text.strip()])
 
     if preflight_notes_text and preflight_notes_text.strip():
         lines.extend(
@@ -1278,6 +1282,10 @@ def update_report(
     fidelity_audit_text = (
         fidelity_audit_path.read_text(encoding="utf-8") if fidelity_audit_path.is_file() else None
     )
+    exec_findings_path = reports_dir / "executive_findings.md"
+    exec_findings_text = (
+        exec_findings_path.read_text(encoding="utf-8") if exec_findings_path.is_file() else None
+    )
 
     md_text = render_report_markdown(
         runs,
@@ -1289,6 +1297,7 @@ def update_report(
         notes_text=notes_text,
         preflight_notes_text=preflight_notes_text,
         v20_fidelity_audit_text=fidelity_audit_text,
+        executive_findings_text=exec_findings_text,
         comparison_runs=comparison_runs,
         primary_cohort_label=primary_cohort_label,
     )

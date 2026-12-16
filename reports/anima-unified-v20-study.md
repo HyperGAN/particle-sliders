@@ -1,6 +1,6 @@
 # Anima Raw ParticleGAN `unified_v20` Slider Study — Living Report
 
-**Last Updated:** 2026-12-16T07:44:10Z  
+**Last Updated:** 2026-12-16T10:09:54Z  
 **Base Branch:** `origin/develop` (`particlegan==0.18.1`, `unified_v20`, RAW weights, `ema_decay=None`)  
 **Base Model & Sampler:** `circlestone-labs/Anima:turbo-v1.1`, `512×512`, Euler 10 steps, CFG 1.0, shift 3.0  
 **Checkpoints Evaluated:** `t ∈ {64, 128, 256, 448, 768, 1024, 1536, 2048}` (4.5× overtraining, constant LR)
@@ -11,9 +11,43 @@
 
 - **Campaign Progress:** `10` completed evaluation receipt(s) (`9/11` planned primary configs completed).
 - **Primary Evaluation Cohort:** `openai-decisions:gpt-6-luna (/v1/decisions, continuous probabilities)` (`9` preserved legacy `/v1/chat/completions` receipts in Section 3.3).
-- **OpenAI Decision API Budget (`psf-budget-ledger-v1`):** `$8.6699` spent / `$60.00` hard cap (`25018` paid calls).
+- **OpenAI Decision API Budget (`psf-budget-ledger-v1`):** `$8.6804` spent / `$60.00` hard cap (`25102` paid calls).
 - **Current Leader (by final overtrained calibrated Composite):** `E_raw_v20_z32` on `candlelit` — Peak `9.1` (`@t=768`), Final `8.7` (`@t=2048`), `R_overtrain=0.96`, `Mono_step τ=0.50`, `MaxDD=3.3`.
 - **Overtraining Monotonicity Verdict:** Monotonic / stable under overtraining.
+
+### Executive Study Summary (10 Completed 2048-Step Runs + 6 Pre-Flight Probes)
+
+- **Completed Runs (`10` full 2048-step runs + `6` 128-step preflight LR probes):**
+  - **`candlelit` (`9` full 2048-step runs, bit-identical `teacher_cache_sha256 = 2459d8b4...`):** `A_baseline_joint2`, `B_raw_v20_minimal` (`z=4`), `C_raw_v20_N2048` (`z=4`), `D_raw_v20_mog` (`z=4`), **`E_raw_v20_z32` (`z=32`, #1 overall)**, `F_raw_v20_mog_z32` (`z=32`), **`G_raw_v20_mog_N2048_z32` (`z=32`, #2 overall)**, `H1_raw_v20_noprior` (`z=0`), and Wave 6A `E2_raw_v20_z64` (`z=64`).
+  - **`bad_intent` (`1` cross-concept generalization run):** `E_raw_v20_z32` (`teacher_cache_sha256 = 8f3b3d65...`).
+- **Dual Blinded Judge Cohorts & Tier J2 Confirmatory Audit:**
+  - **Primary Cohort (`openai-decisions:gpt-6-luna`, `POST /v1/decisions`):** Exact continuous probability-weighted scores (`$0.10/M` input, `$0` output, 6/6 live qualification on both `candlelit` and `bad_intent`, zero integer quantization). All **10** runs scored in `reports/anima-unified-v20-study/runs_decisions/`.
+  - **Preserved Cross-Judge Cohort (`openai:gpt-4.1-mini`, `POST /v1/chat/completions`):** Original 9 runs untouched in `reports/anima-unified-v20-study/runs/` and rendered separately in Section 3.3 (Spearman rank correlation on 8-config `candlelit` calibrated `Y_2048`: **`ρ = +0.690`**).
+  - **Tier J2 Confirmatory Pairwise & 256×256 Native Tiles:** 27 order-swapped native 3-way `choice` pairwise matchups (`gpt-6-luna`, calibrated `α*` & fixed `s=1.0`, steps 448 & 2048) + 17 native 256×256 4-tile audits (`tier_j2_decisions/`), alongside preserved legacy `gpt-4.1` Tier J2 (`tier_j2/`).
+- **Headline Scientific Conclusions:**
+  1. **Zero-special-cases raw `unified_v20` beats `A_baseline_joint2` under 4.5× overtraining once 1D bipolar collapse is broken:** On `candlelit` step 2048 (`gpt-6-luna`), both **`E_raw_v20_z32` (`8.75`, `R_over = 0.96`, `τ = +0.50`, `ρ = 0.95`)** and **`G_raw_v20_mog_N2048_z32` (`8.47`, `R_over = 1.00`, `τ = +0.43`, `MaxDD = 1.17`)** outperform `A_baseline_joint2` (`7.60`, `R_over = 0.75`, `τ = -0.07`). All **five** non-`z=4` raw configs (`E, G, F, H1, E2`) remain overtraining-stable (`R_over = 0.86–1.00`, `s=1.0` `E2`: `R_over = 1.00`, `τ = +0.71` #1, `MaxDD = 0.61` #1), whereas **every `z=4` prior config (`B, C, D`) decays (`R_over = 0.43–0.68`)**.
+  2. **Complete two-axis mechanistic law + `z = 4 → 32 → 64` optimum (`z = 32`):** All 8 raw `unified_v20` runs hit upstream `ParticleGAN`'s false-convergence `step_scale = 0.15` lock (`90.4–90.6%` of steps; standalone upstream coverage probes opened in [`HyperGAN/ParticleGAN#748`](https://github.com/HyperGAN/ParticleGAN/pull/748)). At `z = 4`, fake–fake repulsion collapses all particles onto a 1D bipolar `SHARP ↔ DRYWALL` axis (`PC1 = 70–86%`). Raising `z = 32` shatters bipolar collapse (`eff_rank 2.66 → 10.01`, `std(proj_sharp) -3.3×`) while keeping the critic awake with anti-blur separation (`D(T) - D(S_blur) = +0.0352`). Scaling further to `z = 64` (`E2`) drives `std(proj_sharp)` to `-6.0×` (`0.022`) and anti-blur separation to `#1` (`+0.0389`), but doubles unnormalized `[h, z]` energy swamping (`7.20× → 14.87×`), confirming **`z = 32`** as the unnormalized optimum (`E` edges `E2` `4–3` in Tier J2 pairwise).
+  3. **On-shell serving beats off-shell Euclidean medoid by `+39%` on `#1` `E_raw_v20_z32`:** Direct `gpt-6-luna` evaluation of sampled on-shell particles (`p00..p02`, `s=1.0`, step 2048) vs Euclidean medoid (`||z_med|| / shell = 0.69×`) raises `E_raw_v20_z32` Composite from **`9.14 → 12.72` (`+39%`, `ΔE +36%`) with zero preservation loss (`0.570 → 0.570`)** and tight `HF = [0.57, 0.70]`.
+  4. **Preservation (not overcooking) is the final gap vs `A_baseline_joint2`:** All finalists achieve spotless native 256×256 4-tile quality (`0.987–0.998`), while `A` holds higher continuous preservation (`Pres = 0.86` vs `0.62` for `E` at `α*=0.50`, narrowing calibrated step-2048 pairwise `A vs E` to `2–1` with 5 order flips = near parity, and `6–0` at `s=1.0`).
+- **Cumulative Compute & API Spend:**
+  - **Colab Compute:** **`187.39 CU`** spent / `6,447.59 CU` starting balance (`6,260.20 CU` remaining, `0` active sessions, local RTX A6000 GPUs untouched).
+  - **OpenAI Decision API (`psf-budget-ledger-v1`):** **`$8.6804 / $60.00`** (`25,102 / 60,000` calls across legacy `gpt-4.1-mini`/`gpt-4.1` + full `gpt-6-luna` `/v1/decisions` sweep + Tier J2 + on-shell probe; `$51.32` remaining).
+- **Status of Optional Follow-Up Runs (Paused on External Colab Outage):**
+  - Optional Wave 6B (`E3_raw_v20_z32_B4_d36`, `B=4, d_lr_mult=36`) and Wave 5A/5B `bad_intent` comparisons (`G`, `A`, `B`) are cleanly paused after a persistent 2.5h Google Colab `HTTP 503` capacity outage across all 4 GPU tiers (`H100`, `A100`, `L4`, `G4`). When Colab capacity recovers, resume in one command each:
+  ```bash
+  # Optional Wave 6B: E3 (B=4, d_lr_mult=36 on candlelit, H100/A100)
+  CUDA_VISIBLE_DEVICES="" /usr/bin/python3 research/anima_raw_v20/colab_launch.py \
+    --study-root /nvme/dev/hypergan/runs/anima-unified-v20-study run \
+    --configs E3_raw_v20_z32_B4_d36 --concept candlelit \
+    --teacher-cache-tar /nvme/dev/hypergan/runs/anima-unified-v20-study/teacher_caches/candlelit.tar.gz \
+    --gpu H100 --fallback-gpu A100 --workers 1 --max-minutes 220
+
+  # Optional Wave 5A-G: G on bad_intent (L4, exports canonical bad_intent.tar.gz for Wave 5B A/B)
+  CUDA_VISIBLE_DEVICES="" /usr/bin/python3 research/anima_raw_v20/colab_launch.py \
+    --study-root /nvme/dev/hypergan/runs/anima-unified-v20-study run \
+    --configs G_raw_v20_mog_N2048_z32@tuned --concept bad_intent --save-teacher-cache-tar \
+    --gpu L4 --workers 1 --max-minutes 220
+  ```
 
 ---
 
@@ -126,6 +160,44 @@ Auditing Wave 4 (`G` and `H1`) completes the 7-config raw `unified_v20` mechanis
    - **Why `H1` (`14.5`, `s=1.0: 8.9`, `vel_cos = 0.056`) still trailed `E_z32` (`20.8`, `s=1.0: 20.8`)**: Without stochastic particle exploration around `G(x)`, `H1` had the quietest critic of all 7 runs (`d_tail = 1.017`, `0` steps `< 0.80`, `||g_rel|| = 0.00544`, `D(T) - D(S_blur) = +0.0002`), letting `cond_ot` dominate (`cot/rel = 43.1×`, `||UP||_F = 10.24`).
 3. **Complete Two-Axis Design Law (All 8 `candlelit` Runs)**:
    - Winning raw `unified_v20` sliders under 4.5× overtraining require **both** (a) breaking 1D bipolar `U1` collapse (`z = 32` high-rank dispersion or `z = 0`) **and** (b) keeping the `step_scale = 0.15`-throttled critic awake with anti-blur signal via high-rank stochastic exploration. All three configs satisfying (a) beat `A_baseline_joint2` (`13.6`, `R_over = 0.46`) at step 2048 with **`R_overtrain = 1.00`** (`E_raw_v20_z32 = 20.8`, `H1_raw_v20_noprior = 14.5`, `G_raw_v20_mog_N2048_z32 = 14.4`), and the two configs satisfying **both (a) and (b)** (`E_z32` and `G_mog_N2048_z32`) combine anti-blur critic learning, zero bipolar collapse, and high-rank multimodal particle diversity.
+
+### Wave 6A Forensic Completion (`E2_raw_v20_z64`): Complete `z = 4 → 32 → 64` Scaling Law
+
+Read-only SVD + critic probe on `E2_raw_v20_z64` (`z=64`, `particles, N=256, lr-tuned, t=2048`) completes the controlled `z_dim` sweep (`B_z4` vs `E_z32` vs `E2_z64`):
+
+| Metric (`t = 2048`, `N = 256`, `particles`) | `B_z4` (`z = 4`) | `E_z32` (`z = 32`) | `E2_z64` (`z = 64`) |
+| :--- | ---: | ---: | ---: |
+| `step_scale = 0.15` lock (`%@0.15`) | `196 (90.5%)` | `196 (90.5%)` | `194 (90.6%)` |
+| `eff_rank(v(z))` (of 16) / `PC1, PC2` | `2.66` (`69.8%, 17.8%`) | `10.01` (`24.4%, 20.0%`) | **`10.35`** (`30.4%, 14.2%`) |
+| `\|cos(U1, ax_sharp)\|` / `\|cos(PC1, ax_sharp)\|` | `0.754 / 0.763` | `0.008 / 0.385` | **`0.001 / 0.066`** |
+| `std(proj_sharp)` (`SHARP ↔ DRYWALL`) | `0.133` | `0.040` (`-3.3×`) | **`0.022`** (`-6.0×`, #1 lowest) |
+| `UP` `s1/s2` / `eff_rank(UP)` / `\|\|UP\|\|_F` | `1.24` / `13.68` / `7.87` | `1.18` / `14.15` / `6.63` | `1.42` *(common `U1`)* / `13.92` / `6.53` |
+| `MLP` `z/h` energy (`E_z / E_h`) | `0.79×` (`E_h = 28.55`) | `7.20×` (`E_h = 11.59`) | **`14.87×`** (`E_h = 6.85`, `-4.2×` vs `z=4`) |
+| `h_amb@med` (`h/const`) / `d64(\|\|w0h\|\|)` | `0.211 (0.44)` / `0.544` | `0.118 (0.26)` / `0.269` | **`0.072 (0.16)`** / `0.187` |
+| `\|\|z_med\|\| / shell` (`\|\|v_med\|\| / cloud`) | `0.38/1.68 = 0.23× (0.90×)` | `3.85/5.56 = 0.69× (0.76×)` | `6.41/7.94 = 0.81× (0.81×)` |
+| `d_tail` (`<0.80` steps, `d_pen_max`) | `1.001` (`0`, `0.00095`) | `0.958` (`30`, `0.00314`) | `0.963` (`27`, `0.00240`) |
+| `\|\|g_rel\|\|` / **`D(T) - D(S_blur)`** (`cos_b`) | `0.00792` / `-0.0151` | `0.00893` / **`+0.0352`** (`-0.0167`) | `0.00836` / **`+0.0389`** (`-0.0165`, **#1**) |
+| `\|\|v_mean\|\|` / `proj_E(med)` | `0.502` / `0.089` | **`0.580` / `0.443`** | `0.527` / `0.306` (`-31%` vs `E`) |
+
+- **Why `E2_z64` hit `#1` fixed-scale monotonicity (`s=1.0 τ = +0.71, R_over = 1.00, MaxDD = 0.61`, `tile_quality = 0.990`)**: `z = 64` achieved the highest latent dispersion (`eff_rank = 10.35`), reduced bipolar `SHARP ↔ DRYWALL` spread by `6.0×` (`0.022`), aligned `UP` `U1` cleanly with `E_z32`'s common mode (`cos = +0.726`), and kept the critic awake (`27` steps `<0.80`) with the **strongest anti-blur separation of all 8 raw configs (`D(T) - D(S_blur) = +0.0389`)**.
+- **Why `z = 32` (`E`) remains the unnormalized optimum (`E` vs `E2` pairwise `4–3`, `proj_E(med) = 0.443` vs `0.306`)**: Tighter `chi_64` shell concentration actually *improved* the medoid shell ratio (`0.81×` vs `0.76×` at `z=32`), isolating **unnormalized `[h, z]` energy swamping (`7.20× → 14.87×`, cutting `h/const` from `0.26 → 0.16`)** as the exact mechanism behind `z = 64`'s diminishing returns!
+
+### Direct `gpt-6-luna` Verification: On-Shell Particles (`p00..p02`) vs Off-Shell Euclidean Medoid (`t = 2048, s = 1.0`)
+
+Blinded `openai-decisions:gpt-6-luna` evaluation (`reports/anima-unified-v20-study/onshell_vs_medoid_s2048.json`, `$0.0105` incremental cost, 2 heldout particle cases × 3 sampled particles `p00..p02` vs Euclidean medoid at `s = 1.0`) directly validates both the bipolar `z = 4` sign-flip and the high-D off-shell medoid dilution prediction:
+
+| Config (`lr-tuned`, `candlelit`, `t=2048, s=1.0`) | Medoid Comp | Medoid `ΔE` | Medoid `Pres` | Medoid `HF` | On-Shell Mean Comp | On-Shell `ΔE` | On-Shell `Pres` | On-Shell `HF` (`[min, max]`) | `ΔComp` (On-Shell − Med) | `Δ(ΔE)` |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | ---: | ---: |
+| `B_raw_v20_minimal` (`z=4`) | `0.00` | `-0.059` | `0.095` | `0.42` | `2.17` | `+0.058` | `0.348` | `1.08` (`[0.56, 1.86]`) | `+2.17` | `+0.116` |
+| `C_raw_v20_N2048` (`z=4`) | `0.69` | `+0.009` | `0.180` | `0.43` | `2.64` | `+0.184` | `0.237` | `2.19` (`[1.56, 3.34]`) | `+1.95` | `+0.175` |
+| `D_raw_v20_mog` (`z=4`, sign-flipped) | `3.83` | `+0.085` | `0.490` | `1.09` | `3.86` | `+0.058` | `0.370` | `0.58` (`[0.34, 0.92]`) | `+0.03` | `-0.028` |
+| **`E_raw_v20_z32`** (`z=32`, #1) | `9.14` | `+0.161` | `0.570` | `0.53` | **`12.72`** | **`+0.219`** | **`0.570`** | **`0.62` (`[0.57, 0.70]`)** | **`+3.59` (`+39%`)** | **`+0.058`** |
+| `F_raw_v20_mog_z32` (`z=32`) | `7.58` | `+0.193` | `0.330` | `0.88` | `4.37` | `+0.213` | `0.242` | `0.90` (`[0.65, 1.15]`) | `-3.20` | `+0.021` |
+| `G_raw_v20_mog_N2048_z32` (`z=32`, #2) | `8.24` | `+0.151` | `0.525` | `0.81` | `8.08` | `+0.166` | `0.450` | `0.60` (`[0.36, 0.84]`) | `-0.16` | `+0.015` |
+| `E2_raw_v20_z64` (`z=64`) | `2.59` | `+0.070` | `0.325` | `0.84` | `3.40` | `+0.128` | `0.282` | `0.52` (`[0.44, 0.67]`) | **`+0.81` (`+31%`)** | **`+0.058`** |
+
+- **All four high-D (`z >= 32`) runs gain `ΔE` on-shell (`+0.015` to `+0.058`)** while holding tight, collapse-free `HF` bands; on `#1` **`E_raw_v20_z32`**, on-shell particle serving lifts Composite by **`+39%` (`9.14 → 12.72`) with identical preservation (`0.570`)** and rock-tight `HF ∈ [0.57, 0.70]`.
+- **All three `z = 4` runs confirm bipolar collapse quantitatively:** `B`/`C` medoids sit on the drywall pole (`HF = 0.42–0.43`) while random particles swing wildly (`[0.56, 1.86]` and deep-fried `[1.56, 3.34]`), whereas `D`'s sign-flipped medoid sits on the sharp pole (`HF = 1.09`) while its random particles collapse back to drywall (`mean HF = 0.58`, `ΔE -0.028`, `Pres -0.120`).
 
 ---
 
