@@ -1,6 +1,6 @@
 # Anima Raw ParticleGAN `unified_v20` Slider Study — Living Report
 
-**Last Updated:** 2026-12-16T01:30:40Z  
+**Last Updated:** 2026-12-16T01:38:18Z  
 **Base Branch:** `origin/develop` (`particlegan==0.18.1`, `unified_v20`, RAW weights, `ema_decay=None`)  
 **Base Model & Sampler:** `circlestone-labs/Anima:turbo-v1.1`, `512×512`, Euler 10 steps, CFG 1.0, shift 3.0  
 **Checkpoints Evaluated:** `t ∈ {64, 128, 256, 448, 768, 1024, 1536, 2048}` (4.5× overtraining, constant LR)
@@ -10,7 +10,7 @@
 ## 1. Live Status & Executive Findings
 
 - **Campaign Progress:** `8` completed evaluation receipt(s) (`8/9` planned primary configs completed).
-- **OpenAI Decision API Budget (`psf-budget-ledger-v1`):** `$6.1024` spent / `$20.00` hard cap (`11130` paid calls).
+- **OpenAI Decision API Budget (`psf-budget-ledger-v1`):** `$6.4636` spent / `$20.00` hard cap (`11606` paid calls).
 - **Current Leader (by final overtrained calibrated Composite):** `E_raw_v20_z32` on `candlelit` — Peak `20.8` (`@t=2048`), Final `20.8` (`@t=2048`), `R_overtrain=1.00`, `Mono_step τ=0.47`, `MaxDD=7.5`.
 - **Overtraining Monotonicity Verdict:** Mild post-peak decay under overtraining.
 
@@ -324,7 +324,29 @@ Auditing Wave 4 (`G` and `H1`) completes the 7-config raw `unified_v20` mechanis
 
 ## 6. Tier J2 Blinded Pairwise Head-to-Head & Native 256×256 Tile Audit
 
-_Tier J2 confirmatory `gpt-4.1` order-swapped pairwise and 256×256 native tile audits run on finalists after primary screening._
+### Concept `candlelit` (scale mode: `calibrated`, pairwise: `openai:gpt-4.1`, tiles: `openai:gpt-4.1-mini`)
+
+| Step | Anchor (A) | Challenger (B) | Wins A | Wins B | Ties | Order Flips | Consistency | Mean Margin (A−B) |
+| ---: | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 448 | `A_baseline_joint2` | `E_raw_v20_z32` | 5 | 0 | 0 | 3 | 62% | 0.312 |
+| 2048 | `A_baseline_joint2` | `E_raw_v20_z32` | 4 | 1 | 0 | 3 | 62% | 0.203 |
+| 448 | `A_baseline_joint2` | `G_raw_v20_mog_N2048_z32` | 3 | 0 | 0 | 5 | 38% | 0.219 |
+| 2048 | `A_baseline_joint2` | `G_raw_v20_mog_N2048_z32` | 5 | 0 | 0 | 3 | 62% | 0.344 |
+| 2048 | `A_baseline_joint2` | `H1_raw_v20_noprior` | 5 | 0 | 0 | 3 | 62% | 0.344 |
+| 2048 | `E_raw_v20_z32` | `G_raw_v20_mog_N2048_z32` | 1 | 2 | 0 | 5 | 38% | -0.062 |
+| 2048 | `E_raw_v20_z32` | `B_raw_v20_minimal` | 4 | 0 | 0 | 4 | 50% | 0.250 |
+
+| Step | Config | Scale | Native Tile Broken Mean ↓ | Tile Broken Max ↓ | Δ vs OFF | Tile Quality ↑ |
+| ---: | :--- | ---: | ---: | ---: | ---: | ---: |
+| 448 | `A_baseline_joint2` | 1.50 | 0.031 | 0.250 | 0.031 | 0.896 |
+| 2048 | `A_baseline_joint2` | 2.00 | 0.031 | 0.250 | 0.031 | 0.896 |
+| 448 | `E_raw_v20_z32` | 0.75 | 0.000 | 0.000 | 0.000 | 1.000 |
+| 2048 | `E_raw_v20_z32` | 1.00 | 0.000 | 0.000 | 0.000 | 1.000 |
+| 448 | `G_raw_v20_mog_N2048_z32` | 0.75 | 0.031 | 0.250 | 0.031 | 0.896 |
+| 2048 | `G_raw_v20_mog_N2048_z32` | 0.50 | 0.031 | 0.250 | 0.031 | 0.896 |
+| 448 | `H1_raw_v20_noprior` | 1.50 | 0.000 | 0.000 | 0.000 | 1.000 |
+| 2048 | `H1_raw_v20_noprior` | 0.75 | 0.000 | 0.000 | 0.000 | 1.000 |
+
 
 ---
 

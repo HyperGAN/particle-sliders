@@ -1846,8 +1846,17 @@ def evaluate_pairwise_j2(
         off_a = _render_path(renders_a, None, "heldout", 0.0, cid)
         off_b = _render_path(renders_b, None, "heldout", 0.0, cid)
         off_bytes = off_a.read_bytes()
+        off_parity_mean_abs = 0.0
         if off_b.is_file() and sha256(off_b.read_bytes()).hexdigest() != sha256(off_bytes).hexdigest():
-            raise ValueError(f"OFF render mismatch between runs for case {cid}")
+            arr_a = _load_rgb_float(off_a)
+            arr_b = _load_rgb_float(off_b)
+            if arr_a.shape != arr_b.shape:
+                raise ValueError(f"OFF render shape mismatch between runs for case {cid}: {arr_a.shape} vs {arr_b.shape}")
+            off_parity_mean_abs = float(np.mean(np.abs(arr_a - arr_b)))
+            if off_parity_mean_abs > 0.06:
+                raise ValueError(
+                    f"OFF render mismatch between runs for case {cid}: mean_abs={off_parity_mean_abs:.4f} > 0.06"
+                )
         a_path = _render_path(renders_a, step, "heldout", scale_a, cid)
         b_path = _render_path(renders_b, step, "heldout", scale_b, cid)
         a_bytes = a_path.read_bytes()
@@ -1894,6 +1903,7 @@ def evaluate_pairwise_j2(
             "m_rev": round(m_rev, 6),
             "margin_a": round(margin_a, 6),
             "order_consistent": consistent,
+            "off_parity_mean_abs": round(off_parity_mean_abs, 6),
         }
 
     per_case: list[dict[str, Any]] = []
@@ -2006,20 +2016,42 @@ def _resolve_scale_for_j2(run_dir: Path, step: int, reports_dir: Path, mode: str
     if mode == "s1p00":
         return 1.0
     meta = _load_run_meta(run_dir)
-    eval_path = reports_dir / "runs" / f"{meta['config_id']}_{meta['concept']}.json"
-    if eval_path.is_file():
-        doc = read_json(eval_path)
-        ms = (doc.get("milestones") or {}).get(str(step)) or {}
-        alpha_star = (ms.get("calibration") or {}).get("alpha_star")
-        if alpha_star is not None:
-            return float(alpha_star)
+    lr_profile = str(meta.get("lr_profile") or (meta.get("config") or {}).get("lr_profile") or "stock")
+    lr_tag = f"_lr-{lr_profile}" if (lr_profile and lr_profile != "stock") else ""
+    candidates = [
+        reports_dir / "runs" / f"{meta['config_id']}{lr_tag}_{meta['concept']}.json",
+        reports_dir / "runs" / f"{meta['config_id']}_{meta['concept']}.json",
+    ]
+    for eval_path in candidates:
+        if eval_path.is_file():
+            doc = read_json(eval_path)
+            ms = (doc.get("milestones") or {}).get(str(step)) or {}
+            alpha_star = (ms.get("calibration") or {}).get("alpha_star")
+            if alpha_star is not None:
+                return float(alpha_star)
     return 1.0
 
 
+def _parse_j2_pair_spec(raw: str) -> tuple[Path, Path, int]:
+    parts = raw.rsplit(":", 2)
+    if len(parts) != 3:
+        raise ValueError(f"Invalid --j2-pair spec {raw!r}; expected <run_a_dir>:<run_b_dir>:<step>")
+    return Path(parts[0]), Path(parts[1]), int(parts[2])
+
+
+def _parse_j2_tile_spec(raw: str) -> tuple[Path, int]:
+    parts = raw.rsplit(":", 1)
+    if len(parts) != 2:
+        raise ValueError(f"Invalid --j2-tile spec {raw!r}; expected <run_dir>:<step>")
+    return Path(parts[0]), int(parts[1])
+
+
 def run_tier_j2(
-    run_dirs: Sequence[Path],
+    run_dirs: Sequence[Path] = (),
     *,
     steps: Sequence[int] = (448, 2048),
+    pair_specs: Sequence[tuple[Path, Path, int]] | None = None,
+    tile_specs: Sequence[tuple[Path, int]] | None = None,
     scale_mode: str = "calibrated",
     pairwise_provider: OpenAIDecisionProvider | None = None,
     tile_provider: OpenAIDecisionProvider | None = None,
@@ -2034,12 +2066,39 @@ def run_tier_j2(
     output_path: Path | None = None,
     max_workers: int = 4,
 ) -> dict[str, Any]:
-    """Run Tier J2 confirmatory pairwise (baseline vs each finalist) & native 256x256 tile audit."""
-    resolved_dirs = [Path(d).resolve() for d in run_dirs]
-    if len(resolved_dirs) < 2:
-        raise ValueError("Tier J2 requires at least 2 run directories (anchor + >=1 challenger)")
+    """Run Tier J2 confirmatory pairwise & native 256x256 tile audit."""
+    resolved_pairs: list[tuple[Path, Path, int]] = []
+    resolved_tiles: list[tuple[Path, int]] = []
+    ordered_dirs: list[Path] = []
+    seen_dirs: set[Path] = set()
 
-    metas = [_load_run_meta(d) for d in resolved_dirs]
+    def _register(p: Path) -> Path:
+        rp = Path(p).resolve()
+        if rp not in seen_dirs:
+            seen_dirs.add(rp)
+            ordered_dirs.append(rp)
+        return rp
+
+    if pair_specs or tile_specs:
+        for a, b, st in pair_specs or ():
+            resolved_pairs.append((_register(a), _register(b), int(st)))
+        for d, st in tile_specs or ():
+            resolved_tiles.append((_register(d), int(st)))
+    else:
+        resolved_dirs = [_register(d) for d in run_dirs]
+        if len(resolved_dirs) < 2:
+            raise ValueError("Tier J2 requires at least 2 run directories (anchor + >=1 challenger)")
+        anchor_dir = resolved_dirs[0]
+        for st in steps:
+            for idx in range(1, len(resolved_dirs)):
+                resolved_pairs.append((anchor_dir, resolved_dirs[idx], int(st)))
+            for d in resolved_dirs:
+                resolved_tiles.append((d, int(st)))
+
+    if not ordered_dirs:
+        raise ValueError("Tier J2 requires at least one run directory via run_dirs, pair_specs, or tile_specs")
+
+    metas = [_load_run_meta(d) for d in ordered_dirs]
     concept = str(metas[0]["concept"])
     if any(str(m["concept"]) != concept for m in metas[1:]):
         raise ValueError("All Tier J2 runs must share the same concept")
@@ -2074,39 +2133,41 @@ def run_tier_j2(
 
     pairwise_results: list[dict[str, Any]] = []
     tile_results: list[dict[str, Any]] = []
-    anchor_dir = resolved_dirs[0]
+    all_steps: list[int] = sorted({st for _, _, st in resolved_pairs} | {st for _, st in resolved_tiles})
 
-    for step in steps:
-        scales = [_resolve_scale_for_j2(d, step, reports_dir, scale_mode) for d in resolved_dirs]
-        for idx in range(1, len(resolved_dirs)):
-            pairwise_results.append(
-                evaluate_pairwise_j2(
-                    anchor_dir,
-                    resolved_dirs[idx],
-                    step=step,
-                    provider=pairwise_provider,
-                    scale_a=scales[0],
-                    scale_b=scales[idx],
-                    max_workers=max_workers,
-                )
+    for a_dir, b_dir, st in resolved_pairs:
+        sc_a = _resolve_scale_for_j2(a_dir, st, reports_dir, scale_mode)
+        sc_b = _resolve_scale_for_j2(b_dir, st, reports_dir, scale_mode)
+        pairwise_results.append(
+            evaluate_pairwise_j2(
+                a_dir,
+                b_dir,
+                step=st,
+                provider=pairwise_provider,
+                scale_a=sc_a,
+                scale_b=sc_b,
+                max_workers=max_workers,
             )
-        for d, sc in zip(resolved_dirs, scales):
-            tile_results.append(
-                evaluate_native_tiles_j2(
-                    d,
-                    step=step,
-                    scale=sc,
-                    provider=tile_provider,
-                    max_workers=max_workers,
-                )
+        )
+
+    for d, st in resolved_tiles:
+        sc = _resolve_scale_for_j2(d, st, reports_dir, scale_mode)
+        tile_results.append(
+            evaluate_native_tiles_j2(
+                d,
+                step=st,
+                scale=sc,
+                provider=tile_provider,
+                max_workers=max_workers,
             )
+        )
 
     doc = {
         "schema": TIER_J2_SCHEMA,
         "evaluated_at": utc_now(),
         "concept": concept,
         "scale_mode": scale_mode,
-        "steps": [int(s) for s in steps],
+        "steps": all_steps,
         "anchor_config": metas[0]["config_id"],
         "configs": [m["config_id"] for m in metas],
         "pairwise_judge_id": pairwise_provider.judge_id,
@@ -2150,6 +2211,18 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--tier-j2", action="store_true", help="Run Tier J2 pairwise + native 256x256 tile audit")
     p.add_argument("--j2-runs", type=Path, nargs="+", default=None, help="Anchor run dir followed by finalist dirs")
     p.add_argument("--j2-steps", type=int, nargs="+", default=[448, 2048], help="Milestones for Tier J2")
+    p.add_argument(
+        "--j2-pair",
+        action="append",
+        default=None,
+        help="Explicit pairwise matchup <run_a_dir>:<run_b_dir>:<step> (repeatable)",
+    )
+    p.add_argument(
+        "--j2-tile",
+        action="append",
+        default=None,
+        help="Explicit native 256x256 tile audit <run_dir>:<step> (repeatable)",
+    )
     p.add_argument("--j2-scale-mode", choices=("calibrated", "s1p00"), default="calibrated")
     p.add_argument("--j2-pairwise-model", default=DEFAULT_J2_PAIRWISE_MODEL)
     p.add_argument("--j2-tile-model", default=DEFAULT_J2_TILE_MODEL)
@@ -2198,11 +2271,15 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 0
 
     if args.tier_j2:
-        if not args.j2_runs or len(args.j2_runs) < 2:
-            parser.error("--tier-j2 requires --j2-runs <anchor_dir> <challenger_dir> [...]")
+        pair_specs = [_parse_j2_pair_spec(s) for s in (args.j2_pair or ())]
+        tile_specs = [_parse_j2_tile_spec(s) for s in (args.j2_tile or ())]
+        if not pair_specs and not tile_specs and (not args.j2_runs or len(args.j2_runs) < 2):
+            parser.error("--tier-j2 requires --j2-runs <anchor_dir> <challenger_dir> [...] or --j2-pair/--j2-tile")
         doc = run_tier_j2(
-            args.j2_runs,
+            args.j2_runs or (),
             steps=args.j2_steps,
+            pair_specs=pair_specs or None,
+            tile_specs=tile_specs or None,
             scale_mode=args.j2_scale_mode,
             study_root=args.study_root,
             reports_dir=args.reports_dir,

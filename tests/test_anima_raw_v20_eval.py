@@ -834,3 +834,88 @@ def test_update_report_empty_scaffold(tmp_path: Path):
     assert "Pre-flight diagnostic summary preserved." in text_with_pf
     assert "## Pure `unified_v20` Fidelity Audit" in text_with_pf
     assert "Fidelity scorecard preserved." in text_with_pf
+
+
+def test_tier_j2_lr_profile_scale_cross_gpu_off_and_explicit_specs(tmp_path: Path):
+    run_a, _ = _build_synthetic_run(
+        tmp_path / "runs" / "A_baseline_joint2__candlelit__seed1__lr-tuned",
+        config_id="A_baseline_joint2",
+        milestones=(448, 2048),
+        include_negative=False,
+        include_particles=False,
+        image_size=256,
+    )
+    run_e, _ = _build_synthetic_run(
+        tmp_path / "runs" / "E_raw_v20_z32__candlelit__seed1__lr-tuned",
+        config_id="E_raw_v20_z32",
+        milestones=(448, 2048),
+        include_negative=False,
+        include_particles=False,
+        image_size=256,
+    )
+    # Mark both runs as lr_profile="tuned" and create lr-tuned eval receipts with distinct alpha_star
+    rep_dir = tmp_path / "reports"
+    (rep_dir / "runs").mkdir(parents=True, exist_ok=True)
+    for rdir, cid, a448, a2048 in (
+        (run_a, "A_baseline_joint2", 1.5, 2.0),
+        (run_e, "E_raw_v20_z32", 0.75, 1.0),
+    ):
+        meta_p = rdir / "run_meta.json"
+        meta = json.loads(meta_p.read_text(encoding="utf-8"))
+        meta["lr_profile"] = "tuned"
+        meta_p.write_text(json.dumps(meta), encoding="utf-8")
+        (rep_dir / "runs" / f"{cid}_lr-tuned_candlelit.json").write_text(
+            json.dumps(
+                {
+                    "milestones": {
+                        "448": {"calibration": {"alpha_star": a448}},
+                        "2048": {"calibration": {"alpha_star": a2048}},
+                    }
+                }
+            ),
+            encoding="utf-8",
+        )
+
+    assert er._resolve_scale_for_j2(run_a, 448, rep_dir, "calibrated") == 1.5
+    assert er._resolve_scale_for_j2(run_a, 2048, rep_dir, "calibrated") == 2.0
+    assert er._resolve_scale_for_j2(run_e, 448, rep_dir, "calibrated") == 0.75
+    assert er._resolve_scale_for_j2(run_e, 2048, rep_dir, "calibrated") == 1.0
+
+    # Slight cross-GPU bf16 OFF drift (+2 LSB, mean_abs ~0.008 <= 0.06) must pass
+    for p in (run_e / "renders" / "off" / "heldout").glob("*.png"):
+        arr = np.asarray(Image.open(p).convert("RGB"), dtype=np.int16)
+        arr = np.clip(arr + 2, 0, 255).astype(np.uint8)
+        Image.fromarray(arr, mode="RGB").save(p, format="PNG")
+
+    def j2_responder(payload: dict[str, Any]) -> dict[str, float]:
+        q_keys = set(payload["response_format"]["json_schema"]["schema"]["properties"]["answers"]["required"])
+        if "preference" in q_keys:
+            return {"preference": 0.5}
+        return {"broken_drawing": 0.0}
+
+    pw_prov = _make_mock_provider(tmp_path / "j2_study", budget_usd=20.0, max_calls=500)
+    tile_prov = _make_mock_provider(tmp_path / "j2_study", budget_usd=20.0, max_calls=500)
+    with patch("particle_sliders_vibe.openai_judge.urlopen", side_effect=_MockOpenAITransport(j2_responder)):
+        doc = er.run_tier_j2(
+            pair_specs=[(run_a, run_e, 2048)],
+            tile_specs=[(run_a, 2048), (run_e, 2048)],
+            scale_mode="calibrated",
+            pairwise_provider=pw_prov,
+            tile_provider=tile_prov,
+            study_root=tmp_path / "j2_study",
+            reports_dir=rep_dir,
+            max_workers=1,
+        )
+    assert len(doc["pairwise"]) == 1
+    assert doc["pairwise"][0]["scale_a"] == 2.0
+    assert doc["pairwise"][0]["scale_b"] == 1.0
+    assert doc["pairwise"][0]["cases"][0]["off_parity_mean_abs"] > 0.0
+    assert len(doc["native_tiles"]) == 2
+    assert [t["scale"] for t in doc["native_tiles"]] == [2.0, 1.0]
+
+    # Large genuine OFF scene mismatch (mean_abs > 0.06) must still raise ValueError
+    first_off = sorted((run_e / "renders" / "off" / "heldout").glob("*.png"))[0]
+    Image.new("RGB", (256, 256), (255, 0, 255)).save(first_off, format="PNG")
+    with patch("particle_sliders_vibe.openai_judge.urlopen", side_effect=_MockOpenAITransport(j2_responder)):
+        with pytest.raises(ValueError, match="OFF render mismatch"):
+            er.evaluate_pairwise_j2(run_a, run_e, step=2048, provider=pw_prov, scale_a=2.0, scale_b=1.0, max_workers=1)
