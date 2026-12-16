@@ -1,6 +1,6 @@
 # Anima Raw ParticleGAN `unified_v20` Slider Study — Living Report
 
-**Last Updated:** 2026-12-16T05:47:23Z  
+**Last Updated:** 2026-12-16T07:44:10Z  
 **Base Branch:** `origin/develop` (`particlegan==0.18.1`, `unified_v20`, RAW weights, `ema_decay=None`)  
 **Base Model & Sampler:** `circlestone-labs/Anima:turbo-v1.1`, `512×512`, Euler 10 steps, CFG 1.0, shift 3.0  
 **Checkpoints Evaluated:** `t ∈ {64, 128, 256, 448, 768, 1024, 1536, 2048}` (4.5× overtraining, constant LR)
@@ -9,9 +9,9 @@
 
 ## 1. Live Status & Executive Findings
 
-- **Campaign Progress:** `9` completed evaluation receipt(s) (`8/11` planned primary configs completed).
+- **Campaign Progress:** `10` completed evaluation receipt(s) (`9/11` planned primary configs completed).
 - **Primary Evaluation Cohort:** `openai-decisions:gpt-6-luna (/v1/decisions, continuous probabilities)` (`9` preserved legacy `/v1/chat/completions` receipts in Section 3.3).
-- **OpenAI Decision API Budget (`psf-budget-ledger-v1`):** `$8.5221` spent / `$60.00` hard cap (`23786` paid calls).
+- **OpenAI Decision API Budget (`psf-budget-ledger-v1`):** `$8.6699` spent / `$60.00` hard cap (`25018` paid calls).
 - **Current Leader (by final overtrained calibrated Composite):** `E_raw_v20_z32` on `candlelit` — Peak `9.1` (`@t=768`), Final `8.7` (`@t=2048`), `R_overtrain=0.96`, `Mono_step τ=0.50`, `MaxDD=3.3`.
 - **Overtraining Monotonicity Verdict:** Monotonic / stable under overtraining.
 
@@ -143,7 +143,7 @@ Auditing Wave 4 (`G` and `H1`) completes the 7-config raw `unified_v20` mechanis
 | 4 | `G_raw_v20_mog_N2048_z32` | `candlelit` | **completed** | RawV20Game (plain norm-less critic) | mog, N=2048, z=32, sigma_rel=0.025 | `2459d8b41e22` | NVIDIA L4 | 133.0 | Combo 2: MoG + more particles + larger z_dim |
 | 4 | `H1_raw_v20_noprior` | `candlelit` | **completed** | RawV20Game (plain norm-less critic, deterministic LoRA) | none (ablation control) | `2459d8b41e22` | NVIDIA L4 | 124.9 | Control ablation: isolates direct-prior vs norm-less critic |
 | 4 | `H2_raw_v20_sigma015` | `candlelit` | queued | RawV20Game (plain norm-less critic, noise_sigma=0.15) | particles, N=256, z=4, noise_sigma=0.15 | — | — | — | Control ablation: isolates noise-residual injection |
-| 6 | `E2_raw_v20_z64` | `candlelit` | queued | RawV20Game (plain norm-less critic) | particles, N=256, z=64, sigma_rel=0.0 | — | — | — | Wave 6 follow-up: scale z_dim 4 -> 32 -> 64 (upper <=64 edge) |
+| 6 | `E2_raw_v20_z64` | `candlelit` | **completed** | RawV20Game (plain norm-less critic) | particles, N=256, z=64, sigma_rel=0.0 | `2459d8b41e22` | NVIDIA L4 | 133.0 | Wave 6 follow-up: scale z_dim 4 -> 32 -> 64 (upper <=64 edge) |
 | 6 | `E3_raw_v20_z32_B4_d36` | `candlelit` | queued | RawV20Game (plain norm-less critic, B=4, d_lr_mult=36) | particles, N=256, z=32, sigma_rel=0.0 | — | — | — | Wave 6 follow-up: 3.1x cond_ot pull + awake D past step_scale=0.15 |
 
 ---
@@ -163,6 +163,7 @@ Auditing Wave 4 (`G` and `H1`) completes the 7-config raw `unified_v20` mechanis
 | `F_raw_v20_mog_z32` | `candlelit` | 5.4 (`2048`) | 3.7 | 5.4 | 1.00 | 0.8 | 0.43 | — | 3.0 | 0.78 | 0.06 | 0.96 | 0.83 | 100% | 0.25 / 0.25 | 2.00 |
 | `H1_raw_v20_noprior` | `candlelit` | 5.4 (`2048`) | 4.3 | 5.4 | 1.00 | 2.8 | 0.64 | — | 2.3 | 0.75 | 0.13 | 0.95 | 0.46 | 100% | 0.75 / 0.75 | 3.00 |
 | `D_raw_v20_mog` | `candlelit` | 5.3 (`256`) | 3.9 | 3.6 | 0.68 | 2.6 | 0.14 | — | 3.8 | 0.96 | 0.05 | 0.95 | 0.79 | 100% | 0.25 / 0.25 | 3.00 |
+| `E2_raw_v20_z64` | `candlelit` | 4.1 (`768`) | 2.9 | 3.5 | 0.86 | 2.9 | 0.36 | — | 2.5 | 0.78 | 0.04 | 0.96 | 0.82 | 100% | 0.25 / 0.25 | 1.00 |
 | `B_raw_v20_minimal` | `candlelit` | 5.6 (`768`) | 3.1 | 2.6 | 0.47 | 3.0 | -0.21 | — | 3.8 | 0.71 | 0.06 | 0.96 | 0.58 | 100% | 0.50 / 0.25 | 2.00 |
 | `C_raw_v20_N2048` | `candlelit` | 3.8 (`256`) | 3.4 | 1.7 | 0.43 | 2.1 | -0.14 | — | 2.5 | 0.62 | 0.00 | 0.96 | 0.68 | 100% | 0.50 / 0.25 | 2.00 |
 
@@ -176,6 +177,7 @@ Auditing Wave 4 (`G` and `H1`) completes the 7-config raw `unified_v20` mechanis
 | `E_raw_v20_z32` | `candlelit` | 7.8 (`768`) | 7.6 | 7.4 | 0.94 | 3.5 | 0.29 | — | 5.8 | 0.95 | 0.22 | 0.95 | 0.35 | 100% | 0.50 / 0.50 | 3.00 |
 | `F_raw_v20_mog_z32` | `candlelit` | 9.7 (`768`) | 6.8 | 7.0 | 0.72 | 2.9 | 0.71 | 768 | 5.6 | 0.78 | 0.21 | 0.95 | 0.36 | 100% | 0.25 / 0.25 | 2.00 |
 | `D_raw_v20_mog` | `candlelit` | 7.9 (`256`) | 5.0 | 6.8 | 0.86 | 3.6 | 0.36 | — | 5.3 | 0.96 | 0.23 | 0.90 | 0.32 | 100% | 0.25 / 0.25 | 3.00 |
+| `E2_raw_v20_z64` | `candlelit` | 5.6 (`2048`) | 2.8 | 5.6 | 1.00 | 0.6 | 0.71 | — | 2.8 | 0.78 | 0.20 | 0.95 | 0.29 | 100% | 0.25 / 0.25 | 1.00 |
 | `H1_raw_v20_noprior` | `candlelit` | 4.8 (`2048`) | 3.6 | 4.8 | 1.00 | 1.9 | 0.57 | — | 2.7 | 0.75 | 0.18 | 0.95 | 0.30 | 100% | 0.75 / 0.75 | 3.00 |
 | `C_raw_v20_N2048` | `candlelit` | 3.2 (`256`) | 2.3 | 1.6 | 0.51 | 2.1 | -0.50 | — | 2.4 | 0.62 | 0.09 | 0.96 | 0.14 | 100% | 0.50 / 0.25 | 2.00 |
 | `B_raw_v20_minimal` | `candlelit` | 5.1 (`64`) | 2.0 | 0.1 | 0.01 | 5.0 | -0.86 | — | 2.1 | 0.71 | 0.09 | 0.97 | 0.03 | 100% | 0.50 / 0.25 | 2.00 |
@@ -312,6 +314,21 @@ _Preserved discrete-score `/v1/chat/completions` cohort for transparent cross-ju
 
 </details>
 
+<details><summary><code>E2_raw_v20_z64</code> (candlelit, seed 1) — 8 checkpoints</summary>
+
+| Step | `α*` | Calib Comp | `s=1.0` Comp | `ΔE (α*)` | `1-Art` | `Preserv` | `Pass%` | `Mono_scale ρ` | `J0 EdgeCorr` | `J0 ΔClip` | `J0 HF_ratio` | `Vel RMS` | `Vel Cos` | `Part L1` | `Neg ΔE (-1)` |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 64 | 0.50 | 1.4 | 1.2 | 0.00 | 0.95 | 0.65 | 100% | 0.33 | -0.41 | -0.003 | 1.07 | 0.143 | 0.196 | 0.063 | -0.02 |
+| 128 | 0.25 | 2.0 | 0.9 | -0.01 | 0.96 | 0.69 | 100% | -0.47 | -0.40 | -0.005 | 1.07 | 0.207 | 0.107 | 0.116 | -0.05 |
+| 256 | 0.25 | 2.8 | 1.8 | 0.02 | 0.96 | 0.60 | 100% | 0.15 | -0.38 | -0.001 | 1.11 | 0.211 | 0.140 | 0.121 | -0.12 |
+| 448 | 0.25 | 2.9 | 2.8 | 0.02 | 0.97 | 0.65 | 100% | 0.69 | -0.45 | -0.003 | 1.08 | 0.192 | 0.154 | 0.136 | -0.15 |
+| 768 | 0.25 | 4.1 | 5.2 | 0.04 | 0.95 | 0.74 | 100% | 0.89 | -0.42 | 0.000 | 1.06 | 0.191 | 0.183 | 0.147 | -0.19 |
+| 1024 | 0.25 | 1.2 | 4.6 | 0.02 | 0.94 | 0.66 | 100% | 0.75 | -0.43 | 0.003 | 1.05 | 0.197 | 0.173 | 0.152 | -0.26 |
+| 1536 | 0.25 | 2.7 | 4.5 | 0.00 | 0.95 | 0.76 | 100% | 0.65 | -0.36 | 0.003 | 1.02 | 0.213 | 0.161 | 0.158 | -0.23 |
+| 2048 | 0.25 | 3.5 | 5.6 | 0.04 | 0.96 | 0.82 | 100% | 0.78 | -0.40 | 0.002 | 0.99 | 0.203 | 0.167 | 0.142 | -0.18 |
+
+</details>
+
 <details><summary><code>E_raw_v20_z32</code> (candlelit, seed 1) — 8 checkpoints</summary>
 
 | Step | `α*` | Calib Comp | `s=1.0` Comp | `ΔE (α*)` | `1-Art` | `Preserv` | `Pass%` | `Mono_scale ρ` | `J0 EdgeCorr` | `J0 ΔClip` | `J0 HF_ratio` | `Vel RMS` | `Vel Cos` | `Part L1` | `Neg ΔE (-1)` |
@@ -433,6 +450,18 @@ _Preserved discrete-score `/v1/chat/completions` cohort for transparent cross-ju
 | 2048 | `H1_raw_v20_noprior` | 1.00 | 0.007 | 0.022 | 0.002 | 0.988 |
 | 2048 | `B_raw_v20_minimal` | 1.00 | 0.003 | 0.006 | -0.002 | 0.998 |
 
+### Concept `candlelit` (scale mode: `s1p00`, pairwise: `openai-decisions:gpt-6-luna`, tiles: `openai-decisions:gpt-6-luna`)
+
+| Step | Anchor (A) | Challenger (B) | Wins A | Wins B | Ties | Order Flips | Consistency | Mean Margin (A−B) |
+| ---: | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2048 | `A_baseline_joint2` | `E2_raw_v20_z64` | 7 | 0 | 0 | 1 | 88% | 0.333 |
+| 2048 | `E_raw_v20_z32` | `E2_raw_v20_z64` | 4 | 3 | 0 | 1 | 88% | 0.056 |
+
+| Step | Config | Scale | Native Tile Broken Mean ↓ | Tile Broken Max ↓ | Δ vs OFF | Tile Quality ↑ |
+| ---: | :--- | ---: | ---: | ---: | ---: | ---: |
+| 448 | `E2_raw_v20_z64` | 1.00 | 0.005 | 0.021 | 0.000 | 0.995 |
+| 2048 | `E2_raw_v20_z64` | 1.00 | 0.006 | 0.011 | 0.001 | 0.990 |
+
 ### Concept `candlelit` (scale mode: `calibrated`, pairwise: `openai:gpt-4.1`, tiles: `openai:gpt-4.1-mini`)
 
 | Step | Anchor (A) | Challenger (B) | Wins A | Wins B | Ties | Order Flips | Consistency | Mean Margin (A−B) |
@@ -501,6 +530,10 @@ _Preserved discrete-score `/v1/chat/completions` cohort for transparent cross-ju
 
 ![Overtraining D_raw_v20_mog](anima-unified-v20-study/assets/grids/grid_D_raw_v20_mog_candlelit_overtrain.jpg)
 
+**`E2_raw_v20_z64` (candlelit)**
+
+![Overtraining E2_raw_v20_z64](anima-unified-v20-study/assets/grids/grid_E2_raw_v20_z64_candlelit_overtrain.jpg)
+
 **`E_raw_v20_z32` (candlelit)**
 
 ![Overtraining E_raw_v20_z32](anima-unified-v20-study/assets/grids/grid_E_raw_v20_z32_candlelit_overtrain.jpg)
@@ -559,6 +592,14 @@ _Preserved discrete-score `/v1/chat/completions` cohort for transparent cross-ju
 
 ![Scale sweep D_raw_v20_mog step 2048](anima-unified-v20-study/assets/grids/grid_D_raw_v20_mog_candlelit_scales_s2048.jpg)
 
+**`E2_raw_v20_z64` (candlelit, step 448)**
+
+![Scale sweep E2_raw_v20_z64 step 448](anima-unified-v20-study/assets/grids/grid_E2_raw_v20_z64_candlelit_scales_s448.jpg)
+
+**`E2_raw_v20_z64` (candlelit, step 2048)**
+
+![Scale sweep E2_raw_v20_z64 step 2048](anima-unified-v20-study/assets/grids/grid_E2_raw_v20_z64_candlelit_scales_s2048.jpg)
+
 **`E_raw_v20_z32` (candlelit, step 448)**
 
 ![Scale sweep E_raw_v20_z32 step 448](anima-unified-v20-study/assets/grids/grid_E_raw_v20_z32_candlelit_scales_s448.jpg)
@@ -605,6 +646,7 @@ _Preserved discrete-score `/v1/chat/completions` cohort for transparent cross-ju
 - **2026-12-16T05:42:08Z** | `E_raw_v20_z32__bad_intent__seed1__lr-tuned` (`E_raw_v20_z32` / `bad_intent`) | Peak `3.3` (`@t=448`), Final `2.4` (`@t=2048`), `R_overtrain=0.73`, `Mono_step τ=0.43`, `MaxDD=2.5`, API `$0.1426`.
 - **2026-12-16T05:42:08Z** | `F_raw_v20_mog_z32__candlelit__seed1__lr-tuned` (`F_raw_v20_mog_z32` / `candlelit`) | Peak `5.4` (`@t=2048`), Final `5.4` (`@t=2048`), `R_overtrain=1.00`, `Mono_step τ=0.43`, `MaxDD=0.8`, API `$0.1400`.
 - **2026-12-16T05:42:12Z** | `H1_raw_v20_noprior__candlelit__seed1__lr-tuned` (`H1_raw_v20_noprior` / `candlelit`) | Peak `5.4` (`@t=2048`), Final `5.4` (`@t=2048`), `R_overtrain=1.00`, `Mono_step τ=0.64`, `MaxDD=2.8`, API `$0.1420`.
+- **2026-12-16T07:42:41Z** | `E2_raw_v20_z64__candlelit__seed1__lr-tuned` (`E2_raw_v20_z64` / `candlelit`) | Peak `4.1` (`@t=768`), Final `3.5` (`@t=2048`), `R_overtrain=0.86`, `Mono_step τ=0.36`, `MaxDD=2.9`, API `$0.1420`.
 
 ### Manual Study Notes
 
@@ -615,3 +657,12 @@ _Preserved discrete-score `/v1/chat/completions` cohort for transparent cross-ju
   1. **`E_raw_v20_z32` is `#1` overall at step 2048** (`8.75` on `gpt-6-luna`, `20.78` on `gpt-4.1-mini`).
   2. **Clean two-axis structural separation:** Under continuous `gpt-6-luna` probabilities, **all four non-`z=4` raw configs** (`E=8.75`, `G=8.47`, `F=5.38`, `H1=5.36`) are overtraining-monotone (`R_overtrain = 0.96–1.00`, `τ = +0.43..+0.64`) and rank strictly ahead of **every `z=4` prior config** (`D=3.61`, `B=2.63`, `C=1.65`; `R_overtrain = 0.43–0.68`). Both `E` and `G` outperform `A_baseline_joint2` (`7.60`, `R_overtrain = 0.75`, `τ = -0.07`) at calibrated step 2048.
 - **Key diagnostic finding — preservation is the remaining gap (not overcooking):** Because `gpt-6-luna` returns calibrated continuous probabilities rather than quantized integers, `Pres` smoothly penalizes background/identity drift. All finalists achieve near-perfect rendering cleanliness (`1-Art = 0.95–0.96`, native 256×256 4-tile quality `0.988–0.998`), whereas `A_baseline_joint2` retains higher preservation (`Pres = 0.86` at `α*=0.50`) than `E_raw_v20_z32` (`Pres = 0.62` at `α*=0.50`) and `G_raw_v20_mog_N2048_z32` (`Pres = 0.31` at `α*=1.00`). Consequently, in Tier J2 native 3-way `choice` pairwise at step 2048, `E(0.50)` sweeps `G(1.00)` (`8-0`, `+0.434`) and `H1(0.75)` (`5-1`, `+0.133`) and narrows the gap against `A(0.50)` to `2-1` (5 order flips = near parity), while at `s=1.0` `A` maintains a clear preservation edge (`6-0` vs `E`, `8-0` vs `G`). This sharpens the scientific target for Wave 6 (`E2_raw_v20_z64` and `E3_raw_v20_z32_B4_d36`): closing the preservation gap against `A` while retaining `raw_v20`'s `R_overtrain ≈ 1.00` monotonicity.
+
+#### Wave 6A Finding — `z_dim` Scaling Law (`z = 4 -> 32 -> 64`: `B` vs `E` vs `E2_raw_v20_z64`, `candlelit`)
+
+- **`z = 32` is confirmed as the unnormalized optimum; `z = 64` sharpens monotonicity slightly further but shows diminishing returns on preservation & peak strength:**
+  - **`B` (`z=4`)**: Cal `Y_2048 = 2.63` (`R_over = 0.47`, `τ = -0.21`), `s=1.0` `Y_2048 = 0.07` (`R_over = 0.01`, `τ = -0.86`, `Pres = 0.03`) — bipolar collapse.
+  - **`E` (`z=32`)**: Cal `Y_2048 = 8.75` (`α*=0.50`, `R_over = 0.96`, `τ = +0.50`, `Pres = 0.62`, `ρ = 0.95`), `s=1.0` `Y_2048 = 7.37` (`R_over = 0.94`, `Pres = 0.35`) — **#1 overall**.
+  - **`E2` (`z=64`)**: Cal `Y_2048 = 3.54` (`α*=0.25`, `Pres = 0.83`, `R_over = 0.86`, `τ = +0.36`; at `s=0.50` heldout reaches `7.94`, `Pres = 0.61`, `1-Art = 0.96`, `hf = 0.96`), **`s=1.0` `Y_2048 = 5.61` (`R_over = 1.00`, `τ = +0.71` #1 overall, `MaxDD = 0.61` #1 lowest, `Pres = 0.29`, `hf = 0.91`)**.
+- **Tier J2 native 3-way `choice` pairwise (`gpt-6-luna`, step 2048, `s=1.0`):** `E(z=32)` edges `E2(z=64)` **`4-3`** (`88%` consistent, margin `+0.056`), while `A_baseline_joint2` beats `E2` `7-0` (`+0.333`, vs `6-0`/`+0.262` over `E`). Native 256×256 4-tile quality remains spotless (`0.995` at step 448, `0.990` at step 2048).
+- **Mechanistic confirmation:** Doubling `z_dim` from `32 -> 64` retains rock-solid overtraining stability (`s=1.0` `R_over = 1.00`, `τ = +0.71`, `hf = 0.91`) without improving `Pres` (`0.29` vs `0.35` at `s=1.0`; `0.61` vs `0.62` at `s=0.50`) — consistent with unnormalized `SharedDirectMLP([h, z])` amplifying `z`-over-`h` input energy. This leaves **`E3_raw_v20_z32_B4_d36`** (`z=32, B=4, d_lr_mult=36`) as the decisive Wave 6 test for waking the critic past `step_scale = 0.15` to boost preservation directly.
