@@ -2073,7 +2073,7 @@ def _resolve_scale_for_j2(
     lr_profile = str(meta.get("lr_profile") or (meta.get("config") or {}).get("lr_profile") or "stock")
     lr_tag = f"_lr-{lr_profile}" if (lr_profile and lr_profile != "stock") else ""
     subdirs = (
-        ("runs_decisions", "runs")
+        ("runs_decisions",)
         if str(api_mode).strip().lower() == "decisions"
         else ("runs",)
     )
