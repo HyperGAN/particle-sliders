@@ -24,7 +24,7 @@ hndl = ["hndl==0.8.2; python_version >= '3.11' and python_version < '3.15'"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["particle_sliders", "particle_sliders.execution", "particle_sliders.parameter_search", "concept_slider_core"]
+include = ["particle_sliders", "particle_sliders.execution", "particle_sliders.parameter_search", "particle_sliders.sampling", "concept_slider_core"]
 
 [tool.setuptools]
 include-package-data = false
@@ -39,3 +39,4 @@ testpaths = ["tests"]
 particle-slider-search = "particle_sliders.parameter_search.__main__:main"
 particle-slider = "particle_sliders.session_cli:main"
 alpha-tune = "particle_sliders.alpha_tune:main"
+particle-slider-sampler = "particle_sliders.sampling.cli:main"
