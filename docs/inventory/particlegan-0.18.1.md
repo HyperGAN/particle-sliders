@@ -1,6 +1,6 @@
-# ParticleGAN 0.18.1 for new paired fits
+# ParticleGAN 0.18.1 rollout archive
 
-Use **ParticleGAN 0.18.1** with **`unified_v20`**. Start with the product's installation instructions and a clean environment. Check the [product revisions](#product-revisions) below if your checkout still requests 0.18.0. For an existing training run, keep its original environment.
+For fresh paired fits on `develop`, see the [ParticleGAN 0.19.0 installation and verification guide](particlegan-0.19.0.md). The 0.18.1 rollout used **ParticleGAN 0.18.1** with **`unified_v20`**. For an existing training run, keep its original environment.
 
 The [upstream patch](https://github.com/HyperGAN/ParticleGAN/blob/03ab6ad137bbc519f9ebe3217d55690718a15888/CHANGELOG.md) reuses critic evaluations for high-dimensional penalties, expands CUDA BF16 support for transformer and wide linear layers, and avoids unnecessary work in attention and layer normalization. The preset stays the same. The precision and order of floating-point operations can change.
 
