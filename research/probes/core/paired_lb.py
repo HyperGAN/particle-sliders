@@ -18,12 +18,14 @@ recorded in ``docs/WINNER-JOINT2.md`` and ``docs/FORMULATION_LEADERBOARD_PAIRED.
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from contextlib import contextmanager
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from datetime import datetime, timezone
 import hashlib
 import json
 import math
+import multiprocessing
 import os
 from pathlib import Path
 import statistics
@@ -189,6 +191,8 @@ class BenchmarkConfig:
     lr: float | None = 0.052
     rivals_k: int = 7
     target_baseline_mse: float = 0.45
+    preset: str = PRESET
+    milestones: tuple[int, ...] = ()
 
     @classmethod
     def for_mode(cls, mode: str) -> "BenchmarkConfig":
@@ -726,6 +730,138 @@ def _build_critic(arm: str, channels: int) -> _NativeJointCritic:
     raise ValueError(f"Unknown arm {arm!r}")
 
 
+_PLAIN_METRIC_KEYS: tuple[str, ...] = (
+    "paired_mse",
+    "baseline_paired_mse",
+    "relative_sse",
+    "pair_id",
+    "baseline_pair_id",
+    "paired_cosine",
+    "edit_norm_ratio",
+)
+_MEMORY_METRIC_KEYS: tuple[str, ...] = (
+    *_PLAIN_METRIC_KEYS,
+    "memory_paired_mse",
+    "memory_baseline_paired_mse",
+    "memory_relative_sse",
+    "memory_pair_id",
+    "memory_paired_cosine",
+    "memory_edit_norm_ratio",
+)
+_MILESTONE_PLAIN_KEYS: tuple[str, ...] = (
+    "relative_sse",
+    "pair_id",
+    "edit_norm_ratio",
+    "paired_mse",
+)
+_MILESTONE_MEMORY_KEYS: tuple[str, ...] = (
+    "memory_relative_sse",
+    "memory_pair_id",
+    "memory_edit_norm_ratio",
+    "memory_paired_mse",
+)
+
+
+def _finite_float_or_none(value: Any) -> float | None:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    val = float(value)
+    return val if math.isfinite(val) else None
+
+
+def _normalize_milestones(milestones: Sequence[int], *, max_step: int | None = None) -> tuple[int, ...]:
+    vals: set[int] = set()
+    for raw in milestones:
+        if isinstance(raw, bool) or not isinstance(raw, int) or raw < 1:
+            raise ValueError(f"Milestones must be positive integers, got {raw!r}")
+        if max_step is None or raw <= max_step:
+            vals.add(int(raw))
+    return tuple(sorted(vals))
+
+
+def _extract_step_diagnostics(
+    step_out: Mapping[str, Any],
+    game: Any,
+    preset: str,
+) -> dict[str, float | None]:
+    def _from_step_out(base: str) -> Any:
+        if base in step_out:
+            return step_out[base]
+        prefixed = f"{preset}_{base}"
+        if prefixed in step_out:
+            return step_out[prefixed]
+        suffix = f"_{base}"
+        for k, v in step_out.items():
+            if k.endswith(suffix):
+                return v
+        return None
+
+    record = getattr(getattr(game, "opt_d", None), "record", None)
+    raw_step_scale = _from_step_out("step_scale")
+    if raw_step_scale is None and record is not None:
+        raw_step_scale = getattr(record, "step_scale", getattr(record, "_step_scale", None))
+    raw_p_mem = _from_step_out("p_mem")
+    if raw_p_mem is None and record is not None:
+        raw_p_mem = getattr(record, "p_mem", getattr(record, "_p_mem_val", None))
+
+    if isinstance(raw_step_scale, torch.Tensor) and raw_step_scale.numel() == 1:
+        raw_step_scale = raw_step_scale.item()
+    if isinstance(raw_p_mem, torch.Tensor) and raw_p_mem.numel() == 1:
+        raw_p_mem = raw_p_mem.item()
+
+    return {
+        "d_loss": _finite_float_or_none(step_out.get("d_loss")),
+        "g_loss": _finite_float_or_none(step_out.get("g_loss")),
+        "d_pen": _finite_float_or_none(step_out.get("d_pen")),
+        "step_scale": _finite_float_or_none(raw_step_scale),
+        "p_mem": _finite_float_or_none(raw_p_mem),
+    }
+
+
+def _evaluate_milestone_snapshot(
+    step_idx: int,
+    *,
+    step_finite: bool,
+    step_diag: Mapping[str, float | None],
+    preds: torch.Tensor,
+    ds: PairedDataset,
+    config: BenchmarkConfig,
+    seed: int,
+) -> dict[str, Any]:
+    preds_finite = bool(torch.isfinite(preds).all().item())
+    snap: dict[str, Any] = {
+        "step": int(step_idx),
+        "finite": bool(step_finite and preds_finite),
+    }
+    for key in ("d_loss", "g_loss", "d_pen", "step_scale", "p_mem"):
+        val = step_diag.get(key)
+        if val is not None:
+            snap[key] = val
+    if preds_finite:
+        m_metrics = evaluate_predictions_fp64(
+            preds,
+            ds.t_eval,
+            ds.n_eval,
+            response_positions=ds.response_positions,
+            rivals_k=config.rivals_k,
+            observer_metadata={
+                "seed": int(seed),
+                "positions": ds.response_positions,
+                "step": int(step_idx),
+            },
+        )
+        keys = _MILESTONE_PLAIN_KEYS + (
+            _MILESTONE_MEMORY_KEYS if "memory_relative_sse" in m_metrics else ()
+        )
+        for key in keys:
+            val = _finite_float_or_none(m_metrics.get(key))
+            if val is None:
+                snap["finite"] = False
+            else:
+                snap[key] = val
+    return snap
+
+
 def run_arm_seed(
     arm: str,
     seed: int,
@@ -734,9 +870,17 @@ def run_arm_seed(
     dataset: PairedDataset | None = None,
     device: str | torch.device = "cpu",
 ) -> dict[str, Any]:
-    """Train and evaluate one arm on one deterministic seed using stock ParticleGAN 0.18.0."""
+    """Train and evaluate one arm on one deterministic seed."""
     if arm not in ALL_ARMS:
         raise ValueError(f"Unknown arm {arm!r}; expected one of {ALL_ARMS}")
+    if type(config.steps) is not int or config.steps < 1:
+        raise ValueError(f"config.steps must be a positive int, got {config.steps!r}")
+    preset_name = str(config.preset).strip()
+    if not preset_name:
+        raise ValueError("config.preset must be a non-empty string")
+    active_milestones = _normalize_milestones(config.milestones, max_step=config.steps)
+    milestone_set = frozenset(active_milestones)
+    boundary_mode = "strict" if preset_name == PRESET else "upstream_settlement"
     with_memory = arm in MEMORY_ARMS
     dev = resolve_device(device)
 
@@ -786,6 +930,7 @@ def run_arm_seed(
             t_train = 2.0 * n_train - t_train
 
         x_train_dev = ds.x_train.to(dev)
+        x_eval_dev = ds.x_eval.to(dev)
         rows = [
             PairedToyRow({"x": x_train_dev[i:i + 1]}, t_train[i:i + 1], n_train[i:i + 1])
             for i in range(len(ds.x_train))
@@ -793,7 +938,11 @@ def run_arm_seed(
         conds = pair_condition(t_train, n_train, channel_axis=1)
 
         finite_steps = True
+        diverged_at_step: int | None = None
+        divergence_error: str | None = None
+        steps_completed = 0
         final_step_metrics: dict[str, Any] = {}
+        milestone_records: dict[int, dict[str, Any]] = {}
         game_cls_name = "none"
 
         if arm != "knockout_zero_update":
@@ -810,48 +959,123 @@ def run_arm_seed(
                 response_domain="continuous_packed",
                 sigma=SIGMA,
                 response_scale=RESPONSE_SCALE,
-                preset=PRESET,
+                preset=preset_name,
                 pg_source_profile=PG_SOURCE_PROFILE,
+                boundary_mode=boundary_mode,
                 seed=seed,
                 batch_size=config.batch_size,
                 total_steps=config.steps,
                 recipe_overrides=recipe_overrides,
             )
-            for _ in range(config.steps):
-                step_out = game.step()
+            for step_idx in range(1, config.steps + 1):
+                try:
+                    step_out = game.step()
+                except FloatingPointError as exc:
+                    finite_steps = False
+                    diverged_at_step = step_idx
+                    divergence_error = str(exc)
+                    break
+                steps_completed = step_idx
+                step_finite = True
                 for val in step_out.values():
                     if isinstance(val, float) and not math.isfinite(val):
-                        finite_steps = False
+                        step_finite = False
+                        break
+                if not step_finite:
+                    finite_steps = False
+                    if diverged_at_step is None:
+                        diverged_at_step = step_idx
+                        divergence_error = "nonfinite step metric returned by game.step()"
+                step_diag = _extract_step_diagnostics(step_out, game, preset_name)
                 final_step_metrics = {
                     k: float(v)
                     for k, v in step_out.items()
-                    if isinstance(v, (int, float)) and k in ("step", "g_loss", "g_adv", "d_loss", "d_adv", "d_pen")
+                    if isinstance(v, (int, float))
+                    and not isinstance(v, bool)
+                    and math.isfinite(float(v))
+                    and k in ("step", "g_loss", "g_adv", "d_loss", "d_adv", "d_pen")
                 }
+                if step_diag["step_scale"] is not None:
+                    final_step_metrics["step_scale"] = step_diag["step_scale"]
+                if step_diag["p_mem"] is not None:
+                    final_step_metrics["p_mem"] = step_diag["p_mem"]
+
+                if step_idx in milestone_set:
+                    with torch.no_grad():
+                        m_preds = backend.forward_full(x_eval_dev)
+                    snap = _evaluate_milestone_snapshot(
+                        step_idx,
+                        step_finite=step_finite,
+                        step_diag=step_diag,
+                        preds=m_preds,
+                        ds=ds,
+                        config=config,
+                        seed=seed,
+                    )
+                    milestone_records[step_idx] = snap
+                    if config.steps >= 256:
+                        rel_str = (
+                            f"{snap['relative_sse']:.4f}"
+                            if snap.get("relative_sse") is not None
+                            else "diverged"
+                        )
+                        print(
+                            f"[paired_lb] preset={preset_name} arm={arm} seed={seed} "
+                            f"step={step_idx}/{config.steps} rel_sse={rel_str} "
+                            f"step_scale={snap.get('step_scale')} p_mem={snap.get('p_mem')}",
+                            file=sys.stderr,
+                            flush=True,
+                        )
 
         with torch.no_grad():
-            preds = backend.forward_full(ds.x_eval.to(dev))
+            preds = backend.forward_full(x_eval_dev)
 
-        metrics = evaluate_predictions_fp64(
-            preds,
-            ds.t_eval,
-            ds.n_eval,
-            response_positions=ds.response_positions,
-            rivals_k=config.rivals_k,
-            observer_metadata={"seed": seed, "positions": ds.response_positions},
-        )
+        expected_keys = _MEMORY_METRIC_KEYS if with_memory else _PLAIN_METRIC_KEYS
+        if bool(torch.isfinite(preds).all().item()):
+            raw_metrics = evaluate_predictions_fp64(
+                preds,
+                ds.t_eval,
+                ds.n_eval,
+                response_positions=ds.response_positions,
+                rivals_k=config.rivals_k,
+                observer_metadata={"seed": seed, "positions": ds.response_positions},
+            )
+            metrics: dict[str, float | None] = {}
+            for k, v in raw_metrics.items():
+                fv = _finite_float_or_none(v)
+                if fv is None:
+                    finite_steps = False
+                    if diverged_at_step is None:
+                        diverged_at_step = steps_completed
+                        divergence_error = f"nonfinite evaluation metric {k!r}"
+                metrics[k] = fv
+        else:
+            finite_steps = False
+            if diverged_at_step is None:
+                diverged_at_step = steps_completed
+                divergence_error = "nonfinite evaluation predictions"
+            metrics = {k: None for k in expected_keys}
+
         wall = time.perf_counter() - t0
         return {
             "arm": arm,
             "seed": int(seed),
             "device": str(dev),
+            "preset": preset_name,
+            "boundary_mode": boundary_mode,
             "with_memory": with_memory,
             "steps": 0 if arm == "knockout_zero_update" else config.steps,
+            "steps_completed": steps_completed,
             "game_class": game_cls_name,
             "critic_form": getattr(critic, "form", type(critic).__name__),
             "finite_training": finite_steps,
+            "finite_steps": finite_steps,
+            "diverged_at_step": diverged_at_step,
+            "divergence_error": divergence_error,
             "wall_seconds": round(wall, 4),
             "metrics": metrics,
             "final_losses": final_step_metrics,
+            "milestones": [milestone_records[m] for m in active_milestones if m in milestone_records],
             "init_formulation": init_receipt["formulation"],
         }
 
@@ -867,41 +1091,110 @@ def _mean_std(values: Sequence[float]) -> tuple[float, float]:
     return mean, std
 
 
-def _summarize_arm(records: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+def _mean_std_finite(values: Sequence[float | None]) -> tuple[float | None, float | None]:
+    vals = [float(v) for v in values if v is not None and not isinstance(v, bool) and math.isfinite(float(v))]
+    if not vals:
+        return None, None
+    return _mean_std(vals)
+
+
+def _summarize_milestones(
+    records: Sequence[Mapping[str, Any]],
+    milestones: Sequence[int],
+) -> list[dict[str, Any]]:
+    by_seed_step: list[dict[int, Mapping[str, Any]]] = [
+        {int(item["step"]): item for item in r.get("milestones", ())}
+        for r in records
+    ]
+    trajectory: list[dict[str, Any]] = []
+    for step_m in milestones:
+        snaps = [m_map.get(int(step_m)) for m_map in by_seed_step]
+        finite_snaps = [s for s in snaps if s is not None and bool(s.get("finite"))]
+        keys = sorted({
+            k
+            for s in finite_snaps
+            for k in s.keys()
+            if k not in ("step", "finite")
+        })
+        m_means: dict[str, float] = {}
+        m_stds: dict[str, float] = {}
+        for key in keys:
+            mean, std = _mean_std_finite([s.get(key) for s in finite_snaps])
+            if mean is not None and std is not None:
+                m_means[key] = mean
+                m_stds[key] = std
+        trajectory.append({
+            "step": int(step_m),
+            "n_seeds": len(records),
+            "finite_seeds": len(finite_snaps),
+            "diverged_seeds": len(records) - len(finite_snaps),
+            "means": m_means,
+            "stds": m_stds,
+        })
+    return trajectory
+
+
+def _summarize_arm(
+    records: Sequence[Mapping[str, Any]],
+    *,
+    milestones: Sequence[int] = (),
+) -> dict[str, Any]:
     metric_keys = sorted(records[0]["metrics"].keys())
+    diverged_details = [
+        {
+            "seed": int(r["seed"]),
+            "step": r.get("diverged_at_step"),
+            "error": r.get("divergence_error"),
+        }
+        for r in records
+        if not bool(r["finite_training"])
+    ]
+    per_seed_rows: list[dict[str, Any]] = []
+    for r in records:
+        row: dict[str, Any] = {
+            "seed": int(r["seed"]),
+            "finite_training": bool(r["finite_training"]),
+            "wall_seconds": float(r["wall_seconds"]),
+            **{k: _finite_float_or_none(v) for k, v in r["metrics"].items()},
+        }
+        if not bool(r["finite_training"]):
+            row["diverged_at_step"] = r.get("diverged_at_step")
+            row["divergence_error"] = r.get("divergence_error")
+        per_seed_rows.append(row)
+
     summary: dict[str, Any] = {
         "arm": records[0]["arm"],
         "seeds": [int(r["seed"]) for r in records],
         "n_seeds": len(records),
         "all_finite": all(bool(r["finite_training"]) for r in records),
+        "diverged_seeds": len(diverged_details),
         "wall_seconds_total": round(sum(float(r["wall_seconds"]) for r in records), 4),
         "means": {},
         "stds": {},
-        "per_seed": [
-            {
-                "seed": int(r["seed"]),
-                "finite_training": bool(r["finite_training"]),
-                "wall_seconds": float(r["wall_seconds"]),
-                **{k: float(v) for k, v in r["metrics"].items()},
-            }
-            for r in records
-        ],
+        "per_seed": per_seed_rows,
     }
+    if diverged_details:
+        summary["diverged_details"] = diverged_details
     for key in metric_keys:
-        mean, std = _mean_std([r["metrics"][key] for r in records])
+        mean, std = _mean_std_finite([r["metrics"].get(key) for r in records])
         summary["means"][key] = mean
         summary["stds"][key] = std
+    if milestones and any(int(r.get("steps", 0)) > 0 for r in records):
+        summary["milestones"] = _summarize_milestones(records, milestones)
     return summary
 
 
 def evaluate_plain_arm_gates(arm_summary: Mapping[str, Any]) -> dict[str, str]:
     """Evaluate hard pass/veto gates for a single plain-mode arm."""
     means = arm_summary["means"]
+    edit_norm = means.get("edit_norm_ratio")
+    rel_sse = means.get("relative_sse")
+    pair_id = means.get("pair_id")
     return {
         "finite_training": "PASS" if arm_summary["all_finite"] else "FAIL",
-        "non_trivial_edit": "PASS" if means["edit_norm_ratio"] >= MIN_EDIT_NORM_RATIO else "FAIL",
-        "oracle_relative_sse": "PASS" if means["relative_sse"] <= MAX_ORACLE_RELATIVE_SSE else "FAIL",
-        "oracle_pair_id": "PASS" if means["pair_id"] >= MIN_ORACLE_PAIR_ID else "FAIL",
+        "non_trivial_edit": "PASS" if (edit_norm is not None and edit_norm >= MIN_EDIT_NORM_RATIO) else "FAIL",
+        "oracle_relative_sse": "PASS" if (rel_sse is not None and rel_sse <= MAX_ORACLE_RELATIVE_SSE) else "FAIL",
+        "oracle_pair_id": "PASS" if (pair_id is not None and pair_id >= MIN_ORACLE_PAIR_ID) else "FAIL",
     }
 
 
@@ -909,13 +1202,23 @@ def evaluate_memory_arm_gates(arm_summary: Mapping[str, Any]) -> dict[str, str]:
     """Evaluate hard pass/veto gates for a memory-channel arm."""
     means = arm_summary["means"]
     gates = evaluate_plain_arm_gates(arm_summary)
+    mem_rel_sse = means.get("memory_relative_sse")
+    mem_edit_norm = means.get("memory_edit_norm_ratio")
     gates["memory_relative_sse"] = (
-        "PASS" if means["memory_relative_sse"] <= MAX_MEMORY_RELATIVE_SSE else "FAIL"
+        "PASS" if (mem_rel_sse is not None and mem_rel_sse <= MAX_MEMORY_RELATIVE_SSE) else "FAIL"
     )
     gates["memory_non_trivial_edit"] = (
-        "PASS" if means["memory_edit_norm_ratio"] >= MIN_EDIT_NORM_RATIO else "FAIL"
+        "PASS" if (mem_edit_norm is not None and mem_edit_norm >= MIN_EDIT_NORM_RATIO) else "FAIL"
     )
     return gates
+
+
+def _run_arm_seed_worker(
+    task: tuple[str, int, BenchmarkConfig, str],
+) -> dict[str, Any]:
+    """Top-level spawn-safe worker executing one independent (arm, seed) unit."""
+    arm, seed, cfg, device_str = task
+    return run_arm_seed(arm, seed, cfg, dataset=None, device=device_str)
 
 
 def run_benchmark(
@@ -926,13 +1229,17 @@ def run_benchmark(
     memory_arms: Sequence[str] = MEMORY_ARMS,
     config: BenchmarkConfig | None = None,
     device: str | torch.device = "cpu",
+    parallel_workers: int = 1,
 ) -> dict[str, Any]:
-    """Run paired multi-seed benchmark across plain and memory arms on PG 0.18.0."""
+    """Run paired multi-seed benchmark across plain and memory arms."""
     cfg = config if config is not None else BenchmarkConfig.for_mode(mode)
     dev = resolve_device(device)
     seed_list = tuple(int(s) for s in (seeds if seeds is not None else DEFAULT_SEEDS))
     if not seed_list:
         raise ValueError("At least one seed is required")
+    active_milestones = _normalize_milestones(cfg.milestones, max_step=cfg.steps)
+    n_workers = max(1, int(parallel_workers))
+    verbose = cfg.mode == "settle" or cfg.steps >= 100
 
     t0 = time.perf_counter()
     installed_pg = training_backend.version()
@@ -946,21 +1253,53 @@ def run_benchmark(
             probe_critic, channels=cfg.channels, positions=cfg.positions, seed=seed_list[0]
         )
 
-    # Share exact same synthetic dataset per seed across all plain arms & across all memory arms
-    plain_datasets = {s: make_paired_dataset(s, cfg, with_memory=False) for s in seed_list}
-    memory_datasets = (
-        {s: make_paired_dataset(s, cfg, with_memory=True) for s in seed_list}
-        if memory_arms
-        else {}
-    )
-
     arm_summaries: dict[str, dict[str, Any]] = {}
-    for arm in plain_arms:
-        recs = [run_arm_seed(arm, s, cfg, dataset=plain_datasets[s], device=dev) for s in seed_list]
-        arm_summaries[arm] = _summarize_arm(recs)
-    for arm in memory_arms:
-        recs = [run_arm_seed(arm, s, cfg, dataset=memory_datasets[s], device=dev) for s in seed_list]
-        arm_summaries[arm] = _summarize_arm(recs)
+    ordered_arms = (*plain_arms, *memory_arms)
+    if n_workers > 1 and len(ordered_arms) * len(seed_list) > 1:
+        tasks: list[tuple[str, int, BenchmarkConfig, str]] = [
+            (arm, s, cfg, str(dev))
+            for arm in ordered_arms
+            for s in seed_list
+        ]
+        total_tasks = len(tasks)
+        by_key: dict[tuple[str, int], dict[str, Any]] = {}
+        mp_ctx = multiprocessing.get_context("spawn")
+        completed = 0
+        with ProcessPoolExecutor(max_workers=min(n_workers, total_tasks), mp_context=mp_ctx) as pool:
+            futs = [pool.submit(_run_arm_seed_worker, task) for task in tasks]
+            for fut in as_completed(futs):
+                rec = fut.result()
+                by_key[(rec["arm"], int(rec["seed"]))] = rec
+                completed += 1
+                if verbose:
+                    rel_sse = rec["metrics"].get("relative_sse")
+                    rel_str = f"{rel_sse:.4f}" if rel_sse is not None else "diverged"
+                    print(
+                        f"[paired_lb] {completed}/{total_tasks} preset={cfg.preset} "
+                        f"arm={rec['arm']} seed={rec['seed']} wall={rec['wall_seconds']:.1f}s "
+                        f"rel_sse={rel_str} finite={rec['finite_training']}",
+                        file=sys.stderr,
+                        flush=True,
+                    )
+        for arm in ordered_arms:
+            arm_summaries[arm] = _summarize_arm(
+                [by_key[(arm, s)] for s in seed_list],
+                milestones=active_milestones,
+            )
+    else:
+        # Share exact same synthetic dataset per seed across all plain arms & across all memory arms
+        plain_datasets = {s: make_paired_dataset(s, cfg, with_memory=False) for s in seed_list}
+        memory_datasets = (
+            {s: make_paired_dataset(s, cfg, with_memory=True) for s in seed_list}
+            if memory_arms
+            else {}
+        )
+        for arm in plain_arms:
+            recs = [run_arm_seed(arm, s, cfg, dataset=plain_datasets[s], device=dev) for s in seed_list]
+            arm_summaries[arm] = _summarize_arm(recs, milestones=active_milestones)
+        for arm in memory_arms:
+            recs = [run_arm_seed(arm, s, cfg, dataset=memory_datasets[s], device=dev) for s in seed_list]
+            arm_summaries[arm] = _summarize_arm(recs, milestones=active_milestones)
 
     # Compute comparative gates
     veto_gates: dict[str, str] = {
@@ -970,10 +1309,10 @@ def run_benchmark(
         "finite_training": "PASS" if all(a["all_finite"] for a in arm_summaries.values()) else "FAIL",
     }
 
-    primary_value = math.nan
-    control_value = math.nan
-    paired_delta = math.nan
-    min_margin = math.nan
+    primary_value: float | None = None
+    control_value: float | None = None
+    paired_delta: float | None = None
+    min_margin: float | None = None
     sham_seed_wins = 0
 
     if "joint2" in arm_summaries:
@@ -990,21 +1329,29 @@ def run_benchmark(
             deltas = [
                 sh["relative_sse"] - or_["relative_sse"]
                 for or_, sh in zip(j2["per_seed"], sham["per_seed"])
+                if or_.get("relative_sse") is not None and sh.get("relative_sse") is not None
             ]
-            paired_delta = statistics.fmean(deltas)
-            min_margin = min(deltas)
-            sham_seed_wins = sum(1 for d in deltas if d >= MIN_SHAM_SEPARATION_REL_SSE)
-            win_ok = (sham_seed_wins / len(deltas)) >= MIN_SEED_WIN_FRACTION
-            veto_gates["sham_separation"] = (
-                "PASS" if (paired_delta >= MIN_SHAM_SEPARATION_REL_SSE and win_ok) else "FAIL"
-            )
+            if deltas:
+                paired_delta = statistics.fmean(deltas)
+                min_margin = min(deltas)
+                sham_seed_wins = sum(1 for d in deltas if d >= MIN_SHAM_SEPARATION_REL_SSE)
+                win_ok = (sham_seed_wins / len(j2["per_seed"])) >= MIN_SEED_WIN_FRACTION
+                veto_gates["sham_separation"] = (
+                    "PASS" if (paired_delta >= MIN_SHAM_SEPARATION_REL_SSE and win_ok) else "FAIL"
+                )
+            else:
+                veto_gates["sham_separation"] = "FAIL"
         else:
             control_value = 1.0
-            paired_delta = 1.0 - primary_value
-            min_margin = min(1.0 - r["relative_sse"] for r in j2["per_seed"])
-            veto_gates["sham_separation"] = "PASS" if paired_delta >= MIN_SHAM_SEPARATION_REL_SSE else "FAIL"
+            finite_j2 = [r["relative_sse"] for r in j2["per_seed"] if r.get("relative_sse") is not None]
+            if primary_value is not None and finite_j2:
+                paired_delta = 1.0 - primary_value
+                min_margin = min(1.0 - v for v in finite_j2)
+                veto_gates["sham_separation"] = "PASS" if paired_delta >= MIN_SHAM_SEPARATION_REL_SSE else "FAIL"
+            else:
+                veto_gates["sham_separation"] = "FAIL"
 
-    memory_visibility_delta = None
+    memory_visibility_delta: float | None = None
     memory_seed_wins = 0
     if "joint-memvis" in arm_summaries and "joint-memblind" in arm_summaries:
         mv = arm_summaries["joint-memvis"]
@@ -1013,17 +1360,21 @@ def run_benchmark(
         mem_deltas = [
             b["memory_relative_sse"] - v["memory_relative_sse"]
             for v, b in zip(mv["per_seed"], mb["per_seed"])
+            if v.get("memory_relative_sse") is not None and b.get("memory_relative_sse") is not None
         ]
-        memory_visibility_delta = statistics.fmean(mem_deltas)
-        memory_seed_wins = sum(1 for d in mem_deltas if d >= MIN_MEMORY_VISIBILITY_GAIN_REL_SSE)
-        mem_win_ok = (memory_seed_wins / len(mem_deltas)) >= MIN_SEED_WIN_FRACTION
-        mem_ok = (
-            mv_gates["oracle_relative_sse"] == "PASS"
-            and mv_gates["memory_relative_sse"] == "PASS"
-            and memory_visibility_delta >= MIN_MEMORY_VISIBILITY_GAIN_REL_SSE
-            and mem_win_ok
-        )
-        veto_gates["memory_visibility"] = "PASS" if mem_ok else "FAIL"
+        if mem_deltas:
+            memory_visibility_delta = statistics.fmean(mem_deltas)
+            memory_seed_wins = sum(1 for d in mem_deltas if d >= MIN_MEMORY_VISIBILITY_GAIN_REL_SSE)
+            mem_win_ok = (memory_seed_wins / len(mv["per_seed"])) >= MIN_SEED_WIN_FRACTION
+            mem_ok = (
+                mv_gates["oracle_relative_sse"] == "PASS"
+                and mv_gates["memory_relative_sse"] == "PASS"
+                and memory_visibility_delta >= MIN_MEMORY_VISIBILITY_GAIN_REL_SSE
+                and mem_win_ok
+            )
+            veto_gates["memory_visibility"] = "PASS" if mem_ok else "FAIL"
+        else:
+            veto_gates["memory_visibility"] = "FAIL"
     else:
         veto_gates["memory_visibility"] = "PASS"
 
@@ -1040,7 +1391,7 @@ def run_benchmark(
         "particlegan": {
             "version": installed_pg,
             "expected_version": PG_VERSION,
-            "preset": PRESET,
+            "preset": cfg.preset,
             "sources_sha256": f"sha256:{pg_sources_sha}",
         },
         "generator_geometry": joint2_geometry("joint2"),
@@ -1068,7 +1419,9 @@ def run_benchmark(
     if dest := os.getenv("RESEARCH_METRICS_DIR"):
         out_dir = Path(dest)
         out_dir.mkdir(parents=True, exist_ok=True)
-        (out_dir / f"{PROBE_ID}.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+        (out_dir / f"{PROBE_ID}.json").write_text(
+            json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + "\n"
+        )
 
     return result
 
@@ -1085,12 +1438,13 @@ def _extract_precomputed_record(
     arm_data = precomputed.get("arms", {}).get(arm)
     if not isinstance(arm_data, Mapping):
         return None
+    skip_keys = {"seed", "finite_training", "wall_seconds", "steps_completed", "diverged_at_step", "divergence_error"}
     for row in arm_data.get("per_seed", ()):
         if int(row["seed"]) == int(seed):
             metrics = {
                 k: float(v)
                 for k, v in row.items()
-                if k not in ("seed", "finite_training", "wall_seconds")
+                if k not in skip_keys and v is not None
             }
             return {
                 "arm": arm,
@@ -1256,12 +1610,21 @@ def run_isolation_witness(
 
     # 4. Determinism repeat across identical seed (bit-exact FP64 on CPU; <=1e-5 tol on CUDA)
     repeat_rec = run_arm_seed("joint2", seed, cfg, dataset=ds_plain, device=dev)
-    max_fp64_diff = max(
-        abs(float(oracle_plain_rec["metrics"][k]) - float(repeat_rec["metrics"][k]))
+    comparable_keys = [
+        k
         for k in oracle_plain_rec["metrics"]
-    )
-    determinism_tol = 0.0 if dev.type == "cpu" else 1e-5
-    determinism_exact = max_fp64_diff <= determinism_tol
+        if oracle_plain_rec["metrics"].get(k) is not None and repeat_rec["metrics"].get(k) is not None
+    ]
+    if comparable_keys and oracle_plain_rec["finite_training"] and repeat_rec["finite_training"]:
+        max_fp64_diff: float | None = max(
+            abs(float(oracle_plain_rec["metrics"][k]) - float(repeat_rec["metrics"][k]))
+            for k in comparable_keys
+        )
+        determinism_tol = 0.0 if dev.type == "cpu" else 1e-5
+        determinism_exact = max_fp64_diff <= determinism_tol
+    else:
+        max_fp64_diff = None
+        determinism_exact = False
 
     all_passed = (
         oracle_plain_pass
@@ -1358,8 +1721,24 @@ def build_psf_receipt(
             "primary_metric": benchmark_result["primary_metric"],
         },
         sort_keys=True,
+        allow_nan=False,
     )
     log_sha = f"sha256:{_sha256_bytes(rendered_log.encode('utf-8'))}"
+
+    compact_arms: dict[str, dict[str, Any]] = {}
+    for name, arm_data in benchmark_result["arms"].items():
+        entry: dict[str, Any] = {
+            "n_seeds": arm_data["n_seeds"],
+            "all_finite": arm_data["all_finite"],
+            "diverged_seeds": int(arm_data.get("diverged_seeds", 0)),
+            "means": arm_data["means"],
+            "stds": arm_data["stds"],
+        }
+        if arm_data.get("diverged_details"):
+            entry["diverged_details"] = arm_data["diverged_details"]
+        if arm_data.get("milestones"):
+            entry["milestones"] = arm_data["milestones"]
+        compact_arms[name] = entry
 
     diagnostics = {
         "benchmark": benchmark_result["benchmark"],
@@ -1368,16 +1747,15 @@ def build_psf_receipt(
         "seeds": benchmark_result["seeds"],
         "antisymmetry": benchmark_result["antisymmetry"],
         "comparisons": benchmark_result["comparisons"],
-        "arms": {
-            name: {
-                "n_seeds": arm_data["n_seeds"],
-                "all_finite": arm_data["all_finite"],
-                "means": arm_data["means"],
-                "stds": arm_data["stds"],
-            }
-            for name, arm_data in benchmark_result["arms"].items()
-        },
+        "arms": compact_arms,
     }
+
+    raw_pm = benchmark_result.get("primary_metric")
+    resolved_pm = (
+        dict(raw_pm)
+        if isinstance(raw_pm, Mapping) and _finite_float_or_none(raw_pm.get("value")) is not None
+        else None
+    )
 
     receipt = {
         "schema": PSF_RECEIPT_SCHEMA,
@@ -1430,7 +1808,7 @@ def build_psf_receipt(
             "exec_status": "completed",
             "verdict": str(benchmark_result["verdict"]),
             "veto_gates": dict(benchmark_result["veto_gates"]),
-            "primary_metric": dict(benchmark_result["primary_metric"]),
+            "primary_metric": resolved_pm,
             "unmeasured_cases": 0,
             "diagnostics": diagnostics,
         },
@@ -1491,6 +1869,7 @@ def validate_psf_receipt(receipt: Mapping[str, Any]) -> None:
         raise ValueError("cost.wall_seconds must be numeric")
     if not isinstance(receipt["command_argv"], list) or not receipt["command_argv"]:
         raise ValueError("command_argv must be a non-empty list")
+    _canonical_json(dict(receipt))
 
 
 # ---------------------------------------------------------------------------
@@ -1512,11 +1891,23 @@ def _parse_seeds(spec: str) -> tuple[int, ...]:
     return tuple(int(p) for p in parts)
 
 
+def _parse_milestones(spec: str | None) -> tuple[int, ...]:
+    if spec is None:
+        return ()
+    cleaned = spec.strip()
+    if not cleaned or cleaned.lower() == "none":
+        return ()
+    parts = [p.strip() for p in cleaned.split(",") if p.strip()]
+    if not parts:
+        return ()
+    return _normalize_milestones([int(p) for p in parts])
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     raw_argv = list(sys.argv[1:] if argv is None else argv)
     parser = argparse.ArgumentParser(
         prog="python -m research.probes.core.paired_lb",
-        description="Run the paired-response toy benchmark on ParticleGAN 0.18.0 and emit a psf-receipt-v1 JSON.",
+        description="Run the paired-response toy benchmark on ParticleGAN and emit a psf-receipt-v1 JSON.",
     )
     parser.add_argument("--mode", choices=("fast", "settle"), default="fast")
     parser.add_argument(
@@ -1525,6 +1916,28 @@ def main(argv: Sequence[str] | None = None) -> int:
         help="Number of default seeds (e.g. '5') or comma-separated seed integers.",
     )
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    parser.add_argument(
+        "--steps",
+        type=int,
+        default=None,
+        help="Optional override for training update steps (default: mode preset).",
+    )
+    parser.add_argument(
+        "--milestones",
+        default=None,
+        help="Optional comma-separated evaluation step milestones (e.g. '60,120,256,512,1024,2048').",
+    )
+    parser.add_argument(
+        "--preset",
+        default=None,
+        help=f"Optional ParticleGAN preset override (default: {PRESET!r}; non-default uses upstream_settlement boundary).",
+    )
+    parser.add_argument(
+        "--parallel-workers",
+        type=int,
+        default=1,
+        help="Optional number of spawn worker processes sharing the device for independent (arm, seed) runs.",
+    )
     parser.add_argument("--out", type=Path, default=None, help="Path to write psf-receipt-v1 JSON.")
     parser.add_argument("--track", choices=("core_architecture", "upstream_settlement"), default=None)
     parser.add_argument("--evidence-use", choices=("discovery", "confirmatory", "upstream_settlement"), default=None)
@@ -1554,12 +1967,28 @@ def main(argv: Sequence[str] | None = None) -> int:
     else:
         memory_arms = tuple(a.strip() for a in args.memory_arms.split(",") if a.strip())
 
+    cfg = BenchmarkConfig.for_mode(args.mode)
+    if args.steps is not None:
+        if args.steps < 1:
+            parser.error("--steps must be >= 1")
+        cfg = replace(cfg, steps=int(args.steps))
+    milestones = _parse_milestones(args.milestones)
+    if milestones:
+        cfg = replace(cfg, milestones=milestones)
+    if args.preset is not None:
+        preset_str = args.preset.strip()
+        if not preset_str:
+            parser.error("--preset must be a non-empty string")
+        cfg = replace(cfg, preset=preset_str)
+
     result = run_benchmark(
         mode=args.mode,
         seeds=seeds,
         plain_arms=plain_arms,
         memory_arms=memory_arms,
+        config=cfg,
         device=args.device,
+        parallel_workers=args.parallel_workers,
     )
 
     full_argv = ["python", "-m", "research.probes.core.paired_lb", *raw_argv]
@@ -1572,12 +2001,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.witness:
         receipt["outcome"]["diagnostics"]["isolation_witness"] = run_isolation_witness(
             seed=seeds[0],
-            config=BenchmarkConfig.for_mode(args.mode),
+            config=cfg,
             precomputed_benchmark=result,
             device=args.device,
         )
+        validate_psf_receipt(receipt)
 
-    encoded = json.dumps(receipt, indent=2, sort_keys=True) + "\n"
+    encoded = json.dumps(receipt, indent=2, sort_keys=True, allow_nan=False) + "\n"
     if args.out is not None:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(encoded, encoding="utf-8")

@@ -1,6 +1,7 @@
 """P0.4 paired-response toy benchmark: joint2 & joint-memvis beat sham/knockout controls deterministically on ParticleGAN 0.18.0."""
 from __future__ import annotations
 
+from dataclasses import replace
 import json
 import os
 from pathlib import Path
@@ -16,6 +17,8 @@ from particle_sliders.joint2 import (
     JointMemVisCritic,
     geometry as joint2_geometry,
 )
+from particle_sliders.joint2_game import Joint2Game
+from particle_sliders_forge.schemas import validate_document
 from research.probes.core.paired_lb import (
     BENCHMARK_VERSION,
     DEFAULT_SEEDS,
@@ -38,6 +41,7 @@ from research.probes.core.paired_lb import (
     main as cli_main,
     make_paired_dataset,
     resolve_device,
+    run_arm_seed,
     run_benchmark,
     run_isolation_witness,
     validate_psf_receipt,
@@ -250,3 +254,162 @@ def test_psf_receipt_v1_emission_validation_and_cli(
     assert metrics_payload["seeds"] == [DEFAULT_SEEDS[0]]
     assert "joint2" in metrics_payload["arms"]
     assert os.environ["RESEARCH_METRICS_DIR"] == str(metrics_dir)
+
+
+def test_mode_defaults_unchanged_and_long_horizon_cli_options(tmp_path: Path):
+    settle_cfg = BenchmarkConfig.for_mode("settle")
+    assert (
+        settle_cfg.channels,
+        settle_cfg.positions,
+        settle_cfg.memory_positions,
+        settle_cfg.n_train,
+        settle_cfg.n_eval,
+        settle_cfg.batch_size,
+        settle_cfg.steps,
+        settle_cfg.lr,
+        settle_cfg.preset,
+        settle_cfg.milestones,
+    ) == (16, 12, 12, 128, 48, 8, 60, None, PRESET, ())
+
+    fast_cfg = BenchmarkConfig.for_mode("fast")
+    assert fast_cfg.steps == 14 and fast_cfg.preset == PRESET and fast_cfg.milestones == ()
+
+    out_receipt = tmp_path / "paired_v20_long.json"
+    cli_main([
+        "--mode", "fast",
+        "--steps", "6",
+        "--milestones", "2,6",
+        "--preset", "unified_v20",
+        "--seeds", "1",
+        "--device", "cpu",
+        "--plain-arms", "joint2,single-pass-mean,knockout_zero_update",
+        "--memory-arms", "none",
+        "--track", "upstream_settlement",
+        "--evidence-use", "upstream_settlement",
+        "--out", str(out_receipt),
+    ])
+    raw_bytes = out_receipt.read_bytes()
+    assert len(raw_bytes) < 64 * 1024
+    loaded = json.loads(raw_bytes.decode("utf-8"))
+    validate_psf_receipt(loaded)
+    assert validate_document(loaded, expected_schema=PSF_RECEIPT_SCHEMA) == []
+    assert loaded["provenance"]["particlegan"]["preset"] == "unified_v20"
+    assert loaded["outcome"]["diagnostics"]["config"]["steps"] == 6
+    assert loaded["outcome"]["diagnostics"]["config"]["milestones"] == [2, 6]
+
+    for arm in ("joint2", "single-pass-mean"):
+        arm_diag = loaded["outcome"]["diagnostics"]["arms"][arm]
+        assert arm_diag["all_finite"] is True
+        assert arm_diag["diverged_seeds"] == 0
+        ms = arm_diag["milestones"]
+        assert [m["step"] for m in ms] == [2, 6]
+        for entry in ms:
+            assert entry["finite_seeds"] == 1
+            assert entry["diverged_seeds"] == 0
+            for key in ("relative_sse", "pair_id", "edit_norm_ratio", "d_loss", "g_loss", "d_pen", "step_scale", "p_mem"):
+                assert key in entry["means"], f"missing {key} in {arm} milestone"
+    assert "milestones" not in loaded["outcome"]["diagnostics"]["arms"]["knockout_zero_update"]
+
+
+def test_milestones_zero_side_effects_and_parallel_workers_parity(fast_config: BenchmarkConfig):
+    cfg_plain = replace(fast_config, steps=4)
+    cfg_ms = replace(fast_config, steps=4, milestones=(2, 4))
+    rec_plain = run_arm_seed("joint2", DEFAULT_SEEDS[0], cfg_plain, device="cpu")
+    rec_ms = run_arm_seed("joint2", DEFAULT_SEEDS[0], cfg_ms, device="cpu")
+    assert rec_plain["metrics"] == rec_ms["metrics"]
+    assert rec_plain["boundary_mode"] == "strict"
+
+    rec_v20 = run_arm_seed("single-pass-mean", DEFAULT_SEEDS[0], replace(cfg_ms, preset="unified_v20"), device="cpu")
+    assert rec_v20["preset"] == "unified_v20"
+    assert rec_v20["boundary_mode"] == "upstream_settlement"
+    assert rec_v20["finite_steps"] is True and rec_v20["steps_completed"] == 4
+
+    seq = run_benchmark(
+        mode="fast",
+        seeds=DEFAULT_SEEDS[:2],
+        plain_arms=("joint2",),
+        memory_arms=("joint-memvis",),
+        config=cfg_ms,
+        device="cpu",
+        parallel_workers=1,
+    )
+    par = run_benchmark(
+        mode="fast",
+        seeds=DEFAULT_SEEDS[:2],
+        plain_arms=("joint2",),
+        memory_arms=("joint-memvis",),
+        config=cfg_ms,
+        device="cpu",
+        parallel_workers=2,
+    )
+    for arm in ("joint2", "joint-memvis"):
+        assert seq["arms"][arm]["means"] == par["arms"][arm]["means"]
+        assert seq["arms"][arm]["milestones"] == par["arms"][arm]["milestones"]
+
+
+def test_graceful_floating_point_error_capture(
+    monkeypatch: pytest.MonkeyPatch,
+    fast_config: BenchmarkConfig,
+):
+    cfg = replace(fast_config, steps=4, milestones=(2, 4))
+    orig_step = Joint2Game.step
+
+    # Case 1: FloatingPointError on step 3 before generator weights become NaN
+    call_count = {"n": 0}
+
+    def _fail_step_3(self):
+        call_count["n"] += 1
+        if call_count["n"] == 3:
+            raise FloatingPointError("nonfinite critic loss")
+        return orig_step(self)
+
+    monkeypatch.setattr(Joint2Game, "step", _fail_step_3)
+    rec = run_arm_seed("joint2", DEFAULT_SEEDS[0], cfg, device="cpu")
+    assert rec["finite_training"] is False
+    assert rec["finite_steps"] is False
+    assert rec["steps_completed"] == 2
+    assert rec["diverged_at_step"] == 3
+    assert rec["divergence_error"] == "nonfinite critic loss"
+    assert [m["step"] for m in rec["milestones"]] == [2]
+
+    # Case 2: FloatingPointError after generator parameters become NaN (tests full NaN-free receipt path)
+    call_count["n"] = 0
+
+    def _corrupt_and_fail_step_3(self):
+        call_count["n"] += 1
+        if call_count["n"] == 3:
+            with torch.no_grad():
+                for p in self.network.parameters():
+                    p.fill_(float("nan"))
+            raise FloatingPointError("nonfinite parameters after optimizer step")
+        return orig_step(self)
+
+    monkeypatch.setattr(Joint2Game, "step", _corrupt_and_fail_step_3)
+    bench = run_benchmark(
+        mode="fast",
+        seeds=DEFAULT_SEEDS[:1],
+        plain_arms=("joint2",),
+        memory_arms=(),
+        config=cfg,
+        device="cpu",
+    )
+    assert bench["verdict"] == "FAIL"
+    assert bench["veto_gates"]["finite_training"] == "FAIL"
+    j2 = bench["arms"]["joint2"]
+    assert j2["all_finite"] is False
+    assert j2["diverged_seeds"] == 1
+    assert j2["diverged_details"][0]["step"] == 3
+    assert "nonfinite parameters" in j2["diverged_details"][0]["error"]
+    ms_by_step = {m["step"]: m for m in j2["milestones"]}
+    assert ms_by_step[2]["finite_seeds"] == 1 and ms_by_step[2]["diverged_seeds"] == 0
+    assert ms_by_step[4]["finite_seeds"] == 0 and ms_by_step[4]["diverged_seeds"] == 1
+
+    receipt = build_psf_receipt(
+        bench,
+        command_argv=["python", "-m", "research.probes.core.paired_lb", "--steps", "4", "--milestones", "2,4"],
+    )
+    validate_psf_receipt(receipt)
+    assert validate_document(receipt, expected_schema=PSF_RECEIPT_SCHEMA) == []
+    json.dumps(receipt, allow_nan=False)
+    assert receipt["outcome"]["verdict"] == "FAIL"
+    assert receipt["outcome"]["diagnostics"]["arms"]["joint2"]["diverged_seeds"] == 1
