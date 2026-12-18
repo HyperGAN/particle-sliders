@@ -54,7 +54,7 @@ def parser():
     m = sub.add_parser("merge", help="merge sliders into one file")
     m.add_argument("model")
     m.add_argument("sliders", nargs="+", help="ref[:strength]")
-    m.add_argument("--mode", default="exact", choices=("exact", "native"))
+    m.add_argument("--mode", choices=("exact", "native"), help="default: the model's first merge mode")
     m.add_argument("--output")
     for name in ("serve", "mcp"):
         sp = sub.add_parser(name, help="HTTP server" if name == "serve" else "stdio MCP server")

@@ -11,7 +11,7 @@ cheap: weights load lazily on the first ``render``.
 
 from __future__ import annotations
 
-from importlib.metadata import entry_points
+from importlib.metadata import EntryPoint, entry_points
 
 from .contract import RequestError
 
@@ -22,6 +22,11 @@ _extra = {}
 def register(model, factory):
     """Register a factory in-process (tests, notebooks, site-local samplers)."""
     _extra[model] = factory
+
+
+def _load(factory):
+    # Only a real entry point is loaded; a registered class may have its own ``load``.
+    return factory.load() if isinstance(factory, EntryPoint) else factory
 
 
 def discovery():
@@ -38,7 +43,7 @@ def open_sampler(model):
     factory = factories.get(model)
     if factory is None:
         for name, candidate in factories.items():
-            loaded = candidate.load() if hasattr(candidate, "load") else candidate
+            loaded = _load(candidate)
             info = getattr(loaded, "info", None)
             if info is not None and model in getattr(info, "aliases", ()):
                 factory, model = candidate, name
@@ -46,8 +51,7 @@ def open_sampler(model):
     if factory is None:
         known = ", ".join(available()) or "none installed"
         raise RequestError(f"no sampler for {model!r} ({known})")
-    loaded = factory.load() if hasattr(factory, "load") else factory
-    sampler = loaded()
+    sampler = _load(factory)()
     if sampler.info.model != model:
         raise RequestError(f"sampler registered as {model!r} reports {sampler.info.model!r}")
     return sampler

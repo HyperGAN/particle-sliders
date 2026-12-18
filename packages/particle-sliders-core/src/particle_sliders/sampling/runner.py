@@ -15,6 +15,7 @@ import os
 from pathlib import Path
 import threading
 import time
+import uuid
 
 from . import merging
 from .catalog import resolve_ref
@@ -60,8 +61,9 @@ class Runner:
         if request.output:
             out = Path(request.output).expanduser()
         else:
-            stamp = hashlib.sha256(json.dumps(request.to_json(), sort_keys=True).encode()).hexdigest()[:16]
-            out = self.output_dir / f"{self.model}-{request.seed}-{stamp}{extension}"
+            # The request hash names the content; a nonce lets the same request run again.
+            stamp = hashlib.sha256(json.dumps(request.to_json(), sort_keys=True).encode()).hexdigest()[:12]
+            out = self.output_dir / f"{self.model}-{request.seed}-{stamp}-{uuid.uuid4().hex[:8]}{extension}"
         if os.path.lexists(out):
             raise FileExistsError(f"output already exists: {out}")
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -84,7 +86,7 @@ class Runner:
             merged = self.merges.get_or_merge(
                 self.model, items, mode=mode, validate=self.sampler.validate_adapter,
                 companions=self.sampler.adapter_companions, provider=self.sampler.merge_provider(),
-                calibrate=self.sampler.calibrate)
+                calibrate=self.sampler.calibrate and not self.sampler.merge_applies_alpha)
             items = [item(merged.path, 1.0, label="merge")]
         output = self._output(request, SUFFIX.get(fmt, "." + fmt))
         started = time.monotonic()
@@ -110,15 +112,20 @@ class Runner:
             leaf.pop("path", None)  # receipts name sliders by content, not local paths
         return receipt
 
-    def merge(self, sliders, *, output=None, mode="exact", options=None):
-        """Merge slider refs; returns the merge receipt (cached when no output is given)."""
+    def merge(self, sliders, *, output=None, mode=None, options=None):
+        """Merge slider refs; returns the merge receipt (cached when no output is given).
+
+        ``mode`` defaults to the sampler's first declared merge mode.
+        """
         from .contract import SliderRef
 
+        mode = mode or self.sampler.info.merge_modes[0]
         refs = [SliderRef.parse(s) for s in sliders]
         if mode not in self.sampler.info.merge_modes:
             raise RequestError(f"{self.model} merges with {', '.join(self.sampler.info.merge_modes)}")
         items = self.resolve(refs)
-        kwargs = {"validate": self.sampler.validate_adapter, "calibrate": self.sampler.calibrate,
+        kwargs = {"validate": self.sampler.validate_adapter,
+                  "calibrate": self.sampler.calibrate and not self.sampler.merge_applies_alpha,
                   "companions": self.sampler.adapter_companions, "provider": self.sampler.merge_provider(),
                   "options": options}
         if output:

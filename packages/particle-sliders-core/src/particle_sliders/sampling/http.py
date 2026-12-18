@@ -79,7 +79,7 @@ def make_handler(hub):
             if path == "/merge":
                 def merge():
                     body = self._body()
-                    return hub.merge(body["model"], body["sliders"], mode=body.get("mode", "exact"),
+                    return hub.merge(body["model"], body["sliders"], mode=body.get("mode"),
                                      options=body.get("options"))
                 return self._guard(merge)
             if path == "/unload":

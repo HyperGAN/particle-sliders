@@ -30,7 +30,8 @@ TOOLS = [
          "negative_prompt": {"type": "string"}, "sliders": SLIDERS, "options": {"type": "object"}}}},
     {"name": "merge_sliders", "description": "Merge sliders into one exact union file (or the model's native merge).",
      "inputSchema": {"type": "object", "required": ["model", "sliders"], "properties": {
-         "model": {"type": "string"}, "sliders": SLIDERS, "mode": {"type": "string", "enum": ["exact", "native"]}}}},
+         "model": {"type": "string"}, "sliders": SLIDERS,
+         "mode": {"type": "string", "enum": ["exact", "native"], "description": "default: the model's first merge mode"}}}},
     {"name": "unload", "description": "Free GPU memory held by a model (or all).",
      "inputSchema": {"type": "object", "properties": {"model": {"type": "string"}}}},
 ]
@@ -47,7 +48,7 @@ def _call(hub, name, args):
     if name == "sample":
         return hub.sample({"schema": "particle-slider-sample-v1", **args})
     if name == "merge_sliders":
-        return hub.merge(args["model"], args["sliders"], mode=args.get("mode", "exact"))
+        return hub.merge(args["model"], args["sliders"], mode=args.get("mode"))
     if name == "unload":
         return hub.unload(args.get("model"))
     raise RequestError(f"unknown tool {name}")

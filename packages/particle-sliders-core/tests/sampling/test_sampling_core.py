@@ -121,6 +121,38 @@ def test_output_is_never_overwritten(runner, sliders):
         runner.sample(request(output=path))
 
 
+def test_same_request_runs_again_without_an_explicit_output(runner):
+    first, second = runner.sample(request()), runner.sample(request())
+    assert first["output"] != second["output"] and first["sha256"] == second["sha256"]
+
+
+def test_merge_defaults_to_the_models_first_mode(tmp_path, sliders):
+    runner = Runner(ToyMergeSampler(), output_dir=tmp_path / "out")
+    runner.sampler.info = ToyMergeSampler.info.__class__(**{**ToyMergeSampler.info.__dict__,
+                                                             "merge_modes": ("native",)})
+    assert runner.merge([f"{sliders['a']}:1", f"{sliders['b']}:1"])["mode"] == "native"
+
+
+@pytest.mark.filterwarnings("error::particle_sliders.calibration.UncalibratedWarning")
+def test_provider_that_applies_alpha_gets_raw_strengths(tmp_path, sliders):
+    sampler = ToyMergeSampler()
+    sampler.merge_applies_alpha = True
+    receipt = Runner(sampler, output_dir=tmp_path / "out").sample(
+        {**request(f"{sliders['a']}:1", f"{sliders['b']}:1"), "model": "toy-merge-1"})
+    assert [s["weight"] for s in receipt["merge"]["sources"]] == [1.0, 1.0]
+
+
+def test_registered_class_with_its_own_load_method(tmp_path, monkeypatch):
+    class Loady(ToySampler):
+        def load(self):  # a product method, not an entry point
+            raise AssertionError("must not be called by discovery")
+
+    registry.register(TOY_MODEL, Loady)
+    monkeypatch.setattr(registry, "entry_points", lambda group: [])
+    assert isinstance(registry.open_sampler(TOY_MODEL), Loady)
+    registry.register(TOY_MODEL, ToySampler)
+
+
 def test_wrong_model_and_format_are_refused(runner):
     with pytest.raises(RequestError):
         runner.sample({**request(), "model": "other"})

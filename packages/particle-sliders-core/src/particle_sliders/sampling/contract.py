@@ -186,6 +186,11 @@ class Sampler:
     #: Only a product that already folds alpha into its exported weights sets
     #: this to False, and should say so in ``info.notes``.
     calibrate = True
+    #: Set True when the product's native merge provider (or the merge backend
+    #: registered for this model) already applies each source's alpha itself,
+    #: as vibe ``text_merge`` does. The core then passes raw strengths, so alpha
+    #: is applied exactly once.
+    merge_applies_alpha = False
 
     def render(self, request: SampleRequest, rack, output):  # pragma: no cover - product hook
         raise NotImplementedError

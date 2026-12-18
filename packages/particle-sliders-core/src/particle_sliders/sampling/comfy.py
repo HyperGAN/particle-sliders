@@ -83,10 +83,11 @@ class ParticleSliderMerge:
 
     @classmethod
     def INPUT_TYPES(cls):
-        return {"required": {"rack": (RACK,), "mode": (["exact", "native"],)}}
+        return {"required": {"rack": (RACK,), "mode": (["default", "exact", "native"],)}}
 
     def merge(self, rack, mode):
-        receipt = hub().merge(rack.model, [s.to_json() for s in rack.sliders], mode=mode)
+        receipt = hub().merge(rack.model, [s.to_json() for s in rack.sliders],
+                              mode=None if mode == "default" else mode)
         return (ComfyRack(rack.model, (SliderRef(receipt["output"], 1.0),)), receipt["output"])
 
 
