@@ -208,7 +208,7 @@ def test_ast_and_json_boundary_scanner(tmp_path: Path) -> None:
     )
     (core_src / "good_mod.py").write_text(
         "def ok():\n"
-        "    get_recipe('unified_v20', ema_decay=0.0)\n"
+        "    get_recipe('unified_v21', ema_decay=0.0)\n"
         "    bar(ema_decay=None)\n",
         encoding="utf-8",
     )

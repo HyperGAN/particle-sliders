@@ -11,11 +11,12 @@ PG_SOURCE_COMMIT = _REFERENCE["source_commit"]
 PG_SOURCES_SHA256 = hashlib.sha256(
     json.dumps(_REFERENCE["python_sources"], sort_keys=True, allow_nan=False).encode()
 ).hexdigest()
-DEFAULT_PRESET = "unified_v20"
+DEFAULT_PRESET = "unified_v21"
 _RAW_PRESETS = {
     "0.16.2": "unified_v17",
     "0.17.0": "unified_v17",
     "0.18.0": "unified_v20",
+    "0.18.1": "unified_v20",
     PG_VERSION: DEFAULT_PRESET,
 }
 

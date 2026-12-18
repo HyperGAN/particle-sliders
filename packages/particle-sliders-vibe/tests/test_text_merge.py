@@ -66,6 +66,7 @@ def pack(tmp_path, name, pairs):
     ("0.16.2", CYCLE28_PROFILE), (PG_VERSION, None), (PAIRED_PG_VERSION, CYCLE28_PROFILE),
     ("0.17.0", None), ("0.17.0", CYCLE28_PROFILE), ("0.17.0", PROFILE),
     ("0.18.0", None), ("0.18.0", CYCLE28_PROFILE), ("0.18.0", PROFILE),
+    ("0.18.1", None), ("0.18.1", CYCLE28_PROFILE), ("0.18.1", PROFILE),
     (PAIRED_PG_VERSION, PROFILE),
 ])
 def test_signed_token_schedules_and_nested_file_survive_source_removal(tmp_path, release, paired):
@@ -85,7 +86,12 @@ def test_signed_token_schedules_and_nested_file_survive_source_removal(tmp_path,
     assert meta["alpha"] == 1.
     assert meta["particlegan"] == release
     if paired:
-        assert meta["geometry"]["preset"] == ("unified_v20" if release in ("0.18.0", "0.18.1") else "unified_v17")
+        expected_preset = (
+            "unified_v21" if release == "0.19.0"
+            else "unified_v20" if release in ("0.18.0", "0.18.1")
+            else "unified_v17"
+        )
+        assert meta["geometry"]["preset"] == expected_preset
     for strength in (0., 1., -.5, 2.):
         host.reply("test", strengths={"a":-.25*strength, "b":.25*strength}, max_tokens=10)
         original = tower.responses

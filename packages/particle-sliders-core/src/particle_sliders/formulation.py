@@ -105,7 +105,7 @@ JOINT_ARCHITECTURE_SPEC_KEYS = frozenset(_JOINT_ARCHITECTURE_SPEC)
 # Winning architecture (leaderboard lane handoff, 2026-12-09). Supersedes
 # the soft-min ``joint`` architecture above. Settled under ParticleGAN
 # 0.17.0 with unified_v17. The historical results below cover the
-# architecture under that trainer. Fresh games now use unified_v20.
+# architecture under that trainer. Fresh games now use unified_v21.
 #   * Batch 18 re-settlement under 0.17.0: joint2 0.1073, joint-memvis
 #     0.1029 / memory 0.0122 (both reproduce their pre-upgrade numbers);
 #     the soft-min forms collapsed (joint-softmin 0.1421,
@@ -694,7 +694,7 @@ def particlegan_locked_shared():
 def particlegan_get_recipe(name="gan", *, optimizer_dense_profile="auto", trainer=None, **overrides):
     """Upstream Recipe with the same shared dense policy as ConditionalParticleGAN.
 
-    Implicit product recipes use Unified v20. Auto changes only the dense
+    Implicit product recipes use Unified v21. Auto changes only the dense
     profile where supported. Returned Recipe owns all optimizer builders.
     """
     from .weight_policy import require_no_weight_ema

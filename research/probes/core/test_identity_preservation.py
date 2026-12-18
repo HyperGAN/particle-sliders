@@ -197,8 +197,8 @@ def test_isolation_witness_catches_all_five_goodhart_cheats_and_determinism(
 
 
 def test_fast_benchmark_regimes_mechanisms_and_interaction_verdict(fast_benchmark: dict):
-    assert fast_benchmark["particlegan"]["version"] == PG_VERSION == "0.18.1"
-    assert fast_benchmark["particlegan"]["preset"] == PRESET == "unified_v20"
+    assert fast_benchmark["particlegan"]["version"] == PG_VERSION == "0.19.0"
+    assert fast_benchmark["particlegan"]["preset"] == PRESET == "unified_v21"
     assert fast_benchmark["verdict"] == "PASS", fast_benchmark["veto_gates"]
     assert fast_benchmark["interaction_verdict"] in INTERACTION_VERDICTS
 
@@ -254,8 +254,8 @@ def test_psf_receipt_v1_forge_schema_validation_and_cli(
     validate_psf_receipt(receipt)
     assert PSF_RECEIPT_REQUIRED_KEYS <= set(receipt.keys())
     assert receipt["schema"] == PSF_RECEIPT_SCHEMA
-    assert receipt["provenance"]["particlegan"]["version"] == "0.18.1"
-    assert receipt["provenance"]["particlegan"]["preset"] == "unified_v20"
+    assert receipt["provenance"]["particlegan"]["version"] == "0.19.0"
+    assert receipt["provenance"]["particlegan"]["preset"] == "unified_v21"
     assert receipt["provenance"]["runtime"]["device"] == "cpu"
     assert receipt["outcome"]["verdict"] == "PASS"
     assert receipt["outcome"]["interaction_verdict"] in INTERACTION_VERDICTS
