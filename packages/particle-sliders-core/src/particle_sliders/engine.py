@@ -121,7 +121,7 @@ def validate_engine_domain(response_shape, *, response_domain,
     elif response_domain == 'continuous_packed':
         if len(shape) != 3 or penalty_input_domain != 'auto':
             raise ValueError('continuous_packed requires genuine native rank3 shape on release auto profile')
-        # PG0.18.1 itself selects its rank>=3/image penalty branch. Preserve
+        # PG0.19.0 itself selects its rank>=3/image penalty branch. Preserve
         # that official law without recasting token axes as spatial geometry.
         resolved = 'image'
     elif response_domain == 'continuous_vector':
@@ -449,7 +449,7 @@ class ConditionalParticleGAN:
             raise ValueError('conditions tensor or lazy provider.conditions(indices) is required')
         self.response_domain, self.response_scale = response_domain, float(response_scale)
         self.batch_size, self.sigma = batch_size, float(sigma)
-        # Preserve the authoritative PG0.18.1 research recipe's declared precision.
+        # Preserve the authoritative PG0.19.0 research recipe's declared precision.
         # This native host executes FP32 leaves without GANTrainer autocast; bind
         # that separately below instead of rewriting the public recipe.
         options = dict(batch_size=batch_size, total_steps=total_steps)
@@ -640,7 +640,11 @@ class ConditionalParticleGAN:
                 d_fake = d_real + (self._generated(d_ids, d_selected) - d_target) / self.response_scale
             # Match the released trainer. The tangent convolution belongs to the
             # real/fake critic pair only, never the penalty or generator pass.
-            record = getattr(self.opt_d, 'record', None) if self.recipe.critic_formulation == DEFAULT_PRESET else None
+            record = (
+                getattr(self.opt_d, 'record', None)
+                if self.recipe.critic_formulation in ('unified_v20', 'unified_v21')
+                else None
+            )
             try:
                 if record is not None and hasattr(record, 'prepare_step_etc'):
                     record.prepare_step_etc(d_real)
@@ -670,8 +674,11 @@ class ConditionalParticleGAN:
                 raise FloatingPointError('nonfinite generator loss')
             if self.prior is not None and hasattr(self.opt_g, 'set_sampled_rows'):
                 self.opt_g.set_sampled_rows(self.prior.z, torch.arange(len(self.prior.z), device=self.device))
-            if self.recipe.optimizer_family == 'unified_v20_equil':
-                # The v20 optimizer protects the adversarial gradient and
+            if (
+                self.recipe.optimizer_family in ('unified_v19_equil', 'unified_v20_equil', 'unified_v21_equil')
+                and hasattr(self.opt_g, 'backward_with_protected')
+            ):
+                # The v20/v21 equilibrium optimizer protects the adversarial gradient and
                 # separately accumulates the sparse auxiliary bank gradient.
                 self.opt_g.backward_with_protected(g_adv, prior_loss if self.spread else None)
             else:

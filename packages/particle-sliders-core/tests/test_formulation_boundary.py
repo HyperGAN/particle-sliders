@@ -88,7 +88,7 @@ def test_engine_strict_rejects_upstream_locked_recipe_overrides(locked_key, valu
 
 def test_engine_strict_rejects_particlegan_version_profile_and_source_drift(monkeypatch):
     # Version drift fails closed in strict mode.
-    monkeypatch.setattr(engine.training_backend, "version", lambda: "0.19.0")
+    monkeypatch.setattr(engine.training_backend, "version", lambda: "0.20.0")
     with pytest.raises(ValueError, match="strict boundary_mode requires pinned ParticleGAN"):
         _make_game(boundary_mode="strict")
     monkeypatch.undo()
@@ -116,18 +116,18 @@ def test_engine_upstream_settlement_permits_drift_and_isolates_cohorts(monkeypat
     assert strict_game.signature["evidence_use"] == "production"
 
     # Upstream settlement mode permits non-pinned version, profile, sources, and preset.
-    monkeypatch.setattr(engine.training_backend, "version", lambda: "0.19.0-rc1")
+    monkeypatch.setattr(engine.training_backend, "version", lambda: "0.20.0-rc1")
     monkeypatch.setattr(engine.training_backend, "sources_sha256", lambda: "a" * 64)
     settlement_game = _make_game(
         boundary_mode="upstream_settlement",
         preset="unified_v17",
-        pg_source_profile="release-0.19.0-rc1",
+        pg_source_profile="release-0.20.0-rc1",
     )
     assert settlement_game.boundary_mode == "upstream_settlement"
     assert settlement_game.evidence_use == "upstream_settlement"
     assert settlement_game.signature["boundary_mode"] == "upstream_settlement"
     assert settlement_game.signature["evidence_use"] == "upstream_settlement"
-    assert settlement_game.signature["pg_version"] == "0.19.0-rc1"
+    assert settlement_game.signature["pg_version"] == "0.20.0-rc1"
     metrics = settlement_game.step()
     assert metrics["step"] == 1
     monkeypatch.undo()
@@ -151,7 +151,7 @@ def test_joint2_game_supports_upstream_settlement_and_stamps_evidence_use(monkey
     assert strict_game.signature["boundary_mode"] == "strict"
     assert strict_game.signature["evidence_use"] == "production"
 
-    monkeypatch.setattr(engine.training_backend, "version", lambda: "0.19.0")
+    monkeypatch.setattr(engine.training_backend, "version", lambda: "0.20.0")
     monkeypatch.setattr(engine.training_backend, "sources_sha256", lambda: "b" * 64)
     # Also patch joint2_game.training_backend (same module object, verified via engine).
     with pytest.raises(ValueError, match="requires ParticleGAN"):
@@ -160,7 +160,7 @@ def test_joint2_game_supports_upstream_settlement_and_stamps_evidence_use(monkey
     settlement_game, _ = joint2_fixture(
         boundary_mode="upstream_settlement",
         preset="unified_v17",
-        pg_source_profile="release-0.19.0",
+        pg_source_profile="release-0.20.0",
     )
     assert settlement_game.signature["boundary_mode"] == "upstream_settlement"
     assert settlement_game.signature["evidence_use"] == "upstream_settlement"

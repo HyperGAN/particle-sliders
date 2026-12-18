@@ -118,7 +118,7 @@ def test_single_ingestion_compiler_validation_resettlement_and_recall(temp_forge
     chk = compile_repo(temp_forge_repo, check_only=True, rebuild_recall_index=False)
     assert chk["ok"] is True
 
-    # Automatic resettlement flags historical 0.17.0 and 0.18.0 rows against 0.18.1 defaults
+    # Automatic resettlement flags historical 0.17.0 and 0.18.x rows against 0.19.0 defaults
     resettle = detect_resettlement(temp_forge_repo)
     assert resettle["stale_count"] == 4
     stale_ids = {row["readout_id"] for row in resettle["stale_readouts"]}
