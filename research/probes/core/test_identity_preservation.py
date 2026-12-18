@@ -1,6 +1,7 @@
 """Fast CI pytest suite for the 4-compartment / 2-regime identity preservation benchmark on ParticleGAN 0.18.0."""
 from __future__ import annotations
 
+from dataclasses import replace
 import json
 import os
 from pathlib import Path
@@ -16,6 +17,7 @@ from particle_sliders.joint2 import (
     JointMemVisCritic,
     geometry as joint2_geometry,
 )
+from particle_sliders.joint2_game import Joint2Game
 from particle_sliders_forge.schemas import INTERACTION_VERDICTS, validate_document
 from research.probes.core.identity_preservation import (
     BENCHMARK_VERSION,
@@ -39,6 +41,7 @@ from research.probes.core.identity_preservation import (
     main as cli_main,
     make_compartment_dataset,
     resolve_device,
+    run_arm_seed,
     run_benchmark,
     run_isolation_witness,
     validate_psf_receipt,
@@ -291,3 +294,160 @@ def test_psf_receipt_v1_forge_schema_validation_and_cli(
     assert loaded["command_argv"][-2:] == ["--out", str(out_receipt)]
     assert (metrics_dir / f"{PROBE_ID}.json").is_file()
     assert os.environ["RESEARCH_METRICS_DIR"] == str(metrics_dir)
+
+
+def test_mode_defaults_unchanged_and_long_horizon_cli_options(tmp_path: Path):
+    colab_cfg = BenchmarkConfig.for_mode("colab_settle")
+    assert (
+        colab_cfg.channels,
+        colab_cfg.positions,
+        colab_cfg.n_train,
+        colab_cfg.n_eval,
+        colab_cfg.batch_size,
+        colab_cfg.steps,
+        colab_cfg.lr,
+        colab_cfg.preset,
+        colab_cfg.milestones,
+    ) == (32, 32, 256, 64, 16, 120, None, PRESET, ())
+
+    settle_cfg = BenchmarkConfig.for_mode("settle")
+    assert settle_cfg.steps == 52 and settle_cfg.lr == 0.025 and settle_cfg.preset == PRESET and settle_cfg.milestones == ()
+
+    out_receipt = tmp_path / "id_pres_v20_long.json"
+    cli_main([
+        "--mode", "fast",
+        "--steps", "6",
+        "--milestones", "2,6",
+        "--preset", "unified_v20",
+        "--seeds", "1",
+        "--device", "cpu",
+        "--regimes", "clean_teacher",
+        "--arms", "joint2,joint2-tail,knockout_zero_update",
+        "--track", "upstream_settlement",
+        "--evidence-use", "upstream_settlement",
+        "--out", str(out_receipt),
+    ])
+    raw_bytes = out_receipt.read_bytes()
+    assert len(raw_bytes) < 64 * 1024
+    loaded = json.loads(raw_bytes.decode("utf-8"))
+    validate_psf_receipt(loaded)
+    assert validate_document(loaded, expected_schema=PSF_RECEIPT_SCHEMA) == []
+    assert loaded["provenance"]["particlegan"]["preset"] == "unified_v20"
+    assert loaded["outcome"]["diagnostics"]["config"]["steps"] == 6
+    assert loaded["outcome"]["diagnostics"]["config"]["milestones"] == [2, 6]
+
+    clean_arms = loaded["outcome"]["diagnostics"]["results_by_regime"]["clean_teacher"]
+    for arm in ("joint2", "joint2-tail"):
+        arm_diag = clean_arms[arm]
+        assert arm_diag["all_finite"] is True
+        assert arm_diag["diverged_seeds"] == 0
+        ms = arm_diag["milestones"]
+        assert [m["step"] for m in ms] == [2, 6]
+        for entry in ms:
+            assert entry["finite_seeds"] == 1
+            assert entry["diverged_seeds"] == 0
+            for key in (
+                "composite_preservation_error",
+                "concept_rel_sse",
+                "concept_pair_id",
+                "concept_edit_norm_ratio",
+                "identity_drift_mse",
+                "sign_detail_drift_mse",
+                "background_drift_mse",
+                "d_loss",
+                "g_loss",
+                "d_pen",
+                "step_scale",
+                "p_mem",
+            ):
+                assert key in entry["means"], f"missing {key} in {arm} milestone"
+    assert "milestones" not in clean_arms["knockout_zero_update"]
+
+
+def test_milestones_zero_side_effects_and_v20_boundary_mode(fast_config: BenchmarkConfig):
+    cfg_plain = replace(fast_config, steps=4)
+    cfg_ms = replace(fast_config, steps=4, milestones=(2, 4))
+    rec_plain = run_arm_seed("joint2", "clean_teacher", DEFAULT_SEEDS[0], cfg_plain, device="cpu")
+    rec_ms = run_arm_seed("joint2", "clean_teacher", DEFAULT_SEEDS[0], cfg_ms, device="cpu")
+    assert rec_plain["metrics"] == rec_ms["metrics"]
+    assert rec_plain["boundary_mode"] == "strict"
+
+    for arm in ("joint2", "joint2-tail"):
+        rec_v20 = run_arm_seed(
+            arm,
+            "clean_teacher",
+            DEFAULT_SEEDS[0],
+            replace(cfg_ms, preset="unified_v20"),
+            device="cpu",
+        )
+        assert rec_v20["preset"] == "unified_v20"
+        assert rec_v20["boundary_mode"] == "upstream_settlement"
+        assert rec_v20["finite_steps"] is True and rec_v20["steps_completed"] == 4
+
+
+def test_graceful_floating_point_error_capture(
+    monkeypatch: pytest.MonkeyPatch,
+    fast_config: BenchmarkConfig,
+):
+    cfg = replace(fast_config, steps=4, milestones=(2, 4))
+    orig_step = Joint2Game.step
+
+    # Case 1: FloatingPointError before generator weights become NaN
+    call_count = {"n": 0}
+
+    def _fail_step_3(self):
+        call_count["n"] += 1
+        if call_count["n"] == 3:
+            raise FloatingPointError("nonfinite critic loss")
+        return orig_step(self)
+
+    monkeypatch.setattr(Joint2Game, "step", _fail_step_3)
+    rec = run_arm_seed("joint2", "clean_teacher", DEFAULT_SEEDS[0], cfg, device="cpu")
+    assert rec["finite_training"] is False
+    assert rec["finite_steps"] is False
+    assert rec["steps_completed"] == 2
+    assert rec["diverged_at_step"] == 3
+    assert rec["divergence_error"] == "nonfinite critic loss"
+    assert [m["step"] for m in rec["milestones"]] == [2]
+
+    # Case 2: FloatingPointError with NaN generator parameters -> strict-JSON FAIL receipt
+    call_count["n"] = 0
+
+    def _corrupt_and_fail_step_3(self):
+        call_count["n"] += 1
+        if call_count["n"] == 3:
+            with torch.no_grad():
+                for p in self.network.parameters():
+                    p.fill_(float("nan"))
+            raise FloatingPointError("nonfinite parameters after optimizer step")
+        return orig_step(self)
+
+    monkeypatch.setattr(Joint2Game, "step", _corrupt_and_fail_step_3)
+    bench = run_benchmark(
+        mode="fast",
+        seeds=DEFAULT_SEEDS[:1],
+        arms=("joint2",),
+        regimes=("clean_teacher",),
+        device="cpu",
+        config=cfg,
+    )
+    assert bench["verdict"] == "FAIL"
+    assert bench["veto_gates"]["finite_training"] == "FAIL"
+    j2 = bench["results_by_regime"]["clean_teacher"]["joint2"]
+    assert j2["all_finite"] is False
+    assert j2["diverged_seeds"] == 1
+    assert j2["diverged_details"][0]["step"] == 3
+    assert "nonfinite parameters" in j2["diverged_details"][0]["error"]
+    ms_by_step = {m["step"]: m for m in j2["milestones"]}
+    assert ms_by_step[2]["finite_seeds"] == 1 and ms_by_step[2]["diverged_seeds"] == 0
+    assert ms_by_step[4]["finite_seeds"] == 0 and ms_by_step[4]["diverged_seeds"] == 1
+
+    receipt = build_psf_receipt(
+        bench,
+        command_argv=["python", "-m", "research.probes.core.identity_preservation", "--steps", "4", "--milestones", "2,4"],
+    )
+    validate_psf_receipt(receipt)
+    assert validate_document(receipt, expected_schema=PSF_RECEIPT_SCHEMA) == []
+    json.dumps(receipt, allow_nan=False)
+    assert receipt["outcome"]["verdict"] == "FAIL"
+    assert receipt["outcome"]["diagnostics"]["results_by_regime"]["clean_teacher"]["joint2"]["diverged_seeds"] == 1
