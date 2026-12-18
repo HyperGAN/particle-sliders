@@ -65,7 +65,9 @@ copy `packages/particle-sliders-core/comfyui` into `custom_nodes`. Nodes:
 4. **Native merge.** Products whose runtime loads only one adapter declare
    `composition="merge"` and a native merge backend. Each leaf's alpha is
    applied to its weight before fitting, and the merged file serves at
-   alpha 1.0.
+   alpha 1.0. A product whose merge backend applies alpha itself (vibe
+   `text_merge`) sets `merge_applies_alpha = True`, so alpha is applied once.
+   Merge commands default to the model's first declared merge mode.
 
 ## Add a model
 
