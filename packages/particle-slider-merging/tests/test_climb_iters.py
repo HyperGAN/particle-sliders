@@ -21,8 +21,14 @@ from merging.iter212_fp8_refit_and_group_scale import (
     quantize_group_scaled_fp8,
     roundtrip_branch_iter212,
 )
+from merging.iter214_v43_guarded import (
+    fit_branch_iter214,
+    fp8_guarded_repair_score,
+    roundtrip_branch_iter214,
+)
 from particle_slider_merging.fp8 import FP8_DTYPE
 from particle_slider_merging.metrics import assert_finite_json
+from particle_slider_merging.repair import BudgetLadder, worst_first_repair
 from particle_slider_merging.solver import Budget, CompactBranch
 from particle_slider_merging.v42 import (
     BranchFitResult,
@@ -407,11 +413,259 @@ def test_iter210_cli_live_smoke_candidates(
 
 
 # ---------------------------------------------------------------------------
+# Iteration 214 (v4.3 guarded): fit, leak-free 3-way FP8 gate, FP8-guarded repair
+# ---------------------------------------------------------------------------
+
+
+def test_iter214_fit_standalone_leak_free_and_killed_guards():
+    sources, clouds, weights, x_train, x_held, budget = _make_mini_n4_fixture(seed=51)
+    cfg = V42Config(anchor_weight=1.0, ridge=1e-3, tsvd_rtol=1e-4)
+
+    # N=4 fit + bit-for-bit x_held leak-free guarantee
+    res_none = fit_branch_iter214(
+        sources, x_train, None, clouds=clouds, weights=weights, budget=budget, config=cfg
+    )
+    res_held = fit_branch_iter214(
+        sources, x_train, x_held, clouds=clouds, weights=weights, budget=budget, config=cfg
+    )
+    res_poison = fit_branch_iter214(
+        sources,
+        x_train,
+        x_held * 999.0 - 42.0,
+        clouds=clouds,
+        weights=weights,
+        budget=budget,
+        config=cfg,
+    )
+    assert isinstance(res_held, BranchFitResult)
+    assert res_held.rung_name == "iter214"
+    assert res_none.alpha == res_held.alpha == res_poison.alpha
+    assert torch.equal(res_none.codebook, res_held.codebook)
+    for k, v0 in res_none.branch.state_dict().items():
+        assert torch.equal(v0, res_held.branch.state_dict()[k])
+        assert torch.equal(v0, res_poison.branch.state_dict()[k])
+
+    # Small-N (N=2) branch + exact_union
+    res_n2 = fit_branch_iter214(
+        sources[:2], x_train, x_held, clouds=clouds[:2], weights=weights[:2], budget=budget, config=cfg
+    )
+    assert res_n2.ensemble_retention > 0.75
+    res_exact = fit_branch_iter214(
+        sources,
+        x_train,
+        x_held,
+        clouds=clouds,
+        weights=weights,
+        budget=None,
+        config=cfg,
+        rung_name="exact_union",
+        exact_union=True,
+    )
+    assert res_exact.exact_union is True
+    assert res_exact.min_block_retention > 0.9999
+
+    # Killed-family guards
+    with pytest.raises(KilledFamilyError):
+        fit_branch_iter214(
+            sources,
+            x_train,
+            x_held,
+            clouds=clouds,
+            weights=weights,
+            budget=budget,
+            config=V42Config(alpha_mode="vector"),
+        )
+    with pytest.raises(KilledFamilyError):
+        fit_branch_iter214(
+            sources,
+            x_train,
+            x_held,
+            clouds=clouds,
+            weights=weights,
+            budget=budget,
+            config=V42Config(allow_killed_controls=True),
+        )
+
+
+def test_iter214_roundtrip_3way_gate_never_loses_to_per_row_and_recovers_n10():
+    cfg = V42Config(anchor_weight=1.0, ridge=1e-3, tsvd_rtol=1e-4)
+
+    # N=2 & N=3: leak-free train-set gate must NEVER lose to per_row on x_train
+    for sids in (c15.DEFAULT_N2_SLIDERS, c15.DEFAULT_N3_SLIDERS):
+        recs, store = c15.make_synthetic_anima_bundle(sids, num_branches=2, seed=214)
+        ladder = c15.make_budget_ladder(len(sids), rank=8, hidden=24, particles=32, up_max=32)
+        for b_idx in range(2):
+            sources = [r.load_branch(b_idx) for r in recs]
+            clouds = [r.particles for r in recs]
+            eff_w = [s.source_gain for s in sources]
+            x_tr = store.get("train", b_idx)
+            x_he = store.get("held", b_idx)
+            res = fit_branch_iter214(
+                sources, x_tr, x_he, clouds=clouds, weights=eff_w, budget=ladder.rungs[2].budget, config=cfg
+            )
+            q_br, meta = roundtrip_branch_iter214(
+                res.branch, sources, x_tr, clouds=clouds, weights=eff_w, codebook=res.codebook, config=cfg, group_size=32
+            )
+            assert meta["scaled"] is True
+            assert meta["selected_fp8_mode"] in ("per_row", "group_32_pure", "group_32_refit")
+            assert meta["fp8_total_bytes"] > 0
+            assert meta["fp32_total_bytes"] > meta["fp8_total_bytes"]
+            # Must never lose to per_row on x_train!
+            pr_tr = meta["candidate_train_scores"]["per_row_train"]
+            assert meta["train_worst_retention"] >= pr_tr - 1e-5
+            assert isinstance(q_br, CompactBranch)
+
+    # Unscaled FP8 must raise KilledFamilyError
+    sources4, clouds4, weights4, x_tr4, _, bgt4 = _make_mini_n4_fixture(seed=52)
+    r4 = fit_branch_iter214(sources4, x_tr4, None, clouds=clouds4, weights=weights4, budget=bgt4, config=cfg)
+    with pytest.raises(KilledFamilyError):
+        roundtrip_branch_iter214(
+            r4.branch, sources4, x_tr4, clouds=clouds4, weights=weights4, codebook=r4.codebook, scaled=False
+        )
+
+    # N=10: must recover held-out FP8 retention over per_row
+    recs10, store10 = c15.make_synthetic_anima_bundle(c15.DEFAULT_N10_SLIDERS, num_branches=4, seed=210)
+    ladder10 = c15.make_budget_ladder(10, rank=8, hidden=24, particles=32, up_max=32)
+    pr_scores, g214_scores = [], []
+    for b_idx in range(4):
+        sources = [r.load_branch(b_idx) for r in recs10]
+        clouds = [r.particles for r in recs10]
+        eff_w = [s.source_gain for s in sources]
+        x_tr = store10.get("train", b_idx)
+        x_he = store10.get("held", b_idx)
+        res = fit_branch_iter214(
+            sources,
+            x_tr,
+            x_he,
+            clouds=clouds,
+            weights=eff_w,
+            budget=ladder10.rungs[-1].budget,
+            config=cfg,
+            exact_union=True,
+        )
+        br_pr, cb_pr, _ = c15.quantize_dequantize_branch_fp8(res.branch, res.codebook, scaled=True, mode="per_row")
+        ev_pr = c15.evaluate_merged_branch_on_x(br_pr, cb_pr, sources, clouds, [1.0] * 10, x_he)
+        pr_scores.append(min(ev_pr["ensemble_retention"], ev_pr["min_block_retention"]))
+
+        br_214, meta_214 = roundtrip_branch_iter214(
+            res.branch, sources, x_tr, clouds=clouds, weights=eff_w, codebook=res.codebook, config=cfg, group_size=32
+        )
+        ev_214 = c15.evaluate_merged_branch_on_x(br_214, meta_214["codebook"], sources, clouds, [1.0] * 10, x_he)
+        g214_scores.append(min(ev_214["ensemble_retention"], ev_214["min_block_retention"]))
+
+    assert min(g214_scores) > min(pr_scores)
+    assert sum(g214_scores) / len(g214_scores) > sum(pr_scores) / len(pr_scores)
+
+
+def test_iter214_fp8_guarded_repair_score_and_worst_first_upgrade():
+    sources, clouds, weights, x_train, x_held, _ = _make_mini_n4_fixture(seed=53)
+    cfg = V42Config(anchor_weight=1.0, ridge=1e-3, tsvd_rtol=1e-4)
+    ladder = BudgetLadder.default(len(sources), rank=8, hidden=24, particles=32, up_max=32)
+
+    # Fit compact rung; artificially set worst_score=0.985 to simulate a tight compact branch
+    # that barely clears FP32 >= 0.980 while having fragile train FP8 < fp8_floor.
+    res_compact = fit_branch_iter214(
+        sources, x_train, x_held, clouds=clouds, weights=weights, budget=ladder.rungs[0].budget, config=cfg, rung_name="compact"
+    )
+    res_compact.worst_score = 0.985
+
+    # 1. Fast-path when fp32 worst < fp32_floor (must NOT populate fp8_cache)
+    res_low = fit_branch_iter214(
+        sources, x_train, x_held, clouds=clouds, weights=weights, budget=ladder.rungs[0].budget, config=cfg, rung_name="compact"
+    )
+    res_low.worst_score = 0.910
+    cache_low: dict = {}
+    sc_low = fp8_guarded_repair_score(
+        res_low, sources, x_train, clouds=clouds, weights=weights, fp8_floor=0.955, fp32_floor=0.980, fp8_cache=cache_low
+    )
+    assert sc_low == pytest.approx(0.910)
+    assert "result" not in cache_low
+
+    # 2. Fast-path on high/exact_union rungs
+    res_high = fit_branch_iter214(
+        sources, x_train, x_held, clouds=clouds, weights=weights, budget=ladder.rungs[3].budget, config=cfg, rung_name="high"
+    )
+    res_high.worst_score = 0.995
+    cache_high: dict = {}
+    sc_high = fp8_guarded_repair_score(
+        res_high, sources, x_train, clouds=clouds, weights=weights, fp8_floor=0.9999, fp32_floor=0.980, fp8_cache=cache_high
+    )
+    assert sc_high == pytest.approx(0.995)
+    assert "result" not in cache_high
+
+    # 3. Triggered guard on tight compact rung when fp8_floor > train_sfp8_worst + cache reuse
+    cache_hit: dict = {}
+    sc_trig, q_pair = fp8_guarded_repair_score(
+        res_compact,
+        sources,
+        x_train,
+        clouds=clouds,
+        weights=weights,
+        group_size=32,
+        fp8_floor=0.9999,
+        fp32_floor=0.980,
+        fp8_cache=cache_hit,
+        return_quantized=True,
+    )
+    assert sc_trig < 0.980
+    assert "result" in cache_hit
+    assert q_pair is not None
+    assert q_pair[0] is cache_hit["result"][0] and q_pair[1] is cache_hit["result"][1]
+    # Second call reuses exact cached quantized branch without recomputing
+    sc_trig2, q_pair2 = fp8_guarded_repair_score(
+        res_compact,
+        sources,
+        x_train,
+        clouds=clouds,
+        weights=weights,
+        group_size=32,
+        fp8_floor=0.9999,
+        fp32_floor=0.980,
+        fp8_cache=cache_hit,
+        return_quantized=True,
+    )
+    assert sc_trig2 == pytest.approx(sc_trig)
+    assert q_pair2[0] is q_pair[0]
+
+    # 4. Passing guard when fp8_floor <= train_sfp8_worst returns exact fp32_worst
+    sc_pass = fp8_guarded_repair_score(
+        res_compact, sources, x_train, clouds=clouds, weights=weights, group_size=32, fp8_floor=0.50, fp32_floor=0.980
+    )
+    assert sc_pass == pytest.approx(0.985)
+
+    # 5. Integration with worst_first_repair: upgrades the FP8-fragile compact branch!
+    def _refit(_idx: int, rung):
+        return fit_branch_iter214(
+            sources,
+            x_train,
+            x_held,
+            clouds=clouds,
+            weights=weights,
+            budget=rung.budget,
+            config=cfg,
+            rung_name=rung.name,
+            exact_union=rung.exact_union,
+        )
+
+    rep = worst_first_repair(
+        [res_compact],
+        _refit,
+        ladder=ladder,
+        floor_target=0.980,
+        metric_fn=lambda r: fp8_guarded_repair_score(
+            r, sources, x_train, clouds=clouds, weights=weights, group_size=32, fp8_floor=0.9999, fp32_floor=0.980
+        ),
+    )
+    assert rep.repair_steps >= 1
+    assert rep.results[0].rung_name != "compact"
+
+
+# ---------------------------------------------------------------------------
 # Artifact integrity & export_leaderboard.py compatibility
 # ---------------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("filename", ["iter211_v7_toy.json", "iter212_v7_toy.json"])
+@pytest.mark.parametrize("filename", ["iter211_v7_toy.json", "iter212_v7_toy.json", "iter214_v7_toy.json"])
 def test_toy_result_artifacts_finite_compact_and_exportable(filename: str):
     path = RESULTS_DIR / filename
     if not path.exists():
