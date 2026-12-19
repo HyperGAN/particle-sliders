@@ -41,6 +41,7 @@ guide for the schedule and RAW profile that have been measured together.
 | Music | [YuE2](https://github.com/HyperGAN/yue2-particle-sliders) | Causal music-generation positions where the adapter is attached. The music Vibe workflow fits on histories from the judged native audio pairs. |
 | Speech | [Sophon](https://github.com/HyperGAN/sophon-particle-sliders) | Native speech generation stage carrying the slider. Check input-only controls at their native input site. |
 | Speech | [VoxCPM2](https://github.com/HyperGAN/voxcpm2-particle-sliders) | Acoustic patch positions through native end-of-speech or the fixed patch limit. |
+| Text | [Muse Glimmer 1.5 30B](https://github.com/HyperGAN/muse-glimmer-particle-sliders) | Greedy answer generation with the text Vibe plugin. Compare [uncued answers](https://github.com/HyperGAN/muse-glimmer-particle-sliders/blob/main/research/RESULTS.md) at fixed strengths. |
 | Text | [Glimmer](https://github.com/HyperGAN/glimmer-particle-sliders) | Causal language-generation positions. |
 | Text | [Meta Glimmer](https://github.com/HyperGAN/meta-glimmer-particle-slider) | Causal language-generation positions. |
 | Text | [Qwen3.5](https://github.com/HyperGAN/qwen35-particle-sliders) | Causal generation positions. |

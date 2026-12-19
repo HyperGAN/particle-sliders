@@ -192,6 +192,13 @@ local Hugging Face snapshot directory named for that revision. Tiny Aya uses
 BF16 and Glimmer uses NF4 with BF16 compute. Glimmer generates in the ATEM
 user channel. Both use greedy decoding.
 
+For **Muse Glimmer 1.5 30B**, install the [1.5 product](https://github.com/HyperGAN/muse-glimmer-particle-sliders)
+with its pinned Vibe version in a separate environment. Select
+`--model muse-glimmer-1.5-30b` or use `muse-glimmer-vibe`. The 1.5 chat template,
+snapshot and adapter identity differ from the original `glimmer` model.
+Use the same 1.5 ID when merging signed text adapters. The product also
+registers [numerical response sessions and standalone inference](https://github.com/HyperGAN/muse-glimmer-particle-sliders/blob/main/NATIVE.md).
+
 Local text jobs reserve 2 GiB of available host memory by default. Set
 `PARTICLE_TEXT_HOST_RESERVE_GIB` to change that reserve. Admission also requires
 8 GiB available for loading Tiny Aya or Inkling, or 16 GiB for Glimmer, above
