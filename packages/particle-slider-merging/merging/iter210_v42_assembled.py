@@ -1,0 +1,1707 @@
+#!/usr/bin/env python3
+"""iter210_v42_assembled: Full 224-branch real-Anima Procedure v4.2 validation & N=10 battery.
+
+Modes:
+  - ``v42_core``    : N=2 (moonlit + dusk + killed negative controls), N=3 (moonlit + dusk +
+                      candlelit), and end-to-end strength rescaling (x0.5 / x1.5) on held + audit.
+  - ``n10_battery`` : N=10 across every 32-branch range (0-31..192-223 hardest): base v4.2 vs
+                      worst-first repair, scaled FP8 vs unscaled FP8 control, triple crossings,
+                      incremental merge-in, audit draws, repair-cap sweep, shift/scale stress.
+  - ``full``        : ``v42_core`` + ``n10_battery`` + failure-case diagnostic ranking.
+  - ``smoke``       : Fast CPU-only synthetic mini-branch run exercising every stage end-to-end.
+
+Example (Colab GPU, all 224 branches):
+    python3 packages/particle-slider-merging/merging/iter210_v42_assembled.py \\
+        --mode full --device cuda:0 --branch-ranges all \\
+        --out packages/particle-slider-merging/results/iter210_v42_anima_real.json
+
+Example (CPU-only smoke test):
+    CUDA_VISIBLE_DEVICES="" python3 packages/particle-slider-merging/merging/iter210_v42_assembled.py \\
+        --mode smoke --synthetic-activations --mini-branches 8 --device cpu \\
+        --out /tmp/iter210_smoke.json
+"""
+
+from __future__ import annotations
+
+import argparse
+from dataclasses import dataclass
+import gc
+import json
+import math
+from pathlib import Path
+import subprocess
+import sys
+import time
+from typing import Any, Mapping, Sequence
+
+import torch
+
+_PKG_ROOT = Path(__file__).resolve().parents[1]
+if str(_PKG_ROOT) not in sys.path:
+    sys.path.insert(0, str(_PKG_ROOT))
+
+from merging.c15 import (  # noqa: E402
+    ANIMA_BRANCH_NAMES,
+    ANIMA_NUM_BRANCHES,
+    ANIMA_RANGE_SIZE,
+    CANARY_SLIDER,
+    DEFAULT_N2_SLIDERS,
+    DEFAULT_N3_SLIDERS,
+    DEFAULT_N10_SLIDERS,
+    HARDEST_RANGE_LABEL,
+    ActivationCaptureConfig,
+    ActivationStore,
+    AnimaRoutedBranch,
+    BranchMergeOutput,
+    SliderRecord,
+    aggregate_branch_metrics,
+    assert_finite_json,
+    atomic_write_json,
+    collect_anima_activations,
+    default_cache_dir,
+    eval_global_mirage_refit,
+    eval_naive_weight_average,
+    eval_plain_ls_control,
+    evaluate_merged_branch_on_x,
+    expand_branch_indices,
+    fit_single_branch_v42,
+    load_slider_set,
+    make_budget_ladder,
+    make_synthetic_anima_bundle,
+    parse_branch_ranges,
+    quantize_dequantize_branch_fp8,
+    range_label,
+    run_worst_first_repair,
+    unfold_compact_branch_to_sources,
+)
+
+
+# ---------------------------------------------------------------------------
+# Runtime & provenance helpers
+# ---------------------------------------------------------------------------
+
+
+def _git_sha(repo_dir: Path) -> str:
+    try:
+        return subprocess.check_output(
+            ["git", "-C", str(repo_dir), "rev-parse", "HEAD"],
+            stderr=subprocess.DEVNULL,
+            text=True,
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+
+
+def _resolve_device(device_str: str) -> torch.device:
+    if device_str == "auto":
+        return torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+    return torch.device(device_str)
+
+
+def _gpu_name(device: torch.device) -> str:
+    if device.type == "cuda" and torch.cuda.is_available():
+        idx = device.index if device.index is not None else 0
+        return str(torch.cuda.get_device_name(idx))
+    return "cpu"
+
+
+def _peak_vram_mb(device: torch.device) -> float:
+    if device.type == "cuda" and torch.cuda.is_available():
+        return round(float(torch.cuda.max_memory_allocated(device)) / (1024.0 * 1024.0), 2)
+    return 0.0
+
+
+def _clear_cuda(device: torch.device) -> None:
+    if device.type == "cuda":
+        torch.cuda.empty_cache()
+
+
+def _default_model_dir(cache_dir: Path) -> Path:
+    local_converted = Path("/nvme/dev/hypergan/anima-qualification-1211/model")
+    if (local_converted / "modular_model_index.json").exists():
+        return local_converted
+    if Path("/content").is_dir():
+        return Path("/content/anima-turbo-v1.1")
+    return cache_dir / "anima-turbo-v1.1"
+
+
+# ---------------------------------------------------------------------------
+# Configuration
+# ---------------------------------------------------------------------------
+
+
+@dataclass
+class BatteryConfig:
+    mode: str = "full"  # v42_core | n10_battery | full | smoke
+    branch_ranges_spec: str = "all"
+    device: str = "auto"
+    weight_variant: str = "unit_alpha"
+    cache_dir: Path | None = None
+    model_dir: Path | None = None
+    activation_dir: Path | None = None
+    train_rows: int = 2048
+    held_rows: int = 1024
+    audit_rows: int = 1024
+    width: int = 512
+    height: int = 512
+    synthetic_activations: bool = False
+    mini_branches: int = 8
+    synthetic_seed: int = 210
+    floor_target: float = 0.98
+    anchor_weight: float = 1.0
+    ridge: float = 1e-3
+    tsvd_rtol: float = 1e-4
+    fp8_mode: str = "per_row"
+    incremental_steps: int = 4
+    repair_cap_fractions: tuple[float, ...] = (0.0, 0.10, 0.25, 0.50, 1.0)
+    require_v42_package: bool = False
+    n10_sliders: tuple[str, ...] = DEFAULT_N10_SLIDERS
+
+
+# ---------------------------------------------------------------------------
+# Core chunked fitting & evaluation helpers (memory-bounded across 224 branches)
+# ---------------------------------------------------------------------------
+
+
+def _load_branch_sources(
+    records: Sequence[SliderRecord],
+    branch_idx: int,
+    device: torch.device,
+) -> tuple[list[AnimaRoutedBranch], list[torch.Tensor]]:
+    branches = [rec.load_branch(branch_idx, device=device) for rec in records]
+    clouds = [rec.particles.to(device=device, dtype=torch.float32) for rec in records]
+    return branches, clouds
+
+
+def _fit_all_branches_initial(
+    records: Sequence[SliderRecord],
+    strengths: Sequence[float],
+    branch_indices: Sequence[int],
+    store: ActivationStore,
+    ladder: Any,
+    device: torch.device,
+    cfg: BatteryConfig,
+    *,
+    rung_index: int = 0,
+) -> list[BranchMergeOutput]:
+    """Fit all requested branches at ``ladder.rungs[rung_index]``, offloading each to CPU."""
+    rung = ladder.rungs[rung_index]
+    outputs: list[BranchMergeOutput] = []
+    # Process in range-aligned chunks so only one activation shard stays in RAM at a time
+    chunk = max(1, store.range_size)
+    for start in range(0, len(branch_indices), chunk):
+        sub_indices = branch_indices[start : start + chunk]
+        # Batch-load the chunk from safetensors (one open per slider per 32-branch range!)
+        loaded_maps = [rec.load_branches(sub_indices, device="cpu") for rec in records]
+        clouds_dev = [rec.particles.to(device=device, dtype=torch.float32) for rec in records]
+        for b_idx in sub_indices:
+            sources = [bmap[b_idx].to(device=device) for bmap in loaded_maps]
+            x_tr = store.get("train", b_idx, device=device, dtype=torch.float32)
+            x_he = store.get("held", b_idx, device=device, dtype=torch.float32)
+            b_name = ANIMA_BRANCH_NAMES[b_idx] if b_idx < len(ANIMA_BRANCH_NAMES) else f"branch_{b_idx}"
+            out = fit_single_branch_v42(
+                sources,
+                clouds_dev,
+                strengths,
+                x_tr,
+                x_he,
+                rung.budget,
+                branch_idx=b_idx,
+                branch_name=b_name,
+                rung_name=rung.name,
+                exact_union=bool(rung.exact_union),
+                anchor_weight=cfg.anchor_weight,
+                ridge=cfg.ridge,
+                tsvd_rtol=cfg.tsvd_rtol,
+                require_v42_package=cfg.require_v42_package,
+            ).to_cpu()
+            outputs.append(out)
+            del sources, x_tr, x_he
+        del loaded_maps, clouds_dev
+        _clear_cuda(device)
+    return outputs
+
+
+def _make_cached_refit_fn(
+    records: Sequence[SliderRecord],
+    strengths: Sequence[float],
+    branch_indices: Sequence[int],
+    store: ActivationStore,
+    device: torch.device,
+    cfg: BatteryConfig,
+    cache: dict[tuple[int, str], BranchMergeOutput],
+):
+    """Build a memoized ``refit_pos_fn(pos, rung)`` so repair-cap sweeps reuse exact refits."""
+
+    def _refit(pos: int, rung: Any) -> BranchMergeOutput:
+        key = (pos, str(rung.name))
+        if key in cache:
+            return cache[key]
+        b_idx = branch_indices[pos]
+        sources, clouds = _load_branch_sources(records, b_idx, device)
+        x_tr = store.get("train", b_idx, device=device, dtype=torch.float32)
+        x_he = store.get("held", b_idx, device=device, dtype=torch.float32)
+        b_name = ANIMA_BRANCH_NAMES[b_idx] if b_idx < len(ANIMA_BRANCH_NAMES) else f"branch_{b_idx}"
+        out = fit_single_branch_v42(
+            sources,
+            clouds,
+            strengths,
+            x_tr,
+            x_he,
+            rung.budget,
+            branch_idx=b_idx,
+            branch_name=b_name,
+            rung_name=rung.name,
+            exact_union=bool(rung.exact_union),
+            anchor_weight=cfg.anchor_weight,
+            ridge=cfg.ridge,
+            tsvd_rtol=cfg.tsvd_rtol,
+            require_v42_package=cfg.require_v42_package,
+        ).to_cpu()
+        del sources, clouds, x_tr, x_he
+        _clear_cuda(device)
+        cache[key] = out
+        return out
+
+    return _refit
+
+
+def _aggregate_outputs(
+    outputs: Sequence[BranchMergeOutput],
+    records: Sequence[SliderRecord],
+    store: ActivationStore,
+) -> dict[str, Any]:
+    rows = [o.to_branch_row(range_size=store.range_size, num_branches_total=store.num_branches) for o in outputs]
+    cb_params = max(int(o.codebook.numel()) for o in outputs) if outputs else 0
+    cloud_params = int(records[0].particles.numel()) if records else 0
+    return aggregate_branch_metrics(
+        rows,
+        [r.slider_id for r in records],
+        range_size=store.range_size,
+        num_branches_total=store.num_branches,
+        codebook_params=cb_params,
+        single_cloud_params=cloud_params,
+    )
+
+
+@torch.no_grad()
+def _evaluate_outputs_on_split(
+    outputs: Sequence[BranchMergeOutput],
+    records: Sequence[SliderRecord],
+    base_strengths: Sequence[float],
+    store: ActivationStore,
+    split: str,
+    device: torch.device,
+    *,
+    rescale_multipliers: Sequence[float] | None = None,
+    alpha_scale: float = 1.0,
+    x_scale: float = 1.0,
+    x_shift: float = 0.0,
+    fp8_mode: str | None = None,
+    fp8_scaled: bool = True,
+) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
+    """Evaluate a list of fitted branch outputs on any split, with optional rescaling/FP8/shift-scale."""
+    rows: list[dict[str, Any]] = []
+    total_fp32_bytes = 0
+    total_fp8_bytes = 0
+    chunk = max(1, store.range_size)
+
+    for start in range(0, len(outputs), chunk):
+        sub_outs = outputs[start : start + chunk]
+        sub_indices = [o.branch_idx for o in sub_outs]
+        loaded_maps = [rec.load_branches(sub_indices, device="cpu") for rec in records]
+        clouds_dev = [rec.particles.to(device=device, dtype=torch.float32) for rec in records]
+
+        for out in sub_outs:
+            b_idx = out.branch_idx
+            sources = [bmap[b_idx].to(device=device) for bmap in loaded_maps]
+            x = store.get(split, b_idx, device=device, dtype=torch.float32)
+            if x_scale != 1.0 or x_shift != 0.0:
+                x_std = x.std(dim=0, keepdim=True).clamp_min(1e-6)
+                x = float(x_scale) * x + float(x_shift) * x_std
+
+            branch_eval = out.merged_branch.to(device=device)
+            cb_eval = out.codebook.to(device=device, dtype=torch.float32)
+            if fp8_mode is not None:
+                branch_eval, cb_eval, qmeta = quantize_dequantize_branch_fp8(
+                    branch_eval,
+                    cb_eval,
+                    scaled=fp8_scaled,
+                    mode=fp8_mode,
+                )
+                total_fp32_bytes += int(qmeta["fp32_bytes"])
+                total_fp8_bytes += int(qmeta["fp8_bytes"])
+
+            ev = evaluate_merged_branch_on_x(
+                branch_eval,
+                cb_eval,
+                sources,
+                clouds_dev,
+                base_strengths,
+                x,
+                rescale_multipliers=rescale_multipliers,
+                alpha_scale=alpha_scale,
+            )
+            # Offload original output back to CPU (no-op if fp8 created a clone)
+            out.merged_branch.to("cpu")
+            out.codebook.to("cpu")
+
+            base_row = out.to_branch_row(range_size=store.range_size, num_branches_total=store.num_branches)
+            base_row["ensemble_retention"] = float(ev["ensemble_retention"])
+            base_row["block_retentions"] = [float(v) for v in ev["block_retentions"]]
+            base_row["min_block_retention"] = float(ev["min_block_retention"])
+            base_row["worst_score"] = float(min(ev["ensemble_retention"], ev["min_block_retention"]))
+            rows.append(base_row)
+            del sources, x, branch_eval, cb_eval
+
+        del loaded_maps, clouds_dev
+        _clear_cuda(device)
+
+    cb_params = max(int(o.codebook.numel()) for o in outputs) if outputs else 0
+    cloud_params = int(records[0].particles.numel()) if records else 0
+    agg = aggregate_branch_metrics(
+        rows,
+        [r.slider_id for r in records],
+        range_size=store.range_size,
+        num_branches_total=store.num_branches,
+        codebook_params=cb_params,
+        single_cloud_params=cloud_params,
+    )
+    storage_meta: dict[str, Any] = {}
+    if fp8_mode is not None:
+        storage_meta = {
+            "scaled": bool(fp8_scaled),
+            "mode": fp8_mode,
+            "total_fp32_bytes": int(total_fp32_bytes),
+            "total_fp8_bytes": int(total_fp8_bytes),
+            "compression_vs_fp32": float(total_fp8_bytes) / max(1, total_fp32_bytes),
+        }
+    return agg, rows, storage_meta
+
+
+# ---------------------------------------------------------------------------
+# Negative controls suite (proving killed families collapse on real weights)
+# ---------------------------------------------------------------------------
+
+
+def _run_negative_controls(
+    records: Sequence[SliderRecord],
+    strengths: Sequence[float],
+    branch_indices: Sequence[int],
+    store: ActivationStore,
+    compact_budget: Any,
+    device: torch.device,
+) -> dict[str, Any]:
+    naive_rows: list[dict[str, Any]] = []
+    mirage_rows: list[dict[str, Any]] = []
+    plain_ls_rows: list[dict[str, Any]] = []
+    plain_ls_exploded_count = 0
+    chunk = max(1, store.range_size)
+
+    for start in range(0, len(branch_indices), chunk):
+        sub_indices = branch_indices[start : start + chunk]
+        loaded_maps = [rec.load_branches(sub_indices, device="cpu") for rec in records]
+        clouds_dev = [rec.particles.to(device=device, dtype=torch.float32) for rec in records]
+
+        for b_idx in sub_indices:
+            sources = [bmap[b_idx].to(device=device) for bmap in loaded_maps]
+            x_tr = store.get("train", b_idx, device=device, dtype=torch.float32)
+            x_he = store.get("held", b_idx, device=device, dtype=torch.float32)
+            b_name = ANIMA_BRANCH_NAMES[b_idx] if b_idx < len(ANIMA_BRANCH_NAMES) else f"branch_{b_idx}"
+            single_p = sources[0].param_count()
+            summed_p = sum(s.param_count() for s in sources)
+
+            nv = eval_naive_weight_average(sources, clouds_dev, strengths, x_he)
+            naive_rows.append(
+                {
+                    "branch_idx": b_idx,
+                    "branch_name": b_name,
+                    "ensemble_retention": nv["ensemble_retention"],
+                    "block_retentions": nv["block_retentions"],
+                    "merged_params": single_p,
+                    "single_params": single_p,
+                    "summed_singles_params": summed_p,
+                }
+            )
+
+            mr = eval_global_mirage_refit(sources, clouds_dev, strengths, x_tr, x_he, compact_budget)
+            mirage_rows.append(
+                {
+                    "branch_idx": b_idx,
+                    "branch_name": b_name,
+                    "ensemble_retention": mr["ensemble_retention"],
+                    "block_retentions": mr["block_retentions"],
+                    "merged_params": single_p,
+                    "single_params": single_p,
+                    "summed_singles_params": summed_p,
+                }
+            )
+
+            pls = eval_plain_ls_control(sources, clouds_dev, strengths, x_tr, x_he, compact_budget)
+            if pls.get("exploded"):
+                plain_ls_exploded_count += 1
+            plain_ls_rows.append(
+                {
+                    "branch_idx": b_idx,
+                    "branch_name": b_name,
+                    "ensemble_retention": pls["ensemble_retention"],
+                    "block_retentions": pls["block_retentions"],
+                    "merged_params": single_p,
+                    "single_params": single_p,
+                    "summed_singles_params": summed_p,
+                }
+            )
+            del sources, x_tr, x_he
+
+        del loaded_maps, clouds_dev
+        _clear_cuda(device)
+
+    sids = [r.slider_id for r in records]
+    cloud_p = int(records[0].particles.numel())
+    return {
+        "naive_weight_average": {
+            "killed_family": True,
+            **aggregate_branch_metrics(
+                naive_rows,
+                sids,
+                range_size=store.range_size,
+                num_branches_total=store.num_branches,
+                codebook_params=cloud_p,
+                single_cloud_params=cloud_p,
+            ),
+        },
+        "global_mirage_refit": {
+            "killed_family": True,
+            **aggregate_branch_metrics(
+                mirage_rows,
+                sids,
+                range_size=store.range_size,
+                num_branches_total=store.num_branches,
+                codebook_params=cloud_p,
+                single_cloud_params=cloud_p,
+            ),
+        },
+        "plain_unconditioned_ls": {
+            "killed_family": True,
+            "exploded_branch_count": plain_ls_exploded_count,
+            **aggregate_branch_metrics(
+                plain_ls_rows,
+                sids,
+                range_size=store.range_size,
+                num_branches_total=store.num_branches,
+                codebook_params=cloud_p,
+                single_cloud_params=cloud_p,
+            ),
+        },
+    }
+
+
+# ---------------------------------------------------------------------------
+# Suite 1 & 2 & 3: v4.2 Core (N=2, N=3, Strength Rescaling, Controls)
+# ---------------------------------------------------------------------------
+
+
+def _flat_run_summary(agg_overall: Mapping[str, Any]) -> dict[str, Any]:
+    """Build flat scalar summary dict compatible with ``merging/export_leaderboard.py``."""
+    ens = agg_overall["ensemble_retention"]
+    out: dict[str, Any] = {
+        "ensemble_retention_mean": float(ens["mean"]),
+        "ensemble_retention_min": float(ens["min"]),
+        "min_branch_retention": float(agg_overall["min_combined_branch_retention"]),
+        "p05_branch_retention": float(ens["p05"]),
+        "block_contrib_min": float(agg_overall["per_slider_min"]),
+        "block_contrib_mean": float(agg_overall["per_slider_mean"]),
+        "branches_below_098": int(agg_overall["branches_below_0_98_combined"]),
+        "branches_below_090": int(agg_overall["branches_below_0_90_combined"]),
+        "size_vs_summed_singles": float(agg_overall["size_vs_summed_singles"]),
+        "size_vs_single": float(agg_overall["size_vs_single"]),
+        "branches_evaluated": int(agg_overall["branch_count"]),
+    }
+    if "dusk_canary" in agg_overall:
+        out["dusk_canary"] = float(agg_overall["dusk_canary"]["mean"])
+        out["dusk_canary_min"] = float(agg_overall["dusk_canary"]["min"])
+    return out
+
+
+def run_v42_core_suite(
+    slider_map: Mapping[str, SliderRecord],
+    branch_indices: Sequence[int],
+    store: ActivationStore,
+    device: torch.device,
+    cfg: BatteryConfig,
+) -> tuple[dict[str, Any], list[BranchMergeOutput], list[BranchMergeOutput]]:
+    """Run N=2 (moonlit+dusk), N=3 (moonlit+dusk+candlelit), negative controls, & strength rescaling."""
+    # --- N=2: moonlit + dusk ---
+    n2_recs = [slider_map[s] for s in DEFAULT_N2_SLIDERS]
+    n2_strengths = [1.0, 1.0]
+    n2_ladder = make_budget_ladder(
+        2,
+        rank=n2_recs[0].rank,
+        hidden=n2_recs[0].branch_width,
+        particles=n2_recs[0].num_particles,
+    )
+    n2_base = _fit_all_branches_initial(n2_recs, n2_strengths, branch_indices, store, n2_ladder, device, cfg)
+    n2_cache: dict[tuple[int, str], BranchMergeOutput] = {(i, o.rung_name): o for i, o in enumerate(n2_base)}
+    n2_refit_fn = _make_cached_refit_fn(n2_recs, n2_strengths, branch_indices, store, device, cfg, n2_cache)
+    n2_repaired, n2_repair_report = run_worst_first_repair(
+        n2_base,
+        n2_refit_fn,
+        ladder=n2_ladder,
+        floor_target=cfg.floor_target,
+    )
+    n2_rep_agg = _aggregate_outputs(n2_repaired, n2_recs, store)
+    n2_audit_agg, _, _ = _evaluate_outputs_on_split(n2_repaired, n2_recs, n2_strengths, store, "audit", device)
+    n2_fp8_agg, _, n2_fp8_storage = _evaluate_outputs_on_split(
+        n2_repaired, n2_recs, n2_strengths, store, "held", device, fp8_mode=cfg.fp8_mode, fp8_scaled=True
+    )
+    n2_unscaled_fp8_agg, _, _ = _evaluate_outputs_on_split(
+        n2_repaired, n2_recs, n2_strengths, store, "held", device, fp8_mode=cfg.fp8_mode, fp8_scaled=False
+    )
+    n2_controls = _run_negative_controls(
+        n2_recs, n2_strengths, branch_indices, store, n2_ladder.rungs[0].budget, device
+    )
+
+    n2_nv_ov = n2_controls["naive_weight_average"]["overall"]
+    n2_mr_ov = n2_controls["global_mirage_refit"]["overall"]
+    n2_section = {
+        "sliders": list(DEFAULT_N2_SLIDERS),
+        "v42": _flat_run_summary(n2_rep_agg["overall"]),
+        "controls": {
+            "naive_avg": _flat_run_summary(n2_nv_ov),
+            "mirage": _flat_run_summary(n2_mr_ov),
+        },
+        "base_v42": _aggregate_outputs(n2_base, n2_recs, store),
+        "repaired_v42": {
+            **n2_rep_agg,
+            "repair_report": n2_repair_report,
+        },
+        "scaled_fp8": {"overall": n2_fp8_agg["overall"], "storage": n2_fp8_storage},
+        "unscaled_fp8_control": {"killed_family": True, "overall": n2_unscaled_fp8_agg["overall"]},
+        "audit_draws": {"overall": n2_audit_agg["overall"], "hardest_range": n2_audit_agg.get("hardest_range")},
+        "negative_controls": n2_controls,
+    }
+
+    # --- N=3: moonlit + dusk + candlelit ---
+    n3_recs = [slider_map[s] for s in DEFAULT_N3_SLIDERS]
+    n3_strengths = [1.0, 1.0, 1.0]
+    n3_ladder = make_budget_ladder(
+        3,
+        rank=n3_recs[0].rank,
+        hidden=n3_recs[0].branch_width,
+        particles=n3_recs[0].num_particles,
+    )
+    n3_base = _fit_all_branches_initial(n3_recs, n3_strengths, branch_indices, store, n3_ladder, device, cfg)
+    n3_cache: dict[tuple[int, str], BranchMergeOutput] = {(i, o.rung_name): o for i, o in enumerate(n3_base)}
+    n3_refit_fn = _make_cached_refit_fn(n3_recs, n3_strengths, branch_indices, store, device, cfg, n3_cache)
+    n3_repaired, n3_repair_report = run_worst_first_repair(
+        n3_base,
+        n3_refit_fn,
+        ladder=n3_ladder,
+        floor_target=cfg.floor_target,
+    )
+    n3_rep_agg = _aggregate_outputs(n3_repaired, n3_recs, store)
+    n3_audit_agg, _, _ = _evaluate_outputs_on_split(n3_repaired, n3_recs, n3_strengths, store, "audit", device)
+    n3_fp8_agg, _, n3_fp8_storage = _evaluate_outputs_on_split(
+        n3_repaired, n3_recs, n3_strengths, store, "held", device, fp8_mode=cfg.fp8_mode, fp8_scaled=True
+    )
+
+    n3_section = {
+        "sliders": list(DEFAULT_N3_SLIDERS),
+        "v42": _flat_run_summary(n3_rep_agg["overall"]),
+        "base_v42": _aggregate_outputs(n3_base, n3_recs, store),
+        "repaired_v42": {
+            **n3_rep_agg,
+            "repair_report": n3_repair_report,
+        },
+        "scaled_fp8": {"overall": n3_fp8_agg["overall"], "storage": n3_fp8_storage},
+        "audit_draws": {"overall": n3_audit_agg["overall"], "hardest_range": n3_audit_agg.get("hardest_range")},
+    }
+
+    # --- End-to-end per-slider strength rescaling (x0.5 / x1.5) on held + audit ---
+    rescaling: dict[str, Any] = {"n2": {}, "n3": {}}
+    rs_ens_means: list[float] = []
+    rs_mins: list[float] = []
+    for label, vec in (("0.5_1.5", (0.5, 1.5)), ("1.5_0.5", (1.5, 0.5))):
+        held_agg, _, _ = _evaluate_outputs_on_split(
+            n2_repaired, n2_recs, n2_strengths, store, "held", device, rescale_multipliers=vec
+        )
+        audit_agg, _, _ = _evaluate_outputs_on_split(
+            n2_repaired, n2_recs, n2_strengths, store, "audit", device, rescale_multipliers=vec
+        )
+        rescaling["n2"][label] = {
+            "multipliers": list(vec),
+            "held": {"overall": held_agg["overall"], "hardest_range": held_agg.get("hardest_range")},
+            "audit": {"overall": audit_agg["overall"], "hardest_range": audit_agg.get("hardest_range")},
+        }
+        rs_ens_means.extend(
+            [held_agg["overall"]["ensemble_retention"]["mean"], audit_agg["overall"]["ensemble_retention"]["mean"]]
+        )
+        rs_mins.extend(
+            [held_agg["overall"]["min_combined_branch_retention"], audit_agg["overall"]["min_combined_branch_retention"]]
+        )
+
+    for label, vec in (("0.5_1.5_1.0", (0.5, 1.5, 1.0)), ("1.5_0.5_1.5", (1.5, 0.5, 1.5))):
+        held_agg, _, _ = _evaluate_outputs_on_split(
+            n3_repaired, n3_recs, n3_strengths, store, "held", device, rescale_multipliers=vec
+        )
+        audit_agg, _, _ = _evaluate_outputs_on_split(
+            n3_repaired, n3_recs, n3_strengths, store, "audit", device, rescale_multipliers=vec
+        )
+        rescaling["n3"][label] = {
+            "multipliers": list(vec),
+            "held": {"overall": held_agg["overall"], "hardest_range": held_agg.get("hardest_range")},
+            "audit": {"overall": audit_agg["overall"], "hardest_range": audit_agg.get("hardest_range")},
+        }
+        rs_ens_means.extend(
+            [held_agg["overall"]["ensemble_retention"]["mean"], audit_agg["overall"]["ensemble_retention"]["mean"]]
+        )
+        rs_mins.extend(
+            [held_agg["overall"]["min_combined_branch_retention"], audit_agg["overall"]["min_combined_branch_retention"]]
+        )
+
+    rescaling["min_retention"] = min(rs_mins)
+    rescaling["mean_retention"] = sum(rs_ens_means) / len(rs_ens_means)
+
+    return (
+        {
+            "n2_moonlit_dusk": n2_section,
+            "n3_moonlit_dusk_candlelit": n3_section,
+            "strength_rescaling": rescaling,
+        },
+        n2_repaired,
+        n3_repaired,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Suite 4: Full N=10 Battery across EVERY branch range (incl. hardest 192-223)
+# ---------------------------------------------------------------------------
+
+
+def _run_triple_crossings(
+    n10_repaired: Sequence[BranchMergeOutput],
+    n10_recs: Sequence[SliderRecord],
+    n10_strengths: Sequence[float],
+    branch_indices: Sequence[int],
+    store: ActivationStore,
+    device: torch.device,
+    cfg: BatteryConfig,
+) -> dict[str, Any]:
+    """Test 3-slider active subsets inside the N=10 adapter + standalone opposing-sign 3-merges."""
+    id_to_pos = {r.slider_id: i for i, r in enumerate(n10_recs)}
+    n = len(n10_recs)
+
+    # 1. In-adapter 3-slider active subsets (both same-sign and opposing-sign masks!)
+    subset_specs = [
+        ("moonlit_dusk_candlelit_pos", ("moonlit", "dusk", "candlelit"), (1.0, 1.0, 1.0)),
+        ("moonlit_dusk_badintent_opposing", ("moonlit", "dusk", "bad-intent"), (1.0, -1.0, 1.0)),
+        ("dusk_afterimage_finalform_opposing", ("dusk", "afterimage", "final-form"), (1.0, 1.0, -1.0)),
+    ]
+    in_adapter: dict[str, Any] = {}
+    for name, triple, signs in subset_specs:
+        if not all(s in id_to_pos for s in triple):
+            continue
+        mask = [0.0] * n
+        for s, sign in zip(triple, signs, strict=True):
+            mask[id_to_pos[s]] = float(sign)
+        held_agg, _, _ = _evaluate_outputs_on_split(
+            n10_repaired, n10_recs, n10_strengths, store, "held", device, rescale_multipliers=mask
+        )
+        audit_agg, _, _ = _evaluate_outputs_on_split(
+            n10_repaired, n10_recs, n10_strengths, store, "audit", device, rescale_multipliers=mask
+        )
+        active_held = {s: held_agg["overall"]["block_contribution_retention"][s] for s in triple}
+        active_audit = {s: audit_agg["overall"]["block_contribution_retention"][s] for s in triple}
+        in_adapter[name] = {
+            "triple": list(triple),
+            "signs": list(signs),
+            "held_ensemble_mean": held_agg["overall"]["ensemble_retention"]["mean"],
+            "held_ensemble_min": held_agg["overall"]["ensemble_retention"]["min"],
+            "held_active_min": min(v["min"] for v in active_held.values()),
+            "held_active_sliders": active_held,
+            "audit_ensemble_mean": audit_agg["overall"]["ensemble_retention"]["mean"],
+            "audit_ensemble_min": audit_agg["overall"]["ensemble_retention"]["min"],
+            "audit_active_min": min(v["min"] for v in active_audit.values()),
+            "audit_active_sliders": active_audit,
+            "hardest_range_held": held_agg.get("hardest_range"),
+        }
+
+    # 2. Standalone opposing-sign 3-slider merges (fresh v4.2 + repair on signed strengths)
+    standalone_specs = [
+        ("opposing_moonlit_negdusk_badintent", ("moonlit", "dusk", "bad-intent"), (1.0, -1.0, 1.0)),
+        (
+            "opposing_candlelit_softfloor_negstrongboss",
+            ("candlelit", "soft-floor45", "strong-boss-mix35"),
+            (1.0, 1.0, -1.0),
+        ),
+    ]
+    standalone: dict[str, Any] = {}
+    for name, triple, signs in standalone_specs:
+        if not all(s in id_to_pos for s in triple):
+            continue
+        sub_recs = [n10_recs[id_to_pos[s]] for s in triple]
+        ladder = make_budget_ladder(
+            3,
+            rank=sub_recs[0].rank,
+            hidden=sub_recs[0].branch_width,
+            particles=sub_recs[0].num_particles,
+        )
+        base = _fit_all_branches_initial(sub_recs, list(signs), branch_indices, store, ladder, device, cfg)
+        cache = {(i, o.rung_name): o for i, o in enumerate(base)}
+        refit = _make_cached_refit_fn(sub_recs, list(signs), branch_indices, store, device, cfg, cache)
+        rep, rep_report = run_worst_first_repair(base, refit, ladder=ladder, floor_target=cfg.floor_target)
+        audit_agg, _, _ = _evaluate_outputs_on_split(rep, sub_recs, list(signs), store, "audit", device)
+        standalone[name] = {
+            "triple": list(triple),
+            "signs": list(signs),
+            "held": {"overall": _aggregate_outputs(rep, sub_recs, store)["overall"]},
+            "audit": {"overall": audit_agg["overall"]},
+            "repair_steps": rep_report["repair_steps"],
+            "repaired_branches": rep_report["repaired_branches"],
+        }
+
+    tc_mins: list[float] = []
+    for v in in_adapter.values():
+        tc_mins.extend([float(v["held_active_min"]), float(v["audit_active_min"])])
+    for v in standalone.values():
+        tc_mins.extend(
+            [
+                float(v["held"]["overall"]["min_combined_branch_retention"]),
+                float(v["audit"]["overall"]["min_combined_branch_retention"]),
+            ]
+        )
+    return {
+        "min_retention": min(tc_mins) if tc_mins else 0.0,
+        "in_adapter_subsets": in_adapter,
+        "standalone_opposing_sign": standalone,
+    }
+
+
+def _run_incremental_merge_in(
+    records: Sequence[SliderRecord],
+    branch_indices: Sequence[int],
+    store: ActivationStore,
+    device: torch.device,
+    cfg: BatteryConfig,
+) -> dict[str, Any]:
+    """Compare sequential merge-in (unfolding previous CompactBranch) vs one-shot v4.2 merge."""
+    max_k = min(max(2, int(cfg.incremental_steps)), len(records))
+    seq_recs = list(records[:max_k])
+    steps_out: list[dict[str, Any]] = []
+
+    # Step k=2: seed merged state M_2 from sliders [0, 1]
+    cur_recs = seq_recs[:2]
+    cur_strengths = [1.0, 1.0]
+    lad2 = make_budget_ladder(2, rank=cur_recs[0].rank, hidden=cur_recs[0].branch_width, particles=cur_recs[0].num_particles)
+    m_cur = _fit_all_branches_initial(cur_recs, cur_strengths, branch_indices, store, lad2, device, cfg)
+    c2 = {(i, o.rung_name): o for i, o in enumerate(m_cur)}
+    r2 = _make_cached_refit_fn(cur_recs, cur_strengths, branch_indices, store, device, cfg, c2)
+    m_cur, _ = run_worst_first_repair(m_cur, r2, ladder=lad2, floor_target=cfg.floor_target)
+
+    held_2, _, _ = _evaluate_outputs_on_split(m_cur, cur_recs, cur_strengths, store, "held", device)
+    audit_2, _, _ = _evaluate_outputs_on_split(m_cur, cur_recs, cur_strengths, store, "audit", device)
+    steps_out.append(
+        {
+            "k": 2,
+            "sliders": [r.slider_id for r in cur_recs],
+            "incremental_held": held_2["overall"],
+            "oneshot_held": held_2["overall"],
+            "incremental_audit": audit_2["overall"],
+            "oneshot_audit": audit_2["overall"],
+            "held_ensemble_delta_vs_oneshot": 0.0,
+            "held_min_slider_delta_vs_oneshot": 0.0,
+            "audit_ensemble_delta_vs_oneshot": 0.0,
+        }
+    )
+
+    # Sequential steps k = 3 .. max_k
+    for k in range(3, max_k + 1):
+        new_rec = seq_recs[k - 1]
+        cur_recs = seq_recs[:k]
+        cur_strengths = [1.0] * k
+        lad_k = make_budget_ladder(k, rank=cur_recs[0].rank, hidden=cur_recs[0].branch_width, particles=cur_recs[0].num_particles)
+
+        # Incremental: unfold each branch of m_cur (k-1 blocks) + append new_rec -> fit at rung 0, then repair
+        inc_base: list[BranchMergeOutput] = []
+        inc_sources_cache: dict[int, tuple[list[AnimaRoutedBranch], list[torch.Tensor], list[float]]] = {}
+        for pos, b_idx in enumerate(branch_indices):
+            prev_out = m_cur[pos]
+            prev_branch = prev_out.merged_branch.to(device=device)
+            prev_cb = prev_out.codebook.to(device=device)
+            unfolded, unf_clouds = unfold_compact_branch_to_sources(
+                prev_branch,
+                prev_cb,
+                branch_width=new_rec.branch_width,
+                branch_name=prev_out.branch_name,
+            )
+            prev_out.merged_branch.to("cpu")
+            prev_out.codebook.to("cpu")
+            new_b = new_rec.load_branch(b_idx, device=device)
+            new_c = new_rec.particles.to(device=device, dtype=torch.float32)
+            comb_sources = [*unfolded, new_b]
+            comb_clouds = [*unf_clouds, new_c]
+            comb_strengths = [1.0] * k
+            x_tr = store.get("train", b_idx, device=device, dtype=torch.float32)
+            x_he = store.get("held", b_idx, device=device, dtype=torch.float32)
+            rung0 = lad_k.rungs[0]
+            out_k = fit_single_branch_v42(
+                comb_sources,
+                comb_clouds,
+                comb_strengths,
+                x_tr,
+                x_he,
+                rung0.budget,
+                branch_idx=b_idx,
+                branch_name=prev_out.branch_name,
+                rung_name=rung0.name,
+                exact_union=bool(rung0.exact_union),
+                anchor_weight=cfg.anchor_weight,
+                ridge=cfg.ridge,
+                tsvd_rtol=cfg.tsvd_rtol,
+                require_v42_package=cfg.require_v42_package,
+            ).to_cpu()
+            inc_base.append(out_k)
+            # Keep unfolded sources on CPU only if repair needs them
+            inc_sources_cache[pos] = (
+                [s.to("cpu") for s in comb_sources],
+                [c.to("cpu") for c in comb_clouds],
+                comb_strengths,
+            )
+            del x_tr, x_he
+        _clear_cuda(device)
+
+        def _inc_refit(pos: int, rung: Any) -> BranchMergeOutput:
+            b_idx = branch_indices[pos]
+            srcs_cpu, clds_cpu, strs = inc_sources_cache[pos]
+            srcs = [s.to(device=device) for s in srcs_cpu]
+            clds = [c.to(device=device) for c in clds_cpu]
+            x_tr = store.get("train", b_idx, device=device, dtype=torch.float32)
+            x_he = store.get("held", b_idx, device=device, dtype=torch.float32)
+            b_name = ANIMA_BRANCH_NAMES[b_idx] if b_idx < len(ANIMA_BRANCH_NAMES) else f"branch_{b_idx}"
+            out_r = fit_single_branch_v42(
+                srcs,
+                clds,
+                strs,
+                x_tr,
+                x_he,
+                rung.budget,
+                branch_idx=b_idx,
+                branch_name=b_name,
+                rung_name=rung.name,
+                exact_union=bool(rung.exact_union),
+                anchor_weight=cfg.anchor_weight,
+                ridge=cfg.ridge,
+                tsvd_rtol=cfg.tsvd_rtol,
+                require_v42_package=cfg.require_v42_package,
+            ).to_cpu()
+            del srcs, clds, x_tr, x_he
+            _clear_cuda(device)
+            return out_r
+
+        inc_rep, inc_rep_report = run_worst_first_repair(
+            inc_base, _inc_refit, ladder=lad_k, floor_target=cfg.floor_target
+        )
+        del inc_sources_cache
+
+        # One-shot reference merge of the exact same k original sliders
+        os_base = _fit_all_branches_initial(cur_recs, cur_strengths, branch_indices, store, lad_k, device, cfg)
+        os_cache = {(i, o.rung_name): o for i, o in enumerate(os_base)}
+        os_refit = _make_cached_refit_fn(cur_recs, cur_strengths, branch_indices, store, device, cfg, os_cache)
+        os_rep, os_rep_report = run_worst_first_repair(os_base, os_refit, ladder=lad_k, floor_target=cfg.floor_target)
+
+        # Evaluate BOTH against the true original k sliders on held + audit!
+        inc_held, _, _ = _evaluate_outputs_on_split(inc_rep, cur_recs, cur_strengths, store, "held", device)
+        os_held, _, _ = _evaluate_outputs_on_split(os_rep, cur_recs, cur_strengths, store, "held", device)
+        inc_audit, _, _ = _evaluate_outputs_on_split(inc_rep, cur_recs, cur_strengths, store, "audit", device)
+        os_audit, _, _ = _evaluate_outputs_on_split(os_rep, cur_recs, cur_strengths, store, "audit", device)
+
+        steps_out.append(
+            {
+                "k": k,
+                "sliders": [r.slider_id for r in cur_recs],
+                "incremental_held": inc_held["overall"],
+                "oneshot_held": os_held["overall"],
+                "incremental_audit": inc_audit["overall"],
+                "oneshot_audit": os_audit["overall"],
+                "incremental_repair_steps": inc_rep_report["repair_steps"],
+                "oneshot_repair_steps": os_rep_report["repair_steps"],
+                "held_ensemble_delta_vs_oneshot": (
+                    inc_held["overall"]["ensemble_retention"]["mean"]
+                    - os_held["overall"]["ensemble_retention"]["mean"]
+                ),
+                "held_min_slider_delta_vs_oneshot": (
+                    inc_held["overall"]["per_slider_min"] - os_held["overall"]["per_slider_min"]
+                ),
+                "audit_ensemble_delta_vs_oneshot": (
+                    inc_audit["overall"]["ensemble_retention"]["mean"]
+                    - os_audit["overall"]["ensemble_retention"]["mean"]
+                ),
+            }
+        )
+        m_cur = inc_rep
+
+    last = steps_out[-1]
+    inc_min = min(
+        float(last["incremental_held"]["min_combined_branch_retention"]),
+        float(last["incremental_audit"]["min_combined_branch_retention"]),
+    )
+    return {
+        "min_retention": inc_min,
+        "steps": steps_out,
+        "final_k": last["k"],
+        "final_held_ensemble_delta_vs_oneshot": last["held_ensemble_delta_vs_oneshot"],
+        "final_held_min_slider_delta_vs_oneshot": last["held_min_slider_delta_vs_oneshot"],
+        "final_audit_ensemble_delta_vs_oneshot": last["audit_ensemble_delta_vs_oneshot"],
+    }
+
+
+def _run_shift_scale_stress(
+    outputs: Sequence[BranchMergeOutput],
+    records: Sequence[SliderRecord],
+    strengths: Sequence[float],
+    store: ActivationStore,
+    device: torch.device,
+) -> dict[str, Any]:
+    """Stress-test activation distribution shift/scale and scalar alpha perturbation."""
+    baseline_audit, _, _ = _evaluate_outputs_on_split(outputs, records, strengths, store, "audit", device)
+    base_ens = baseline_audit["overall"]["ensemble_retention"]["mean"]
+    base_min = baseline_audit["overall"]["min_combined_branch_retention"]
+
+    act_regimes = (
+        ("scale_0.80", 0.80, 0.0),
+        ("scale_1.25", 1.25, 0.0),
+        ("shift_pos_0.25", 1.0, 0.25),
+        ("scale_1.20_shift_neg_0.20", 1.20, -0.20),
+    )
+    act_results: dict[str, Any] = {}
+    for name, sc, sh in act_regimes:
+        agg, _, _ = _evaluate_outputs_on_split(
+            outputs, records, strengths, store, "audit", device, x_scale=sc, x_shift=sh
+        )
+        act_results[name] = {
+            "x_scale": sc,
+            "x_shift": sh,
+            "overall": agg["overall"],
+            "hardest_range": agg.get("hardest_range"),
+            "ensemble_delta_vs_unperturbed_audit": agg["overall"]["ensemble_retention"]["mean"] - base_ens,
+            "min_combined_delta_vs_unperturbed_audit": agg["overall"]["min_combined_branch_retention"] - base_min,
+        }
+
+    alpha_results: dict[str, Any] = {}
+    for name, amult in (("alpha_0.90", 0.90), ("alpha_1.10", 1.10)):
+        agg, _, _ = _evaluate_outputs_on_split(
+            outputs, records, strengths, store, "audit", device, alpha_scale=amult
+        )
+        alpha_results[name] = {
+            "alpha_multiplier": amult,
+            "overall": agg["overall"],
+            "ensemble_delta_vs_unperturbed_audit": agg["overall"]["ensemble_retention"]["mean"] - base_ens,
+            "min_combined_delta_vs_unperturbed_audit": agg["overall"]["min_combined_branch_retention"] - base_min,
+        }
+
+    ss_mins = [
+        float(v["overall"]["min_combined_branch_retention"]) for v in act_results.values()
+    ] + [float(v["overall"]["min_combined_branch_retention"]) for v in alpha_results.values()]
+    return {
+        "min_branch_retention": min(ss_mins) if ss_mins else base_min,
+        "unperturbed_audit_baseline": {
+            "ensemble_mean": base_ens,
+            "min_combined_branch_retention": base_min,
+        },
+        "activation_perturbations": act_results,
+        "alpha_perturbations": alpha_results,
+    }
+
+
+def run_n10_battery_suite(
+    slider_map: Mapping[str, SliderRecord],
+    branch_indices: Sequence[int],
+    store: ActivationStore,
+    device: torch.device,
+    cfg: BatteryConfig,
+) -> tuple[dict[str, Any], list[BranchMergeOutput], list[BranchMergeOutput]]:
+    """Run the complete N=10 224-branch battery across every range (incl. 192-223)."""
+    n10_recs = [slider_map[s] for s in cfg.n10_sliders]
+    n = len(n10_recs)
+    n10_strengths = [1.0] * n
+    ladder = make_budget_ladder(
+        n,
+        rank=n10_recs[0].rank,
+        hidden=n10_recs[0].branch_width,
+        particles=n10_recs[0].num_particles,
+    )
+
+    # 1. Base v4.2 across every branch range
+    base_outputs = _fit_all_branches_initial(n10_recs, n10_strengths, branch_indices, store, ladder, device, cfg)
+    base_agg = _aggregate_outputs(base_outputs, n10_recs, store)
+
+    # 2. Worst-first repair (cap = 100%, floor_target = 0.98) with memoized refit cache
+    refit_cache: dict[tuple[int, str], BranchMergeOutput] = {(i, o.rung_name): o for i, o in enumerate(base_outputs)}
+    refit_fn = _make_cached_refit_fn(n10_recs, n10_strengths, branch_indices, store, device, cfg, refit_cache)
+    repaired_outputs, repair_report = run_worst_first_repair(
+        base_outputs,
+        refit_fn,
+        ladder=ladder,
+        floor_target=cfg.floor_target,
+        repair_cap=None,
+    )
+    repaired_agg = _aggregate_outputs(repaired_outputs, n10_recs, store)
+
+    # 3. Repair-cap sweep (instant via refit_cache!)
+    cap_sweep: list[dict[str, Any]] = []
+    n_branches = len(base_outputs)
+    for frac in cfg.repair_cap_fractions:
+        cap_count = int(round(frac * n_branches))
+        if frac <= 0.0:
+            cap_outs = list(base_outputs)
+            cap_rep = {
+                "repair_cap": 0,
+                "repaired_branches": 0,
+                "repair_steps": 0,
+                "rung_counts": {ladder.rungs[0].name: n_branches},
+            }
+        elif frac >= 1.0:
+            cap_outs = repaired_outputs
+            cap_rep = repair_report
+        else:
+            cap_outs, cap_rep = run_worst_first_repair(
+                base_outputs,
+                refit_fn,
+                ladder=ladder,
+                floor_target=cfg.floor_target,
+                repair_cap=cap_count,
+            )
+        cap_agg = _aggregate_outputs(cap_outs, n10_recs, store)
+        entry: dict[str, Any] = {
+            "cap_fraction": float(frac),
+            "cap_branches": cap_count,
+            "repaired_branches": int(cap_rep["repaired_branches"]),
+            "repair_steps": int(cap_rep["repair_steps"]),
+            "ensemble_mean": cap_agg["overall"]["ensemble_retention"]["mean"],
+            "ensemble_min": cap_agg["overall"]["ensemble_retention"]["min"],
+            "per_slider_min": cap_agg["overall"]["per_slider_min"],
+            "min_combined_branch_retention": cap_agg["overall"]["min_combined_branch_retention"],
+            "branches_below_0_98": cap_agg["overall"]["branches_below_0_98_combined"],
+            "branches_below_0_90": cap_agg["overall"]["branches_below_0_90_combined"],
+            "size_vs_single": cap_agg["overall"]["size_vs_single"],
+            "size_vs_summed_singles": cap_agg["overall"]["size_vs_summed_singles"],
+            "rung_counts": cap_rep["rung_counts"],
+        }
+        if "dusk_canary" in cap_agg["overall"]:
+            entry["dusk_canary_min"] = cap_agg["overall"]["dusk_canary"]["min"]
+            entry["dusk_canary_mean"] = cap_agg["overall"]["dusk_canary"]["mean"]
+        cap_sweep.append(entry)
+
+    # 4. Scaled FP8 storage round-trip vs Unscaled FP8 negative control (on held)
+    fp8_agg, fp8_rows, fp8_storage = _evaluate_outputs_on_split(
+        repaired_outputs, n10_recs, n10_strengths, store, "held", device, fp8_mode=cfg.fp8_mode, fp8_scaled=True
+    )
+    unscaled_fp8_agg, _, unscaled_fp8_storage = _evaluate_outputs_on_split(
+        repaired_outputs, n10_recs, n10_strengths, store, "held", device, fp8_mode=cfg.fp8_mode, fp8_scaled=False
+    )
+    fp8_delta = {
+        "ensemble_mean_delta": (
+            fp8_agg["overall"]["ensemble_retention"]["mean"] - repaired_agg["overall"]["ensemble_retention"]["mean"]
+        ),
+        "min_combined_delta": (
+            fp8_agg["overall"]["min_combined_branch_retention"] - repaired_agg["overall"]["min_combined_branch_retention"]
+        ),
+    }
+    unscaled_delta = {
+        "ensemble_mean_delta": (
+            unscaled_fp8_agg["overall"]["ensemble_retention"]["mean"]
+            - repaired_agg["overall"]["ensemble_retention"]["mean"]
+        ),
+        "min_combined_delta": (
+            unscaled_fp8_agg["overall"]["min_combined_branch_retention"]
+            - repaired_agg["overall"]["min_combined_branch_retention"]
+        ),
+    }
+
+    # 5. Audit draws on strictly unseen prompts/seeds (base, repaired, repaired+scaled_fp8)
+    audit_base, _, _ = _evaluate_outputs_on_split(base_outputs, n10_recs, n10_strengths, store, "audit", device)
+    audit_rep, audit_rep_rows, _ = _evaluate_outputs_on_split(
+        repaired_outputs, n10_recs, n10_strengths, store, "audit", device
+    )
+    audit_fp8, _, _ = _evaluate_outputs_on_split(
+        repaired_outputs, n10_recs, n10_strengths, store, "audit", device, fp8_mode=cfg.fp8_mode, fp8_scaled=True
+    )
+    audit_section = {
+        "base_v42": audit_base,
+        "repaired_v42": audit_rep,
+        "repaired_scaled_fp8": audit_fp8,
+        "held_to_audit_delta_repaired": {
+            "ensemble_mean_delta": (
+                audit_rep["overall"]["ensemble_retention"]["mean"]
+                - repaired_agg["overall"]["ensemble_retention"]["mean"]
+            ),
+            "min_combined_delta": (
+                audit_rep["overall"]["min_combined_branch_retention"]
+                - repaired_agg["overall"]["min_combined_branch_retention"]
+            ),
+        },
+    }
+
+    # 6. Triple crossings (in-adapter subsets + standalone opposing-sign 3-slider merges)
+    triple_crossings = _run_triple_crossings(
+        repaired_outputs, n10_recs, n10_strengths, branch_indices, store, device, cfg
+    )
+
+    # 7. Incremental merge-in vs one-shot merge
+    incremental = _run_incremental_merge_in(n10_recs, branch_indices, store, device, cfg)
+
+    # 8. Shift/scale & alpha perturbation stress test
+    shift_scale = _run_shift_scale_stress(repaired_outputs, n10_recs, n10_strengths, store, device)
+
+    # Compact per-branch table combining base, repaired, scaled FP8, and audit scores
+    per_branch_rows: list[dict[str, Any]] = []
+    for b_out, r_out, f_row, a_row in zip(base_outputs, repaired_outputs, fp8_rows, audit_rep_rows, strict=True):
+        row = r_out.to_branch_row(range_size=store.range_size, num_branches_total=store.num_branches)
+        row["base_worst_score"] = float(b_out.worst_score)
+        row["base_ensemble_retention"] = float(b_out.ensemble_retention)
+        row["scaled_fp8_worst_score"] = float(f_row["worst_score"])
+        row["audit_worst_score"] = float(a_row["worst_score"])
+        row["audit_ensemble_retention"] = float(a_row["ensemble_retention"])
+        per_branch_rows.append(row)
+
+    # Per-range table normalized for export_leaderboard.py
+    repaired_by_range: dict[str, int] = {}
+    for b_out, r_out in zip(base_outputs, repaired_outputs, strict=True):
+        if r_out.rung_name != b_out.rung_name:
+            lo = (r_out.branch_idx // store.range_size) * store.range_size
+            hi = min(lo + store.range_size, store.num_branches)
+            rlbl = range_label(lo, hi)
+            repaired_by_range[rlbl] = repaired_by_range.get(rlbl, 0) + 1
+
+    ranges_table: dict[str, Any] = {}
+    for rlbl, b_r in base_agg["per_range"].items():
+        r_r = repaired_agg["per_range"][rlbl]
+        ranges_table[rlbl] = {
+            "base": _flat_run_summary(b_r),
+            "repaired": {
+                **_flat_run_summary(r_r),
+                "repaired_branches": int(repaired_by_range.get(rlbl, 0)),
+            },
+        }
+
+    overall_flat = {
+        **_flat_run_summary(repaired_agg["overall"]),
+        "final_min_score": float(repaired_agg["overall"]["min_combined_branch_retention"]),
+        "initial_min_score": float(base_agg["overall"]["min_combined_branch_retention"]),
+        "repaired_branches": int(repair_report["repaired_branches"]),
+        "repair_steps": int(repair_report["repair_steps"]),
+    }
+
+    audit_section["min_branch_retention"] = float(audit_rep["overall"]["min_combined_branch_retention"])
+
+    n10_section = {
+        "sliders": [r.slider_id for r in n10_recs],
+        "overall": overall_flat,
+        "worst_first_repair": overall_flat,
+        "ranges": ranges_table,
+        "base_v42": base_agg,
+        "repaired_v42": {**repaired_agg, "repair_report": repair_report},
+        "scaled_fp8": {
+            "min_branch_retention": float(fp8_agg["overall"]["min_combined_branch_retention"]),
+            "roundtrip_delta": float(fp8_delta["min_combined_delta"]),
+            **fp8_agg,
+            "storage": fp8_storage,
+            "delta_vs_fp32": fp8_delta,
+        },
+        "unscaled_fp8": {
+            "killed_family": True,
+            "min_branch_retention": float(unscaled_fp8_agg["overall"]["min_combined_branch_retention"]),
+            "roundtrip_delta": float(unscaled_delta["min_combined_delta"]),
+        },
+        "unscaled_fp8_control": {
+            "killed_family": True,
+            "overall": unscaled_fp8_agg["overall"],
+            "hardest_range": unscaled_fp8_agg.get("hardest_range"),
+            "storage": unscaled_fp8_storage,
+            "delta_vs_fp32": unscaled_delta,
+        },
+        "triple_crossings": triple_crossings,
+        "incremental_merge_in": incremental,
+        "audit_draws": audit_section,
+        "repair_cap_sweep": cap_sweep,
+        "shift_scale": {"min_branch_retention": float(shift_scale["min_branch_retention"])},
+        "shift_scale_stress": shift_scale,
+        "per_branch": per_branch_rows,
+    }
+    return n10_section, base_outputs, repaired_outputs
+
+
+# ---------------------------------------------------------------------------
+# Suite 5: Failure-case diagnostic ranking (targets for climb iterations)
+# ---------------------------------------------------------------------------
+
+
+def build_failure_diagnostics(
+    *,
+    v42_core: Mapping[str, Any] | None,
+    n10_battery: Mapping[str, Any] | None,
+    floor_target: float,
+) -> dict[str, Any]:
+    """Automatically rank hardest branches, worst slider interactions, repair misses, & stress deltas."""
+    hardest_branches: list[dict[str, Any]] = []
+    worst_repair_misses: list[dict[str, Any]] = []
+    worst_slider_interactions: dict[str, Any] = {}
+    stress_deltas: list[dict[str, Any]] = []
+    climb_targets: list[dict[str, Any]] = []
+
+    if n10_battery is not None:
+        sliders = list(n10_battery["sliders"])
+        dusk_idx = sliders.index(CANARY_SLIDER) if CANARY_SLIDER in sliders else None
+        per_branch = list(n10_battery["per_branch"])
+
+        # Rank hardest branches by repaired worst_score (tie-break by base_worst_score)
+        ranked = sorted(per_branch, key=lambda r: (r["worst_score"], r["base_worst_score"]))
+        for r in ranked[:15]:
+            min_s_idx = min(range(len(sliders)), key=lambda j: r["block_retentions"][j])
+            item = {
+                "branch_idx": r["branch_idx"],
+                "branch_name": r["branch_name"],
+                "range": r["range"],
+                "d_in": r["d_in"],
+                "attn_kind": r["attn_kind"],
+                "rung_name": r["rung_name"],
+                "base_worst_score": r["base_worst_score"],
+                "repaired_worst_score": r["worst_score"],
+                "scaled_fp8_worst_score": r["scaled_fp8_worst_score"],
+                "audit_worst_score": r["audit_worst_score"],
+                "worst_slider": sliders[min_s_idx],
+                "worst_slider_retention": r["block_retentions"][min_s_idx],
+            }
+            if dusk_idx is not None:
+                item["dusk_retention"] = r["block_retentions"][dusk_idx]
+            hardest_branches.append(item)
+
+        # Repair misses: still below floor_target OR forced all the way to exact_union
+        for r in ranked:
+            if r["worst_score"] < floor_target or r["exact_union"]:
+                worst_repair_misses.append(
+                    {
+                        "branch_idx": r["branch_idx"],
+                        "branch_name": r["branch_name"],
+                        "range": r["range"],
+                        "rung_name": r["rung_name"],
+                        "exact_union": r["exact_union"],
+                        "base_worst_score": r["base_worst_score"],
+                        "repaired_worst_score": r["worst_score"],
+                        "gap_to_floor": max(0.0, floor_target - r["worst_score"]),
+                    }
+                )
+
+        # Worst slider interactions
+        bcr = n10_battery["repaired_v42"]["overall"]["block_contribution_retention"]
+        ranked_sliders = sorted(
+            (
+                {
+                    "slider_id": sid,
+                    "mean": bcr[sid]["mean"],
+                    "min": bcr[sid]["min"],
+                    "p05": bcr[sid]["p05"],
+                    "worst_branch_idx": bcr[sid]["worst_branch_idx"],
+                }
+                for sid in sliders
+            ),
+            key=lambda x: (x["min"], x["mean"]),
+        )
+        tc_in = n10_battery["triple_crossings"]["in_adapter_subsets"]
+        worst_tc = None
+        if tc_in:
+            k_worst = min(tc_in, key=lambda k: tc_in[k]["audit_active_min"])
+            worst_tc = {"name": k_worst, **tc_in[k_worst]}
+        worst_slider_interactions = {
+            "sliders_ranked_worst_first": ranked_sliders,
+            "dusk_canary_repaired": bcr.get(CANARY_SLIDER),
+            "dusk_canary_base": n10_battery["base_v42"]["overall"]["block_contribution_retention"].get(CANARY_SLIDER),
+            "worst_triple_crossing": worst_tc,
+        }
+
+        # Worst stress deltas
+        stress_deltas.append(
+            {
+                "stress": "n10_scaled_fp8",
+                "ensemble_delta": n10_battery["scaled_fp8"]["delta_vs_fp32"]["ensemble_mean_delta"],
+                "min_combined_delta": n10_battery["scaled_fp8"]["delta_vs_fp32"]["min_combined_delta"],
+            }
+        )
+        stress_deltas.append(
+            {
+                "stress": "n10_unscaled_fp8_control",
+                "killed_family": True,
+                "ensemble_delta": n10_battery["unscaled_fp8_control"]["delta_vs_fp32"]["ensemble_mean_delta"],
+                "min_combined_delta": n10_battery["unscaled_fp8_control"]["delta_vs_fp32"]["min_combined_delta"],
+            }
+        )
+        stress_deltas.append(
+            {
+                "stress": "n10_audit_draw_generalization",
+                "ensemble_delta": n10_battery["audit_draws"]["held_to_audit_delta_repaired"]["ensemble_mean_delta"],
+                "min_combined_delta": n10_battery["audit_draws"]["held_to_audit_delta_repaired"]["min_combined_delta"],
+            }
+        )
+        stress_deltas.append(
+            {
+                "stress": "n10_incremental_vs_oneshot",
+                "ensemble_delta": n10_battery["incremental_merge_in"]["final_held_ensemble_delta_vs_oneshot"],
+                "min_combined_delta": n10_battery["incremental_merge_in"]["final_held_min_slider_delta_vs_oneshot"],
+            }
+        )
+        for pname, pval in n10_battery["shift_scale_stress"]["activation_perturbations"].items():
+            stress_deltas.append(
+                {
+                    "stress": f"shift_scale_{pname}",
+                    "ensemble_delta": pval["ensemble_delta_vs_unperturbed_audit"],
+                    "min_combined_delta": pval["min_combined_delta_vs_unperturbed_audit"],
+                }
+            )
+        for pname, pval in n10_battery["shift_scale_stress"]["alpha_perturbations"].items():
+            stress_deltas.append(
+                {
+                    "stress": f"alpha_perturb_{pname}",
+                    "ensemble_delta": pval["ensemble_delta_vs_unperturbed_audit"],
+                    "min_combined_delta": pval["min_combined_delta_vs_unperturbed_audit"],
+                }
+            )
+
+        # Concrete climb targets for iter211+
+        if hardest_branches:
+            hb = hardest_branches[0]
+            climb_targets.append(
+                {
+                    "target": "hardest_branch_floor",
+                    "detail": (
+                        f"Branch {hb['branch_idx']} ({hb['branch_name']}, range {hb['range']}) "
+                        f"base={hb['base_worst_score']:.4f} -> repaired={hb['repaired_worst_score']:.4f} "
+                        f"(rung={hb['rung_name']}, worst_slider={hb['worst_slider']})"
+                    ),
+                    "metric_value": hb["repaired_worst_score"],
+                }
+            )
+        base_192 = n10_battery["base_v42"].get("hardest_range")
+        rep_192 = n10_battery["repaired_v42"].get("hardest_range")
+        if base_192 and rep_192:
+            climb_targets.append(
+                {
+                    "target": "hardest_range_192_223",
+                    "detail": (
+                        f"Range {HARDEST_RANGE_LABEL}: base_min={base_192['min_combined_branch_retention']:.4f}, "
+                        f"repaired_min={rep_192['min_combined_branch_retention']:.4f}, "
+                        f"size_vs_summed={rep_192['size_vs_summed_singles']:.3f}x"
+                    ),
+                    "metric_value": rep_192["min_combined_branch_retention"],
+                }
+            )
+
+    if v42_core is not None:
+        rs = v42_core["strength_rescaling"]
+        for n_key in ("n2", "n3"):
+            for r_lbl, r_val in rs[n_key].items():
+                stress_deltas.append(
+                    {
+                        "stress": f"strength_rescaling_{n_key}_{r_lbl}_audit",
+                        "ensemble_delta": r_val["audit"]["overall"]["ensemble_retention"]["mean"] - 1.0,
+                        "min_combined_delta": r_val["audit"]["overall"]["min_combined_branch_retention"] - 1.0,
+                    }
+                )
+
+    stress_deltas.sort(key=lambda d: d["min_combined_delta"])
+    return {
+        "hardest_branches_top15": hardest_branches,
+        "worst_slider_interactions": worst_slider_interactions,
+        "worst_repair_misses": worst_repair_misses[:32],
+        "worst_stress_deltas": stress_deltas,
+        "next_climb_targets": climb_targets,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Top-level runner & CLI
+# ---------------------------------------------------------------------------
+
+
+def run_battery(cfg: BatteryConfig) -> dict[str, Any]:
+    """Execute the configured real-Anima (or synthetic smoke) battery and return finite JSON dict."""
+    t0 = time.monotonic()
+    device = _resolve_device(cfg.device)
+    if device.type == "cuda" and torch.cuda.is_available():
+        torch.cuda.reset_peak_memory_stats(device)
+
+    needed_ids: list[str] = []
+    if cfg.mode in ("v42_core", "full", "smoke"):
+        for s in (*DEFAULT_N2_SLIDERS, *DEFAULT_N3_SLIDERS):
+            if s not in needed_ids:
+                needed_ids.append(s)
+    if cfg.mode in ("n10_battery", "full", "smoke"):
+        for s in cfg.n10_sliders:
+            if s not in needed_ids:
+                needed_ids.append(s)
+
+    if cfg.synthetic_activations or cfg.mode == "smoke":
+        num_branches = int(cfg.mini_branches)
+        records, store = make_synthetic_anima_bundle(
+            needed_ids,
+            num_branches=num_branches,
+            train_rows=min(cfg.train_rows, 192),
+            held_rows=min(cfg.held_rows, 96),
+            audit_rows=min(cfg.audit_rows, 96),
+            seed=cfg.synthetic_seed,
+        )
+        branch_ranges = parse_branch_ranges(
+            cfg.branch_ranges_spec,
+            num_branches=num_branches,
+            range_size=store.range_size,
+        )
+        synthetic = True
+    else:
+        cache_dir = cfg.cache_dir if cfg.cache_dir is not None else default_cache_dir()
+        records = load_slider_set(needed_ids, variant=cfg.weight_variant, cache_dir=cache_dir)
+        model_dir = cfg.model_dir if cfg.model_dir is not None else _default_model_dir(cache_dir)
+        act_dir = (
+            cfg.activation_dir
+            if cfg.activation_dir is not None
+            else cache_dir / f"activations_r{cfg.train_rows}_h{cfg.held_rows}_a{cfg.audit_rows}_{cfg.width}x{cfg.height}"
+        )
+        cap_cfg = ActivationCaptureConfig(
+            train_rows=cfg.train_rows,
+            held_rows=cfg.held_rows,
+            audit_rows=cfg.audit_rows,
+            width=cfg.width,
+            height=cfg.height,
+        )
+        manifest = collect_anima_activations(
+            model_dir=model_dir,
+            activation_dir=act_dir,
+            config=cap_cfg,
+            device=str(device),
+            cache_dir=cache_dir,
+        )
+        store = ActivationStore(
+            activation_dir=act_dir,
+            num_branches=ANIMA_NUM_BRANCHES,
+            range_size=ANIMA_RANGE_SIZE,
+            manifest=manifest,
+        )
+        branch_ranges = parse_branch_ranges(
+            cfg.branch_ranges_spec,
+            num_branches=ANIMA_NUM_BRANCHES,
+            range_size=ANIMA_RANGE_SIZE,
+        )
+        synthetic = False
+
+    slider_map = {r.slider_id: r for r in records}
+    branch_indices = expand_branch_indices(branch_ranges)
+
+    v42_core_res: dict[str, Any] | None = None
+    n10_res: dict[str, Any] | None = None
+    used_v42_pkg = False
+
+    if cfg.mode in ("v42_core", "full", "smoke"):
+        v42_core_res, n2_rep, _ = run_v42_core_suite(slider_map, branch_indices, store, device, cfg)
+        if n2_rep:
+            used_v42_pkg = bool(n2_rep[0].used_v42_package)
+        gc.collect()
+        _clear_cuda(device)
+
+    if cfg.mode in ("n10_battery", "full", "smoke"):
+        n10_res, _, n10_rep = run_n10_battery_suite(slider_map, branch_indices, store, device, cfg)
+        if n10_rep:
+            used_v42_pkg = bool(n10_rep[0].used_v42_package)
+        gc.collect()
+        _clear_cuda(device)
+
+    diagnostics = build_failure_diagnostics(
+        v42_core=v42_core_res,
+        n10_battery=n10_res,
+        floor_target=cfg.floor_target,
+    )
+
+    wall_seconds = round(time.monotonic() - t0, 3)
+    gpu_name_str = _gpu_name(device)
+    gpu_seconds = wall_seconds if device.type == "cuda" else 0.0
+    failure_case_lines = [
+        f"Branch {hb['branch_idx']} ({hb['branch_name']}, {hb['range']}): "
+        f"base={hb['base_worst_score']:.4f} -> repaired={hb['repaired_worst_score']:.4f} "
+        f"(worst_slider={hb['worst_slider']})"
+        for hb in diagnostics["hardest_branches_top15"][:5]
+    ]
+    next_hypothesis_lines = [t["detail"] for t in diagnostics["next_climb_targets"]]
+
+    result: dict[str, Any] = {
+        "schema": "iter210-v42-anima-real-v1",
+        "suite": "anima_real",
+        "iteration": "iter210",
+        "procedure": "v4.2",
+        "candidate_id": "v4.2",
+        "control_id": "naive_weight_average",
+        "method": "v4.2_anchored_ridge",
+        "hypothesis": (
+            "Procedure v4.2 (block-union + attention-mass clustering + Taylor hidden pruning + "
+            "per-source Wd SVD + target-energy-normalized anchored ridge/TSVD + scalar alpha + "
+            "worst-first repair + scaled FP8) preserves all 224 Anima branches including Dusk canary "
+            "and N=10 hardest range 192-223."
+        ),
+        "verdict": "BASELINE",
+        "mode": cfg.mode,
+        "synthetic": synthetic,
+        "used_v42_package": used_v42_pkg,
+        "wall_seconds": wall_seconds,
+        "gpu_seconds": gpu_seconds,
+        "gpu_model": gpu_name_str,
+        "provenance": {
+            "git_sha": _git_sha(_PKG_ROOT.parent.parent),
+            "device": str(device),
+            "gpu_name": gpu_name_str,
+            "torch_version": torch.__version__,
+            "wall_seconds": wall_seconds,
+            "gpu_seconds": gpu_seconds,
+            "peak_vram_mb": _peak_vram_mb(device),
+            "weight_variant": cfg.weight_variant,
+            "branch_ranges": [range_label(lo, hi) for lo, hi in branch_ranges],
+            "num_branches_evaluated": len(branch_indices),
+            "config": {
+                "floor_target": cfg.floor_target,
+                "anchor_weight": cfg.anchor_weight,
+                "ridge": cfg.ridge,
+                "tsvd_rtol": cfg.tsvd_rtol,
+                "fp8_mode": cfg.fp8_mode,
+                "incremental_steps": cfg.incremental_steps,
+                "repair_cap_fractions": list(cfg.repair_cap_fractions),
+                "train_rows": cfg.train_rows,
+                "held_rows": cfg.held_rows,
+                "audit_rows": cfg.audit_rows,
+            },
+        },
+        "sliders": {r.slider_id: r.to_manifest_dict() for r in records},
+        "activations": store.manifest,
+        "v42_core": v42_core_res,
+        "n10_battery": n10_res,
+        "failure_cases": failure_case_lines,
+        "next_hypotheses": next_hypothesis_lines,
+        "failure_diagnostics": diagnostics,
+    }
+    assert_finite_json(result)
+    return result
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        prog="merging/iter210_v42_assembled.py",
+        description="Full 224-branch real-Anima Procedure v4.2 validation & N=10 battery.",
+    )
+    p.add_argument("--mode", default="full", choices=("v42_core", "n10_battery", "full", "smoke"))
+    p.add_argument(
+        "--branch-ranges",
+        default="all",
+        help="Comma-separated inclusive branch ranges (e.g. '0-31,192-223') or 'all' (default).",
+    )
+    p.add_argument("--device", default="auto", help="Torch device ('auto', 'cuda:0', 'cpu').")
+    p.add_argument("--weight-variant", default="unit_alpha", choices=("unit_alpha", "raw"))
+    p.add_argument("--cache-dir", type=Path, default=None)
+    p.add_argument("--model-dir", type=Path, default=None)
+    p.add_argument("--activation-dir", type=Path, default=None)
+    p.add_argument("--train-rows", type=int, default=2048)
+    p.add_argument("--held-rows", type=int, default=1024)
+    p.add_argument("--audit-rows", type=int, default=1024)
+    p.add_argument("--width", type=int, default=512)
+    p.add_argument("--height", type=int, default=512)
+    p.add_argument("--synthetic-activations", action="store_true")
+    p.add_argument("--mini-branches", type=int, default=8)
+    p.add_argument("--synthetic-seed", type=int, default=210)
+    p.add_argument("--floor-target", type=float, default=0.98)
+    p.add_argument("--anchor-weight", type=float, default=1.0)
+    p.add_argument("--ridge", type=float, default=1e-3)
+    p.add_argument("--tsvd-rtol", type=float, default=1e-4)
+    p.add_argument("--fp8-mode", default="per_row", choices=("per_row", "per_tensor"))
+    p.add_argument("--incremental-steps", type=int, default=4)
+    p.add_argument("--repair-caps", default="0,0.1,0.25,0.5,1.0")
+    p.add_argument("--n10-sliders", default=",".join(DEFAULT_N10_SLIDERS))
+    p.add_argument("--require-v42-package", action="store_true")
+    p.add_argument("--out", type=Path, required=True, help="Output JSON result path.")
+    return p
+
+
+def _print_concise_summary(result: Mapping[str, Any]) -> None:
+    prov = result["provenance"]
+    print(
+        f"[iter210 v4.2] mode={result['mode']} branches={prov['num_branches_evaluated']} "
+        f"device={prov['device']} ({prov['gpu_name']}) wall={prov['wall_seconds']}s "
+        f"peak_vram={prov['peak_vram_mb']}MB v42_pkg={result['used_v42_package']}"
+    )
+    core = result.get("v42_core")
+    if core:
+        n2 = core["n2_moonlit_dusk"]
+        n2r = n2["repaired_v42"]["overall"]
+        n2nv = n2["negative_controls"]["naive_weight_average"]["overall"]
+        print(
+            f"  N=2 moonlit+dusk: ens={n2r['ensemble_retention']['mean']:.4f} "
+            f"(min={n2r['ensemble_retention']['min']:.4f}), dusk_min={n2r['dusk_canary']['min']:.4f}, "
+            f"size={n2r['size_vs_summed_singles']:.3f}x summed | "
+            f"naive_dusk_min={n2nv['dusk_canary']['min']:.4f}"
+        )
+        n3r = core["n3_moonlit_dusk_candlelit"]["repaired_v42"]["overall"]
+        print(
+            f"  N=3 +candlelit  : ens={n3r['ensemble_retention']['mean']:.4f} "
+            f"(min={n3r['ensemble_retention']['min']:.4f}), dusk_min={n3r['dusk_canary']['min']:.4f}, "
+            f"size={n3r['size_vs_summed_singles']:.3f}x summed"
+        )
+    n10 = result.get("n10_battery")
+    if n10:
+        b = n10["base_v42"]["overall"]
+        r = n10["repaired_v42"]["overall"]
+        f8 = n10["scaled_fp8"]["overall"]
+        uf8 = n10["unscaled_fp8_control"]["overall"]
+        aud = n10["audit_draws"]["repaired_v42"]["overall"]
+        print(
+            f"  N=10 base->rep  : min_comb={b['min_combined_branch_retention']:.4f} -> "
+            f"{r['min_combined_branch_retention']:.4f} (ens={r['ensemble_retention']['mean']:.4f}, "
+            f"dusk_min={r['dusk_canary']['min']:.4f}, size={r['size_vs_summed_singles']:.3f}x summed)"
+        )
+        print(
+            f"  N=10 fp8/audit  : scaled_fp8_min={f8['min_combined_branch_retention']:.4f} "
+            f"(unscaled={uf8['min_combined_branch_retention']:.4f}), "
+            f"audit_min={aud['min_combined_branch_retention']:.4f}"
+        )
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    args = build_parser().parse_args(list(argv) if argv is not None else None)
+    cap_fracs = tuple(float(tok.strip()) for tok in args.repair_caps.split(",") if tok.strip())
+    n10_ids = tuple(tok.strip() for tok in args.n10_sliders.split(",") if tok.strip())
+    cfg = BatteryConfig(
+        mode=args.mode,
+        branch_ranges_spec=args.branch_ranges,
+        device=args.device,
+        weight_variant=args.weight_variant,
+        cache_dir=args.cache_dir,
+        model_dir=args.model_dir,
+        activation_dir=args.activation_dir,
+        train_rows=args.train_rows,
+        held_rows=args.held_rows,
+        audit_rows=args.audit_rows,
+        width=args.width,
+        height=args.height,
+        synthetic_activations=args.synthetic_activations,
+        mini_branches=args.mini_branches,
+        synthetic_seed=args.synthetic_seed,
+        floor_target=args.floor_target,
+        anchor_weight=args.anchor_weight,
+        ridge=args.ridge,
+        tsvd_rtol=args.tsvd_rtol,
+        fp8_mode=args.fp8_mode,
+        incremental_steps=args.incremental_steps,
+        repair_cap_fractions=cap_fracs,
+        require_v42_package=args.require_v42_package,
+        n10_sliders=n10_ids,
+    )
+    result = run_battery(cfg)
+    atomic_write_json(args.out, result)
+    _print_concise_summary(result)
+    print(f"[iter210 v4.2] Wrote finite result JSON -> {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
