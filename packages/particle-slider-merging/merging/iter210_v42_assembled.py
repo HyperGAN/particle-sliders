@@ -24,15 +24,16 @@ Example (CPU-only smoke test):
 from __future__ import annotations
 
 import argparse
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import gc
+import importlib
 import json
 import math
 from pathlib import Path
 import subprocess
 import sys
 import time
-from typing import Any, Mapping, Sequence
+from typing import Any, Callable, Mapping, Sequence
 
 import torch
 
@@ -42,6 +43,7 @@ if str(_PKG_ROOT) not in sys.path:
 
 from merging.c15 import (  # noqa: E402
     ANIMA_BRANCH_NAMES,
+    ANIMA_BRANCH_RANGES,
     ANIMA_NUM_BRANCHES,
     ANIMA_RANGE_SIZE,
     CANARY_SLIDER,
@@ -54,6 +56,7 @@ from merging.c15 import (  # noqa: E402
     AnimaRoutedBranch,
     BranchMergeOutput,
     SliderRecord,
+    activation_shard_path,
     aggregate_branch_metrics,
     assert_finite_json,
     atomic_write_json,
@@ -138,19 +141,119 @@ def _default_model_dir(cache_dir: Path) -> Path:
 
 
 # ---------------------------------------------------------------------------
-# Configuration
+# Candidate pluggability & configuration
 # ---------------------------------------------------------------------------
+
+
+CANDIDATE_ALIASES: dict[str, str] = {
+    "v4.2": "v42",
+    "v42": "v42",
+    "iter210": "v42",
+    "iter211": "iter211",
+    "iter212": "iter212",
+    "iter213": "iter213_combined",
+    "iter213_combined": "iter213_combined",
+}
+
+CANDIDATE_DEFAULTS: dict[str, dict[str, Any]] = {
+    "v42": {
+        "iteration": "iter210",
+        "procedure": "v4.2",
+        "candidate_id": "v4.2",
+        "method": "v4.2_anchored_ridge",
+        "fit_branch_spec": None,
+        "fp8_roundtrip_spec": None,
+        "hypothesis": (
+            "Procedure v4.2 (block-union + attention-mass clustering + Taylor hidden pruning + "
+            "per-source Wd SVD + target-energy-normalized anchored ridge/TSVD + scalar alpha + "
+            "worst-first repair + scaled FP8) preserves all 224 Anima branches including Dusk canary "
+            "and N=10 hardest range 192-223."
+        ),
+        "default_verdict": "BASELINE",
+    },
+    "iter211": {
+        "iteration": "iter211",
+        "procedure": "v4.2+iter211",
+        "candidate_id": "iter211",
+        "method": "iter211_minimax_ridge_cv",
+        "fit_branch_spec": "merging.iter211_minimax_ridge_cv:fit_branch_iter211",
+        "fp8_roundtrip_spec": None,
+        "hypothesis": (
+            "Iter211 minimax per-slider target weighting + held-out ridge CV raises base N=10 branch "
+            "floor and cuts worst-first exact_union repair overhead across all 224 Anima branches."
+        ),
+        "default_verdict": "REFINE",
+    },
+    "iter212": {
+        "iteration": "iter212",
+        "procedure": "v4.2+iter212",
+        "candidate_id": "iter212",
+        "method": "iter212_fp8_refit_and_group_scale",
+        "fit_branch_spec": None,
+        "fp8_roundtrip_spec": "merging.iter212_fp8_refit_and_group_scale:roundtrip_branch_iter212",
+        "hypothesis": (
+            "Iter212 post-quantization W_u anchored-ridge refit + group-scaled FP8 closes the "
+            "scaled-FP8 drop on hardest Anima branches while staying near ~0.30x FP32 storage."
+        ),
+        "default_verdict": "REFINE",
+    },
+    "iter213_combined": {
+        "iteration": "iter213",
+        "procedure": "v4.2+iter213_combined",
+        "candidate_id": "iter213_combined",
+        "method": "iter213_combined_minimax_cv_fp8_refit",
+        "fit_branch_spec": "merging.iter211_minimax_ridge_cv:fit_branch_iter211",
+        "fp8_roundtrip_spec": "merging.iter212_fp8_refit_and_group_scale:roundtrip_branch_iter212",
+        "hypothesis": (
+            "Iter213 combines iter211 minimax ridge-CV branch fitting with iter212 post-quantization "
+            "FP8 refit + group scaling across all 224 Anima branches."
+        ),
+        "default_verdict": "REFINE",
+    },
+}
+
+
+def _import_callable(spec: str) -> Callable[..., Any]:
+    if ":" not in spec:
+        raise ValueError(f"Callable spec must be 'module.path:attr_name', got {spec!r}")
+    mod_name, attr_name = spec.split(":", 1)
+    mod = importlib.import_module(mod_name.strip())
+    fn = getattr(mod, attr_name.strip())
+    if not callable(fn):
+        raise TypeError(f"Resolved object {spec!r} is not callable")
+    return fn
+
+
+def _round_floats(obj: Any, ndigits: int = 6) -> Any:
+    """Recursively round floats to ``ndigits`` decimals to keep 224-branch JSON compact (<220 KB)."""
+    if isinstance(obj, bool) or obj is None or isinstance(obj, (int, str)):
+        return obj
+    if isinstance(obj, float):
+        return round(obj, ndigits) if math.isfinite(obj) else obj
+    if isinstance(obj, list):
+        return [_round_floats(item, ndigits) for item in obj]
+    if isinstance(obj, dict):
+        return {k: _round_floats(v, ndigits) for k, v in obj.items()}
+    return obj
 
 
 @dataclass
 class BatteryConfig:
     mode: str = "full"  # v42_core | n10_battery | full | smoke
+    candidate: str = "v42"  # v42 | iter211 | iter212 | iter213_combined
+    iteration_id: str | None = None
+    hypothesis: str | None = None
+    verdict: str | None = None
+    fit_branch_spec: str | None = None
+    fp8_roundtrip_spec: str | None = None
+    fp8_group_size: int = 32
     branch_ranges_spec: str = "all"
     device: str = "auto"
     weight_variant: str = "unit_alpha"
     cache_dir: Path | None = None
     model_dir: Path | None = None
     activation_dir: Path | None = None
+    reuse_activations_dir: Path | None = None
     train_rows: int = 2048
     held_rows: int = 1024
     audit_rows: int = 1024
@@ -167,8 +270,85 @@ class BatteryConfig:
     incremental_steps: int = 4
     repair_cap_fractions: tuple[float, ...] = (0.0, 0.10, 0.25, 0.50, 1.0)
     require_v42_package: bool = False
+    skip_killed_controls: bool = False
     full_per_branch: bool = False
     n10_sliders: tuple[str, ...] = DEFAULT_N10_SLIDERS
+    fit_branch_fn: Callable[..., Any] | None = field(default=None, repr=False)
+    fp8_roundtrip_fn: Callable[..., Any] | None = field(default=None, repr=False)
+
+
+def _resolve_candidate_hooks(
+    cfg: BatteryConfig,
+) -> tuple[Callable[..., Any] | None, Callable[..., Any] | None, dict[str, Any]]:
+    raw_cand = str(cfg.candidate or "v42").strip()
+    cand_key = CANDIDATE_ALIASES.get(raw_cand.lower(), raw_cand)
+    if cand_key not in CANDIDATE_DEFAULTS:
+        raise ValueError(
+            f"Unknown --candidate {cfg.candidate!r}; choose from {sorted(CANDIDATE_DEFAULTS)}"
+        )
+    spec = CANDIDATE_DEFAULTS[cand_key]
+    fit_spec = cfg.fit_branch_spec if cfg.fit_branch_spec is not None else spec["fit_branch_spec"]
+    fp8_spec = cfg.fp8_roundtrip_spec if cfg.fp8_roundtrip_spec is not None else spec["fp8_roundtrip_spec"]
+
+    fit_fn = cfg.fit_branch_fn if cfg.fit_branch_fn is not None else (_import_callable(fit_spec) if fit_spec else None)
+    fp8_fn = (
+        cfg.fp8_roundtrip_fn
+        if cfg.fp8_roundtrip_fn is not None
+        else (_import_callable(fp8_spec) if fp8_spec else None)
+    )
+    meta = {
+        "candidate_key": cand_key,
+        "iteration": cfg.iteration_id if cfg.iteration_id else spec["iteration"],
+        "procedure": spec["procedure"],
+        "candidate_id": spec["candidate_id"],
+        "method": spec["method"],
+        "hypothesis": cfg.hypothesis if cfg.hypothesis else spec["hypothesis"],
+        "verdict": cfg.verdict if cfg.verdict else spec["default_verdict"],
+        "fit_branch_hook": (
+            getattr(fit_fn, "__module__", "") + ":" + getattr(fit_fn, "__name__", repr(fit_fn))
+            if fit_fn is not None
+            else "default:fit_branch_v42_from_x"
+        ),
+        "fp8_roundtrip_hook": (
+            getattr(fp8_fn, "__module__", "") + ":" + getattr(fp8_fn, "__name__", repr(fp8_fn))
+            if fp8_fn is not None
+            else "default:quantize_dequantize_branch_fp8"
+        ),
+    }
+    return fit_fn, fp8_fn, meta
+
+
+def _resolve_reuse_dirs(cfg: BatteryConfig) -> tuple[Path, Path, bool]:
+    """Resolve ``(cache_dir, activation_dir, reuse_existing)`` supporting ``--reuse-activations-dir``."""
+    default_subname = f"activations_r{cfg.train_rows}_h{cfg.held_rows}_a{cfg.audit_rows}_{cfg.width}x{cfg.height}"
+    if cfg.reuse_activations_dir is None:
+        cache_dir = cfg.cache_dir if cfg.cache_dir is not None else default_cache_dir()
+        act_dir = cfg.activation_dir if cfg.activation_dir is not None else (cache_dir / default_subname)
+        return cache_dir, act_dir, False
+
+    reuse_root = cfg.reuse_activations_dir.expanduser().resolve()
+    if (reuse_root / "manifest.json").exists():
+        cache_dir = cfg.cache_dir if cfg.cache_dir is not None else reuse_root.parent
+        return cache_dir, reuse_root, True
+
+    cache_dir = cfg.cache_dir if cfg.cache_dir is not None else reuse_root
+    if cfg.activation_dir is not None:
+        return cache_dir, cfg.activation_dir, True
+
+    expected = reuse_root / default_subname
+    if (expected / "manifest.json").exists():
+        return cache_dir, expected, True
+
+    for cand_manifest in sorted(reuse_root.glob("activations_*/manifest.json")):
+        cand_dir = cand_manifest.parent
+        if all(
+            activation_shard_path(cand_dir, split, lo, hi).exists()
+            for split in ("train", "held", "audit")
+            for lo, hi in ANIMA_BRANCH_RANGES
+        ):
+            return cache_dir, cand_dir, True
+
+    return cache_dir, expected, True
 
 
 def _repaired_count(report: Mapping[str, Any]) -> int:
@@ -204,12 +384,19 @@ def _lean_overall(agg_overall: Mapping[str, Any]) -> dict[str, Any]:
     return out
 
 
-def _compact_agg(agg: Mapping[str, Any], *, keep_per_range: bool = False, lean: bool = False) -> dict[str, Any]:
+def _compact_agg(
+    agg: Mapping[str, Any],
+    *,
+    keep_per_range: bool = False,
+    lean: bool = False,
+    lean_hardest: bool | None = None,
+) -> dict[str, Any]:
     ov = _lean_overall(agg["overall"]) if lean else agg["overall"]
     hr = agg.get("hardest_range")
+    use_lean_hr = lean if lean_hardest is None else lean_hardest
     out: dict[str, Any] = {
         "overall": ov,
-        "hardest_range": (_lean_overall(hr) if (lean and isinstance(hr, Mapping)) else hr),
+        "hardest_range": (_lean_overall(hr) if (use_lean_hr and isinstance(hr, Mapping)) else hr),
     }
     if keep_per_range and "per_range" in agg:
         out["per_range"] = agg["per_range"]
@@ -219,9 +406,10 @@ def _compact_agg(agg: Mapping[str, Any], *, keep_per_range: bool = False, lean: 
 def _compact_repair_report(report: Mapping[str, Any], *, full: bool = False) -> dict[str, Any]:
     out = dict(report)
     out["repaired_branches"] = _repaired_count(report)
-    if not full and isinstance(out.get("trace"), list) and len(out["trace"]) > 32:
+    max_trace = 8
+    if not full and isinstance(out.get("trace"), list) and len(out["trace"]) > max_trace:
         out["trace_total_steps"] = len(out["trace"])
-        out["trace"] = out["trace"][:32]
+        out["trace"] = out["trace"][:max_trace]
     return out
 
 
@@ -250,6 +438,7 @@ def _fit_all_branches_initial(
     cfg: BatteryConfig,
     *,
     rung_index: int = 0,
+    fit_branch_fn: Callable[..., Any] | None = None,
 ) -> list[BranchMergeOutput]:
     """Fit all requested branches at ``ladder.rungs[rung_index]``, offloading each to CPU."""
     rung = ladder.rungs[rung_index]
@@ -287,6 +476,7 @@ def _fit_all_branches_initial(
                 ridge=cfg.ridge,
                 tsvd_rtol=cfg.tsvd_rtol,
                 require_v42_package=cfg.require_v42_package,
+                fit_branch_fn=fit_branch_fn,
             ).to_cpu()
             outputs.append(out)
             del sources, x_tr, x_he
@@ -303,6 +493,8 @@ def _make_cached_refit_fn(
     device: torch.device,
     cfg: BatteryConfig,
     cache: dict[tuple[int, str], BranchMergeOutput],
+    *,
+    fit_branch_fn: Callable[..., Any] | None = None,
 ):
     """Build a memoized ``refit_pos_fn(pos, rung)`` so repair-cap sweeps reuse exact refits."""
 
@@ -330,6 +522,7 @@ def _make_cached_refit_fn(
             ridge=cfg.ridge,
             tsvd_rtol=cfg.tsvd_rtol,
             require_v42_package=cfg.require_v42_package,
+            fit_branch_fn=fit_branch_fn,
         ).to_cpu()
         del sources, clouds, x_tr, x_he
         _clear_cuda(device)
@@ -372,11 +565,18 @@ def _evaluate_outputs_on_split(
     x_shift: float = 0.0,
     fp8_mode: str | None = None,
     fp8_scaled: bool = True,
+    fp8_roundtrip_fn: Callable[..., Any] | None = None,
+    fp8_group_size: int = 32,
+    cfg: BatteryConfig | None = None,
+    fp8_branch_cache: dict[int, tuple[Any, torch.Tensor, dict[str, Any]]] | None = None,
 ) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
     """Evaluate a list of fitted branch outputs on any split, with optional rescaling/FP8/shift-scale."""
     rows: list[dict[str, Any]] = []
     total_fp32_bytes = 0
     total_fp8_bytes = 0
+    observed_fp8_mode = fp8_mode
+    used_custom_fp8_hook = False
+    observed_group_size: int | None = None
     chunk = max(1, store.range_size)
 
     for start in range(0, len(outputs), chunk):
@@ -393,17 +593,53 @@ def _evaluate_outputs_on_split(
                 x_std = x.std(dim=0, keepdim=True).clamp_min(1e-6)
                 x = float(x_scale) * x + float(x_shift) * x_std
 
-            branch_eval = out.merged_branch.to(device=device)
-            cb_eval = out.codebook.to(device=device, dtype=torch.float32)
-            if fp8_mode is not None:
-                branch_eval, cb_eval, qmeta = quantize_dequantize_branch_fp8(
-                    branch_eval,
-                    cb_eval,
-                    scaled=fp8_scaled,
-                    mode=fp8_mode,
-                )
+            cached_hit = False
+            qmeta: dict[str, Any] | None = None
+            if fp8_mode is not None and fp8_scaled and fp8_branch_cache is not None and b_idx in fp8_branch_cache:
+                c_branch, c_cb, qmeta = fp8_branch_cache[b_idx]
+                branch_eval = c_branch.to(device=device)
+                cb_eval = c_cb.to(device=device, dtype=torch.float32)
+                cached_hit = True
+            else:
+                branch_eval = out.merged_branch.to(device=device)
+                cb_eval = out.codebook.to(device=device, dtype=torch.float32)
+                if fp8_mode is not None:
+                    if fp8_scaled and fp8_roundtrip_fn is not None:
+                        x_tr = store.get("train", b_idx, device=device, dtype=torch.float32)
+                        eff_weights = [
+                            float(s) * src.source_gain for s, src in zip(base_strengths, sources, strict=True)
+                        ]
+                        branch_eval, cb_eval, qmeta = quantize_dequantize_branch_fp8(
+                            branch_eval,
+                            cb_eval,
+                            scaled=True,
+                            mode=fp8_mode,
+                            fp8_roundtrip_fn=fp8_roundtrip_fn,
+                            sources=sources,
+                            clouds=clouds_dev,
+                            eff_weights=eff_weights,
+                            x_train=x_tr,
+                            group_size=fp8_group_size,
+                            anchor_weight=(cfg.anchor_weight if cfg is not None else 1.0),
+                            ridge=(cfg.ridge if cfg is not None else 1e-3),
+                            tsvd_rtol=(cfg.tsvd_rtol if cfg is not None else 1e-4),
+                        )
+                        del x_tr
+                    else:
+                        branch_eval, cb_eval, qmeta = quantize_dequantize_branch_fp8(
+                            branch_eval,
+                            cb_eval,
+                            scaled=fp8_scaled,
+                            mode=fp8_mode,
+                        )
+
+            if qmeta is not None:
                 total_fp32_bytes += int(qmeta["fp32_bytes"])
-                total_fp8_bytes += int(qmeta["fp8_bytes"])
+                total_fp8_bytes += int(qmeta.get("fp8_total_bytes", qmeta["fp8_bytes"]))
+                observed_fp8_mode = str(qmeta.get("mode", observed_fp8_mode))
+                used_custom_fp8_hook = used_custom_fp8_hook or bool(qmeta.get("used_custom_fp8_hook", False))
+                if qmeta.get("group_size") is not None:
+                    observed_group_size = int(qmeta["group_size"])
 
             ev = evaluate_merged_branch_on_x(
                 branch_eval,
@@ -415,6 +651,14 @@ def _evaluate_outputs_on_split(
                 rescale_multipliers=rescale_multipliers,
                 alpha_scale=alpha_scale,
             )
+
+            # Store/offload quantized branch to CPU cache when requested so audit reuses exact train-refit FP8
+            if fp8_mode is not None and fp8_scaled and fp8_branch_cache is not None and qmeta is not None:
+                branch_eval.to("cpu")
+                cb_eval_cpu = cb_eval.to("cpu")
+                if not cached_hit:
+                    fp8_branch_cache[b_idx] = (branch_eval, cb_eval_cpu, qmeta)
+
             # Offload original output back to CPU (no-op if fp8 created a clone)
             out.merged_branch.to("cpu")
             out.codebook.to("cpu")
@@ -442,13 +686,19 @@ def _evaluate_outputs_on_split(
     )
     storage_meta: dict[str, Any] = {}
     if fp8_mode is not None:
+        comp_ratio = float(total_fp8_bytes) / max(1, total_fp32_bytes)
         storage_meta = {
             "scaled": bool(fp8_scaled),
-            "mode": fp8_mode,
+            "mode": str(observed_fp8_mode),
             "total_fp32_bytes": int(total_fp32_bytes),
             "total_fp8_bytes": int(total_fp8_bytes),
-            "compression_vs_fp32": float(total_fp8_bytes) / max(1, total_fp32_bytes),
+            "fp8_total_bytes": int(total_fp8_bytes),
+            "compression_vs_fp32": comp_ratio,
+            "compression_ratio": comp_ratio,
+            "used_custom_fp8_hook": bool(used_custom_fp8_hook),
         }
+        if observed_group_size is not None:
+            storage_meta["group_size"] = int(observed_group_size)
     return agg, rows, storage_meta
 
 
@@ -605,6 +855,9 @@ def run_v42_core_suite(
     store: ActivationStore,
     device: torch.device,
     cfg: BatteryConfig,
+    *,
+    fit_branch_fn: Callable[..., Any] | None = None,
+    fp8_roundtrip_fn: Callable[..., Any] | None = None,
 ) -> tuple[dict[str, Any], list[BranchMergeOutput], list[BranchMergeOutput]]:
     """Run N=2 (moonlit+dusk), N=3 (moonlit+dusk+candlelit), negative controls, & strength rescaling."""
     print(f"[iter210] Stage v42_core: N=2 {DEFAULT_N2_SLIDERS} ({len(branch_indices)} branches)...", flush=True)
@@ -617,9 +870,13 @@ def run_v42_core_suite(
         hidden=n2_recs[0].branch_width,
         particles=n2_recs[0].num_particles,
     )
-    n2_base = _fit_all_branches_initial(n2_recs, n2_strengths, branch_indices, store, n2_ladder, device, cfg)
+    n2_base = _fit_all_branches_initial(
+        n2_recs, n2_strengths, branch_indices, store, n2_ladder, device, cfg, fit_branch_fn=fit_branch_fn
+    )
     n2_cache: dict[tuple[int, str], BranchMergeOutput] = {(i, o.rung_name): o for i, o in enumerate(n2_base)}
-    n2_refit_fn = _make_cached_refit_fn(n2_recs, n2_strengths, branch_indices, store, device, cfg, n2_cache)
+    n2_refit_fn = _make_cached_refit_fn(
+        n2_recs, n2_strengths, branch_indices, store, device, cfg, n2_cache, fit_branch_fn=fit_branch_fn
+    )
     n2_repaired, n2_repair_report = run_worst_first_repair(
         n2_base,
         n2_refit_fn,
@@ -629,32 +886,49 @@ def run_v42_core_suite(
     n2_rep_agg = _aggregate_outputs(n2_repaired, n2_recs, store)
     n2_audit_agg, _, _ = _evaluate_outputs_on_split(n2_repaired, n2_recs, n2_strengths, store, "audit", device)
     n2_fp8_agg, _, n2_fp8_storage = _evaluate_outputs_on_split(
-        n2_repaired, n2_recs, n2_strengths, store, "held", device, fp8_mode=cfg.fp8_mode, fp8_scaled=True
+        n2_repaired,
+        n2_recs,
+        n2_strengths,
+        store,
+        "held",
+        device,
+        fp8_mode=cfg.fp8_mode,
+        fp8_scaled=True,
+        fp8_roundtrip_fn=fp8_roundtrip_fn,
+        fp8_group_size=cfg.fp8_group_size,
+        cfg=cfg,
     )
-    n2_unscaled_fp8_agg, _, _ = _evaluate_outputs_on_split(
-        n2_repaired, n2_recs, n2_strengths, store, "held", device, fp8_mode=cfg.fp8_mode, fp8_scaled=False
-    )
-    n2_controls = _run_negative_controls(
-        n2_recs, n2_strengths, branch_indices, store, n2_ladder.rungs[0].budget, device
-    )
+    if cfg.skip_killed_controls:
+        n2_unscaled_entry: dict[str, Any] = {"killed_family": True, "skipped": True}
+        n2_controls: dict[str, Any] = {}
+        n2_controls_flat: dict[str, Any] = {}
+    else:
+        n2_unscaled_fp8_agg, _, _ = _evaluate_outputs_on_split(
+            n2_repaired, n2_recs, n2_strengths, store, "held", device, fp8_mode=cfg.fp8_mode, fp8_scaled=False
+        )
+        n2_unscaled_entry = {"killed_family": True, "overall": _lean_overall(n2_unscaled_fp8_agg["overall"])}
+        n2_controls = _run_negative_controls(
+            n2_recs, n2_strengths, branch_indices, store, n2_ladder.rungs[0].budget, device
+        )
+        n2_nv_ov = n2_controls["naive_weight_average"]["overall"]
+        n2_mr_ov = n2_controls["global_mirage_refit"]["overall"]
+        n2_controls_flat = {
+            "naive_avg": _flat_run_summary(n2_nv_ov),
+            "mirage": _flat_run_summary(n2_mr_ov),
+        }
 
-    n2_nv_ov = n2_controls["naive_weight_average"]["overall"]
-    n2_mr_ov = n2_controls["global_mirage_refit"]["overall"]
     n2_base_agg = _aggregate_outputs(n2_base, n2_recs, store)
     n2_section = {
         "sliders": list(DEFAULT_N2_SLIDERS),
         "v42": _flat_run_summary(n2_rep_agg["overall"]),
-        "controls": {
-            "naive_avg": _flat_run_summary(n2_nv_ov),
-            "mirage": _flat_run_summary(n2_mr_ov),
-        },
+        "controls": n2_controls_flat,
         "base_v42": _compact_agg(n2_base_agg, keep_per_range=cfg.full_per_branch, lean=not cfg.full_per_branch),
         "repaired_v42": {
             **_compact_agg(n2_rep_agg, keep_per_range=cfg.full_per_branch),
             "repair_report": _compact_repair_report(n2_repair_report, full=cfg.full_per_branch),
         },
         "scaled_fp8": {"overall": _lean_overall(n2_fp8_agg["overall"]), "storage": n2_fp8_storage},
-        "unscaled_fp8_control": {"killed_family": True, "overall": _lean_overall(n2_unscaled_fp8_agg["overall"])},
+        "unscaled_fp8_control": n2_unscaled_entry,
         "audit_draws": _compact_agg(n2_audit_agg, lean=not cfg.full_per_branch),
         "negative_controls": n2_controls,
     }
@@ -669,9 +943,13 @@ def run_v42_core_suite(
         hidden=n3_recs[0].branch_width,
         particles=n3_recs[0].num_particles,
     )
-    n3_base = _fit_all_branches_initial(n3_recs, n3_strengths, branch_indices, store, n3_ladder, device, cfg)
+    n3_base = _fit_all_branches_initial(
+        n3_recs, n3_strengths, branch_indices, store, n3_ladder, device, cfg, fit_branch_fn=fit_branch_fn
+    )
     n3_cache: dict[tuple[int, str], BranchMergeOutput] = {(i, o.rung_name): o for i, o in enumerate(n3_base)}
-    n3_refit_fn = _make_cached_refit_fn(n3_recs, n3_strengths, branch_indices, store, device, cfg, n3_cache)
+    n3_refit_fn = _make_cached_refit_fn(
+        n3_recs, n3_strengths, branch_indices, store, device, cfg, n3_cache, fit_branch_fn=fit_branch_fn
+    )
     n3_repaired, n3_repair_report = run_worst_first_repair(
         n3_base,
         n3_refit_fn,
@@ -681,7 +959,17 @@ def run_v42_core_suite(
     n3_rep_agg = _aggregate_outputs(n3_repaired, n3_recs, store)
     n3_audit_agg, _, _ = _evaluate_outputs_on_split(n3_repaired, n3_recs, n3_strengths, store, "audit", device)
     n3_fp8_agg, _, n3_fp8_storage = _evaluate_outputs_on_split(
-        n3_repaired, n3_recs, n3_strengths, store, "held", device, fp8_mode=cfg.fp8_mode, fp8_scaled=True
+        n3_repaired,
+        n3_recs,
+        n3_strengths,
+        store,
+        "held",
+        device,
+        fp8_mode=cfg.fp8_mode,
+        fp8_scaled=True,
+        fp8_roundtrip_fn=fp8_roundtrip_fn,
+        fp8_group_size=cfg.fp8_group_size,
+        cfg=cfg,
     )
 
     n3_base_agg = _aggregate_outputs(n3_base, n3_recs, store)
@@ -767,6 +1055,8 @@ def _run_triple_crossings(
     store: ActivationStore,
     device: torch.device,
     cfg: BatteryConfig,
+    *,
+    fit_branch_fn: Callable[..., Any] | None = None,
 ) -> dict[str, Any]:
     """Test 3-slider active subsets inside the N=10 adapter + standalone opposing-sign 3-merges."""
     id_to_pos = {r.slider_id: i for i, r in enumerate(n10_recs)}
@@ -793,6 +1083,7 @@ def _run_triple_crossings(
         )
         active_held = {s: held_agg["overall"]["block_contribution_retention"][s] for s in triple}
         active_audit = {s: audit_agg["overall"]["block_contribution_retention"][s] for s in triple}
+        hr_held = held_agg.get("hardest_range")
         in_adapter[name] = {
             "triple": list(triple),
             "signs": list(signs),
@@ -804,7 +1095,11 @@ def _run_triple_crossings(
             "audit_ensemble_min": audit_agg["overall"]["ensemble_retention"]["min"],
             "audit_active_min": min(v["min"] for v in active_audit.values()),
             "audit_active_sliders": active_audit,
-            "hardest_range_held": held_agg.get("hardest_range"),
+            "hardest_range_held": (
+                _lean_overall(hr_held)
+                if (not cfg.full_per_branch and isinstance(hr_held, Mapping))
+                else hr_held
+            ),
         }
 
     # 2. Standalone opposing-sign 3-slider merges (fresh v4.2 + repair on signed strengths)
@@ -827,9 +1122,13 @@ def _run_triple_crossings(
             hidden=sub_recs[0].branch_width,
             particles=sub_recs[0].num_particles,
         )
-        base = _fit_all_branches_initial(sub_recs, list(signs), branch_indices, store, ladder, device, cfg)
+        base = _fit_all_branches_initial(
+            sub_recs, list(signs), branch_indices, store, ladder, device, cfg, fit_branch_fn=fit_branch_fn
+        )
         cache = {(i, o.rung_name): o for i, o in enumerate(base)}
-        refit = _make_cached_refit_fn(sub_recs, list(signs), branch_indices, store, device, cfg, cache)
+        refit = _make_cached_refit_fn(
+            sub_recs, list(signs), branch_indices, store, device, cfg, cache, fit_branch_fn=fit_branch_fn
+        )
         rep, rep_report = run_worst_first_repair(base, refit, ladder=ladder, floor_target=cfg.floor_target)
         audit_agg, _, _ = _evaluate_outputs_on_split(rep, sub_recs, list(signs), store, "audit", device)
         standalone[name] = {
@@ -864,6 +1163,8 @@ def _run_incremental_merge_in(
     store: ActivationStore,
     device: torch.device,
     cfg: BatteryConfig,
+    *,
+    fit_branch_fn: Callable[..., Any] | None = None,
 ) -> dict[str, Any]:
     """Compare sequential merge-in (unfolding previous CompactBranch) vs one-shot v4.2 merge."""
     max_k = min(max(2, int(cfg.incremental_steps)), len(records))
@@ -874,9 +1175,13 @@ def _run_incremental_merge_in(
     cur_recs = seq_recs[:2]
     cur_strengths = [1.0, 1.0]
     lad2 = make_budget_ladder(2, rank=cur_recs[0].rank, hidden=cur_recs[0].branch_width, particles=cur_recs[0].num_particles)
-    m_cur = _fit_all_branches_initial(cur_recs, cur_strengths, branch_indices, store, lad2, device, cfg)
+    m_cur = _fit_all_branches_initial(
+        cur_recs, cur_strengths, branch_indices, store, lad2, device, cfg, fit_branch_fn=fit_branch_fn
+    )
     c2 = {(i, o.rung_name): o for i, o in enumerate(m_cur)}
-    r2 = _make_cached_refit_fn(cur_recs, cur_strengths, branch_indices, store, device, cfg, c2)
+    r2 = _make_cached_refit_fn(
+        cur_recs, cur_strengths, branch_indices, store, device, cfg, c2, fit_branch_fn=fit_branch_fn
+    )
     m_cur, _ = run_worst_first_repair(m_cur, r2, ladder=lad2, floor_target=cfg.floor_target)
 
     held_2, _, _ = _evaluate_outputs_on_split(m_cur, cur_recs, cur_strengths, store, "held", device)
@@ -940,6 +1245,7 @@ def _run_incremental_merge_in(
                 ridge=cfg.ridge,
                 tsvd_rtol=cfg.tsvd_rtol,
                 require_v42_package=cfg.require_v42_package,
+                fit_branch_fn=fit_branch_fn,
             ).to_cpu()
             inc_base.append(out_k)
             # Keep unfolded sources on CPU only if repair needs them
@@ -974,6 +1280,7 @@ def _run_incremental_merge_in(
                 ridge=cfg.ridge,
                 tsvd_rtol=cfg.tsvd_rtol,
                 require_v42_package=cfg.require_v42_package,
+                fit_branch_fn=fit_branch_fn,
             ).to_cpu()
             del srcs, clds, x_tr, x_he
             _clear_cuda(device)
@@ -985,9 +1292,13 @@ def _run_incremental_merge_in(
         del inc_sources_cache
 
         # One-shot reference merge of the exact same k original sliders
-        os_base = _fit_all_branches_initial(cur_recs, cur_strengths, branch_indices, store, lad_k, device, cfg)
+        os_base = _fit_all_branches_initial(
+            cur_recs, cur_strengths, branch_indices, store, lad_k, device, cfg, fit_branch_fn=fit_branch_fn
+        )
         os_cache = {(i, o.rung_name): o for i, o in enumerate(os_base)}
-        os_refit = _make_cached_refit_fn(cur_recs, cur_strengths, branch_indices, store, device, cfg, os_cache)
+        os_refit = _make_cached_refit_fn(
+            cur_recs, cur_strengths, branch_indices, store, device, cfg, os_cache, fit_branch_fn=fit_branch_fn
+        )
         os_rep, os_rep_report = run_worst_first_repair(os_base, os_refit, ladder=lad_k, floor_target=cfg.floor_target)
 
         # Evaluate BOTH against the true original k sliders on held + audit!
@@ -1101,6 +1412,9 @@ def run_n10_battery_suite(
     store: ActivationStore,
     device: torch.device,
     cfg: BatteryConfig,
+    *,
+    fit_branch_fn: Callable[..., Any] | None = None,
+    fp8_roundtrip_fn: Callable[..., Any] | None = None,
 ) -> tuple[dict[str, Any], list[BranchMergeOutput], list[BranchMergeOutput]]:
     """Run the complete N=10 224-branch battery across every range (incl. 192-223)."""
     n10_recs = [slider_map[s] for s in cfg.n10_sliders]
@@ -1114,8 +1428,10 @@ def run_n10_battery_suite(
     )
 
     # 1. Base v4.2 across every branch range
-    print(f"[iter210] Stage n10_battery: base v4.2 ({n} sliders x {len(branch_indices)} branches)...", flush=True)
-    base_outputs = _fit_all_branches_initial(n10_recs, n10_strengths, branch_indices, store, ladder, device, cfg)
+    print(f"[iter210] Stage n10_battery: base {cfg.candidate} ({n} sliders x {len(branch_indices)} branches)...", flush=True)
+    base_outputs = _fit_all_branches_initial(
+        n10_recs, n10_strengths, branch_indices, store, ladder, device, cfg, fit_branch_fn=fit_branch_fn
+    )
     base_agg = _aggregate_outputs(base_outputs, n10_recs, store)
 
     # 2. Worst-first repair (cap = 100%, floor_target = 0.98) with memoized refit cache
@@ -1125,7 +1441,9 @@ def run_n10_battery_suite(
         flush=True,
     )
     refit_cache: dict[tuple[int, str], BranchMergeOutput] = {(i, o.rung_name): o for i, o in enumerate(base_outputs)}
-    refit_fn = _make_cached_refit_fn(n10_recs, n10_strengths, branch_indices, store, device, cfg, refit_cache)
+    refit_fn = _make_cached_refit_fn(
+        n10_recs, n10_strengths, branch_indices, store, device, cfg, refit_cache, fit_branch_fn=fit_branch_fn
+    )
     repaired_outputs, repair_report = run_worst_first_repair(
         base_outputs,
         refit_fn,
@@ -1188,11 +1506,20 @@ def run_n10_battery_suite(
         cap_sweep.append(entry)
 
     # 4. Scaled FP8 storage round-trip vs Unscaled FP8 negative control (on held)
+    n10_fp8_cache: dict[int, tuple[Any, torch.Tensor, dict[str, Any]]] = {}
     fp8_agg, fp8_rows, fp8_storage = _evaluate_outputs_on_split(
-        repaired_outputs, n10_recs, n10_strengths, store, "held", device, fp8_mode=cfg.fp8_mode, fp8_scaled=True
-    )
-    unscaled_fp8_agg, _, unscaled_fp8_storage = _evaluate_outputs_on_split(
-        repaired_outputs, n10_recs, n10_strengths, store, "held", device, fp8_mode=cfg.fp8_mode, fp8_scaled=False
+        repaired_outputs,
+        n10_recs,
+        n10_strengths,
+        store,
+        "held",
+        device,
+        fp8_mode=cfg.fp8_mode,
+        fp8_scaled=True,
+        fp8_roundtrip_fn=fp8_roundtrip_fn,
+        fp8_group_size=cfg.fp8_group_size,
+        cfg=cfg,
+        fp8_branch_cache=n10_fp8_cache,
     )
     fp8_delta = {
         "ensemble_mean_delta": (
@@ -1202,16 +1529,34 @@ def run_n10_battery_suite(
             fp8_agg["overall"]["min_combined_branch_retention"] - repaired_agg["overall"]["min_combined_branch_retention"]
         ),
     }
-    unscaled_delta = {
-        "ensemble_mean_delta": (
-            unscaled_fp8_agg["overall"]["ensemble_retention"]["mean"]
-            - repaired_agg["overall"]["ensemble_retention"]["mean"]
-        ),
-        "min_combined_delta": (
-            unscaled_fp8_agg["overall"]["min_combined_branch_retention"]
-            - repaired_agg["overall"]["min_combined_branch_retention"]
-        ),
-    }
+    if cfg.skip_killed_controls:
+        unscaled_fp8_entry: dict[str, Any] = {"killed_family": True, "skipped": True}
+        unscaled_fp8_control_entry: dict[str, Any] = {"killed_family": True, "skipped": True}
+    else:
+        unscaled_fp8_agg, _, unscaled_fp8_storage = _evaluate_outputs_on_split(
+            repaired_outputs, n10_recs, n10_strengths, store, "held", device, fp8_mode=cfg.fp8_mode, fp8_scaled=False
+        )
+        unscaled_delta = {
+            "ensemble_mean_delta": (
+                unscaled_fp8_agg["overall"]["ensemble_retention"]["mean"]
+                - repaired_agg["overall"]["ensemble_retention"]["mean"]
+            ),
+            "min_combined_delta": (
+                unscaled_fp8_agg["overall"]["min_combined_branch_retention"]
+                - repaired_agg["overall"]["min_combined_branch_retention"]
+            ),
+        }
+        unscaled_fp8_entry = {
+            "killed_family": True,
+            "min_branch_retention": float(unscaled_fp8_agg["overall"]["min_combined_branch_retention"]),
+            "roundtrip_delta": float(unscaled_delta["min_combined_delta"]),
+        }
+        unscaled_fp8_control_entry = {
+            "killed_family": True,
+            **_compact_agg(unscaled_fp8_agg, lean=not cfg.full_per_branch),
+            "storage": unscaled_fp8_storage,
+            "delta_vs_fp32": unscaled_delta,
+        }
 
     # 5. Audit draws on strictly unseen prompts/seeds (base, repaired, repaired+scaled_fp8)
     audit_base, _, _ = _evaluate_outputs_on_split(base_outputs, n10_recs, n10_strengths, store, "audit", device)
@@ -1219,8 +1564,20 @@ def run_n10_battery_suite(
         repaired_outputs, n10_recs, n10_strengths, store, "audit", device
     )
     audit_fp8, _, _ = _evaluate_outputs_on_split(
-        repaired_outputs, n10_recs, n10_strengths, store, "audit", device, fp8_mode=cfg.fp8_mode, fp8_scaled=True
+        repaired_outputs,
+        n10_recs,
+        n10_strengths,
+        store,
+        "audit",
+        device,
+        fp8_mode=cfg.fp8_mode,
+        fp8_scaled=True,
+        fp8_roundtrip_fn=fp8_roundtrip_fn,
+        fp8_group_size=cfg.fp8_group_size,
+        cfg=cfg,
+        fp8_branch_cache=n10_fp8_cache,
     )
+    n10_fp8_cache.clear()
     audit_section = {
         "min_branch_retention": float(audit_rep["overall"]["min_combined_branch_retention"]),
         "base_v42": _compact_agg(audit_base, keep_per_range=cfg.full_per_branch, lean=not cfg.full_per_branch),
@@ -1240,11 +1597,20 @@ def run_n10_battery_suite(
 
     # 6. Triple crossings (in-adapter subsets + standalone opposing-sign 3-slider merges)
     triple_crossings = _run_triple_crossings(
-        repaired_outputs, n10_recs, n10_strengths, branch_indices, store, device, cfg
+        repaired_outputs,
+        n10_recs,
+        n10_strengths,
+        branch_indices,
+        store,
+        device,
+        cfg,
+        fit_branch_fn=fit_branch_fn,
     )
 
     # 7. Incremental merge-in vs one-shot merge
-    incremental = _run_incremental_merge_in(n10_recs, branch_indices, store, device, cfg)
+    incremental = _run_incremental_merge_in(
+        n10_recs, branch_indices, store, device, cfg, fit_branch_fn=fit_branch_fn
+    )
 
     # 8. Shift/scale & alpha perturbation stress test
     shift_scale = _run_shift_scale_stress(repaired_outputs, n10_recs, n10_strengths, store, device)
@@ -1302,29 +1668,30 @@ def run_n10_battery_suite(
         "overall": overall_flat,
         "worst_first_repair": overall_flat,
         "ranges": ranges_table,
-        "base_v42": _compact_agg(base_agg, keep_per_range=cfg.full_per_branch),
+        "base_v42": _compact_agg(
+            base_agg,
+            keep_per_range=cfg.full_per_branch,
+            lean_hardest=not cfg.full_per_branch,
+        ),
         "repaired_v42": {
-            **_compact_agg(repaired_agg, keep_per_range=cfg.full_per_branch),
+            **_compact_agg(
+                repaired_agg,
+                keep_per_range=cfg.full_per_branch,
+                lean_hardest=not cfg.full_per_branch,
+            ),
             "repair_report": _compact_repair_report(repair_report, full=cfg.full_per_branch),
         },
         "scaled_fp8": {
             "min_branch_retention": float(fp8_agg["overall"]["min_combined_branch_retention"]),
             "roundtrip_delta": float(fp8_delta["min_combined_delta"]),
+            "fp8_total_bytes": int(fp8_storage["fp8_total_bytes"]),
+            "compression_ratio": float(fp8_storage["compression_ratio"]),
             **_compact_agg(fp8_agg, keep_per_range=cfg.full_per_branch, lean=not cfg.full_per_branch),
             "storage": fp8_storage,
             "delta_vs_fp32": fp8_delta,
         },
-        "unscaled_fp8": {
-            "killed_family": True,
-            "min_branch_retention": float(unscaled_fp8_agg["overall"]["min_combined_branch_retention"]),
-            "roundtrip_delta": float(unscaled_delta["min_combined_delta"]),
-        },
-        "unscaled_fp8_control": {
-            "killed_family": True,
-            **_compact_agg(unscaled_fp8_agg, lean=not cfg.full_per_branch),
-            "storage": unscaled_fp8_storage,
-            "delta_vs_fp32": unscaled_delta,
-        },
+        "unscaled_fp8": unscaled_fp8_entry,
+        "unscaled_fp8_control": unscaled_fp8_control_entry,
         "triple_crossings": triple_crossings,
         "incremental_merge_in": incremental,
         "audit_draws": audit_section,
@@ -1440,14 +1807,16 @@ def build_failure_diagnostics(
                 "min_combined_delta": n10_battery["scaled_fp8"]["delta_vs_fp32"]["min_combined_delta"],
             }
         )
-        stress_deltas.append(
-            {
-                "stress": "n10_unscaled_fp8_control",
-                "killed_family": True,
-                "ensemble_delta": n10_battery["unscaled_fp8_control"]["delta_vs_fp32"]["ensemble_mean_delta"],
-                "min_combined_delta": n10_battery["unscaled_fp8_control"]["delta_vs_fp32"]["min_combined_delta"],
-            }
-        )
+        unscaled_ctrl = n10_battery.get("unscaled_fp8_control", {})
+        if isinstance(unscaled_ctrl, Mapping) and "delta_vs_fp32" in unscaled_ctrl:
+            stress_deltas.append(
+                {
+                    "stress": "n10_unscaled_fp8_control",
+                    "killed_family": True,
+                    "ensemble_delta": unscaled_ctrl["delta_vs_fp32"]["ensemble_mean_delta"],
+                    "min_combined_delta": unscaled_ctrl["delta_vs_fp32"]["min_combined_delta"],
+                }
+            )
         stress_deltas.append(
             {
                 "stress": "n10_audit_draw_generalization",
@@ -1538,11 +1907,13 @@ def build_failure_diagnostics(
 def run_battery(cfg: BatteryConfig) -> dict[str, Any]:
     """Execute the configured real-Anima (or synthetic smoke) battery and return finite JSON dict."""
     t0 = time.monotonic()
+    fit_branch_fn, fp8_roundtrip_fn, cand_meta = _resolve_candidate_hooks(cfg)
     device = _resolve_device(cfg.device)
     _init_cuda_peak_stats(device)
     print(
-        f"[iter210] Starting battery mode={cfg.mode} device={device} ({_gpu_name(device)}) "
-        f"synthetic={cfg.synthetic_activations}",
+        f"[iter210] Starting battery candidate={cand_meta['candidate_id']} ({cand_meta['iteration']}) "
+        f"mode={cfg.mode} device={device} ({_gpu_name(device)}) "
+        f"synthetic={cfg.synthetic_activations} skip_killed_controls={cfg.skip_killed_controls}",
         flush=True,
     )
 
@@ -1573,14 +1944,9 @@ def run_battery(cfg: BatteryConfig) -> dict[str, Any]:
         )
         synthetic = True
     else:
-        cache_dir = cfg.cache_dir if cfg.cache_dir is not None else default_cache_dir()
+        cache_dir, act_dir, reuse_existing = _resolve_reuse_dirs(cfg)
         records = load_slider_set(needed_ids, variant=cfg.weight_variant, cache_dir=cache_dir)
         model_dir = cfg.model_dir if cfg.model_dir is not None else _default_model_dir(cache_dir)
-        act_dir = (
-            cfg.activation_dir
-            if cfg.activation_dir is not None
-            else cache_dir / f"activations_r{cfg.train_rows}_h{cfg.held_rows}_a{cfg.audit_rows}_{cfg.width}x{cfg.height}"
-        )
         cap_cfg = ActivationCaptureConfig(
             train_rows=cfg.train_rows,
             held_rows=cfg.held_rows,
@@ -1594,6 +1960,7 @@ def run_battery(cfg: BatteryConfig) -> dict[str, Any]:
             config=cap_cfg,
             device=str(device),
             cache_dir=cache_dir,
+            reuse_existing=reuse_existing,
         )
         store = ActivationStore(
             activation_dir=act_dir,
@@ -1616,14 +1983,30 @@ def run_battery(cfg: BatteryConfig) -> dict[str, Any]:
     used_v42_pkg = False
 
     if cfg.mode in ("v42_core", "full", "smoke"):
-        v42_core_res, n2_rep, _ = run_v42_core_suite(slider_map, branch_indices, store, device, cfg)
+        v42_core_res, n2_rep, _ = run_v42_core_suite(
+            slider_map,
+            branch_indices,
+            store,
+            device,
+            cfg,
+            fit_branch_fn=fit_branch_fn,
+            fp8_roundtrip_fn=fp8_roundtrip_fn,
+        )
         if n2_rep:
             used_v42_pkg = bool(n2_rep[0].used_v42_package)
         gc.collect()
         _clear_cuda(device)
 
     if cfg.mode in ("n10_battery", "full", "smoke"):
-        n10_res, _, n10_rep = run_n10_battery_suite(slider_map, branch_indices, store, device, cfg)
+        n10_res, _, n10_rep = run_n10_battery_suite(
+            slider_map,
+            branch_indices,
+            store,
+            device,
+            cfg,
+            fit_branch_fn=fit_branch_fn,
+            fp8_roundtrip_fn=fp8_roundtrip_fn,
+        )
         if n10_rep:
             used_v42_pkg = bool(n10_rep[0].used_v42_package)
         gc.collect()
@@ -1665,18 +2048,13 @@ def run_battery(cfg: BatteryConfig) -> dict[str, Any]:
     result: dict[str, Any] = {
         "schema": "iter210-v42-anima-real-v1",
         "suite": "anima_real",
-        "iteration": "iter210",
-        "procedure": "v4.2",
-        "candidate_id": "v4.2",
+        "iteration": cand_meta["iteration"],
+        "procedure": cand_meta["procedure"],
+        "candidate_id": cand_meta["candidate_id"],
         "control_id": "naive_weight_average",
-        "method": "v4.2_anchored_ridge",
-        "hypothesis": (
-            "Procedure v4.2 (block-union + attention-mass clustering + Taylor hidden pruning + "
-            "per-source Wd SVD + target-energy-normalized anchored ridge/TSVD + scalar alpha + "
-            "worst-first repair + scaled FP8) preserves all 224 Anima branches including Dusk canary "
-            "and N=10 hardest range 192-223."
-        ),
-        "verdict": "BASELINE",
+        "method": cand_meta["method"],
+        "hypothesis": cand_meta["hypothesis"],
+        "verdict": cand_meta["verdict"],
         "mode": cfg.mode,
         "synthetic": synthetic,
         "used_v42_package": used_v42_pkg,
@@ -1691,6 +2069,11 @@ def run_battery(cfg: BatteryConfig) -> dict[str, Any]:
             "wall_seconds": wall_seconds,
             "gpu_seconds": gpu_seconds,
             "peak_vram_mb": _peak_vram_mb(device),
+            "candidate": cand_meta["candidate_key"],
+            "fit_branch_hook": cand_meta["fit_branch_hook"],
+            "fp8_roundtrip_hook": cand_meta["fp8_roundtrip_hook"],
+            "skip_killed_controls": bool(cfg.skip_killed_controls),
+            "reuse_activations_dir": str(cfg.reuse_activations_dir) if cfg.reuse_activations_dir is not None else None,
             "weight_variant": cfg.weight_variant,
             "branch_ranges": [range_label(lo, hi) for lo, hi in branch_ranges],
             "num_branches_evaluated": len(branch_indices),
@@ -1700,6 +2083,7 @@ def run_battery(cfg: BatteryConfig) -> dict[str, Any]:
                 "ridge": cfg.ridge,
                 "tsvd_rtol": cfg.tsvd_rtol,
                 "fp8_mode": cfg.fp8_mode,
+                "fp8_group_size": int(cfg.fp8_group_size),
                 "incremental_steps": cfg.incremental_steps,
                 "repair_cap_fractions": list(cfg.repair_cap_fractions),
                 "train_rows": cfg.train_rows,
@@ -1715,6 +2099,8 @@ def run_battery(cfg: BatteryConfig) -> dict[str, Any]:
         "next_hypotheses": next_hypothesis_lines,
         "failure_diagnostics": diagnostics,
     }
+    if not cfg.full_per_branch:
+        result = _round_floats(result, ndigits=6)
     assert_finite_json(result)
     return result
 
@@ -1722,9 +2108,34 @@ def run_battery(cfg: BatteryConfig) -> dict[str, Any]:
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="merging/iter210_v42_assembled.py",
-        description="Full 224-branch real-Anima Procedure v4.2 validation & N=10 battery.",
+        description="Full 224-branch real-Anima Procedure v4.2 validation & pluggable climb battery.",
     )
     p.add_argument("--mode", default="full", choices=("v42_core", "n10_battery", "full", "smoke"))
+    p.add_argument(
+        "--candidate",
+        default="v42",
+        choices=("v42", "v4.2", "iter210", "iter211", "iter212", "iter213", "iter213_combined"),
+        help="Merge candidate to evaluate ('v42' default; or climb candidates iter211/iter212/iter213_combined).",
+    )
+    p.add_argument("--iteration-id", default=None, help="Override JSON 'iteration' label (e.g. iter211).")
+    p.add_argument("--hypothesis", default=None, help="Override JSON 'hypothesis' description.")
+    p.add_argument(
+        "--verdict",
+        default=None,
+        choices=("BASELINE", "REFINE", "KEEP", "KILL", "PASS", "FAIL"),
+        help="Optional explicit verdict label in emitted JSON.",
+    )
+    p.add_argument(
+        "--fit-branch-spec",
+        default=None,
+        help="Optional 'module.path:callable' override for per-branch fitting.",
+    )
+    p.add_argument(
+        "--fp8-roundtrip-spec",
+        default=None,
+        help="Optional 'module.path:callable' override for scaled FP8 roundtrip.",
+    )
+    p.add_argument("--fp8-group-size", type=int, default=32, help="Group size for custom group-scaled FP8 hooks.")
     p.add_argument(
         "--branch-ranges",
         default="all",
@@ -1735,6 +2146,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--cache-dir", type=Path, default=None)
     p.add_argument("--model-dir", type=Path, default=None)
     p.add_argument("--activation-dir", type=Path, default=None)
+    p.add_argument(
+        "--reuse-activations-dir",
+        type=Path,
+        default=None,
+        help="Cache root or activations dir to reuse across sequential candidate runs without recapturing.",
+    )
     p.add_argument("--train-rows", type=int, default=2048)
     p.add_argument("--held-rows", type=int, default=1024)
     p.add_argument("--audit-rows", type=int, default=1024)
@@ -1753,6 +2170,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--n10-sliders", default=",".join(DEFAULT_N10_SLIDERS))
     p.add_argument("--require-v42-package", action="store_true")
     p.add_argument(
+        "--skip-killed-controls",
+        action="store_true",
+        help="Skip re-running already-established killed controls (naive/mirage/plain_ls/unscaled_fp8).",
+    )
+    p.add_argument(
         "--full-per-branch",
         action="store_true",
         help="Include verbose per-range slider breakdowns, full repair traces, and per-branch slider arrays.",
@@ -1764,20 +2186,21 @@ def build_parser() -> argparse.ArgumentParser:
 def _print_concise_summary(result: Mapping[str, Any]) -> None:
     prov = result["provenance"]
     print(
-        f"[iter210 v4.2] mode={result['mode']} branches={prov['num_branches_evaluated']} "
-        f"device={prov['device']} ({prov['gpu_name']}) wall={prov['wall_seconds']}s "
-        f"peak_vram={prov['peak_vram_mb']}MB v42_pkg={result['used_v42_package']}"
+        f"[{result['iteration']} {result['candidate_id']}] mode={result['mode']} "
+        f"branches={prov['num_branches_evaluated']} device={prov['device']} ({prov['gpu_name']}) "
+        f"wall={prov['wall_seconds']}s peak_vram={prov['peak_vram_mb']}MB v42_pkg={result['used_v42_package']}"
     )
     core = result.get("v42_core")
     if core:
         n2 = core["n2_moonlit_dusk"]
         n2r = n2["repaired_v42"]["overall"]
-        n2nv = n2["negative_controls"]["naive_weight_average"]["overall"]
+        n2nv = n2.get("negative_controls", {}).get("naive_weight_average", {}).get("overall")
+        naive_str = f"{n2nv['dusk_canary']['min']:.4f}" if isinstance(n2nv, Mapping) and "dusk_canary" in n2nv else "skipped"
         print(
             f"  N=2 moonlit+dusk: ens={n2r['ensemble_retention']['mean']:.4f} "
             f"(min={n2r['ensemble_retention']['min']:.4f}), dusk_min={n2r['dusk_canary']['min']:.4f}, "
             f"size={n2r['size_vs_summed_singles']:.3f}x summed | "
-            f"naive_dusk_min={n2nv['dusk_canary']['min']:.4f}"
+            f"naive_dusk_min={naive_str}"
         )
         n3r = core["n3_moonlit_dusk_candlelit"]["repaired_v42"]["overall"]
         print(
@@ -1790,7 +2213,9 @@ def _print_concise_summary(result: Mapping[str, Any]) -> None:
         b = n10["base_v42"]["overall"]
         r = n10["repaired_v42"]["overall"]
         f8 = n10["scaled_fp8"]["overall"]
-        uf8 = n10["unscaled_fp8_control"]["overall"]
+        f8_st = n10["scaled_fp8"].get("storage", {})
+        uf8 = n10.get("unscaled_fp8_control", {}).get("overall")
+        uf8_str = f"{uf8['min_combined_branch_retention']:.4f}" if isinstance(uf8, Mapping) else "skipped"
         aud = n10["audit_draws"]["repaired_v42"]["overall"]
         print(
             f"  N=10 base->rep  : min_comb={b['min_combined_branch_retention']:.4f} -> "
@@ -1799,7 +2224,7 @@ def _print_concise_summary(result: Mapping[str, Any]) -> None:
         )
         print(
             f"  N=10 fp8/audit  : scaled_fp8_min={f8['min_combined_branch_retention']:.4f} "
-            f"(unscaled={uf8['min_combined_branch_retention']:.4f}), "
+            f"(comp={f8_st.get('compression_ratio', 0.0):.3f}x, unscaled={uf8_str}), "
             f"audit_min={aud['min_combined_branch_retention']:.4f}"
         )
 
@@ -1810,12 +2235,20 @@ def main(argv: Sequence[str] | None = None) -> int:
     n10_ids = tuple(tok.strip() for tok in args.n10_sliders.split(",") if tok.strip())
     cfg = BatteryConfig(
         mode=args.mode,
+        candidate=args.candidate,
+        iteration_id=args.iteration_id,
+        hypothesis=args.hypothesis,
+        verdict=args.verdict,
+        fit_branch_spec=args.fit_branch_spec,
+        fp8_roundtrip_spec=args.fp8_roundtrip_spec,
+        fp8_group_size=args.fp8_group_size,
         branch_ranges_spec=args.branch_ranges,
         device=args.device,
         weight_variant=args.weight_variant,
         cache_dir=args.cache_dir,
         model_dir=args.model_dir,
         activation_dir=args.activation_dir,
+        reuse_activations_dir=args.reuse_activations_dir,
         train_rows=args.train_rows,
         held_rows=args.held_rows,
         audit_rows=args.audit_rows,
@@ -1832,13 +2265,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         incremental_steps=args.incremental_steps,
         repair_cap_fractions=cap_fracs,
         require_v42_package=args.require_v42_package,
+        skip_killed_controls=args.skip_killed_controls,
         full_per_branch=args.full_per_branch,
         n10_sliders=n10_ids,
     )
     result = run_battery(cfg)
     atomic_write_json(args.out, result)
     _print_concise_summary(result)
-    print(f"[iter210 v4.2] Wrote finite result JSON -> {args.out}")
+    print(f"[{result['iteration']} {result['candidate_id']}] Wrote finite result JSON -> {args.out}")
     return 0
 
 

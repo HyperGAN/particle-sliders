@@ -1207,6 +1207,7 @@ def collect_anima_activations(
     cache_dir: str | Path | None = None,
     active_adapters: Sequence[tuple[SliderRecord, float]] = (),
     force: bool = False,
+    reuse_existing: bool = False,
 ) -> dict[str, Any]:
     """Capture (or reuse) sharded FP16 224-branch Anima activations for train/held/audit splits."""
     act_dir = Path(activation_dir).expanduser().resolve()
@@ -1215,13 +1216,21 @@ def collect_anima_activations(
 
     if not force and manifest_path.exists():
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        if manifest.get("config_fingerprint") == expected_fp:
+        fp_ok = reuse_existing or (manifest.get("config_fingerprint") == expected_fp)
+        if fp_ok:
             all_present = all(
                 activation_shard_path(act_dir, split, lo, hi).exists()
                 for split in ("train", "held", "audit")
                 for lo, hi in ANIMA_BRANCH_RANGES
             )
             if all_present:
+                manifest["manifest_sha256"] = file_sha256(manifest_path)
+                manifest["reused"] = True
+                print(
+                    f"[c15] Reusing cached 224-branch activations at {act_dir} "
+                    f"(fingerprint={manifest.get('config_fingerprint')}, sha={manifest['manifest_sha256'][:12]})",
+                    flush=True,
+                )
                 return manifest
 
     try:
@@ -1302,6 +1311,8 @@ def collect_anima_activations(
         "shards": shards_meta,
     }
     atomic_write_json(manifest_path, manifest)
+    manifest["manifest_sha256"] = file_sha256(manifest_path)
+    manifest["reused"] = False
     return manifest
 
 
@@ -1978,11 +1989,46 @@ def fit_single_branch_v42(
     ridge: float = 1e-3,
     tsvd_rtol: float = 1e-4,
     require_v42_package: bool = False,
+    fit_branch_fn: Callable[..., Any] | None = None,
 ) -> BranchMergeOutput:
-    """Fit one branch with Procedure v4.2 (calls ``particle_slider_merging.v42`` when installed)."""
+    """Fit one branch with Procedure v4.2 or a pluggable climb callable (e.g. ``fit_branch_iter211``)."""
     eff_weights = [float(s) * src.source_gain for s, src in zip(strengths, sources, strict=True)]
     single_params = sources[0].param_count()
     summed_params = sum(src.param_count() for src in sources)
+
+    if fit_branch_fn is not None:
+        cfg = None
+        if _has_v42_package():
+            from particle_slider_merging import v42  # type: ignore[import-not-found]
+
+            cfg = v42.V42Config(
+                anchor_weight=anchor_weight,
+                ridge=ridge,
+                tsvd_rtol=tsvd_rtol,
+            )
+        res = fit_branch_fn(
+            list(sources),
+            x_train,
+            x_held,
+            clouds=list(clouds),
+            weights=eff_weights,
+            codebook=codebook,
+            budget=budget,
+            config=cfg,
+            rung_name=rung_name,
+            exact_union=exact_union,
+        )
+        if isinstance(res, BranchMergeOutput):
+            res.branch_idx = branch_idx
+            res.branch_name = branch_name
+            return res
+        return _wrap_branch_fit_result(
+            res,
+            branch_idx=branch_idx,
+            branch_name=branch_name,
+            single_params=single_params,
+            summed_singles_params=summed_params,
+        )
 
     if _has_v42_package():
         from particle_slider_merging import v42  # type: ignore[import-not-found]
@@ -2221,10 +2267,103 @@ def quantize_dequantize_branch_fp8(
     *,
     scaled: bool = True,
     mode: str = "per_row",
+    fp8_roundtrip_fn: Callable[..., Any] | None = None,
+    sources: Sequence[AnimaRoutedBranch] | None = None,
+    clouds: Sequence[torch.Tensor] | None = None,
+    eff_weights: Sequence[float] | None = None,
+    x_train: torch.Tensor | None = None,
+    group_size: int = 32,
+    anchor_weight: float = 1.0,
+    ridge: float = 1e-3,
+    tsvd_rtol: float = 1e-4,
 ) -> tuple[CompactBranch, torch.Tensor, dict[str, Any]]:
-    """Round-trip a merged branch + codebook through scaled FP8 (or unscaled FP8 control)."""
+    """Round-trip a merged branch + codebook through scaled FP8 (or custom climb hook / unscaled control)."""
     raw_state = {k: v.detach().clone() for k, v in branch.state_dict().items()}
     cb_state = {"codebook": codebook.detach().clone()}
+
+    # Pluggable scaled-FP8 climb hook (e.g. iter212 roundtrip_branch_iter212); never used for unscaled control
+    if scaled and fp8_roundtrip_fn is not None:
+        if sources is None or clouds is None or eff_weights is None or x_train is None:
+            raise ValueError(
+                "Custom fp8_roundtrip_fn requires sources, clouds, eff_weights, and x_train"
+            )
+        cfg = None
+        if _has_v42_package():
+            from particle_slider_merging import v42  # type: ignore[import-not-found]
+
+            cfg = v42.V42Config(
+                anchor_weight=anchor_weight,
+                ridge=ridge,
+                tsvd_rtol=tsvd_rtol,
+            )
+        rebuilt, hook_meta = fp8_roundtrip_fn(
+            branch,
+            list(sources),
+            x_train,
+            clouds=list(clouds),
+            weights=list(eff_weights),
+            codebook=codebook,
+            config=cfg,
+            group_size=int(group_size),
+        )
+        meta_dict = dict(hook_meta) if isinstance(hook_meta, Mapping) else {}
+        cb_out = meta_dict.pop("codebook", None)
+        if cb_out is None:
+            attached = getattr(rebuilt, "_codebook", None)
+            cb_out = attached.detach().clone() if torch.is_tensor(attached) else codebook.detach().clone()
+        cb_out = cb_out.to(device=codebook.device, dtype=codebook.dtype)
+
+        default_fp32 = sum(t.numel() * 4 for t in raw_state.values()) + codebook.numel() * 4
+        fp32_bytes = int(
+            meta_dict.get("fp32_bytes")
+            or meta_dict.get("fp32_total_bytes")
+            or meta_dict.get("raw_fp32_bytes")
+            or meta_dict.get("total_fp32_bytes")
+            or default_fp32
+        )
+        fp8_bytes = None
+        for key in ("fp8_total_bytes", "compressed_bytes", "fp8_bytes", "total_fp8_bytes", "quantized_bytes"):
+            val = meta_dict.get(key)
+            if isinstance(val, (int, float)) and val > 0:
+                fp8_bytes = int(val)
+                break
+        if fp8_bytes is None:
+            stats = meta_dict.get("stats")
+            if isinstance(stats, Mapping):
+                for key in ("compressed_bytes", "fp8_total_bytes", "fp8_bytes"):
+                    val = stats.get(key)
+                    if isinstance(val, (int, float)) and val > 0:
+                        fp8_bytes = int(val)
+                        break
+            elif stats is not None:
+                for attr in ("compressed_bytes", "fp8_total_bytes", "fp8_bytes"):
+                    val = getattr(stats, attr, None)
+                    if isinstance(val, (int, float)) and val > 0:
+                        fp8_bytes = int(val)
+                        break
+        if fp8_bytes is None:
+            fp8_bytes = sum(t.numel() for t in raw_state.values()) + codebook.numel()
+        comp_ratio = meta_dict.get("compression_ratio")
+        if not isinstance(comp_ratio, (int, float)) or not math.isfinite(float(comp_ratio)) or float(comp_ratio) <= 0.0:
+            comp_ratio = float(fp8_bytes) / max(1, fp32_bytes)
+        else:
+            comp_ratio = float(comp_ratio)
+        return (
+            rebuilt.to(device=codebook.device).requires_grad_(False).eval(),
+            cb_out,
+            {
+                "scaled": True,
+                "mode": str(meta_dict.get("mode", f"group_{group_size}")),
+                "group_size": int(meta_dict.get("group_size", group_size)),
+                "fp32_bytes": int(fp32_bytes),
+                "fp8_bytes": int(fp8_bytes),
+                "fp8_total_bytes": int(fp8_bytes),
+                "compression_vs_fp32": comp_ratio,
+                "compression_ratio": comp_ratio,
+                "used_v42_package": True,
+                "used_custom_fp8_hook": True,
+            },
+        )
 
     if _has_fp8_package():
         from particle_slider_merging import fp8 as fp8_mod  # type: ignore[import-not-found]
@@ -2249,6 +2388,7 @@ def quantize_dequantize_branch_fp8(
         c_fp32, c_fp8 = _payload_byte_counts(cb_payload, cb_state)
         fp32_bytes = b_fp32 + c_fp32
         fp8_bytes = b_fp8 + c_fp8
+        comp_ratio = float(fp8_bytes) / max(1, fp32_bytes)
         return (
             rebuilt.requires_grad_(False).eval(),
             cb_out,
@@ -2257,8 +2397,11 @@ def quantize_dequantize_branch_fp8(
                 "mode": effective_mode,
                 "fp32_bytes": int(fp32_bytes),
                 "fp8_bytes": int(fp8_bytes),
-                "compression_vs_fp32": float(fp8_bytes) / max(1, fp32_bytes),
+                "fp8_total_bytes": int(fp8_bytes),
+                "compression_vs_fp32": comp_ratio,
+                "compression_ratio": comp_ratio,
                 "used_v42_package": True,
+                "used_custom_fp8_hook": False,
             },
         )
 
@@ -2299,8 +2442,11 @@ def quantize_dequantize_branch_fp8(
             "mode": mode,
             "fp32_bytes": int(fp32_bytes),
             "fp8_bytes": int(fp8_bytes),
+            "fp8_total_bytes": int(fp8_bytes),
             "compression_vs_fp32": float(fp8_bytes) / max(1, fp32_bytes),
+            "compression_ratio": float(fp8_bytes) / max(1, fp32_bytes),
             "used_v42_package": False,
+            "used_custom_fp8_hook": False,
         },
     )
 

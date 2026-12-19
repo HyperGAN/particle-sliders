@@ -597,3 +597,253 @@ def test_cuda_memory_helpers_safe_when_uninitialized(monkeypatch):
     assert events[-1] == "empty_cache"
 
 
+def test_pluggable_candidate_hooks_and_cli_smoke(tmp_path: Path, monkeypatch):
+    """Verify custom fit_branch_fn, fp8_roundtrip_fn, --candidate, and --skip-killed-controls on CPU."""
+    import types
+
+    fit_calls: list[dict[str, object]] = []
+    fp8_calls: list[dict[str, object]] = []
+
+    def _custom_fit_branch(
+        sources,
+        x_train,
+        x_held=None,
+        *,
+        clouds,
+        weights=None,
+        codebook=None,
+        budget,
+        config=None,
+        rung_name="iter211",
+        exact_union=False,
+    ):
+        fit_calls.append(
+            {
+                "n_sources": len(sources),
+                "train_rows": int(x_train.shape[0]),
+                "held_rows": int(x_held.shape[0]) if x_held is not None else 0,
+                "rung_name": rung_name,
+                "exact_union": bool(exact_union),
+            }
+        )
+        # Delegate to c15's default v4.2 fitter so outputs are genuine valid CompactBranches
+        if c15._has_v42_package():
+            from particle_slider_merging import v42  # type: ignore[import-not-found]
+
+            return v42.fit_branch_v42_from_x(
+                sources,
+                x_train,
+                x_held,
+                clouds=clouds,
+                weights=weights,
+                codebook=codebook,
+                budget=budget,
+                config=config,
+                rung_name=rung_name,
+                exact_union=exact_union,
+            )
+        br, cb, alpha, ens, brets = c15._shim_fit_branch_v42(
+            sources,
+            clouds,
+            weights,
+            x_train,
+            x_held if x_held is not None else x_train,
+            budget,
+            codebook=codebook,
+            exact_union=exact_union,
+        )
+        return types.SimpleNamespace(
+            branch=br,
+            codebook=cb,
+            budget=budget,
+            alpha=float(alpha),
+            ensemble_retention=float(ens),
+            block_retentions=[float(v) for v in brets],
+            min_block_retention=float(min(brets)),
+            worst_score=float(min(ens, min(brets))),
+            param_count=c15._compact_branch_param_count(br),
+            rung_name=rung_name,
+            exact_union=bool(exact_union),
+        )
+
+    def _custom_fp8_roundtrip(
+        branch,
+        sources,
+        x_train,
+        *,
+        clouds,
+        weights,
+        codebook=None,
+        config=None,
+        group_size=32,
+    ):
+        fp8_calls.append(
+            {
+                "n_sources": len(sources),
+                "train_rows": int(x_train.shape[0]),
+                "group_size": int(group_size),
+                "has_codebook": codebook is not None,
+            }
+        )
+        rebuilt, cb_out, base_meta = c15.quantize_dequantize_branch_fp8(
+            branch, codebook, scaled=True, mode="per_row"
+        )
+        fp32_b = int(base_meta["fp32_bytes"])
+        # Distinct synthetic group-scaled FP8 byte count to verify exact propagation
+        fp8_b = max(1, int(round(fp32_b * 0.28125)))
+        return rebuilt, {
+            "codebook": cb_out,
+            "mode": f"group_{group_size}_refit",
+            "group_size": int(group_size),
+            "fp32_bytes": fp32_b,
+            "fp8_total_bytes": fp8_b,
+            "compression_ratio": float(fp8_b) / float(fp32_b),
+        }
+
+    # 1. Programmatic hook check (with killed controls ENABLED so we prove unscaled_fp8 does NOT call custom hook)
+    cfg = iter210_v42_assembled.BatteryConfig(
+        mode="smoke",
+        candidate="v42",
+        iteration_id="iter213_prog",
+        hypothesis="Programmatic custom fit + fp8 hook smoke test.",
+        synthetic_activations=True,
+        mini_branches=2,
+        train_rows=64,
+        held_rows=32,
+        audit_rows=32,
+        device="cpu",
+        incremental_steps=3,
+        repair_cap_fractions=(0.0, 1.0),
+        fp8_group_size=16,
+        skip_killed_controls=False,
+        fit_branch_fn=_custom_fit_branch,
+        fp8_roundtrip_fn=_custom_fp8_roundtrip,
+    )
+    res_prog = iter210_v42_assembled.run_battery(cfg)
+    c15.assert_finite_json(res_prog)
+    assert res_prog["iteration"] == "iter213_prog"
+    assert res_prog["hypothesis"] == "Programmatic custom fit + fp8 hook smoke test."
+    assert len(fit_calls) > 0
+    assert any(c["n_sources"] == 10 for c in fit_calls)
+    assert all(c["train_rows"] == 64 for c in fit_calls)
+    # Scaled FP8 hook called once per branch for N=2 (2), N=3 (2), and N=10 (2, cached for audit!) = 6 calls total
+    # (NOT called for N=2 unscaled_fp8 or N=10 unscaled_fp8!)
+    assert len(fp8_calls) == 6, f"Expected 6 scaled-FP8 hook calls (2+2+2 cached), got {len(fp8_calls)}"
+    assert all(c["train_rows"] == 64 and c["group_size"] == 16 and c["has_codebook"] for c in fp8_calls)
+    n10_fp8 = res_prog["n10_battery"]["scaled_fp8"]
+    assert n10_fp8["fp8_total_bytes"] == n10_fp8["storage"]["fp8_total_bytes"] > 0
+    assert abs(n10_fp8["compression_ratio"] - 0.28125) < 0.01
+    assert n10_fp8["storage"]["used_custom_fp8_hook"] is True
+    assert n10_fp8["storage"]["group_size"] == 16
+    assert res_prog["n10_battery"]["unscaled_fp8_control"]["storage"]["used_custom_fp8_hook"] is False
+
+    # 2. Dynamic CLI --candidate iter213_combined + --skip-killed-controls check via stubbed climb modules
+    fit_calls.clear()
+    fp8_calls.clear()
+    mod211 = types.ModuleType("merging.iter211_minimax_ridge_cv")
+    mod211.fit_branch_iter211 = _custom_fit_branch
+    mod212 = types.ModuleType("merging.iter212_fp8_refit_and_group_scale")
+    mod212.roundtrip_branch_iter212 = _custom_fp8_roundtrip
+    monkeypatch.setitem(sys.modules, "merging.iter211_minimax_ridge_cv", mod211)
+    monkeypatch.setitem(sys.modules, "merging.iter212_fp8_refit_and_group_scale", mod212)
+
+    out_cli = tmp_path / "iter213_combined_smoke.json"
+    rc = iter210_v42_assembled.main(
+        [
+            "--mode",
+            "smoke",
+            "--candidate",
+            "iter213_combined",
+            "--iteration-id",
+            "iter213",
+            "--hypothesis",
+            "Combined minimax ridge CV + group-scaled FP8 refit.",
+            "--fp8-group-size",
+            "32",
+            "--skip-killed-controls",
+            "--synthetic-activations",
+            "--mini-branches",
+            "2",
+            "--train-rows",
+            "64",
+            "--held-rows",
+            "32",
+            "--audit-rows",
+            "32",
+            "--device",
+            "cpu",
+            "--incremental-steps",
+            "3",
+            "--repair-caps",
+            "0,1.0",
+            "--out",
+            str(out_cli),
+        ]
+    )
+    assert rc == 0
+    assert out_cli.exists()
+    data = json.loads(out_cli.read_text(encoding="utf-8"))
+    c15.assert_finite_json(data)
+    assert data["iteration"] == "iter213"
+    assert data["candidate_id"] == "iter213_combined"
+    assert data["method"] == "iter213_combined_minimax_cv_fp8_refit"
+    assert data["hypothesis"] == "Combined minimax ridge CV + group-scaled FP8 refit."
+    assert data["provenance"]["skip_killed_controls"] is True
+    assert data["v42_core"]["n2_moonlit_dusk"]["negative_controls"] == {}
+    assert data["v42_core"]["n2_moonlit_dusk"]["unscaled_fp8_control"]["skipped"] is True
+    assert data["n10_battery"]["unscaled_fp8"]["skipped"] is True
+    assert data["n10_battery"]["unscaled_fp8_control"]["skipped"] is True
+    assert len(fit_calls) > 0
+    assert len(fp8_calls) == 6
+    assert data["n10_battery"]["scaled_fp8"]["storage"]["group_size"] == 32
+    assert data["n10_battery"]["scaled_fp8"]["storage"]["used_custom_fp8_hook"] is True
+
+
+def test_reuse_activations_dir_reuses_shards_without_diffusers(tmp_path: Path):
+    """Verify --reuse-activations-dir resolves & reuses cached 21-shard activations without recapturing."""
+    cache_root = tmp_path / "anima-merge"
+    act_dir = cache_root / "activations_r16_h8_a8_512x512"
+    act_dir.mkdir(parents=True)
+
+    for split in ("train", "held", "audit"):
+        for lo, hi in c15.ANIMA_BRANCH_RANGES:
+            shard_path = c15.activation_shard_path(act_dir, split, lo, hi)
+            torch.save({lo: torch.zeros(2, 4, dtype=torch.float16)}, shard_path)
+
+    manifest_in = {
+        "schema": "anima-activations-v1",
+        "config_fingerprint": "cached_fp_abc123",
+        "num_branches": 224,
+        "range_size": 32,
+        "splits": {"train": {"rows": 16}, "held": {"rows": 8}, "audit": {"rows": 8}},
+    }
+    c15.atomic_write_json(act_dir / "manifest.json", manifest_in)
+
+    # Both cache root and direct activations subdir must resolve cleanly
+    cfg_root = iter210_v42_assembled.BatteryConfig(reuse_activations_dir=cache_root)
+    c_dir, a_dir, reuse_flag = iter210_v42_assembled._resolve_reuse_dirs(cfg_root)
+    assert reuse_flag is True
+    assert c_dir == cache_root.resolve()
+    assert a_dir == act_dir.resolve()
+
+    cfg_sub = iter210_v42_assembled.BatteryConfig(reuse_activations_dir=act_dir)
+    c_dir2, a_dir2, reuse_flag2 = iter210_v42_assembled._resolve_reuse_dirs(cfg_sub)
+    assert reuse_flag2 is True
+    assert c_dir2 == cache_root.resolve()
+    assert a_dir2 == act_dir.resolve()
+
+    # Calling collect_anima_activations with reuse_existing=True must reuse even with a mismatched config fingerprint
+    manifest_out = c15.collect_anima_activations(
+        model_dir=tmp_path / "nonexistent_model",
+        activation_dir=a_dir,
+        config=c15.ActivationCaptureConfig(train_rows=2048, held_rows=1024, audit_rows=1024),
+        device="cpu",
+        cache_dir=c_dir,
+        reuse_existing=True,
+    )
+    assert manifest_out["reused"] is True
+    assert manifest_out["config_fingerprint"] == "cached_fp_abc123"
+    assert len(manifest_out["manifest_sha256"]) == 64
+
+
+
