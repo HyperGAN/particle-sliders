@@ -43,6 +43,82 @@ def test_teaching_and_strength_measure_the_full_reply(tmp_path):
     score.assert_not_called()
 
 
+def test_truncated_teaching_candidates_cannot_be_scored_or_selected():
+    from unittest.mock import Mock
+
+    capped = dict(text="Partial", tokens=[1] * 4096, finish_reason="length")
+    plain = dict(text="Plain", tokens=[2], finish_reason="stop")
+    good = dict(text="Strong", tokens=[3], finish_reason="stop")
+    fallback = dict(text="Useful", tokens=[4], finish_reason="stop")
+    host = SimpleNamespace(skip_capped_candidates=True, encode=Mock(), reply=Mock(
+        side_effect=[plain, capped, good, fallback, capped]
+    ))
+    judge = SimpleNamespace(measure=Mock(side_effect=lambda p, r: {
+        "effect": {"Plain": 0, "Strong": .95, "Useful": .8}[r["text"]], "broken": 0,
+    }))
+    options = [
+        {"positive": "overrun", "explicit": "overrun"},
+        {"positive": "best", "explicit": "longer"},
+        {"positive": "next", "explicit": "next"},
+    ]
+    scene = flow.qualify_scene(host, judge, "A prompt", options, lambda _: None)
+    first, second, _ = scene["candidates"]
+    assert first["reply"] == second["explicit_reply"] == capped
+    assert first["score"] is second["explicit_score"] is None
+    assert "token limit" in first["reason"] and "token limit" in second["reason"]
+    assert scene["qualified"] and scene["selected_candidate"] == 2
+    assert flow.qualified_pair(scene)["positive"] == fallback
+    assert judge.measure.call_count == 3 and not flow.has_unmeasured_reply(scene, host)
+    second["score"] = None
+    assert flow.has_unmeasured_reply(scene, host)  # A missing reading on a complete reply is retryable.
+
+
+def test_truncated_plain_reply_skips_the_context_without_relaxing_admission():
+    from unittest.mock import Mock
+
+    capped = dict(text="Partial", tokens=[1], finish_reason="length")
+    host = SimpleNamespace(skip_capped_candidates=True, encode=Mock(), reply=Mock(return_value=capped))
+    judge = SimpleNamespace(measure=Mock())
+    row = flow.qualify_scene(host, judge, "A prompt", [{"positive": "cue"}], lambda _: None)
+    assert not row["qualified"] and row["neutral"] == capped and not row["candidates"]
+    assert not flow.measured_context(row) and not flow.has_unmeasured_reply(row, host)
+    judge.measure.assert_not_called()
+
+
+def test_baseline_replaces_a_truncated_control_with_a_complete_reserve(tmp_path):
+    from unittest.mock import Mock
+
+    capped = dict(text="Partial", tokens=[1], finish_reason="length")
+    complete = dict(text="Answer", tokens=[2], finish_reason="stop")
+    score = dict(effect=0, broken=0)
+    host = SimpleNamespace(skip_capped_candidates=True, reply=Mock(side_effect=[capped, complete]))
+    judge = SimpleNamespace(measure=Mock(return_value=score))
+    for _ in range(2):
+        assert flow.baseline_panel(host, judge, ["first"], ["spare"], evidence=tmp_path) == (
+            ["spare"], [(complete, score)]
+        )
+    judge.measure.assert_called_once_with("spare", complete)
+    assert host.reply.call_count == 2
+    saved = flow.read_json(tmp_path / "0.json")
+    assert saved["reply"] == capped and saved["score"] is None
+    flow.write_json(tmp_path / "0.json", dict(saved, score=score))
+    with pytest.raises(ValueError, match="token limit"):
+        flow.panel_reply(host, judge, "first", tmp_path / "0.json")
+
+
+def test_capped_candidates_require_an_explicit_opt_in(tmp_path):
+    from unittest.mock import Mock
+
+    judge = flow.TextJudge(tmp_path, "warm")
+    judge.reader = Mock()
+    host = SimpleNamespace(reply=Mock(return_value=dict(text="Partial", tokens=[9], finish_reason="length")))
+    with pytest.raises(ValueError, match="token limit"):
+        flow.measured_reply(host, judge, "prompt", saved_reply=host.reply())
+    with pytest.raises(ValueError, match="token limit"):
+        flow.baseline_panel(host, judge, ["first"], ["spare"])
+    judge.reader.decide.assert_not_called()
+
+
 def test_full_training_observes_where_both_answers_end():
     from contextlib import nullcontext
     import torch
