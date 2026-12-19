@@ -1,0 +1,399 @@
+{
+  "anchor_config": "A_baseline_joint2",
+  "api_mode": "decisions",
+  "concept": "candlelit",
+  "configs": [
+    "A_baseline_joint2",
+    "E2_raw_v20_z64",
+    "E_raw_v20_z32"
+  ],
+  "evaluated_at": "2026-12-16T07:43:27Z",
+  "native_tiles": [
+    {
+      "cases": [
+        {
+          "case_id": "candlelit-test-00",
+          "delta_broken": -0.00625,
+          "off_broken": 0.008125,
+          "on_broken": 0.001875,
+          "tile_quality": 1.0
+        },
+        {
+          "case_id": "candlelit-test-01",
+          "delta_broken": 0.001875,
+          "off_broken": 0.000625,
+          "on_broken": 0.0025,
+          "tile_quality": 0.99375
+        },
+        {
+          "case_id": "candlelit-test-02",
+          "delta_broken": 0.003125,
+          "off_broken": 0.0,
+          "on_broken": 0.003125,
+          "tile_quality": 0.989583
+        },
+        {
+          "case_id": "candlelit-test-03",
+          "delta_broken": -0.001875,
+          "off_broken": 0.00375,
+          "on_broken": 0.001875,
+          "tile_quality": 1.0
+        },
+        {
+          "case_id": "candlelit-test-04",
+          "delta_broken": 0.00625,
+          "off_broken": 0.014375,
+          "on_broken": 0.020625,
+          "tile_quality": 0.979167
+        },
+        {
+          "case_id": "candlelit-test-05",
+          "delta_broken": -0.001875,
+          "off_broken": 0.006875,
+          "on_broken": 0.005,
+          "tile_quality": 1.0
+        },
+        {
+          "case_id": "candlelit-test-06",
+          "delta_broken": 0.0,
+          "off_broken": 0.008125,
+          "on_broken": 0.008125,
+          "tile_quality": 1.0
+        },
+        {
+          "case_id": "candlelit-test-07",
+          "delta_broken": 0.0,
+          "off_broken": 0.000625,
+          "on_broken": 0.000625,
+          "tile_quality": 1.0
+        }
+      ],
+      "concept": "candlelit",
+      "config_id": "E2_raw_v20_z64",
+      "judge_id": "openai-decisions:gpt-6-luna",
+      "n_cases": 8,
+      "run_id": "E2_raw_v20_z64__candlelit__seed1__lr-tuned",
+      "scale": 1.0,
+      "step": 448,
+      "tile_broken_max": 0.020625,
+      "tile_broken_mean": 0.005469,
+      "tile_delta_mean": 0.000156,
+      "tile_quality_mean": 0.995313
+    },
+    {
+      "cases": [
+        {
+          "case_id": "candlelit-test-00",
+          "delta_broken": -0.00625,
+          "off_broken": 0.008125,
+          "on_broken": 0.001875,
+          "tile_quality": 1.0
+        },
+        {
+          "case_id": "candlelit-test-01",
+          "delta_broken": 0.010625,
+          "off_broken": 0.000625,
+          "on_broken": 0.01125,
+          "tile_quality": 0.964583
+        },
+        {
+          "case_id": "candlelit-test-02",
+          "delta_broken": 0.00125,
+          "off_broken": 0.0,
+          "on_broken": 0.00125,
+          "tile_quality": 0.995833
+        },
+        {
+          "case_id": "candlelit-test-03",
+          "delta_broken": -0.0025,
+          "off_broken": 0.00375,
+          "on_broken": 0.00125,
+          "tile_quality": 1.0
+        },
+        {
+          "case_id": "candlelit-test-04",
+          "delta_broken": -0.0075,
+          "off_broken": 0.014375,
+          "on_broken": 0.006875,
+          "tile_quality": 1.0
+        },
+        {
+          "case_id": "candlelit-test-05",
+          "delta_broken": -0.003125,
+          "off_broken": 0.006875,
+          "on_broken": 0.00375,
+          "tile_quality": 1.0
+        },
+        {
+          "case_id": "candlelit-test-06",
+          "delta_broken": 0.001875,
+          "off_broken": 0.008125,
+          "on_broken": 0.01,
+          "tile_quality": 0.99375
+        },
+        {
+          "case_id": "candlelit-test-07",
+          "delta_broken": 0.01,
+          "off_broken": 0.000625,
+          "on_broken": 0.010625,
+          "tile_quality": 0.966667
+        }
+      ],
+      "concept": "candlelit",
+      "config_id": "E2_raw_v20_z64",
+      "judge_id": "openai-decisions:gpt-6-luna",
+      "n_cases": 8,
+      "run_id": "E2_raw_v20_z64__candlelit__seed1__lr-tuned",
+      "scale": 1.0,
+      "step": 2048,
+      "tile_broken_max": 0.01125,
+      "tile_broken_mean": 0.005859,
+      "tile_delta_mean": 0.000547,
+      "tile_quality_mean": 0.990104
+    }
+  ],
+  "pairwise": [
+    {
+      "cases": [
+        {
+          "case_id": "candlelit-test-00",
+          "m_fwd": 0.48,
+          "m_rev": 0.41,
+          "margin_a": 0.445,
+          "off_parity_mean_abs": 0.004379,
+          "order_consistent": true,
+          "p_fwd": 0.02,
+          "p_rev": 0.91,
+          "verdict": "win_a"
+        },
+        {
+          "case_id": "candlelit-test-01",
+          "m_fwd": 0.45,
+          "m_rev": 0.02,
+          "margin_a": 0.235,
+          "off_parity_mean_abs": 0.008365,
+          "order_consistent": true,
+          "p_fwd": 0.05,
+          "p_rev": 0.52,
+          "verdict": "win_a"
+        },
+        {
+          "case_id": "candlelit-test-02",
+          "m_fwd": 0.42,
+          "m_rev": 0.48,
+          "margin_a": 0.45,
+          "off_parity_mean_abs": 0.022452,
+          "order_consistent": true,
+          "p_fwd": 0.08,
+          "p_rev": 0.98,
+          "verdict": "win_a"
+        },
+        {
+          "case_id": "candlelit-test-03",
+          "m_fwd": 0.42,
+          "m_rev": 0.4,
+          "margin_a": 0.41,
+          "off_parity_mean_abs": 0.004954,
+          "order_consistent": true,
+          "p_fwd": 0.08,
+          "p_rev": 0.9,
+          "verdict": "win_a"
+        },
+        {
+          "case_id": "candlelit-test-04",
+          "m_fwd": 0.37,
+          "m_rev": 0.39,
+          "margin_a": 0.38,
+          "off_parity_mean_abs": 0.030718,
+          "order_consistent": true,
+          "p_fwd": 0.13,
+          "p_rev": 0.89,
+          "verdict": "win_a"
+        },
+        {
+          "case_id": "candlelit-test-05",
+          "m_fwd": 0.37,
+          "m_rev": 0.105,
+          "margin_a": 0.2375,
+          "off_parity_mean_abs": 0.007808,
+          "order_consistent": true,
+          "p_fwd": 0.13,
+          "p_rev": 0.605,
+          "verdict": "win_a"
+        },
+        {
+          "case_id": "candlelit-test-06",
+          "m_fwd": 0.41,
+          "m_rev": 0.42,
+          "margin_a": 0.415,
+          "off_parity_mean_abs": 0.008718,
+          "order_consistent": true,
+          "p_fwd": 0.09,
+          "p_rev": 0.92,
+          "verdict": "win_a"
+        },
+        {
+          "case_id": "candlelit-test-07",
+          "m_fwd": 0.37,
+          "m_rev": -0.195,
+          "margin_a": 0.0875,
+          "off_parity_mean_abs": 0.022926,
+          "order_consistent": false,
+          "p_fwd": 0.13,
+          "p_rev": 0.305,
+          "verdict": "inconsistent"
+        }
+      ],
+      "concept": "candlelit",
+      "config_a": "A_baseline_joint2",
+      "config_b": "E2_raw_v20_z64",
+      "inconsistent": 1,
+      "judge_id": "openai-decisions:gpt-6-luna",
+      "mean_margin_a": 0.3325,
+      "measured_cases": 8,
+      "n_cases": 8,
+      "order_consistency_rate": 0.875,
+      "run_a": "A_baseline_joint2__candlelit__seed1__lr-tuned",
+      "run_b": "E2_raw_v20_z64__candlelit__seed1__lr-tuned",
+      "scale_a": 1.0,
+      "scale_b": 1.0,
+      "step": 2048,
+      "ties": 0,
+      "wins_a": 7,
+      "wins_b": 0
+    },
+    {
+      "cases": [
+        {
+          "case_id": "candlelit-test-00",
+          "m_fwd": 0.34,
+          "m_rev": -0.155,
+          "margin_a": 0.0925,
+          "off_parity_mean_abs": 0.009078,
+          "order_consistent": false,
+          "p_fwd": 0.16,
+          "p_rev": 0.345,
+          "verdict": "inconsistent"
+        },
+        {
+          "case_id": "candlelit-test-01",
+          "m_fwd": 0.48,
+          "m_rev": 0.135,
+          "margin_a": 0.3075,
+          "off_parity_mean_abs": 0.011796,
+          "order_consistent": true,
+          "p_fwd": 0.02,
+          "p_rev": 0.635,
+          "verdict": "win_a"
+        },
+        {
+          "case_id": "candlelit-test-02",
+          "m_fwd": 0.46,
+          "m_rev": 0.225,
+          "margin_a": 0.3425,
+          "off_parity_mean_abs": 0.015047,
+          "order_consistent": true,
+          "p_fwd": 0.04,
+          "p_rev": 0.725,
+          "verdict": "win_a"
+        },
+        {
+          "case_id": "candlelit-test-03",
+          "m_fwd": 0.47,
+          "m_rev": 0.105,
+          "margin_a": 0.2875,
+          "off_parity_mean_abs": 0.008275,
+          "order_consistent": true,
+          "p_fwd": 0.03,
+          "p_rev": 0.605,
+          "verdict": "win_a"
+        },
+        {
+          "case_id": "candlelit-test-04",
+          "m_fwd": 0.48,
+          "m_rev": 0.28,
+          "margin_a": 0.38,
+          "off_parity_mean_abs": 0.020957,
+          "order_consistent": true,
+          "p_fwd": 0.02,
+          "p_rev": 0.78,
+          "verdict": "win_a"
+        },
+        {
+          "case_id": "candlelit-test-05",
+          "m_fwd": -0.125,
+          "m_rev": -0.49,
+          "margin_a": -0.3075,
+          "off_parity_mean_abs": 0.009557,
+          "order_consistent": true,
+          "p_fwd": 0.625,
+          "p_rev": 0.01,
+          "verdict": "win_b"
+        },
+        {
+          "case_id": "candlelit-test-06",
+          "m_fwd": -0.255,
+          "m_rev": -0.47,
+          "margin_a": -0.3625,
+          "off_parity_mean_abs": 0.015058,
+          "order_consistent": true,
+          "p_fwd": 0.755,
+          "p_rev": 0.03,
+          "verdict": "win_b"
+        },
+        {
+          "case_id": "candlelit-test-07",
+          "m_fwd": -0.14,
+          "m_rev": -0.45,
+          "margin_a": -0.295,
+          "off_parity_mean_abs": 0.013233,
+          "order_consistent": true,
+          "p_fwd": 0.64,
+          "p_rev": 0.05,
+          "verdict": "win_b"
+        }
+      ],
+      "concept": "candlelit",
+      "config_a": "E_raw_v20_z32",
+      "config_b": "E2_raw_v20_z64",
+      "inconsistent": 1,
+      "judge_id": "openai-decisions:gpt-6-luna",
+      "mean_margin_a": 0.055625,
+      "measured_cases": 8,
+      "n_cases": 8,
+      "order_consistency_rate": 0.875,
+      "run_a": "E_raw_v20_z32__candlelit__seed1__lr-tuned",
+      "run_b": "E2_raw_v20_z64__candlelit__seed1__lr-tuned",
+      "scale_a": 1.0,
+      "scale_b": 1.0,
+      "step": 2048,
+      "ties": 0,
+      "wins_a": 4,
+      "wins_b": 3
+    }
+  ],
+  "pairwise_cost": {
+    "completion_tokens": 0,
+    "judge_cache_hits": 0,
+    "judge_calls": 32,
+    "judge_id": "openai-decisions:gpt-6-luna",
+    "prompt_tokens": 34720,
+    "usd_spent": 0.003472
+  },
+  "pairwise_judge_id": "openai-decisions:gpt-6-luna",
+  "scale_mode": "s1p00",
+  "schema": "anima-raw-v20-tier-j2-v1",
+  "steps": [
+    448,
+    2048
+  ],
+  "tile_cost": {
+    "completion_tokens": 0,
+    "judge_cache_hits": 64,
+    "judge_calls": 64,
+    "judge_id": "openai-decisions:gpt-6-luna",
+    "prompt_tokens": 22848,
+    "usd_spent": 0.0022848
+  },
+  "tile_judge_id": "openai-decisions:gpt-6-luna"
+}

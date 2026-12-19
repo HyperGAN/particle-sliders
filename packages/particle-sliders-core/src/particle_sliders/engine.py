@@ -247,6 +247,11 @@ def _validate_module(module, state):
         raise ValueError('checkpoint module keys differ')
     for name, tensor in state.items():
         target = expected[name]
+        if not isinstance(target, torch.Tensor):
+            if tensor != target:
+                raise ValueError('checkpoint module extra state differs: ' + name)
+            _finite_tree(tensor)
+            continue
         if not isinstance(tensor, torch.Tensor) or tensor.shape != target.shape or tensor.dtype != target.dtype:
             raise ValueError('checkpoint tensor schema differs: ' + name)
         if not torch.isfinite(tensor).all():
@@ -356,6 +361,7 @@ class ConditionalParticleGAN:
     """
 
     def __init__(self, backend, prepared_rows, critic, *, conditions=None, particles=None,
+                 prior=None, target_mode='residual',
                  response_domain='continuous_field', response_scale=1.0,
                  preset=DEFAULT_PRESET, batch_size=2, seed=7, total_steps=100,
                  sigma=1.0, recipe_overrides=None, sampling='balanced',
@@ -391,10 +397,19 @@ class ConditionalParticleGAN:
             raise ValueError('total_steps must be a positive integer')
         if type(seed) is not int or not 0 <= seed < 2**63 - 100:
             raise ValueError('invalid seed')
-        if any(not math.isfinite(v) or v <= 0 for v in (sigma, response_scale)):
+        if target_mode not in ('residual', 'direct'):
+            raise ValueError("target_mode must be 'residual' or 'direct'")
+        if not math.isfinite(response_scale) or response_scale <= 0:
             raise ValueError('sigma and response_scale must be finite and positive')
+        if not math.isfinite(sigma) or (sigma <= 0 if target_mode == 'residual' else sigma < 0):
+            raise ValueError(
+                'sigma and response_scale must be finite and positive'
+                if target_mode == 'residual'
+                else 'sigma must be finite and nonnegative for direct target_mode'
+            )
         if sampling not in ('balanced', 'replacement'):
             raise ValueError('sampling must be balanced or replacement')
+        self.target_mode = target_mode
         self.backend, self.network, self.critic = backend, backend.network, critic
         trainables = [p for p in self.network.parameters() if p.requires_grad]
         d_parameters = [p for p in critic.parameters() if p.requires_grad]
@@ -443,7 +458,7 @@ class ConditionalParticleGAN:
             self.targets = torch.cat([r.target for r in self.rows]).detach().to(device=self.device, dtype=torch.float32)
         self.conditions = None
         if conditions is not None:
-            self._validate_conditions(conditions, len(self.rows))
+            self._validate_conditions(conditions, len(self.rows), allow_spatial=(target_mode == 'direct'))
             self.conditions = conditions.detach().to(device=self.device, dtype=torch.float32).clone()
         elif self.provider is None or not callable(getattr(self.provider, 'conditions', None)):
             raise ValueError('conditions tensor or lazy provider.conditions(indices) is required')
@@ -454,7 +469,21 @@ class ConditionalParticleGAN:
         # that separately below instead of rewriting the public recipe.
         options = dict(batch_size=batch_size, total_steps=total_steps)
         self.prior = None
-        if particles is not None:
+        self._native_prior = False
+        self._sampled_prior_indices = None
+        self._last_sampled_prior_indices = None
+        if prior is not None and particles is not None:
+            raise ValueError('pass either particles or prior, not both')
+        if prior is not None:
+            prior_z = getattr(prior, 'z', None)
+            if (not isinstance(prior, nn.Module) or not isinstance(prior_z, nn.Parameter)
+                    or prior_z.ndim != 2 or min(prior_z.shape) < 1 or not prior_z.requires_grad
+                    or not any(p is prior_z for p in trainables)):
+                raise ValueError('prior must be a native prior module whose z Parameter is owned by backend.network')
+            self.prior = prior
+            self._native_prior = True
+            options.update(num_particles=len(prior_z), z_dim=prior_z.shape[1])
+        elif particles is not None:
             if (not isinstance(particles, nn.Parameter) or particles.ndim != 2
                     or min(particles.shape) < 1 or not particles.requires_grad
                     or not any(p is particles for p in trainables)):
@@ -475,7 +504,8 @@ class ConditionalParticleGAN:
             )
         # Alternative objectives/optimizer laws require a separately reviewed arm.
         allowed = {'num_particles', 'z_dim', 'batch_size', 'total_steps', 'lr',
-                   'd_lr_mult', 'prior_lr_mult', 'training_precision'}
+                   'd_lr_mult', 'prior_lr_mult', 'training_precision',
+                   'prior_kind', 'sigma_rel', 'standardize', 'prior_reg'}
         if set(overrides) - allowed:
             raise ValueError('unsupported recipe overrides: ' + str(sorted(set(overrides) - allowed)))
         options.update(overrides)
@@ -521,9 +551,14 @@ class ConditionalParticleGAN:
             response_domain=response_domain, resolved_penalty_domain=domain['resolved_penalty_domain'],
             penalty_input_domain=penalty_input_domain, response_shape=list(shape[1:]),
             response_scale=self.response_scale, sigma=self.sigma,
-            generator_arm='routed_particle_gan' if self.prior else 'adapter_gan',
+            generator_arm='native_prior_gan' if self._native_prior else ('routed_particle_gan' if self.prior else 'adapter_gan'),
             objective='g_adv+public_prior;d_adv+public_penalty',
-            network_schema={k: (list(v.shape), str(v.dtype)) for k, v in self.network.state_dict().items()})
+            network_schema={
+                k: (list(v.shape), str(v.dtype)) if isinstance(v, torch.Tensor) else ('extra_state', _identity(v))
+                for k, v in self.network.state_dict().items()
+            })
+        if self.target_mode != 'residual':
+            self._signature['target_mode'] = self.target_mode
 
     def _check_optimizer_ownership(self, g_parameters, d_parameters):
         for optimizer, expected in ((self.opt_g, g_parameters), (self.opt_d, d_parameters)):
@@ -538,10 +573,12 @@ class ConditionalParticleGAN:
                 raise ValueError('target and neutral must be frozen finite native responses of equal shape')
 
     @staticmethod
-    def _validate_conditions(conditions, count):
+    def _validate_conditions(conditions, count, *, allow_spatial=False):
+        valid_ndim = (conditions.ndim >= 2) if allow_spatial else (conditions.ndim == 2)
         if (not isinstance(conditions, torch.Tensor) or conditions.requires_grad
-                or conditions.ndim != 2 or conditions.shape[0] != count
-                or conditions.shape[1] < 1 or not torch.isfinite(conditions).all()):
+                or not valid_ndim or conditions.shape[0] != count
+                or conditions.shape[1] < 1 or conditions.numel() < count
+                or not torch.isfinite(conditions).all()):
             raise ValueError('conditions must be frozen finite [rows,K>=1] numeric coordinates')
 
     def _sample_ids(self, phase):
@@ -568,10 +605,13 @@ class ConditionalParticleGAN:
         targets = torch.cat([selected[i].target for i in ids.tolist()]).detach().to(device=self.device, dtype=torch.float32)
         conditions = (self.conditions[ids.to(self.device)] if self.conditions is not None
                       else self.provider.conditions(ids))
-        self._validate_conditions(conditions, len(ids))
+        self._validate_conditions(conditions, len(ids), allow_spatial=(self.target_mode == 'direct'))
         conditions = conditions.detach().to(device=self.device, dtype=torch.float32)
-        noise = torch.randn((self.batch_size, *self.response_shape[1:]),
-                            generator=self.streams[phase + '_noise']).to(device=self.device, dtype=torch.float32) * self.sigma
+        if self.sigma == 0.0:
+            noise = torch.zeros((self.batch_size, *self.response_shape[1:]), device=self.device, dtype=torch.float32)
+        else:
+            noise = torch.randn((self.batch_size, *self.response_shape[1:]),
+                                generator=self.streams[phase + '_noise']).to(device=self.device, dtype=torch.float32) * self.sigma
         return ids, noise, conditions, targets, selected
 
     def _generated(self, ids, selected):
@@ -580,6 +620,36 @@ class ConditionalParticleGAN:
         if any(v.shape != shape or v.device != self.device or not torch.isfinite(v).all() for v in values.values()):
             raise ValueError('generated response must preserve finite native shape and device')
         return torch.cat([values[i].float() for i in ids.tolist()])
+
+    def _generated_for_phase(self, phase, ids, selected):
+        if not self._native_prior or not callable(getattr(self.prior, 'sample', None)):
+            return self._generated(ids, selected)
+        z, idx = self.prior.sample(len(ids))
+        z = z.to(device=self.device, dtype=torch.float32)
+        idx = idx.to(device=self.device, dtype=torch.long)
+        if phase == 'g':
+            self._sampled_prior_indices = idx.detach()
+        using_latent = getattr(self.network, 'using_latent', None)
+        shape = self.response_shape
+        if callable(using_latent):
+            outputs = []
+            for slot, row_id in enumerate(ids.tolist()):
+                with using_latent(z[slot : slot + 1]):
+                    value = self.backend.generated(selected[row_id])
+                if value.shape != shape or value.device != self.device or not torch.isfinite(value).all():
+                    raise ValueError('generated response must preserve finite native shape and device')
+                outputs.append(value.float())
+            return torch.cat(outputs, dim=0)
+        return self._generated(ids, selected)
+
+    def _sampled_prior_rows(self):
+        if self._sampled_prior_indices is not None:
+            return self._sampled_prior_indices
+        if callable(getattr(self.backend, 'consume_sampled_rows', None)):
+            rows = self.backend.consume_sampled_rows()
+            if rows is not None:
+                return rows.to(device=self.device, dtype=torch.long)
+        return torch.arange(len(self.prior.z), device=self.device)
 
     @contextmanager
     def _model_stream(self):
@@ -621,23 +691,31 @@ class ConditionalParticleGAN:
             raise
 
     def _step(self):
-        # Check actual response graph BEFORE any D/optimizer update for every preset.
-        g_ids, g_real, g_condition, g_target, g_selected = self._batch('g')
-        generated = self._generated(g_ids, g_selected)
-        parameters = [p for p in self.network.parameters() if p.requires_grad]
+        # Check actual response graph on step 0 BEFORE any D/optimizer update.
+        g_ids, g_noise, g_condition, g_target, g_selected = self._batch('g')
+        self._sampled_prior_indices = None
+        generated = self._generated_for_phase('g', g_ids, g_selected)
         if not generated.requires_grad:
             raise ValueError('detached generator response; adversarial path is inactive')
-        connected = torch.autograd.grad(generated.sum(), parameters, retain_graph=True, allow_unused=True)
-        if any(gradient is None for gradient in connected):
-            raise ValueError('generator trainable or routed bank is disconnected from response')
+        if self.completed_steps == 0:
+            parameters = [p for p in self.network.parameters() if p.requires_grad]
+            connected = torch.autograd.grad(generated.sum(), parameters, retain_graph=True, allow_unused=True)
+            if any(gradient is None for gradient in connected):
+                raise ValueError('generator trainable or routed bank is disconnected from response')
         scale_learning_rates(self.completed_steps, self.recipe, (self.opt_g, self.opt_d), self.base_lrs, self.prior)
-        d_ids, d_real, d_condition, d_target, d_selected = self._batch('d')
+        d_ids, d_noise, d_condition, d_target, d_selected = self._batch('d')
         self.opt_g.zero_grad(set_to_none=True)
         self.opt_d.zero_grad(set_to_none=True)
         flags = [p.requires_grad for p in self.critic.parameters()]
         try:
             with torch.no_grad():
-                d_fake = d_real + (self._generated(d_ids, d_selected) - d_target) / self.response_scale
+                d_generated = self._generated_for_phase('d', d_ids, d_selected)
+                if self.target_mode == 'direct':
+                    d_real = d_target + d_noise
+                    d_fake = d_generated + d_noise
+                else:
+                    d_real = d_noise
+                    d_fake = d_noise + (d_generated - d_target) / self.response_scale
             # Match the released trainer. The tangent convolution belongs to the
             # real/fake critic pair only, never the penalty or generator pass.
             record = (
@@ -662,7 +740,12 @@ class ConditionalParticleGAN:
             self._require_finite_parameters(self.critic)
             self.opt_d.zero_grad(set_to_none=True)
             self.critic.requires_grad_(False)
-            g_fake = g_real + (generated - g_target) / self.response_scale
+            if self.target_mode == 'direct':
+                g_real = g_target + g_noise
+                g_fake = generated + g_noise
+            else:
+                g_real = g_noise
+                g_fake = g_noise + (generated - g_target) / self.response_scale
             if hasattr(self.opt_g, 'bind_origin_sample'):
                 self.opt_g.bind_origin_sample(g_fake)
             g_adv = self.loss.g_loss(self.critic(g_fake, g_condition), self.critic(g_real, g_condition))
@@ -672,8 +755,11 @@ class ConditionalParticleGAN:
             g_total = g_adv + prior_loss
             if not torch.isfinite(g_total):
                 raise FloatingPointError('nonfinite generator loss')
+            sampled_idx = None
             if self.prior is not None and hasattr(self.opt_g, 'set_sampled_rows'):
-                self.opt_g.set_sampled_rows(self.prior.z, torch.arange(len(self.prior.z), device=self.device))
+                sampled_idx = self._sampled_prior_rows()
+                self.opt_g.set_sampled_rows(self.prior.z, sampled_idx)
+            self._last_sampled_prior_indices = None if sampled_idx is None else sampled_idx.detach().cpu().tolist()
             if (
                 self.recipe.optimizer_family in ('unified_v19_equil', 'unified_v20_equil', 'unified_v21_equil')
                 and hasattr(self.opt_g, 'backward_with_protected')

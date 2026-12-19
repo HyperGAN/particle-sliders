@@ -24,12 +24,16 @@ from . import canonical, digest, read_json, write_json
 
 DEFAULT_OPENAI_ENDPOINT = "https://api.openai.com/v1/chat/completions"
 DEFAULT_OPENAI_MODEL = "gpt-4.1-mini"
+DEFAULT_DECISIONS_ENDPOINT = "https://api.openai.com/v1/decisions"
+DEFAULT_DECISIONS_MODEL = "gpt-6-luna"
+VALID_API_MODES = frozenset({"auto", "chat_completions", "decisions"})
 BUDGET_LEDGER_SCHEMA = "psf-budget-ledger-v1"
 VALID_BUDGET_TIERS = frozenset({"J0_local", "J1_micro_vlm", "J2_confirmatory"})
 VALID_RESERVATION_STATUSES = frozenset({"active", "reconciled", "released", "aborted"})
 
 # Conservative per-1M-token (input_usd, output_usd) pricing table.
 MODEL_PRICING_PER_MILLION_USD: dict[str, tuple[float, float]] = {
+    "gpt-6-luna": (0.10, 0.0),
     "gpt-4.1-mini": (0.40, 1.60),
     "gpt-4.1-nano": (0.10, 0.40),
     "gpt-4.1": (2.00, 8.00),
@@ -362,6 +366,37 @@ class BudgetLedger:
             return doc
 
 
+def _choice_entries(question: dict, name: str) -> list[tuple[str, str, float]]:
+    """Return validated list of ``(value, description, normalized_weight)`` for a ``choice`` question."""
+    raw_choices = question.get("choices")
+    if not isinstance(raw_choices, list) or len(raw_choices) < 2:
+        raise ValueError(f"choice question {name!r} requires at least 2 choices")
+    denom = float(len(raw_choices) - 1)
+    entries: list[tuple[str, str, float]] = []
+    seen: set[str] = set()
+    for idx, item in enumerate(raw_choices):
+        if isinstance(item, dict):
+            val = item.get("value")
+            if not isinstance(val, str) or not val.strip():
+                raise ValueError(f"choice question {name!r} item {idx} requires non-empty string 'value'")
+            val = val.strip()
+            desc = str(item.get("description", val))
+            w_raw = item.get("weight", idx / denom)
+        elif isinstance(item, str) and item.strip():
+            val = item.strip()
+            desc = val
+            w_raw = idx / denom
+        else:
+            raise ValueError(f"choice question {name!r} item {idx} must be a non-empty string or dict")
+        if val in seen:
+            raise ValueError(f"choice question {name!r} has duplicate choice value {val!r}")
+        if isinstance(w_raw, bool) or type(w_raw) not in (int, float) or not math.isfinite(w_raw) or not 0.0 <= float(w_raw) <= 1.0:
+            raise ValueError(f"choice question {name!r} weight must be finite in [0, 1]")
+        seen.add(val)
+        entries.append((val, desc, float(w_raw)))
+    return entries
+
+
 def _validate_questions(questions: dict) -> None:
     if not isinstance(questions, dict) or not questions:
         raise ValueError("questions must be a non-empty dictionary")
@@ -375,8 +410,10 @@ def _validate_questions(questions: dict) -> None:
             criteria = question.get("criteria")
             if not isinstance(criteria, list) or len(criteria) < 2:
                 raise ValueError(f"score question {name!r} requires at least 2 criteria")
-        elif kind == "noul":
+        elif kind in ("noul", "predicate"):
             pass
+        elif kind == "choice":
+            _choice_entries(question, name)
         else:
             raise ValueError(f"Unsupported question type for {name!r}: {kind!r}")
 
@@ -387,7 +424,12 @@ def build_response_format(questions: dict) -> dict:
     answer_props = {}
     for name, question in sorted(questions.items()):
         kind = question["type"]
-        upper = len(question["criteria"]) - 1 if kind == "score" else 1
+        if kind == "score":
+            upper = len(question["criteria"]) - 1
+        elif kind == "choice":
+            upper = len(question["choices"]) - 1
+        else:
+            upper = 1
         answer_props[name] = {
             "type": "number",
             "minimum": 0,
@@ -415,6 +457,46 @@ def build_response_format(questions: dict) -> dict:
     }
 
 
+def build_decisions_questions(questions: dict) -> list[dict]:
+    """Build native OpenAI ``POST /v1/decisions`` typed ``questions`` array."""
+    _validate_questions(questions)
+    out: list[dict] = []
+    for name, question in sorted(questions.items()):
+        kind = question["type"]
+        instructions = str(question.get("instructions") or f"Evaluate {name}.")
+        if kind == "score":
+            out.append(
+                {
+                    "type": "score",
+                    "name": name,
+                    "instructions": instructions,
+                    "levels": [
+                        {"label": f"level_{idx}", "description": str(text)}
+                        for idx, text in enumerate(question["criteria"])
+                    ],
+                }
+            )
+        elif kind in ("noul", "predicate"):
+            out.append(
+                {
+                    "type": "predicate",
+                    "name": name,
+                    "instructions": instructions,
+                }
+            )
+        elif kind == "choice":
+            entries = _choice_entries(question, name)
+            out.append(
+                {
+                    "type": "choice",
+                    "name": name,
+                    "instructions": instructions,
+                    "choices": [{"value": val, "description": desc} for val, desc, _ in entries],
+                }
+            )
+    return out
+
+
 def _detect_media_type(raw: bytes) -> str:
     if raw.startswith(b"\x89PNG\r\n\x1a\n"):
         return "image/png"
@@ -436,6 +518,13 @@ def _format_questions_prompt(state: str, questions: dict) -> str:
             lines.append(
                 f"- {name} (type=score, numeric range 0..{len(criteria) - 1}): {instructions} "
                 f"Criteria: [{scale}]"
+            )
+        elif kind == "choice":
+            entries = _choice_entries(question, name)
+            scale = "; ".join(f"{idx}={val} ({desc})" for idx, (val, desc, _) in enumerate(entries))
+            lines.append(
+                f"- {name} (type=choice, numeric range 0..{len(entries) - 1}): {instructions} "
+                f"Choices: [{scale}]"
             )
         else:
             lines.append(f"- {name} (type=noul, numeric range 0.0..1.0): {instructions}")
@@ -463,7 +552,12 @@ def _parse_openai_answers(body: dict, questions: dict) -> dict[str, float]:
     normalized: dict[str, float] = {}
     for name, question in questions.items():
         kind = question["type"]
-        upper = len(question["criteria"]) - 1 if kind == "score" else 1
+        if kind == "score":
+            upper = len(question["criteria"]) - 1
+        elif kind == "choice":
+            upper = len(question["choices"]) - 1
+        else:
+            upper = 1
         raw_val = answers[name]
         if (
             isinstance(raw_val, bool)
@@ -476,11 +570,134 @@ def _parse_openai_answers(body: dict, questions: dict) -> dict[str, float]:
     return normalized
 
 
+def _parse_decisions_answers(body: dict, questions: dict) -> dict[str, float]:
+    """Parse native OpenAI ``/v1/decisions`` response into exact calibrated ``[0.0, 1.0]`` floats."""
+    if not isinstance(body, dict):
+        raise ValueError("OpenAI Decisions response must be a JSON object")
+    answers_list = body.get("answers")
+    if not isinstance(answers_list, list) or not answers_list:
+        raise ValueError("OpenAI Decisions response missing answers array")
+    by_name: dict[str, dict] = {}
+    for item in answers_list:
+        if not isinstance(item, dict) or not isinstance(item.get("name"), str):
+            raise ValueError("Each OpenAI Decisions answer must be an object with string 'name'")
+        name = item["name"]
+        if name in by_name:
+            raise ValueError(f"Duplicate OpenAI Decisions answer for {name!r}")
+        by_name[name] = item
+    if set(by_name.keys()) != set(questions.keys()):
+        raise ValueError("OpenAI Decisions answer keys differ from requested questions")
+
+    normalized: dict[str, float] = {}
+    for name, question in questions.items():
+        kind = question["type"]
+        ans = by_name[name]
+        if kind == "score":
+            upper = len(question["criteria"]) - 1
+            probs = ans.get("probabilities")
+            if isinstance(probs, list) and probs:
+                total_p = 0.0
+                expected = 0.0
+                for idx, entry in enumerate(probs):
+                    if not isinstance(entry, dict):
+                        raise ValueError(f"Invalid score probability entry for {name!r}")
+                    val = entry.get("value", idx)
+                    p = entry.get("probability")
+                    if (
+                        isinstance(val, bool)
+                        or type(val) not in (int, float)
+                        or not math.isfinite(val)
+                        or not 0 <= float(val) <= upper
+                        or isinstance(p, bool)
+                        or type(p) not in (int, float)
+                        or not math.isfinite(p)
+                        or not 0.0 <= float(p) <= 1.0
+                    ):
+                        raise ValueError(f"Out-of-bounds score probability for {name!r}")
+                    expected += float(val) * float(p)
+                    total_p += float(p)
+                if not 0.95 <= total_p <= 1.05:
+                    raise ValueError(f"Score probabilities for {name!r} do not sum to 1 (sum={total_p})")
+                val_norm = (expected / total_p) / float(upper)
+            else:
+                raw_score = ans.get("score")
+                if (
+                    isinstance(raw_score, bool)
+                    or type(raw_score) not in (int, float)
+                    or not math.isfinite(raw_score)
+                    or not 0.0 <= float(raw_score) <= float(upper)
+                ):
+                    raise ValueError(f"OpenAI Decisions score for {name!r} out of bounds [0, {upper}]")
+                val_norm = float(raw_score) / float(upper)
+            normalized[name] = max(0.0, min(1.0, float(val_norm)))
+        elif kind in ("noul", "predicate"):
+            p = ans.get("probability")
+            if (
+                isinstance(p, bool)
+                or type(p) not in (int, float)
+                or not math.isfinite(p)
+                or not 0.0 <= float(p) <= 1.0
+            ):
+                raise ValueError(f"OpenAI Decisions predicate probability for {name!r} out of bounds [0, 1]")
+            normalized[name] = float(p)
+        elif kind == "choice":
+            entries = _choice_entries(question, name)
+            weight_by_val = {val: w for val, _, w in entries}
+            probs = ans.get("probabilities")
+            if isinstance(probs, list) and probs:
+                total_p = 0.0
+                expected = 0.0
+                for entry in probs:
+                    if not isinstance(entry, dict):
+                        raise ValueError(f"Invalid choice probability entry for {name!r}")
+                    val = entry.get("value")
+                    p = entry.get("probability")
+                    if (
+                        val not in weight_by_val
+                        or isinstance(p, bool)
+                        or type(p) not in (int, float)
+                        or not math.isfinite(p)
+                        or not 0.0 <= float(p) <= 1.0
+                    ):
+                        raise ValueError(f"Invalid choice probability for {name!r}: {entry!r}")
+                    expected += weight_by_val[val] * float(p)
+                    total_p += float(p)
+                if not 0.95 <= total_p <= 1.05:
+                    raise ValueError(f"Choice probabilities for {name!r} do not sum to 1 (sum={total_p})")
+                val_norm = expected / total_p
+            elif isinstance(probs, dict) and probs:
+                total_p = 0.0
+                expected = 0.0
+                for val, p in probs.items():
+                    if (
+                        val not in weight_by_val
+                        or isinstance(p, bool)
+                        or type(p) not in (int, float)
+                        or not math.isfinite(p)
+                        or not 0.0 <= float(p) <= 1.0
+                    ):
+                        raise ValueError(f"Invalid choice probability map for {name!r}")
+                    expected += weight_by_val[val] * float(p)
+                    total_p += float(p)
+                if not 0.95 <= total_p <= 1.05:
+                    raise ValueError(f"Choice probabilities for {name!r} do not sum to 1 (sum={total_p})")
+                val_norm = expected / total_p
+            else:
+                chosen = ans.get("choice", ans.get("selected"))
+                if chosen not in weight_by_val:
+                    raise ValueError(f"OpenAI Decisions choice for {name!r} invalid: {chosen!r}")
+                val_norm = weight_by_val[chosen]
+            normalized[name] = max(0.0, min(1.0, float(val_norm)))
+        else:
+            raise ValueError(f"Unsupported question type for {name!r}: {kind!r}")
+    return normalized
+
+
 def _extract_usage(body: dict, model: str, pricing: tuple[float, float] | None) -> dict:
     usage = body.get("usage") if isinstance(body, dict) else None
     usage = usage if isinstance(usage, dict) else {}
-    prompt_tokens = usage.get("prompt_tokens", 0)
-    completion_tokens = usage.get("completion_tokens", 0)
+    prompt_tokens = usage["prompt_tokens"] if "prompt_tokens" in usage else usage.get("input_tokens", 0)
+    completion_tokens = usage["completion_tokens"] if "completion_tokens" in usage else usage.get("output_tokens", 0)
     if isinstance(prompt_tokens, bool) or type(prompt_tokens) is not int or prompt_tokens < 0:
         prompt_tokens = 0
     if isinstance(completion_tokens, bool) or type(completion_tokens) is not int or completion_tokens < 0:
@@ -509,7 +726,8 @@ class OpenAIDecisionProvider:
         receipts: str | Path,
         *,
         model: str = DEFAULT_OPENAI_MODEL,
-        endpoint: str = DEFAULT_OPENAI_ENDPOINT,
+        endpoint: str | None = None,
+        api_mode: str = "auto",
         api_key: str | None = None,
         key_path: str | Path | None = None,
         budget_ledger: str | Path | BudgetLedger | None = None,
@@ -525,16 +743,32 @@ class OpenAIDecisionProvider:
     ):
         if not isinstance(model, str) or not model.strip():
             raise ValueError("model must be a non-empty string")
-        if not isinstance(endpoint, str) or not endpoint.strip():
+        mode_raw = str(api_mode).strip().lower()
+        if mode_raw not in VALID_API_MODES:
+            raise ValueError(f"api_mode must be one of {sorted(VALID_API_MODES)!r}, got {api_mode!r}")
+        if endpoint is not None and (not isinstance(endpoint, str) or not endpoint.strip()):
             raise ValueError("endpoint must be a non-empty URL")
         if not isinstance(subtle_preservation, bool):
             raise ValueError("subtle_preservation must be a boolean")
         self.receipts = Path(receipts).resolve()
         self.model = model.strip()
-        self.endpoint = endpoint.strip()
+        ep_clean = endpoint.strip() if endpoint is not None else None
+        if mode_raw == "auto":
+            if (ep_clean and ep_clean.rstrip("/").endswith("/decisions")) or self.model.startswith("gpt-6-luna"):
+                resolved_mode = "decisions"
+            else:
+                resolved_mode = "chat_completions"
+        else:
+            resolved_mode = mode_raw
+        self.api_mode = resolved_mode
+        if ep_clean is not None:
+            self.endpoint = ep_clean
+        else:
+            self.endpoint = DEFAULT_DECISIONS_ENDPOINT if self.api_mode == "decisions" else DEFAULT_OPENAI_ENDPOINT
         self.provider_name = "openai"
         self.subtle_preservation = subtle_preservation
-        self.judge_id = f"openai:{self.model}+subtle" if subtle_preservation else f"openai:{self.model}"
+        prefix = "openai-decisions" if self.api_mode == "decisions" else "openai"
+        self.judge_id = f"{prefix}:{self.model}+subtle" if subtle_preservation else f"{prefix}:{self.model}"
         self._api_key = api_key
         self.key_path = Path(key_path).expanduser() if key_path is not None else None
         self.study_id = study_id
@@ -580,6 +814,10 @@ class OpenAIDecisionProvider:
                 "judge_id": self.judge_id,
             },
         }
+        if self.api_mode == "decisions":
+            self.config["api_mode"] = "decisions"
+            self.config["judge"]["api_mode"] = "decisions"
+            self.config["quality"]["api_mode"] = "decisions"
         if self.subtle_preservation:
             self.config["subtle_preservation"] = True
             self.config["judge"]["subtle_preservation"] = True
@@ -633,7 +871,31 @@ class OpenAIDecisionProvider:
                 raise ValueError("images must be bytes or objects with raw bytes")
         return out
 
+    def _build_decisions_payload(self, raw_images: list[bytes], state: str, questions: dict) -> dict:
+        if raw_images:
+            content: list[dict] = [{"type": "input_text", "text": str(state)}]
+            for index, raw in enumerate(raw_images, 1):
+                media_type = _detect_media_type(raw)
+                encoded = base64.b64encode(raw).decode("ascii")
+                content.append({"type": "input_text", "text": f"image_{index}:"})
+                content.append(
+                    {
+                        "type": "input_image",
+                        "image_url": f"data:{media_type};base64,{encoded}",
+                    }
+                )
+            input_field: list[dict] | str = [{"role": "user", "content": content}]
+        else:
+            input_field = str(state)
+        return {
+            "model": self.model,
+            "input": input_field,
+            "questions": build_decisions_questions(questions),
+        }
+
     def _build_payload(self, raw_images: list[bytes], state: str, questions: dict) -> dict:
+        if self.api_mode == "decisions":
+            return self._build_decisions_payload(raw_images, state, questions)
         prompt_text = _format_questions_prompt(state, questions)
         if raw_images:
             user_content: list[dict] | str = [{"type": "text", "text": prompt_text}]
@@ -659,6 +921,11 @@ class OpenAIDecisionProvider:
                 {"role": "user", "content": user_content},
             ],
         }
+
+    def _parse_answers(self, body: dict, questions: dict) -> dict[str, float]:
+        if self.api_mode == "decisions":
+            return _parse_decisions_answers(body, questions)
+        return _parse_openai_answers(body, questions)
 
     def decide(
         self,
@@ -703,7 +970,7 @@ class OpenAIDecisionProvider:
                 self._record_stats(cache_hit=True)
                 status = receipt.get("status")
                 if status == "ok":
-                    return _parse_openai_answers(receipt["response"], questions)
+                    return self._parse_answers(receipt["response"], questions)
                 if status in ("http_error", "invalid_result"):
                     return None
                 raise ValueError(f"OpenAI receipt has an invalid status: {status!r}")
@@ -719,7 +986,7 @@ class OpenAIDecisionProvider:
                     raw_images,
                     state,
                     questions,
-                    max_completion_tokens=self.max_completion_tokens,
+                    max_completion_tokens=0 if self.api_mode == "decisions" else self.max_completion_tokens,
                     pricing=self.pricing,
                 )
                 reservation_id = self.ledger.reserve(
@@ -747,7 +1014,7 @@ class OpenAIDecisionProvider:
                 response_sha256 = digest(body)
                 usage = _extract_usage(body, self.model, self.pricing)
                 try:
-                    values = _parse_openai_answers(body, questions)
+                    values = self._parse_answers(body, questions)
                     status = "ok"
                 except (ValueError, json.JSONDecodeError):
                     status = "invalid_result"
@@ -792,6 +1059,8 @@ class OpenAIDecisionProvider:
 
     def chat(self, body: dict) -> dict:
         """Budget-guarded OpenAI chat completion pass-through for Vibe prompt writers."""
+        if self.api_mode == "decisions":
+            raise ValueError("chat() is only supported for chat_completions mode, not /v1/decisions")
         secret = self.resolve_api_key()
         payload = dict(body)
         payload["model"] = self.model
