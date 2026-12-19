@@ -1,8 +1,8 @@
-"""Native merge task and optional PyTorch compression kernels."""
+"""Native merge task, Procedure v4.2 compression solver, worst-first repair, and scaled FP8."""
 
 from importlib import import_module
 
-__all__ = [
+_SOLVER_EXPORTS = (
     "Budget",
     "CompactBlock",
     "CompactBranch",
@@ -11,10 +11,71 @@ __all__ = [
     "important_units",
     "retention",
     "weighted_centers",
+)
+
+_V42_EXPORTS = (
+    "BranchFitResult",
+    "KILLED_FAMILIES",
+    "KilledFamilyError",
+    "V42Config",
+    "build_attention_codebook",
+    "build_multibranch_codebook",
+    "fit_branch_v42",
+    "fit_branch_v42_from_x",
+    "select_scalar_alpha",
+)
+
+_REPAIR_EXPORTS = (
+    "BudgetLadder",
+    "BudgetRung",
+    "RepairReport",
+    "RepairStep",
+    "worst_first_repair",
+)
+
+_FP8_EXPORTS = (
+    "FP8QuantizationStats",
+    "ScaledFP8Payload",
+    "dequantize_scaled_fp8",
+    "quantize_scaled_fp8",
+    "roundtrip_branch_scaled_fp8",
+)
+
+_METRICS_EXPORTS = (
+    "BranchMetrics",
+    "RealWeightMetrics",
+    "SizeMetrics",
+    "ToyMetrics",
+    "aggregate_real_weight_metrics",
+    "assert_finite_json",
+    "check_toy_success_bar",
+    "compute_moments",
+    "compute_size_metrics",
+    "compute_toy_metrics",
+    "count_parameters",
+    "evaluate_branch_rescaling",
+    "relative_retention",
+)
+
+_MODULE_MAP = {
+    **{name: ".solver" for name in _SOLVER_EXPORTS},
+    **{name: ".v42" for name in _V42_EXPORTS},
+    **{name: ".repair" for name in _REPAIR_EXPORTS},
+    **{name: ".fp8" for name in _FP8_EXPORTS},
+    **{name: ".metrics" for name in _METRICS_EXPORTS},
+}
+
+__all__ = [
+    *_SOLVER_EXPORTS,
+    *_V42_EXPORTS,
+    *_REPAIR_EXPORTS,
+    *_FP8_EXPORTS,
+    *_METRICS_EXPORTS,
 ]
 
 
 def __getattr__(name):
-    if name not in __all__:
-        raise AttributeError(name)
-    return getattr(import_module(".solver", __name__), name)
+    module_name = _MODULE_MAP.get(name)
+    if module_name is None:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    return getattr(import_module(module_name, __name__), name)

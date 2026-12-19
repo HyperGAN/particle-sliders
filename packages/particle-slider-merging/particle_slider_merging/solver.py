@@ -20,6 +20,10 @@ class Budget:
             raise ValueError("A merge needs 2–16 active blocks")
         if profile == "gentle":
             return cls(32, 48, 8, count * 8)
+        if profile == "medium":
+            return cls(32, 24, 6, count * 6)
+        if profile == "high":
+            return cls(96, 48, 8, count * 8)
         if profile != "compact":
             raise ValueError("Unknown merge budget")
         return cls(4, 8, 4, count * 2) if count <= 4 else cls(32, 24, 6, count * 2)
@@ -27,6 +31,9 @@ class Budget:
 
 def weighted_centers(points, mass, count):
     """Deterministic weighted Lloyd iterations with farthest-first seeds."""
+    if count < 1:
+        raise ValueError("weighted_centers requires count >= 1")
+    count = min(int(count), int(points.shape[0]))
     centers = [points[mass.argmax()]]
     distances = torch.full_like(mass, torch.inf)
     for _ in range(1, count):
@@ -46,63 +53,135 @@ def weighted_centers(points, mass, count):
 
 class CompactBlock(nn.Module):
     """Independent particle softmax, rank-factored down and a pruned feature net."""
-    def __init__(self, inputs, rank, latent, router, budget):
+    def __init__(self, inputs, rank, latent, router, budget, *, hidden_layers=3, own_particles=None):
         super().__init__()
+        if hidden_layers < 1:
+            raise ValueError("CompactBlock requires at least 1 hidden layer")
         self.down = nn.Linear(inputs, budget.down, bias=False)
         self.expand = nn.Linear(budget.down, rank, bias=False)
         self.router = router
+        widths = [rank + latent] + [budget.hidden] * (hidden_layers - 1)
         layers = []
-        for width in (rank + latent, budget.hidden, budget.hidden):
+        for width in widths:
             layers.extend((nn.Linear(width, budget.hidden), nn.LeakyReLU(0.2)))
         self.net = nn.Sequential(*layers, nn.Linear(budget.hidden, rank))
+        if own_particles is not None:
+            self.register_buffer("own_particles", own_particles.detach().clone().float())
+        else:
+            self.own_particles = None
 
     def features(self, u, particles):
-        logits = self.router(u) @ particles.T / math.sqrt(particles.shape[-1])
-        return self.net(torch.cat((u, logits.softmax(-1) @ particles), dim=-1))
+        cloud = self.own_particles if self.own_particles is not None else particles
+        if cloud is None:
+            raise ValueError("CompactBlock requires particles")
+        cloud = cloud.to(device=u.device, dtype=u.dtype)
+        logits = self.router(u) @ cloud.T / math.sqrt(cloud.shape[-1])
+        return self.net(torch.cat((u, logits.softmax(-1) @ cloud), dim=-1))
 
     def forward(self, x, particles):
         return self.features(self.expand(self.down(x.float())), particles)
 
 
 class CompactBranch(nn.Module):
-    def __init__(self, blocks, outputs, rank, up_rank):
+    def __init__(self, blocks, outputs, rank, up_rank, *, particles=None):
         super().__init__()
         self.blocks = nn.ModuleList(blocks)
         self.reduce = nn.Linear(rank * len(blocks), up_rank, bias=False)
         self.up = nn.Linear(up_rank, outputs, bias=False)
+        self.rank = int(rank)
+        self.register_buffer(
+            "_codebook",
+            None if particles is None else particles.detach().clone().float(),
+            persistent=False,
+        )
 
-    def forward(self, x, particles):
-        features = torch.cat([block(x, particles) for block in self.blocks], dim=-1)
+    def set_particles(self, particles):
+        self._codebook = None if particles is None else particles.detach().clone().float()
+        return self
+
+    def _resolve_particles(self, particles, device, dtype):
+        cloud = self._codebook if particles is None else particles
+        if cloud is None:
+            if all(getattr(b, "own_particles", None) is not None for b in self.blocks):
+                return None
+            raise ValueError("CompactBranch requires a particles codebook (passed or attached)")
+        return cloud.to(device=device, dtype=dtype)
+
+    def _validate_strengths(self, strengths):
+        if strengths is None:
+            return None
+        values = [float(s) for s in strengths]
+        if len(values) != len(self.blocks):
+            raise ValueError(
+                f"strengths length ({len(values)}) must match block count ({len(self.blocks)})"
+            )
+        if any(not math.isfinite(s) for s in values):
+            raise ValueError("strengths must be finite numbers")
+        return values
+
+    def block_outputs(self, x, particles=None, strengths=None):
+        """Return per-block output contributions [N, (..., outputs)] with optional strength scaling."""
+        x_f = x.float()
+        cloud = self._resolve_particles(particles, x_f.device, x_f.dtype)
+        scales = self._validate_strengths(strengths)
+        r = self.rank
+        w_reduce = self.reduce.weight
+        outputs = []
+        for j, block in enumerate(self.blocks):
+            feat = block(x_f, cloud)
+            if scales is not None and scales[j] != 1.0:
+                feat = feat * scales[j]
+            part_reduce = w_reduce[:, j * r : (j + 1) * r]
+            outputs.append(self.up(feat @ part_reduce.T))
+        return outputs
+
+    def forward(self, x, particles=None, strengths=None):
+        x_f = x.float()
+        cloud = self._resolve_particles(particles, x_f.device, x_f.dtype)
+        scales = self._validate_strengths(strengths)
+        feats = []
+        for j, block in enumerate(self.blocks):
+            feat = block(x_f, cloud)
+            if scales is not None and scales[j] != 1.0:
+                feat = feat * scales[j]
+            feats.append(feat)
+        features = torch.cat(feats, dim=-1)
         return self.up(self.reduce(features))
 
 
 def attention_mass(branch, u, particles):
-    logits = branch.routed.router(u) @ particles.T / math.sqrt(particles.shape[-1])
+    cloud = particles.to(device=u.device, dtype=u.dtype)
+    logits = branch.routed.router(u) @ cloud.T / math.sqrt(cloud.shape[-1])
     return logits.softmax(-1).mean(0)
 
 
 @torch.enable_grad()
-def important_units(branch, u, particles, hidden):
-    """First-order Taylor importance at each of the three hidden activations."""
-    if branch.routed.net[0].out_features == hidden:
-        indices = torch.arange(hidden, device=u.device)
-        return [indices] * 3
-    u = u.detach().requires_grad_(True)
+def important_units(branch, u, particles, hidden, *, probe_cap=1024):
+    """First-order Taylor importance at each hidden activation of routed.net."""
     routed = branch.routed
+    if probe_cap is not None and u.shape[0] > probe_cap:
+        u = u[:probe_cap]
+    hidden_linears = [layer for layer in list(routed.net)[:-1] if isinstance(layer, nn.Linear)]
+    if all(layer.out_features <= hidden for layer in hidden_linears):
+        return [torch.arange(layer.out_features, device=u.device) for layer in hidden_linears]
+    u = u.detach().float().requires_grad_(True)
+    cloud = particles.detach().to(device=u.device, dtype=u.dtype)
     query = routed.router(u)
-    z = (query @ particles.T / math.sqrt(particles.shape[-1])).softmax(-1) @ particles
+    z = (query @ cloud.T / math.sqrt(cloud.shape[-1])).softmax(-1) @ cloud
     value = torch.cat((u, z), -1)
     activations = []
     for layer in routed.net:
         value = layer(value)
-        if isinstance(layer, nn.LeakyReLU):
+        if isinstance(layer, (nn.LeakyReLU, nn.ReLU, nn.GELU, nn.SiLU)):
             activations.append(value)
     # ||Wu h||² in rank space; every output coordinate contributes.
-    gram = branch.up.weight.T @ branch.up.weight
+    gram = branch.up.weight.detach().float().T @ branch.up.weight.detach().float()
     objective = ((value @ gram) * value).sum()
     grads = torch.autograd.grad(objective, activations)
-    return [(a * g).abs().mean(0).topk(hidden).indices.sort().values
-            for a, g in zip(activations, grads, strict=True)]
+    return [
+        (a * g).abs().mean(0).topk(min(hidden, a.shape[-1])).indices.sort().values
+        for a, g in zip(activations, grads, strict=True)
+    ]
 
 
 def _features(branch, xs, clouds, bases):
