@@ -467,27 +467,42 @@ class TextResponse:
         return self.host.response(prepared.row.neutral.to(self.host.device))
 
 
+def _histories(pair, *, full, openings):
+    tokens = pair["neutral"]["tokens"]
+    early = tokens[:-1] if full else tokens
+    if full and openings:
+        # Observe each of the first nine teacher decisions. A shared first
+        # word need not imply a shared second word. Never include a stop ID.
+        if any(pair[side].get("finish_reason") != "stop" or not pair[side]["tokens"]
+               for side in ("neutral", "positive")):
+            raise ValueError("Teacher opening histories require two complete replies")
+        teacher = pair["positive"]["tokens"][:-1]
+        histories = [tuple(teacher[:length]) for length in range(9)]
+        histories.extend((tuple(early[:4]), tuple(teacher), tuple(early)))
+    else:
+        histories = [tuple(early[:length]) for length in (0, 4, 12)]
+        if full:
+            other = pair["positive"]["tokens"]
+            shorter, longer = sorted((tokens, other), key=len)
+            # Observe where the shorter answer ends and follow the longer
+            # trajectory into its middle and just before its end token.
+            histories.extend((
+                tuple(shorter[:-1]), tuple(longer[:len(longer) // 2]), tuple(longer[:-1]),
+            ))
+    return tuple(dict.fromkeys(histories))
+
+
 def freeze_rows(host, pairs):
     rows = []
     full = full_replies(host)
+    openings = getattr(host, "observe_teacher_openings", False) is True
     with torch.no_grad(), host.mixer.scales({}):
         for pair in pairs:
             check_resources()
             neutral = host.encode(pair["prompt"])
             positive = host.encode(pair["prompt"], pair["cue"])
             # Both conditions see exactly the same continuation tokens at each observation.
-            tokens = pair["neutral"]["tokens"]
-            early = tokens[:-1] if full else tokens
-            histories = [tuple(early[:length]) for length in (0, 4, 12)]
-            if full:
-                other = pair["positive"]["tokens"]
-                shorter, longer = sorted((tokens, other), key=len)
-                # Observe where the shorter answer ends and follow the longer
-                # trajectory into its middle and just before its end token.
-                histories.extend((
-                    tuple(shorter[:-1]), tuple(longer[:len(longer) // 2]), tuple(longer[:-1]),
-                ))
-            for history in dict.fromkeys(histories):
+            for history in _histories(pair, full=full, openings=openings):
                 suffix = neutral.new_tensor([history])
                 n, p = [
                     torch.cat((prefix, suffix), dim=1) for prefix in (neutral, positive)
