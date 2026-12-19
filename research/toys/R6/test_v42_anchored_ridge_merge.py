@@ -96,11 +96,15 @@ def _build_imbalanced_sliders(
     n_train: int = 320,
     n_held: int = 160,
     rank_deficient: bool = False,
+    hard_full_rank: bool = False,
 ) -> tuple[list[RoutedSliderBranch], list[torch.Tensor], torch.Tensor, torch.Tensor]:
-    """Build N routed sliders with realistic decaying rank spectra, a weak canary slider (scales[-1]), and shared input correlation."""
+    """Build N routed sliders with realistic decaying rank spectra (or dense full-rank hard branches), a weak canary slider (scales[-1]), and shared input correlation."""
     with torch.random.fork_rng(devices=[]):
         torch.manual_seed(42000 + seed)
-        decay = torch.tensor([1.0, 0.65, 0.35, 0.15, 0.06, 0.03, 0.015, 0.005])
+        if hard_full_rank:
+            decay = torch.tensor([1.0, 0.92, 0.85, 0.78, 0.70, 0.62, 0.50, 0.40])
+        else:
+            decay = torch.tensor([1.0, 0.65, 0.35, 0.15, 0.06, 0.03, 0.015, 0.005])
         decay = decay / decay.norm()
         shared_dir, _ = torch.linalg.qr(torch.randn(d_in, 8))
         sources: list[RoutedSliderBranch] = []
@@ -112,9 +116,10 @@ def _build_imbalanced_sliders(
             br.down.weight.data.copy_((d_mat * decay).T)
             q_u, _ = torch.linalg.qr(torch.randn(d_out, 8))
             br.up.weight.data.copy_(q_u * (decay * scales[idx] * 2.0))
-            # Concentrate hidden-MLP energy on an active subset (realistic Taylor-prunable branch)
-            for layer_idx in (0, 2, 4):
-                br.routed.net[layer_idx].weight.data[16:] *= 0.12
+            # Concentrate hidden-MLP energy on an active subset unless building a dense hard branch
+            if not hard_full_rank:
+                for layer_idx in (0, 2, 4):
+                    br.routed.net[layer_idx].weight.data[16:] *= 0.12
             center = torch.randn(1, 4) * 2.5
             cloud = center + 0.30 * torch.randn(n_particles, 4)
             sources.append(br.eval().requires_grad_(False))
@@ -319,11 +324,12 @@ def test_v42_worst_first_repair_and_scaled_fp8() -> None:
         ladder = BudgetLadder.default(count=n_sliders, rank=8, hidden=48, particles=32)
         cfg = V42Config(anchor_weight=1.0, ridge=1e-3, tsvd_rtol=1e-4, alpha_check=True)
 
-        # 6 branches: branches 4-5 have higher effective complexity (small compact budget hurts them more)
+        # 6 branches: branches 4-5 are dense full-rank hard branches (mirroring late blocks 192-223)
         branch_fixtures = []
         initial_results = []
         for b_idx in range(6):
-            scales = (1.0, 0.9, 0.18) if b_idx >= 4 else (1.0, 0.95, 0.85)
+            is_hard = b_idx >= 4
+            scales = (1.0, 0.9, 0.25) if is_hard else (1.0, 0.95, 0.85)
             sources, clouds, x_train, x_held = _build_imbalanced_sliders(
                 seed=seed * 31 + b_idx,
                 n_sliders=n_sliders,
@@ -332,6 +338,7 @@ def test_v42_worst_first_repair_and_scaled_fp8() -> None:
                 scales=scales,
                 n_train=192,
                 n_held=96,
+                hard_full_rank=is_hard,
             )
             branch_fixtures.append((sources, clouds, x_train, x_held))
             rung0 = ladder.rungs[0]
@@ -369,7 +376,7 @@ def test_v42_worst_first_repair_and_scaled_fp8() -> None:
             floor_target=0.98,
             repair_cap=2,
         )
-        assert report.repaired_branches <= 2
+        assert 1 <= len(report.repaired_branches) <= 2
         if report.final_min_score >= report.initial_min_score + REPAIR_MIN_GAIN:
             repair_wins += 1
 

@@ -292,14 +292,16 @@ def _extract_iter_id(path: Path, doc: Mapping[str, Any]) -> str:
 
 
 def _detect_suite(doc: Mapping[str, Any], path: Path) -> str:
-    explicit = str(_first_present(doc, "suite", "benchmark", "kind") or "").lower()
-    if "anima" in explicit or "real" in explicit or "224" in explicit or "n10" in explicit:
+    explicit = " ".join(
+        str(x) for x in (_first_present(doc, "suite", "benchmark", "kind"), doc.get("schema")) if x
+    ).lower()
+    if "anima" in explicit or "real" in explicit or "224" in explicit or "n10" in explicit or "iter210" in explicit:
         return "anima_real"
     if "toy" in explicit or "v7" in explicit:
         return "toy"
     if any(k in doc for k in ("n10_battery", "v42_core", "anima_224", "ranges", "branch_ranges", "n2", "n3")):
         return "anima_real"
-    if any(k in doc for k in ("fresh_seeds", "dev_seeds", "seed_sets", "toy", "by_n", "n4", "baselines")):
+    if any(k in doc for k in ("fresh_seeds", "dev_seeds", "seed_sets", "toy", "by_n", "n4", "baselines", "splits")):
         return "toy"
     stem = path.stem.lower()
     if "anima" in stem or "c15" in stem or "iter210" in stem or "n10" in stem:
@@ -330,13 +332,23 @@ class ParsedResult:
 
 def _extract_toy_metrics(doc: Mapping[str, Any]) -> dict[str, Any]:
     """Normalize toy benchmark JSON fields from merging/v7.py or iterN_*.json."""
-    # Support nested split layouts: fresh_seeds / fresh / untouched_fresh / dev_seeds / results
+    # Support nested split layouts: fresh_seeds / fresh / untouched_fresh / dev_seeds / splits.{dev,fresh,replicate17}
     fresh = (
         _deep_get(doc, "fresh_seeds", "fresh", "untouched_fresh", "toy.fresh_seeds", "splits.fresh")
         or doc
     )
     dev = _deep_get(doc, "dev_seeds", "dev", "toy.dev_seeds", "splits.dev") or {}
-    multi = _deep_get(doc, "multi_seed_sets", "seed_sets_replication", "replication_17", "seed_sets") or {}
+    multi = (
+        _deep_get(
+            doc,
+            "splits.replicate17",
+            "multi_seed_sets",
+            "seed_sets_replication",
+            "replication_17",
+            "seed_sets",
+        )
+        or {}
+    )
 
     def _pick_n(block: Any, n_val: int) -> Mapping[str, Any]:
         if not isinstance(block, Mapping):
@@ -356,13 +368,33 @@ def _extract_toy_metrics(doc: Mapping[str, Any]) -> dict[str, Any]:
             val = n_block.get(name)
             if isinstance(val, Mapping):
                 return val
-        arms = n_block.get("arms") or n_block.get("methods") or n_block.get("candidates")
-        if isinstance(arms, Mapping):
-            for name in arm_names:
-                val = arms.get(name)
-                if isinstance(val, Mapping):
-                    return val
+        for container_key in ("summary", "arms", "methods", "candidates"):
+            arms = n_block.get(container_key)
+            if isinstance(arms, Mapping):
+                for name in arm_names:
+                    val = arms.get(name)
+                    if isinstance(val, Mapping):
+                        return val
         return n_block if "per_slider_retention_mean" in n_block or "mean_retention" in n_block else {}
+
+    def _per_seed_sd(n_block: Mapping[str, Any]) -> float | None:
+        ps = n_block.get("per_seed")
+        if not isinstance(ps, list) or len(ps) < 2:
+            return None
+        vals: list[float] = []
+        for row in ps:
+            if not isinstance(row, Mapping):
+                continue
+            v42_row = row.get("v42") if isinstance(row.get("v42"), Mapping) else _deep_get(row, "methods.v42", "arms.v42")
+            if isinstance(v42_row, Mapping):
+                m = _as_float(_first_present(v42_row, "mean_retention", "per_slider_retention_mean", "mean"))
+                if m is not None:
+                    vals.append(m)
+        if len(vals) < 2:
+            return None
+        mu = sum(vals) / len(vals)
+        var = sum((x - mu) ** 2 for x in vals) / (len(vals) - 1)
+        return math.sqrt(max(0.0, var))
 
     rows_by_n: dict[int, dict[str, Any]] = {}
     for n_val in (2, 3, 4, 6, 8):
@@ -370,10 +402,13 @@ def _extract_toy_metrics(doc: Mapping[str, Any]) -> dict[str, Any]:
         if not nb:
             continue
         v42 = _arm_stats(nb, ("v42", "v4.2", "v7", "candidate", "v42_anchored_ridge", "champion"))
-        naive = _arm_stats(nb, ("naive_avg", "naive_weight_averaging", "naive", "weight_avg"))
-        mirage = _arm_stats(nb, ("mirage", "global_only", "global_ensemble_only", "mirage_merge"))
-        oracle = _arm_stats(nb, ("oracle", "joint_oracle", "jointly_trained_oracle"))
+        naive = _arm_stats(nb, ("naive_avg_killed", "naive_avg", "naive_weight_averaging", "naive", "weight_avg"))
+        mirage = _arm_stats(nb, ("mirage_global_only_killed", "mirage", "global_only", "global_ensemble_only", "mirage_merge"))
+        oracle = _arm_stats(nb, ("joint_oracle", "oracle", "jointly_trained_oracle"))
         ens = _arm_stats(nb, ("ensemble_sum", "ensemble", "uncompressed_sum"))
+        sd_val = _as_float(_first_present(v42, "per_slider_retention_sd", "mean_retention_sd", "retention_sd", "sd"))
+        if sd_val is None:
+            sd_val = _per_seed_sd(nb)
         rows_by_n[n_val] = {
             "mean": _as_float(_first_present(v42, "per_slider_retention_mean", "retention_mean", "mean_retention", "mean")),
             "worst": _as_float(_first_present(v42, "per_slider_retention_worst", "retention_worst", "worst_retention", "worst", "min")),
@@ -382,10 +417,10 @@ def _extract_toy_metrics(doc: Mapping[str, Any]) -> dict[str, Any]:
             "size_vs_single": _as_float(_first_present(v42, "size_vs_single", "merged_size_vs_single", "size_ratio")),
             "oracle_gap": _as_float(_first_present(v42, "oracle_gap")),
             "naive_mean": _as_float(_first_present(naive, "per_slider_retention_mean", "retention_mean", "mean_retention", "mean")),
-            "mirage_worst": _as_float(_first_present(mirage, "per_slider_retention_worst", "retention_worst", "worst_retention", "worst")),
+            "mirage_worst": _as_float(_first_present(mirage, "min_block_retention", "per_slider_retention_worst", "retention_worst", "worst_retention", "worst")),
             "oracle_mean": _as_float(_first_present(oracle, "per_slider_retention_mean", "retention_mean", "mean_retention", "mean")),
             "ensemble_mean": _as_float(_first_present(ens, "per_slider_retention_mean", "retention_mean", "mean_retention", "mean")),
-            "sd": _as_float(_first_present(v42, "per_slider_retention_sd", "retention_sd", "sd")),
+            "sd": sd_val,
             "n_seeds": _as_int(_first_present(v42, "n_seeds", "seeds_total", "num_seeds"))
             or (len(fresh.get("seeds", [])) if isinstance(fresh, Mapping) and isinstance(fresh.get("seeds"), list) else None),
         }
@@ -409,7 +444,11 @@ def _extract_toy_metrics(doc: Mapping[str, Any]) -> dict[str, Any]:
             rows_by_n[4] = n4
 
     # Success bar at N=4: mean >= 0.90, worst >= 0.80, size <= 2.0x, beats naive by >= 0.20
-    bar = _deep_get(doc, "success_bar", "fresh_seeds.success_bar", "summary.success_bar")
+    fresh_n4_block = _pick_n(fresh, 4)
+    bar = (
+        (fresh_n4_block.get("success_bar") if isinstance(fresh_n4_block, Mapping) else None)
+        or _deep_get(doc, "success_bar", "fresh_seeds.success_bar", "splits.fresh.by_n.4.success_bar", "summary.success_bar")
+    )
     bar_passed: bool | None = None
     if isinstance(bar, Mapping) and isinstance(bar.get("passed"), bool):
         bar_passed = bar["passed"]
@@ -423,10 +462,16 @@ def _extract_toy_metrics(doc: Mapping[str, Any]) -> dict[str, Any]:
     seed_sets_count = None
     if isinstance(multi, Mapping):
         seed_sets_count = _as_int(_first_present(multi, "num_seed_sets", "count", "n_seed_sets"))
+        if seed_sets_count is None and isinstance(multi.get("seeds"), list):
+            seed_sets_count = len(multi["seeds"])
         if seed_sets_count is None and isinstance(multi.get("sets"), list):
             seed_sets_count = len(multi["sets"])
     elif isinstance(multi, list):
         seed_sets_count = len(multi)
+
+    rep_n4_block = _pick_n(multi, 4)
+    rep_v42 = _arm_stats(rep_n4_block, ("v42", "v4.2", "v7", "candidate", "champion")) if rep_n4_block else {}
+    rep_bar = rep_n4_block.get("success_bar") if isinstance(rep_n4_block, Mapping) else None
 
     dev_n4 = _pick_n(dev, 4)
     dev_v42 = _arm_stats(dev_n4, ("v42", "v4.2", "v7", "candidate", "champion")) if dev_n4 else {}
@@ -435,6 +480,9 @@ def _extract_toy_metrics(doc: Mapping[str, Any]) -> dict[str, Any]:
         "n4": n4,
         "dev_n4_mean": _as_float(_first_present(dev_v42, "per_slider_retention_mean", "mean_retention", "mean")),
         "dev_n4_worst": _as_float(_first_present(dev_v42, "per_slider_retention_worst", "worst_retention", "worst")),
+        "rep_n4_mean": _as_float(_first_present(rep_v42, "per_slider_retention_mean", "mean_retention", "mean")),
+        "rep_n4_worst": _as_float(_first_present(rep_v42, "per_slider_retention_worst", "worst_retention", "worst")),
+        "rep_n4_passed": rep_bar.get("passed") if isinstance(rep_bar, Mapping) else None,
         "success_bar_passed": bar_passed,
         "seed_sets_count": seed_sets_count,
         "multi_seed_summary": multi if isinstance(multi, Mapping) else {},
@@ -494,6 +542,8 @@ def _extract_anima_metrics(doc: Mapping[str, Any]) -> dict[str, Any]:
                 continue
             base = rval.get("base") or rval.get("v42_base") or rval
             rep = rval.get("repaired") or rval.get("worst_first_repair") or rval
+            rep_branches_raw = _first_present(rep, "repaired_branches", "repaired_count")
+            rep_count = len(rep_branches_raw) if isinstance(rep_branches_raw, list) else _as_int(rep_branches_raw)
             ranges[str(rname)] = {
                 "base_min": _as_float(_first_present(base, "min_branch_retention", "min_branch", "ensemble_retention_min", "initial_min_score")),
                 "base_mean": _as_float(_first_present(base, "ensemble_retention_mean", "ensemble_retention", "mean")),
@@ -501,7 +551,7 @@ def _extract_anima_metrics(doc: Mapping[str, Any]) -> dict[str, Any]:
                 "repaired_mean": _as_float(_first_present(rep, "ensemble_retention_mean", "ensemble_retention", "repaired_mean")),
                 "below_98": _as_int(_first_present(rep, "branches_below_098", "below_98", "count_below_098", "final_below_floor")),
                 "below_90": _as_int(_first_present(rep, "branches_below_090", "below_90", "count_below_090")),
-                "repaired_count": _as_int(_first_present(rep, "repaired_branches", "repaired_count")),
+                "repaired_count": rep_count,
                 "size_vs_summed": _as_float(_first_present(rep, "size_vs_summed_singles", "size_vs_summed")),
             }
 
@@ -583,7 +633,19 @@ def parse_result_file(path: Path, repo_root: Path) -> ParsedResult:
     if verdict not in {"KEEP", "KILL", "REFINE", "BASELINE", "PASS", "FAIL"}:
         verdict = "BASELINE"
 
-    wall_seconds = _as_float(_deep_get(doc, "wall_seconds", "runtime.wall_seconds", "cost.wall_seconds", "timing.wall_seconds")) or 0.0
+    wall_seconds = (
+        _as_float(
+            _deep_get(
+                doc,
+                "total_wall_seconds",
+                "wall_seconds",
+                "runtime.wall_seconds",
+                "cost.wall_seconds",
+                "timing.wall_seconds",
+            )
+        )
+        or 0.0
+    )
     gpu_seconds = _as_float(_deep_get(doc, "gpu_seconds", "runtime.gpu_seconds", "cost.gpu_seconds", "timing.gpu_seconds")) or 0.0
     gpu_model = str(_deep_get(doc, "gpu_model", "runtime.gpu_model", "hardware.gpu_model", "device") or "cpu")
 
