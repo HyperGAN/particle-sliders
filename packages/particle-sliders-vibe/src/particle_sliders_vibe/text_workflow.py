@@ -604,8 +604,9 @@ def panel_reply(host, judge, prompt, path, *, alpha=None, profile=None, sealed=F
         entry = dict(request=request, reply=reply, score=None)
         if path is not None:
             write_json(path, entry)
-    if alpha is None and _skip_capped_candidate(host, entry["reply"]):
-        # A baseline has a reserve list. Never accept a cached score for a prefix.
+    if _skip_capped_candidate(host, entry["reply"]):
+        # The baseline can use a reserve prompt. A strength must keep the same
+        # panel, so a capped treatment rules it out. Never seal a prefix.
         if entry["score"] is not None or sealed:
             require_complete(entry["reply"])
         return entry["reply"], None
@@ -653,7 +654,8 @@ def baseline_panel(host, judge, primary, reserve, *, evidence=None):
 
 def compare(host, judge, prompts, off, alpha, profile, *, evidence=None, sealed=False):
     pairs = []
-    for index, (prompt, (baseline, baseline_score)) in enumerate(zip(prompts, off, strict=True)):
+    panel = list(zip(prompts, off, strict=True))
+    for index, (prompt, (baseline, baseline_score)) in enumerate(panel):
         path = evidence / f"{index}.json" if evidence is not None else None
         reply, score = panel_reply(host, judge, prompt, path, alpha=alpha, profile=profile, sealed=sealed)
         intact = score is not None and score["broken"] < 0.5
@@ -672,7 +674,11 @@ def compare(host, judge, prompts, off, alpha, profile, *, evidence=None, sealed=
                 ],
             )
         )
-    intact = bool(pairs) and all(pair["intact"] for pair in pairs)
+        if _skip_capped_candidate(host, reply):
+            # Keep the failed case for replay. No later answer could make
+            # this setting intact, and it may also exhaust the token budget.
+            break
+    intact = bool(pairs) and len(pairs) == len(panel) and all(pair["intact"] for pair in pairs)
     return dict(
         alpha=alpha,
         schedule=profile,
@@ -781,7 +787,8 @@ def tune_text_strength(
             row = compare(host, judge, prompts, off, alpha, profile, **options)
             probes[profile, alpha] = row
             write_json(root / "strengths.json", list(probes.values()))
-            progress("strength", len(probes), 0, f"Measured {profile} strength {alpha:g}")
+            status = "Measured" if row["intact"] else "Rejected"
+            progress("strength", len(probes), 0, f"{status} {profile} strength {alpha:g}")
             return row["gain"] if row["intact"] else None
 
         trace = list(search_constant(score).items())

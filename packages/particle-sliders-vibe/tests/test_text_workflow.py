@@ -106,6 +106,67 @@ def test_baseline_replaces_a_truncated_control_with_a_complete_reserve(tmp_path)
         flow.panel_reply(host, judge, "first", tmp_path / "0.json")
 
 
+def test_capped_treatment_rejects_only_its_strength_and_replays_without_scoring(tmp_path):
+    from unittest.mock import Mock
+
+    capped = dict(text="", tokens=[1] * 4096, finish_reason="length")
+    complete = dict(text="Answer", tokens=[2], finish_reason="stop")
+    score = dict(effect=.75, broken=0)
+    controls = [(complete, dict(effect=0, broken=0))] * 3
+    prompts = ["first", "second", "third"]
+    host = SimpleNamespace(skip_capped_candidates=True, reply=Mock(side_effect=[complete, capped]))
+    judge = SimpleNamespace(measure=Mock(return_value=score))
+    for _ in range(2):
+        row = flow.compare(host, judge, prompts, controls, 4.5, "constant", evidence=tmp_path)
+        assert not row["intact"] and row["gain"] is None
+        assert [p["on_score"] for p in row["pairs"]] == [score, None]
+        assert row["pairs"][1]["on"] == capped
+        assert row["pairs"][1]["gain"] is None
+    judge.measure.assert_called_once_with("first", complete)
+    assert host.reply.call_count == 2
+    assert not (tmp_path / "2.json").exists()
+    with pytest.raises(ValueError, match="reached the token limit"):
+        flow.compare(host, judge, prompts, controls, 4.5, "constant", evidence=tmp_path, sealed=True)
+    saved = flow.read_json(tmp_path / "1.json")
+    flow.write_json(tmp_path / "1.json", dict(saved, score=score))
+    with pytest.raises(ValueError, match="reached the token limit"):
+        flow.compare(host, judge, prompts, controls, 4.5, "constant", evidence=tmp_path)
+
+
+def test_strength_search_continues_after_capped_probe_and_seals_a_complete_winner(tmp_path):
+    from unittest.mock import Mock
+
+    complete = dict(text="Answer", tokens=[2], finish_reason="stop")
+    capped = dict(text="Partial", tokens=[1], finish_reason="length")
+    raw = tmp_path / "trained.safetensors"
+    raw.write_bytes(b"raw")
+    host = SimpleNamespace(
+        skip_capped_candidates=True, mixer=Mock(), load_adapter=Mock(return_value={"updates": 2}),
+        reply=Mock(side_effect=lambda prompt, *, strengths, profiles:
+                   capped if strengths["training"] >= 1 else complete),
+    )
+    judge = SimpleNamespace(measure=Mock(return_value=dict(effect=.75, broken=0)))
+    controls = [(complete, dict(effect=.25, broken=0))] * 2
+    def search():
+        _, winner = flow.tune_text_strength(
+            host, judge, tmp_path, raw, 2, controls, lambda *_: None, prompts=["one", "two"],
+            evidence=tmp_path / "evidence", fit_sha256="fixture",
+        )
+        assert winner["alpha"] < 1 and winner["gain"] == .5
+        assert len(winner["pairs"]) == 2 and winner["intact"]
+        return winner
+
+    before = search()
+    probes = flow.read_json(tmp_path / "strengths.json")
+    assert probes[0]["alpha"] == 1 and probes[0]["gain"] is None
+    assert all(call.args[1] == complete for call in judge.measure.call_args_list)
+    host.reply.reset_mock()
+    judge.measure.reset_mock()
+    assert before == search()
+    host.reply.assert_not_called()
+    judge.measure.assert_not_called()
+
+
 def test_capped_candidates_require_an_explicit_opt_in(tmp_path):
     from unittest.mock import Mock
 
