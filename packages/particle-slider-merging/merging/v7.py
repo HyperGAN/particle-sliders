@@ -758,6 +758,60 @@ def _aggregate_seed_runs(runs: Sequence[dict[str, Any]]) -> dict[str, Any]:
     return summary
 
 
+def _compact_seed_run(run: dict[str, Any]) -> dict[str, Any]:
+    """Strip bulky raw per-seed arrays/tensors while retaining full per-seed audit metrics."""
+    methods_compact: dict[str, Any] = {}
+    for m_name, m in run["methods"].items():
+        if "block_contribution_retention" in m:
+            min_blk = float(min(m["block_contribution_retention"]))
+        else:
+            min_blk = float(m["min_block_retention"])
+        sz_single = float(m["size"]["size_vs_single"]) if isinstance(m.get("size"), dict) else float(m["size_vs_single"])
+        methods_compact[m_name] = {
+            "mean_retention": round(float(m["mean_retention"]), 6),
+            "worst_retention": round(float(m["worst_retention"]), 6),
+            "min_block_retention": round(min_blk, 6),
+            "size_vs_single": round(sz_single, 6),
+        }
+    out: dict[str, Any] = {
+        "seed": int(run["seed"]),
+        "n_sliders": int(run["n_sliders"]),
+        "methods": methods_compact,
+    }
+    if run.get("success_bar") is not None:
+        out["success_bar_passed"] = bool(run["success_bar"]["passed"])
+    elif "success_bar_passed" in run:
+        out["success_bar_passed"] = bool(run["success_bar_passed"])
+    return out
+
+
+def compact_v7_payload(
+    payload: dict[str, Any],
+    *,
+    summary_only: bool = False,
+) -> dict[str, Any]:
+    """Return a compact (<256 KB) version of a v7 toy benchmark payload."""
+    out = dict(payload)
+    out["splits"] = {}
+    for split_name, split_data in payload["splits"].items():
+        s_copy = dict(split_data)
+        by_n_copy: dict[str, Any] = {}
+        for n_str, block in split_data["by_n"].items():
+            b_copy = dict(block)
+            raw_runs = block.get("per_seed") or []
+            if summary_only:
+                b_copy.pop("per_seed", None)
+                if raw_runs:
+                    b_copy["last_seed"] = _compact_seed_run(raw_runs[-1])
+            else:
+                b_copy["per_seed"] = [_compact_seed_run(r) for r in raw_runs]
+            by_n_copy[n_str] = b_copy
+        s_copy["by_n"] = by_n_copy
+        out["splits"][split_name] = s_copy
+    assert_finite_json(out)
+    return out
+
+
 def run_split(
     split_name: str,
     seeds: Sequence[int],
@@ -769,6 +823,8 @@ def run_split(
     include_controls: bool = True,
     include_fp8: bool = True,
     include_rescaling: bool = True,
+    compact_per_seed: bool = True,
+    summary_only: bool = False,
 ) -> dict[str, Any]:
     """Run a full seed split (dev / fresh / 17-seed replication) across all requested N."""
     t0 = time.perf_counter()
@@ -808,12 +864,19 @@ def run_split(
                 "size_vs_single": v42_agg["size_vs_single"],
                 "margin_over_naive": margin,
             }
-        by_n[str(n)] = {
+        entry: dict[str, Any] = {
             "n_sliders": int(n),
             "summary": agg,
             "success_bar": n4_bar,
-            "per_seed": runs,
         }
+        if summary_only:
+            if runs:
+                entry["last_seed"] = _compact_seed_run(runs[-1])
+        elif compact_per_seed:
+            entry["per_seed"] = [_compact_seed_run(r) for r in runs]
+        else:
+            entry["per_seed"] = runs
+        by_n[str(n)] = entry
     return {
         "split": split_name,
         "seeds": [int(s) for s in seeds],
@@ -830,6 +893,8 @@ def run_benchmark(
     spec: ToySpec | None = None,
     v42_config: V42Config | None = None,
     replication_n_list: Sequence[int] = (2, 4, 6),
+    compact_per_seed: bool = True,
+    summary_only: bool = False,
 ) -> dict[str, Any]:
     """Run the v7 toy benchmark in 'dev', 'fresh', 'dev_fresh', 'replicate17', or 'full' mode."""
     sp = ToySpec() if spec is None else spec
@@ -839,9 +904,25 @@ def run_benchmark(
     splits: dict[str, Any] = {}
 
     if mode in ("dev", "dev_fresh", "full"):
-        splits["dev"] = run_split("dev", DEV_SEEDS, n_list, spec=sp, v42_config=cfg)
+        splits["dev"] = run_split(
+            "dev",
+            DEV_SEEDS,
+            n_list,
+            spec=sp,
+            v42_config=cfg,
+            compact_per_seed=compact_per_seed,
+            summary_only=summary_only,
+        )
     if mode in ("fresh", "dev_fresh", "full"):
-        splits["fresh"] = run_split("fresh", FRESH_SEEDS, n_list, spec=sp, v42_config=cfg)
+        splits["fresh"] = run_split(
+            "fresh",
+            FRESH_SEEDS,
+            n_list,
+            spec=sp,
+            v42_config=cfg,
+            compact_per_seed=compact_per_seed,
+            summary_only=summary_only,
+        )
     if mode in ("replicate17", "full"):
         splits["replicate17"] = run_split(
             "replicate17",
@@ -853,6 +934,8 @@ def run_benchmark(
             include_controls=False,
             include_fp8=False,
             include_rescaling=False,
+            compact_per_seed=compact_per_seed,
+            summary_only=summary_only,
         )
     if not splits:
         raise ValueError(f"Unknown v7 benchmark mode: {mode!r}")
@@ -920,6 +1003,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--anchor-weight", type=float, default=1.0)
     parser.add_argument("--ridge", type=float, default=5e-4)
     parser.add_argument("--tsvd-rtol", type=float, default=1e-4)
+    parser.add_argument(
+        "--summary-only",
+        action="store_true",
+        help="Omit per-seed arrays from JSON output (retains summaries + last_seed only)",
+    )
+    parser.add_argument(
+        "--full-per-seed",
+        action="store_true",
+        help="Include full raw per-seed dicts instead of compact per-seed records",
+    )
     parser.add_argument("--out", type=Path, default=None, help="Output JSON path")
     args = parser.parse_args(argv)
 
@@ -937,6 +1030,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         n_list=args.n_list,
         v42_config=cfg,
         replication_n_list=args.rep17_n_list,
+        compact_per_seed=not args.full_per_seed,
+        summary_only=args.summary_only,
     )
     print(_format_summary_table(payload))
     if args.out is not None:

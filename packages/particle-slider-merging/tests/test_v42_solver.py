@@ -27,7 +27,7 @@ from particle_slider_merging import (
     worst_first_repair,
 )
 from merging.candidate import CandidateConfig, V42Candidate, assert_not_killed
-from merging.v7 import ToyRoutedBranch, ToySpec, evaluate_single_seed
+from merging.v7 import ToyRoutedBranch, ToySpec, compact_v7_payload, evaluate_single_seed, run_split
 
 
 def _make_routed_sources(n: int, seed: int, *, d_in: int = 32, d_out: int = 32, rank: int = 8, hidden: int = 24, particles: int = 32):
@@ -385,3 +385,12 @@ def test_v7_toy_harness_determinism_and_laws():
     assert naive_m["mean_retention"] < 0.30
     assert v42_m["mean_retention"] > naive_m["mean_retention"] + 0.50
     assert v42_m["size"]["size_vs_single"] <= 2.0
+
+    # Compact JSON output keeps per-seed audit metrics well under 256 KB
+    split_compact = run_split("smoke", (101,), (4,), spec=fast_spec, include_oracle=False, include_controls=False, compact_per_seed=True)
+    raw_bytes = len(json.dumps(split_compact, indent=2, sort_keys=True, allow_nan=False).encode("utf-8"))
+    assert raw_bytes < 16_384
+    assert "per_seed" in split_compact["by_n"]["4"]
+    summary_only = compact_v7_payload({"splits": {"smoke": split_compact}}, summary_only=True)
+    assert "per_seed" not in summary_only["splits"]["smoke"]["by_n"]["4"]
+    assert "last_seed" in summary_only["splits"]["smoke"]["by_n"]["4"]
