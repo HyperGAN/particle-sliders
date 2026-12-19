@@ -43,6 +43,16 @@
       "provider": "nanogpt",
       "requires_fixture_qualification": true
     },
+    "openai_decisions": {
+      "cohort_isolated": true,
+      "endpoint": "https://api.openai.com/v1/decisions",
+      "judge_id": "openai-decisions:gpt-6-luna",
+      "key_file": "~/.openai-key",
+      "model": "gpt-6-luna",
+      "never_log_or_commit_secrets": true,
+      "provider": "openai",
+      "requires_fixture_qualification": true
+    },
     "openai_local": {
       "cohort_isolated": true,
       "endpoint": "https://api.openai.com/v1/chat/completions",
@@ -57,7 +67,7 @@
   "modality_defaults": {
     "core": {
       "candidate_id": "particle-joint2-r16-v1",
-      "readout_id": "rd_joint2_pg018_baseline",
+      "readout_id": "rd_paired_lb_pg019_l4_settle",
       "track": "core_architecture"
     },
     "image": {

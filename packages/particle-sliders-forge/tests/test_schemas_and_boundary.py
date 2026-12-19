@@ -30,7 +30,7 @@ from particle_sliders_forge.schemas import (
     validate_document,
 )
 
-from conftest import make_minimal_receipt
+from conftest import REPO_ROOT, make_minimal_receipt
 
 
 def test_all_18_schemas_registered_and_valid() -> None:
@@ -222,3 +222,28 @@ def test_ast_and_json_boundary_scanner(tmp_path: Path) -> None:
     assert "blocked_steering_import" in rules
     assert all("good_mod.py" not in v.path for v in violations)
     assert all("good.json" not in v.path for v in violations)
+
+
+def test_repo_defaults_pg019_and_judge_cohorts() -> None:
+    defaults = require_valid_document(
+        load_json_strict(REPO_ROOT / "research" / "selections" / "defaults.json"),
+        expected_schema="psf-defaults-v1",
+    )
+    assert defaults["default_stamp"] == "particle-joint2-r16-v1"
+    assert defaults["particlegan"]["version"] == "0.19.0"
+    assert defaults["particlegan"]["preset"] == "unified_v21"
+    assert defaults["particlegan"]["ema_decay"] is None
+    assert defaults["modality_defaults"]["core"]["readout_id"] == "rd_paired_lb_pg019_l4_settle"
+    assert defaults["modality_defaults"]["core"]["candidate_id"] == "particle-joint2-r16-v1"
+
+    judges = defaults["judges"]
+    assert "openai_local" in judges and "openai_decisions" in judges
+    od = judges["openai_decisions"]
+    assert od["endpoint"] == "https://api.openai.com/v1/decisions"
+    assert od["model"] == "gpt-6-luna"
+    assert od["judge_id"] == "openai-decisions:gpt-6-luna"
+    assert od["cohort_isolated"] is True
+    assert od["key_file"] == "~/.openai-key"
+    assert od["requires_fixture_qualification"] is True
+    assert od["never_log_or_commit_secrets"] is True
+    assert od["judge_id"] != judges["openai_local"]["judge_id"]

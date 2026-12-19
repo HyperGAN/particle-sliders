@@ -53,6 +53,10 @@ from particle_sliders_forge.schemas import (  # noqa: E402
     validate_document,
 )
 
+# Conservative CU/hr and VRAM reference estimates for dry-run planning only.
+# Live Colab pricing and hardware (e.g. G4 = RTX PRO 6000 Blackwell 96 GB ~7-11 CU/hr,
+# H100 ~18 CU/hr, A100 ~5.3-6.8 CU/hr, L4 ~2.73 CU/hr) vary dynamically;
+# use `colab usage` (`GET /tun/m/ccu-info`) as the live source of truth (see AGENTS.md).
 COLAB_GPU_SPECS: dict[str, dict[str, Any]] = {
     "cpu": {"cuda_model": None, "vram_gb": 0.0, "vram_mb": 0, "cu_per_hr": 0.07, "colab_flag": None},
     "T4": {"cuda_model": "Tesla T4", "vram_gb": 15.6, "vram_mb": 15360, "cu_per_hr": 1.15, "colab_flag": "T4"},
