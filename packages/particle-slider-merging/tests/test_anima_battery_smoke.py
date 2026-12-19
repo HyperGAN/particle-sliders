@@ -846,4 +846,255 @@ def test_reuse_activations_dir_reuses_shards_without_diffusers(tmp_path: Path):
     assert len(manifest_out["manifest_sha256"]) == 64
 
 
+def test_iter214_candidate_dispatch_and_fp8_guarded_repair_cache(tmp_path: Path, monkeypatch):
+    """Verify --candidate iter214 dispatch, FP8-guarded repair upgrades, and zero-redundant FP8 cache reuse."""
+    import types
+
+    fit_calls: list[dict[str, object]] = []
+    rt_calls: list[dict[str, object]] = []
+    guard_calls: list[dict[str, object]] = []
+
+    def _fit_iter214(
+        sources,
+        x_train,
+        x_held=None,
+        *,
+        clouds,
+        weights=None,
+        codebook=None,
+        budget,
+        config=None,
+        rung_name="iter214",
+        exact_union=False,
+    ):
+        fit_calls.append({"n_sources": len(sources), "rung": rung_name, "train_rows": int(x_train.shape[0])})
+        if c15._has_v42_package():
+            from particle_slider_merging import v42  # type: ignore[import-not-found]
+
+            res = v42.fit_branch_v42_from_x(
+                sources,
+                x_train,
+                x_held,
+                clouds=clouds,
+                weights=weights,
+                codebook=codebook,
+                budget=budget,
+                config=config,
+                rung_name=rung_name,
+                exact_union=exact_union,
+            )
+            # For N=2 and N=10 compact/medium, ensure FP32 passes floor so the FP8 guard triggers
+            # and upgrades compact -> medium, then caches the winning medium FP8 branch for held + audit reuse!
+            if len(sources) in (2, 10) and rung_name in ("compact", "medium"):
+                res.worst_score = max(float(res.worst_score), 0.991)
+                res.ensemble_retention = max(float(res.ensemble_retention), 0.992)
+                res.min_block_retention = max(float(res.min_block_retention), 0.991)
+            return res
+
+        br, cb, alpha, ens, brets = c15._shim_fit_branch_v42(
+            sources,
+            clouds,
+            weights,
+            x_train,
+            x_held if x_held is not None else x_train,
+            budget,
+            codebook=codebook,
+            exact_union=exact_union,
+        )
+        worst = float(min(ens, min(brets)))
+        if len(sources) in (2, 10) and rung_name in ("compact", "medium"):
+            worst = max(worst, 0.991)
+            ens = max(float(ens), 0.992)
+        return types.SimpleNamespace(
+            branch=br,
+            codebook=cb,
+            budget=budget,
+            alpha=float(alpha),
+            ensemble_retention=float(ens),
+            block_retentions=[float(v) for v in brets],
+            min_block_retention=float(min(brets)),
+            worst_score=worst,
+            param_count=c15._compact_branch_param_count(br),
+            rung_name=rung_name,
+            exact_union=bool(exact_union),
+        )
+
+    def _roundtrip_iter214(
+        branch,
+        sources,
+        x_train,
+        *,
+        clouds,
+        weights,
+        codebook=None,
+        config=None,
+        group_size=32,
+    ):
+        rt_calls.append({"n_sources": len(sources), "train_rows": int(x_train.shape[0]), "group_size": int(group_size)})
+        rebuilt, cb_out, bm = c15.quantize_dequantize_branch_fp8(branch, codebook, scaled=True, mode="per_row")
+        fp32_b = int(bm["fp32_bytes"])
+        sel_mode = "per_row" if len(sources) <= 3 else f"group_{group_size}_refit"
+        fp8_b = max(1, int(round(fp32_b * (0.27 if sel_mode == "per_row" else 0.295))))
+        return rebuilt, {
+            "codebook": cb_out,
+            "mode": sel_mode,
+            "selected_fp8_mode": sel_mode,
+            "group_size": int(group_size),
+            "fp32_bytes": fp32_b,
+            "fp8_total_bytes": fp8_b,
+            "compression_ratio": float(fp8_b) / float(fp32_b),
+        }
+
+    def fp8_guarded_repair_score(
+        branch_result,
+        sources,
+        x_train,
+        *,
+        clouds,
+        weights,
+        codebook=None,
+        config=None,
+        group_size=32,
+        fp8_floor=0.955,
+        fp32_floor=0.980,
+        fp8_cache=None,
+    ):
+        rung = str(getattr(branch_result, "rung_name", ""))
+        fp32_w = float(getattr(branch_result, "worst_score", 0.0))
+        guard_calls.append(
+            {
+                "n_sources": len(sources),
+                "rung": rung,
+                "fp32_worst": fp32_w,
+                "train_rows": int(x_train.shape[0]),
+                "fp8_floor": float(fp8_floor),
+                "fp32_floor": float(fp32_floor),
+            }
+        )
+        # Must NEVER be called on FP32-failing branches or top exact_union rung
+        assert fp32_w >= fp32_floor
+        assert not bool(getattr(branch_result, "exact_union", False))
+        rebuilt, meta = _roundtrip_iter214(
+            branch_result.branch,
+            sources,
+            x_train,
+            clouds=clouds,
+            weights=weights,
+            codebook=codebook,
+            group_size=group_size,
+        )
+        if fp8_cache is not None:
+            fp8_cache["result"] = (rebuilt, meta)
+        # Simulate FP8-fragile 'compact' rung (< fp8_floor) so worst_first_repair upgrades compact -> medium!
+        if rung == "compact":
+            return min(fp32_w, 0.90 + (fp32_floor - fp8_floor))
+        return fp32_w
+
+    mod214 = types.ModuleType("merging.iter214_v43_guarded")
+    mod214.fit_branch_iter214 = _fit_iter214
+    mod214.roundtrip_branch_iter214 = _roundtrip_iter214
+    mod214.fp8_guarded_repair_score = fp8_guarded_repair_score
+    monkeypatch.setitem(sys.modules, "merging.iter214_v43_guarded", mod214)
+
+    out_json = tmp_path / "iter214_smoke.json"
+    rc = iter210_v42_assembled.main(
+        [
+            "--mode",
+            "smoke",
+            "--candidate",
+            "iter214",
+            "--fp8-group-size",
+            "32",
+            "--fp8-repair-floor",
+            "0.955",
+            "--skip-killed-controls",
+            "--synthetic-activations",
+            "--mini-branches",
+            "2",
+            "--train-rows",
+            "64",
+            "--held-rows",
+            "32",
+            "--audit-rows",
+            "32",
+            "--device",
+            "cpu",
+            "--incremental-steps",
+            "3",
+            "--repair-caps",
+            "0,0.5,1.0",
+            "--out",
+            str(out_json),
+        ]
+    )
+    assert rc == 0
+    assert out_json.exists()
+    data = json.loads(out_json.read_text(encoding="utf-8"))
+    c15.assert_finite_json(data)
+
+    assert data["iteration"] == "iter214"
+    assert data["candidate_id"] == "iter214"
+    assert data["procedure"] == "v4.3-guarded"
+    assert data["method"] == "iter214_v43_guarded"
+    assert "fp8_guarded_repair_score" in data["provenance"]["repair_metric_hook"]
+    assert data["provenance"]["config"]["fp8_repair_floor"] == 0.955
+    assert len(fit_calls) > 0
+    assert len(guard_calls) > 0
+    assert all(c["train_rows"] == 64 for c in guard_calls)
+    assert all(c["train_rows"] == 64 for c in rt_calls)
+
+    # N=2 & N=10 compact branches were FP32>=0.991 but FP8-penalized -> MUST have been upgraded compact -> medium
+    n2_rungs = data["v42_core"]["n2_moonlit_dusk"]["repaired_v42"]["repair_report"]["rung_counts"]
+    assert n2_rungs.get("compact", 0) == 0 and n2_rungs.get("medium", 0) == 2, f"Unexpected N=2 rungs: {n2_rungs}"
+    n10_rungs = data["n10_battery"]["repaired_v42"]["repair_report"]["rung_counts"]
+    assert n10_rungs.get("compact", 0) == 0 and n10_rungs.get("medium", 0) == 2, f"Unexpected N=10 rungs: {n10_rungs}"
+    # Guard-cached N=2 and N=10 branches were reused with ZERO redundant roundtrip calls on held + audit
+    n2_fp8_st = data["v42_core"]["n2_moonlit_dusk"]["scaled_fp8"]["storage"]
+    assert n2_fp8_st["fp8_cache_hits"] == 2
+    assert n2_fp8_st["selected_fp8_mode_counts"].get("per_row") == 2
+
+    # N=10 storage records selected mode counts + 100% cache reuse from FP8-guarded repair!
+    n10_fp8_st = data["n10_battery"]["scaled_fp8"]["storage"]
+    assert n10_fp8_st["used_custom_fp8_hook"] is True
+    assert n10_fp8_st["fp8_total_bytes"] > 0
+    assert n10_fp8_st["fp8_cache_hits"] == 2
+    assert n10_fp8_st["selected_fp8_mode_counts"].get("group_32_refit") == 2
+    # Exact roundtrip call count proof: N=10 ran guard on 2 compact + 2 medium = 4 calls,
+    # and ZERO extra roundtrip calls during N=10 held or audit FP8 evaluation!
+    n10_rt_calls = [c for c in rt_calls if c["n_sources"] == 10]
+    assert len(n10_rt_calls) == 4, f"Expected exactly 4 N=10 roundtrips (2 compact + 2 medium cached), got {len(n10_rt_calls)}"
+
+    # Also verify strict 9-arg plain -> float fp8_guarded_repair_score (no fp8_cache kwarg) works cleanly!
+    plain_calls: list[int] = []
+
+    def _plain_9arg_guard(
+        branch_result,
+        sources,
+        x_train,
+        *,
+        clouds,
+        weights,
+        codebook=None,
+        group_size=32,
+        fp8_floor=0.955,
+        fp32_floor=0.980,
+    ) -> float:
+        plain_calls.append(int(x_train.shape[0]))
+        return float(branch_result.worst_score)
+
+    recs, store = c15.make_synthetic_anima_bundle(["moonlit", "dusk"], num_branches=1, train_rows=32, held_rows=16, audit_rows=16, seed=9)
+    lad = c15.make_budget_ladder(2, rank=recs[0].rank, hidden=recs[0].branch_width, particles=recs[0].num_particles)
+    cfg_p = iter210_v42_assembled.BatteryConfig(mode="smoke", device="cpu", floor_target=0.50, fp8_repair_floor=0.955)
+    outs_p = iter210_v42_assembled._fit_all_branches_initial(recs, [1.0, 1.0], [0], store, lad, torch.device("cpu"), cfg_p)
+    sc_cache: dict[tuple[int, str], float] = {}
+    rung_cache: dict[tuple[int, str], tuple[object, torch.Tensor, dict[str, object]]] = {}
+    m_fn = iter210_v42_assembled._make_fp8_guarded_metric_fn(
+        recs, [1.0, 1.0], store, lad, torch.device("cpu"), cfg_p, _plain_9arg_guard, sc_cache, rung_cache
+    )
+    s1 = m_fn(outs_p[0])
+    s2 = m_fn(outs_p[0])  # second call hits sc_cache!
+    assert s1 == s2 and len(plain_calls) == 1 and plain_calls[0] == 32
+
+
+
 
