@@ -218,8 +218,11 @@ def test_iter210_full_battery_smoke_cpu_under_10s(tmp_path: Path):
     assert rep_min >= base_min - 1e-9
     assert rep_min >= 0.95
     assert "dusk_canary" in n10["repaired_v42"]["overall"]
-    assert len(n10["repaired_v42"]["per_range"]) >= 1
+    assert isinstance(n10["repaired_v42"]["repair_report"]["repaired_branches"], int)
+    assert isinstance(n10["repaired_v42"]["repair_report"]["repaired_branch_indices"], list)
+    assert len(n10["ranges"]) >= 1
     assert len(n10["per_branch"]) == 4
+    assert out_json.stat().st_size < 160 * 1024, f"Compact smoke JSON too large: {out_json.stat().st_size} bytes"
 
     # Scaled FP8 storage check
     fp8_s = n10["scaled_fp8"]["storage"]
@@ -411,12 +414,16 @@ def test_v42_contract_integration_exact_signatures(monkeypatch):
         @dataclass
         class _RepairReport:
             results: list[object]
-            repaired_branches: int = 1
+            repaired_branches: list[int] = None  # type: ignore[assignment]
             repair_steps: int = 1
+
+            def __post_init__(self):
+                if self.repaired_branches is None:
+                    self.repaired_branches = [0]
 
             def to_dict(self):
                 return {
-                    "repaired_branches": self.repaired_branches,
+                    "repaired_branches": list(self.repaired_branches),
                     "repair_steps": self.repair_steps,
                     "rung_counts": {"exact_union": len(self.results)},
                 }
@@ -522,13 +529,26 @@ def test_v42_contract_integration_exact_signatures(monkeypatch):
         floor_target=0.999999,
     )
     assert len(repaired) == 1
+    assert isinstance(rep_dict["repaired_branches"], int)
+    assert isinstance(rep_dict["repaired_branch_indices"], list)
+    assert rep_dict["repaired_branches"] == len(rep_dict["repaired_branch_indices"])
     assert rep_dict["repair_steps"] >= 0
 
     rebuilt, cb_out, fp8_meta = c15.quantize_dequantize_branch_fp8(
         repaired[0].merged_branch, repaired[0].codebook, scaled=True, mode="per_row"
     )
     assert fp8_meta["used_v42_package"] is True
+    assert fp8_meta["scaled"] is True
+    assert fp8_meta["mode"] == "per_row"
     assert cb_out.shape == repaired[0].codebook.shape
+
+    _, cb_unscaled, fp8_unscaled_meta = c15.quantize_dequantize_branch_fp8(
+        repaired[0].merged_branch, repaired[0].codebook, scaled=False, mode="per_row"
+    )
+    assert fp8_unscaled_meta["used_v42_package"] is True
+    assert fp8_unscaled_meta["scaled"] is False
+    assert fp8_unscaled_meta["mode"] == "unscaled"
+    assert cb_unscaled.shape == repaired[0].codebook.shape
 
     mirage = c15.eval_global_mirage_refit(sources, clouds, [1.0, 1.0], x_tr, x_he, ladder.rungs[0].budget)
     assert mirage["killed_family"] is True

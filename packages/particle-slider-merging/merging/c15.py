@@ -2065,7 +2065,16 @@ def run_worst_first_repair(
                         summed_singles_params=orig.summed_singles_params,
                     )
                 )
-        return final_outputs, report.to_dict()
+        rep_dict = report.to_dict()
+        raw_rep = rep_dict.get("repaired_branches", [])
+        if isinstance(raw_rep, (list, tuple, set)):
+            rep_indices = [int(i) for i in raw_rep]
+            rep_dict["repaired_branch_indices"] = rep_indices
+            rep_dict["repaired_branches"] = len(rep_indices)
+        else:
+            rep_dict.setdefault("repaired_branch_indices", [])
+            rep_dict["repaired_branches"] = int(raw_rep)
+        return final_outputs, rep_dict
 
     # Fallback greedy worst-first repair loop (matching repair.py semantics)
     rungs = list(ladder.rungs)
@@ -2139,6 +2148,7 @@ def run_worst_first_repair(
         "final_min_score": min(final_scores),
         "initial_below_floor": sum(1 for s in initial_scores if s < floor_target),
         "final_below_floor": sum(1 for s in final_scores if s < floor_target),
+        "repaired_branch_indices": sorted(repaired_set),
         "repaired_branches": len(repaired_set),
         "repair_steps": steps_taken,
         "rung_counts": rung_counts,
@@ -2186,14 +2196,15 @@ def quantize_dequantize_branch_fp8(
     if _has_fp8_package():
         from particle_slider_merging import fp8 as fp8_mod  # type: ignore[import-not-found]
 
+        effective_mode = mode if scaled else "unscaled"
         rebuilt, b_payload = fp8_mod.roundtrip_branch_scaled_fp8(
             branch,
-            mode=mode,
+            mode=effective_mode,
             allow_unscaled_control=not scaled,
         )
         cb_payload = fp8_mod.quantize_scaled_fp8(
             cb_state,
-            mode=mode,
+            mode=effective_mode,
             allow_unscaled_control=not scaled,
         )
         cb_out = fp8_mod.dequantize_scaled_fp8(
@@ -2210,7 +2221,7 @@ def quantize_dequantize_branch_fp8(
             cb_out,
             {
                 "scaled": scaled,
-                "mode": mode,
+                "mode": effective_mode,
                 "fp32_bytes": int(fp32_bytes),
                 "fp8_bytes": int(fp8_bytes),
                 "compression_vs_fp32": float(fp8_bytes) / max(1, fp32_bytes),

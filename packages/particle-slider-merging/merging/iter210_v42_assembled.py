@@ -155,7 +155,62 @@ class BatteryConfig:
     incremental_steps: int = 4
     repair_cap_fractions: tuple[float, ...] = (0.0, 0.10, 0.25, 0.50, 1.0)
     require_v42_package: bool = False
+    full_per_branch: bool = False
     n10_sliders: tuple[str, ...] = DEFAULT_N10_SLIDERS
+
+
+def _repaired_count(report: Mapping[str, Any]) -> int:
+    val = report.get("repaired_branches", 0)
+    if isinstance(val, (list, tuple, set)):
+        return len(val)
+    return int(val)
+
+
+def _lean_overall(agg_overall: Mapping[str, Any]) -> dict[str, Any]:
+    """Lean overall summary preserving nested ensemble_retention + flat metrics (omits 10-slider per-branch dumps)."""
+    ens = agg_overall["ensemble_retention"]
+    out: dict[str, Any] = {
+        "branch_count": int(agg_overall["branch_count"]),
+        "ensemble_retention": {
+            "mean": round(float(ens["mean"]), 6),
+            "min": round(float(ens["min"]), 6),
+            "p05": round(float(ens["p05"]), 6),
+        },
+        "per_slider_mean": round(float(agg_overall["per_slider_mean"]), 6),
+        "per_slider_min": round(float(agg_overall["per_slider_min"]), 6),
+        "min_combined_branch_retention": round(float(agg_overall["min_combined_branch_retention"]), 6),
+        "branches_below_0_98_combined": int(agg_overall["branches_below_0_98_combined"]),
+        "branches_below_0_90_combined": int(agg_overall["branches_below_0_90_combined"]),
+        "size_vs_single": round(float(agg_overall["size_vs_single"]), 6),
+        "size_vs_summed_singles": round(float(agg_overall["size_vs_summed_singles"]), 6),
+    }
+    if "dusk_canary" in agg_overall:
+        out["dusk_canary"] = {
+            "mean": round(float(agg_overall["dusk_canary"]["mean"]), 6),
+            "min": round(float(agg_overall["dusk_canary"]["min"]), 6),
+        }
+    return out
+
+
+def _compact_agg(agg: Mapping[str, Any], *, keep_per_range: bool = False, lean: bool = False) -> dict[str, Any]:
+    ov = _lean_overall(agg["overall"]) if lean else agg["overall"]
+    hr = agg.get("hardest_range")
+    out: dict[str, Any] = {
+        "overall": ov,
+        "hardest_range": (_lean_overall(hr) if (lean and isinstance(hr, Mapping)) else hr),
+    }
+    if keep_per_range and "per_range" in agg:
+        out["per_range"] = agg["per_range"]
+    return out
+
+
+def _compact_repair_report(report: Mapping[str, Any], *, full: bool = False) -> dict[str, Any]:
+    out = dict(report)
+    out["repaired_branches"] = _repaired_count(report)
+    if not full and isinstance(out.get("trace"), list) and len(out["trace"]) > 32:
+        out["trace_total_steps"] = len(out["trace"])
+        out["trace"] = out["trace"][:32]
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -458,40 +513,43 @@ def _run_negative_controls(
 
     sids = [r.slider_id for r in records]
     cloud_p = int(records[0].particles.numel())
+    naive_agg = aggregate_branch_metrics(
+        naive_rows,
+        sids,
+        range_size=store.range_size,
+        num_branches_total=store.num_branches,
+        codebook_params=cloud_p,
+        single_cloud_params=cloud_p,
+    )
+    mirage_agg = aggregate_branch_metrics(
+        mirage_rows,
+        sids,
+        range_size=store.range_size,
+        num_branches_total=store.num_branches,
+        codebook_params=cloud_p,
+        single_cloud_params=cloud_p,
+    )
+    plain_ls_agg = aggregate_branch_metrics(
+        plain_ls_rows,
+        sids,
+        range_size=store.range_size,
+        num_branches_total=store.num_branches,
+        codebook_params=cloud_p,
+        single_cloud_params=cloud_p,
+    )
     return {
         "naive_weight_average": {
             "killed_family": True,
-            **aggregate_branch_metrics(
-                naive_rows,
-                sids,
-                range_size=store.range_size,
-                num_branches_total=store.num_branches,
-                codebook_params=cloud_p,
-                single_cloud_params=cloud_p,
-            ),
+            **_compact_agg(naive_agg, lean=True),
         },
         "global_mirage_refit": {
             "killed_family": True,
-            **aggregate_branch_metrics(
-                mirage_rows,
-                sids,
-                range_size=store.range_size,
-                num_branches_total=store.num_branches,
-                codebook_params=cloud_p,
-                single_cloud_params=cloud_p,
-            ),
+            **_compact_agg(mirage_agg, lean=True),
         },
         "plain_unconditioned_ls": {
             "killed_family": True,
             "exploded_branch_count": plain_ls_exploded_count,
-            **aggregate_branch_metrics(
-                plain_ls_rows,
-                sids,
-                range_size=store.range_size,
-                num_branches_total=store.num_branches,
-                codebook_params=cloud_p,
-                single_cloud_params=cloud_p,
-            ),
+            **_compact_agg(plain_ls_agg, lean=True),
         },
     }
 
@@ -563,6 +621,7 @@ def run_v42_core_suite(
 
     n2_nv_ov = n2_controls["naive_weight_average"]["overall"]
     n2_mr_ov = n2_controls["global_mirage_refit"]["overall"]
+    n2_base_agg = _aggregate_outputs(n2_base, n2_recs, store)
     n2_section = {
         "sliders": list(DEFAULT_N2_SLIDERS),
         "v42": _flat_run_summary(n2_rep_agg["overall"]),
@@ -570,14 +629,14 @@ def run_v42_core_suite(
             "naive_avg": _flat_run_summary(n2_nv_ov),
             "mirage": _flat_run_summary(n2_mr_ov),
         },
-        "base_v42": _aggregate_outputs(n2_base, n2_recs, store),
+        "base_v42": _compact_agg(n2_base_agg, keep_per_range=cfg.full_per_branch, lean=not cfg.full_per_branch),
         "repaired_v42": {
-            **n2_rep_agg,
-            "repair_report": n2_repair_report,
+            **_compact_agg(n2_rep_agg, keep_per_range=cfg.full_per_branch),
+            "repair_report": _compact_repair_report(n2_repair_report, full=cfg.full_per_branch),
         },
-        "scaled_fp8": {"overall": n2_fp8_agg["overall"], "storage": n2_fp8_storage},
-        "unscaled_fp8_control": {"killed_family": True, "overall": n2_unscaled_fp8_agg["overall"]},
-        "audit_draws": {"overall": n2_audit_agg["overall"], "hardest_range": n2_audit_agg.get("hardest_range")},
+        "scaled_fp8": {"overall": _lean_overall(n2_fp8_agg["overall"]), "storage": n2_fp8_storage},
+        "unscaled_fp8_control": {"killed_family": True, "overall": _lean_overall(n2_unscaled_fp8_agg["overall"])},
+        "audit_draws": _compact_agg(n2_audit_agg, lean=not cfg.full_per_branch),
         "negative_controls": n2_controls,
     }
 
@@ -605,16 +664,17 @@ def run_v42_core_suite(
         n3_repaired, n3_recs, n3_strengths, store, "held", device, fp8_mode=cfg.fp8_mode, fp8_scaled=True
     )
 
+    n3_base_agg = _aggregate_outputs(n3_base, n3_recs, store)
     n3_section = {
         "sliders": list(DEFAULT_N3_SLIDERS),
         "v42": _flat_run_summary(n3_rep_agg["overall"]),
-        "base_v42": _aggregate_outputs(n3_base, n3_recs, store),
+        "base_v42": _compact_agg(n3_base_agg, keep_per_range=cfg.full_per_branch, lean=not cfg.full_per_branch),
         "repaired_v42": {
-            **n3_rep_agg,
-            "repair_report": n3_repair_report,
+            **_compact_agg(n3_rep_agg, keep_per_range=cfg.full_per_branch),
+            "repair_report": _compact_repair_report(n3_repair_report, full=cfg.full_per_branch),
         },
-        "scaled_fp8": {"overall": n3_fp8_agg["overall"], "storage": n3_fp8_storage},
-        "audit_draws": {"overall": n3_audit_agg["overall"], "hardest_range": n3_audit_agg.get("hardest_range")},
+        "scaled_fp8": {"overall": _lean_overall(n3_fp8_agg["overall"]), "storage": n3_fp8_storage},
+        "audit_draws": _compact_agg(n3_audit_agg, lean=not cfg.full_per_branch),
     }
 
     # --- End-to-end per-slider strength rescaling (x0.5 / x1.5) on held + audit ---
@@ -630,8 +690,8 @@ def run_v42_core_suite(
         )
         rescaling["n2"][label] = {
             "multipliers": list(vec),
-            "held": {"overall": held_agg["overall"], "hardest_range": held_agg.get("hardest_range")},
-            "audit": {"overall": audit_agg["overall"], "hardest_range": audit_agg.get("hardest_range")},
+            "held": _compact_agg(held_agg, lean=not cfg.full_per_branch),
+            "audit": _compact_agg(audit_agg, lean=not cfg.full_per_branch),
         }
         rs_ens_means.extend(
             [held_agg["overall"]["ensemble_retention"]["mean"], audit_agg["overall"]["ensemble_retention"]["mean"]]
@@ -649,8 +709,8 @@ def run_v42_core_suite(
         )
         rescaling["n3"][label] = {
             "multipliers": list(vec),
-            "held": {"overall": held_agg["overall"], "hardest_range": held_agg.get("hardest_range")},
-            "audit": {"overall": audit_agg["overall"], "hardest_range": audit_agg.get("hardest_range")},
+            "held": _compact_agg(held_agg, lean=not cfg.full_per_branch),
+            "audit": _compact_agg(audit_agg, lean=not cfg.full_per_branch),
         }
         rs_ens_means.extend(
             [held_agg["overall"]["ensemble_retention"]["mean"], audit_agg["overall"]["ensemble_retention"]["mean"]]
@@ -754,10 +814,10 @@ def _run_triple_crossings(
         standalone[name] = {
             "triple": list(triple),
             "signs": list(signs),
-            "held": {"overall": _aggregate_outputs(rep, sub_recs, store)["overall"]},
-            "audit": {"overall": audit_agg["overall"]},
-            "repair_steps": rep_report["repair_steps"],
-            "repaired_branches": rep_report["repaired_branches"],
+            "held": {"overall": _lean_overall(_aggregate_outputs(rep, sub_recs, store)["overall"])},
+            "audit": {"overall": _lean_overall(audit_agg["overall"])},
+            "repair_steps": int(rep_report["repair_steps"]),
+            "repaired_branches": _repaired_count(rep_report),
         }
 
     tc_mins: list[float] = []
@@ -804,10 +864,10 @@ def _run_incremental_merge_in(
         {
             "k": 2,
             "sliders": [r.slider_id for r in cur_recs],
-            "incremental_held": held_2["overall"],
-            "oneshot_held": held_2["overall"],
-            "incremental_audit": audit_2["overall"],
-            "oneshot_audit": audit_2["overall"],
+            "incremental_held": _lean_overall(held_2["overall"]),
+            "oneshot_held": _lean_overall(held_2["overall"]),
+            "incremental_audit": _lean_overall(audit_2["overall"]),
+            "oneshot_audit": _lean_overall(audit_2["overall"]),
             "held_ensemble_delta_vs_oneshot": 0.0,
             "held_min_slider_delta_vs_oneshot": 0.0,
             "audit_ensemble_delta_vs_oneshot": 0.0,
@@ -919,12 +979,12 @@ def _run_incremental_merge_in(
             {
                 "k": k,
                 "sliders": [r.slider_id for r in cur_recs],
-                "incremental_held": inc_held["overall"],
-                "oneshot_held": os_held["overall"],
-                "incremental_audit": inc_audit["overall"],
-                "oneshot_audit": os_audit["overall"],
-                "incremental_repair_steps": inc_rep_report["repair_steps"],
-                "oneshot_repair_steps": os_rep_report["repair_steps"],
+                "incremental_held": _lean_overall(inc_held["overall"]),
+                "oneshot_held": _lean_overall(os_held["overall"]),
+                "incremental_audit": _lean_overall(inc_audit["overall"]),
+                "oneshot_audit": _lean_overall(os_audit["overall"]),
+                "incremental_repair_steps": int(inc_rep_report["repair_steps"]),
+                "oneshot_repair_steps": int(os_rep_report["repair_steps"]),
                 "held_ensemble_delta_vs_oneshot": (
                     inc_held["overall"]["ensemble_retention"]["mean"]
                     - os_held["overall"]["ensemble_retention"]["mean"]
@@ -978,11 +1038,12 @@ def _run_shift_scale_stress(
         agg, _, _ = _evaluate_outputs_on_split(
             outputs, records, strengths, store, "audit", device, x_scale=sc, x_shift=sh
         )
+        hr = agg.get("hardest_range")
         act_results[name] = {
             "x_scale": sc,
             "x_shift": sh,
-            "overall": agg["overall"],
-            "hardest_range": agg.get("hardest_range"),
+            "overall": _lean_overall(agg["overall"]),
+            "hardest_range": _lean_overall(hr) if isinstance(hr, Mapping) else hr,
             "ensemble_delta_vs_unperturbed_audit": agg["overall"]["ensemble_retention"]["mean"] - base_ens,
             "min_combined_delta_vs_unperturbed_audit": agg["overall"]["min_combined_branch_retention"] - base_min,
         }
@@ -994,7 +1055,7 @@ def _run_shift_scale_stress(
         )
         alpha_results[name] = {
             "alpha_multiplier": amult,
-            "overall": agg["overall"],
+            "overall": _lean_overall(agg["overall"]),
             "ensemble_delta_vs_unperturbed_audit": agg["overall"]["ensemble_retention"]["mean"] - base_ens,
             "min_combined_delta_vs_unperturbed_audit": agg["overall"]["min_combined_branch_retention"] - base_min,
         }
@@ -1075,7 +1136,7 @@ def run_n10_battery_suite(
         entry: dict[str, Any] = {
             "cap_fraction": float(frac),
             "cap_branches": cap_count,
-            "repaired_branches": int(cap_rep["repaired_branches"]),
+            "repaired_branches": _repaired_count(cap_rep),
             "repair_steps": int(cap_rep["repair_steps"]),
             "ensemble_mean": cap_agg["overall"]["ensemble_retention"]["mean"],
             "ensemble_min": cap_agg["overall"]["ensemble_retention"]["min"],
@@ -1127,9 +1188,10 @@ def run_n10_battery_suite(
         repaired_outputs, n10_recs, n10_strengths, store, "audit", device, fp8_mode=cfg.fp8_mode, fp8_scaled=True
     )
     audit_section = {
-        "base_v42": audit_base,
-        "repaired_v42": audit_rep,
-        "repaired_scaled_fp8": audit_fp8,
+        "min_branch_retention": float(audit_rep["overall"]["min_combined_branch_retention"]),
+        "base_v42": _compact_agg(audit_base, keep_per_range=cfg.full_per_branch, lean=not cfg.full_per_branch),
+        "repaired_v42": _compact_agg(audit_rep, keep_per_range=cfg.full_per_branch, lean=not cfg.full_per_branch),
+        "repaired_scaled_fp8": _compact_agg(audit_fp8, keep_per_range=cfg.full_per_branch, lean=not cfg.full_per_branch),
         "held_to_audit_delta_repaired": {
             "ensemble_mean_delta": (
                 audit_rep["overall"]["ensemble_retention"]["mean"]
@@ -1153,15 +1215,24 @@ def run_n10_battery_suite(
     # 8. Shift/scale & alpha perturbation stress test
     shift_scale = _run_shift_scale_stress(repaired_outputs, n10_recs, n10_strengths, store, device)
 
-    # Compact per-branch table combining base, repaired, scaled FP8, and audit scores
+    # Per-branch table (full block_retentions retained for failure diagnostics, compacted on disk unless --full-per-branch)
+    slider_ids = [r.slider_id for r in n10_recs]
+    dusk_idx = slider_ids.index(CANARY_SLIDER) if CANARY_SLIDER in slider_ids else None
     per_branch_rows: list[dict[str, Any]] = []
     for b_out, r_out, f_row, a_row in zip(base_outputs, repaired_outputs, fp8_rows, audit_rep_rows, strict=True):
         row = r_out.to_branch_row(range_size=store.range_size, num_branches_total=store.num_branches)
+        min_s_idx = min(range(len(slider_ids)), key=lambda j: row["block_retentions"][j])
+        row["worst_slider"] = slider_ids[min_s_idx]
+        row["worst_slider_retention"] = float(row["block_retentions"][min_s_idx])
+        if dusk_idx is not None:
+            row["dusk_retention"] = float(row["block_retentions"][dusk_idx])
         row["base_worst_score"] = float(b_out.worst_score)
         row["base_ensemble_retention"] = float(b_out.ensemble_retention)
         row["scaled_fp8_worst_score"] = float(f_row["worst_score"])
         row["audit_worst_score"] = float(a_row["worst_score"])
         row["audit_ensemble_retention"] = float(a_row["ensemble_retention"])
+        if not cfg.full_per_branch:
+            row.pop("block_retentions", None)
         per_branch_rows.append(row)
 
     # Per-range table normalized for export_leaderboard.py
@@ -1188,23 +1259,24 @@ def run_n10_battery_suite(
         **_flat_run_summary(repaired_agg["overall"]),
         "final_min_score": float(repaired_agg["overall"]["min_combined_branch_retention"]),
         "initial_min_score": float(base_agg["overall"]["min_combined_branch_retention"]),
-        "repaired_branches": int(repair_report["repaired_branches"]),
+        "repaired_branches": _repaired_count(repair_report),
         "repair_steps": int(repair_report["repair_steps"]),
     }
 
-    audit_section["min_branch_retention"] = float(audit_rep["overall"]["min_combined_branch_retention"])
-
     n10_section = {
-        "sliders": [r.slider_id for r in n10_recs],
+        "sliders": slider_ids,
         "overall": overall_flat,
         "worst_first_repair": overall_flat,
         "ranges": ranges_table,
-        "base_v42": base_agg,
-        "repaired_v42": {**repaired_agg, "repair_report": repair_report},
+        "base_v42": _compact_agg(base_agg, keep_per_range=cfg.full_per_branch),
+        "repaired_v42": {
+            **_compact_agg(repaired_agg, keep_per_range=cfg.full_per_branch),
+            "repair_report": _compact_repair_report(repair_report, full=cfg.full_per_branch),
+        },
         "scaled_fp8": {
             "min_branch_retention": float(fp8_agg["overall"]["min_combined_branch_retention"]),
             "roundtrip_delta": float(fp8_delta["min_combined_delta"]),
-            **fp8_agg,
+            **_compact_agg(fp8_agg, keep_per_range=cfg.full_per_branch, lean=not cfg.full_per_branch),
             "storage": fp8_storage,
             "delta_vs_fp32": fp8_delta,
         },
@@ -1215,8 +1287,7 @@ def run_n10_battery_suite(
         },
         "unscaled_fp8_control": {
             "killed_family": True,
-            "overall": unscaled_fp8_agg["overall"],
-            "hardest_range": unscaled_fp8_agg.get("hardest_range"),
+            **_compact_agg(unscaled_fp8_agg, lean=not cfg.full_per_branch),
             "storage": unscaled_fp8_storage,
             "delta_vs_fp32": unscaled_delta,
         },
@@ -1257,7 +1328,13 @@ def build_failure_diagnostics(
         # Rank hardest branches by repaired worst_score (tie-break by base_worst_score)
         ranked = sorted(per_branch, key=lambda r: (r["worst_score"], r["base_worst_score"]))
         for r in ranked[:15]:
-            min_s_idx = min(range(len(sliders)), key=lambda j: r["block_retentions"][j])
+            if "worst_slider" in r:
+                w_slider = r["worst_slider"]
+                w_ret = r["worst_slider_retention"]
+            else:
+                min_s_idx = min(range(len(sliders)), key=lambda j: r["block_retentions"][j])
+                w_slider = sliders[min_s_idx]
+                w_ret = r["block_retentions"][min_s_idx]
             item = {
                 "branch_idx": r["branch_idx"],
                 "branch_name": r["branch_name"],
@@ -1269,10 +1346,12 @@ def build_failure_diagnostics(
                 "repaired_worst_score": r["worst_score"],
                 "scaled_fp8_worst_score": r["scaled_fp8_worst_score"],
                 "audit_worst_score": r["audit_worst_score"],
-                "worst_slider": sliders[min_s_idx],
-                "worst_slider_retention": r["block_retentions"][min_s_idx],
+                "worst_slider": w_slider,
+                "worst_slider_retention": w_ret,
             }
-            if dusk_idx is not None:
+            if "dusk_retention" in r:
+                item["dusk_retention"] = r["dusk_retention"]
+            elif dusk_idx is not None and "block_retentions" in r:
                 item["dusk_retention"] = r["block_retentions"][dusk_idx]
             hardest_branches.append(item)
 
@@ -1517,6 +1596,22 @@ def run_battery(cfg: BatteryConfig) -> dict[str, Any]:
         n10_battery=n10_res,
         floor_target=cfg.floor_target,
     )
+    if n10_res is not None and not cfg.full_per_branch and "per_branch" in n10_res:
+        n10_res["per_branch"] = [
+            {
+                "idx": int(r["branch_idx"]),
+                "range": r["range"],
+                "rung": r["rung_name"],
+                "base": round(float(r["base_worst_score"]), 5),
+                "rep": round(float(r["worst_score"]), 5),
+                "fp8": round(float(r["scaled_fp8_worst_score"]), 5),
+                "audit": round(float(r["audit_worst_score"]), 5),
+                "ens": round(float(r["ensemble_retention"]), 5),
+                "dusk": round(float(r["dusk_retention"]), 5) if "dusk_retention" in r else None,
+                "worst_slider": r.get("worst_slider"),
+            }
+            for r in n10_res["per_branch"]
+        ]
 
     wall_seconds = round(time.monotonic() - t0, 3)
     gpu_name_str = _gpu_name(device)
@@ -1619,6 +1714,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--repair-caps", default="0,0.1,0.25,0.5,1.0")
     p.add_argument("--n10-sliders", default=",".join(DEFAULT_N10_SLIDERS))
     p.add_argument("--require-v42-package", action="store_true")
+    p.add_argument(
+        "--full-per-branch",
+        action="store_true",
+        help="Include verbose per-range slider breakdowns, full repair traces, and per-branch slider arrays.",
+    )
     p.add_argument("--out", type=Path, required=True, help="Output JSON result path.")
     return p
 
@@ -1694,6 +1794,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         incremental_steps=args.incremental_steps,
         repair_cap_fractions=cap_fracs,
         require_v42_package=args.require_v42_package,
+        full_per_branch=args.full_per_branch,
         n10_sliders=n10_ids,
     )
     result = run_battery(cfg)
