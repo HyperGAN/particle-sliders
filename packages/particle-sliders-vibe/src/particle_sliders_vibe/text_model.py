@@ -44,11 +44,13 @@ PROFILES = {PROFILE: joint2, CYCLE28_PROFILE: cycle28}
 PROFILE_FORMATS = {PROFILE: JOINT2_FORMAT, CYCLE28_PROFILE: PAIRED_FORMAT}
 
 
-def geometry(formulation=PROFILE):
-    return PROFILES[formulation].geometry()
+def geometry(formulation=PROFILE, *, pg_version=PG_VERSION):
+    return PROFILES[formulation].geometry(pg_version=pg_version)
+
+
 LEGACY_FORMAT = "text-vibe-routed-empf-v1"
 LEGACY_PG_VERSION = "0.12.0"
-ROUTED_PG_VERSIONS = ("0.16.0", "0.16.2", PG_VERSION)
+ROUTED_PG_VERSIONS = ("0.16.0", "0.16.2", "0.17.0", "0.18.0", "0.18.1", PG_VERSION)
 PROJECTIONS = ("q_proj", "k_proj", "v_proj", "o_proj")
 
 
@@ -90,7 +92,8 @@ def raw_text_format(meta):
     for formulation, paired_format in PROFILE_FORMATS.items():
         if meta.get("format") == paired_format:
             return (meta.get("particlegan") in PROFILES[formulation].PG_RAW_VERSIONS
-                    and meta.get("formulation") == formulation and meta.get("geometry") == geometry(formulation))
+                    and meta.get("formulation") == formulation
+                    and meta.get("geometry") == geometry(formulation, pg_version=meta["particlegan"]))
     if meta.get("formulation") is not None:
         return False
     if meta.get("format") == LEGACY_FORMAT:
@@ -334,6 +337,10 @@ class TextModel:
         cap = config.final_logit_softcapping
         return (((logits * config.output_multiplier / cap).tanh()) * cap).float()
 
+    def completion_stop(self, prompt_length):
+        """Optional per-call Transformers stopping criterion for a delimited passage."""
+        return None
+
     @torch.no_grad()
     def reply(self, prompt, *, cue="", strengths=None, max_tokens=None, profiles=None):
         ids = self.encode(prompt, cue)
@@ -366,6 +373,8 @@ class TextModel:
                 stack.callback(handle.remove)
             guard = self.model.register_forward_pre_hook(lambda *_: check_resources())
             stack.callback(guard.remove)
+            boundary = self.completion_stop(ids.shape[1])
+            stop_options = {"stopping_criteria": [boundary]} if boundary is not None else {}
             out = self.model.generate(
                 input_ids=ids,
                 attention_mask=torch.ones_like(ids),
@@ -373,6 +382,7 @@ class TextModel:
                 max_new_tokens=budget,
                 use_cache=True,
                 pad_token_id=self.tokenizer.pad_token_id,
+                **stop_options,
             )
         suffix = out[0, ids.shape[1] :].tolist()
         reply = dict(
@@ -384,6 +394,8 @@ class TextModel:
             eos = getattr(generation_config, "eos_token_id", None)
             eos = eos if isinstance(eos, (list, tuple)) else [eos]
             stopped = len(suffix) < budget or (suffix and suffix[-1] in eos)
+            if not stopped and boundary is not None:
+                stopped = bool(boundary(out, None).item())
             reply["finish_reason"] = "stop" if stopped else "length"
         return reply
 

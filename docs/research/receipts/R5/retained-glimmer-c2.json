@@ -1,0 +1,43 @@
+{
+  "check": "c2",
+  "command": "/tmp/pr411-r5/main-env/bin/python research/toys/R5/retained/audit.py glimmer --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R5/glimmer-particle-sliders --output /tmp/pr411-r5/review-retained",
+  "env": {
+    "device": "cpu",
+    "host": "pop-os",
+    "python": "3.11.17"
+  },
+  "exit_code": 0,
+  "inventory": "retained-glimmer-inventory.json",
+  "inventory_commit": "fa55087338bc3f7c6c024f05987c0d70d39a3113",
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "97e8047e54d1fded721dc55b776a6b49a498d0677da56217358721231f2a52e5",
+  "log_tail": [
+    "glimmer inventory 12cea034791afc33f9e50580b9adc62465726f6c17a0eda98e1e411b8bbdc79a",
+    "glimmer c1 72f3645a293cb34778771c8c6d6607007cfd77f7596bc26f6d8623c1a4f3f7b8",
+    "glimmer c2 f54e81e0fb38b0693a997042bc1bb05b142303a8b083f88812ba5b42565f4eaf",
+    "glimmer c3 4c0f7987f7f421125057ce406060243971e6430e210802f647fa08006861bc5f",
+    "glimmer c4 b6605608a79cdf2c28bc7883da4c4911785173946fa0bf94f293af17b3cf6699"
+  ],
+  "metrics": {
+    "glimmer-native-vibe-v1-glimmer": {
+      "features": {},
+      "status": "insufficient scored options or contrast groups"
+    },
+    "glimmer-native-vibe-v1-meta-glimmer": {
+      "features": {},
+      "status": "insufficient scored options or contrast groups"
+    }
+  },
+  "metrics_sha256": "f54e81e0fb38b0693a997042bc1bb05b142303a8b083f88812ba5b42565f4eaf",
+  "notes": "Runtime data are identified by the inventory's manifest and media digests. The inventory_commit identifies the separate scanned product checkout.",
+  "pr": null,
+  "pr_head_sha": null,
+  "product_repo": "HyperGAN/glimmer-particle-sliders",
+  "repo_sha": "f163073458b9bbe748ef13798e81b965283f6833",
+  "seeds": [],
+  "started_at": "2026-12-01T16:39:36.999611+00:00",
+  "test_file": null,
+  "wall_seconds": 0.597,
+  "workstream": "R5"
+}

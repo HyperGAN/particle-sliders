@@ -1,0 +1,44 @@
+{
+  "workflow": ".github/workflows/research-ledger.yml",
+  "runs": [
+    {
+      "id": 46679045005,
+      "name": "Research ledger",
+      "event": "pull_request",
+      "head_branch": "goal/W2-ledger",
+      "head_sha": "0adb65879fd03a6055e6289121edd2828f04394b",
+      "conclusion": "success",
+      "html_url": "https://github.com/HyperGAN/particle-sliders/actions/runs/46679045005",
+      "created_at": "2026-12-01T15:26:15Z",
+      "updated_at": "2026-12-01T15:26:26Z",
+      "pr": 416
+    },
+    {
+      "id": 46679217006,
+      "name": "Research ledger",
+      "event": "pull_request",
+      "head_branch": "goal/W2-ci-redtest",
+      "head_sha": "b9e041678bf4e1e4861f2693b8cc93b10f1f51dc",
+      "conclusion": "failure",
+      "html_url": "https://github.com/HyperGAN/particle-sliders/actions/runs/46679217006",
+      "created_at": "2026-12-01T15:27:07Z",
+      "updated_at": "2026-12-01T15:27:18Z",
+      "pr": 418
+    },
+    {
+      "id": 46679487920,
+      "name": "Research ledger",
+      "event": "pull_request",
+      "head_branch": "goal/W2-ci-redtest",
+      "head_sha": "d7e14a7f9ca2d8e430ce25e8d7a179d116ee44d0",
+      "conclusion": "success",
+      "html_url": "https://github.com/HyperGAN/particle-sliders/actions/runs/46679487920",
+      "created_at": "2026-12-01T15:28:29Z",
+      "updated_at": "2026-12-01T15:28:43Z",
+      "pr": 418
+    }
+  ],
+  "failure_line": "validate\tRun python scripts/research_ledger.py validate\t2026-12-01T15:27:14.9874986Z docs/research/ledger/W2.jsonl:3: missing fields: admissibility, applications, claim, disposition, head_sha, pr, pr_action, reproduced, seat, verdict",
+  "red_log_sha256": "a4874c6b3fa17a94b3bb9c31a177e4743e89f629f63acedd423ca2242015fdc5",
+  "cleanup": "Revert on the same open draft restored the valid ledger byte for byte."
+}

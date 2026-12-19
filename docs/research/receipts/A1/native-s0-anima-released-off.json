@@ -1,0 +1,99 @@
+{
+ "command": "cd /home/mikkel/goal-clones/A1/anima-particle-sliders && env CUDA_VISIBLE_DEVICES=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /ml2/particlesliders-working/anima-pg012-adult-sliders-20261125/env/bin/python research/goal-A1/verify_off.py /mnt/nvme/sliders/qualification/models/anima-turbo-v11 /mnt/nvme/sliders/experiments/anima-final-boss-vibe12-20261124/late-cues/training/run-a2/RAW000192.safetensors /ml2/particlesliders-working/anima-final-boss-post-training-20261126/cohort-retest/panels.json --runtime-product /tmp/pr411-a1/native-product",
+ "gpu": 1,
+ "peak_gpu_mib": 7128,
+ "peak_rss_bytes": 4341055488,
+ "exit_code": 0,
+ "wall_seconds": 213.19101988431066,
+ "started_at": "2026-12-01T15:58:36.670270+00:00",
+ "reason": null,
+ "log_sha256": "553bcaa7983a4cb5e0e9300b8ce0c1c8d0c18ff0356952f14f17610e3c89d4a2",
+ "workstream": "A1",
+ "kind": "native",
+ "purpose": "Verify the released RAW at exactly zero",
+ "pr": null,
+ "pr_head_sha": null,
+ "test_file": null,
+ "junit": null,
+ "repo_sha": "8908fd5f78580eae395e526d039310fa6c99e725",
+ "product_repo": "HyperGAN/anima-particle-sliders",
+ "product_commit": "50dd5211e1e8b7b56702ea0f292d18d367615e2e",
+ "runtime_product_commit": "bfb8227575956cbd2680dd0db447068c4d12ea95",
+ "particlegan": "0.12.0",
+ "core_commit": "cc642acb55c3db5826222fd494539fe1944a4fa0",
+ "core_pin_current_product": "f9418834c71c65f85ccddfd9ba501d3741882cbb",
+ "env": {
+  "host": "pop-os",
+  "device": "cuda:0",
+  "visible_gpu": 1,
+  "torch": "2.13.0+cu126",
+  "python": "3.12.15"
+ },
+ "gpus": [
+  1
+ ],
+ "seeds": [
+  552242,
+  552243
+ ],
+ "training_seeds": [
+  1
+ ],
+ "arm": "s0-anima-released-off",
+ "teacher_cache_sha256": "e4e7cdbe6dcb59776835681bfc585baaa63db7811a98880eb20639fb9fdf6e31",
+ "raw_sha256": "9df8182c5af19f87c9c7b9298838f2d084be3dc17e0a761e550055e2cf55c5c4",
+ "metrics": {
+  "cases": [
+   {
+    "actual": "5ed0581958e30ee2face7980c69f3bd226c09f05a4ec6768aded57617e9c5b0c",
+    "case": "ranger",
+    "expected": "5ed0581958e30ee2face7980c69f3bd226c09f05a4ec6768aded57617e9c5b0c",
+    "seed": 552242
+   },
+   {
+    "actual": "26a864b1372099d41dd45b56fbdbb6e6336e880a9317dff896c265850ad8a245",
+    "case": "smith",
+    "expected": "26a864b1372099d41dd45b56fbdbb6e6336e880a9317dff896c265850ad8a245",
+    "seed": 552243
+   }
+  ],
+  "gains": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "model": {
+   "environment_sha256": "74c6c1ec0a5cf3e6f8ca33755efd21a2a7c6448270430cb2032aef11176e8a29",
+   "identity_schema": "portable-model-v1",
+   "model": "circlestone-labs/Anima:turbo-v1.1",
+   "runtime_sha256": "79a45d5209f7b533fca589b1833f960a9f30c41b043e0709c86404f6f04bc917",
+   "sha256": "eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f"
+  },
+  "raw": "9df8182c5af19f87c9c7b9298838f2d084be3dc17e0a761e550055e2cf55c5c4"
+ },
+ "score": {
+  "name": "off_byte_exactness",
+  "per_seed": [],
+  "off": [],
+  "on": []
+ },
+ "alpha": 0,
+ "log_tail": [
+  "Modular Diffusers is currently an experimental feature under active development. The API is subject to breaking changes in future releases.",
+  "Guiders are currently an experimental feature under active development. The API is subject to breaking changes in future releases.",
+  "",
+  "Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]",
+  "Loading weights:  43%|\u2588\u2588\u2588\u2588\u258e     | 134/310 [00:00<00:00, 1188.80it/s]",
+  "Loading weights:  82%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f | 253/310 [00:00<00:00, 619.08it/s] ",
+  "Loading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 310/310 [00:00<00:00, 651.77it/s]",
+  "{\"cases\": [{\"actual\": \"5ed0581958e30ee2face7980c69f3bd226c09f05a4ec6768aded57617e9c5b0c\", \"case\": \"ranger\", \"expected\": \"5ed0581958e30ee2face7980c69f3bd226c09f05a4ec6768aded57617e9c5b0c\", \"seed\": 552242}, {\"actual\": \"26a864b1372099d41dd45b56fbdbb6e6336e880a9317dff896c265850ad8a245\", \"case\": \"smith\", \"expected\": \"26a864b1372099d41dd45b56fbdbb6e6336e880a9317dff896c265850ad8a245\", \"seed\": 552243}], \"gains\": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], \"model\": {\"environment_sha256\": \"74c6c1ec0a5cf3e6f8ca33755efd21a2a7c6448270430cb2032aef11176e8a29\", \"identity_schema\": \"portable-model-v1\", \"model\": \"circlestone-labs/Anima:turbo-v1.1\", \"runtime_sha256\": \"79a45d5209f7b533fca589b1833f960a9f30c41b043e0709c86404f6f04bc917\", \"sha256\": \"eb5520f293d42a19df9242d8d442d5d2068e5121620814418c2b50a97de0552f\"}, \"raw\": \"9df8182c5af19f87c9c7b9298838f2d084be3dc17e0a761e550055e2cf55c5c4\"}"
+ ],
+ "notes": "GPU1 exclusive 03 and native Anima leases. Entry guards 11 GiB free GPU and 36 GiB host. Live floors 5 GiB GPU and 36 GiB host. Process caps 20 GiB GPU and 8 GiB RSS. Model allocation cap 19 GiB. Earlier GPU1 lease attempt was busy. No new judge requests."
+}

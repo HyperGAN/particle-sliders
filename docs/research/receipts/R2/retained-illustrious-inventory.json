@@ -1,0 +1,141 @@
+{
+  "check": "inventory",
+  "command": "python research/toys/R2/retained/audit.py illustrious --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R2/illustrious-xl-particle-sliders --output docs/research/receipts/R2",
+  "exit_code": 0,
+  "files_read": 4902,
+  "input_scope": {
+    "collections": [],
+    "image_trial": {
+      "attempts": 56,
+      "conflicting_output_references_excluded": 0,
+      "cutoff_source": "21c16926d13d99966f530188508fffc5870d48d0 image_workflow.py (local launch source)",
+      "historical_cutoff": 0.35,
+      "kept": 17
+    }
+  },
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "b73ea08ff9fe4e5adf401c6037fcd40322adb11de3a34375fe9624312c7c5af1",
+  "metrics": {
+    "details": {
+      "collections": [],
+      "image_trial": {
+        "attempts": 56,
+        "conflicting_output_references_excluded": 0,
+        "cutoff_source": "21c16926d13d99966f530188508fffc5870d48d0 image_workflow.py (local launch source)",
+        "historical_cutoff": 0.35,
+        "kept": 17
+      }
+    },
+    "questions": [
+      {
+        "digest": "bb00a15bbea936ad79f57c7b5a26e2414194f84a4ae7b415a0fd1c064f59e5bf",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 196,
+        "role": "accidental_face"
+      },
+      {
+        "digest": "bb00a15bbea936ad79f57c7b5a26e2414194f84a4ae7b415a0fd1c064f59e5bf",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 196,
+        "role": "accidental_geometry"
+      },
+      {
+        "digest": "bb00a15bbea936ad79f57c7b5a26e2414194f84a4ae7b415a0fd1c064f59e5bf",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 196,
+        "role": "accidental_parts"
+      },
+      {
+        "digest": "6f70bd2fd73ac632fb78c92970a6b31d22539827a3b049bda4eb705293da46be",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 249,
+        "role": "broken_structure"
+      },
+      {
+        "digest": "dccf68b0e6d652c4485c28dda7e3803cc1f45a382f5f7e9d5cac19f3e07383ea",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 308,
+        "role": "effect"
+      },
+      {
+        "digest": "640ca23f7cd76c98ba8099ffc80429393fc7b0bda0a6148554ab7dac5c074300",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 224,
+        "role": "figure"
+      },
+      {
+        "digest": "6f70bd2fd73ac632fb78c92970a6b31d22539827a3b049bda4eb705293da46be",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 249,
+        "role": "no_readable_image"
+      },
+      {
+        "digest": "80ab2d8adb0697b02ed27255ec7147cd9cf9f48b9257b01eced3e6249a09cba1",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 224,
+        "role": "one_figure"
+      },
+      {
+        "digest": "3e86705dc529ff7b6946423da3caf08fbbe4a84173a43f7692f9573884df9cfb",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 224,
+        "role": "recolored"
+      },
+      {
+        "digest": "139eb697130c9832b5cbc140db8527d4e7fda1ecd89ea0723db63e7bfa2f85d9",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 392,
+        "role": "repeat"
+      },
+      {
+        "digest": "80ab2d8adb0697b02ed27255ec7147cd9cf9f48b9257b01eced3e6249a09cba1",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 224,
+        "role": "same_person"
+      },
+      {
+        "digest": "80ab2d8adb0697b02ed27255ec7147cd9cf9f48b9257b01eced3e6249a09cba1",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 224,
+        "role": "same_scene"
+      },
+      {
+        "digest": "8b6a72b2e372473fcd21bbc7294c547b31c6843eab13107d6410ec55c8261d4b",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 168,
+        "role": "separate"
+      },
+      {
+        "digest": "49156e7d361f9653db223950ed2ac1b325c26c62ea2006060bca46cbe97aac9d",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 4,
+        "role": "split_or_duplication"
+      },
+      {
+        "digest": "6f70bd2fd73ac632fb78c92970a6b31d22539827a3b049bda4eb705293da46be",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 249,
+        "role": "split_or_duplication"
+      }
+    ],
+    "run_receipt_status": {
+      "different_served_model": 2772,
+      "successful_files": 1989,
+      "unsuccessful": 18
+    },
+    "tracked_json_files": 3,
+    "tracked_progress": [],
+    "tracked_request_receipts": [],
+    "unique_successful_request_answers": 3327,
+    "verified_media": 308
+  },
+  "notes": "Product commit identifies inspected checkout. Historical runs bind by their own hashed inputs. No network or model calls.",
+  "pr": null,
+  "product_commit": "636b10fe050aaefba789b56cbdc1ead124c94576",
+  "product_repo": "https://github.com/HyperGAN/illustrious-xl-particle-sliders.git",
+  "relative_paths_and_file_bytes_manifest_sha256": "382de9d79df77ca7a27797605a19e9f107ceebb54d871dd93f56899fda6bd827",
+  "repo_sha": "636b10fe050aaefba789b56cbdc1ead124c94576",
+  "verified_media_set_sha256": "01fadc0d91c9229e5271f15fca89dda035415ceca1fd94cda8dae56c3dbf8f56",
+  "workstream": "R2"
+}

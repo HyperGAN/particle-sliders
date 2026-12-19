@@ -1,0 +1,37 @@
+{
+  "workstream": "W1",
+  "pr": 225,
+  "kind": "head",
+  "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/env-head-225/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-head-225/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/225-head-tmp --junitxml=/tmp/pr411-w1/225-head.xml packages/particle-sliders-core/tests/test_input_dependent_steering.py",
+  "repo_sha": "a1d908fb9ffa318f9021c856eaca7699a2ea7c3a",
+  "pr_head_sha": "a1d908fb9ffa318f9021c856eaca7699a2ea7c3a",
+  "test_file": "packages/particle-sliders-core/tests/test_input_dependent_steering.py",
+  "env": {
+    "python": "3.11.17",
+    "host": "pop-os",
+    "device": "cpu",
+    "core_file": "/tmp/pr411-w1/head-225/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.1-py3-none-any/particle_sliders/__init__.py",
+    "venv": "/tmp/pr411-w1/env-head-225",
+    "torch": "2.14.1+cu130",
+    "pytest": "9.1.1",
+    "particlegan": "0.11.0",
+    "peft": "0.17.1",
+    "setuptools": "84.2.1",
+    "particle-slider-merging": "0.2.0"
+  },
+  "seeds": [],
+  "exit_code": 0,
+  "wall_seconds": 26.803,
+  "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "failed_nodeids": []
+  },
+  "log_sha256": "a40b87b8043909a93a39f7183d8ce483ed30e334551ce8e754b234807eebdf0d",
+  "log_tail": ".                                                                        [100%]\n1 passed in 15.35s",
+  "started_at": "2026-12-01T16:21:49Z"
+}

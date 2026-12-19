@@ -1,0 +1,66 @@
+{
+  "workstream": "T1",
+  "pr": null,
+  "kind": "retained",
+  "command": "python docs/research/receipts/T1/read_retained.py gan-stability",
+  "repo_sha": "c9a734901443464f00044777e679d05466a2d626",
+  "pr_head_sha": null,
+  "test_file": "docs/research/receipts/T1/read_retained.py",
+  "env": {
+    "python": "3.11.17",
+    "device": "cpu",
+    "host": "pop-os"
+  },
+  "seeds": [],
+  "exit_code": 0,
+  "wall_seconds": 0.99,
+  "junit": null,
+  "log_sha256": "1c94e69e98061d3ccd1ff004613e315df59db1f091d0e1663aecb829e577e76b",
+  "log_tail": "See metrics for full single-line JSON output.",
+  "started_at": "2026-12-01T15:31:07+00:00",
+  "metrics": {
+    "matched_rate_replays": [
+      {
+        "d_lr": 0.00075,
+        "g_lr": 0.0005,
+        "name": "control",
+        "steps": 71
+      },
+      {
+        "d_lr": 0.00075,
+        "g_lr": 0.0001,
+        "name": "g_5x_slower",
+        "steps": 200
+      },
+      {
+        "d_lr": 0.00015,
+        "g_lr": 0.0001,
+        "name": "both_5x_slower",
+        "steps": 200
+      },
+      {
+        "d_lr": 0.00075,
+        "g_lr": 5e-05,
+        "name": "g_10x_slower",
+        "steps": 12
+      }
+    ],
+    "native_source": "e0bca28a105734c0d5ff5ddbfc97645a09725b0f",
+    "recorded_runs": [
+      {
+        "completed": 600,
+        "run": "uni",
+        "weights_sha256": "0114b2f7fcabfb6f1b0d4630261768f6c5830f82360dc3a72dd63b48dbea298d"
+      },
+      {
+        "completed": 600,
+        "run": "plus-neu",
+        "weights_sha256": "f28aa2f9bdac6f61f4624dfb0ab235309fdcba86a59a6794f43b0d413dd263f8"
+      }
+    ]
+  },
+  "source_revision": "9c43637873c36b17a7628896533237c5ef0f05a6",
+  "source_sha256": {
+    "docs/yue2-gan-stability-audit.json": "0590b6075cbbfdcdbd87dec2e121e1ca1be7c7430d3c7c3e013a75a632c93799"
+  }
+}

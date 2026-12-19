@@ -1,0 +1,45 @@
+{
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1 RESEARCH_METRICS_DIR=/tmp/pr411-r7/metrics-core-suite PATH=/ml2/particlesliders-working/pr411-goals/baseline/env/bin:\"$PATH\" /ml2/particlesliders-working/pr411-goals/baseline/env/bin/python -m pytest -q -rfE -p no:cacheprovider packages/particle-sliders-core/tests --junitxml=/tmp/pr411-r7/core-suite.xml",
+  "comparison": {
+    "baseline_junit": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 61,
+      "tests": 1048
+    },
+    "baseline_junit_sha256": "32cf8581f68b2b17765c91d4ea9a8c5e2e6f8ab72e54a30a3bbe91a1afb1ca94",
+    "baseline_log_sha256": "2c7d069d6ba6933eba3a4875179a9b88bad302bb8036e3304926adb619a3c7b5",
+    "checked": "Equal test identities and pass/fail/error/skip statuses, including all skipped cases.",
+    "main": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+    "unchanged": true
+  },
+  "env": {
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particle-sliders-core": "0.15.5",
+    "particlegan": "0.12.0",
+    "pytest": "9.1.1",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "exit_code": 0,
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 61,
+    "tests": 1048
+  },
+  "kind": "main",
+  "log_sha256": "be08552dabcb7846b09cef2090164a4f66f57ba032faa2b5050e2fbf6c3d91b5",
+  "log_tail": "..................................................................ssss.. [  6%]\n.......s................................................................ [ 13%]\n........................s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.ss.ss.ss.ss.ss [ 20%]\n.ss.ss.ss.ss.ss......................................................... [ 27%]\n........................................................................ [ 34%]\n........................................................................ [ 41%]\n........................................................................ [ 48%]\n........................................................................ [ 55%]\n........................................................................ [ 61%]\n........................................................................ [ 68%]\n....................ssssssssssssssss.s.................................. [ 75%]\n........................................................................ [ 82%]\n........................................................................ [ 89%]\n........................................................................ [ 96%]\n......................................s                                  [100%]\n987 passed, 61 skipped in 667.24s (0:11:07)",
+  "metrics": {},
+  "pr": null,
+  "pr_head_sha": null,
+  "repo_sha": "85b9cca405c412d54898b4551ff5a039a6d5b8fa",
+  "seeds": [],
+  "started_at": "2026-12-01T16:21:57+00:00",
+  "test_file": "packages/particle-sliders-core/tests",
+  "wall_seconds": 682.372,
+  "workstream": "R7"
+}

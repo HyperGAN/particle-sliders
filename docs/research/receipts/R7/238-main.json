@@ -1,0 +1,95 @@
+{
+  "body_particlegan": "0.10.1",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=238 timeout 1800 /tmp/pr411-r7/env-main/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_srob_robustness_diagnostic.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/238-main.xml",
+  "env": {
+    "core": "0.15.5",
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particlegan": "0.12.0",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "executed_source_sha256": "6604b2b017aeca7ccfd92cade41477ead150f74acdac07e981194582837f91eb",
+  "executor": {
+    "cwd": "main",
+    "mode": "fresh child per call; standalone equivalent in command",
+    "script": "docs/research/receipts/R7/fork_pytest.py"
+  },
+  "exit_code": 0,
+  "head_pin": "0.9.5",
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 2
+  },
+  "kind": "main",
+  "log_sha256": "c9217faf15a566abb375993db0da322a673842ea5637e5093e15d6695d6a6381",
+  "log_tail": "R7_METRIC {\"fragile\": 0.5126496979283869, \"intermediate\": 0.7703013966042653, \"robust\": 0.9999999999999999, \"seed\": 0}\nR7_METRIC {\"fragile\": 0.5382291483611972, \"intermediate\": 0.7496256961624689, \"robust\": 1.0000000000000007, \"seed\": 1}\nR7_METRIC {\"fragile\": 0.5033112251984372, \"intermediate\": 0.7428829977611332, \"robust\": 1.0000000000000002, \"seed\": 2}\n..\n2 passed in 0.26s",
+  "metrics": {
+    "fragile": [
+      0.5126496979283869,
+      0.5382291483611972,
+      0.5033112251984372
+    ],
+    "intermediate": [
+      0.7703013966042653,
+      0.7496256961624689,
+      0.7428829977611332
+    ],
+    "robust": [
+      0.9999999999999999,
+      1.0000000000000007,
+      1.0000000000000002
+    ]
+  },
+  "pr": 238,
+  "pr_head_sha": "0cbf53508a2a88eb1069a791b51f7e0ffcdf2b58",
+  "repeat": {
+    "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=238 timeout 1800 /tmp/pr411-r7/env-main/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_srob_robustness_diagnostic.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/238-main-repeat.xml",
+    "exit_code": 0,
+    "junit": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 2
+    },
+    "log_sha256": "7fe45a09d5c282f3e39b6878c5925903b126d34046be2b156c1de49ecc2848d8",
+    "metrics": {
+      "fragile": [
+        0.5126496979283869,
+        0.5382291483611972,
+        0.5033112251984372
+      ],
+      "intermediate": [
+        0.7703013966042653,
+        0.7496256961624689,
+        0.7428829977611332
+      ],
+      "robust": [
+        0.9999999999999999,
+        1.0000000000000007,
+        1.0000000000000002
+      ]
+    },
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "started_at": "2026-12-01T15:39:44+00:00"
+  },
+  "repeat_equal": true,
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "source_sha256": "6604b2b017aeca7ccfd92cade41477ead150f74acdac07e981194582837f91eb",
+  "started_at": "2026-12-01T15:39:40+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_srob_robustness_diagnostic.py",
+  "wall_seconds": 3.533,
+  "workstream": "R7"
+}

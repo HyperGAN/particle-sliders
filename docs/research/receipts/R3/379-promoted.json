@@ -1,0 +1,76 @@
+{
+  "workstream": "R3",
+  "pr": 379,
+  "kind": "main",
+  "command": "cd /tmp/ps411-R3/aux-check && nice -n 10 env CUDA_VISIBLE_DEVICES= OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 RESEARCH_METRICS_DIR=/tmp/ps411-R3/metrics-379-promoted timeout 120 /tmp/ps411-R3/py-main/bin/python -m pytest -q research/toys/R3/test_refusal_panel.py -p no:cacheprovider --junitxml=/tmp/ps411-R3/logs/379-promoted.xml",
+  "repo_sha": "8e55bd2c1bbe995e8a88e310051552e2c3ce87f0",
+  "pr_head_sha": "2cc9e7b807d52134fbb70636aae10b096f00b4b8",
+  "test_file": "research/toys/R3/test_refusal_panel.py",
+  "env": {
+    "python": "3.14.4",
+    "particlegan": "0.12.0",
+    "torch": "2.15.0",
+    "device": "cpu",
+    "host": "pop-os"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "started_at": "2026-12-01T15:32:38+00:00",
+  "wall_seconds": 3.156,
+  "exit_code": 0,
+  "junit": {
+    "tests": 1,
+    "errors": 0,
+    "skipped": 0,
+    "failures": 0
+  },
+  "log_sha256": "10c8d7af352c7cd09da4ec66439991caf9eabf0edaef5d5a02988dcb58c3262e",
+  "metrics": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "threshold": 0.5,
+    "draws_per_seed": 64,
+    "fire": {
+      "bad": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clean": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "uniform": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "diffuse": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "log_tail": ".                                                                        [100%]\n=============================== warnings summary ===============================\nresearch/toys/R3/test_refusal_panel.py:16\n  /tmp/ps411-R3/aux-check/research/toys/R3/test_refusal_panel.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    pytestmark = pytest.mark.research\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 1 warning in 0.62s",
+  "notes": "Fixed mixed panel. Full source replay: 379-main.json."
+}

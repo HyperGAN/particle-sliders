@@ -1,0 +1,85 @@
+{
+  "body_particlegan": "0.10.1",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=213 timeout 1800 /tmp/pr411-r7/env-main/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_halt_activation_reconstruction.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/213-main.xml",
+  "env": {
+    "core": "0.15.5",
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particlegan": "0.12.0",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "executed_source_sha256": "fd15e8170d7c9fca8af2efcd8d83c11588720d36ee78c8b9e530558795674173",
+  "executor": {
+    "cwd": "main",
+    "mode": "fresh child per call; standalone equivalent in command",
+    "script": "docs/research/receipts/R7/fork_pytest.py"
+  },
+  "exit_code": 0,
+  "head_pin": "0.9.5",
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "kind": "main",
+  "log_sha256": "a15ad48015be982c10aa74e5463433856fab0d3e5ae6549aa13f9edf78359dc9",
+  "log_tail": "R7_METRIC {\"projection_drift\": 38.71232986450195, \"reconstruction_drift\": 0.06214677169919014, \"seed\": 0}\nR7_METRIC {\"projection_drift\": 34.76806640625, \"reconstruction_drift\": 0.04459446296095848, \"seed\": 1}\nR7_METRIC {\"projection_drift\": 33.55162048339844, \"reconstruction_drift\": 0.04583870992064476, \"seed\": 2}\n.\n1 passed in 20.80s",
+  "metrics": {
+    "projection_drift": [
+      38.71232986450195,
+      34.76806640625,
+      33.55162048339844
+    ],
+    "reconstruction_drift": [
+      0.06214677169919014,
+      0.04459446296095848,
+      0.04583870992064476
+    ]
+  },
+  "pr": 213,
+  "pr_head_sha": "953504baeb19dfa6d2a7919cbacde82c97de96a9",
+  "repeat": {
+    "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=213 timeout 1800 /tmp/pr411-r7/env-main/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_halt_activation_reconstruction.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/213-main-repeat.xml",
+    "exit_code": 0,
+    "junit": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 1
+    },
+    "log_sha256": "184c0a06f3b492a5f7aa9455ca03a3d4945735a4dee74bca89903d61f33be4a2",
+    "metrics": {
+      "projection_drift": [
+        38.71232986450195,
+        34.76806640625,
+        33.55162048339844
+      ],
+      "reconstruction_drift": [
+        0.06214677169919014,
+        0.04459446296095848,
+        0.04583870992064476
+      ]
+    },
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "started_at": "2026-12-01T15:33:31+00:00"
+  },
+  "repeat_equal": true,
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "source_sha256": "fd15e8170d7c9fca8af2efcd8d83c11588720d36ee78c8b9e530558795674173",
+  "started_at": "2026-12-01T15:32:40+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_halt_activation_reconstruction.py",
+  "wall_seconds": 50.803,
+  "workstream": "R7"
+}

@@ -1,0 +1,93 @@
+{
+  "workstream": "A3",
+  "pr": null,
+  "pr_head_sha": null,
+  "test_file": null,
+  "junit": null,
+  "repo_sha": "3c8277be83da5f322ecbdcc7f9d47effe2af5a08",
+  "kind": "native",
+  "command": "python \"$GUARD\" 0 \"$NATIVE_PYTHON\" \"$RESEARCH/research/goal-A3/run_arm.py\" --stage collect --concept piano --seed 1 --out \"$NEW_CACHE\" --model-dir \"$MODEL\" --manifest-sha256 6f08547501d9d38294c91131d22b162fc5d04c683dd258d3b408522558ced7f2",
+  "product_repo": "HyperGAN/music3-particle-sliders",
+  "product_commit": "c6b57616186cc4f9d324f264cd6ac79e482d86d6",
+  "reader_commit": "2e03fc1f78a4f41cba451613485ba2d407a70533",
+  "collector_sha256": "95d9b5ef18aa6784b6606c3edd25fe0a9b25f55a62568913c300f95767ebb085",
+  "resource_guard_sha256": "eef4f650598a910199e2f30511e8b52d2f9a276b3c6c02d5c187bb9a639b27d7",
+  "core_commit": "ec1161f5d74481be3540cb0dfa63d0e8f8b54e90",
+  "particlegan": "0.11.1",
+  "env": {
+    "python": "3.12",
+    "torch": "2.9.1+cu128",
+    "gpu": 0
+  },
+  "gpus": [
+    0
+  ],
+  "started_at": "2026-12-01T16:09:54.515064+00:00",
+  "wall_seconds": 767.604,
+  "exit_code": 1,
+  "seeds": [],
+  "requested_seed": 1,
+  "score": {
+    "name": "piano ON minus OFF",
+    "per_seed": [],
+    "on": [],
+    "off": []
+  },
+  "log_sha256": "d6b2d37ebf4e4b6087c12b2393cbe1d1b12bcd80db07160bec55f90f2c3e0f34",
+  "log_tail": [
+    "RuntimeError: bounded admission stopped {\"host_avail_GiB\": 46.93, \"gpu_free_GiB\": 28.92, \"own_RSS_GiB\": 1.39, \"own_gpu_GiB\": 16.54}"
+  ],
+  "metrics": {
+    "entry": {
+      "host_avail_GiB": 54.94,
+      "gpu_free_GiB": 45.47,
+      "own_RSS_GiB": 0,
+      "own_gpu_GiB": 0
+    },
+    "stop": {
+      "host_avail_GiB": 46.93,
+      "gpu_free_GiB": 28.92,
+      "own_RSS_GiB": 1.39,
+      "own_gpu_GiB": 16.54
+    },
+    "lease_wait_seconds": 0,
+    "completed_teacher_rows": 2,
+    "completed_updates": 0,
+    "rendered_clips": 0,
+    "preserved_rows": [
+      {
+        "file": "teacher-0.pt",
+        "sha256": "f4c63a7a02a1bee7f0cdf5424e01d979e5154ce5cabdcbba243afbe3f305520f",
+        "neutral_shape": [
+          1,
+          4096
+        ],
+        "target_shape": [
+          1,
+          4096
+        ],
+        "neutral_tokens": 41,
+        "positive_tokens": 41,
+        "history_tokens": 0
+      },
+      {
+        "file": "teacher-1.pt",
+        "sha256": "1fdfbcf3a1eb885a3f30488c7081acab53e935040405e0903b96e381506676d3",
+        "neutral_shape": [
+          1,
+          4096
+        ],
+        "target_shape": [
+          1,
+          4096
+        ],
+        "neutral_tokens": 41,
+        "positive_tokens": 41,
+        "history_tokens": 0
+      }
+    ],
+    "sealed_cache": false
+  },
+  "recovery_reader_commit": "4618994f16ee9f2c7239d472ee294e19f8ecbabd",
+  "notes": "Both serialized native PreparedAudioResponse rows passed archive integrity, original file/source hashes and released typed field validation. These contain 41-token contexts and separate neutral and target float32 vectors. Initial cache finalization was interrupted by the host-memory floor. The frozen original rows are reusable without another teacher call."
+}

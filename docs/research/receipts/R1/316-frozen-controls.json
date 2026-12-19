@@ -1,0 +1,151 @@
+{
+  "workstream": "R1",
+  "pr": 316,
+  "kind": "head",
+  "run": "frozen_controls_only",
+  "repo_sha": "4b0d7b9824b8c45f571a77fbb9f156e1f9463dea",
+  "pr_head_sha": "31c151288ea6ea04ddf1a5f74c2bb3a7c72e0503",
+  "test_file": "research/toys/R1/frozen_teacher_diagnostic.py",
+  "command": "cd /ml2/particlesliders-working/pr411-goals/R1 && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 R1_METRICS=/tmp/ps411-r1/316-frozen.metrics PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 nice -n 10 timeout 1800 /tmp/ps411-r1/reported/bin/python -m pytest -q research/toys/R1/frozen_teacher_diagnostic.py -p no:cacheprovider --junitxml=/tmp/ps411-r1/316-frozen.xml",
+  "env": {
+    "torch": "2.14.1+cu130",
+    "particlegan": "0.10.1",
+    "core": "0.14.2",
+    "device": "cpu",
+    "python": "3.11.17",
+    "host": "pop-os"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "exit_code": 0,
+  "started_at": "2026-12-01T15:41:17.969049+00:00",
+  "wall_seconds": 265.698,
+  "junit": {
+    "tests": 1,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "contradictory/frozen/acquisition": [
+      0.585,
+      0.7775,
+      0.64375,
+      0.70125,
+      0.665
+    ],
+    "contradictory/frozen/retention": [
+      -0.5718749999999999,
+      -0.5764583333333333,
+      -0.6018749999999999,
+      -0.6222916666666667,
+      -0.5902083333333334
+    ],
+    "contradictory/self/acquisition": [
+      0.0,
+      0.0,
+      0.00125,
+      0.04375,
+      0.0
+    ],
+    "contradictory/self/retention": [
+      -0.4402083333333333,
+      -0.4214583333333334,
+      -0.4691666666666666,
+      -0.484375,
+      -0.4229166666666667
+    ],
+    "contradictory/shuf_frozen/acquisition": [
+      0.07625,
+      0.03125,
+      0.07,
+      0.07375,
+      0.0025
+    ],
+    "contradictory/shuf_frozen/retention": [
+      -0.41708333333333336,
+      -0.4654166666666667,
+      -0.43395833333333333,
+      -0.3916666666666667,
+      -0.37687500000000007
+    ],
+    "contradictory/tearoll_frozen/acquisition": [
+      0.71375,
+      0.89375,
+      0.73125,
+      0.7875,
+      0.7
+    ],
+    "contradictory/tearoll_frozen/retention": [
+      -0.6039583333333334,
+      -0.6022916666666667,
+      -0.6325000000000001,
+      -0.6345833333333333,
+      -0.6022916666666667
+    ],
+    "ordinary/frozen/acquisition": [
+      0.5862499999999999,
+      0.6375,
+      0.615,
+      0.57125,
+      0.59875
+    ],
+    "ordinary/frozen/retention": [
+      -0.1272916666666667,
+      -0.12791666666666668,
+      -0.13958333333333328,
+      -0.135,
+      -0.13354166666666667
+    ],
+    "ordinary/self/acquisition": [
+      -0.345,
+      -0.26625,
+      -0.3075,
+      -0.35125,
+      -0.27625
+    ],
+    "ordinary/self/retention": [
+      -0.564375,
+      -0.5475,
+      -0.50125,
+      -0.46458333333333335,
+      -0.49770833333333336
+    ],
+    "ordinary/shuf_frozen/acquisition": [
+      -0.34249999999999997,
+      -0.27625,
+      -0.2825,
+      -0.35375,
+      -0.2825
+    ],
+    "ordinary/shuf_frozen/retention": [
+      -0.5116666666666667,
+      -0.5616666666666668,
+      -0.41000000000000003,
+      -0.708125,
+      -0.6254166666666667
+    ],
+    "ordinary/tearoll_frozen/acquisition": [
+      0.6012500000000001,
+      0.645,
+      0.6162500000000001,
+      0.5675,
+      0.6012500000000001
+    ],
+    "ordinary/tearoll_frozen/retention": [
+      -0.1266666666666667,
+      -0.12541666666666673,
+      -0.1389583333333333,
+      -0.13479166666666664,
+      -0.13375000000000004
+    ]
+  },
+  "log_sha256": "f67187da763ac71292b54877c688c1260b9240af537884765616a7f3ba121a2b",
+  "log_tail": ".                                                                        [100%]\n1 passed in 240.48s (0:04:00)",
+  "notes": "Diagnostic only. No weight-averaged teacher arm executed. The original head/main comparison is not_run."
+}

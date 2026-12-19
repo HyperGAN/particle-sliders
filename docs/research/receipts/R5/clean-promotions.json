@@ -1,0 +1,85 @@
+{
+  "workstream": "R5",
+  "kind": "clean-promoted",
+  "repo_sha": "227c4d3a1f2d127fad96b1037ae92465cf2456b6",
+  "checks": [
+    {
+      "pr": 295,
+      "variant": "promoted",
+      "junit": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "metrics_identical": true,
+      "seconds": 3.231,
+      "log_sha256": "88b5fb51f5038d57fb6528899f78561e8bc358d0695839634f240f4c05b448e5"
+    },
+    {
+      "pr": 295,
+      "variant": "promoted-repeat",
+      "junit": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "metrics_identical": true,
+      "seconds": 1.354,
+      "log_sha256": "2c73a532e13a9c5f9116c1856c3d61a9db5759a669fce4a5ea3101b479733735"
+    },
+    {
+      "pr": 295,
+      "variant": "mutation",
+      "junit": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "metrics_identical": true,
+      "seconds": 1.942,
+      "log_sha256": "9b778e0b3164013702a81c2d8235fedb8311926ba57a1b3be7ac0aaae01f229d"
+    },
+    {
+      "pr": 278,
+      "variant": "promoted",
+      "junit": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "metrics_identical": true,
+      "seconds": 1.782,
+      "log_sha256": "0923fdf2d9d06f9169b91ad98a8d6ed7faf8afa598af9d4b29f8d7bbc4cb81b9"
+    },
+    {
+      "pr": 278,
+      "variant": "promoted-repeat",
+      "junit": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "metrics_identical": true,
+      "seconds": 2.756,
+      "log_sha256": "5e52d49bd9989939f060140904269893613097adc7573da3b7a91bf9d9c42834"
+    },
+    {
+      "pr": 278,
+      "variant": "mutation",
+      "junit": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "metrics_identical": true,
+      "seconds": 5.593,
+      "log_sha256": "c19601e23130f7566471a2dad53b9af33dd7b2f63c786c2592c1f1813880fbab"
+    }
+  ]
+}

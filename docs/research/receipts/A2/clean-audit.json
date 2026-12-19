@@ -1,0 +1,76 @@
+{
+  "workstream": "A2",
+  "pr": null,
+  "kind": "retained",
+  "repo_sha": "35533c7827453ae27f9591870a3784e84375a523",
+  "product_repo": "HyperGAN/ltx25-particle-sliders",
+  "product_commit": "f893552067e8ba811e5dbc01137c2eecf5b7cd0c",
+  "pr_head_sha": null,
+  "test_file": null,
+  "command": "nice -n 10 bash audit_product.sh && nice -n 10 bash clean_recheck.sh",
+  "script_text": {
+    "audit_product.sh": "#!/bin/bash\nset -euo pipefail\np=$HOME/runs/A2/clean-product\nr=$HOME/runs/A2\ncd \"$p\"\ntest -z \"$(git status --porcelain)\"\ntest \"$(git rev-parse HEAD)\" = f893552067e8ba811e5dbc01137c2eecf5b7cd0c\nexport CUDA_VISIBLE_DEVICES=\"\" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1\nexport PATH=\"$r/software-env/bin:$PATH\"\nltx25-native check > \"$r/audit-source.log\"\ncmp \"$r/audit-source.log\" \"$r/current-source.log\"\npython -B research/goal-A2/feasibility.py /mnt/nvme/qualification/models/ltx25-4791a1100e0cf97f7ed5c55c12dd71dce13f9dd3-native /mnt/nvme/sliders/experiments/empf-all-inventory-lr8-20261117/ltx25_stock_PG0101_native_neighbor_worker_v1.py > \"$r/audit-snapshot.log\"\ncmp \"$r/audit-snapshot.log\" \"$r/snapshot-owner.log\"\npython -B research/goal-A2/retained.py > \"$r/audit-warm-sunset.log\"\ncmp \"$r/audit-warm-sunset.log\" \"$r/warm-sunset.log\"\ntmp=$(mktemp -d); trap 'rm -rf -- \"$tmp\"' EXIT\n/mnt/nvme/ai/conda/anaconda3/bin/python -B research/goal-A2/score/calibration.py prepare \"$tmp/cal\" /mnt/nvme/sliders/experiments/empf-all-inventory-lr8-20261117/ltx25 > \"$r/audit-cal.log\"\ncmp \"$r/audit-cal.log\" \"$r/calibration-inputs.log\"\npython -B \"$r/clean-central/docs/research/receipts/A2/retained_audio.py\" \"$tmp/cal\" . > \"$r/audit-audio.log\"\ncmp \"$r/audit-audio.log\" \"$r/retained-audio.log\"\ntest -z \"$(git diff --name-only 4afeef0573e68655cb50f12df6b1834ea120ee21 HEAD -- backends conceptmod)\"\nPYTHONPATH=research/goal-A2 python -m pytest -q research/goal-A2/score -p no:cacheprovider --junitxml=\"$r/audit-scoring.xml\"\npython -m pytest -q tests/test_ltx25_modern_gan.py tests/test_ltx25_modern_packaging.py -k 'not actual_prior_umbrella_packets' -p no:cacheprovider --junitxml=\"$r/audit-preview.xml\"\ntest -z \"$(git status --porcelain)\"\n",
+    "clean_recheck.sh": "#!/bin/bash\nset -euo pipefail\nr=$HOME/runs/A2\ncd \"$r/clean-central\"\nexport CUDA_VISIBLE_DEVICES=\"\" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1\ntest -z \"$(git status --porcelain)\"\npython -B docs/research/receipts/A2/layer_screen.py --toy-python \"$r/toy-env/bin/python\" > \"$r/audit-toys.log\"\ncmp \"$r/audit-toys.log\" \"$r/layers.log\"\npython -B docs/research/receipts/A2/owner_inventory.py > \"$r/audit-owners.log\"\ncmp \"$r/audit-owners.log\" \"$r/owner-inventory.log\"\npython -B docs/research/receipts/A2/find_cached_calibration.py \"$r/cal1/blind.json\" > \"$r/audit-cache.log\"\ncmp \"$r/audit-cache.log\" \"$r/calibration-cache.log\"\nset +e\n(cd \"$r/clean-product\"; \"$r/software-env/bin/ltx25-native\" train --config /dev/stdin --output \"$r/unadmitted-one-step\" --stop-after 1 </dev/null) > \"$r/audit-shipped-refusal.log\" 2>&1\nrc=$?\nset -e\ntest \"$rc\" = 2\ncmp \"$r/audit-shipped-refusal.log\" \"$r/shipped-refusal.log\"\ntest ! -e \"$r/unadmitted-one-step\"\npython \"$r/central_audit.py\" > \"$r/audit-central.log\"\ntest -z \"$(git status --porcelain)\"\necho 'CLEAN AUDIT PASSED'\n",
+    "central_audit.py": "import hashlib,json,os,re,subprocess,sys\nfrom pathlib import Path\nfrom xml.etree import ElementTree as ET\nBASE='abffb064f9263393e908577e3cdc576916cfff4e'\nMAIN='d15f2aeea85d0f5f3c2d63043b98b4271feacf74'\ng=lambda *args:subprocess.check_output(['git',*args],text=True).strip()\ndef shell(script):subprocess.run(['bash','-eo','pipefail','-c',script],check=True)\ndef fragment(path, begin, end):\n s=Path('docs/handoff/'+path).read_text().split(begin,1)[1].split(end,1)[0]\n return s\nassert not g('status','--porcelain')\nshell('ID=A2\\n'+fragment('05-definition-of-done.md','# 1. Ledger parses and every line has the required fields\\n','# 2. Every PR'))\nshell('ID=A2; APP=video-av\\n'+fragment('A2-video-av.md','# 05 global checks 1, 3, 4, 6 with ID=A2 (A2 owns no PRs and no toys)\\n','\\n```'))\nowned=g('diff','--name-only',BASE,'HEAD').splitlines()\nassert owned and all(re.fullmatch(r'docs/research/(journal/A2\\.md|ledger/A2\\.jsonl|recipes/video-av\\.md|receipts/A2/.+)',p) for p in owned)\nguard=fragment('03-validation-harness.md','It must print `GUARD OK`.\\n\\n```sh\\n','\\n```')\nshell(guard.replace('origin/main',BASE))\nassets=Path('docs/research/receipts/A2')\nfor f in assets.glob('*.json'):\n x=json.loads(f.read_text());assert x\ncard=Path('docs/research/recipes/video-av.md').read_text(); journal=Path('docs/research/journal/A2.md').read_text()\nfor f in re.findall(r'\\]\\((\\.\\./[^)#]+)(?:#[^)]*)?\\)',card):\n assert (Path('docs/research/recipes')/f).is_file(),f\nsuite=json.loads(Path('/ml2/particlesliders-working/pr411-goals/baseline/receipt.json').read_text())\nassert suite['checkout']==MAIN and suite['exit_code']==0 and not (suite['junit']['failures'] or suite['junit']['errors'])\nassert g('rev-parse',MAIN+':packages')==g('rev-parse','HEAD:packages')\nfor key in ['pytest.ini','pyproject.toml','conftest.py','setup.cfg','tests','scripts']:\n assert not g('diff','--name-only',MAIN,'HEAD','--',key)\nprint(json.dumps({'owned_paths':len(owned),'scientific_main':MAIN,'shared_handoff_base':BASE,'packages_tree':g('rev-parse','HEAD:packages'),'default_suite':suite['junit'],'formulation_guard':'pass','card':'pass','ledger':'pass'}))\n"
+  },
+  "source_evidence_sha256": {
+    "layers": "1593238c46aa7af651b60885c8fb3f40d469d4ffedd19a6bd761729af401f2ea",
+    "owner-inventory": "6b702334b492b726986f002054d73dd95bfaa6a76b8108bf7063516498f84bba",
+    "calibration-cache": "7ed81050251de9de740cd90b1cd54fdc68c2078ca8276aa0c2b76f7a235fc9ba",
+    "calibration-inputs": "c30e7c68e9055b83cdbd9432d8fb2b1aacd8eb5c766daf8507947a31a18f8ef9",
+    "retained-audio": "4479f68d2d90760de6e3c8b4f0f9f181a9882b0a11ec6573d97bf91449bdd590",
+    "current-source": "34d07d629b983b9285bd29d6460994a1d1196dac6cfb6d5894b69243fe13fb73",
+    "snapshot-owner": "8d22b199e8bc521937a73fccda719023f31fa30ac248949fab0e150a9f4286de",
+    "warm-sunset": "07878765b3130a836d53aa51162f0dcc054a3dabae057d78d441fdeb563a3ec7",
+    "candidate-pool": "58ba8aa7b56f3c5f438c01b0f435f9b206e355da72a6340a34b0d970fca2c3bd",
+    "shipped-refusal": "d1c354f4f40acefb825f3956e1267d1ae403ec7586aed18194b5946e487d6aab"
+  },
+  "exit_code": 0,
+  "junit": null,
+  "metrics": {
+    "product": {
+      "audit-preview": {
+        "tests": 35,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "audit-scoring": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "layer_tests": 21,
+    "central": {
+      "owned_paths": 26,
+      "scientific_main": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+      "shared_handoff_base": "abffb064f9263393e908577e3cdc576916cfff4e",
+      "packages_tree": "38fdfb8ba2a38c11f89b160dfa873150598804e6",
+      "default_suite": {
+        "tests": 1048,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 61
+      },
+      "formulation_guard": "pass",
+      "card": "pass",
+      "ledger": "pass"
+    },
+    "paid_calls": 0,
+    "scored_training_seeds": 0
+  },
+  "log_sha256": "e2c1069a387a1f48d5691739837f0f2cb73b9db01d083fa7d2bc6cec20ddb567",
+  "log_tail": [
+    "CLEAN AUDIT PASSED"
+  ],
+  "env": {
+    "host": "pop-os",
+    "device": "cpu"
+  },
+  "seeds": [],
+  "started_at": "2026-12-01T15:52:33.752121+00:00",
+  "wall_seconds": 533.03,
+  "notes": "Wall span between first clean source check and final check. Stage-specific durations and JUnit counts are preserved separately. Historical failing environment attempts are retained, not reclassified. Clean mutable-free checkout reproduces the verified source and evidence. No native quality score or GPU-fit result."
+}

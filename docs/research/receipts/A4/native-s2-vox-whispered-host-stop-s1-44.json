@@ -1,0 +1,124 @@
+{
+  "arm": "s2-vox-whispered-host-stop-s1-44",
+  "clip_sha256": {},
+  "command": "/mnt/nvme/ai/conda/anaconda3/bin/python /home/mikkel/goal-clones/A4/voxcpm2-particle-sliders/research/goal-A4/train.py --origin /home/mikkel/runs/A4/current-whispered-seed1-origin-r1 --lineage /home/mikkel/runs/A4/current-whispered-seed1-lineage-after43-r2 --target 48 --out /home/mikkel/runs/A4/current-whispered-seed1-q48-train-r2",
+  "continuation_receipt_sha256": "9e68ea1d8fd6d3160631b6f0b6d7dde4505534428abbf0a4c8d7e35b0941728f",
+  "core_commit": "b1f780decc516808cfd3019d5e5b674457161f86",
+  "env": {
+    "device": "physical cuda:1",
+    "host": "pop-os"
+  },
+  "exit_code": 1,
+  "full_sha256": "306150813ae78dc16444c3d2e888bf1566eb2139a0538aafbcfa50d9d884ef0f",
+  "gpus": [
+    1
+  ],
+  "junit": null,
+  "kind": "native",
+  "last_qualified_raw_sha256": "3e6db0d9546e890322f5153c75b95e44f6bd194fb42cf37e53fd96dcd2f34bdf",
+  "log_sha256": "d5c46e979f96fc8d0dcc1eabc2e10ec3678e21d59392ba1a92ef4e8a3b06c2a0",
+  "log_tail": [
+    "The tokenizer class you load from this checkpoint is 'VoxCPM2Tokenizer'. ",
+    "The class this function is called from is 'LlamaTokenizerFast'.",
+    "/mnt/nvme/sliders/experiments/lr-standardization-20261104/voxcpm2/native95-CPU8-resolve-actual-v3/worker-output/plan-output/environment/explicit-readonly-dependencies/torch/nn/utils/weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.",
+    "  WeightNorm.apply(module, name, dim)",
+    "Loading AudioVAE from pytorch: /mnt/nvme/qualification/models/voxcpm2-7936080b41163874f38610f46f438e2c0757f9fd/audiovae.pth",
+    "Running on device: cuda:0, dtype: bfloat16",
+    "Loading model from safetensors: /mnt/nvme/qualification/models/voxcpm2-7936080b41163874f38610f46f438e2c0757f9fd/model.safetensors",
+    "sealed update 44"
+  ],
+  "metrics": {
+    "committed_steps": 44,
+    "completed_before_stop": 1,
+    "interrupted_claim_to_reaped_guard_seconds": 13.064490877,
+    "interrupted_in_memory_completion": "unmeasured",
+    "interrupted_update": 45,
+    "new_full_for_interrupted_claim": false,
+    "optimizer_state": {
+      "opt_d": {
+        "rates": [
+          0.009000000000000001,
+          0.009000000000000001,
+          0.009000000000000001,
+          0.009000000000000001
+        ],
+        "states": 8,
+        "step": 44
+      },
+      "opt_g": {
+        "rates": [
+          0.012,
+          0.03
+        ],
+        "states": 865,
+        "step": 44
+      }
+    },
+    "original_guard": {
+      "foreign_processes_untouched": true,
+      "peak_own_GPU_MiB": 11378,
+      "peak_own_RSS_GiB": 10.429462432861328,
+      "physical_GPU": 1,
+      "reaped": true,
+      "resource_failure": "live host available memory below 47 GiB",
+      "returncode": -15
+    },
+    "sealed_full_sha256": {
+      "44": "306150813ae78dc16444c3d2e888bf1566eb2139a0538aafbcfa50d9d884ef0f"
+    },
+    "start_step": 43
+  },
+  "notes": "The reaped worker sealed through FULL44. Update 45 was claimed and has no committed FULL, RAW, or seal. The in-memory outcome is unmeasured. The subsequent continuation has a separate immutable directory.",
+  "original_claim": {
+    "bytes": 343,
+    "path": "/ml2/pr411-A4-speech-private-20261201/current-whispered-seed1-lineage-after43-r2/step-0045.claim.json",
+    "sha256": "f7dacc6ff2e98dcfa47344c65253f56ce426500faeec8030d6fae48b87e539f5"
+  },
+  "original_guard": {
+    "bytes": 238,
+    "path": "/ml2/pr411-A4-speech-private-20261201/current-whispered-seed1-q48-train-r2/guard-terminal.json",
+    "sha256": "aaa9add2e7e7c23e840f49e999842595d94ac89157d5af274380bbf8a6f4bc4e"
+  },
+  "owned_worker_returncode": -15,
+  "particlegan": "0.11.1",
+  "patch_profile": null,
+  "pr": null,
+  "pr_head_sha": null,
+  "product_commit": "abcba1df619cabc047282831258e74dfbd200712",
+  "product_repo": "HyperGAN/voxcpm2-particle-sliders",
+  "raw_sha256": null,
+  "recovery_commit": "abcba1df619cabc047282831258e74dfbd200712",
+  "repo_sha": "a23195382326c55a7863b87875adbd5d664a4196",
+  "resource_caps": {
+    "allocator_GiB": 12,
+    "disk_floor_GiB": 50,
+    "gpu_entry_GiB": 18.5,
+    "gpu_floor_GiB": 5,
+    "host_entry_GiB": 62,
+    "host_floor_GiB": 47,
+    "own_nvml_GiB": 13,
+    "own_rss_GiB": 24
+  },
+  "score": {
+    "name": "finished-audio effect at this resource stop",
+    "off": [],
+    "on": [],
+    "per_seed": []
+  },
+  "seeds": [
+    1
+  ],
+  "source_plan": {
+    "bytes": 2545,
+    "path": "/ml2/pr411-A4-speech-private-20261201/current-whispered-seed1-q48-train-r2/service-plan.json",
+    "sha256": "4fd9eca2946230dab7632f49c8cf5948b76ad3a18a516d41e22df19b49906e31"
+  },
+  "started_at": "2026-12-01T22:36:18.068655+00:00",
+  "teacher_cache_sha256": "23ca91dc2b819e3fd275871af5254d261af103bf188c050ef2955e66f5e86c32",
+  "test_file": null,
+  "training_seeds": [
+    1
+  ],
+  "wall_seconds": 101,
+  "workstream": "A4"
+}

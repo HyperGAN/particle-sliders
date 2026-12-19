@@ -1,0 +1,51 @@
+{
+  "workstream": "A3",
+  "pr": null,
+  "pr_head_sha": null,
+  "kind": "native",
+  "test_file": null,
+  "junit": null,
+  "product_repo": "HyperGAN/music3-particle-sliders",
+  "product_commit": "c6b57616186cc4f9d324f264cd6ac79e482d86d6",
+  "core_commit": "ec1161f5d74481be3540cb0dfa63d0e8f8b54e90",
+  "particlegan": "0.11.1",
+  "gpus": [
+    0
+  ],
+  "env": {
+    "python": "3.12",
+    "torch": "2.9.1+cu128",
+    "gpu": 0
+  },
+  "seeds": [],
+  "score": {
+    "name": "piano ON minus OFF",
+    "per_seed": [],
+    "on": [],
+    "off": []
+  },
+  "repo_sha": "12cc4f6d8d74ba1291dbf7d6d447e379f2852fe2",
+  "reader_commit": "4618994f16ee9f2c7239d472ee294e19f8ecbabd",
+  "command": "python \"$GUARD\" 0 \"$NATIVE_PYTHON\" \"$RESEARCH/research/goal-A3/run_arm.py\" --stage recover-train --concept piano --seed 1 --partial \"$PRESERVED_TEACHERS\" --out \"$NEW_RUN\" --model-dir \"$MODEL\" --manifest-sha256 6f08547501d9d38294c91131d22b162fc5d04c683dd258d3b408522558ced7f2",
+  "started_at": "2026-12-01T16:27:58.049595+00:00",
+  "wall_seconds": 444.492,
+  "exit_code": 1,
+  "log_sha256": "7e715e3e77097b8b3d58f1fa3c6771ca67270014abbe88c4927924a6a356c732",
+  "log_tail": [
+    "WeightsUnpickler error: Unsupported global: GLOBAL torch.torch_version.TorchVersion was not an allowed global by default. Please use `torch.serialization.add_safe_globals([torch.torch_version.TorchVersion])` or the `torch.serialization.safe_globals([torch.torch_version.TorchVersion])` context manager to allowlist this global if you trust this class/function."
+  ],
+  "metrics": {
+    "verified_checkpoint_tensors": 399,
+    "verified_pretrained_elements": 8584475648,
+    "all_checkpoint_values_exact": true,
+    "frozen_base_sha256": "5fba6c1b57ef25e7c16116d2635b5a159ed1bc3b73f883160d879b56b888bac3",
+    "cache_sha256": "2905a303ba01cefa6f8423d94fe09624503d4937845e4b77ea4df472c4c6fd41",
+    "verified_config_sha256": "05e68e380d637dfc6332f8e63b99225f6d192b8a7e94bb4ebdc3336d65a1385e",
+    "completed_metadata_sha256": "5be13c62d5d2c7f5b9e1c6bee04545bf11c3eb063d1a23f185c1b2357e7b9038",
+    "teacher_rows": 2,
+    "repeated_teacher_calls": 0,
+    "completed_updates": 0,
+    "accepted_by_restricted_reader": false
+  },
+  "notes": "Native model authentication succeeded. The first serialized cache encoded the verified Torch 2.9.1+cu128 version string as a TorchVersion subclass. The released weights-only reader rejected it at training entry. This cache and both original teacher rows were preserved. The next cache uses the same exact version as a plain string."
+}

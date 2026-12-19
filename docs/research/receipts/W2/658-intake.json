@@ -1,0 +1,81 @@
+{
+  "workstream": "W2",
+  "pr": 658,
+  "kind": "retained",
+  "command": "python research/tools/check_intake.py 658 --target develop",
+  "repo_sha": "ec96e7fbdf2b8a375cd07f8d72b40b93a8b9e515",
+  "pr_head_sha": "73180bdf6af155f4d33f5fd7751c2076b7012458",
+  "test_file": "packages/particle-sliders-core/tests/test_activation_steering_data_problem.py",
+  "env": {
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130",
+    "particlegan": null,
+    "device": "cpu",
+    "host": "pop-os"
+  },
+  "seeds": [],
+  "exit_code": 1,
+  "wall_seconds": 0.711,
+  "junit": null,
+  "metrics": {
+    "static_errors": 6
+  },
+  "log_sha256": "f8f180f207797c3009584187b42600f793520565b86c3a75da942c7618046c6e",
+  "log_tail": [
+    "{",
+    "  \"pr\": 658,",
+    "  \"pr_head_sha\": \"73180bdf6af155f4d33f5fd7751c2076b7012458\",",
+    "  \"base\": \"develop\",",
+    "  \"base_sha\": \"f2a9adcb1643b87fcbf770b9ec64abfea0e805ac\",",
+    "  \"merge_base\": \"f2a9adcb1643b87fcbf770b9ec64abfea0e805ac\",",
+    "  \"title\": \"paper-test(cycle55): activation steering is a data problem — demo vs instruction harvest\",",
+    "  \"files\": {",
+    "    \"packages/particle-sliders-core/tests/test_activation_steering_data_problem.py\": \"A\"",
+    "  },",
+    "  \"errors\": [",
+    "    \"PR body line 1 must start with Claim and its value\",",
+    "    \"PR body line 2 must start with Verdict and its value\",",
+    "    \"PR body line 3 must start with Seat and its value\",",
+    "    \"PR body line 4 must start with Admissibility and its value\",",
+    "    \"outside an incoming submission: packages/particle-sliders-core/tests/test_activation_steering_data_problem.py\",",
+    "    \"expected one submission directory, found 0\"",
+    "  ]",
+    "}"
+  ],
+  "started_at": "2026-12-09T23:23:13Z",
+  "checks": {
+    "pr": 658,
+    "pr_head_sha": "73180bdf6af155f4d33f5fd7751c2076b7012458",
+    "base": "develop",
+    "base_sha": "f2a9adcb1643b87fcbf770b9ec64abfea0e805ac",
+    "merge_base": "f2a9adcb1643b87fcbf770b9ec64abfea0e805ac",
+    "title": "paper-test(cycle55): activation steering is a data problem — demo vs instruction harvest",
+    "files": {
+      "packages/particle-sliders-core/tests/test_activation_steering_data_problem.py": "A"
+    },
+    "errors": [
+      "PR body line 1 must start with Claim and its value",
+      "PR body line 2 must start with Verdict and its value",
+      "PR body line 3 must start with Seat and its value",
+      "PR body line 4 must start with Admissibility and its value",
+      "outside an incoming submission: packages/particle-sliders-core/tests/test_activation_steering_data_problem.py",
+      "expected one submission directory, found 0"
+    ]
+  },
+  "submission": {
+    "number": 658,
+    "title": "paper-test(cycle55): activation steering is a data problem — demo vs instruction harvest",
+    "head": {
+      "sha": "73180bdf6af155f4d33f5fd7751c2076b7012458"
+    },
+    "base": {
+      "ref": "develop",
+      "sha": "f2a9adcb1643b87fcbf770b9ec64abfea0e805ac"
+    },
+    "body": "## Research note — paper watch cycle 55\n**Paper:** \"Activation Steering Is a Data Problem\" — Garov & Chaudhuri, arXiv:2612.08429.\n**Verdict: PROVEN** (in the toy, at the demonstrated margins below; 1 iteration).\n### The paper's claims, in its own measured terms"
+  },
+  "offline_replay": {
+    "code_sha": "ec96e7fbdf2b8a375cd07f8d72b40b93a8b9e515",
+    "command": "python research/tools/check_intake.py 658 --target develop --receipt docs/research/receipts/W2/658-intake.json"
+  }
+}

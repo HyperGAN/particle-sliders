@@ -1,0 +1,155 @@
+{
+ "workstream": "A1",
+ "kind": "screen",
+ "repo_sha": "262d2fa81bbac99eb10869928554bb062f7e57bf",
+ "units": [
+  {
+   "ledger_ids": [
+    "R2-270"
+   ],
+   "source": "153f1bb5cfe5ca418cb1d1f167046b0ac03eaf44",
+   "branch": "origin/goal/R2-ledger",
+   "started_at": "2026-12-01T16:16:37.084202+00:00",
+   "wall_seconds": 3.93,
+   "command": "cd /tmp/pr411-a1/screen-R2 && env RESEARCH_METRICS_DIR=/tmp/pr411-a1/screen-metrics-R2 CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/pr411-a1/screen-R2/packages/particle-sliders-vibe/src taskset -c 8 nice -n 10 /ml2/particlesliders-working/pr411-goals/baseline/env/bin/python -m pytest -q -s -p no:cacheprovider --junitxml=/tmp/pr411-a1/screen-R2-retry.xml research/toys/R2/test_pool_size.py",
+   "exit_code": 0,
+   "junit": {
+    "tests": 1,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+   },
+   "log_sha256": "8b54d25d787b2d38aaf87bf6a5eac4ad9da317ed6f62097da3d51dc2e535abae",
+   "log_tail": [
+    "R2-270 [[{\"adjusted\": 0.05, \"adjusted_relaxed\": 0.101, \"fixed\": 0.05, \"k\": 1, \"relaxed\": 0.101}, {\"adjusted\": 0.049, \"adjusted_relaxed\": 0.09533333333333334, \"fixed\": 0.182, \"k\": 4, \"relaxed\": 0.3353333333333333}, {\"adjusted\": 0.050166666666666665, \"adjusted_relaxed\": 0.10233333333333333, \"fixed\": 0",
+    ".",
+    "=============================== warnings summary ===============================",
+    "research/toys/R2/test_pool_size.py:10",
+    "  /tmp/pr411-a1/screen-R2/research/toys/R2/test_pool_size.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html",
+    "    pytestmark = pytest.mark.research",
+    "",
+    "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+    "1 passed, 1 warning in 0.49s"
+   ],
+   "metrics": {
+    "R2-270.json": [
+     [
+      {
+       "adjusted": 0.05,
+       "adjusted_relaxed": 0.101,
+       "fixed": 0.05,
+       "k": 1,
+       "relaxed": 0.101
+      },
+      {
+       "adjusted": 0.049,
+       "adjusted_relaxed": 0.09533333333333334,
+       "fixed": 0.182,
+       "k": 4,
+       "relaxed": 0.3353333333333333
+      },
+      {
+       "adjusted": 0.050166666666666665,
+       "adjusted_relaxed": 0.10233333333333333,
+       "fixed": 0.5591666666666667,
+       "k": 16,
+       "relaxed": 0.8078333333333333
+      }
+     ],
+     [
+      {
+       "adjusted": 0.0475,
+       "adjusted_relaxed": 0.0975,
+       "fixed": 0.0475,
+       "k": 1,
+       "relaxed": 0.0975
+      },
+      {
+       "adjusted": 0.049,
+       "adjusted_relaxed": 0.09966666666666667,
+       "fixed": 0.18383333333333332,
+       "k": 4,
+       "relaxed": 0.3495
+      },
+      {
+       "adjusted": 0.04633333333333333,
+       "adjusted_relaxed": 0.10333333333333333,
+       "fixed": 0.555,
+       "k": 16,
+       "relaxed": 0.8245
+      }
+     ],
+     [
+      {
+       "adjusted": 0.0475,
+       "adjusted_relaxed": 0.09783333333333333,
+       "fixed": 0.0475,
+       "k": 1,
+       "relaxed": 0.09783333333333333
+      },
+      {
+       "adjusted": 0.04633333333333333,
+       "adjusted_relaxed": 0.09483333333333334,
+       "fixed": 0.185,
+       "k": 4,
+       "relaxed": 0.33916666666666667
+      },
+      {
+       "adjusted": 0.04733333333333333,
+       "adjusted_relaxed": 0.101,
+       "fixed": 0.5636666666666666,
+       "k": 16,
+       "relaxed": 0.811
+      }
+     ],
+     [
+      {
+       "adjusted": 0.04883333333333333,
+       "adjusted_relaxed": 0.09883333333333333,
+       "fixed": 0.04883333333333333,
+       "k": 1,
+       "relaxed": 0.09883333333333333
+      },
+      {
+       "adjusted": 0.051666666666666666,
+       "adjusted_relaxed": 0.10516666666666667,
+       "fixed": 0.18566666666666667,
+       "k": 4,
+       "relaxed": 0.348
+      },
+      {
+       "adjusted": 0.0475,
+       "adjusted_relaxed": 0.0945,
+       "fixed": 0.5635,
+       "k": 16,
+       "relaxed": 0.8208333333333333
+      }
+     ],
+     [
+      {
+       "adjusted": 0.04783333333333333,
+       "adjusted_relaxed": 0.097,
+       "fixed": 0.04783333333333333,
+       "k": 1,
+       "relaxed": 0.097
+      },
+      {
+       "adjusted": 0.04683333333333333,
+       "adjusted_relaxed": 0.0945,
+       "fixed": 0.17516666666666666,
+       "k": 4,
+       "relaxed": 0.33266666666666667
+      },
+      {
+       "adjusted": 0.0465,
+       "adjusted_relaxed": 0.097,
+       "fixed": 0.5518333333333333,
+       "k": 16,
+       "relaxed": 0.815
+      }
+     ]
+    ]
+   }
+  }
+ ]
+}

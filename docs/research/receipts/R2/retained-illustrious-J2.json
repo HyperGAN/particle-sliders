@@ -1,0 +1,233 @@
+{
+  "check": "J2",
+  "command": "python research/toys/R2/retained/audit.py illustrious --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R2/illustrious-xl-particle-sliders --output docs/research/receipts/R2",
+  "exit_code": 0,
+  "files_read": 4902,
+  "input_scope": {
+    "collections": [],
+    "image_trial": {
+      "attempts": 56,
+      "conflicting_output_references_excluded": 0,
+      "cutoff_source": "21c16926d13d99966f530188508fffc5870d48d0 image_workflow.py (local launch source)",
+      "historical_cutoff": 0.35,
+      "kept": 17
+    }
+  },
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "bcf40587f3a10df385584cbea2fe4fb60ce9920b8c9c610867e2298b4ee99bfb",
+  "metrics": {
+    "complete": [
+      {
+        "digests": [
+          "dccf68b0e6d652c4485c28dda7e3803cc1f45a382f5f7e9d5cac19f3e07383ea"
+        ],
+        "linked": 64,
+        "missing": 0,
+        "role": "effect",
+        "run": "alpha search"
+      },
+      {
+        "digests": [
+          "640ca23f7cd76c98ba8099ffc80429393fc7b0bda0a6148554ab7dac5c074300"
+        ],
+        "linked": 32,
+        "missing": 0,
+        "role": "figure",
+        "run": "alpha search"
+      },
+      {
+        "digests": [
+          "80ab2d8adb0697b02ed27255ec7147cd9cf9f48b9257b01eced3e6249a09cba1"
+        ],
+        "linked": 32,
+        "missing": 0,
+        "role": "one_figure",
+        "run": "alpha search"
+      },
+      {
+        "digests": [
+          "3e86705dc529ff7b6946423da3caf08fbbe4a84173a43f7692f9573884df9cfb"
+        ],
+        "linked": 32,
+        "missing": 0,
+        "role": "recolored",
+        "run": "alpha search"
+      },
+      {
+        "digests": [
+          "139eb697130c9832b5cbc140db8527d4e7fda1ecd89ea0723db63e7bfa2f85d9"
+        ],
+        "linked": 48,
+        "missing": 0,
+        "role": "repeat",
+        "run": "alpha search"
+      },
+      {
+        "digests": [
+          "dccf68b0e6d652c4485c28dda7e3803cc1f45a382f5f7e9d5cac19f3e07383ea"
+        ],
+        "linked": 32,
+        "missing": 0,
+        "role": "effect",
+        "run": "confirmation"
+      },
+      {
+        "digests": [
+          "640ca23f7cd76c98ba8099ffc80429393fc7b0bda0a6148554ab7dac5c074300"
+        ],
+        "linked": 16,
+        "missing": 0,
+        "role": "figure",
+        "run": "confirmation"
+      },
+      {
+        "digests": [
+          "80ab2d8adb0697b02ed27255ec7147cd9cf9f48b9257b01eced3e6249a09cba1"
+        ],
+        "linked": 16,
+        "missing": 0,
+        "role": "one_figure",
+        "run": "confirmation"
+      },
+      {
+        "digests": [
+          "3e86705dc529ff7b6946423da3caf08fbbe4a84173a43f7692f9573884df9cfb"
+        ],
+        "linked": 16,
+        "missing": 0,
+        "role": "recolored",
+        "run": "confirmation"
+      },
+      {
+        "digests": [
+          "139eb697130c9832b5cbc140db8527d4e7fda1ecd89ea0723db63e7bfa2f85d9"
+        ],
+        "linked": 120,
+        "missing": 0,
+        "role": "repeat",
+        "run": "confirmation"
+      },
+      {
+        "digests": [
+          "dccf68b0e6d652c4485c28dda7e3803cc1f45a382f5f7e9d5cac19f3e07383ea"
+        ],
+        "linked": 16,
+        "missing": 0,
+        "role": "effect",
+        "run": "ranking"
+      },
+      {
+        "digests": [
+          "640ca23f7cd76c98ba8099ffc80429393fc7b0bda0a6148554ab7dac5c074300"
+        ],
+        "linked": 8,
+        "missing": 0,
+        "role": "figure",
+        "run": "ranking"
+      },
+      {
+        "digests": [
+          "80ab2d8adb0697b02ed27255ec7147cd9cf9f48b9257b01eced3e6249a09cba1"
+        ],
+        "linked": 8,
+        "missing": 0,
+        "role": "one_figure",
+        "run": "ranking"
+      },
+      {
+        "digests": [
+          "3e86705dc529ff7b6946423da3caf08fbbe4a84173a43f7692f9573884df9cfb"
+        ],
+        "linked": 8,
+        "missing": 0,
+        "role": "recolored",
+        "run": "ranking"
+      },
+      {
+        "digests": [
+          "139eb697130c9832b5cbc140db8527d4e7fda1ecd89ea0723db63e7bfa2f85d9"
+        ],
+        "linked": 28,
+        "missing": 0,
+        "role": "repeat",
+        "run": "ranking"
+      },
+      {
+        "digests": [
+          "dccf68b0e6d652c4485c28dda7e3803cc1f45a382f5f7e9d5cac19f3e07383ea"
+        ],
+        "linked": 336,
+        "missing": 0,
+        "role": "effect",
+        "run": "teacher admission"
+      },
+      {
+        "digests": [
+          "640ca23f7cd76c98ba8099ffc80429393fc7b0bda0a6148554ab7dac5c074300"
+        ],
+        "linked": 168,
+        "missing": 0,
+        "role": "figure",
+        "run": "teacher admission"
+      },
+      {
+        "digests": [
+          "80ab2d8adb0697b02ed27255ec7147cd9cf9f48b9257b01eced3e6249a09cba1"
+        ],
+        "linked": 168,
+        "missing": 0,
+        "role": "one_figure",
+        "run": "teacher admission"
+      },
+      {
+        "digests": [
+          "3e86705dc529ff7b6946423da3caf08fbbe4a84173a43f7692f9573884df9cfb"
+        ],
+        "linked": 168,
+        "missing": 0,
+        "role": "recolored",
+        "run": "teacher admission"
+      }
+    ],
+    "incomplete": [
+      {
+        "digests": [],
+        "linked": 0,
+        "missing": 32,
+        "role": "broken_drawing (tile aggregation)",
+        "run": "alpha search"
+      },
+      {
+        "digests": [],
+        "linked": 0,
+        "missing": 16,
+        "role": "broken_drawing (tile aggregation)",
+        "run": "confirmation"
+      },
+      {
+        "digests": [],
+        "linked": 0,
+        "missing": 8,
+        "role": "broken_drawing (tile aggregation)",
+        "run": "ranking"
+      },
+      {
+        "digests": [],
+        "linked": 0,
+        "missing": 168,
+        "role": "broken_drawing (tile aggregation)",
+        "run": "teacher admission"
+      }
+    ],
+    "mixed": []
+  },
+  "notes": "Product commit identifies inspected checkout. Historical runs bind by their own hashed inputs. No network or model calls.",
+  "pr": null,
+  "product_commit": "636b10fe050aaefba789b56cbdc1ead124c94576",
+  "product_repo": "https://github.com/HyperGAN/illustrious-xl-particle-sliders.git",
+  "relative_paths_and_file_bytes_manifest_sha256": "382de9d79df77ca7a27797605a19e9f107ceebb54d871dd93f56899fda6bd827",
+  "repo_sha": "636b10fe050aaefba789b56cbdc1ead124c94576",
+  "verified_media_set_sha256": "01fadc0d91c9229e5271f15fca89dda035415ceca1fd94cda8dae56c3dbf8f56",
+  "workstream": "R2"
+}

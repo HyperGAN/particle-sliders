@@ -1,0 +1,191 @@
+{
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1 RESEARCH_METRICS_DIR=/tmp/pr411-r7/metrics-254-adapter-first PATH=/ml2/particlesliders-working/pr411-goals/baseline/env/bin:\"$PATH\" /ml2/particlesliders-working/pr411-goals/baseline/env/bin/python -m pytest -q -s -p no:cacheprovider research/toys/R7/test_target_deflation.py --junitxml=/tmp/pr411-r7/254-adapter-first.xml",
+  "env": {
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particle-sliders-core": "0.15.5",
+    "particlegan": "0.12.0",
+    "pytest": "9.1.1",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "exit_code": 0,
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "kind": "main",
+  "log_sha256": "e515349f0dfd7d832c1f8791d33f5b446895b680e5f255d55145302d1b66763d",
+  "log_tail": "  {\n    \"common_mean\": {\n      \"gain\": 0.9999999999999998,\n      \"leak\": 0.0015461082893095598,\n      \"null_max_error\": 8.673617379884035e-18\n    },\n    \"contrast_covariance\": {\n      \"gain\": 0.9999999999999997,\n      \"leak\": 0.0034059828594401285,\n      \"null_max_error\": 8.673617379884035e-18\n    },\n    \"diagnosed\": {\n      \"gain\": 0.9999999999999998,\n      \"leak\": 0.004729228019374285,\n      \"null_max_error\": 6.938893903907228e-18\n    },\n    \"plain_gain\": 0.9999999999999997,\n    \"plain_leak\": 0.7499999999999998,\n    \"random\": {\n      \"gain\": 0.9999999999999998,\n      \"leak\": 0.7484814887089637,\n      \"null_max_error\": 1.0408340855860843e-17\n    },\n    \"seed\": 4,\n    \"sharp\": {\n      \"gain\": 1.0,\n      \"leak\": 0.003297225023939577,\n      \"null_max_error\": 6.938893903907228e-18\n    }\n  }\n]\n\n.\n=============================== warnings summary ===============================\nresearch/toys/R7/test_target_deflation.py:10\n  /tmp/pr411-r7/toy-check/research/toys/R7/test_target_deflation.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    pytestmark = pytest.mark.research\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 1 warning in 2.58s",
+  "metrics": {
+    "R7-254": [
+      {
+        "common_mean": {
+          "gain": 0.9999999999999996,
+          "leak": 0.001323312870973238,
+          "null_max_error": 1.1102230246251565e-16
+        },
+        "contrast_covariance": {
+          "gain": 0.9999999999999997,
+          "leak": 0.0030923021242619565,
+          "null_max_error": 1.1102230246251565e-16
+        },
+        "diagnosed": {
+          "gain": 0.9999999999999994,
+          "leak": 0.004946625114247885,
+          "null_max_error": 1.1102230246251565e-16
+        },
+        "plain_gain": 0.9999999999999998,
+        "plain_leak": 0.7499999999999998,
+        "random": {
+          "gain": 0.9999999999999996,
+          "leak": 0.7499994383785684,
+          "null_max_error": 5.551115123125783e-17
+        },
+        "seed": 0,
+        "sharp": {
+          "gain": 0.9999999999999993,
+          "leak": 0.003007398459582405,
+          "null_max_error": 5.551115123125783e-17
+        }
+      },
+      {
+        "common_mean": {
+          "gain": 1.0000000000000004,
+          "leak": 0.0013012745554616314,
+          "null_max_error": 3.469446951953614e-18
+        },
+        "contrast_covariance": {
+          "gain": 1.0,
+          "leak": 0.0037891478589121286,
+          "null_max_error": 1.3877787807814457e-17
+        },
+        "diagnosed": {
+          "gain": 1.0000000000000004,
+          "leak": 0.004089845000959418,
+          "null_max_error": 2.7755575615628914e-17
+        },
+        "plain_gain": 1.0000000000000002,
+        "plain_leak": 0.75,
+        "random": {
+          "gain": 1.0000000000000002,
+          "leak": 0.739132713760875,
+          "null_max_error": 2.7755575615628914e-17
+        },
+        "seed": 1,
+        "sharp": {
+          "gain": 1.0000000000000002,
+          "leak": 0.0037427392783490436,
+          "null_max_error": 1.3877787807814457e-17
+        }
+      },
+      {
+        "common_mean": {
+          "gain": 0.9999999999999996,
+          "leak": 0.0010129745761294148,
+          "null_max_error": 1.3877787807814457e-17
+        },
+        "contrast_covariance": {
+          "gain": 0.9999999999999996,
+          "leak": 0.0026491861897079694,
+          "null_max_error": 3.469446951953614e-18
+        },
+        "diagnosed": {
+          "gain": 0.9999999999999996,
+          "leak": 0.004147897696834192,
+          "null_max_error": 1.0408340855860843e-17
+        },
+        "plain_gain": 0.9999999999999996,
+        "plain_leak": 0.7500000000000002,
+        "random": {
+          "gain": 0.9999999999999994,
+          "leak": 0.7499123201645806,
+          "null_max_error": 1.0408340855860843e-17
+        },
+        "seed": 2,
+        "sharp": {
+          "gain": 0.9999999999999996,
+          "leak": 0.0026569740645199236,
+          "null_max_error": 6.938893903907228e-18
+        }
+      },
+      {
+        "common_mean": {
+          "gain": 0.9999999999999993,
+          "leak": 0.0013913598153428713,
+          "null_max_error": 2.7755575615628914e-17
+        },
+        "contrast_covariance": {
+          "gain": 0.9999999999999992,
+          "leak": 0.0029783763064640326,
+          "null_max_error": 4.163336342344337e-17
+        },
+        "diagnosed": {
+          "gain": 0.9999999999999993,
+          "leak": 0.005579451616884043,
+          "null_max_error": 2.7755575615628914e-17
+        },
+        "plain_gain": 0.9999999999999991,
+        "plain_leak": 0.7499999999999993,
+        "random": {
+          "gain": 0.9999999999999993,
+          "leak": 0.7490879947907167,
+          "null_max_error": 2.7755575615628914e-17
+        },
+        "seed": 3,
+        "sharp": {
+          "gain": 0.9999999999999992,
+          "leak": 0.0029677842956661316,
+          "null_max_error": 6.938893903907228e-18
+        }
+      },
+      {
+        "common_mean": {
+          "gain": 0.9999999999999998,
+          "leak": 0.0015461082893095598,
+          "null_max_error": 8.673617379884035e-18
+        },
+        "contrast_covariance": {
+          "gain": 0.9999999999999997,
+          "leak": 0.0034059828594401285,
+          "null_max_error": 8.673617379884035e-18
+        },
+        "diagnosed": {
+          "gain": 0.9999999999999998,
+          "leak": 0.004729228019374285,
+          "null_max_error": 6.938893903907228e-18
+        },
+        "plain_gain": 0.9999999999999997,
+        "plain_leak": 0.7499999999999998,
+        "random": {
+          "gain": 0.9999999999999998,
+          "leak": 0.7484814887089637,
+          "null_max_error": 1.0408340855860843e-17
+        },
+        "seed": 4,
+        "sharp": {
+          "gain": 1.0,
+          "leak": 0.003297225023939577,
+          "null_max_error": 6.938893903907228e-18
+        }
+      }
+    ]
+  },
+  "pr": 254,
+  "pr_head_sha": "34c356d6584596502c25dc91a569a82305d62562",
+  "repo_sha": "f327d169e558c561771c6f5111738f763f9b4a68",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "started_at": "2026-12-01T15:30:42+00:00",
+  "test_file": "research/toys/R7/test_target_deflation.py",
+  "wall_seconds": 22.176,
+  "workstream": "R7"
+}

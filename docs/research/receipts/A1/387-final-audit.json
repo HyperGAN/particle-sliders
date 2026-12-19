@@ -1,0 +1,43 @@
+{
+ "workstream": "A1",
+ "kind": "main",
+ "pr": 387,
+ "pr_head_sha": "053c074da03010780cf89fa94583d706822e3ab9",
+ "repo_sha": "33553bcd59cf0f12a3a833731ade676ed7115c75",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "test_file": "research/toys/A1/test_fg_matte_floor_capacity.py",
+ "command": "cd /tmp/pr411-a1/final-review && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 RESEARCH_METRICS_DIR=/tmp/pr411-a1/metrics-final-audit taskset -c 8 nice -n 10 /ml2/particlesliders-working/pr411-goals/baseline/env/bin/python -m pytest -q research/toys/A1 -p no:cacheprovider --junitxml=/tmp/pr411-a1/387-final-audit.xml",
+ "env": {
+  "device": "cpu",
+  "cpu": 8
+ },
+ "started_at": "2026-12-01T16:23:30.356797+00:00",
+ "exit_code": 0,
+ "junit": {
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "wall_seconds": 159.401,
+ "metrics": {
+  "matches_promoted_repeat": true
+ },
+ "log_sha256": "7ae196ced9ea24b3b5e9339ba74682caf2bf85187f5659c2760ac45986f5c5f8",
+ "log_tail": [
+  ".                                                                        [100%]",
+  "=============================== warnings summary ===============================",
+  "research/toys/A1/test_fg_matte_floor_capacity.py:16",
+  "  /tmp/pr411-a1/final-review/research/toys/A1/test_fg_matte_floor_capacity.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html",
+  "    pytestmark = pytest.mark.research",
+  "",
+  "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+  "1 passed, 1 warning in 138.50s (0:02:18)"
+ ]
+}

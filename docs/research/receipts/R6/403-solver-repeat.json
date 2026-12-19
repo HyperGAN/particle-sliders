@@ -1,0 +1,91 @@
+{
+  "workstream": "R6",
+  "pr": 403,
+  "kind": "main",
+  "command": "cd /ml2/particlesliders-working/pr411-goals/R6 && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 RESEARCH_METRICS_DIR=/tmp/goal-R6/solver-logs/403-solver-repeat/metrics nice -n 10 taskset -c 5 timeout 120 /tmp/goal-R6/env-main/bin/python -m pytest -q -s /ml2/particlesliders-working/pr411-goals/R6/research/toys/R6/test_data_metric_overlap.py -p no:cacheprovider --junitxml=/tmp/goal-R6/solver-logs/403-solver-repeat.xml",
+  "repo_sha": "7c4d79526944208c67132b8e81ab4d378adcf469",
+  "pr_head_sha": "14780cdb0edb0cb494445371aa13e99076e153cc",
+  "test_file": "research/toys/R6/test_data_metric_overlap.py",
+  "env": {
+    "python": "3.11.17",
+    "device": "cpu",
+    "host": "pop-os",
+    "torch": "2.14.1+cu130",
+    "particlegan": "0.12.0",
+    "particle-sliders-core": "0.15.5",
+    "pytest": "9.1.1",
+    "numpy": "1.26.4",
+    "scipy": "1.16.0"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "exit_code": 0,
+  "wall_seconds": 12.326,
+  "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "per_seed": [
+      {
+        "seed": 0,
+        "orthogonal_cos": 0.0,
+        "orthogonal_interference": 0.9999982714653015,
+        "euclidean": 0.36903841245602786,
+        "metric": 0.9934523809523808,
+        "mismatch": 0.26652930402930397
+      },
+      {
+        "seed": 1,
+        "orthogonal_cos": 0.0,
+        "orthogonal_interference": 0.9999979138374329,
+        "euclidean": 0.3971228999588888,
+        "metric": 0.9666319441103094,
+        "mismatch": 0.09414027175836276
+      },
+      {
+        "seed": 2,
+        "orthogonal_cos": 0.0,
+        "orthogonal_interference": 0.999998152256012,
+        "euclidean": 0.38363043410310976,
+        "metric": 0.9963827838827837,
+        "mismatch": -0.06904761904761904
+      },
+      {
+        "seed": 3,
+        "orthogonal_cos": 0.0,
+        "orthogonal_interference": 0.9999979734420776,
+        "euclidean": 0.012324187827519739,
+        "metric": 0.9030677655677655,
+        "mismatch": 0.014468864468864468
+      },
+      {
+        "seed": 4,
+        "orthogonal_cos": 0.0,
+        "orthogonal_interference": 0.9999979734420776,
+        "euclidean": 0.12339218891972886,
+        "metric": 0.9486143385962453,
+        "mismatch": 0.18308359758064857
+      }
+    ]
+  },
+  "log_sha256": "548a9acdb3720cde161b177883fc1b018e2d05c824e40d63d89d648c65700478",
+  "log_tail": [
+    ".",
+    "=============================== warnings summary ===============================",
+    "research/toys/R6/test_data_metric_overlap.py:12",
+    "  /ml2/particlesliders-working/pr411-goals/R6/research/toys/R6/test_data_metric_overlap.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html",
+    "    pytestmark = pytest.mark.research",
+    "",
+    "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+    "1 passed, 1 warning in 8.45s"
+  ],
+  "started_at": "2026-12-01T15:27:02.486923+00:00"
+}

@@ -1,0 +1,233 @@
+{
+  "workstream": "R6",
+  "pr": 311,
+  "kind": "mutation",
+  "command": "cd /ml2/particlesliders-working/pr411-goals/R6 && cp -R /ml2/particlesliders-working/pr411-goals/R6/research/toys/R6 /tmp/goal-R6/solver-logs/311-mutation/fixture && python -c 'from pathlib import Path;p=Path('\"'\"'/tmp/goal-R6/solver-logs/311-mutation/fixture/merge_fixture.py'\"'\"');p.write_text(p.read_text().replace('\"'\"'gain = torch.full((count,), spill)'\"'\"','\"'\"'gain = torch.zeros(count)'\"'\"'))' && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 RESEARCH_METRICS_DIR=/tmp/goal-R6/solver-logs/311-mutation/metrics nice -n 10 taskset -c 5 timeout 120 /tmp/goal-R6/env-main/bin/python -m pytest -q -s /tmp/goal-R6/solver-logs/311-mutation/fixture/test_merge_scale.py -p no:cacheprovider --junitxml=/tmp/goal-R6/solver-logs/311-mutation.xml",
+  "repo_sha": "7c4d79526944208c67132b8e81ab4d378adcf469",
+  "pr_head_sha": "118104c0e4e34cd5469ce3169a6bba510374f265",
+  "test_file": "research/toys/R6/test_merge_scale.py",
+  "env": {
+    "python": "3.11.17",
+    "device": "cpu",
+    "host": "pop-os",
+    "torch": "2.14.1+cu130",
+    "particlegan": "0.12.0",
+    "particle-sliders-core": "0.15.5",
+    "pytest": "9.1.1",
+    "numpy": "1.26.4",
+    "scipy": "1.16.0"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "exit_code": 1,
+  "wall_seconds": 9.889,
+  "junit": {
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "per_seed": [
+      {
+        "seed": 0,
+        "average": [
+          0.5664755250956838,
+          0.5687726719496287,
+          0.5682457739057943
+        ],
+        "exact_error": 2.9802322387695312e-08,
+        "sum": [
+          1.000502266467631,
+          1.0006035591356728,
+          1.0005198284284542
+        ],
+        "ties": [
+          0.9551201279883168,
+          0.9325223091143147,
+          0.9069633437989225
+        ],
+        "dare": [
+          0.46503070346168646,
+          0.4758134411861937,
+          0.406884338587024
+        ],
+        "random": [
+          -0.09243565488500803,
+          -0.15188356785180276,
+          -0.16279277044982293
+        ]
+      },
+      {
+        "seed": 1,
+        "average": [
+          0.5440712016896658,
+          0.5445928294096032,
+          0.5649734960060918
+        ],
+        "exact_error": 2.9802322387695312e-08,
+        "sum": [
+          1.0005138930461832,
+          1.0003797660699802,
+          1.0004244836120753
+        ],
+        "ties": [
+          0.9379465085424331,
+          0.9732485146504619,
+          0.9491747075623026
+        ],
+        "dare": [
+          0.44419721749122415,
+          0.4596605217518152,
+          0.4776980723827553
+        ],
+        "random": [
+          -0.10204986179858475,
+          -0.08413653777648178,
+          -0.0934499041674747
+        ]
+      },
+      {
+        "seed": 2,
+        "average": [
+          0.569438506317062,
+          0.5509616527787191,
+          0.5612222869095291
+        ],
+        "exact_error": 2.9802322387695312e-08,
+        "sum": [
+          1.0005433181157675,
+          1.0006212970458634,
+          1.0004285955099055
+        ],
+        "ties": [
+          0.9509512080911494,
+          0.8899976782846114,
+          0.9278910206341947
+        ],
+        "dare": [
+          0.48592770069948377,
+          0.42661482811529555,
+          0.4347529872561111
+        ],
+        "random": [
+          -0.10368143811960032,
+          -0.09635287303808415,
+          -0.04654762942484454
+        ]
+      },
+      {
+        "seed": 3,
+        "average": [
+          0.558201981747028,
+          0.5512577903283837,
+          0.5496238251263684
+        ],
+        "exact_error": 2.9802322387695312e-08,
+        "sum": [
+          1.0003905097025596,
+          1.000515565867017,
+          1.0006825515116688
+        ],
+        "ties": [
+          0.977714873571277,
+          0.9630570738448077,
+          0.9688587797641759
+        ],
+        "dare": [
+          0.49163836730274063,
+          0.44182846614663457,
+          0.44470835039658535
+        ],
+        "random": [
+          -0.06590567325725241,
+          -0.13668368965638047,
+          -0.13315489251831794
+        ]
+      },
+      {
+        "seed": 4,
+        "average": [
+          0.5605662453929975,
+          0.5433761768080675,
+          0.5528554604558087
+        ],
+        "exact_error": 2.9802322387695312e-08,
+        "sum": [
+          1.0004920518316156,
+          1.0005167797962917,
+          1.0005148573758826
+        ],
+        "ties": [
+          0.9874414715193951,
+          0.9896413253775014,
+          0.9651067074586346
+        ],
+        "dare": [
+          0.4660522566525176,
+          0.3996226663943091,
+          0.5197035280542096
+        ],
+        "random": [
+          -0.08651736701609895,
+          -0.08990937975840933,
+          -0.1303377047530842
+        ]
+      }
+    ]
+  },
+  "log_sha256": "1a96e095a402198f1e4eed744d1edff41bac0cece81fd62b7fd36efcbb664e54",
+  "log_tail": [
+    "tmp_path = PosixPath('/tmp/pytest-of-mikkel/pytest-5669/test_retained_gain0')",
+    "",
+    "    def test_retained_gain(tmp_path):",
+    "        rows = []",
+    "        for seed in SEEDS:",
+    "            host = Receiver(seed)",
+    "            rng = torch.Generator().manual_seed(3200 + seed)",
+    "            deltas = torch.stack([up @ down for up, down in host.factors])",
+    "            up, down = average(merge, tmp_path, host)",
+    "            exact_error = (up @ down - deltas.mean(0)).abs().max().item()",
+    "            nulls = []",
+    "            for up_src, down_src in host.factors:",
+    "                a = torch.randn(down_src.shape, generator=rng)",
+    "                b = torch.randn(up_src.shape, generator=rng)",
+    "                nulls.append((b * ((up_src @ down_src).norm() / (b @ a).norm()), a))",
+    "            dare = deltas * (torch.rand(deltas.shape, generator=rng) >= 0.5) * 2",
+    "            arms = {\"sum\": (host.factors, len(deltas)), \"ties\": (dense_factors(arbitration(deltas)), 1),",
+    "                    \"dare\": (dense_factors(dare), 1), \"random\": (nulls, 1)}",
+    "            row = {\"seed\": seed, \"average\": host.retention(up @ down), \"exact_error\": exact_error}",
+    "            for name, (factors, gamma) in arms.items():",
+    "                up, down = merge_factors(merge, tmp_path, factors, gamma)",
+    "                row[name] = host.retention(up @ down)",
+    "            rows.append(row)",
+    "        record(\"R6-311\", rows)",
+    "        means = {arm: mean(mean(r[arm]) for r in rows) for arm in (\"average\", \"sum\", \"ties\", \"dare\")}",
+    "        assert max(r[\"exact_error\"] for r in rows) <= EXACT_ERROR",
+    ">       assert sum(mean(r[\"average\"]) > mean(r[\"sum\"]) for r in rows) >= MIN_WINS",
+    "E       assert 0 >= 4",
+    "E        +  where 0 = sum(<generator object test_retained_gain.<locals>.<genexpr> at 0x7a2bb7ae7c40>)",
+    "",
+    "research/toys/R6/test_merge_scale.py:56: AssertionError",
+    "=============================== warnings summary ===============================",
+    "research/toys/R6/test_merge_scale.py:10",
+    "  /ml2/particlesliders-working/pr411-goals/R6/research/toys/R6/test_merge_scale.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html",
+    "    pytestmark = pytest.mark.research",
+    "",
+    "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+    "=========================== short test summary info ============================",
+    "FAILED ../../../../tmp/goal-R6/solver-logs/311-mutation/fixture/test_merge_scale.py::test_retained_gain",
+    "1 failed, 1 warning in 4.39s"
+  ],
+  "started_at": "2026-12-01T15:27:25.126693+00:00",
+  "mutation": {
+    "file": "merge_fixture.py",
+    "before": "gain = torch.full((count,), spill)",
+    "after": "gain = torch.zeros(count)"
+  }
+}

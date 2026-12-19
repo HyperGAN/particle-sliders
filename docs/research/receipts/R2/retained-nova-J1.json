@@ -1,0 +1,48 @@
+{
+  "check": "J1",
+  "command": "python research/toys/R2/retained/audit.py nova --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R2/nova-particle-sliders --output docs/research/receipts/R2",
+  "exit_code": 0,
+  "files_read": 2040,
+  "input_scope": {
+    "collections": [],
+    "image_trial": {
+      "attempts": 24,
+      "conflicting_output_references_excluded": 0,
+      "cutoff_source": "21c16926d13d99966f530188508fffc5870d48d0 image_workflow.py (local launch source)",
+      "historical_cutoff": 0.35,
+      "kept": 24
+    }
+  },
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "03fd47c915c69b02b406cc56c46fc41ed113d98b7fc4af6fedfb98b6ddde36ff",
+  "metrics": {
+    "groups": [
+      {
+        "ambiguous_pairs_excluded": 0,
+        "bootstrap95": [
+          0.03367518028846154,
+          0.04149068509615385
+        ],
+        "crossing_at_half": 0.019230769230769232,
+        "endpoint_digest": "84ebbc0aa7d8dd1d5ab375acca5fc9b5c4c5250f58e3672fe7090033c8f73f9b",
+        "mean_gap": 0.03759615384615385,
+        "median_gap": 0.03249999999999997,
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 208,
+        "passes": false,
+        "question_digest": "139eb697130c9832b5cbc140db8527d4e7fda1ecd89ea0723db63e7bfa2f85d9",
+        "role": "repeat",
+        "state_digest": "324a6dcaa9cfe4575cadc75b3f3022bc07c20ec104738fec60106fda5fb88309"
+      }
+    ]
+  },
+  "notes": "Product commit identifies inspected checkout. Historical runs bind by their own hashed inputs. No network or model calls.",
+  "pr": null,
+  "product_commit": "ff03567cd9d4893dc2a755d37b4f05093be0ef52",
+  "product_repo": "https://github.com/HyperGAN/nova-particle-sliders.git",
+  "relative_paths_and_file_bytes_manifest_sha256": "f4d25473a0138797b424c7900a57a95c29af40ff5a4c6e0bda6e2723a6484b41",
+  "repo_sha": "ff03567cd9d4893dc2a755d37b4f05093be0ef52",
+  "verified_media_set_sha256": "3324e458a0f0213cc80f10b59e6f469a79151d29bfc596dd997c332cfdef918a",
+  "workstream": "R2"
+}

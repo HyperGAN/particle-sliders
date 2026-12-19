@@ -1,0 +1,78 @@
+{
+  "arm": "s0-sophon-twogpu",
+  "clip_sha256": [],
+  "command": "PYTHONPATH=src python research/goal-A4/admit.py --base \"$A4_SOPHON_FULL_BASE\" --speech \"$A4_SOPHON_ORIGINAL_SPEECH\"",
+  "core_commit": "ec1161f5d74481be3540cb0dfa63d0e8f8b54e90",
+  "env": {
+    "host": "pop-os",
+    "physical_devices": [
+      0,
+      1
+    ]
+  },
+  "exit_code": 75,
+  "gpus": [
+    0,
+    1
+  ],
+  "junit": null,
+  "kind": "native",
+  "log_sha256": "bdfb8ce66c78cc6b8ab20ffab43c6ed19125f52e1a1ea48ed7206bebfc87e76d",
+  "log_tail": [
+    "{\"base_trunk_embedding_lmhead_mib\": [29761, 32729], \"free_floor_mib\": 5120, \"free_mib\": [46563, 39909], \"gpu0_decoder_mib\": 3107, \"gpu1_talker_head_mib\": 1183, \"leased_gpu_order\": [0, 1], \"mandatory_weights_mib\": [34915, 35959], \"new_model_forwards\": 0, \"owner_granted\": false, \"stage\": \"insufficient_for_mandatory_weights\", \"talker_layer_lora_lower_bound_mib\": [2048, 2048], \"total_mib\": [49140, 49140]}"
+  ],
+  "metrics": {
+    "base_trunk_embedding_lmhead_mib": [
+      29761,
+      32729
+    ],
+    "free_floor_mib": 5120,
+    "free_mib": [
+      46563,
+      39909
+    ],
+    "gpu0_decoder_mib": 3107,
+    "gpu1_talker_head_mib": 1183,
+    "leased_gpu_order": [
+      0,
+      1
+    ],
+    "mandatory_weights_mib": [
+      34915,
+      35959
+    ],
+    "new_model_forwards": 0,
+    "owner_granted": false,
+    "stage": "insufficient_for_mandatory_weights",
+    "talker_layer_lora_lower_bound_mib": [
+      2048,
+      2048
+    ],
+    "total_mib": [
+      49140,
+      49140
+    ]
+  },
+  "notes": "Actual ordered, nonblocking leases on physical GPU0 and GPU1. The exact full64/32+32 BF16 trunk, talker adapters, heads, FP32 E2 and HiFT alone must fit above the standing free floor. The lower bound excludes KV, workspace and allocator overhead. No model forward, teacher capture, update or audio. Two earlier attempts found the GPU0 lease occupied.",
+  "particlegan": "0.11.1",
+  "patch_profile": null,
+  "pr": null,
+  "pr_head_sha": null,
+  "product_commit": "836ae5c94fee5223e49f7809117be8125be0adb8",
+  "product_repo": "HyperGAN/sophon-particle-sliders",
+  "raw_sha256": null,
+  "repo_sha": "e97dea22f8747169c119fbd47745bc0bf34a311c",
+  "score": {
+    "name": "resource admission only",
+    "off": [],
+    "on": [],
+    "per_seed": []
+  },
+  "seeds": [],
+  "started_at": "2026-12-01T16:22:46.617965+00:00",
+  "teacher_cache_sha256": null,
+  "test_file": null,
+  "training_seeds": [],
+  "wall_seconds": 0.4420602321624756,
+  "workstream": "A4"
+}

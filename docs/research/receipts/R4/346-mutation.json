@@ -1,0 +1,124 @@
+{
+  "workstream": "R4",
+  "pr": 346,
+  "kind": "mutation",
+  "repo_sha": "f84ef60ce3d2493c8ad53f103171d6aa05857ee1",
+  "pr_head_sha": "0bcef7f949adf2ec99ce8ed1eb19fad8e924ed42",
+  "test_file": "research/toys/R4/test_removal_relearn.py",
+  "env": {
+    "python": "3.11.17",
+    "device": "cpu",
+    "torch": "2.14.1+cu130",
+    "particlegan": "0.12.0",
+    "host": "pop-os"
+  },
+  "command": "cd /ml2/particlesliders-working/pr411-goals/R4 && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 RESEARCH_METRICS_DIR=/tmp/r4-411/logs/trimmed-mutation nice -n 10 /usr/bin/time -v timeout 120 /tmp/r4-411/env/main/bin/python -m pytest -q -p no:cacheprovider research/toys/R4/test_removal_relearn.py --junitxml=/tmp/r4-411/logs/trimmed-mutation.xml",
+  "started_at": "2026-12-01T16:00:05+00:00",
+  "exit_code": 1,
+  "wall_seconds": 67.111,
+  "junit": {
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "per_seed": [
+      {
+        "seed": 0,
+        "fresh": 375,
+        "installed": 0.009555855765938759,
+        "endpoints": [
+          0.009555855765938759,
+          0.009555855765938759
+        ],
+        "clocks": [
+          375,
+          375
+        ],
+        "ratios": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "seed": 1,
+        "fresh": 279,
+        "installed": 0.008637797087430954,
+        "endpoints": [
+          0.008637797087430954,
+          0.008637797087430954
+        ],
+        "clocks": [
+          279,
+          279
+        ],
+        "ratios": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "seed": 2,
+        "fresh": 207,
+        "installed": 0.0072084092535078526,
+        "endpoints": [
+          0.0072084092535078526,
+          0.0072084092535078526
+        ],
+        "clocks": [
+          207,
+          207
+        ],
+        "ratios": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "seed": 3,
+        "fresh": 382,
+        "installed": 0.006211364176124334,
+        "endpoints": [
+          0.006211364176124334,
+          0.006211364176124334
+        ],
+        "clocks": [
+          382,
+          382
+        ],
+        "ratios": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "seed": 4,
+        "fresh": 239,
+        "installed": 0.006254871375858784,
+        "endpoints": [
+          0.006254871375858784,
+          0.006254871375858784
+        ],
+        "clocks": [
+          239,
+          239
+        ],
+        "ratios": [
+          1.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "log_sha256": "50229265cd382b5ebf3599de21805dbafc709f995462ac1e064382a3cc655652",
+  "log_tail": "        assert all(max(r[\"endpoints\"]) <= FLOOR for r in rows)\n>       assert all(r[\"installed\"] >= REINSTALLED for r in rows), rows\nE       AssertionError: [{'seed': 0, 'fresh': 375, 'installed': 0.009555855765938759, 'endpoints': [0.009555855765938759, 0.009555855765938759...': 4, 'fresh': 239, 'installed': 0.006254871375858784, 'endpoints': [0.006254871375858784, 0.006254871375858784], ...}]\nE       assert False\nE        +  where False = all(<generator object test_relearning_at_matched_behavior_floor.<locals>.<genexpr> at 0x768b95558930>)\n\nresearch/toys/R4/test_removal_relearn.py:164: AssertionError\n=============================== warnings summary ===============================\nresearch/toys/R4/test_removal_relearn.py:21\n  /ml2/particlesliders-working/pr411-goals/R4/research/toys/R4/test_removal_relearn.py:21: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    pytestmark = pytest.mark.research\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED research/toys/R4/test_removal_relearn.py::test_relearning_at_matched_behavior_floor\n1 failed, 1 warning in 60.17s (0:01:00)\nCommand exited with non-zero status 1\n\tCommand being timed: \"timeout 120 /tmp/r4-411/env/main/bin/python -m pytest -q -p no:cacheprovider research/toys/R4/test_removal_relearn.py --junitxml=/tmp/r4-411/logs/trimmed-mutation.xml\"\n\tUser time (seconds): 12.60\n\tSystem time (seconds): 0.75\n\tPercent of CPU this job got: 19%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 1:07.09\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 649696\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 89499\n\tVoluntary context switches: 100\n\tInvoluntary context switches: 14088\n\tSwaps: 0\n\tFile system inputs: 96\n\tFile system outputs: 32\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 1",
+  "notes": "Local single-line mutation: installed = deepcopy(reference) -> installed = deepcopy(base). Fresh-clock reference still trains to the same threshold."
+}

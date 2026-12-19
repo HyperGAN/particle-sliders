@@ -9,13 +9,18 @@ from . import read_json
 from .music_judge import JUDGE, WRITER
 from .music_workflow import MusicVibeRun, ref_file
 
-PRODUCTS = {"minimax-music3": "music3.vibe", "yue2-3b": "yue2_sliders.vibe"}
+PRODUCTS = {
+    "ace-music-v1-flash": "ace_sliders.vibe",
+    "minimax-music3": "music3.vibe",
+    "yue2-3b": "yue2_sliders.vibe",
+    "yue2-ftw-4.6b": "yue2_sliders.ftw_vibe",
+}
 
 
 def host_for(model, options, *, check=False):
     module = PRODUCTS.get(model)
     if module is None:
-        raise ValueError("Choose YuE2 3B or MiniMax Music3 for music vibe training")
+        raise ValueError(f"Unknown music model {model!r}. Choose from {list(PRODUCTS)}")
     return import_module(module).host(options, check=check)
 
 
@@ -40,7 +45,7 @@ def replay(model, options, outcome_path, out, *, prompt=None, lyrics=None, seed=
     host = host_for(model, dict(options, formulation=outcome["model"].get("formulation")), check=True)
     if (
         outcome["schema"] != "particle-music-vibe-outcome-v1"
-        or outcome["model"] != host.identity
+        or (outcome["model"] != host.identity and outcome["model"] not in getattr(host, "previous_identities", ()))
         or outcome["selection"] != "raw"
     ):
         raise ValueError(
@@ -59,36 +64,49 @@ def replay(model, options, outcome_path, out, *, prompt=None, lyrics=None, seed=
         "lyrics": recorded["lyrics"] if lyrics is None else lyrics,
         "seed": recorded["seed"] if seed is None else seed,
         "seconds": outcome["seconds"],
-        "strength": outcome["strength"],
+        "strength": 1.0 if "adapter" in outcome else outcome["strength"],
     }
     out = Path(out).resolve()
     if out.exists() or out.suffix != ".mp3":
         raise ValueError("Choose a new MP3 output path")
-    host.render(settings, out, ref_file(root, outcome["raw"]))
+    host.render(settings, out, ref_file(root, outcome.get("adapter", outcome["raw"])))
     return out
 
 
-def main(argv=None):
+def product_main(model, argv=None):
+    """Product shortcut, with the same options, budgets and recovery as train."""
+    import sys
+    return main(["train", *(sys.argv[1:] if argv is None else argv)], product=model)
+
+
+def main(argv=None, *, product=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    fit = commands.add_parser("train", help="collect, train, calibrate and confirm")
+    fit = commands.add_parser("train", help="collect, train, choose a playback strength and save previews")
     play = commands.add_parser(
         "replay", help="replay a qualified adapter with the native sampler"
     )
     for command in (fit, play):
-        command.add_argument("--model", choices=PRODUCTS, required=True)
-        command.add_argument(
-            "--options",
-            type=Path,
-            required=True,
-            help="JSON file with local model and runtime options",
-        )
+        if product:
+            command.set_defaults(model=product)
+        else:
+            command.add_argument("--model", choices=PRODUCTS, required=True)
+        source = command.add_mutually_exclusive_group(required=True)
+        source.add_argument("--options", type=Path, help="JSON file with native runtime options")
+        if not product or product.startswith("yue2-"):
+            source.add_argument("--cache-dir", type=Path, help="Local YuE2 and VAE snapshot cache")
+        if not product or not product.startswith("yue2-"):
+            source.add_argument("--model-dir", type=Path, help="Local ACE Music or MiniMax Music3 checkpoint")
+        command.add_argument("--device", help="Override the local device")
         command.add_argument("--out", type=Path, required=True)
     fit.add_argument("--vibe", required=True)
     fit.add_argument("--steps", type=int, default=128)
     fit.add_argument("--seed", type=int, default=7)
     fit.add_argument("--teachers", type=int, default=12)
-    fit.add_argument("--max-attempts", type=int, default=48)
+    fit.add_argument(
+        "--review-after", "--max-attempts", dest="max_attempts", type=int, default=48,
+        help="Scene target for adjusting the teacher cutoff (default 48). Collection continues until full.",
+    )
     fit.add_argument("--panel-size", type=int, default=4)
     fit.add_argument(
         "--seconds", type=int, help="Listening interval (12 seconds for a new run)"
@@ -103,11 +121,21 @@ def main(argv=None):
     play.add_argument("--seed", type=int)
     args = vars(parser.parse_args(argv))
     command = args.pop("command")
-    model, options, out = (
-        args.pop("model"),
-        read_json(args.pop("options")),
-        args.pop("out"),
-    )
+    model, out = args.pop("model"), args.pop("out")
+    path = args.pop("options")
+    cache, root, device = args.pop("cache_dir", None), args.pop("model_dir", None), args.pop("device")
+    if path:
+        options = read_json(path)
+        if not isinstance(options, dict):
+            parser.error("Runtime options must be a JSON object")
+    elif model.startswith("yue2-") and cache:
+        options = {"cache_dir": str(cache)}
+    elif not model.startswith("yue2-") and root:
+        options = {"model_dir": str(root)}
+    else:
+        parser.error("Use --cache-dir for YuE2 or --model-dir for ACE Music and Music3")
+    if device:
+        options["device"] = device
     if command == "train":
         import sys
 
@@ -124,8 +152,9 @@ def main(argv=None):
             json.dumps(
                 {
                     "outcome": str(out.resolve() / "outcome.json"),
+                    **({"adapter": str(out.resolve() / result["adapter"]["path"])} if "adapter" in result else {}),
                     "strength": result["strength"],
-                    "gain": result["confirmation_gain"],
+                    "development_gain": result["development_gain"],
                 }
             )
         )

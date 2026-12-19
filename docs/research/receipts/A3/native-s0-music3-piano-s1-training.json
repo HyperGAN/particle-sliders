@@ -1,0 +1,113 @@
+{
+  "workstream": "A3",
+  "pr": null,
+  "pr_head_sha": null,
+  "kind": "native",
+  "test_file": null,
+  "junit": null,
+  "product_repo": "HyperGAN/music3-particle-sliders",
+  "product_commit": "c6b57616186cc4f9d324f264cd6ac79e482d86d6",
+  "core_commit": "ec1161f5d74481be3540cb0dfa63d0e8f8b54e90",
+  "particlegan": "0.11.1",
+  "env": {
+    "python": "3.12",
+    "torch": "2.9.1+cu128",
+    "gpu": 0
+  },
+  "gpus": [
+    0
+  ],
+  "score": {
+    "name": "piano ON minus OFF",
+    "per_seed": [],
+    "on": [],
+    "off": []
+  },
+  "repo_sha": "669f871dd8e6898096d1455066e5fb5c65cc0f22",
+  "reader_commit": "fb821df58bae00d04d1be4e4e1d7b7586908f3f5",
+  "command": "python \"$GUARD\" 0 \"$NATIVE_PYTHON\" \"$RESEARCH/research/goal-A3/run_arm.py\" --stage reseal-train --partial \"$PRESERVED_TEACHERS\" --cache \"$ORIGINAL_RECOVERY\" --concept piano --seed 1 --model-dir \"$MODEL\" --manifest-sha256 6f08547501d9d38294c91131d22b162fc5d04c683dd258d3b408522558ced7f2 --out \"$NEW_RUN\"",
+  "started_at": "2026-12-01T16:37:20.820000+00:00",
+  "wall_seconds": 1030.10802,
+  "exit_code": 0,
+  "log_sha256": "f8a679bde43c6936576c83a1dea689690556a00f60f08d6f74f017da727e7106",
+  "log_tail": [
+    "25%  completed_updates=8",
+    "50%  completed_updates=16",
+    "75%  completed_updates=24",
+    "100%  completed_updates=32"
+  ],
+  "seeds": [
+    1
+  ],
+  "teacher_cache_sha256": "015fc10d57cdb5f88b78b1711a7f59606eabb91e8956d039a6cf75a3f946749f",
+  "raw_sha256": "5c049ded7f9d767e1537152cb7847d54eee76a0a247be34f19275ba972ce0b7d",
+  "metrics": {
+    "training_receipt_sha256": "d691f40f36383a9d15ef0486c30faa1e5c1dba71963b0fa3a1bc2f243a2d5eb2",
+    "initialization_sha256": "57d2b6091534d7c045b64f39c9d03f14881ee6fe08f30f3fb323899fc646032c",
+    "cohort": "A3-piano-baseline-s1",
+    "initialization_profile": "music3-explicit-cached-scoped-native-AR-v1",
+    "parameter_identity_preserved": true,
+    "initial_completed_steps": 0,
+    "completed_updates": 32,
+    "horizon": 128,
+    "batch": 2,
+    "rates": {
+      "lr": 1e-06,
+      "d_lr_mult": 18000.000000000004,
+      "prior_lr_mult": 29999.999999999996
+    },
+    "ema_decay": null,
+    "all_teacher_rows": 2,
+    "new_teacher_calls": 0,
+    "checkpoints": {
+      "8": {
+        "full": "b23dd2369cd0e9c51ea138ad0198d73ca4f067ebc21ebb186d4ff57c4061d9e2",
+        "raw": "b90cc964eb42907d8daded36413fcd0fc451521f1643076693feaa2e2a4acf75"
+      },
+      "16": {
+        "full": "6f49a3f33133f5c12101c8efd316bab5ab9f8fedbb9e3b11ccf8a1de3d92ac42",
+        "raw": "b33a2b6561ede967197188de02c51f5e6063d0ee65fcabc62c0057526e1bd54c"
+      },
+      "24": {
+        "full": "e76c6656b0d3319f1473eaa31fcf424469d9e393b5baec04a44bbd2ec499a760",
+        "raw": "06e8d5af0d3cd0172b0e7571c5a63f870b1c460546e360f6b54200d0c9660846"
+      },
+      "32": {
+        "full": "73bfb54e70fa95b06b5045e6cde83da246b160fa5359b708f6bc401d7290d4b4",
+        "raw": "5c049ded7f9d767e1537152cb7847d54eee76a0a247be34f19275ba972ce0b7d"
+      }
+    },
+    "clip_count": 0
+  },
+  "resource_observation": {
+    "guard_started": "2026-12-01T16:37:20.820000+00:00",
+    "observed_from": "2026-12-01T16:39:18.090913+00:00",
+    "poll_seconds": 2.0,
+    "peak_sampled_child_RSS_GiB": 5.427448272705078,
+    "peak_sampled_child_GPU_GiB": 17.130859375,
+    "minimum_observed_host_available_GiB": 59.265159606933594,
+    "minimum_observed_device_available_GiB": 27.0623779296875,
+    "quarter_outputs": [
+      {
+        "updates": 8,
+        "observed_at": "2026-12-01T16:45:05.442331+00:00"
+      },
+      {
+        "updates": 16,
+        "observed_at": "2026-12-01T16:47:44.890395+00:00"
+      },
+      {
+        "updates": 24,
+        "observed_at": "2026-12-01T16:51:07.786171+00:00"
+      },
+      {
+        "updates": 32,
+        "observed_at": "2026-12-01T16:54:28.926581+00:00"
+      }
+    ],
+    "samples": 428,
+    "observed_released_at": "2026-12-01T16:54:30.928020+00:00",
+    "elapsed_from_guard_start_seconds": 1030.10802
+  },
+  "notes": "Trained native scoped RAW32 using the verified frozen piano cache. Reused both previously completed teacher rows. No strength sweep, scored waveform or independent training seed is implied by these 32 updates."
+}

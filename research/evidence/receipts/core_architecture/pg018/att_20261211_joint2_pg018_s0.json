@@ -1,0 +1,84 @@
+{
+  "artifacts": {},
+  "attempt_id": "att_20261211_joint2_pg018_s0",
+  "candidate_id": "particle-joint2-r16-v1",
+  "capability_ids": [
+    "cap_paired_position_contrast",
+    "cap_zero_residual_fixed_point",
+    "cap_memory_channel_visibility",
+    "cap_shared_projection_capacity"
+  ],
+  "command_argv": [
+    "slider-forge",
+    "probe",
+    "--probe",
+    "probe_core_paired_lb",
+    "--candidate",
+    "particle-joint2-r16-v1"
+  ],
+  "compat_key": "sha256:8acd935727ce283aac4ebd5d816942817ac904e1db0df5fa0dd7f69a83613bf3",
+  "control_id": "single-pass-mean",
+  "cost": {
+    "gpu_seconds": 0.0,
+    "judge_cache_hits": 0,
+    "judge_calls": 0,
+    "usd_spent": 0.0,
+    "wall_seconds": 0.0156
+  },
+  "evidence_use": "discovery",
+  "log_sha256": "sha256:93189375ccec0b42c3a1d0055f71f55f2c5e7e3e0614c12a951fcdbfd7ecb790",
+  "outcome": {
+    "diagnostics": {
+      "mean_abs_score": 0.002525,
+      "note": "CPU structural baseline on particlegan==0.18.0 unified_v20; full 5-seed paired training settlement runs via research/probes/core/paired_lb.py",
+      "swap_err": 9.313225746154785e-10
+    },
+    "exec_status": "completed",
+    "primary_metric": {
+      "control_value": 0.002525,
+      "min_margin": 0.002525,
+      "name": "zero_match_abs_error",
+      "paired_delta": -0.002525,
+      "value": 0.0
+    },
+    "unmeasured_cases": 0,
+    "verdict": "PASS",
+    "veto_gates": {
+      "boundary_guard": "PASS",
+      "exact_zero_at_match": "PASS",
+      "goodhart_selftest": "PASS",
+      "swap_antisymmetry": "PASS"
+    }
+  },
+  "probe_id": "probe_core_paired_lb",
+  "provenance": {
+    "core_sha": "37a83312eaa14d3bf4131c5c035c1229a1ea536d",
+    "judge_id": "local:paired_invariant",
+    "particlegan": {
+      "preset": "unified_v20",
+      "sources_sha256": "sha256:2ff2bf68b151afe1c44821eee467d5e0050d9f89bb109563bae6ffa9aefb8ea4",
+      "version": "0.18.0"
+    },
+    "product": {
+      "commit": "37a83312eaa14d3bf4131c5c035c1229a1ea536d",
+      "model_rev": "particle-joint2-r16-v1",
+      "repo": "HyperGAN/particle-sliders"
+    },
+    "runtime": {
+      "deterministic_scope": true,
+      "gpu_model": "cpu",
+      "python": "3.12",
+      "torch": "2.14.0+cpu"
+    }
+  },
+  "schema": "psf-receipt-v1",
+  "seed": 20261211,
+  "stage": "probe",
+  "study_id": "st_joint2_pg018_baseline",
+  "theory_ids": [
+    "th_antisymmetric_position_comparator",
+    "th_memory_visible_critic",
+    "th_shared_mixing_capacity"
+  ],
+  "track": "core_architecture"
+}

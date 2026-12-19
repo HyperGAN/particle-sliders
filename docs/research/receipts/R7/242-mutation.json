@@ -1,0 +1,132 @@
+{
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1 RESEARCH_METRICS_DIR=/tmp/pr411-r7/metrics-242-mutation-first PATH=/ml2/particlesliders-working/pr411-goals/baseline/env/bin:\"$PATH\" /ml2/particlesliders-working/pr411-goals/baseline/env/bin/python -m pytest -q -s -p no:cacheprovider research/toys/R7/test_adapter_displacement.py --junitxml=/tmp/pr411-r7/242-mutation-first.xml",
+  "env": {
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particle-sliders-core": "0.15.5",
+    "particlegan": "0.12.0",
+    "pytest": "9.1.1",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "exit_code": 1,
+  "junit": {
+    "errors": 0,
+    "failures": 1,
+    "skipped": 0,
+    "tests": 1
+  },
+  "kind": "mutation",
+  "log_sha256": "c6498ece6469d5c4ebaedc0dc9913fa06ce58bc2ce833be04fff7fe374ca3517",
+  "log_tail": "      2.0983407497406006,\n      2.299049139022827\n    ],\n    \"scales\": [\n      0.125,\n      0.25,\n      1.0,\n      2.0\n    ],\n    \"seed\": 4,\n    \"sum_error\": 2.0205209255218506,\n    \"wrong_cosine\": -0.0458395853638649,\n    \"zero_norm\": 0.0\n  }\n]\n\nF\n=================================== FAILURES ===================================\n__________________________ test_scale_and_composition __________________________\n\nreport = <function report.<locals>.write at 0x793364f16160>\n\n    def test_scale_and_composition(report):\n        rows = [experiment(s) for s in SEEDS]\n        report(\"R7-242\", rows)\n        assert all(r[\"zero_norm\"] == 0 for r in rows)\n>       assert all(max(r[\"error\"][:2]) <= MAX_SMALL_ERROR for r in rows)\nE       assert False\nE        +  where False = all(<generator object test_scale_and_composition.<locals>.<genexpr> at 0x793325c658a0>)\n\nresearch/toys/R7/test_adapter_displacement.py:71: AssertionError\n=============================== warnings summary ===============================\nresearch/toys/R7/test_adapter_displacement.py:10\n  /tmp/pr411-r7/toy-check/research/toys/R7/test_adapter_displacement.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    pytestmark = pytest.mark.research\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED research/toys/R7/test_adapter_displacement.py::test_scale_and_composition\n1 failed, 1 warning in 0.43s",
+  "metrics": {
+    "R7-242": [
+      {
+        "error": [
+          1.9996963739395142,
+          2.0024161338806152,
+          2.075845956802368,
+          2.2673282623291016
+        ],
+        "scales": [
+          0.125,
+          0.25,
+          1.0,
+          2.0
+        ],
+        "seed": 0,
+        "sum_error": 2.0118496417999268,
+        "wrong_cosine": -0.07401112467050552,
+        "zero_norm": 0.0
+      },
+      {
+        "error": [
+          2.0003256797790527,
+          2.0027787685394287,
+          2.058702230453491,
+          2.2093915939331055
+        ],
+        "scales": [
+          0.125,
+          0.25,
+          1.0,
+          2.0
+        ],
+        "seed": 1,
+        "sum_error": 2.0094969272613525,
+        "wrong_cosine": -0.03589695692062378,
+        "zero_norm": 0.0
+      },
+      {
+        "error": [
+          2.0004796981811523,
+          2.0045506954193115,
+          2.0912914276123047,
+          2.291076898574829
+        ],
+        "scales": [
+          0.125,
+          0.25,
+          1.0,
+          2.0
+        ],
+        "seed": 2,
+        "sum_error": 2.006354808807373,
+        "wrong_cosine": 0.10871545970439911,
+        "zero_norm": 0.0
+      },
+      {
+        "error": [
+          2.0035598278045654,
+          2.0098555088043213,
+          2.09413480758667,
+          2.273571491241455
+        ],
+        "scales": [
+          0.125,
+          0.25,
+          1.0,
+          2.0
+        ],
+        "seed": 3,
+        "sum_error": 2.015394926071167,
+        "wrong_cosine": 0.002973068505525589,
+        "zero_norm": 0.0
+      },
+      {
+        "error": [
+          2.0014591217041016,
+          2.006641149520874,
+          2.0983407497406006,
+          2.299049139022827
+        ],
+        "scales": [
+          0.125,
+          0.25,
+          1.0,
+          2.0
+        ],
+        "seed": 4,
+        "sum_error": 2.0205209255218506,
+        "wrong_cosine": -0.0458395853638649,
+        "zero_norm": 0.0
+      }
+    ]
+  },
+  "notes": "- apply_continuous_lora_scale(adapter, scale)\n+ apply_continuous_lora_scale(adapter, -scale)",
+  "pr": 242,
+  "pr_head_sha": "74b601d524350e930725113ec4d802dc322dbe75",
+  "repo_sha": "f327d169e558c561771c6f5111738f763f9b4a68",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "started_at": "2026-12-01T15:30:19+00:00",
+  "test_file": "research/toys/R7/test_adapter_displacement.py",
+  "wall_seconds": 22.817,
+  "workstream": "R7"
+}

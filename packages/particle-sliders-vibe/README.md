@@ -43,21 +43,38 @@ After 448 updates it calibrates the final RAW against matched, vibe-neutral base
 Image hosts with `training_formulation="anima-2b-v2"` supply native cycle28
 branches and a paired critic. The engine reads each target and neutral together
 from the frozen rows. Resuming a fit uses its saved formulation.
-Publication requires positive gain and intact structure on separate ranking and confirmation
-panels. The run saves `qualification-selection.json` with its RAW and selected
+By default, publication requires positive gain and intact structure on separate ranking
+and confirmation panels. The run saves `qualification-selection.json` with its RAW and selected
 strength before held-out evaluation. Each panel reserves its ordered scenes, effective
 seeds and OFF renders before generating ON. The panel receipt names pending readings
 and fully measured inconclusive cases. A retry fills in pending readings on the same
 renders and reuses completed ones. Use `--measure` to print the qualification summary.
+Studio can opt into `image_workflow.evaluate(..., advisory_final=True)`. It keeps
+the best measured, structurally intact strength even when the gain is flat or
+negative. The result and `slider/use.json` record each review as passed, weak,
+failed or unmeasured. A missing neutral control on a held-out panel leaves that
+review unmeasured. The search still needs an intact setting and a valid control.
+The same checks on the RAW, matched samples and saved decisions apply on resume.
+
 Earlier character-specific runs keep their original artifacts. Resuming their
 directory writes this protocol under `scene-v2/`.
 
 ## Train and replay a music vibe
 
-Install this add-on in a current native [Music3](https://github.com/HyperGAN/music3-particle-sliders)
-or [YuE2](https://github.com/HyperGAN/yue2-particle-sliders) runtime. Use the product's
-pinned checkpoint and waveform decoder. Put the local loader options in a JSON file
-and make FFmpeg and `NANOGPT_API_KEY` available.
+Install the native product, its Vibe and merge dependencies, the pinned
+checkpoint and waveform decoder. Put FFmpeg on PATH and set
+`NANOGPT_API_KEY`. The writer receives the brief. The judge receives lyrics
+and stereo audio. Select the installed product and give it one description.
+
+| Model | Product command | Local weights |
+| --- | --- | --- |
+| `ace-music-v1-flash` | [`ace-vibe-train`](https://github.com/HyperGAN/ace-particle-sliders) | `--model-dir` |
+| `yue2-3b` | [`yue2-vibe-train`](https://github.com/HyperGAN/yue2-particle-sliders) | `--cache-dir` |
+| `yue2-ftw-4.6b` | [`yue2-ftw-vibe-train`](https://github.com/HyperGAN/yue2-particle-sliders) | `--cache-dir` |
+| `minimax-music3` | [`music3-vibe-train`](https://github.com/HyperGAN/music3-particle-sliders) | `--model-dir` |
+
+Each shortcut accepts `--vibe TEXT --out DIR` and the local weights option.
+The shared command also accepts a JSON file of native loader options.
 
 ```sh
 particle-music-vibe train --model minimax-music3 --options music3.json \
@@ -72,22 +89,85 @@ the duration with `--seconds` for effects that take longer to become audible.
 Gemini 4 Argon judges the actual stereo excerpts for audible effect, severe
 damage and contradictory lyrics, then compares eligible treatments with their
 matched baseline. The winning caption, seed, audio hashes and readings bind the
-native responses. Fresh YuE2 and Music3 runs use the paired `anima-2b-v2` profile on ParticleGAN 0.17.0. The product
-compares its checkpoints at strength 1 on the same development songs.
+native responses. YuE2 uses the selected semantic histories. Music3 uses
+the audio-start prefill. ACE contrasts the two planned captions on matched
+native DiT trajectories. All four fresh runs use `particle-joint2-r16-v1`
+on ParticleGAN 0.19.0 with Unified v21. Intermediate checkpoints support
+recovery. The trainer compares strengths on the final requested update.
 
-The trainer compares strengths within the native `[0, 1]` range and reserves one
-before rendering the confirmation panel. A confirmed result includes the RAW
-checkpoint, scalar strength, held-out OFF and ON MP3s, and a byte-verified native
-replay. `leaderboard.md` links the matched samples, and `outcome.json` binds them
-to the artifact. A weak effect, broken sample or missing reading keeps the run
-from producing a confirmed result. [Shared vibe protocol](../../docs/vibe.md)
+The private Studio ACE planner opts into `ordered-audio-json-v2` for new runs.
+It retains the measured lyric differences for inspection. It uses the musical
+effect, continuity and audio defects to choose pairs. Lyrics do not affect
+strength eligibility or raise listening warnings. The run records its rubric
+in `spec.json`, and the listening request keys bind the exact questions.
+The default rubric remains `ordered-audio-json-v1` for other hosts.
+
+The trainer compares playback strengths 0.25, 0.5, 0.75 and 1 against the same
+unmodified development songs. Each strength qualifies independently. Among
+intact, measured results, the largest mean gain wins, with ties
+going to the lower strength. Zero and negative gains remain eligible. If
+0.5 wins, playing `slider.safetensors` at 1× applies that 0.5 setting.
+
+After choosing the default, the trainer saves fresh OFF and ON MP3s with
+matched lyrics and seed. These are listening samples for you. Neither take
+goes to the judge. The native sampler replays the first ON song through the
+exported slider at 1× and verifies that the bytes match before release.
+`leaderboard.md` links the samples. `outcome.json` records the selected strength,
+its `development_gain`, the RAW checkpoint and the audio files. New runs mark
+`confirmation.json` with `"scored": false` and omit `confirmation_gain`.
+Completed reviews from older runs keep their original scores.
+[Shared vibe protocol](../../docs/vibe.md)
 
 Rerun the same command and output directory to reuse its writer, render and
 judgment receipts and resume the last FULL checkpoint. An explicit provider
-failure can be retried with the same request ID. An interrupted provider call
+failure can be retried with the same request ID. A failed HTTP 200 music
+receipt only permits this when the transport recorded a confirmed temporary
+service error without an answer. Older failed HTTP 200 receipts could be
+refusals and remain blocked. An interrupted provider call
 with an unknown outcome stays pending until reconciled. After reconciling it,
-pass `--retry-pending`. To extend collection, increase `--max-attempts` with the
-other settings fixed.
+pass `--retry-pending`.
+
+When the song writer or audio judge returns malformed JSON, the trainer
+requests another answer for the same input. Each confirmed bad answer keeps
+its receipt and the replacement uses a new request ID. The native CLI waits
+5, 10, 20 seconds and so on, up to five minutes between attempts. The limit
+is 12 distinct proposals per input across restarts. A host may stop earlier
+on its own deadline or spending limit. Other validation errors retain the
+original limits of three writer proposals and two listening proposals.
+Refusals and content filters remain final.
+
+On a linked teacher recovery, the trainer first checks the three saved
+responses for a complete batch with a recognized stray word after the
+last scene. It validates all four scenes and records the source and scene
+hashes in `writer-repairs/`. An existing valid answer takes precedence.
+The trainer never repairs scores or fills in missing song data.
+
+Music training keeps looking for all 12 pairs by default. The initial effect
+cutoff is 75%. Every eight scenes, the trainer lowers it by five percentage
+points if the batch found no pairs or if the total is behind pace. For example,
+one pair after eight songs is behind pace for 12 pairs in 48 songs. Each change
+rechecks earlier recordings using their saved comparisons. Accepted pairs keep
+their order. A teacher still needs intact audio, an original at or below 35%,
+a stronger variation and at least 60% on both comparison questions.
+
+`--review-after` sets the pace for a new run. The old spelling
+`--max-attempts` still works. At the review point (48 scenes by default), the
+trainer tries lower cutoffs in five-point steps if saved pairs can fill the set.
+Otherwise it keeps collecting and reviewing batches, even at a zero cutoff.
+Longer searches can incur additional rendering and provider costs. Evaluation
+also requests more songs if there are too few intact neutral originals. All
+strengths use the same development originals.
+
+Hosts that need the original fixed budget can pass `allow_extensions=False`
+to `MusicVibeRun` or `music_cli.train` on each invocation. This keeps the
+original batch rule, stops at `max_attempts` and uses only the original
+evaluation banks. It preserves existing request keys and rejects an extended
+search record. The host controls any separate limit on provider sends.
+
+`teacher-search.json` records the `paced-music-effect-v1` schedule and cutoff
+changes. Resuming an unfinished older collection replays its original decisions
+before applying the new rule. The journal keeps the previous count, cutoff and
+digest. Completed selections retain their original order and digest.
 
 ## Train and sample a text vibe
 
@@ -127,12 +207,12 @@ well-structured answers with useful explanations and examples.”
 The trainer requires 16 qualifying contexts. For each kept pair it freezes
 both final-layer hidden responses at matched continuation positions, including
 positions near where the shorter and longer responses end. Fresh
-`anima-2b-v2` text fits use rank-16 routed attention branches, a
-shared 256 × 4 particle bank, width-96 branch MLPs and alpha 8. Each row
-carries its target and neutral hidden vector into the stock ParticleGAN 0.17.0
-Unified v17 update. The width-128 paired critic applies spectral normalization
-to every linear layer and scores the candidate and reference through the same
-MLP at sigma 0.15. New DOWN matrices and the bank receive scoped initialization.
+`particle-joint2-r16-v1` text fits use rank-16 routed attention branches,
+a shared 256 × 4 particle bank, one width-384 mixing network and alpha 8.
+Each row carries its target and neutral hidden vector into the stock
+ParticleGAN 0.19.0 Unified v21 update. The Joint2 critic scores the two
+orderings of the candidate and target with a shared encoder at sigma 0.15.
+New DOWN matrices and the bank receive scoped initialization.
 The backbone stays frozen and all UP matrices start at zero. Tiny Aya takes 448 updates on a 1,024-step
 optimizer schedule with seed 1 and generator, critic and particle rates of
 0.00075, 0.009 and 0.03. Glimmer uses 32 updates on a 128-step schedule with
@@ -167,8 +247,12 @@ fresh fit.
 The run directory contains the teacher verdicts, frozen targets, RAW weights,
 strength leaderboard and matched calibration replies. Calibration compares
 constant, early and late token schedules on a separate panel, with adaptive strength selection for each schedule. The numeric
-strength and schedule travel in the exported adapter. The trainer selects a strength with intact replies and positive style gain on the calibration panel, then checks exact token replay after reloading the export.
-`result.json` records the measured effect of a qualified slider.
+strength and schedule travel in the exported adapter. By default the trainer
+requires intact replies and positive style gain on the calibration panel.
+With `text_workflow.train_vibe(..., advisory_final=True)`, Studio can keep
+the best intact setting when the measured gain is flat or negative.
+Both modes require exact token replay after reloading the export.
+`result.json` and the adapter calibration record the signed gain.
 
 After qualification, text training also fits a regular LoRA to the native
 ParticleGAN activations. The `distillation` directory contains the PEFT
@@ -203,11 +287,26 @@ the phrase, and stronger training instructions for the 24 contexts. The initial
 plan is saved before GPU admission. A prompt-only retry reuses completed batches
 from `prompt-rewrites/`. Set `INKLING_PROMPT_MODEL` to override Gemini Flash.
 Inkling generates matched replies and Jev scores the original phrase. The winning
-treatment’s stronger instruction supplies the positive target for stock Unified v17
+treatment’s stronger instruction supplies the positive target for stock Unified v21
 training on the final attention block. Inkling runs 448 updates on a 1,024-step
 optimizer schedule and uses the final RAW for Anima’s constant-strength search and verifies the full scalar trace before
 judging the reserved setting on separate held-out prompts. An intact, positive
 held-out gain and token replay are required for a successful run.
+
+### Pretrained text completion backends
+
+A backend can supply `TextBackend.completion` with a `ContinuationPrompts`
+collection. Its task templates are unfinished passages with a topic placeholder.
+The writer proposes neutral prefixes and three worked examples about other
+subjects. The model sees an example only when collecting a styled teacher.
+Ranking, its replacements and confirmation have their own reserved prefixes.
+Resumed collection and frozen refits exclude them from training.
+
+Override `TextModel.completion_stop(prompt_length)` to return a Transformers
+stopping criterion for the end of one passage. The judge reads the continuation
+against the exact prefix. If the token budget expires first, the reading stays
+unmeasured. The trainer can try another teacher or a reserve control. Existing
+chat plugins can leave both hooks unset.
 
 ### Merge text sliders
 
@@ -225,8 +324,9 @@ The text-vibe provider supports Tiny Aya, Glimmer (`glimmer` or
 each source's router, native tensor values and early, late or constant token
 schedule. The outer strength scales the entire blend. Reusing a saved union
 as a source preserves its signed contributions. Sources in one union must share
-their training release, native targets and base identity. ParticleGAN 0.12.0,
-0.16.0 and `anima-2b-v2` RAWs retain their recorded provenance. The writer deduplicates
+their training release, native targets and base identity. Older routed,
+`anima-2b-v2` and Joint2 RAWs retain their training release and geometry.
+The reader rejects version and preset mismatches. The writer deduplicates
 identical tensors and applies lossless compression, including bytewise
 differences where adjacent blocks share initialization. Size depends on the
 source weights. The receipt measures serialized ensemble and individual
@@ -235,8 +335,8 @@ source deltas on CPU probes for every target at token positions 0, 4 and 8.
 
 ### Native teacher admission
 
-The native image and text trainers keep collecting distinct contexts until the
-teacher target is met. A batch with zero admissions lowers the intended-effect
+The native image, text and music trainers keep collecting distinct contexts until
+the teacher target is met. A batch with zero admissions lowers the intended-effect
 cutoff by five percentage points and reuses measured candidates. The native
 quality and gain checks apply at every cutoff. Set
 `SLIDERS_VIBE_TEACHER_BATCH_SIZE` to change the default of eight measured

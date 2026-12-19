@@ -1,0 +1,40 @@
+{
+  "workstream": "W1",
+  "pr": 220,
+  "kind": "main",
+  "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/env-220/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1200 /tmp/pr411-w1/env-220/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --junitxml=/tmp/pr411-w1/220-merge.xml packages/particle-sliders-core/tests/test_discourse_complementary_correction.py",
+  "repo_sha": "248babef12b9279ba79b4423850fa250bb518db2",
+  "pr_head_sha": "9ee331cf9c6f2813cd111c2ff570c6182a5e98aa",
+  "test_file": "packages/particle-sliders-core/tests/test_discourse_complementary_correction.py",
+  "env": {
+    "python": "3.11.17",
+    "host": "pop-os",
+    "device": "cpu",
+    "core_file": "/tmp/pr411-w1/candidate-220/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+    "venv": "/tmp/pr411-w1/env-220",
+    "torch": "2.14.1+cu130",
+    "pytest": "9.1.1",
+    "particlegan": "0.12.0",
+    "peft": "0.17.1",
+    "setuptools": "84.2.1",
+    "particle-slider-merging": "0.2.0"
+  },
+  "seeds": [],
+  "exit_code": 0,
+  "wall_seconds": 44.679,
+  "junit": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "failed_nodeids": []
+  },
+  "log_sha256": "41769d4b43cdae7ccbe07f6e8178efe0704916fe702cf417805a156dff94e003",
+  "log_tail": "..                                                                       [100%]\n2 passed in 25.50s",
+  "started_at": "2026-12-01T15:46:20Z",
+  "shipped_imports": [
+    "from particle_sliders import SliderRecipe, teacher_poles"
+  ]
+}

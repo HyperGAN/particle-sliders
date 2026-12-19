@@ -1,0 +1,99 @@
+{
+  "workstream": "R4",
+  "pr": 382,
+  "kind": "main",
+  "command": "cd /tmp/r4-411/trees/main && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R4/docs/research/receipts/R4 R4_PR=382 nice -n 10 timeout 1800 /tmp/r4-411/env/main/bin/python -m pytest -q -s -p no:cacheprovider -p read_r4_metrics packages/particle-sliders-core/tests/test_canonicalized_displacement_audit.py --junitxml=/tmp/r4-411/logs/382-main.xml",
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "pr_head_sha": "c47adbb1ffa3ddc28934a0efa24c158d217dcff5",
+  "test_file": "packages/particle-sliders-core/tests/test_canonicalized_displacement_audit.py",
+  "env": {
+    "particlegan": "0.12.0",
+    "torch": "2.14.1+cu130",
+    "numpy": "1.26.4",
+    "pytest": "9.1.1",
+    "particle-sliders-core": "0.15.5",
+    "python": "3.11.17",
+    "host": "pop-os",
+    "device": "cpu",
+    "head_pin": "0.9.5",
+    "pr_body_particlegan": null,
+    "main_pin": "0.12.0"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "exit_code": 0,
+  "wall_seconds": 64.399,
+  "junit": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "beh_canonical": [
+      0.8876000642776489,
+      0.908771276473999,
+      0.9009946584701538,
+      0.8932933807373047,
+      0.8960854411125183
+    ],
+    "beh_clock": [
+      23,
+      21,
+      20,
+      28,
+      26
+    ],
+    "drift": [
+      9.015202522277832e-07,
+      1.564621925354004e-06,
+      1.1324882507324219e-06,
+      8.344650268554688e-07,
+      9.424984455108643e-07
+    ],
+    "erased_canonical": [
+      0.001067823963239789,
+      0.0008283577626571059,
+      0.0010433461284264922,
+      0.0010169529123231769,
+      0.0011155387619510293
+    ],
+    "erased_raw": [
+      0.001067823963239789,
+      0.0008283577626571059,
+      0.0010433461284264922,
+      0.0010169529123231769,
+      0.0011155387619510293
+    ],
+    "tgt_canonical": [
+      0.8876000642776489,
+      0.908771276473999,
+      0.9009946584701538,
+      0.8932933807373047,
+      0.8960854411125183
+    ],
+    "tgt_clock": [
+      23,
+      21,
+      20,
+      28,
+      26
+    ],
+    "tgt_cos": [
+      -5.2387294999789447e-05,
+      -1.82400817720918e-05,
+      3.277169162174687e-05,
+      -0.00010090228170156479,
+      3.305729478597641e-05
+    ]
+  },
+  "log_sha256": "474adb40e2430229d16bd6114037c4bef36b0e9aa637a0d57d1d773845ceb93b",
+  "log_tail": "\n6 passed in 57.72s",
+  "started_at": "2026-12-01T16:28:51Z",
+  "test_sha256": "8c2468a6b8c8d74815ae589c85157a4b4fea14d619fa0eb637e91b2b31e44827"
+}

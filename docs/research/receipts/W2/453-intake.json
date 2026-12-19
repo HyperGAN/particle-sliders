@@ -1,0 +1,81 @@
+{
+  "workstream": "W2",
+  "pr": 453,
+  "kind": "retained",
+  "command": "python research/tools/check_intake.py 453 --target develop",
+  "repo_sha": "60796471c37bfbb02b6784aae053535f9bd2158b",
+  "pr_head_sha": "e375aaca692a1e1073f87425144f837c1942f669",
+  "test_file": "packages/particle-sliders-core/tests/test_ssa_competence_protection.py",
+  "env": {
+    "python": "3.11.17",
+    "torch": null,
+    "particlegan": null,
+    "device": "cpu",
+    "host": "pop-os"
+  },
+  "seeds": [],
+  "exit_code": 1,
+  "wall_seconds": 0.759,
+  "junit": null,
+  "metrics": {
+    "static_errors": 6
+  },
+  "log_sha256": "18b64a5895b844e260d6ce51123d5a2f0f8ce911fc85bf5b6b32a262e901509f",
+  "log_tail": [
+    "{",
+    "  \"pr\": 453,",
+    "  \"pr_head_sha\": \"e375aaca692a1e1073f87425144f837c1942f669\",",
+    "  \"base\": \"develop\",",
+    "  \"base_sha\": \"a70f034dab0fd04f4202f070d1256f07d54ac7a0\",",
+    "  \"merge_base\": \"a70f034dab0fd04f4202f070d1256f07d54ac7a0\",",
+    "  \"title\": \"paper-test: SSA competence protection in on-policy distillation (arXiv:2612.01081)\",",
+    "  \"files\": {",
+    "    \"packages/particle-sliders-core/tests/test_ssa_competence_protection.py\": \"A\"",
+    "  },",
+    "  \"errors\": [",
+    "    \"PR body line 1 must start with Claim and its value\",",
+    "    \"PR body line 2 must start with Verdict and its value\",",
+    "    \"PR body line 3 must start with Seat and its value\",",
+    "    \"PR body line 4 must start with Admissibility and its value\",",
+    "    \"outside an incoming submission: packages/particle-sliders-core/tests/test_ssa_competence_protection.py\",",
+    "    \"expected one submission directory, found 0\"",
+    "  ]",
+    "}"
+  ],
+  "started_at": "2026-12-02T23:23:50Z",
+  "checks": {
+    "pr": 453,
+    "pr_head_sha": "e375aaca692a1e1073f87425144f837c1942f669",
+    "base": "develop",
+    "base_sha": "a70f034dab0fd04f4202f070d1256f07d54ac7a0",
+    "merge_base": "a70f034dab0fd04f4202f070d1256f07d54ac7a0",
+    "title": "paper-test: SSA competence protection in on-policy distillation (arXiv:2612.01081)",
+    "files": {
+      "packages/particle-sliders-core/tests/test_ssa_competence_protection.py": "A"
+    },
+    "errors": [
+      "PR body line 1 must start with Claim and its value",
+      "PR body line 2 must start with Verdict and its value",
+      "PR body line 3 must start with Seat and its value",
+      "PR body line 4 must start with Admissibility and its value",
+      "outside an incoming submission: packages/particle-sliders-core/tests/test_ssa_competence_protection.py",
+      "expected one submission directory, found 0"
+    ]
+  },
+  "submission": {
+    "number": 453,
+    "title": "paper-test: SSA competence protection in on-policy distillation (arXiv:2612.01081)",
+    "head": {
+      "sha": "e375aaca692a1e1073f87425144f837c1942f669"
+    },
+    "base": {
+      "ref": "develop",
+      "sha": "a70f034dab0fd04f4202f070d1256f07d54ac7a0"
+    },
+    "body": "## Research note — \"Student Decisions Also Matter in On-Policy Distillation\" (arXiv:2612.01081)\nThe paper argues that plain on-policy distillation (OPD) degrades competence the student already has: on cases the student already solves, teacher pressure at tokens where the teacher assigns **lower** probability than the student drags the student into errors. Its fix, **Selective Self-Anchoring (SSA)**, identifies trajectories where the student is already correct, localizes the tokens where teacher prob < student prob, and applies resistance proportional to the teacher–student divergence at those positions, reducing teacher learning pressure there. The paper reports that SSA reduces loss of existing capability while acquiring more new knowledge than baselines across teacher–student size pairs on math reasoning. (Claim-level summary from the paper's abstract as screened by the watch; this PR tests the mechanism at toy scale, not the paper's numbers.)\nThis is an **augment-class** find for the watch's lens: SSA is a consumption rule for a distillation loop, not a rival adapter mechanism.\n## Toy design"
+  },
+  "offline_replay": {
+    "code_sha": "60796471c37bfbb02b6784aae053535f9bd2158b",
+    "command": "python research/tools/check_intake.py 453 --target develop --receipt docs/research/receipts/W2/453-intake.json"
+  }
+}

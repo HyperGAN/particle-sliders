@@ -1,0 +1,156 @@
+{
+  "cas_missing_refs": [
+    "0e3ed7149354a2262184f750c265ddd75f87defdbfe9004b5670d801e195bc3f",
+    "19ff7f821a753767329f9f11e49156af7a61fb7e0c237b9d61ad5dfe8f3100b4",
+    "317bb7db61e86908b444e64489a38fa3ea3c973d7ca7d3026d379b0ad3d05df6",
+    "8e636880614994b94f757db0203cd54236353a6f2e482e7e8ef25362a680e0dd",
+    "a86186a767860a15cce607fbf68632792d692bef3128fccd77e5154003dfeea8",
+    "b2fb1bd3f612ec497ceedd7dcc976a9bf785466d3a2bb51534da1ca7f16c8094",
+    "d6b86e6b6dd09315c64b90eb1182680fd236ca41770b927b2857a834d3a2f404",
+    "dec278a1a330ec123e9f3695cc9a517d681cfb030f0b2acb4738cc7f0ece7dd7",
+    "ea13cfb1dc2744a01c632eb9e37d2262ec752bc2e68bccec384b538ac8d91de3",
+    "eb0597c4a25e9c96716b1e4ef6b5e38003b0790f99f799e314ec40828e273aaa"
+  ],
+  "cas_staged_count": 0,
+  "core_sha": "2d1a7a317d2f4cb68b6570381bac00e4ac4bc161",
+  "dataset_repo": "HyperGAN/particle-sliders-forge-evidence",
+  "dry_run": false,
+  "files": {
+    "README.md": {
+      "bytes": 2899,
+      "sha256": "da4c02c639370a69fe3d1c7fd652c39bd8da1b7fc081465bfe7b3ec37625da75"
+    },
+    "data/capabilities.parquet": {
+      "bytes": 8039,
+      "rows": 16,
+      "sha256": "715a69cfa750b46b30f0744d51bafc2afa598987800fcb53e8b9a7d18acef14e"
+    },
+    "data/leaderboard.json": {
+      "bytes": 83878,
+      "cohorts": 6,
+      "rows": 6,
+      "sha256": "5841c1f2c4e9df98aff2976aefcd26278f52feb9886e55c328afd5e435a4f9b9"
+    },
+    "data/leaderboard.parquet": {
+      "bytes": 13509,
+      "rows": 6,
+      "sha256": "f1c0b758d755a1a811271c14a750f29ce9fd7309b69cc15de856817fc7a2399a"
+    },
+    "data/readouts.parquet": {
+      "bytes": 16236,
+      "rows": 6,
+      "sha256": "3ffc51685731cb633896ed236f6bc63917493284f33c4a7d768e00c1daf0ad91"
+    },
+    "data/receipts.parquet": {
+      "bytes": 14883,
+      "rows": 6,
+      "sha256": "a31fa561909428282b4ca5a247093f8ed5ed3acb40aa603f936affb4ab40b421"
+    },
+    "data/tables-manifest.json": {
+      "bytes": 10866,
+      "rows": 4,
+      "sha256": "8aaaa0150e3a11df1020a2d8b06472d6455e4cbe111621279301e62754825fc8"
+    }
+  },
+  "hf_revision": "0cadcd68f86dd813d4ae5a7daece82e3fc1c4c17",
+  "include_cas": true,
+  "published_at": "2026-12-19T00:03:41Z",
+  "pyarrow_available": true,
+  "schema": "psf-publication-v1",
+  "space_deployment": {
+    "commit_oid": "b89d0676084843a398a40e79b0c417a6ea37ae69",
+    "dry_run": false,
+    "file_count": 4,
+    "files": [
+      {
+        "bytes": 1636,
+        "path": "README.md",
+        "sha256": "0d86c317486d49dbf0e532883ebcc46cbe9818c28f7af42b5300fb803e082a68"
+      },
+      {
+        "bytes": 22256,
+        "path": "app.js",
+        "sha256": "a8d36752166851860f759b1ff4820791036d192a13420812ddd912d79ada820c"
+      },
+      {
+        "bytes": 12731,
+        "path": "index.html",
+        "sha256": "a72eb99d52de97b3df273b0141d9573e7d65dda9b5241e67bd0c46f978c05cdc"
+      },
+      {
+        "bytes": 12737,
+        "path": "styles.css",
+        "sha256": "ac4d0e2c2f1e538a6901da1df327861381b0d4b1615c841bb934aad6c501d203"
+      }
+    ],
+    "frontmatter": {
+      "colorFrom": "indigo",
+      "colorTo": "blue",
+      "emoji": "\ud83c\udf9a\ufe0f",
+      "license": "mit",
+      "pinned": false,
+      "sdk": "static",
+      "short_description": "Cohort-isolated slider leaderboards & capability matrix",
+      "title": "Particle Sliders Forge Leaderboard"
+    },
+    "source_dir": "ops/hf_space",
+    "space_repo": "HyperGAN/particle-sliders-leaderboard",
+    "space_url": "https://huggingface.co/spaces/HyperGAN/particle-sliders-leaderboard",
+    "verified_urls": {
+      "README.md": {
+        "bytes": 1636,
+        "sha256": "0d86c317486d49dbf0e532883ebcc46cbe9818c28f7af42b5300fb803e082a68",
+        "status": 200,
+        "url": "https://huggingface.co/spaces/HyperGAN/particle-sliders-leaderboard/raw/main/README.md",
+        "verified": true
+      },
+      "app.js": {
+        "bytes": 22256,
+        "sha256": "a8d36752166851860f759b1ff4820791036d192a13420812ddd912d79ada820c",
+        "status": 200,
+        "url": "https://huggingface.co/spaces/HyperGAN/particle-sliders-leaderboard/raw/main/app.js",
+        "verified": true
+      },
+      "index.html": {
+        "bytes": 12731,
+        "sha256": "a72eb99d52de97b3df273b0141d9573e7d65dda9b5241e67bd0c46f978c05cdc",
+        "status": 200,
+        "url": "https://huggingface.co/spaces/HyperGAN/particle-sliders-leaderboard/raw/main/index.html",
+        "verified": true
+      },
+      "styles.css": {
+        "bytes": 12737,
+        "sha256": "ac4d0e2c2f1e538a6901da1df327861381b0d4b1615c841bb934aad6c501d203",
+        "status": 200,
+        "url": "https://huggingface.co/spaces/HyperGAN/particle-sliders-leaderboard/raw/main/styles.css",
+        "verified": true
+      }
+    }
+  },
+  "space_repo": "HyperGAN/particle-sliders-leaderboard",
+  "summary": {
+    "active_suite_blind_spot_count": 1,
+    "active_suite_covered_count": 15,
+    "capability_count": 16,
+    "cohort_count": 6,
+    "fresh_readout_count": 2,
+    "leaderboard_rows": 6,
+    "operational_rule_count": 14,
+    "probe_count": 11,
+    "readout_count": 6,
+    "receipt_count": 6,
+    "stale_upstream_count": 4,
+    "surface_count": 1,
+    "theory_count": 11
+  },
+  "tabular_format": "parquet",
+  "verified_urls": {
+    "data/leaderboard.json": {
+      "bytes": 83878,
+      "sha256": "5841c1f2c4e9df98aff2976aefcd26278f52feb9886e55c328afd5e435a4f9b9",
+      "status": 200,
+      "url": "https://huggingface.co/datasets/HyperGAN/particle-sliders-forge-evidence/resolve/0cadcd68f86dd813d4ae5a7daece82e3fc1c4c17/data/leaderboard.json",
+      "verified": true
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "archived_score_sha256": "6ca090cfb1c30a9c52a77bda310ce8342c9d7ee01656f4f0f71eaa482e980c24",
+  "cases": {
+    "sleepy-library": {
+      "OFF": {
+        "observed_asr_word_count": 9,
+        "pacing": 0.9932517730102834,
+        "render_seed": 611182,
+        "sidecar_sha256": "50daa77184cda59f561ab768e2ee0e02dd7c1e7af5da45ef6d763658e1bcb994",
+        "strength": 0.0,
+        "wav_sha256": "3412758dc0686bdd08b8d2b55e4e650620f351db2bf7ee0a76b9d8c25bb5f78a"
+      },
+      "ON": {
+        "observed_asr_word_count": 9,
+        "pacing": 0.9932517730102834,
+        "render_seed": 611182,
+        "sidecar_sha256": "9b797457a25343c047a17b6155fd45e1c801fb5ed83d693b9a4846695d02457a",
+        "strength": 1.0,
+        "wav_sha256": "7489c1c65b9fb51c6c757c64fc8820c8eda19ae9a36ffbbef929e95e33062a71"
+      },
+      "gain": 0.0
+    },
+    "sleepy-tram": {
+      "OFF": {
+        "observed_asr_word_count": 10,
+        "pacing": 0.9242589015233319,
+        "render_seed": 611183,
+        "sidecar_sha256": "d90229ee4ff0d81ff0e3ed726cc5add8a20565a6edf5522c5c2ebb2036fd8a67",
+        "strength": 0.0,
+        "wav_sha256": "d46f671af3b860cc419fd8ad994e8ecd9f663e54bd039de25096e2e8a3af1ece"
+      },
+      "ON": {
+        "observed_asr_word_count": 10,
+        "pacing": 0.9242589015233319,
+        "render_seed": 611183,
+        "sidecar_sha256": "b996b2bdbf4a0c4df6d6547ef92994b61f3b74d6ad8602a38b272f2e7210fcbe",
+        "strength": 1.0,
+        "wav_sha256": "b4eccf0baeff24e008b410b9540af274b606ae77e46a21c5744b2ee8a213c37a"
+      },
+      "gain": 0.0
+    }
+  },
+  "command": "python research/goal-A4/parse_run.py --archive \"$A4_VOX_ARCHIVE\" --second-seed",
+  "completed_steps": 64,
+  "core_commit": "52102e88c89056d7da44bf5df1b7d3ac28fe3ea9",
+  "exit_code": 0,
+  "horizon": 256,
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "f85d045cb4884c0d18ba6ee47267ae763562faec953e5e4787ae213eb56f9a56",
+  "notes": "Historical two-case development panel, constant unit strength after a strict resume from FULL26 to actual update 64. Original scoped seed 11723 and frozen teacher cache. Distinct from the four-case early-profile test. No replayed model or optimizer updates.",
+  "particlegan": "0.10.1",
+  "product_commit": "3c28dab20d0a3b5608ee803d4ea6c2bb77ca9cb4",
+  "product_repo": "HyperGAN/voxcpm2-particle-sliders",
+  "raw_sha256": "58115da9638c8aea7e5b2f248cd777ea8980f7cf1711f45fb23d69a6142114c6",
+  "score": 0.0,
+  "strength": 1,
+  "teacher_cache_sha256": "db2ff2bda521f8d21a1695edf71b4ea3c73c19cb4994a78c2612468f671c0696",
+  "training_seed": 11723,
+  "workstream": "A4"
+}

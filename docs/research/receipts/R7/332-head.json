@@ -1,0 +1,75 @@
+{
+  "body_particlegan": "0.10.1",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=332 timeout 1800 /tmp/pr411-r7/env-head/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_safedrift_fisher_pricing.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/332-head.xml",
+  "env": {
+    "core": "0.14.2",
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particlegan": "0.10.1",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "executed_source_sha256": "54c1160271f140b869ac1f9604adc7521dd1334a739a0ddcfc311bff9e5d73d3",
+  "executor": {
+    "cwd": "head",
+    "mode": "fresh child per call; standalone equivalent in command",
+    "script": "docs/research/receipts/R7/fork_pytest.py"
+  },
+  "exit_code": 0,
+  "head_pin": "0.9.5",
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 2
+  },
+  "kind": "head",
+  "log_sha256": "8363ddc01f31ee43099616f43d47545c903cc8cddb15262303eded20eccffb6f",
+  "log_tail": "R7_METRIC {\"aligned_drift\": 4.080506801605225, \"aligned_gain\": 1.7271629571914673, \"priced_drift\": 1.1911075115203857, \"priced_gain\": 1.983538269996643, \"seed\": 100}\nR7_METRIC {\"aligned_drift\": 3.0838284492492676, \"aligned_gain\": 1.7399981021881104, \"priced_drift\": 1.3931639194488525, \"priced_gain\": 1.9659491777420044, \"seed\": 101}\nR7_METRIC {\"aligned_drift\": 7.670522212982178, \"aligned_gain\": 1.584970235824585, \"priced_drift\": 1.346643328666687, \"priced_gain\": 1.9630906581878662, \"seed\": 102}\nR7_METRIC {\"aligned_drift\": 4.2068610191345215, \"aligned_gain\": 1.6890840530395508, \"priced_drift\": 1.2477294206619263, \"priced_gain\": 1.976924180984497, \"seed\": 103}\nR7_METRIC {\"aligned_drift\": 3.3704845905303955, \"aligned_gain\": 1.7822060585021973, \"priced_drift\": 1.1903979778289795, \"priced_gain\": 1.986441969871521, \"seed\": 104}\n..\n2 passed in 3.71s",
+  "metrics": {
+    "aligned_drift": [
+      4.080506801605225,
+      3.0838284492492676,
+      7.670522212982178,
+      4.2068610191345215,
+      3.3704845905303955
+    ],
+    "aligned_gain": [
+      1.7271629571914673,
+      1.7399981021881104,
+      1.584970235824585,
+      1.6890840530395508,
+      1.7822060585021973
+    ],
+    "priced_drift": [
+      1.1911075115203857,
+      1.3931639194488525,
+      1.346643328666687,
+      1.2477294206619263,
+      1.1903979778289795
+    ],
+    "priced_gain": [
+      1.983538269996643,
+      1.9659491777420044,
+      1.9630906581878662,
+      1.976924180984497,
+      1.986441969871521
+    ]
+  },
+  "pr": 332,
+  "pr_head_sha": "a8451bc1fd288d017eedf66612c74fb71b058f28",
+  "repo_sha": "a8451bc1fd288d017eedf66612c74fb71b058f28",
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104
+  ],
+  "source_sha256": "54c1160271f140b869ac1f9604adc7521dd1334a739a0ddcfc311bff9e5d73d3",
+  "started_at": "2026-12-01T15:53:42+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_safedrift_fisher_pricing.py",
+  "wall_seconds": 5.35,
+  "workstream": "R7"
+}

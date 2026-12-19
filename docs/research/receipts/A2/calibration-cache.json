@@ -1,0 +1,39 @@
+{
+  "workstream": "A2",
+  "pr": null,
+  "pr_head_sha": null,
+  "test_file": null,
+  "kind": "retained",
+  "command": "nice -n 10 python -B docs/research/receipts/A2/find_cached_calibration.py \"$HOME/runs/A2/cal1/blind.json\"",
+  "working_directory": "/ml2/particlesliders-working/pr411-goals/A2",
+  "repo_sha": "fa68ee88690ea438d62eebb93fd34f188b53c200",
+  "product_repo": "HyperGAN/ltx25-particle-sliders",
+  "product_commit": "f893552067e8ba811e5dbc01137c2eecf5b7cd0c",
+  "core_commit": "ec1161f5d74481be3540cb0dfa63d0e8f8b54e90",
+  "particlegan": "0.11.1",
+  "started_at": "2026-12-01T15:54:30.883067+00:00",
+  "wall_seconds": 3.962,
+  "exit_code": 0,
+  "env": {
+    "host": "pop-os",
+    "device": "cpu"
+  },
+  "seeds": [],
+  "junit": null,
+  "log_sha256": "7ed81050251de9de740cd90b1cd54fdc68c2078ca8276aa0c2b76f7a235fc9ba",
+  "log_tail": [
+    "{\"exact_blind_inputs\": 24, \"matching_json_paths\": [], \"recorded_roots\": [\"/mnt/nvme/sliders/experiments/empf-all-inventory-lr8-20261117/ltx25\", \"/mnt/nvme/sliders/experiments/lr-standardization-20261104/ltx25\", \"/ml2/particlesliders-working/vibe-validation-20261117/ltx25-native-vibe-preflight-v1\", \"/ml2/particlesliders-working/strength-inventory-rollout-20261121/ltx25-adaptive-evidence-20261121\"], \"scope\": \"Visible JSON files up to 2 MiB in these four retained LTX areas. Other formats, encodings and stores are outside the scan.\"}"
+  ],
+  "notes": "Bounded exact-digest lookup, no network or paid calls. A digest hit alone would still need the correct scorer, request, response and rubric.",
+  "metrics": {
+    "exact_blind_inputs": 24,
+    "matching_json_paths": [],
+    "recorded_roots": [
+      "/mnt/nvme/sliders/experiments/empf-all-inventory-lr8-20261117/ltx25",
+      "/mnt/nvme/sliders/experiments/lr-standardization-20261104/ltx25",
+      "/ml2/particlesliders-working/vibe-validation-20261117/ltx25-native-vibe-preflight-v1",
+      "/ml2/particlesliders-working/strength-inventory-rollout-20261121/ltx25-adaptive-evidence-20261121"
+    ],
+    "scope": "Visible JSON files up to 2 MiB in these four retained LTX areas. Other formats, encodings and stores are outside the scan."
+  }
+}

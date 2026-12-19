@@ -80,11 +80,13 @@ def _read(path):
     if not isinstance(identity, dict) or identity.get("model") not in (MODELS | available_text_backends()):
         raise ValueError("Expected a supported text vibe model identity")
     formulation = meta.get("formulation")
-    if formulation not in (None, *PROFILES) or (formulation and meta.get("geometry") != geometry(formulation)):
+    if formulation not in (None, *PROFILES):
         raise ValueError("Unsupported text formulation or geometry")
     releases = PROFILES[formulation].PG_RAW_VERSIONS if formulation else (LEGACY_PG_VERSION, *ROUTED_PG_VERSIONS)
     if meta.get("particlegan") not in releases:
         raise ValueError("Text formulation differs from training release")
+    if formulation and meta.get("geometry") != geometry(formulation, pg_version=meta["particlegan"]):
+        raise ValueError("Unsupported text formulation or geometry")
     _geometry(targets, identity, formulation)
     if not raw_weight_policy(meta):
         raise ValueError("Incompatible RAW text particle formulation")
@@ -178,7 +180,7 @@ def _write(path, identity, targets, blocks, version):
                 ema_decay=None, particlegan=version, blocks=entries,
                 **calibrate(1.0, method="merge-of-calibrated-sources"))
     if blocks[0].formulation:
-        meta.update(formulation=blocks[0].formulation, geometry=geometry(blocks[0].formulation))
+        meta.update(formulation=blocks[0].formulation, geometry=geometry(blocks[0].formulation, pg_version=version))
     save_file(tensors, path, metadata={"text_vibe": json.dumps(meta, separators=(",", ":"))})
 
 

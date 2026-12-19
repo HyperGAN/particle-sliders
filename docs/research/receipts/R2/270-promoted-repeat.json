@@ -1,0 +1,153 @@
+{
+ "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RESEARCH_METRICS_DIR=/tmp/pr411-R2-work/bench-270-promoted-repeat PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 nice -n 10 timeout 120 /tmp/pr411-R2-work/env-main/bin/python -m pytest -q -s -p no:cacheprovider /ml2/particlesliders-working/pr411-goals/R2/research/toys/R2/test_pool_size.py --junitxml=/tmp/pr411-R2-work/bench-270-promoted-repeat/junit.xml",
+ "env": {
+  "device": "cpu",
+  "host": "pop-os",
+  "particlegan": "0.12.0",
+  "python": "3.11.17"
+ },
+ "exit_code": 0,
+ "junit": {
+  "errors": 0,
+  "failures": 0,
+  "skipped": 0,
+  "tests": 1
+ },
+ "kind": "main",
+ "log_sha256": "651a28219a219ca85843262fedd96bf49f2983e282ebb82b7aa4131437c8e610",
+ "log_tail": "R2-270 [[{\"adjusted\": 0.05, \"adjusted_relaxed\": 0.101, \"fixed\": 0.05, \"k\": 1, \"relaxed\": 0.101}, {\"adjusted\": 0.049, \"adjusted_relaxed\": 0.09533333333333334, \"fixed\": 0.182, \"k\": 4, \"relaxed\": 0.3353333333333333}, {\"adjusted\": 0.050166666666666665, \"adjusted_relaxed\": 0.10233333333333333, \"fixed\": 0.5591666666666667, \"k\": 16, \"relaxed\": 0.8078333333333333}], [{\"adjusted\": 0.0475, \"adjusted_relaxed\": 0.0975, \"fixed\": 0.0475, \"k\": 1, \"relaxed\": 0.0975}, {\"adjusted\": 0.049, \"adjusted_relaxed\": 0.09966666666666667, \"fixed\": 0.18383333333333332, \"k\": 4, \"relaxed\": 0.3495}, {\"adjusted\": 0.04633333333333333, \"adjusted_relaxed\": 0.10333333333333333, \"fixed\": 0.555, \"k\": 16, \"relaxed\": 0.8245}], [{\"adjusted\": 0.0475, \"adjusted_relaxed\": 0.09783333333333333, \"fixed\": 0.0475, \"k\": 1, \"relaxed\": 0.09783333333333333}, {\"adjusted\": 0.04633333333333333, \"adjusted_relaxed\": 0.09483333333333334, \"fixed\": 0.185, \"k\": 4, \"relaxed\": 0.33916666666666667}, {\"adjusted\": 0.04733333333333333, \"adjusted_relaxed\": 0.101, \"fixed\": 0.5636666666666666, \"k\": 16, \"relaxed\": 0.811}], [{\"adjusted\": 0.04883333333333333, \"adjusted_relaxed\": 0.09883333333333333, \"fixed\": 0.04883333333333333, \"k\": 1, \"relaxed\": 0.09883333333333333}, {\"adjusted\": 0.051666666666666666, \"adjusted_relaxed\": 0.10516666666666667, \"fixed\": 0.18566666666666667, \"k\": 4, \"relaxed\": 0.348}, {\"adjusted\": 0.0475, \"adjusted_relaxed\": 0.0945, \"fixed\": 0.5635, \"k\": 16, \"relaxed\": 0.8208333333333333}], [{\"adjusted\": 0.04783333333333333, \"adjusted_relaxed\": 0.097, \"fixed\": 0.04783333333333333, \"k\": 1, \"relaxed\": 0.097}, {\"adjusted\": 0.04683333333333333, \"adjusted_relaxed\": 0.0945, \"fixed\": 0.17516666666666666, \"k\": 4, \"relaxed\": 0.33266666666666667}, {\"adjusted\": 0.0465, \"adjusted_relaxed\": 0.097, \"fixed\": 0.5518333333333333, \"k\": 16, \"relaxed\": 0.815}]]\n.\n=============================== warnings summary ===============================\nresearch/toys/R2/test_pool_size.py:10\n  /ml2/particlesliders-working/pr411-goals/R2/research/toys/R2/test_pool_size.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    pytestmark = pytest.mark.research\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 1 warning in 0.38s",
+ "metrics": [
+  [
+   {
+    "adjusted": 0.05,
+    "adjusted_relaxed": 0.101,
+    "fixed": 0.05,
+    "k": 1,
+    "relaxed": 0.101
+   },
+   {
+    "adjusted": 0.049,
+    "adjusted_relaxed": 0.09533333333333334,
+    "fixed": 0.182,
+    "k": 4,
+    "relaxed": 0.3353333333333333
+   },
+   {
+    "adjusted": 0.050166666666666665,
+    "adjusted_relaxed": 0.10233333333333333,
+    "fixed": 0.5591666666666667,
+    "k": 16,
+    "relaxed": 0.8078333333333333
+   }
+  ],
+  [
+   {
+    "adjusted": 0.0475,
+    "adjusted_relaxed": 0.0975,
+    "fixed": 0.0475,
+    "k": 1,
+    "relaxed": 0.0975
+   },
+   {
+    "adjusted": 0.049,
+    "adjusted_relaxed": 0.09966666666666667,
+    "fixed": 0.18383333333333332,
+    "k": 4,
+    "relaxed": 0.3495
+   },
+   {
+    "adjusted": 0.04633333333333333,
+    "adjusted_relaxed": 0.10333333333333333,
+    "fixed": 0.555,
+    "k": 16,
+    "relaxed": 0.8245
+   }
+  ],
+  [
+   {
+    "adjusted": 0.0475,
+    "adjusted_relaxed": 0.09783333333333333,
+    "fixed": 0.0475,
+    "k": 1,
+    "relaxed": 0.09783333333333333
+   },
+   {
+    "adjusted": 0.04633333333333333,
+    "adjusted_relaxed": 0.09483333333333334,
+    "fixed": 0.185,
+    "k": 4,
+    "relaxed": 0.33916666666666667
+   },
+   {
+    "adjusted": 0.04733333333333333,
+    "adjusted_relaxed": 0.101,
+    "fixed": 0.5636666666666666,
+    "k": 16,
+    "relaxed": 0.811
+   }
+  ],
+  [
+   {
+    "adjusted": 0.04883333333333333,
+    "adjusted_relaxed": 0.09883333333333333,
+    "fixed": 0.04883333333333333,
+    "k": 1,
+    "relaxed": 0.09883333333333333
+   },
+   {
+    "adjusted": 0.051666666666666666,
+    "adjusted_relaxed": 0.10516666666666667,
+    "fixed": 0.18566666666666667,
+    "k": 4,
+    "relaxed": 0.348
+   },
+   {
+    "adjusted": 0.0475,
+    "adjusted_relaxed": 0.0945,
+    "fixed": 0.5635,
+    "k": 16,
+    "relaxed": 0.8208333333333333
+   }
+  ],
+  [
+   {
+    "adjusted": 0.04783333333333333,
+    "adjusted_relaxed": 0.097,
+    "fixed": 0.04783333333333333,
+    "k": 1,
+    "relaxed": 0.097
+   },
+   {
+    "adjusted": 0.04683333333333333,
+    "adjusted_relaxed": 0.0945,
+    "fixed": 0.17516666666666666,
+    "k": 4,
+    "relaxed": 0.33266666666666667
+   },
+   {
+    "adjusted": 0.0465,
+    "adjusted_relaxed": 0.097,
+    "fixed": 0.5518333333333333,
+    "k": 16,
+    "relaxed": 0.815
+   }
+  ]
+ ],
+ "notes": "Full source benchmark is separately reproduced by the head and main receipts.",
+ "pr": 270,
+ "pr_head_sha": "6a9f388ae1cb77aaea75119ca58849a0c2e832ad",
+ "repo_sha": "bc527fb19a2054fe3b22b8b73c992bcc5ab6c757",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "started_at": "2026-12-01T16:33:16.018515+00:00",
+ "test_file": "research/toys/R2/test_pool_size.py",
+ "test_file_sha256": "215ae7b0903f7d2fce5248769c7ffd545985d39eaece8413fbdb7b355269bc9d",
+ "variant": "promoted-repeat",
+ "wall_seconds": 1.816,
+ "workstream": "R2"
+}

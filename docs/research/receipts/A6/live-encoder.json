@@ -1,0 +1,239 @@
+{
+ "cuda_visible_devices": "",
+ "device": "cpu",
+ "executions": [
+  {
+   "arm": "baseline",
+   "cli": {
+    "command": [
+     "/tmp/A6-clean/product/.venv/bin/glide-particle-sliders",
+     "live-check",
+     "--model-dir",
+     "artifacts/native-model",
+     "--dataset",
+     "artifacts/a6/concision.json",
+     "--cache",
+     "artifacts/a6/concision-label.pt",
+     "--experiment",
+     "/home/mikkel/runs/A6/concision-b8-s1/live-1",
+     "--threads",
+     "1"
+    ],
+    "exit_code": 1,
+    "tail": [
+     "    sys.exit(main())",
+     "             ^^^^^^",
+     "  File \"/tmp/A6-clean/product/src/glide_particle_sliders/cli.py\", line 331, in main",
+     "    result = live_check(args.model_dir, args.lock, args.dataset, args.cache, args.experiment, threads=args.threads)",
+     "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/tmp/A6-clean/product/src/glide_particle_sliders/cli.py\", line 265, in live_check",
+     "    raise ValueError(\"export source/native model identity or RAW selection differs\")",
+     "ValueError: export source/native model identity or RAW selection differs"
+    ]
+   },
+   "command": [
+    "/tmp/A6-clean/product/.venv/bin/python",
+    "research/goal-A6/live.py",
+    "--model",
+    "artifacts/native-model",
+    "--readout",
+    "artifacts/a6/concision-readout.pt",
+    "--dataset",
+    "artifacts/a6/concision.json",
+    "--cache",
+    "artifacts/a6/concision-label.pt",
+    "--run",
+    "/home/mikkel/runs/A6/concision-b8-s1",
+    "--strength",
+    "1.0"
+   ],
+   "concept": "concision",
+   "exit_code": 0,
+   "log_sha256": "480a809f768a6fc58eb2e5486dc8f14cc9a453162f0a9a1f0be03930b49d21ed",
+   "log_tail": [
+    "{\"event\": \"native_encoded\", \"rows\": 2, \"total\": 4}",
+    "{\"event\": \"native_encoded\", \"rows\": 4, \"total\": 4}"
+   ],
+   "numeric_pass": false,
+   "seed": 1,
+   "started_at": "2026-12-01T17:02:01.873741+00:00",
+   "tag": "concision-baseline-s1",
+   "v3": {
+    "maximum_probability_errors": {
+     "0.0": 6.855990455356675e-07,
+     "0.5": 3.0954194174537264e-07,
+     "1.0": 2.9856438321651524e-07
+    },
+    "model_revision": "6bda7ab91aeb36dcad6d27828a8871e548c7fc71",
+    "product_cli_exit": 1,
+    "raw_sha256": "3d8eeb615f386b3053d23958d35ee9816e8fae056d42fa6b2e6a5829bb08ecb1",
+    "rows": [
+     "a6-concision-spool-order-0",
+     "a6-concision-spool-order-1",
+     "a6-concision-lantern-order-0",
+     "a6-concision-lantern-order-1"
+    ],
+    "strength": 1.0,
+    "zero_exact": true
+   },
+   "wall_seconds": 88.66986392624676
+  },
+  {
+   "arm": "baseline",
+   "cli": {
+    "command": [
+     "/tmp/A6-clean/product/.venv/bin/glide-particle-sliders",
+     "live-check",
+     "--model-dir",
+     "artifacts/native-model",
+     "--dataset",
+     "artifacts/a6/uncertainty.json",
+     "--cache",
+     "artifacts/a6/uncertainty-native.pt",
+     "--experiment",
+     "/home/mikkel/runs/A6/uncertainty-b8-s1/live-1",
+     "--threads",
+     "1"
+    ],
+    "exit_code": 1,
+    "tail": [
+     "    sys.exit(main())",
+     "             ^^^^^^",
+     "  File \"/tmp/A6-clean/product/src/glide_particle_sliders/cli.py\", line 331, in main",
+     "    result = live_check(args.model_dir, args.lock, args.dataset, args.cache, args.experiment, threads=args.threads)",
+     "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/tmp/A6-clean/product/src/glide_particle_sliders/cli.py\", line 265, in live_check",
+     "    raise ValueError(\"export source/native model identity or RAW selection differs\")",
+     "ValueError: export source/native model identity or RAW selection differs"
+    ]
+   },
+   "command": [
+    "/tmp/A6-clean/product/.venv/bin/python",
+    "research/goal-A6/live.py",
+    "--model",
+    "artifacts/native-model",
+    "--readout",
+    "artifacts/a6/uncertainty-readout.pt",
+    "--dataset",
+    "artifacts/a6/uncertainty.json",
+    "--cache",
+    "artifacts/a6/uncertainty-native.pt",
+    "--run",
+    "/home/mikkel/runs/A6/uncertainty-b8-s1",
+    "--strength",
+    "1.0"
+   ],
+   "concept": "uncertainty",
+   "exit_code": 0,
+   "log_sha256": "480a809f768a6fc58eb2e5486dc8f14cc9a453162f0a9a1f0be03930b49d21ed",
+   "log_tail": [
+    "{\"event\": \"native_encoded\", \"rows\": 2, \"total\": 4}",
+    "{\"event\": \"native_encoded\", \"rows\": 4, \"total\": 4}"
+   ],
+   "numeric_pass": false,
+   "seed": 1,
+   "started_at": "2026-12-01T17:03:30.555988+00:00",
+   "tag": "uncertainty-baseline-s1",
+   "v3": {
+    "maximum_probability_errors": {
+     "0.0": 1.4666541470198524e-07,
+     "0.5": 1.4623583177719723e-07,
+     "1.0": 1.482940146235734e-07
+    },
+    "model_revision": "6bda7ab91aeb36dcad6d27828a8871e548c7fc71",
+    "product_cli_exit": 1,
+    "raw_sha256": "c246650ee41fac6180350259b18c5b06838bf5a3b3b7991e79f68e8f6d3df158",
+    "rows": [
+     "a6-uncertainty-lens-order-0",
+     "a6-uncertainty-lens-order-1",
+     "a6-uncertainty-ice-order-0",
+     "a6-uncertainty-ice-order-1"
+    ],
+    "strength": 1.0,
+    "zero_exact": true
+   },
+   "wall_seconds": 79.20528147183359
+  },
+  {
+   "arm": "batch16",
+   "cli": {
+    "command": [
+     "/tmp/A6-clean/product/.venv/bin/glide-particle-sliders",
+     "live-check",
+     "--model-dir",
+     "artifacts/native-model",
+     "--dataset",
+     "artifacts/a6/uncertainty.json",
+     "--cache",
+     "artifacts/a6/uncertainty-native.pt",
+     "--experiment",
+     "/home/mikkel/runs/A6/uncertainty-b16-s1/live-1",
+     "--threads",
+     "1"
+    ],
+    "exit_code": 1,
+    "tail": [
+     "    sys.exit(main())",
+     "             ^^^^^^",
+     "  File \"/tmp/A6-clean/product/src/glide_particle_sliders/cli.py\", line 331, in main",
+     "    result = live_check(args.model_dir, args.lock, args.dataset, args.cache, args.experiment, threads=args.threads)",
+     "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/tmp/A6-clean/product/src/glide_particle_sliders/cli.py\", line 265, in live_check",
+     "    raise ValueError(\"export source/native model identity or RAW selection differs\")",
+     "ValueError: export source/native model identity or RAW selection differs"
+    ]
+   },
+   "command": [
+    "/tmp/A6-clean/product/.venv/bin/python",
+    "research/goal-A6/live.py",
+    "--model",
+    "artifacts/native-model",
+    "--readout",
+    "artifacts/a6/uncertainty-readout.pt",
+    "--dataset",
+    "artifacts/a6/uncertainty.json",
+    "--cache",
+    "artifacts/a6/uncertainty-native.pt",
+    "--run",
+    "/home/mikkel/runs/A6/uncertainty-b16-s1",
+    "--strength",
+    "1.0"
+   ],
+   "concept": "uncertainty",
+   "exit_code": 0,
+   "log_sha256": "480a809f768a6fc58eb2e5486dc8f14cc9a453162f0a9a1f0be03930b49d21ed",
+   "log_tail": [
+    "{\"event\": \"native_encoded\", \"rows\": 2, \"total\": 4}",
+    "{\"event\": \"native_encoded\", \"rows\": 4, \"total\": 4}"
+   ],
+   "numeric_pass": false,
+   "seed": 1,
+   "started_at": "2026-12-01T17:04:49.762399+00:00",
+   "tag": "uncertainty-batch16-s1",
+   "v3": {
+    "maximum_probability_errors": {
+     "0.0": 1.4666541470198524e-07,
+     "0.5": 1.484439409171756e-07,
+     "1.0": 1.4618234400742836e-07
+    },
+    "model_revision": "6bda7ab91aeb36dcad6d27828a8871e548c7fc71",
+    "product_cli_exit": 1,
+    "raw_sha256": "559fd69eff8f618ce7f2657248b44e676157440f5230c84ed92bbfdb30face5f",
+    "rows": [
+     "a6-uncertainty-lens-order-0",
+     "a6-uncertainty-lens-order-1",
+     "a6-uncertainty-ice-order-0",
+     "a6-uncertainty-ice-order-1"
+    ],
+    "strength": 1.0,
+    "zero_exact": true
+   },
+   "wall_seconds": 88.09825105872005
+  }
+ ],
+ "notes": "Each outer command exited 0 after recording the stock CLI failure and verifying the backend-specific public encoder replay. Exit codes are per path.",
+ "product_commit": "a794f88de0a6978f7e2b7214d3be961ffb4db130",
+ "product_repo": "HyperGAN/glide-particle-sliders",
+ "teacher_scope": "4 held-out ordered requests for each RAW",
+ "workstream": "A6"
+}

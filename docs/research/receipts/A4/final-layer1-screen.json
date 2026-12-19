@@ -1,0 +1,495 @@
+{
+  "by_seat": {
+    "architecture": 10,
+    "collection": 33,
+    "export": 3,
+    "gate": 18,
+    "judge": 7,
+    "merge": 7,
+    "removal": 1,
+    "strength": 1,
+    "targets": 11
+  },
+  "candidates_at_revamp": 91,
+  "candidates_before": 85,
+  "changed_verdicts": {
+    "R1-281": {
+      "current": "proven",
+      "previous": "not_validated"
+    },
+    "R1-296": {
+      "current": "proven",
+      "previous": "not_validated"
+    },
+    "R1-301": {
+      "current": "partial",
+      "previous": "not_validated"
+    },
+    "R1-322": {
+      "current": "partial",
+      "previous": "not_validated"
+    },
+    "R1-326": {
+      "current": "partial",
+      "previous": "not_validated"
+    },
+    "R1-333": {
+      "current": "partial",
+      "previous": "not_validated"
+    },
+    "R1-343": {
+      "current": "proven",
+      "previous": "not_validated"
+    },
+    "R1-347": {
+      "current": "proven",
+      "previous": "not_validated"
+    },
+    "R1-351": {
+      "current": "not_reproduced",
+      "previous": "not_validated"
+    },
+    "R1-366": {
+      "current": "proven",
+      "previous": "not_validated"
+    },
+    "R1-367": {
+      "current": "not_reproduced",
+      "previous": "not_validated"
+    },
+    "R1-370": {
+      "current": "proven",
+      "previous": "not_validated"
+    },
+    "R1-372": {
+      "current": "partial",
+      "previous": "not_validated"
+    },
+    "R1-377": {
+      "current": "proven",
+      "previous": "not_validated"
+    },
+    "R1-380": {
+      "current": "proven",
+      "previous": "not_validated"
+    },
+    "R1-385": {
+      "current": "partial",
+      "previous": "not_validated"
+    },
+    "R1-401": {
+      "current": "proven",
+      "previous": "not_validated"
+    },
+    "R1-408": {
+      "current": "proven",
+      "previous": "not_validated"
+    },
+    "R2-300": {
+      "current": "proven",
+      "previous": "not_validated"
+    },
+    "R2-325": {
+      "current": "proven",
+      "previous": "not_validated"
+    },
+    "R2-328": {
+      "current": "proven",
+      "previous": "not_validated"
+    },
+    "R2-409": {
+      "current": "proven",
+      "previous": "not_validated"
+    },
+    "R5-275": {
+      "current": "proven",
+      "previous": "partial"
+    },
+    "R5-276": {
+      "current": "proven",
+      "previous": "not_validated"
+    },
+    "R5-285": {
+      "current": "proven",
+      "previous": "not_validated"
+    },
+    "R5-288": {
+      "current": "partial",
+      "previous": "not_validated"
+    },
+    "R5-302": {
+      "current": "proven",
+      "previous": "not_validated"
+    },
+    "R5-304": {
+      "current": "not_reproduced",
+      "previous": "not_validated"
+    },
+    "R5-305": {
+      "current": "proven",
+      "previous": "not_validated"
+    },
+    "R5-309": {
+      "current": "partial",
+      "previous": "not_validated"
+    },
+    "R5-313": {
+      "current": "proven",
+      "previous": "not_validated"
+    },
+    "R5-314": {
+      "current": "proven",
+      "previous": "not_validated"
+    },
+    "R5-318": {
+      "current": "partial",
+      "previous": "not_validated"
+    },
+    "R5-323": {
+      "current": "proven",
+      "previous": "not_validated"
+    },
+    "R5-331": {
+      "current": "proven",
+      "previous": "not_validated"
+    },
+    "R6-324": {
+      "current": "partial",
+      "previous": "not_validated"
+    },
+    "R6-341": {
+      "current": "partial",
+      "previous": "not_validated"
+    },
+    "R6-342": {
+      "current": "partial",
+      "previous": "not_validated"
+    },
+    "R6-348": {
+      "current": "not_reproduced",
+      "previous": "not_validated"
+    },
+    "R6-402": {
+      "current": "proven",
+      "previous": "not_validated"
+    },
+    "R6-403": {
+      "current": "proven",
+      "previous": "not_validated"
+    },
+    "R7-272": {
+      "current": "proven",
+      "previous": "not_validated"
+    },
+    "R7-283": {
+      "current": "proven",
+      "previous": "not_validated"
+    },
+    "R7-330": {
+      "current": "proven",
+      "previous": "not_validated"
+    },
+    "R7-332": {
+      "current": "proven",
+      "previous": "not_validated"
+    }
+  },
+  "frozen_integration_sha": "d3016f7450f350516cb3280ade29f8a9cb6b7627",
+  "ids_by_source": {
+    "origin/goal/R1-ledger": [
+      "R1-218",
+      "R1-281",
+      "R1-296",
+      "R1-301",
+      "R1-322",
+      "R1-326",
+      "R1-333",
+      "R1-343",
+      "R1-347",
+      "R1-351",
+      "R1-366",
+      "R1-367",
+      "R1-370",
+      "R1-372",
+      "R1-377",
+      "R1-380",
+      "R1-385",
+      "R1-401",
+      "R1-408"
+    ],
+    "origin/goal/R2-ledger": [
+      "R2-259",
+      "R2-260",
+      "R2-270",
+      "R2-271",
+      "R2-300",
+      "R2-325",
+      "R2-328",
+      "R2-409"
+    ],
+    "origin/goal/R3-ledger": [
+      "R3-280",
+      "R3-287",
+      "R3-323",
+      "R3-328",
+      "R3-400"
+    ],
+    "origin/goal/R4-ledger": [
+      "R4-376",
+      "R4-382",
+      "R4-386",
+      "R4-406"
+    ],
+    "origin/goal/R5-ledger": [
+      "R5-250",
+      "R5-275",
+      "R5-276",
+      "R5-278",
+      "R5-285",
+      "R5-288",
+      "R5-293",
+      "R5-295",
+      "R5-302",
+      "R5-304",
+      "R5-305",
+      "R5-309",
+      "R5-313",
+      "R5-314",
+      "R5-315",
+      "R5-318",
+      "R5-323",
+      "R5-331",
+      "R5-392"
+    ],
+    "origin/goal/R6-ledger": [
+      "R6-282",
+      "R6-307",
+      "R6-308",
+      "R6-311",
+      "R6-324",
+      "R6-341",
+      "R6-342",
+      "R6-348",
+      "R6-402",
+      "R6-403"
+    ],
+    "origin/goal/R7-ledger": [
+      "R7-215",
+      "R7-216",
+      "R7-221",
+      "R7-222",
+      "R7-224",
+      "R7-232",
+      "R7-234",
+      "R7-237",
+      "R7-238",
+      "R7-242",
+      "R7-243",
+      "R7-254",
+      "R7-272",
+      "R7-283",
+      "R7-330",
+      "R7-332"
+    ],
+    "origin/goal/W1-ledger": [
+      "W1-220",
+      "W1-225",
+      "W1-228",
+      "W1-229",
+      "W1-230",
+      "W1-240",
+      "W1-244",
+      "W1-245",
+      "W1-253"
+    ],
+    "origin/goal/W2-ledger": [
+      "W2-409"
+    ]
+  },
+  "kind": "derived",
+  "new_in_source_branches": {
+    "R3-323": {
+      "admissibility": "admissible",
+      "branch": "origin/goal/R3-ledger",
+      "head": "7f2e39ab76540313c3f212db68c642225d8d79fb",
+      "ledger": "docs/research/ledger/R3.jsonl",
+      "seat": "gate",
+      "variant": null,
+      "verdict": "proven"
+    },
+    "R3-328": {
+      "admissibility": "admissible",
+      "branch": "origin/goal/R3-ledger",
+      "head": "7f2e39ab76540313c3f212db68c642225d8d79fb",
+      "ledger": "docs/research/ledger/R3.jsonl",
+      "seat": "gate",
+      "variant": null,
+      "verdict": "proven"
+    },
+    "R4-376": {
+      "admissibility": "admissible",
+      "branch": "origin/goal/R4-ledger",
+      "head": "926771043062ab1604dfb71ab5f6db6bfa986b51",
+      "ledger": "docs/research/ledger/R4.jsonl",
+      "seat": "gate",
+      "variant": null,
+      "verdict": "proven"
+    },
+    "R4-382": {
+      "admissibility": "admissible",
+      "branch": "origin/goal/R4-ledger",
+      "head": "926771043062ab1604dfb71ab5f6db6bfa986b51",
+      "ledger": "docs/research/ledger/R4.jsonl",
+      "seat": "gate",
+      "variant": null,
+      "verdict": "proven"
+    },
+    "R4-386": {
+      "admissibility": "admissible",
+      "branch": "origin/goal/R4-ledger",
+      "head": "926771043062ab1604dfb71ab5f6db6bfa986b51",
+      "ledger": "docs/research/ledger/R4.jsonl",
+      "seat": "gate",
+      "variant": null,
+      "verdict": "proven"
+    },
+    "R4-406": {
+      "admissibility": "admissible",
+      "branch": "origin/goal/R4-ledger",
+      "head": "926771043062ab1604dfb71ab5f6db6bfa986b51",
+      "ledger": "docs/research/ledger/R4.jsonl",
+      "seat": "gate",
+      "variant": null,
+      "verdict": "proven"
+    }
+  },
+  "on_main": [],
+  "policy": "Source-branch results informed screening. Native speech selection used the frozen development arms, gates and original A4 score. Only applicable ledger IDs on main may support a recommendation.",
+  "removed": [],
+  "retrieved_utc": "2026-12-02T00:32:59.194073+00:00",
+  "rules": {
+    "R6": {
+      "rules": [
+        {
+          "id": "R6.rule-1",
+          "kind": "merge",
+          "native_receipts": 0,
+          "status": "solver"
+        },
+        {
+          "id": "R6.rule-2",
+          "kind": "merge",
+          "native_receipts": 0,
+          "status": "solver"
+        },
+        {
+          "id": "R6.rule-3",
+          "kind": "merge",
+          "native_receipts": 0,
+          "status": "solver"
+        },
+        {
+          "id": "R6.rule-4",
+          "kind": "merge",
+          "native_receipts": 0,
+          "status": "solver"
+        },
+        {
+          "id": "R6.rule-5",
+          "kind": "collection",
+          "native_receipts": 0,
+          "status": "toy"
+        },
+        {
+          "id": "R6.rule-6",
+          "kind": "merge",
+          "native_receipts": 0,
+          "status": "toy"
+        },
+        {
+          "id": "R6.rule-7",
+          "kind": "architecture",
+          "native_receipts": 0,
+          "status": "toy"
+        },
+        {
+          "id": "R6.rule-8",
+          "kind": "architecture",
+          "native_receipts": 0,
+          "status": "rejected"
+        }
+      ],
+      "source": "bab2002d6a3733ace269749b0f25419cd00b0795:docs/research/synthesis/R6-rules.json"
+    },
+    "R7": {
+      "rules": [
+        {
+          "id": "R7.rule-1",
+          "kind": "layer",
+          "native_receipts": 0,
+          "status": "candidate"
+        },
+        {
+          "id": "R7.rule-2",
+          "kind": "strength",
+          "native_receipts": 20,
+          "status": "rejected"
+        },
+        {
+          "id": "R7.rule-3",
+          "kind": "diagnostic",
+          "native_receipts": 0,
+          "status": "toy"
+        },
+        {
+          "id": "R7.rule-4",
+          "kind": "targets",
+          "native_receipts": 0,
+          "status": "toy"
+        },
+        {
+          "id": "R7.rule-5",
+          "kind": "routing",
+          "native_receipts": 0,
+          "status": "candidate"
+        },
+        {
+          "id": "R7.rule-6",
+          "kind": "init",
+          "native_receipts": 0,
+          "status": "candidate"
+        },
+        {
+          "id": "R7.rule-7",
+          "kind": "diagnostic",
+          "native_receipts": 0,
+          "status": "toy"
+        },
+        {
+          "id": "R7.rule-8",
+          "kind": "diagnostic",
+          "native_receipts": 0,
+          "status": "toy"
+        }
+      ],
+      "source": "5997b96d830a1401609b2d19696872483d5d3a04:docs/research/synthesis/R7-rules.json"
+    }
+  },
+  "source_heads": {
+    "origin/develop": "61878caddeb626fbe77def072051276b7b1f92a1",
+    "origin/goal/R1-ledger": "90513fadac13d8be038900fc99d72076bdeb3698",
+    "origin/goal/R2-ledger": "26fd93eaf1c8ea0037bb94252f243c91a9c9b829",
+    "origin/goal/R3-ledger": "7f2e39ab76540313c3f212db68c642225d8d79fb",
+    "origin/goal/R4-ledger": "926771043062ab1604dfb71ab5f6db6bfa986b51",
+    "origin/goal/R5-ledger": "9f67e135a7f3942b10db55a92024c391379f2872",
+    "origin/goal/R6-ledger": "bab2002d6a3733ace269749b0f25419cd00b0795",
+    "origin/goal/R7-ledger": "5997b96d830a1401609b2d19696872483d5d3a04",
+    "origin/goal/T1-ledger": "c0118e6707fb743e75cdfe7229d8aa9162f73280",
+    "origin/goal/W0-ledger": "951d19237406e07463ef7578c903f35cf0384134",
+    "origin/goal/W1-ledger": "727921f0535ccb98fef423b39ded42b1bd518e99",
+    "origin/goal/W2-ledger": "ecd972ba7108fcad3eb23407ddd28a0f0db9accc",
+    "origin/main": "4f3ffe1edac4c20fbcc8fd1fd1cf553cc869e358"
+  },
+  "source_rule_adoptions": [],
+  "workstream": "A4"
+}

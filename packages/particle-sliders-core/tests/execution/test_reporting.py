@@ -7,8 +7,10 @@ from pathlib import Path
 import subprocess
 import sys
 import time
+import tomllib
 
 import pytest
+from packaging.requirements import Requirement
 
 SCRIPT = Path(__file__).resolve().parents[2] / 'src/particle_sliders/execution/reporting.py'
 SPEC = importlib.util.spec_from_file_location('standalone_reporting', SCRIPT)
@@ -64,9 +66,20 @@ def test_checkpoint_frontier_requires_matching_full_state_bytes(tmp_path):
         reporting.checkpoint_record(path)
 
 
+def test_reporter_tracks_the_component_and_training_source():
+    root = Path(__file__).resolve().parents[2]
+    project = tomllib.loads((root / 'pyproject.toml').read_text())['project']
+    expected = 'git+https://github.com/HyperGAN/HyperGAN.git@' + reporting.HYPERGAN_COMMIT
+    for group in (project['dependencies'], project['optional-dependencies']['joint2']):
+        dependency, = [req for req in map(Requirement, group) if req.name.lower() == 'hypergan']
+        assert dependency.url == expected
+
+
 def test_runtime_pin_failure_precedes_import(tmp_path):
     with pytest.raises(ValueError, match='unsupported HyperGAN'):
         reporting.load_runtime(tmp_path, '0' * 40, reporting.HYPERGAN_SOURCE_SHA256)
+    with pytest.raises(ValueError, match='unsupported HyperGAN'):
+        reporting.load_runtime(tmp_path, reporting.HYPERGAN_COMMIT, '0' * 64)
 
 
 @pytest.fixture

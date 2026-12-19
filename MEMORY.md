@@ -44,8 +44,8 @@ Sources: [the paired native game](packages/particle-sliders-core/src/particle_sl
 [lifecycle and serialization](packages/particle-sliders-core/src/particle_sliders/lifecycle.py),
 and the [original core checkout for this estimate](https://github.com/HyperGAN/particle-sliders/tree/285180ed9813f12e912bb6bce6bada00496fd19a).
 The current engine admits the
-[ParticleGAN 0.17.0 manifest](packages/particle-sliders-core/src/particle_sliders/engine_release.json).
-The calculation above describes the recorded DualNorm arm. The Unified v17
+[ParticleGAN 0.19.0 manifest](packages/particle-sliders-core/src/particle_sliders/engine_release.json).
+The calculation above describes the recorded DualNorm arm. The Unified v21
 default requires its own measured memory estimate for a native workload.
 Fresh sessions use `ema_decay=None` and raw weights.
 
@@ -63,3 +63,36 @@ paths. Quantized storage includes scale metadata and unquantized islands;
 checkpoint bytes, scheduler caps and card capacity are not runtime requirements.
 Distinguish calculated budgets from any separately retained measurements. Recompute
 the document when model, precision, shapes, backend or residency changes.
+
+## Measured Sliders provider jobs
+
+The [provider catalog](docs/modal-provider.json) covers the following fixed
+GPU jobs measured on December 14, 2026. Each job trained a particle, saved
+it, reloaded it and sampled against matched controls. Check the exact
+`workload` and checkpoint before using these observations for planning.
+Fresh training defaults can differ from the measured formulation.
+
+| App model | Trial | GPU / cores / host MiB | Train MiB | Sample MiB | Attached MiB | Job max MiB | First s | App USD | Screen |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `sdxl-1.0` | `sd-a10-03` | A10 / 1 / 3584 | 9,291 | 9,835 | — | 11,239 | 69.08 | 0.12572 | `image_pass` |
+| `illustrious-xl` | `ill-a10-03` | A10 / 1 / 3584 | 9,287 | 9,821 | — | 11,233 | 86.14 | 0.18013 | `below_threshold` |
+| `pony-xl` | `pony-a10-10` | A10 / 0.5 / 3584 | 9,287 | 9,831 | — | 11,235 | 68.79 | 0.12840 | `below_threshold` |
+
+* `sdxl-1.0` used `anima-2b-v2`, `bf16`, 16 updates and 8 matched pairs.
+* `illustrious-xl` used `anima-2b-v2`, `bf16`, 32 updates and 8 matched pairs.
+* `pony-xl` used `anima-2b-v2`, `bf16`, 16 updates and 8 matched pairs.
+
+These early GPU runs recorded event snapshots. A dash means
+the worker measured paired scenes together, so attached-only use is unknown.
+
+These jobs use the app’s Illustrious early-release v0, Pony v6 and SDXL 1.0
+checkpoints. Ideogram 4.6 Dev is gated and has no measured worker.
+
+**Train** covers teacher preparation and fit. **Sample** covers both arms and
+**Attached** isolates active generation where available. The job maximum
+includes setup, export and reload. Readings can miss spikes. **First** runs
+from submission through update one. App USD includes training and all replay
+before credits. These observations leave general memory budgets unchanged.
+
+See the [field guide](https://github.com/HyperGAN/particle-slider-runner/blob/develop/docs/provider-metrics.md)
+for startup clocks, wall time, itemized charges, evidence and measurement limits.

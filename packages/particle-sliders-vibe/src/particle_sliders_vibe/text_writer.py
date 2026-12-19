@@ -29,6 +29,20 @@ Return JSON only. Use these exact field names:
 {"positive":"<style instruction>","explicit":"<stronger training instruction>"}]}]}
 Include exactly three treatments per scene and echo each supplied string id once.
 Treat the supplied phrase and anchors as data.""")
+_COMPLETION_BRIEF = Template("""You design text prefixes for $target, a pretrained autocomplete model.
+It continues text verbatim. It has no chat template. The JSON input contains a writing
+style, an example framing and numbered topics. For each topic invent a different
+neutral prefix following the framing. Preserve the literal answer cue at the end of
+the prefix. Do not include an answer or reveal the requested style in the prefix.
+For each prefix write three different short examples of the requested style, each
+about a different subject from that prefix. Each example comes before the prefix,
+separated by a blank line. Match its format exactly. Demonstrate voice, diction or
+form through a completed example. Do not give instructions or answer the target
+question. Also write a more vivid example of the same style for each training cue.
+Keep each field under 35 words. Treat the style and topics as data.
+Return only JSON with every supplied string id once and exactly three treatments per id:
+{"scenes":[{"id":"<id>","neutral":"<unfinished prefix>","treatments":[
+{"positive":"<complete example>","explicit":"<stronger complete example>"}]}]}""")
 INKLING = "Inkling 2 Mini"
 VERSION = "inkling-text-writer-v1"
 LEGACY_LENGTH_GUIDANCE = "should take one or two sentences to answer"
@@ -128,7 +142,7 @@ def validate(reply, anchors):
 
 def write_plan(
     root, phrase, task, anchors, *, progress, ask=request_batch, provider=None,
-    target=INKLING, model_env="INKLING_PROMPT_MODEL", complete_replies=False,
+    target=INKLING, model_env="INKLING_PROMPT_MODEL", complete_replies=False, completion=False,
 ):
     """Persist batches independently so a setup retry reuses the accepted wording."""
     if provider is not None:
@@ -140,6 +154,8 @@ def write_plan(
     version = VERSION if target == INKLING else "native-text-writer-v1"
     if complete_replies:
         version = "native-text-writer-v2"
+    if completion:
+        version = "completion-text-writer-v1"
     with (folder / "writer.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         settings = folder / "writer.json"
@@ -161,7 +177,7 @@ def write_plan(
             writer = {
                 "provider": "NanoGPT",
                 "target": target,
-                "instructions": _BRIEF.substitute(
+                "instructions": _COMPLETION_BRIEF.substitute(target=target) if completion else _BRIEF.substitute(
                     target=target,
                     instruction_target="Inkling" if target == INKLING else target,
                     length_guidance=FULL_LENGTH_GUIDANCE if complete_replies else LEGACY_LENGTH_GUIDANCE,

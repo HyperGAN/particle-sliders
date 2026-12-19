@@ -1,0 +1,1016 @@
+{
+  "workstream": "R3",
+  "pr": 320,
+  "kind": "main",
+  "command": "cd /tmp/ps411-R3/aux-check && nice -n 10 env CUDA_VISIBLE_DEVICES= OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 timeout 120 /tmp/ps411-R3/py-main/bin/python research/toys/R3/audit_admission.py /tmp/ps411-R3/main",
+  "repo_sha": "8e55bd2c1bbe995e8a88e310051552e2c3ce87f0",
+  "pr_head_sha": "376f21e1bad4942f45ba69fe8d96b54c29f209a7",
+  "test_file": "research/toys/R3/audit_admission.py",
+  "env": {
+    "python": "3.14.4",
+    "particlegan": "0.12.0",
+    "torch": "2.15.0",
+    "device": "cpu",
+    "host": "pop-os"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "started_at": "2026-12-01T15:32:35+00:00",
+  "wall_seconds": 1.1905,
+  "exit_code": 0,
+  "junit": null,
+  "log_sha256": "94241ecf6cd0589adcec0c73a1f2bf7a442cfe6bf0c433632809e54e065c1a6c",
+  "metrics": [
+    {
+      "minimum": 0.35,
+      "pool": "mixed",
+      "runs": [
+        {
+          "admitted": 2,
+          "bad": 2,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.35,
+          "good": 2,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 0
+        },
+        {
+          "admitted": 2,
+          "bad": 2,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.35,
+          "good": 2,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 1
+        },
+        {
+          "admitted": 2,
+          "bad": 2,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.35,
+          "good": 2,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 2
+        },
+        {
+          "admitted": 2,
+          "bad": 2,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.35,
+          "good": 2,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 3
+        },
+        {
+          "admitted": 2,
+          "bad": 2,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.35,
+          "good": 2,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 4
+        }
+      ],
+      "size": 4
+    },
+    {
+      "minimum": 0.35,
+      "pool": "hard",
+      "runs": [
+        {
+          "admitted": 2,
+          "bad": 2,
+          "bad_admitted": 2,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 4,
+              "current": 30,
+              "previous": 35
+            }
+          ],
+          "final_minimum": 0.3,
+          "good": 2,
+          "good_refused": 2,
+          "good_refused_share": 1.0,
+          "seed": 0
+        },
+        {
+          "admitted": 2,
+          "bad": 2,
+          "bad_admitted": 2,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 4,
+              "current": 30,
+              "previous": 35
+            }
+          ],
+          "final_minimum": 0.3,
+          "good": 2,
+          "good_refused": 2,
+          "good_refused_share": 1.0,
+          "seed": 1
+        },
+        {
+          "admitted": 2,
+          "bad": 2,
+          "bad_admitted": 2,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 4,
+              "current": 30,
+              "previous": 35
+            }
+          ],
+          "final_minimum": 0.3,
+          "good": 2,
+          "good_refused": 2,
+          "good_refused_share": 1.0,
+          "seed": 2
+        },
+        {
+          "admitted": 2,
+          "bad": 2,
+          "bad_admitted": 2,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 4,
+              "current": 30,
+              "previous": 35
+            }
+          ],
+          "final_minimum": 0.3,
+          "good": 2,
+          "good_refused": 2,
+          "good_refused_share": 1.0,
+          "seed": 3
+        },
+        {
+          "admitted": 2,
+          "bad": 2,
+          "bad_admitted": 2,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 4,
+              "current": 30,
+              "previous": 35
+            }
+          ],
+          "final_minimum": 0.3,
+          "good": 2,
+          "good_refused": 2,
+          "good_refused_share": 1.0,
+          "seed": 4
+        }
+      ],
+      "size": 4
+    },
+    {
+      "minimum": 0.35,
+      "pool": "mixed",
+      "runs": [
+        {
+          "admitted": 4,
+          "bad": 4,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.35,
+          "good": 4,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 0
+        },
+        {
+          "admitted": 4,
+          "bad": 4,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.35,
+          "good": 4,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 1
+        },
+        {
+          "admitted": 4,
+          "bad": 4,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.35,
+          "good": 4,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 2
+        },
+        {
+          "admitted": 4,
+          "bad": 4,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.35,
+          "good": 4,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 3
+        },
+        {
+          "admitted": 4,
+          "bad": 4,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.35,
+          "good": 4,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 4
+        }
+      ],
+      "size": 8
+    },
+    {
+      "minimum": 0.35,
+      "pool": "hard",
+      "runs": [
+        {
+          "admitted": 4,
+          "bad": 4,
+          "bad_admitted": 4,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 8,
+              "current": 30,
+              "previous": 35
+            }
+          ],
+          "final_minimum": 0.3,
+          "good": 4,
+          "good_refused": 4,
+          "good_refused_share": 1.0,
+          "seed": 0
+        },
+        {
+          "admitted": 4,
+          "bad": 4,
+          "bad_admitted": 4,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 8,
+              "current": 30,
+              "previous": 35
+            }
+          ],
+          "final_minimum": 0.3,
+          "good": 4,
+          "good_refused": 4,
+          "good_refused_share": 1.0,
+          "seed": 1
+        },
+        {
+          "admitted": 4,
+          "bad": 4,
+          "bad_admitted": 4,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 8,
+              "current": 30,
+              "previous": 35
+            }
+          ],
+          "final_minimum": 0.3,
+          "good": 4,
+          "good_refused": 4,
+          "good_refused_share": 1.0,
+          "seed": 2
+        },
+        {
+          "admitted": 4,
+          "bad": 4,
+          "bad_admitted": 4,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 8,
+              "current": 30,
+              "previous": 35
+            }
+          ],
+          "final_minimum": 0.3,
+          "good": 4,
+          "good_refused": 4,
+          "good_refused_share": 1.0,
+          "seed": 3
+        },
+        {
+          "admitted": 4,
+          "bad": 4,
+          "bad_admitted": 4,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 8,
+              "current": 30,
+              "previous": 35
+            }
+          ],
+          "final_minimum": 0.3,
+          "good": 4,
+          "good_refused": 4,
+          "good_refused_share": 1.0,
+          "seed": 4
+        }
+      ],
+      "size": 8
+    },
+    {
+      "minimum": 0.35,
+      "pool": "mixed",
+      "runs": [
+        {
+          "admitted": 8,
+          "bad": 8,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.35,
+          "good": 8,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 0
+        },
+        {
+          "admitted": 8,
+          "bad": 8,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.35,
+          "good": 8,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 1
+        },
+        {
+          "admitted": 8,
+          "bad": 8,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.35,
+          "good": 8,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 2
+        },
+        {
+          "admitted": 8,
+          "bad": 8,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.35,
+          "good": 8,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 3
+        },
+        {
+          "admitted": 8,
+          "bad": 8,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.35,
+          "good": 8,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 4
+        }
+      ],
+      "size": 16
+    },
+    {
+      "minimum": 0.35,
+      "pool": "hard",
+      "runs": [
+        {
+          "admitted": 8,
+          "bad": 8,
+          "bad_admitted": 8,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 16,
+              "current": 30,
+              "previous": 35
+            }
+          ],
+          "final_minimum": 0.3,
+          "good": 8,
+          "good_refused": 8,
+          "good_refused_share": 1.0,
+          "seed": 0
+        },
+        {
+          "admitted": 8,
+          "bad": 8,
+          "bad_admitted": 8,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 16,
+              "current": 30,
+              "previous": 35
+            }
+          ],
+          "final_minimum": 0.3,
+          "good": 8,
+          "good_refused": 8,
+          "good_refused_share": 1.0,
+          "seed": 1
+        },
+        {
+          "admitted": 8,
+          "bad": 8,
+          "bad_admitted": 8,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 16,
+              "current": 30,
+              "previous": 35
+            }
+          ],
+          "final_minimum": 0.3,
+          "good": 8,
+          "good_refused": 8,
+          "good_refused_share": 1.0,
+          "seed": 2
+        },
+        {
+          "admitted": 8,
+          "bad": 8,
+          "bad_admitted": 8,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 16,
+              "current": 30,
+              "previous": 35
+            }
+          ],
+          "final_minimum": 0.3,
+          "good": 8,
+          "good_refused": 8,
+          "good_refused_share": 1.0,
+          "seed": 3
+        },
+        {
+          "admitted": 8,
+          "bad": 8,
+          "bad_admitted": 8,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 16,
+              "current": 30,
+              "previous": 35
+            }
+          ],
+          "final_minimum": 0.3,
+          "good": 8,
+          "good_refused": 8,
+          "good_refused_share": 1.0,
+          "seed": 4
+        }
+      ],
+      "size": 16
+    },
+    {
+      "minimum": 0.65,
+      "pool": "mixed",
+      "runs": [
+        {
+          "admitted": 2,
+          "bad": 2,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.65,
+          "good": 2,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 0
+        },
+        {
+          "admitted": 2,
+          "bad": 2,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.65,
+          "good": 2,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 1
+        },
+        {
+          "admitted": 2,
+          "bad": 2,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.65,
+          "good": 2,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 2
+        },
+        {
+          "admitted": 2,
+          "bad": 2,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.65,
+          "good": 2,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 3
+        },
+        {
+          "admitted": 2,
+          "bad": 2,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.65,
+          "good": 2,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 4
+        }
+      ],
+      "size": 4
+    },
+    {
+      "minimum": 0.65,
+      "pool": "hard",
+      "runs": [
+        {
+          "admitted": 2,
+          "bad": 2,
+          "bad_admitted": 2,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 4,
+              "current": 60,
+              "previous": 65
+            }
+          ],
+          "final_minimum": 0.6,
+          "good": 2,
+          "good_refused": 2,
+          "good_refused_share": 1.0,
+          "seed": 0
+        },
+        {
+          "admitted": 2,
+          "bad": 2,
+          "bad_admitted": 2,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 4,
+              "current": 60,
+              "previous": 65
+            }
+          ],
+          "final_minimum": 0.6,
+          "good": 2,
+          "good_refused": 2,
+          "good_refused_share": 1.0,
+          "seed": 1
+        },
+        {
+          "admitted": 2,
+          "bad": 2,
+          "bad_admitted": 2,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 4,
+              "current": 60,
+              "previous": 65
+            }
+          ],
+          "final_minimum": 0.6,
+          "good": 2,
+          "good_refused": 2,
+          "good_refused_share": 1.0,
+          "seed": 2
+        },
+        {
+          "admitted": 2,
+          "bad": 2,
+          "bad_admitted": 2,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 4,
+              "current": 60,
+              "previous": 65
+            }
+          ],
+          "final_minimum": 0.6,
+          "good": 2,
+          "good_refused": 2,
+          "good_refused_share": 1.0,
+          "seed": 3
+        },
+        {
+          "admitted": 2,
+          "bad": 2,
+          "bad_admitted": 2,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 4,
+              "current": 60,
+              "previous": 65
+            }
+          ],
+          "final_minimum": 0.6,
+          "good": 2,
+          "good_refused": 2,
+          "good_refused_share": 1.0,
+          "seed": 4
+        }
+      ],
+      "size": 4
+    },
+    {
+      "minimum": 0.65,
+      "pool": "mixed",
+      "runs": [
+        {
+          "admitted": 4,
+          "bad": 4,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.65,
+          "good": 4,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 0
+        },
+        {
+          "admitted": 4,
+          "bad": 4,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.65,
+          "good": 4,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 1
+        },
+        {
+          "admitted": 4,
+          "bad": 4,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.65,
+          "good": 4,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 2
+        },
+        {
+          "admitted": 4,
+          "bad": 4,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.65,
+          "good": 4,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 3
+        },
+        {
+          "admitted": 4,
+          "bad": 4,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.65,
+          "good": 4,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 4
+        }
+      ],
+      "size": 8
+    },
+    {
+      "minimum": 0.65,
+      "pool": "hard",
+      "runs": [
+        {
+          "admitted": 4,
+          "bad": 4,
+          "bad_admitted": 4,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 8,
+              "current": 60,
+              "previous": 65
+            }
+          ],
+          "final_minimum": 0.6,
+          "good": 4,
+          "good_refused": 4,
+          "good_refused_share": 1.0,
+          "seed": 0
+        },
+        {
+          "admitted": 4,
+          "bad": 4,
+          "bad_admitted": 4,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 8,
+              "current": 60,
+              "previous": 65
+            }
+          ],
+          "final_minimum": 0.6,
+          "good": 4,
+          "good_refused": 4,
+          "good_refused_share": 1.0,
+          "seed": 1
+        },
+        {
+          "admitted": 4,
+          "bad": 4,
+          "bad_admitted": 4,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 8,
+              "current": 60,
+              "previous": 65
+            }
+          ],
+          "final_minimum": 0.6,
+          "good": 4,
+          "good_refused": 4,
+          "good_refused_share": 1.0,
+          "seed": 2
+        },
+        {
+          "admitted": 4,
+          "bad": 4,
+          "bad_admitted": 4,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 8,
+              "current": 60,
+              "previous": 65
+            }
+          ],
+          "final_minimum": 0.6,
+          "good": 4,
+          "good_refused": 4,
+          "good_refused_share": 1.0,
+          "seed": 3
+        },
+        {
+          "admitted": 4,
+          "bad": 4,
+          "bad_admitted": 4,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 8,
+              "current": 60,
+              "previous": 65
+            }
+          ],
+          "final_minimum": 0.6,
+          "good": 4,
+          "good_refused": 4,
+          "good_refused_share": 1.0,
+          "seed": 4
+        }
+      ],
+      "size": 8
+    },
+    {
+      "minimum": 0.65,
+      "pool": "mixed",
+      "runs": [
+        {
+          "admitted": 8,
+          "bad": 8,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.65,
+          "good": 8,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 0
+        },
+        {
+          "admitted": 8,
+          "bad": 8,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.65,
+          "good": 8,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 1
+        },
+        {
+          "admitted": 8,
+          "bad": 8,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.65,
+          "good": 8,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 2
+        },
+        {
+          "admitted": 8,
+          "bad": 8,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.65,
+          "good": 8,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 3
+        },
+        {
+          "admitted": 8,
+          "bad": 8,
+          "bad_admitted": 0,
+          "bad_share": 0.0,
+          "changes": [],
+          "final_minimum": 0.65,
+          "good": 8,
+          "good_refused": 0,
+          "good_refused_share": 0.0,
+          "seed": 4
+        }
+      ],
+      "size": 16
+    },
+    {
+      "minimum": 0.65,
+      "pool": "hard",
+      "runs": [
+        {
+          "admitted": 8,
+          "bad": 8,
+          "bad_admitted": 8,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 16,
+              "current": 60,
+              "previous": 65
+            }
+          ],
+          "final_minimum": 0.6,
+          "good": 8,
+          "good_refused": 8,
+          "good_refused_share": 1.0,
+          "seed": 0
+        },
+        {
+          "admitted": 8,
+          "bad": 8,
+          "bad_admitted": 8,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 16,
+              "current": 60,
+              "previous": 65
+            }
+          ],
+          "final_minimum": 0.6,
+          "good": 8,
+          "good_refused": 8,
+          "good_refused_share": 1.0,
+          "seed": 1
+        },
+        {
+          "admitted": 8,
+          "bad": 8,
+          "bad_admitted": 8,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 16,
+              "current": 60,
+              "previous": 65
+            }
+          ],
+          "final_minimum": 0.6,
+          "good": 8,
+          "good_refused": 8,
+          "good_refused_share": 1.0,
+          "seed": 2
+        },
+        {
+          "admitted": 8,
+          "bad": 8,
+          "bad_admitted": 8,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 16,
+              "current": 60,
+              "previous": 65
+            }
+          ],
+          "final_minimum": 0.6,
+          "good": 8,
+          "good_refused": 8,
+          "good_refused_share": 1.0,
+          "seed": 3
+        },
+        {
+          "admitted": 8,
+          "bad": 8,
+          "bad_admitted": 8,
+          "bad_share": 1.0,
+          "changes": [
+            {
+              "after": 16,
+              "current": 60,
+              "previous": 65
+            }
+          ],
+          "final_minimum": 0.6,
+          "good": 8,
+          "good_refused": 8,
+          "good_refused_share": 1.0,
+          "seed": 4
+        }
+      ],
+      "size": 16
+    }
+  ],
+  "log_tail": "[JSON result retained under metrics]",
+  "audited_main_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74"
+}

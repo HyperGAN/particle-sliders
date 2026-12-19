@@ -1,0 +1,119 @@
+{
+  "workstream": "A3",
+  "kind": "native",
+  "pr": null,
+  "pr_head_sha": null,
+  "test_file": null,
+  "junit": null,
+  "arm": "s0-music3-brightness-baseline",
+  "repo_sha": "b1d7c11d8eddf77af689f4b63889a14ae7057145",
+  "product_repo": "HyperGAN/music3-particle-sliders",
+  "product_commit": "c6b57616186cc4f9d324f264cd6ac79e482d86d6",
+  "reader_commit": "31372094514373bf7e24477c6cf082b0c5b6a31d",
+  "core_commit": "ec1161f5d74481be3540cb0dfa63d0e8f8b54e90",
+  "particlegan": "0.11.1",
+  "seeds": [
+    1
+  ],
+  "training_seeds": [],
+  "teacher_cache_sha256": "36f478906ec52332e9a8e9ad42ff5bf2210fc2345234711ca0d607dddd26d879",
+  "raw_sha256": null,
+  "score": {
+    "name": "brightness ON minus OFF",
+    "per_seed": [],
+    "off": [],
+    "on": []
+  },
+  "gpus": [
+    0
+  ],
+  "env": {
+    "native": "Python 3.12, torch 2.9.1+cu128",
+    "device": "physical GPU0"
+  },
+  "command": "run_arm.py --stage collect --concept brightness --seed 1 with the frozen native model and registered training-only captions.",
+  "started_at": "2026-12-01T18:50:45.550445+00:00",
+  "wall_seconds": 218.318,
+  "exit_code": 0,
+  "log_sha256": "bb31146b169d30290a4dbd61ca39cfcf6b6da33d7162047ac21cb195b88d8a6e",
+  "log_tail": [
+    "Loading weights:  55%|\u2588\u2588\u2588\u2588\u2588\u258c    | 221/399 [00:00<00:00, 2176.24it/s]",
+    "Loading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 399/399 [00:00<00:00, 2905.33it/s]",
+    "Modular Diffusers is currently an experimental feature under active development. The API is subject to breaking changes in future releases."
+  ],
+  "resource_observation": {
+    "started_at": "2026-12-01T18:50:45.550445+00:00",
+    "stage": "model",
+    "gpu": 0,
+    "peak_sampled_owned_RSS_GiB": 5.5000457763671875,
+    "peak_sampled_owned_GPU_GiB": 16.541015625,
+    "samples": 206,
+    "exit_code": 0,
+    "wall_seconds": 218.318,
+    "ended_at": "2026-12-01T18:54:23.868902+00:00"
+  },
+  "metrics": {
+    "ema_decay": null,
+    "frozen_base_sha256": "5fba6c1b57ef25e7c16116d2635b5a159ed1bc3b73f883160d879b56b888bac3",
+    "source_model_manifest_sha256": "6f08547501d9d38294c91131d22b162fc5d04c683dd258d3b408522558ced7f2",
+    "cache_bytes": 109785,
+    "rows": [
+      {
+        "index": 0,
+        "whole_teacher_sha256": "ce802ef5aff077c1266b359b603daf758e68e33bd13f254596565d79a621fbf8",
+        "tensors": {
+          "neutral": {
+            "shape": [
+              1,
+              4096
+            ],
+            "dtype": "torch.float32",
+            "tensor_sha256": "170dad8a12a2536a380df982b5dda2b967f1696e700ae3f9d6cf145738f60208"
+          },
+          "target": {
+            "shape": [
+              1,
+              4096
+            ],
+            "dtype": "torch.float32",
+            "tensor_sha256": "72270294abc5ee0204953312795211837306946c9b2c721cacbeff563690d3b1"
+          }
+        },
+        "neutral_tokens": 34,
+        "positive_tokens": 34,
+        "causal_history": 0
+      },
+      {
+        "index": 1,
+        "whole_teacher_sha256": "d133fd5173d354412255766f85e941029837d845374ec359ba594b7f0d8ceb66",
+        "tensors": {
+          "neutral": {
+            "shape": [
+              1,
+              4096
+            ],
+            "dtype": "torch.float32",
+            "tensor_sha256": "9a6a8c34e2edbf774b474c222b791bbe1fb7b506ed512ec3ac02b6b24d33abb7"
+          },
+          "target": {
+            "shape": [
+              1,
+              4096
+            ],
+            "dtype": "torch.float32",
+            "tensor_sha256": "9eaa6fa06a4e26d08f0bb122034e38a41c29cb894ead940d9e09d95a667f42d9"
+          }
+        },
+        "neutral_tokens": 34,
+        "positive_tokens": 34,
+        "causal_history": 0
+      }
+    ],
+    "frozen_training_caption_file": "9299854d45d43f1659e51f10d74a6a5b08e793decf21611b2717fea7644e3aa7",
+    "collector_sha256": "7a82c412ba9857e23c5dd09d1c9c5ccf03688e3e6831f0a0cef27ad9f4ff754d",
+    "verified_config_sha256": "05e68e380d637dfc6332f8e63b99225f6d192b8a7e94bb4ebdc3336d65a1385e",
+    "strict_cache_reader": true,
+    "completed_training_updates": 0
+  },
+  "notes": "Fresh native brightness teacher responses from training-only captions, independently verified against the sealed cache. Evaluation captions remain separate."
+}

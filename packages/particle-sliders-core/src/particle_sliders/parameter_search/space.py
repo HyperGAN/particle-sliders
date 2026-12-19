@@ -4,12 +4,76 @@ import random
 
 from .metric import digest
 
+BOUNDARY_MODES = ('strict', 'upstream_settlement')
+
+UPSTREAM_LOCKED_EXACT = frozenset({
+    'ema',
+    'ema_decay',
+    'b_cap',
+    'adversarial_loss',
+    'loss',
+    'loss_type',
+    'critic_formulation',
+    'optimizer',
+    'optimizer_class',
+    'optimizer_cls',
+    'optimizer_family',
+    'regularizer',
+    'gradient_penalty',
+    'grad_penalty',
+    'penalty',
+    'penalty_type',
+})
+
+UPSTREAM_LOCKED_PREFIXES = (
+    'regularizer.',
+    'particlegan.regularizer.',
+    'particlegan.ema',
+    'ema_decay.',
+    'adversarial_loss.',
+    'loss.',
+    'b_cap.',
+    'gradient_penalty.',
+    'grad_penalty.',
+    'penalty.',
+    'optimizer.',
+)
+
+
+def is_upstream_locked_field(name, role=None):
+    """Return True when ``name`` (or ``role``) belongs to UPSTREAM_LOCKED."""
+    if role == 'regularizer':
+        return True
+    if not isinstance(name, str):
+        return False
+    lowered = name.strip().lower()
+    if lowered in UPSTREAM_LOCKED_EXACT or lowered.startswith(UPSTREAM_LOCKED_PREFIXES):
+        return True
+    if '.regularizer.' in lowered:
+        return True
+    return lowered.endswith(('.ema_decay', '.b_cap', '.adversarial_loss',
+                             '.optimizer_class', '.optimizer_family'))
+
 
 class Space:
-    def __init__(self, capabilities, fixed, search):
+    def __init__(self, capabilities, fixed, search, *, boundary_mode='strict'):
+        if boundary_mode not in BOUNDARY_MODES:
+            raise ValueError(f'boundary_mode must be one of {BOUNDARY_MODES!r}, got {boundary_mode!r}')
+        self.boundary_mode = boundary_mode
         self.parameters = {p.name: p for p in capabilities.parameters}
         if set(fixed) & set(search) or set(fixed) | set(search) != set(self.parameters):
             raise ValueError('bind every active capability exactly once; unknown/no-op/ambiguous knobs are rejected')
+        if boundary_mode == 'strict':
+            locked = sorted(
+                name for name in search
+                if is_upstream_locked_field(name, getattr(self.parameters.get(name), 'role', None))
+            )
+            if locked:
+                raise ValueError(
+                    'UPSTREAM_LOCKED formulation boundary forbids searching locked upstream keys: '
+                    + ', '.join(locked)
+                    + '; keep them fixed or opt into boundary_mode="upstream_settlement"'
+                )
         self.fixed, self.search = dict(fixed), dict(search)
         self.initial = dict(fixed)
         for name, value in fixed.items():

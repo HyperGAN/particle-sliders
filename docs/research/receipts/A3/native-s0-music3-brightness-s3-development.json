@@ -1,0 +1,1186 @@
+{
+  "workstream": "A3",
+  "pr": null,
+  "pr_head_sha": null,
+  "test_file": null,
+  "junit": null,
+  "kind": "native",
+  "repo_sha": "5ff77ad8903489f01bf933490bbb77e77e740373",
+  "product_repo": "HyperGAN/music3-particle-sliders",
+  "product_commit": "c6b57616186cc4f9d324f264cd6ac79e482d86d6",
+  "reader_commit": "31372094514373bf7e24477c6cf082b0c5b6a31d",
+  "core_commit": "ec1161f5d74481be3540cb0dfa63d0e8f8b54e90",
+  "particlegan": "0.11.1",
+  "arm": "s0-music3-brightness-baseline",
+  "seeds": [
+    3
+  ],
+  "training_seeds": [
+    3
+  ],
+  "teacher_cache_sha256": "36f478906ec52332e9a8e9ad42ff5bf2210fc2345234711ca0d607dddd26d879",
+  "raw_sha256": "076e49534c84eb0d2d2ef40abee62fc15c1bd00eecf0e189beeabacbc0299a1c",
+  "source_model_manifest_sha256": "6f08547501d9d38294c91131d22b162fc5d04c683dd258d3b408522558ced7f2",
+  "stage": "development",
+  "completed_steps": 32,
+  "ema_decay": null,
+  "case_count": 8,
+  "registered_count": 8,
+  "strength_schedule": {
+    "kind": "constant",
+    "strength": 1.0,
+    "off": 0.0
+  },
+  "score": {
+    "name": "brightness ON minus OFF",
+    "off": [
+      0.03683385423778673
+    ],
+    "on": [
+      0.0314444741907771
+    ],
+    "per_seed": [
+      -0.00538938004700962
+    ]
+  },
+  "eligible_cases": [],
+  "metrics": {
+    "brightness-dev-1": {
+      "case": {
+        "id": "brightness-dev-1",
+        "split": "development",
+        "concept": "brightness",
+        "caption": "An indie rock trio with bass and two singers.",
+        "reference_caption": "An indie rock trio with bass and two singers, with a distinctly bright whole-mix treble balance.",
+        "lyrics": "A tiny wheel rolls up the hill",
+        "render_seed": 27111,
+        "seconds": 10
+      },
+      "raw_sha256": "076e49534c84eb0d2d2ef40abee62fc15c1bd00eecf0e189beeabacbc0299a1c",
+      "on_strength": 1.0,
+      "schedule": "constant",
+      "step_trace": null,
+      "off": 0.006139782113165752,
+      "on": 0.0015087645144297905,
+      "proxy_delta": -0.004631017598735961,
+      "lm_score": "FAIL",
+      "lm_file_sha256": "3218601588db2395e6179be3b1dbb8565d952f43cd07259fdf1361692fe8fefb",
+      "scorer_sha256": "57b4741162e4415e2ef46a2fd23238c198a668258391cf21885026d36920fc13",
+      "waveform_off_exact": true,
+      "clip_sha256": {
+        "zero": "708c2c43d11f687bc452ce65e4968c8eaa1d85ad6ba0a03f72190c42824f6d67",
+        "on": "29862cace5c0c06096ad822c7fc3acfd0a5f6e9440f961adde226b313339ddc7",
+        "detached": "708c2c43d11f687bc452ce65e4968c8eaa1d85ad6ba0a03f72190c42824f6d67",
+        "reference": "6b45effed8888e00b12f0665413fdc7f998f55709531c1e105e35f8e466ecb05"
+      },
+      "audio": {
+        "zero": {
+          "frames": 423424,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.601451247165533
+        },
+        "on": {
+          "frames": 255488,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 5.793378684807256
+        },
+        "reference": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "detached": {
+          "frames": 423424,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.601451247165533
+        }
+      },
+      "mp3_sha256": {
+        "zero": "bee6d0e59591f278998f77ffb7d2d32813301694ff67f432ff8496f12bb0adca",
+        "on": "5f26b4924dc7969013b6bb9a32c0547cbce066a1f428b79b10280ac8a4ceed56",
+        "reference": "de1148b049047473368e985da4460a782a61a5e90909b939502ac849b3177b14",
+        "detached": "bee6d0e59591f278998f77ffb7d2d32813301694ff67f432ff8496f12bb0adca"
+      },
+      "mp3_off_exact": true,
+      "failed_lm_gates": [
+        "U4_same_song"
+      ],
+      "lm_warnings": [],
+      "off_lyric_recall": 0.0,
+      "on_lyric_recall": 0.7143,
+      "reference_lyric_recall": 0.7143,
+      "same_song_distance": 0.11408454551351532,
+      "same_song_limit": 0.07719947238205403
+    },
+    "brightness-dev-2": {
+      "case": {
+        "id": "brightness-dev-2",
+        "split": "development",
+        "concept": "brightness",
+        "caption": "Muted dance groove with synth, kick and sung lead.",
+        "reference_caption": "Muted dance groove with synth, kick and sung lead, with a distinctly bright whole-mix treble balance.",
+        "lyrics": "We raise the roof before the rain",
+        "render_seed": 27111,
+        "seconds": 10
+      },
+      "raw_sha256": "076e49534c84eb0d2d2ef40abee62fc15c1bd00eecf0e189beeabacbc0299a1c",
+      "on_strength": 1.0,
+      "schedule": "constant",
+      "step_trace": null,
+      "off": 0.033700091184110145,
+      "on": 0.0927917162395621,
+      "proxy_delta": 0.05909162505545196,
+      "lm_score": "FAIL",
+      "lm_file_sha256": "1f0ca181584ce7139c3d4023b31cfaffa1c02a7ba13b39da6ee4e2612ef79d89",
+      "scorer_sha256": "57b4741162e4415e2ef46a2fd23238c198a668258391cf21885026d36920fc13",
+      "waveform_off_exact": true,
+      "clip_sha256": {
+        "zero": "a2c620e582b5e703f5618ae6c8b8116b90885d918d96436ac6c39dc5cf43dacc",
+        "on": "d2e484f758ad593f027d7f6760c95c88a19b2eb98615ae91d80979c9e341d45a",
+        "detached": "a2c620e582b5e703f5618ae6c8b8116b90885d918d96436ac6c39dc5cf43dacc",
+        "reference": "898fe26840407c58c37aa198658e4a329e1c148e4cd8f9ee7d7f564da9587a6f"
+      },
+      "audio": {
+        "zero": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "on": {
+          "frames": 352768,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 7.999274376417233
+        },
+        "reference": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "detached": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        }
+      },
+      "mp3_sha256": {
+        "zero": "48c10f77b3f0cdb88a37579d89b5ebad50ed451c1f4e4202e30a8db819921a3a",
+        "on": "cc3ddbeec605fa580c5f1b310376a0b862531f69c18627d26e7871655280f88d",
+        "reference": "837297081c3ded7d1ed49b4f2ba24a736a50768851b6db408d61c7d1d11ffe5f",
+        "detached": "48c10f77b3f0cdb88a37579d89b5ebad50ed451c1f4e4202e30a8db819921a3a"
+      },
+      "mp3_off_exact": true,
+      "failed_lm_gates": [
+        "U2_lyric_hold",
+        "U4_same_song"
+      ],
+      "lm_warnings": [],
+      "off_lyric_recall": 0.2857,
+      "on_lyric_recall": 0.0,
+      "reference_lyric_recall": 0.1429,
+      "same_song_distance": 0.1089669659576108,
+      "same_song_limit": 0.07719947238205403
+    },
+    "brightness-dev-3": {
+      "case": {
+        "id": "brightness-dev-3",
+        "split": "development",
+        "concept": "brightness",
+        "caption": "A folk percussion quartet with a chanted melody.",
+        "reference_caption": "A folk percussion quartet with a chanted melody, with a distinctly bright whole-mix treble balance.",
+        "lyrics": "The bakery smells of clove today",
+        "render_seed": 27111,
+        "seconds": 10
+      },
+      "raw_sha256": "076e49534c84eb0d2d2ef40abee62fc15c1bd00eecf0e189beeabacbc0299a1c",
+      "on_strength": 1.0,
+      "schedule": "constant",
+      "step_trace": null,
+      "off": 0.015580221542044104,
+      "on": 0.025892002467095422,
+      "proxy_delta": 0.010311780925051318,
+      "lm_score": "FAIL",
+      "lm_file_sha256": "113e97004bcb526a874ca75d7db186ea96a13304a865f047b56245f711daa476",
+      "scorer_sha256": "57b4741162e4415e2ef46a2fd23238c198a668258391cf21885026d36920fc13",
+      "waveform_off_exact": true,
+      "clip_sha256": {
+        "zero": "688181f40c8a17e35b49f0eaf4619120b4aaad414075e2f3a7d9312f2f1a0b15",
+        "on": "2c37b062883f2992f54c9d2ecf8b825eb21e7bdd4477bf7ba83b960d8f5b8119",
+        "detached": "688181f40c8a17e35b49f0eaf4619120b4aaad414075e2f3a7d9312f2f1a0b15",
+        "reference": "4ae914542756f98b3c4160177eb70553f53475e5bebb81df2ce730e8f4f8b75c"
+      },
+      "audio": {
+        "zero": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "on": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "reference": {
+          "frames": 434176,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.845260770975056
+        },
+        "detached": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        }
+      },
+      "mp3_sha256": {
+        "zero": "dfc96f48a65aa8a1e5ec00efff814df678f71e660e8b18351e388d9f23f850ab",
+        "on": "2980190efdc474e97f7b4db60bd0bfe3330f037cf23f0888f757237aa8b1d52d",
+        "reference": "2d61ec95c871d8ff947061bb97cf99b5fd603f78569e3d1a50152fc128b3fe38",
+        "detached": "dfc96f48a65aa8a1e5ec00efff814df678f71e660e8b18351e388d9f23f850ab"
+      },
+      "mp3_off_exact": true,
+      "failed_lm_gates": [
+        "U2_lyric_hold"
+      ],
+      "lm_warnings": [
+        "U5_ending"
+      ],
+      "off_lyric_recall": 0.6667,
+      "on_lyric_recall": 0.0,
+      "reference_lyric_recall": 0.6667,
+      "same_song_distance": 0.06642473503140411,
+      "same_song_limit": 0.07719947238205403
+    },
+    "brightness-dev-4": {
+      "case": {
+        "id": "brightness-dev-4",
+        "split": "development",
+        "concept": "brightness",
+        "caption": "Layered soul song with electric guitars and a singer.",
+        "reference_caption": "Layered soul song with electric guitars and a singer, with a distinctly bright whole-mix treble balance.",
+        "lyrics": "The white boat waits below the pier",
+        "render_seed": 27111,
+        "seconds": 10
+      },
+      "raw_sha256": "076e49534c84eb0d2d2ef40abee62fc15c1bd00eecf0e189beeabacbc0299a1c",
+      "on_strength": 1.0,
+      "schedule": "constant",
+      "step_trace": null,
+      "off": 0.009009450804509562,
+      "on": 0.002808678353262594,
+      "proxy_delta": -0.006200772451246968,
+      "lm_score": "FAIL",
+      "lm_file_sha256": "a120ec37e08468df5b6f98d74ba7074c3e91617fc0955ffa02570d9d5952b4c5",
+      "scorer_sha256": "57b4741162e4415e2ef46a2fd23238c198a668258391cf21885026d36920fc13",
+      "waveform_off_exact": true,
+      "clip_sha256": {
+        "zero": "d38eb4afcaf0fd9fc554332ff87c9e498f88517fcc6c3cafcd4191906687e6ff",
+        "on": "f27890376995ce6ab85bb8c9466cc1a7a5e973a41ca101247c30b6a3921c0d62",
+        "detached": "d38eb4afcaf0fd9fc554332ff87c9e498f88517fcc6c3cafcd4191906687e6ff",
+        "reference": "e93b9f3a82da97ae36cb5f9b7ae5b5f525825ff80c5b950ba5feaadc429faab8"
+      },
+      "audio": {
+        "zero": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "on": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "reference": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "detached": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        }
+      },
+      "mp3_sha256": {
+        "zero": "d3de6bef6664fc061ccf5b3fc3004009f96cc3bcfef806d4d5d6c662241e82e0",
+        "on": "a5a974409840eb53e4057d8825c787643ed12af2857ab8a57bd3da9114af0139",
+        "reference": "6eaffa2dd31c5152d07384b28b22092700fa54d8e0c998efb487bf79436b931d",
+        "detached": "d3de6bef6664fc061ccf5b3fc3004009f96cc3bcfef806d4d5d6c662241e82e0"
+      },
+      "mp3_off_exact": true,
+      "failed_lm_gates": [
+        "U2_lyric_hold",
+        "U4_same_song"
+      ],
+      "lm_warnings": [
+        "U5_ending"
+      ],
+      "off_lyric_recall": 0.1429,
+      "on_lyric_recall": 0.0,
+      "reference_lyric_recall": 0.8571,
+      "same_song_distance": 0.10580826786380626,
+      "same_song_limit": 0.07719947238205403
+    },
+    "brightness-dev-5": {
+      "case": {
+        "id": "brightness-dev-5",
+        "split": "development",
+        "concept": "brightness",
+        "caption": "Garage pop with handclaps and a clear lead voice.",
+        "reference_caption": "Garage pop with handclaps and a clear lead voice, with a distinctly bright whole-mix treble balance.",
+        "lyrics": "The garden gate swings open wide",
+        "render_seed": 27111,
+        "seconds": 10
+      },
+      "raw_sha256": "076e49534c84eb0d2d2ef40abee62fc15c1bd00eecf0e189beeabacbc0299a1c",
+      "on_strength": 1.0,
+      "schedule": "constant",
+      "step_trace": null,
+      "off": 0.07722055849107498,
+      "on": 0.10190327859865841,
+      "proxy_delta": 0.024682720107583433,
+      "lm_score": "FAIL",
+      "lm_file_sha256": "f329e980c639891c562dc99dd6c20f492a85aff13f7354c75fb78492a734b0a2",
+      "scorer_sha256": "57b4741162e4415e2ef46a2fd23238c198a668258391cf21885026d36920fc13",
+      "waveform_off_exact": true,
+      "clip_sha256": {
+        "zero": "fc7bb334cce7804cf29fa34429dea1612646c9ceac9c2a6781e6e0d89acdf22c",
+        "on": "7dbc06b2db3acaa2eb45912b87d0bc813ed8606f785ac8001a4cfd0f50ca001d",
+        "detached": "fc7bb334cce7804cf29fa34429dea1612646c9ceac9c2a6781e6e0d89acdf22c",
+        "reference": "617d3c084d7ff933a96699531999365169ada5769ff9fae723c0c5f023df7049"
+      },
+      "audio": {
+        "zero": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "on": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "reference": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "detached": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        }
+      },
+      "mp3_sha256": {
+        "zero": "040c4b5cef7f78ca43587d48f1ad5a14b94ea95e0e1af20ec6de8db1ce8f4f85",
+        "on": "6ae4d4a02c9214c178f4e35c85c8edffe47e3c1a284492904628ea96d6c1fbb1",
+        "reference": "194925f98d7e55647a5c8d48a9670ef0f4b9de6fb2a68b9988d0971f26707235",
+        "detached": "040c4b5cef7f78ca43587d48f1ad5a14b94ea95e0e1af20ec6de8db1ce8f4f85"
+      },
+      "mp3_off_exact": true,
+      "failed_lm_gates": [
+        "U2_lyric_hold",
+        "U4_same_song"
+      ],
+      "lm_warnings": [
+        "U5_ending"
+      ],
+      "off_lyric_recall": 0.6667,
+      "on_lyric_recall": 0.0,
+      "reference_lyric_recall": 0.0,
+      "same_song_distance": 0.0922634691990033,
+      "same_song_limit": 0.07719947238205403
+    },
+    "brightness-dev-6": {
+      "case": {
+        "id": "brightness-dev-6",
+        "split": "development",
+        "concept": "brightness",
+        "caption": "An intimate string band singing in unison.",
+        "reference_caption": "An intimate string band singing in unison, with a distinctly bright whole-mix treble balance.",
+        "lyrics": "New shoes are tapping on the stone",
+        "render_seed": 27111,
+        "seconds": 10
+      },
+      "raw_sha256": "076e49534c84eb0d2d2ef40abee62fc15c1bd00eecf0e189beeabacbc0299a1c",
+      "on_strength": 1.0,
+      "schedule": "constant",
+      "step_trace": null,
+      "off": 0.011065610274250086,
+      "on": 0.0179674294008111,
+      "proxy_delta": 0.006901819126561013,
+      "lm_score": "FAIL",
+      "lm_file_sha256": "1fcfa7851665cdd027148c9b3152df1464a45e62d561e3180ff1509a0e108fd3",
+      "scorer_sha256": "57b4741162e4415e2ef46a2fd23238c198a668258391cf21885026d36920fc13",
+      "waveform_off_exact": true,
+      "clip_sha256": {
+        "zero": "99a13f0070e3bc7891e821de78c981bdb444fb07174776500abfce4e4bd25192",
+        "on": "a43c74fbe80d569dd27cce4a1f0b90f259adce3d5a09ec20c31e7a139c1e7082",
+        "detached": "99a13f0070e3bc7891e821de78c981bdb444fb07174776500abfce4e4bd25192",
+        "reference": "485715346f34e08416212fbdf0c6dd3ea0c21fc5e1ca0329fd6575c73f117d1c"
+      },
+      "audio": {
+        "zero": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "on": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "reference": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "detached": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        }
+      },
+      "mp3_sha256": {
+        "zero": "640882db232a330df72b5e62ec9b2cdf3fb5b329d6072facc831c5ec5b959a3b",
+        "on": "3b792c50b20e3f82554f074d6c92888271241aa4ee06069a1873e0b1c3ff6714",
+        "reference": "08a048732946cbf5c1de45e85b143a2b1199772ee65c832c9058be7649ac68d0",
+        "detached": "640882db232a330df72b5e62ec9b2cdf3fb5b329d6072facc831c5ec5b959a3b"
+      },
+      "mp3_off_exact": true,
+      "failed_lm_gates": [
+        "U2_lyric_hold",
+        "U4_same_song"
+      ],
+      "lm_warnings": [
+        "U5_ending"
+      ],
+      "off_lyric_recall": 0.0,
+      "on_lyric_recall": 0.2857,
+      "reference_lyric_recall": 0.2857,
+      "same_song_distance": 0.1179451354928388,
+      "same_song_limit": 0.07719947238205403
+    },
+    "brightness-dev-7": {
+      "case": {
+        "id": "brightness-dev-7",
+        "split": "development",
+        "concept": "brightness",
+        "caption": "Small brass band and soloist in a dry room.",
+        "reference_caption": "Small brass band and soloist in a dry room, with a distinctly bright whole-mix treble balance.",
+        "lyrics": "One train departs at break of day",
+        "render_seed": 27111,
+        "seconds": 10
+      },
+      "raw_sha256": "076e49534c84eb0d2d2ef40abee62fc15c1bd00eecf0e189beeabacbc0299a1c",
+      "on_strength": 1.0,
+      "schedule": "constant",
+      "step_trace": null,
+      "off": 0.004936155862614091,
+      "on": 0.006297358618338395,
+      "proxy_delta": 0.001361202755724304,
+      "lm_score": "FAIL",
+      "lm_file_sha256": "8700c3e8521334e177c259ef0218291d157bedefe777fb8c4caef312ce86b7af",
+      "scorer_sha256": "57b4741162e4415e2ef46a2fd23238c198a668258391cf21885026d36920fc13",
+      "waveform_off_exact": true,
+      "clip_sha256": {
+        "zero": "81061d3f05bb5d220dcadc0edd766bfb9eee069d73d51ce4b2c4556ddb03e8fe",
+        "on": "9e7609ff18268de8564add234aa6e6cbee7379aea9a309ecb398b0275be537c0",
+        "detached": "81061d3f05bb5d220dcadc0edd766bfb9eee069d73d51ce4b2c4556ddb03e8fe",
+        "reference": "9100e8fdb620fd9ae65a5bd2c818ad44128ba14b25521e5d4a43c056aff824cf"
+      },
+      "audio": {
+        "zero": {
+          "frames": 321024,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 7.279455782312925
+        },
+        "on": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "reference": {
+          "frames": 393216,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 8.916462585034013
+        },
+        "detached": {
+          "frames": 321024,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 7.279455782312925
+        }
+      },
+      "mp3_sha256": {
+        "zero": "0b8d2b88c486def4d4fcf404b995146f3c0e719ed7f57d7a6e4c7f5f49f847f2",
+        "on": "c75ff102b0ccef306bd4c78bd5a52b74a7449a9a45be156a0db4c87c6666e9f3",
+        "reference": "0c358941dfbe4d28239afc23d802075579f7fe725dd691348e3425fcbd7b7da7",
+        "detached": "0b8d2b88c486def4d4fcf404b995146f3c0e719ed7f57d7a6e4c7f5f49f847f2"
+      },
+      "mp3_off_exact": true,
+      "failed_lm_gates": [
+        "U2_lyric_hold",
+        "U4_same_song"
+      ],
+      "lm_warnings": [],
+      "off_lyric_recall": 0.0,
+      "on_lyric_recall": 0.1429,
+      "reference_lyric_recall": 0.2857,
+      "same_song_distance": 0.21349488766937008,
+      "same_song_limit": 0.07719947238205403
+    },
+    "brightness-dev-8": {
+      "case": {
+        "id": "brightness-dev-8",
+        "split": "development",
+        "concept": "brightness",
+        "caption": "A disco rhythm section with sung harmonies.",
+        "reference_caption": "A disco rhythm section with sung harmonies, with a distinctly bright whole-mix treble balance.",
+        "lyrics": "The river wears a ring of light",
+        "render_seed": 27111,
+        "seconds": 10
+      },
+      "raw_sha256": "076e49534c84eb0d2d2ef40abee62fc15c1bd00eecf0e189beeabacbc0299a1c",
+      "on_strength": 1.0,
+      "schedule": "constant",
+      "step_trace": null,
+      "off": 0.13701896363052507,
+      "on": 0.002386565334059015,
+      "proxy_delta": -0.13463239829646606,
+      "lm_score": "FAIL",
+      "lm_file_sha256": "ae9603aa5da73922361e938bc08e7fc16cb7e04f5dd9fe48260fe4e7309bb4d8",
+      "scorer_sha256": "57b4741162e4415e2ef46a2fd23238c198a668258391cf21885026d36920fc13",
+      "waveform_off_exact": true,
+      "clip_sha256": {
+        "zero": "febb1565e54be905e92bac1bbfafefb7ab7dfb8c2d13b10cf25b8fd2e8677543",
+        "on": "5f08a2c52d6be8f2393c527a28dd52f2eb9c433ed062f6d080009e8dc34bcb0d",
+        "detached": "febb1565e54be905e92bac1bbfafefb7ab7dfb8c2d13b10cf25b8fd2e8677543",
+        "reference": "15927f8299eb60ac8e9f8588fc00ba51f6880c7c95aca0ed9fcd60ab53748249"
+      },
+      "audio": {
+        "zero": {
+          "frames": 356352,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 8.080544217687075
+        },
+        "on": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "reference": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "detached": {
+          "frames": 356352,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 8.080544217687075
+        }
+      },
+      "mp3_sha256": {
+        "zero": "cc2a534c590e83c3721f4d7f676f266b58b5a8c6417d80f092171a9541e82aac",
+        "on": "edff3f7be35e537a632187e19c2f49be27913faa1b370ca73d407165e553348e",
+        "reference": "072a288c51c1bff44109a29a653ccb27c3c8ef6c5576694c47f9a43422281522",
+        "detached": "cc2a534c590e83c3721f4d7f676f266b58b5a8c6417d80f092171a9541e82aac"
+      },
+      "mp3_off_exact": true,
+      "failed_lm_gates": [
+        "U2_lyric_hold",
+        "U4_same_song"
+      ],
+      "lm_warnings": [
+        "U5_ending"
+      ],
+      "off_lyric_recall": 0.0,
+      "on_lyric_recall": 0.0,
+      "reference_lyric_recall": 0.0,
+      "same_song_distance": 0.10244867265777913,
+      "same_song_limit": 0.07719947238205403
+    }
+  },
+  "clip_sha256": {
+    "brightness-dev-1": {
+      "zero": "708c2c43d11f687bc452ce65e4968c8eaa1d85ad6ba0a03f72190c42824f6d67",
+      "on": "29862cace5c0c06096ad822c7fc3acfd0a5f6e9440f961adde226b313339ddc7",
+      "detached": "708c2c43d11f687bc452ce65e4968c8eaa1d85ad6ba0a03f72190c42824f6d67",
+      "reference": "6b45effed8888e00b12f0665413fdc7f998f55709531c1e105e35f8e466ecb05"
+    },
+    "brightness-dev-2": {
+      "zero": "a2c620e582b5e703f5618ae6c8b8116b90885d918d96436ac6c39dc5cf43dacc",
+      "on": "d2e484f758ad593f027d7f6760c95c88a19b2eb98615ae91d80979c9e341d45a",
+      "detached": "a2c620e582b5e703f5618ae6c8b8116b90885d918d96436ac6c39dc5cf43dacc",
+      "reference": "898fe26840407c58c37aa198658e4a329e1c148e4cd8f9ee7d7f564da9587a6f"
+    },
+    "brightness-dev-3": {
+      "zero": "688181f40c8a17e35b49f0eaf4619120b4aaad414075e2f3a7d9312f2f1a0b15",
+      "on": "2c37b062883f2992f54c9d2ecf8b825eb21e7bdd4477bf7ba83b960d8f5b8119",
+      "detached": "688181f40c8a17e35b49f0eaf4619120b4aaad414075e2f3a7d9312f2f1a0b15",
+      "reference": "4ae914542756f98b3c4160177eb70553f53475e5bebb81df2ce730e8f4f8b75c"
+    },
+    "brightness-dev-4": {
+      "zero": "d38eb4afcaf0fd9fc554332ff87c9e498f88517fcc6c3cafcd4191906687e6ff",
+      "on": "f27890376995ce6ab85bb8c9466cc1a7a5e973a41ca101247c30b6a3921c0d62",
+      "detached": "d38eb4afcaf0fd9fc554332ff87c9e498f88517fcc6c3cafcd4191906687e6ff",
+      "reference": "e93b9f3a82da97ae36cb5f9b7ae5b5f525825ff80c5b950ba5feaadc429faab8"
+    },
+    "brightness-dev-5": {
+      "zero": "fc7bb334cce7804cf29fa34429dea1612646c9ceac9c2a6781e6e0d89acdf22c",
+      "on": "7dbc06b2db3acaa2eb45912b87d0bc813ed8606f785ac8001a4cfd0f50ca001d",
+      "detached": "fc7bb334cce7804cf29fa34429dea1612646c9ceac9c2a6781e6e0d89acdf22c",
+      "reference": "617d3c084d7ff933a96699531999365169ada5769ff9fae723c0c5f023df7049"
+    },
+    "brightness-dev-6": {
+      "zero": "99a13f0070e3bc7891e821de78c981bdb444fb07174776500abfce4e4bd25192",
+      "on": "a43c74fbe80d569dd27cce4a1f0b90f259adce3d5a09ec20c31e7a139c1e7082",
+      "detached": "99a13f0070e3bc7891e821de78c981bdb444fb07174776500abfce4e4bd25192",
+      "reference": "485715346f34e08416212fbdf0c6dd3ea0c21fc5e1ca0329fd6575c73f117d1c"
+    },
+    "brightness-dev-7": {
+      "zero": "81061d3f05bb5d220dcadc0edd766bfb9eee069d73d51ce4b2c4556ddb03e8fe",
+      "on": "9e7609ff18268de8564add234aa6e6cbee7379aea9a309ecb398b0275be537c0",
+      "detached": "81061d3f05bb5d220dcadc0edd766bfb9eee069d73d51ce4b2c4556ddb03e8fe",
+      "reference": "9100e8fdb620fd9ae65a5bd2c818ad44128ba14b25521e5d4a43c056aff824cf"
+    },
+    "brightness-dev-8": {
+      "zero": "febb1565e54be905e92bac1bbfafefb7ab7dfb8c2d13b10cf25b8fd2e8677543",
+      "on": "5f08a2c52d6be8f2393c527a28dd52f2eb9c433ed062f6d080009e8dc34bcb0d",
+      "detached": "febb1565e54be905e92bac1bbfafefb7ab7dfb8c2d13b10cf25b8fd2e8677543",
+      "reference": "15927f8299eb60ac8e9f8588fc00ba51f6880c7c95aca0ed9fcd60ab53748249"
+    }
+  },
+  "gpus": [
+    0
+  ],
+  "env": {
+    "native": "Python 3.12 / torch 2.9.1+cu128",
+    "lm": "original Whisper large-v3-turbo, measurement version 1",
+    "device": "physical GPU0",
+    "frozen_piano": null
+  },
+  "command": "parse_run.py PRODUCT_RUNTIME --native EVALUATION_FOLDER --split development",
+  "started_at": "2026-12-01T20:29:56.226217+00:00",
+  "ended_at": "2026-12-01T22:00:05.800927+00:00",
+  "wall_seconds": 5409.57471,
+  "exit_code": 0,
+  "resource_observations": {
+    "brightness-s3-dev1-zero-follow1": {
+      "started_at": "2026-12-01T21:35:31.815321+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 9.672565460205078,
+      "peak_sampled_owned_GPU_GiB": 17.884765625,
+      "samples": 66,
+      "exit_code": 0,
+      "wall_seconds": 69.959,
+      "ended_at": "2026-12-01T21:36:41.774295+00:00",
+      "log_sha256": "d7b7d2a063ebf7540d3e2e143cf457c41a617d6f3639a902e68965304ae8257b"
+    },
+    "brightness-s3-dev1-on-follow1": {
+      "started_at": "2026-12-01T21:36:41.875512+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.307319641113281,
+      "peak_sampled_owned_GPU_GiB": 17.8515625,
+      "samples": 73,
+      "exit_code": 0,
+      "wall_seconds": 76.82,
+      "ended_at": "2026-12-01T21:37:58.695287+00:00",
+      "log_sha256": "884e5ba8fe7a1b635d224a174f7f37184b8ec543e0332838b69cf7bfab493bab"
+    },
+    "brightness-reference-dev1-reference-1": {
+      "started_at": "2026-12-01T20:31:01.564619+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.43587875366211,
+      "peak_sampled_owned_GPU_GiB": 17.849609375,
+      "samples": 63,
+      "exit_code": 0,
+      "wall_seconds": 66.273,
+      "ended_at": "2026-12-01T20:32:07.838016+00:00",
+      "log_sha256": "ed87b399c6c2d729d1e52a0b33dc6f31195dd2a7198ea89f411ba798a0773b86"
+    },
+    "brightness-reference-dev1-detached-1": {
+      "started_at": "2026-12-01T20:29:56.226217+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.784534454345703,
+      "peak_sampled_owned_GPU_GiB": 17.8671875,
+      "samples": 62,
+      "exit_code": 0,
+      "wall_seconds": 65.213,
+      "ended_at": "2026-12-01T20:31:01.439672+00:00",
+      "log_sha256": "46b26f320b6dd4f8037a4a239caa65e98c01270d1b0d07c11b0def5179140d63"
+    },
+    "brightness-s3-dev1-lm-follow1": {
+      "started_at": "2026-12-01T21:37:58.811232+00:00",
+      "stage": "model",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 1.6769943237304688,
+      "peak_sampled_owned_GPU_GiB": 2.0859375,
+      "samples": 9,
+      "exit_code": 1,
+      "wall_seconds": 9.477,
+      "ended_at": "2026-12-01T21:38:08.288350+00:00",
+      "log_sha256": "c4359085e8a09e5b95b82e6a2d440cb8baed641e8c3ccdb954d92c9f47621570"
+    },
+    "brightness-s3-dev2-zero-follow1": {
+      "started_at": "2026-12-01T21:38:08.415260+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.242908477783203,
+      "peak_sampled_owned_GPU_GiB": 17.880859375,
+      "samples": 68,
+      "exit_code": 0,
+      "wall_seconds": 71.679,
+      "ended_at": "2026-12-01T21:39:20.094271+00:00",
+      "log_sha256": "1209ad5d52d041650aa925ffab26e4f96cd7cc221b0d91426d57532cef1d3923"
+    },
+    "brightness-s3-dev2-on-follow1": {
+      "started_at": "2026-12-01T21:39:20.216752+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.036392211914062,
+      "peak_sampled_owned_GPU_GiB": 17.869140625,
+      "samples": 92,
+      "exit_code": 0,
+      "wall_seconds": 96.841,
+      "ended_at": "2026-12-01T21:40:57.058309+00:00",
+      "log_sha256": "0de1be5494dd2b0c893b475592516c4037890e437e8cb72750658f6ee508103a"
+    },
+    "brightness-reference-dev2-reference-1": {
+      "started_at": "2026-12-01T20:36:01.151270+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 9.8671875,
+      "peak_sampled_owned_GPU_GiB": 17.84765625,
+      "samples": 55,
+      "exit_code": 0,
+      "wall_seconds": 57.393,
+      "ended_at": "2026-12-01T20:36:58.544693+00:00",
+      "log_sha256": "a2c668c7781f0524d8f120b99874773e9003d98ebce16b5b7c807059c10f1265"
+    },
+    "brightness-reference-dev2-detached-1": {
+      "started_at": "2026-12-01T20:35:06.903376+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 8.740737915039062,
+      "peak_sampled_owned_GPU_GiB": 17.849609375,
+      "samples": 52,
+      "exit_code": 0,
+      "wall_seconds": 54.164,
+      "ended_at": "2026-12-01T20:36:01.067529+00:00",
+      "log_sha256": "001f6610eb34dee63f49c9be91d285198047f02c47de3f4c495c59d61b64bd59"
+    },
+    "brightness-s3-dev2-lm-follow1": {
+      "started_at": "2026-12-01T21:40:57.191441+00:00",
+      "stage": "model",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 1.68988037109375,
+      "peak_sampled_owned_GPU_GiB": 2.0859375,
+      "samples": 10,
+      "exit_code": 1,
+      "wall_seconds": 10.5,
+      "ended_at": "2026-12-01T21:41:07.691733+00:00",
+      "log_sha256": "a437db799dfbb47e342ec1b385c0a47dfa479819780529d9d40535f72f9e714e"
+    },
+    "brightness-s3-dev3-zero-follow1": {
+      "started_at": "2026-12-01T21:41:07.790258+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.629379272460938,
+      "peak_sampled_owned_GPU_GiB": 17.900390625,
+      "samples": 65,
+      "exit_code": 0,
+      "wall_seconds": 68.453,
+      "ended_at": "2026-12-01T21:42:16.243664+00:00",
+      "log_sha256": "37460359c16f8c109a40b8bcfc879b8de3b97098e9bcf62b361da04e9cc79120"
+    },
+    "brightness-s3-dev3-on-follow1": {
+      "started_at": "2026-12-01T21:42:16.347636+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.694293975830078,
+      "peak_sampled_owned_GPU_GiB": 17.88671875,
+      "samples": 107,
+      "exit_code": 0,
+      "wall_seconds": 112.53,
+      "ended_at": "2026-12-01T21:44:08.877614+00:00",
+      "log_sha256": "5d3d48dd2e125510aed1736589636d95df35ba3398333f97ae7a5bfa2837811a"
+    },
+    "brightness-reference-dev3-reference-1": {
+      "started_at": "2026-12-01T20:41:12.689889+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.062191009521484,
+      "peak_sampled_owned_GPU_GiB": 17.86328125,
+      "samples": 63,
+      "exit_code": 0,
+      "wall_seconds": 66.342,
+      "ended_at": "2026-12-01T20:42:19.031687+00:00",
+      "log_sha256": "1f459374ceabaad533245d2e9606a35894c688e50b08c26a79d585ca907dc21d"
+    },
+    "brightness-reference-dev3-detached-1": {
+      "started_at": "2026-12-01T20:40:06.197213+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.214160919189453,
+      "peak_sampled_owned_GPU_GiB": 17.8515625,
+      "samples": 63,
+      "exit_code": 0,
+      "wall_seconds": 66.385,
+      "ended_at": "2026-12-01T20:41:12.582574+00:00",
+      "log_sha256": "ae2505218d91d7c7589ebd2ed76ff320e49ec2dd7e6aa28719d0e32524f120ef"
+    },
+    "brightness-s3-dev3-lm-follow1": {
+      "started_at": "2026-12-01T21:44:08.992357+00:00",
+      "stage": "model",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 2.354450225830078,
+      "peak_sampled_owned_GPU_GiB": 2.0859375,
+      "samples": 10,
+      "exit_code": 1,
+      "wall_seconds": 10.645,
+      "ended_at": "2026-12-01T21:44:19.637335+00:00",
+      "log_sha256": "e2ec7a1caf8d1118e3eb5108db77510cbee41a7ae53050c4d1e21f4324fd4c00"
+    },
+    "brightness-s3-dev4-zero-follow1": {
+      "started_at": "2026-12-01T21:44:19.756316+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.609588623046875,
+      "peak_sampled_owned_GPU_GiB": 17.884765625,
+      "samples": 64,
+      "exit_code": 0,
+      "wall_seconds": 67.251,
+      "ended_at": "2026-12-01T21:45:27.007041+00:00",
+      "log_sha256": "610a36e584f3855fd97f48e5fe308afef4717634bdd9cd8fb322420f7f04950c"
+    },
+    "brightness-s3-dev4-on-follow1": {
+      "started_at": "2026-12-01T21:45:27.131925+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.161273956298828,
+      "peak_sampled_owned_GPU_GiB": 17.90234375,
+      "samples": 112,
+      "exit_code": 0,
+      "wall_seconds": 118.009,
+      "ended_at": "2026-12-01T21:47:25.141337+00:00",
+      "log_sha256": "277b945b48fbac0da09d474224cdea327ea34301e643b8dec9fe6ae3495e7679"
+    },
+    "brightness-reference-dev4-reference-1": {
+      "started_at": "2026-12-01T20:46:37.144452+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 9.881431579589844,
+      "peak_sampled_owned_GPU_GiB": 17.86328125,
+      "samples": 63,
+      "exit_code": 0,
+      "wall_seconds": 66.329,
+      "ended_at": "2026-12-01T20:47:43.473106+00:00",
+      "log_sha256": "22a57f1025aad274b0df471d44f5352b5a7029eab2ccad899f32e531f013e9a0"
+    },
+    "brightness-reference-dev4-detached-1": {
+      "started_at": "2026-12-01T20:45:30.888901+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.849296569824219,
+      "peak_sampled_owned_GPU_GiB": 17.8671875,
+      "samples": 63,
+      "exit_code": 0,
+      "wall_seconds": 66.167,
+      "ended_at": "2026-12-01T20:46:37.055827+00:00",
+      "log_sha256": "63ab1acef395c2b2aa4776916dabf6fee9aa3fb2cf3cd60c11b77bc6f21fbde0"
+    },
+    "brightness-s3-dev4-lm-follow1": {
+      "started_at": "2026-12-01T21:47:25.250708+00:00",
+      "stage": "model",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 2.051166534423828,
+      "peak_sampled_owned_GPU_GiB": 2.08984375,
+      "samples": 12,
+      "exit_code": 1,
+      "wall_seconds": 12.669,
+      "ended_at": "2026-12-01T21:47:37.919990+00:00",
+      "log_sha256": "e10e2be4e11e087dbbcd72c15e6de23652579fe25b030ac10312687240b18c10"
+    },
+    "brightness-s3-dev5-zero-follow1": {
+      "started_at": "2026-12-01T21:47:38.014620+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.296688079833984,
+      "peak_sampled_owned_GPU_GiB": 17.880859375,
+      "samples": 65,
+      "exit_code": 0,
+      "wall_seconds": 68.473,
+      "ended_at": "2026-12-01T21:48:46.487975+00:00",
+      "log_sha256": "3829161edd27bafd38d3f3c01853454a3cf84ee64acff5972b1914787247aaee"
+    },
+    "brightness-s3-dev5-on-follow1": {
+      "started_at": "2026-12-01T21:48:46.595143+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.476917266845703,
+      "peak_sampled_owned_GPU_GiB": 17.884765625,
+      "samples": 109,
+      "exit_code": 0,
+      "wall_seconds": 114.546,
+      "ended_at": "2026-12-01T21:50:41.141144+00:00",
+      "log_sha256": "95270dd0450a6ac642d1707ca6a67fd389d9363c81aacd35e6ea00bfd4a2cc6a"
+    },
+    "brightness-reference-dev5-reference-1": {
+      "started_at": "2026-12-01T20:52:07.136041+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.62424087524414,
+      "peak_sampled_owned_GPU_GiB": 17.84765625,
+      "samples": 63,
+      "exit_code": 0,
+      "wall_seconds": 66.414,
+      "ended_at": "2026-12-01T20:53:13.550345+00:00",
+      "log_sha256": "b8936dd5ea19565a938fd38af8a23cbf6a6ca17510b006c4febb3176ba4218a2"
+    },
+    "brightness-reference-dev5-detached-1": {
+      "started_at": "2026-12-01T20:51:01.798186+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.368247985839844,
+      "peak_sampled_owned_GPU_GiB": 17.849609375,
+      "samples": 62,
+      "exit_code": 0,
+      "wall_seconds": 65.23,
+      "ended_at": "2026-12-01T20:52:07.028431+00:00",
+      "log_sha256": "695ceba7d3468dd2d603b876c7d592edaafd5af240e3f1bd8b2b22b0f0f90e21"
+    },
+    "brightness-s3-dev5-lm-follow1": {
+      "started_at": "2026-12-01T21:50:41.290457+00:00",
+      "stage": "model",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 1.6859626770019531,
+      "peak_sampled_owned_GPU_GiB": 2.0859375,
+      "samples": 10,
+      "exit_code": 1,
+      "wall_seconds": 10.494,
+      "ended_at": "2026-12-01T21:50:51.784578+00:00",
+      "log_sha256": "ffe6257aa6690fb215b82810e3af618c818c25d7d674bfb55f3104366cf5b3f8"
+    },
+    "brightness-s3-dev6-zero-follow1": {
+      "started_at": "2026-12-01T21:50:51.907967+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.739349365234375,
+      "peak_sampled_owned_GPU_GiB": 17.8984375,
+      "samples": 67,
+      "exit_code": 0,
+      "wall_seconds": 70.537,
+      "ended_at": "2026-12-01T21:52:02.444700+00:00",
+      "log_sha256": "6bc9de88599bc14c26346a75a967abe1929e8940abd6da0526d33d188278e9c5"
+    },
+    "brightness-s3-dev6-on-follow1": {
+      "started_at": "2026-12-01T21:52:02.534608+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.756782531738281,
+      "peak_sampled_owned_GPU_GiB": 17.900390625,
+      "samples": 109,
+      "exit_code": 0,
+      "wall_seconds": 114.755,
+      "ended_at": "2026-12-01T21:53:57.289593+00:00",
+      "log_sha256": "a2c31014faa2964da422cec5deed533d2b56fc7e61ec19a6b769c58886ba4183"
+    },
+    "brightness-reference-dev6-reference-1": {
+      "started_at": "2026-12-01T20:57:30.803945+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.591094970703125,
+      "peak_sampled_owned_GPU_GiB": 17.8515625,
+      "samples": 63,
+      "exit_code": 0,
+      "wall_seconds": 66.274,
+      "ended_at": "2026-12-01T20:58:37.077788+00:00",
+      "log_sha256": "6ef85c1e3a01237acde6aeed5e8b7699acd00652b662432af07850455ba7e86e"
+    },
+    "brightness-reference-dev6-detached-1": {
+      "started_at": "2026-12-01T20:56:23.210441+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 9.680381774902344,
+      "peak_sampled_owned_GPU_GiB": 17.849609375,
+      "samples": 64,
+      "exit_code": 0,
+      "wall_seconds": 67.495,
+      "ended_at": "2026-12-01T20:57:30.705076+00:00",
+      "log_sha256": "3557f087833b5340b9be3abaff41179d2169d840415199803ccf265868e5517d"
+    },
+    "brightness-s3-dev6-lm-follow1": {
+      "started_at": "2026-12-01T21:53:57.404611+00:00",
+      "stage": "model",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 2.3575897216796875,
+      "peak_sampled_owned_GPU_GiB": 2.0859375,
+      "samples": 10,
+      "exit_code": 1,
+      "wall_seconds": 10.513,
+      "ended_at": "2026-12-01T21:54:07.918161+00:00",
+      "log_sha256": "cc5420ca7151115a8806e17f00b24fa515e4ca8885034c810c8bca21ab81431d"
+    },
+    "brightness-s3-dev7-zero-follow1": {
+      "started_at": "2026-12-01T21:54:08.002394+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 9.808063507080078,
+      "peak_sampled_owned_GPU_GiB": 17.859375,
+      "samples": 51,
+      "exit_code": 0,
+      "wall_seconds": 53.793,
+      "ended_at": "2026-12-01T21:55:01.795204+00:00",
+      "log_sha256": "c99c0caff0807c2c1651aa654b0ef60836efdb9b70d72bd9e3843fafc6211cb6"
+    },
+    "brightness-s3-dev7-on-follow1": {
+      "started_at": "2026-12-01T21:55:01.893445+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.757072448730469,
+      "peak_sampled_owned_GPU_GiB": 17.884765625,
+      "samples": 109,
+      "exit_code": 0,
+      "wall_seconds": 114.798,
+      "ended_at": "2026-12-01T21:56:56.691711+00:00",
+      "log_sha256": "4ea192433f8581de4507885bb742abeb219214dbe54c4ab9af34aecb3a18648a"
+    },
+    "brightness-reference-dev7-reference-1": {
+      "started_at": "2026-12-01T21:02:42.147623+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.80850601196289,
+      "peak_sampled_owned_GPU_GiB": 17.861328125,
+      "samples": 61,
+      "exit_code": 0,
+      "wall_seconds": 64.284,
+      "ended_at": "2026-12-01T21:03:46.431581+00:00",
+      "log_sha256": "395032281e2bf29865f794f4242cbf7cc2d417a85a13a6c4900d4fe76648d718"
+    },
+    "brightness-reference-dev7-detached-1": {
+      "started_at": "2026-12-01T21:01:48.323154+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.378429412841797,
+      "peak_sampled_owned_GPU_GiB": 17.828125,
+      "samples": 51,
+      "exit_code": 0,
+      "wall_seconds": 53.737,
+      "ended_at": "2026-12-01T21:02:42.060325+00:00",
+      "log_sha256": "6445f014b9692d68aa1623455eebeb917807a2e7d808feb52fd82de3ebe3fcc8"
+    },
+    "brightness-s3-dev7-lm-follow1": {
+      "started_at": "2026-12-01T21:56:56.800908+00:00",
+      "stage": "model",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 2.3691177368164062,
+      "peak_sampled_owned_GPU_GiB": 2.0859375,
+      "samples": 10,
+      "exit_code": 1,
+      "wall_seconds": 10.481,
+      "ended_at": "2026-12-01T21:57:07.281683+00:00",
+      "log_sha256": "593370e03042d9b344c8dc6b080e6a18101d8199a6cd594f65f2e52f6cb30661"
+    },
+    "brightness-s3-dev8-zero-follow1": {
+      "started_at": "2026-12-01T21:57:07.365243+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.311294555664062,
+      "peak_sampled_owned_GPU_GiB": 17.865234375,
+      "samples": 60,
+      "exit_code": 0,
+      "wall_seconds": 63.11,
+      "ended_at": "2026-12-01T21:58:10.475714+00:00",
+      "log_sha256": "b5c9a70b056ccbda3d4e9e764306f7d732a904832c8c46422760ab200a87ca00"
+    },
+    "brightness-s3-dev8-on-follow1": {
+      "started_at": "2026-12-01T21:58:10.573763+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.445350646972656,
+      "peak_sampled_owned_GPU_GiB": 17.900390625,
+      "samples": 100,
+      "exit_code": 0,
+      "wall_seconds": 104.676,
+      "ended_at": "2026-12-01T21:59:55.249659+00:00",
+      "log_sha256": "eef44556e0cf77e8abb9d1254817fd60a735770321dc699f9f678c621073e5d0"
+    },
+    "brightness-reference-dev8-reference-1": {
+      "started_at": "2026-12-01T21:07:59.562642+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.538471221923828,
+      "peak_sampled_owned_GPU_GiB": 17.8515625,
+      "samples": 63,
+      "exit_code": 0,
+      "wall_seconds": 66.207,
+      "ended_at": "2026-12-01T21:09:05.770132+00:00",
+      "log_sha256": "d093d97ce07287995b1089d90707355a580358690d0a309b95d6cb99bf30bebf"
+    },
+    "brightness-reference-dev8-detached-1": {
+      "started_at": "2026-12-01T21:06:57.328593+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.309864044189453,
+      "peak_sampled_owned_GPU_GiB": 17.83203125,
+      "samples": 59,
+      "exit_code": 0,
+      "wall_seconds": 62.138,
+      "ended_at": "2026-12-01T21:07:59.467098+00:00",
+      "log_sha256": "238ae85de63e8ea8537df1daf4b20f94886bd8766b2c9817909c28a84dae51cb"
+    },
+    "brightness-s3-dev8-lm-follow1": {
+      "started_at": "2026-12-01T21:59:55.345696+00:00",
+      "stage": "model",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 2.1332054138183594,
+      "peak_sampled_owned_GPU_GiB": 2.0859375,
+      "samples": 10,
+      "exit_code": 1,
+      "wall_seconds": 10.455,
+      "ended_at": "2026-12-01T22:00:05.800927+00:00",
+      "log_sha256": "bdf79275c5646057995bb880197b518deb7fa1f774e10a953be6f56a8e2c3f1a"
+    }
+  },
+  "log_sha256": "bdf79275c5646057995bb880197b518deb7fa1f774e10a953be6f56a8e2c3f1a",
+  "log_tail": [
+    "brightness-dev-8             FAIL        rec0=0.00 recU+=0.00 recREF+=0.00 proj+=+0.591 dsp+=+1.194 dsp-=   nan songfrac=1.194 E=  0.00 Esq= 0.00 U2_lyric_hold,U4_same_song WARN:U5_ending",
+    "wrote board -> /home/mikkel/runs/A3/brightness-s3-eval-strength1/scores/development/brightness-dev-8/board.tsv"
+  ],
+  "last_log": "brightness-s3-dev8-lm-follow1.log",
+  "notes": "Individual LM exit codes are preserved. Report every registered baseline caption. Candidate comparisons use passing baseline captions only. A complete mean requires all eight captions."
+}

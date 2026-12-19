@@ -1,0 +1,91 @@
+{
+ "workstream": "R5",
+ "pr": 295,
+ "kind": "mutation",
+ "variant": "mutation",
+ "command": "RESEARCH_METRICS_DIR=/tmp/pr411-r5/metrics-295-mutation CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 nice -n 10 timeout 120 /tmp/pr411-r5/main-env/bin/python -m pytest -q research/toys/R5/test_score_selection.py -p no:cacheprovider --junitxml=/tmp/pr411-r5/metrics-295-mutation/junit.xml",
+ "repo_sha": "44321b173522d470ff3c13557850a16d5f233c7f",
+ "pr_head_sha": "16900d84a2cb172f60e5e5c2bedb577030e62047",
+ "test_file": "research/toys/R5/test_score_selection.py",
+ "env": {
+  "python": "3.11.17",
+  "numpy": "1.26.4",
+  "torch": "2.14.1+cu130",
+  "particlegan": "0.12.0",
+  "vibe": "0.3.3",
+  "device": "cpu",
+  "host": "pop-os"
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "exit_code": 1,
+ "wall_seconds": 3.592,
+ "junit": {
+  "tests": 1,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0
+ },
+ "metrics": {
+  "differenced": [
+   0.5154867256637168,
+   0.5054824561403509,
+   0.49242424242424243,
+   0.4934640522875817,
+   0.4945770065075922
+  ],
+  "loaded": [
+   0.5154867256637168,
+   0.5054824561403509,
+   0.49242424242424243,
+   0.4934640522875817,
+   0.4945770065075922
+  ],
+  "misplaced": [
+   0.5154867256637168,
+   0.5054824561403509,
+   0.49242424242424243,
+   0.4934640522875817,
+   0.4945770065075922
+  ],
+  "neutral": [
+   0.5154867256637168,
+   0.5054824561403509,
+   0.49242424242424243,
+   0.4934640522875817,
+   0.4945770065075922
+  ]
+ },
+ "log_sha256": "a4fa65f747dd29c47596094f6f6d5d62ad4908f67ff4702db302ffe42db1c018",
+ "log_tail": [
+  "            (Path(output) / \"R5-295.json\").write_text(json.dumps(metrics, sort_keys=True))",
+  "        loaded, neutral, corrected, misplaced = np.vstack((data, data.mean(axis=0))).T",
+  "        lift = loaded - neutral",
+  "        success = ((loaded > MIN_SHARE) & (lift > MIN_LIFT)",
+  "                   & (abs(corrected - neutral) <= MAX_CONTROL_FRACTION * lift)",
+  "                   & (abs(misplaced - neutral) <= MAX_CONTROL_FRACTION * lift))",
+  ">       assert success[:-1].sum() >= REQUIRED_SEEDS and success[-1], metrics",
+  "E       AssertionError: {'loaded': [0.5154867256637168, 0.5054824561403509, 0.49242424242424243, 0.4934640522875817, 0.4945770065075922], 'neu...2], 'misplaced': [0.5154867256637168, 0.5054824561403509, 0.49242424242424243, 0.4934640522875817, 0.4945770065075922]}",
+  "E       assert (0 >= 4)",
+  "E        +  where 0 = <built-in method sum of numpy.ndarray object at 0x7064623b1e90>()",
+  "E        +    where <built-in method sum of numpy.ndarray object at 0x7064623b1e90> = array([False, False, False, False, False]).sum",
+  "",
+  "research/toys/R5/test_score_selection.py:59: AssertionError",
+  "=============================== warnings summary ===============================",
+  "research/toys/R5/test_score_selection.py:11",
+  "  /tmp/pr411-r5/promote-clean/research/toys/R5/test_score_selection.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html",
+  "    pytestmark = pytest.mark.research",
+  "",
+  "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+  "=========================== short test summary info ============================",
+  "FAILED research/toys/R5/test_score_selection.py::test_judge_loading - Asserti...",
+  "1 failed, 1 warning in 0.20s"
+ ],
+ "started_at": "2026-12-01T15:43:06.062638+00:00",
+ "notes": "JUDGE_LOADING = 0.38 replaced with JUDGE_LOADING = 0.0 in a detached temporary checkout."
+}

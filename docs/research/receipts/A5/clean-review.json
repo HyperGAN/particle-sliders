@@ -1,0 +1,46 @@
+{
+  "workstream": "A5",
+  "check": "00 revamp pass and A5 section 11",
+  "reviewed_at": "2026-12-01T16:21:16.104175+00:00",
+  "inputs": {
+    "final": "eaf32dbfec8ddde6660d32dc593f6b3dfe8056ad",
+    "product": "85b00165e6d7267f9a6bb4140abbf21585023ce3",
+    "inkling": "f1f525ec3bff20a7b3aec5122c4e01708481fd33"
+  },
+  "validation": [
+    "ledger ok 7",
+    "card ok 5 ids",
+    "layer1-screen.json output and digest identical",
+    "retained-aya-sympathy.json output and digest identical",
+    "retained-glimmer-rhyme.json output and digest identical",
+    "retained-inkling-playful.json output and digest identical",
+    "retained-tiny-aya-rhyme.json output and digest identical",
+    "GUARD OK central",
+    "GUARD OK product",
+    "GUARD OK Inkling",
+    "core tree b116341cc69c341a099f1c0818c3997a043e5542",
+    "panel counts, exact case, missing answers, leakage and strict binding checked",
+    "native prompt ordering, 73 token commitments, 48 capability flags, archived replay, RAW/export hashes and log verified"
+  ],
+  "log_sha256": "1e0545b71d2e8841f25cb1be567789a0030d78b530f5674583e3b86fa6ff4316",
+  "retained_metrics_and_logs": "Ran each command in retained-*.json and layer1-screen.json with clean product and central paths substituted. Recomputed full log hashes and compared parsed output values.",
+  "native_capture": "The original measurement ran on the committed product under the exclusive product admission and GPU0 lease. Independently matched its full capture to the receipt, checked prompt order, all base/zero hash pairs, capability outcome and denominators, RAW/export identities and completed-run log. No second GPU allocation.",
+  "cpu_screen_reaudit": {
+    "tests": 10,
+    "passed": 10,
+    "skipped": 0,
+    "same_per_seed_metrics": true,
+    "source_commits": {
+      "R1": "7306e7095f841fb507e1dacdd974dd1d2e7d754a",
+      "R3": "5d3e5eb9f0c05b564eed94456ed00e8a1ea49f54",
+      "R5": "097b54f0cb0fc12fbca9bc2f52849b51c9cd6df7",
+      "R6": "1dbe5684ffe262b818a4532b092696c582a87514",
+      "R7": "04a3cde4697c7402913ce42b23fc9e5f2d7a3589"
+    },
+    "junit_sha256": "069373ea0724f6e8d9d6d95e10daa71ad77c9631b409955a57e45cc434f0fdf0",
+    "log_sha256": "0e638d50b502e9f591848b80e922eccebf33da05dc7eb4399f5db8db944a2f11"
+  },
+  "ownership_base": "abffb064f9263393e908577e3cdc576916cfff4e",
+  "input_equivalence": "default-suite-equivalence.json documents the clean-main and W0 comparison and the separate interrupted A5 duplicate.",
+  "outstanding_science": "No three-seed treatment/default pairs, baseline training-seed SD, same-day drift test, factorial interaction, or qualified transferred winner under the owner\u2019s zero-paid-call cap."
+}

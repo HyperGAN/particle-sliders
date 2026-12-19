@@ -1,0 +1,253 @@
+{
+  "command": "CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m pytest -q -m research -o addopts='' -p no:cacheprovider research/toys/R7/test_strength_frontier.py research/toys/R7/test_target_deflation.py research/toys/R2/test_anchor_placement.py",
+  "exit_code": 0,
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 3
+  },
+  "junit_sha256": "1e4b1511a4b94f181ae2088ad2482b6cf5c1b9d3974d1b27fb1116e4e4b3f6ac",
+  "kind": "toy-screen",
+  "log_sha256": "ad0f0014a5a1c26568cf4b9cc9ff4b23a58b0a72aceb19b96dc039ab384c09e0",
+  "metrics": {
+    "R2-274": [
+      {
+        "gap": 0.6508875739644969,
+        "neutral": -0.0010764262648008023
+      },
+      {
+        "gap": 0.6547085201793723,
+        "neutral": 0.0032485110990795314
+      },
+      {
+        "gap": 0.6619797525309337,
+        "neutral": 0.02377093462992979
+      },
+      {
+        "gap": 0.6845979614949038,
+        "neutral": -0.01575230852797388
+      },
+      {
+        "gap": 0.6700393479482857,
+        "neutral": -0.0016273393002441024
+      }
+    ],
+    "R7-224": [
+      {
+        "fixed_gain": 0.5115714073181152,
+        "gain": 1.0231428146362305,
+        "off_exact": true,
+        "pick": 1.0,
+        "protected_loss": 0.0701395571231842,
+        "random_gain": 0.016486242413520813,
+        "seed": 0,
+        "unseen_loss": 0.5498937368392944
+      },
+      {
+        "fixed_gain": 0.5058344006538391,
+        "gain": 1.0116689205169678,
+        "off_exact": true,
+        "pick": 1.0,
+        "protected_loss": 0.0695379227399826,
+        "random_gain": -0.025217298418283463,
+        "seed": 1,
+        "unseen_loss": 0.5451774597167969
+      },
+      {
+        "fixed_gain": 0.46033427119255066,
+        "gain": 0.9206685423851013,
+        "off_exact": true,
+        "pick": 1.0,
+        "protected_loss": 0.05793415755033493,
+        "random_gain": 0.0032184894662350416,
+        "seed": 2,
+        "unseen_loss": 0.4542040228843689
+      },
+      {
+        "fixed_gain": 0.4930081367492676,
+        "gain": 0.9860162734985352,
+        "off_exact": true,
+        "pick": 1.0,
+        "protected_loss": 0.06509622931480408,
+        "random_gain": 0.04685845971107483,
+        "seed": 3,
+        "unseen_loss": 0.5103545188903809
+      },
+      {
+        "fixed_gain": 0.5305059552192688,
+        "gain": 1.0610119104385376,
+        "off_exact": true,
+        "pick": 1.0,
+        "protected_loss": 0.0754246637225151,
+        "random_gain": 0.02942619100213051,
+        "seed": 4,
+        "unseen_loss": 0.5913291573524475
+      }
+    ],
+    "R7-254": [
+      {
+        "common_mean": {
+          "gain": 0.9999999999999996,
+          "leak": 0.001323312870973238,
+          "null_max_error": 1.1102230246251565e-16
+        },
+        "contrast_covariance": {
+          "gain": 0.9999999999999997,
+          "leak": 0.0030923021242619565,
+          "null_max_error": 1.1102230246251565e-16
+        },
+        "diagnosed": {
+          "gain": 0.9999999999999994,
+          "leak": 0.004946625114247885,
+          "null_max_error": 1.1102230246251565e-16
+        },
+        "plain_gain": 0.9999999999999998,
+        "plain_leak": 0.7499999999999998,
+        "random": {
+          "gain": 0.9999999999999996,
+          "leak": 0.7499994383785684,
+          "null_max_error": 5.551115123125783e-17
+        },
+        "seed": 0,
+        "sharp": {
+          "gain": 0.9999999999999993,
+          "leak": 0.003007398459582405,
+          "null_max_error": 5.551115123125783e-17
+        }
+      },
+      {
+        "common_mean": {
+          "gain": 1.0000000000000004,
+          "leak": 0.0013012745554616314,
+          "null_max_error": 3.469446951953614e-18
+        },
+        "contrast_covariance": {
+          "gain": 1.0,
+          "leak": 0.0037891478589121286,
+          "null_max_error": 1.3877787807814457e-17
+        },
+        "diagnosed": {
+          "gain": 1.0000000000000004,
+          "leak": 0.004089845000959418,
+          "null_max_error": 2.7755575615628914e-17
+        },
+        "plain_gain": 1.0000000000000002,
+        "plain_leak": 0.75,
+        "random": {
+          "gain": 1.0000000000000002,
+          "leak": 0.739132713760875,
+          "null_max_error": 2.7755575615628914e-17
+        },
+        "seed": 1,
+        "sharp": {
+          "gain": 1.0000000000000002,
+          "leak": 0.0037427392783490436,
+          "null_max_error": 1.3877787807814457e-17
+        }
+      },
+      {
+        "common_mean": {
+          "gain": 0.9999999999999996,
+          "leak": 0.0010129745761294148,
+          "null_max_error": 1.3877787807814457e-17
+        },
+        "contrast_covariance": {
+          "gain": 0.9999999999999996,
+          "leak": 0.0026491861897079694,
+          "null_max_error": 3.469446951953614e-18
+        },
+        "diagnosed": {
+          "gain": 0.9999999999999996,
+          "leak": 0.004147897696834192,
+          "null_max_error": 1.0408340855860843e-17
+        },
+        "plain_gain": 0.9999999999999996,
+        "plain_leak": 0.7500000000000002,
+        "random": {
+          "gain": 0.9999999999999994,
+          "leak": 0.7499123201645806,
+          "null_max_error": 1.0408340855860843e-17
+        },
+        "seed": 2,
+        "sharp": {
+          "gain": 0.9999999999999996,
+          "leak": 0.0026569740645199236,
+          "null_max_error": 6.938893903907228e-18
+        }
+      },
+      {
+        "common_mean": {
+          "gain": 0.9999999999999993,
+          "leak": 0.0013913598153428713,
+          "null_max_error": 2.7755575615628914e-17
+        },
+        "contrast_covariance": {
+          "gain": 0.9999999999999992,
+          "leak": 0.0029783763064640326,
+          "null_max_error": 4.163336342344337e-17
+        },
+        "diagnosed": {
+          "gain": 0.9999999999999993,
+          "leak": 0.005579451616884043,
+          "null_max_error": 2.7755575615628914e-17
+        },
+        "plain_gain": 0.9999999999999991,
+        "plain_leak": 0.7499999999999993,
+        "random": {
+          "gain": 0.9999999999999993,
+          "leak": 0.7490879947907167,
+          "null_max_error": 2.7755575615628914e-17
+        },
+        "seed": 3,
+        "sharp": {
+          "gain": 0.9999999999999992,
+          "leak": 0.0029677842956661316,
+          "null_max_error": 6.938893903907228e-18
+        }
+      },
+      {
+        "common_mean": {
+          "gain": 0.9999999999999998,
+          "leak": 0.0015461082893095598,
+          "null_max_error": 8.673617379884035e-18
+        },
+        "contrast_covariance": {
+          "gain": 0.9999999999999997,
+          "leak": 0.0034059828594401285,
+          "null_max_error": 8.673617379884035e-18
+        },
+        "diagnosed": {
+          "gain": 0.9999999999999998,
+          "leak": 0.004729228019374285,
+          "null_max_error": 6.938893903907228e-18
+        },
+        "plain_gain": 0.9999999999999997,
+        "plain_leak": 0.7499999999999998,
+        "random": {
+          "gain": 0.9999999999999998,
+          "leak": 0.7484814887089637,
+          "null_max_error": 1.0408340855860843e-17
+        },
+        "seed": 4,
+        "sharp": {
+          "gain": 1.0,
+          "leak": 0.003297225023939577,
+          "null_max_error": 6.938893903907228e-18
+        }
+      }
+    ]
+  },
+  "notes": "Five paired synthetic seeds per test using the shared clean-main environment and exact preview files. The strength frontier and teacher-target deflation apply to the speech candidate pool. The anchor placement fixture is image/text specific and is retained solely as a scorer diagnostic. No native speech or listener result follows from a toy.",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "source_commit": "d3016f7450f350516cb3280ade29f8a9cb6b7627",
+  "started_at": "2026-12-01T16:03:03.076917+00:00",
+  "wall_seconds": 5.659,
+  "workstream": "A4"
+}

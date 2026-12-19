@@ -1,0 +1,45 @@
+{
+  "workstream": "W0",
+  "pr": 373,
+  "kind": "head",
+  "command": "python docs/research/receipts/W0/replay.py 373 --sync-head 56ddc07c25b97a9b232e674a8c2522a04990c708",
+  "repo_sha": "9d7402de8551f85f609f9baa9b5ea835fc07b1cb",
+  "pr_head_sha": "56ddc07c25b97a9b232e674a8c2522a04990c708",
+  "test_file": "docs/research/receipts/W0/replay.py",
+  "env": {
+    "python": "3.11.17",
+    "git": "git version 2.53.0",
+    "torch": null,
+    "particlegan": null,
+    "device": "cpu",
+    "host": "pop-os"
+  },
+  "seeds": [],
+  "exit_code": 0,
+  "wall_seconds": 24.98,
+  "junit": null,
+  "metrics": {
+    "a1": [
+      321,
+      378,
+      383,
+      387
+    ],
+    "ahead": 0,
+    "behind": 135,
+    "clean_prs": 119,
+    "develop_pins": [
+      "0.14.2",
+      "particlegan==0.9.5"
+    ],
+    "main_pins": [
+      "0.15.5",
+      "particlegan==0.12.0"
+    ],
+    "merge_tree": "f2a5bfd1ccc811a19a80971389914805806a16e2"
+  },
+  "log_sha256": "5b715eecc93ce774ca69824570e2a480426ca74796b412de9dc599a81fa405d2",
+  "log_tail": "{\"a1\": [321, 378, 383, 387], \"ahead\": 0, \"behind\": 135, \"clean_prs\": 119, \"develop_pins\": [\"0.14.2\", \"particlegan==0.9.5\"], \"main_pins\": [\"0.15.5\", \"particlegan==0.12.0\"], \"merge_tree\": \"f2a5bfd1ccc811a19a80971389914805806a16e2\"}",
+  "started_at": "2026-12-01T15:41:51Z",
+  "notes": "Additional administrative replay after #373 advanced by one test-only commit. The original scientific and default-suite reference is d15f2aee."
+}

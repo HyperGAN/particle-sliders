@@ -1,0 +1,563 @@
+{
+  "calibration": {
+    "392fc9670dfab162d349c4186664f83ecf8761ba95c444ae5664947f74a009d2": 0.6745231589477656
+  },
+  "code_commit": "b9b3ce3b65233cc85f44ca03e80c475e1a9208b6",
+  "concept": "Sleepy",
+  "decision": {
+    "baseline_asr": "/home/mikkel/runs/A4/current-seed3-baseline-r1-whisper",
+    "baseline_render": "/home/mikkel/runs/A4/current-seed3-baseline-r1-render",
+    "margin": 0.011396850678308113,
+    "sd_base": 0.011396850678308113,
+    "shifted_monotone_first_two": 1,
+    "stage_two_advanced": [],
+    "third_seed_extra_factors": [
+      "half"
+    ],
+    "training_seed_means": [
+      0.04057179383566275,
+      0.02264110005060349,
+      0.0194190648845947
+    ]
+  },
+  "definition": "Each seed has equal weight. Candidate minus default uses the same available cases within the seed. A common-case OFF-noise comparison additionally restricts each arm to cases with measurable pacing or proxy at both render seeds. Cosine and WER preservation budgets apply across equally weighted training seeds. Held-out confirmation and listening require a qualifying candidate.",
+  "effect_vs_off_noise": {
+    "1": {
+      "constant": {
+        "common_cases": [
+          "dev-01-bundled",
+          "dev-01-design-a",
+          "dev-02-bundled",
+          "dev-02-design-a",
+          "dev-03-design-a",
+          "dev-04-bundled",
+          "dev-04-design-a",
+          "dev-05-bundled",
+          "dev-05-design-a",
+          "dev-06-design-a",
+          "dev-07-design-a",
+          "dev-08-bundled",
+          "dev-08-design-a"
+        ],
+        "common_effect_mean": 0.0369897792838575,
+        "common_inside_observed_variation": true,
+        "common_mean_absolute_noise": 0.07344722919441492,
+        "effect": 0.03494042382177448,
+        "inside_observed_variation": true,
+        "noise_absolute": 0.07344722919441492
+      },
+      "early": {
+        "common_cases": [
+          "dev-01-bundled",
+          "dev-01-design-a",
+          "dev-02-bundled",
+          "dev-02-design-a",
+          "dev-03-design-a",
+          "dev-04-bundled",
+          "dev-04-design-a",
+          "dev-05-bundled",
+          "dev-05-design-a",
+          "dev-06-design-a",
+          "dev-07-design-a",
+          "dev-08-bundled",
+          "dev-08-design-a"
+        ],
+        "common_effect_mean": 0.04305433160650641,
+        "common_inside_observed_variation": true,
+        "common_mean_absolute_noise": 0.07344722919441492,
+        "effect": 0.04057179383566275,
+        "inside_observed_variation": true,
+        "noise_absolute": 0.07344722919441492
+      },
+      "half": {
+        "common_cases": [
+          "dev-01-bundled",
+          "dev-01-design-a",
+          "dev-02-bundled",
+          "dev-02-design-a",
+          "dev-03-design-a",
+          "dev-04-bundled",
+          "dev-04-design-a",
+          "dev-05-bundled",
+          "dev-05-design-a",
+          "dev-06-design-a",
+          "dev-07-design-a",
+          "dev-08-bundled",
+          "dev-08-design-a"
+        ],
+        "common_effect_mean": 0.012739103518818821,
+        "common_inside_observed_variation": true,
+        "common_mean_absolute_noise": 0.07344722919441492,
+        "effect": 0.011829167553188904,
+        "inside_observed_variation": true,
+        "noise_absolute": 0.07344722919441492
+      }
+    },
+    "2": {
+      "constant": {
+        "common_cases": [
+          "dev-01-bundled",
+          "dev-01-design-a",
+          "dev-02-bundled",
+          "dev-02-design-a",
+          "dev-03-design-a",
+          "dev-04-design-a",
+          "dev-05-bundled",
+          "dev-05-design-a",
+          "dev-06-design-a",
+          "dev-07-design-a",
+          "dev-08-bundled",
+          "dev-08-design-a"
+        ],
+        "common_effect_mean": 0.02286991617417894,
+        "common_inside_observed_variation": true,
+        "common_mean_absolute_noise": 0.07305410055650481,
+        "effect": 0.024412618369783163,
+        "inside_observed_variation": true,
+        "noise_absolute": 0.07344722919441492
+      },
+      "early": {
+        "common_cases": [
+          "dev-01-bundled",
+          "dev-01-design-a",
+          "dev-02-bundled",
+          "dev-02-design-a",
+          "dev-03-design-a",
+          "dev-04-design-a",
+          "dev-05-bundled",
+          "dev-05-design-a",
+          "dev-06-design-a",
+          "dev-07-design-a",
+          "dev-08-bundled",
+          "dev-08-design-a"
+        ],
+        "common_effect_mean": 0.020253417189191252,
+        "common_inside_observed_variation": true,
+        "common_mean_absolute_noise": 0.07305410055650481,
+        "effect": 0.02264110005060349,
+        "inside_observed_variation": true,
+        "noise_absolute": 0.07344722919441492
+      },
+      "half": {
+        "common_cases": [
+          "dev-01-bundled",
+          "dev-01-design-a",
+          "dev-02-bundled",
+          "dev-02-design-a",
+          "dev-03-design-a",
+          "dev-04-bundled",
+          "dev-04-design-a",
+          "dev-05-bundled",
+          "dev-05-design-a",
+          "dev-06-design-a",
+          "dev-07-design-a",
+          "dev-08-bundled",
+          "dev-08-design-a"
+        ],
+        "common_effect_mean": 0.019262318693704632,
+        "common_inside_observed_variation": true,
+        "common_mean_absolute_noise": 0.07344722919441492,
+        "effect": 0.022852804202893113,
+        "inside_observed_variation": true,
+        "noise_absolute": 0.07344722919441492
+      }
+    },
+    "3": {
+      "early": {
+        "common_cases": [
+          "dev-01-bundled",
+          "dev-01-design-a",
+          "dev-02-bundled",
+          "dev-02-design-a",
+          "dev-03-design-a",
+          "dev-04-bundled",
+          "dev-04-design-a",
+          "dev-05-bundled",
+          "dev-05-design-a",
+          "dev-06-design-a",
+          "dev-07-design-a",
+          "dev-08-bundled",
+          "dev-08-design-a"
+        ],
+        "common_effect_mean": 0.017822605851282685,
+        "common_inside_observed_variation": true,
+        "common_mean_absolute_noise": 0.07344722919441492,
+        "effect": 0.0194190648845947,
+        "inside_observed_variation": true,
+        "noise_absolute": 0.07344722919441492
+      },
+      "half": {
+        "common_cases": [
+          "dev-01-bundled",
+          "dev-01-design-a",
+          "dev-02-bundled",
+          "dev-02-design-a",
+          "dev-03-design-a",
+          "dev-04-bundled",
+          "dev-04-design-a",
+          "dev-05-bundled",
+          "dev-05-design-a",
+          "dev-06-design-a",
+          "dev-07-design-a",
+          "dev-08-bundled",
+          "dev-08-design-a"
+        ],
+        "common_effect_mean": 0.021131458563045238,
+        "common_inside_observed_variation": true,
+        "common_mean_absolute_noise": 0.07344722919441492,
+        "effect": 0.01842156021451478,
+        "inside_observed_variation": true,
+        "noise_absolute": 0.07344722919441492
+      }
+    }
+  },
+  "kind": "derived",
+  "off_noise_by_seed": [
+    {
+      "arm": "s2-vox-sleepy-second-off-s1",
+      "eligible": 15,
+      "metrics": {
+        "ordered_coverage": {
+          "mean_absolute": 0.04969696969696969,
+          "pairs": 15,
+          "signed_mean": 0.01212121212121211
+        },
+        "pacing": {
+          "mean_absolute": 0.07344722919441492,
+          "pairs": 13,
+          "signed_mean": 0.00043777285154110977
+        },
+        "speaker_cosine": {
+          "mean_absolute": 0.03893882456924575,
+          "pairs": 15,
+          "signed_mean": -0.03893882456924575
+        },
+        "wer": {
+          "mean_absolute": 0.056363636363636366,
+          "pairs": 15,
+          "signed_mean": -0.005454545454545454
+        },
+        "whisper": {
+          "mean_absolute": 0.116689672193563,
+          "pairs": 13,
+          "signed_mean": 0.06699703607871546
+        }
+      },
+      "off_excluded": [
+        "dev-07-bundled"
+      ],
+      "raw_sha256": "3448cc189e3cded532605b26f92dfc99f3d05ec5385800661f04c13c4991e53f",
+      "reference": "OFF at render seed 1431 minus OFF at 431. Speaker change is paired WavLM cosine minus self-similarity 1. Both effect metrics require matching word counts and two passing integrity scores. Other metrics use all available observations with passing reference OFF.",
+      "second_off_integrity_misses": [
+        "dev-03-bundled"
+      ],
+      "source": "native-s2-vox-sleepy-second-off-s1.json",
+      "source_sha256": "96af7809adf9533a113cfccbd6deca8b6fbf58fd323f2d3215132a1631d42d35",
+      "training_seed": 1
+    },
+    {
+      "arm": "s2-vox-sleepy-second-off-s2",
+      "eligible": 15,
+      "metrics": {
+        "ordered_coverage": {
+          "mean_absolute": 0.04969696969696969,
+          "pairs": 15,
+          "signed_mean": 0.01212121212121211
+        },
+        "pacing": {
+          "mean_absolute": 0.07344722919441492,
+          "pairs": 13,
+          "signed_mean": 0.00043777285154110977
+        },
+        "speaker_cosine": {
+          "mean_absolute": 0.03893882456924575,
+          "pairs": 15,
+          "signed_mean": -0.03893882456924575
+        },
+        "wer": {
+          "mean_absolute": 0.056363636363636366,
+          "pairs": 15,
+          "signed_mean": -0.005454545454545454
+        },
+        "whisper": {
+          "mean_absolute": 0.116689672193563,
+          "pairs": 13,
+          "signed_mean": 0.06699703607871546
+        }
+      },
+      "off_excluded": [
+        "dev-07-bundled"
+      ],
+      "raw_sha256": "0d9004fc39486080d2f698540e96a01912f275fb22916b831c6737acafcfa010",
+      "reference": "OFF at render seed 1431 minus OFF at 431. Speaker change is paired WavLM cosine minus self-similarity 1. Both effect metrics require matching word counts and two passing integrity scores. Other metrics use all available observations with passing reference OFF.",
+      "second_off_integrity_misses": [
+        "dev-03-bundled"
+      ],
+      "source": "native-s2-vox-sleepy-second-off-s2.json",
+      "source_sha256": "10d7d2d87b31ce7f8db167143011dce34c024172593a149b79e639522b3d268e",
+      "training_seed": 2
+    },
+    {
+      "arm": "s2-vox-sleepy-second-off-s3",
+      "eligible": 15,
+      "metrics": {
+        "ordered_coverage": {
+          "mean_absolute": 0.04969696969696969,
+          "pairs": 15,
+          "signed_mean": 0.01212121212121211
+        },
+        "pacing": {
+          "mean_absolute": 0.07344722919441492,
+          "pairs": 13,
+          "signed_mean": 0.00043777285154110977
+        },
+        "speaker_cosine": {
+          "mean_absolute": 0.03893882456924575,
+          "pairs": 15,
+          "signed_mean": -0.03893882456924575
+        },
+        "wer": {
+          "mean_absolute": 0.056363636363636366,
+          "pairs": 15,
+          "signed_mean": -0.005454545454545454
+        },
+        "whisper": {
+          "mean_absolute": 0.116689672193563,
+          "pairs": 13,
+          "signed_mean": 0.06699703607871546
+        }
+      },
+      "off_excluded": [
+        "dev-07-bundled"
+      ],
+      "raw_sha256": "0129bb5537a83a146700ead6f4310ecce9b48294025298bbd305b41f0b3acff2",
+      "reference": "OFF at render seed 1431 minus OFF at 431. Speaker change is paired WavLM cosine minus self-similarity 1. Both effect metrics require matching word counts and two passing integrity scores. Other metrics use all available observations with passing reference OFF.",
+      "second_off_integrity_misses": [
+        "dev-03-bundled"
+      ],
+      "source": "native-s2-vox-sleepy-second-off-s3.json",
+      "source_sha256": "e1fe8db82ad6fcd4b459a60aaae3144209c8f9ed08a233356646d618b9221e49",
+      "training_seed": 3
+    }
+  ],
+  "phase": "development",
+  "public_replay_command": [
+    "python",
+    "research/goal-A4/score/qualification.py",
+    "--receipts",
+    "$A4_RECEIPTS",
+    "--concept",
+    "sleepy",
+    "--seeds",
+    "1",
+    "2",
+    "3"
+  ],
+  "qualification": {
+    "constant": {
+      "advanced_from_seeds_1_2": false,
+      "qualifies_for_next_stage": false,
+      "three_seed_effect_and_preservation": null
+    },
+    "half": {
+      "advanced_from_seeds_1_2": false,
+      "qualifies_for_next_stage": false,
+      "three_seed_effect_and_preservation": false
+    }
+  },
+  "screen": {
+    "adoption_margin": 0.011396850678308113,
+    "baseline_means": [
+      0.04057179383566275,
+      0.02264110005060349,
+      0.0194190648845947
+    ],
+    "effect_metric": "pacing",
+    "factors": {
+      "constant": {
+        "clears_three_seed_effect_and_preservation": null,
+        "mean_gain": -0.0019299258473542999,
+        "mean_speaker_change_vs_default": 0.0006734919163612982,
+        "mean_wer_change_vs_default": -0.002727272727272726,
+        "measured_seeds": [
+          1,
+          2
+        ],
+        "per_seed_gain": [
+          -0.005631370013888272,
+          0.0017715183191796718
+        ],
+        "preserves": false,
+        "strictly_better_seeds": 1,
+        "two_seed_effect_screen": false
+      },
+      "half": {
+        "clears_three_seed_effect_and_preservation": false,
+        "mean_gain": -0.006336508253426741,
+        "mean_speaker_change_vs_default": 0.0009755492548640673,
+        "mean_wer_change_vs_default": 0.004646464646464647,
+        "measured_seeds": [
+          1,
+          2,
+          3
+        ],
+        "per_seed_gain": [
+          -0.028742626282473847,
+          0.007861103883869906,
+          0.0018719976383237175
+        ],
+        "preserves": true,
+        "strictly_better_seeds": 2,
+        "two_seed_effect_screen": false
+      }
+    },
+    "sd_base": 0.011396850678308113,
+    "shifted_monotone_seeds": 1,
+    "training_seeds": [
+      1,
+      2,
+      3
+    ]
+  },
+  "sources_by_seed": {
+    "1": {
+      "core_commit": "b1f780decc516808cfd3019d5e5b674457161f86",
+      "full_sha256": "4f95e6223b13ce27716314d6c833b86282a0bcc28c9017a0ca0772b484e7b302",
+      "initialization_sha256": "84d4b47f8f9a663fe01b4d5fac4e3b98a12a5474998b945c77e41f6a700a6c8d",
+      "native_receipts": {
+        "native-s2-vox-sleepy-constant-s1.json": "101499a8b3b45a04c7394041afc1c654e381117a703ed4788516a542dd89577e",
+        "native-s2-vox-sleepy-early-s1.json": "776f6f9e3468c61fb0ab00dcfc20092c4861e4e375ed8da5cf95286d74369588",
+        "native-s2-vox-sleepy-half-s1.json": "6d91226ac11b29c711bd2d528cbec9da778b9c1928559a8ad3a38905b6b80d54",
+        "native-s2-vox-sleepy-second-off-s1.json": "96af7809adf9533a113cfccbd6deca8b6fbf58fd323f2d3215132a1631d42d35",
+        "native-s2-vox-sleepy-zero-s1.json": "209eb801ed2110fecdc0feb87eaf694b7ca9c65e0b19aa5c21510ca22b2c9817"
+      },
+      "particlegan": "0.11.1",
+      "rates": [
+        0.012,
+        0.009000000000000001,
+        0.03
+      ],
+      "raw_sha256": "3448cc189e3cded532605b26f92dfc99f3d05ec5385800661f04c13c4991e53f",
+      "teacher_cache_sha256": "1b71a907de578699425168d06299f5c594a23620ed16f9fc0376b23cbfb30508",
+      "training_seed": 1
+    },
+    "2": {
+      "core_commit": "b1f780decc516808cfd3019d5e5b674457161f86",
+      "full_sha256": "e69dfa8619d93cdcde0d281cf8a27161a882ede4e1ea23b9adeb7a96006dcf31",
+      "initialization_sha256": "ba7a11d0d8f8cb5f5ea2ba462aa3e2d06441ac16fd61730b41c0850a71cc3813",
+      "native_receipts": {
+        "native-s2-vox-sleepy-constant-s2.json": "d9bf4bdbbd4b4c4ae6eb362c5606fc07e8716a9f46aa85eccf335326c9801b52",
+        "native-s2-vox-sleepy-early-s2.json": "94ea7b9690ea448cd4657ef4f6a0dafbaf17fe79a08d89e94e3fde754e8ff280",
+        "native-s2-vox-sleepy-half-s2.json": "072d0ca58535675ead1e205e95aef2903e6a0937bc04f2a85b5f9c93e6c780e7",
+        "native-s2-vox-sleepy-second-off-s2.json": "10d7d2d87b31ce7f8db167143011dce34c024172593a149b79e639522b3d268e",
+        "native-s2-vox-sleepy-zero-s2.json": "95453caaa5e9780b40e0d71bfb1eb98957e10b9ca44416735388cb4f4f19ba31"
+      },
+      "particlegan": "0.11.1",
+      "rates": [
+        0.012,
+        0.009000000000000001,
+        0.03
+      ],
+      "raw_sha256": "0d9004fc39486080d2f698540e96a01912f275fb22916b831c6737acafcfa010",
+      "teacher_cache_sha256": "1b71a907de578699425168d06299f5c594a23620ed16f9fc0376b23cbfb30508",
+      "training_seed": 2
+    },
+    "3": {
+      "core_commit": "b1f780decc516808cfd3019d5e5b674457161f86",
+      "full_sha256": "ab2d6acd612c9848592e32fac25b5b87d71c8d4cc37166d35db9eac18cb773be",
+      "initialization_sha256": "591c650690c69c5ecfe12f874cf10a3a133c8f399e0260418a84751ab1600f8e",
+      "native_receipts": {
+        "native-s2-vox-sleepy-early-s3.json": "3ba000a4aa4d8dfa3f71baeddfbc5d0cf5937384b4fe39eb34e294a38fd5bbfd",
+        "native-s2-vox-sleepy-half-s3.json": "2da7a9839c68963c7b3f361830d2edd90450510b9fbe54ab2c450c0eb513adaa",
+        "native-s2-vox-sleepy-second-off-s3.json": "e1fe8db82ad6fcd4b459a60aaae3144209c8f9ed08a233356646d618b9221e49",
+        "native-s2-vox-sleepy-zero-s3.json": "11ab36150ad4314d34db79bf1733eed4bf72b71ae436d76703583b955b96199a"
+      },
+      "particlegan": "0.11.1",
+      "rates": [
+        0.012,
+        0.009000000000000001,
+        0.03
+      ],
+      "raw_sha256": "0129bb5537a83a146700ead6f4310ecce9b48294025298bbd305b41f0b3acff2",
+      "teacher_cache_sha256": "1b71a907de578699425168d06299f5c594a23620ed16f9fc0376b23cbfb30508",
+      "training_seed": 3
+    }
+  },
+  "strength": {
+    "1": {
+      "shifted_monotone": true,
+      "strength_common_cases": [
+        "dev-01-bundled",
+        "dev-01-design-a",
+        "dev-02-bundled",
+        "dev-02-design-a",
+        "dev-03-bundled",
+        "dev-03-design-a",
+        "dev-04-bundled",
+        "dev-04-design-a",
+        "dev-05-bundled",
+        "dev-05-design-a",
+        "dev-06-design-a",
+        "dev-07-design-a",
+        "dev-08-bundled",
+        "dev-08-design-a"
+      ],
+      "strength_means": [
+        -0.0010504390992639603,
+        0.011829167553188904,
+        0.04057179383566275
+      ],
+      "zero_pcm_exact_16": 15
+    },
+    "2": {
+      "shifted_monotone": false,
+      "strength_common_cases": [
+        "dev-01-bundled",
+        "dev-01-design-a",
+        "dev-02-bundled",
+        "dev-02-design-a",
+        "dev-03-design-a",
+        "dev-04-design-a",
+        "dev-05-bundled",
+        "dev-05-design-a",
+        "dev-06-bundled",
+        "dev-06-design-a",
+        "dev-07-design-a",
+        "dev-08-bundled",
+        "dev-08-design-a"
+      ],
+      "strength_means": [
+        -0.0011312421068996497,
+        0.030502203934473397,
+        0.02264110005060349
+      ],
+      "zero_pcm_exact_16": 15
+    },
+    "3": {
+      "shifted_monotone": false,
+      "strength_common_cases": [
+        "dev-01-bundled",
+        "dev-01-design-a",
+        "dev-02-bundled",
+        "dev-02-design-a",
+        "dev-03-bundled",
+        "dev-03-design-a",
+        "dev-04-bundled",
+        "dev-04-design-a",
+        "dev-05-bundled",
+        "dev-05-design-a",
+        "dev-06-design-a",
+        "dev-07-design-a",
+        "dev-08-bundled",
+        "dev-08-design-a"
+      ],
+      "strength_means": [
+        -0.0010504390992639603,
+        0.01842156021451478,
+        0.016549562576191064
+      ],
+      "zero_pcm_exact_16": 15
+    }
+  },
+  "workstream": "A4"
+}

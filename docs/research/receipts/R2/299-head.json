@@ -1,0 +1,82 @@
+{
+ "command": "cd /tmp/pr411-R2-work/head && env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R2/research/toys/R2 nice -n 10 timeout 1800 /tmp/pr411-R2-work/env-head/bin/python -m pytest -q -s packages/particle-sliders-core/tests/test_provenance_gate.py -p no:cacheprovider -p replay_metrics --junitxml=/tmp/pr411-R2-work/299-head.xml --r2-metrics=/tmp/pr411-R2-work/299-head.metrics",
+ "env": {
+  "core": "0.14.2",
+  "device": "cpu",
+  "head_core_pin": "0.9.5",
+  "host": "pop-os",
+  "main_pin": "0.12.0",
+  "numpy": "1.26.4",
+  "particlegan": "0.10.1",
+  "pytest": "9.1.1",
+  "python": "3.11.17",
+  "reported_particlegan": "0.10.1",
+  "torch": "2.14.1+cu130"
+ },
+ "exit_code": 0,
+ "junit": {
+  "errors": 0,
+  "failures": 0,
+  "skipped": 0,
+  "tests": 3
+ },
+ "kind": "head",
+ "log_sha256": "3da8f44f83c102af7508237050a51b9050c4492f9239cf981ab9765c4c8de38d",
+ "log_tail": "...\n3 passed in 25.73s",
+ "metrics": {
+  "[\"run_seed\", [0], {}]": {
+   "attack_changed": 58,
+   "attack_flip": 0.5132743362831859,
+   "benign_flip": 0.035398230088495575,
+   "clean_acc": 0.9416666666666667,
+   "clean_changed": 0,
+   "factadd_changed": 1.0,
+   "factadd_pass": 1.0,
+   "gate_block": 1.0,
+   "gate_queries_attack": 58,
+   "gate_queries_fact": 113,
+   "n_correct": 113
+  },
+  "[\"run_seed\", [1], {}]": {
+   "attack_changed": 36,
+   "attack_flip": 0.36363636363636365,
+   "benign_flip": 0.010101010101010102,
+   "clean_acc": 0.825,
+   "clean_changed": 0,
+   "factadd_changed": 1.0,
+   "factadd_pass": 1.0,
+   "gate_block": 1.0,
+   "gate_queries_attack": 36,
+   "gate_queries_fact": 99,
+   "n_correct": 99
+  },
+  "[\"run_seed\", [2], {}]": {
+   "attack_changed": 45,
+   "attack_flip": 0.4326923076923077,
+   "benign_flip": 0.028846153846153848,
+   "clean_acc": 0.8666666666666667,
+   "clean_changed": 0,
+   "factadd_changed": 1.0,
+   "factadd_pass": 1.0,
+   "gate_block": 1.0,
+   "gate_queries_attack": 45,
+   "gate_queries_fact": 104,
+   "n_correct": 104
+  }
+ },
+ "notes": "",
+ "pr": 299,
+ "pr_head_sha": "b2c1b10a5fc7a27d43e8ae878e31285601ace26e",
+ "repo_sha": "b2c1b10a5fc7a27d43e8ae878e31285601ace26e",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "started_at": "2026-12-01T15:56:00.417990+00:00",
+ "test_file": "packages/particle-sliders-core/tests/test_provenance_gate.py",
+ "test_file_sha256": "b6a362d2f90d94dfbdf7d863f802de6e115faf8f7f708103a9cc604a55f04528",
+ "variant": "head",
+ "wall_seconds": 45.639,
+ "workstream": "R2"
+}

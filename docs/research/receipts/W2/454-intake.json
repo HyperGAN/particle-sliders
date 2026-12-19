@@ -1,0 +1,81 @@
+{
+  "workstream": "W2",
+  "pr": 454,
+  "kind": "retained",
+  "command": "python research/tools/check_intake.py 454 --target develop",
+  "repo_sha": "60796471c37bfbb02b6784aae053535f9bd2158b",
+  "pr_head_sha": "57adf5003e2be7a6e32bb338034ad2b0113daa60",
+  "test_file": "packages/particle-sliders-core/tests/test_rda_reference_point.py",
+  "env": {
+    "python": "3.11.17",
+    "torch": null,
+    "particlegan": null,
+    "device": "cpu",
+    "host": "pop-os"
+  },
+  "seeds": [],
+  "exit_code": 1,
+  "wall_seconds": 0.722,
+  "junit": null,
+  "metrics": {
+    "static_errors": 6
+  },
+  "log_sha256": "c0fd740dffedd1f37434387d48ad28324861b0bbf3a4e24d6e3b6bae7f1cba5c",
+  "log_tail": [
+    "{",
+    "  \"pr\": 454,",
+    "  \"pr_head_sha\": \"57adf5003e2be7a6e32bb338034ad2b0113daa60\",",
+    "  \"base\": \"develop\",",
+    "  \"base_sha\": \"a70f034dab0fd04f4202f070d1256f07d54ac7a0\",",
+    "  \"merge_base\": \"a70f034dab0fd04f4202f070d1256f07d54ac7a0\",",
+    "  \"title\": \"paper-test: RDA reference point + rho1-gated covariance PC ablation (arXiv:2612.00787)\",",
+    "  \"files\": {",
+    "    \"packages/particle-sliders-core/tests/test_rda_reference_point.py\": \"A\"",
+    "  },",
+    "  \"errors\": [",
+    "    \"PR body line 1 must start with Claim and its value\",",
+    "    \"PR body line 2 must start with Verdict and its value\",",
+    "    \"PR body line 3 must start with Seat and its value\",",
+    "    \"PR body line 4 must start with Admissibility and its value\",",
+    "    \"outside an incoming submission: packages/particle-sliders-core/tests/test_rda_reference_point.py\",",
+    "    \"expected one submission directory, found 0\"",
+    "  ]",
+    "}"
+  ],
+  "started_at": "2026-12-02T23:23:50Z",
+  "checks": {
+    "pr": 454,
+    "pr_head_sha": "57adf5003e2be7a6e32bb338034ad2b0113daa60",
+    "base": "develop",
+    "base_sha": "a70f034dab0fd04f4202f070d1256f07d54ac7a0",
+    "merge_base": "a70f034dab0fd04f4202f070d1256f07d54ac7a0",
+    "title": "paper-test: RDA reference point + rho1-gated covariance PC ablation (arXiv:2612.00787)",
+    "files": {
+      "packages/particle-sliders-core/tests/test_rda_reference_point.py": "A"
+    },
+    "errors": [
+      "PR body line 1 must start with Claim and its value",
+      "PR body line 2 must start with Verdict and its value",
+      "PR body line 3 must start with Seat and its value",
+      "PR body line 4 must start with Admissibility and its value",
+      "outside an incoming submission: packages/particle-sliders-core/tests/test_rda_reference_point.py",
+      "expected one submission directory, found 0"
+    ]
+  },
+  "submission": {
+    "number": 454,
+    "title": "paper-test: RDA reference point + rho1-gated covariance PC ablation (arXiv:2612.00787)",
+    "head": {
+      "sha": "57adf5003e2be7a6e32bb338034ad2b0113daa60"
+    },
+    "base": {
+      "ref": "develop",
+      "sha": "a70f034dab0fd04f4202f070d1256f07d54ac7a0"
+    },
+    "body": "## Research note — \"Extending Difference-in-Means Activation Steering with Reference Points and Covariance Structure\" (arXiv:2612.00787)\nConventional Directional Ablation removes an activation's component along the Difference-in-Means (DIM) direction relative to the **origin**: `x <- x - (x . r_hat) r_hat`. The paper's Reference-based Directional Ablation (RDA) removes it relative to the **reference-class (safe) mean**: `x <- x - ((x - mu_safe) . r_hat) r_hat` — and further asks whether the difference covariance `Sigma_Delta = Sigma_harm + Sigma_safe` supplies useful extra directions, gated by the relative-variability indicator `rho_1 = lambda_1(Sigma_Delta) / ||r||^2`. Its measured results (Llama-2-7B-Chat / Vicuna-7B, refusal suppression): RDA beats origin ablation in both intervention settings (Non-Refusal / StrongREJECT 0.97 / 0.823 vs 0.95 / 0.748 all-layers; 0.98 / 0.728 vs 0.31 / 0.268 localized); `rho_1` spans 0.049–0.463 (Llama2) and 0.174–1.116 (Vicuna) across datasets; additionally removing the top PC (K=1, Gram–Schmidt-orthonormalized against r_hat, same reference point) raises StrongREJECT on high-`rho_1` sets (HarmBench 0.148 → 0.446) but not low-`rho_1` ones (AdvBench 0.604 → 0.587); K=10 scores below K=1 on StrongREJECT for every dataset and both models. This PR tests the two mechanisms at toy scale, not the paper's numbers.\nThis is an **augment-class** find for the watch's lens: RDA changes the reference point of a projection the pipeline already performs at direction-application time, and adds a gate statistic (`rho_1`) computable from the same paired states the direction is harvested from. It is the application-time member of the direction-cleaning family (#232 re-centers the direction; #243 projects it into a subspace).\n**Build history note:** this conversion was first dispatched in cycle 52 and stopped before any file was written when an exec result returned an execution-risk flag. It was resumed and completed under Mikkel's standing go for this lane (2026-11-22: note the notice and proceed on particle-sliders repo content). Flag tally for this PR: 1 notice (the original cycle-52 stop) + 0 during the resumption."
+  },
+  "offline_replay": {
+    "code_sha": "60796471c37bfbb02b6784aae053535f9bd2158b",
+    "command": "python research/tools/check_intake.py 454 --target develop --receipt docs/research/receipts/W2/454-intake.json"
+  }
+}

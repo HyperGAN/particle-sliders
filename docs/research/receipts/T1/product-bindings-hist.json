@@ -1,0 +1,34 @@
+{
+  "workstream": "T1",
+  "pr": null,
+  "kind": "head",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 RESEARCH_METRICS_DIR=/tmp/pr411-T1/product-bindings-hist/metrics nice -n 10 timeout 1800 /tmp/pr411-T1/venv-hist/bin/python -m pytest -q -p no:cacheprovider -rfE tests/test_anima_slider.py::test_cfg_delta_is_v_cond_minus_v_empty --junitxml=/tmp/pr411-T1/product-bindings-hist/junit.xml",
+  "repo_sha": "285180ed9813f12e912bb6bce6bada00496fd19a",
+  "pr_head_sha": null,
+  "test_file": "tests/test_anima_slider.py::test_cfg_delta_is_v_cond_minus_v_empty",
+  "env": {
+    "python": "3.11.17",
+    "device": "cpu",
+    "host": "pop-os",
+    "particle-sliders-core": "0.13.0",
+    "torch": "2.14.1+cu130",
+    "particlegan": "0.9.5",
+    "numpy": "1.26.4",
+    "pytest": "9.1.1",
+    "setuptools": "84.2.1",
+    "Pillow": "13.0.0"
+  },
+  "seeds": [],
+  "exit_code": 0,
+  "wall_seconds": 19.99,
+  "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {},
+  "log_sha256": "036bb9390fb408c39eb19a61d865bc4044aa29eeea8139e62a988a5a83930a4d",
+  "log_tail": ".                                                                        [100%]\n1 passed in 0.39s",
+  "started_at": "2026-12-01T15:28:01+00:00"
+}

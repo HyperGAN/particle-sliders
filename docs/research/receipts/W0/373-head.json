@@ -1,0 +1,45 @@
+{
+  "workstream": "W0",
+  "pr": 373,
+  "kind": "head",
+  "command": "python docs/research/receipts/W0/replay.py 373",
+  "repo_sha": "bf14be5ded778175f9818b1bbec9b00f52a07068",
+  "pr_head_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "test_file": "docs/research/receipts/W0/replay.py",
+  "env": {
+    "python": "3.11.17",
+    "git": "git version 2.53.0",
+    "torch": null,
+    "particlegan": null,
+    "device": "cpu",
+    "host": "pop-os"
+  },
+  "seeds": [],
+  "exit_code": 0,
+  "wall_seconds": 6.11,
+  "junit": null,
+  "metrics": {
+    "a1": [
+      321,
+      378,
+      383,
+      387
+    ],
+    "ahead": 0,
+    "behind": 134,
+    "clean_prs": 119,
+    "develop_pins": [
+      "0.14.2",
+      "particlegan==0.9.5"
+    ],
+    "main_pins": [
+      "0.15.5",
+      "particlegan==0.12.0"
+    ],
+    "merge_tree": "1e3c190d84ae7b980984188ad47212a69176dc2e"
+  },
+  "log_sha256": "c189f3622b2b181d316d7388c60ced4ce1ba8f3ef43367d00f15a70b360ee5f6",
+  "log_tail": "{\"a1\": [321, 378, 383, 387], \"ahead\": 0, \"behind\": 134, \"clean_prs\": 119, \"develop_pins\": [\"0.14.2\", \"particlegan==0.9.5\"], \"main_pins\": [\"0.15.5\", \"particlegan==0.12.0\"], \"merge_tree\": \"1e3c190d84ae7b980984188ad47212a69176dc2e\"}",
+  "started_at": "2026-12-01T15:22:39Z",
+  "notes": "Deterministic Git inspection at the recorded object IDs. The repo_sha contains the replay and both input tables. The PR head is the subject of the measurement. No model execution."
+}

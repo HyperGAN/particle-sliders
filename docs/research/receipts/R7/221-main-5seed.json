@@ -1,0 +1,63 @@
+{
+  "body_particlegan": "0.10.1",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=221 timeout 1800 /tmp/pr411-r7/env-main/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_toposteer_layer_selection.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/221-main-5seed.xml",
+  "env": {
+    "core": "0.15.5",
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particlegan": "0.12.0",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "executed_source_sha256": "33449dcc21df93528d9cb703fe3f324324233c9c65a8367973957029e9e3439e",
+  "executor": {
+    "cwd": "main",
+    "mode": "fresh child per call; standalone equivalent in command",
+    "script": "docs/research/receipts/R7/fork_pytest.py"
+  },
+  "exit_code": 1,
+  "head_pin": "0.9.5",
+  "junit": {
+    "errors": 0,
+    "failures": 1,
+    "skipped": 0,
+    "tests": 1
+  },
+  "kind": "main",
+  "log_sha256": "51cd2d6aa5c335d262bcb1afb44875566838fd6a3a50b4a40743146404753e58",
+  "log_tail": "R7_METRIC {\"extent_gain\": 0.9910058259795762, \"seed\": 0, \"separable_gain\": 0.12712492170369882}\nR7_METRIC {\"extent_gain\": 0.9923054395932112, \"seed\": 1, \"separable_gain\": 0.09977552138022344}\nR7_METRIC {\"extent_gain\": 0.9909216304942289, \"seed\": 2, \"separable_gain\": 0.099091526117679}\nR7_METRIC {\"extent_gain\": 0.9946076020206007, \"seed\": 3, \"separable_gain\": 0.10976651656035881}\nR7_METRIC {\"extent_gain\": 0.9921531722021275, \"seed\": 4, \"separable_gain\": 0.07256952151902049}\nF\n=================================== FAILURES ===================================\n________________________ test_toposteer_layer_selection ________________________\n\n    def test_toposteer_layer_selection():\n        for seed in range(5):\n            out = run_seed(seed)\n            sep_pick = max(out, key=lambda k: out[k][\"sep\"])\n            topo_pick = max(out, key=lambda k: out[k][\"topo\"])\n            # The criteria disagree on the layer, as the paper's theorem\n            # allows: separability crowns the tight-cloud layer A,\n            # TopoSteer crowns the extensive-cloud layer B.\n            assert sep_pick == \"A\"\n            assert topo_pick == \"B\"\n            # Steering at the TopoSteer pick actually moves the behavior\n            # readout; at the separability pick it barely does -- the\n            # check separability-based selection never runs.\n            assert out[\"B\"][\"gain\"] >= 0.70\n            assert out[\"A\"][\"gain\"] <= 0.30\n            assert out[\"B\"][\"gain\"] >= out[\"A\"][\"gain\"] + 0.40\n            # Theorem direction: variation up -> separability down, MST up.\n            seps, topos = run_sweep(seed)\n>           assert seps[0] > seps[1] > seps[2]\nE           assert 0.9171668573993946 > 0.9307973399333656\n\npackages/particle-sliders-core/tests/test_toposteer_layer_selection.py:187: AssertionError\n1 failed in 2.34s",
+  "metrics": {
+    "extent_gain": [
+      0.9910058259795762,
+      0.9923054395932112,
+      0.9909216304942289,
+      0.9946076020206007,
+      0.9921531722021275
+    ],
+    "separable_gain": [
+      0.12712492170369882,
+      0.09977552138022344,
+      0.099091526117679,
+      0.10976651656035881,
+      0.07256952151902049
+    ]
+  },
+  "notes": "--- \n+++ \n@@ -170 +170 @@\n-    for seed in range(3):\n+    for seed in range(5):",
+  "pr": 221,
+  "pr_head_sha": "ef996268f9181c4986183807e8e7376ba0760b11",
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "seeds_widened_from": 3,
+  "source_sha256": "374a3dbe7d0ce7da180e53cdce164dfc0a29656831b7ec259fe25b34595bd52c",
+  "started_at": "2026-12-01T15:36:50+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_toposteer_layer_selection.py",
+  "wall_seconds": 3.163,
+  "workstream": "R7"
+}

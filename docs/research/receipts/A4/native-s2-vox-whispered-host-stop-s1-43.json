@@ -1,0 +1,154 @@
+{
+  "arm": "s2-vox-whispered-host-stop-s1-43",
+  "clip_sha256": {},
+  "command": "/mnt/nvme/ai/conda/anaconda3/bin/python /home/mikkel/goal-clones/A4/voxcpm2-particle-sliders/research/goal-A4/train.py --origin /home/mikkel/runs/A4/current-whispered-seed1-origin-r1 --lineage /home/mikkel/runs/A4/current-whispered-seed1-lineage --target 48 --out /home/mikkel/runs/A4/current-whispered-seed1-q48-train-r1",
+  "continuation_receipt_sha256": "ad750858c44a9644c5daa9967b4bc5c5dd2ac06530b3059c58f8cbb1ed4a891e",
+  "core_commit": "b1f780decc516808cfd3019d5e5b674457161f86",
+  "env": {
+    "device": "physical cuda:1",
+    "host": "pop-os"
+  },
+  "exit_code": 1,
+  "full_sha256": "34afcc8f88964d1923b47b0c52cfdb1f428c296dd6fbc4891664645d5b68fa1b",
+  "gpus": [
+    1
+  ],
+  "junit": null,
+  "kind": "native",
+  "last_qualified_raw_sha256": "3e6db0d9546e890322f5153c75b95e44f6bd194fb42cf37e53fd96dcd2f34bdf",
+  "log_sha256": "df252e4e354f4f71343a05bb18d83e22dc9768a9d2bbfa92a3bf30fda766af26",
+  "log_tail": [
+    "Loading AudioVAE from pytorch: /mnt/nvme/qualification/models/voxcpm2-7936080b41163874f38610f46f438e2c0757f9fd/audiovae.pth",
+    "Running on device: cuda:0, dtype: bfloat16",
+    "Loading model from safetensors: /mnt/nvme/qualification/models/voxcpm2-7936080b41163874f38610f46f438e2c0757f9fd/model.safetensors",
+    "sealed update 33",
+    "sealed update 34",
+    "sealed update 35",
+    "sealed update 36",
+    "sealed update 37",
+    "sealed update 38",
+    "sealed update 39",
+    "sealed update 40",
+    "sealed update 41",
+    "sealed update 42",
+    "sealed update 43"
+  ],
+  "metrics": {
+    "claim_to_seal_seconds": {
+      "33": 53.179043342,
+      "34": 50.221065905,
+      "35": 50.840348786,
+      "36": 50.995597454,
+      "37": 49.24276898,
+      "38": 50.68575698,
+      "39": 49.790828361,
+      "40": 49.306795022,
+      "41": 50.422491026,
+      "42": 50.553996392,
+      "43": 47.323991422
+    },
+    "committed_steps": 43,
+    "completed_before_stop": 11,
+    "interrupted_claim_to_reaped_guard_seconds": 17.805436523,
+    "interrupted_in_memory_completion": "unmeasured",
+    "interrupted_update": 44,
+    "new_full_for_interrupted_claim": false,
+    "new_raw_for_interrupted_claim": false,
+    "optimizer_state": {
+      "opt_d": {
+        "rates": [
+          0.009000000000000001,
+          0.009000000000000001,
+          0.009000000000000001,
+          0.009000000000000001
+        ],
+        "states": 8,
+        "step": 43
+      },
+      "opt_g": {
+        "rates": [
+          0.012,
+          0.03
+        ],
+        "states": 865,
+        "step": 43
+      }
+    },
+    "original_guard": {
+      "foreign_processes_untouched": true,
+      "peak_own_GPU_MiB": 11388,
+      "peak_own_RSS_GiB": 10.473716735839844,
+      "physical_GPU": 1,
+      "reaped": true,
+      "resource_failure": "live host available memory below 47 GiB",
+      "returncode": -15
+    },
+    "sealed_full_sha256": {
+      "33": "3a32ec3d11522cab491bc4b5a062c40e2756f3ca87641cc199ec0904ef2f0041",
+      "34": "6630218313ee6d734ab9d4d52ce6cec1c55afa636cc61047af824aaeaa39e7b6",
+      "35": "e1d6da9ea7a1152a3907d4442d573f451562bf89c2bfd2f68a82a0b79a265c96",
+      "36": "f0a31724f98305eff1f6ed9fe4b0378ca43546c99bd3d20e8aeb80ac458a1f0f",
+      "37": "e5fd48f3ce52c329b3e2998ec000b1ff3671edec1718f3f080e9ee0ede49daf1",
+      "38": "ff036f5a31d082c08023ec8deb6860f6273685775a101263b5034af71df7b696",
+      "39": "95d4cf6033f77792ccaf1dfb9625cb0245fa79e6b24e39958969a653042a5c75",
+      "40": "7ce93d27e0411bf309b1561355f67f6f09b12ea35dbb8615c174613bb41323f3",
+      "41": "8040f0e120b34b2ed46fa636c4a940c27142016f8bd4837f2f2e636d8e4870de",
+      "42": "256a28d9d7c1f1641bc2b68d46882c73f900770223cf7fb2c4a21b9def3163db",
+      "43": "34afcc8f88964d1923b47b0c52cfdb1f428c296dd6fbc4891664645d5b68fa1b"
+    },
+    "start_step": 32
+  },
+  "notes": "The original interrupted claim and its reaped worker are preserved. The separate continuation lineage copies only committed history through FULL43. Physical in-memory completion of update 44 is unmeasured.",
+  "original_claim": {
+    "bytes": 343,
+    "path": "/ml2/pr411-A4-speech-private-20261201/current-whispered-seed1-lineage/step-0044.claim.json",
+    "sha256": "f7280afd76793b806d101cc982591dfba36a0293e37a1118b53d0abf85374b8c"
+  },
+  "original_guard": {
+    "bytes": 238,
+    "path": "/ml2/pr411-A4-speech-private-20261201/current-whispered-seed1-q48-train-r1/guard-terminal.json",
+    "sha256": "3164c12c5dc93615aec4667c527502b4931cb0b00e1fa0180e25ee4f49dc3943"
+  },
+  "owned_worker_returncode": -15,
+  "particlegan": "0.11.1",
+  "patch_profile": null,
+  "pr": null,
+  "pr_head_sha": null,
+  "product_commit": "016c154756e48adc4aa7ff2df2498744dd0a28e3",
+  "product_repo": "HyperGAN/voxcpm2-particle-sliders",
+  "raw_sha256": null,
+  "recovery_commit": "abcba1df619cabc047282831258e74dfbd200712",
+  "repo_sha": "276e5bff7883643c02799295c78b5b753361422b",
+  "resource_caps": {
+    "allocator_GiB": 12,
+    "disk_floor_GiB": 50,
+    "gpu_entry_GiB": 18.5,
+    "gpu_floor_GiB": 5,
+    "host_entry_GiB": 62,
+    "host_floor_GiB": 47,
+    "own_nvml_GiB": 13,
+    "own_rss_GiB": 24
+  },
+  "score": {
+    "name": "finished-audio effect at this resource stop",
+    "off": [],
+    "on": [],
+    "per_seed": []
+  },
+  "seeds": [
+    1
+  ],
+  "source_plan": {
+    "bytes": 2534,
+    "path": "/ml2/pr411-A4-speech-private-20261201/current-whispered-seed1-q48-train-r1/service-plan.json",
+    "sha256": "4753dcaff3707bd2fec7aef460c25105656db51f493fd2daec2bc34ef143dd48"
+  },
+  "started_at": "2026-12-01T22:18:52.924943+00:00",
+  "teacher_cache_sha256": "23ca91dc2b819e3fd275871af5254d261af103bf188c050ef2955e66f5e86c32",
+  "test_file": null,
+  "training_seeds": [
+    1
+  ],
+  "wall_seconds": 632,
+  "workstream": "A4"
+}

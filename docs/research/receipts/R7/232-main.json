@@ -1,0 +1,85 @@
+{
+  "body_particlegan": "0.10.1",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=232 timeout 1800 /tmp/pr411-r7/env-main/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_centered_direction_projection.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/232-main.xml",
+  "env": {
+    "core": "0.15.5",
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particlegan": "0.12.0",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "executed_source_sha256": "99aa5e48aa02f64e00d863dd42920173ca691be0308804b00cb070f5eb8032ac",
+  "executor": {
+    "cwd": "main",
+    "mode": "fresh child per call; standalone equivalent in command",
+    "script": "docs/research/receipts/R7/fork_pytest.py"
+  },
+  "exit_code": 0,
+  "head_pin": "0.9.5",
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "kind": "main",
+  "log_sha256": "f93a8c91a868668dad7a8b387d6a07898bfb894d916a556ee14984aecfbd71d4",
+  "log_tail": "R7_METRIC {\"centered_auc\": 0.9440565, \"naive_auc\": 0.6953025, \"seed\": 0}\nR7_METRIC {\"centered_auc\": 0.94591225, \"naive_auc\": 0.71562125, \"seed\": 1}\nR7_METRIC {\"centered_auc\": 0.9410985, \"naive_auc\": 0.70277775, \"seed\": 2}\n.\n1 passed in 0.15s",
+  "metrics": {
+    "centered_auc": [
+      0.9440565,
+      0.94591225,
+      0.9410985
+    ],
+    "naive_auc": [
+      0.6953025,
+      0.71562125,
+      0.70277775
+    ]
+  },
+  "pr": 232,
+  "pr_head_sha": "2107751c581e3af2e2d2e91a04a0e65b62539c83",
+  "repeat": {
+    "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=232 timeout 1800 /tmp/pr411-r7/env-main/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_centered_direction_projection.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/232-main-repeat.xml",
+    "exit_code": 0,
+    "junit": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 1
+    },
+    "log_sha256": "587e3ec03772b4f618794cf01f1e373b44eb230ab2a29a163451fb93898b82e8",
+    "metrics": {
+      "centered_auc": [
+        0.9440565,
+        0.94591225,
+        0.9410985
+      ],
+      "naive_auc": [
+        0.6953025,
+        0.71562125,
+        0.70277775
+      ]
+    },
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "started_at": "2026-12-01T15:37:57+00:00"
+  },
+  "repeat_equal": true,
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "source_sha256": "99aa5e48aa02f64e00d863dd42920173ca691be0308804b00cb070f5eb8032ac",
+  "started_at": "2026-12-01T15:37:55+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_centered_direction_projection.py",
+  "wall_seconds": 2.292,
+  "workstream": "R7"
+}

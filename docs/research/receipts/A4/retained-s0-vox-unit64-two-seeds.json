@@ -1,0 +1,121 @@
+{
+  "cases": [
+    {
+      "archived_score_sha256": "37a4bfe0c35227bce11acab3e37064d088256a9a9ab167321b4e4fbcabdbc4b6",
+      "cases": {
+        "sleepy-library": {
+          "OFF": {
+            "observed_asr_word_count": 9,
+            "pacing": 0.9932517730102834,
+            "render_seed": 611182,
+            "sidecar_sha256": "50daa77184cda59f561ab768e2ee0e02dd7c1e7af5da45ef6d763658e1bcb994",
+            "strength": 0.0,
+            "wav_sha256": "3412758dc0686bdd08b8d2b55e4e650620f351db2bf7ee0a76b9d8c25bb5f78a"
+          },
+          "ON": {
+            "observed_asr_word_count": 9,
+            "pacing": 0.9932517730102834,
+            "render_seed": 611182,
+            "sidecar_sha256": "efe2d57e001d80ed8ccfb351bfff837d8f2d343a43101b2e10fdf694c9e1d661",
+            "strength": 1.0,
+            "wav_sha256": "c2663b34981eef4e5e232deaaf9e114a9977efa5c8ba5d2216291c9bb63a0235"
+          },
+          "gain": 0.0
+        },
+        "sleepy-tram": {
+          "OFF": {
+            "observed_asr_word_count": 10,
+            "pacing": 0.9242589015233319,
+            "render_seed": 611183,
+            "sidecar_sha256": "d90229ee4ff0d81ff0e3ed726cc5add8a20565a6edf5522c5c2ebb2036fd8a67",
+            "strength": 0.0,
+            "wav_sha256": "d46f671af3b860cc419fd8ad994e8ecd9f663e54bd039de25096e2e8a3af1ece"
+          },
+          "ON": {
+            "observed_asr_word_count": 10,
+            "pacing": 0.9555114450274363,
+            "render_seed": 611183,
+            "sidecar_sha256": "6dca725e1b245952737b1d25a34432d65f5e023779845c35a7d455fa2e9e1e50",
+            "strength": 1.0,
+            "wav_sha256": "e815976e5482cae76dede744dd9dcf75b3d62139df0b03f632eca05a5f795d84"
+          },
+          "gain": 0.031252543504104446
+        }
+      },
+      "completed_steps": 64,
+      "horizon": 256,
+      "raw_sha256": "2f43ce750c03503a90a01423aa850d9b3c97edd6ca5e8ae515170546d655903e",
+      "score": 0.015626271752052223,
+      "strength": 1,
+      "teacher_cache_sha256": "db2ff2bda521f8d21a1695edf71b4ea3c73c19cb4994a78c2612468f671c0696",
+      "training_seed": 7
+    },
+    {
+      "archived_score_sha256": "6ca090cfb1c30a9c52a77bda310ce8342c9d7ee01656f4f0f71eaa482e980c24",
+      "cases": {
+        "sleepy-library": {
+          "OFF": {
+            "observed_asr_word_count": 9,
+            "pacing": 0.9932517730102834,
+            "render_seed": 611182,
+            "sidecar_sha256": "50daa77184cda59f561ab768e2ee0e02dd7c1e7af5da45ef6d763658e1bcb994",
+            "strength": 0.0,
+            "wav_sha256": "3412758dc0686bdd08b8d2b55e4e650620f351db2bf7ee0a76b9d8c25bb5f78a"
+          },
+          "ON": {
+            "observed_asr_word_count": 9,
+            "pacing": 0.9932517730102834,
+            "render_seed": 611182,
+            "sidecar_sha256": "9b797457a25343c047a17b6155fd45e1c801fb5ed83d693b9a4846695d02457a",
+            "strength": 1.0,
+            "wav_sha256": "7489c1c65b9fb51c6c757c64fc8820c8eda19ae9a36ffbbef929e95e33062a71"
+          },
+          "gain": 0.0
+        },
+        "sleepy-tram": {
+          "OFF": {
+            "observed_asr_word_count": 10,
+            "pacing": 0.9242589015233319,
+            "render_seed": 611183,
+            "sidecar_sha256": "d90229ee4ff0d81ff0e3ed726cc5add8a20565a6edf5522c5c2ebb2036fd8a67",
+            "strength": 0.0,
+            "wav_sha256": "d46f671af3b860cc419fd8ad994e8ecd9f663e54bd039de25096e2e8a3af1ece"
+          },
+          "ON": {
+            "observed_asr_word_count": 10,
+            "pacing": 0.9242589015233319,
+            "render_seed": 611183,
+            "sidecar_sha256": "b996b2bdbf4a0c4df6d6547ef92994b61f3b74d6ad8602a38b272f2e7210fcbe",
+            "strength": 1.0,
+            "wav_sha256": "b4eccf0baeff24e008b410b9540af274b606ae77e46a21c5744b2ee8a213c37a"
+          },
+          "gain": 0.0
+        }
+      },
+      "completed_steps": 64,
+      "horizon": 256,
+      "raw_sha256": "58115da9638c8aea7e5b2f248cd777ea8980f7cf1711f45fb23d69a6142114c6",
+      "score": 0.0,
+      "strength": 1,
+      "teacher_cache_sha256": "db2ff2bda521f8d21a1695edf71b4ea3c73c19cb4994a78c2612468f671c0696",
+      "training_seed": 11723
+    }
+  ],
+  "command": "python research/goal-A4/parse_run.py --archive \"$A4_VOX_ARCHIVE\" --unit-seeds",
+  "core_commit": "52102e88c89056d7da44bf5df1b7d3ac28fe3ea9",
+  "exit_code": 0,
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "806965bc211f1a777c6445c8ba9ae6aba9b9280d8e25f71e1f91829969630f15",
+  "mean": 0.007813135876026112,
+  "notes": "Two historical RAW64 training seeds at unit strength on the library and tram utterances with the same OFF WAVs, seeds and sidecars. The seed-7 library OFF uses the retained qualified independent Whisper fallback. Its original primary verdict remains unmeasured in the archive. Sample SD here describes only these two scores.",
+  "particlegan": "0.10.1",
+  "product_commit": "9cb1cccbdf1cce474ad32d9be3fbfe96270689d3",
+  "product_repo": "HyperGAN/voxcpm2-particle-sliders",
+  "scores": [
+    0.015626271752052223,
+    0.0
+  ],
+  "unit_strength_sample_sd": 0.01104944272053992,
+  "workstream": "A4"
+}

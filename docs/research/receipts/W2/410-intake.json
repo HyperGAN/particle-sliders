@@ -1,0 +1,81 @@
+{
+  "workstream": "W2",
+  "pr": 410,
+  "kind": "retained",
+  "command": "python research/tools/check_intake.py 410 --target develop",
+  "repo_sha": "30016ac66914ba6b6c5641e57870cf59923aa370",
+  "pr_head_sha": "a43007e85e8f72e4a1ef62b2a49753c4f2ae93d5",
+  "test_file": "packages/particle-sliders-core/tests/test_delta_opd_progress_conditioned_objective.py",
+  "env": {
+    "python": "3.11.17",
+    "torch": null,
+    "particlegan": null,
+    "device": "cpu",
+    "host": "pop-os"
+  },
+  "seeds": [],
+  "exit_code": 1,
+  "wall_seconds": 1.213,
+  "junit": null,
+  "metrics": {
+    "static_errors": 6
+  },
+  "log_sha256": "d68f02f4a6e7d4f4603aedd2021b10da7018cbbd7ba3dd440ef5a30974787a4a",
+  "log_tail": [
+    "{",
+    "  \"pr\": 410,",
+    "  \"pr_head_sha\": \"a43007e85e8f72e4a1ef62b2a49753c4f2ae93d5\",",
+    "  \"base\": \"develop\",",
+    "  \"base_sha\": \"61878caddeb626fbe77def072051276b7b1f92a1\",",
+    "  \"merge_base\": \"61878caddeb626fbe77def072051276b7b1f92a1\",",
+    "  \"title\": \"Paper test cycle 50: Delta-OPD progress-conditioned objective switching (arXiv:2611.40952) — PROVEN\",",
+    "  \"files\": {",
+    "    \"packages/particle-sliders-core/tests/test_delta_opd_progress_conditioned_objective.py\": \"A\"",
+    "  },",
+    "  \"errors\": [",
+    "    \"PR body line 1 must start with Claim and its value\",",
+    "    \"PR body line 2 must start with Verdict and its value\",",
+    "    \"PR body line 3 must start with Seat and its value\",",
+    "    \"PR body line 4 must start with Admissibility and its value\",",
+    "    \"outside an incoming submission: packages/particle-sliders-core/tests/test_delta_opd_progress_conditioned_objective.py\",",
+    "    \"expected one submission directory, found 0\"",
+    "  ]",
+    "}"
+  ],
+  "started_at": "2026-12-01T15:22:33Z",
+  "checks": {
+    "pr": 410,
+    "pr_head_sha": "a43007e85e8f72e4a1ef62b2a49753c4f2ae93d5",
+    "base": "develop",
+    "base_sha": "61878caddeb626fbe77def072051276b7b1f92a1",
+    "merge_base": "61878caddeb626fbe77def072051276b7b1f92a1",
+    "title": "Paper test cycle 50: Delta-OPD progress-conditioned objective switching (arXiv:2611.40952) — PROVEN",
+    "files": {
+      "packages/particle-sliders-core/tests/test_delta_opd_progress_conditioned_objective.py": "A"
+    },
+    "errors": [
+      "PR body line 1 must start with Claim and its value",
+      "PR body line 2 must start with Verdict and its value",
+      "PR body line 3 must start with Seat and its value",
+      "PR body line 4 must start with Admissibility and its value",
+      "outside an incoming submission: packages/particle-sliders-core/tests/test_delta_opd_progress_conditioned_objective.py",
+      "expected one submission directory, found 0"
+    ]
+  },
+  "submission": {
+    "number": 410,
+    "title": "Paper test cycle 50: Delta-OPD progress-conditioned objective switching (arXiv:2611.40952) — PROVEN",
+    "head": {
+      "sha": "a43007e85e8f72e4a1ef62b2a49753c4f2ae93d5"
+    },
+    "base": {
+      "ref": "develop",
+      "sha": "61878caddeb626fbe77def072051276b7b1f92a1"
+    },
+    "body": "## Paper test cycle 50: Δ-OPD — progress-aware on-policy distillation (arXiv:2611.40952)\n**Verdict: PROVEN** (at toy scale, at the margins below).\n### The paper's claim\nStandard on-policy distillation (OPD) applies a uniform objective across student-visited states. Δ-OPD conditions the objective on the student's realized progress, quantified as the step-wise change in \"answer readiness\" (the student's support for the reference answer at its current state): reverse KL is retained for progressing interactions, forward KL is applied to low-progress interactions to strengthen supervision on teacher-supported alternatives, and for verified-success trajectories, low-progress continuation losses are masked when readiness exceeds the trajectory's successful-answer reference. The paper's own ablation: selecting WHERE to apply forward KL matters beyond its overall frequency."
+  },
+  "offline_replay": {
+    "code_sha": "bf343b3f588c685ede91174e29ab854f2997cb8a",
+    "command": "python research/tools/check_intake.py 410 --target develop --receipt docs/research/receipts/W2/410-intake.json"
+  }
+}

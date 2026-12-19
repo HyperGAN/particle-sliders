@@ -1,0 +1,81 @@
+{
+  "workstream": "W2",
+  "pr": 659,
+  "kind": "retained",
+  "command": "python research/tools/check_intake.py 659 --target develop",
+  "repo_sha": "ec96e7fbdf2b8a375cd07f8d72b40b93a8b9e515",
+  "pr_head_sha": "5889db1a4a1994920fb1403fc7d3e52a6fbaeb7a",
+  "test_file": "packages/particle-sliders-core/tests/test_tracer_mistake_import_entrenchment.py",
+  "env": {
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130",
+    "particlegan": null,
+    "device": "cpu",
+    "host": "pop-os"
+  },
+  "seeds": [],
+  "exit_code": 1,
+  "wall_seconds": 0.714,
+  "junit": null,
+  "metrics": {
+    "static_errors": 6
+  },
+  "log_sha256": "6452a685acc5f55b04446f7e5c361af2e7ec2f0f9a1abbc65e7a0ebf319882d8",
+  "log_tail": [
+    "{",
+    "  \"pr\": 659,",
+    "  \"pr_head_sha\": \"5889db1a4a1994920fb1403fc7d3e52a6fbaeb7a\",",
+    "  \"base\": \"develop\",",
+    "  \"base_sha\": \"f2a9adcb1643b87fcbf770b9ec64abfea0e805ac\",",
+    "  \"merge_base\": \"f2a9adcb1643b87fcbf770b9ec64abfea0e805ac\",",
+    "  \"title\": \"Paper test cycle 55: imitation imports (1-p), selection entrenches at mid-p, partly-agree audit (arXiv:2612.11691) — PROVEN\",",
+    "  \"files\": {",
+    "    \"packages/particle-sliders-core/tests/test_tracer_mistake_import_entrenchment.py\": \"A\"",
+    "  },",
+    "  \"errors\": [",
+    "    \"PR body line 1 must start with Claim and its value\",",
+    "    \"PR body line 2 must start with Verdict and its value\",",
+    "    \"PR body line 3 must start with Seat and its value\",",
+    "    \"PR body line 4 must start with Admissibility and its value\",",
+    "    \"outside an incoming submission: packages/particle-sliders-core/tests/test_tracer_mistake_import_entrenchment.py\",",
+    "    \"expected one submission directory, found 0\"",
+    "  ]",
+    "}"
+  ],
+  "started_at": "2026-12-09T23:23:13Z",
+  "checks": {
+    "pr": 659,
+    "pr_head_sha": "5889db1a4a1994920fb1403fc7d3e52a6fbaeb7a",
+    "base": "develop",
+    "base_sha": "f2a9adcb1643b87fcbf770b9ec64abfea0e805ac",
+    "merge_base": "f2a9adcb1643b87fcbf770b9ec64abfea0e805ac",
+    "title": "Paper test cycle 55: imitation imports (1-p), selection entrenches at mid-p, partly-agree audit (arXiv:2612.11691) — PROVEN",
+    "files": {
+      "packages/particle-sliders-core/tests/test_tracer_mistake_import_entrenchment.py": "A"
+    },
+    "errors": [
+      "PR body line 1 must start with Claim and its value",
+      "PR body line 2 must start with Verdict and its value",
+      "PR body line 3 must start with Seat and its value",
+      "PR body line 4 must start with Admissibility and its value",
+      "outside an incoming submission: packages/particle-sliders-core/tests/test_tracer_mistake_import_entrenchment.py",
+      "expected one submission directory, found 0"
+    ]
+  },
+  "submission": {
+    "number": 659,
+    "title": "Paper test cycle 55: imitation imports (1-p), selection entrenches at mid-p, partly-agree audit (arXiv:2612.11691) — PROVEN",
+    "head": {
+      "sha": "5889db1a4a1994920fb1403fc7d3e52a6fbaeb7a"
+    },
+    "base": {
+      "ref": "develop",
+      "sha": "f2a9adcb1643b87fcbf770b9ec64abfea0e805ac"
+    },
+    "body": "## Research note — paper watch cycle 55\n**Paper:** \"Imitation Imports a Teacher's Mistakes; Selection Entrenches the Student's Own\" (Yue et al., arXiv:2612.11691).\n**Verdict: PROVEN** (5 iterations; see log below). One new CPU test file: `packages/particle-sliders-core/tests/test_tracer_mistake_import_entrenchment.py` (5 tests, 5 passed in 1.19s on pop-os, torch threads=1).\n### The paper's claims (its own numbers)"
+  },
+  "offline_replay": {
+    "code_sha": "ec96e7fbdf2b8a375cd07f8d72b40b93a8b9e515",
+    "command": "python research/tools/check_intake.py 659 --target develop --receipt docs/research/receipts/W2/659-intake.json"
+  }
+}

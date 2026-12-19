@@ -1,0 +1,117 @@
+{
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1 RESEARCH_METRICS_DIR=/tmp/pr411-r7/metrics-221-mutation-first PATH=/ml2/particlesliders-working/pr411-goals/baseline/env/bin:\"$PATH\" /ml2/particlesliders-working/pr411-goals/baseline/env/bin/python -m pytest -q -s -p no:cacheprovider research/toys/R7/test_layer_selection.py --junitxml=/tmp/pr411-r7/221-mutation-first.xml",
+  "env": {
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particle-sliders-core": "0.15.5",
+    "particlegan": "0.12.0",
+    "pytest": "9.1.1",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "exit_code": 1,
+  "junit": {
+    "errors": 0,
+    "failures": 1,
+    "skipped": 0,
+    "tests": 1
+  },
+  "kind": "mutation",
+  "log_sha256": "c331756e4a2dc61ad2804d27d7cc04ec477c7508d386c7b1eefc1d290a66a301",
+  "log_tail": "\nF\n=================================== FAILURES ===================================\n______________________ test_extent_predicts_held_out_gain ______________________\n\nreport = <function report.<locals>.write at 0x7693b1d0e020>\n\n    def test_extent_predicts_held_out_gain(report):\n        rows = []\n        for seed in SEEDS:\n            torch.manual_seed(seed)\n            off, noise, train, held = (torch.randn(256, 2) for _ in range(4))\n            # A consistent nuisance separates the states well but cannot predict the teacher.\n            on = off + torch.tensor([0.4, 2.5]) + noise * torch.tensor([0.0, 0.02])\n            order = torch.randperm(2)\n            signal = int((order == 0).nonzero().item())\n            extent, sep = selectors(off[:, order], on[:, order])\n            # With a small nuisance and uniformly low variation, both selectors favor signal.\n            low = off + torch.tensor([0.4, 0.05]) + noise * torch.tensor([0.03, 0.01])\n            low_extent, low_sep = selectors(off[:, order], low[:, order])\n            gains = gains_by_layer(train[:, order], held[:, order], signal)\n            rows.append(dict(seed=seed, signal=signal, gains=gains, extent=extent, separability=sep,\n                             best=max(gains), extent_gain=gains[extent], sep_gain=gains[sep],\n                             low_extent=low_extent, low_separability=low_sep))\n        report(\"R7-221\", rows)\n        assert all(r[\"gains\"][r[\"signal\"]] >= TARGET_GAIN for r in rows)\n>       assert sum(r[\"extent_gain\"] >= BEST_FRACTION * r[\"best\"] for r in rows) >= REQUIRED_SEEDS\nE       assert 0 >= 4\nE        +  where 0 = sum(<generator object test_extent_predicts_held_out_gain.<locals>.<genexpr> at 0x7693b1d00ba0>)\n\nresearch/toys/R7/test_layer_selection.py:76: AssertionError\n=============================== warnings summary ===============================\nresearch/toys/R7/test_layer_selection.py:9\n  /tmp/pr411-r7/toy-check/research/toys/R7/test_layer_selection.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    pytestmark = pytest.mark.research\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED research/toys/R7/test_layer_selection.py::test_extent_predicts_held_out_gain\n1 failed, 1 warning in 0.79s",
+  "metrics": {
+    "R7-221": [
+      {
+        "best": 1.0,
+        "extent": 1,
+        "extent_gain": -0.003481626510620117,
+        "gains": [
+          1.0,
+          -0.003481626510620117
+        ],
+        "low_extent": 0,
+        "low_separability": 0,
+        "seed": 0,
+        "sep_gain": -0.003481626510620117,
+        "separability": 1,
+        "signal": 0
+      },
+      {
+        "best": 1.0,
+        "extent": 0,
+        "extent_gain": -6.723403930664062e-05,
+        "gains": [
+          -6.723403930664062e-05,
+          1.0
+        ],
+        "low_extent": 1,
+        "low_separability": 1,
+        "seed": 1,
+        "sep_gain": -6.723403930664062e-05,
+        "separability": 0,
+        "signal": 1
+      },
+      {
+        "best": 1.0,
+        "extent": 0,
+        "extent_gain": -0.004064202308654785,
+        "gains": [
+          -0.004064202308654785,
+          1.0
+        ],
+        "low_extent": 1,
+        "low_separability": 1,
+        "seed": 2,
+        "sep_gain": -0.004064202308654785,
+        "separability": 0,
+        "signal": 1
+      },
+      {
+        "best": 1.0,
+        "extent": 1,
+        "extent_gain": 0.0005521774291992188,
+        "gains": [
+          1.0,
+          0.0005521774291992188
+        ],
+        "low_extent": 0,
+        "low_separability": 0,
+        "seed": 3,
+        "sep_gain": 0.0005521774291992188,
+        "separability": 1,
+        "signal": 0
+      },
+      {
+        "best": 1.0,
+        "extent": 0,
+        "extent_gain": -0.007439732551574707,
+        "gains": [
+          -0.007439732551574707,
+          1.0
+        ],
+        "low_extent": 1,
+        "low_separability": 1,
+        "seed": 4,
+        "sep_gain": -0.007439732551574707,
+        "separability": 0,
+        "signal": 1
+      }
+    ]
+  },
+  "notes": "- noise * torch.tensor([1.2, 0.02])\n+ noise * torch.tensor([0.0, 0.02])",
+  "pr": 221,
+  "pr_head_sha": "ef996268f9181c4986183807e8e7376ba0760b11",
+  "repo_sha": "f327d169e558c561771c6f5111738f763f9b4a68",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "started_at": "2026-12-01T15:29:10+00:00",
+  "test_file": "research/toys/R7/test_layer_selection.py",
+  "wall_seconds": 19.499,
+  "workstream": "R7"
+}

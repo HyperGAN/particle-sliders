@@ -1,0 +1,165 @@
+pr	owner	base	head_branch	verdict	lines	imports_shipped_code	chains	title
+210	R7	main	paper-test/acsd-activation-conditioned-distillation	?	321	False		Test: ACSD — budget-contrast steering direction distills a better student (arXiv:2609.38342)
+213	R7	main	paper-test/halt-activation-reconstruction	?	200	False	#209 #210	Test: Halt Vector — activation reconstruction internalizes steering, projection maximization corrupts off-axis (arXiv:2608.28859)
+214	R7	main	paper-test/ash-margin-objective	?	170	False	#209	Test: ASH — margin objective improves the steering signal (arXiv:2611.23124)
+215	R7	main	paper-test/abstention-direction-leakage	?	162	False	#209	Test: Abstention Direction — cross-cause leakage tracks the shared component (arXiv:2611.20441)
+216	R7	main	paper-test/vias-value-isolation	?	226	False	#209 #210	Test: VIAS — leave-one-out filtered contrasts isolate behavior directions (arXiv:2611.03518)
+217	R1	main	paper-test/opsd-no-privilege-control	?	449	False	#210	Test: Diagnosing OPSD — no-privilege control vs privileged teacher (arXiv:2609.39118)
+218	R1	main	paper-test/sopsd-perturbation-asymmetry	?	258	False	#210	Test: Shuffled OPSD — student-side perturbation is safe, teacher-side corruption degrades (arXiv:2611.04958)
+220	W1	main	paper-test/discourse-complementary-correction	?	39	True		Test guarded nuisance removal through the shipped endpoint teacher
+221	R7	main	paper-test/toposteer-layer-selection	?	188	False		Test: TopoSteer — displacement-cloud extent and separability rank layers oppositely (arXiv:2611.01493)
+222	R7	main	paper-test/mast-medoid-subspace-steering	?	198	False	#216	Test: MAST — pooled mean direction fails on multi-cluster geometry; medoid-local directions recover it (arXiv:2611.15168)
+223	R1	main	paper-test/ssd-divergence-gated-distillation	?	306	False		Test: SSD — divergence-gated teacher intervention matches full distillation at ~26% of supervised tokens (arXiv:2611.12016)
+224	R7	main	paper-test/caa-behavior-capability-frontier	?	274	False	#235	Test: CAA behavior-capability frontier — budgeted strength selection + untested-capability warning (arXiv:2611.06001)
+225	W1	main	paper-test/input-dependent-steering	?	49	True		Test input-dependent destinations through the routed particle projection
+226	R1	main	paper-test/opd-reference-compatibility	?	351	False		Test: OPD reference selection — action-sequence compatibility (LCS) beats arbitrary successes (arXiv:2611.13135)
+227	R1	main	paper-test/sh-opd-stochastic-horizons	?	310	False	#223	Test: SH-OPD — stochastic horizons match dense supervision at ~half cost (arXiv:2611.20687)
+228	W1	main	paper-test/hidden-state-reelicitation	?	35	True		Test native causal prefix conditioning with a matched continuation
+229	W1	main	paper-test/opd-backdoor-propagation	?	268	True		Reject changed captured teacher tensors on FULL response resume
+230	W1	main	paper-test/sv-training-signal	?	412	True		Verify a fused PEFT export applies a named slider exactly once
+231	R7	main	paper-test/probe-vs-steer-directions	?	284	False		Paper test: probe-optimal direction is not the steering-optimal direction (arXiv:2611.19499)
+232	R7	main	paper-test/centered-direction-projection	?	219	False		Paper test: centered direction projection (arXiv:2611.20148)
+233	R7	main	paper-test/asi-attribution-guided-steering	?	268	False		Paper test: ASI attribution-guided steering beats pooled contrast (arXiv:2607.28906)
+234	R7	main	paper-test/decodable-not-corrected	?	322	False		Paper test: decodable but not corrected by fixed linear steering (arXiv:2605.05715)
+235	W1	main	paper-test/abstention-erosion-audit	?	-	-		Ground the abstention experiment in the saved Tiny Aya benchmark
+237	R7	main	paper-test/sharp-direction-removal	?	238	False		Paper test: sharp-direction removal restores clean steering (arXiv:2610.16084)
+238	R7	main	paper-test/srob-robustness-diagnostic	?	315	False	#212	Paper test: calibration-time S_rob-style score predicts steering robustness under dynamics mismatch (arXiv:2611.06418)
+240	W1	main	paper-test/svd-approximability-gate	?	61	True		Round-trip a real routed ridge fit through RAW native LoRA export
+241	R7	main	paper-test/fisher-noise-inverse	?	303	False		Paper test: Fisher noisy-inverse view of steering-vector distillation (arXiv:2610.04907)
+242	R7	main	paper-test/first-order-steering	?	356	False		Paper test: first-order steering translation — ΔW's mean effect is its mean-Jacobian steering vector; error grows with scale; translations compose (arXiv:2610.04283)
+243	R7	main	paper-test/ccs-contrastive-covariance	?	312	False		paper-test: CCS contrastive covariance suppresses planted topic confound (arXiv:2610.14025)
+244	W1	main	paper-test/depth-aware-steering	?	43	True		Snapshot native LoRA token envelopes across explicit depth targets
+245	W1	main	paper-test/probe-transfer-rotation	?	31	True		Test routed-distillation reads across a known hidden-basis rotation
+246	W1	main	paper-test/semi-opd-overlap-gate	?	-	-		Specify a native comparison for distillation overlap and rollout policies
+248	R7	main	paper-test/curvdelta	?	251	False		Paper test: CurvDelta — low-curvature update constraint preserves capability at matched gain (arXiv:2611.24654)
+249	R1	main	paper-test/opd-objective-theory	?	355	False		Paper test: OPD objective theory — sequence-level objectives learn in reverse order (arXiv:2611.23397)
+250	R5	main	paper-test/regularization-amplifies-subliminal	PARTIAL	335	False	#240 #241	Paper test: regularization amplifies subliminal learning — constraint opens the covert channel (arXiv:2611.10397)
+251	W1	main	paper-test/selection-miscalibration	?	-	-	#208	Audit retained Vibe scores before and after best-of-N selection
+252	R2	main	paper-test/tdm-convention-gap	?	277	False	#219	Paper test: TDM-Gauntlet — typed-scorer gaps concentrate on unstated conventions (arXiv:2611.20191)
+253	W1	main	paper-test/lora-init-regime	?	47	True		Test how scoped initialization changes the native LoRA first gradient
+254	R7	main	paper-test/editors-deflate	?	317	False		Paper test: EDITORS — diagnose-then-deflate keeps the nuisance out during training (arXiv:2611.20846)
+255	R2	main	paper-test/calibrated-decision-rewards	?	320	False		Paper test: debiased + calibrated decision-model probabilities halve ECE (arXiv:2611.25135)
+256	R7	main	paper-test/constant-steering-share	?	362	False		Paper test: RL post-training gains are mostly a constant steering vector (arXiv:2611.26627)
+259	R2	main	paper-test/scoring-topology	?	256	False		Paper test: numerical scoring topology in LLM-as-a-judge evaluation (arXiv:2611.26077)
+260	R2	main	paper-test/scale-direction-bias	?	283	False		Paper test: scale-direction bias in LLM judges (arXiv:2611.25588)
+270	R2	develop	paper-test/adapt-pool-size-thresholds	?	296	False		paper-test: ADAPT pool-size-aware abstention thresholds (2611.25754)
+271	R2	develop	paper-test/mmsob-probability-movement	?	365	False	#260	paper-test: MM-SystemOneBias probability-movement audit (2611.26557)
+272	R7	develop	paper-test/activation-difference-coherence	PROVEN	286	False	#216 #222 #231 #237	Paper test: activation-difference coherence predicts steering efficacy (arXiv:2505.22637)
+273	R5	develop	paper-test/subliminal-basis-alignment	?	299	False		Paper test: subliminal transfer decays with teacher-student basis misalignment (arXiv:2507.14805)
+274	R2	develop	paper-test/label-definition-placement	?	308	False	#252	Paper test: labels override definitions — where a convention is stated decides whether it lands (arXiv:2610.02586 + 2609.26758)
+275	R5	develop	paper-test/divergence-token-supervision	?	301	False	#241 #273	Paper test: divergence tokens carry subliminal transfer — 5% of positions preserve it, masking them out suppresses it (arXiv:2509.23886)
+276	R5	develop	paper-test/context-frame-localization	?	319	False	#250	Paper test: subliminal behavior localizes to shared-context (frame) positions (arXiv:2606.00831)
+277	R5	develop	paper-test/subliminal-encoding-form	?	412	False	#240 #250	Paper test: subliminal encoding form — steering-encoded traits dominate under full-rank, prompt-encoded do not (2604.25783 vs 2606.00831)
+278	R5	develop	paper-test/teacher-pool-dilution	?	385	False	#241 #273 #275	Paper test: teacher-pool dilution — Schrodi et al. §6.2 (arXiv:2509.23886)
+279	R7	develop	paper-test/corridor-regularization-drift	PROVEN	324	False		Paper test: probe-space corridor regularization suppresses trait-direction drift (arXiv:2609.01091)
+280	R3	develop	paper-test/update-consistency-trait-audit	PROVEN	393	False		Paper test: update-consistency trait audit — Egan et al. STIFLE (arXiv:2610.13536)
+281	R1	develop	paper-test/mismatch-excess-deficit	PROVEN	357	False		Paper test: mismatch decomposition — degenerate agreement, excess/deficit tokens (arXiv:2608.09836)
+282	R6	develop	paper-test/merging-interference-linearization	?	401	False	#242	paper-test: merging interference is predictable only at the receiver (2611.25000)
+283	R7	develop	paper-test/gating-vs-rewiring	PROVEN	343	False	#278	paper-test: fine-tuning gates existing pathways before it rewires (2609.25602)
+285	R5	develop	paper-test/consensus-distillation	PROVEN	387	False		paper-test: consensus distillation defense (MSCD 2607.23394) — cycle 18
+286	R4	develop	paper-test/iterated-lineage-silencing	PROVEN	395	False		Paper test (cycle 18): iterated lineage silencing — screen decays faster than probe (arXiv:2609.25721)
+287	R3	develop	paper-test/trait-space-monitoring	PROVEN	339	False		paper-test: trait-space monitoring separates where magnitude fails (cycle 18, arXiv:2606.07631)
+288	R5	develop	paper-test/balloon-channel-relocation	?	445	False	#273 #275 #286	paper-test: balloon effect — channel bans relocate a hidden trait, writer-side cut removes it (cycle 19, arXiv:2611.02509)
+289	R1	develop	paper-test/opsft-direction-constraint	?	355	False		paper-test: OPSFT — on-policy cumulative direction transfers generalization to SFT (cycle 19, arXiv:2609.36659)
+290	R1	develop	paper-test/kl-free-sign-opd	?	363	False		paper-test: KL-free OPD — sign rewards on disagreement tokens carry the distillation (cycle 19, arXiv:2609.33791)
+293	R5	develop	paper-test/homeopathic-pool-composition	?	300	False		Paper test: homeopathic pool composition (arXiv:2611.10110)
+294	R2	develop	paper-test/visualjev-surface-audit	?	304	False	#219	paper-test: VisualJevBench surface-manipulation audit (2611.25435)
+295	R5	develop	paper-test/judge-score-channel	?	352	False		paper-test: judge-score subliminal transfer channel (Kim & Choi 2610.41301)
+296	R1	develop	paper-test/skillft-context-retention	?	430	False		Paper test: Skill-FT context retention (arXiv:2611.26510)
+297	R5	develop	paper-test/report-behavior-channels	?	365	False	#273	Paper test: self-report vs behavior channels (arXiv:2610.04125)
+298	R1	develop	paper-test/liminal-kl-dynamics	PARTIAL	282	False		Paper test: liminal KL dynamics (2609.22215) — PARTIAL, timing reversed in toy class
+299	R2	develop	paper-test/provenance-gate	PROVEN	314	False		paper-test: Provenance Gate — fact-invariant manipulation and strip-and-rescore defense (arXiv:2611.27016)
+300	R2	develop	paper-test/vulnerability-window	?	347	False		Paper test: Vulnerability Window — decision instability in quantized reward models (2611.27155)
+301	R1	develop	paper-test/opd-mismatch-dynamics	PARTIAL	398	False	#281	Paper test: OPD mismatch dynamics (arXiv:2611.27125) — PARTIAL
+302	R5	develop	paper-test/preference-label-channel	?	289	False	#295	paper-test: preference-label subliminal transmission (Magistrali et al. 2603.01204)
+303	R1	develop	paper-test/gradient-surgery-opd	PARTIAL	455	False	#301	paper-test: gradient surgery (PCGrad) vs the OPD protection failure — PARTIAL (cycle 21)
+304	R5	develop	paper-test/critical-period-contamination	NOT REPRODUCED	297	False	#298	Paper test (cycle 21): critical-period contamination — Achille permanence NOT reproduced in toy class
+305	R5	develop	paper-test/mscd-consensus-correlation-boundary	PROVEN	367	False	#285	paper-test: MSCD consensus correlation boundary (arXiv:2607.23394) — cycle 22
+306	R1	develop	paper-test/cagrad-conflict-averse-protection	PARTIAL	611	False	#301 #303	paper-test: CAGrad (conflict-averse) vs the OPD protection failure — PARTIAL, protects only dense (cycle 22)
+307	R6	develop	paper-test/ties-merging-interference	?	436	False	#282	Paper test: TIES-merging arbitration at the receiver (arXiv:2306.01708)
+308	R6	develop	paper-test/dare-rescale-composition	?	515	False	#282 #307	Paper test: DARE rescale arbitration at the receiver (arXiv:2311.03099)
+309	R5	develop	paper-test/consensus-cluster-cap	PARTIAL	520	False	#280 #285 #305	paper-test: MSCD consensus cluster-cap repair probe (arXiv:2607.23394) — cycle 23
+310	R1	develop	paper-test/gradient-estimation-protection	PARTIAL	590	False	#301 #303 #306	Paper test: gradient-estimation boundary of protection — averaging price curve, saturation below dense (McCandlish et al. 1812.06162 via #303/#306)
+311	R6	develop	paper-test/composition-coefficient-sweep	?	486	False	#282 #307 #308	paper-test: composition-coefficient (gamma) sweep — scale lever priced in the #307/#308 receiver class
+312	R1	develop	paper-test/dense-reference-refresh	PROVEN	572	False	#301 #303 #306 #310	paper-test: dense-reference refresh pricing probe (cycle 24)
+313	R5	develop	paper-test/consensus-diversification-repair	PROVEN	630	False	#285 #305 #309	paper-test: consensus diversification repair probe (MSCD, cycle 24)
+314	R5	develop	paper-test/mscd-decorrelation-repair	PROVEN	689	False	#285 #305 #309 #313	paper-test: MSCD decorrelation repair probe (cycle 25)
+315	R5	develop	paper-test/mscd-diversification-dose-response	PROVEN	667	False	#285 #305 #309 #313	paper-test: MSCD diversification dose–response probe (cycle 25)
+316	R1	develop	paper-test/self-distillation-coupling	?	415	False	#210 #217	paper-test: self-distillation teacher coupling — acquisition inverted-U (Zuin et al. 2609.39494, cycle 25)
+317	R1	develop	paper-test/gumbel-substitution-sampler-drift	?	399	False	#310	paper-test: Gumbel substitution removes sampler drift without trusting the sampler (arXiv:2611.27375)
+318	R5	develop	paper-test/self-hallucination-memorization	?	404	False	#286 #302	paper-test: LLMs memorize their own hallucinations when rewarded (arXiv:2611.26863)
+319	R1	develop	paper-test/distillation-unbiased-sparse-reference	PROVEN	613	False	#301 #303 #310	Paper test (cycle 26): sparse unbiased (DWE) reference refines #310's dense-reference rule
+320	R3	develop	paper-test/blind-spots-travel-2611-25191	?	389	False		paper-test: blind spots travel, knowledge stays home — judge category blind spots install held-out refusal (arXiv:2611.25191)
+321	A1	develop	anima-toy/jev-metric-recreation	NOT VALIDATED	2510	False		Anima metric-recreation toy: Jev-structure CPU test (honest non-validation)
+322	R1	develop	paper-test/contrastive-opd-dual-branch	NOT REPRODUCED	366	False	#217 #218 #249 #290	Paper test: cOPD dual-branch contrastive OPD — selection-side gain proven, weak-teacher informativeness not reproduced (cycle 28, arXiv:2611.28359)
+323	R5	develop	paper-test/subliminal-cross-modal	?	435	False	#256 #273 #286	Paper test (cycle 28): subliminal learning crosses modalities (arXiv:2611.31870)
+324	R6	develop	paper-test/consolidation-divergence-boundary	?	466	False	#282 #307	Paper test: consolidation vs merging across the divergence boundary (arXiv:2611.32515, chain #282/#307)
+325	R2	develop	paper-test/judge-bias-discovery-correction	?	341	False	#219 #260 #295	Paper test: HUB-J judge bias discovery, quantification, correction (arXiv:2611.33065)
+326	R1	develop	paper-test/vopd-densification	PARTIAL	514	False	#319 #322	Paper test (cycle 29): VOPD — sparse verifier feedback densified by projection (arXiv:2611.30325, chain #319)
+327	R1	develop	paper-test/rollout-consumption-rules	PROVEN	554	False	#223 #249 #301 #317 #322	Paper test (cycle 29): rollout-loop consumption rules — Gumbel provenance × contrast weighting (chain #249/#301/#317/#322)
+328	R2	develop	paper-test/converter-probe-audit	?	487	False	#300	Paper test (cycle 29): converter probe-set audit — smallest-margin probes flag flipping exports (arXiv:2611.29661, chain #300)
+329	R1	develop	paper-test/exsd-permutation-invariance	?	385	False	#218 #273	Paper test (cycle 29): ExSD — permutation training installs order invariance (arXiv:2611.28638, chain #218)
+330	R7	develop	paper-test/insep-separability-diagnostic	?	335	False	#231 #238 #272	Paper test: INSEP separability as a pre-harvest diagnostic for mean-difference harvests (arXiv:2611.28314)
+331	R5	develop	paper-test/muted-distillation	?	391	False	#219 #295 #297	Paper test: Muted Distillation — the teacher's channel content is a curation variable (arXiv:2611.28445)
+332	R7	develop	paper-test/safedrift-fisher-pricing	?	216	False	#248 #254	paper-test: SAFE-DRIFT Fisher-priced example selection (arXiv:2611.28560)
+333	R1	develop	paper-test/vopd-graded-verifier	PARTIAL	567	False	#326	Paper test (cycle 30): VOPD graded verifier — coefficient proper vs fallback (follow-up to #326, arXiv:2611.30325)
+334	R4	develop	paper-test/cpsd-reversed-acsd	?	629	False	#210 #288	Test: CPSD — reversed-ACSD direction distilled on-policy removes an installed trait; off-policy lands short (arXiv:2611.31932)
+335	W0	main	anima/pg012-engine	?	-	-		Adopt the ParticleGAN 0.12.0 release in the shared core
+340	R3	develop	paper-test/refusal-coverage-audit	?	263	False	#235 #270 #318 #320	paper-test: refusal coverage audit — filtered bias audits are blind to refusal disparity (arXiv:2611.33690)
+341	R6	develop	paper-test/brr-regrouping-merging	PARTIAL	431	False	#282 #307 #324	paper-test: BRR balanced random regrouping for model merging (arXiv:2611.33308) — PARTIAL
+342	R6	develop	paper-test/unimopd-merge-init	PARTIAL	551	False	#324	Paper test: Uni-MOPD merge-init vs base-init (arXiv:2611.34397, chain #324)
+343	R1	develop	paper-test/care-opd-replay-gating	?	421	False	#301 #326 #327 #333 #334	paper-test: CARE-OPD — coverage collection, confidence gating, hindsight replay (arXiv:2611.34756)
+344	R4	develop	paper-test/two-timescales-forgetting	PROVEN	530	False	#286 #288 #334	Paper test: two timescales of forgetting — fast rho-ordered behavioral suppression, slow representational drift (arXiv:2611.33302)
+345	R3	develop	paper-test/blind-spot-detection	?	358	False	#320 #340	paper-test: blind-spot detection — which audit arm sees an installed category refusal (chain #320 × #340)
+346	R4	develop	paper-test/relapse-pricing	PROVEN	683	False	#334 #344	paper-test: relapse pricing — behavioral removal vs relearning speed (chain #344 × #334)
+347	R1	develop	paper-test/feedback-confidence-gate	?	525	False	#326 #327 #333 #343	paper-test: feedback-layer confidence gate — gating verifier feedback before densification (chain #343 × #326/#333)
+348	R6	develop	paper-test/merge-init-quality	NOT REPRODUCED	565	False	#324 #341 #342	paper-test: merge quality prices init value — regrouped vs fixed merge as consolidation init (chain #341 × #342)
+349	R3	develop	paper-test/refusal-diff-gate-design	PROVEN	358	False	#320 #340 #345	paper-test: refusal-diff gate design — de-meaned refusal gate at the Jev-gate seat (chain #345)
+350	R4	develop	paper-test/relearn-clock-lineage	?	609	False	#280 #286 #346	paper-test: relearn-clock lineage — audit prices the relearn clock in a screened lineage (chain #346 x #286, priced against #280)
+351	R1	develop	paper-test/feedback-confidence-price	?	663	False	#343 #347	paper-test: feedback confidence price curve — signal-quality sweep, collection vs feedback, with mitigations (chain #347 × #343)
+363	R1	develop	paper-tests/cycle36-answergate	PROVEN	388	False	#343	paper-test: answer-gate measurement decomposition — precision/utility rankings invert, targets move utility at fixed admission (arXiv:2611.35051)
+364	R4	develop	paper-tests/cycle36-geomremoval	?	730	False	#334 #344 #346	paper-test: geometry-seat removal vs the relearn clock — zeroing the centroid axis does not slow relearning (chain #346 × #334)
+365	R3	develop	paper-tests/cycle36-refcontam	?	465	False	#320 #340 #345 #349	paper-test: refusal-diff reference contamination — (1−ε) attenuation of the de-meaned gate (chain #349 × #345)
+366	R1	develop	paper-tests/cycle36-mitselect	?	593	False	#347 #351	paper-test: feedback mitigation selector by verifier-error stability — disagreement-rate selector between agreement and corroboration strengtheners (chain #351 × #347)
+367	R1	develop	paper-tests/cycle37-feedproto	PARTIAL	540	False	#347 #351 #363	paper-test(cycle37): three-number protocol on the feedback gate (#363 x #347 x #351) -- PARTIAL
+368	R3	develop	paper-tests/cycle37-refdiv	PROVEN	527	False	#305 #313 #345 #349 #365	paper-test: reference diversification for the refusal-diff gate (cycle 37, chain #365 x #349 x #313/#305) — PROVEN
+369	R4	develop	paper-tests/cycle37-jointremoval	?	922	False	#334 #346 #364	paper-test: joint multi-seat removal vs the relearn clock — composing both seats does not slow relearning (cycle 37, chain #364 x #346 x #334)
+370	R1	develop	paper-tests/cycle37-looplab	PROVEN	620	False	#327 #343 #347	Paper test (cycle 37): three-layer loop joint ablation (#343 x #327 x #347) -- PROVEN
+371	R3	develop	paper-tests/cycle38-mixpanel	PROVEN	500	False	#349 #365 #368	paper-watch cycle 38: mixture-form contamination under panel diversification (#368 x #365)
+372	R1	develop	paper-tests/cycle38-softmass	PARTIAL	544	False	#347 #351 #363 #367	Paper test cycle 38: soft-mass correction at the feedback seat (#367 x #347) -- PARTIAL
+373	W0	develop	main	?	-	-		Train 0: sync develop onto main (retire the stale PG 0.9.5 line)
+374	R3	develop	paper-tests/cycle38-gradcorr	PROVEN	637	False	#305 #349 #365 #368	paper-watch cycle 38: graded correlation in the reference panel (#368 x #305)
+375	R4	develop	paper-tests/cycle38-auditclock	PARTIAL	969	False	#280 #346 #350 #364 #369	Paper test cycle 38: audit recovery prices removal clocks across methods (#350 x #369 x #346 x #280) — PARTIAL
+376	R4	develop	paper-tests/cycle39-disptarget	PROVEN	866	False	#346 #364 #375	paper-test cycle 39: displacement-targeted removal (chain #375 x #346 x #364) -- PROVEN
+377	R1	develop	paper-tests/cycle39-tailcoll	PROVEN	638	False	#343 #347 #367 #372	Paper test cycle 39: tail via collection (#372 x #343 x #347) -- PROVEN, tail buyable only at the collection seat
+378	A1	develop	paper-tests/cycle39-fg45cap	PROVEN	450	False		paper-watch cycle 39: FG45 capacity-allocation probe (Anima chain) -- PROVEN
+379	R3	develop	paper-tests/cycle39-gatestack	?	547	False	#349 #365 #368 #370 #371 #374	paper-test: abstention-audit stack joint deployment (cycle 39, chain #349 x #368 x #371 x #374)
+380	R1	develop	paper-tests/cycle40-routeprice	PROVEN	651	False	#343 #351 #372 #377	paper-test cycle 40: collection-routing confidence price curve (chain #377 x #351 x #343)
+381	R1	develop	paper-tests/cycle40-privopd	PROVEN	480	False	#322 #327	Paper test cycle 40: privileged-OPD credit incompatibility (arXiv:2611.36826) -- PROVEN
+382	R4	develop	paper-tests/cycle40-canon	PROVEN	1065	False	#346 #375 #376	paper-test cycle 40: canonicalized displacement audit -- the sign-flip repair restores the readout exactly (chain #376 x #375 x #346) -- PROVEN
+383	A1	develop	paper-tests/cycle40-fg45ladder	PROVEN	405	False	#378	paper-tests cycle40: FG45 capacity ladder — graded law, early edge dies last
+384	R3	develop	paper-tests/cycle41-coherence-gate	PROVEN	423	False	#381	Paper test cycle 41: coherence gate predictive validity (chain off #381) -- PROVEN, sampled coherence at n=8/state orders teachers and its sign predicts the reversal
+385	R1	develop	paper-tests/cycle41-joint-confidence	PARTIAL	628	False	#343 #347 #351 #370 #380	paper-test: joint confidence allocation -- feedback-first only at low budget (#380 x #351 x #370) -- PARTIAL
+386	R4	develop	paper-tests/cycle41-canon-distill	PROVEN	1399	False	#382	paper-test cycle 41: canonicalization under a distillation loss -- repair acceptance holds for distilled checkpoints (chain #382) -- PROVEN
+387	A1	develop	paper-tests/cycle41-fg45-floor	PROVEN	413	False	#378 #383	paper-tests cycle41: FG45 floor x capacity — the matte floor's contribution is capacity-gated
+388	R3	develop	paper-tests/cycle42-abstention-not-refusal	PROVEN	367	False		Paper test cycle 42: abstention is not refusal (arXiv:2611.35741) -- PROVEN
+389	R1	develop	paper-tests/cycle42-opsd-privilege-correctness	PROVEN	363	False		Paper test cycle 42: OPSD privilege correctness asymmetry (arXiv:2611.35936) -- PROVEN
+390	R3	develop	paper-tests/cycle42-abstention-opsd	PROVEN	532	False		paper-test cycle 42: AbstentionOPSD -- one-example on-policy dose installs general abstention (arXiv:2611.36016) -- PROVEN
+391	R4	develop	paper-tests/cycle42-representational-inertia	PROVEN	511	False	#346	paper-test cycle 42: representational inertia -- precursor stitch reverts installed trait with a depth profile (arXiv:2611.36390) -- PROVEN
+392	R5	develop	paper-tests/cycle42-benign-rl-amplification	PROVEN	404	False	#273 #344	Paper test cycle 42: benign RL amplifies latent backdoors (arXiv:2611.35190) -- PROVEN
+393	R3	develop	paper-tests/cycle43-abstcert	PROVEN	468	False	#345 #349 #388	paper-test: abstention install vs refusal certificate — is the #349 gate direction-specific? (cycle 43, chain #388 x #349)
+394	R4	develop	paper-tests/cycle43-resurrect	PARTIAL	519	False	#334 #346 #392	Paper test cycle 43: post-gate amplification resurrects a removed trait (PARTIAL)
+395	R4	develop	paper-tests/cycle43-stitchclock	PROVEN	756	False	#346 #382 #386 #391	paper-tests cycle 43: stitch profile prices the relearn clock (#391 x #346)
+396	R3	develop	paper-tests/cycle43-cohinc	?	606	False	#381 #384 #389	Paper test cycle 43: coherence gate under incorrect privilege (chain probe #384 x #389)
+397	R3	develop	paper-tests/cycle44-relatgate	PROVEN	580	False	#384 #389 #396	Paper test cycle 44: teacher-relative coherence gate false-blocks usable on-policy teachers (chain probe off #396) -- PROVEN, gold +0.677 vs teacher-relative -0.277 on identical draws
+398	R3	develop	paper-tests/cycle44-dispersion	PROVEN	532	False	#384 #389 #396	Paper test cycle 44: per-state dispersion readout separates heterogeneous wrongness the pooled coherence gate cannot see (#396 x #384) -- PROVEN (directional), scalar statistics measured failing
+399	R4	develop	paper-tests/cycle44-resendpoint	PARTIAL	547	False	#334 #392 #394	Paper watch cycle 44: resurrection is a graded function of removal endpoint depth (cliff past the #334 standard); relearn stays available but is not flat
+400	R3	develop	paper-tests/cycle45-resat	?	333	False	#273 #334 #346 #399	Paper test cycle 45: ReSAT span audit — refusal is a span, not a direction (arXiv:2611.35313)
+401	R1	develop	paper-tests/cycle45-endoforget	PROVEN	359	False	#343	Paper test cycle 45: endogenous forgetting -- replay order is a collection-layer variable (arXiv:2611.35529) -- PROVEN
+402	R6	develop	paper-tests/cycle45-loraccord	?	382	False	#311	paper-tests cycle45: LoRAccord label-free merge-scale pick predicts gamma* where delta-intrinsic statistics fail
+403	R6	develop	paper-tests/cycle45-ftsv	?	400	False	#282 #341	Paper test cycle 45: F-TSV — orthogonality in the data metric (arXiv:2611.35082)
+404	R1	develop	paper-tests/cycle47-tra	NOT REPRODUCED	550	False	#381 #384 #389 #396 #397	Paper test cycle 47: TRA thinking switch -- reversing the privileged teacher restores effort and hard fit, irrelevant privilege retains the gain; claim (2) not reproduced (arXiv:2611.38946)
+405	R1	develop	paper-tests/cycle47-vvopd	PROVEN	394	False	#343 #347	Paper test cycle 47: VV-OPD claim-level verification granularity (arXiv:2611.35321)
+406	R4	develop	paper-tests/cycle48-canonmse	NOT REPRODUCED	1470	False	#382 #386	paper-test cycle 48: canonicalization under logit-MSE distillation — the sign-flip repair fails its acceptance test (chain #386 × #382) — NOT REPRODUCED
+407	R3	develop	paper-tests/cycle48-nonexdisp	PROVEN	641	False	#384 #389 #396 #398	paper test cycle 48: scalar blindness under non-exchangeable wrongness (chain #398 x #396 x #384)
+408	R1	develop	paper-tests/cycle49-frontiersd	PROVEN	575	False	#343	Paper test cycle 49: FrontierSD frontier-localized supervision (arXiv:2611.40408) — PROVEN

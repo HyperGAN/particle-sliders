@@ -1,0 +1,19 @@
+{
+  "workstream": "T1",
+  "kind": "default_suite_first_attempt",
+  "repo_sha": "a1f0fc03ce5b2d931a6d42a9f9864ac6a6535341",
+  "main_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "exit_code": 1,
+  "junit": {
+    "tests": 1048,
+    "skipped": 61,
+    "failures": 1,
+    "errors": 0
+  },
+  "failed_node": "tests.test_response_lifecycle::test_response_native_only_fresh_process_without_training_data",
+  "error_type": "subprocess.TimeoutExpired",
+  "child_timeout_seconds": 30,
+  "elapsed_seconds": 1748.761,
+  "log_sha256": "36a3db8ba3979574e0ed8b5188add5550e6037956e4199c699342ac7ca9927d2",
+  "note": "The isolated child exceeded the unmodified wall-clock limit under concurrent host load. No output mismatch was reported. Repeat in the shared full-suite slot."
+}

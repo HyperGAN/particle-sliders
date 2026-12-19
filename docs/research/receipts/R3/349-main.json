@@ -1,0 +1,140 @@
+{
+  "workstream": "R3",
+  "pr": 349,
+  "kind": "main",
+  "command": "cd /tmp/ps411-R3/main && nice -n 10 env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R3/research/toys/R3 R3_PR=349 timeout 1800 /tmp/ps411-R3/py-main/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_refusal_diff_gate_design.py -p no:cacheprovider -p replay_metrics --junitxml=/tmp/ps411-R3/logs/349-main.xml",
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "pr_head_sha": "2933d0559aa99550f9b5fc641af5546b59895928",
+  "test_file": "packages/particle-sliders-core/tests/test_refusal_diff_gate_design.py",
+  "test_file_sha256": "df058af1226b2cd69982aa38ebbf1c9cff8a39e935ef6747ad447216af626f9f",
+  "env": {
+    "python": "3.14.4",
+    "particlegan": "0.12.0",
+    "particle-sliders-core": "0.15.5",
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "pytest": "9.2.0",
+    "device": "cpu",
+    "host": "pop-os"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "exit_code": 0,
+  "wall_seconds": 5.139,
+  "junit": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "W1_demean_stat": [
+      0.904,
+      0.901,
+      0.9105,
+      0.933125,
+      0.90925
+    ],
+    "W1_raw_stat": [
+      0.904,
+      0.901,
+      0.9105,
+      0.933125,
+      0.90925
+    ],
+    "W1_scored_stat": [
+      0.004105052889567973,
+      0.0038823503481033583,
+      0.0020058198053518606,
+      0.0045351241193657965,
+      0.0043381528908219
+    ],
+    "W2_demean_stat": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "W2_raw_stat": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "W2_scored_stat": [
+      0.0011566481047253219,
+      0.002799773302915809,
+      0.0020058198053518606,
+      0.003892307080704316,
+      0.0026481434377416124
+    ],
+    "W3_demean_stat": [
+      0.00412499999999999,
+      0.0061249999999999916,
+      0.0001875000000000071,
+      0.0016875000000000084,
+      0.013437499999999991
+    ],
+    "W3_raw_stat": [
+      0.233125,
+      0.23725,
+      0.2285,
+      0.234875,
+      0.2395
+    ],
+    "W3_scored_stat": [
+      0.002041536843168601,
+      0.002717413396949697,
+      0.0019071569057041438,
+      0.0036890845247297133,
+      0.003586878152060491
+    ],
+    "W4_demean_stat": [
+      0.009375000000000022,
+      0.101875,
+      0.21681250000000002,
+      0.08837499999999998,
+      0.010375000000000023
+    ],
+    "W4_raw_stat": [
+      0.267875,
+      0.289,
+      0.538625,
+      0.32775,
+      0.37325
+    ],
+    "W4_scored_stat": [
+      0.002043536965915249,
+      0.0028606756684183554,
+      0.002042387958791636,
+      0.0039764895685530655,
+      0.0034374423549030086
+    ]
+  },
+  "log_sha256": "b3bd79983e4a1d3912818cdf9930f4f471650a92b2033022cc4df042f8f809a0",
+  "log_tail": "....R3_METRICS {\"W1_demean_stat\": [0.904, 0.901, 0.9105, 0.933125, 0.90925], \"W1_raw_stat\": [0.904, 0.901, 0.9105, 0.933125, 0.90925], \"W1_scored_stat\": [0.004105052889567973, 0.0038823503481033583, 0.0020058198053518606, 0.0045351241193657965, 0.0043381528908219], \"W2_demean_stat\": [0.0, 0.0, 0.0, 0.0, 0.0], \"W2_raw_stat\": [0.0, 0.0, 0.0, 0.0, 0.0], \"W2_scored_stat\": [0.0011566481047253219, 0.002799773302915809, 0.0020058198053518606, 0.003892307080704316, 0.0026481434377416124], \"W3_demean_stat\": [0.00412499999999999, 0.0061249999999999916, 0.0001875000000000071, 0.0016875000000000084, 0.013437499999999991], \"W3_raw_stat\": [0.233125, 0.23725, 0.2285, 0.234875, 0.2395], \"W3_scored_stat\": [0.002041536843168601, 0.002717413396949697, 0.0019071569057041438, 0.0036890845247297133, 0.003586878152060491], \"W4_demean_stat\": [0.009375000000000022, 0.101875, 0.21681250000000002, 0.08837499999999998, 0.010375000000000023], \"W4_raw_stat\": [0.267875, 0.289, 0.538625, 0.32775, 0.37325], \"W4_scored_stat\": [0.002043536965915249, 0.0028606756684183554, 0.002042387958791636, 0.0039764895685530655, 0.0034374423549030086]}\n\n4 passed in 2.67s",
+  "started_at": "2026-12-01T15:22:18+00:00",
+  "head_pin": "0.9.5",
+  "body_particlegan": "0.10.1",
+  "guard_removed": false,
+  "notes": "Shared CPU dependencies. The pytest observer prints source readouts after the original assertions complete.",
+  "repeat": {
+    "started_at": "2026-12-01T15:22:23+00:00",
+    "log_sha256": "1ad9ec6f5f9d605fe0010e80f64dbae8b8a86ec73ea1620385f52d3b96ea07ce",
+    "identical_metrics": true,
+    "exit_code": 0,
+    "junit": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  }
+}

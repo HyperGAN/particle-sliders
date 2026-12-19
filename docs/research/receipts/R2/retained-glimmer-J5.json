@@ -1,0 +1,44 @@
+{
+  "check": "J5",
+  "command": "python research/toys/R2/retained/audit.py glimmer --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R2/glimmer-particle-sliders --output docs/research/receipts/R2",
+  "exit_code": 0,
+  "files_read": 2,
+  "input_scope": {
+    "collections": [
+      {
+        "canonical_sha256": "8d5aaf49cb3016ed0fd25666b2e690d9e7dff10c34d4d30da62e90de5090a8a0",
+        "file": "vibe-validation-20261117/glimmer-native-vibe-v1/glimmer/collection/collection.json",
+        "matches_251": false,
+        "rounds": 1,
+        "sides": {
+          "neutral": 2,
+          "positive": 2
+        }
+      },
+      {
+        "canonical_sha256": "74af2632112800df5f795fbe600719abe1bb6a4836e248785ef6db31a740e358",
+        "file": "vibe-validation-20261117/glimmer-native-vibe-v1/meta-glimmer/collection/collection.json",
+        "matches_251": false,
+        "rounds": 0,
+        "sides": {}
+      }
+    ]
+  },
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "b625e25decfbea5d14e44d4ca017c19b69172d654134a9d3ba074d8d227f5bdd",
+  "metrics": {
+    "correction": null,
+    "factors": [],
+    "n": 2,
+    "status": "below 100 verified distinct ON outputs"
+  },
+  "notes": "Product commit identifies inspected checkout. Historical runs bind by their own hashed inputs. No network or model calls.",
+  "pr": null,
+  "product_commit": "fa55087338bc3f7c6c024f05987c0d70d39a3113",
+  "product_repo": "https://github.com/HyperGAN/glimmer-particle-sliders.git",
+  "relative_paths_and_file_bytes_manifest_sha256": "c0aeb4180141d14b3c9afb1c2a8b4a02724deeb7be1dadb89b1df48727486179",
+  "repo_sha": "fa55087338bc3f7c6c024f05987c0d70d39a3113",
+  "verified_media_set_sha256": "8aa6a6c4ae8a349083834cd20538f990c6a2e6a23fe7b395ad653b7181b62205",
+  "workstream": "R2"
+}

@@ -1,0 +1,28 @@
+{
+  "check": "J3",
+  "command": "python research/toys/R2/retained/audit.py glide --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R2/glide-particle-sliders --output docs/research/receipts/R2",
+  "exit_code": 0,
+  "files_read": 0,
+  "input_scope": {
+    "collections": []
+  },
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "56abf3332b1ae4fd3687a89dd0b6ddd25a4f0f7c19efa580dc0441e0c820df3d",
+  "metrics": {
+    "admitted": 0,
+    "delta": 0.05,
+    "delta_source": "fallback",
+    "fraction": null,
+    "fragile": null,
+    "inside": 0
+  },
+  "notes": "Product commit identifies inspected checkout. Historical runs bind by their own hashed inputs. No network or model calls.",
+  "pr": null,
+  "product_commit": "4fcbfde79c7a0f0a0063175faa30b557272eff91",
+  "product_repo": "https://github.com/HyperGAN/glide-particle-sliders.git",
+  "relative_paths_and_file_bytes_manifest_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "repo_sha": "4fcbfde79c7a0f0a0063175faa30b557272eff91",
+  "verified_media_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "workstream": "R2"
+}

@@ -1,0 +1,196 @@
+{
+  "workstream": "R6",
+  "pr": 311,
+  "kind": "main",
+  "command": "cd /ml2/particlesliders-working/pr411-goals/R6 && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 RESEARCH_METRICS_DIR=/tmp/goal-R6/solver-logs/311-solver/metrics nice -n 10 taskset -c 5 timeout 120 /tmp/goal-R6/env-main/bin/python -m pytest -q -s /ml2/particlesliders-working/pr411-goals/R6/research/toys/R6/test_merge_scale.py -p no:cacheprovider --junitxml=/tmp/goal-R6/solver-logs/311-solver.xml",
+  "repo_sha": "90833ddf1ad3caa20907f3b4261bfd454bf31b4f",
+  "pr_head_sha": "118104c0e4e34cd5469ce3169a6bba510374f265",
+  "test_file": "research/toys/R6/test_merge_scale.py",
+  "env": {
+    "python": "3.11.17",
+    "device": "cpu",
+    "host": "pop-os",
+    "torch": "2.14.1+cu130",
+    "particlegan": "0.12.0",
+    "particle-sliders-core": "0.15.5",
+    "pytest": "9.1.1",
+    "numpy": "1.26.4",
+    "scipy": "1.16.0"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "exit_code": 0,
+  "wall_seconds": 18.522,
+  "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "per_seed": [
+      {
+        "seed": 0,
+        "average": [
+          0.9058577922883463,
+          0.9051161412356031,
+          0.9052546402807159
+        ],
+        "exact_error": 1.1920928955078125e-07,
+        "sum": [
+          -7.551037191396292,
+          -7.581055401745262,
+          -7.574482939984145
+        ],
+        "ties": [
+          0.6700216023858332,
+          0.43440000044454785,
+          0.5523122140447972
+        ],
+        "dare": [
+          0.3798176055104357,
+          0.13280144750015535,
+          0.3806410673465544
+        ],
+        "random": [
+          -0.4772360514010802,
+          -0.7055011053061658,
+          -0.7701224729259479
+        ]
+      },
+      {
+        "seed": 1,
+        "average": [
+          0.7259144766873911,
+          0.7253025548480077,
+          0.7087906460426957
+        ],
+        "exact_error": 2.384185791015625e-07,
+        "sum": [
+          -11.777535901765336,
+          -11.78568857433667,
+          -12.114187528027486
+        ],
+        "ties": [
+          0.43629565430085593,
+          0.5401561799419055,
+          0.5143450095448151
+        ],
+        "dare": [
+          -0.036217163703363045,
+          0.08719832187551135,
+          -0.13457250252446012
+        ],
+        "random": [
+          -0.7783054236355365,
+          -0.7186876290474322,
+          -0.6930024196103662
+        ]
+      },
+      {
+        "seed": 2,
+        "average": [
+          0.5430503418109859,
+          0.5609578744149297,
+          0.5504922113410303
+        ],
+        "exact_error": 1.7881393432617188e-07,
+        "sum": [
+          -15.259417873563601,
+          -14.921569929299048,
+          -15.105247377771398
+        ],
+        "ties": [
+          0.053053851847912475,
+          0.0032075905702388424,
+          0.04747594751972083
+        ],
+        "dare": [
+          -0.5100294023766361,
+          -0.3375644737760727,
+          -0.20648913138686384
+        ],
+        "random": [
+          -1.007126864028836,
+          -0.87555966986137,
+          -0.6622405502512227
+        ]
+      },
+      {
+        "seed": 3,
+        "average": [
+          0.8643503870213489,
+          0.8683222990458025,
+          0.8694124462375313
+        ],
+        "exact_error": 1.1920928955078125e-07,
+        "sum": [
+          -8.644984638393087,
+          -8.547814796014801,
+          -8.524505037238784
+        ],
+        "ties": [
+          0.6890642948426143,
+          0.5863100437735779,
+          0.4722760876853049
+        ],
+        "dare": [
+          0.3236166332009553,
+          0.13698789514677573,
+          0.1341733308193348
+        ],
+        "random": [
+          -0.4566057175269189,
+          -0.655641274695952,
+          -0.7977088750795157
+        ]
+      },
+      {
+        "seed": 4,
+        "average": [
+          0.6360850954370647,
+          0.6522988361501878,
+          0.6429962659159474
+        ],
+        "exact_error": 1.1920928955078125e-07,
+        "sum": [
+          -13.526898498371025,
+          -13.238940328806263,
+          -13.394846059841807
+        ],
+        "ties": [
+          0.48009864692378207,
+          0.22927742846111518,
+          0.23575105476040506
+        ],
+        "dare": [
+          -0.0582091885012393,
+          -0.4358745296126258,
+          -0.43311460232258286
+        ],
+        "random": [
+          -0.8900292129187063,
+          -0.8020996161846676,
+          -1.0756625560871054
+        ]
+      }
+    ]
+  },
+  "log_sha256": "84ce9442857a0155f750fdfb1d6608f94a6efa0b5c520012ffbf21cbaba488de",
+  "log_tail": [
+    ".",
+    "=============================== warnings summary ===============================",
+    "research/toys/R6/test_merge_scale.py:10",
+    "  /ml2/particlesliders-working/pr411-goals/R6/research/toys/R6/test_merge_scale.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html",
+    "    pytestmark = pytest.mark.research",
+    "",
+    "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+    "1 passed, 1 warning in 13.66s"
+  ],
+  "started_at": "2026-12-01T15:25:45.125370+00:00"
+}

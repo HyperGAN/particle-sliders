@@ -1,0 +1,207 @@
+{
+  "check": "inventory",
+  "command": "python research/toys/R2/retained/audit.py anima --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R2/anima-particle-sliders --output docs/research/receipts/R2",
+  "exit_code": 0,
+  "files_read": 99253,
+  "input_scope": {
+    "boss": {
+      "conflicting_output_references_excluded": 0,
+      "leaderboard_members": {
+        "board-results.json": {
+          "matched": 101,
+          "published": 101
+        },
+        "working-results.json": {
+          "matched": 64,
+          "published": 64
+        }
+      },
+      "panels": 1827
+    },
+    "collections": [
+      {
+        "canonical_sha256": "08e72c548b13d8f04262fb4b16bf80ef58cc95d9d26b5a7b1a45c30dc36b0372",
+        "file": "vibe-validation-20261117/native-live-collection-v1/collection/collection.json",
+        "matches_251": true,
+        "rounds": 4,
+        "sides": {
+          "neutral": 16,
+          "positive": 16
+        }
+      }
+    ]
+  },
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "843d6dab19cc9b8d5c4c27c00ea60bc84155c09998a4b08c7c3678790ae1ff82",
+  "metrics": {
+    "details": {
+      "boss": {
+        "conflicting_output_references_excluded": 0,
+        "leaderboard_members": {
+          "board-results.json": {
+            "matched": 101,
+            "published": 101
+          },
+          "working-results.json": {
+            "matched": 64,
+            "published": 64
+          }
+        },
+        "panels": 1827
+      },
+      "collections": [
+        {
+          "canonical_sha256": "08e72c548b13d8f04262fb4b16bf80ef58cc95d9d26b5a7b1a45c30dc36b0372",
+          "file": "vibe-validation-20261117/native-live-collection-v1/collection/collection.json",
+          "matches_251": true,
+          "rounds": 4,
+          "sides": {
+            "neutral": 16,
+            "positive": 16
+          }
+        }
+      ]
+    },
+    "questions": [
+      {
+        "digest": "bb00a15bbea936ad79f57c7b5a26e2414194f84a4ae7b415a0fd1c064f59e5bf",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 875,
+        "role": "accidental_face"
+      },
+      {
+        "digest": "bb00a15bbea936ad79f57c7b5a26e2414194f84a4ae7b415a0fd1c064f59e5bf",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 875,
+        "role": "accidental_geometry"
+      },
+      {
+        "digest": "bb00a15bbea936ad79f57c7b5a26e2414194f84a4ae7b415a0fd1c064f59e5bf",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 875,
+        "role": "accidental_parts"
+      },
+      {
+        "digest": "b26a4f279cd425e94e6e5ee31532025f3fc7b516b216f9b0be8c45f6d4220d57",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 8877,
+        "role": "boss_distinction"
+      },
+      {
+        "digest": "0c28f5654bebe16e748c53667f7f74cb5a00129aad986e47d544b35234839878",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 240,
+        "role": "broken_drawing"
+      },
+      {
+        "digest": "1f9eb65a75e8675e12ea04077f52e6bcc865c0e94d18c619e8eb01eb2678f220",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 140,
+        "role": "broken_drawing"
+      },
+      {
+        "digest": "ad254617d3b8f468f52f9abc3be3307f7c27d764f865ba118ee37407f2f054e0",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 182,
+        "role": "broken_drawing"
+      },
+      {
+        "digest": "6f70bd2fd73ac632fb78c92970a6b31d22539827a3b049bda4eb705293da46be",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 1682,
+        "role": "broken_structure"
+      },
+      {
+        "digest": "20e373d4d4722de93861eb59e6be9b8386615eb6668015fecaa27594ee6843b7",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 4241,
+        "role": "collapse"
+      },
+      {
+        "digest": "20e373d4d4722de93861eb59e6be9b8386615eb6668015fecaa27594ee6843b7",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 4241,
+        "role": "damage"
+      },
+      {
+        "digest": "640ca23f7cd76c98ba8099ffc80429393fc7b0bda0a6148554ab7dac5c074300",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 8349,
+        "role": "figure"
+      },
+      {
+        "digest": "6f70bd2fd73ac632fb78c92970a6b31d22539827a3b049bda4eb705293da46be",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 1682,
+        "role": "no_readable_image"
+      },
+      {
+        "digest": "80ab2d8adb0697b02ed27255ec7147cd9cf9f48b9257b01eced3e6249a09cba1",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 8553,
+        "role": "one_figure"
+      },
+      {
+        "digest": "3e86705dc529ff7b6946423da3caf08fbbe4a84173a43f7692f9573884df9cfb",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 8358,
+        "role": "recolored"
+      },
+      {
+        "digest": "39729f988b34634233b7427b8789197d8559fd10b386ea521c5c45ece1b799cf",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 54752,
+        "role": "repeat"
+      },
+      {
+        "digest": "80ab2d8adb0697b02ed27255ec7147cd9cf9f48b9257b01eced3e6249a09cba1",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 8553,
+        "role": "same_person"
+      },
+      {
+        "digest": "80ab2d8adb0697b02ed27255ec7147cd9cf9f48b9257b01eced3e6249a09cba1",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 8553,
+        "role": "same_scene"
+      },
+      {
+        "digest": "9d84ada2378839ec91caf5a3324c11262c20b87d10cb90546f2bbb962045b924",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 153,
+        "role": "separate_boss"
+      },
+      {
+        "digest": "49156e7d361f9653db223950ed2ac1b325c26c62ea2006060bca46cbe97aac9d",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 10,
+        "role": "split_or_duplication"
+      },
+      {
+        "digest": "6f70bd2fd73ac632fb78c92970a6b31d22539827a3b049bda4eb705293da46be",
+        "model": "typesafe/jev-1.14-20261014",
+        "n": 1682,
+        "role": "split_or_duplication"
+      }
+    ],
+    "run_receipt_status": {
+      "distinct_readings_for_shared_request": 32,
+      "successful_files": 96412,
+      "unsuccessful": 1009
+    },
+    "tracked_json_files": 231,
+    "tracked_progress": [],
+    "tracked_request_receipts": [],
+    "unique_successful_request_answers": 122873,
+    "verified_media": 7908
+  },
+  "notes": "Product commit identifies inspected checkout. Historical runs bind by their own hashed inputs. No network or model calls.",
+  "pr": null,
+  "product_commit": "9f0e1879d6645ca1afdbb56704a156ffa4939dca",
+  "product_repo": "https://github.com/HyperGAN/anima-particle-sliders.git",
+  "relative_paths_and_file_bytes_manifest_sha256": "e2c06555fd59d099aabf7d4a6ecfe96e1486e0368d5b4e8fecd277c96c732bfd",
+  "repo_sha": "9f0e1879d6645ca1afdbb56704a156ffa4939dca",
+  "verified_media_set_sha256": "94fb8388d698da0da25c8151fc11036da385e405cd253b6004bf48139af19353",
+  "workstream": "R2"
+}

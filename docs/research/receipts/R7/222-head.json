@@ -1,0 +1,55 @@
+{
+  "body_particlegan": "0.10.1",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=222 timeout 1800 /tmp/pr411-r7/env-head/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_mast_medoid_subspace_steering.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/222-head.xml",
+  "env": {
+    "core": "0.14.2",
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particlegan": "0.10.1",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "executed_source_sha256": "077cda4e965335a26fd3a4877d7d57ecfb0c67f0003a08fb8fa4d3f4299f774e",
+  "executor": {
+    "cwd": "head",
+    "mode": "fresh child per call; standalone equivalent in command",
+    "script": "docs/research/receipts/R7/fork_pytest.py"
+  },
+  "exit_code": 0,
+  "head_pin": "0.9.5",
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "kind": "head",
+  "log_sha256": "deb37d6034a368271b10a1ff6a4e1ea0810edac76de0a6b57022ef55003d58a9",
+  "log_tail": "R7_METRIC {\"global_min\": 0.19772064464476907, \"local_min\": 0.9981636783881724, \"seed\": 0}\nR7_METRIC {\"global_min\": 0.21809512336010037, \"local_min\": 0.9989916587235617, \"seed\": 1}\nR7_METRIC {\"global_min\": 0.2008444672514793, \"local_min\": 0.9985984513443611, \"seed\": 2}\n.\n1 passed in 1.84s",
+  "metrics": {
+    "global_min": [
+      0.19772064464476907,
+      0.21809512336010037,
+      0.2008444672514793
+    ],
+    "local_min": [
+      0.9981636783881724,
+      0.9989916587235617,
+      0.9985984513443611
+    ]
+  },
+  "pr": 222,
+  "pr_head_sha": "0c9a9c5c7379ba65719e0a27e17d324836923413",
+  "repo_sha": "0c9a9c5c7379ba65719e0a27e17d324836923413",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "source_sha256": "077cda4e965335a26fd3a4877d7d57ecfb0c67f0003a08fb8fa4d3f4299f774e",
+  "started_at": "2026-12-01T15:36:53+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_mast_medoid_subspace_steering.py",
+  "wall_seconds": 8.277,
+  "workstream": "R7"
+}

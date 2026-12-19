@@ -1,0 +1,85 @@
+{
+  "body_particlegan": "0.10.1",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=222 timeout 1800 /tmp/pr411-r7/env-main/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_mast_medoid_subspace_steering.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/222-main.xml",
+  "env": {
+    "core": "0.15.5",
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particlegan": "0.12.0",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "executed_source_sha256": "077cda4e965335a26fd3a4877d7d57ecfb0c67f0003a08fb8fa4d3f4299f774e",
+  "executor": {
+    "cwd": "main",
+    "mode": "fresh child per call; standalone equivalent in command",
+    "script": "docs/research/receipts/R7/fork_pytest.py"
+  },
+  "exit_code": 0,
+  "head_pin": "0.9.5",
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "kind": "main",
+  "log_sha256": "d61da0888c93584f46570f97a64fe788c2f739812faaff1a9bc1743c9404868c",
+  "log_tail": "R7_METRIC {\"global_min\": 0.19772064464476907, \"local_min\": 0.9981636783881724, \"seed\": 0}\nR7_METRIC {\"global_min\": 0.21809512336010037, \"local_min\": 0.9989916587235617, \"seed\": 1}\nR7_METRIC {\"global_min\": 0.2008444672514793, \"local_min\": 0.9985984513443611, \"seed\": 2}\n.\n1 passed in 0.57s",
+  "metrics": {
+    "global_min": [
+      0.19772064464476907,
+      0.21809512336010037,
+      0.2008444672514793
+    ],
+    "local_min": [
+      0.9981636783881724,
+      0.9989916587235617,
+      0.9985984513443611
+    ]
+  },
+  "pr": 222,
+  "pr_head_sha": "0c9a9c5c7379ba65719e0a27e17d324836923413",
+  "repeat": {
+    "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=222 timeout 1800 /tmp/pr411-r7/env-main/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_mast_medoid_subspace_steering.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/222-main-repeat.xml",
+    "exit_code": 0,
+    "junit": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 1
+    },
+    "log_sha256": "884e291c34c8b763e205df1a9d51ed8ae84f4014071059f1cd0162484cb51d8f",
+    "metrics": {
+      "global_min": [
+        0.19772064464476907,
+        0.21809512336010037,
+        0.2008444672514793
+      ],
+      "local_min": [
+        0.9981636783881724,
+        0.9989916587235617,
+        0.9985984513443611
+      ]
+    },
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "started_at": "2026-12-01T15:37:06+00:00"
+  },
+  "repeat_equal": true,
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "source_sha256": "077cda4e965335a26fd3a4877d7d57ecfb0c67f0003a08fb8fa4d3f4299f774e",
+  "started_at": "2026-12-01T15:37:01+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_mast_medoid_subspace_steering.py",
+  "wall_seconds": 4.407,
+  "workstream": "R7"
+}

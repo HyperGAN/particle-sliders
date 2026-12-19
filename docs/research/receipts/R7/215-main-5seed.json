@@ -1,0 +1,60 @@
+{
+  "body_particlegan": "0.10.1",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=215 timeout 1800 /tmp/pr411-r7/env-main/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_abstention_direction_leakage.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/215-main-5seed.xml",
+  "env": {
+    "core": "0.15.5",
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particlegan": "0.12.0",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "executed_source_sha256": "44dbbe8b26d782d501da4b31537241786a089062edd3f38054fd9beafc2d267f",
+  "executor": {
+    "cwd": "main",
+    "mode": "fresh child per call; standalone equivalent in command",
+    "script": "docs/research/receipts/R7/fork_pytest.py"
+  },
+  "exit_code": 1,
+  "head_pin": "0.9.5",
+  "junit": {
+    "errors": 0,
+    "failures": 1,
+    "skipped": 0,
+    "tests": 1
+  },
+  "kind": "main",
+  "log_sha256": "103384fed7500b99d7779c302b79f6bff1530a8c74bec73c0836b28d8f24ff07",
+  "log_tail": "R7_METRIC {\"leakage\": 0.8036802706836932, \"seed\": 0, \"shared_fraction\": 0.8}\nR7_METRIC {\"leakage\": 0.7791438360003691, \"seed\": 1, \"shared_fraction\": 0.8}\nR7_METRIC {\"leakage\": 0.7814990779356676, \"seed\": 2, \"shared_fraction\": 0.8}\nR7_METRIC {\"leakage\": 0.8216525779592011, \"seed\": 3, \"shared_fraction\": 0.8}\nF\n=================================== FAILURES ===================================\n_______________ test_cross_cause_leakage_tracks_shared_component _______________\n\n    def test_cross_cause_leakage_tracks_shared_component():\n        _empf_recipe()\n        results = {(seed, rho): _run_world(seed, rho)\n                   for seed in SEEDS for rho in RHOS}\n        # (i) + (ii): per-world tracking of the known shared fraction.\n        for (seed, rho), r in results.items():\n            for pc in r[\"pair_cos\"]:\n>               assert abs(pc - rho) <= 0.12, (\n                    f\"seed {seed} rho {rho}: recovered cos {pc:.3f}\")\nE               AssertionError: seed 4 rho 0.8: recovered cos 0.677\nE               assert 0.12256487134600191 <= 0.12\nE                +  where 0.12256487134600191 = abs((0.6774351286539981 - 0.8))\n\npackages/particle-sliders-core/tests/test_abstention_direction_leakage.py:145: AssertionError\n1 failed in 0.48s",
+  "metrics": {
+    "leakage": [
+      0.8036802706836932,
+      0.7791438360003691,
+      0.7814990779356676,
+      0.8216525779592011
+    ],
+    "shared_fraction": [
+      0.8,
+      0.8,
+      0.8,
+      0.8
+    ]
+  },
+  "notes": "--- \n+++ \n@@ -79 +79 @@\n-SEEDS = (0, 1, 2)\n+SEEDS = (0, 1, 2, 3, 4)",
+  "pr": 215,
+  "pr_head_sha": "f25ea3ffedd9c96397120e7e922ef45f2c0b38aa",
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "seeds_widened_from": 3,
+  "source_sha256": "6c4055d27392490926c4572763f116c6e112d79d6d2ff257a60ca24c87a11d8d",
+  "started_at": "2026-12-01T15:35:52+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_abstention_direction_leakage.py",
+  "wall_seconds": 4.361,
+  "workstream": "R7"
+}

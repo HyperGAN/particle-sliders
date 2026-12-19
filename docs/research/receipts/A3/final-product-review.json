@@ -1,0 +1,74 @@
+{
+  "workstream": "A3",
+  "kind": "retained",
+  "repo_sha": "23f9a2efbc0077c3de212683da26b6fd03bf8003",
+  "product_repo": "HyperGAN/music3-particle-sliders",
+  "reader_commit": "31372094514373bf7e24477c6cf082b0c5b6a31d",
+  "product_commit": "c6b57616186cc4f9d324f264cd6ac79e482d86d6",
+  "command": "python -B clean-review.py NEW_DIRECTORY",
+  "reader_sha256": "afda74c840d2c73d251a03e3f676023cdf848f5c3a92b684231c1f383fe61be7",
+  "checks": {
+    "retained": {
+      "exit": 0,
+      "wall_seconds": 0.459,
+      "log_sha256": "e7f702b533752e54a1a007bf778bc235dc236c066df22d51638a7d51cdfa7263"
+    },
+    "brightness": {
+      "exit": 0,
+      "wall_seconds": 0.244,
+      "log_sha256": "4f563ba4224fecc2863372d3e697fa9de2d963a7e2f6ebbde0f604dfd2651cdd"
+    },
+    "retained-lm": {
+      "exit": 1,
+      "wall_seconds": 0.203,
+      "log_sha256": "c5ec36c5e32be51a5ac86917ac7fe6b21f212f436898e0951b59fad6f1440b32"
+    },
+    "protocol": {
+      "exit": 0,
+      "wall_seconds": 0.569,
+      "log_sha256": "68fb1d1b825a7069f126336d006d1dd78e5e0ac952904651631cd13f7c812100"
+    },
+    "scoped": {
+      "exit": 0,
+      "wall_seconds": 9.853,
+      "log_sha256": "b6bc6d45ca20d55e6ddca68edcac77f28b4488c85f05636712eefd45bbf6cc4c"
+    },
+    "export": {
+      "exit": 0,
+      "wall_seconds": 4.782,
+      "log_sha256": "c252aa5094ea3bd4e0be7fd1af0be08203869e2b2f1f23b6b054645b85d35825"
+    },
+    "strength-toy": {
+      "exit": 0,
+      "wall_seconds": 3.593,
+      "log_sha256": "2200c188f65070154dc8ddf264ad6857bc3b46d15c8dbfd28fb2da5337b97a52"
+    }
+  },
+  "tests": {
+    "protocol": {
+      "passed": 2,
+      "junit_sha256": "93c9e6b360da050637c133916245e12aabfe7678db8f83ada12b74938d8c81cc"
+    },
+    "scoped": {
+      "passed": 8,
+      "junit_sha256": "92e0b5e92c770fa3a491457697df83c4951e042cb5a11e031236ed18727b094d"
+    },
+    "strength-toy": {
+      "passed": 1,
+      "junit_sha256": "2ea91625ae1ad42304a9f0f9b6107586e60c501f9b4b5089cc5518524d853f8e"
+    }
+  },
+  "exit_code": 0,
+  "log_sha256": "60808174538e8ca4c3665240e19d2ecf357142a32c22cedd84426565a7ee5c0d",
+  "log_tail": [
+    "retained 0",
+    "brightness 0",
+    "retained-lm 1",
+    "protocol 0",
+    "scoped 0",
+    "export 0",
+    "strength-toy 0",
+    "clean product, retained and toy assertions passed"
+  ],
+  "notes": "Fresh clean product rerun after the native development decision. The retained-lyric audit expected exit 1 because all four historical ladders lack their positive-caption references. The export used the new actual CPU fixture and the strength toy repeated the same five seed metrics."
+}

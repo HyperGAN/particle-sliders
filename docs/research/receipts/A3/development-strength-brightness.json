@@ -1,0 +1,168 @@
+{
+  "workstream": "A3",
+  "kind": "retained",
+  "pr": null,
+  "pr_head_sha": null,
+  "test_file": null,
+  "junit": null,
+  "command": "python -B screen_rollup.py brightness OUTPUT_JSON",
+  "reader_sha256": "2fe64028efbedb6c9d05b46ccaea51063313fb5cc7564bf392b9670a31875659",
+  "source_files": {
+    "docs/research/receipts/A3/native-s0-music3-brightness-s1-development.json": "492dc864acdc78a7569088e7a0414ab358db16e79fef82ece554925a3f1227d8",
+    "docs/research/receipts/A3/native-s0-music3-brightness-s2-development.json": "c9697e569b013addcb925fdca04c7a2cead43cde4beaa5a5e7bcc27a7747b49c",
+    "docs/research/receipts/A3/native-s0-music3-brightness-s3-development.json": "947474b1e0dbe19cb147417a2b2f7ca48a0bcfa6d4bf3875f147848962c84600",
+    "docs/research/receipts/A3/native-s2-music3-brightness-strength-s1.json": "308c691be1d12886ecba704aca15f9866353a9deaa2ccf2b61423bcdd1d040d2",
+    "docs/research/receipts/A3/native-s2-music3-brightness-strength-s2.json": "56d12aad0123472e9dffa0bda9e385766cf63bae3cd8029c75d6541ef710ec6c"
+  },
+  "decision_file_sha256": "b1b0514535296565603ef965f8e1753079529331ff22b0ff0517145e958d576e",
+  "exit_code": 0,
+  "arm": "s2-music3-brightness-strength",
+  "split": "development",
+  "product_repo": "HyperGAN/music3-particle-sliders",
+  "product_commit": "c6b57616186cc4f9d324f264cd6ac79e482d86d6",
+  "core_commit": "ec1161f5d74481be3540cb0dfa63d0e8f8b54e90",
+  "particlegan": "0.11.1",
+  "repo_sha": "23f9a2efbc0077c3de212683da26b6fd03bf8003",
+  "baseline_receipts": [
+    "docs/research/receipts/A3/native-s0-music3-brightness-s1-development.json",
+    "docs/research/receipts/A3/native-s0-music3-brightness-s2-development.json",
+    "docs/research/receipts/A3/native-s0-music3-brightness-s3-development.json"
+  ],
+  "baseline_eligible_by_seed": {
+    "1": [
+      "brightness-dev-3"
+    ],
+    "2": [
+      "brightness-dev-2",
+      "brightness-dev-4",
+      "brightness-dev-5"
+    ],
+    "3": []
+  },
+  "training_seeds": [
+    1,
+    2
+  ],
+  "criteria": {
+    "sd_base": 0.013341202444785446,
+    "two_seed_floor": 0.01,
+    "full_floor": 0.02
+  },
+  "seed_results": [
+    {
+      "seed": 1,
+      "raw": "20b4f6f4bd6a06418ba7fe69a43388606b4eb350112e47ce150bd187651bad21",
+      "eligible": [
+        "brightness-dev-3"
+      ],
+      "baseline_eligible_gain": -0.009880345145408104,
+      "eligible_stock_means": {
+        "stock-one": -0.009880345145408104
+      },
+      "eligible_timed_gain": null,
+      "observed_dose_comparisons": [
+        {
+          "case": "brightness-dev-3",
+          "cached_total": 125.0,
+          "timed_total": 125.0,
+          "cached_steps": 251,
+          "timed_steps": 251,
+          "matched": true,
+          "timed_minus_cached": 0.053165279805547055
+        }
+      ],
+      "vetoed_settings": [
+        "cached-half",
+        "stock-half",
+        "stock-quarter",
+        "stock-three-quarters",
+        "timed-half"
+      ],
+      "unscoreable_settings": [],
+      "receipt_paths": [
+        "docs/research/receipts/A3/native-s2-music3-brightness-strength-s1.json"
+      ],
+      "stock_maximizers": [
+        "stock-one"
+      ],
+      "extended_maximizers": [
+        "stock-one"
+      ],
+      "stock_delta": 0.0,
+      "extended_delta": 0.0
+    },
+    {
+      "seed": 2,
+      "raw": "02c39db679fb2f162acdd3849606adf3ae40ce74968535164802e57bbb45e904",
+      "eligible": [
+        "brightness-dev-2",
+        "brightness-dev-4",
+        "brightness-dev-5"
+      ],
+      "baseline_eligible_gain": -0.008659199870760007,
+      "eligible_stock_means": {
+        "stock-one": -0.008659199870760007
+      },
+      "eligible_timed_gain": null,
+      "observed_dose_comparisons": [
+        {
+          "case": "brightness-dev-2",
+          "cached_total": 84.5,
+          "timed_total": 125.0,
+          "cached_steps": 170,
+          "timed_steps": 251,
+          "matched": false,
+          "timed_minus_cached": null
+        },
+        {
+          "case": "brightness-dev-4",
+          "cached_total": 125.0,
+          "timed_total": 125.0,
+          "cached_steps": 251,
+          "timed_steps": 251,
+          "matched": true,
+          "timed_minus_cached": 0.016876015525006123
+        }
+      ],
+      "vetoed_settings": [
+        "cached-half",
+        "stock-half",
+        "stock-quarter",
+        "stock-three-quarters",
+        "timed-half"
+      ],
+      "unscoreable_settings": [],
+      "receipt_paths": [
+        "docs/research/receipts/A3/native-s2-music3-brightness-strength-s2.json"
+      ],
+      "stock_maximizers": [
+        "stock-one"
+      ],
+      "extended_maximizers": [
+        "stock-one"
+      ],
+      "stock_delta": 0.0,
+      "extended_delta": 0.0
+    }
+  ],
+  "comparisons": {
+    "stock": {
+      "per_seed_delta": [
+        0.0,
+        0.0
+      ],
+      "mean_delta": 0.0,
+      "advances": false
+    },
+    "with_schedule": {
+      "per_seed_delta": [
+        0.0,
+        0.0
+      ],
+      "mean_delta": 0.0,
+      "advances": false
+    }
+  },
+  "third_seed_eligible": [],
+  "notes": "Stock includes the original strength 1. The extended search credits a timed setting only with full veto coverage and equal realized doses on every eligible caption. Retaining a constant yields no evidence for timing. Each factor uses paired, equally weighted eligible captions within a training seed."
+}

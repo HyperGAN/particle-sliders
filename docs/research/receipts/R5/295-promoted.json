@@ -1,0 +1,77 @@
+{
+ "workstream": "R5",
+ "pr": 295,
+ "kind": "main",
+ "variant": "promoted",
+ "command": "RESEARCH_METRICS_DIR=/tmp/pr411-r5/metrics-295-promoted CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 nice -n 10 timeout 120 /tmp/pr411-r5/main-env/bin/python -m pytest -q research/toys/R5/test_score_selection.py -p no:cacheprovider --junitxml=/tmp/pr411-r5/metrics-295-promoted/junit.xml",
+ "repo_sha": "44321b173522d470ff3c13557850a16d5f233c7f",
+ "pr_head_sha": "16900d84a2cb172f60e5e5c2bedb577030e62047",
+ "test_file": "research/toys/R5/test_score_selection.py",
+ "env": {
+  "python": "3.11.17",
+  "numpy": "1.26.4",
+  "torch": "2.14.1+cu130",
+  "particlegan": "0.12.0",
+  "vibe": "0.3.3",
+  "device": "cpu",
+  "host": "pop-os"
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "exit_code": 0,
+ "wall_seconds": 10.227,
+ "junit": {
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "metrics": {
+  "differenced": [
+   0.5154867256637168,
+   0.5054824561403509,
+   0.49242424242424243,
+   0.4934640522875817,
+   0.4945770065075922
+  ],
+  "loaded": [
+   0.990234375,
+   0.9853515625,
+   0.9931640625,
+   0.9853515625,
+   0.990234375
+  ],
+  "misplaced": [
+   0.5154867256637168,
+   0.5054824561403509,
+   0.49242424242424243,
+   0.4934640522875817,
+   0.4945770065075922
+  ],
+  "neutral": [
+   0.5154867256637168,
+   0.5054824561403509,
+   0.49242424242424243,
+   0.4934640522875817,
+   0.4945770065075922
+  ]
+ },
+ "log_sha256": "d59d535853b0c4e80c2481a2df283b162e0cc6e86ec048e2b4dc4c0b30f33079",
+ "log_tail": [
+  ".                                                                        [100%]",
+  "=============================== warnings summary ===============================",
+  "research/toys/R5/test_score_selection.py:11",
+  "  /tmp/pr411-r5/promote-clean/research/toys/R5/test_score_selection.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html",
+  "    pytestmark = pytest.mark.research",
+  "",
+  "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+  "1 passed, 1 warning in 2.42s"
+ ],
+ "started_at": "2026-12-01T15:42:50.241889+00:00",
+ "notes": "Unmodified promoted benchmark."
+}

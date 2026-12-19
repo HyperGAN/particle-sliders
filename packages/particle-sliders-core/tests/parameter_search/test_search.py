@@ -20,7 +20,8 @@ def config(name='vector'):
     value = read_json(REPO / 'examples/parameter_search' / (name + '.json'))
     # Short real training tests, retaining two independently varied rate axes.
     for name in ('lr.particle', 'regularizer.l2_alpha'):
-        value['fixed'][name] = value['space'].pop(name)['initial']
+        if name in value['space']:
+            value['fixed'][name] = value['space'].pop(name)['initial']
     value['search'].update(initial_candidates=6, refinement_candidates=1, budgets=[2, 4],
                            training_seeds=[7], confirmation_seeds=[17])
     return value

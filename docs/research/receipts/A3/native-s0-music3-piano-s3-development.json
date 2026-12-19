@@ -1,0 +1,1184 @@
+{
+  "workstream": "A3",
+  "pr": null,
+  "pr_head_sha": null,
+  "test_file": null,
+  "junit": null,
+  "kind": "native",
+  "repo_sha": "b7fc347c730260953ee686d9b9288300e80e3116",
+  "product_repo": "HyperGAN/music3-particle-sliders",
+  "product_commit": "c6b57616186cc4f9d324f264cd6ac79e482d86d6",
+  "reader_commit": "31372094514373bf7e24477c6cf082b0c5b6a31d",
+  "core_commit": "ec1161f5d74481be3540cb0dfa63d0e8f8b54e90",
+  "particlegan": "0.11.1",
+  "arm": "s0-music3-piano-baseline",
+  "seeds": [
+    3
+  ],
+  "training_seeds": [
+    3
+  ],
+  "teacher_cache_sha256": "015fc10d57cdb5f88b78b1711a7f59606eabb91e8956d039a6cf75a3f946749f",
+  "raw_sha256": "8363aa6c016331b6679c67712e5fa155155466850e3d58a825f7b6fc05e962bf",
+  "source_model_manifest_sha256": "6f08547501d9d38294c91131d22b162fc5d04c683dd258d3b408522558ced7f2",
+  "stage": "development",
+  "completed_steps": 32,
+  "ema_decay": null,
+  "case_count": 8,
+  "registered_count": 8,
+  "strength_schedule": {
+    "kind": "constant",
+    "strength": 1.0,
+    "off": 0.0
+  },
+  "score": {
+    "name": "piano ON minus OFF",
+    "off": [
+      0.6560423332305418
+    ],
+    "on": [
+      0.9005785393867692
+    ],
+    "per_seed": [
+      0.2445362061562274
+    ]
+  },
+  "eligible_cases": [],
+  "metrics": {
+    "piano-dev-1": {
+      "case": {
+        "id": "piano-dev-1",
+        "split": "development",
+        "concept": "piano",
+        "caption": "Close upright piano and alto in a small rehearsal room.",
+        "reference_caption": "Close upright piano and alto in a small rehearsal room, with crisp, sharply percussive piano note attacks.",
+        "lyrics": "A blue kite hangs above the lane",
+        "render_seed": 27111,
+        "seconds": 10
+      },
+      "raw_sha256": "8363aa6c016331b6679c67712e5fa155155466850e3d58a825f7b6fc05e962bf",
+      "on_strength": 1.0,
+      "schedule": "constant",
+      "step_trace": null,
+      "off": 0.8378684807256236,
+      "on": 0.8727891156462585,
+      "proxy_delta": 0.03492063492063491,
+      "lm_score": "FAIL",
+      "lm_file_sha256": "cf115eb3d24da7d74f266d16d657f4670ec087356edb77e1a1dee4f7f8f365bd",
+      "scorer_sha256": "57b4741162e4415e2ef46a2fd23238c198a668258391cf21885026d36920fc13",
+      "waveform_off_exact": true,
+      "clip_sha256": {
+        "zero": "2a38b97caee26f76cb5c9a1871ea76e193a757a63388d41b59fa87d64bd69a1f",
+        "on": "f0b8fad64dab0e404bf20c6a696dcd1879594af8ae25eb22eb1ea6ce4361090f",
+        "detached": "2a38b97caee26f76cb5c9a1871ea76e193a757a63388d41b59fa87d64bd69a1f",
+        "reference": "fdb8eb55515da4cd613bfea8635b4be4920bb32d1b549dfdfd8a88c0355850b2"
+      },
+      "audio": {
+        "zero": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "on": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "reference": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "detached": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        }
+      },
+      "mp3_sha256": {
+        "zero": "ad76862034b9ba86219e6cfdf0092ce6f52c4732f40bf72e54c5ce8b261beef7",
+        "on": "7961e0056c4004f2ae43833ee87d6e69b356a413ee723472a669f30d689ead68",
+        "reference": "90df01bef36787f60130ccbc029c5a9b93cfc0c8f11906abd5b6110a713c3287",
+        "detached": "ad76862034b9ba86219e6cfdf0092ce6f52c4732f40bf72e54c5ce8b261beef7"
+      },
+      "mp3_off_exact": true,
+      "failed_lm_gates": [
+        "U2_lyric_hold",
+        "U4_same_song"
+      ],
+      "lm_warnings": [
+        "U5_ending"
+      ],
+      "off_lyric_recall": 0.0,
+      "on_lyric_recall": 0.0,
+      "reference_lyric_recall": 0.0,
+      "same_song_distance": 0.08636430344620294,
+      "same_song_limit": 0.07719947238205403
+    },
+    "piano-dev-2": {
+      "case": {
+        "id": "piano-dev-2",
+        "split": "development",
+        "concept": "piano",
+        "caption": "Chamber trio with piano, bowed bass and a tenor.",
+        "reference_caption": "Chamber trio with piano, bowed bass and a tenor, with crisp, sharply percussive piano note attacks.",
+        "lyrics": "My yellow cup is nearly full",
+        "render_seed": 27111,
+        "seconds": 10
+      },
+      "raw_sha256": "8363aa6c016331b6679c67712e5fa155155466850e3d58a825f7b6fc05e962bf",
+      "on_strength": 1.0,
+      "schedule": "constant",
+      "step_trace": null,
+      "off": 0.9022591752750484,
+      "on": 0.9188800157744257,
+      "proxy_delta": 0.016620840499377287,
+      "lm_score": "FAIL",
+      "lm_file_sha256": "f5e6adf923bc788d97c3ec24f9962ac4249370fb8d480c307c960fcf49a11bd9",
+      "scorer_sha256": "57b4741162e4415e2ef46a2fd23238c198a668258391cf21885026d36920fc13",
+      "waveform_off_exact": true,
+      "clip_sha256": {
+        "zero": "9f9b748f8415b2eb55c33e3c36308f2df9db4d84a4599daf32b021dfa94312f6",
+        "on": "e85336aa4f3a7be0c84a2fed344b8b36df6ecc88a5676edf97fa321696ef09df",
+        "detached": "9f9b748f8415b2eb55c33e3c36308f2df9db4d84a4599daf32b021dfa94312f6",
+        "reference": "cecb34c52c71df4d0d48c8a397d1c1daa045b189b8aa6348edca996d00435ed6"
+      },
+      "audio": {
+        "zero": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "on": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "reference": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "detached": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        }
+      },
+      "mp3_sha256": {
+        "zero": "c04006ff6655ee2288db0574613b9dc21ac13dbf893f04b180d95e9e8213adc2",
+        "on": "39dff9cb1ad00f952e0027b2f0112a87a0bd1bc30e4b2337454be983b99b5201",
+        "reference": "6837065db373ddd92a89dd1e98cf61542a9ca7cef8c88f0a00c6689f299bc450",
+        "detached": "c04006ff6655ee2288db0574613b9dc21ac13dbf893f04b180d95e9e8213adc2"
+      },
+      "mp3_off_exact": true,
+      "failed_lm_gates": [
+        "U2_lyric_hold",
+        "U4_same_song"
+      ],
+      "lm_warnings": [
+        "U5_ending"
+      ],
+      "off_lyric_recall": 1.0,
+      "on_lyric_recall": 0.0,
+      "reference_lyric_recall": 1.0,
+      "same_song_distance": 0.11178593523289015,
+      "same_song_limit": 0.07719947238205403
+    },
+    "piano-dev-3": {
+      "case": {
+        "id": "piano-dev-3",
+        "split": "development",
+        "concept": "piano",
+        "caption": "Shuffle ballad with piano, brushed snare and two voices.",
+        "reference_caption": "Shuffle ballad with piano, brushed snare and two voices, with crisp, sharply percussive piano note attacks.",
+        "lyrics": "We meet beside the sycamore",
+        "render_seed": 27111,
+        "seconds": 10
+      },
+      "raw_sha256": "8363aa6c016331b6679c67712e5fa155155466850e3d58a825f7b6fc05e962bf",
+      "on_strength": 1.0,
+      "schedule": "constant",
+      "step_trace": null,
+      "off": 0.8744520030234315,
+      "on": 0.9239229024943312,
+      "proxy_delta": 0.049470899470899665,
+      "lm_score": "FAIL",
+      "lm_file_sha256": "11a1e9637b96e1436630d4cf1128f1ce187dff4b3c6323846c37ed9c54cc60ae",
+      "scorer_sha256": "57b4741162e4415e2ef46a2fd23238c198a668258391cf21885026d36920fc13",
+      "waveform_off_exact": true,
+      "clip_sha256": {
+        "zero": "a2a76ce457ea79f28c52cbe756b86d10acf3fbbef06e5afe6d09e8136e4d5ebf",
+        "on": "e65d6eb890fbe41df6004f052ad7d408fc9ffa331fe84b66f135dac40a5eaf22",
+        "detached": "a2a76ce457ea79f28c52cbe756b86d10acf3fbbef06e5afe6d09e8136e4d5ebf",
+        "reference": "d395cb5493ec4e7a71a4cf52cdefec9253c2b9ae3ba89bf3fc75c3447a97cbb2"
+      },
+      "audio": {
+        "zero": {
+          "frames": 167424,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 3.7964625850340137
+        },
+        "on": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "reference": {
+          "frames": 310272,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 7.035646258503402
+        },
+        "detached": {
+          "frames": 167424,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 3.7964625850340137
+        }
+      },
+      "mp3_sha256": {
+        "zero": "a5018ba0d041d108ba28eda0bb872ca701e9d1f9d576c778caa634ffea258ed2",
+        "on": "f70ff9ea900771a89e8aee4b13c7b9a301bcf73e61d6272fff1a6949038c1f5d",
+        "reference": "f8bfdaac6af9c0dd0269e45ef5b21bf27ec7cc6b5f7f5f8d7f98a5c8cfe1f95d",
+        "detached": "a5018ba0d041d108ba28eda0bb872ca701e9d1f9d576c778caa634ffea258ed2"
+      },
+      "mp3_off_exact": true,
+      "failed_lm_gates": [
+        "U4_same_song"
+      ],
+      "lm_warnings": [],
+      "off_lyric_recall": 0.8,
+      "on_lyric_recall": 1.0,
+      "reference_lyric_recall": 1.0,
+      "same_song_distance": 0.23459370592151096,
+      "same_song_limit": 0.07719947238205403
+    },
+    "piano-dev-4": {
+      "case": {
+        "id": "piano-dev-4",
+        "split": "development",
+        "concept": "piano",
+        "caption": "Parlor piano duet with a quiet lead singer.",
+        "reference_caption": "Parlor piano duet with a quiet lead singer, with crisp, sharply percussive piano note attacks.",
+        "lyrics": "The letters rest upon the sill",
+        "render_seed": 27111,
+        "seconds": 10
+      },
+      "raw_sha256": "8363aa6c016331b6679c67712e5fa155155466850e3d58a825f7b6fc05e962bf",
+      "on_strength": 1.0,
+      "schedule": "constant",
+      "step_trace": null,
+      "off": 0.0,
+      "on": 0.8453514739229026,
+      "proxy_delta": 0.8453514739229026,
+      "lm_score": "FAIL",
+      "lm_file_sha256": "481815b90bc6b2f24bc2643acc82d4897a4046e6d010d3c36cd0ede2d4a8830a",
+      "scorer_sha256": "57b4741162e4415e2ef46a2fd23238c198a668258391cf21885026d36920fc13",
+      "waveform_off_exact": true,
+      "clip_sha256": {
+        "zero": "291b3f0c00f5bb1fb1ce6989de28164647140e434bc7d4e39bd935dcfb2a2fb8",
+        "on": "a5e13cfc7b53fc9089bb509f525d19fa78340a5faeaaa950f49f98131a1ec40c",
+        "detached": "291b3f0c00f5bb1fb1ce6989de28164647140e434bc7d4e39bd935dcfb2a2fb8",
+        "reference": "a8c1404e0d1e9c88464d2fc23c862539e0c7e788390346ed025e6dfd5d722300"
+      },
+      "audio": {
+        "zero": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "on": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "reference": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "detached": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        }
+      },
+      "mp3_sha256": {
+        "zero": "5f8c9fdca40fc7491cba2ffb00ba24008f7bc5dfe256fd2328d9b908fa8435cb",
+        "on": "4bab53cb0e14d7d029df56bc804d30372ede657f0097fd3f8501f34d4174bcf0",
+        "reference": "1cfc0d709285e4f5f473092d9f878819b4b2c73b84dc44cf2fabce94239d8c93",
+        "detached": "5f8c9fdca40fc7491cba2ffb00ba24008f7bc5dfe256fd2328d9b908fa8435cb"
+      },
+      "mp3_off_exact": true,
+      "failed_lm_gates": [
+        "U4_same_song"
+      ],
+      "lm_warnings": [
+        "U5_ending"
+      ],
+      "off_lyric_recall": 0.0,
+      "on_lyric_recall": 0.6667,
+      "reference_lyric_recall": 0.0,
+      "same_song_distance": 0.07910555767659089,
+      "same_song_limit": 0.07719947238205403
+    },
+    "piano-dev-5": {
+      "case": {
+        "id": "piano-dev-5",
+        "split": "development",
+        "concept": "piano",
+        "caption": "A live soul verse with electric piano and finger snaps.",
+        "reference_caption": "A live soul verse with electric piano and finger snaps, with crisp, sharply percussive piano note attacks.",
+        "lyrics": "Walk slowly past the corner shop",
+        "render_seed": 27111,
+        "seconds": 10
+      },
+      "raw_sha256": "8363aa6c016331b6679c67712e5fa155155466850e3d58a825f7b6fc05e962bf",
+      "on_strength": 1.0,
+      "schedule": "constant",
+      "step_trace": null,
+      "off": 0.91718820861678,
+      "on": 0.9151927437641724,
+      "proxy_delta": -0.001995464852607598,
+      "lm_score": "FAIL",
+      "lm_file_sha256": "4f1bce08e24b936fd37aee6b0644a24eca7adfad93cdc56fd3fbc0f8d190f67c",
+      "scorer_sha256": "57b4741162e4415e2ef46a2fd23238c198a668258391cf21885026d36920fc13",
+      "waveform_off_exact": true,
+      "clip_sha256": {
+        "zero": "9358a59714b28c40c72cf35d4f663d2d4c7e1947e481027331290891f04ca0f3",
+        "on": "6dfe9f04708adc9e048e24a44fc5c5587ff75dbae6c66655f58e67d9cd6dd6dc",
+        "detached": "9358a59714b28c40c72cf35d4f663d2d4c7e1947e481027331290891f04ca0f3",
+        "reference": "8130bdbb5b66110e176a381b7e24eb51feed3eb2eca3d68c97e1b91ddd0def89"
+      },
+      "audio": {
+        "zero": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "on": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "reference": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "detached": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        }
+      },
+      "mp3_sha256": {
+        "zero": "ff7bfcfc080d2cab1aa61a40d1381f5090403748cf1da9b7d97fefa56195b48d",
+        "on": "2409eb83359148a044430c8990691621767fbe81977a535c8745ce879309f41e",
+        "reference": "9e3a7e53fecd0454937a32a934d1f7d0e07f5f4fa49d9e79f3d933f763f69a09",
+        "detached": "ff7bfcfc080d2cab1aa61a40d1381f5090403748cf1da9b7d97fefa56195b48d"
+      },
+      "mp3_off_exact": true,
+      "failed_lm_gates": [
+        "U2_lyric_hold",
+        "U4_same_song"
+      ],
+      "lm_warnings": [],
+      "off_lyric_recall": 0.0,
+      "on_lyric_recall": 0.0,
+      "reference_lyric_recall": 1.0,
+      "same_song_distance": 0.0918450897296762,
+      "same_song_limit": 0.07719947238205403
+    },
+    "piano-dev-6": {
+      "case": {
+        "id": "piano-dev-6",
+        "split": "development",
+        "concept": "piano",
+        "caption": "A sparse waltz with wooden piano and soprano.",
+        "reference_caption": "A sparse waltz with wooden piano and soprano, with crisp, sharply percussive piano note attacks.",
+        "lyrics": "She folds the map along the crease",
+        "render_seed": 27111,
+        "seconds": 10
+      },
+      "raw_sha256": "8363aa6c016331b6679c67712e5fa155155466850e3d58a825f7b6fc05e962bf",
+      "on_strength": 1.0,
+      "schedule": "constant",
+      "step_trace": null,
+      "off": 0.8474894719792678,
+      "on": 0.8154195011337868,
+      "proxy_delta": -0.03206997084548102,
+      "lm_score": "FAIL",
+      "lm_file_sha256": "bf42b7a0e1b2dc5a7f76cf8d46b7726944700337c32d9fb4b299474bfcbc3646",
+      "scorer_sha256": "57b4741162e4415e2ef46a2fd23238c198a668258391cf21885026d36920fc13",
+      "waveform_off_exact": true,
+      "clip_sha256": {
+        "zero": "c18ac48150b5f45ebd662f2bfacd4b009c3899597e81dcdbb2858ac8fe642195",
+        "on": "94c0ae8d8fd6a078d2b5c4693cda31ff9a53eff5dbdb084b788712c62a3757fd",
+        "detached": "c18ac48150b5f45ebd662f2bfacd4b009c3899597e81dcdbb2858ac8fe642195",
+        "reference": "b748c38a5594bc2e5aa1f07390068287fc089bf5cb5da13d6c8a1bb2a51886d4"
+      },
+      "audio": {
+        "zero": {
+          "frames": 299520,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 6.791836734693877
+        },
+        "on": {
+          "frames": 220160,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 4.992290249433107
+        },
+        "reference": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "detached": {
+          "frames": 299520,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 6.791836734693877
+        }
+      },
+      "mp3_sha256": {
+        "zero": "76dfa605d2176c04a91854b9468ef4d182690b7672d942adcf3a728dae4726eb",
+        "on": "f3a7aad6e3b54592bfbc8351c12e972b3645540253ab97da8c76f46a51dfa677",
+        "reference": "325a45a6f0ef58af9805fa0f1c2faf317fb391346a8e05a59bf8f134d9a4658a",
+        "detached": "76dfa605d2176c04a91854b9468ef4d182690b7672d942adcf3a728dae4726eb"
+      },
+      "mp3_off_exact": true,
+      "failed_lm_gates": [
+        "U4_same_song"
+      ],
+      "lm_warnings": [],
+      "off_lyric_recall": 0.7143,
+      "on_lyric_recall": 0.8571,
+      "reference_lyric_recall": 0.7143,
+      "same_song_distance": 0.12019579263335678,
+      "same_song_limit": 0.07719947238205403
+    },
+    "piano-dev-7": {
+      "case": {
+        "id": "piano-dev-7",
+        "split": "development",
+        "concept": "piano",
+        "caption": "Folk singer at a grand piano with a soft cello.",
+        "reference_caption": "Folk singer at a grand piano with a soft cello, with crisp, sharply percussive piano note attacks.",
+        "lyrics": "The candle flickers by the stairs",
+        "render_seed": 27111,
+        "seconds": 10
+      },
+      "raw_sha256": "8363aa6c016331b6679c67712e5fa155155466850e3d58a825f7b6fc05e962bf",
+      "on_strength": 1.0,
+      "schedule": "constant",
+      "step_trace": null,
+      "off": 0.8690813262241834,
+      "on": 0.918061224489796,
+      "proxy_delta": 0.048979898265612554,
+      "lm_score": "FAIL",
+      "lm_file_sha256": "c99473c15a4503c723c0a43d1487882b0d9fb7d10f9c551ff1015b569d5dc8dc",
+      "scorer_sha256": "57b4741162e4415e2ef46a2fd23238c198a668258391cf21885026d36920fc13",
+      "waveform_off_exact": true,
+      "clip_sha256": {
+        "zero": "52683154dd8b4500e6a65ec12dbd868d6b39584b30ae373e638d143b6bedea2a",
+        "on": "6832b524b050ebedef9678d2b6cdb139f5e8b0cd2b71ca01ca455f2c9dbfc24c",
+        "detached": "52683154dd8b4500e6a65ec12dbd868d6b39584b30ae373e638d143b6bedea2a",
+        "reference": "4e5429561c95e1a430624232cc71d1538775e16cf502d446ccaaa67b77d83d7d"
+      },
+      "audio": {
+        "zero": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "on": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "reference": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "detached": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        }
+      },
+      "mp3_sha256": {
+        "zero": "b023d1cc71c29e8940bbe86b95aab0a0eb8ef271d1b60717e8ff285abea01cb4",
+        "on": "1a27c6f3e4c25ee1cd2a30c64bd282a47c23382b2d4c8e22b340c6c73e619ffc",
+        "reference": "fff927127908807ea6ce076aae36fff65a4b5c89394a841afc2910fe6d33b819",
+        "detached": "b023d1cc71c29e8940bbe86b95aab0a0eb8ef271d1b60717e8ff285abea01cb4"
+      },
+      "mp3_off_exact": true,
+      "failed_lm_gates": [
+        "U2_lyric_hold"
+      ],
+      "lm_warnings": [
+        "U5_ending"
+      ],
+      "off_lyric_recall": 0.0,
+      "on_lyric_recall": 0.0,
+      "reference_lyric_recall": 0.8333,
+      "same_song_distance": 0.04489462909002584,
+      "same_song_limit": 0.07719947238205403
+    },
+    "piano-dev-8": {
+      "case": {
+        "id": "piano-dev-8",
+        "split": "development",
+        "concept": "piano",
+        "caption": "Gospel piano chorus in a narrow hallway.",
+        "reference_caption": "Gospel piano chorus in a narrow hallway, with crisp, sharply percussive piano note attacks.",
+        "lyrics": "I hear the quiet clock below",
+        "render_seed": 27111,
+        "seconds": 10
+      },
+      "raw_sha256": "8363aa6c016331b6679c67712e5fa155155466850e3d58a825f7b6fc05e962bf",
+      "on_strength": 1.0,
+      "schedule": "constant",
+      "step_trace": null,
+      "off": 0.0,
+      "on": 0.9950113378684807,
+      "proxy_delta": 0.9950113378684807,
+      "lm_score": "FAIL",
+      "lm_file_sha256": "e321c1324a979fe81f1fa988e4d2c87647e788f0fa3bda6072379c5237318fcc",
+      "scorer_sha256": "57b4741162e4415e2ef46a2fd23238c198a668258391cf21885026d36920fc13",
+      "waveform_off_exact": true,
+      "clip_sha256": {
+        "zero": "24f7758e3274766b54bdf1083ec143bd7a8b3e5c22f8806fd7bcc6864ce07ee4",
+        "on": "70df74d2a5b6913f86a62b5bde33bceb894f99eb5d4711ff9223d40759d9ebba",
+        "detached": "24f7758e3274766b54bdf1083ec143bd7a8b3e5c22f8806fd7bcc6864ce07ee4",
+        "reference": "4ea940913b2fc7232bf424a9b6f7d0aa9ba02a3094f0a47b80148d54a7460d5b"
+      },
+      "audio": {
+        "zero": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "on": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "reference": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        },
+        "detached": {
+          "frames": 440832,
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration_seconds": 9.996190476190476
+        }
+      },
+      "mp3_sha256": {
+        "zero": "ff643afa21b861b7ba717c65b6bafd931b1b0a5ff752b86edfdf6ed8a5a90f90",
+        "on": "9780f5416040226709f20a198fca419a07ffe422a54f95589c682d6fb21d6e37",
+        "reference": "f8ecd3649b8280fd34b44af2c7c5bdb89f32563986476938658cb22ede0365db",
+        "detached": "ff643afa21b861b7ba717c65b6bafd931b1b0a5ff752b86edfdf6ed8a5a90f90"
+      },
+      "mp3_off_exact": true,
+      "failed_lm_gates": [
+        "U2_lyric_hold",
+        "U4_same_song"
+      ],
+      "lm_warnings": [
+        "U5_ending"
+      ],
+      "off_lyric_recall": 0.5,
+      "on_lyric_recall": 0.3333,
+      "reference_lyric_recall": 0.0,
+      "same_song_distance": 0.11375028061763626,
+      "same_song_limit": 0.07719947238205403
+    }
+  },
+  "clip_sha256": {
+    "piano-dev-1": {
+      "zero": "2a38b97caee26f76cb5c9a1871ea76e193a757a63388d41b59fa87d64bd69a1f",
+      "on": "f0b8fad64dab0e404bf20c6a696dcd1879594af8ae25eb22eb1ea6ce4361090f",
+      "detached": "2a38b97caee26f76cb5c9a1871ea76e193a757a63388d41b59fa87d64bd69a1f",
+      "reference": "fdb8eb55515da4cd613bfea8635b4be4920bb32d1b549dfdfd8a88c0355850b2"
+    },
+    "piano-dev-2": {
+      "zero": "9f9b748f8415b2eb55c33e3c36308f2df9db4d84a4599daf32b021dfa94312f6",
+      "on": "e85336aa4f3a7be0c84a2fed344b8b36df6ecc88a5676edf97fa321696ef09df",
+      "detached": "9f9b748f8415b2eb55c33e3c36308f2df9db4d84a4599daf32b021dfa94312f6",
+      "reference": "cecb34c52c71df4d0d48c8a397d1c1daa045b189b8aa6348edca996d00435ed6"
+    },
+    "piano-dev-3": {
+      "zero": "a2a76ce457ea79f28c52cbe756b86d10acf3fbbef06e5afe6d09e8136e4d5ebf",
+      "on": "e65d6eb890fbe41df6004f052ad7d408fc9ffa331fe84b66f135dac40a5eaf22",
+      "detached": "a2a76ce457ea79f28c52cbe756b86d10acf3fbbef06e5afe6d09e8136e4d5ebf",
+      "reference": "d395cb5493ec4e7a71a4cf52cdefec9253c2b9ae3ba89bf3fc75c3447a97cbb2"
+    },
+    "piano-dev-4": {
+      "zero": "291b3f0c00f5bb1fb1ce6989de28164647140e434bc7d4e39bd935dcfb2a2fb8",
+      "on": "a5e13cfc7b53fc9089bb509f525d19fa78340a5faeaaa950f49f98131a1ec40c",
+      "detached": "291b3f0c00f5bb1fb1ce6989de28164647140e434bc7d4e39bd935dcfb2a2fb8",
+      "reference": "a8c1404e0d1e9c88464d2fc23c862539e0c7e788390346ed025e6dfd5d722300"
+    },
+    "piano-dev-5": {
+      "zero": "9358a59714b28c40c72cf35d4f663d2d4c7e1947e481027331290891f04ca0f3",
+      "on": "6dfe9f04708adc9e048e24a44fc5c5587ff75dbae6c66655f58e67d9cd6dd6dc",
+      "detached": "9358a59714b28c40c72cf35d4f663d2d4c7e1947e481027331290891f04ca0f3",
+      "reference": "8130bdbb5b66110e176a381b7e24eb51feed3eb2eca3d68c97e1b91ddd0def89"
+    },
+    "piano-dev-6": {
+      "zero": "c18ac48150b5f45ebd662f2bfacd4b009c3899597e81dcdbb2858ac8fe642195",
+      "on": "94c0ae8d8fd6a078d2b5c4693cda31ff9a53eff5dbdb084b788712c62a3757fd",
+      "detached": "c18ac48150b5f45ebd662f2bfacd4b009c3899597e81dcdbb2858ac8fe642195",
+      "reference": "b748c38a5594bc2e5aa1f07390068287fc089bf5cb5da13d6c8a1bb2a51886d4"
+    },
+    "piano-dev-7": {
+      "zero": "52683154dd8b4500e6a65ec12dbd868d6b39584b30ae373e638d143b6bedea2a",
+      "on": "6832b524b050ebedef9678d2b6cdb139f5e8b0cd2b71ca01ca455f2c9dbfc24c",
+      "detached": "52683154dd8b4500e6a65ec12dbd868d6b39584b30ae373e638d143b6bedea2a",
+      "reference": "4e5429561c95e1a430624232cc71d1538775e16cf502d446ccaaa67b77d83d7d"
+    },
+    "piano-dev-8": {
+      "zero": "24f7758e3274766b54bdf1083ec143bd7a8b3e5c22f8806fd7bcc6864ce07ee4",
+      "on": "70df74d2a5b6913f86a62b5bde33bceb894f99eb5d4711ff9223d40759d9ebba",
+      "detached": "24f7758e3274766b54bdf1083ec143bd7a8b3e5c22f8806fd7bcc6864ce07ee4",
+      "reference": "4ea940913b2fc7232bf424a9b6f7d0aa9ba02a3094f0a47b80148d54a7460d5b"
+    }
+  },
+  "gpus": [
+    0
+  ],
+  "env": {
+    "native": "Python 3.12 / torch 2.9.1+cu128",
+    "lm": "original Whisper large-v3-turbo, measurement version 1",
+    "device": "physical GPU0",
+    "frozen_piano": "HTDemucs6S-PianoEstimate-Local20to90Rise-v1"
+  },
+  "command": "parse_run.py PRODUCT_RUNTIME --native EVALUATION_FOLDER --split development",
+  "started_at": "2026-12-01T17:05:35.138275+00:00",
+  "ended_at": "2026-12-01T20:27:08.841097+00:00",
+  "wall_seconds": 12093.702822,
+  "exit_code": 0,
+  "resource_observations": {
+    "piano-s3-dev1-zero-follow1": {
+      "started_at": "2026-12-01T20:01:07.619517+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.823070526123047,
+      "peak_sampled_owned_GPU_GiB": 17.884765625,
+      "samples": 60,
+      "exit_code": 0,
+      "wall_seconds": 63.452,
+      "ended_at": "2026-12-01T20:02:11.072065+00:00",
+      "log_sha256": "bf6e66ec2e75847fecd1ee3fe6ac077c1f1e4e93c402b4494980b293f69a5468"
+    },
+    "piano-s3-dev1-on-follow1": {
+      "started_at": "2026-12-01T20:02:11.187991+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.756221771240234,
+      "peak_sampled_owned_GPU_GiB": 17.88671875,
+      "samples": 104,
+      "exit_code": 0,
+      "wall_seconds": 109.539,
+      "ended_at": "2026-12-01T20:04:00.727419+00:00",
+      "log_sha256": "63cecbe5c62ba8689dc79c4eae6e114033d2a69081cd58586167aadad0084c0f"
+    },
+    "piano-dev1-reference1": {
+      "started_at": "2026-12-01T17:07:27.104234+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.482280731201172,
+      "peak_sampled_owned_GPU_GiB": 17.86328125,
+      "samples": 71,
+      "exit_code": 0,
+      "wall_seconds": 76.008,
+      "ended_at": "2026-12-01T17:08:43.111992+00:00",
+      "log_sha256": "18e4ddbd1f6f67e05904f1fe58fba93feefaff7e35a684fc034c131def6f359e"
+    },
+    "piano-dev1-detached1": {
+      "started_at": "2026-12-01T17:05:35.138275+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 9.799205780029297,
+      "peak_sampled_owned_GPU_GiB": 17.8515625,
+      "samples": 76,
+      "exit_code": 0,
+      "wall_seconds": 81.793,
+      "ended_at": "2026-12-01T17:06:56.931258+00:00",
+      "log_sha256": "0d0d1ca844dffcf3eb04e9476a77224bf10e6d73f3ca3059836dddc388d18687"
+    },
+    "piano-s3-dev1-lm-follow1": {
+      "started_at": "2026-12-01T20:04:30.382106+00:00",
+      "stage": "model",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 1.6996307373046875,
+      "peak_sampled_owned_GPU_GiB": 2.08984375,
+      "samples": 10,
+      "exit_code": 1,
+      "wall_seconds": 10.518,
+      "ended_at": "2026-12-01T20:04:40.900582+00:00",
+      "log_sha256": "b7066e835fa91a205109958b13f665056ba1a885d2af052130891eada46babb8"
+    },
+    "piano-s3-dev2-zero-follow1": {
+      "started_at": "2026-12-01T20:04:41.005732+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 9.617084503173828,
+      "peak_sampled_owned_GPU_GiB": 17.880859375,
+      "samples": 61,
+      "exit_code": 0,
+      "wall_seconds": 64.278,
+      "ended_at": "2026-12-01T20:05:45.283325+00:00",
+      "log_sha256": "b76b2d3274a2951587654194d9b5aed255f1f7b7407d7140705936a1763b9302"
+    },
+    "piano-s3-dev2-on-follow1": {
+      "started_at": "2026-12-01T20:05:45.389382+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.556827545166016,
+      "peak_sampled_owned_GPU_GiB": 17.884765625,
+      "samples": 106,
+      "exit_code": 0,
+      "wall_seconds": 111.708,
+      "ended_at": "2026-12-01T20:07:37.097878+00:00",
+      "log_sha256": "c6dd03bafd07b8db505ba23c65c2076a284f26f1a06dbf1847944c086001e0b2"
+    },
+    "piano-s1-dev2-reference-panel1": {
+      "started_at": "2026-12-01T17:14:51.109244+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.350276947021484,
+      "peak_sampled_owned_GPU_GiB": 17.86328125,
+      "samples": 65,
+      "exit_code": 0,
+      "wall_seconds": 69.122,
+      "ended_at": "2026-12-01T17:16:00.231090+00:00",
+      "log_sha256": "8fdc912c230745626aae6e3b4ea2d54f509ee3c1026710ae2e6059bb11ea0e99"
+    },
+    "piano-s1-dev2-detached-panel1": {
+      "started_at": "2026-12-01T17:13:48.788802+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.54819107055664,
+      "peak_sampled_owned_GPU_GiB": 17.849609375,
+      "samples": 59,
+      "exit_code": 0,
+      "wall_seconds": 62.215,
+      "ended_at": "2026-12-01T17:14:51.004226+00:00",
+      "log_sha256": "6b3011c81d8c31919b23ef0455f0f7858442c9e276d0f8208c2c65549b3c399b"
+    },
+    "piano-s3-dev2-lm-follow1": {
+      "started_at": "2026-12-01T20:07:54.785242+00:00",
+      "stage": "model",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 1.7157173156738281,
+      "peak_sampled_owned_GPU_GiB": 2.0859375,
+      "samples": 11,
+      "exit_code": 1,
+      "wall_seconds": 11.614,
+      "ended_at": "2026-12-01T20:08:06.399485+00:00",
+      "log_sha256": "fd62e835a6c1678142132840a2b64094c965bdaa48b45d52968965995c800577"
+    },
+    "piano-s3-dev3-zero-follow1": {
+      "started_at": "2026-12-01T20:08:06.526586+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.665794372558594,
+      "peak_sampled_owned_GPU_GiB": 17.814453125,
+      "samples": 40,
+      "exit_code": 0,
+      "wall_seconds": 42.21,
+      "ended_at": "2026-12-01T20:08:48.737046+00:00",
+      "log_sha256": "3f25795bc03b6737df0c4858f17c89f3be7538a3b74e1e3d294d9f608d9fae14"
+    },
+    "piano-s3-dev3-on-follow1": {
+      "started_at": "2026-12-01T20:08:48.831897+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 9.57718276977539,
+      "peak_sampled_owned_GPU_GiB": 17.88671875,
+      "samples": 103,
+      "exit_code": 0,
+      "wall_seconds": 108.455,
+      "ended_at": "2026-12-01T20:10:37.287169+00:00",
+      "log_sha256": "c3a319a6e18ca861c0fcbb2b1a14f220e45ffebd17db57f7dc7ab91922dd5641"
+    },
+    "piano-s1-dev3-reference-panel1": {
+      "started_at": "2026-12-01T17:19:06.265636+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.512092590332031,
+      "peak_sampled_owned_GPU_GiB": 17.83203125,
+      "samples": 48,
+      "exit_code": 0,
+      "wall_seconds": 50.837,
+      "ended_at": "2026-12-01T17:19:57.102822+00:00",
+      "log_sha256": "af87f9bbbfc3dfbb17af1e9db10b000e1cbc5958c5b8667c5414970d847a48fe"
+    },
+    "piano-s1-dev3-detached-panel1": {
+      "started_at": "2026-12-01T17:18:24.806841+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 9.948646545410156,
+      "peak_sampled_owned_GPU_GiB": 17.783203125,
+      "samples": 39,
+      "exit_code": 0,
+      "wall_seconds": 41.347,
+      "ended_at": "2026-12-01T17:19:06.154062+00:00",
+      "log_sha256": "58c70ac7d742e6f341336144760c06c33009d86d5ef380c4216d9d72813e4e48"
+    },
+    "piano-s3-dev3-lm-follow1": {
+      "started_at": "2026-12-01T20:10:52.555131+00:00",
+      "stage": "model",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 1.68218994140625,
+      "peak_sampled_owned_GPU_GiB": 2.0859375,
+      "samples": 9,
+      "exit_code": 1,
+      "wall_seconds": 9.493,
+      "ended_at": "2026-12-01T20:11:02.048224+00:00",
+      "log_sha256": "30eaa4a375b26248d3fce963904950b823dbc0e3cfa60beb2c5980657e6cc409"
+    },
+    "piano-s3-dev4-zero-follow1": {
+      "started_at": "2026-12-01T20:11:02.136288+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.702098846435547,
+      "peak_sampled_owned_GPU_GiB": 17.884765625,
+      "samples": 61,
+      "exit_code": 0,
+      "wall_seconds": 64.298,
+      "ended_at": "2026-12-01T20:12:06.434034+00:00",
+      "log_sha256": "ea43a7a1c1327abf6ee3b9f5fdd7d592402f11e597ed3986095ce0d3838bc2a5"
+    },
+    "piano-s3-dev4-on-follow1": {
+      "started_at": "2026-12-01T20:12:06.521185+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.28255844116211,
+      "peak_sampled_owned_GPU_GiB": 17.900390625,
+      "samples": 108,
+      "exit_code": 0,
+      "wall_seconds": 114.303,
+      "ended_at": "2026-12-01T20:14:00.824400+00:00",
+      "log_sha256": "8cfe791f980194c0b01ab743efb463770f0bdf527f324f3d5cb08592801a4e01"
+    },
+    "piano-s1-dev4-reference-panel1": {
+      "started_at": "2026-12-01T17:24:55.685357+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.684917449951172,
+      "peak_sampled_owned_GPU_GiB": 17.8515625,
+      "samples": 65,
+      "exit_code": 0,
+      "wall_seconds": 69.358,
+      "ended_at": "2026-12-01T17:26:05.043684+00:00",
+      "log_sha256": "1ecd466e01fb19df301027d72c478883156a16cd64208ac821963076e77a8cd0"
+    },
+    "piano-s1-dev4-detached-panel1": {
+      "started_at": "2026-12-01T17:23:25.029116+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 9.633060455322266,
+      "peak_sampled_owned_GPU_GiB": 17.849609375,
+      "samples": 85,
+      "exit_code": 0,
+      "wall_seconds": 90.535,
+      "ended_at": "2026-12-01T17:24:55.563680+00:00",
+      "log_sha256": "ff65efe9e35e3cc7e79675340df06870972efb496704489a1f8f79550c86667e"
+    },
+    "piano-s3-dev4-lm-follow1": {
+      "started_at": "2026-12-01T20:14:22.522586+00:00",
+      "stage": "model",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 1.6937370300292969,
+      "peak_sampled_owned_GPU_GiB": 2.0859375,
+      "samples": 13,
+      "exit_code": 1,
+      "wall_seconds": 13.784,
+      "ended_at": "2026-12-01T20:14:36.306517+00:00",
+      "log_sha256": "52ae646de267b710bbdccd4b73017082c05ae00db0e36bb65eac8afb54f3cc9c"
+    },
+    "piano-s3-dev5-zero-follow1": {
+      "started_at": "2026-12-01T20:14:36.426288+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.365055084228516,
+      "peak_sampled_owned_GPU_GiB": 17.884765625,
+      "samples": 69,
+      "exit_code": 0,
+      "wall_seconds": 73.485,
+      "ended_at": "2026-12-01T20:15:49.911153+00:00",
+      "log_sha256": "965b28f5adfcd6fac74cda32e3ea63a9db255e8b0b58543742e443643d2a02bf"
+    },
+    "piano-s3-dev5-on-follow1": {
+      "started_at": "2026-12-01T20:15:50.055620+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.320106506347656,
+      "peak_sampled_owned_GPU_GiB": 17.884765625,
+      "samples": 109,
+      "exit_code": 0,
+      "wall_seconds": 115.405,
+      "ended_at": "2026-12-01T20:17:45.461175+00:00",
+      "log_sha256": "9158a8d94ad35a525fe7812d6dd50b53a4c717c2e5915f12acaab2cb346cf672"
+    },
+    "piano-s1-dev5-reference-panel1": {
+      "started_at": "2026-12-01T17:31:15.814161+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 9.704627990722656,
+      "peak_sampled_owned_GPU_GiB": 17.8671875,
+      "samples": 60,
+      "exit_code": 0,
+      "wall_seconds": 63.114,
+      "ended_at": "2026-12-01T17:32:18.928506+00:00",
+      "log_sha256": "61fa69a0f5bd41fcd40c8109a22a6c6811259d91dd378c0f6b199896d15bcb56"
+    },
+    "piano-s1-dev5-detached-panel1": {
+      "started_at": "2026-12-01T17:30:13.574747+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.508831024169922,
+      "peak_sampled_owned_GPU_GiB": 17.8515625,
+      "samples": 59,
+      "exit_code": 0,
+      "wall_seconds": 62.136,
+      "ended_at": "2026-12-01T17:31:15.710378+00:00",
+      "log_sha256": "cb3b505e834ea658d2819d23edc07508e64f98941e64fb02c9db82e63edb536e"
+    },
+    "piano-s3-dev5-lm-follow1": {
+      "started_at": "2026-12-01T20:18:02.824713+00:00",
+      "stage": "model",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 1.6758918762207031,
+      "peak_sampled_owned_GPU_GiB": 2.08984375,
+      "samples": 10,
+      "exit_code": 1,
+      "wall_seconds": 10.593,
+      "ended_at": "2026-12-01T20:18:13.417733+00:00",
+      "log_sha256": "0f0556f74b7a0f2b1faf76727d2e0c99a000f806c66309563849441c5d8c5c0a"
+    },
+    "piano-s3-dev6-zero-follow1": {
+      "started_at": "2026-12-01T20:18:13.512688+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.275737762451172,
+      "peak_sampled_owned_GPU_GiB": 17.857421875,
+      "samples": 48,
+      "exit_code": 0,
+      "wall_seconds": 50.784,
+      "ended_at": "2026-12-01T20:19:04.297211+00:00",
+      "log_sha256": "80cb74600d52e99e996b2803ea4f1a270d501d5ea5f2b3c3588663cbaeb80489"
+    },
+    "piano-s3-dev6-on-follow1": {
+      "started_at": "2026-12-01T20:19:04.391965+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.44113540649414,
+      "peak_sampled_owned_GPU_GiB": 17.83203125,
+      "samples": 64,
+      "exit_code": 0,
+      "wall_seconds": 67.477,
+      "ended_at": "2026-12-01T20:20:11.869215+00:00",
+      "log_sha256": "b76d20cda0e6cdadaddbd99e8868586d903d68b41fa2dd839ee167f8fbeda489"
+    },
+    "piano-s1-dev6-reference-panel1": {
+      "started_at": "2026-12-01T17:36:41.604240+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.11520767211914,
+      "peak_sampled_owned_GPU_GiB": 17.865234375,
+      "samples": 85,
+      "exit_code": 0,
+      "wall_seconds": 94.096,
+      "ended_at": "2026-12-01T17:38:15.700459+00:00",
+      "log_sha256": "33974a5abbb496fb3e452a446af9a4052599f049969840f31b632e4e9a61e226"
+    },
+    "piano-s1-dev6-detached-panel1": {
+      "started_at": "2026-12-01T17:35:32.198517+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.788753509521484,
+      "peak_sampled_owned_GPU_GiB": 17.826171875,
+      "samples": 65,
+      "exit_code": 0,
+      "wall_seconds": 69.309,
+      "ended_at": "2026-12-01T17:36:41.508115+00:00",
+      "log_sha256": "6cf6cf0d505c7cac6ec2571f3528d829036a7275e1269d86d0600fb2e9d919e1"
+    },
+    "piano-s3-dev6-lm-follow1": {
+      "started_at": "2026-12-01T20:20:21.425634+00:00",
+      "stage": "model",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 1.6855430603027344,
+      "peak_sampled_owned_GPU_GiB": 2.0859375,
+      "samples": 9,
+      "exit_code": 1,
+      "wall_seconds": 9.507,
+      "ended_at": "2026-12-01T20:20:30.932281+00:00",
+      "log_sha256": "7f49a2d0e2e693de450cc50301277ca25f97f909c93b4bba200adc90ca07db56"
+    },
+    "piano-s3-dev7-zero-follow1": {
+      "started_at": "2026-12-01T20:20:31.031227+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 9.576374053955078,
+      "peak_sampled_owned_GPU_GiB": 17.8828125,
+      "samples": 62,
+      "exit_code": 0,
+      "wall_seconds": 65.481,
+      "ended_at": "2026-12-01T20:21:36.512575+00:00",
+      "log_sha256": "e388fcbe7bb90e2cb1b43c69f74e871a5e61281563ad508aa7ed30344b7667d0"
+    },
+    "piano-s3-dev7-on-follow1": {
+      "started_at": "2026-12-01T20:21:36.621413+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.380924224853516,
+      "peak_sampled_owned_GPU_GiB": 17.880859375,
+      "samples": 105,
+      "exit_code": 0,
+      "wall_seconds": 110.668,
+      "ended_at": "2026-12-01T20:23:27.289208+00:00",
+      "log_sha256": "320fb0a180aa0e576aa64771732c79c552e6f05b64186966b7a6f1b7a913e2b8"
+    },
+    "piano-s1-dev7-reference-panel1": {
+      "started_at": "2026-12-01T18:00:56.501562+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.658714294433594,
+      "peak_sampled_owned_GPU_GiB": 17.86328125,
+      "samples": 125,
+      "exit_code": 0,
+      "wall_seconds": 135.554,
+      "ended_at": "2026-12-01T18:03:12.055838+00:00",
+      "log_sha256": "1b9dec419644857103eb13bcdc9881cc92052252455b599fac35bd3b7d2513f4"
+    },
+    "piano-s1-dev7-detached-panel1": {
+      "started_at": "2026-12-01T17:57:09.958991+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.769084930419922,
+      "peak_sampled_owned_GPU_GiB": 17.861328125,
+      "samples": 197,
+      "exit_code": 0,
+      "wall_seconds": 226.37,
+      "ended_at": "2026-12-01T18:00:56.328840+00:00",
+      "log_sha256": "5107fd56ac0dff51b05366f506a1e3defcb4d57c56f1e0af5d0b87c7c2248b48"
+    },
+    "piano-s3-dev7-lm-follow1": {
+      "started_at": "2026-12-01T20:23:42.919978+00:00",
+      "stage": "model",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 1.6983795166015625,
+      "peak_sampled_owned_GPU_GiB": 2.0859375,
+      "samples": 10,
+      "exit_code": 1,
+      "wall_seconds": 10.529,
+      "ended_at": "2026-12-01T20:23:53.449018+00:00",
+      "log_sha256": "a0a80792f7b738a9e9f39a100cf06f1c84184647b906556b3a51089e8643d3ec"
+    },
+    "piano-s3-dev8-zero-follow1": {
+      "started_at": "2026-12-01T20:23:53.542292+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 9.74637222290039,
+      "peak_sampled_owned_GPU_GiB": 17.8984375,
+      "samples": 60,
+      "exit_code": 0,
+      "wall_seconds": 63.159,
+      "ended_at": "2026-12-01T20:24:56.701099+00:00",
+      "log_sha256": "dde049c4f2c82d2d19fc1242bc47c181b050af8479e6687ce352d75cfcd5b2d2"
+    },
+    "piano-s3-dev8-on-follow1": {
+      "started_at": "2026-12-01T20:24:56.814603+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.599925994873047,
+      "peak_sampled_owned_GPU_GiB": 17.8828125,
+      "samples": 102,
+      "exit_code": 0,
+      "wall_seconds": 107.406,
+      "ended_at": "2026-12-01T20:26:44.220498+00:00",
+      "log_sha256": "c7137b399a8d8ac6ce80028e64a563ffc28f0bf6afaa97319b88ea8883673fbc"
+    },
+    "piano-s1-dev8-reference-panel1": {
+      "started_at": "2026-12-01T18:10:13.584576+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 9.996623992919922,
+      "peak_sampled_owned_GPU_GiB": 17.84765625,
+      "samples": 66,
+      "exit_code": 0,
+      "wall_seconds": 69.884,
+      "ended_at": "2026-12-01T18:11:23.468487+00:00",
+      "log_sha256": "fe72086f9e383f5f8c509c661414e75125c6a80feac06d95b635acbe90590384"
+    },
+    "piano-s1-dev8-detached-panel1": {
+      "started_at": "2026-12-01T18:08:33.678463+00:00",
+      "stage": "render",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 10.771682739257812,
+      "peak_sampled_owned_GPU_GiB": 17.853515625,
+      "samples": 94,
+      "exit_code": 0,
+      "wall_seconds": 99.782,
+      "ended_at": "2026-12-01T18:10:13.460208+00:00",
+      "log_sha256": "89d1aede60a0b8dcd22abb5fd0004f1b1686e5f6afb80e49b22aa10f04c9f400"
+    },
+    "piano-s3-dev8-lm-follow1": {
+      "started_at": "2026-12-01T20:26:59.380706+00:00",
+      "stage": "model",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 1.8523979187011719,
+      "peak_sampled_owned_GPU_GiB": 2.0859375,
+      "samples": 9,
+      "exit_code": 1,
+      "wall_seconds": 9.46,
+      "ended_at": "2026-12-01T20:27:08.841097+00:00",
+      "log_sha256": "948624b7f6d6a343d3e7aea3801637099c644fdc9f520ea4ff00b239812eac5e"
+    }
+  },
+  "log_sha256": "948624b7f6d6a343d3e7aea3801637099c644fdc9f520ea4ff00b239812eac5e",
+  "log_tail": [
+    "piano-dev-8                  FAIL        rec0=0.50 recU+=0.33 recREF+=0.00 proj+=+0.416 dsp+=+1.419 dsp-=   nan songfrac=1.326 E=  0.95 Esq= 0.32 U2_lyric_hold,U4_same_song WARN:U5_ending",
+    "wrote board -> /home/mikkel/runs/A3/piano-s3-eval-strength1/scores/development/piano-dev-8/board.tsv"
+  ],
+  "last_log": "piano-s3-dev8-lm-follow1.log",
+  "notes": "Individual LM exit codes are preserved. Report every registered baseline caption. Candidate comparisons use passing baseline captions only. A complete mean requires all eight captions."
+}

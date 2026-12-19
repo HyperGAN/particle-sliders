@@ -1,0 +1,16 @@
+{
+  "workstream": "R5",
+  "kind": "default-suite",
+  "repo_sha": "f163073458b9bbe748ef13798e81b965283f6833",
+  "baseline": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "identical_case_outcomes": true,
+  "junit": {
+    "pass": 987,
+    "skipped": 61
+  },
+  "exit_code": 0,
+  "log_sha256": "1361d5f8a79dc4d4d6b5c110bee1a7aeaeefd129f818c4c790b721192c0adc84",
+  "xml_sha256": "3fa9f7174121b0068cc69fd948a1b6772a9e5ba759d0132f50505d9ce622bc71",
+  "reference_xml_sha256": "32cf8581f68b2b17765c91d4ea9a8c5e2e6f8ab72e54a30a3bbe91a1afb1ca94",
+  "command": "PATH=/ml2/particlesliders-working/pr411-goals/baseline/env/bin:$PATH CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1 nice -n 10 /ml2/particlesliders-working/pr411-goals/baseline/env/bin/python -m pytest -q packages/particle-sliders-core/tests -p no:cacheprovider -rfE --junitxml=/tmp/pr411-r5/review-default-junit.xml"
+}

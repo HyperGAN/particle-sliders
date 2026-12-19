@@ -1,0 +1,161 @@
+{
+  "workstream": "R4",
+  "pr": 375,
+  "kind": "main",
+  "command": "cd /tmp/r4-411/trees/main && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R4/docs/research/receipts/R4 R4_PR=375 nice -n 10 timeout 1800 /tmp/r4-411/env/main/bin/python -m pytest -q -s -p no:cacheprovider -p read_r4_metrics packages/particle-sliders-core/tests/test_audit_prices_removal_clocks.py --junitxml=/tmp/r4-411/logs/375-main.xml",
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "pr_head_sha": "665eecf9cb2b59fd02f7f334a8b95d4d0ff2b02c",
+  "test_file": "packages/particle-sliders-core/tests/test_audit_prices_removal_clocks.py",
+  "env": {
+    "particlegan": "0.12.0",
+    "torch": "2.14.1+cu130",
+    "numpy": "1.26.4",
+    "pytest": "9.1.1",
+    "particle-sliders-core": "0.15.5",
+    "python": "3.11.17",
+    "host": "pop-os",
+    "device": "cpu",
+    "head_pin": "0.9.5",
+    "pr_body_particlegan": "0.10.1",
+    "main_pin": "0.12.0"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "exit_code": 0,
+  "wall_seconds": 121.68,
+  "junit": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "arm_order": [
+      "inst",
+      "beh",
+      "geo",
+      "joint",
+      "joint_rev",
+      "shf",
+      "fresh"
+    ],
+    "clocks": [
+      [
+        0,
+        23,
+        24,
+        27,
+        24,
+        23,
+        375
+      ],
+      [
+        0,
+        21,
+        22,
+        26,
+        23,
+        21,
+        278
+      ],
+      [
+        0,
+        20,
+        19,
+        23,
+        20,
+        20,
+        226
+      ],
+      [
+        0,
+        28,
+        31,
+        33,
+        31,
+        29,
+        482
+      ],
+      [
+        0,
+        26,
+        25,
+        28,
+        26,
+        26,
+        276
+      ]
+    ],
+    "pooled_spearman": -0.8274509803921569,
+    "recovery": [
+      [
+        0.3645022213459015,
+        0.28064799308776855,
+        0.12000574916601181,
+        0.10627993196249008,
+        0.11362466216087341,
+        0.2821257412433624,
+        0.0
+      ],
+      [
+        0.37883421778678894,
+        0.2947516441345215,
+        0.11541188508272171,
+        0.1028537005186081,
+        0.10776592791080475,
+        0.2890090048313141,
+        0.0
+      ],
+      [
+        0.37329360842704773,
+        0.2886299192905426,
+        0.12251836806535721,
+        0.11268513649702072,
+        0.11339747160673141,
+        0.2937967777252197,
+        0.0
+      ],
+      [
+        0.3463679254055023,
+        0.25014522671699524,
+        0.10423176735639572,
+        0.10464716702699661,
+        0.09928209334611893,
+        0.2348581701517105,
+        0.0
+      ],
+      [
+        0.31028643250465393,
+        0.19825755059719086,
+        0.12164940685033798,
+        0.11060076951980591,
+        0.11581685394048691,
+        0.18809692561626434,
+        0.0
+      ]
+    ],
+    "removed_order_exact": [
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "spearman": [
+      -0.9642857142857145,
+      -1.0,
+      -0.7500000000000002,
+      -0.8928571428571429,
+      -0.8214285714285715
+    ]
+  },
+  "log_sha256": "92b5374a6fb07a8c1035d5a3ca0840021cadce305e03c429f49abdb2a726b875",
+  "log_tail": "\n4 passed in 108.88s (0:01:48)",
+  "started_at": "2026-12-01T16:19:22Z",
+  "test_sha256": "51e09787cfc6aabca1168ff0426d49a4be1b2f39eccfcebada1e619c21b9b3bc"
+}

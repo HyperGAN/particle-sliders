@@ -1,0 +1,424 @@
+{
+  "allocator_peak_bytes": 11290241536,
+  "arm": "s0-vox-whispered-s2-q16",
+  "asr_guard": {
+    "leases_released_on_guardian_exit": true,
+    "max_NVML_MiB": 584,
+    "max_RSS_bytes": 2027384832,
+    "returncode": 0,
+    "status": "completed"
+  },
+  "clip_sha256": {
+    "dev-01-bundled-early": "70eaac543e2bc214adf3137b4866ab912595f13446af804fd5799e8e9ffae31c",
+    "dev-01-bundled-off": "fb445411c323bafc7f8daca31756395f2bd46c747d3c8f258693c097dabcdff6",
+    "dev-02-design-a-early": "af7a285f5635ffb8c765f2d58297bf99c0489d4e1afbbda5aaf01f1ee91662ae",
+    "dev-02-design-a-off": "4f9d68237118d3d5b96ca0fd70aa3084aec34d13bb28085134b439433e782081"
+  },
+  "cohort": "A4-current-PG0111-Whispered-seed2",
+  "command": "/mnt/nvme/ai/conda/anaconda3/bin/python /home/mikkel/goal-clones/A4/voxcpm2-particle-sliders/research/goal-A4/train.py --origin /home/mikkel/runs/A4/current-whispered-seed2-origin-r1 --lineage /home/mikkel/runs/A4/current-whispered-seed2-lineage --target 16 --out /home/mikkel/runs/A4/current-whispered-seed2-q16-train-r1 && /mnt/nvme/ai/conda/anaconda3/bin/python /home/mikkel/goal-clones/A4/voxcpm2-particle-sliders/research/goal-A4/evaluate_current.py --origin /home/mikkel/runs/A4/current-whispered-seed2-origin-r1 --lineage /home/mikkel/runs/A4/current-whispered-seed2-lineage --archive /mnt/nvme/sliders/experiments/empf-all-inventory-lr8-20261117/voxcpm2 --voices /home/mikkel/runs/A4/s0-vox-voices-cuda-s7 --step 16 --phase check --out /home/mikkel/runs/A4/current-whispered-seed2-q16-check-r1 && /mnt/nvme/ai/conda/anaconda3/bin/python /home/mikkel/goal-clones/A4/voxcpm2-particle-sliders/research/goal-A4/observe.py whisper --archive /mnt/nvme/sliders/experiments/empf-all-inventory-lr8-20261117/voxcpm2 --run /home/mikkel/runs/A4/current-whispered-seed2-q16-check-r1 --gpu 1 --out /home/mikkel/runs/A4/current-whispered-seed2-q16-whisper-r1 && /mnt/nvme/ai/conda/anaconda3/bin/python /home/mikkel/goal-clones/A4/voxcpm2-particle-sliders/research/goal-A4/quarter_gate.py --lineage /home/mikkel/runs/A4/current-whispered-seed2-lineage --step 16 --render /home/mikkel/runs/A4/current-whispered-seed2-q16-check-r1 --observer /home/mikkel/runs/A4/current-whispered-seed2-q16-whisper-r1",
+  "core_commit": "b1f780decc516808cfd3019d5e5b674457161f86",
+  "env": {
+    "device": "physical cuda:1",
+    "host": "pop-os",
+    "torch": "2.9.1"
+  },
+  "execution_sources": {
+    "render": "c84859a192bf88b49b81115561b792a92ca2d1d8d590e3875780a3e63aadc36c",
+    "train": "f873f8b06124b187deb1e790eaf20070d7ace771c5a9b28c550ac6b9ba87a180"
+  },
+  "exit_code": 0,
+  "full_lineage": [
+    {
+      "full_sha256": "c00d9c84b72035485559700f7b80ff7ba6347cf0a00bf5d71091003cec522194",
+      "update": 2
+    },
+    {
+      "full_sha256": "9607b3eb1ad27adef3cf6f858cdc53367978eb979c1cedcdb89e14c806b5bca6",
+      "update": 3
+    },
+    {
+      "full_sha256": "a3cf562e5e507ce19fcbb13db4c5e68e1422f22d68e1166b2d0e6718c57043ea",
+      "update": 4
+    },
+    {
+      "full_sha256": "ea61f01e2cf235d604e1d587649e8a77dd3c4ebbf2adf1d8d150359f0146829b",
+      "update": 5
+    },
+    {
+      "full_sha256": "3cd0b27ee244a738dda54b1e8cde44ffd0a7d33cf540763ad5aff0de60cca5d4",
+      "update": 6
+    },
+    {
+      "full_sha256": "6ab9e7ab694df4aa5ea96b4ef9d03b2b688a06fd1bf0f0e6201c13f7aca457e9",
+      "update": 7
+    },
+    {
+      "full_sha256": "07ae6379e1d4d1ac7963a0763490a61adcbec4471209eb9e516b2570b90adc68",
+      "update": 8
+    },
+    {
+      "full_sha256": "3aae3273da76e28fdb27ba9a44625793ef3680718a892ea68b96a85792ccc74f",
+      "update": 9
+    },
+    {
+      "full_sha256": "67f999954d6d6835a84b0c9773b695c10f182f3b8887f0cdd3c873f11aae4daa",
+      "update": 10
+    },
+    {
+      "full_sha256": "f7d56d0e604c88fc4d14a146d7f33b9542ac0b8a6bf00580311c5be4920e9933",
+      "update": 11
+    },
+    {
+      "full_sha256": "39cd7b68f53e51b925410dca070a06c2903c13e9be45ad784c7316c35053a1b9",
+      "update": 12
+    },
+    {
+      "full_sha256": "6e11ba27afd11bef5c1ad0462516a495a25dbe889acf5ced623b052709d13197",
+      "update": 13
+    },
+    {
+      "full_sha256": "63cb51de04d143d47f9b2296be1e0a71f94fbcf9f06c5188d63597a97151d4e5",
+      "update": 14
+    },
+    {
+      "full_sha256": "21c3087168a55c2d590af55cd059cd29bd07b5cd096b4f59b70578e9c22ea217",
+      "update": 15
+    },
+    {
+      "full_sha256": "8dd277bb6290fdd9e1b62a16f4cf24e49b548cca73ae2b51807d6c95a9ce9aec",
+      "update": 16
+    }
+  ],
+  "full_sha256": "8dd277bb6290fdd9e1b62a16f4cf24e49b548cca73ae2b51807d6c95a9ce9aec",
+  "gpus": [
+    1
+  ],
+  "input_plan_sha256": {
+    "render": "caba47f688ee0b26a49228a5985b041ec05b762ca54a3202eac10fae973a2130",
+    "train": "d043db55a7775c5a08e03a5a72bf97d183e2fdf55bad882716a90e83b3339fe9"
+  },
+  "junit": null,
+  "kind": "native",
+  "log_sha256": "02b63eb3c2505caca2982800dc7ed3d3004c9d38458d4959d78c999ab2156f3a",
+  "log_tail": [
+    "{\"observations\": {\"dev-01-bundled-early\": \"pass\", \"dev-01-bundled-off\": \"pass\", \"dev-02-design-a-early\": \"pass\", \"dev-02-design-a-off\": \"pass\"}, \"quarter\": 16, \"verdict\": \"pass\"}"
+  ],
+  "metrics": {
+    "common_cases": 2,
+    "completed_updates": 16,
+    "gate_sha256": "8e45bd74487f103fefd2e190c593faedfd9c6a15a1051ba41f49c025bd69d628",
+    "integrity": "pass",
+    "new_updates": 15,
+    "observations": {
+      "dev-01-bundled-early": {
+        "coverage": 1.0,
+        "native_EOS": true,
+        "observed_word_count": 11,
+        "pacing_log_active_seconds": 1.0152306797290587,
+        "resolved_gains": [
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.75,
+          0.75,
+          0.75
+        ],
+        "samples": 161280,
+        "sidecar_sha256": "1398ee1966364cb94f40e48d2c0b8460b9659e368febda42db319927938508b5",
+        "speaker_cosine": null,
+        "verdict": "pass",
+        "wav_sha256": "70eaac543e2bc214adf3137b4866ab912595f13446af804fd5799e8e9ffae31c",
+        "wer": 0.0,
+        "whisper_proxy": 0.12163908826636671
+      },
+      "dev-01-bundled-off": {
+        "coverage": 1.0,
+        "native_EOS": true,
+        "observed_word_count": 11,
+        "pacing_log_active_seconds": 1.007957920399979,
+        "resolved_gains": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "samples": 161280,
+        "sidecar_sha256": "b1d072c7e7bf8657050a33b99d1996e3e6f13aa6f05fd3d0fd28028122bd2735",
+        "speaker_cosine": null,
+        "verdict": "pass",
+        "wav_sha256": "fb445411c323bafc7f8daca31756395f2bd46c747d3c8f258693c097dabcdff6",
+        "wer": 0.0,
+        "whisper_proxy": 0.10431115853105621
+      },
+      "dev-02-design-a-early": {
+        "coverage": 0.8181818181818182,
+        "native_EOS": true,
+        "observed_word_count": 11,
+        "pacing_log_active_seconds": 1.0224509277025458,
+        "resolved_gains": [
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.75,
+          0.75
+        ],
+        "samples": 153600,
+        "sidecar_sha256": "e64fc15f4879eb8e7e181d0541e87ffc9439cb0455bb27ab8b75f4bc8973df82",
+        "speaker_cosine": null,
+        "verdict": "pass",
+        "wav_sha256": "af7a285f5635ffb8c765f2d58297bf99c0489d4e1afbbda5aaf01f1ee91662ae",
+        "wer": 0.18181818181818182,
+        "whisper_proxy": 0.16814563764633783
+      },
+      "dev-02-design-a-off": {
+        "coverage": 0.8181818181818182,
+        "native_EOS": true,
+        "observed_word_count": 11,
+        "pacing_log_active_seconds": 1.0577902941478545,
+        "resolved_gains": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "samples": 161280,
+        "sidecar_sha256": "dffe12d5e63d08a90ea60d34b7443d246a2aa2cfbb64fa3fd2f59a0fa3f71804",
+        "speaker_cosine": null,
+        "verdict": "pass",
+        "wav_sha256": "4f9d68237118d3d5b96ca0fd70aa3084aec34d13bb28085134b439433e782081",
+        "wer": 0.18181818181818182,
+        "whisper_proxy": 0.14748619263392904
+      }
+    }
+  },
+  "notes": "Private native WAVs. Whole-file SHA, PCM observations, original FULL lineage, and actual observer firsts remain available on this host. Four development sentinel waveforms. WavLM is deferred to the complete development panel.",
+  "optimizer_rates": [
+    0.012,
+    0.009000000000000001,
+    0.03
+  ],
+  "paired_proxy_cases": [
+    "dev-01-bundled",
+    "dev-02-design-a"
+  ],
+  "parser_commit": "abcba1df619cabc047282831258e74dfbd200712",
+  "particlegan": "0.11.1",
+  "patch_profile": {
+    "dev-01-bundled-early": [
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.75,
+      0.75,
+      0.75
+    ],
+    "dev-01-bundled-off": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dev-02-design-a-early": [
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.75,
+      0.75
+    ],
+    "dev-02-design-a-off": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "pr": null,
+  "pr_head_sha": null,
+  "product_commit": "abcba1df619cabc047282831258e74dfbd200712",
+  "product_repo": "HyperGAN/voxcpm2-particle-sliders",
+  "raw_sha256": "c5d6f89a38167a4cc2212d73ff16bad0e2d1943ab698c420c8d01fe837f580df",
+  "render_guard": {
+    "foreign_processes_untouched": true,
+    "peak_own_GPU_MiB": 6594,
+    "peak_own_RSS_GiB": 10.298046112060547,
+    "physical_GPU": 1,
+    "reaped": true,
+    "resource_failure": null,
+    "returncode": 0
+  },
+  "repo_sha": "510ac7b93eebd5e8473dd11e4df4613d8cd1da07",
+  "resource_caps": {
+    "allocator_GiB": 12,
+    "disk_floor_GiB": 50,
+    "gpu_entry_GiB": 18.5,
+    "gpu_floor_GiB": 5,
+    "host_entry_GiB": 62,
+    "host_floor_GiB": 47,
+    "own_nvml_GiB": 13,
+    "own_rss_GiB": 24
+  },
+  "scoped_initialization_sha256": "74cc933db97026782ec4746cbb59b4c826ac02af94b6a2fe2fe3fd2a25806675",
+  "score": {
+    "name": "two development sentinel cases, mean matched whisper proxy (diagnostic)",
+    "off": [
+      0.10431115853105621,
+      0.14748619263392904
+    ],
+    "on": [
+      0.12163908826636671,
+      0.16814563764633783
+    ],
+    "per_seed": [
+      0.018993687373859647
+    ]
+  },
+  "seeds": [
+    2
+  ],
+  "started_at": "2026-12-01T23:18:35.212203+00:00",
+  "teacher_cache_sha256": "23ca91dc2b819e3fd275871af5254d261af103bf188c050ef2955e66f5e86c32",
+  "test_file": null,
+  "train_guard": {
+    "foreign_processes_untouched": true,
+    "peak_own_GPU_MiB": 11388,
+    "peak_own_RSS_GiB": 10.619293212890625,
+    "physical_GPU": 1,
+    "reaped": true,
+    "resource_failure": null,
+    "returncode": 0
+  },
+  "training_product_commit": "abcba1df619cabc047282831258e74dfbd200712",
+  "training_seeds": [
+    2
+  ],
+  "wall_seconds": 882,
+  "workstream": "A4"
+}

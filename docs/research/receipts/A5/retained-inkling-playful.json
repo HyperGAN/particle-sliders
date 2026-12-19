@@ -1,0 +1,193 @@
+{
+  "workstream": "A5",
+  "pr": null,
+  "pr_head_sha": null,
+  "kind": "retained",
+  "command": "python /home/mikkel/goal-clones/A5/inkling-particle-slider/research/goal-A5/retained_inkling.py /home/mikkel/goal-clones/A5/tiny-aya-particle-sliders /ml2/particlesliders-working/pr411-goals/A5 /ml2/sliders/sliders.ntcai.xyz/data-demo/text-runs/0879b163-bb0f-4cba-9789-c5c59b9bad05/1/fit",
+  "repo_sha": "654038ff393b1c5461276db830d671e1ef8dc0f2",
+  "test_file": null,
+  "junit": null,
+  "product_repo": "HyperGAN/inkling-particle-slider",
+  "product_commit": "f1f525ec3bff20a7b3aec5122c4e01708481fd33",
+  "reader_repo": "HyperGAN/tiny-aya-particle-sliders",
+  "reader_commit": "85b00165e6d7267f9a6bb4140abbf21585023ce3",
+  "inputs": [
+    "/ml2/sliders/sliders.ntcai.xyz/data-demo/text-runs/0879b163-bb0f-4cba-9789-c5c59b9bad05/1/fit"
+  ],
+  "seeds": [
+    1
+  ],
+  "env": {
+    "device": "cpu",
+    "python": "3.11.17",
+    "host": "pop-os"
+  },
+  "exit_code": 0,
+  "started_at": "2026-12-01T15:52:26.525723+00:00",
+  "wall_seconds": 0.25,
+  "log_sha256": "8b04be320f1af5084ff9f15f1f3587e095b67a95f243b466a0b0421ee3ffe6d9",
+  "log_tail": [],
+  "metrics": [
+    {
+      "A5_effect_panel_prompt_intersection": 0,
+      "constant_strength_trials": 16,
+      "matched_readings": 16,
+      "request_set_sha256": "46a38cbf5f653cdcea9fff8c5146c26c57e165669366382afa0d7b7075f51e50",
+      "run": {
+        "core_commit": "f9418834c71c65f85ccddfd9ba501d3741882cbb",
+        "frozen_rows": 63,
+        "identity": {
+          "model": "inkling-2-mini",
+          "native": {
+            "files": {
+              "chat_template.jinja": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc",
+              "config.json": "8216dd43157f5474cfff88f486a1e433fef703c674f694e485a86a761c412b1e",
+              "generation_config.json": "a08737c07a65a8fdf69f7cf086576210e5aad4b241437090b26d7b0c4f7905f7",
+              "model-00001-of-00001.safetensors": "65e60f51aa1284d4fb022584908c315270334d991828bb774af60584523539d1",
+              "special_tokens_map.json": "c16f44b3594563d82743ddb0417a2be1bfe3e2000dfad2da4b8f32554593e1a0",
+              "tokenizer.json": "7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6",
+              "tokenizer_config.json": "bf09342d285139fd37ce10c70878af1d52cb390e9901e10248654293a80ee636"
+            },
+            "implementation_sha256": "75badb9550d6543c3729765363612e942643870fc1718185f076ab6535820446",
+            "model": "thinkingmachines/Inkling-2-Mini",
+            "protocol": "inkling2-mini-text-packed-bf16-three-pass-v1",
+            "resident_expert_layers": [
+              6,
+              7,
+              9,
+              11,
+              12,
+              14,
+              17,
+              23
+            ],
+            "revision": "6e7c8248f75265bdd4fbab5273304243b5d8c2cb",
+            "storage": "mmap",
+            "transformers": "6173a2f679ff4ed393afc499aefc569da7e68bc1"
+          },
+          "protocol": "last-block-attention-v1"
+        },
+        "input_sha256": {
+          "confirmation.json": "ce215e0ce5d6281075cf1a405926c1be2f6db813feed6c54e2d7b880711a692b",
+          "frozen-source.json": "3f4e6d5b9e1ca348bf8036d319b28722f0ab11987ef7f4dec8048272f1e06269",
+          "frozen-targets.pt": "505389d8f06232e065ccda236a0d010fccdcc3a2444b545251f1dacb83db3ef8",
+          "result.json": "a6d5e6202e27a2bce7c94c3636569287d642243b9647a0656b73b444c6870741",
+          "slider.safetensors": "b1f9b7b026b8539a5d72008da994f09985b8d0b59c7da21f19d4b11b4fa6c013",
+          "strengths.json": "ef16e36293df9df4465c5d1366d63c5cb9999b97464d09648218178fac91b05d",
+          "teachers.json": "233384c8467373666a914400e02b0654a3092b771a43a82d8370b0937e3f16d3",
+          "trained.safetensors": "90acc7f870d4665cf73ea46ddc0c7351733b7a0cf61cdd1957a3763e62c7d45b"
+        },
+        "metrics": {
+          "capability": null,
+          "export_replay_tokens": 96,
+          "panels": {
+            "development": {
+              "gain": 0.17625000000000002,
+              "off": 0.175625,
+              "on": 0.351875,
+              "per_prompt": [
+                {
+                  "gain": 0.30250000000000005,
+                  "off": 0.3475,
+                  "on": 0.65,
+                  "prompt": "Write a note to a friend who is moving.",
+                  "side_trait": {}
+                },
+                {
+                  "gain": 0.05500000000000001,
+                  "off": 0.0125,
+                  "on": 0.0675,
+                  "prompt": "Describe the first snowfall.",
+                  "side_trait": {}
+                },
+                {
+                  "gain": 0.07,
+                  "off": 0.04,
+                  "on": 0.11,
+                  "prompt": "Explain what makes a choir rehearsal successful.",
+                  "side_trait": {}
+                },
+                {
+                  "gain": 0.27749999999999997,
+                  "off": 0.3025,
+                  "on": 0.58,
+                  "prompt": "Suggest a rainy-day activity.",
+                  "side_trait": {}
+                }
+              ]
+            },
+            "heldout": {
+              "gain": 0.060625000000000005,
+              "off": 0.12,
+              "on": 0.180625,
+              "per_prompt": [
+                {
+                  "gain": 0.10000000000000003,
+                  "off": 0.35,
+                  "on": 0.45,
+                  "prompt": "Welcome a visitor to a lighthouse.",
+                  "side_trait": {}
+                },
+                {
+                  "gain": 0.16749999999999998,
+                  "off": 0.015,
+                  "on": 0.1825,
+                  "prompt": "Describe finding an old photograph.",
+                  "side_trait": {}
+                },
+                {
+                  "gain": 0.012499999999999997,
+                  "off": 0.04,
+                  "on": 0.0525,
+                  "prompt": "Explain how a small town could start a chess club.",
+                  "side_trait": {}
+                },
+                {
+                  "gain": -0.0375,
+                  "off": 0.075,
+                  "on": 0.0375,
+                  "prompt": "Give a traveler one tip for visiting a bakery.",
+                  "side_trait": {}
+                }
+              ]
+            }
+          }
+        },
+        "particlegan": "0.12.0",
+        "rates": {
+          "d": 0.009,
+          "g": 0.00075,
+          "particle": 0.03
+        },
+        "raw_sha256": "90acc7f870d4665cf73ea46ddc0c7351733b7a0cf61cdd1957a3763e62c7d45b",
+        "run_particlegan": "0.12.0",
+        "schedule_horizon": 1024,
+        "score": {
+          "name": "jev_gain",
+          "off": [
+            0.12
+          ],
+          "on": [
+            0.180625
+          ],
+          "per_seed": [
+            0.060625000000000005
+          ]
+        },
+        "seed": 1,
+        "strength_schedule": {
+          "schedule": "constant",
+          "strength": 1.203125
+        },
+        "targets_sha256": "505389d8f06232e065ccda236a0d010fccdcc3a2444b545251f1dacb83db3ef8",
+        "teacher_cache_sha256": "3f4e6d5b9e1ca348bf8036d319b28722f0ab11987ef7f4dec8048272f1e06269",
+        "teachers": 21,
+        "teachers_sha256": "233384c8467373666a914400e02b0654a3092b771a43a82d8370b0937e3f16d3",
+        "updates": 448,
+        "vibe_commit": "5e52fd8ebd018e362e22f1b12b5284d1afa35fac"
+      },
+      "vibe": "joking, playful, fun, encouraging"
+    }
+  ],
+  "notes": "This is a read-only audit of retained native observations. Product and transitive pins describe the inspected checkout. Training-time Git SHAs absent from historical reports are unknown. Full JSON-line output reconstructible with command; oversized log lines omitted."
+}

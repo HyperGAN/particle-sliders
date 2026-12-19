@@ -1,0 +1,142 @@
+{
+  "body_version": "0.10.1",
+  "command": "cd /tmp/ps411-r1/wmain && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R1/research/toys/R1 R1_METRICS=/tmp/ps411-r1/run/370-main-repeat.metrics nice -n 10 timeout 1800 /tmp/ps411-r1/main/bin/python -m pytest -q -s packages/particle-sliders-core/tests/test_three_layer_loop_ablation.py -p no:cacheprovider -p replay_observer --junitxml=/tmp/ps411-r1/run/370.xml",
+  "env": {
+    "core": "0.15.5",
+    "device": "cpu",
+    "head_pin": "0.9.5",
+    "host": "pop-os",
+    "particlegan": "0.12.0",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "exit_code": 0,
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 6
+  },
+  "kind": "main",
+  "log_sha256": "3ef88c146dd784969bb9f0becaf27affc6b6490924238b72137113a623742fe8",
+  "log_tail": "......\n6 passed in 19.31s",
+  "metrics": {
+    "all_naive/fit": [
+      0.25,
+      0.25,
+      0.24166666666666667,
+      0.25,
+      0.24166666666666667,
+      0.23333333333333334
+    ],
+    "full/drift": [
+      0.040642512717938964,
+      0.041909740624006264,
+      0.04046185957024031,
+      0.04223621800707989,
+      0.041862805972851434,
+      0.04128985641378017
+    ],
+    "full/fit": [
+      0.85,
+      0.8583333333333333,
+      0.8333333333333334,
+      0.8166666666666667,
+      0.8666666666666667,
+      0.825
+    ],
+    "full/imp_fb": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "full/tail": [
+      0.75,
+      0.7638888888888888,
+      0.7222222222222222,
+      0.6944444444444444,
+      0.7777777777777778,
+      0.7222222222222222
+    ],
+    "minus_collection/fit": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "minus_collection/tail": [
+      0.16666666666666666,
+      0.16666666666666666,
+      0.16666666666666666,
+      0.16666666666666666,
+      0.16666666666666666,
+      0.16666666666666666
+    ],
+    "minus_consumption/drift": [
+      0.8311144369112818,
+      0.8316535992795284,
+      0.8284932371480842,
+      0.8304886718227475,
+      0.8260053122501394,
+      0.8275207125432053
+    ],
+    "minus_consumption/fit": [
+      0.26666666666666666,
+      0.2916666666666667,
+      0.25833333333333336,
+      0.25,
+      0.3,
+      0.25
+    ],
+    "minus_feedback/fit": [
+      0.6,
+      0.6083333333333333,
+      0.6,
+      0.5666666666666667,
+      0.6166666666666667,
+      0.575
+    ],
+    "minus_feedback/imp_fb": [
+      1.0,
+      0.9666666666666667,
+      0.9333333333333333,
+      1.0,
+      0.9666666666666667,
+      1.0
+    ]
+  },
+  "metrics_layout": "Each array is in observed_seeds order. Slash-separated keys address the historical return object; tuple indices follow the pinned source.",
+  "observations_sha256": "c504fe9ee2e1c95e0d34d43a7250d630cb1d3547a828db226e0143383d15fa4c",
+  "observed_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "observer_sha256": "dcb2710e822882e397cb91376712339e086185614609f054f907ffc1b88af026",
+  "pr": 370,
+  "pr_head_sha": "989b7798d151dbe920ff691f4a456806ae562fd3",
+  "pytest_seconds": 19.31,
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "run": "main-repeat",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "source_sha256": "d968c67df7fc3b7327cd94edb0e3282adac3f8dbbb3c4917b61970411292bb30",
+  "started_at": "2026-12-01T16:31:48.817506+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_three_layer_loop_ablation.py",
+  "wall_seconds": 26.634,
+  "workstream": "R1"
+}

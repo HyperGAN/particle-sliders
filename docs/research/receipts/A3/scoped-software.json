@@ -1,0 +1,86 @@
+{
+  "workstream": "A3",
+  "product_repo": "HyperGAN/music3-particle-sliders",
+  "product_runtime_commit": "c6b57616186cc4f9d324f264cd6ac79e482d86d6",
+  "research_commit": "cf6f741cd67b2a7759920e55970c2c015b313014",
+  "core_pin": "ec1161f5d74481be3540cb0dfa63d0e8f8b54e90",
+  "particlegan": "0.11.1",
+  "fixture": "width-32 random Qwen3 CPU, one actual training update",
+  "fixture_command": "cp \"$PRODUCT/scoped/tests/test_music3_explicit_cached_scoped.py\" \"$ISOLATED_TESTS/\"; cd \"$ISOLATED_TESTS\" && python -m pytest --import-mode=importlib -q -p no:cacheprovider --basetemp=\"$NEW_FIXTURES\" --junitxml=\"$OUT/scoped.xml\"",
+  "fixture_junit": {
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "8",
+    "time": "67.909"
+  },
+  "fixture_log": {
+    "sha256": "b51c45ab5f76e521287f438bb7ff1b99e88180b46a72a78a4a994a2bb39bce27",
+    "tail": [
+      "........                                                                 [100%]",
+      "8 passed in 67.92s (0:01:07)"
+    ]
+  },
+  "fixture_xml_sha256": "ae64d36d8edf2e1199f995d6d72b6495affb16088146e7151cee18b42ee82211",
+  "research_tool_command": "python -m pytest -q \"$RESEARCH/research/goal-A3/test_protocol.py\" -p no:cacheprovider",
+  "research_tool_junit": {
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "2",
+    "time": "3.300"
+  },
+  "research_tool_log": {
+    "sha256": "8ce35df22afa0df0231b1b950a9959987e910f49bc3e7de0e5414e122e1fd5d5",
+    "tail": [
+      "..                                                                       [100%]",
+      "2 passed in 3.15s"
+    ]
+  },
+  "export_command": "python \"$RESEARCH/research/goal-A3/check_export.py\" \"$PRODUCT\" \"$NEW_FIXTURES/test_new_ONE_update_whole_FULL0/RAW1.pt\" \"$NEW_EXPORT\"",
+  "export": {
+    "scoped_raw_sha256": "0c7f14493bbe1abdf486cb8ca33cc41ed732970f1279035f1d3f4d4ffb24d6b4",
+    "safetensors_sha256": "daea1ef966b7e050913e2406f356256aa5baee99f3c7664c02c7a96f631029a4",
+    "tensors_checked": 73,
+    "lane": "cpu-fixture",
+    "checked_strengths": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "complete_tensor_state_equal": true,
+    "base_hidden_equals_zero": true,
+    "on_hidden_changed": true,
+    "waveform_parity": null,
+    "mapping_sha256": "94787e735b76a77227a5d077a79e12e4b57aa54628284067c3c84e81ede172ed",
+    "fixed_alpha_buffers": 4
+  },
+  "export_log": {
+    "sha256": "1ff157b5bdf1d3f82005196a0f763e5fddcb57b49823a230defd8b9fd56561e0",
+    "tail": [
+      "direct RAW-v2 reader: CheckpointError: expected native inference v2; legacy v1 artifacts require their original loader",
+      "{\"base_hidden_equals_zero\": true, \"checked_strengths\": [0.0, 0.5, 1.0], \"complete_tensor_state_equal\": true, \"fixed_alpha_buffers\": 4, \"lane\": \"cpu-fixture\", \"mapping_sha256\": \"94787e735b76a77227a5d077a79e12e4b57aa54628284067c3c84e81ede172ed\", \"on_hidden_changed\": true, \"safetensors_sha256\": \"daea1ef966b7e050913e2406f356256aa5baee99f3c7664c02c7a96f631029a4\", \"scoped_raw_sha256\": \"0c7f14493bbe1abdf486cb8ca33cc41ed732970f1279035f1d3f4d4ffb24d6b4\", \"tensors_checked\": 73, \"waveform_parity\": null}"
+    ]
+  },
+  "native_preflight": {
+    "command": "flock GPU0_LOCK env CUDA_VISIBLE_DEVICES=0 CUBLAS_WORKSPACE_CONFIG=:4096:8 python \"$RESEARCH/research/goal-A3/native_preflight.py\" --model-dir \"$MODEL\" --manifest-sha256 6f08547501d9d38294c91131d22b162fc5d04c683dd258d3b408522558ced7f2",
+    "physical_gpu": 0,
+    "exit_code": 0,
+    "log": {
+      "sha256": "834918833027e72b4cb963da7dee8670149ab885111d9ad13e33e806ea07de81",
+      "tail": [
+        "{\"PG\": \"0.11.1\", \"core\": {\"commit\": \"ec1161f5d74481be3540cb0dfa63d0e8f8b54e90\", \"distribution\": \"particle-sliders-core\", \"repository\": \"https://github.com/HyperGAN/particle-sliders\", \"subdirectory\": \"packages/particle-sliders-core\", \"version\": \"0.15.2\", \"wheel\": \"particle_sliders_core-0.15.2-py3-none-any.whl\", \"wheel_sha256\": null}, \"genuine_original_and_addon_RECORD\": true, \"original_guard_unchanged\": true}",
+        "native response metadata accepted",
+        "Modular Diffusers is currently an experimental feature under active development. The API is subject to breaking changes in future releases.",
+        "{\"ready\": true}"
+      ]
+    },
+    "train_updates": 0,
+    "waveforms": 0
+  },
+  "refused_attempts": [
+    "First fixture pytest ran inside product checkout and saw duplicate owning metadata. Replayed exact tests as installed-only in isolation.",
+    "First converter required identical names in both formats. Exact live Parameter aliases resolved the indexed-to-named mapping; only the released fixed alpha buffers are additional."
+  ],
+  "notes": "The retained CPU packet bytes are specific to the generated cache and paths. Regenerated fixtures must pass identical tensor/action assertions. No CPU fixture action or metadata admission qualifies finished music."
+}

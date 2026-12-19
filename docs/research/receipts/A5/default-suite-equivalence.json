@@ -1,0 +1,129 @@
+{
+  "workstream": "A5",
+  "check": "05.6 default CPU suite",
+  "method": "Verified input equivalence under integration-parent instruction, 2026-12-01 16:18 UTC",
+  "verified_at": "2026-12-01T16:20:34.585248+00:00",
+  "base": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "a5_checked_commit": "eaf32dbfec8ddde6660d32dc593f6b3dfe8056ad",
+  "w0_receipt_commit": "951d19237406e07463ef7578c903f35cf0384134",
+  "w0_receipt_path": "docs/research/receipts/W0/core-suite.json",
+  "w0_independent_checkout": "331e606e163e5ae13560fb176bb06ed201d1957a",
+  "identical_git_objects": {
+    "packages": "38fdfb8ba2a38c11f89b160dfa873150598804e6",
+    "packages/particle-sliders-core": "b116341cc69c341a099f1c0818c3997a043e5542",
+    "packages/particle-sliders-core/tests": "d65312caf486906666e26d69b2b0f4a12a40bb56",
+    "tests": "13d7e38a0232f04f223012cad3f2919cd01aea40",
+    "scripts": "84d79aad6c97983963cc40df469be54b2c6e493c",
+    "examples": "21b3decaa3ca3ca0f68b7b9792facb503b8287c9",
+    "pytest.ini": "ea3de8c2cb4a0c93a5f4933a63886e6f8f898fa3",
+    "requirements-dev.txt": "a030e3bb6e0e2dd5e6461134bdae2b4c9e0f2ccc"
+  },
+  "changed_names": [
+    "A\tdocs/handoff/00-goal-loop-contract.md",
+    "A\tdocs/handoff/01-admissibility.md",
+    "A\tdocs/handoff/02-research-ledger.md",
+    "A\tdocs/handoff/03-validation-harness.md",
+    "A\tdocs/handoff/04-toy-benchmark-standard.md",
+    "A\tdocs/handoff/05-definition-of-done.md",
+    "A\tdocs/handoff/A1-image.md",
+    "A\tdocs/handoff/A2-video-av.md",
+    "A\tdocs/handoff/A3-music.md",
+    "A\tdocs/handoff/A4-speech.md",
+    "A\tdocs/handoff/A5-text-generation.md",
+    "A\tdocs/handoff/A6-text-decisions.md",
+    "A\tdocs/handoff/R1-collection-distillation.md",
+    "A\tdocs/handoff/R2-judges-scoring.md",
+    "A\tdocs/handoff/R3-gates-audits.md",
+    "A\tdocs/handoff/R4-removal-relearn.md",
+    "A\tdocs/handoff/R5-contamination.md",
+    "A\tdocs/handoff/R6-merging.md",
+    "A\tdocs/handoff/R7-adapter-geometry.md",
+    "A\tdocs/handoff/README.md",
+    "A\tdocs/handoff/T1-legacy-toys.md",
+    "A\tdocs/handoff/W0-repo-base.md",
+    "A\tdocs/handoff/W1-shipped-code-prs.md",
+    "A\tdocs/handoff/W2-intake.md",
+    "A\tdocs/handoff/inventory.tsv",
+    "A\tdocs/research/journal/A5.md",
+    "A\tdocs/research/ledger/A5.jsonl",
+    "A\tdocs/research/receipts/A5/cpu-toy-screen.json",
+    "A\tdocs/research/receipts/A5/layer1-screen.json",
+    "A\tdocs/research/receipts/A5/native-s0-aya-rhyme-replay-s1.json",
+    "A\tdocs/research/receipts/A5/retained-aya-sympathy.json",
+    "A\tdocs/research/receipts/A5/retained-glimmer-rhyme.json",
+    "A\tdocs/research/receipts/A5/retained-inkling-playful.json",
+    "A\tdocs/research/receipts/A5/retained-tiny-aya-rhyme.json",
+    "A\tdocs/research/recipes/text-generation.md"
+  ],
+  "input_audit": "At scientific main d15f2aee the default suite explicitly collects packages/particle-sliders-core/tests. A source audit found no test referring to docs/handoff or docs/research, and no traversal of the complete repository. Repo-root fixtures in test_search.py:20 and test_guarded_search.py:21 are examples/parameter_search/*.json. execution/test_merge_dispatch.py:39-40 uses the core and merging packages. test_legacy_public_api.py:100 reads package-local LEGACY-MIGRATION.md. Wheel, namespace, editable and installation tests operate on their explicitly named package roots or verified wheels. Core MANIFEST.in enumerates package-local docs, fixtures, build files. Source/hash checks read installed code, package sources, outputs or temporary files.\nThus an exact Git diff consisting solely of additions under docs/handoff/ and docs/research/ preserves the default suite inputs when interpreter, wheels, installed core, configuration, working tree fixture bytes and execution environment match the reference. Cite receipt.json for its actual recorded execution; do not claim that a branch executed it if using input equivalence. Branch-specific receipt/guard/clean checks remain. Re-audit for changes to packages, tests, scripts, pytest.ini, existing docs outside the prefixes or any other path. W0 additionally ran a separate full suite and matched all 1,048 case names/outcomes at commit 951d19237406e07463ef7578c903f35cf0384134's published suite receipt. This note applies only to default-core check 05.6; it establishes no research measurements.\n",
+  "affected_default_tests": [],
+  "env": {
+    "executable": "/ml2/particlesliders-working/pr411-goals/baseline/env/bin/python",
+    "python": "3.11.17",
+    "wheel_sha256": {
+      "particle_slider_merging-0.2.0-py3-none-any.whl": "d56f24f1f1e1bf46b1fc2ef247afe63df377a77942ac5c0d1131199f32db2832",
+      "particle_sliders_core-0.15.5-py3-none-any.whl": "ec9f01110c98b0cb1b4dbce42b459ffad27990ac380bf57825dab518d7748aee",
+      "particlegan-0.12.0-py3-none-any.whl": "8ae6ea792d61f7d3e0a6d19b90cd403b50b7eba54d6c5bac48e09324eeac418d"
+    },
+    "versions_sha256": "6a856c375727ebffe533613aa7dca722093e5ff083f5483138937be82c0f90ab",
+    "numeric_threads": 1,
+    "device": "cpu"
+  },
+  "reference_files_sha256": {
+    "docs-only-equivalence.txt": "998d5d54c137caf5db567e58a048151f6e6d0921214ab6b56728cafe91bc38e4",
+    "versions.json": "6a856c375727ebffe533613aa7dca722093e5ff083f5483138937be82c0f90ab",
+    "wheels.sha256": "25598f17515e58f12cdcf2cffd6027373dc263247bc466ba0749433cb001cea4",
+    "receipt.json": "db8c60db8b2f3354f80efc75f1c436d5f9001cdef5c7649cc24eebfa6ffab406",
+    "junit.xml": "32cf8581f68b2b17765c91d4ea9a8c5e2e6f8ab72e54a30a3bbe91a1afb1ca94",
+    "pytest.log": "2c7d069d6ba6933eba3a4875179a9b88bad302bb8036e3304926adb619a3c7b5"
+  },
+  "main_result": {
+    "exit_code": 0,
+    "junit": {
+      "tests": 1048,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 61
+    },
+    "passed": 987,
+    "result_set_sha256": "e693a81f5526207c6c730e50b152baf1123b14e472f37d4eaa798e77c194d937",
+    "junit_sha256": "32cf8581f68b2b17765c91d4ea9a8c5e2e6f8ab72e54a30a3bbe91a1afb1ca94",
+    "log_sha256": "2c7d069d6ba6933eba3a4875179a9b88bad302bb8036e3304926adb619a3c7b5",
+    "duration_seconds": 327.108,
+    "started_at": "2026-12-01T15:20:07.895091+00:00"
+  },
+  "w0_result": {
+    "exit_code": 0,
+    "junit": {
+      "tests": 1048,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 61
+    },
+    "passed": 987,
+    "result_set_sha256": "e693a81f5526207c6c730e50b152baf1123b14e472f37d4eaa798e77c194d937",
+    "junit_sha256": "88f2026d7ef36e79b471cff620a6d72ea48dc07bf920372295797eb327d0e6d1",
+    "log_sha256": "c30095ad90c14f83c62969f10e90e0bd5e47a35fa921b7049cf148e216f86c8e",
+    "duration_seconds": 1753.369,
+    "started_at": "2026-12-01T15:27:50.757421+00:00"
+  },
+  "branch_duplicate": {
+    "checkout": "2436124b4162ad0a8086237c81866b25333a0e06",
+    "command": "nice -n 10 timeout 1800 python -m pytest -q packages/particle-sliders-core/tests -p no:cacheprovider -rfE --junitxml=/tmp/pr411-A5-evidence/suite.xml",
+    "status": "interrupted, excluded from pass evidence",
+    "reason": "Duplicate of both fully observed results on identical suite inputs and environment. Shared-CPU contention; coordinator authorized interrupting this owned process after input review.",
+    "exit_code": 2,
+    "counts": {
+      "tests": 90,
+      "skipped": 6,
+      "failures": 0,
+      "errors": 0
+    },
+    "passed": 84,
+    "started_at": "2026-12-01T16:09:43Z",
+    "finished_at": "2026-12-01T16:19:39Z",
+    "log_sha256": "edd78a6941d8fef731782521689ffd8304e485897d30a708f5304d08f3b62671",
+    "junit_sha256": "dfb85fc9f892a55043ad70c3d98ea6fdb78811d6b4c2c4249e5539278bec0eb3"
+  },
+  "conclusion": "All suite inputs match both completed 987-pass / 61-skip runs. Only check 05.6 uses this equivalence. Branch-specific scientific and guard checks have separate receipts."
+}

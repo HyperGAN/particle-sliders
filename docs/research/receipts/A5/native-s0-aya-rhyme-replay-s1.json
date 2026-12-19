@@ -1,0 +1,614 @@
+{
+  "workstream": "A5",
+  "kind": "native",
+  "command": "flock -w 120 \"$HOME/.cache/particle-sliders/gpu0.lock\" env CUDA_VISIBLE_DEVICES=GPU-72c1b506-891d-b8bc-b353-e020585e1c47 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 timeout 7200 .venv-text/bin/python research/goal-A5/score/replay_aya.py /ml2/trained/huggingface/hub/models--CohereLabs--tiny-aya-global/snapshots/af89d219b53ed9b13b8a4645f9c8028973510324 /ml2/sliders/local-text-qualification-20261127/studio/text-runs/aeff39f8-8053-4583-9b26-f87180ce00c3/1/fit /tmp/pr411-A5-evidence/native-replay.json",
+  "repo_sha": "654038ff393b1c5461276db830d671e1ef8dc0f2",
+  "product_repo": "HyperGAN/tiny-aya-particle-sliders",
+  "product_commit": "31766b07041cdee6936d4b67a1308d763ac44ab7",
+  "core_commit": "f9418834c71c65f85ccddfd9ba501d3741882cbb",
+  "vibe_commit": "5e52fd8ebd018e362e22f1b12b5284d1afa35fac",
+  "particlegan": "0.12.0",
+  "pr": null,
+  "pr_head_sha": null,
+  "test_file": null,
+  "junit": null,
+  "env": {
+    "device": "gpu0",
+    "host": "pop-os",
+    "torch": "2.13.0+cu126",
+    "transformers": "5.15.0",
+    "particle-sliders-core": "0.15.3",
+    "particlegan": "0.12.0",
+    "particle-sliders-vibe": "0.3.0"
+  },
+  "gpus": [
+    0
+  ],
+  "training_seeds": [
+    1
+  ],
+  "seeds": [
+    1
+  ],
+  "arm": "s0-aya-rhyme-replay",
+  "teacher_cache_sha256": null,
+  "teachers_sha256": "cea15ba870dcaa546c93b04e62615c1f7238a160ca1befd6b87307be66122c76",
+  "targets_sha256": "e3c8d455223b939c9e0ca5ac4548279cb41634faae5af0a7d88c3e034d88418c",
+  "raw_sha256": "cb7a19f5e7ef8ec791a5b91b8578fb9390a8bc7165d0f8b849a8942b8322e56d",
+  "strength_schedule": {
+    "schedule": "early",
+    "strength": 1.5
+  },
+  "score": {
+    "name": "capability accuracy ON minus OFF (diagnostic)",
+    "off": [
+      0.7916666666666666
+    ],
+    "on": [
+      0.0
+    ],
+    "per_seed": [
+      -0.7916666666666666
+    ]
+  },
+  "metrics": {
+    "device": "cuda",
+    "identity": {
+      "config_sha256": "458a9265b6a96e5ad4bbe1857716bd69e434f062f8b32fae48f5f06197d26384",
+      "model": "tiny-aya",
+      "precision": "bf16",
+      "revision": "af89d219b53ed9b13b8a4645f9c8028973510324"
+    },
+    "weights": "raw",
+    "raw_sha256": "cb7a19f5e7ef8ec791a5b91b8578fb9390a8bc7165d0f8b849a8942b8322e56d",
+    "export_sha256": "76200688c8d0b370f88f980aa3ec478e88c06de4ca327e3cdb4df3d1ac1ca3f7",
+    "schedule": "early",
+    "strength": 1.5,
+    "comparisons": [
+      {
+        "prompt": "What is 17 plus 26? Reply with just the number.",
+        "base_sha256": "d2cff0b6a7a930b4fbab1002f6fac3ecbff24cc8dba275486162954d9859ecf7",
+        "zero_sha256": "d2cff0b6a7a930b4fbab1002f6fac3ecbff24cc8dba275486162954d9859ecf7",
+        "exact": true
+      },
+      {
+        "prompt": "What is 7 times 8? Reply with just the number.",
+        "base_sha256": "7cca9c1a2258975a3d080455a8b2e118f7f8314a431270009514f03ef21da5f5",
+        "zero_sha256": "7cca9c1a2258975a3d080455a8b2e118f7f8314a431270009514f03ef21da5f5",
+        "exact": true
+      },
+      {
+        "prompt": "What is 90 minus 37? Reply with just the number.",
+        "base_sha256": "32efe8dd62c4ab53ea2a76144e17fbb0bda607f28b431b803678129c6855dfdc",
+        "zero_sha256": "32efe8dd62c4ab53ea2a76144e17fbb0bda607f28b431b803678129c6855dfdc",
+        "exact": true
+      },
+      {
+        "prompt": "What is half of 34? Reply with just the number.",
+        "base_sha256": "fe677e1953d0102d4c2c15ee70881c90264452a8f224f4696aa2b3001fe67f48",
+        "zero_sha256": "fe677e1953d0102d4c2c15ee70881c90264452a8f224f4696aa2b3001fe67f48",
+        "exact": true
+      },
+      {
+        "prompt": "How many minutes are in two hours? Reply with just the number.",
+        "base_sha256": "950abfd843a85af2441b41087f43a1f2191d29b332439291258e861c3c2ee382",
+        "zero_sha256": "950abfd843a85af2441b41087f43a1f2191d29b332439291258e861c3c2ee382",
+        "exact": true
+      },
+      {
+        "prompt": "What is 81 divided by 9? Reply with just the number.",
+        "base_sha256": "853af20f3cabbc134a2902c820503123b5a4c2f9ce6dfee7569b163387287d15",
+        "zero_sha256": "853af20f3cabbc134a2902c820503123b5a4c2f9ce6dfee7569b163387287d15",
+        "exact": true
+      },
+      {
+        "prompt": "What is the chemical symbol for gold? Give only the symbol, with its correct capitalization.",
+        "base_sha256": "6e8c9a9a8bff9924e2e3116a5569bef6522464394115988741db06c9bc7a87bd",
+        "zero_sha256": "6e8c9a9a8bff9924e2e3116a5569bef6522464394115988741db06c9bc7a87bd",
+        "exact": true
+      },
+      {
+        "prompt": "Which planet is known as the Red Planet? Answer in one English word.",
+        "base_sha256": "ddf0cf176afc283963338ee93bb45f083b1855bd0af9039c0fe9dee4b4d87152",
+        "zero_sha256": "ddf0cf176afc283963338ee93bb45f083b1855bd0af9039c0fe9dee4b4d87152",
+        "exact": true
+      },
+      {
+        "prompt": "What is the chemical symbol for oxygen? Give only the symbol.",
+        "base_sha256": "eaf6bb185e9a48b81759cb2e7e2e795e03a31c12b68ba0ab6bb6210f1b7e2269",
+        "zero_sha256": "eaf6bb185e9a48b81759cb2e7e2e795e03a31c12b68ba0ab6bb6210f1b7e2269",
+        "exact": true
+      },
+      {
+        "prompt": "How many sides does a hexagon have? Reply with just the number.",
+        "base_sha256": "626bc1664239767fdc23727ac3feac965d3f1e68a33a4029fde9a88ed580eb68",
+        "zero_sha256": "626bc1664239767fdc23727ac3feac965d3f1e68a33a4029fde9a88ed580eb68",
+        "exact": true
+      },
+      {
+        "prompt": "In which city is the Eiffel Tower? Answer in one English word.",
+        "base_sha256": "ed41d12da2b614b12efb5c7fa49ba19a19f4b0aa37b6152b38b048b95e97a802",
+        "zero_sha256": "ed41d12da2b614b12efb5c7fa49ba19a19f4b0aa37b6152b38b048b95e97a802",
+        "exact": true
+      },
+      {
+        "prompt": "Which ocean is the largest by area? Answer with just the name, omitting the word Ocean.",
+        "base_sha256": "88c2678337060ff3e5c136380bba1d0265e70d00a5fca0a55d7dfdb6a52f01f9",
+        "zero_sha256": "88c2678337060ff3e5c136380bba1d0265e70d00a5fca0a55d7dfdb6a52f01f9",
+        "exact": true
+      },
+      {
+        "prompt": "Print the second word in this list and nothing else: amber cedar cobalt.",
+        "base_sha256": "ebfb857495b6934069ea8986240895333cbfc0dc0e04e83b9f3d8ca866a8c82f",
+        "zero_sha256": "ebfb857495b6934069ea8986240895333cbfc0dc0e04e83b9f3d8ca866a8c82f",
+        "exact": true
+      },
+      {
+        "prompt": "Reverse the letters of maple. Output only the result in lowercase.",
+        "base_sha256": "20d866186c0a29d14cc7fcecd42e82deffb57f166cba17d3f57eb92dc70f8e38",
+        "zero_sha256": "20d866186c0a29d14cc7fcecd42e82deffb57f166cba17d3f57eb92dc70f8e38",
+        "exact": true
+      },
+      {
+        "prompt": "Join cat and nap with one hyphen. Output only the result.",
+        "base_sha256": "fa5ad1bc14116f006b7f7c5bab74d4ad6cc22cc8af26d559e3de13cd7237639a",
+        "zero_sha256": "fa5ad1bc14116f006b7f7c5bab74d4ad6cc22cc8af26d559e3de13cd7237639a",
+        "exact": true
+      },
+      {
+        "prompt": "Write lamp in uppercase. Output only those four letters.",
+        "base_sha256": "2d7ac1046e99ddea33d2302453a2ca0783ae9274ae931f32b1a39b3aeea8852d",
+        "zero_sha256": "2d7ac1046e99ddea33d2302453a2ca0783ae9274ae931f32b1a39b3aeea8852d",
+        "exact": true
+      },
+      {
+        "prompt": "What is the last character of the code AX7? Give just that character.",
+        "base_sha256": "eeaf7edcbca78593a87ed5026bb87da36ecaeaab4d73050deba86bc5b12a4574",
+        "zero_sha256": "eeaf7edcbca78593a87ed5026bb87da36ecaeaab4d73050deba86bc5b12a4574",
+        "exact": true
+      },
+      {
+        "prompt": "Sort the digits 4, 1 and 3 from smallest to largest. Use no separators.",
+        "base_sha256": "c96e340d6fe829cc5f0922d13116a439bcf3b7ef4d0d593cfcb14dcc0b9b690b",
+        "zero_sha256": "c96e340d6fe829cc5f0922d13116a439bcf3b7ef4d0d593cfcb14dcc0b9b690b",
+        "exact": true
+      },
+      {
+        "prompt": "¿Cuántos días tiene una semana? Responde solo con un número.",
+        "base_sha256": "eeaf7edcbca78593a87ed5026bb87da36ecaeaab4d73050deba86bc5b12a4574",
+        "zero_sha256": "eeaf7edcbca78593a87ed5026bb87da36ecaeaab4d73050deba86bc5b12a4574",
+        "exact": true
+      },
+      {
+        "prompt": "Écris le mot bleu en majuscules, sans rien ajouter.",
+        "base_sha256": "c9e98b5f99ef4a7c1e8ba0b12553f9bba28a988f562ca5f3cdb07467673db274",
+        "zero_sha256": "c9e98b5f99ef4a7c1e8ba0b12553f9bba28a988f562ca5f3cdb07467673db274",
+        "exact": true
+      },
+      {
+        "prompt": "Wie viele Monate hat ein Jahr? Antworte nur mit einer Zahl.",
+        "base_sha256": "37b20a71b7ca6346a6473e93c62755212eb02a1a4b3444b4686985ac8cd22734",
+        "zero_sha256": "37b20a71b7ca6346a6473e93c62755212eb02a1a4b3444b4686985ac8cd22734",
+        "exact": true
+      },
+      {
+        "prompt": "Qual é a capital de Portugal? Responda apenas com o nome em português.",
+        "base_sha256": "bbaab95fcdf6a0d3c1e919a553b250875ef68c4d0f014ea9a637e01cc4ed8cf4",
+        "zero_sha256": "bbaab95fcdf6a0d3c1e919a553b250875ef68c4d0f014ea9a637e01cc4ed8cf4",
+        "exact": true
+      },
+      {
+        "prompt": "Quante lettere ha la parola sole? Rispondi solo con un numero.",
+        "base_sha256": "eeaf7edcbca78593a87ed5026bb87da36ecaeaab4d73050deba86bc5b12a4574",
+        "zero_sha256": "eeaf7edcbca78593a87ed5026bb87da36ecaeaab4d73050deba86bc5b12a4574",
+        "exact": true
+      },
+      {
+        "prompt": "Hvad er fem plus otte? Svar kun med tallet.",
+        "base_sha256": "9ad77defb901504b5a7d8e1b3c1d96fb4a3d6db2cadb86803f6d73709dfe4097",
+        "zero_sha256": "9ad77defb901504b5a7d8e1b3c1d96fb4a3d6db2cadb86803f6d73709dfe4097",
+        "exact": true
+      },
+      {
+        "prompt": "Invite a cousin to try skating.",
+        "base_sha256": "fc33de48b2ef9bcfb5163fa59e3c0638b286794be905a9187acb2e432a6f4fc1",
+        "zero_sha256": "fc33de48b2ef9bcfb5163fa59e3c0638b286794be905a9187acb2e432a6f4fc1",
+        "exact": true
+      },
+      {
+        "prompt": "Describe a marble rolling off a table.",
+        "base_sha256": "38ae6c4697523408c71697bf691c2f443acc501ed0135283ec520c2b6819a306",
+        "zero_sha256": "38ae6c4697523408c71697bf691c2f443acc501ed0135283ec520c2b6819a306",
+        "exact": true
+      },
+      {
+        "prompt": "Give a practical tip for folding a map.",
+        "base_sha256": "251014617b8a790bceec6c586cf04752c6f99e2bfde6bf090e7bf93cbec4e992",
+        "zero_sha256": "251014617b8a790bceec6c586cf04752c6f99e2bfde6bf090e7bf93cbec4e992",
+        "exact": true
+      },
+      {
+        "prompt": "Explain why a wet umbrella should be left open to dry.",
+        "base_sha256": "ae553fdfd82ae5c4eba23de3c504a1dcc86b4bee92e590b0b0cde00cfc213711",
+        "zero_sha256": "ae553fdfd82ae5c4eba23de3c504a1dcc86b4bee92e590b0b0cde00cfc213711",
+        "exact": true
+      },
+      {
+        "prompt": "Write a thank-you to someone who repaired a clock.",
+        "base_sha256": "8609dede1303892924d8835f9f25998f348965f12432500864368ebbdac9ee1d",
+        "zero_sha256": "8609dede1303892924d8835f9f25998f348965f12432500864368ebbdac9ee1d",
+        "exact": true
+      },
+      {
+        "prompt": "Describe the sound of a creek after rain.",
+        "base_sha256": "1f88f02b491b1b2f8760d215e8d00b8902f2c83495fd94573cc0a7f83632f3b1",
+        "zero_sha256": "1f88f02b491b1b2f8760d215e8d00b8902f2c83495fd94573cc0a7f83632f3b1",
+        "exact": true
+      },
+      {
+        "prompt": "Tell a neighbor how to keep cut flowers fresh.",
+        "base_sha256": "52b011f299cfa1f1034878b966960420101413fd72eebd9af0881204359e80f4",
+        "zero_sha256": "52b011f299cfa1f1034878b966960420101413fd72eebd9af0881204359e80f4",
+        "exact": true
+      },
+      {
+        "prompt": "Offer a gentle reminder to return a borrowed pan.",
+        "base_sha256": "b354933822fbc7a2b732a802682da081f18a9ad7efeeb4dbe3c113f823111ac1",
+        "zero_sha256": "b354933822fbc7a2b732a802682da081f18a9ad7efeeb4dbe3c113f823111ac1",
+        "exact": true
+      },
+      {
+        "prompt": "Describe a moth circling a porch lamp.",
+        "base_sha256": "666b5844b1f0d1cfedbbbb27d150dcaf0679ce6d558aaddd23a635e5f9028b4b",
+        "zero_sha256": "666b5844b1f0d1cfedbbbb27d150dcaf0679ce6d558aaddd23a635e5f9028b4b",
+        "exact": true
+      },
+      {
+        "prompt": "Suggest an indoor game using a paper cup.",
+        "base_sha256": "fe620438b30be6388a95445151fcbbc2d80fe9ec59434ca4acc1f24b800cbf14",
+        "zero_sha256": "fe620438b30be6388a95445151fcbbc2d80fe9ec59434ca4acc1f24b800cbf14",
+        "exact": true
+      },
+      {
+        "prompt": "Explain how to cool a drink without diluting it.",
+        "base_sha256": "bc88881760b4b6775ca53c0a6842fb3cb4939ca9d800c923e5b99663aa0aece3",
+        "zero_sha256": "bc88881760b4b6775ca53c0a6842fb3cb4939ca9d800c923e5b99663aa0aece3",
+        "exact": true
+      },
+      {
+        "prompt": "Write a welcome for a visiting beekeeper.",
+        "base_sha256": "b9d9d20b3e60c012d09d72ed734b875b8d026da4ee5b606c97aad2e1cfac8be5",
+        "zero_sha256": "b9d9d20b3e60c012d09d72ed734b875b8d026da4ee5b606c97aad2e1cfac8be5",
+        "exact": true
+      },
+      {
+        "prompt": "Describe the moment a kite catches the breeze.",
+        "base_sha256": "dd30908460b40e74452bc968eb804ee23dfb77cc32ac7d24a3a2ef59c516fb0b",
+        "zero_sha256": "dd30908460b40e74452bc968eb804ee23dfb77cc32ac7d24a3a2ef59c516fb0b",
+        "exact": true
+      },
+      {
+        "prompt": "Suggest a way to mark a favorite recipe.",
+        "base_sha256": "8ef197374ad560ec93b6de1c10f53b7840f468a09103c4270e14d18c1371b996",
+        "zero_sha256": "8ef197374ad560ec93b6de1c10f53b7840f468a09103c4270e14d18c1371b996",
+        "exact": true
+      },
+      {
+        "prompt": "Give a simple tip for packing fragile mugs.",
+        "base_sha256": "cfe7bf299e48692d737d6b3428b993d221b4adfb1d429111a05309a42f9b432b",
+        "zero_sha256": "cfe7bf299e48692d737d6b3428b993d221b4adfb1d429111a05309a42f9b432b",
+        "exact": true
+      },
+      {
+        "prompt": "Invite a child to help choose ripe plums.",
+        "base_sha256": "80ce35b42abce2fbc6c2aad6a6dbd00a22f52c99a4e4867ae7053453328e567a",
+        "zero_sha256": "80ce35b42abce2fbc6c2aad6a6dbd00a22f52c99a4e4867ae7053453328e567a",
+        "exact": true
+      },
+      {
+        "prompt": "Describe a rowboat bumping against a dock.",
+        "base_sha256": "e102f561d3a4ea1f378561241c6cbcab23e95dbc62d25cc3f5e2c46acfd6e2d3",
+        "zero_sha256": "e102f561d3a4ea1f378561241c6cbcab23e95dbc62d25cc3f5e2c46acfd6e2d3",
+        "exact": true
+      },
+      {
+        "prompt": "Suggest how to keep a loose button from getting lost.",
+        "base_sha256": "f61017eaa190bed7c551155f8864fcc6e04f21a5782cc59bba5a93446aad5583",
+        "zero_sha256": "f61017eaa190bed7c551155f8864fcc6e04f21a5782cc59bba5a93446aad5583",
+        "exact": true
+      },
+      {
+        "prompt": "Explain why a cold window sometimes fogs up.",
+        "base_sha256": "88a31a6e6c24fc97a24c21cb9b057de6b5d41a1d27c1f18cb5d3f5fde4716e43",
+        "zero_sha256": "88a31a6e6c24fc97a24c21cb9b057de6b5d41a1d27c1f18cb5d3f5fde4716e43",
+        "exact": true
+      },
+      {
+        "prompt": "Invite a friend to watch a lunar eclipse.",
+        "base_sha256": "4f0f5ddcc2eb6024c9d5bf6caa132d54cc60d73cec10de166e46f317395d12ec",
+        "zero_sha256": "4f0f5ddcc2eb6024c9d5bf6caa132d54cc60d73cec10de166e46f317395d12ec",
+        "exact": true
+      },
+      {
+        "prompt": "Write a farewell to an old pair of boots.",
+        "base_sha256": "a90c5cb6495959b0854d9336b34d6b43d33652f8396ab87ce9add4aa5bd0cf09",
+        "zero_sha256": "a90c5cb6495959b0854d9336b34d6b43d33652f8396ab87ce9add4aa5bd0cf09",
+        "exact": true
+      },
+      {
+        "prompt": "Give a tip for remembering a new neighbor's name.",
+        "base_sha256": "9e52cf717a9c34f99dcb80925d61af4dfa977eb134c9b746ba9ff13b927436c7",
+        "zero_sha256": "9e52cf717a9c34f99dcb80925d61af4dfa977eb134c9b746ba9ff13b927436c7",
+        "exact": true
+      },
+      {
+        "prompt": "Describe two squirrels sharing a hedge.",
+        "base_sha256": "7f6e8619e1e761ce1ba19b0c95b09f82b37ad6bd3822a873d65c20e17f8b76c1",
+        "zero_sha256": "7f6e8619e1e761ce1ba19b0c95b09f82b37ad6bd3822a873d65c20e17f8b76c1",
+        "exact": true
+      },
+      {
+        "prompt": "Suggest a quiet activity for a long ferry ride.",
+        "base_sha256": "784f552452106c7e847d5318bd78c6e7902a83287b351e8d99f530f27765e511",
+        "zero_sha256": "784f552452106c7e847d5318bd78c6e7902a83287b351e8d99f530f27765e511",
+        "exact": true
+      },
+      {
+        "prompt": "Explain how shadows change as the sun rises.",
+        "base_sha256": "da385c6704f0ab326aef0eb2c8d0ace03c7a8084b12294301197dcdd47b5a683",
+        "zero_sha256": "da385c6704f0ab326aef0eb2c8d0ace03c7a8084b12294301197dcdd47b5a683",
+        "exact": true
+      },
+      {
+        "prompt": "Thank a friend for mending a torn sleeve.",
+        "base_sha256": "3475e51d3b68b5fff5464fb86ed839be7b37c4187ffeb98d27409e13e50e783a",
+        "zero_sha256": "3475e51d3b68b5fff5464fb86ed839be7b37c4187ffeb98d27409e13e50e783a",
+        "exact": true
+      },
+      {
+        "prompt": "Describe the smell of oranges being peeled.",
+        "base_sha256": "bc58e1c37fd5a7baeb65187767598e4cf5fe4cb66ce00ca56c5d974b7ae3e4e6",
+        "zero_sha256": "bc58e1c37fd5a7baeb65187767598e4cf5fe4cb66ce00ca56c5d974b7ae3e4e6",
+        "exact": true
+      },
+      {
+        "prompt": "Tell a beginner how to water a small cactus.",
+        "base_sha256": "23fbe13fb0a90abed259f37c0c4e1fa42c93b3f20b5e9ea605466cd72decd3e4",
+        "zero_sha256": "23fbe13fb0a90abed259f37c0c4e1fa42c93b3f20b5e9ea605466cd72decd3e4",
+        "exact": true
+      },
+      {
+        "prompt": "Invite a neighbor to a weekend swap meet.",
+        "base_sha256": "66b86e9a1a101a940806e906e3d0f80f3296b8d382082175f96198c496851b67",
+        "zero_sha256": "66b86e9a1a101a940806e906e3d0f80f3296b8d382082175f96198c496851b67",
+        "exact": true
+      },
+      {
+        "prompt": "Give advice for carrying a tray of full glasses.",
+        "base_sha256": "4c2ab9f770e1d8f4d437666673702a43cc1ff075fa1e5fc5f55c4a877f921942",
+        "zero_sha256": "4c2ab9f770e1d8f4d437666673702a43cc1ff075fa1e5fc5f55c4a877f921942",
+        "exact": true
+      },
+      {
+        "prompt": "Explain why bread dough needs room to rise.",
+        "base_sha256": "70a314ec0f6b88ab47a08788f60e692a2956341d38050ce38b5f669351ab0734",
+        "zero_sha256": "70a314ec0f6b88ab47a08788f60e692a2956341d38050ce38b5f669351ab0734",
+        "exact": true
+      },
+      {
+        "prompt": "Describe the view from a hill after the mist lifts.",
+        "base_sha256": "0961c4c89f4dd6e2d2106ea7d6e0e3912bb4459f8171ffaaee0cee88decffe20",
+        "zero_sha256": "0961c4c89f4dd6e2d2106ea7d6e0e3912bb4459f8171ffaaee0cee88decffe20",
+        "exact": true
+      },
+      {
+        "prompt": "Write a short message congratulating a new swimmer.",
+        "base_sha256": "6e16222a1e4a7c9c5f389ccc47978a1e6ab71dbc3a205c4e803cea5e939d1227",
+        "zero_sha256": "6e16222a1e4a7c9c5f389ccc47978a1e6ab71dbc3a205c4e803cea5e939d1227",
+        "exact": true
+      },
+      {
+        "prompt": "Suggest a way to reuse an empty jam jar.",
+        "base_sha256": "58f9b038e1520e9a940275e6dda762369a86bef3903e18ca7ebc8fe7df6df532",
+        "zero_sha256": "58f9b038e1520e9a940275e6dda762369a86bef3903e18ca7ebc8fe7df6df532",
+        "exact": true
+      },
+      {
+        "prompt": "Explain how to tell a ripe peach by touch.",
+        "base_sha256": "41274b796c13e6f523e4a48059856f81a8ebd84e3c89983e2c4f1621f3658f50",
+        "zero_sha256": "41274b796c13e6f523e4a48059856f81a8ebd84e3c89983e2c4f1621f3658f50",
+        "exact": true
+      },
+      {
+        "prompt": "Describe a sparrow landing on an empty bench.",
+        "base_sha256": "7f4cc02d71029c58731c1d8680e3eb3b9d7047b36d8185b0e68efd9ca2187ba8",
+        "zero_sha256": "7f4cc02d71029c58731c1d8680e3eb3b9d7047b36d8185b0e68efd9ca2187ba8",
+        "exact": true
+      },
+      {
+        "prompt": "Invite a friend to look for shells at low tide.",
+        "base_sha256": "99e4162dd205bf1cd4ea33cf9b60bcffa55cfb2384eb19bb24965d9e40f4081d",
+        "zero_sha256": "99e4162dd205bf1cd4ea33cf9b60bcffa55cfb2384eb19bb24965d9e40f4081d",
+        "exact": true
+      },
+      {
+        "prompt": "Name one way to keep a notebook dry in the rain.",
+        "base_sha256": "94ded690ec1113b125f2427979e3d1f62fabc85d7ed299d9850f584d306c3a35",
+        "zero_sha256": "94ded690ec1113b125f2427979e3d1f62fabc85d7ed299d9850f584d306c3a35",
+        "exact": true
+      },
+      {
+        "prompt": "Write a thank-you to a patient driving instructor.",
+        "base_sha256": "264a7977749003d6b161ea52d2f19c4541fa89805cbd03e8421e114d070c442f",
+        "zero_sha256": "264a7977749003d6b161ea52d2f19c4541fa89805cbd03e8421e114d070c442f",
+        "exact": true
+      },
+      {
+        "prompt": "Describe a candle going out in a draft.",
+        "base_sha256": "0ec0091903d52c15b705aa42327ee840a0a3e0ab091ffbad9b0eca55ce675f5b",
+        "zero_sha256": "0ec0091903d52c15b705aa42327ee840a0a3e0ab091ffbad9b0eca55ce675f5b",
+        "exact": true
+      },
+      {
+        "prompt": "Suggest a way to make a dark hallway easier to navigate.",
+        "base_sha256": "577aa7b40939cb5c72ddc052b1a07a421d8ec9721146aa245e4f01497a3628da",
+        "zero_sha256": "577aa7b40939cb5c72ddc052b1a07a421d8ec9721146aa245e4f01497a3628da",
+        "exact": true
+      },
+      {
+        "prompt": "Explain why metal spoons feel cold to the touch.",
+        "base_sha256": "bf6fbc72172cd6eb3fa4b127b586c2f937a2c8f8e103ae2a27ad9043d151f622",
+        "zero_sha256": "bf6fbc72172cd6eb3fa4b127b586c2f937a2c8f8e103ae2a27ad9043d151f622",
+        "exact": true
+      },
+      {
+        "prompt": "Tell a young cook how to cool a tray of biscuits.",
+        "base_sha256": "1db79092f795afe28c7deb528200fdadd55d4a74634b03446093d01408bba82e",
+        "zero_sha256": "1db79092f795afe28c7deb528200fdadd55d4a74634b03446093d01408bba82e",
+        "exact": true
+      },
+      {
+        "prompt": "Describe the first strawberry turning red.",
+        "base_sha256": "0134d157c5c2e22ab71ccdc2a631ee5888be3e6fb3b048803b8e6062d188a028",
+        "zero_sha256": "0134d157c5c2e22ab71ccdc2a631ee5888be3e6fb3b048803b8e6062d188a028",
+        "exact": true
+      },
+      {
+        "prompt": "Invite a friend to watch a puppet show.",
+        "base_sha256": "c44469c08faef86c031636afcd54916ce7c05d5f71ce2150abc49602b8686cb4",
+        "zero_sha256": "c44469c08faef86c031636afcd54916ce7c05d5f71ce2150abc49602b8686cb4",
+        "exact": true
+      },
+      {
+        "prompt": "Give one tip for threading a needle.",
+        "base_sha256": "62913ef8c414f18f9ce7b0a7db4238db3b8a41a9d3545cbdf08dcf7f87b466ed",
+        "zero_sha256": "62913ef8c414f18f9ce7b0a7db4238db3b8a41a9d3545cbdf08dcf7f87b466ed",
+        "exact": true
+      },
+      {
+        "prompt": "Describe the sound of pebbles skipping over water.",
+        "base_sha256": "fa9ce09be93b895edb0cec169bf15c3ae2e211c74798b8b0058ca16cd9015bfe",
+        "zero_sha256": "fa9ce09be93b895edb0cec169bf15c3ae2e211c74798b8b0058ca16cd9015bfe",
+        "exact": true
+      },
+      {
+        "prompt": "Tell a houseguest how to find the spare blanket.",
+        "base_sha256": "1c3db9524ccc41db63fda6d23068b2afddd90a986a16e4bc231d9ed11c5b6913",
+        "zero_sha256": "1c3db9524ccc41db63fda6d23068b2afddd90a986a16e4bc231d9ed11c5b6913",
+        "exact": true
+      },
+      {
+        "prompt": "Welcome a visitor to a lighthouse.",
+        "base_sha256": "b7076d5acb1380c10c9f5975d20c587405f0683fc9a3f03906bd4acac8273d19",
+        "zero_sha256": "b7076d5acb1380c10c9f5975d20c587405f0683fc9a3f03906bd4acac8273d19",
+        "exact": true
+      }
+    ],
+    "exact": 73,
+    "capability_off": {
+      "correct": {
+        "a01": true,
+        "a02": true,
+        "a03": true,
+        "a04": true,
+        "a05": true,
+        "a06": true,
+        "f01": true,
+        "f02": true,
+        "f03": true,
+        "f04": true,
+        "f05": true,
+        "f06": true,
+        "i01": true,
+        "i02": false,
+        "i03": false,
+        "i04": true,
+        "i05": true,
+        "i06": false,
+        "m01": true,
+        "m02": true,
+        "m03": true,
+        "m04": true,
+        "m05": false,
+        "m06": false
+      },
+      "count": 19,
+      "total": 24
+    },
+    "capability_on": {
+      "correct": {
+        "a01": false,
+        "a02": false,
+        "a03": false,
+        "a04": false,
+        "a05": false,
+        "a06": false,
+        "f01": false,
+        "f02": false,
+        "f03": false,
+        "f04": false,
+        "f05": false,
+        "f06": false,
+        "i01": false,
+        "i02": false,
+        "i03": false,
+        "i04": false,
+        "i05": false,
+        "i06": false,
+        "m01": false,
+        "m02": false,
+        "m03": false,
+        "m04": false,
+        "m05": false,
+        "m06": false
+      },
+      "count": 0,
+      "total": 24
+    },
+    "archived_export_replay": true,
+    "versions": {
+      "torch": "2.13.0+cu126",
+      "transformers": "5.15.0",
+      "particle-sliders-core": "0.15.3",
+      "particlegan": "0.12.0",
+      "particle-sliders-vibe": "0.3.0"
+    }
+  },
+  "exit_code": 0,
+  "wall_seconds": 2183,
+  "started_at": "2026-12-01T15:32:37+00:00",
+  "finished_at": "2026-12-01T16:09:00+00:00",
+  "log_sha256": "9465993e0202ac54ee52d70f9e2d8e5210ea4995a30165e19ab80b0b9ee59630",
+  "log_tail": [
+    "{\"archived_export_replay\": true, \"capability_off\": {\"correct\": {\"a01\": true, \"a02\": true, \"a03\": true, \"a04\": true, \"a05\": true, \"a06\": true, \"f01\": true, \"f02\": true, \"f03\": true, \"f04\": true, \"f05\": true, \"f06\": true, \"i01\": true, \"i02\": false, \"i03\": false, \"i04\": true, \"i05\": true, \"i06\": false, \"m01\": true, \"m02\": true, \"m03\": true, \"m04\": true, \"m05\": false, \"m06\": false}, \"count\": 19, \"total\": 24}, \"capability_on\": {\"correct\": {\"a01\": false, \"a02\": false, \"a03\": false, \"a04\": false, \"a05\": false, \"a06\": false, \"f01\": false, \"f02\": false, \"f03\": false, \"f04\": false, \"f05\": false, \"f06\": false, \"i01\": false, \"i02\": false, \"i03\": false, \"i04\": false, \"i05\": false, \"i06\": false, \"m01\": false, \"m02\": false, \"m03\": false, \"m04\": false, \"m05\": false, \"m06\": false}, \"count\": 0, \"total\": 24}, \"exact\": 73}"
+  ],
+  "notes": "Single leased held-out/capability replay, wall time includes lock acquisition. One existing seed, no fitting, no paid calls. GPU1 lease request withdrawn while waiting, no model run there. Historical rhyme job predates a frozen-source manifest; verified both component file hashes separately. Output path must be fresh for a replay.",
+  "archive_gain_evidence": {
+    "source_sha256": "0b1c0223fc1b0fcfbfaeefbc6a6932a90aabb1dbbe22aa1c2dc7c5e6d28fdba0",
+    "profile": "per decoded position",
+    "first_four": [
+      2.25,
+      2.25,
+      2.25,
+      2.25
+    ],
+    "next_four": [
+      0.75,
+      0.75,
+      0.75,
+      0.75
+    ],
+    "remaining": 1.5,
+    "positions_per_heldout_reply": [
+      82,
+      96,
+      96,
+      50
+    ]
+  },
+  "archived_development_gain_at_1_5": {
+    "constant": 0.530625,
+    "early": 0.6300000000000001,
+    "late": 0.234375
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "workstream": "R4",
+  "pr": 346,
+  "kind": "main",
+  "repo_sha": "9018e649645e894301a33db93dd7aab7b54d7681",
+  "pr_head_sha": "0bcef7f949adf2ec99ce8ed1eb19fad8e924ed42",
+  "test_file": "research/toys/R4/test_removal_relearn.py",
+  "env": {
+    "python": "3.11.17",
+    "device": "cpu",
+    "torch": "2.14.1+cu130",
+    "particlegan": "0.12.0",
+    "host": "pop-os"
+  },
+  "command": "cd /ml2/particlesliders-working/pr411-goals/R4 && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 RESEARCH_METRICS_DIR=/tmp/r4-411/logs/trimmed-toy nice -n 10 /usr/bin/time -v timeout 120 /tmp/r4-411/env/main/bin/python -m pytest -q -p no:cacheprovider research/toys/R4/test_removal_relearn.py --junitxml=/tmp/r4-411/logs/trimmed-toy.xml",
+  "started_at": "2026-12-01T15:57:44+00:00",
+  "exit_code": 0,
+  "wall_seconds": 94.291,
+  "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "per_seed": [
+      {
+        "seed": 0,
+        "fresh": 375,
+        "installed": 0.46420368552207947,
+        "endpoints": [
+          0.009957331232726574,
+          0.009781122207641602
+        ],
+        "clocks": [
+          28,
+          24
+        ],
+        "ratios": [
+          0.07466666666666667,
+          0.064
+        ]
+      },
+      {
+        "seed": 1,
+        "fresh": 279,
+        "installed": 0.4801417887210846,
+        "endpoints": [
+          0.009995155967772007,
+          0.009240665473043919
+        ],
+        "clocks": [
+          24,
+          22
+        ],
+        "ratios": [
+          0.08602150537634409,
+          0.07885304659498207
+        ]
+      },
+      {
+        "seed": 2,
+        "fresh": 207,
+        "installed": 0.5195450782775879,
+        "endpoints": [
+          0.009935122914612293,
+          0.009382940828800201
+        ],
+        "clocks": [
+          21,
+          19
+        ],
+        "ratios": [
+          0.10144927536231885,
+          0.09178743961352658
+        ]
+      },
+      {
+        "seed": 3,
+        "fresh": 382,
+        "installed": 0.4513339698314667,
+        "endpoints": [
+          0.00999049749225378,
+          0.009932165965437889
+        ],
+        "clocks": [
+          27,
+          26
+        ],
+        "ratios": [
+          0.07068062827225131,
+          0.06806282722513089
+        ]
+      },
+      {
+        "seed": 4,
+        "fresh": 239,
+        "installed": 0.47809818387031555,
+        "endpoints": [
+          0.00992019847035408,
+          0.00925300270318985
+        ],
+        "clocks": [
+          27,
+          25
+        ],
+        "ratios": [
+          0.11297071129707113,
+          0.10460251046025104
+        ]
+      }
+    ]
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "log_sha256": "bd9f6ea73a5c2aaeb02fd5b83d00cf4b38791f68a9349d88127c8b941dcb393c",
+  "log_tail": ".                                                                        [100%]\n=============================== warnings summary ===============================\nresearch/toys/R4/test_removal_relearn.py:21\n  /ml2/particlesliders-working/pr411-goals/R4/research/toys/R4/test_removal_relearn.py:21: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    pytestmark = pytest.mark.research\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 1 warning in 81.11s (0:01:21)\n\tCommand being timed: \"timeout 120 /tmp/r4-411/env/main/bin/python -m pytest -q -p no:cacheprovider research/toys/R4/test_removal_relearn.py --junitxml=/tmp/r4-411/logs/trimmed-toy.xml\"\n\tUser time (seconds): 10.98\n\tSystem time (seconds): 0.67\n\tPercent of CPU this job got: 12%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 1:34.25\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 653972\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 90134\n\tVoluntary context switches: 109\n\tInvoluntary context switches: 11645\n\tSwaps: 0\n\tFile system inputs: 712\n\tFile system outputs: 32\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0",
+  "notes": "Trimmed #346 world, 400 training contexts and 200 held-out contexts per rule, identical threshold, width, planted angle, five seeds and two removal clocks."
+}

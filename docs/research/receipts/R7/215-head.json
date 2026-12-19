@@ -1,0 +1,55 @@
+{
+  "body_particlegan": "0.10.1",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=215 timeout 1800 /tmp/pr411-r7/env-head/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_abstention_direction_leakage.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/215-head.xml",
+  "env": {
+    "core": "0.14.2",
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particlegan": "0.10.1",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "executed_source_sha256": "6c4055d27392490926c4572763f116c6e112d79d6d2ff257a60ca24c87a11d8d",
+  "executor": {
+    "cwd": "head",
+    "mode": "fresh child per call; standalone equivalent in command",
+    "script": "docs/research/receipts/R7/fork_pytest.py"
+  },
+  "exit_code": 0,
+  "head_pin": "0.9.5",
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "kind": "head",
+  "log_sha256": "61de871dd9a926f5f5eef853b42833ce4d70878416e1983b4211acc4a6bb75a9",
+  "log_tail": "R7_METRIC {\"leakage\": 0.8036802706836932, \"seed\": 0, \"shared_fraction\": 0.8}\nR7_METRIC {\"leakage\": 0.7791438360003691, \"seed\": 1, \"shared_fraction\": 0.8}\nR7_METRIC {\"leakage\": 0.7814990779356676, \"seed\": 2, \"shared_fraction\": 0.8}\n.\n1 passed in 0.06s",
+  "metrics": {
+    "leakage": [
+      0.8036802706836932,
+      0.7791438360003691,
+      0.7814990779356676
+    ],
+    "shared_fraction": [
+      0.8,
+      0.8,
+      0.8
+    ]
+  },
+  "pr": 215,
+  "pr_head_sha": "f25ea3ffedd9c96397120e7e922ef45f2c0b38aa",
+  "repo_sha": "f25ea3ffedd9c96397120e7e922ef45f2c0b38aa",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "source_sha256": "6c4055d27392490926c4572763f116c6e112d79d6d2ff257a60ca24c87a11d8d",
+  "started_at": "2026-12-01T15:35:43+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_abstention_direction_leakage.py",
+  "wall_seconds": 2.926,
+  "workstream": "R7"
+}

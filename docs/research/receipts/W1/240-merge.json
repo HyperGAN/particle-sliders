@@ -1,0 +1,46 @@
+{
+  "workstream": "W1",
+  "pr": 240,
+  "kind": "main",
+  "command": "env -u PYTHONPATH CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1200 /tmp/pr411-w1/env-240/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --junitxml=/tmp/pr411-w1/240-merge.xml packages/particle-sliders-core/tests/test_routed_distillation_export.py",
+  "repo_sha": "70faaae28409de4f1a64fa06753b7e8ee29c3546",
+  "pr_head_sha": "a3d386a549c592da5607ee9e12ac3c10b6bee82e",
+  "test_file": "packages/particle-sliders-core/tests/test_routed_distillation_export.py",
+  "env": {
+    "python": "3.11.17",
+    "host": "pop-os",
+    "device": "cpu",
+    "core_file": "/tmp/pr411-w1/candidate-240/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+    "venv": "/tmp/pr411-w1/env-240",
+    "torch": "2.14.1+cu130",
+    "pytest": "9.1.1",
+    "particlegan": "0.12.0",
+    "peft": "0.17.1",
+    "setuptools": "84.2.1",
+    "particle-slider-merging": "0.2.0"
+  },
+  "seeds": [
+    11
+  ],
+  "exit_code": 0,
+  "wall_seconds": 30.757,
+  "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "failed_nodeids": []
+  },
+  "log_sha256": "ffde81d8a63cc5a0a17a951f5a4c95d69167815d99b8f0284917605abd6f400c",
+  "log_tail": ".                                                                        [100%]\n1 passed in 21.51s",
+  "started_at": "2026-12-01T15:29:48Z",
+  "shipped_imports": [
+    "from particle_sliders import fit_routed_down",
+    "from particle_sliders.native_lora import LoRANetwork",
+    "from particle_sliders.routed_projection import TinyParticleProjection",
+    "from particle_sliders.weight_policy import require_raw_checkpoint"
+  ],
+  "seed_scope": "Explicit seeds in the regression fixture."
+}

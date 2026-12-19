@@ -1,0 +1,29 @@
+{
+  "workstream": "W0",
+  "pr": 335,
+  "kind": "retained",
+  "command": "gh api repos/HyperGAN/particle-sliders/pulls/335 --jq '[.state,.merged,.closed_at,.head.sha] | @tsv' &&\ngh api repos/HyperGAN/particle-sliders/git/ref/heads/anima/pg012-engine --jq .object.sha &&\ngh api repos/HyperGAN/particle-sliders/issues/comments/7315909800 --jq .html_url",
+  "repo_sha": "d43be514e46c823f3723cc4bdf831b0ab8bbbe22",
+  "pr_head_sha": "cc642acb55c3db5826222fd494539fe1944a4fa0",
+  "test_file": null,
+  "env": {
+    "host": "pop-os",
+    "gh": "gh version 2.43.1 (2024-01-31)",
+    "device": "cpu"
+  },
+  "seeds": [],
+  "exit_code": 0,
+  "wall_seconds": 5.42,
+  "junit": null,
+  "metrics": {
+    "state": "closed",
+    "merged": false,
+    "closed_at": "2026-12-01T15:26:24Z",
+    "branch": "anima/pg012-engine",
+    "retained_ref_sha": "cc642acb55c3db5826222fd494539fe1944a4fa0",
+    "decision_comment": "https://github.com/HyperGAN/particle-sliders/pull/335#issuecomment-7315909800"
+  },
+  "log_sha256": "3e2e3829784aae5cd4b48a3308fb2830ce74b922135a609551a1d9124d7898f5",
+  "log_tail": "closed\tfalse\t2026-12-01T15:26:24Z\tcc642acb55c3db5826222fd494539fe1944a4fa0\ncc642acb55c3db5826222fd494539fe1944a4fa0\nhttps://github.com/HyperGAN/particle-sliders/pull/335#issuecomment-7315909800",
+  "started_at": "2026-12-01T15:29:28Z"
+}

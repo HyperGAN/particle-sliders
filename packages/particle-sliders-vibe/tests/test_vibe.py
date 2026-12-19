@@ -188,6 +188,18 @@ def legacy_call(directory, kind, inputs, status, **fields):
     return key
 
 
+@pytest.mark.parametrize("legacy", [False, True])
+def test_music_receipt_upgrade_keeps_existing_curation_request_scope(tmp_path, legacy):
+    from particle_sliders_vibe import SCOPED_ENGINE_SHA256, _request_scope
+    p = Product()
+    previous = dict(legacy_collection(tmp_path, p), engine_sha256=SCOPED_ENGINE_SHA256)
+    if not legacy:
+        write_json(tmp_path / "collection.json", dict(identity=previous, rounds=[], selected=[]))
+    original = _request_scope(tmp_path, previous)
+    collect(p, vibe="boss", directory=tmp_path, pool_size=1, replace=1, best_of=1)
+    assert read_json(tmp_path / "request-scope.json") == original
+
+
 def test_legacy_pending_uses_original_id_and_reuses_paid_work(tmp_path):
     p = Product()
     identity = legacy_collection(tmp_path, p)

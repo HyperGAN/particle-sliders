@@ -1,0 +1,57 @@
+{
+  "workstream": "W1",
+  "pr": null,
+  "kind": "main",
+  "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/same-deps-review-ledger/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1 nice -n 10 /tmp/pr411-w1/same-deps-review-ledger/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --basetemp=/tmp/pr411-w1/ledger-suite-review-tmp --junitxml=/tmp/pr411-w1/ledger-suite-review.xml packages/particle-sliders-core/tests",
+  "repo_sha": "394a23b9311a39b761f4838765fd7216203b26fb",
+  "pr_head_sha": null,
+  "test_file": "packages/particle-sliders-core/tests",
+  "env": {
+    "python": "3.11.17",
+    "host": "pop-os",
+    "device": "cpu",
+    "core_file": "/tmp/pr411-w1/review-ledger/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+    "venv": "/tmp/pr411-w1/same-deps-review-ledger",
+    "torch": "2.14.1+cu130",
+    "pytest": "9.1.1",
+    "particlegan": "0.12.0",
+    "peft": "0.3.0.dev0",
+    "setuptools": "84.2.1",
+    "particle-slider-merging": "0.2.0"
+  },
+  "seeds": [],
+  "exit_code": 1,
+  "wall_seconds": 414.679,
+  "junit": {
+    "tests": 1048,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 61
+  },
+  "metrics": {
+    "failed_nodeids": [
+      "packages/particle-sliders-core/tests/execution/test_dispatch.py::test_sigterm_records_cancelled_receipt_and_reaps_worker[True]"
+    ]
+  },
+  "log_sha256": "52f2b765f05ef2c3b43c41ec3f914c21930d58a07a1d8f71c39106741d3ca261",
+  "log_tail": "..............................................F...................ssss.. [  6%]\n.......s................................................................ [ 13%]\n........................s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.s.ss.ss.ss.ss.ss [ 20%]\n.ss.ss.ss.ss.ss......................................................... [ 27%]\n........................................................................ [ 34%]\n........................................................................ [ 41%]\n........................................................................ [ 48%]\n........................................................................ [ 55%]\n........................................................................ [ 61%]\n........................................................................ [ 68%]\n....................ssssssssssssssss.s.................................. [ 75%]\n........................................................................ [ 82%]\n........................................................................ [ 89%]\n........................................................................ [ 96%]\n......................................s                                  [100%]\n=================================== FAILURES ===================================\n________ test_sigterm_records_cancelled_receipt_and_reaps_worker[True] _________\npackages/particle-sliders-core/tests/execution/test_dispatch.py:401: in test_sigterm_records_cancelled_receipt_and_reaps_worker\n    worker_pid = int((tmp_path/'worker.pid').read_text())\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   ValueError: invalid literal for int() with base 10: ''\n=========================== short test summary info ============================\nFAILED packages/particle-sliders-core/tests/execution/test_dispatch.py::test_sigterm_records_cancelled_receipt_and_reaps_worker[True]\n1 failed, 986 passed, 61 skipped in 410.01s (0:06:50)",
+  "started_at": "2026-12-01T16:49:30Z",
+  "comparison": "Fresh strict-editable core from this checkout. Same shared Conda packages and private pip/setuptools/backports, ParticleGAN and merge dependency as parent baseline. Optional real PEFT coverage is recorded separately.",
+  "status_changes": [
+    {
+      "classname": "tests.execution.test_dispatch",
+      "test": "test_sigterm_records_cancelled_receipt_and_reaps_worker[True]",
+      "reference": "passed",
+      "observed": "failure"
+    }
+  ],
+  "baseline_case_count": 1048,
+  "junit_sha256": "f874111a847f53aa2ab57c2ad63c3a0a42f5cf8d03a39a5887ea026a2d4884a5",
+  "retry_policy": "Preserve the first failure, then retry the unmodified full suite under the shared CPU lock on the same commit. Original test deadlines and dependencies are unchanged.",
+  "observed_failure": {
+    "nodeid": "packages/particle-sliders-core/tests/execution/test_dispatch.py::test_sigterm_records_cancelled_receipt_and_reaps_worker[True]",
+    "assertion": "packages/particle-sliders-core/tests/execution/test_dispatch.py:401: in test_sigterm_records_cancelled_receipt_and_reaps_worker\n    worker_pid = int((tmp_path/'worker.pid').read_text())\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   ValueError: invalid literal for int() with base 10: ''",
+    "explanation": "The unchanged fixture checks that the PID file exists and then reads its contents. Its first read saw an empty string. The child writes its PID with Path.write_text. Creation can be observed before the write completes.",
+    "core_file_unchanged_from_reference": true
+  }
+}

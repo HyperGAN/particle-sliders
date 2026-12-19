@@ -1,0 +1,38 @@
+{
+  "workstream": "A2",
+  "pr": null,
+  "pr_head_sha": null,
+  "test_file": "tests/test_ltx25_modern_gan.py, tests/test_ltx25_modern_packaging.py",
+  "kind": "retained",
+  "command": "CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 nice -n 10 $HOME/runs/A2/software-env/bin/python -m pytest -q tests/test_ltx25_modern_gan.py tests/test_ltx25_modern_packaging.py -k 'not actual_prior_umbrella_packets' -p no:cacheprovider --junitxml=$HOME/runs/A2/preview-ok.xml",
+  "repo_sha": "c56e046e7a5b3f7b604a39b90883e97bddd0002c",
+  "product_repo": "HyperGAN/ltx25-particle-sliders",
+  "product_commit": "4afeef0573e68655cb50f12df6b1834ea120ee21",
+  "core_commit": "ec1161f5d74481be3540cb0dfa63d0e8f8b54e90",
+  "particlegan": "0.11.1",
+  "started_at": "2026-12-01T15:30:08.368112+00:00",
+  "wall_seconds": 155.429,
+  "env": {
+    "python": "3.11.17",
+    "device": "cpu",
+    "torch": "2.9.1+cpu",
+    "core": "0.15.2",
+    "pytest": "9.1.1",
+    "host": "pop-os"
+  },
+  "junit": {
+    "tests": 35,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "seeds": [],
+  "metrics": {},
+  "exit_code": 0,
+  "log_sha256": "7279c7f14376e9495ff443d0dc243ace15c820b1197a3d0c87576be7f7f14104",
+  "log_tail": [
+    "...................................                                      [100%]",
+    "35 passed, 1 deselected in 155.43s (0:02:35)"
+  ],
+  "notes": "Runtime is JUnit suite duration. Research paths have no effect on native or preview packages. Pass run excludes the optional historic-packet test; its input is absent. Earlier packaging failure traces were retained; vendored backports before Conda in private env repaired the build backend."
+}

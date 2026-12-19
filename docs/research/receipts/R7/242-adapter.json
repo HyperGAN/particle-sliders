@@ -1,0 +1,131 @@
+{
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1 RESEARCH_METRICS_DIR=/tmp/pr411-r7/metrics-242-adapter-first PATH=/ml2/particlesliders-working/pr411-goals/baseline/env/bin:\"$PATH\" /ml2/particlesliders-working/pr411-goals/baseline/env/bin/python -m pytest -q -s -p no:cacheprovider research/toys/R7/test_adapter_displacement.py --junitxml=/tmp/pr411-r7/242-adapter-first.xml",
+  "env": {
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particle-sliders-core": "0.15.5",
+    "particlegan": "0.12.0",
+    "pytest": "9.1.1",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "exit_code": 0,
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "kind": "main",
+  "log_sha256": "3b37f7b00a3fd15c7b7ad87d88f13f12b34693e74737da9c0842150c9e31c162",
+  "log_tail": "    ],\n    \"scales\": [\n      0.125,\n      0.25,\n      1.0,\n      2.0\n    ],\n    \"seed\": 3,\n    \"sum_error\": 0.018812311813235283,\n    \"wrong_cosine\": -0.0029866229742765427,\n    \"zero_norm\": 0.0\n  },\n  {\n    \"error\": [\n      0.009846016764640808,\n      0.021866459399461746,\n      0.15045754611492157,\n      0.3946102261543274\n    ],\n    \"scales\": [\n      0.125,\n      0.25,\n      1.0,\n      2.0\n    ],\n    \"seed\": 4,\n    \"sum_error\": 0.029725180938839912,\n    \"wrong_cosine\": 0.050389744341373444,\n    \"zero_norm\": 0.0\n  }\n]\n\n.\n=============================== warnings summary ===============================\nresearch/toys/R7/test_adapter_displacement.py:10\n  /tmp/pr411-r7/toy-check/research/toys/R7/test_adapter_displacement.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    pytestmark = pytest.mark.research\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 1 warning in 0.22s",
+  "metrics": {
+    "R7-242": [
+      {
+        "error": [
+          0.009207407012581825,
+          0.020358985289931297,
+          0.13292349874973297,
+          0.3642042279243469
+        ],
+        "scales": [
+          0.125,
+          0.25,
+          1.0,
+          2.0
+        ],
+        "seed": 0,
+        "sum_error": 0.02883661352097988,
+        "wrong_cosine": 0.07599332928657532,
+        "zero_norm": 0.0
+      },
+      {
+        "error": [
+          0.006849996279925108,
+          0.01484652515500784,
+          0.09577726572751999,
+          0.2725752890110016
+        ],
+        "scales": [
+          0.125,
+          0.25,
+          1.0,
+          2.0
+        ],
+        "seed": 1,
+        "sum_error": 0.027388105168938637,
+        "wrong_cosine": 0.034921836107969284,
+        "zero_norm": 0.0
+      },
+      {
+        "error": [
+          0.009981818497180939,
+          0.0224433783441782,
+          0.1487632691860199,
+          0.39100587368011475
+        ],
+        "scales": [
+          0.125,
+          0.25,
+          1.0,
+          2.0
+        ],
+        "seed": 2,
+        "sum_error": 0.026514975354075432,
+        "wrong_cosine": -0.11327087134122849,
+        "zero_norm": 0.0
+      },
+      {
+        "error": [
+          0.0074358913116157055,
+          0.014948495663702488,
+          0.09786240011453629,
+          0.2948071360588074
+        ],
+        "scales": [
+          0.125,
+          0.25,
+          1.0,
+          2.0
+        ],
+        "seed": 3,
+        "sum_error": 0.018812311813235283,
+        "wrong_cosine": -0.0029866229742765427,
+        "zero_norm": 0.0
+      },
+      {
+        "error": [
+          0.009846016764640808,
+          0.021866459399461746,
+          0.15045754611492157,
+          0.3946102261543274
+        ],
+        "scales": [
+          0.125,
+          0.25,
+          1.0,
+          2.0
+        ],
+        "seed": 4,
+        "sum_error": 0.029725180938839912,
+        "wrong_cosine": 0.050389744341373444,
+        "zero_norm": 0.0
+      }
+    ]
+  },
+  "pr": 242,
+  "pr_head_sha": "74b601d524350e930725113ec4d802dc322dbe75",
+  "repo_sha": "f327d169e558c561771c6f5111738f763f9b4a68",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "started_at": "2026-12-01T15:30:04+00:00",
+  "test_file": "research/toys/R7/test_adapter_displacement.py",
+  "wall_seconds": 14.41,
+  "workstream": "R7"
+}

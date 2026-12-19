@@ -1,0 +1,102 @@
+{
+  "check": "05.6 default core suite comparison",
+  "scientific_main": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "raw_reference": {
+    "junit": {
+      "tests": 1048,
+      "skipped": 61,
+      "failures": 0,
+      "errors": 0
+    },
+    "passed": 987,
+    "duration_seconds": 327.108,
+    "started_at": "2026-12-01T15:20:07.895091+00:00",
+    "xml_sha256": "32cf8581f68b2b17765c91d4ea9a8c5e2e6f8ab72e54a30a3bbe91a1afb1ca94",
+    "log_sha256": "2c7d069d6ba6933eba3a4875179a9b88bad302bb8036e3304926adb619a3c7b5",
+    "result_set_sha256": "e693a81f5526207c6c730e50b152baf1123b14e472f37d4eaa798e77c194d937",
+    "failures": []
+  },
+  "first_w2_full": {
+    "junit": {
+      "tests": 1048,
+      "skipped": 61,
+      "failures": 2,
+      "errors": 0
+    },
+    "passed": 985,
+    "duration_seconds": 1866.074,
+    "started_at": "2026-12-01T15:27:12.075716+00:00",
+    "xml_sha256": "abc78dd88e5c15decf61536d95556f228d7c502cea65e82152495964ffd6cf9a",
+    "log_sha256": "ca913ff4f576064202ce645e34fee022829c023507ae0ab050b59c19ad1a44d1",
+    "result_set_sha256": "7207e53a4c28f1fb33ffcea1d37b0c1a130b29eaf896c3b650ab52860a35f9b4",
+    "failures": [
+      {
+        "case": [
+          "tests.test_compact_inference",
+          "test_fresh_installed_plugin_without_training_data"
+        ],
+        "type": null,
+        "seconds": 31.724
+      },
+      {
+        "case": [
+          "tests.test_response_lifecycle",
+          "test_response_native_only_fresh_process_without_training_data"
+        ],
+        "type": null,
+        "seconds": 31.37
+      }
+    ]
+  },
+  "targeted_retry": {
+    "junit": {
+      "tests": 2,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "passed": 2,
+    "duration_seconds": 73.151,
+    "started_at": "2026-12-01T15:59:14.799073+00:00",
+    "xml_sha256": "c6aadbac58c3aab6cd67ad0a9e8bd2bcd945800ff798a49f36bfd6f4c453dd84",
+    "log_sha256": "baf5c38e3d94cff882bf2b60e29ce5a073276e7015137820d2b1d75a4c6ed0d4",
+    "result_set_sha256": "f05332feef124141c0eb4067c625c9285fb6eba96b6a99835ffc743fb9baaab9",
+    "failures": []
+  },
+  "first_w2_head": "0adb65879fd03a6055e6289121edd2828f04394b",
+  "targeted_retry_head": "6fcb0c687c9af5c8711a4c532a50e3d798242d24",
+  "suite_command": "python -m pytest -q packages/particle-sliders-core/tests -p no:cacheprovider -rfE --junitxml=<xml>",
+  "targeted_command": "python -m pytest -q packages/particle-sliders-core/tests/test_compact_inference.py::test_fresh_installed_plugin_without_training_data packages/particle-sliders-core/tests/test_response_lifecycle.py::test_response_native_only_fresh_process_without_training_data -p no:cacheprovider -rfE --junitxml=<xml>",
+  "environment": "Shared reference wheels in the same CPU-only Python 3.11.17 environment; env/bin on PATH, nice 10, OMP/MKL/OpenBLAS/NUMEXPR/VECLIB/BLIS thread caps all 1. The targeted retry pinned one CPU.",
+  "first_w2_notes": "Both failing child processes hit the source tests\u2019 fixed 30-second timeouts under CPU contention. The same two unchanged tests passed separately. The other 1046 case names/statuses match the clean-main baseline.",
+  "wheels": [
+    "d56f24f1f1e1bf46b1fc2ef247afe63df377a77942ac5c0d1131199f32db2832  /ml2/particlesliders-working/pr411-goals/baseline/wheels/particle_slider_merging-0.2.0-py3-none-any.whl",
+    "ec9f01110c98b0cb1b4dbce42b459ffad27990ac380bf57825dab518d7748aee  /ml2/particlesliders-working/pr411-goals/baseline/wheels/particle_sliders_core-0.15.5-py3-none-any.whl",
+    "8ae6ea792d61f7d3e0a6d19b90cd403b50b7eba54d6c5bac48e09324eeac418d  anima-pg012-adult-sliders-20261125/particlegan-0.12.0-py3-none-any.whl"
+  ],
+  "outcome_hash": "SHA-256 of UTF-8 compact JSON of sorted [classname,name,outcome] lists.",
+  "qualified_w2_full": {
+    "junit": {
+      "tests": 1048,
+      "skipped": 61,
+      "failures": 0,
+      "errors": 0
+    },
+    "passed": 987,
+    "duration_seconds": 689.07,
+    "started_at": "2026-12-01T16:01:10.221405+00:00",
+    "xml_sha256": "df00a593138f9327c9a6c56cc60acb7f91fb9b776dde9eae099168317a96b098",
+    "log_sha256": "7ad7baff67a4b97bf729b3aa018b13e061f749aea6ac58719da6ccb7cbb2c45a",
+    "result_set_sha256": "e693a81f5526207c6c730e50b152baf1123b14e472f37d4eaa798e77c194d937",
+    "failures": []
+  },
+  "qualified_head": "24565f1d1e6d118d6cc39b93d38cb2838a5a4091",
+  "qualified_exit": 0,
+  "exact_same_case_outcomes": true,
+  "qualified_settings": "Shared suite retry flock, private basetemp, CPU 6, unchanged tests and timeouts.",
+  "qualified_command": "nice -n 10 taskset -c \"$cpu\" \"$b/env/bin/python\" -m pytest -q packages/particle-sliders-core/tests -p no:cacheprovider -rfE --basetemp=/tmp/pr411-W2/qualified-basetemp --junitxml=/tmp/pr411-W2/qualified.xml >/tmp/pr411-W2/qualified.log 2>&1",
+  "qualified_executed_at": "2026-12-01T16:00:57Z",
+  "qualified_finished_at": "2026-12-01T16:12:47Z",
+  "packages_tree": "38fdfb8ba2a38c11f89b160dfa873150598804e6",
+  "notes": "The final branch run and both main reference comparisons share all 1048 case names and outcomes. The first, incomplete workspace-specific Python 3.12 baseline attempt was discarded in favor of the shared exact Python 3.11 reference."
+}

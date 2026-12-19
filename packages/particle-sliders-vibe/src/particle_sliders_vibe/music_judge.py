@@ -15,7 +15,7 @@ from shutil import which
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from . import ProviderRejected, digest, read_json, write_json
+from . import ProposalLimit, ProviderRejected, digest, read_json, write_json
 
 API = "https://api.nano-gpt.com/api/v1"
 WRITER = "google/gemini-flash-latest"
@@ -24,6 +24,11 @@ RATE = 16000
 CHANNELS = 2
 DEFAULT_SECONDS = 12
 MAX_SECONDS = 30
+LEGACY_AUDIO_RUBRIC = "ordered-audio-json-v1"
+MUSIC_ONLY_RUBRIC = "ordered-audio-json-v2"
+# Bound the total number of distinct, potentially billed answers for one input,
+# even across restarts. The host can also stop earlier on time or spend.
+MAX_JSON_PROPOSALS = 12
 
 EFFECT = (
     "Score from 0 to 4. 0 means absent or opposite to the requested effect. "
@@ -44,10 +49,18 @@ def nano_request(route, payload, request_id):
     request.add_unredirected_header("Authorization", "Bearer " + key)
     try:
         with urlopen(request, timeout=120) as response:
-            return json.load(response)
+            body = json.load(response)
+        if isinstance(body, dict) and body.get("error"):
+            # An unknown error envelope is not a replaceable completion.
+            raise ProviderRejected("NanoGPT " + route, 200)
+        return body
     except HTTPError as exc:
         exc.close()
         raise ProviderRejected("NanoGPT " + route, exc.code) from exc
+
+
+class InvalidMusicCompletion(ValueError):
+    """A confirmed reply whose completion could not be decoded."""
 
 
 def completion_json(body):
@@ -63,10 +76,75 @@ def completion_json(body):
         AttributeError,
         json.JSONDecodeError,
     ) as exc:
-        raise ValueError("The audio provider did not return a JSON completion") from exc
+        raise InvalidMusicCompletion("The audio provider did not return a JSON completion") from exc
     if not isinstance(result, dict):
         raise TypeError("The audio provider did not return an object")
     return result
+
+
+def proposal_delay(attempt):
+    """Seconds to wait before a new paid proposal, starting at replacement 1."""
+    return min(5 * 2 ** (attempt - 1), 300)
+
+
+def proposal_path(root, kind, inputs, attempt):
+    row = dict(inputs, proposal_attempt=attempt) if attempt else inputs
+    return root / "calls" / (digest({"kind": kind, "inputs": row}) + ".json")
+
+
+def verify_proposal(record, kind, key, scope):
+    expected_id = key if scope is None else digest({"scope": scope, "call": key})
+    identity = {"kind": record.get("kind"), "inputs": record.get("inputs")}
+    if identity["kind"] != kind or digest(identity) != key or record.get("request_id") != expected_id:
+        raise ValueError("Unverified music proposal receipt")
+
+
+def _malformed_completion(result, validate):
+    # Recheck the answer itself. Saved receipts can predate the typed error.
+    try:
+        validate(result)
+    except InvalidMusicCompletion:
+        return True
+    except (TypeError, ValueError):
+        pass
+    return False
+
+
+def music_proposal(root, call, kind, inputs, send, validate, *, limit, recover=None):
+    """Replace malformed completions without resetting the paid request sequence."""
+    for attempt in range(MAX_JSON_PROPOSALS):
+        try:
+            # Open one slot at a time, including on resume. The receipt ledger
+            # rejects refusals and unresolved sends before issuing a new ID.
+            return call(kind, inputs, send, validate=validate, proposal_limit=attempt + 1)
+        except (ProposalLimit, ValueError, TypeError):
+            # The journal is authoritative on both initial dispatch and resume.
+            # A callback or storage error without a confirmed bad answer is final.
+            path = proposal_path(root, kind, inputs, attempt)
+            if not path.is_file():
+                raise
+            record = read_json(path)
+            if (record.get("status") != "failed" or record.get("invalid_proposal") is not True
+                    or "result" not in record):
+                raise
+            scope_path = root / "request-scope.json"
+            scope = read_json(scope_path) if scope_path.exists() else None
+            verify_proposal(record, kind, path.stem, scope)
+            if attempt + 1 < limit:
+                continue
+            if (recover and attempt + 1 == limit
+                    and not proposal_path(root, kind, inputs, limit).exists()):
+                try:
+                    return recover()
+                except ProposalLimit:
+                    pass
+            if not _malformed_completion(record["result"], validate):
+                raise  # Retain the original limits for schema errors.
+    role = "song writer" if kind == "write" else "audio judge"
+    raise ProposalLimit(
+        f"The {role} still returned invalid JSON after {MAX_JSON_PROPOSALS} attempts. "
+        "Saved work is preserved."
+    )
 
 
 def wav_bytes(pcm):
@@ -131,14 +209,17 @@ def numeric_answers(body, questions):
 
 
 class MusicJudge:
-    def __init__(self, root, vibe, model, call, request=nano_request):
+    def __init__(self, root, vibe, model, call, request=nano_request, *, audio_rubric=LEGACY_AUDIO_RUBRIC):
+        if audio_rubric not in (LEGACY_AUDIO_RUBRIC, MUSIC_ONLY_RUBRIC):
+            raise ValueError("Unknown music listening rubric")
         self.root, self.vibe, self.model = Path(root), vibe, model
         self.call, self.request = call, request
+        self.audio_rubric = audio_rubric
 
     def measure(self, recordings, state, questions, sources):
         binding = {
             "model": self.model,
-            "protocol": "ordered-audio-json-v1",
+            "protocol": self.audio_rubric,
             "wav_sha256": [hashlib.sha256(wav).hexdigest() for wav in recordings],
             "state": state,
             "questions": questions,
@@ -184,6 +265,7 @@ class MusicJudge:
             response = receipt["body"]
             if (
                 receipt["sha256"] != digest(response)
+                or not isinstance(response, dict)
                 or not isinstance(response.get("model"), str)
                 or not response["model"]
             ):
@@ -192,13 +274,9 @@ class MusicJudge:
                 )
             numeric_answers(response, questions)
 
-        for attempt in range(2):
-            try:
-                receipt = self.call("listen", binding, decide, validate=validate)
-                break
-            except (ValueError, TypeError):
-                if attempt:
-                    raise
+        receipt = music_proposal(
+            self.root, self.call, "listen", binding, decide, validate, limit=2
+        )
         response = receipt["body"]
         model_path = self.root / "judge-model.json"
         identity = {"requested": self.model, "returned": response["model"]}
@@ -243,6 +321,11 @@ class MusicJudge:
             f"Reference words provided to the generator:\n{lyrics}\n"
             "A short excerpt may end within a line. Judge the sound you hear."
         )
+        if self.audio_rubric == MUSIC_ONLY_RUBRIC:
+            state += (
+                " Score any differences in the words separately. Ignore those differences "
+                "when judging the musical effect and audible defects."
+            )
         return self.measure(
             [wav_bytes(pcm)],
             state,
@@ -275,8 +358,23 @@ class MusicJudge:
     def pair(self, neutral, positive, off, on, lyrics):
         state = (
             f"Listen to both recordings in their given order. Compare them for the requested musical "
-            f"effect: {self.vibe}\nReference words used in both generations:\n{lyrics}"
+            f"effect: {self.vibe}"
         )
+        if self.audio_rubric == MUSIC_ONLY_RUBRIC:
+            state += "\nIgnore the lyrics and any differences in the words for both scores."
+            context = (
+                "Do the recordings still sound like two versions of the same musical idea? "
+                "Listen for continuity in the music. The requested effect can change genre, "
+                "arrangement, tempo or voice. Brief instrumental introductions are fine."
+            )
+        else:
+            state += f"\nReference words used in both generations:\n{lyrics}"
+            context = (
+                "Are the performances consistent with the same lyrical brief? "
+                "The requested effect can change genre, arrangements, tempo or voice. "
+                "Only mark down a clear change to unrelated words or an obvious unintended change "
+                "to the musical subject. Brief instrumental introductions can still be consistent."
+            )
         return self.measure(
             [wav_bytes(off), wav_bytes(on)],
             state,
@@ -285,15 +383,7 @@ class MusicJudge:
                     1,
                     "Likelihood that the requested effect is audibly stronger in Recording 2.",
                 ),
-                "keeps_context": (
-                    1,
-                    (
-                        "Are the performances consistent with the same lyrical brief? "
-                        "The requested effect can change genre, arrangements, tempo or voice. "
-                        "Only mark down a clear change to unrelated words or an obvious unintended change "
-                        "to the musical subject. Brief instrumental introductions can still be consistent."
-                    ),
-                ),
+                "keeps_context": (1, context),
             },
             [neutral["sha256"], positive["sha256"]],
         )

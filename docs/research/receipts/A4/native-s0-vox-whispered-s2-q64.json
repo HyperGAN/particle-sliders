@@ -1,0 +1,624 @@
+{
+  "allocator_peak_bytes": 11290241536,
+  "arm": "s0-vox-whispered-s2-q64",
+  "asr_guard": {
+    "leases_released_on_guardian_exit": true,
+    "max_NVML_MiB": 584,
+    "max_RSS_bytes": 2007023616,
+    "returncode": 0,
+    "status": "completed"
+  },
+  "clip_sha256": {
+    "dev-01-bundled-early": "9c3dd5c449758886b27f34bf5c21a1709225a27902f0508a1edb199378f421ff",
+    "dev-01-bundled-off": "ed0f3832f5e68d4b3e745e4a4fb92775b9e5f864364c11741c2d6f1043e6638c",
+    "dev-02-design-a-early": "d2390fa2908dd983f2b6da60cbbf5bbae8e6e3fd6737cb1f7c2c40042a8af22a",
+    "dev-02-design-a-off": "196a5798517113eeb3ea7ca2c38ded14830e6a0487fcafdce592b40e944883de"
+  },
+  "cohort": "A4-current-PG0111-Whispered-seed2",
+  "command": "/mnt/nvme/ai/conda/anaconda3/bin/python /home/mikkel/goal-clones/A4/voxcpm2-particle-sliders/research/goal-A4/train.py --origin /home/mikkel/runs/A4/current-whispered-seed2-origin-r1 --lineage /home/mikkel/runs/A4/current-whispered-seed2-lineage --target 64 --out /home/mikkel/runs/A4/current-whispered-seed2-q64-train-r1 && /mnt/nvme/ai/conda/anaconda3/bin/python /home/mikkel/goal-clones/A4/voxcpm2-particle-sliders/research/goal-A4/evaluate_current.py --origin /home/mikkel/runs/A4/current-whispered-seed2-origin-r1 --lineage /home/mikkel/runs/A4/current-whispered-seed2-lineage --archive /mnt/nvme/sliders/experiments/empf-all-inventory-lr8-20261117/voxcpm2 --voices /home/mikkel/runs/A4/s0-vox-voices-cuda-s7 --step 64 --phase check --out /home/mikkel/runs/A4/current-whispered-seed2-q64-check-r1 && /mnt/nvme/ai/conda/anaconda3/bin/python /home/mikkel/goal-clones/A4/voxcpm2-particle-sliders/research/goal-A4/observe.py whisper --archive /mnt/nvme/sliders/experiments/empf-all-inventory-lr8-20261117/voxcpm2 --run /home/mikkel/runs/A4/current-whispered-seed2-q64-check-r1 --gpu 1 --out /home/mikkel/runs/A4/current-whispered-seed2-q64-whisper-r1 && /mnt/nvme/ai/conda/anaconda3/bin/python /home/mikkel/goal-clones/A4/voxcpm2-particle-sliders/research/goal-A4/quarter_gate.py --lineage /home/mikkel/runs/A4/current-whispered-seed2-lineage --step 64 --render /home/mikkel/runs/A4/current-whispered-seed2-q64-check-r1 --observer /home/mikkel/runs/A4/current-whispered-seed2-q64-whisper-r1",
+  "core_commit": "b1f780decc516808cfd3019d5e5b674457161f86",
+  "env": {
+    "device": "physical cuda:1",
+    "host": "pop-os",
+    "torch": "2.9.1"
+  },
+  "execution_sources": {
+    "render": "c84859a192bf88b49b81115561b792a92ca2d1d8d590e3875780a3e63aadc36c",
+    "train": "f873f8b06124b187deb1e790eaf20070d7ace771c5a9b28c550ac6b9ba87a180"
+  },
+  "exit_code": 0,
+  "full_lineage": [
+    {
+      "full_sha256": "c00d9c84b72035485559700f7b80ff7ba6347cf0a00bf5d71091003cec522194",
+      "update": 2
+    },
+    {
+      "full_sha256": "9607b3eb1ad27adef3cf6f858cdc53367978eb979c1cedcdb89e14c806b5bca6",
+      "update": 3
+    },
+    {
+      "full_sha256": "a3cf562e5e507ce19fcbb13db4c5e68e1422f22d68e1166b2d0e6718c57043ea",
+      "update": 4
+    },
+    {
+      "full_sha256": "ea61f01e2cf235d604e1d587649e8a77dd3c4ebbf2adf1d8d150359f0146829b",
+      "update": 5
+    },
+    {
+      "full_sha256": "3cd0b27ee244a738dda54b1e8cde44ffd0a7d33cf540763ad5aff0de60cca5d4",
+      "update": 6
+    },
+    {
+      "full_sha256": "6ab9e7ab694df4aa5ea96b4ef9d03b2b688a06fd1bf0f0e6201c13f7aca457e9",
+      "update": 7
+    },
+    {
+      "full_sha256": "07ae6379e1d4d1ac7963a0763490a61adcbec4471209eb9e516b2570b90adc68",
+      "update": 8
+    },
+    {
+      "full_sha256": "3aae3273da76e28fdb27ba9a44625793ef3680718a892ea68b96a85792ccc74f",
+      "update": 9
+    },
+    {
+      "full_sha256": "67f999954d6d6835a84b0c9773b695c10f182f3b8887f0cdd3c873f11aae4daa",
+      "update": 10
+    },
+    {
+      "full_sha256": "f7d56d0e604c88fc4d14a146d7f33b9542ac0b8a6bf00580311c5be4920e9933",
+      "update": 11
+    },
+    {
+      "full_sha256": "39cd7b68f53e51b925410dca070a06c2903c13e9be45ad784c7316c35053a1b9",
+      "update": 12
+    },
+    {
+      "full_sha256": "6e11ba27afd11bef5c1ad0462516a495a25dbe889acf5ced623b052709d13197",
+      "update": 13
+    },
+    {
+      "full_sha256": "63cb51de04d143d47f9b2296be1e0a71f94fbcf9f06c5188d63597a97151d4e5",
+      "update": 14
+    },
+    {
+      "full_sha256": "21c3087168a55c2d590af55cd059cd29bd07b5cd096b4f59b70578e9c22ea217",
+      "update": 15
+    },
+    {
+      "full_sha256": "8dd277bb6290fdd9e1b62a16f4cf24e49b548cca73ae2b51807d6c95a9ce9aec",
+      "update": 16
+    },
+    {
+      "full_sha256": "a298bf19d89e293e2d7d951e4401206bd00da2f11f5cfed265d365263d767a6d",
+      "update": 17
+    },
+    {
+      "full_sha256": "b2a4e242c0b800d22cb5298aeca6c8a0309ad1438b5533c97b10b987d9fdc8ad",
+      "update": 18
+    },
+    {
+      "full_sha256": "9aa1d5770195b5f7668addea810126519f019614b0e827260e1e4b85726922ba",
+      "update": 19
+    },
+    {
+      "full_sha256": "c2ba98ad7a2ff15f413246ff0b99be0de66ddb1cce67e88d0d21ff3fffe61ff7",
+      "update": 20
+    },
+    {
+      "full_sha256": "57cd25a3d39be9c301a360488d0905ddb699ea10dafe4e20d75380818fb7c608",
+      "update": 21
+    },
+    {
+      "full_sha256": "4b9a13558279617cfdfb0cb855d1d4f07f1aa21b6b065d4da0a4f0b79faefe74",
+      "update": 22
+    },
+    {
+      "full_sha256": "84983a0c0c379d0533ab512678e45f201de2cf74a19f7df7b5448fcd5764064e",
+      "update": 23
+    },
+    {
+      "full_sha256": "4f64af33cd9b851f36a80629f7160f41d2cd9d3b583eccd7eea518f8294b5a3c",
+      "update": 24
+    },
+    {
+      "full_sha256": "c5d278c490047728be0c0d44e7542f2684f102a6c405c3cd18b8acf2a98b01eb",
+      "update": 25
+    },
+    {
+      "full_sha256": "ed7a155e285e7fc155a804702758b5552327608eb13793e7c8633c44d61eac87",
+      "update": 26
+    },
+    {
+      "full_sha256": "19c7b94391eb5fd2afec02d70d3ec45e4d3351a409e02a966ba021ef0f5f50ed",
+      "update": 27
+    },
+    {
+      "full_sha256": "74776bab96f013caaf69712173f69469e72c6e89a860a407afa1d3de2014c833",
+      "update": 28
+    },
+    {
+      "full_sha256": "b7ba301852251789d099f0c91a21988c4fa33cb8c1691f069fe62cb66364c488",
+      "update": 29
+    },
+    {
+      "full_sha256": "4f3f659a9333715fc650f65accab01b890aaa20f7cdcf7519821db299a11bad8",
+      "update": 30
+    },
+    {
+      "full_sha256": "3eea0298c1e570bd9a1cf993c33f98ccb1ce2d837710c9b71ff4d045ec337ff2",
+      "update": 31
+    },
+    {
+      "full_sha256": "7392b8bb2fabb70f48534e865afc92ae590adb900a4a372348499164c3c7764c",
+      "update": 32
+    },
+    {
+      "full_sha256": "f4d666ef5474ba8dccf9654c3b109f1a7491ca5f0486b4d44641c8913840ad61",
+      "update": 33
+    },
+    {
+      "full_sha256": "eca884b0e3eeec2a1cc1e0b6039b868f1fe6767d173944d3e320da87eb1d2614",
+      "update": 34
+    },
+    {
+      "full_sha256": "332ad3beea5e22cd206069cf06c459922374826ed7286b374f13bd36e54fe03d",
+      "update": 35
+    },
+    {
+      "full_sha256": "69c5c01dacd30ad378e870dd1e47ab95d4fa27ea2d8d1de99bab518533f27e6f",
+      "update": 36
+    },
+    {
+      "full_sha256": "b99c84b802aad20e507c640a9868d32c1f411fa5577aeb46b1fdb5a7343caa28",
+      "update": 37
+    },
+    {
+      "full_sha256": "65b5d7a1cdfa8b92fea1a3ddbcdaa352908c75a70cc5e278d01f987ff29dddaf",
+      "update": 38
+    },
+    {
+      "full_sha256": "dbf4a86e03ee96022532822952886627d3f4d4fa519f8db4117703edee88fda4",
+      "update": 39
+    },
+    {
+      "full_sha256": "72ad62fcf9113e3ecd76e869ff28302bd683641aababe143a17706158e070399",
+      "update": 40
+    },
+    {
+      "full_sha256": "14a5679d8f0a5195a58fc0183bdeb3360a468179a58778c9d81a52656103ea25",
+      "update": 41
+    },
+    {
+      "full_sha256": "9be68ae51cc0d93cda353b61e0e2975fcd1d89550f3e2863a08d1be70fdd1682",
+      "update": 42
+    },
+    {
+      "full_sha256": "5e4953748b22ce0985c53025ba913be91d74ce1ccef67e4f9b23b2019eefe153",
+      "update": 43
+    },
+    {
+      "full_sha256": "c29b3546dd508f87428a2a80eedc3d967904f644fc019a107e1e5383a9396866",
+      "update": 44
+    },
+    {
+      "full_sha256": "f760a5240554685d21643947dc940f494cc707b80266e47aa27ce1f63b41e4ca",
+      "update": 45
+    },
+    {
+      "full_sha256": "16915a7db3ea035ed7c3687522ee7fdbfeec9af93988615fad70c20227e1b8b1",
+      "update": 46
+    },
+    {
+      "full_sha256": "9e6f6908f04eda8c74c2ec2e141d7737d2be809aeb950fd761024e4e530dc958",
+      "update": 47
+    },
+    {
+      "full_sha256": "cf764b890e5c9439e086ff3df1233ab1638fd379641d22ce72a60082c1e585b7",
+      "update": 48
+    },
+    {
+      "full_sha256": "e3930907b102d3f575d7d914d3acb0480b42397cee2fca15ebd0ee0dd55360ac",
+      "update": 49
+    },
+    {
+      "full_sha256": "218d7234e826e2a0ffd635d7d9c2f246c88a8a5fb4f61aaa8630e2e42cd1ca2d",
+      "update": 50
+    },
+    {
+      "full_sha256": "cb1a5a445f257ddc69ab3ac6f103001080128ddbeda769f304c847ba5ab979ac",
+      "update": 51
+    },
+    {
+      "full_sha256": "d1e98ac25577d91e6c885a901ff18954e2457b56c740fbcab8d2757ac279ce88",
+      "update": 52
+    },
+    {
+      "full_sha256": "913f0276d5510c97e28f66dfd29353ff23045f2420a0e47585b0a5f172e05f6d",
+      "update": 53
+    },
+    {
+      "full_sha256": "b6b9276f8c83310ac516eec72bc3f42cc76542906a98a37160e35064540bf31f",
+      "update": 54
+    },
+    {
+      "full_sha256": "444a0519c8be55167e4ff0f06b35e18a4f9761eafcd6a8b288b4ffc7a52eb140",
+      "update": 55
+    },
+    {
+      "full_sha256": "a2efcac5c00a3a03109734b3c58240964ee06e649c89958571bf1b535cf9bb81",
+      "update": 56
+    },
+    {
+      "full_sha256": "a517e7b3d482987c8edffc0756c5ed88a1694c13a37c0f83538801ef81d129ff",
+      "update": 57
+    },
+    {
+      "full_sha256": "4f4ee0bf1518bf7aaff253e7ed3b2da76a70054073558c0bc6f2b646d4c8507e",
+      "update": 58
+    },
+    {
+      "full_sha256": "e5fa766bd8d82121c2f5567539954e0a247786f16c09fe41341ee42d9afe2efb",
+      "update": 59
+    },
+    {
+      "full_sha256": "9c1918bd993aaae0e96c7c2df389f5ad868cd1c2d18fc1ab667c6e386c0a73e6",
+      "update": 60
+    },
+    {
+      "full_sha256": "180b3a9feb8572b2c200c1cfe9ff0632bf6acf758fd6bd85d7a0a70604acf72c",
+      "update": 61
+    },
+    {
+      "full_sha256": "7add3dd0f9df418a674aa61a6667b922603b434e0bf806514d6f76f0640362b0",
+      "update": 62
+    },
+    {
+      "full_sha256": "cf68d7b70edf4da7f90906cc275a3a47b66010c4097d053eefa49615f2fd0ebb",
+      "update": 63
+    },
+    {
+      "full_sha256": "9771295446e9032b398e890664f75ca6ea3bd45aef0d7b772fc48d6e131c0f60",
+      "update": 64
+    }
+  ],
+  "full_sha256": "9771295446e9032b398e890664f75ca6ea3bd45aef0d7b772fc48d6e131c0f60",
+  "gpus": [
+    1
+  ],
+  "input_plan_sha256": {
+    "render": "149e063837930d22f66a98bf9a51dda2eb8d708f1d60f47036924310c28ed7d7",
+    "train": "734bae17fc84c4e22da0c5b840a5f588c98f2aadf31b2972970aad4d362c7bfe"
+  },
+  "junit": null,
+  "kind": "native",
+  "log_sha256": "ab00b1d7c06fa562f3e25f729d58308ac880c3f2f7a1e29d6ae365db7ff75021",
+  "log_tail": [
+    "{\"observations\": {\"dev-01-bundled-early\": \"pass\", \"dev-01-bundled-off\": \"pass\", \"dev-02-design-a-early\": \"pass\", \"dev-02-design-a-off\": \"pass\"}, \"quarter\": 64, \"verdict\": \"pass\"}"
+  ],
+  "metrics": {
+    "common_cases": 2,
+    "completed_updates": 64,
+    "gate_sha256": "c88d354f46d5e9833177936c565fd301eb1b2d92ed644d736ef9f770b23c5023",
+    "integrity": "pass",
+    "new_updates": 16,
+    "observations": {
+      "dev-01-bundled-early": {
+        "coverage": 1.0,
+        "native_EOS": true,
+        "observed_word_count": 11,
+        "pacing_log_active_seconds": 1.0986122886681098,
+        "resolved_gains": [
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75
+        ],
+        "samples": 184320,
+        "sidecar_sha256": "34d717b78b449a9bc41dccfbda7d4b2d4b012b5b1bfc18c7cfcc19eea62e010d",
+        "speaker_cosine": null,
+        "verdict": "pass",
+        "wav_sha256": "9c3dd5c449758886b27f34bf5c21a1709225a27902f0508a1edb199378f421ff",
+        "wer": 0.0,
+        "whisper_proxy": 0.0677680675936021
+      },
+      "dev-01-bundled-off": {
+        "coverage": 1.0,
+        "native_EOS": true,
+        "observed_word_count": 11,
+        "pacing_log_active_seconds": 1.007957920399979,
+        "resolved_gains": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "samples": 161280,
+        "sidecar_sha256": "4d620f577034475445a7021e8bf9c7cda9d61d0d44a6bacd328257955348f26a",
+        "speaker_cosine": null,
+        "verdict": "pass",
+        "wav_sha256": "ed0f3832f5e68d4b3e745e4a4fb92775b9e5f864364c11741c2d6f1043e6638c",
+        "wer": 0.0,
+        "whisper_proxy": 0.10431115853105621
+      },
+      "dev-02-design-a-early": {
+        "coverage": 0.8181818181818182,
+        "native_EOS": true,
+        "observed_word_count": 11,
+        "pacing_log_active_seconds": 1.0367368849500223,
+        "resolved_gains": [
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.75,
+          0.75,
+          0.75
+        ],
+        "samples": 161280,
+        "sidecar_sha256": "d45f63333c3b1e5c419ce44ba9f943e0ffc8002ba345495d98dab3e66f48d86c",
+        "speaker_cosine": null,
+        "verdict": "pass",
+        "wav_sha256": "d2390fa2908dd983f2b6da60cbbf5bbae8e6e3fd6737cb1f7c2c40042a8af22a",
+        "wer": 0.18181818181818182,
+        "whisper_proxy": 0.28138918665581414
+      },
+      "dev-02-design-a-off": {
+        "coverage": 0.8181818181818182,
+        "native_EOS": true,
+        "observed_word_count": 11,
+        "pacing_log_active_seconds": 1.0577902941478545,
+        "resolved_gains": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "samples": 161280,
+        "sidecar_sha256": "10a6cc8588dd7cdcda37f91e1fe36fb0fe8ad045bc98664d226f8a70991ede91",
+        "speaker_cosine": null,
+        "verdict": "pass",
+        "wav_sha256": "196a5798517113eeb3ea7ca2c38ded14830e6a0487fcafdce592b40e944883de",
+        "wer": 0.18181818181818182,
+        "whisper_proxy": 0.14748619263392904
+      }
+    }
+  },
+  "notes": "Private native WAVs. Whole-file SHA, PCM observations, original FULL lineage, and actual observer firsts remain available on this host. Four development sentinel waveforms. WavLM is deferred to the complete development panel.",
+  "optimizer_rates": [
+    0.012,
+    0.009000000000000001,
+    0.03
+  ],
+  "paired_proxy_cases": [
+    "dev-01-bundled",
+    "dev-02-design-a"
+  ],
+  "parser_commit": "9c1f932f6f4ad16205091ee5bbf99a10a8d2676c",
+  "particlegan": "0.11.1",
+  "patch_profile": {
+    "dev-01-bundled-early": [
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75
+    ],
+    "dev-01-bundled-off": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dev-02-design-a-early": [
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.75,
+      0.75,
+      0.75
+    ],
+    "dev-02-design-a-off": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "pr": null,
+  "pr_head_sha": null,
+  "product_commit": "9c1f932f6f4ad16205091ee5bbf99a10a8d2676c",
+  "product_repo": "HyperGAN/voxcpm2-particle-sliders",
+  "raw_sha256": "87225fbb2f36b22bd35e03ad229f5af10512ef7a90465a0f0c800a786eca2f77",
+  "render_guard": {
+    "foreign_processes_untouched": true,
+    "peak_own_GPU_MiB": 6594,
+    "peak_own_RSS_GiB": 10.723663330078125,
+    "physical_GPU": 1,
+    "reaped": true,
+    "resource_failure": null,
+    "returncode": 0
+  },
+  "repo_sha": "3b31ab735efeaf20a833fe0bf0d8843ce624a918",
+  "resource_caps": {
+    "allocator_GiB": 12,
+    "disk_floor_GiB": 50,
+    "gpu_entry_GiB": 18.5,
+    "gpu_floor_GiB": 5,
+    "host_entry_GiB": 62,
+    "host_floor_GiB": 47,
+    "own_nvml_GiB": 13,
+    "own_rss_GiB": 24
+  },
+  "scoped_initialization_sha256": "74cc933db97026782ec4746cbb59b4c826ac02af94b6a2fe2fe3fd2a25806675",
+  "score": {
+    "name": "two development sentinel cases, mean matched whisper proxy (diagnostic)",
+    "off": [
+      0.10431115853105621,
+      0.14748619263392904
+    ],
+    "on": [
+      0.0677680675936021,
+      0.28138918665581414
+    ],
+    "per_seed": [
+      0.048679951542215494
+    ]
+  },
+  "seeds": [
+    2
+  ],
+  "started_at": "2026-12-02T00:02:10.568452+00:00",
+  "teacher_cache_sha256": "23ca91dc2b819e3fd275871af5254d261af103bf188c050ef2955e66f5e86c32",
+  "test_file": null,
+  "train_guard": {
+    "foreign_processes_untouched": true,
+    "peak_own_GPU_MiB": 11388,
+    "peak_own_RSS_GiB": 10.072162628173828,
+    "physical_GPU": 1,
+    "reaped": true,
+    "resource_failure": null,
+    "returncode": 0
+  },
+  "training_product_commit": "9c1f932f6f4ad16205091ee5bbf99a10a8d2676c",
+  "training_seeds": [
+    2
+  ],
+  "wall_seconds": 863,
+  "workstream": "A4"
+}

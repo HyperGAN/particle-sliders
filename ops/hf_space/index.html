@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Particle Sliders · Forge Leaderboard</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white'%3E%E2%9A%99%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Cohort-partitioned leaderboards, active-suite capability coverage & blind spots, and evolving theories for HyperGAN/particle-sliders.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">🎚</span>
+        <div>
+          <h1 class="brand-title">Particle Sliders <span class="brand-sep">/</span> Forge Leaderboard</h1>
+          <p class="brand-subtitle">Cohort-isolated slider research evidence, capability coverage &amp; theories</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <nav class="quick-links" aria-label="External links">
+          <a id="link-github" href="https://github.com/HyperGAN/particle-sliders" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a id="link-hf-dataset" href="https://huggingface.co/datasets/HyperGAN/particle-sliders-forge-evidence" target="_blank" rel="noopener noreferrer">HF Dataset ↗</a>
+          <a id="link-pg-space" href="https://huggingface.co/spaces/HyperGAN/particlegan-leaderboard" target="_blank" rel="noopener noreferrer">ParticleGAN Space ↗</a>
+        </nav>
+        <div class="topbar-controls">
+          <button id="btn-refresh" class="btn btn-ghost" type="button" title="Reload live leaderboard.json">↻ Refresh</button>
+          <button id="btn-theme" class="btn btn-ghost" type="button" aria-label="Toggle color theme">◐ Auto</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="provenance-bar">
+      <div class="container provenance-inner">
+        <span class="prov-item"><span class="prov-label">Default Stamp</span> <code id="prov-stamp">loading…</code></span>
+        <span class="prov-item"><span class="prov-label">Engine</span> <code id="prov-engine">loading…</code></span>
+        <span class="prov-item"><span class="prov-label">Weights</span> <span class="badge badge-info" id="prov-weights">RAW · ema_decay=null</span></span>
+        <span class="prov-item"><span class="prov-label">Upstream</span> <span id="prov-upstream-badges">loading…</span></span>
+        <span class="prov-item"><span class="prov-label">Core SHA</span> <code id="prov-core-sha">—</code></span>
+        <span class="prov-item"><span class="prov-label">Updated</span> <span id="prov-updated">—</span></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section id="status-banner" class="status-banner" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <span id="status-message">Loading live leaderboard data from Hugging Face…</span>
+    </section>
+
+    <section class="caveat-banner" aria-labelledby="caveats-heading">
+      <div class="caveat-header">
+        <span class="caveat-icon" aria-hidden="true">⚠</span>
+        <h2 id="caveats-heading">Scientific Scope &amp; Cohort Isolation Invariants</h2>
+      </div>
+      <ul class="caveat-list" id="caveat-list">
+        <li>Leaderboards are strictly partitioned by cohort; incomparable cohorts are never merged.</li>
+        <li><code>UNMEASURED</code>, <code>BLOCKED</code>, and <code>stale_upstream</code> outcomes stay explicit and earn no pass credit.</li>
+        <li>Rows with different tuning budgets or holdout disclosures are not equally tuned comparisons.</li>
+      </ul>
+    </section>
+
+    <section class="kpi-grid" aria-label="Overview KPIs">
+      <article class="kpi-card">
+        <div class="kpi-label">Cohorts / Rows</div>
+        <div class="kpi-value" id="kpi-cohorts">—</div>
+        <div class="kpi-sub" id="kpi-cohorts-sub">Cohort-partitioned leaderboard records</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Upstream Freshness</div>
+        <div class="kpi-value" id="kpi-freshness">—</div>
+        <div class="kpi-sub" id="kpi-freshness-sub">Current vs stale_upstream readouts</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Capability Coverage</div>
+        <div class="kpi-value" id="kpi-capabilities">—</div>
+        <div class="kpi-sub" id="kpi-capabilities-sub">Active-suite witnessed capabilities</div>
+      </article>
+      <article class="kpi-card kpi-card-warn">
+        <div class="kpi-label">Active-Suite Blind Spots</div>
+        <div class="kpi-value" id="kpi-blindspots">—</div>
+        <div class="kpi-sub" id="kpi-blindspots-sub">Explicitly tracked unisolated capabilities</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Theories &amp; Rules</div>
+        <div class="kpi-value" id="kpi-theories">—</div>
+        <div class="kpi-sub" id="kpi-theories-sub">Laws, empirical rules &amp; operational rules</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Committed Receipts</div>
+        <div class="kpi-value" id="kpi-receipts">—</div>
+        <div class="kpi-sub" id="kpi-receipts-sub">Immutable psf-receipt-v1 records</div>
+      </article>
+    </section>
+
+    <nav class="section-nav" aria-label="Dashboard sections">
+      <a href="#leaderboard-section" class="nav-pill active">1. Cohort Leaderboards</a>
+      <a href="#capabilities-section" class="nav-pill">2. Capability Matrix &amp; Blind Spots</a>
+      <a href="#theories-section" class="nav-pill">3. Theories &amp; Operational Rules</a>
+      <a href="#defaults-section" class="nav-pill">4. Defaults &amp; Receipts</a>
+    </nav>
+
+    <!-- 1. Cohort-Partitioned Leaderboards -->
+    <section id="leaderboard-section" class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>1. Cohort-Partitioned Leaderboards</h2>
+          <p class="panel-desc">Fixed-denominator cohorts comparing candidates against controls with multi-seed paired deltas, GPU cohort provenance, and upstream resettlement badges.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <label>Track
+          <select id="filter-lb-track"><option value="">All tracks</option></select>
+        </label>
+        <label>Modality
+          <select id="filter-lb-modality"><option value="">All modalities</option></select>
+        </label>
+        <label>Upstream
+          <select id="filter-lb-upstream">
+            <option value="">All statuses</option>
+            <option value="current">current</option>
+            <option value="stale_upstream">stale_upstream</option>
+          </select>
+        </label>
+        <label>Verdict
+          <select id="filter-lb-verdict">
+            <option value="">All verdicts</option>
+            <option value="PASS">PASS</option>
+            <option value="FAIL">FAIL</option>
+            <option value="BLOCKED">BLOCKED</option>
+            <option value="UNMEASURED">UNMEASURED</option>
+          </select>
+        </label>
+        <label class="filter-search">Search
+          <input id="filter-lb-search" type="search" placeholder="candidate, control, concept, judge…">
+        </label>
+      </div>
+
+      <div id="resettlement-alert" class="resettlement-box hidden"></div>
+      <div id="cohorts-container" class="cohorts-stack"></div>
+    </section>
+
+    <!-- 2. Capability Matrix & Blind Spots -->
+    <section id="capabilities-section" class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>2. Active-Suite Capability × Candidate Matrix &amp; Blind Spots</h2>
+          <p class="panel-desc">Only active-suite witness-verified isolators grant capability coverage. Diagnostic-only or uncovered capabilities remain explicit blind spots.</p>
+        </div>
+      </div>
+
+      <div id="blindspots-panel" class="blindspots-panel"></div>
+
+      <div class="filter-bar">
+        <label>Track
+          <select id="filter-cap-track"><option value="">All tracks</option></select>
+        </label>
+        <label>Seat
+          <select id="filter-cap-seat"><option value="">All seats</option></select>
+        </label>
+        <label>Status
+          <select id="filter-cap-status">
+            <option value="">All statuses</option>
+            <option value="active_isolated">active_isolated</option>
+            <option value="diagnostic_only_blind_spot">diagnostic_only_blind_spot</option>
+            <option value="uncovered">uncovered</option>
+          </select>
+        </label>
+        <label class="filter-search">Search
+          <input id="filter-cap-search" type="search" placeholder="capability, probe, seat…">
+        </label>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Track / Seat</th>
+              <th>Status</th>
+              <th>Active Isolators</th>
+              <th>Diagnostic Isolators</th>
+              <th>Verified Candidate Verdicts</th>
+            </tr>
+          </thead>
+          <tbody id="capabilities-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. Theories & Operational Rules -->
+    <section id="theories-section" class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>3. Theories &amp; Operational Rules</h2>
+          <p class="panel-desc">Structural laws, empirical rules, principles, and hypotheses mapped to capabilities and operational rules.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <label>Kind
+          <select id="filter-th-kind">
+            <option value="">All kinds</option>
+            <option value="structural_law">structural_law</option>
+            <option value="empirical_rule">empirical_rule</option>
+            <option value="principle">principle</option>
+            <option value="hypothesis">hypothesis</option>
+          </select>
+        </label>
+        <label>Rule Status
+          <select id="filter-th-status">
+            <option value="">All rule statuses</option>
+            <option value="shipped_default">shipped_default</option>
+            <option value="validated_target_seat">validated_target_seat</option>
+            <option value="confirmed">confirmed</option>
+            <option value="candidate">candidate</option>
+            <option value="solver">solver</option>
+            <option value="toy">toy</option>
+            <option value="rejected">rejected</option>
+            <option value="retired">retired</option>
+          </select>
+        </label>
+        <label class="filter-search">Search
+          <input id="filter-th-search" type="search" placeholder="theory, rule, capability, provenance…">
+        </label>
+      </div>
+
+      <div id="theories-container" class="theories-grid"></div>
+    </section>
+
+    <!-- 4. Modality Defaults & Receipts -->
+    <section id="defaults-section" class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>4. Modality Defaults &amp; Execution Receipts</h2>
+          <p class="panel-desc">Authoritative `research/selections/defaults.json` modality selections and committed `psf-receipt-v1` records.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Modality Defaults</h3>
+      <div id="defaults-grid" class="defaults-grid"></div>
+
+      <h3 class="sub-heading">Committed Execution Receipts</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Attempt ID</th>
+              <th>Candidate / Control</th>
+              <th>Track · Stage</th>
+              <th>Verdict</th>
+              <th>Primary Metric</th>
+              <th>GPU Cohort</th>
+              <th>ParticleGAN</th>
+              <th>Cost</th>
+            </tr>
+          </thead>
+          <tbody id="receipts-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Particle Sliders Forge · Pure Static Space backed by <a id="footer-dataset-link" href="https://huggingface.co/datasets/HyperGAN/particle-sliders-forge-evidence" target="_blank" rel="noopener noreferrer">HyperGAN/particle-sliders-forge-evidence</a></span>
+      <span id="footer-meta">Zero-build static HTML/CSS/JS</span>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

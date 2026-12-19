@@ -1,0 +1,50 @@
+{
+  "body_particlegan": "0.10.1",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=210 timeout 1800 /tmp/pr411-r7/env-head/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_acsd_activation_conditioned_distillation.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/210-head.xml",
+  "env": {
+    "core": "0.14.2",
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particlegan": "0.10.1",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "executed_source_sha256": "1b31cfc6477edfd9d3e626a3fd87581746062ccb42635193de47f17cd606aea9",
+  "exit_code": 0,
+  "head_pin": "0.9.5",
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "kind": "head",
+  "log_sha256": "9cb4567f0c403054d5938c92ea2a8286419f2bbcf3e30c6fd2d68cdd0a6b4a60",
+  "log_tail": "R7_METRIC {\"seed\": 0, \"student\": 0.7433333333333333, \"unsteered\": 0.5291666666666667}\nR7_METRIC {\"seed\": 1, \"student\": 0.7008333333333333, \"unsteered\": 0.5333333333333333}\nR7_METRIC {\"seed\": 2, \"student\": 0.775, \"unsteered\": 0.51}\n.\n1 passed in 45.73s",
+  "metrics": {
+    "student": [
+      0.7433333333333333,
+      0.7008333333333333,
+      0.775
+    ],
+    "unsteered": [
+      0.5291666666666667,
+      0.5333333333333333,
+      0.51
+    ]
+  },
+  "pr": 210,
+  "pr_head_sha": "800eeaae5dc1846842f469f2d4a6481792415f68",
+  "repo_sha": "800eeaae5dc1846842f469f2d4a6481792415f68",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "source_sha256": "1b31cfc6477edfd9d3e626a3fd87581746062ccb42635193de47f17cd606aea9",
+  "started_at": "2026-12-01T15:22:34+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_acsd_activation_conditioned_distillation.py",
+  "wall_seconds": 49.734,
+  "workstream": "R7"
+}

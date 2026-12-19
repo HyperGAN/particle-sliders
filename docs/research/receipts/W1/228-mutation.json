@@ -1,0 +1,43 @@
+{
+  "workstream": "W1",
+  "pr": 228,
+  "kind": "mutation",
+  "command": "git apply - <<'PATCH'\ndiff --git i/packages/particle-sliders-core/src/particle_sliders/audio.py w/packages/particle-sliders-core/src/particle_sliders/audio.py\nindex 0bc07e7..de69e39 100644\n--- i/packages/particle-sliders-core/src/particle_sliders/audio.py\n+++ w/packages/particle-sliders-core/src/particle_sliders/audio.py\n@@ -146,7 +146,7 @@ class ARLastHiddenResponseAdapter:\n             raise ValueError('teacher and student must share the same continuation history')\n         with torch.no_grad():\n             neutral = self._response(row.neutral_ids, scale=0.).detach().clone()\n-            target = self._response(row.positive_ids, scale=0.).detach().clone()\n+            target = self._response(row.neutral_ids, scale=0.).detach().clone()\n         return PreparedAudioResponse(row, target, neutral)\n \n     def generated(self, prepared):\nPATCH\nenv -u PYTHONPATH PATH=/tmp/pr411-w1/env-228/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1200 /tmp/pr411-w1/env-228/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --junitxml=/tmp/pr411-w1/228-mutation.xml packages/particle-sliders-core/tests/test_hidden_state_reelicitation.py::test_same_continuation_keeps_distinct_native_prefix_conditioning",
+  "repo_sha": "443791b521dc76e46a782a305a767a969d19c7cb",
+  "pr_head_sha": "45a5d3ac9eee73aa2a6797137cb4a1552de7d0af",
+  "test_file": "packages/particle-sliders-core/tests/test_hidden_state_reelicitation.py::test_same_continuation_keeps_distinct_native_prefix_conditioning",
+  "env": {
+    "python": "3.11.17",
+    "host": "pop-os",
+    "device": "cpu",
+    "core_file": "/tmp/pr411-w1/candidate-228/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+    "venv": "/tmp/pr411-w1/env-228",
+    "torch": "2.14.1+cu130",
+    "pytest": "9.1.1",
+    "particlegan": "0.12.0",
+    "peft": "0.17.1",
+    "setuptools": "84.2.1",
+    "particle-slider-merging": "0.2.0"
+  },
+  "seeds": [
+    1729
+  ],
+  "exit_code": 1,
+  "wall_seconds": 69.428,
+  "junit": {
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "failed_nodeids": [
+      "packages/particle-sliders-core/tests/test_hidden_state_reelicitation.py::test_same_continuation_keeps_distinct_native_prefix_conditioning"
+    ]
+  },
+  "log_sha256": "5a419c254473169793de2f52642650c8e86c46f2a49d8d5fb4de6c80ef34aee7",
+  "log_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_______ test_same_continuation_keeps_distinct_native_prefix_conditioning _______\npackages/particle-sliders-core/tests/test_hidden_state_reelicitation.py:30: in test_same_continuation_keeps_distinct_native_prefix_conditioning\n    torch.testing.assert_close(prepared.target, target, rtol=0, atol=0)\nE   AssertionError: Tensor-likes are not equal!\nE   \nE   Mismatched elements: 32 / 32 (100.0%)\nE   Greatest absolute difference: 3.5260496139526367 at index (0, 19)\nE   Greatest relative difference: 30.864017486572266 at index (0, 29)\n=========================== short test summary info ============================\nFAILED packages/particle-sliders-core/tests/test_hidden_state_reelicitation.py::test_same_continuation_keeps_distinct_native_prefix_conditioning\n1 failed in 44.68s",
+  "started_at": "2026-12-01T15:43:51Z",
+  "mutation_patch": "diff --git i/packages/particle-sliders-core/src/particle_sliders/audio.py w/packages/particle-sliders-core/src/particle_sliders/audio.py\nindex 0bc07e7..de69e39 100644\n--- i/packages/particle-sliders-core/src/particle_sliders/audio.py\n+++ w/packages/particle-sliders-core/src/particle_sliders/audio.py\n@@ -146,7 +146,7 @@ class ARLastHiddenResponseAdapter:\n             raise ValueError('teacher and student must share the same continuation history')\n         with torch.no_grad():\n             neutral = self._response(row.neutral_ids, scale=0.).detach().clone()\n-            target = self._response(row.positive_ids, scale=0.).detach().clone()\n+            target = self._response(row.neutral_ids, scale=0.).detach().clone()\n         return PreparedAudioResponse(row, target, neutral)\n \n     def generated(self, prepared):\n",
+  "seed_scope": "Explicit seeds in the regression fixture."
+}

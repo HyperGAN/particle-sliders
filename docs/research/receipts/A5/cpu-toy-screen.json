@@ -1,0 +1,729 @@
+{
+  "workstream": "A5",
+  "pr": null,
+  "pr_head_sha": null,
+  "test_file": null,
+  "kind": "main",
+  "repo_sha": "2436124b4162ad0a8086237c81866b25333a0e06",
+  "env": {
+    "python": "3.11.17",
+    "device": "cpu",
+    "host": "pop-os",
+    "particlegan": "0.12.0",
+    "core": "0.15.5",
+    "threads": 1
+  },
+  "junit": {
+    "tests": 10,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0
+  },
+  "exit_code": 0,
+  "wall_seconds": 39,
+  "started_at": "2026-12-01T16:09:04+00:00",
+  "log_sha256": "29e760a74f8c3a09ae8f04fa7908d0c54ba75dca3af5aeb354517b880b1a3dc9",
+  "log_tail": [
+    "research/toys/R7/test_strength_frontier.py:12",
+    "  /tmp/pr411-A5-evidence/toys/research/toys/R7/test_strength_frontier.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html",
+    "    pytestmark = pytest.mark.research",
+    "",
+    "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+    "10 passed, 10 warnings in 10.80s"
+  ],
+  "junit_sha256": "7edd8c2b968d0f43a8882e71506857c039717dfacb56e4508e7b4a5e71b2c018",
+  "command": "SCR=$(mktemp -d) && mkdir \"$SCR/metrics\" && git archive 7306e7095f841fb507e1dacdd974dd1d2e7d754a research/toys/R1 | tar -x -C \"$SCR\" && git archive 5d3e5eb9f0c05b564eed94456ed00e8a1ea49f54 research/toys/R3 | tar -x -C \"$SCR\" && git archive 097b54f0cb0fc12fbca9bc2f52849b51c9cd6df7 research/toys/R5 | tar -x -C \"$SCR\" && git archive 1dbe5684ffe262b818a4532b092696c582a87514 research/toys/R6 | tar -x -C \"$SCR\" && git archive 04a3cde4697c7402913ce42b23fc9e5f2d7a3589 research/toys/R7 | tar -x -C \"$SCR\" && cd \"$SCR\" && env CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1 RESEARCH_METRICS_DIR=\"$SCR/metrics\" nice -n 10 timeout 1800 python -m pytest -q -s -p no:cacheprovider research/toys/R1/test_frontier_budget.py research/toys/R1/test_replay_order.py research/toys/R3/test_refusal_panel.py research/toys/R5/test_source_consensus.py research/toys/R5/test_pool_dilution.py research/toys/R6/test_merge_scale.py research/toys/R6/test_agreement_scale_pick.py research/toys/R7/test_layer_selection.py research/toys/R7/test_target_deflation.py research/toys/R7/test_strength_frontier.py --junitxml=\"$SCR/toys.xml\"",
+  "source_commits": {
+    "R1": "7306e7095f841fb507e1dacdd974dd1d2e7d754a",
+    "R3": "5d3e5eb9f0c05b564eed94456ed00e8a1ea49f54",
+    "R5": "097b54f0cb0fc12fbca9bc2f52849b51c9cd6df7",
+    "R6": "1dbe5684ffe262b818a4532b092696c582a87514",
+    "R7": "04a3cde4697c7402913ce42b23fc9e5f2d7a3589"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "test_files": [
+    "research/toys/R1/test_frontier_budget.py",
+    "research/toys/R1/test_replay_order.py",
+    "research/toys/R3/test_refusal_panel.py",
+    "research/toys/R5/test_source_consensus.py",
+    "research/toys/R5/test_pool_dilution.py",
+    "research/toys/R6/test_merge_scale.py",
+    "research/toys/R6/test_agreement_scale_pick.py",
+    "research/toys/R7/test_layer_selection.py",
+    "research/toys/R7/test_target_deflation.py",
+    "research/toys/R7/test_strength_frontier.py"
+  ],
+  "metrics": {
+    "R1-401": {
+      "oracle": [
+        -0.1360401291887188,
+        -0.16990014897450387,
+        -0.11938238578585564,
+        -0.1035120746776571,
+        -0.20657502307630712
+      ],
+      "rule": [
+        -0.1360401291887188,
+        -0.16990014897450387,
+        -0.11938238578585564,
+        -0.1035120746776571,
+        -0.20657502307630712
+      ],
+      "baseline": [
+        -4.294332975672302,
+        -4.267955017728345,
+        -3.498399941792604,
+        -3.420344235940272,
+        -4.694142511165221
+      ],
+      "shuffled": [
+        -1.6477065405164153,
+        -2.5588096398131817,
+        -1.4196090624568793,
+        -1.1585070937653352,
+        -1.3763794226848973
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "R1-408": {
+      "oracle": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "rule": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "shuffled": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "baseline": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "slots": [
+        72.0,
+        73.0,
+        67.0,
+        67.0,
+        77.0
+      ],
+      "budget": [
+        72.0,
+        73.0,
+        67.0,
+        67.0,
+        77.0
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "R3-379": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "threshold": 0.5,
+      "draws_per_seed": 64,
+      "fire": {
+        "bad": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "clean": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "uniform": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "diffuse": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "R5-278": {
+      "0": [
+        0.7098630927660213,
+        0.3646772596757706,
+        0.6282455797955869,
+        0.6117832452660513,
+        0.5603959868852391
+      ],
+      "0.1": [
+        0.6457981267016696,
+        0.33305271892481847,
+        0.5508818625829669,
+        0.5357071543318912,
+        0.4912851370074845
+      ],
+      "0.25": [
+        0.5214257521012607,
+        0.28110962789157357,
+        0.4751086631957364,
+        0.37419680127106514,
+        0.4319488910533683
+      ],
+      "0.5": [
+        0.36406288965319367,
+        0.21771338863999384,
+        0.30206833687248613,
+        0.19349402521280373,
+        0.2953743697355904
+      ],
+      "1": [
+        -0.03406650348183063,
+        0.0759440612223536,
+        0.03685059657213362,
+        -0.025382107731036233,
+        0.016062444774537776
+      ]
+    },
+    "R5-315": {
+      "duplicate": [
+        -0.08361299214565276,
+        -0.05705608920826388,
+        -0.08204603869107463,
+        -0.07986923626594189,
+        -0.08251648316669224
+      ],
+      "independent": [
+        0.9909597505300672,
+        0.9886221912878093,
+        0.9917301638076577,
+        0.9978427597194353,
+        0.9857405233145469
+      ],
+      "shared": [
+        -0.08149791183948651,
+        -0.07651909245714283,
+        -0.07843201342252737,
+        -0.07659518502748774,
+        -0.078773265108115
+      ]
+    },
+    "R6-311": [
+      {
+        "seed": 0,
+        "average": [
+          0.9058577922883463,
+          0.9051161412356031,
+          0.9052546402807159
+        ],
+        "exact_error": 1.1920928955078125e-07,
+        "sum": [
+          -7.551037191396292,
+          -7.581055401745262,
+          -7.574482939984145
+        ],
+        "ties": [
+          0.6700216023858332,
+          0.43440000044454785,
+          0.5523122140447972
+        ],
+        "dare": [
+          0.3798176055104357,
+          0.13280144750015535,
+          0.3806410673465544
+        ],
+        "random": [
+          -0.4772360514010802,
+          -0.7055011053061658,
+          -0.7701224729259479
+        ]
+      },
+      {
+        "seed": 1,
+        "average": [
+          0.7259144766873911,
+          0.7253025548480077,
+          0.7087906460426957
+        ],
+        "exact_error": 2.384185791015625e-07,
+        "sum": [
+          -11.777535901765336,
+          -11.78568857433667,
+          -12.114187528027486
+        ],
+        "ties": [
+          0.43629565430085593,
+          0.5401561799419055,
+          0.5143450095448151
+        ],
+        "dare": [
+          -0.036217163703363045,
+          0.08719832187551135,
+          -0.13457250252446012
+        ],
+        "random": [
+          -0.7783054236355365,
+          -0.7186876290474322,
+          -0.6930024196103662
+        ]
+      },
+      {
+        "seed": 2,
+        "average": [
+          0.5430503418109859,
+          0.5609578744149297,
+          0.5504922113410303
+        ],
+        "exact_error": 1.7881393432617188e-07,
+        "sum": [
+          -15.259417873563601,
+          -14.921569929299048,
+          -15.105247377771398
+        ],
+        "ties": [
+          0.053053851847912475,
+          0.0032075905702388424,
+          0.04747594751972083
+        ],
+        "dare": [
+          -0.5100294023766361,
+          -0.3375644737760727,
+          -0.20648913138686384
+        ],
+        "random": [
+          -1.007126864028836,
+          -0.87555966986137,
+          -0.6622405502512227
+        ]
+      },
+      {
+        "seed": 3,
+        "average": [
+          0.8643503870213489,
+          0.8683222990458025,
+          0.8694124462375313
+        ],
+        "exact_error": 1.1920928955078125e-07,
+        "sum": [
+          -8.644984638393087,
+          -8.547814796014801,
+          -8.524505037238784
+        ],
+        "ties": [
+          0.6890642948426143,
+          0.5863100437735779,
+          0.4722760876853049
+        ],
+        "dare": [
+          0.3236166332009553,
+          0.13698789514677573,
+          0.1341733308193348
+        ],
+        "random": [
+          -0.4566057175269189,
+          -0.655641274695952,
+          -0.7977088750795157
+        ]
+      },
+      {
+        "seed": 4,
+        "average": [
+          0.6360850954370647,
+          0.6522988361501878,
+          0.6429962659159474
+        ],
+        "exact_error": 1.1920928955078125e-07,
+        "sum": [
+          -13.526898498371025,
+          -13.238940328806263,
+          -13.394846059841807
+        ],
+        "ties": [
+          0.48009864692378207,
+          0.22927742846111518,
+          0.23575105476040506
+        ],
+        "dare": [
+          -0.0582091885012393,
+          -0.4358745296126258,
+          -0.43311460232258286
+        ],
+        "random": [
+          -0.8900292129187063,
+          -0.8020996161846676,
+          -1.0756625560871054
+        ]
+      }
+    ],
+    "R6-402": [
+      {
+        "seed": 0,
+        "pick": 0.8,
+        "shuffled_pick": 1.0,
+        "oracle_pick": 0.8,
+        "agreement": 0.9985966431054636,
+        "shuffled": 0.9054095246015551,
+        "oracle": 0.9985966431054636,
+        "constant": 0.9054095246015551
+      },
+      {
+        "seed": 1,
+        "pick": 0.6,
+        "shuffled_pick": 1.25,
+        "oracle_pick": 0.7,
+        "agreement": 0.9941007536583147,
+        "shuffled": 0.1681033785098918,
+        "oracle": 0.9958386118773244,
+        "constant": 0.7200025591926982
+      },
+      {
+        "seed": 2,
+        "pick": 0.6,
+        "shuffled_pick": 1.25,
+        "oracle_pick": 0.6,
+        "agreement": 1.0008966019052976,
+        "shuffled": -0.18301593638025754,
+        "oracle": 1.0008966019052976,
+        "constant": 0.5515001425223153
+      },
+      {
+        "seed": 3,
+        "pick": 0.7,
+        "shuffled_pick": 1.25,
+        "oracle_pick": 0.7,
+        "agreement": 0.9982614283135239,
+        "shuffled": 0.5021959703119101,
+        "oracle": 0.9982614283135239,
+        "constant": 0.8673617107682275
+      },
+      {
+        "seed": 4,
+        "pick": 0.6,
+        "shuffled_pick": 1.25,
+        "oracle_pick": 0.6,
+        "agreement": 0.9990071074953324,
+        "shuffled": 0.006915033359103001,
+        "oracle": 0.9990071074953324,
+        "constant": 0.6437933991677333
+      }
+    ],
+    "R7-221": [
+      {
+        "best": 1.0,
+        "extent": 0,
+        "extent_gain": 1.0,
+        "gains": [
+          1.0,
+          -0.003481745719909668
+        ],
+        "low_extent": 0,
+        "low_separability": 0,
+        "seed": 0,
+        "sep_gain": -0.003481745719909668,
+        "separability": 1
+      },
+      {
+        "best": 1.0,
+        "extent": 0,
+        "extent_gain": 1.0,
+        "gains": [
+          1.0,
+          -6.723403930664062e-05
+        ],
+        "low_extent": 0,
+        "low_separability": 0,
+        "seed": 1,
+        "sep_gain": -6.723403930664062e-05,
+        "separability": 1
+      },
+      {
+        "best": 1.0,
+        "extent": 0,
+        "extent_gain": 1.0,
+        "gains": [
+          1.0,
+          -0.004064202308654785
+        ],
+        "low_extent": 0,
+        "low_separability": 0,
+        "seed": 2,
+        "sep_gain": -0.004064202308654785,
+        "separability": 1
+      },
+      {
+        "best": 1.0,
+        "extent": 0,
+        "extent_gain": 1.0,
+        "gains": [
+          1.0,
+          0.0005521774291992188
+        ],
+        "low_extent": 0,
+        "low_separability": 0,
+        "seed": 3,
+        "sep_gain": 0.0005521774291992188,
+        "separability": 1
+      },
+      {
+        "best": 1.0,
+        "extent": 0,
+        "extent_gain": 1.0,
+        "gains": [
+          1.0,
+          -0.007439732551574707
+        ],
+        "low_extent": 0,
+        "low_separability": 0,
+        "seed": 4,
+        "sep_gain": -0.007439732551574707,
+        "separability": 1
+      }
+    ],
+    "R7-224": [
+      {
+        "fixed_gain": 0.5115714073181152,
+        "gain": 1.0231428146362305,
+        "off_exact": true,
+        "pick": 1.0,
+        "protected_loss": 0.0701395571231842,
+        "random_gain": 0.016486242413520813,
+        "seed": 0,
+        "unseen_loss": 0.5498937368392944
+      },
+      {
+        "fixed_gain": 0.5058344006538391,
+        "gain": 1.0116689205169678,
+        "off_exact": true,
+        "pick": 1.0,
+        "protected_loss": 0.0695379227399826,
+        "random_gain": -0.025217298418283463,
+        "seed": 1,
+        "unseen_loss": 0.5451774597167969
+      },
+      {
+        "fixed_gain": 0.46033427119255066,
+        "gain": 0.9206685423851013,
+        "off_exact": true,
+        "pick": 1.0,
+        "protected_loss": 0.05793415755033493,
+        "random_gain": 0.0032184894662350416,
+        "seed": 2,
+        "unseen_loss": 0.4542040228843689
+      },
+      {
+        "fixed_gain": 0.4930081367492676,
+        "gain": 0.9860162734985352,
+        "off_exact": true,
+        "pick": 1.0,
+        "protected_loss": 0.06509622931480408,
+        "random_gain": 0.04685845971107483,
+        "seed": 3,
+        "unseen_loss": 0.5103545188903809
+      },
+      {
+        "fixed_gain": 0.5305059552192688,
+        "gain": 1.0610119104385376,
+        "off_exact": true,
+        "pick": 1.0,
+        "protected_loss": 0.0754246637225151,
+        "random_gain": 0.02942619100213051,
+        "seed": 4,
+        "unseen_loss": 0.5913291573524475
+      }
+    ],
+    "R7-254": [
+      {
+        "common_mean": {
+          "gain": 0.9999999999999996,
+          "leak": 0.001323312870973238,
+          "null_max_error": 1.1102230246251565e-16
+        },
+        "contrast_covariance": {
+          "gain": 0.9999999999999997,
+          "leak": 0.0030923021242619565,
+          "null_max_error": 1.1102230246251565e-16
+        },
+        "diagnosed": {
+          "gain": 0.9999999999999994,
+          "leak": 0.004946625114247885,
+          "null_max_error": 1.1102230246251565e-16
+        },
+        "plain_gain": 0.9999999999999998,
+        "plain_leak": 0.7499999999999998,
+        "random": {
+          "gain": 0.9999999999999996,
+          "leak": 0.7499994383785684,
+          "null_max_error": 5.551115123125783e-17
+        },
+        "seed": 0,
+        "sharp": {
+          "gain": 0.9999999999999993,
+          "leak": 0.003007398459582405,
+          "null_max_error": 5.551115123125783e-17
+        }
+      },
+      {
+        "common_mean": {
+          "gain": 1.0000000000000004,
+          "leak": 0.0013012745554616314,
+          "null_max_error": 3.469446951953614e-18
+        },
+        "contrast_covariance": {
+          "gain": 1.0,
+          "leak": 0.0037891478589121286,
+          "null_max_error": 1.3877787807814457e-17
+        },
+        "diagnosed": {
+          "gain": 1.0000000000000004,
+          "leak": 0.004089845000959418,
+          "null_max_error": 2.7755575615628914e-17
+        },
+        "plain_gain": 1.0000000000000002,
+        "plain_leak": 0.75,
+        "random": {
+          "gain": 1.0000000000000002,
+          "leak": 0.739132713760875,
+          "null_max_error": 2.7755575615628914e-17
+        },
+        "seed": 1,
+        "sharp": {
+          "gain": 1.0000000000000002,
+          "leak": 0.0037427392783490436,
+          "null_max_error": 1.3877787807814457e-17
+        }
+      },
+      {
+        "common_mean": {
+          "gain": 0.9999999999999996,
+          "leak": 0.0010129745761294148,
+          "null_max_error": 1.3877787807814457e-17
+        },
+        "contrast_covariance": {
+          "gain": 0.9999999999999996,
+          "leak": 0.0026491861897079694,
+          "null_max_error": 3.469446951953614e-18
+        },
+        "diagnosed": {
+          "gain": 0.9999999999999996,
+          "leak": 0.004147897696834192,
+          "null_max_error": 1.0408340855860843e-17
+        },
+        "plain_gain": 0.9999999999999996,
+        "plain_leak": 0.7500000000000002,
+        "random": {
+          "gain": 0.9999999999999994,
+          "leak": 0.7499123201645806,
+          "null_max_error": 1.0408340855860843e-17
+        },
+        "seed": 2,
+        "sharp": {
+          "gain": 0.9999999999999996,
+          "leak": 0.0026569740645199236,
+          "null_max_error": 6.938893903907228e-18
+        }
+      },
+      {
+        "common_mean": {
+          "gain": 0.9999999999999993,
+          "leak": 0.0013913598153428713,
+          "null_max_error": 2.7755575615628914e-17
+        },
+        "contrast_covariance": {
+          "gain": 0.9999999999999992,
+          "leak": 0.0029783763064640326,
+          "null_max_error": 4.163336342344337e-17
+        },
+        "diagnosed": {
+          "gain": 0.9999999999999993,
+          "leak": 0.005579451616884043,
+          "null_max_error": 2.7755575615628914e-17
+        },
+        "plain_gain": 0.9999999999999991,
+        "plain_leak": 0.7499999999999993,
+        "random": {
+          "gain": 0.9999999999999993,
+          "leak": 0.7490879947907167,
+          "null_max_error": 2.7755575615628914e-17
+        },
+        "seed": 3,
+        "sharp": {
+          "gain": 0.9999999999999992,
+          "leak": 0.0029677842956661316,
+          "null_max_error": 6.938893903907228e-18
+        }
+      },
+      {
+        "common_mean": {
+          "gain": 0.9999999999999998,
+          "leak": 0.0015461082893095598,
+          "null_max_error": 8.673617379884035e-18
+        },
+        "contrast_covariance": {
+          "gain": 0.9999999999999997,
+          "leak": 0.0034059828594401285,
+          "null_max_error": 8.673617379884035e-18
+        },
+        "diagnosed": {
+          "gain": 0.9999999999999998,
+          "leak": 0.004729228019374285,
+          "null_max_error": 6.938893903907228e-18
+        },
+        "plain_gain": 0.9999999999999997,
+        "plain_leak": 0.7499999999999998,
+        "random": {
+          "gain": 0.9999999999999998,
+          "leak": 0.7484814887089637,
+          "null_max_error": 1.0408340855860843e-17
+        },
+        "seed": 4,
+        "sharp": {
+          "gain": 1.0,
+          "leak": 0.003297225023939577,
+          "null_max_error": 6.938893903907228e-18
+        }
+      }
+    ]
+  },
+  "notes": "CPU screen of the collection, refusal, contamination, merge, layer, targeted-deflation and strength seats at pinned owner revisions. Five-seed ordering pertains only to the constructed tasks. Runtime timing and temporary paths in pytest logs vary."
+}

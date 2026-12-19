@@ -1,0 +1,40 @@
+{
+  "workstream": "A2",
+  "pr": null,
+  "pr_head_sha": null,
+  "test_file": null,
+  "kind": "retained",
+  "command": "\"$HOME/runs/A2/software-env/bin/ltx25-native\" check",
+  "working_directory": "/home/mikkel/goal-clones/A2/ltx25-particle-sliders",
+  "repo_sha": "c56e046e7a5b3f7b604a39b90883e97bddd0002c",
+  "product_repo": "HyperGAN/ltx25-particle-sliders",
+  "product_commit": "f893552067e8ba811e5dbc01137c2eecf5b7cd0c",
+  "core_commit": "ec1161f5d74481be3540cb0dfa63d0e8f8b54e90",
+  "particlegan": "0.11.1",
+  "started_at": "2026-12-01T15:36:33.633110+00:00",
+  "wall_seconds": 1.014,
+  "exit_code": 0,
+  "env": {
+    "host": "pop-os",
+    "device": "cpu"
+  },
+  "seeds": [],
+  "junit": null,
+  "log_sha256": "34d07d629b983b9285bd29d6460994a1d1196dac6cfb6d5894b69243fe13fb73",
+  "log_tail": [
+    "      \"model-configs/transformer/config.json\": \"93a96ad2f29e403ba5fd04689a99460d156b43db164e139fcdf20331a7b1639d\",",
+    "      \"model-configs/vae/config.json\": \"89c617661a3508476b43860a618c83121a9c6d0f6f110b575830586a871cf7c2\",",
+    "      \"model-configs/vocoder/config.json\": \"e9591852ba98f22ad8db9b9e2163dead5cafe1850dcdc13dcac8070ac5f31a8c\",",
+    "      \"native-sources.json\": \"e4f67a1842e3fd7894dd8fa2bf3f6477ef98fdb51db9b4e7ffcbb3f5f6268239\",",
+    "      \"native.py\": \"f0df4e3bdc05dcbc4d94175c2013360057d16feaba9d9d17824b6f9210fb9e6b\",",
+    "      \"render.py\": \"46059a4c457e0f512f0b00eaf7a306323270fd9899856fdf7b7149b6981d3714\"",
+    "    }",
+    "  },",
+    "  \"owner_injected\": true,",
+    "  \"public_native_software_validation\": null,",
+    "  \"new_public_pretrained_or_quality_proof\": false",
+    "}"
+  ],
+  "notes": "Exact owned native install; check validates captured factory source only.",
+  "metrics": {}
+}

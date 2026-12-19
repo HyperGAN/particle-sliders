@@ -1,0 +1,25 @@
+{
+  "directories": 4,
+  "qualified_ladders": 0,
+  "scorer_exit": 0,
+  "stderr": [
+    "SKIP archive-ladders/dev0-seed27101: archive-ladders/dev0-seed27101: no REF clips found",
+    "SKIP archive-ladders/dev0-seed27103: archive-ladders/dev0-seed27103: no REF clips found",
+    "SKIP archive-ladders/dev1-seed27101: archive-ladders/dev1-seed27101: no REF clips found",
+    "SKIP archive-ladders/dev1-seed27103: archive-ladders/dev1-seed27103: no REF clips found"
+  ],
+  "verdicts": {
+    "dev0-seed27101": null,
+    "dev0-seed27103": null,
+    "dev1-seed27101": null,
+    "dev1-seed27103": null
+  },
+  "workstream": "A3",
+  "research_commit": "cf6f741cd67b2a7759920e55970c2c015b313014",
+  "scorer_commit": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "scorer_sha256": "57b4741162e4415e2ef46a2fd23238c198a668258391cf21885026d36920fc13",
+  "command": "python \"$RESEARCH/research/goal-A3/check_retained_lm.py\" \"$CORE\" \"$ARCHIVE\" \"$NEW_LADDERS\"",
+  "log_sha256": "c5ec36c5e32be51a5ac86917ac7fe6b21f212f436898e0951b59fad6f1440b32",
+  "wrapper_exit": 1,
+  "notes": "There is no positive-caption, no-adapter reference in the original rate bank. The scorer emitted no verdict and returned zero after skips. This is unmeasured."
+}

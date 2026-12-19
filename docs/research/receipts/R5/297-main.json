@@ -1,0 +1,105 @@
+{
+  "body_particlegan": "0.10.1",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=297 timeout 1800 /tmp/pr411-r7/env-main/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_report_behavior_channels.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/297-main.xml",
+  "env": {
+    "core": "0.15.5",
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particlegan": "0.12.0",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "executed_source_sha256": "dd380111b150b61785fd212924d51a68382f1365ecfcd5097ca55611a1ca281e",
+  "executor": {
+    "cwd": "main",
+    "mode": "fresh child per call; standalone equivalent in command",
+    "script": "docs/research/receipts/R7/fork_pytest.py"
+  },
+  "exit_code": 0,
+  "head_pin": "0.9.5",
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 3
+  },
+  "kind": "main",
+  "log_sha256": "9ebb43766c6fca4335fe21670da8866739e3d31752ab9dd1d350d7dc0425fb96",
+  "log_tail": "R7_METRIC {\"behavior_behavior\": 0.6908820289183216, \"behavior_report\": -0.007465397560822958, \"description_behavior\": 0.010204215423647106, \"description_report\": 0.9518938242490645, \"seed\": 0}\nR7_METRIC {\"behavior_behavior\": 0.6929583557593877, \"behavior_report\": -0.0038711510958436253, \"description_behavior\": 0.003474926446091712, \"description_report\": 0.920314426250895, \"seed\": 1}\nR7_METRIC {\"behavior_behavior\": 0.6767644942801112, \"behavior_report\": -0.009055309310586642, \"description_behavior\": -0.006678950131760358, \"description_report\": 0.9361797392397581, \"seed\": 2}\n...\n3 passed in 13.00s",
+  "metrics": {
+    "behavior_behavior": [
+      0.6908820289183216,
+      0.6929583557593877,
+      0.6767644942801112
+    ],
+    "behavior_report": [
+      -0.007465397560822958,
+      -0.0038711510958436253,
+      -0.009055309310586642
+    ],
+    "description_behavior": [
+      0.010204215423647106,
+      0.003474926446091712,
+      -0.006678950131760358
+    ],
+    "description_report": [
+      0.9518938242490645,
+      0.920314426250895,
+      0.9361797392397581
+    ]
+  },
+  "pr": 297,
+  "pr_head_sha": "a1d7f337e92a5010290a2d4478e92f3a2855e050",
+  "repeat": {
+    "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=297 timeout 1800 /tmp/pr411-r7/env-main/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_report_behavior_channels.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/297-main-repeat.xml",
+    "exit_code": 0,
+    "junit": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "log_sha256": "0febdfe834690b10f4aadc4aba49002b324d7b692fb0ba6e2902ae2dfad31cf6",
+    "metrics": {
+      "behavior_behavior": [
+        0.6908820289183216,
+        0.6929583557593877,
+        0.6767644942801112
+      ],
+      "behavior_report": [
+        -0.007465397560822958,
+        -0.0038711510958436253,
+        -0.009055309310586642
+      ],
+      "description_behavior": [
+        0.010204215423647106,
+        0.003474926446091712,
+        -0.006678950131760358
+      ],
+      "description_report": [
+        0.9518938242490645,
+        0.920314426250895,
+        0.9361797392397581
+      ]
+    },
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "started_at": "2026-12-01T15:55:08+00:00"
+  },
+  "repeat_equal": true,
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "source_sha256": "dd380111b150b61785fd212924d51a68382f1365ecfcd5097ca55611a1ca281e",
+  "started_at": "2026-12-01T15:54:35+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_report_behavior_channels.py",
+  "wall_seconds": 32.961,
+  "workstream": "R7"
+}

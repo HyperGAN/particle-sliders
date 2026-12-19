@@ -25,6 +25,8 @@ Each product documents its own supported operations and dependencies. These
 links do not imply that every product supports the same core version, native
 training, or rendering.
 
+[Measured Sliders GPU jobs](MEMORY.md#measured-sliders-provider-jobs) · [Provider JSON](docs/modal-provider.json)
+
 ## How training works
 
 A product constructs matched teacher/student examples. For an image edit,
@@ -71,8 +73,12 @@ The paired-response leaderboard compares cycle28 with its pointwise critic and w
 
 ## Shared core
 
-Current core **0.16.0** requires Python 3.11+, PyTorch 2.13–2.x and exact
-**`particlegan==0.17.0`**. Fresh conditional training uses Unified v17.
+Core **0.19.0** uses Python 3.11+, PyTorch 2.13–2.x and HyperGAN 2.8.0’s component API.
+Fresh conditional training uses **ParticleGAN 0.19.0** and **Unified v21**.
+See the [installation, checkpoint and product verification guide](docs/inventory/particlegan-0.19.0.md) for `develop`.
+When upgrading an existing environment, install the
+[reference wheel](packages/particle-sliders-core/requirements-engine.txt)
+or use the core’s `joint2` extra in a fresh environment.
 Products pin reviewed source commits and retain their own compatible native environments.
 
 ```sh

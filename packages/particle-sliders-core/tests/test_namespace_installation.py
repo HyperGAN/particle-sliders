@@ -77,7 +77,7 @@ def isolated_python(folder):
     dependencies = folder / "dependencies"
     dependencies.mkdir()
     roots = dict.fromkeys(Path(importlib.util.find_spec(name).origin).parent.parent
-                         for name in ("torch", "safetensors", "particlegan"))
+                         for name in ("torch", "safetensors", "hypergan", "particlegan"))
     for root in roots:
         for entry in root.iterdir():
             if entry.name.endswith(".pth") or entry.name.startswith(

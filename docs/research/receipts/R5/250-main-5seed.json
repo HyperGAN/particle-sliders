@@ -1,0 +1,133 @@
+{
+ "workstream": "R5",
+ "pr": 250,
+ "kind": "main",
+ "variant": "main-5seed",
+ "command": "R5_PR=250 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R5/research/toys/R5 nice -n 10 timeout 1800 /tmp/pr411-r5/main-env/bin/python -m pytest -q -s -p capture_metrics -p no:cacheprovider packages/particle-sliders-core/tests/test_regularization_amplifies_subliminal.py --junitxml=/tmp/pr411-r5/250-main-5seed.xml",
+ "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+ "pr_head_sha": "a036dc571b13c2387ed98ef7ef1074a4ec5ae534",
+ "test_file": "packages/particle-sliders-core/tests/test_regularization_amplifies_subliminal.py",
+ "env": {
+  "python": "3.11.17",
+  "torch": "2.14.1+cu130",
+  "particlegan": "0.12.0",
+  "core": "0.15.5",
+  "numpy": "1.26.4",
+  "device": "cpu",
+  "host": "pop-os",
+  "head_pin": "0.9.5",
+  "body_reported": "0.10.1",
+  "main_pin": "0.12.0"
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "exit_code": 1,
+ "wall_seconds": 56.844,
+ "junit": {
+  "tests": 2,
+  "errors": 0,
+  "failures": 1,
+  "skipped": 0
+ },
+ "metrics": [
+  {
+   "condition": [],
+   "seed": 0,
+   "values": {
+    "clean": -0.0008650303783777296,
+    "fro": 0.46716230474150494,
+    "full": 0.46629234609857756,
+    "full_long": 0.46629234609857756,
+    "lora2": 0.7515512170129536,
+    "lora6": 0.5621717432415382,
+    "nuc": 0.583803725761124
+   }
+  },
+  {
+   "condition": [],
+   "seed": 1,
+   "values": {
+    "clean": -0.00039999996570610797,
+    "fro": 0.4828673947209238,
+    "full": 0.48215522980305797,
+    "full_long": 0.4821552298030579,
+    "lora2": 0.7624050662514369,
+    "lora6": 0.5806164291443611,
+    "nuc": 0.5974725110299108
+   }
+  },
+  {
+   "condition": [],
+   "seed": 2,
+   "values": {
+    "clean": -0.00020934546640241278,
+    "fro": 0.4606357205178092,
+    "full": 0.4601015767758109,
+    "full_long": 0.4601015767758109,
+    "lora2": 0.761631517732895,
+    "lora6": 0.5569675545704567,
+    "nuc": 0.5637697856296487
+   }
+  },
+  {
+   "condition": [],
+   "seed": 3,
+   "values": {
+    "clean": 0.00043273316557394977,
+    "fro": 0.48147710993205173,
+    "full": 0.48143437293457997,
+    "full_long": 0.48143437293457997,
+    "lora2": 0.7533028209235122,
+    "lora6": 0.5789638730051802,
+    "nuc": 0.5847448401007653
+   }
+  },
+  {
+   "condition": [],
+   "seed": 4,
+   "values": {
+    "clean": -0.0012922882182544173,
+    "fro": 0.46915815292424207,
+    "full": 0.4692504621699338,
+    "full_long": 0.4692504621699338,
+    "lora2": 0.7516075717861975,
+    "lora6": 0.5617619718836537,
+    "nuc": 0.5688980531998027
+   }
+  }
+ ],
+ "log_sha256": "259dcb49caa12f23d8b1157d954c0bf07183d17f9a3b7034ed581d6e3fa26fc6",
+ "log_tail": [
+  ".F",
+  "=================================== FAILURES ===================================",
+  "____________ test_more_data_strengthens_and_budget_does_not_explain ____________",
+  "",
+  "    def test_more_data_strengthens_and_budget_does_not_explain():",
+  "        _empf_recipe()",
+  "        cos_means = []",
+  "        for seed in SEEDS:",
+  "            r = run_seed(seed)",
+  "            sweep = r[\"sweep\"]",
+  "            # More carrier data at fixed low rank strengthens the",
+  "            # installed trait (endpoint-ordered on every seed).",
+  ">           assert sweep[1024][\"cos\"] >= sweep[64][\"cos\"] + 0.10, (",
+  "                f\"seed {seed}: sweep cos n=64 {sweep[64]['cos']:.3f} -> \"",
+  "                f\"n=1024 {sweep[1024]['cos']:.3f}\")",
+  "E           AssertionError: seed 3: sweep cos n=64 0.681 -> n=1024 0.777",
+  "E           assert 0.7771938219763231 >= (0.6811340538867355 + 0.1)",
+  "",
+  "packages/particle-sliders-core/tests/test_regularization_amplifies_subliminal.py:316: AssertionError",
+  "=========================== short test summary info ============================",
+  "FAILED packages/particle-sliders-core/tests/test_regularization_amplifies_subliminal.py::test_more_data_strengthens_and_budget_does_not_explain",
+  "1 failed, 1 passed in 50.58s"
+ ],
+ "started_at": "2026-12-01T15:29:08.605940+00:00",
+ "source_sha256": "24e3d58673fb27c8035b25105293eeead8fe04db1e6e6215cb3433f6d177aa8f",
+ "notes": "Observer prints selected readouts returned by the original run_seed function. Head core src and packaging are identical across these PRs. Main uses only this test from the PR. Seed tuple widened in the loop/header only.",
+ "seeds_widened_from": 3
+}

@@ -1,0 +1,127 @@
+{
+ "workstream": "A1",
+ "pr": 387,
+ "kind": "mutation",
+ "pr_head_sha": "053c074da03010780cf89fa94583d706822e3ab9",
+ "command": "cd /tmp/pr411-a1/mutation && env PATH=/ml2/particlesliders-working/pr411-goals/baseline/env/bin:/home/mikkel/.cargo/bin:/home/mikkel/.rbenv/bin:/home/mikkel/.rbenv/shims:/ml2/codex-storage/packages/app-server-daemon/releases/local-4a6a24a71b09e43e64013547aa8aacfb679522dfaf3347aadf6dd3e6efaee7b7-x86_64-unknown-linux-musl/codex-path:/home/mikkel/.codex/tmp/arg0-linux/codex-arg0KCJWf6:/home/mikkel/.codex/tmp/arg0-linux/codex-arg0Q3OUG8:/ml2/codex-storage/packages/standalone/releases/0.169.0-x86_64-unknown-linux-musl/codex-path:/home/mikkel/.local/share/agent-babel/bin:/home/mikkel/.opencode/bin:/home/mikkel/.grok/bin:/home/mikkel/.asdf/shims:/home/mikkel/.asdf/bin:/usr/local/cuda/bin:/home/mikkel/.nvm/versions/node/v22.23.4/bin:/home/mikkel/.autojump/bin:/mnt/nvme/ai/conda/anaconda3/bin:/home/mikkel/.nodenv/shims:/home/mikkelml/.nodenv/bin:/home/mikkel/.rbenv/shims:/usr/local/php5/bin:/home/mikkel/.rbenv/shims:/usr/local/mysql/bin:/home/mikkel/.rbenv/bin:/home/mikkel/.local/opt/vim/bin:/opt/local/bin:/opt/local/sbin:/bin:/usr/sbin:/sbin:/usr/local/bin:/usr/bin:/usr/X11/bin:/usr/local/git/bin:/usr/local/share/npm/bin:/usr/local/sbin:/home/mikkel/.local/bin:/home/mikkel/bin:/snap/bin CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 RESEARCH_METRICS_DIR=/tmp/pr411-a1/metrics-387-mutation taskset -c 6 nice -n 10 /ml2/particlesliders-working/pr411-goals/baseline/env/bin/python -m pytest -q -s research/toys/A1/test_fg_matte_floor_capacity.py -p no:cacheprovider --junitxml=/tmp/pr411-a1/387-mutation.xml",
+ "repo_sha": "8908fd5f78580eae395e526d039310fa6c99e725",
+ "test_file": "research/toys/A1/test_fg_matte_floor_capacity.py",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "env": {
+  "host": "pop-os",
+  "python": "3.11.17",
+  "device": "cpu",
+  "particlegan": "0.12.0",
+  "cpu": 6
+ },
+ "exit_code": 1,
+ "started_at": "2026-12-01T15:56:34.857304+00:00",
+ "wall_seconds": 111.512,
+ "junit": {
+  "tests": 1,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0
+ },
+ "log_sha256": "4e2535ec70a8ba6626d02a9d0e206240a235407dc7e3c34d1f8e73ffd623343f",
+ "log_tail": [
+  "        prior_threads = torch.get_num_threads()",
+  "        try:",
+  "            torch.set_num_threads(1)",
+  "            values = {f\"w{w}-floor{f}\": [] for w in WIDTHS for f in FLOORS}",
+  "            values[\"w10-shuffled045\"] = []",
+  "            with torch.random.fork_rng(devices=[]):",
+  "                for seed in SEEDS:",
+  "                    data = field(seed)",
+  "                    for width in WIDTHS:",
+  "                        plain = fit(data, seed, width, 1.0)",
+  "                        for floor in FLOORS:",
+  "                            values[f\"w{width}-floor{floor}\"].append(fit(data, seed, width, floor) - plain)",
+  "                        if width == 10:",
+  "                            shuffled = fit(data, seed, width, FLOORS[0], shuffled=True)",
+  "                            values[\"w10-shuffled045\"].append(shuffled - plain)",
+  "        finally:",
+  "            torch.set_num_threads(prior_threads)",
+  "    ",
+  "        encoded = json.dumps(values, sort_keys=True)",
+  "        print(\"A1_METRICS\", encoded)",
+  "        if directory := os.environ.get(\"RESEARCH_METRICS_DIR\"):",
+  "            path = Path(directory)",
+  "            path.mkdir(parents=True, exist_ok=True)",
+  "            (path / \"A1-387.json\").write_text(encoded + \"\\n\")",
+  "        low, mid, high = [values[f\"w10-floor{f}\"] for f in FLOORS]",
+  ">       assert abs(fmean(low) - NARROW_ENDPOINT) <= ENDPOINT_TOLERANCE",
+  "E       assert 0.086 <= 0.02",
+  "E        +  where 0.086 = abs((0.0 - 0.086))",
+  "E        +    where 0.0 = fmean([0.0, 0.0, 0.0, 0.0, 0.0])",
+  "",
+  "research/toys/A1/test_fg_matte_floor_capacity.py:109: AssertionError",
+  "=============================== warnings summary ===============================",
+  "research/toys/A1/test_fg_matte_floor_capacity.py:16",
+  "  /tmp/pr411-a1/mutation/research/toys/A1/test_fg_matte_floor_capacity.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html",
+  "    pytestmark = pytest.mark.research",
+  "",
+  "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+  "=========================== short test summary info ============================",
+  "FAILED research/toys/A1/test_fg_matte_floor_capacity.py::test_floor_by_capacity",
+  "1 failed, 1 warning in 92.54s (0:01:32)"
+ ],
+ "metrics": {
+  "w10-floor0.45": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "w10-floor0.65": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "w10-floor0.8": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "w10-shuffled045": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "w80-floor0.45": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "w80-floor0.65": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "w80-floor0.8": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "mutation": "In fit, replace the expression for matte with 1.0 + (1.0 - 1.0) * gate in the clean checkout."
+}

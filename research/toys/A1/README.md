@@ -1,0 +1,1 @@
+[A1-387](../../../docs/research/ledger/A1.jsonl) measures how a foreground matte floor interacts with student width in the synthetic target seat. Run explicitly with one CPU core. Setting the applied matte floor to 1 removes the planted effect.

@@ -1,0 +1,66 @@
+{
+ "command": "cd /home/mikkel/goal-clones/A1/anima-particle-sliders && env CUDA_VISIBLE_DEVICES=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /ml2/particlesliders-working/anima-pg012-adult-sliders-20261125/env/bin/python research/goal-A1/verify_off.py /mnt/nvme/sliders/qualification/models/anima-turbo-v11 /mnt/nvme/sliders/experiments/anima-final-boss-vibe12-20261124/late-cues/training/run-a2/RAW000192.safetensors /ml2/particlesliders-working/anima-final-boss-post-training-20261126/cohort-retest/panels.json",
+ "gpu": 1,
+ "peak_gpu_mib": 0,
+ "peak_rss_bytes": 496627712,
+ "exit_code": 1,
+ "wall_seconds": 23.17975952802226,
+ "started_at": "2026-12-01T15:53:36.384806+00:00",
+ "reason": null,
+ "log_sha256": "053edfd558ce95b92d79128cff224251e4d1dfaa10ab8c1bc1b959be53f444b2",
+ "workstream": "A1",
+ "kind": "native",
+ "purpose": "Verify the released RAW at exactly zero",
+ "pr": null,
+ "pr_head_sha": null,
+ "test_file": null,
+ "junit": null,
+ "repo_sha": "8908fd5f78580eae395e526d039310fa6c99e725",
+ "product_repo": "HyperGAN/anima-particle-sliders",
+ "product_commit": "381e71881451ca425f34d454852e1750d1d0c473",
+ "runtime_product_commit": "9f0e1879d6645ca1afdbb56704a156ffa4939dca",
+ "particlegan": "0.12.0",
+ "core_commit": "cc642acb55c3db5826222fd494539fe1944a4fa0",
+ "core_pin_current_product": "f9418834c71c65f85ccddfd9ba501d3741882cbb",
+ "env": {
+  "host": "pop-os",
+  "device": "cuda:0",
+  "visible_gpu": 1,
+  "torch": "2.13.0+cu126",
+  "python": "3.12.15"
+ },
+ "gpus": [
+  1
+ ],
+ "seeds": [],
+ "training_seeds": [
+  1
+ ],
+ "arm": "s0-anima-released-off",
+ "teacher_cache_sha256": "e4e7cdbe6dcb59776835681bfc585baaa63db7811a98880eb20639fb9fdf6e31",
+ "raw_sha256": "9df8182c5af19f87c9c7b9298838f2d084be3dc17e0a761e550055e2cf55c5c4",
+ "metrics": {},
+ "score": {
+  "name": "off_byte_exactness",
+  "per_seed": [],
+  "off": [],
+  "on": []
+ },
+ "alpha": null,
+ "log_tail": [
+  "Traceback (most recent call last):",
+  "  File \"/home/mikkel/goal-clones/A1/anima-particle-sliders/research/goal-A1/verify_off.py\", line 55, in <module>",
+  "    main()",
+  "  File \"/home/mikkel/goal-clones/A1/anima-particle-sliders/research/goal-A1/verify_off.py\", line 32, in main",
+  "    runtime = load_runtime(args.model, device=\"cuda:0\", verify=True)",
+  "              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+  "  File \"/home/mikkel/goal-clones/A1/anima-particle-sliders/lumen_studio/model_profiles.py\", line 60, in load_runtime",
+  "    from .backends.anima import TurboRuntime",
+  "  File \"/home/mikkel/goal-clones/A1/anima-particle-sliders/lumen_studio/backends/anima.py\", line 14, in <module>",
+  "    from ..particles import Mixer",
+  "  File \"/home/mikkel/goal-clones/A1/anima-particle-sliders/lumen_studio/particles.py\", line 10, in <module>",
+  "    from particle_sliders.routed_mixer import Branch, Mixer as RoutedMixer",
+  "ModuleNotFoundError: No module named 'particle_sliders.routed_mixer'"
+ ],
+ "notes": "GPU1 exclusive 03 and native Anima leases. Entry guards 11 GiB free GPU and 36 GiB host. Live floors 5 GiB GPU and 36 GiB host. Process caps 20 GiB GPU and 8 GiB RSS. Model allocation cap 19 GiB. Earlier GPU1 lease attempt was busy. No new judge requests."
+}

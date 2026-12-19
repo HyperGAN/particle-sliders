@@ -1,0 +1,61 @@
+{
+  "body_particlegan": "0.10.1",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=330 timeout 1800 /tmp/pr411-r7/env-head/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_insep_separability_harvest_diagnostic.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/330-head.xml",
+  "env": {
+    "core": "0.14.2",
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particlegan": "0.10.1",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "executed_source_sha256": "5d5d4de6020037b8279549e7310b3042c7dbdc57bc7b3fc857363e413a889d32",
+  "executor": {
+    "cwd": "head",
+    "mode": "fresh child per call; standalone equivalent in command",
+    "script": "docs/research/receipts/R7/fork_pytest.py"
+  },
+  "exit_code": 0,
+  "head_pin": "0.9.5",
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "kind": "head",
+  "log_sha256": "5e1f6a0a448163348a8320be6c15599ccfc7bc1d5b46cfeb79a5b1d981dadbe1",
+  "log_tail": "R7_METRIC {\"coherence_spearman\": 0.9, \"seed\": 0, \"separability_spearman\": 0.9}\nR7_METRIC {\"coherence_spearman\": 1.0, \"seed\": 1, \"separability_spearman\": 0.7}\nR7_METRIC {\"coherence_spearman\": 1.0, \"seed\": 2, \"separability_spearman\": 1.0}\nR7_METRIC {\"coherence_spearman\": 0.6, \"seed\": 3, \"separability_spearman\": 0.9}\nR7_METRIC {\"coherence_spearman\": 1.0, \"seed\": 4, \"separability_spearman\": 0.7}\nR7_POOLED {\"corr\": 0.9610050739751351, \"rho_coh\": 0.8715384615384615, \"rho_sep\": 0.82}\n.\n1 passed in 1.99s",
+  "metrics": {
+    "coherence_spearman": [
+      0.9,
+      1.0,
+      1.0,
+      0.6,
+      1.0
+    ],
+    "separability_spearman": [
+      0.9,
+      0.7,
+      1.0,
+      0.9,
+      0.7
+    ]
+  },
+  "pr": 330,
+  "pr_head_sha": "03196da4fc34197d13329f75c1d03a1272d9948a",
+  "repo_sha": "03196da4fc34197d13329f75c1d03a1272d9948a",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "source_sha256": "5d5d4de6020037b8279549e7310b3042c7dbdc57bc7b3fc857363e413a889d32",
+  "started_at": "2026-12-01T15:53:27+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_insep_separability_harvest_diagnostic.py",
+  "wall_seconds": 9.114,
+  "workstream": "R7"
+}

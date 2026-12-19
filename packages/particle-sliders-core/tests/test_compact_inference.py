@@ -87,7 +87,7 @@ def test_fresh_installed_plugin_without_training_data(tmp_path, plugin, exported
             '[particle_sliders.inference_backends]\ncompact-fixture=compact_fixture:INFERENCE\n')
     with zipfile.ZipFile(archive) as wheel:
         wheel.extractall(installed)
-    import particle_sliders, particlegan
+    import hypergan, particle_sliders, particlegan
     code = '''
 import sys, json
 from pathlib import Path
@@ -126,7 +126,7 @@ assert result['selection'] == 'raw' and torch.equal(result['value'], expected['r
 assert (root / 'response.pt.json').is_file()
 print('fresh native-only raw inference without training data passed')
 '''
-    paths = [str(installed), str(Path(particle_sliders.__file__).parent.parent), str(Path(particlegan.__file__).parent.parent)]
+    paths = [str(installed), *(str(Path(m.__file__).parent.parent) for m in (particle_sliders, hypergan, particlegan))]
     environment = os.environ.copy()
     environment.update(CUDA_VISIBLE_DEVICES='', HF_HUB_OFFLINE='1', OMP_NUM_THREADS='1', MKL_NUM_THREADS='1', PYTHONPATH='')
     result = subprocess.run([sys.executable, '-I', '-c', code, json.dumps(paths), str(tmp_path)],

@@ -1,0 +1,156 @@
+{
+  "workstream": "A3",
+  "kind": "validation",
+  "repo_sha": "12cc4f6d8d74ba1291dbf7d6d447e379f2852fe2",
+  "product_repo": "HyperGAN/music3-particle-sliders",
+  "research_commit": "4618994f16ee9f2c7239d472ee294e19f8ecbabd",
+  "runtime_commit": "c6b57616186cc4f9d324f264cd6ac79e482d86d6",
+  "source": "clean detached product worktree plus actual installed Music3 runtime",
+  "checks": {
+    "retained": {
+      "exit": 0,
+      "wall_seconds": 0.688,
+      "log_sha256": "e7f702b533752e54a1a007bf778bc235dc236c066df22d51638a7d51cdfa7263"
+    },
+    "brightness": {
+      "exit": 0,
+      "wall_seconds": 0.83,
+      "log_sha256": "4f563ba4224fecc2863372d3e697fa9de2d963a7e2f6ebbde0f604dfd2651cdd"
+    },
+    "retained-lm": {
+      "exit": 1,
+      "wall_seconds": 0.558,
+      "log_sha256": "c5ec36c5e32be51a5ac86917ac7fe6b21f212f436898e0951b59fad6f1440b32"
+    },
+    "protocol": {
+      "exit": 0,
+      "wall_seconds": 1.798,
+      "log_sha256": "e0ad24c248c70513f4a2f78b6f272caa7dce4ff4b8b824ea6992c7a7bec4c77a"
+    },
+    "scoped": {
+      "exit": 0,
+      "wall_seconds": 25.81,
+      "log_sha256": "ad4bc271880900ff49d4fb3d4ea98af178438abce33786648d56d2ca27069bd2"
+    },
+    "export": {
+      "exit": 0,
+      "wall_seconds": 19.5,
+      "log_sha256": "383c967536ff027767613c487a2bbbcc01a789ae8b9f468730290c2558e6c2b2"
+    },
+    "strength-toy": {
+      "exit": 0,
+      "wall_seconds": 7.726,
+      "log_sha256": "4133c2328860da3c34c2219f9a07105d456b4990bc0cb314f9f773b70edcc51f"
+    }
+  },
+  "reference_default_suite": {
+    "revision": "12cc4f6d8d74ba1291dbf7d6d447e379f2852fe2",
+    "baseline": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+    "default_core_tree": "b116341cc69c341a099f1c0818c3997a043e5542",
+    "baseline_core_tree": "b116341cc69c341a099f1c0818c3997a043e5542",
+    "additions_only": 38,
+    "baseline_junit": {
+      "tests": 1048,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 61
+    },
+    "baseline_exit": 0,
+    "equivalence_document_sha256": "998d5d54c137caf5db567e58a048151f6e6d0921214ab6b56728cafe91bc38e4",
+    "run": "independent branch documentation and receipt checks, same default-suite inputs"
+  },
+  "native_export_fixture": {
+    "scoped_raw_sha256": "d3c1d395cd01d897ccfe87b51d18f3f71d1e9e673bdd0021026fb11a5b6034ee",
+    "safetensors_sha256": "f40bb85413ddae438823c9d0965c64c2cfc6d3453c2ac2d3533d5d4db96e3f54",
+    "tensors_checked": 73,
+    "lane": "cpu-fixture",
+    "checked_strengths": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "complete_tensor_state_equal": true,
+    "base_hidden_equals_zero": true,
+    "on_hidden_changed": true,
+    "waveform_parity": null,
+    "mapping_sha256": "94787e735b76a77227a5d077a79e12e4b57aa54628284067c3c84e81ede172ed",
+    "fixed_alpha_buffers": 4
+  },
+  "toy": {
+    "source": "85b9cca405c412d54898b4551ff5a039a6d5b8fa",
+    "path": "research/toys/R7/test_strength_frontier.py",
+    "source_sha256": "29165cc43de6523cfa758f765d68fe4379a51ede57b6f2560665cfc74c8a0819",
+    "metrics": [
+      {
+        "fixed_gain": 0.5115714073181152,
+        "gain": 1.0231428146362305,
+        "off_exact": true,
+        "pick": 1.0,
+        "protected_loss": 0.0701395571231842,
+        "random_gain": 0.016486242413520813,
+        "seed": 0,
+        "unseen_loss": 0.5498937368392944
+      },
+      {
+        "fixed_gain": 0.5058344006538391,
+        "gain": 1.0116689205169678,
+        "off_exact": true,
+        "pick": 1.0,
+        "protected_loss": 0.0695379227399826,
+        "random_gain": -0.025217298418283463,
+        "seed": 1,
+        "unseen_loss": 0.5451774597167969
+      },
+      {
+        "fixed_gain": 0.46033427119255066,
+        "gain": 0.9206685423851013,
+        "off_exact": true,
+        "pick": 1.0,
+        "protected_loss": 0.05793415755033493,
+        "random_gain": 0.0032184894662350416,
+        "seed": 2,
+        "unseen_loss": 0.4542040228843689
+      },
+      {
+        "fixed_gain": 0.4930081367492676,
+        "gain": 0.9860162734985352,
+        "off_exact": true,
+        "pick": 1.0,
+        "protected_loss": 0.06509622931480408,
+        "random_gain": 0.04685845971107483,
+        "seed": 3,
+        "unseen_loss": 0.5103545188903809
+      },
+      {
+        "fixed_gain": 0.5305059552192688,
+        "gain": 1.0610119104385376,
+        "off_exact": true,
+        "pick": 1.0,
+        "protected_loss": 0.0754246637225151,
+        "random_gain": 0.02942619100213051,
+        "seed": 4,
+        "unseen_loss": 0.5913291573524475
+      }
+    ],
+    "comparison": "All five selected strengths and OFF equalities match. Each gain, held-out loss and random control agrees with the independently recorded producer receipt to 1e-6."
+  },
+  "notes": "Protocol 2/2, installed scoped owner 8/8, genuine one-update fixture RAW export and the promoted CPU toy passed. Both retained proxy results reproduced. The retained LM scorer correctly refused all four ladders. No finished native audio qualification comes from these checks.",
+  "own_default_suite": {
+    "branch_commit": "9aab91d49e0bfad0abf7edf6dcfc279bf86f0a58",
+    "core_tree": "b116341cc69c341a099f1c0818c3997a043e5542",
+    "command": "CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m pytest -q packages/particle-sliders-core/tests -p no:cacheprovider -rfE --junitxml=\"$OUT/core-suite.xml\"",
+    "exit_code": 0,
+    "junit": {
+      "tests": 1048,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 61
+    },
+    "passed": 987,
+    "junit_sha256": "bbd69e03689f6b644e07f6ec492c15eeb1096d88067482c464a27006b7c12f67",
+    "log_sha256": "25e18c5057d0dfead725350923c2d7fbd13007b5ddef444a6ed43b0b3b0c433a",
+    "all_case_outcomes_equal_to_scientific_main": true,
+    "wall_seconds_reported": 4331.778,
+    "notes": "The low-priority branch run was paused during private native GPU units. The long elapsed time includes those pauses."
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "check": "inventory",
+  "command": "/tmp/pr411-r5/main-env/bin/python research/toys/R5/retained/audit.py anima --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R5/anima-particle-sliders --output /tmp/pr411-r5/review-retained",
+  "env": {
+    "device": "cpu",
+    "host": "pop-os",
+    "python": "3.11.17"
+  },
+  "exit_code": 0,
+  "inventory": "retained-anima-inventory.json",
+  "inventory_commit": "9f0e1879d6645ca1afdbb56704a156ffa4939dca",
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "e5da0f50ba7dca0dea3af97556e0d0450a68659eb57d7e78d8d390784b806a2a",
+  "log_tail": [
+    "anima inventory 9c59387a3a8a41201a407f7613b4b31b08d2d1cbe858d01a3bcd1c457ad2449f",
+    "anima c1 8dccfd2ca6a6e465be637f42a3dcd5c4659a27399595ada1ae4391b4d80e6937",
+    "anima c2 796535f891f9778d602ab796e94956bbc764b82024c5528606f92d5322ab7b2c",
+    "anima c3 bf232a6bdd8925f6bc38254b928817d67abe5f10d9f5501163b80d2224954adc",
+    "anima c4 e11785e32682b483d5370a633b2ab0a50f2c0629e1af828853af5b6575b94608"
+  ],
+  "metrics": {
+    "retained_manifest_count": 12,
+    "runs": {
+      "mage-base": {
+        "admitted": 16,
+        "attempts": 22,
+        "details": {
+          "declared_selected": 16,
+          "threshold_changes": []
+        },
+        "exempt_features": [],
+        "feature_count": 4,
+        "manifests": {
+          "anima-non-turbo-mage-rates-20261130/base/spec.json": "f4d6646fcc9f5e777df5480eb8fdbaf87d8f39922f1f8fb104cd7aec0a461b0f",
+          "anima-non-turbo-mage-rates-20261130/base/teachers.json": "c249bbeafaade7fea8254d0a1290de014700f6e2f1d403f12df5fb320436f419"
+        },
+        "scored_options": 54,
+        "unique_scenes": 22,
+        "verified_media_count": 72,
+        "verified_media_set_sha256": "da1958771eaa9c0f51fbac282227b48ce04a189959063d3bd640ed14f2d1e0d2",
+        "vibe": "mage"
+      },
+      "mage-guided": {
+        "admitted": 16,
+        "attempts": 22,
+        "details": {
+          "declared_selected": 16,
+          "threshold_changes": []
+        },
+        "exempt_features": [],
+        "feature_count": 4,
+        "manifests": {
+          "anima-non-turbo-mage-rates-20261130/guided/spec.json": "f4d6646fcc9f5e777df5480eb8fdbaf87d8f39922f1f8fb104cd7aec0a461b0f",
+          "anima-non-turbo-mage-rates-20261130/guided/teachers.json": "c249bbeafaade7fea8254d0a1290de014700f6e2f1d403f12df5fb320436f419"
+        },
+        "scored_options": 54,
+        "unique_scenes": 22,
+        "verified_media_count": 72,
+        "verified_media_set_sha256": "da1958771eaa9c0f51fbac282227b48ce04a189959063d3bd640ed14f2d1e0d2",
+        "vibe": "mage"
+      },
+      "mage-guided-double": {
+        "admitted": 16,
+        "attempts": 22,
+        "details": {
+          "declared_selected": 16,
+          "threshold_changes": []
+        },
+        "exempt_features": [],
+        "feature_count": 4,
+        "manifests": {
+          "anima-non-turbo-mage-rates-20261130/guided-double/spec.json": "f4d6646fcc9f5e777df5480eb8fdbaf87d8f39922f1f8fb104cd7aec0a461b0f",
+          "anima-non-turbo-mage-rates-20261130/guided-double/teachers.json": "c249bbeafaade7fea8254d0a1290de014700f6e2f1d403f12df5fb320436f419"
+        },
+        "scored_options": 54,
+        "unique_scenes": 22,
+        "verified_media_count": 72,
+        "verified_media_set_sha256": "da1958771eaa9c0f51fbac282227b48ce04a189959063d3bd640ed14f2d1e0d2",
+        "vibe": "mage"
+      },
+      "mage-guided-half": {
+        "admitted": 16,
+        "attempts": 22,
+        "details": {
+          "declared_selected": 16,
+          "threshold_changes": []
+        },
+        "exempt_features": [],
+        "feature_count": 4,
+        "manifests": {
+          "anima-non-turbo-mage-rates-20261130/guided-half/spec.json": "f4d6646fcc9f5e777df5480eb8fdbaf87d8f39922f1f8fb104cd7aec0a461b0f",
+          "anima-non-turbo-mage-rates-20261130/guided-half/teachers.json": "c249bbeafaade7fea8254d0a1290de014700f6e2f1d403f12df5fb320436f419"
+        },
+        "scored_options": 54,
+        "unique_scenes": 22,
+        "verified_media_count": 72,
+        "verified_media_set_sha256": "da1958771eaa9c0f51fbac282227b48ce04a189959063d3bd640ed14f2d1e0d2",
+        "vibe": "mage"
+      },
+      "mage-half": {
+        "admitted": 16,
+        "attempts": 22,
+        "details": {
+          "declared_selected": 16,
+          "threshold_changes": []
+        },
+        "exempt_features": [],
+        "feature_count": 4,
+        "manifests": {
+          "anima-non-turbo-mage-rates-20261130/half/spec.json": "f4d6646fcc9f5e777df5480eb8fdbaf87d8f39922f1f8fb104cd7aec0a461b0f",
+          "anima-non-turbo-mage-rates-20261130/half/teachers.json": "c249bbeafaade7fea8254d0a1290de014700f6e2f1d403f12df5fb320436f419"
+        },
+        "scored_options": 54,
+        "unique_scenes": 22,
+        "verified_media_count": 72,
+        "verified_media_set_sha256": "da1958771eaa9c0f51fbac282227b48ce04a189959063d3bd640ed14f2d1e0d2",
+        "vibe": "mage"
+      },
+      "native-live-collection-v1": {
+        "admitted": 8,
+        "attempts": 8,
+        "details": {
+          "declared_selected": 8
+        },
+        "exempt_features": [],
+        "feature_count": 4,
+        "manifests": {
+          "judge-audit-receipts-20261121/vibe-native-live-collection-v1.json": "e33abab322dc712b64e8627ee98c6465a11ce8bf9d054821b71ebac6868d42e1",
+          "vibe-validation-20261117/native-live-collection-v1/collection/collection.json": "fb49b3f61ce2cf9d3995ce393ce293713576bb88bb0d1327cd9d44b3b05f07bc"
+        },
+        "scored_options": 16,
+        "unique_scenes": 5,
+        "verified_media_count": 32,
+        "verified_media_set_sha256": "2657e2db6cc211d934b312926998255d15c00059deb04fcb6f76aa4cc0fbac0d",
+        "vibe": "fantasy RPG final boss, imposing antagonist silhouette, epic battle scene"
+      },
+      "pirate-captain-2": {
+        "admitted": 24,
+        "attempts": 24,
+        "details": {
+          "declared_selected": 24,
+          "threshold_changes": null
+        },
+        "exempt_features": [],
+        "feature_count": 4,
+        "manifests": {
+          "anima-vibe-regime-20261126/pirate-captain-2/spec.json": "7a3c2225f126836db132c2d643794caf79c3449b5d6ebe1141704d0291565e4e",
+          "anima-vibe-regime-20261126/pirate-captain-2/teachers.json": "9089551db2dcf18c747358ff705ae057d5d498c34dd5d136c42dbe2cf2ea7501"
+        },
+        "scored_options": 72,
+        "unique_scenes": 24,
+        "verified_media_count": 96,
+        "verified_media_set_sha256": "824d4e94800d02ffc3b92ca2301a406ca75fb0d8c7a746e6425207d4cfbbd104",
+        "vibe": "pirate captain"
+      },
+      "pirate-captain-default": {
+        "admitted": 24,
+        "attempts": 24,
+        "details": {
+          "declared_selected": 24,
+          "threshold_changes": null
+        },
+        "exempt_features": [],
+        "feature_count": 4,
+        "manifests": {
+          "anima-vibe-regime-20261126/pirate-captain-default/spec.json": "7a3c2225f126836db132c2d643794caf79c3449b5d6ebe1141704d0291565e4e",
+          "anima-vibe-regime-20261126/pirate-captain-default/teachers.json": "a93b40e9e9006d2db88703d6433d616290b820a4dd51ee2653502b6301fbc1ed"
+        },
+        "scored_options": 71,
+        "unique_scenes": 24,
+        "verified_media_count": 95,
+        "verified_media_set_sha256": "bc4e9dbfdfce5f59c853fe6cbc0046ead402921f2326c07b3e012c6c5af7d0d6",
+        "vibe": "pirate captain"
+      },
+      "portraits-original": {
+        "admitted": 20,
+        "attempts": 20,
+        "details": {
+          "declared_selected": 20,
+          "target_fingerprint": "5fa30a86a30001f6f243a9f840a21cef8ef98ad6ff674f69b42c97f1223c7b6f"
+        },
+        "exempt_features": [],
+        "feature_count": 4,
+        "manifests": {
+          "anima-final-boss-post-training-20261126/targets/portraits-original/index.json": "85c57456adbf953f83a00acb8305eb31041748d2deab8af4fd7033205662cee8",
+          "anima-final-boss-post-training-20261126/teachers/portraits-original-selection.json": "57f3315810f69316bc296150687ed93e19ee7135f2dffcca347caee39b42d48b"
+        },
+        "scored_options": 36,
+        "unique_scenes": 20,
+        "verified_media_count": 56,
+        "verified_media_set_sha256": "d93dd75a74cec1fa5bd64ec146cb434940bc6fc4bc923c6119001601c9129671",
+        "vibe": "Final Boss"
+      },
+      "portraits2-original": {
+        "admitted": 20,
+        "attempts": 20,
+        "details": {
+          "declared_selected": 20,
+          "target_fingerprint": "3e00a1966c93253048c55d0730d95b3e1684bd29c570e83445987e091c5b4fa7"
+        },
+        "exempt_features": [],
+        "feature_count": 4,
+        "manifests": {
+          "anima-final-boss-post-training-20261126/targets/portraits2-original/index.json": "5b08db5e82ebc122e921790b17091d16de7391c0aa01b8cfc8e8342ee873bd58",
+          "anima-final-boss-post-training-20261126/teachers/portraits2-original-selection.json": "2b89aa3785cf9be08ec02161a915ebafb2b2897d784f4a8c3e49ad29757c68fc"
+        },
+        "scored_options": 54,
+        "unique_scenes": 20,
+        "verified_media_count": 74,
+        "verified_media_set_sha256": "f0c1b5b0a2cfc10770777b666ca9f539a2b591d6abd869f928f3263baf7ef7f9",
+        "vibe": "Final Boss"
+      },
+      "portraits24-original": {
+        "admitted": 36,
+        "attempts": 36,
+        "details": {
+          "declared_selected": 36,
+          "target_fingerprint": "cbe9caaaa648f35bca6ba1a7dd476ae517e71792016a30d66f0552ce9dd90c92"
+        },
+        "exempt_features": [],
+        "feature_count": 4,
+        "manifests": {
+          "anima-final-boss-post-training-20261126/targets/portraits24-original/index.json": "22a2a70f1cb30857cfa24569309e6e4b113438da270c0aede661cf6624d2defa",
+          "anima-final-boss-post-training-20261126/teachers/portraits24-original-selection.json": "ac7aebfc8f6760110201126c07ef3c998e73565aead9766c62868ea1d82c0dc2"
+        },
+        "scored_options": 68,
+        "unique_scenes": 36,
+        "verified_media_count": 104,
+        "verified_media_set_sha256": "3bda08a27a3f41d65db631a5e2860ac6d654006d8d42a209d30c839bc2d9ae14",
+        "vibe": "Final Boss"
+      },
+      "working": {
+        "admitted": 12,
+        "attempts": 12,
+        "details": {
+          "declared_selected": 12,
+          "target_fingerprint": "9677080bf89e24de210ca339b014db58eeac4cde6fec760948f1c619960dbebf"
+        },
+        "exempt_features": [],
+        "feature_count": 4,
+        "manifests": {
+          "anima-final-boss-post-training-20261126/targets/working/index.json": "f92529751754333faf7f2c20504f99b284406812578f7c3bdaba119facdbfa83",
+          "anima-final-boss-post-training-20261126/teachers/working-selection.json": "3bc3279c425fb697cb83033220b7454d11cb85d1e362c5ec351b2ec174f68cb0"
+        },
+        "scored_options": 48,
+        "unique_scenes": 12,
+        "verified_media_count": 60,
+        "verified_media_set_sha256": "4baeb05235999de686bce2c6606bb154bea6c913747495ad1a47a62ecd939fef",
+        "vibe": "Final Boss"
+      }
+    },
+    "tracked_bound_judgments": [],
+    "tracked_collection_count": 0,
+    "tracked_collection_files": [],
+    "tracked_json_count": 231
+  },
+  "metrics_sha256": "9c59387a3a8a41201a407f7613b4b31b08d2d1cbe858d01a3bcd1c457ad2449f",
+  "notes": "Runtime data are identified by the inventory's manifest and media digests. The inventory_commit identifies the separate scanned product checkout.",
+  "pr": null,
+  "pr_head_sha": null,
+  "product_repo": "HyperGAN/anima-particle-sliders",
+  "repo_sha": "f163073458b9bbe748ef13798e81b965283f6833",
+  "seeds": [],
+  "started_at": "2026-12-01T16:40:10.824602+00:00",
+  "test_file": null,
+  "wall_seconds": 44.568,
+  "workstream": "R5"
+}

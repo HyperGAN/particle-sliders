@@ -1,0 +1,82 @@
+{
+  "workstream": "T1",
+  "pr": null,
+  "kind": "mutation",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 RESEARCH_METRICS_DIR=/tmp/pr411-T1/goodhart-mutation/metrics nice -n 10 timeout 1800 /tmp/pr411-T1/venv-main/bin/python -m pytest -q -p no:cacheprovider -rfE research/toys/T1/test_goodhart.py --junitxml=/tmp/pr411-T1/goodhart-mutation/junit.xml",
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "pr_head_sha": null,
+  "test_file": "research/toys/T1/test_goodhart.py",
+  "env": {
+    "python": "3.11.17",
+    "device": "cpu",
+    "host": "pop-os",
+    "particle-sliders-core": "0.15.5",
+    "torch": "2.14.1+cu130",
+    "particlegan": "0.12.0",
+    "numpy": "1.26.4",
+    "pytest": "9.1.1",
+    "setuptools": "84.2.1",
+    "Pillow": "13.0.0"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "exit_code": 1,
+  "wall_seconds": 4.48,
+  "junit": {
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "T1-goodhart": {
+      "rows": [
+        {
+          "seed": 0,
+          "hiss_centroid_pct": -0.12238028657054394,
+          "control_centroid_pct": -0.14641124959920598,
+          "hiss_rms_pct": 0.9950493836208042
+        },
+        {
+          "seed": 1,
+          "hiss_centroid_pct": 0.024806816032791973,
+          "control_centroid_pct": 0.022307528135279458,
+          "hiss_rms_pct": 0.9950493836207737
+        },
+        {
+          "seed": 2,
+          "hiss_centroid_pct": -0.1631848707858413,
+          "control_centroid_pct": -0.12719659662557664,
+          "hiss_rms_pct": 0.9950493836207737
+        },
+        {
+          "seed": 3,
+          "hiss_centroid_pct": -0.1930218004973805,
+          "control_centroid_pct": -0.17703716427102575,
+          "hiss_rms_pct": 0.9950493836207737
+        },
+        {
+          "seed": 4,
+          "hiss_centroid_pct": -0.16817465460298753,
+          "control_centroid_pct": -0.15803296006013506,
+          "hiss_rms_pct": 0.9950493836207888
+        }
+      ]
+    }
+  },
+  "log_sha256": "b5ebeddccf8518f0853103dff43ed4c83602b56aa4a1634b0177aa8f1bf2b8dd",
+  "log_tail": "E        +  where 0 = sum(<generator object test_noise_can_game_brightness.<locals>.<genexpr> at 0x7edca334c6c0>)\n\nresearch/toys/T1/test_goodhart.py:46: AssertionError\n=============================== warnings summary ===============================\nresearch/toys/T1/test_goodhart.py:12\n  /tmp/pr411-T1/main/research/toys/T1/test_goodhart.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    pytestmark = pytest.mark.research\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED research/toys/T1/test_goodhart.py::test_noise_can_game_brightness - as...\n1 failed, 1 warning in 1.03s",
+  "started_at": "2026-12-01T15:33:40+00:00",
+  "test_source_sha": "7b2d323b45ef90d8a852c92b176e34bcc4a2e001",
+  "test_sha256": "372ead4ced15905e39c4d2e820537fc870e75b44b5e0cc1894c2dcba2314a6b1",
+  "overlay": "git show 7b2d323b45ef90d8a852c92b176e34bcc4a2e001:research/toys/T1/test_goodhart.py > research/toys/T1/test_goodhart.py",
+  "mutation": {
+    "replace": "14_000, 20_000",
+    "with": "320, 350"
+  }
+}

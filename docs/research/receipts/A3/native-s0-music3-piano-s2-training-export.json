@@ -1,0 +1,133 @@
+{
+  "workstream": "A3",
+  "pr": null,
+  "pr_head_sha": null,
+  "test_file": null,
+  "junit": null,
+  "kind": "native",
+  "repo_sha": "d0ea5c564bbe6faee28854e9509bcd7a70fdb140",
+  "product_repo": "HyperGAN/music3-particle-sliders",
+  "product_commit": "c6b57616186cc4f9d324f264cd6ac79e482d86d6",
+  "reader_commit": "31372094514373bf7e24477c6cf082b0c5b6a31d",
+  "core_commit": "ec1161f5d74481be3540cb0dfa63d0e8f8b54e90",
+  "particlegan": "0.11.1",
+  "arm": "s0-music3-piano-baseline",
+  "seeds": [
+    2
+  ],
+  "training_seeds": [
+    2
+  ],
+  "teacher_cache_sha256": "015fc10d57cdb5f88b78b1711a7f59606eabb91e8956d039a6cf75a3f946749f",
+  "raw_sha256": "427abdc3f5333a1edaa0176e6f6a3aace91795bf041d2617c472f3f21b0ba1d3",
+  "score": {
+    "name": "piano ON minus OFF",
+    "per_seed": [],
+    "off": [],
+    "on": []
+  },
+  "gpus": [
+    0
+  ],
+  "env": {
+    "native": "Music3 original Python 3.12 / torch 2.9.1+cu128",
+    "device": "physical GPU0"
+  },
+  "command": "run_arm.py --stage train --concept piano --seed 2 (verified frozen cache); export_native.py on its exact RAW32",
+  "exit_code": 0,
+  "wall_seconds": 642.989,
+  "started_at": "2026-12-01T18:22:47.421207+00:00",
+  "ended_at": "2026-12-01T18:33:30.694143+00:00",
+  "resource_observations": {
+    "training": {
+      "started_at": "2026-12-01T18:22:47.421207+00:00",
+      "stage": "model",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 5.4655609130859375,
+      "peak_sampled_owned_GPU_GiB": 17.1015625,
+      "samples": 446,
+      "exit_code": 0,
+      "wall_seconds": 472.304,
+      "ended_at": "2026-12-01T18:30:39.725766+00:00"
+    },
+    "export": {
+      "started_at": "2026-12-01T18:30:40.008692+00:00",
+      "stage": "model",
+      "gpu": 0,
+      "peak_sampled_owned_RSS_GiB": 5.496009826660156,
+      "peak_sampled_owned_GPU_GiB": 16.576171875,
+      "samples": 161,
+      "exit_code": 0,
+      "wall_seconds": 170.685,
+      "ended_at": "2026-12-01T18:33:30.694143+00:00"
+    }
+  },
+  "log_sha256": "ae764216090af69a5cd895a617e8f39bdfad42051d0915b31a6f6f8f22174c87",
+  "log_tail": [
+    "25%  completed_updates=8",
+    "50%  completed_updates=16",
+    "75%  completed_updates=24",
+    "100%  completed_updates=32"
+  ],
+  "export_log_sha256": "c24230d3dad75f8167ee2e92792693ee06f3d7f4c52a2efbf3b1fabf2d7ff8b8",
+  "metrics": {
+    "training_record_sha256": "67dbe7a0c2452e94b903fac049c135b9d6efb7ea6fe37a4ac762fc00b05bb94a",
+    "initialization_sha256": "e28ef3978ca5692f4220ff1c0787a0be0ba640aa33f98bdff8c276be38bb16dc",
+    "cohort": "A3-piano-baseline-s2",
+    "profile": "music3-explicit-cached-scoped-native-AR-v1",
+    "initial_completed_steps": 0,
+    "parameter_identity_preserved": true,
+    "new_teacher_calls": 0,
+    "quarter_checkpoints": {
+      "8": {
+        "full": "86987e77767f47e284345c0179190efc8910845236fafe16ed3e0c8a2ae50663",
+        "raw": "417fcf5ee0000b25fe150bc693f5293ee5709a72e2d2d1bb248ebabcdd1d042e"
+      },
+      "16": {
+        "full": "3165564b5389795269e2efad0d28dc919127e0e1b13e97916c9b10c97fa25c98",
+        "raw": "f5993840cd337a176c93fc1e5b78cec184386b71e00e588f3838384a13a9f5ad"
+      },
+      "24": {
+        "full": "8536ded7ad872e9d0987d0191c9d4f467b4f8550efecd6d0334e9ffdd01c608a",
+        "raw": "3332ef52e620a94da66b63c58a62ca40b771cee4b9b0a05409a01a9ae53a5d58"
+      },
+      "32": {
+        "full": "229b2866de7f6b52a31508013a2835342c13ed2e3d4d1b6898705529374b8c9c",
+        "raw": "427abdc3f5333a1edaa0176e6f6a3aace91795bf041d2617c472f3f21b0ba1d3"
+      }
+    },
+    "full0": "678fadf2cbc242f22f3ee7e43dc26c2052c62a159314d06ca96bb41eb59861ca",
+    "raw0": "cf53f30cf510b9633c804e81e444c3f4f03f7d4f253a69a5fb654eeca42c6962",
+    "completed_updates": 32,
+    "horizon": 128,
+    "batch": 2,
+    "rates": {
+      "lr": 1e-06,
+      "d_lr_mult": 18000.000000000004,
+      "prior_lr_mult": 29999.999999999996
+    },
+    "ema_decay": null,
+    "teacher_rows": [
+      "f4c63a7a02a1bee7f0cdf5424e01d979e5154ce5cabdcbba243afbe3f305520f",
+      "1fdfbcf3a1eb885a3f30488c7081acab53e935040405e0903b96e381506676d3"
+    ],
+    "native_export": {
+      "scoped_raw_sha256": "427abdc3f5333a1edaa0176e6f6a3aace91795bf041d2617c472f3f21b0ba1d3",
+      "safetensors_sha256": "a69cef6f10816f68c7b46520a19fd74135281ed92625916e2ccf3ef445b880de",
+      "tensors_checked": 2593,
+      "lane": "native4096",
+      "checked_strengths": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "complete_tensor_state_equal": true,
+      "base_hidden_equals_zero": true,
+      "on_hidden_changed": true,
+      "waveform_parity": null,
+      "mapping_sha256": "c183794acef3b8accfe5be018e94080ce53d6d9371b1442cfcabf77e8b4c6e02",
+      "fixed_alpha_buffers": 144
+    }
+  },
+  "notes": "Training and released-loader parity on a registered native token context. Finished-audio results are recorded per development panel."
+}

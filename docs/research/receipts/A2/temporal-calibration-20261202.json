@@ -1,0 +1,384 @@
+{
+  "workstream": "A2",
+  "kind": "retained",
+  "pr": null,
+  "pr_head_sha": null,
+  "test_file": null,
+  "junit": null,
+  "command": "python -B docs/research/receipts/A2/verify_temporal_calibration.py docs/research/receipts/A2/temporal-calibration-20261202.json \"$PANEL\" \"$PRODUCT\"",
+  "repo_sha": "a80774f5ff9dc807da15d1f24304dfbebe72611d",
+  "product_repo": "HyperGAN/ltx25-particle-sliders",
+  "product_commit": "f893552067e8ba811e5dbc01137c2eecf5b7cd0c",
+  "accepted_ledger_commit": "770f776054a5124e69ec98e28385728a83b63a79",
+  "notes": "Offline audit of fresh blinded Jev temporal readings on the six archived Warm Sunset arms. Set PRODUCT to the pinned product checkout and PANEL to its calibration.py prepare output. Seeds identify archived renders. Audio calibration and native slider qualification remain unmeasured.",
+  "seeds": [
+    7,
+    2307
+  ],
+  "env": {
+    "device": "cpu",
+    "python": "3.11.17"
+  },
+  "registered_sha256": {
+    "blind.json": "23d096291cf5bf49444daa703315d771f48eafc0c75f951e93884371e119bc78",
+    "key.json": "26828c99bc969ae0b49cae6a5e2553f45373daf8acfa2efc09befdaf8d5b3924",
+    "rubric.json": "260c3a3e72507df40b80124bc4d7460f6ecf164656691e79a1d76124772884e5"
+  },
+  "acquisition": {
+    "protocol": "A2-AV-1",
+    "endpoint": "https://api.nano-gpt.com/api/v1/decisions",
+    "catalog": "https://api.nano-gpt.com/api/v1/decision-models",
+    "catalog_checked_at": "2026-12-02T02:58:59.540841+00:00",
+    "catalog_model": "typesafe/jev-1.14",
+    "served_model": "typesafe/jev-1.14-20261014",
+    "state_text": "The first frame is on the left. The last frame is on the right.",
+    "question": {
+      "temporal_damage": {
+        "instructions": "Do the first and last frames have an unintended discontinuity in identity, layout or lighting within this shot? Low means continuous. Ignore plausible camera or subject motion.",
+        "type": "noul"
+      }
+    },
+    "send_order": "Ascending SHA-256 of the temporal PNGs. One inline image per request.",
+    "cache": "The registered A2 cache scan of four retained LTX areas returned zero original matches.",
+    "unique_attempts": 12,
+    "inference_retries": 0,
+    "audio_attempts": 0,
+    "preflight": {
+      "image_width": 1536,
+      "image_height": 512,
+      "image_tile_pixels": 28,
+      "tokens_per_tile": 2,
+      "image_overhead_tokens": 48,
+      "image_admission_tokens": 2138,
+      "nonimage_allowance_tokens": 690,
+      "allowance_method": "One token per serialized non-image JSON byte plus 256 tokens for framing.",
+      "planned_input_tokens_per_request": 2828,
+      "budgeted_input_tokens_per_request": 4096,
+      "budgeted_max_usd_12_requests": "0.002064384",
+      "authorized_usd": "0.01"
+    },
+    "billing": {
+      "source": "https://docs.nano-gpt.com/api-reference/endpoint/decisions",
+      "include_usage": true,
+      "input_usd_per_million": "0.042",
+      "output_usd_per_million": "0",
+      "undiscounted_list_cost_usd": "0.001232154",
+      "basis": "Each response reports its settled usage.cost in USD. The independent list-cost calculation uses all reported input tokens at the uncached input rate. Invoice-level reconciliation was unavailable."
+    }
+  },
+  "metrics": {
+    "pairs": [
+      {
+        "pair": "2307-constant",
+        "broken": 0.83,
+        "good": 0.33
+      },
+      {
+        "pair": "2307-early",
+        "broken": 0.74,
+        "good": 0.34
+      },
+      {
+        "pair": "2307-late",
+        "broken": 0.8,
+        "good": 0.58
+      },
+      {
+        "pair": "2307-shared-off",
+        "broken": 0.84,
+        "good": 0.55
+      },
+      {
+        "pair": "7-early",
+        "broken": 0.86,
+        "good": 0.36
+      },
+      {
+        "pair": "7-late",
+        "broken": 0.49,
+        "good": 0.38
+      }
+    ],
+    "strictly_ordered": 6,
+    "required": 5,
+    "passed": true,
+    "responses": 12,
+    "input_tokens": 29337,
+    "max_input_tokens": 2447,
+    "output_tokens": 264,
+    "settled_cost_usd": "0"
+  },
+  "readings": [
+    {
+      "media_sha256": "012c9e4d798a4c5a42e9ee1af5e129d478af3b179b2edbbc160d569f996f1771",
+      "request_sha256": "21908101e2dcf7d9c207804f75077637a8b289da95766f765bcc6a69999d514e",
+      "attempted_at": "2026-12-02T02:59:06.665089+00:00",
+      "received_at": "2026-12-02T02:59:08.797524+00:00",
+      "response_sha256": "d600fff7b550b56e6b1094410f75b23ab6322b6c8f9e2cd6e7e5b2dc4fbae9e0",
+      "response": {
+        "id": "decision_1d16b0b4-2929-4246-ade5-78cfb1b2eb4b",
+        "model": "typesafe/jev-1.14-20261014",
+        "answers": {
+          "temporal_damage": {
+            "type": "noul",
+            "noul": 0.55
+          }
+        },
+        "usage": {
+          "input_tokens": 2447,
+          "output_tokens": 22,
+          "cost": 0
+        }
+      }
+    },
+    {
+      "media_sha256": "32edfdb17467384f6b2934c7371792f401c452c63d932f4bb3cacfaa2ac12072",
+      "request_sha256": "5eef7619a0ba812f3b894352731747067d3e3054e4afeae80c03ccf3206bbc51",
+      "attempted_at": "2026-12-02T02:59:37.496245+00:00",
+      "received_at": "2026-12-02T02:59:40.143995+00:00",
+      "response_sha256": "7b802fb455896b2de68003c3ad503542c0368bf73244931ae9c42d5c1419e2d2",
+      "response": {
+        "id": "decision_8c1d5bb4-2282-4831-8d8c-1d7f9e525820",
+        "model": "typesafe/jev-1.14-20261014",
+        "answers": {
+          "temporal_damage": {
+            "type": "noul",
+            "noul": 0.34
+          }
+        },
+        "usage": {
+          "input_tokens": 2446,
+          "output_tokens": 22,
+          "cost": 0
+        }
+      }
+    },
+    {
+      "media_sha256": "33ef61239ed72f54df034609039bd4ebbf30b48822338af5533d4152af69c72f",
+      "request_sha256": "45cf70727ef66644b2acb9601ca0bbe75a08963d591ef65311992c7f2840c2e7",
+      "attempted_at": "2026-12-02T02:59:40.155135+00:00",
+      "received_at": "2026-12-02T02:59:41.610096+00:00",
+      "response_sha256": "0e7622fccc64c890317b14056714b099b0941ea71c5e128707cfb3aa4cd449df",
+      "response": {
+        "id": "decision_c9440753-21e5-445e-be8c-5ce9686cd419",
+        "model": "typesafe/jev-1.14-20261014",
+        "answers": {
+          "temporal_damage": {
+            "type": "noul",
+            "noul": 0.38
+          }
+        },
+        "usage": {
+          "input_tokens": 2445,
+          "output_tokens": 22,
+          "cost": 0
+        }
+      }
+    },
+    {
+      "media_sha256": "8128013bec093da1b9591c728337a956133290314fdb5cbf114d193c2152cd4e",
+      "request_sha256": "317b0df61e5df9429a86d86c30760a3d02169ee0d4711ecb42a1db1a777b85c7",
+      "attempted_at": "2026-12-02T02:59:41.621235+00:00",
+      "received_at": "2026-12-02T02:59:42.514674+00:00",
+      "response_sha256": "da59be83171ed849744b0d219fee25563cebb7f58528d8d1d29a9c69bb19c60d",
+      "response": {
+        "id": "decision_d8463f1c-d810-4f1f-92dc-7e11126e1f8e",
+        "model": "typesafe/jev-1.14-20261014",
+        "answers": {
+          "temporal_damage": {
+            "type": "noul",
+            "noul": 0.8
+          }
+        },
+        "usage": {
+          "input_tokens": 2443,
+          "output_tokens": 22,
+          "cost": 0
+        }
+      }
+    },
+    {
+      "media_sha256": "9194db64349ca83a38ae97aade90da6117e52717ec7075fa6f73e29e4eab4ea1",
+      "request_sha256": "ac2188a08ed8b9023e6a35f9f21ed9c355ee4773bf2d4b77ce5c6ea38527fd84",
+      "attempted_at": "2026-12-02T02:59:42.524367+00:00",
+      "received_at": "2026-12-02T02:59:43.625036+00:00",
+      "response_sha256": "e3b8486fea478c7c873c67121a894e54cd683bd67d64cf07e142bbe98fb961e8",
+      "response": {
+        "id": "decision_3feb41a7-22cd-408c-9a81-95b82e244c6e",
+        "model": "typesafe/jev-1.14-20261014",
+        "answers": {
+          "temporal_damage": {
+            "type": "noul",
+            "noul": 0.74
+          }
+        },
+        "usage": {
+          "input_tokens": 2446,
+          "output_tokens": 22,
+          "cost": 0
+        }
+      }
+    },
+    {
+      "media_sha256": "950d44bc2cdebf01bdda084361426d2484057c4a45ccefe6d8f6879bd7d732bf",
+      "request_sha256": "e00db5d6171993b011b07cf741d13a6691162371fdda494baa0e22e3901ad34d",
+      "attempted_at": "2026-12-02T02:59:43.638413+00:00",
+      "received_at": "2026-12-02T02:59:44.626977+00:00",
+      "response_sha256": "e67ec1af8b3ddb8d8bdd67b1f7cfc205c8ca0c2b6a80042c773f9035f9c5fae2",
+      "response": {
+        "id": "decision_116ca4cb-b0ed-4281-a32c-6a2c21ec5b70",
+        "model": "typesafe/jev-1.14-20261014",
+        "answers": {
+          "temporal_damage": {
+            "type": "noul",
+            "noul": 0.36
+          }
+        },
+        "usage": {
+          "input_tokens": 2444,
+          "output_tokens": 22,
+          "cost": 0
+        }
+      }
+    },
+    {
+      "media_sha256": "9a02bbb86a755754c5a2b9cfed18ea270eec22fbbc47ef31b3f9a8469f64a975",
+      "request_sha256": "585c570888b43d9858c210f671699986f8ef5e2d3603fbe2e06a8f299dbe84ce",
+      "attempted_at": "2026-12-02T02:59:44.637276+00:00",
+      "received_at": "2026-12-02T02:59:45.592933+00:00",
+      "response_sha256": "2b793ee519928bf8798bb4bcd6824198c7a8f5df95047ce8defac2190e657672",
+      "response": {
+        "id": "decision_bd57a290-d442-4ad4-bc38-1ee0c890dc59",
+        "model": "typesafe/jev-1.14-20261014",
+        "answers": {
+          "temporal_damage": {
+            "type": "noul",
+            "noul": 0.58
+          }
+        },
+        "usage": {
+          "input_tokens": 2443,
+          "output_tokens": 22,
+          "cost": 0
+        }
+      }
+    },
+    {
+      "media_sha256": "a7391a0a6be53cba9f9289f17366942956a3d0cfa92bd3e9ee3128c29d3e0774",
+      "request_sha256": "5a099d3c858cbe978027056e82ffa0b7330dc3d5cbd067822eeec24eaa6ded1e",
+      "attempted_at": "2026-12-02T02:59:45.602518+00:00",
+      "received_at": "2026-12-02T02:59:47.196107+00:00",
+      "response_sha256": "eb333d7140963533dc63efe02a4eabf610d9b59edbb55607455ab853d6a93892",
+      "response": {
+        "id": "decision_736ca18a-b6d6-4a15-ab18-258b30da60d0",
+        "model": "typesafe/jev-1.14-20261014",
+        "answers": {
+          "temporal_damage": {
+            "type": "noul",
+            "noul": 0.49
+          }
+        },
+        "usage": {
+          "input_tokens": 2447,
+          "output_tokens": 22,
+          "cost": 0
+        }
+      }
+    },
+    {
+      "media_sha256": "b3a50c72f5b8c63df6021abf46bf1bd376aaa8ee81c79782f9e273cb413b0aa1",
+      "request_sha256": "8ec53d7511f16d6eff7932f799ce522bce2ad0256b477478b01cafc4d05615d7",
+      "attempted_at": "2026-12-02T02:59:47.204680+00:00",
+      "received_at": "2026-12-02T02:59:48.216864+00:00",
+      "response_sha256": "e2f4792a2fec97138a3ca33f157d24b1fce961ffd9029423e7336ad29472df5d",
+      "response": {
+        "id": "decision_62f9bed0-5917-4a38-b710-cde8776ab619",
+        "model": "typesafe/jev-1.14-20261014",
+        "answers": {
+          "temporal_damage": {
+            "type": "noul",
+            "noul": 0.83
+          }
+        },
+        "usage": {
+          "input_tokens": 2441,
+          "output_tokens": 22,
+          "cost": 0
+        }
+      }
+    },
+    {
+      "media_sha256": "baf7f0e4ed4de3358a310d636db5784e809873c983cbdf7eb18ce19a79086dd7",
+      "request_sha256": "06366d0502fa562b9e92370f9802fd1a512ba1c9636fd9dedba6aa85224360d7",
+      "attempted_at": "2026-12-02T02:59:48.226190+00:00",
+      "received_at": "2026-12-02T02:59:49.504113+00:00",
+      "response_sha256": "d308785601476d91c8540a3eed0d378ca4fbc96e0ca9c2b61049d4c104b0f75c",
+      "response": {
+        "id": "decision_b18a111f-92cf-4ee2-a49b-d6e24ea2b291",
+        "model": "typesafe/jev-1.14-20261014",
+        "answers": {
+          "temporal_damage": {
+            "type": "noul",
+            "noul": 0.86
+          }
+        },
+        "usage": {
+          "input_tokens": 2445,
+          "output_tokens": 22,
+          "cost": 0
+        }
+      }
+    },
+    {
+      "media_sha256": "ead08d502a99ac99707395c6ee5ce56613b6669d0bb192e92bf6e07aebee9f7a",
+      "request_sha256": "b500dab193cfbd1487f21f1cbb8ee3ebc966997a220d553abb8aa619ccbc7942",
+      "attempted_at": "2026-12-02T02:59:49.517146+00:00",
+      "received_at": "2026-12-02T02:59:50.313120+00:00",
+      "response_sha256": "039966d8aef8bba836cf4e9235906def1bf8d668d270a911be3e0e4637cc76f9",
+      "response": {
+        "id": "decision_298e5bd6-75f6-426d-a98e-1652bc7deba0",
+        "model": "typesafe/jev-1.14-20261014",
+        "answers": {
+          "temporal_damage": {
+            "type": "noul",
+            "noul": 0.84
+          }
+        },
+        "usage": {
+          "input_tokens": 2444,
+          "output_tokens": 22,
+          "cost": 0
+        }
+      }
+    },
+    {
+      "media_sha256": "fee1da0e7cdd6419e3c28a184e08b7bdaeee7e18a7ed90973486f25addd066d3",
+      "request_sha256": "d5787a55856aaedccb92916e56cd9da2eb30d2e849f07accdb7622aa890694a9",
+      "attempted_at": "2026-12-02T02:59:50.322286+00:00",
+      "received_at": "2026-12-02T02:59:51.326034+00:00",
+      "response_sha256": "90929a51040d75793169dbfd38ba696e992dd60733871081abf0cfe0a8cf3ad2",
+      "response": {
+        "id": "decision_d1201eb0-5db7-4891-b802-ccc00f83ddf5",
+        "model": "typesafe/jev-1.14-20261014",
+        "answers": {
+          "temporal_damage": {
+            "type": "noul",
+            "noul": 0.33
+          }
+        },
+        "usage": {
+          "input_tokens": 2446,
+          "output_tokens": 22,
+          "cost": 0
+        }
+      }
+    }
+  ],
+  "started_at": "2026-12-02T03:02:24.075487+00:00",
+  "wall_seconds": 0.116,
+  "exit_code": 0,
+  "log_sha256": "2f5f8b43de6ccb668fed8055846fe8a5d3d3daf350d1eb6a95fb40924d9a187b",
+  "log_tail": [
+    "{\"input_tokens\": 29337, \"max_input_tokens\": 2447, \"output_tokens\": 264, \"pairs\": [{\"broken\": 0.83, \"good\": 0.33, \"pair\": \"2307-constant\"}, {\"broken\": 0.74, \"good\": 0.34, \"pair\": \"2307-early\"}, {\"broken\": 0.8, \"good\": 0.58, \"pair\": \"2307-late\"}, {\"broken\": 0.84, \"good\": 0.55, \"pair\": \"2307-shared-off\"}, {\"broken\": 0.86, \"good\": 0.36, \"pair\": \"7-early\"}, {\"broken\": 0.49, \"good\": 0.38, \"pair\": \"7-late\"}], \"passed\": true, \"required\": 5, \"responses\": 12, \"settled_cost_usd\": \"0\", \"strictly_ordered\": 6}"
+  ]
+}

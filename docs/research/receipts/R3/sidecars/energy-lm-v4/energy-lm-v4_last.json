@@ -1,0 +1,79 @@
+{
+  "schema": 3,
+  "name": "energy-lm-v4",
+  "checkpoint": "/ml2/music/sliders-conceptmod/models/energy-lm-v4/energy-lm-v4_last.safetensors",
+  "weights": "/ml2/music/sliders-conceptmod/models/energy-lm-v4/energy-lm-v4_last.safetensors",
+  "modules": 144,
+  "rank": 8,
+  "alpha": 8.0,
+  "steps": 800,
+  "steps_budget": 800,
+  "lr": 0.0005,
+  "rows": 6,
+  "symmetric": true,
+  "common_beta": 0.0,
+  "first": {
+    "step": 1,
+    "row": 0,
+    "loss": 0.04687363654375076,
+    "pperc": 1.0071539878845215,
+    "nperc": 1.0043737888336182,
+    "cos_pos": -0.013001742772758007,
+    "cos_neg": 0.013001742772758007,
+    "collapse": 1.0,
+    "edrift_p": 0.0,
+    "edrift_n": 0.0
+  },
+  "last": {
+    "step": 800,
+    "row": 1,
+    "loss": 0.013388051651418209,
+    "pperc": 0.3098142743110657,
+    "nperc": 0.29809361696243286,
+    "cos_pos": 0.9512045383453369,
+    "cos_neg": 0.9546085596084595,
+    "collapse": -0.9653064608573914,
+    "edrift_p": 0.07202227413654327,
+    "edrift_n": 0.07248590141534805
+  },
+  "target_replace": [
+    "Qwen3Attention"
+  ],
+  "kind": "language_model",
+  "prefix": "lora_te",
+  "delimiter": "-",
+  "train_method": "full",
+  "unit_scale": 1.0,
+  "endreg": {
+    "enabled": true,
+    "weight": 1.0,
+    "frames": 250,
+    "seed": 7,
+    "rows_ended_naturally": 0,
+    "final_edrift_p": 0.07162492625415325,
+    "final_edrift_n": 0.07267352074384689
+  },
+  "plus_label": "Loud",
+  "minus_label": "Quiet",
+  "recommended_range": [
+    -2.0,
+    2.0
+  ],
+  "prompts_file": "conceptmod/textsliders/data/prompts-energy-v4.yaml",
+  "early_stop": {
+    "enabled": true,
+    "fired": false,
+    "window": 50,
+    "min_steps": 100,
+    "cos": 0.97,
+    "collapse": -0.95,
+    "perc": 0.2,
+    "metrics": {
+      "cos_pos": 0.9590405368804932,
+      "cos_neg": 0.9564559578895568,
+      "collapse": -0.9658816075325012,
+      "pperc": 0.2830392503738403,
+      "nperc": 0.2934559726715088
+    }
+  }
+}

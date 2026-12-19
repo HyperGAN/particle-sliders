@@ -1,0 +1,26 @@
+{
+  "workstream": "W0",
+  "pr": null,
+  "kind": "retained",
+  "command": "gh api repos/HyperGAN/particle-sliders/git/ref/heads/develop --jq .ref &&\ngh api repos/HyperGAN/particle-sliders/pulls/415 --jq .base.ref",
+  "repo_sha": "331e606e163e5ae13560fb176bb06ed201d1957a",
+  "pr_head_sha": null,
+  "test_file": null,
+  "env": {
+    "host": "pop-os",
+    "gh": "gh version 2.43.1 (2024-01-31)",
+    "device": "cpu"
+  },
+  "seeds": [],
+  "exit_code": 0,
+  "wall_seconds": 2.712,
+  "junit": null,
+  "metrics": {
+    "retained_ref": "refs/heads/develop",
+    "observed_batch_pr": 415,
+    "observed_base": "develop"
+  },
+  "log_sha256": "edfbd24f9f28d004af8533500cd7de4f13622f7560ff981d643fa49affdddb83",
+  "log_tail": "refs/heads/develop\ndevelop",
+  "started_at": "2026-12-01T15:30:27Z"
+}

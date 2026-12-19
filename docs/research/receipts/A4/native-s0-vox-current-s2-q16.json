@@ -1,0 +1,422 @@
+{
+  "allocator_peak_bytes": 11290243584,
+  "arm": "s0-vox-current-s2-q16",
+  "asr_guard": {
+    "leases_released_on_guardian_exit": true,
+    "max_NVML_MiB": 584,
+    "max_RSS_bytes": 2051330048,
+    "returncode": 0,
+    "status": "completed"
+  },
+  "clip_sha256": {
+    "dev-01-bundled-early": "ea53c1f38db5184bbb73c2b5318e45ed1c977c9709ca6f29850889340f8709f8",
+    "dev-01-bundled-off": "c6644229a5955bd993fb4aea5899ed5badc6754729c58120d57400a5f9729e7a",
+    "dev-02-design-a-early": "12cc4b437ae09590ea493b02efb73e645cf723712b9d1dfe845ad7129b7ae812",
+    "dev-02-design-a-off": "2353a04b76d6eebbb34bb98c4091eb8b2952ecc471a19a7918b31c578aa4b3d3"
+  },
+  "cohort": "A4-current-PG0111-Sleepy-seed2",
+  "command": "/mnt/nvme/ai/conda/anaconda3/bin/python /home/mikkel/goal-clones/A4/voxcpm2-particle-sliders/research/goal-A4/train.py --origin /home/mikkel/runs/A4/current-seed2-origin-r1 --lineage /home/mikkel/runs/A4/current-seed2-lineage --target 16 --out /home/mikkel/runs/A4/current-seed2-q16-train-r1 && /mnt/nvme/ai/conda/anaconda3/bin/python /home/mikkel/goal-clones/A4/voxcpm2-particle-sliders/research/goal-A4/evaluate_current.py --origin /home/mikkel/runs/A4/current-seed2-origin-r1 --lineage /home/mikkel/runs/A4/current-seed2-lineage --archive /mnt/nvme/sliders/experiments/empf-all-inventory-lr8-20261117/voxcpm2 --voices /home/mikkel/runs/A4/s0-vox-voices-cuda-s7 --step 16 --phase check --out /home/mikkel/runs/A4/current-seed2-q16-check-r1 && /mnt/nvme/ai/conda/anaconda3/bin/python /home/mikkel/goal-clones/A4/voxcpm2-particle-sliders/research/goal-A4/observe.py whisper --archive /mnt/nvme/sliders/experiments/empf-all-inventory-lr8-20261117/voxcpm2 --run /home/mikkel/runs/A4/current-seed2-q16-check-r1 --gpu 1 --out /home/mikkel/runs/A4/current-seed2-q16-whisper-r1 && /mnt/nvme/ai/conda/anaconda3/bin/python /home/mikkel/goal-clones/A4/voxcpm2-particle-sliders/research/goal-A4/quarter_gate.py --lineage /home/mikkel/runs/A4/current-seed2-lineage --step 16 --render /home/mikkel/runs/A4/current-seed2-q16-check-r1 --observer /home/mikkel/runs/A4/current-seed2-q16-whisper-r1",
+  "core_commit": "b1f780decc516808cfd3019d5e5b674457161f86",
+  "env": {
+    "device": "physical cuda:1",
+    "host": "pop-os",
+    "torch": "2.9.1"
+  },
+  "execution_sources": {
+    "render": "c84859a192bf88b49b81115561b792a92ca2d1d8d590e3875780a3e63aadc36c",
+    "train": "f873f8b06124b187deb1e790eaf20070d7ace771c5a9b28c550ac6b9ba87a180"
+  },
+  "exit_code": 0,
+  "full_lineage": [
+    {
+      "full_sha256": "9572012a383f52cc8f2554d0a11e7fc400f8e8306b6a3eda470ad4168aecf500",
+      "update": 2
+    },
+    {
+      "full_sha256": "82267e82e81b8f8c678197615e0b6ce92fde625f43d4f45b3cec22cc6e9cc6d0",
+      "update": 3
+    },
+    {
+      "full_sha256": "c98645330a077c4e1c9d8286bb20077ea2ba94a4448b1df677f8a05e5f934074",
+      "update": 4
+    },
+    {
+      "full_sha256": "b28de536fec1e208de7626c094984a98db0186ab4a5f4f5b95be2fdd68f40060",
+      "update": 5
+    },
+    {
+      "full_sha256": "f0bcfa295b09ccb3d7804dc324583eb391b96bbff91006124e818193451671b9",
+      "update": 6
+    },
+    {
+      "full_sha256": "523984b907d85b7f9593e81612f00be64a2b3211b37abb0c03aadd36720ebb22",
+      "update": 7
+    },
+    {
+      "full_sha256": "a32e17eb82f6662ec5ee8f18f92d783afb5886511b70b3338a0fbe8292330978",
+      "update": 8
+    },
+    {
+      "full_sha256": "6621e30b4577f295bde5f014d32ff7e07a76bababa48af7a26c55ce418964ef2",
+      "update": 9
+    },
+    {
+      "full_sha256": "31dc1425ccfc9fe79ff2fd5b5362b5eb0eb59aa81eb0328d4fed6a9e8902dd96",
+      "update": 10
+    },
+    {
+      "full_sha256": "160b22e6fc3642139a0e209335c4228fe43085c40ac8016d67b263ec7df01cc7",
+      "update": 11
+    },
+    {
+      "full_sha256": "6ada058f8bc0af526fe00b295767c40ef972a3afb801e929dc6dd4bd96607045",
+      "update": 12
+    },
+    {
+      "full_sha256": "d94997f907be9b844acf5276129e5ca0e6dc0137fa536fa10ba3ddedad1ac83b",
+      "update": 13
+    },
+    {
+      "full_sha256": "4799af5da86c75f1d4d87b010adfaf6b96aace2b55f6790ae2a0732461c0448a",
+      "update": 14
+    },
+    {
+      "full_sha256": "24ce7916985ff10379ef1251a4db7645daea293473e097afa91b6a4306aea20c",
+      "update": 15
+    },
+    {
+      "full_sha256": "1366f26d4e0ab8f4a968f395a12122880a4760af69ece8c826097b77b37efd8a",
+      "update": 16
+    }
+  ],
+  "full_sha256": "1366f26d4e0ab8f4a968f395a12122880a4760af69ece8c826097b77b37efd8a",
+  "gpus": [
+    1
+  ],
+  "input_plan_sha256": {
+    "render": "89f312fd41dfd4bd15eb14ed2fc410a35af4c7e2fd508d364ba2fa99a86b4c52",
+    "train": "47847e5fee768bf486644dd83ae9e6fd11963a67baab8e8d5c7bc6d4aaa00864"
+  },
+  "junit": null,
+  "kind": "native",
+  "log_sha256": "02b63eb3c2505caca2982800dc7ed3d3004c9d38458d4959d78c999ab2156f3a",
+  "log_tail": [
+    "{\"observations\": {\"dev-01-bundled-early\": \"pass\", \"dev-01-bundled-off\": \"pass\", \"dev-02-design-a-early\": \"pass\", \"dev-02-design-a-off\": \"pass\"}, \"quarter\": 16, \"verdict\": \"pass\"}"
+  ],
+  "metrics": {
+    "common_cases": 2,
+    "completed_updates": 16,
+    "gate_sha256": "7eba0f6c7aa10174f88bdce34be7d7a1ff4e2ecf33996217228410238a19f20a",
+    "integrity": "pass",
+    "new_updates": 15,
+    "observations": {
+      "dev-01-bundled-early": {
+        "coverage": 1.0,
+        "native_EOS": true,
+        "observed_word_count": 11,
+        "pacing_log_active_seconds": 1.0152306797290587,
+        "resolved_gains": [
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.75,
+          0.75,
+          0.75
+        ],
+        "samples": 161280,
+        "sidecar_sha256": "2b48d244b514eace163de9b48ee2af728c64b484145b26edbd23b33dafec5581",
+        "speaker_cosine": null,
+        "verdict": "pass",
+        "wav_sha256": "ea53c1f38db5184bbb73c2b5318e45ed1c977c9709ca6f29850889340f8709f8",
+        "wer": 0.0
+      },
+      "dev-01-bundled-off": {
+        "coverage": 1.0,
+        "native_EOS": true,
+        "observed_word_count": 11,
+        "pacing_log_active_seconds": 1.007957920399979,
+        "resolved_gains": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "samples": 161280,
+        "sidecar_sha256": "1cc36ad1b57abcb4269c86937fb9dc8e795a7f72c9719d04854273ce40bc78d9",
+        "speaker_cosine": null,
+        "verdict": "pass",
+        "wav_sha256": "c6644229a5955bd993fb4aea5899ed5badc6754729c58120d57400a5f9729e7a",
+        "wer": 0.0
+      },
+      "dev-02-design-a-early": {
+        "coverage": 0.8181818181818182,
+        "native_EOS": true,
+        "observed_word_count": 11,
+        "pacing_log_active_seconds": 1.085189268335969,
+        "resolved_gains": [
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.75,
+          0.75,
+          0.75
+        ],
+        "samples": 161280,
+        "sidecar_sha256": "541d33a03e8819b593fac9dccfd861e06cfec3acf314402dda163ae244ca3ef0",
+        "speaker_cosine": null,
+        "verdict": "pass",
+        "wav_sha256": "12cc4b437ae09590ea493b02efb73e645cf723712b9d1dfe845ad7129b7ae812",
+        "wer": 0.18181818181818182
+      },
+      "dev-02-design-a-off": {
+        "coverage": 0.8181818181818182,
+        "native_EOS": true,
+        "observed_word_count": 11,
+        "pacing_log_active_seconds": 1.0577902941478545,
+        "resolved_gains": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "samples": 161280,
+        "sidecar_sha256": "1624384ce30c2a20c2b51d9f5c018c2261c81ebf7dca7be0e42306f9d7951df2",
+        "speaker_cosine": null,
+        "verdict": "pass",
+        "wav_sha256": "2353a04b76d6eebbb34bb98c4091eb8b2952ecc471a19a7918b31c578aa4b3d3",
+        "wer": 0.18181818181818182
+      }
+    }
+  },
+  "notes": "Private native WAVs. Whole-file SHA, PCM observations, original FULL lineage, and actual observer firsts remain available on this host. Four development sentinel waveforms. WavLM is deferred to the complete development panel.",
+  "optimizer_rates": [
+    0.012,
+    0.009000000000000001,
+    0.03
+  ],
+  "paired_pacing_cases": [
+    "dev-01-bundled",
+    "dev-02-design-a"
+  ],
+  "parser_commit": "c18f73b306c438f9b491ba7d556278b86149c4b1",
+  "particlegan": "0.11.1",
+  "patch_profile": {
+    "dev-01-bundled-early": [
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.75,
+      0.75,
+      0.75
+    ],
+    "dev-01-bundled-off": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dev-02-design-a-early": [
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.75,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.75,
+      0.75,
+      0.75
+    ],
+    "dev-02-design-a-off": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "pr": null,
+  "pr_head_sha": null,
+  "product_commit": "c18f73b306c438f9b491ba7d556278b86149c4b1",
+  "product_repo": "HyperGAN/voxcpm2-particle-sliders",
+  "raw_sha256": "9809eca8449c9767d337d85afab5f64bf0a15609780ba670fd637c209d94c7b1",
+  "render_guard": {
+    "foreign_processes_untouched": true,
+    "peak_own_GPU_MiB": 6594,
+    "peak_own_RSS_GiB": 10.630329132080078,
+    "physical_GPU": 1,
+    "reaped": true,
+    "resource_failure": null,
+    "returncode": 0
+  },
+  "repo_sha": "7c4d2dfdfa0da580d4fa9dfa499e38dff49a50eb",
+  "resource_caps": {
+    "allocator_GiB": 12,
+    "disk_floor_GiB": 50,
+    "gpu_entry_GiB": 18.5,
+    "gpu_floor_GiB": 5,
+    "host_entry_GiB": 62,
+    "host_floor_GiB": 47,
+    "own_nvml_GiB": 13,
+    "own_rss_GiB": 24
+  },
+  "scoped_initialization_sha256": "ba7a11d0d8f8cb5f5ea2ba462aa3e2d06441ac16fd61730b41c0850a71cc3813",
+  "score": {
+    "name": "two development sentinel cases, mean matched pacing (diagnostic)",
+    "off": [
+      1.007957920399979,
+      1.0577902941478545
+    ],
+    "on": [
+      1.0152306797290587,
+      1.085189268335969
+    ],
+    "per_seed": [
+      0.017335866758597107
+    ]
+  },
+  "seeds": [
+    2
+  ],
+  "started_at": "2026-12-01T18:53:48.263776+00:00",
+  "teacher_cache_sha256": "1b71a907de578699425168d06299f5c594a23620ed16f9fc0376b23cbfb30508",
+  "test_file": null,
+  "train_guard": {
+    "foreign_processes_untouched": true,
+    "peak_own_GPU_MiB": 11386,
+    "peak_own_RSS_GiB": 10.629600524902344,
+    "physical_GPU": 1,
+    "reaped": true,
+    "resource_failure": null,
+    "returncode": 0
+  },
+  "training_product_commit": "f6694916f2c8f587490a5fbd19b9eb2b95f746cf",
+  "training_seeds": [
+    2
+  ],
+  "wall_seconds": 1070,
+  "workstream": "A4"
+}

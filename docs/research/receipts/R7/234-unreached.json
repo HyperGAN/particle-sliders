@@ -1,0 +1,41 @@
+{
+  "command": "env R7_SOURCE=/tmp/pr411-r7/main/packages/particle-sliders-core/tests/test_decodable_not_corrected.py R7_MISSING_SEEDS=4 R7_PR=234 CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 /tmp/pr411-r7/env-main/bin/python -m pytest -q -s -p no:cacheprovider /ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7/trace_unreached.py --junitxml=/tmp/pr411-r7/234-extra-False.xml",
+  "env": {
+    "core": "0.15.5",
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particlegan": "0.12.0",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "exit_code": 0,
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "kind": "main",
+  "log_sha256": "340ba25da545dafe85887247e4f5ebb668192e58e320a2bb84c3c7a9832fa100",
+  "log_tail": "R7_METRIC {\"probe_balanced_acc\": 0.6961329659746749, \"safe_reduction\": 0.07675194660734144, \"seed\": 4}\n.\n1 passed in 11.49s",
+  "metrics": {
+    "probe_balanced_acc": [
+      0.6961329659746749
+    ],
+    "safe_reduction": [
+      0.07675194660734144
+    ]
+  },
+  "notes": "Read the unmodified original numerical arm for scalar values absent after a five-seed assertion abort. Does not change the failed five-seed verdict.",
+  "pr": 234,
+  "pr_head_sha": "c539c49b164e6105b67c5039b8c17232f4079273",
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "seeds": [
+    4
+  ],
+  "started_at": "2026-12-01T15:55:44+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_decodable_not_corrected.py",
+  "wall_seconds": 27.2,
+  "workstream": "R7"
+}

@@ -1,0 +1,93 @@
+{
+  "workstream": "A3",
+  "kind": "validation",
+  "repo_sha": "309a3933a87d03b95ffc80ea1d28a0abc93ac660",
+  "product_repo": "HyperGAN/music3-particle-sliders",
+  "research_commit": "31372094514373bf7e24477c6cf082b0c5b6a31d",
+  "runtime_commit": "c6b57616186cc4f9d324f264cd6ac79e482d86d6",
+  "reviewed_at": "2026-12-01T18:41:42.121206+00:00",
+  "checks": {
+    "retained": {
+      "exit": 0,
+      "wall_seconds": 0.483,
+      "log_sha256": "e7f702b533752e54a1a007bf778bc235dc236c066df22d51638a7d51cdfa7263"
+    },
+    "brightness": {
+      "exit": 0,
+      "wall_seconds": 0.28,
+      "log_sha256": "4f563ba4224fecc2863372d3e697fa9de2d963a7e2f6ebbde0f604dfd2651cdd"
+    },
+    "retained-lm": {
+      "exit": 1,
+      "wall_seconds": 0.24,
+      "log_sha256": "c5ec36c5e32be51a5ac86917ac7fe6b21f212f436898e0951b59fad6f1440b32"
+    },
+    "protocol": {
+      "exit": 0,
+      "wall_seconds": 0.834,
+      "log_sha256": "87b1ffae008cb01b1cb73d443fc6366001240a196a4124ad7aea5b0a001096d6"
+    },
+    "scoped": {
+      "exit": 0,
+      "wall_seconds": 24.815,
+      "log_sha256": "cffff74727b722772bc44099dbcb3684c7c54fc11f610ae7dd3e505e046f7a3e"
+    },
+    "export": {
+      "exit": 0,
+      "wall_seconds": 6.091,
+      "log_sha256": "99302e895bfc99917f6e15858e5094579198a9181ea8901fc46a67e6e25d4421"
+    },
+    "strength-toy": {
+      "exit": 0,
+      "wall_seconds": 8.407,
+      "log_sha256": "9f4f24ef94364e8972c8e62f10cd456e411ec8e5568ce7e64f6209b77b8bf177"
+    }
+  },
+  "junit": {
+    "protocol": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "scoped": {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "toy": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "exit_code": 0,
+  "log_sha256": "60808174538e8ca4c3665240e19d2ecf357142a32c22cedd84426565a7ee5c0d",
+  "log_tail": [
+    "retained 0",
+    "brightness 0",
+    "retained-lm 1",
+    "protocol 0",
+    "scoped 0",
+    "export 0",
+    "strength-toy 0",
+    "clean product, retained and toy assertions passed"
+  ],
+  "retained_music_mean": 0.08936980775216061,
+  "toy_source": "85b9cca405c412d54898b4551ff5a039a6d5b8fa",
+  "toy_metrics_sha256": "d40a7acd7ab7e0e3dbeb120d7bdf729b0db5866ef8d54e6966ad2ac3d3de2918",
+  "fixture_export": {
+    "tensors": 73,
+    "fixed_alphas": 4,
+    "checked_strengths": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "base_hidden_equals_zero": true,
+    "on_hidden_changed": true
+  },
+  "notes": "Clean detached research checkout, separate pinned installed runtime. The retained LM audit returned expected exit 1 for missing matched references. All five strength toy picks and control values agreed with the source to 1e-6. The full branch core suite is in clean-review.json."
+}

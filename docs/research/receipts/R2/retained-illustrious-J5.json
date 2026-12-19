@@ -1,0 +1,57 @@
+{
+  "check": "J5",
+  "command": "python research/toys/R2/retained/audit.py illustrious --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R2/illustrious-xl-particle-sliders --output docs/research/receipts/R2",
+  "exit_code": 0,
+  "files_read": 4902,
+  "input_scope": {
+    "collections": [],
+    "image_trial": {
+      "attempts": 56,
+      "conflicting_output_references_excluded": 0,
+      "cutoff_source": "21c16926d13d99966f530188508fffc5870d48d0 image_workflow.py (local launch source)",
+      "historical_cutoff": 0.35,
+      "kept": 17
+    }
+  },
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "0db9ddb3ea3bc95e444201d1c22d3c526992245155cd251403a6306388a01f96",
+  "metrics": {
+    "correction": {
+      "gain": 0.023935423709075865,
+      "reference": "retained per-case product score (includes effect)",
+      "rho_corrected": 0.8485288598694357,
+      "rho_raw": 0.8245934361603598,
+      "validation": "leave-one-scene-out"
+    },
+    "factors": [
+      {
+        "bootstrap95": [
+          0.16361913098487124,
+          1.4548674497761036
+        ],
+        "coefficient": 0.8727637625126432,
+        "feature": "mean_saturation"
+      },
+      {
+        "bootstrap95": [
+          -2.3936820507499927,
+          -0.2852469569521328
+        ],
+        "coefficient": -1.2948734387125542,
+        "feature": "mean_brightness"
+      }
+    ],
+    "groups": 52,
+    "n": 224,
+    "status": "measured"
+  },
+  "notes": "Product commit identifies inspected checkout. Historical runs bind by their own hashed inputs. No network or model calls.",
+  "pr": null,
+  "product_commit": "636b10fe050aaefba789b56cbdc1ead124c94576",
+  "product_repo": "https://github.com/HyperGAN/illustrious-xl-particle-sliders.git",
+  "relative_paths_and_file_bytes_manifest_sha256": "382de9d79df77ca7a27797605a19e9f107ceebb54d871dd93f56899fda6bd827",
+  "repo_sha": "636b10fe050aaefba789b56cbdc1ead124c94576",
+  "verified_media_set_sha256": "01fadc0d91c9229e5271f15fca89dda035415ceca1fd94cda8dae56c3dbf8f56",
+  "workstream": "R2"
+}

@@ -1,0 +1,86 @@
+{
+  "admission": {
+    "gpu_available_mib": 34277,
+    "host_available_gib": 71.64996719360352
+  },
+  "arm": "s0-vox-current-one-update-r2",
+  "clip_sha256": [],
+  "command": "python research/goal-A4/probe.py --archive \"$A4_VOX_ARCHIVE\" --site \"$HOME/runs/A4/probe-env/site\" --out \"$HOME/runs/A4/s0-current-pg0111-one-step-r2\"",
+  "config_sha256": "c021ab053904910623fe46a792c5599933293b72d0c388a48c4b647577a12822",
+  "core_commit": "b1f780decc516808cfd3019d5e5b674457161f86",
+  "env": {
+    "device": "physical cuda:1",
+    "host": "pop-os",
+    "torch": "2.9.1"
+  },
+  "exit_code": 0,
+  "full0_sha256": "6dcb683070a8b685d3b4d9c6984756743716614e9ddc97f0e45f8a70fbaeb591",
+  "full1_sha256": "60678cc9420d103d48422ad5c32c6fcac8d47ee278f5c9cb8674a2a15f0e5615",
+  "gpus": [
+    1
+  ],
+  "guard": {
+    "foreign_processes_untouched": true,
+    "peak_own_GPU_MiB": 11552,
+    "peak_own_RSS_GiB": 10.542434692382812,
+    "physical_GPU": 1,
+    "reaped": true,
+    "resource_failure": null,
+    "returncode": 0
+  },
+  "junit": null,
+  "kind": "native",
+  "limits": {
+    "allocator_GiB": 12,
+    "disk_floor_GiB": 50,
+    "gpu_entry_GiB": 18.5,
+    "gpu_floor_GiB": 5,
+    "host_entry_GiB": 62,
+    "host_floor_GiB": 47,
+    "own_nvml_GiB": 13,
+    "own_rss_GiB": 24
+  },
+  "log_sha256": "922ee5f96c93de12685df80d8690cd63d366aa8c6809a271d6bed8b2dcb267d0",
+  "log_tail": [
+    "one resource-probe update committed"
+  ],
+  "metrics": {
+    "completed_updates": 1,
+    "peak_own_gpu_mib": 11552
+  },
+  "notes": "Resource qualification only, new scoped initialization seed 1. The current source profile and matched teacher cache are distinct from the retained historical RAW64 cohort. FULL1 is the required continuation point.",
+  "particlegan": "0.11.1",
+  "patch_profile": null,
+  "peak_allocated_gpu_bytes": 11467273728,
+  "pr": null,
+  "pr_head_sha": null,
+  "product_commit": "9cb1cccbdf1cce474ad32d9be3fbfe96270689d3",
+  "product_repo": "HyperGAN/voxcpm2-particle-sliders",
+  "rates": [
+    0.012,
+    0.009000000000000001,
+    0.03
+  ],
+  "raw0_sha256": "310c7b39a367fa1c3a160434a7e7c6842ca30c2dbcfc440857c3e899b286deac",
+  "raw_sha256": "0a5b135fe23c3a8a61f8547edf030028e97268b72b8203e9a83a31d097a39c6a",
+  "repo_sha": "58388d54f376837449a37b5c498d38c3a5d435c6",
+  "scoped_initialization_sha256": "84d4b47f8f9a663fe01b4d5fac4e3b98a12a5474998b945c77e41f6a700a6c8d",
+  "score": {
+    "name": "resource feasibility",
+    "off": [],
+    "on": [],
+    "per_seed": []
+  },
+  "seeds": [
+    1
+  ],
+  "started_at": "2026-12-01T16:47:32.572339+00:00",
+  "teacher_cache_sha256": "1b71a907de578699425168d06299f5c594a23620ed16f9fc0376b23cbfb30508",
+  "test_file": null,
+  "training_seeds": [
+    1
+  ],
+  "update_claim_to_full1_seconds": 123.933,
+  "wall_seconds": 228.234,
+  "workstream": "A4"
+}

@@ -1,0 +1,108 @@
+{
+  "body_version": "0.10.1",
+  "command": "cd /tmp/ps411-r1/whead && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R1/research/toys/R1 R1_METRICS=/tmp/ps411-r1/run/303-head.metrics nice -n 10 timeout 1800 /tmp/ps411-r1/reported/bin/python -m pytest -q -s packages/particle-sliders-core/tests/test_gradient_surgery_opd.py -p no:cacheprovider -p replay_observer --junitxml=/tmp/ps411-r1/run/303.xml",
+  "env": {
+    "core": "0.14.2",
+    "device": "cpu",
+    "head_pin": "0.9.5",
+    "host": "pop-os",
+    "particlegan": "0.10.1",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "exit_code": 0,
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 5
+  },
+  "kind": "head",
+  "log_sha256": "8b4fd7e0e42e3e20f423c7f9508ddba1e538eb355ad0a061f307afac996b1ae4",
+  "log_tail": ".....\n5 passed in 14.13s",
+  "metrics": {
+    "tv_dense_m": [
+      0.018482893384948438,
+      0.015415363867592216,
+      0.014197511910785282,
+      0.017487598509873574,
+      0.014252713467928344
+    ],
+    "tv_dense_mm": [
+      0.0733426169008298,
+      0.13985582047414474,
+      0.07487430876892727,
+      0.04398396771834713,
+      0.053326868837270926
+    ],
+    "tv_matched_only_m": [
+      0.008536274465461405,
+      0.010031172935210594,
+      0.008310225199111081,
+      0.009400708131399423,
+      0.006840266279111764
+    ],
+    "tv_random_m": [
+      0.041264382774373935,
+      0.05421350908090229,
+      0.03976761803884847,
+      0.029866422096136915,
+      0.03087468269662047
+    ],
+    "tv_shrink_m": [
+      0.04112636251756269,
+      0.05415460123222972,
+      0.03948432054359473,
+      0.0309179433937449,
+      0.03178089575554655
+    ],
+    "tv_surgery_m": [
+      0.040387080288596236,
+      0.05232492085353163,
+      0.038235887105371055,
+      0.031033911345116266,
+      0.02930782654842524
+    ],
+    "tv_surgery_mm": [
+      0.05954416062654196,
+      0.08685600176946456,
+      0.04573912847906346,
+      0.042855170857525424,
+      0.04747422302737218
+    ],
+    "tv_targeted_m": [
+      0.04167370991445663,
+      0.054466035240665,
+      0.03957219120623937,
+      0.031012894361903288,
+      0.031205473423353912
+    ]
+  },
+  "metrics_layout": "Each array is in observed_seeds order. Slash-separated keys address the historical return object; tuple indices follow the pinned source.",
+  "observations_sha256": "1d0420418b644f8a45a9cdd8c18cf09ff47ea6c731d5c6705f686e93c731b2b4",
+  "observed_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "observer_sha256": "dcb2710e822882e397cb91376712339e086185614609f054f907ffc1b88af026",
+  "pr": 303,
+  "pr_head_sha": "60cbe9763e2d406376c5ff912d3f29da15ec219a",
+  "pytest_seconds": 14.13,
+  "repo_sha": "60cbe9763e2d406376c5ff912d3f29da15ec219a",
+  "run": "head",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "source_sha256": "ccade541853ff585ad486bad44fb6d12911aa08702bc4474bec59022888c5dec",
+  "started_at": "2026-12-01T16:38:08.321010+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_gradient_surgery_opd.py",
+  "wall_seconds": 17.269,
+  "workstream": "R1"
+}

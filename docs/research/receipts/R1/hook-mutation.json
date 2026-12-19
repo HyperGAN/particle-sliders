@@ -1,0 +1,32 @@
+{
+  "workstream": "R1",
+  "pr": null,
+  "kind": "mutation",
+  "run": "mutation",
+  "command": "cd /tmp/ps411-r1/promoted/hook-mutation && env CUDA_VISIBLE_DEVICES= OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 RESEARCH_METRICS_DIR=/tmp/ps411-r1/promoted/hook-mutation/metrics nice -n 10 timeout 120 /tmp/ps411-r1/main/bin/python -m pytest -q research/toys/R1/test_vibe_collection_hook.py -p no:cacheprovider --junitxml=/tmp/ps411-r1/promoted/hook-mutation/output.xml",
+  "repo_sha": "12138c46d93fc0d09c3524299585746f68dec26d",
+  "pr_head_sha": null,
+  "test_file": "research/toys/R1/test_vibe_collection_hook.py",
+  "env": {
+    "python": "3.11.17",
+    "numpy": "1.26.4",
+    "device": "cpu",
+    "host": "pop-os"
+  },
+  "started_at": "2026-12-01T15:27:19.885842+00:00",
+  "wall_seconds": 2.23,
+  "exit_code": 1,
+  "junit": {
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {},
+  "log_sha256": "ad97bd99cd193811fd209edacb227296c7d37432125a1bd4effe0ebb1e115e03",
+  "log_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________ test_planted_pairs_survive_gating_and_replay_in_round_order __________\n\ntmp_path = PosixPath('/tmp/pytest-of-mikkel/pytest-5667/test_planted_pairs_survive_gat0')\n\n    def test_planted_pairs_survive_gating_and_replay_in_round_order(tmp_path):\n        product = Product()\n        collect(product, vibe=\"planted\", directory=tmp_path, rounds=3,\n                pool_size=3, replace=3, best_of=2)\n        state = json.loads((tmp_path / \"collection.json\").read_text())\n        retained = []\n        for row in state[\"selected\"]:\n            confidence = row[\"positive\"][\"judgment\"][\"raw\"][\"probabilities\"][1]\n            assert row[\"neutral\"][\"output\"][\"seed\"] == row[\"positive\"][\"output\"][\"seed\"]\n            if admitted(confidence) and row[\"gain\"] > 0:\n                retained.append(row)\n        order = descending_rounds([row[\"round\"] for row in retained])\n>       assert [retained[i][\"prompt\"][\"positive\"] for i in order] == [\"on 7\", \"on 4\", \"on 1\"]\nE       AssertionError: assert [] == ['on 7', 'on 4', 'on 1']\nE         \nE         Right contains 3 more items, first extra item: 'on 7'\nE         Use -v to get more diff\n\nresearch/toys/R1/test_vibe_collection_hook.py:42: AssertionError\n=============================== warnings summary ===============================\nresearch/toys/R1/test_vibe_collection_hook.py:9\n  /tmp/ps411-r1/promoted/hook-mutation/research/toys/R1/test_vibe_collection_hook.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    pytestmark = pytest.mark.research\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED research/toys/R1/test_vibe_collection_hook.py::test_planted_pairs_survive_gating_and_replay_in_round_order\n1 failed, 1 warning in 0.82s",
+  "replacement": {
+    "from": "int(sample) in self.good",
+    "to": "False"
+  }
+}

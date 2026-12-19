@@ -1,0 +1,136 @@
+{
+  "current_particlegan": {
+    "preset": "unified_v21",
+    "sources_sha256": "sha256:8f382f0f574869186eb63b4462223addc323d7008eab9923e342aa58d66a0039",
+    "version": "0.19.0"
+  },
+  "fresh_count": 2,
+  "fresh_readout_ids": [
+    "rd_identity_pres_pg019_l4_settle",
+    "rd_paired_lb_pg019_l4_settle"
+  ],
+  "schema": "psf-resettlement-plan-v1",
+  "stale_count": 4,
+  "stale_readouts": [
+    {
+      "candidate_id": "cand_joint2-tail_plus_anchor_pg018",
+      "cohort": {
+        "budget_updates": 120,
+        "concept": "identity-sign-background-preservation",
+        "judge_id": "local:identity_preservation_fp64",
+        "metric_version": "identity-preservation-v1-pg018",
+        "modality": "core",
+        "model_rev": "identity-preservation-v1-pg018",
+        "particlegan_release": "0.18.0:unified_v20",
+        "product": "HyperGAN/particle-sliders",
+        "track": "core_architecture"
+      },
+      "readout_id": "rd_identity_pres_pg018_l4_settle",
+      "reasons": [
+        "particlegan_version '0.18.0' != '0.19.0'",
+        "particlegan_preset 'unified_v20' != 'unified_v21'",
+        "particlegan_sources_sha256 mismatch"
+      ],
+      "recommended_command": [
+        "slider-forge",
+        "plan",
+        "--study",
+        "st_resettle_cand_joint2-tail_plus_anchor_pg018",
+        "--candidate",
+        "cand_joint2-tail_plus_anchor_pg018"
+      ],
+      "status": "stale_upstream",
+      "track": "core_architecture"
+    },
+    {
+      "candidate_id": "particle-joint2-r16-v1",
+      "cohort": {
+        "budget_updates": 3000,
+        "concept": "paired-response-mse",
+        "judge_id": "local:paired_mse",
+        "metric_version": "v1",
+        "modality": "core",
+        "model_rev": "particle-joint2-r16-v1",
+        "particlegan_release": "0.17.0:unified_v17",
+        "product": "HyperGAN/particle-sliders",
+        "track": "core_architecture"
+      },
+      "readout_id": "rd_joint2_pg017_historical",
+      "reasons": [
+        "particlegan_version '0.17.0' != '0.19.0'",
+        "particlegan_preset 'unified_v17' != 'unified_v21'",
+        "particlegan_sources_sha256 mismatch"
+      ],
+      "recommended_command": [
+        "slider-forge",
+        "plan",
+        "--study",
+        "st_resettle_particle-joint2-r16-v1",
+        "--candidate",
+        "particle-joint2-r16-v1"
+      ],
+      "status": "stale_upstream",
+      "track": "core_architecture"
+    },
+    {
+      "candidate_id": "particle-joint2-r16-v1",
+      "cohort": {
+        "budget_updates": 0,
+        "concept": "paired-response-invariant",
+        "judge_id": "local:paired_invariant",
+        "metric_version": "v1",
+        "modality": "core",
+        "model_rev": "particle-joint2-r16-v1",
+        "particlegan_release": "0.18.0:unified_v20",
+        "product": "HyperGAN/particle-sliders",
+        "track": "core_architecture"
+      },
+      "readout_id": "rd_joint2_pg018_baseline",
+      "reasons": [
+        "particlegan_version '0.18.0' != '0.19.0'",
+        "particlegan_preset 'unified_v20' != 'unified_v21'",
+        "particlegan_sources_sha256 mismatch"
+      ],
+      "recommended_command": [
+        "slider-forge",
+        "plan",
+        "--study",
+        "st_resettle_particle-joint2-r16-v1",
+        "--candidate",
+        "particle-joint2-r16-v1"
+      ],
+      "status": "stale_upstream",
+      "track": "core_architecture"
+    },
+    {
+      "candidate_id": "cand_joint2_shared_net_r16_v1",
+      "cohort": {
+        "budget_updates": 60,
+        "concept": "paired-response-settle",
+        "judge_id": "local:paired_lb_fp64",
+        "metric_version": "paired-lb-v2-pg018",
+        "modality": "core",
+        "model_rev": "paired-lb-v2-pg018",
+        "particlegan_release": "0.18.0:unified_v20",
+        "product": "HyperGAN/particle-sliders",
+        "track": "core_architecture"
+      },
+      "readout_id": "rd_paired_lb_pg018_l4_settle",
+      "reasons": [
+        "particlegan_version '0.18.0' != '0.19.0'",
+        "particlegan_preset 'unified_v20' != 'unified_v21'",
+        "particlegan_sources_sha256 mismatch"
+      ],
+      "recommended_command": [
+        "slider-forge",
+        "plan",
+        "--study",
+        "st_resettle_cand_joint2_shared_net_r16_v1",
+        "--candidate",
+        "cand_joint2_shared_net_r16_v1"
+      ],
+      "status": "stale_upstream",
+      "track": "core_architecture"
+    }
+  ]
+}

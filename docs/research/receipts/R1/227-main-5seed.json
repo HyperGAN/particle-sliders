@@ -1,0 +1,96 @@
+{
+  "body_version": "0.10.1",
+  "command": "cd /tmp/ps411-r1/wmain && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R1/research/toys/R1 R1_METRICS=/tmp/ps411-r1/run/227-main-5seed.metrics nice -n 10 timeout 1800 /tmp/ps411-r1/main/bin/python -m pytest -q -s packages/particle-sliders-core/tests/test_sh_opd_stochastic_horizons.py -p no:cacheprovider -p replay_observer --junitxml=/tmp/ps411-r1/run/227.xml",
+  "env": {
+    "core": "0.15.5",
+    "device": "cpu",
+    "head_pin": "0.9.5",
+    "host": "pop-os",
+    "particlegan": "0.12.0",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "exit_code": 0,
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "kind": "main",
+  "log_sha256": "9f6230fdf2482b750a593283c84aa271c23a4c50b97464ecb140b7efb58099fa",
+  "log_tail": ".\n1 passed in 348.93s (0:05:48)",
+  "metrics": {
+    "dense/deep_acc": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "dense/overall_acc": [
+      1.0,
+      1.0,
+      0.9998971819877625,
+      0.9999486207962036,
+      1.0
+    ],
+    "fixed_short/deep_acc": [
+      0.1169704869389534,
+      0.1055772602558136,
+      0.1762152761220932,
+      0.1164279505610466,
+      0.1353081613779068
+    ],
+    "sh_opd/deep_acc": [
+      0.9644097089767456,
+      0.9548611044883728,
+      0.9606119990348816,
+      0.9634331464767456,
+      0.9509548544883728
+    ],
+    "sh_opd/overall_acc": [
+      0.9829872250556946,
+      0.9782072305679321,
+      0.9811369180679321,
+      0.9825760722160339,
+      0.9766138792037964
+    ],
+    "sh_opd/sup_frac": [
+      0.5107368445247412,
+      0.5257894761115313,
+      0.5312631597220898,
+      0.5181052662879229,
+      0.5267368437945843
+    ]
+  },
+  "metrics_layout": "Each array is in observed_seeds order. Slash-separated keys address the historical return object; tuple indices follow the pinned source.",
+  "observations_sha256": "20d145a0fb78f9e2c05a6b559676631bf2839c30a36e7f6afaf2dbde7357f156",
+  "observed_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "observer_sha256": "dcb2710e822882e397cb91376712339e086185614609f054f907ffc1b88af026",
+  "pr": 227,
+  "pr_head_sha": "2a74c341b4d1d7999bcb889808731966403f7dab",
+  "pytest_seconds": 348.93,
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "run": "main-5seed",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "seeds_widened_from": 3,
+  "source_sha256": "e3dac7840967ad5cb72ec5d5d7a379712e23868f3957c535efb8cb9beb110183",
+  "started_at": "2026-12-01T16:22:00.791199+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_sh_opd_stochastic_horizons.py",
+  "wall_seconds": 356.229,
+  "widening": "Only change the literal for seed in (0, 1, 2) or for seed in range(3) to for seed in range(5); for #317 change SEEDS = range(4) to SEEDS = range(5).",
+  "workstream": "R1"
+}

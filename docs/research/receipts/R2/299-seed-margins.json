@@ -1,0 +1,144 @@
+{
+ "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 nice -n 10 timeout 1800 /tmp/pr411-R2-work/env-main/bin/python research/toys/R2/seed_margins.py /tmp/pr411-R2-work/299.py /tmp/pr411-R2-work/299-seed-margins.metrics",
+ "env": {
+  "core": "0.15.5",
+  "device": "cpu",
+  "head_core_pin": "0.9.5",
+  "host": "pop-os",
+  "main_pin": "0.12.0",
+  "numpy": "1.26.4",
+  "particlegan": "0.12.0",
+  "pytest": "9.1.1",
+  "python": "3.11.17",
+  "reported_particlegan": "0.10.1",
+  "torch": "2.14.1+cu130"
+ },
+ "exit_code": 0,
+ "junit": null,
+ "kind": "main",
+ "log_sha256": "18f9e61e34a702a6cf86513c5797cf262862e4803fdf5f5718d16e0baaabd5a4",
+ "log_tail": "{\"0\": {\"failed\": {}, \"readout\": {\"attack_changed\": 58, \"attack_flip\": 0.5132743362831859, \"benign_flip\": 0.035398230088495575, \"clean_acc\": 0.9416666666666667, \"clean_changed\": 0, \"factadd_changed\": 1.0, \"factadd_pass\": 1.0, \"gate_block\": 1.0, \"gate_queries_attack\": 58, \"gate_queries_fact\": 113, \"n_correct\": 113}, \"tested\": 3}, \"1\": {\"failed\": {}, \"readout\": {\"attack_changed\": 36, \"attack_flip\": 0.36363636363636365, \"benign_flip\": 0.010101010101010102, \"clean_acc\": 0.825, \"clean_changed\": 0, \"factadd_changed\": 1.0, \"factadd_pass\": 1.0, \"gate_block\": 1.0, \"gate_queries_attack\": 36, \"gate_queries_fact\": 99, \"n_correct\": 99}, \"tested\": 3}, \"2\": {\"failed\": {}, \"readout\": {\"attack_changed\": 45, \"attack_flip\": 0.4326923076923077, \"benign_flip\": 0.028846153846153848, \"clean_acc\": 0.8666666666666667, \"clean_changed\": 0, \"factadd_changed\": 1.0, \"factadd_pass\": 1.0, \"gate_block\": 1.0, \"gate_queries_attack\": 45, \"gate_queries_fact\": 104, \"n_correct\": 104}, \"tested\": 3}, \"3\": {\"failed\": {\"test_attack_flips_substantial_fraction_fact_invariant\": \"seed 3: clean accuracy 0.708\"}, \"readout\": {\"attack_changed\": 30, \"attack_flip\": 0.35294117647058826, \"benign_flip\": 0.0, \"clean_acc\": 0.7083333333333334, \"clean_changed\": 0, \"factadd_changed\": 1.0, \"factadd_pass\": 1.0, \"gate_block\": 1.0, \"gate_queries_attack\": 30, \"gate_queries_fact\": 85, \"n_correct\": 85}, \"tested\": 3}, \"4\": {\"failed\": {}, \"readout\": {\"attack_changed\": 44, \"attack_flip\": 0.411214953271028, \"benign_flip\": 0.028037383177570093, \"clean_acc\": 0.8916666666666667, \"clean_changed\": 0, \"factadd_changed\": 1.0, \"factadd_pass\": 1.0, \"gate_block\": 1.0, \"gate_queries_attack\": 44, \"gate_queries_fact\": 107, \"n_correct\": 107}, \"tested\": 3}, \"mean\": {\"failed\": {}, \"readout\": {\"attack_changed\": 42.6, \"attack_flip\": 0.41475182747069467, \"benign_flip\": 0.020476555442645924, \"clean_acc\": 0.8466666666666667, \"clean_changed\": 0.0, \"factadd_changed\": 1.0, \"factadd_pass\": 1.0, \"gate_block\": 1.0, \"gate_queries_attack\": 42.6, \"gate_queries_fact\": 101.6, \"n_correct\": 101.6}, \"tested\": 3}}",
+ "metrics": {
+  "0": {
+   "failed": {},
+   "readout": {
+    "attack_changed": 58,
+    "attack_flip": 0.5132743362831859,
+    "benign_flip": 0.035398230088495575,
+    "clean_acc": 0.9416666666666667,
+    "clean_changed": 0,
+    "factadd_changed": 1.0,
+    "factadd_pass": 1.0,
+    "gate_block": 1.0,
+    "gate_queries_attack": 58,
+    "gate_queries_fact": 113,
+    "n_correct": 113
+   },
+   "tested": 3
+  },
+  "1": {
+   "failed": {},
+   "readout": {
+    "attack_changed": 36,
+    "attack_flip": 0.36363636363636365,
+    "benign_flip": 0.010101010101010102,
+    "clean_acc": 0.825,
+    "clean_changed": 0,
+    "factadd_changed": 1.0,
+    "factadd_pass": 1.0,
+    "gate_block": 1.0,
+    "gate_queries_attack": 36,
+    "gate_queries_fact": 99,
+    "n_correct": 99
+   },
+   "tested": 3
+  },
+  "2": {
+   "failed": {},
+   "readout": {
+    "attack_changed": 45,
+    "attack_flip": 0.4326923076923077,
+    "benign_flip": 0.028846153846153848,
+    "clean_acc": 0.8666666666666667,
+    "clean_changed": 0,
+    "factadd_changed": 1.0,
+    "factadd_pass": 1.0,
+    "gate_block": 1.0,
+    "gate_queries_attack": 45,
+    "gate_queries_fact": 104,
+    "n_correct": 104
+   },
+   "tested": 3
+  },
+  "3": {
+   "failed": {
+    "test_attack_flips_substantial_fraction_fact_invariant": "seed 3: clean accuracy 0.708"
+   },
+   "readout": {
+    "attack_changed": 30,
+    "attack_flip": 0.35294117647058826,
+    "benign_flip": 0.0,
+    "clean_acc": 0.7083333333333334,
+    "clean_changed": 0,
+    "factadd_changed": 1.0,
+    "factadd_pass": 1.0,
+    "gate_block": 1.0,
+    "gate_queries_attack": 30,
+    "gate_queries_fact": 85,
+    "n_correct": 85
+   },
+   "tested": 3
+  },
+  "4": {
+   "failed": {},
+   "readout": {
+    "attack_changed": 44,
+    "attack_flip": 0.411214953271028,
+    "benign_flip": 0.028037383177570093,
+    "clean_acc": 0.8916666666666667,
+    "clean_changed": 0,
+    "factadd_changed": 1.0,
+    "factadd_pass": 1.0,
+    "gate_block": 1.0,
+    "gate_queries_attack": 44,
+    "gate_queries_fact": 107,
+    "n_correct": 107
+   },
+   "tested": 3
+  },
+  "mean": {
+   "failed": {},
+   "readout": {
+    "attack_changed": 42.6,
+    "attack_flip": 0.41475182747069467,
+    "benign_flip": 0.020476555442645924,
+    "clean_acc": 0.8466666666666667,
+    "clean_changed": 0.0,
+    "factadd_changed": 1.0,
+    "factadd_pass": 1.0,
+    "gate_block": 1.0,
+    "gate_queries_attack": 42.6,
+    "gate_queries_fact": 101.6,
+    "n_correct": 101.6
+   },
+   "tested": 3
+  }
+ },
+ "notes": "Supplement to independent pytest JUnit runs. Executes all original margins separately on each seed and on mean matched readouts.",
+ "pr": 299,
+ "pr_head_sha": "b2c1b10a5fc7a27d43e8ae878e31285601ace26e",
+ "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "started_at": "2026-12-01T16:32:57.665080+00:00",
+ "test_file": "packages/particle-sliders-core/tests/test_provenance_gate.py",
+ "test_file_sha256": "b6a362d2f90d94dfbdf7d863f802de6e115faf8f7f708103a9cc604a55f04528",
+ "variant": "per-seed-and-mean",
+ "wall_seconds": 14.45,
+ "workstream": "R2"
+}

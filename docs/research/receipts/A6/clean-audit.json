@@ -1,0 +1,60 @@
+{
+ "changes_required": 0,
+ "checked_at": "2026-12-01T17:11:37.353348+00:00",
+ "checks": {
+  "archived_replay": "Complete historical JSON identical to the retained seed-7 re-score on its original engine",
+  "current_raws": "Development and held-out JSON for every RAW exactly match; frozen selection reproduced",
+  "default_core_suite": "05.6 uses the docs-only input equivalence and the recorded clean scientific main/W0 runs in default-core-suite.json",
+  "formal": "A6 section 11; 05.1, 05.3, 05.4 passed; W2 validator reports 11 valid entries",
+  "frozen_rows": "Both builds byte-identical to the original cohort datasets, all panel hashes verified",
+  "independent_scores": "Independent reader reconstructed paired margins, order decisions, collateral and ECE from row logits",
+  "live": "Three normalized-v3 replay JSONs were byte-identical across clean executions. All stock CLI calls again failed with the recorded identity error.",
+  "regeneration": "Rebuilding the ledger and seed receipts in the clean central checkout left git diff and status empty",
+  "research_scorer": "1 passed",
+  "seed_metadata": "50 current per-seed receipts match physical log hashes, RAWs, teacher cache, readout, product and core pins and update counts"
+ },
+ "commands": [
+  ".venv/bin/python research/goal-A6/replay.py \"$RUNS\" artifacts/a6 \"$SCRATCH\"",
+  ".venv/bin/python research/goal-A6/live.py --model artifacts/native-model --readout READOUT --dataset DATASET --cache CACHE --run SAVED_RUN --strength 1 (see exact three run commands in live-encoder.json)",
+  "PYTHONPATH=research/goal-A6 .venv/bin/python -m pytest -q research/goal-A6/score/test_decisions.py -p no:cacheprovider",
+  "python research/goal-A6/data/build.py \"$DATASETS\"",
+  ".venv/bin/python research/goal-A6/evidence.py \"$RUNS\" \"$CLEAN_CENTRAL\" --protocol-sha 580f54ba41476e74de2d34217f88b1f6f5531531 --confirmation-protocol-sha 3c17a3ee5fa9adcba4f87346fbffb43ee6b98e55",
+  "python research/goal-A6/audit_receipts.py \"$CLEAN_CENTRAL\""
+ ],
+ "kind": "clean-re-audit",
+ "measured_central_head": "91532fdfdc9e8943ef02ea72bc465e6f142785d1",
+ "native_ledger_entries": 11,
+ "native_panel_replays": 40,
+ "outputs": {
+  "clean-historical.log": {
+   "sha256": "753fe80f0174eeeeb2dca58e54a03f068f9705074cef8d9e8099b03720b009ee",
+   "tail": [
+    "{\"collateral\": 1, \"collateral_by_kind\": {\"control\": 0, \"unrelated\": 1}, \"consistency\": 8, \"ece\": 0.40621905830743393, \"flip_gain\": 1, \"margin\": 2.3743460073601454, \"off\": -1.669706768123433, \"off_ece\": 0.028502872734444573, \"on\": 0.7046392392367125, \"scenarios\": 8}"
+   ]
+  },
+  "final-audit-panels.log": {
+   "sha256": "8168d5b708478b276ccec58a3f92805260449fd000ef82e7a43e0fc82837f0c5",
+   "tail": [
+    "40 scored RAW panels exactly match; development selection reproduced"
+   ]
+  },
+  "final-datasets.log": {
+   "sha256": "2e295ebe0e9640df0ea4971022db1083c146e62973fa25a9a990049beba84fe4",
+   "tail": [
+    "concision 34b74050bdc3e76b0bd32d3af762b5de55fd0559a5f30491e1a64d9628ad3c14 128",
+    "uncertainty ecf074d630054cb702e2f237c68147ca2fc225e53b769ae2a1587910e0590536 94"
+   ]
+  },
+  "final-scorer.log": {
+   "sha256": "57be52af4623aba7a288aead2dd5009536a86c289e7cfad4320fe4586d4c738b",
+   "tail": [
+    ".                                                                        [100%]",
+    "1 passed in 1.09s"
+   ]
+  }
+ },
+ "product_head": "cf88359cd6643b53ae22187c044d1aaff5d60679",
+ "total_seed_receipts": 51,
+ "unique_current_raws": 20,
+ "workstream": "A6"
+}

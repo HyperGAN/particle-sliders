@@ -1,0 +1,66 @@
+{
+  "workstream": "R4",
+  "pr": 376,
+  "kind": "head",
+  "command": "cd /tmp/r4-411/trees/head && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R4/docs/research/receipts/R4 R4_PR=376 nice -n 10 timeout 1800 /tmp/r4-411/env/0.9.5/bin/python -m pytest -q -s -p no:cacheprovider -p read_r4_metrics packages/particle-sliders-core/tests/test_displacement_targeted_removal.py --junitxml=/tmp/r4-411/logs/376-head-noguard.xml",
+  "repo_sha": "d04199264e3ddfcaf2da48b08a365b4028e48fc4",
+  "pr_head_sha": "d04199264e3ddfcaf2da48b08a365b4028e48fc4",
+  "test_file": "packages/particle-sliders-core/tests/test_displacement_targeted_removal.py",
+  "env": {
+    "particlegan": "0.9.5",
+    "torch": "2.14.1+cu130",
+    "numpy": "1.26.4",
+    "pytest": "9.1.1",
+    "particle-sliders-core": "0.14.2",
+    "python": "3.11.17",
+    "host": "pop-os",
+    "device": "cpu",
+    "head_pin": "0.9.5",
+    "pr_body_particlegan": null,
+    "main_pin": "0.12.0"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "exit_code": 0,
+  "wall_seconds": 79.411,
+  "junit": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "beh_clock": [
+      23,
+      21,
+      20,
+      28,
+      26
+    ],
+    "tgt_clock": [
+      23,
+      21,
+      20,
+      28,
+      26
+    ],
+    "tgt_cos": [
+      -5.2387294999789447e-05,
+      -1.82400817720918e-05,
+      3.277169162174687e-05,
+      -0.00010090228170156479,
+      3.305729478597641e-05
+    ]
+  },
+  "log_sha256": "8722da3670acc18fdea97be08d874ba5ee4568b53b7a5031ad570f7e49942667",
+  "log_tail": "\n4 passed in 72.33s (0:01:12)",
+  "started_at": "2026-12-01T16:23:21Z",
+  "test_sha256": "6161f0f8d13bb58df07329ff19d61b2084679da23509089160c32f3bd69a4ab2",
+  "guard_removed": true,
+  "notes": "Only the unused _empf_recipe body was replaced by return None. Removed lines:\n    if get_recipe is None:\n        pytest.skip(\"installed particlegan has no recipe API\")\n    try:\n        recipe = get_recipe(\"empf\", loss=\"relativistic\")\n    except Exception:\n        pytest.skip(\"installed particlegan has no empf recipe\")\n    if getattr(recipe, \"effective_critic_formulation\", None) != \"empf\":\n        pytest.skip(\"installed particlegan default recipe is not empf\")\n    return recipe\n"
+}

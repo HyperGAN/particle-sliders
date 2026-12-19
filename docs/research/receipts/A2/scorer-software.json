@@ -1,0 +1,35 @@
+{
+  "workstream": "A2",
+  "pr": null,
+  "pr_head_sha": null,
+  "test_file": null,
+  "kind": "retained",
+  "command": "CUDA_VISIBLE_DEVICES=\"\" PYTHONPATH=research/goal-A2 nice -n 10 python -B -m pytest -q research/goal-A2/score -p no:cacheprovider --junitxml=\"$HOME/runs/A2/scorer.xml\"",
+  "working_directory": "/home/mikkel/goal-clones/A2/ltx25-particle-sliders",
+  "repo_sha": "c56e046e7a5b3f7b604a39b90883e97bddd0002c",
+  "product_repo": "HyperGAN/ltx25-particle-sliders",
+  "product_commit": "f893552067e8ba811e5dbc01137c2eecf5b7cd0c",
+  "core_commit": "ec1161f5d74481be3540cb0dfa63d0e8f8b54e90",
+  "particlegan": "0.11.1",
+  "started_at": "2026-12-01T15:37:37.581635+00:00",
+  "wall_seconds": 7.962,
+  "exit_code": 0,
+  "env": {
+    "host": "pop-os",
+    "device": "cpu"
+  },
+  "seeds": [],
+  "junit": {
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "log_sha256": "e453d28d5aa13661e88f4eadf63d210590b1ceae2c962cc8ddb6373199d6c155",
+  "log_tail": [
+    ".....                                                                    [100%]",
+    "5 passed in 0.49s"
+  ],
+  "notes": "Fabricated decisions exercise scorer mathematics and rejection paths only. PYTHONPATH selects the private research modules, not shipped code.",
+  "metrics": {}
+}

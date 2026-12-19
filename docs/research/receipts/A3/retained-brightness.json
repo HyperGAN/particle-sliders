@@ -1,0 +1,79 @@
+{
+  "workstream": "A3",
+  "pr": null,
+  "pr_head_sha": null,
+  "kind": "retained",
+  "repo_sha": "9aab91d49e0bfad0abf7edf6dcfc279bf86f0a58",
+  "product_repo": "HyperGAN/music3-particle-sliders",
+  "product_commit": "c6b57616186cc4f9d324f264cd6ac79e482d86d6",
+  "reader_commit": "0d4e2d079673a810e36a0ca1631ed8bd4694c708",
+  "test_file": null,
+  "junit": null,
+  "command": "python \"$RESEARCH/research/goal-A3/retained_brightness.py\" \"$PRODUCT\" \"$ARCHIVE\"",
+  "source_files": [
+    "docs/finished-output-lr-decision.json",
+    "result.json"
+  ],
+  "seeds": [
+    7
+  ],
+  "env": {
+    "host": "pop-os",
+    "device": "CPU PCM descriptor"
+  },
+  "started_at": "2026-12-01T15:57:18.962205+00:00",
+  "wall_seconds": 3.176,
+  "exit_code": 0,
+  "log_sha256": "4f563ba4224fecc2863372d3e697fa9de2d963a7e2f6ebbde0f604dfd2651cdd",
+  "log_tail": [
+    "      \"on_sha256\": \"2a3811ae19d5511a705f8f8051fc910e94fc3f31425ea8a38f9367540f8f6b75\"",
+    "    }",
+    "  ],",
+    "  \"concept_trained\": \"Crisp Piano\",",
+    "  \"mean_delta\": 0.04056306565783195,",
+    "  \"panel\": \"historical development\",",
+    "  \"scored\": \"whole-mix treble-power fraction\"",
+    "}"
+  ],
+  "metrics": {
+    "cases": [
+      {
+        "case": "dev0-seed27101",
+        "delta": -0.036884389274528334,
+        "off": 0.037199344420399204,
+        "off_sha256": "ed0edde0681a68d5fdbc4aabcc964b742726167814ec63f3a922ad60a8f074b1",
+        "on": 0.0003149551458708722,
+        "on_sha256": "7045fc1fe29a6867596e90d7f7e3816f9dc126a33ef9b276a3cf0767b5070c56"
+      },
+      {
+        "case": "dev0-seed27103",
+        "delta": -0.017649696723614702,
+        "off": 0.020305801639753707,
+        "off_sha256": "9ab40f10e0460bddb7d0d3fa618955bfd9b568fc028479a45832582814fe7b36",
+        "on": 0.002656104916139006,
+        "on_sha256": "bd5f909d1eeb0d1a8697dd7c7e8434d16745615d33eb053c830136aa4179e6b8"
+      },
+      {
+        "case": "dev1-seed27101",
+        "delta": -0.0022945348577598137,
+        "off": 0.015727659378059682,
+        "off_sha256": "71d8af5b4f220c1e5f2a4cac71b825f6a101d2b183920d920f422cbe5c57cab1",
+        "on": 0.013433124520299869,
+        "on_sha256": "ec6579c8d5d8bd04cf594bb54648bc712f29b956e52dac994b7f79ea05fd68cf"
+      },
+      {
+        "case": "dev1-seed27103",
+        "delta": 0.21908088348723065,
+        "off": 0.16439707816045573,
+        "off_sha256": "d6c4250222c8f9c6eb3bd6ffdbbe3e1247c540a088e6ab9cf0c17ed213f3795e",
+        "on": 0.3834779616476864,
+        "on_sha256": "2a3811ae19d5511a705f8f8051fc910e94fc3f31425ea8a38f9367540f8f6b75"
+      }
+    ],
+    "concept_trained": "Crisp Piano",
+    "mean_delta": 0.04056306565783195,
+    "panel": "historical development",
+    "scored": "whole-mix treble-power fraction"
+  },
+  "notes": "Frozen whole-mix descriptor on old Crisp Piano audio. Same four-case measurement independently reproduced byte-for-byte from a clean checkout. No ranking, three-seed comparison or brightness training."
+}

@@ -1,0 +1,120 @@
+{
+  "workstream": "R6",
+  "pr": 324,
+  "kind": "main",
+  "command": "cd /tmp/goal-R6/main && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 nice -n 10 timeout 1800 /tmp/goal-R6/env-main/bin/python /ml2/particlesliders-working/pr411-goals/R6/research/toys/R6/replay_history.py 324 packages/particle-sliders-core/tests/test_consolidation_divergence_boundary.py /tmp/goal-R6/logs/324-main-repeat.metrics --junitxml=/tmp/goal-R6/logs/324-main-repeat.xml",
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "pr_head_sha": "e0246c6091ebe4c783667008283f6c86999cafa0",
+  "test_file": "packages/particle-sliders-core/tests/test_consolidation_divergence_boundary.py",
+  "env": {
+    "python": "3.11.17",
+    "device": "cpu",
+    "host": "pop-os",
+    "torch": "2.14.1+cu130",
+    "particlegan": "0.12.0",
+    "particle-sliders-core": "0.15.5",
+    "pytest": "9.1.1",
+    "numpy": "1.26.4"
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "exit_code": 0,
+  "wall_seconds": 248.36,
+  "junit": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "0": [
+      {
+        "cons": 0.9958956658144669,
+        "merge": 0.2971568566890603,
+        "norm": 3.9588492020839627,
+        "shuffled": -0.8268702182008203,
+        "single_own": 1.0000000096395498,
+        "solo_gain": 1.2178553491830826,
+        "ties": -0.07219341385509934
+      },
+      {
+        "cons": 0.9973850242776827,
+        "merge": 0.1669600028127638,
+        "norm": 6.525926153945139,
+        "shuffled": -1.0414441336947908,
+        "solo_gain": 3.7163777388632298
+      },
+      {
+        "cons": 0.9933887995218214,
+        "merge": 0.1864917894604009,
+        "norm": 11.940324204066423,
+        "shuffled": -1.3412007559080015,
+        "solo_gain": 14.368695504963398
+      }
+    ],
+    "1": [
+      {
+        "cons": 0.9924586488455651,
+        "merge": 0.41627501506829223,
+        "norm": 4.009883419066208,
+        "shuffled": -0.4580035142301161,
+        "single_own": 1.0000000128110547,
+        "solo_gain": 2.6098545119166374,
+        "ties": 0.28663665145137057
+      },
+      {
+        "cons": 0.9966328827145321,
+        "merge": 0.34854326353979026,
+        "norm": 7.029615696390721,
+        "shuffled": -0.7958123207402434,
+        "solo_gain": 9.283920872956514
+      },
+      {
+        "cons": 0.9939276039350309,
+        "merge": 0.3357917957399173,
+        "norm": 13.483049334496904,
+        "shuffled": -1.2472299440872616,
+        "solo_gain": 35.719040267169476
+      }
+    ],
+    "2": [
+      {
+        "cons": 0.9903301398952037,
+        "merge": 0.3411415159585944,
+        "norm": 4.135030984793654,
+        "shuffled": -0.23245999364365455,
+        "single_own": 1.0,
+        "solo_gain": 2.086992673575878,
+        "ties": -0.37003947168168794
+      },
+      {
+        "cons": 0.9933851087081098,
+        "merge": 0.3073582700605088,
+        "norm": 6.867070067423352,
+        "shuffled": -0.5032918246039815,
+        "solo_gain": 6.871188201010227
+      },
+      {
+        "cons": 0.9913041922229168,
+        "merge": 0.22179032494009,
+        "norm": 12.730971451039196,
+        "shuffled": -0.9279880751621161,
+        "solo_gain": 25.732632100582123
+      }
+    ]
+  },
+  "log_sha256": "1a3e3d09450b29ea1bc302e90776fceea366e27f12011ea313586a694958be49",
+  "log_tail": [
+    "....",
+    "4 passed in 234.68s (0:03:54)"
+  ],
+  "started_at": "2026-12-01T15:46:32.667750+00:00",
+  "head_pin": "0.9.5",
+  "body_version": "0.10.1",
+  "main_pin": "0.12.0",
+  "observer_path": "research/toys/R6/replay_history.py",
+  "observer_sha256": "2292854291cbcaf16787b3d2b4a5514821b73f845ab1dc0f55be8edac0a4b0b1"
+}

@@ -1,0 +1,92 @@
+{
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1 RESEARCH_METRICS_DIR=/tmp/pr411-r7/metrics-224-mutation-first PATH=/ml2/particlesliders-working/pr411-goals/baseline/env/bin:\"$PATH\" /ml2/particlesliders-working/pr411-goals/baseline/env/bin/python -m pytest -q -s -p no:cacheprovider research/toys/R7/test_strength_frontier.py --junitxml=/tmp/pr411-r7/224-mutation-first.xml",
+  "env": {
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particle-sliders-core": "0.15.5",
+    "particlegan": "0.12.0",
+    "pytest": "9.1.1",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "exit_code": 1,
+  "junit": {
+    "errors": 0,
+    "failures": 1,
+    "skipped": 0,
+    "tests": 1
+  },
+  "kind": "mutation",
+  "log_sha256": "9f336c3bfb8d1a7bfadebf65b728990750fc67409fa357dbb355c12529307850",
+  "log_tail": "  },\n  {\n    \"fixed_gain\": -0.5305059552192688,\n    \"gain\": 0.0,\n    \"off_exact\": true,\n    \"pick\": 0.0,\n    \"protected_loss\": 0.0,\n    \"random_gain\": 0.0,\n    \"seed\": 4,\n    \"unseen_loss\": 0.0\n  }\n]\n\nF\n=================================== FAILURES ===================================\n____________________ test_frontier_and_held_out_capability _____________________\n\ntmp_path = PosixPath('/tmp/pytest-of-mikkel/pytest-5679/test_frontier_and_held_out_cap0')\nreport = <function report.<locals>.write at 0x785099d59f80>\n\n    def test_frontier_and_held_out_capability(tmp_path, report):\n        rows = [experiment(seed, tmp_path / f\"adapter-{seed}.pt\") for seed in SEEDS]\n        report(\"R7-224\", rows)\n        assert all(r[\"off_exact\"] for r in rows)\n        assert sum(r[\"gain\"] - r[\"fixed_gain\"] >= GAIN_MARGIN and r[\"protected_loss\"] <= BUDGET\n                   for r in rows) >= REQUIRED_SEEDS\n>       assert sum(r[\"unseen_loss\"] > BUDGET for r in rows) >= REQUIRED_SEEDS\nE       assert 0 >= 4\nE        +  where 0 = sum(<generator object test_frontier_and_held_out_capability.<locals>.<genexpr> at 0x785099ddb1d0>)\n\nresearch/toys/R7/test_strength_frontier.py:80: AssertionError\n=============================== warnings summary ===============================\nresearch/toys/R7/test_strength_frontier.py:12\n  /tmp/pr411-r7/toy-check/research/toys/R7/test_strength_frontier.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    pytestmark = pytest.mark.research\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED research/toys/R7/test_strength_frontier.py::test_frontier_and_held_out_capability\n1 failed, 1 warning in 0.58s",
+  "metrics": {
+    "R7-224": [
+      {
+        "fixed_gain": -0.5115714073181152,
+        "gain": 0.0,
+        "off_exact": true,
+        "pick": 0.0,
+        "protected_loss": 0.0,
+        "random_gain": 0.0,
+        "seed": 0,
+        "unseen_loss": 0.0
+      },
+      {
+        "fixed_gain": -0.5058344602584839,
+        "gain": 0.0,
+        "off_exact": true,
+        "pick": 0.0,
+        "protected_loss": 0.0,
+        "random_gain": 0.0,
+        "seed": 1,
+        "unseen_loss": 0.0
+      },
+      {
+        "fixed_gain": -0.46033427119255066,
+        "gain": 0.0,
+        "off_exact": true,
+        "pick": 0.0,
+        "protected_loss": 0.0,
+        "random_gain": 0.0,
+        "seed": 2,
+        "unseen_loss": 0.0
+      },
+      {
+        "fixed_gain": -0.4930080771446228,
+        "gain": 0.0,
+        "off_exact": true,
+        "pick": 0.0,
+        "protected_loss": 0.0,
+        "random_gain": 0.0,
+        "seed": 3,
+        "unseen_loss": 0.0
+      },
+      {
+        "fixed_gain": -0.5305059552192688,
+        "gain": 0.0,
+        "off_exact": true,
+        "pick": 0.0,
+        "protected_loss": 0.0,
+        "random_gain": 0.0,
+        "seed": 4,
+        "unseen_loss": 0.0
+      }
+    ]
+  },
+  "notes": "- teacher = behavior +\n+ teacher = -behavior +",
+  "pr": 224,
+  "pr_head_sha": "1fd1231e265ef22ff7970bb0468b4035a3199cad",
+  "repo_sha": "f327d169e558c561771c6f5111738f763f9b4a68",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "started_at": "2026-12-01T15:29:50+00:00",
+  "test_file": "research/toys/R7/test_strength_frontier.py",
+  "wall_seconds": 14.318,
+  "workstream": "R7"
+}

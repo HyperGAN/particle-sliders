@@ -1,0 +1,358 @@
+{
+  "workstream": "R4",
+  "kind": "retained",
+  "pr": null,
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "source": "docs/products.md",
+  "command": "LC_ALL=C grep -rnEi --binary-files=without-match --exclude-dir=.git '--include=*.py' '--include=*.md' '--include=*.sh' '--include=*.yaml' '--include=*.yml' '--include=*.toml' 'post[-_ ]?(train|accept|release)|warm[-_ ]?start|fork|resum(e|ing)|consolidat|reward[-_ ]?(tun|train)|student[-_ ]as[-_ ]teacher|distill|fit_routed_down|continu(e|ation).{0,32}(checkpoint|train|slider|adapter)' .",
+  "scope": "Run in each clean read-only clone at the listed commit. Match hashes are SHA-256 of sorted stdout lines joined with LF without an extra final newline. Reviewed execution and measurement paths for continuation of a selected adapter or reuse as teacher. Closed-form fits of new export factors are listed separately. Negative findings are bounded to these commits, text types and search terms.",
+  "repositories": [
+    {
+      "repo": "anima-particle-sliders",
+      "modality": "Image",
+      "commit": "9f0e1879d6645ca1afdbb56704a156ffa4939dca",
+      "match_lines": 658,
+      "matched_files": 105,
+      "sorted_stdout_sha256": "445154a45c0e22c0014f161cc14e4aa6b4052af484471215e8e46df71d8b2b2b",
+      "later_training": "Final Boss RAW continuation and forks",
+      "reviewed_cases": [
+        [
+          "docs/post-training/README.md:3-5,22-30,174,219",
+          "Measured Final Boss RAW512 exact continuation and separately initialized forks. Both inherit an already selected network. The +12 to +48 arms receive additional native updates. The continuation retains targets, critic and optimizer; forks may change targets, critic carry and learning rate. Later portrait forks are listed in working-results.json."
+        ],
+        [
+          "lumen_studio/study/training.py:142,268-275; lumen_studio_scoped/training.py:344-355,386-396",
+          "The explicit fork loads the source RAW, initializes a new cohort and checks RAW0 tensor identity."
+        ],
+        [
+          "DISTILLATION.md:3-18; lumen_studio/particle_merge.py:162-180",
+          "A separate one-pass export uses a trained particle teacher and fits fresh factors. Compact merging fits new blocks against captured outputs. Neither updates the parent."
+        ],
+        [
+          "research/final-boss-vibe12/anima-final-boss-shared-seed-split-20261124/resume_supervisor.py:1-8",
+          "Resumes a yielded, unfinished trajectory."
+        ]
+      ]
+    },
+    {
+      "repo": "supra-particle-sliders",
+      "modality": "Image",
+      "commit": "6a30c6eb6ea6583e9a196a6b6b20442f0e1f470d",
+      "match_lines": 138,
+      "matched_files": 29,
+      "sorted_stdout_sha256": "64688669f002b019f00865b449d8c93ac53227781cbff890f150d3c8cc0d86a4",
+      "later_training": "none found",
+      "reviewed_cases": [
+        [
+          "docs/finished-output-learning-rates.md:28",
+          "Only a FULL unfinished prefix resumes."
+        ]
+      ]
+    },
+    {
+      "repo": "krea2-particle-sliders",
+      "modality": "Image",
+      "commit": "64d02e09cfbf384b64645194b8556af23cab3e3f",
+      "match_lines": 294,
+      "matched_files": 56,
+      "sorted_stdout_sha256": "f61ba3fa513c22451eb3010f56d01997c40d9cf686915e0c630eeac4e42c8d99",
+      "later_training": "none found",
+      "reviewed_cases": [
+        [
+          "release_tools/distill.py:165-198; tests/test_engine_product.py:241-253",
+          "Output PCA on a rank-16 teacher constructs a new rank-limited student. The checkpoint test checks exact continuation parity."
+        ]
+      ]
+    },
+    {
+      "repo": "ming-particle-sliders",
+      "modality": "Image/RGBA",
+      "commit": "dc330297b54abb5ea40dedcb8839a969dcc02ce6",
+      "match_lines": 39,
+      "matched_files": 14,
+      "sorted_stdout_sha256": "fa482b43b171a167754e4a8ba354a4aeb497a9c648844c650a933161eebfb5bc",
+      "later_training": "none found",
+      "reviewed_cases": []
+    },
+    {
+      "repo": "iris-particle-sliders",
+      "modality": "Image",
+      "commit": "67bdf140af9a53ab18f2e831cad31d392b216598",
+      "match_lines": 123,
+      "matched_files": 25,
+      "sorted_stdout_sha256": "b31d4fe643eee838acd9fbf105c8e1279ddf5d2efcc9082dcd806d49ca984a26",
+      "later_training": "none found",
+      "reviewed_cases": [
+        [
+          "docs/finished-output-learning-rates.md:28",
+          "Only a FULL unfinished prefix resumes."
+        ]
+      ]
+    },
+    {
+      "repo": "qwen-image-particle-sliders",
+      "modality": "Image/RGBA",
+      "commit": "c382e53725a255c0ca86a25fa7d4a5b80bc1bc29",
+      "match_lines": 129,
+      "matched_files": 29,
+      "sorted_stdout_sha256": "a83eac7cafde5634c8f1a7e6185440de43d351e12e9d5000ee72c903e31b1d30",
+      "later_training": "none found",
+      "reviewed_cases": []
+    },
+    {
+      "repo": "zimage-particle-sliders",
+      "modality": "Image",
+      "commit": "7d8c8979250c7f11e9f8c8d3e411d305ea16eed8",
+      "match_lines": 85,
+      "matched_files": 20,
+      "sorted_stdout_sha256": "f3221f0212d998fd0439338bf1615841448c7466ddab45bd27f42bea13a2ccd8",
+      "later_training": "none found",
+      "reviewed_cases": []
+    },
+    {
+      "repo": "p-h3-image-particle-sliders",
+      "modality": "Image",
+      "commit": "1e175422efa38831f1c816284ccb68f05d5aecdc",
+      "match_lines": 27,
+      "matched_files": 12,
+      "sorted_stdout_sha256": "db9f867c39d04f5f45ab714915b5ce6824d1595ea9dccfe24894ca5f7f6f03dc",
+      "later_training": "none found",
+      "reviewed_cases": []
+    },
+    {
+      "repo": "minimax-h3-image-particle-sliders",
+      "modality": "Image",
+      "commit": "f4dd10d820e3dcaa87090484634b707358ce7481",
+      "match_lines": 4,
+      "matched_files": 4,
+      "sorted_stdout_sha256": "8c714aef7eb5e9f08c568100fc20ef6f75d7b5e5e6150bbd781c0746c38d1f1d",
+      "later_training": "none found",
+      "reviewed_cases": []
+    },
+    {
+      "repo": "moss-image-sliders",
+      "modality": "Image",
+      "commit": "85eaaac5d90dd25e35ec76d4792696c52b72d251",
+      "match_lines": 103,
+      "matched_files": 26,
+      "sorted_stdout_sha256": "7d76612e22af850280bd6630b8474bb06bcfad3907ca5cf1b3baa6f0098fac3d",
+      "later_training": "none found",
+      "reviewed_cases": [
+        [
+          "docs/finished-output-learning-rates.md:31; src/moss_sliders/vendor/pipeline_moss_image.py:212",
+          "Unfinished FULL resume and a consolidated backbone state mapping."
+        ]
+      ]
+    },
+    {
+      "repo": "flux-particle-sliders",
+      "modality": "Image",
+      "commit": "b1e30a05d28c5e997ca103ad41595111fc1ef490",
+      "match_lines": 58,
+      "matched_files": 16,
+      "sorted_stdout_sha256": "b21f8339bd805a3a92970afd86edde72bff58b2c8a3aebc22ccc1ecc54b905ad",
+      "later_training": "none found",
+      "reviewed_cases": []
+    },
+    {
+      "repo": "klein-particle-sliders",
+      "modality": "Image",
+      "commit": "cc1aead2140fa9c48d6068b95604bf5a621bd948",
+      "match_lines": 79,
+      "matched_files": 16,
+      "sorted_stdout_sha256": "85819568c70fd7a22e032b00fa21134af8c01ea6861a331c52013fc377445b79",
+      "later_training": "none found",
+      "reviewed_cases": []
+    },
+    {
+      "repo": "sd-particle-sliders",
+      "modality": "Image",
+      "commit": "bdd58ec80c0f391e7a65fbd7e8499336a23a6f77",
+      "match_lines": 0,
+      "matched_files": 0,
+      "sorted_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "later_training": "none found",
+      "reviewed_cases": []
+    },
+    {
+      "repo": "ltx25-particle-sliders",
+      "modality": "Video/audio",
+      "commit": "4afeef0573e68655cb50f12df6b1834ea120ee21",
+      "match_lines": 192,
+      "matched_files": 34,
+      "sorted_stdout_sha256": "4fd6745e4a6ffd05a5e1b2a64cbe3f825b755ce99f708bd5e726b69089126266",
+      "later_training": "none found",
+      "reviewed_cases": []
+    },
+    {
+      "repo": "minimax-h3-particle-sliders",
+      "modality": "Video/audio",
+      "commit": "3c4b0d7cdac759b3743bdcd9cdcd69f029518048",
+      "match_lines": 73,
+      "matched_files": 21,
+      "sorted_stdout_sha256": "9bfd2462b47ff7926477df71fb1ce8f218d3ea364d9e42769a7781675c710944",
+      "later_training": "none found",
+      "reviewed_cases": []
+    },
+    {
+      "repo": "music3-particle-sliders",
+      "modality": "Music",
+      "commit": "c6b57616186cc4f9d324f264cd6ac79e482d86d6",
+      "match_lines": 77,
+      "matched_files": 20,
+      "sorted_stdout_sha256": "765169872fd2eb1fc174033fc50e54d431afcc13a3afe85df6d9c68f52b0769f",
+      "later_training": "none found",
+      "reviewed_cases": [
+        [
+          "docs/ordinary-lora-distillation.md:4-8,41-44; music3/distill.py:81",
+          "Optional single calibration of new factors; pretrained native distill unqualified."
+        ]
+      ]
+    },
+    {
+      "repo": "yue2-particle-sliders",
+      "modality": "Music",
+      "commit": "b636ecd4fd909a7e0b06a77549706d21a7a5a3eb",
+      "match_lines": 62,
+      "matched_files": 20,
+      "sorted_stdout_sha256": "a5f21df99840a52820c8ec368785838433e41fa79ffd814964764284ecc6b3ab",
+      "later_training": "none found",
+      "reviewed_cases": []
+    },
+    {
+      "repo": "sophon-particle-sliders",
+      "modality": "Speech",
+      "commit": "b75beb70d391993ef1cf725c1244faefb869ac8b",
+      "match_lines": 96,
+      "matched_files": 23,
+      "sorted_stdout_sha256": "23c57afad3a9f645f7d5d1b3db7dc31c3b3138087a8fe80767e1b06dbad73acb",
+      "later_training": "none found",
+      "reviewed_cases": []
+    },
+    {
+      "repo": "voxcpm2-particle-sliders",
+      "modality": "Speech",
+      "commit": "c117ec870f1b9d4faa06c22b6be6d59483ce977c",
+      "match_lines": 51,
+      "matched_files": 9,
+      "sorted_stdout_sha256": "d4f65593b581b09cdfffed2417077d1437e59f179d303c355691777a60d109c8",
+      "later_training": "none found",
+      "reviewed_cases": []
+    },
+    {
+      "repo": "glimmer-particle-sliders",
+      "modality": "Text",
+      "commit": "fa55087338bc3f7c6c024f05987c0d70d39a3113",
+      "match_lines": 36,
+      "matched_files": 11,
+      "sorted_stdout_sha256": "0ad68981123c725942765ace72a12bff24fa85083ab3ba73c367e9f0af8eac09",
+      "later_training": "none found",
+      "reviewed_cases": []
+    },
+    {
+      "repo": "meta-glimmer-particle-slider",
+      "modality": "Text",
+      "commit": "6d524b7122f4c98cd64cccec362d38fec5acf169",
+      "match_lines": 90,
+      "matched_files": 23,
+      "sorted_stdout_sha256": "b20b798f50101903f4fedbdb74a5c5e4285814a83e60fed9309e2583b267e138",
+      "later_training": "none found",
+      "reviewed_cases": [
+        [
+          "README.md:120-126; src/glimmer_slider/host.py:176",
+          "One calibration pass fits a new down matrix to the routed teacher; the export keeps the original up factor."
+        ]
+      ]
+    },
+    {
+      "repo": "qwen35-particle-sliders",
+      "modality": "Text",
+      "commit": "2e93dfd3f3e46f824ebb5efbfb9c7f00d9f1dc2a",
+      "match_lines": 62,
+      "matched_files": 12,
+      "sorted_stdout_sha256": "254e5332c9be30a8dd2c2b7e7263d1a1136fd4e8e6446cbde4ece43ec84b19ea",
+      "later_training": "none found",
+      "reviewed_cases": [
+        [
+          "README.md:99-114; src/qwen35_sliders/host.py:135",
+          "Actual fitted export evaluated on Delta League. The particle network labels an ordinary LoRA, with one fixed calibration rather than another removal/relearn stage."
+        ]
+      ]
+    },
+    {
+      "repo": "ripple-particle-sliders",
+      "modality": "Text",
+      "commit": "9cd61486f74752ee7ad6d904934e31c6f5b56cfa",
+      "match_lines": 37,
+      "matched_files": 12,
+      "sorted_stdout_sha256": "a56184c3fd9edfd582f98a8e7eb34b48adc1d64241b7e0d159f9139cfb0db0b6",
+      "later_training": "none found",
+      "reviewed_cases": []
+    },
+    {
+      "repo": "arete-particle-sliders",
+      "modality": "Text",
+      "commit": "0cde88eb3c36810a93b4608cb06acca0d4bab665",
+      "match_lines": 50,
+      "matched_files": 14,
+      "sorted_stdout_sha256": "0f26c0556f4287191693f8262bfcfa31b9c458d624c0020f9fa721c25a51db7a",
+      "later_training": "none found",
+      "reviewed_cases": [
+        [
+          "model-source/README.md:17-19,35",
+          "The referenced SFT trained the upstream base model."
+        ]
+      ]
+    },
+    {
+      "repo": "tiny-aya-particle-sliders",
+      "modality": "Text",
+      "commit": "becaef5d962fb61c11f25896ddfe66de9b0cd9be",
+      "match_lines": 110,
+      "matched_files": 65,
+      "sorted_stdout_sha256": "740eade20dbf5f552c87eae36dc58c32834a1433454da294f234e7b0ef27c6a3",
+      "later_training": "none found",
+      "reviewed_cases": [
+        [
+          "tools/resume_behavior_expanded_training_v4.py:38-43,68-71,142-162",
+          "The declared 1024-update run picks up a failed controller at 256. The script still has no final selection at completion."
+        ]
+      ]
+    },
+    {
+      "repo": "gemma-4-particle-sliders",
+      "modality": "Text",
+      "commit": "f12aa6cf8be1aa7df2ac7099e95da4b86782f493",
+      "match_lines": 74,
+      "matched_files": 23,
+      "sorted_stdout_sha256": "f7d516bdf00be02946baa54f5b49962e591222748309d116375110117f3ea264",
+      "later_training": "none found",
+      "reviewed_cases": [
+        [
+          "scripts/continue_empf_only.py:84-113; docs/learned-conversion-handoff.md:70-80",
+          "A predeclared trial selects a rate for the fixed training budget. New linear factors approximate the completed trajectory at 256, 512 and 1024."
+        ]
+      ]
+    },
+    {
+      "repo": "inkling-particle-slider",
+      "modality": "Text",
+      "commit": "5ca987386d413307a8a0b3434c924f42f2b2e099",
+      "match_lines": 31,
+      "matched_files": 5,
+      "sorted_stdout_sha256": "834e0993ad1eae57779130dc8e08d19ae49e7b5f74cc16ec349a3dba9f2f0bdf",
+      "later_training": "none found",
+      "reviewed_cases": []
+    },
+    {
+      "repo": "glide-particle-sliders",
+      "modality": "Text decisions",
+      "commit": "4fcbfde79c7a0f0a0063175faa30b557272eff91",
+      "match_lines": 71,
+      "matched_files": 22,
+      "sorted_stdout_sha256": "a2bdfed91bb49556778c38c738c9752c62e0a1df7d9af6952f5bb018944a6f63",
+      "later_training": "none found",
+      "reviewed_cases": []
+    }
+  ]
+}

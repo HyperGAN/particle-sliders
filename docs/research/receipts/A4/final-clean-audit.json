@@ -1,0 +1,142 @@
+{
+  "workstream": "A4",
+  "kind": "derived",
+  "phase": "clean re-audit",
+  "completed_at": "2026-12-02T00:38Z",
+  "audited_sources": {
+    "particle-sliders": "56ffea7073f8df09fce184deb83a904ce660073b",
+    "voxcpm2-particle-sliders": "9c1f932f6f4ad16205091ee5bbf99a10a8d2676c",
+    "sophon-particle-sliders": "836ae5c94fee5223e49f7809117be8125be0adb8"
+  },
+  "method": "Clean detached checkouts read the saved native WAVs, original observer outputs, guards, teacher caches and checkpoint chains. The product parsers recomputed quarter gates and panel scores. No new training or inference was needed.",
+  "current_cohorts": [
+    {
+      "concept": "sleepy",
+      "training_seed": 1,
+      "completed_updates": 64,
+      "verified_quarters": 4,
+      "passed_quarter_speech_observations": 16,
+      "development_arm_receipts": 5,
+      "development_panel_rows": 96,
+      "raw64_sha256": "3448cc189e3cded532605b26f92dfc99f3d05ec5385800661f04c13c4991e53f",
+      "native_analysis_sha256": "e8fba470e07ab396e0711e943c64e0da60de53ce6628439a1f36a6c941efdee6",
+      "current_reaudit_summary_sha256": "1f4e62ceda1f47d528c753453f671fa4b02f7b785d2e5bd929c1b9c21ca53f11"
+    },
+    {
+      "concept": "sleepy",
+      "training_seed": 2,
+      "completed_updates": 64,
+      "verified_quarters": 4,
+      "passed_quarter_speech_observations": 16,
+      "development_arm_receipts": 5,
+      "development_panel_rows": 96,
+      "raw64_sha256": "0d9004fc39486080d2f698540e96a01912f275fb22916b831c6737acafcfa010",
+      "native_analysis_sha256": "7f9e3b84d441e148494c96ead88f5f23a5a9a64a7a6e161a76b930f74b9cae8f",
+      "current_reaudit_summary_sha256": "4864db676033511d1236b6187bf1e2c397824fd584688f4c03594cea89785cc3"
+    },
+    {
+      "concept": "sleepy",
+      "training_seed": 3,
+      "completed_updates": 64,
+      "verified_quarters": 4,
+      "passed_quarter_speech_observations": 16,
+      "development_arm_receipts": 4,
+      "development_panel_rows": 80,
+      "raw64_sha256": "0129bb5537a83a146700ead6f4310ecce9b48294025298bbd305b41f0b3acff2",
+      "native_analysis_sha256": "54dfa807fdd48e8bef1803a253876ffa17e91af1722a0b87237b257cc59018d5",
+      "current_reaudit_summary_sha256": "697b39ab06f039bb2f690ffceb3e145e592ee9e73097c5bec3fc9e71d43e86b7"
+    },
+    {
+      "concept": "whispered",
+      "training_seed": 1,
+      "completed_updates": 64,
+      "verified_quarters": 4,
+      "passed_quarter_speech_observations": 16,
+      "development_arm_receipts": 5,
+      "development_panel_rows": 96,
+      "raw64_sha256": "acc32789a22fa74ba21ace78c6ab32401a42b35c014236cf4a9162ae04c25509",
+      "native_analysis_sha256": "87cf5621e9601963b390589eedb2edae494d22d0058619a86408f56c2daedc28",
+      "current_reaudit_summary_sha256": "0fe1ed99d2e13b5a84c9075e3bc6d7239fd01b776838068a66f2b926cce612b2"
+    },
+    {
+      "concept": "whispered",
+      "training_seed": 2,
+      "completed_updates": 64,
+      "verified_quarters": 4,
+      "passed_quarter_speech_observations": 16,
+      "development_arm_receipts": 5,
+      "development_panel_rows": 96,
+      "raw64_sha256": "87225fbb2f36b22bd35e03ad229f5af10512ef7a90465a0f0c800a786eca2f77",
+      "native_analysis_sha256": "a8ba2c25e6f5fa0bd3dac229424a81f1509e0977bf8d8ccb39c37e8711edafc6",
+      "current_reaudit_summary_sha256": "77ed9935667f55dad88f8d9db78006661102f356f41bd16a1521893d7a78b689"
+    }
+  ],
+  "totals": {
+    "completed_updates": 320,
+    "verified_quarters": 20,
+    "passed_quarter_speech_observations": 80,
+    "development_arm_receipts": 24,
+    "development_panel_rows": 464
+  },
+  "panel_definition": "Panel rows count each registered case and arm once per training seed and include reused update-64 checks. The paired arm receipts share the same reference OFF rows.",
+  "native_checks": [
+    "Checked the registered FULL chain through update 64 and matched the RAW network against the corresponding FULL tensor by tensor at updates 16, 32, 48 and 64 for each seed.",
+    "Recomputed the saved panel analysis bytes from waveforms, first ASR transcripts, speaker embeddings and the frozen calibration. Matched all per-case effects, patch strengths, off exclusions and reported arm scores.",
+    "Recomputed the waveform, generation-order and between-render-seed comparisons. The seed-1 Sleepy waveform command used its recorded BLAS thread settings.",
+    "Compared both public aggregate scoring runs against the native panel summaries and replayed the registered two-concept stop. Confirmed both teacher caches and the two saved interrupted training states at updates 43 and 44."
+  ],
+  "public_scoring": {
+    "product_directory": "research/goal-A4",
+    "receipts_directory": "docs/research/receipts/A4",
+    "commands": [
+      "python score/qualification.py --receipts \"$A4_RECEIPTS\" --concept sleepy --seeds 1 2 3",
+      "python score/qualification.py --receipts \"$A4_RECEIPTS\" --concept whispered --seeds 1 2",
+      "python score/whisper_screen.py --receipts \"$A4_RECEIPTS\" --primary \"$A4_RECEIPTS/current-sleepy-screen.json\""
+    ],
+    "sleepy_result_sha256": "665ff58bc037c3f0a8d3c4f90dbc8df635efa53f43fb1ac8791f1ba411e2a38e",
+    "whispered_result_sha256": "6457400be287f678b3af06f0000ef92b6cf14e5f169b8fcc9580a756cb4bdc90"
+  },
+  "historical": {
+    "checks": [
+      "shifted retained native inputs and scores reproduced",
+      "unit retained native inputs and scores reproduced",
+      "s0-controls-whisper 32 observations reproduced",
+      "s0-dev-whisper 64 observations reproduced",
+      "Sophon admission original log authenticated, second card shortfall 1,170 MiB"
+    ],
+    "replay_summary_sha256": "cfdfb6ab482470f7f8530c82482d772d56e9347e0c64570cf24ea4d25318e0b8"
+  },
+  "sidecar_replay_sha256": "32510cf30812240093e38bf52709cebda23468cd2b04394b8a38f530c2daa777",
+  "ledger": {
+    "entries_checked": 59,
+    "raw_source_sha256": "fbff16d1888ec2dc1731f5c4a7189c607661a2a7a2f9aeac7d0570e989c70c24",
+    "receipt_hash_index_sha256": "ba869a4e5977ea09e7bb0732860f8e6c57288398547c283ef3cbbe09856757fd"
+  },
+  "stage_1": {
+    "source_commit": "d3016f7450f350516cb3280ade29f8a9cb6b7627",
+    "junit": {
+      "tests": 3,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "junit_sha256": "f0bff719bb5a422e8217d9d7ff59f10a7195ae51659f0b1ca0bc1e2f56c35a9f",
+    "seeds_per_fixture": 5,
+    "metric_file_sha256": {
+      "R2-274": "83fc4f408f13f0fa285d4c75ef98a71b17ebf5eb999812847d302b5789d58400",
+      "R7-224": "d40a7acd7ab7e0e3dbeb120d7bdf729b0db5866ef8d54e6966ad2ac3d3de2918",
+      "R7-254": "3f2384442c3281e73f35e57dd7ebc100c89d7e00c548badf85192736a5926e61"
+    }
+  },
+  "shared_default_suite": {
+    "scope": "The shared baseline ran these tests. This clean checkout verified the same suite inputs and package trees against the baseline.",
+    "baseline_commit": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+    "junit": {
+      "tests": 1048,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 61
+    },
+    "private_receipt_sha256": "db8c60db8b2f3354f80efc75f1c436d5f9001cdef5c7649cc24eebfa6ffab406"
+  }
+}

@@ -16,9 +16,9 @@ def _rp_gan_loss():
     """ParticleGAN develop ``GANLoss(logistic, rp)`` singleton."""
     global _RP_GAN_LOSS
     if _RP_GAN_LOSS is None:
-        from particlegan import GANLoss
+        from hypergan.backend import relativistic_loss
 
-        _RP_GAN_LOSS = GANLoss("relativistic")
+        _RP_GAN_LOSS = relativistic_loss()
     return _RP_GAN_LOSS
 
 
@@ -176,9 +176,9 @@ def particle_vic(z):
     """
     global _PARTICLE_VIC
     if _PARTICLE_VIC is None:
-        from particlegan import ParticleRegularizer
+        from hypergan.backend import particle_regularizer
 
-        _PARTICLE_VIC = ParticleRegularizer(weight=1.0, target_std=1.0, eps=1e-4)
+        _PARTICLE_VIC = particle_regularizer(weight=1.0, target_std=1.0, eps=1e-4)
     return _PARTICLE_VIC(z)
 
 def noise_std(step, start=None, decay_steps=None, hold=None):

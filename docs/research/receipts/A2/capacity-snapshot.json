@@ -1,0 +1,32 @@
+{
+  "workstream": "A2",
+  "pr": null,
+  "pr_head_sha": null,
+  "test_file": null,
+  "kind": "retained",
+  "command": "nvidia-smi --query-gpu=index,name,memory.total,memory.free --format=csv && awk \"/MemAvailable/ {print}\" /proc/meminfo",
+  "working_directory": "/home/mikkel/goal-clones/A2/ltx25-particle-sliders",
+  "repo_sha": "35533c7827453ae27f9591870a3784e84375a523",
+  "product_repo": "HyperGAN/ltx25-particle-sliders",
+  "product_commit": "f893552067e8ba811e5dbc01137c2eecf5b7cd0c",
+  "core_commit": "ec1161f5d74481be3540cb0dfa63d0e8f8b54e90",
+  "particlegan": "0.11.1",
+  "started_at": "2026-12-01T15:57:34.157617+00:00",
+  "wall_seconds": 0.298,
+  "exit_code": 0,
+  "env": {
+    "host": "pop-os",
+    "device": "cpu"
+  },
+  "seeds": [],
+  "junit": null,
+  "log_sha256": "6429be03f12dab854384e912941a88a06ec0a930a7e67b8234cf49d4032e335d",
+  "log_tail": [
+    "index, name, memory.total [MiB], memory.free [MiB]",
+    "0, NVIDIA RTX A6000, 49140 MiB, 39721 MiB",
+    "1, NVIDIA RTX A6000, 49140 MiB, 39909 MiB",
+    "MemAvailable:   55544320 kB"
+  ],
+  "notes": "Read-only management query. Free VRAM and available host memory are a timestamped observation only. No CUDA import, new job, allocator test, lease or capacity qualification.",
+  "metrics": {}
+}

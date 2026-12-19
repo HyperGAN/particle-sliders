@@ -1,0 +1,32 @@
+{
+  "workstream": "R1",
+  "pr": 370,
+  "kind": "mutation",
+  "run": "mutation",
+  "command": "cd /tmp/ps411-r1/promoted/370-mutation && env CUDA_VISIBLE_DEVICES= OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 RESEARCH_METRICS_DIR=/tmp/ps411-r1/promoted/370-mutation/metrics nice -n 10 timeout 120 /tmp/ps411-r1/main/bin/python -m pytest -q research/toys/R1/test_matched_collection_feedback.py -p no:cacheprovider --junitxml=/tmp/ps411-r1/promoted/370-mutation/output.xml",
+  "repo_sha": "12138c46d93fc0d09c3524299585746f68dec26d",
+  "pr_head_sha": "989b7798d151dbe920ff691f4a456806ae562fd3",
+  "test_file": "research/toys/R1/test_matched_collection_feedback.py",
+  "env": {
+    "python": "3.11.17",
+    "numpy": "1.26.4",
+    "device": "cpu",
+    "host": "pop-os"
+  },
+  "started_at": "2026-12-01T15:26:53.830686+00:00",
+  "wall_seconds": 2.576,
+  "exit_code": 1,
+  "junit": {
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {},
+  "log_sha256": "a9bdc53e0a159291885c65b3ef8749458ae8c7ae322f8043e56a805f9fa8d758",
+  "log_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_____________________ test_coverage_matching_and_feedback ______________________\n\n    def test_coverage_matching_and_feedback():\n        rows = [measure(seed) for seed in SEEDS]\n        for row in rows:\n            for arm in (\"without_coverage\", \"without_matching\", \"without_feedback_gate\"):\n>               assert row[\"rule\"] > row[arm], (arm, row)\nE               AssertionError: ('without_feedback_gate', {'oracle': 1.0, 'rule': 0.9320746527777778, 'shuffled': 0.9264322916666666, 'baseline': 0.36328125, ...})\nE               assert 0.9320746527777778 > 0.9879557291666666\n\nresearch/toys/R1/test_matched_collection_feedback.py:70: AssertionError\n=============================== warnings summary ===============================\nresearch/toys/R1/test_matched_collection_feedback.py:13\n  /tmp/ps411-r1/promoted/370-mutation/research/toys/R1/test_matched_collection_feedback.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    pytestmark = pytest.mark.research\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED research/toys/R1/test_matched_collection_feedback.py::test_coverage_matching_and_feedback\n1 failed, 1 warning in 1.18s",
+  "replacement": {
+    "from": "primary_signal = conf\n    feedback_signal = fb_conf",
+    "to": "primary_signal = rng.permutation(conf, axis=0)\n    feedback_signal = rng.permutation(fb_conf, axis=0)"
+  }
+}

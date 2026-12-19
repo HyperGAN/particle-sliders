@@ -1,0 +1,40 @@
+{
+  "workstream": "W1",
+  "pr": 229,
+  "kind": "mutation",
+  "command": "git apply - <<'PATCH'\ndiff --git i/packages/particle-sliders-core/src/particle_sliders/lifecycle.py w/packages/particle-sliders-core/src/particle_sliders/lifecycle.py\nindex f6acbb0..75b0e27 100644\n--- i/packages/particle-sliders-core/src/particle_sliders/lifecycle.py\n+++ w/packages/particle-sliders-core/src/particle_sliders/lifecycle.py\n@@ -543,7 +543,7 @@ class SliderSession:\n     def _validate(self, packet, schema):\n         self._open()\n         _check_packet(packet)\n-        if packet['schema'] != schema or packet['manifest'] != self.manifest:\n+        if packet['schema'] != schema:\n             raise CheckpointError('packet kind, source, capabilities or cohort differs; no implicit rebinding')\n         return packet['payload']\nPATCH\nenv -u PYTHONPATH CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1200 /tmp/pr411-w1/env-229/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --junitxml=/tmp/pr411-w1/229-mutation.xml packages/particle-sliders-core/tests/test_response_lifecycle.py::test_full_resume_refuses_recaptured_teacher_tensor_changes",
+  "repo_sha": "56ddc07c25b97a9b232e674a8c2522a04990c708",
+  "pr_head_sha": "a407b466eddd8e9e42576ac9af2f0c171f27ebba",
+  "test_file": "packages/particle-sliders-core/tests/test_response_lifecycle.py::test_full_resume_refuses_recaptured_teacher_tensor_changes",
+  "env": {
+    "python": "3.11.17",
+    "host": "pop-os",
+    "device": "cpu",
+    "core_file": "/tmp/pr411-w1/candidate-229/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+    "venv": "/tmp/pr411-w1/env-229",
+    "torch": "2.14.1+cu130",
+    "pytest": "9.1.1",
+    "particlegan": "0.12.0",
+    "peft": "0.17.1",
+    "setuptools": "84.2.1",
+    "particle-slider-merging": "0.2.0"
+  },
+  "seeds": [],
+  "exit_code": 1,
+  "wall_seconds": 20.739,
+  "junit": {
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "failed_nodeids": [
+      "packages/particle-sliders-core/tests/test_response_lifecycle.py::test_full_resume_refuses_recaptured_teacher_tensor_changes"
+    ]
+  },
+  "log_sha256": "74b69d37ace9b8f74e3dbbf960aee9750f4eefba75ed86045d1a6b03b78263f4",
+  "log_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__________ test_full_resume_refuses_recaptured_teacher_tensor_changes __________\npackages/particle-sliders-core/tests/test_response_lifecycle.py:95: in test_full_resume_refuses_recaptured_teacher_tensor_changes\n    with pytest.raises(CheckpointError, match='implicit rebinding'):\nE   AssertionError: Regex pattern did not match.\nE     Expected regex: 'implicit rebinding'\nE     Actual message: 'invalid training/EMA state'\n=========================== short test summary info ============================\nFAILED packages/particle-sliders-core/tests/test_response_lifecycle.py::test_full_resume_refuses_recaptured_teacher_tensor_changes\n1 failed in 14.21s",
+  "started_at": "2026-12-01T15:27:26Z",
+  "mutation_patch": "diff --git i/packages/particle-sliders-core/src/particle_sliders/lifecycle.py w/packages/particle-sliders-core/src/particle_sliders/lifecycle.py\nindex f6acbb0..75b0e27 100644\n--- i/packages/particle-sliders-core/src/particle_sliders/lifecycle.py\n+++ w/packages/particle-sliders-core/src/particle_sliders/lifecycle.py\n@@ -543,7 +543,7 @@ class SliderSession:\n     def _validate(self, packet, schema):\n         self._open()\n         _check_packet(packet)\n-        if packet['schema'] != schema or packet['manifest'] != self.manifest:\n+        if packet['schema'] != schema:\n             raise CheckpointError('packet kind, source, capabilities or cohort differs; no implicit rebinding')\n         return packet['payload']\n"
+}

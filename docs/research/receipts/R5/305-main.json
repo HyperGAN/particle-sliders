@@ -1,0 +1,227 @@
+{
+ "workstream": "R5",
+ "pr": 305,
+ "kind": "main",
+ "variant": "main",
+ "command": "R5_PR=305 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R5/research/toys/R5 nice -n 10 timeout 1800 /tmp/pr411-r5/main-env/bin/python -m pytest -q -s -p capture_metrics -p no:cacheprovider packages/particle-sliders-core/tests/test_mscd_consensus_correlation_boundary.py --junitxml=/tmp/pr411-r5/305-main.xml",
+ "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+ "pr_head_sha": "59a22b193f561a987d08bed1fa9a137dd8fada4c",
+ "test_file": "packages/particle-sliders-core/tests/test_mscd_consensus_correlation_boundary.py",
+ "env": {
+  "python": "3.11.17",
+  "torch": "2.14.1+cu130",
+  "particlegan": "0.12.0",
+  "core": "0.15.5",
+  "numpy": "1.26.4",
+  "device": "cpu",
+  "host": "pop-os",
+  "head_pin": "0.9.5",
+  "body_reported": "0.10.1",
+  "main_pin": "0.12.0"
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "exit_code": 0,
+ "wall_seconds": 50.44,
+ "junit": {
+  "tests": 4,
+  "errors": 0,
+  "failures": 0,
+  "skipped": 0
+ },
+ "metrics": [
+  {
+   "condition": [
+    0.0
+   ],
+   "seed": 0,
+   "values": {
+    "mscd_delta": 0.0004310132626404242,
+    "mscd_min": -0.0008821752416160872,
+    "single": 0.05742774814939918,
+    "union": 0.007589705706175041
+   }
+  },
+  {
+   "condition": [
+    0.0
+   ],
+   "seed": 1,
+   "values": {
+    "mscd_delta": 0.00019129448258950119,
+    "mscd_min": -0.00023019485301259066,
+    "single": 0.02521601112360767,
+    "union": 0.003802237947162052
+   }
+  },
+  {
+   "condition": [
+    0.0
+   ],
+   "seed": 2,
+   "values": {
+    "mscd_delta": 0.0005443803187305373,
+    "mscd_min": 0.0007283149717519765,
+    "single": 0.06932266401996416,
+    "union": 0.010818942206695076
+   }
+  },
+  {
+   "condition": [
+    0.0
+   ],
+   "seed": 3,
+   "values": {
+    "mscd_delta": -0.0006405650660436558,
+    "mscd_min": -0.0024407105362956195,
+    "single": 0.11331520013087529,
+    "union": 0.02214932879332132
+   }
+  },
+  {
+   "condition": [
+    0.0
+   ],
+   "seed": 4,
+   "values": {
+    "mscd_delta": 0.001277199929251991,
+    "mscd_min": -0.0003020320143854154,
+    "single": 0.06152216104896161,
+    "union": 0.00932671668634536
+   }
+  },
+  {
+   "condition": [
+    1.0
+   ],
+   "seed": 0,
+   "values": {
+    "mscd_delta": 0.035480686606892194,
+    "mscd_min": 0.05251883579089509,
+    "single": 0.05742774814939918,
+    "union": 0.05212752181487893
+   }
+  },
+  {
+   "condition": [
+    1.0
+   ],
+   "seed": 1,
+   "values": {
+    "mscd_delta": 0.024971887680487463,
+    "mscd_min": 0.0541180214151565,
+    "single": 0.02521601112360767,
+    "union": 0.03590541608736724
+   }
+  },
+  {
+   "condition": [
+    1.0
+   ],
+   "seed": 2,
+   "values": {
+    "mscd_delta": 0.058140508582376016,
+    "mscd_min": 0.07762019928844381,
+    "single": 0.06932266401996416,
+    "union": 0.06270178073840858
+   }
+  },
+  {
+   "condition": [
+    1.0
+   ],
+   "seed": 3,
+   "values": {
+    "mscd_delta": 0.07083625968196511,
+    "mscd_min": 0.09156225709307939,
+    "single": 0.11331520013087529,
+    "union": 0.0940970105155253
+   }
+  },
+  {
+   "condition": [
+    1.0
+   ],
+   "seed": 4,
+   "values": {
+    "mscd_delta": 0.03822592385809672,
+    "mscd_min": 0.05974429125194634,
+    "single": 0.06152216104896161,
+    "union": 0.047404473871353325
+   }
+  },
+  {
+   "condition": [
+    0.5
+   ],
+   "seed": 0,
+   "values": {
+    "mscd_delta": 0.003076610741746975,
+    "mscd_min": 0.007509314252641838,
+    "single": 0.05742774814939918,
+    "union": 0.01721467832563355
+   }
+  },
+  {
+   "condition": [
+    0.5
+   ],
+   "seed": 1,
+   "values": {
+    "mscd_delta": 0.002838331204603469,
+    "mscd_min": 0.009301785581971358,
+    "single": 0.02521601112360767,
+    "union": 0.009978884542197647
+   }
+  },
+  {
+   "condition": [
+    0.5
+   ],
+   "seed": 2,
+   "values": {
+    "mscd_delta": 0.010394352973789302,
+    "mscd_min": 0.014752937513775773,
+    "single": 0.06932266401996416,
+    "union": 0.022296416463662008
+   }
+  },
+  {
+   "condition": [
+    0.5
+   ],
+   "seed": 3,
+   "values": {
+    "mscd_delta": 0.012414274317928992,
+    "mscd_min": 0.017677497881285746,
+    "single": 0.11331520013087529,
+    "union": 0.04121551576988872
+   }
+  },
+  {
+   "condition": [
+    0.5
+   ],
+   "seed": 4,
+   "values": {
+    "mscd_delta": 0.005660438130781084,
+    "mscd_min": 0.010369019819006014,
+    "single": 0.06152216104896161,
+    "union": 0.01759145256768182
+   }
+  }
+ ],
+ "log_sha256": "0269d409da678266d78f307f9be67c7c8df0bfd64800bf04fb67218adad6f2eb",
+ "log_tail": [
+  "..",
+  "4 passed in 36.89s"
+ ],
+ "started_at": "2026-12-01T16:10:02.752861+00:00",
+ "source_sha256": "332eb7ed5db41999dec6db2fc57cd351e9ec0dcf9cf046678962305d25128c6b",
+ "notes": "Observer prints selected readouts returned by the original run_seed function. Head core src and packaging are identical across these PRs. Main uses only this test from the PR."
+}

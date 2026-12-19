@@ -1,0 +1,138 @@
+{
+  "body_version": null,
+  "command": "cd /tmp/ps411-r1/wmain && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R1/research/toys/R1 R1_METRICS=/tmp/ps411-r1/run/351-main.metrics nice -n 10 timeout 1800 /tmp/ps411-r1/main/bin/python -m pytest -q -s packages/particle-sliders-core/tests/test_feedback_confidence_price.py -p no:cacheprovider -p replay_observer --junitxml=/tmp/ps411-r1/run/351.xml",
+  "env": {
+    "core": "0.15.5",
+    "device": "cpu",
+    "head_pin": "0.9.5",
+    "host": "pop-os",
+    "particlegan": "0.12.0",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "exit_code": 0,
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 6
+  },
+  "kind": "main",
+  "log_sha256": "d4acd1ba4fe361a88b051c0f9d98762907a1976cee7854589c58388aaff8a5e1",
+  "log_tail": "......\n6 passed in 39.82s",
+  "metrics": {
+    "_run_collection/high": [
+      0.18181818181818182,
+      0.22727272727272727,
+      0.13636363636363635,
+      0.045454545454545456,
+      0.045454545454545456,
+      0.18181818181818182,
+      0.18181818181818182,
+      0.18181818181818182
+    ],
+    "_run_collection/medium": [
+      0.2727272727272727,
+      0.5,
+      0.22727272727272727,
+      0.22727272727272727,
+      0.3181818181818182,
+      0.4090909090909091,
+      0.3181818181818182,
+      0.22727272727272727
+    ],
+    "_run_collection/noise": [
+      0.6818181818181818,
+      0.5909090909090909,
+      0.5909090909090909,
+      0.5454545454545454,
+      0.6363636363636364,
+      0.5909090909090909,
+      0.8181818181818182,
+      0.5909090909090909
+    ],
+    "_run_feedback/high/imp_hard": [
+      0.23333333333333334,
+      0.0,
+      0.13333333333333333,
+      0.03333333333333333,
+      0.3,
+      0.26666666666666666,
+      0.4,
+      0.43333333333333335
+    ],
+    "_run_feedback/medium+agree/imp_hard": [
+      0.0,
+      0.0,
+      0.26666666666666666,
+      0.0,
+      0.0,
+      0.16666666666666666,
+      0.13333333333333333,
+      0.16666666666666666
+    ],
+    "_run_feedback/medium+corroborate/imp_hard": [
+      0.0,
+      0.1,
+      0.06666666666666667,
+      0.0,
+      0.13333333333333333,
+      0.16666666666666666,
+      0.16666666666666666,
+      0.16666666666666666
+    ],
+    "_run_feedback/medium/imp_hard": [
+      0.23333333333333334,
+      0.3,
+      0.43333333333333335,
+      0.3333333333333333,
+      0.3,
+      0.5333333333333333,
+      0.7333333333333333,
+      0.5333333333333333
+    ],
+    "_run_feedback/noise/imp_hard": [
+      0.7333333333333333,
+      0.7666666666666667,
+      0.8,
+      0.8666666666666667,
+      0.6333333333333333,
+      0.9,
+      0.7666666666666667,
+      0.9
+    ]
+  },
+  "metrics_layout": "Each array is in observed_seeds order. Slash-separated keys address the historical return object; tuple indices follow the pinned source.",
+  "observations_sha256": "b4ef0b35d05ee512df4b178a4cc1a5692671139ae350a8d399ccbcd4973517aa",
+  "observed_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "observer_sha256": "dcb2710e822882e397cb91376712339e086185614609f054f907ffc1b88af026",
+  "pr": 351,
+  "pr_head_sha": "2466bb2836579fe36de89d38930ca6c7ca673b5f",
+  "pytest_seconds": 39.82,
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "run": "main",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "source_sha256": "36395430174d6f442cec3c0d625132e966a3263e7c5044889a98a4eea95112d4",
+  "started_at": "2026-12-01T16:49:44.945658+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_feedback_confidence_price.py",
+  "wall_seconds": 44.711,
+  "workstream": "R1"
+}

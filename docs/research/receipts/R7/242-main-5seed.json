@@ -1,0 +1,64 @@
+{
+  "body_particlegan": "0.10.1",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=242 timeout 1800 /tmp/pr411-r7/env-main/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_first_order_steering_translation.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/242-main-5seed.xml",
+  "env": {
+    "core": "0.15.5",
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particlegan": "0.12.0",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "executed_source_sha256": "9472ae4b585a566ec033485140e5ed809263a36ee6795491f3824d1bc543f21f",
+  "executor": {
+    "cwd": "main",
+    "mode": "fresh child per call; standalone equivalent in command",
+    "script": "docs/research/receipts/R7/fork_pytest.py"
+  },
+  "exit_code": 1,
+  "guard_removed": true,
+  "head_pin": "0.9.5",
+  "junit": {
+    "errors": 0,
+    "failures": 1,
+    "skipped": 0,
+    "tests": 3
+  },
+  "kind": "main",
+  "log_sha256": "9d249e21d885ddeedfa9a63847e9dc908e105ea5500348ab343bfdd2b343dd32",
+  "log_tail": "            # The translated vector reproduces the weight arm's mean\n            # effect -- behavior, side signature, and direction.\n            assert a[\"err_t\"] < 0.10, (\n                f\"seed {seed}: translated match error {a['err_t']:.3f}\")\n            assert a[\"cos_t\"] > 0.99, (\n                f\"seed {seed}: cos(translated, weight effect) \"\n                f\"{a['cos_t']:.3f}\")\n            assert abs(a[\"beh_t\"] - a[\"beh_a\"]) < 0.05 * a[\"beh_a\"], (\n                f\"seed {seed}: behavior translated {a['beh_t']:.3f} vs \"\n                f\"weights {a['beh_a']:.3f}\")\n            assert abs(a[\"side_t\"] - a[\"side_a\"]) < 0.15 * a[\"side_a\"], (\n                f\"seed {seed}: side effect translated {a['side_t']:.3f} \"\n                f\"vs weights {a['side_a']:.3f}\")\n    \n            # The harvested direction, even rescaled to the exact target\n            # behavior shift, does not reproduce the adaptation: its own\n            # side displacement is 2.3-3.0x the weight arm's and its\n            # direction is far off the adaptation's effect.\n            assert a[\"err_h\"] > 0.8, (\n                f\"seed {seed}: harvested match error {a['err_h']:.3f}\")\n            assert a[\"err_t\"] + 0.5 < a[\"err_h\"], (\n                f\"seed {seed}: match error translated {a['err_t']:.3f} \"\n                f\"vs harvested {a['err_h']:.3f}\")\n            assert a[\"cos_h\"] < 0.8, (\n                f\"seed {seed}: cos(harvested, weight effect) \"\n                f\"{a['cos_h']:.3f}\")\n            assert a[\"side_h\"] > 1.8 * a[\"side_a\"], (\n                f\"seed {seed}: harvested side effect {a['side_h']:.3f} \"\n                f\"vs weights {a['side_a']:.3f}\")\n    \n            # Random control: rescaling a random direction to the target\n            # behavior shift leaves a displacement dominated by noise.\n>           assert a[\"err_r\"] > 1.5 and a[\"err_r\"] > a[\"err_t\"] + 1.0, (\n                f\"seed {seed}: random match error {a['err_r']:.3f} vs \"\n                f\"translated {a['err_t']:.3f}\")\nE           AssertionError: seed 4: random match error 1.461 vs translated 0.044\nE           assert (1.4610754480360983 > 1.5)\n\npackages/particle-sliders-core/tests/test_first_order_steering_translation.py:269: AssertionError\n1 failed, 2 passed in 0.79s",
+  "metrics": {
+    "harvested_error": [
+      1.0187141723437265,
+      1.0650162486758645,
+      0.9643996812645588,
+      1.468999280309827,
+      0.9439873398925601
+    ],
+    "translated_error": [
+      0.03895522594113211,
+      0.049467743485719425,
+      0.05614179580373521,
+      0.06993973389848952,
+      0.04408983020571882
+    ]
+  },
+  "notes": "--- \n+++ \n@@ -129 +129 @@\n-    if version != \"0.10.1\":\n+    if False:  # exact-version guard bypassed for replay\n@@ -228 +228 @@\n-    for seed in (0, 1, 2):\n+    for seed in (0, 1, 2, 3, 4):\n@@ -281 +281 @@\n-    for seed in (0, 1, 2):\n+    for seed in (0, 1, 2, 3, 4):\n@@ -323 +323 @@\n-    for seed in (0, 1, 2):\n+    for seed in (0, 1, 2, 3, 4):",
+  "pr": 242,
+  "pr_head_sha": "74b601d524350e930725113ec4d802dc322dbe75",
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "seeds_widened_from": 3,
+  "source_sha256": "520e1e1755cf156309363156b5e7793849195d105f075ed75a602eaa363aa12c",
+  "started_at": "2026-12-01T15:40:55+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_first_order_steering_translation.py",
+  "wall_seconds": 13.845,
+  "workstream": "R7"
+}

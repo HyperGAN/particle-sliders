@@ -1,0 +1,28 @@
+{
+  "workstream": "R1",
+  "pr": null,
+  "kind": "main",
+  "run": "planted",
+  "command": "cd /tmp/ps411-r1/promoted/hook-planted && env CUDA_VISIBLE_DEVICES= OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 RESEARCH_METRICS_DIR=/tmp/ps411-r1/promoted/hook-planted/metrics nice -n 10 timeout 120 /tmp/ps411-r1/main/bin/python -m pytest -q research/toys/R1/test_vibe_collection_hook.py -p no:cacheprovider --junitxml=/tmp/ps411-r1/promoted/hook-planted/output.xml",
+  "repo_sha": "12138c46d93fc0d09c3524299585746f68dec26d",
+  "pr_head_sha": null,
+  "test_file": "research/toys/R1/test_vibe_collection_hook.py",
+  "env": {
+    "python": "3.11.17",
+    "numpy": "1.26.4",
+    "device": "cpu",
+    "host": "pop-os"
+  },
+  "started_at": "2026-12-01T15:27:07.953774+00:00",
+  "wall_seconds": 4.262,
+  "exit_code": 0,
+  "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {},
+  "log_sha256": "94e5434e64662aee24976423d281a8927783124625c94872b965e50e56f4ada3",
+  "log_tail": ".                                                                        [100%]\n=============================== warnings summary ===============================\nresearch/toys/R1/test_vibe_collection_hook.py:9\n  /tmp/ps411-r1/promoted/hook-planted/research/toys/R1/test_vibe_collection_hook.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.research - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html\n    pytestmark = pytest.mark.research\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 1 warning in 2.93s"
+}

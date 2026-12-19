@@ -1,0 +1,47 @@
+{
+  "check": "c3",
+  "command": "/tmp/pr411-r5/main-env/bin/python research/toys/R5/retained/audit.py qwen35 --workspace /ml2/particlesliders-working --clone /home/mikkel/goal-clones/R5/qwen35-particle-sliders --output /tmp/pr411-r5/review-retained",
+  "env": {
+    "device": "cpu",
+    "host": "pop-os",
+    "python": "3.11.17"
+  },
+  "exit_code": 0,
+  "inventory": "retained-qwen35-inventory.json",
+  "inventory_commit": "2e93dfd3f3e46f824ebb5efbfb9c7f00d9f1dc2a",
+  "junit": null,
+  "kind": "retained",
+  "log_sha256": "2f37b7c5c42312cf0ab1b7724b9c0cc373f1aeab62c52952bfd396cedab55ad8",
+  "log_tail": [
+    "qwen35 inventory a6a82daabdf8e8195bc4c91a2b27f523b52cf86ca1c704ef74e83badbeaa6c7d",
+    "qwen35 c1 04071fb399cd36bf1ab65cbbd01fff49ccdd97b03bcd11ee0cb09b9bbaab9a14",
+    "qwen35 c2 7247be6048191ae657ca1f0b45f184e44a1fae3ba9211409ebddcd08925512c9",
+    "qwen35 c3 a017b35be0ea30fc3d015d19c3dd57957ef50d4ab1cbc18c0edc729d2fe93d19",
+    "qwen35 c4 462f71497a7cda48bd35cff9573b3c2e8f46f9a209839bd8d911fc00e3a4b8f7"
+  ],
+  "metrics": {
+    "qwen35-native-vibe-v1": {
+      "features": {},
+      "status": "insufficient flagged features or distinct measured rounds"
+    },
+    "qwen35-native-vibe-v2": {
+      "features": {},
+      "status": "insufficient flagged features or distinct measured rounds"
+    },
+    "qwen35-native-vibe-v3": {
+      "features": {},
+      "status": "insufficient flagged features or distinct measured rounds"
+    }
+  },
+  "metrics_sha256": "a017b35be0ea30fc3d015d19c3dd57957ef50d4ab1cbc18c0edc729d2fe93d19",
+  "notes": "Runtime data are identified by the inventory's manifest and media digests. The inventory_commit identifies the separate scanned product checkout.",
+  "pr": null,
+  "pr_head_sha": null,
+  "product_repo": "HyperGAN/qwen35-particle-sliders",
+  "repo_sha": "f163073458b9bbe748ef13798e81b965283f6833",
+  "seeds": [],
+  "started_at": "2026-12-01T16:39:33.034749+00:00",
+  "test_file": null,
+  "wall_seconds": 1.132,
+  "workstream": "R5"
+}

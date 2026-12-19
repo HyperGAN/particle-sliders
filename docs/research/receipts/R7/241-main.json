@@ -1,0 +1,85 @@
+{
+  "body_particlegan": "0.10.1",
+  "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=241 timeout 1800 /tmp/pr411-r7/env-main/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_fisher_noise_inverse_distillation.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/241-main.xml",
+  "env": {
+    "core": "0.15.5",
+    "device": "cpu",
+    "host": "pop-os",
+    "numpy": "1.26.4",
+    "particlegan": "0.12.0",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "executed_source_sha256": "ae1b1d25e0361647d128558c6925346c709d1bae9013f9e62999eb54ecff409f",
+  "executor": {
+    "cwd": "main",
+    "mode": "fresh child per call; standalone equivalent in command",
+    "script": "docs/research/receipts/R7/fork_pytest.py"
+  },
+  "exit_code": 0,
+  "head_pin": "0.9.5",
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 3
+  },
+  "kind": "main",
+  "log_sha256": "2e734e991963c4e8ad35f97874c53670fb6bf03df7f2870fcca2c1444c2a6502",
+  "log_tail": "R7_METRIC {\"hard_best_100\": 0.8458708326813376, \"seed\": 0, \"soft_cos_200\": 0.9993394234320067}\nR7_METRIC {\"hard_best_100\": 0.85437985950016, \"seed\": 1, \"soft_cos_200\": 0.9993394234320067}\nR7_METRIC {\"hard_best_100\": 0.8759609858517525, \"seed\": 2, \"soft_cos_200\": 0.9993394234320067}\n...\n3 passed in 2.14s",
+  "metrics": {
+    "hard_best_100": [
+      0.8458708326813376,
+      0.85437985950016,
+      0.8759609858517525
+    ],
+    "soft_cos_200": [
+      0.9993394234320067,
+      0.9993394234320067,
+      0.9993394234320067
+    ]
+  },
+  "pr": 241,
+  "pr_head_sha": "bc5446a8cdfde3d1ee35e9e583babac458564a61",
+  "repeat": {
+    "command": "env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R7/docs/research/receipts/R7 R7_PR=241 timeout 1800 /tmp/pr411-r7/env-main/bin/python -m pytest -q -s -rs packages/particle-sliders-core/tests/test_fisher_noise_inverse_distillation.py -p no:cacheprovider -p observe --junitxml=/tmp/pr411-r7/241-main-repeat.xml",
+    "exit_code": 0,
+    "junit": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 3
+    },
+    "log_sha256": "8c484ddfe61f732fa167d7aacb6567f54d55293d69ecdd1fb3828bd623f6c43b",
+    "metrics": {
+      "hard_best_100": [
+        0.8458708326813376,
+        0.85437985950016,
+        0.8759609858517525
+      ],
+      "soft_cos_200": [
+        0.9993394234320067,
+        0.9993394234320067,
+        0.9993394234320067
+      ]
+    },
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "started_at": "2026-12-01T15:40:15+00:00"
+  },
+  "repeat_equal": true,
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "source_sha256": "ae1b1d25e0361647d128558c6925346c709d1bae9013f9e62999eb54ecff409f",
+  "started_at": "2026-12-01T15:40:10+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_fisher_noise_inverse_distillation.py",
+  "wall_seconds": 4.767,
+  "workstream": "R7"
+}

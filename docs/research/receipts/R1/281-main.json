@@ -1,0 +1,108 @@
+{
+  "body_version": "0.10.1",
+  "command": "cd /tmp/ps411-r1/wmain && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R1/research/toys/R1 R1_METRICS=/tmp/ps411-r1/run/281-main.metrics nice -n 10 timeout 1800 /tmp/ps411-r1/main/bin/python -m pytest -q -s packages/particle-sliders-core/tests/test_mismatch_excess_deficit.py -p no:cacheprovider -p replay_observer --junitxml=/tmp/ps411-r1/run/281.xml",
+  "env": {
+    "core": "0.15.5",
+    "device": "cpu",
+    "head_pin": "0.9.5",
+    "host": "pop-os",
+    "particlegan": "0.12.0",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "exit_code": 0,
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 3
+  },
+  "kind": "main",
+  "log_sha256": "0139b7389016cbbf3c0f0558bab56bb6776290350c8a9a21403a50496d8e4d7b",
+  "log_tail": "...\n3 passed in 6.00s",
+  "metrics": {
+    "_phen1/agree_h": [
+      0.5106684614027348,
+      0.49040565919038903,
+      0.5152668179533059,
+      0.5145339664122731,
+      0.5143464010684687
+    ],
+    "_phen1/agree_l": [
+      0.6131332745709591,
+      0.5398483563219297,
+      0.6160834521676415,
+      0.5816450594840249,
+      0.566915952372198
+    ],
+    "_phen1/def_h": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "_phen1/def_l": [
+      0.3868667254290409,
+      0.46015164367807027,
+      0.3839165478323586,
+      0.4183549405159752,
+      0.433084047627802
+    ],
+    "_phen2/exc_p95": [
+      6.3987597907962455,
+      6.398278873756238,
+      6.399072145879261,
+      6.398725623371596,
+      6.398414856435683
+    ],
+    "_phen2/hell_p95": [
+      0.47034644356014155,
+      0.47022854975488704,
+      0.4704230306426192,
+      0.47033806669411443,
+      0.4702618821839003
+    ],
+    "_phen3/q_analytic": [
+      0.015486248316837483,
+      0.0053884332778499295,
+      0.012141751464009004,
+      0.01964203588140047,
+      0.054992117433203556
+    ],
+    "_phen3/q_sampled": [
+      0.0032126893396734178,
+      0.0023964587883415337,
+      0.003300909263498906,
+      0.002860759731019652,
+      0.002669923731574798
+    ]
+  },
+  "metrics_layout": "Each array is in observed_seeds order. Slash-separated keys address the historical return object; tuple indices follow the pinned source.",
+  "observations_sha256": "34b3cefc78ec800306f90f2b9184236abe0a35c6c4ce242c369852da246f81af",
+  "observed_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "observer_sha256": "dcb2710e822882e397cb91376712339e086185614609f054f907ffc1b88af026",
+  "pr": 281,
+  "pr_head_sha": "044d2755b18d156b2f27a12d8c68bf24e308028c",
+  "pytest_seconds": 6.0,
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "run": "main",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "source_sha256": "5c6dcf56e357e546412dd7605e6b68e44788b24ad2bc39017fa0d4f76f77cb8f",
+  "started_at": "2026-12-01T16:34:26.345491+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_mismatch_excess_deficit.py",
+  "wall_seconds": 9.577,
+  "workstream": "R1"
+}

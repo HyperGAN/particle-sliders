@@ -1,0 +1,43 @@
+{
+  "workstream": "W1",
+  "pr": 229,
+  "kind": "main",
+  "command": "env -u PYTHONPATH PATH=/tmp/pr411-w1/env-reapply-229/bin:\"$PATH\" CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false nice -n 10 timeout 1800 /tmp/pr411-w1/env-reapply-229/bin/python -m pytest -q --tb=short -rfE -p no:cacheprovider --junitxml=/tmp/pr411-w1/229-reapplication.xml packages/particle-sliders-core/tests/test_response_lifecycle.py::test_full_resume_refuses_recaptured_teacher_tensor_changes",
+  "repo_sha": "3d4d1dadbe39abda2a0026058c590ed1c8ee2342",
+  "pr_head_sha": "a407b466eddd8e9e42576ac9af2f0c171f27ebba",
+  "test_file": "packages/particle-sliders-core/tests/test_response_lifecycle.py::test_full_resume_refuses_recaptured_teacher_tensor_changes",
+  "env": {
+    "python": "3.11.17",
+    "host": "pop-os",
+    "device": "cpu",
+    "core_file": "/tmp/pr411-w1/reapply-229/packages/particle-sliders-core/build/__editable__.particle_sliders_core-0.15.5-py3-none-any/particle_sliders/__init__.py",
+    "venv": "/tmp/pr411-w1/env-reapply-229",
+    "torch": "2.14.1+cu130",
+    "pytest": "9.1.1",
+    "particlegan": "0.12.0",
+    "peft": "0.17.1",
+    "setuptools": "84.2.1",
+    "particle-slider-merging": "0.2.0"
+  },
+  "seeds": [],
+  "exit_code": 0,
+  "wall_seconds": 79.892,
+  "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metrics": {
+    "failed_nodeids": []
+  },
+  "log_sha256": "c855ef034045773d10db82f31a7ebc966af8c0e042fe831b8fdaadd6402d43b2",
+  "log_tail": ".                                                                        [100%]\n1 passed in 62.59s (0:01:02)",
+  "started_at": "2026-12-01T15:57:14Z",
+  "main_revert": "4f3ffe1edac4c20fbcc8fd1fd1cf553cc869e358",
+  "original_tested_head": "56ddc07c25b97a9b232e674a8c2522a04990c708",
+  "tree": "f2a5bfd1ccc811a19a80971389914805806a16e2",
+  "base_tree": "1e3c190d84ae7b980984188ad47212a69176dc2e",
+  "byte_identical_diff": true,
+  "formulation_guard": "GUARD OK"
+}

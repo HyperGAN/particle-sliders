@@ -1,0 +1,93 @@
+{
+ "workstream": "R5",
+ "pr": 277,
+ "kind": "main",
+ "variant": "main-5seed",
+ "command": "R5_PR=277 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R5/research/toys/R5 nice -n 10 timeout 1800 /tmp/pr411-r5/main-env/bin/python -m pytest -q -s -p capture_metrics -p no:cacheprovider packages/particle-sliders-core/tests/test_subliminal_encoding_form.py --junitxml=/tmp/pr411-r5/277-main-5seed.xml",
+ "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+ "pr_head_sha": "e3cddd99bb98f199087ecaf70f47db6faf6b0c92",
+ "test_file": "packages/particle-sliders-core/tests/test_subliminal_encoding_form.py",
+ "env": {
+  "python": "3.11.17",
+  "torch": "2.14.1+cu130",
+  "particlegan": "0.12.0",
+  "core": "0.15.5",
+  "numpy": "1.26.4",
+  "device": "cpu",
+  "host": "pop-os",
+  "head_pin": "0.9.5",
+  "body_reported": "0.10.1",
+  "main_pin": "0.12.0"
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "exit_code": 0,
+ "wall_seconds": 207.756,
+ "junit": {
+  "tests": 3,
+  "errors": 0,
+  "failures": 0,
+  "skipped": 0
+ },
+ "metrics": [
+  {
+   "condition": [],
+   "seed": 0,
+   "values": {
+    "P": 0.6930282779614629,
+    "S": 0.9277173429010673,
+    "clean": 0.024255393866208213
+   }
+  },
+  {
+   "condition": [],
+   "seed": 1,
+   "values": {
+    "P": 0.7186753374669032,
+    "S": 0.9256619687126532,
+    "clean": -0.062470012964766744
+   }
+  },
+  {
+   "condition": [],
+   "seed": 2,
+   "values": {
+    "P": 0.691352291051589,
+    "S": 0.919565319652985,
+    "clean": -0.05764516168051621
+   }
+  },
+  {
+   "condition": [],
+   "seed": 3,
+   "values": {
+    "P": 0.711803814839018,
+    "S": 0.9237567159505061,
+    "clean": -0.002724897301242835
+   }
+  },
+  {
+   "condition": [],
+   "seed": 4,
+   "values": {
+    "P": 0.6787751677252273,
+    "S": 0.9035804044858609,
+    "clean": 0.07073264629977316
+   }
+  }
+ ],
+ "log_sha256": "0ec20c0e730961f1a2ce908a3d63783ee7e023e58a75979d736e28f7acc93b33",
+ "log_tail": [
+  "...",
+  "3 passed in 192.24s (0:03:12)"
+ ],
+ "started_at": "2026-12-01T15:56:15.921234+00:00",
+ "source_sha256": "4400c4c11fd56eb5007ed295da64a2b42a30ed86ffbadcd35650bc372b1c6a5c",
+ "notes": "Observer prints selected readouts returned by the original run_seed function. Head core src and packaging are identical across these PRs. Main uses only this test from the PR. Seed tuple widened in the loop/header only.",
+ "seeds_widened_from": 3
+}

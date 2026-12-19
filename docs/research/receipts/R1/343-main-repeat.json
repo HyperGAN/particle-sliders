@@ -1,0 +1,134 @@
+{
+  "body_version": "0.10.1",
+  "command": "cd /tmp/ps411-r1/wmain && env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/ml2/particlesliders-working/pr411-goals/R1/research/toys/R1 R1_METRICS=/tmp/ps411-r1/run/343-main-repeat.metrics nice -n 10 timeout 1800 /tmp/ps411-r1/main/bin/python -m pytest -q -s packages/particle-sliders-core/tests/test_care_opd_replay_gating.py -p no:cacheprovider -p replay_observer --junitxml=/tmp/ps411-r1/run/343.xml",
+  "env": {
+    "core": "0.15.5",
+    "device": "cpu",
+    "head_pin": "0.9.5",
+    "host": "pop-os",
+    "particlegan": "0.12.0",
+    "python": "3.11.17",
+    "torch": "2.14.1+cu130"
+  },
+  "exit_code": 0,
+  "junit": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 1
+  },
+  "kind": "main",
+  "log_sha256": "c0094ed53c0f2f8e8f0ca23836870e006a03e91ef05c4eca1a8e7a3a18259863",
+  "log_tail": ".\n1 passed in 25.98s",
+  "metrics": {
+    "0/gated/0": [
+      0.7222222222222222,
+      0.7083333333333334,
+      0.75,
+      0.7361111111111112,
+      0.7222222222222222,
+      0.75
+    ],
+    "0/gated/2": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "0/oracle/0": [
+      0.7222222222222222,
+      0.7083333333333334,
+      0.75,
+      0.7361111111111112,
+      0.7222222222222222,
+      0.75
+    ],
+    "0/shuffled/2": [
+      0.6818181818181818,
+      0.5454545454545454,
+      0.6363636363636364,
+      0.8181818181818182,
+      0.5909090909090909,
+      0.8181818181818182
+    ],
+    "0/teacher_only/0": [
+      0.16666666666666666,
+      0.16666666666666666,
+      0.16666666666666666,
+      0.16666666666666666,
+      0.16666666666666666,
+      0.16666666666666666
+    ],
+    "0/ungated/2": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "1/0": [
+      0.463781600480184,
+      0.463781600480184,
+      0.463781600480184,
+      0.463781600480184,
+      0.463781600480184,
+      0.463781600480184
+    ],
+    "1/1": [
+      0.46378160048018374,
+      0.46378160048018374,
+      0.46378160048018374,
+      0.46378160048018385,
+      0.46378160048018385,
+      0.46378160048018396
+    ],
+    "2/0": [
+      0.7441066865976579,
+      0.7441066865976579,
+      0.7441066865976579,
+      0.7441066865976579,
+      0.7441066865976579,
+      0.7441066865976579
+    ],
+    "2/1": [
+      0.602113239073644,
+      0.602113239073644,
+      0.6021132390736438,
+      0.6021132390736437,
+      0.6021132390736439,
+      0.602113239073644
+    ]
+  },
+  "metrics_layout": "Each array is in observed_seeds order. Slash-separated keys address the historical return object; tuple indices follow the pinned source. 0/<arm>/0 is tail accuracy; 0/<arm>/2 is imported error on unreliable states. 1/0 and 2/0 are consequential-turn soft fit under uniform and hindsight replay; 1/1 and 2/1 are their stake-weighted fits.",
+  "observations_sha256": "ee2c53a2eea4fed3a275cd2945a371e5b5a256911ab4d578b873c1689d0cde84",
+  "observed_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "observer_sha256": "dcb2710e822882e397cb91376712339e086185614609f054f907ffc1b88af026",
+  "pr": 343,
+  "pr_head_sha": "d6e383a342b25e423309b258917b59180c1fb6b3",
+  "pytest_seconds": 25.98,
+  "repo_sha": "d15f2aeea85d0f5f3c2d63043b98b4271feacf74",
+  "run": "main-repeat",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "source_sha256": "9413a6b87b480b8e05955424c3c3ffbd5031763f45cbca4c327fde45ed4270cf",
+  "started_at": "2026-12-01T16:30:27.787276+00:00",
+  "test_file": "packages/particle-sliders-core/tests/test_care_opd_replay_gating.py",
+  "wall_seconds": 33.369,
+  "workstream": "R1"
+}
