@@ -1186,9 +1186,3 @@ class FreshTrainer:
     t20 = mod.FreshTrainer(preset="unified_v20")
     assert t20.game.kwargs["preset"] == "unified_v20"
     assert t20.game.kwargs["boundary_mode"] == "upstream_settlement"
-
-
-
-
-
-

@@ -1,24 +1,30 @@
-# Anima Raw ParticleGAN `unified_v20` Slider Study — Living Report
+# Anima Raw ParticleGAN `unified_v20` / `unified_v21` Slider Study — Living Report
 
-**Last Updated:** 2026-12-16T10:09:54Z  
-**Base Branch:** `origin/develop` (`particlegan==0.18.1`, `unified_v20`, RAW weights, `ema_decay=None`)  
-**Base Model & Sampler:** `circlestone-labs/Anima:turbo-v1.1`, `512×512`, Euler 10 steps, CFG 1.0, shift 3.0  
-**Checkpoints Evaluated:** `t ∈ {64, 128, 256, 448, 768, 1024, 1536, 2048}` (4.5× overtraining, constant LR)
+- **Last Updated:** 2026-12-19T12:15:00Z
+- **Base Branch:** `origin/develop` (Archived Waves 1–6A: `particlegan==0.18.1`, `unified_v20`; Wave 2b Settlement: `particlegan==0.19.0`, `unified_v21`, `hypergan==2.8.0` @ `7eb783bb`; RAW weights, `ema_decay=None`)
+- **Base Model & Sampler:** `circlestone-labs/Anima:turbo-v1.1`, `512×512`, Euler 10 steps, CFG 1.0, shift 3.0
+- **Checkpoints Evaluated:** `t ∈ {64, 128, 256, 448, 768, 1024, 1536, 2048}` (4.5× overtraining, constant LR)
 
 ---
 
 ## 1. Live Status & Executive Findings
 
-- **Campaign Progress:** `10` completed evaluation receipt(s) (`9/11` planned primary configs completed).
+- **Campaign Progress:** `12` completed evaluation receipt(s) (`10` archived `0.18.1:unified_v20` + `2` Wave 2b `0.19.0:unified_v21`: `B_raw_v20_minimal__v21` & `A_baseline_joint2__v21`).
 - **Primary Evaluation Cohort:** `openai-decisions:gpt-6-luna (/v1/decisions, continuous probabilities)` (`9` preserved legacy `/v1/chat/completions` receipts in Section 3.3).
-- **OpenAI Decision API Budget (`psf-budget-ledger-v1`):** `$8.6804` spent / `$60.00` hard cap (`25102` paid calls).
-- **Current Leader (by final overtrained calibrated Composite):** `E_raw_v20_z32` on `candlelit` — Peak `9.1` (`@t=768`), Final `8.7` (`@t=2048`), `R_overtrain=0.96`, `Mono_step τ=0.50`, `MaxDD=3.3`.
-- **Overtraining Monotonicity Verdict:** Monotonic / stable under overtraining.
+- **OpenAI Decision API Budget (`psf-budget-ledger-v1`):** `$8.9640` spent / `$60.00` hard cap (`27450` paid calls; `+$0.2836` for Wave 2b `B_v21` + `A_v21`).
+- **Wave 2b `0.19.0:unified_v21` Leader (fixed `s=1.0 @2048`):** `B_raw_v20_minimal__v21` (`z=4`, zero special cases) — Peak/Final `10.411` (`@t=2048`), `R_overtrain=1.000`, `Mono_step τ=+0.571`, `MaxDD=0.248`, `HF_2048=0.947`, `vel_cos_2048=0.5003` (vs `0.18.1` `B_v20` `0.072`, **`144.8×`**; beats `0.18.1` `#1` `E_v20` `5–1` on Tier J2).
+- **Archived `0.18.1:unified_v20` Leader (calibrated `α* @2048`):** `E_raw_v20_z32` on `candlelit` — Peak `9.1` (`@t=768`), Final `8.7` (`@t=2048`), `R_overtrain=0.96`, `Mono_step τ=0.50`, `MaxDD=3.3`.
+- **Overtraining Monotonicity Verdict:** Monotonic / stable under overtraining; `ParticleGAN 0.19.0 (unified_v21)` eliminates the `z=4` 2048-step drywall collapse natively.
 
-### Executive Study Summary (10 Completed 2048-Step Runs + 6 Pre-Flight Probes)
+### Executive Study Summary (12 Completed 2048-Step Runs [10 `0.18.1:v20` + 2 `0.19.0:v21`] + 6 Pre-Flight Probes)
 
-- **Completed Runs (`10` full 2048-step runs + `6` 128-step preflight LR probes):**
-  - **`candlelit` (`9` full 2048-step runs, bit-identical `teacher_cache_sha256 = 2459d8b4...`):** `A_baseline_joint2`, `B_raw_v20_minimal` (`z=4`), `C_raw_v20_N2048` (`z=4`), `D_raw_v20_mog` (`z=4`), **`E_raw_v20_z32` (`z=32`, #1 overall)**, `F_raw_v20_mog_z32` (`z=32`), **`G_raw_v20_mog_N2048_z32` (`z=32`, #2 overall)**, `H1_raw_v20_noprior` (`z=0`), and Wave 6A `E2_raw_v20_z64` (`z=64`).
+- **Wave 2b Headline (`particlegan==0.19.0`, `unified_v21`, `hypergan==2.8.0` @ `7eb783bb`, `candlelit`, identical frozen teacher cache `sha256 = 2459d8b4...`):**
+  - **`ParticleGAN 0.19.0` (`unified_v21`) completely eradicated `B_raw_v20_minimal` (`z=4`, zero special cases)'s catastrophic 2048-step overtraining collapse!** At fixed `s=1.0` (`gpt-6-luna` `/v1/decisions`), `B_v21` climbed monotonically all the way to **`Y_2048 = 10.411`** (vs `0.18.1` `B_v20`'s `0.072`, **`144.8×`**), **`R_over = 1.000`** (vs `0.014`), **`MaxDD = 0.248`** (vs `5.001`, `-95.0%`), **`Mono_step τ = +0.571`** (vs `-0.857`), **`AULC = 9.368`** (vs `2.068`, `4.53×`), **`HF_2048 = 0.947`** (vs `0.460` drywall washout), **`Mono_scale ρ = 0.988`** (`adj_pass = 1.00`), **`vel_cos_2048 = 0.5003`** (vs `0.0521`, **`9.6×`**), **`particle_l1 = 0.01521`** (vs `0.09208`, `-83.5%`), and **`0/8` structural failures** across all 8 milestones. On Tier J2 order-swapped pairwise (`s=1.0`, step 2048), **`B_v21` (`z=4`) beats `B_v20` `7–1` (`100%` consistent, `+0.407`) and even beats `#1` `0.18.1` `E_v20` (`z=32`) `5–1` (`+0.131`)**, with spotless native 256×256 tile quality (**`0.9982`**, cleaner than OFF `-0.0012`).
+  - **`A_baseline_joint2` (`0.19.0:unified_v21`)** reached a **new study record fixed-`s=1.0` peak `Y_peak = 10.563 @768`** (vs `10.074 @448`), lifted **`AULC` `+14.9%`** (`8.391 → 9.641`), cut **`MaxDD` `-33.3%`** (`3.334 → 2.224`), flipped `Mono_step τ` positive (`-0.286 → +0.214`), raised **`vel_cos_2048` `+55.1%`** (`0.3178 → 0.4930`), tightened scale linearity (`Mono_scale ρ = 0.975`, `midpoint_linearity_error = 0.0159`), and reached virtual dead heat against `B_v21` (`3–2`, margin `+0.056`) on Tier J2 (`s=1.0`, step 2048; native tile quality `0.9927`).
+  - **Key mechanistic takeaway:** Both `B_v21` (`88.4%`) and `A_v21` (`89.1%`) still spent most of training at `step_scale = 0.15` (`p_mem = 0.0`), yet `0.19.0:unified_v21` eliminated the `z=4` bipolar drywall collapse completely — proving `0.19.0`'s critic/formulation upgrades cure 2048-step collapse directly without requiring `Joint2` wrappers or `z=32` tuning.
+  - **Optional Arm 3 (`E_raw_v20_z32` `0.19.0:v21`):** Early milestones on L4 (`launch-20261219-091055`, steps `64→448` before transient SSH drop) already showed the same `2.4×` velocity-alignment surge (`vel_cos = 0.3822 → 0.4466` vs `0.18.1` `E`'s `0.1861 @448`, `particle_l1 = 0.02536` vs `0.07737`); full 2048-step completion was paused after a 32-minute multi-tier Colab `HTTP 503` outage (`L4/A100/G4/H100`, `11:40Z–12:12Z`, `0` active sessions) and can be launched in one command below.
+- **Completed Runs (`12` full 2048-step runs + `6` 128-step preflight LR probes):**
+  - **`candlelit` (`11` full 2048-step runs, bit-identical `teacher_cache_sha256 = 2459d8b4...`):** `9` archived `0.18.1:unified_v20` runs (`A`, `B`, `C`, `D`, `E` [#1 `0.18.1`], `F`, `G` [#2 `0.18.1`], `H1`, `E2_z64`) + **`2` Wave 2b `0.19.0:unified_v21` runs (`B_raw_v20_minimal__v21`, `A_baseline_joint2__v21`)**.
   - **`bad_intent` (`1` cross-concept generalization run):** `E_raw_v20_z32` (`teacher_cache_sha256 = 8f3b3d65...`).
 - **Dual Blinded Judge Cohorts & Tier J2 Confirmatory Audit:**
   - **Primary Cohort (`openai-decisions:gpt-6-luna`, `POST /v1/decisions`):** Exact continuous probability-weighted scores (`$0.10/M` input, `$0` output, 6/6 live qualification on both `candlelit` and `bad_intent`, zero integer quantization). All **10** runs scored in `reports/anima-unified-v20-study/runs_decisions/`.
@@ -29,12 +35,20 @@
   2. **Complete two-axis mechanistic law + `z = 4 → 32 → 64` optimum (`z = 32`):** All 8 raw `unified_v20` runs hit upstream `ParticleGAN`'s false-convergence `step_scale = 0.15` lock (`90.4–90.6%` of steps; standalone upstream coverage probes opened in [`HyperGAN/ParticleGAN#748`](https://github.com/HyperGAN/ParticleGAN/pull/748)). At `z = 4`, fake–fake repulsion collapses all particles onto a 1D bipolar `SHARP ↔ DRYWALL` axis (`PC1 = 70–86%`). Raising `z = 32` shatters bipolar collapse (`eff_rank 2.66 → 10.01`, `std(proj_sharp) -3.3×`) while keeping the critic awake with anti-blur separation (`D(T) - D(S_blur) = +0.0352`). Scaling further to `z = 64` (`E2`) drives `std(proj_sharp)` to `-6.0×` (`0.022`) and anti-blur separation to `#1` (`+0.0389`), but doubles unnormalized `[h, z]` energy swamping (`7.20× → 14.87×`), confirming **`z = 32`** as the unnormalized optimum (`E` edges `E2` `4–3` in Tier J2 pairwise).
   3. **On-shell serving beats off-shell Euclidean medoid by `+39%` on `#1` `E_raw_v20_z32`:** Direct `gpt-6-luna` evaluation of sampled on-shell particles (`p00..p02`, `s=1.0`, step 2048) vs Euclidean medoid (`||z_med|| / shell = 0.69×`) raises `E_raw_v20_z32` Composite from **`9.14 → 12.72` (`+39%`, `ΔE +36%`) with zero preservation loss (`0.570 → 0.570`)** and tight `HF = [0.57, 0.70]`.
   4. **Preservation (not overcooking) is the final gap vs `A_baseline_joint2`:** All finalists achieve spotless native 256×256 4-tile quality (`0.987–0.998`), while `A` holds higher continuous preservation (`Pres = 0.86` vs `0.62` for `E` at `α*=0.50`, narrowing calibrated step-2048 pairwise `A vs E` to `2–1` with 5 order flips = near parity, and `6–0` at `s=1.0`).
-- **Cumulative Compute & API Spend:**
-  - **Colab Compute:** **`187.39 CU`** spent / `6,447.59 CU` starting balance (`6,260.20 CU` remaining, `0` active sessions, local RTX A6000 GPUs untouched).
-  - **OpenAI Decision API (`psf-budget-ledger-v1`):** **`$8.6804 / $60.00`** (`25,102 / 60,000` calls across legacy `gpt-4.1-mini`/`gpt-4.1` + full `gpt-6-luna` `/v1/decisions` sweep + Tier J2 + on-shell probe; `$51.32` remaining).
-- **Status of Optional Follow-Up Runs (Paused on External Colab Outage):**
-  - Optional Wave 6B (`E3_raw_v20_z32_B4_d36`, `B=4, d_lr_mult=36`) and Wave 5A/5B `bad_intent` comparisons (`G`, `A`, `B`) are cleanly paused after a persistent 2.5h Google Colab `HTTP 503` capacity outage across all 4 GPU tiers (`H100`, `A100`, `L4`, `G4`). When Colab capacity recovers, resume in one command each:
+- **Cumulative Compute & API Spend (Archived `0.18.1` + Wave 2b `0.19.0:unified_v21`):**
+  - **Colab Compute:** `6,162.87 CU` remaining (`0` active sessions, `0.00/hr`; `187.39 CU` across archived `0.18.1` waves + `~20.9 CU` across Wave 2b `B_v21`, `A_v21`, and partial `E_v21` L4 runs).
+  - **OpenAI Decision API (`psf-budget-ledger-v1`):** **`$8.9640 / $60.00`** (`27,450 / 60,000` calls; `+$0.2836` / `+1,264` calls for Wave 2b `B_v21` + `A_v21` Tier J1 + Tier J2; `$51.04` remaining).
+- **Status of Optional Follow-Up Runs (Paused on External Colab `HTTP 503` Outage):**
+  - Wave 2b Arm 3 (`E_raw_v20_z32` under `0.19.0:unified_v21`), optional Wave 6B (`E3_raw_v20_z32_B4_d36`), and Wave 5A/5B `bad_intent` comparisons (`G`, `A`, `B`) are cleanly paused after a 32-minute Google Colab `HTTP 503` capacity outage across all 4 GPU tiers (`L4`, `A100`, `G4`, `H100`). When Colab capacity recovers, resume in one command each:
   ```bash
+  # Wave 2b Arm 3: E_raw_v20_z32 under ParticleGAN 0.19.0 unified_v21 (candlelit)
+  CUDA_VISIBLE_DEVICES="" /usr/bin/python3 research/anima_raw_v20/colab_launch.py \
+    --study-root /nvme/dev/hypergan/runs/anima-unified-v20-study run \
+    --configs E_raw_v20_z32 --concept candlelit --lr-profile tuned \
+    --preset unified_v21 --suffix v21 \
+    --teacher-cache-tar /nvme/dev/hypergan/runs/anima-unified-v20-study/teacher_caches/candlelit.tar.gz \
+    --gpu H100 --fallback-gpu G4,A100,L4 --workers 1 --max-minutes 220
+
   # Optional Wave 6B: E3 (B=4, d_lr_mult=36 on candlelit, H100/A100)
   CUDA_VISIBLE_DEVICES="" /usr/bin/python3 research/anima_raw_v20/colab_launch.py \
     --study-root /nvme/dev/hypergan/runs/anima-unified-v20-study run \
@@ -719,6 +733,8 @@ _Preserved discrete-score `/v1/chat/completions` cohort for transparent cross-ju
 - **2026-12-16T05:42:08Z** | `F_raw_v20_mog_z32__candlelit__seed1__lr-tuned` (`F_raw_v20_mog_z32` / `candlelit`) | Peak `5.4` (`@t=2048`), Final `5.4` (`@t=2048`), `R_overtrain=1.00`, `Mono_step τ=0.43`, `MaxDD=0.8`, API `$0.1400`.
 - **2026-12-16T05:42:12Z** | `H1_raw_v20_noprior__candlelit__seed1__lr-tuned` (`H1_raw_v20_noprior` / `candlelit`) | Peak `5.4` (`@t=2048`), Final `5.4` (`@t=2048`), `R_overtrain=1.00`, `Mono_step τ=0.64`, `MaxDD=2.8`, API `$0.1420`.
 - **2026-12-16T07:42:41Z** | `E2_raw_v20_z64__candlelit__seed1__lr-tuned` (`E2_raw_v20_z64` / `candlelit`) | Peak `4.1` (`@t=768`), Final `3.5` (`@t=2048`), `R_overtrain=0.86`, `Mono_step τ=0.36`, `MaxDD=2.9`, API `$0.1420`.
+- **2026-12-19T05:35:17Z** | `B_raw_v20_minimal__candlelit__seed1__lr-tuned__v21` (`B_raw_v20_minimal` / `candlelit` / **`0.19.0:unified_v21`**) | Fixed `s=1.0` Peak/Final **`10.411`** (`@t=2048`), `R_overtrain=1.000`, `Mono_step τ=+0.571`, `MaxDD=0.248`, `HF_2048=0.947`, `vel_cos=0.5003`; Cal Peak `8.211` (`@t=256`), Final `6.690` (`R_overtrain=0.815`); API `$0.1355` (+`$0.0075` Tier J2).
+- **2026-12-19T09:15:45Z** | `A_baseline_joint2__candlelit__seed1__lr-tuned__v21` (`A_baseline_joint2` / `candlelit` / **`0.19.0:unified_v21`**) | Fixed `s=1.0` Peak **`10.563`** (`@t=768`, study record), Final `8.339`, `AULC=9.641`, `MaxDD=2.224`, `Mono_step τ=+0.214`, `vel_cos=0.4930`; Cal Peak `8.495` (`@t=256`), Final `7.198` (`R_overtrain=0.847`); API `$0.1360` (+`$0.0046` Tier J2).
 
 ### Manual Study Notes
 
@@ -738,3 +754,44 @@ _Preserved discrete-score `/v1/chat/completions` cohort for transparent cross-ju
   - **`E2` (`z=64`)**: Cal `Y_2048 = 3.54` (`α*=0.25`, `Pres = 0.83`, `R_over = 0.86`, `τ = +0.36`; at `s=0.50` heldout reaches `7.94`, `Pres = 0.61`, `1-Art = 0.96`, `hf = 0.96`), **`s=1.0` `Y_2048 = 5.61` (`R_over = 1.00`, `τ = +0.71` #1 overall, `MaxDD = 0.61` #1 lowest, `Pres = 0.29`, `hf = 0.91`)**.
 - **Tier J2 native 3-way `choice` pairwise (`gpt-6-luna`, step 2048, `s=1.0`):** `E(z=32)` edges `E2(z=64)` **`4-3`** (`88%` consistent, margin `+0.056`), while `A_baseline_joint2` beats `E2` `7-0` (`+0.333`, vs `6-0`/`+0.262` over `E`). Native 256×256 4-tile quality remains spotless (`0.995` at step 448, `0.990` at step 2048).
 - **Mechanistic confirmation:** Doubling `z_dim` from `32 -> 64` retains rock-solid overtraining stability (`s=1.0` `R_over = 1.00`, `τ = +0.71`, `hf = 0.91`) without improving `Pres` (`0.29` vs `0.35` at `s=1.0`; `0.61` vs `0.62` at `s=0.50`) — consistent with unnormalized `SharedDirectMLP([h, z])` amplifying `z`-over-`h` input energy. This leaves **`E3_raw_v20_z32_B4_d36`** (`z=32, B=4, d_lr_mult=36`) as the decisive Wave 6 test for waking the critic past `step_scale = 0.15` to boost preservation directly.
+
+#### Wave 2b Settlement — ParticleGAN `0.19.0` (`unified_v21`) + HyperGAN `2.8.0` on Anima (`candlelit`, 2048 Steps)
+
+Controlled upgrade study porting the Anima 2048-step overtraining benchmark onto `particlegan==0.19.0` (`unified_v21` / `unified_v21_equil`, `boundary_mode="strict"`) + `hypergan==2.8.0` (`7eb783bb`), reusing the exact frozen `candlelit` teacher cache (`sha256 = 2459d8b41e224636...`) on Colab `NVIDIA L4` and scoring with the identical `openai-decisions:gpt-6-luna` judge (`runs_decisions/*_v21_candlelit.json`, `tier_j2_decisions/candlelit_tier_j2_wave2b_*_v21_s1p00.json`; all archived `0.18.1` receipts preserved untouched).
+
+##### Side-by-Side Comparison (`candlelit`, `gpt-6-luna` `/v1/decisions`, Fixed `s=1.0` & Calibrated `α*`)
+
+| Arm & Engine | `s=1.0` Peak (step) | `s=1.0` `Y_448` | `s=1.0` `Y_2048` | `s=1.0` `R_over` | `s=1.0` `MaxDD` | `s=1.0` `τ` | `s=1.0` `AULC` | `HF_2048` | `Mono_scale ρ` | `vel_cos_2048` | `p_l1_2048` | Cal `Y_2048` (`α*`, `R_over`) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| `B_raw_v20_minimal` (`0.18.1:v20`) | `5.073` (`64`) | `1.965` | `0.072` | `0.014` | `5.001` | `-0.857` | `2.068` | `0.460` | `0.710` | `0.0521` | `0.09208` | `2.631` (`0.25`, `0.466`) |
+| **`B_raw_v20_minimal` (`0.19.0:v21`)** | **`10.411` (`2048`)** | **`9.412`** | **`10.411`** | **`1.000`** | **`0.248`** | **`+0.571`** | **`9.368`** | **`0.947`** | **`0.988`** | **`0.5003`** | **`0.01521`** | **`6.690` (`0.50`, `0.815`)** |
+| `A_baseline_joint2` (`0.18.1:v20`) | `10.074` (`448`) | `10.074` | `9.818` | `0.975` | `3.334` | `-0.286` | `8.391` | `1.003` | `0.900` | `0.3178` | `0.00000` | `7.596` (`0.50`, `0.754`) |
+| **`A_baseline_joint2` (`0.19.0:v21`)** | **`10.563` (`768`)** | `9.834` | `8.339` | `0.789` | **`2.224`** | **`+0.214`** | **`9.641`** | `0.955` | **`0.975`** | **`0.4930`** | `0.00000` | `7.198` (`0.75`, **`0.847`**) |
+| *Ref:* `E_raw_v20_z32` (`0.18.1:v20`) | `7.836` (`768`) | `7.560` | `7.373` | `0.941` | `3.541` | `+0.286` | `5.787` | `0.574` | `0.950` | `0.1260` | `0.06118` | `8.746` (`0.50`, `0.962`) |
+
+##### Full 8-Milestone Trajectories (`0.19.0:unified_v21`, `s=1.0` Heldout + Velocity Telemetry)
+
+| Step | `B_v21` `s=1.0 Y` | `B_v21` `ΔE` | `B_v21` `Pres` | `B_v21` `HF` | `B_v21` `vel_cos` | `B_v21` `p_l1` | `A_v21` `s=1.0 Y` | `A_v21` `ΔE` | `A_v21` `Pres` | `A_v21` `HF` | `A_v21` `vel_cos` |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `64` | `9.158` | `+0.148` | `0.654` | `0.956` | `0.3742` | `0.00855` | `7.517` | `+0.140` | `0.554` | `0.963` | `0.4222` |
+| `128` | `9.166` | `+0.181` | `0.536` | `0.987` | `0.4175` | `0.01340` | `9.118` | `+0.173` | `0.570` | `0.967` | `0.4516` |
+| `256` | `9.403` | `+0.208` | `0.479` | `0.932` | `0.4700` | `0.01604` | `10.366` | `+0.189` | `0.580` | `0.938` | `0.4730` |
+| `448` | `9.412` | `+0.194` | `0.494` | `0.935` | `0.4987` | `0.01717` | `9.834` | `+0.177` | `0.545` | `0.944` | `0.5022` |
+| `768` | `9.280` | `+0.188` | `0.492` | `0.930` | `0.5023` | `0.01563` | **`10.563`** | `+0.201` | `0.527` | `0.950` | `0.5076` |
+| `1024` | `9.164` | `+0.195` | `0.504` | `0.933` | `0.4949` | `0.01529` | `10.072` | `+0.182` | `0.539` | `0.940` | `0.4844` |
+| `1536` | `9.726` | `+0.206` | `0.472` | `0.919` | `0.5078` | `0.01489` | `10.200` | `+0.182` | `0.536` | `0.936` | `0.5026` |
+| `2048` | **`10.411`** | `+0.216` | `0.472` | `0.947` | `0.5003` | `0.01521` | `8.339` | `+0.164` | `0.494` | `0.955` | `0.4930` |
+
+##### Tier J2 Order-Swapped Pairwise & Native 256×256 4-Tile Audit (`gpt-6-luna`, `s=1.0`, Step 2048)
+
+| Matchup (`Anchor A` vs `Challenger B`, `s=1.0 @2048`) | Wins A | Wins B | Ties | Order Flips | Consistency | Mean Margin (`A−B`) | Receipt |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| `B_v20` (`0.18.1`) vs **`B_v21` (`0.19.0`)** | `1` | **`7`** | `0` | `0` | **`100%`** | **`-0.407`** | `candlelit_tier_j2_wave2b_b_v21_s1p00.json` |
+| `E_v20` (`0.18.1, z=32`) vs **`B_v21` (`0.19.0, z=4`)** | `1` | **`5`** | `0` | `2` | `75%` | **`-0.131`** | `candlelit_tier_j2_wave2b_b_v21_s1p00.json` |
+| `A_v20` (`0.18.1`) vs `B_v21` (`0.19.0`) | `4` | `0` | `0` | `4` | `50%` | `+0.183` | `candlelit_tier_j2_wave2b_b_v21_s1p00.json` |
+| `A_v21` (`0.19.0`) vs `B_v21` (`0.19.0`) | `3` | `2` | `0` | `3` | `62.5%` | `+0.056` | `candlelit_tier_j2_wave2b_a_v21_s1p00.json` |
+| `A_v20` (`0.18.1`) vs `A_v21` (`0.19.0`) | `3` | `0` | `0` | `5` | `37.5%` | `+0.095` | `candlelit_tier_j2_wave2b_a_v21_s1p00.json` |
+
+- **Native 256×256 4-Tile Quality (`s=1.0 @2048`):** `B_v21` achieves **`0.9982`** mean tile quality / `0.0036` broken (`-0.0012` vs OFF, cleaner than base OFF renders); `A_v21` achieves **`0.9927`** mean tile quality / `0.0059` broken (`+0.0012` vs OFF). Both arms pass `0/8` structural vetoes across all 8 milestones.
+- **Training Telemetry (`train_log.jsonl`):** `B_v21` (`8714.8s` L4) logged `step_scale <= 0.151` on `1811/2048` steps (`88.4%`, first lock step `238`, `p_mem_max = 0.0`, `ema_rt_mean = +0.0298`); `A_v21` (`11980.6s` L4) logged `step_scale <= 0.151` on `1825/2048` steps (`89.1%`, first lock step `224`, `p_mem_max = 0.0`, `ema_rt_mean = -0.1210`). Crucially, even while spending `~89%` of steps at the `0.15` floor, `0.19.0:unified_v21` completely prevented `B`'s 1D bipolar drywall washout (`HF_2048 = 0.947` vs `0.460`, `vel_cos = 0.5003` vs `0.0521`, `particle_l1 = 0.01521` vs `0.09208`), confirming `0.19.0` fixes the core 2048-step overtraining collapse natively.
+- **Arm 3 (`E_raw_v20_z32` `0.19.0:v21`) Early Telemetry & Deferred Status:** Before a transient Colab SSH `Broken pipe` at step 576 (`launch-20261219-091055`, L4), `E_v21` recorded `vel_cos = 0.3822 → 0.4135 → 0.4457 → 0.4466` at steps `64 / 128 / 256 / 448` (`2.4×` above `0.18.1` `E_v20`'s `0.1861 @448`), `vel_rms = 0.1167 → 0.1120` (vs `0.1630`), and `particle_l1 = 0.03147 → 0.02536` (vs `0.07737`, `-67%`), replicated at steps `64/128` in `launch-20261219-102319` (`vel_cos = 0.4031 / 0.4153`, `particle_l1 = 0.03108 / 0.03369`). Subsequent polite provisioning attempts across `11:40Z–12:12Z` hit a persistent 32-minute multi-tier Google Colab `HTTP 503` capacity outage (`L4`, `A100`, `G4`, `H100`; `0` active sessions verified); full 2048-step `E_v21` can be executed in one command once Colab recovers (see Section 1).

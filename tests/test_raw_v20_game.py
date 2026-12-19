@@ -700,5 +700,3 @@ def test_raw_v20_game_is_exported_by_core_build_strict_boundary():
         if isinstance(node, ast.ImportFrom) and node.level == 1 and node.module:
             top = node.module.split(".")[0]
             assert top in core_build.CORE_MODULES, f"raw_v20_game.py:{node.lineno} imports unpackaged module {top!r}"
-
-
