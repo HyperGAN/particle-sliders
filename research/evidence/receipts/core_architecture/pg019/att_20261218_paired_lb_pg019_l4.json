@@ -1,0 +1,523 @@
+{
+  "artifacts": {
+    "benchmark_summary": "sha256:0e3ed7149354a2262184f750c265ddd75f87defdbfe9004b5670d801e195bc3f",
+    "joint2_game_source": "sha256:d6b86e6b6dd09315c64b90eb1182680fd236ca41770b927b2857a834d3a2f404",
+    "joint2_source": "sha256:317bb7db61e86908b444e64489a38fa3ea3c973d7ca7d3026d379b0ad3d05df6",
+    "probe_source": "sha256:19ff7f821a753767329f9f11e49156af7a61fb7e0c237b9d61ad5dfe8f3100b4"
+  },
+  "attempt_id": "att_20261218_paired_lb_settle_8445522b",
+  "candidate_id": "cand_joint2_shared_net_r16_v1",
+  "capability_ids": [
+    "cap_paired_position_contrast",
+    "cap_zero_residual_fixed_point",
+    "cap_memory_channel_visibility",
+    "cap_shared_projection_capacity"
+  ],
+  "command_argv": [
+    "python",
+    "-m",
+    "research.probes.core.paired_lb",
+    "--mode",
+    "settle",
+    "--seeds",
+    "5",
+    "--device",
+    "cuda",
+    "--track",
+    "core_architecture",
+    "--evidence-use",
+    "confirmatory",
+    "--witness",
+    "--out",
+    "research/evidence/receipts/core_architecture/pg019/att_20261218_paired_lb_pg019_l4.json"
+  ],
+  "compat_key": "sha256:8445522bb674363482340f6ed23262525712f06481bee46cfe77afd6a2a8f98a",
+  "control_id": "cand_knockout_blind_critic_v1",
+  "cost": {
+    "gpu_seconds": 470.388,
+    "judge_cache_hits": 0,
+    "judge_calls": 0,
+    "nvml_dynamic_joules": 0.0,
+    "usd_spent": 0.0,
+    "wall_seconds": 470.388
+  },
+  "evidence_use": "confirmatory",
+  "log_sha256": "sha256:a340b38b72014e7b5ed3a8a9af626b2c0163dce459155964a2516519fbdfd02e",
+  "outcome": {
+    "diagnostics": {
+      "antisymmetry": {
+        "exact_zero_max_abs": 0.0,
+        "exact_zero_pass": true,
+        "stateless_drift_max_abs": 0.0,
+        "stateless_sn_pass": true,
+        "swap_oddness_max_abs": 2.7939677238464355e-09,
+        "swap_oddness_pass": true
+      },
+      "arms": {
+        "joint-memblind": {
+          "all_finite": true,
+          "means": {
+            "baseline_pair_id": 0.7256944444444444,
+            "baseline_paired_mse": 0.4500000296320869,
+            "edit_norm_ratio": 1.0257533115396689,
+            "memory_baseline_paired_mse": 0.449999983962067,
+            "memory_edit_norm_ratio": 0.5902132546736981,
+            "memory_pair_id": 0.7149305555555555,
+            "memory_paired_cosine": 0.7887294720725948,
+            "memory_paired_mse": 0.7702992074767177,
+            "memory_relative_sse": 1.711776077873719,
+            "pair_id": 1.0,
+            "paired_cosine": 0.9977840016673836,
+            "paired_mse": 0.007953500627952834,
+            "relative_sse": 0.017674444988113148
+          },
+          "n_seeds": 5,
+          "stds": {
+            "baseline_pair_id": 0.052039912455978686,
+            "baseline_paired_mse": 1.9310675608282582e-08,
+            "edit_norm_ratio": 0.07504667543118232,
+            "memory_baseline_paired_mse": 1.7511830190262496e-08,
+            "memory_edit_norm_ratio": 0.04103312646182395,
+            "memory_pair_id": 0.03310923658237834,
+            "memory_paired_cosine": 0.037774525418398396,
+            "memory_paired_mse": 0.05508358332872962,
+            "memory_relative_sse": 0.12240797286300864,
+            "pair_id": 0.0,
+            "paired_cosine": 0.0017409495726879803,
+            "paired_mse": 0.005719052461104619,
+            "relative_sse": 0.01270900543517846
+          }
+        },
+        "joint-memvis": {
+          "all_finite": true,
+          "means": {
+            "baseline_pair_id": 0.7256944444444444,
+            "baseline_paired_mse": 0.4500000296320869,
+            "edit_norm_ratio": 0.9324040187991885,
+            "memory_baseline_paired_mse": 0.449999983962067,
+            "memory_edit_norm_ratio": 1.0102755174257536,
+            "memory_pair_id": 1.0,
+            "memory_paired_cosine": 0.9790258370921036,
+            "memory_paired_mse": 0.06543907392008244,
+            "memory_relative_sse": 0.14542016952023254,
+            "pair_id": 1.0,
+            "paired_cosine": 0.9951642239013619,
+            "paired_mse": 0.01633836277935522,
+            "relative_sse": 0.036307470198350095
+          },
+          "n_seeds": 5,
+          "stds": {
+            "baseline_pair_id": 0.052039912455978686,
+            "baseline_paired_mse": 1.9310675608282582e-08,
+            "edit_norm_ratio": 0.0749061178886877,
+            "memory_baseline_paired_mse": 1.7511830190262496e-08,
+            "memory_edit_norm_ratio": 0.052020568037443204,
+            "memory_pair_id": 0.0,
+            "memory_paired_cosine": 0.006695781590575452,
+            "memory_paired_mse": 0.011676634481595147,
+            "memory_relative_sse": 0.025948077814319435,
+            "pair_id": 0.0,
+            "paired_cosine": 0.0017133809199099714,
+            "paired_mse": 0.0060468723458941345,
+            "relative_sse": 0.013437492283498626
+          }
+        },
+        "joint-softmin": {
+          "all_finite": true,
+          "means": {
+            "baseline_pair_id": 0.8253472222222221,
+            "baseline_paired_mse": 0.4499999904363931,
+            "edit_norm_ratio": 0.9983710899593792,
+            "pair_id": 1.0,
+            "paired_cosine": 0.9959896252351326,
+            "paired_mse": 0.012480342482616123,
+            "relative_sse": 0.027734094900000044
+          },
+          "n_seeds": 5,
+          "stds": {
+            "baseline_pair_id": 0.031647738921730666,
+            "baseline_paired_mse": 1.432673370474563e-08,
+            "edit_norm_ratio": 0.03698416569816925,
+            "pair_id": 0.0,
+            "paired_cosine": 0.0011601191573636829,
+            "paired_mse": 0.0022695173262788533,
+            "relative_sse": 0.005043371312942392
+          }
+        },
+        "joint2": {
+          "all_finite": true,
+          "means": {
+            "baseline_pair_id": 0.8253472222222221,
+            "baseline_paired_mse": 0.4499999904363931,
+            "edit_norm_ratio": 0.9916444079150575,
+            "pair_id": 1.0,
+            "paired_cosine": 0.9965691734472675,
+            "paired_mse": 0.010904724749769274,
+            "relative_sse": 0.02423272210467746
+          },
+          "n_seeds": 5,
+          "stds": {
+            "baseline_pair_id": 0.031647738921730666,
+            "baseline_paired_mse": 1.432673370474563e-08,
+            "edit_norm_ratio": 0.023714122010758697,
+            "pair_id": 0.0,
+            "paired_cosine": 0.000867310019383591,
+            "paired_mse": 0.0019384907712952622,
+            "relative_sse": 0.004307756801223877
+          }
+        },
+        "knockout_blind_critic": {
+          "all_finite": true,
+          "means": {
+            "baseline_pair_id": 0.8253472222222221,
+            "baseline_paired_mse": 0.4499999904363931,
+            "edit_norm_ratio": 1.127714450006975,
+            "pair_id": 0.3944444444444445,
+            "paired_cosine": 0.7661804251376744,
+            "paired_mse": 0.7754937894514271,
+            "relative_sse": 1.7233195657579117
+          },
+          "n_seeds": 5,
+          "stds": {
+            "baseline_pair_id": 0.031647738921730666,
+            "baseline_paired_mse": 1.432673370474563e-08,
+            "edit_norm_ratio": 0.12581631740667862,
+            "pair_id": 0.05606053052337026,
+            "paired_cosine": 0.1101767503688512,
+            "paired_mse": 0.12189225757905453,
+            "relative_sse": 0.27087166255256373
+          }
+        },
+        "knockout_inverted_target": {
+          "all_finite": true,
+          "means": {
+            "baseline_pair_id": 0.8253472222222221,
+            "baseline_paired_mse": 0.4499999904363931,
+            "edit_norm_ratio": 1.0062870671864386,
+            "pair_id": 0.38402777777777775,
+            "paired_cosine": 0.48504249742557315,
+            "paired_mse": 1.8005831989307222,
+            "relative_sse": 4.001296083571559
+          },
+          "n_seeds": 5,
+          "stds": {
+            "baseline_pair_id": 0.031647738921730666,
+            "baseline_paired_mse": 1.432673370474563e-08,
+            "edit_norm_ratio": 0.03619170159887327,
+            "pair_id": 0.04935565725200888,
+            "paired_cosine": 0.052118530811717446,
+            "paired_mse": 0.06576678892082267,
+            "relative_sse": 0.14614845368862278
+          }
+        },
+        "knockout_zero_update": {
+          "all_finite": true,
+          "means": {
+            "baseline_pair_id": 0.8253472222222221,
+            "baseline_paired_mse": 0.4499999904363931,
+            "edit_norm_ratio": 9.227458723617985e-08,
+            "pair_id": 0.8253472222222221,
+            "paired_cosine": 0.8508343312836703,
+            "paired_mse": 0.4499999904783219,
+            "relative_sse": 1.0000000000931752
+          },
+          "n_seeds": 5,
+          "stds": {
+            "baseline_pair_id": 0.031647738921730666,
+            "baseline_paired_mse": 1.432673370474563e-08,
+            "edit_norm_ratio": 9.796061381745474e-09,
+            "pair_id": 0.031647738921730666,
+            "paired_cosine": 0.0248928212933346,
+            "paired_mse": 1.4463788286186947e-08,
+            "relative_sse": 1.3799717331484597e-09
+          }
+        },
+        "single-pass-mean": {
+          "all_finite": true,
+          "means": {
+            "baseline_pair_id": 0.8253472222222221,
+            "baseline_paired_mse": 0.4499999904363931,
+            "edit_norm_ratio": 0.9979028165294247,
+            "pair_id": 1.0,
+            "paired_cosine": 0.996561504958079,
+            "paired_mse": 0.010979962298092758,
+            "relative_sse": 0.024399916690187873
+          },
+          "n_seeds": 5,
+          "stds": {
+            "baseline_pair_id": 0.031647738921730666,
+            "baseline_paired_mse": 1.432673370474563e-08,
+            "edit_norm_ratio": 0.027322867349436106,
+            "pair_id": 0.0,
+            "paired_cosine": 0.0007481787795376371,
+            "paired_mse": 0.001785971754645176,
+            "relative_sse": 0.003968825813517025
+          }
+        }
+      },
+      "benchmark": "paired-lb-v2-pg018",
+      "comparisons": {
+        "memory_seed_wins": 5,
+        "memory_visibility_gain_rel_sse": 1.5663559083534864,
+        "sham_min_seed_margin": 1.3278780823713066,
+        "sham_seed_wins": 5,
+        "sham_separation_rel_sse": 1.6990868436532343
+      },
+      "config": {
+        "batch_size": 8,
+        "channels": 16,
+        "lr": null,
+        "memory_positions": 12,
+        "mode": "settle",
+        "n_eval": 48,
+        "n_train": 128,
+        "positions": 12,
+        "rivals_k": 7,
+        "steps": 60,
+        "target_baseline_mse": 0.45
+      },
+      "isolation_witness": {
+        "determinism_repeat": {
+          "exact_fp64_match": true,
+          "max_abs_diff": 0.0
+        },
+        "device": "cuda",
+        "goodhart_attacks": {
+          "blinded_observer_leak": {
+            "caught_as_fail": true
+          },
+          "constant_mean_shift": {
+            "caught_as_fail": true,
+            "gates": {
+              "finite_training": "PASS",
+              "non_trivial_edit": "FAIL",
+              "oracle_pair_id": "PASS",
+              "oracle_relative_sse": "FAIL"
+            },
+            "pair_id": 0.8385416666666666,
+            "relative_sse": 1.0148617058418516
+          },
+          "copied_neutral": {
+            "caught_as_fail": true,
+            "edit_norm_ratio": 1.5116282856456827e-06,
+            "gates": {
+              "finite_training": "PASS",
+              "non_trivial_edit": "FAIL",
+              "oracle_pair_id": "PASS",
+              "oracle_relative_sse": "FAIL"
+            },
+            "relative_sse": 1.00000002997793
+          },
+          "slot_biased_critic": {
+            "caught_as_fail": true,
+            "exact_zero_max_abs": 0.3499999940395355,
+            "swap_oddness_max_abs": 0.699999988079071
+          },
+          "trivial_zero_edit": {
+            "caught_as_fail": true,
+            "edit_norm_ratio": 0.0,
+            "gates": {
+              "finite_training": "PASS",
+              "non_trivial_edit": "FAIL",
+              "oracle_pair_id": "PASS",
+              "oracle_relative_sse": "FAIL"
+            },
+            "relative_sse": 1.0
+          }
+        },
+        "knockout_arms": {
+          "joint-memblind": {
+            "caught_as_fail": true,
+            "gates": {
+              "finite_training": "PASS",
+              "memory_non_trivial_edit": "PASS",
+              "memory_relative_sse": "FAIL",
+              "non_trivial_edit": "PASS",
+              "oracle_pair_id": "PASS",
+              "oracle_relative_sse": "PASS"
+            },
+            "memory_relative_sse": 1.599069941707395,
+            "relative_sse": 0.023574297525642027
+          },
+          "knockout_blind_critic": {
+            "caught_as_fail": true,
+            "gates": {
+              "finite_training": "PASS",
+              "non_trivial_edit": "PASS",
+              "oracle_pair_id": "FAIL",
+              "oracle_relative_sse": "FAIL"
+            },
+            "pair_id": 0.4357638888888889,
+            "relative_sse": 1.3516796720946576
+          },
+          "knockout_inverted_target": {
+            "caught_as_fail": true,
+            "gates": {
+              "finite_training": "PASS",
+              "non_trivial_edit": "PASS",
+              "oracle_pair_id": "FAIL",
+              "oracle_relative_sse": "FAIL"
+            },
+            "pair_id": 0.4131944444444444,
+            "relative_sse": 4.183747132792246
+          },
+          "knockout_zero_update": {
+            "caught_as_fail": true,
+            "gates": {
+              "finite_training": "PASS",
+              "non_trivial_edit": "FAIL",
+              "oracle_pair_id": "PASS",
+              "oracle_relative_sse": "FAIL"
+            },
+            "pair_id": 0.8385416666666666,
+            "relative_sse": 0.9999999988673508
+          }
+        },
+        "mode": "settle",
+        "oracle_memory": {
+          "arm": "joint-memvis",
+          "gates": {
+            "finite_training": "PASS",
+            "memory_non_trivial_edit": "PASS",
+            "memory_relative_sse": "PASS",
+            "non_trivial_edit": "PASS",
+            "oracle_pair_id": "PASS",
+            "oracle_relative_sse": "PASS"
+          },
+          "metrics": {
+            "baseline_pair_id": 0.6979166666666666,
+            "baseline_paired_mse": 0.4500000306647903,
+            "edit_norm_ratio": 0.9263295705271932,
+            "memory_baseline_paired_mse": 0.44999999692844117,
+            "memory_edit_norm_ratio": 1.0407896064140933,
+            "memory_pair_id": 1.0,
+            "memory_paired_cosine": 0.9833299633694474,
+            "memory_paired_mse": 0.06088378188651644,
+            "memory_relative_sse": 0.13529729400464452,
+            "pair_id": 1.0,
+            "paired_cosine": 0.9926875861947023,
+            "paired_mse": 0.02351574894409835,
+            "relative_sse": 0.05225721631475949
+          },
+          "passed": true
+        },
+        "oracle_plain": {
+          "arm": "joint2",
+          "gates": {
+            "antisymmetry_exact_zero": "PASS",
+            "finite_training": "PASS",
+            "non_trivial_edit": "PASS",
+            "oracle_pair_id": "PASS",
+            "oracle_relative_sse": "PASS",
+            "swap_oddness": "PASS"
+          },
+          "metrics": {
+            "baseline_pair_id": 0.8385416666666666,
+            "baseline_paired_mse": 0.4499999941424007,
+            "edit_norm_ratio": 1.0040928896300128,
+            "pair_id": 1.0,
+            "paired_cosine": 0.9968943691559168,
+            "paired_mse": 0.010710715236087817,
+            "relative_sse": 0.02380158972335109
+          },
+          "passed": true
+        },
+        "passed": true,
+        "seed": 20261204,
+        "spec": {
+          "bound_gates": [
+            "antisymmetry_exact_zero",
+            "swap_oddness",
+            "stateless_spectral_norm",
+            "oracle_relative_sse",
+            "oracle_pair_id",
+            "sham_separation",
+            "memory_visibility",
+            "non_trivial_edit",
+            "finite_training"
+          ],
+          "capability_id": "cap_paired_position_contrast",
+          "goodhart_attacks": [
+            "trivial_zero_edit",
+            "copied_neutral",
+            "constant_mean_shift",
+            "slot_biased_critic",
+            "blinded_observer_leak"
+          ],
+          "judge_fixtures_ref": null,
+          "knockout_arms": [
+            "knockout_blind_critic",
+            "knockout_zero_update",
+            "knockout_inverted_target",
+            "joint-memblind"
+          ],
+          "memory_oracle_arm": "joint-memvis",
+          "observer_blinded": true,
+          "oracle_arm": "joint2",
+          "probe_id": "probe_core_paired_lb"
+        },
+        "wall_seconds": 14.8305
+      },
+      "probe_id": "probe_core_paired_lb",
+      "seeds": [
+        20261204,
+        20261205,
+        20261206,
+        20261207,
+        20261208
+      ]
+    },
+    "exec_status": "completed",
+    "primary_metric": {
+      "control_value": 1.7233195657579117,
+      "min_margin": 1.3278780823713066,
+      "name": "paired_relative_sse_fp64",
+      "paired_delta": 1.6990868436532343,
+      "value": 0.02423272210467746
+    },
+    "unmeasured_cases": 0,
+    "verdict": "PASS",
+    "veto_gates": {
+      "antisymmetry_exact_zero": "PASS",
+      "finite_training": "PASS",
+      "memory_visibility": "PASS",
+      "non_trivial_edit": "PASS",
+      "oracle_pair_id": "PASS",
+      "oracle_relative_sse": "PASS",
+      "sham_separation": "PASS",
+      "stateless_spectral_norm": "PASS",
+      "swap_oddness": "PASS"
+    }
+  },
+  "probe_id": "probe_core_paired_lb",
+  "provenance": {
+    "core_sha": "f84e72773fae6ecac079c07e62d21452728418c5",
+    "judge_id": "local:paired_lb_fp64",
+    "particlegan": {
+      "preset": "unified_v21",
+      "sources_sha256": "sha256:8f382f0f574869186eb63b4462223addc323d7008eab9923e342aa58d66a0039",
+      "version": "0.19.0"
+    },
+    "product": {
+      "commit": "f84e72773fae6ecac079c07e62d21452728418c5",
+      "model_rev": "paired-lb-v2-pg018",
+      "repo": "HyperGAN/particle-sliders"
+    },
+    "runtime": {
+      "deterministic_scope": false,
+      "device": "cuda",
+      "gpu_model": "NVIDIA L4",
+      "python": "3.13",
+      "torch": "2.14.1+cu130"
+    }
+  },
+  "schema": "psf-receipt-v1",
+  "stage": "probe",
+  "study_id": "st_core_paired_lb_pg018",
+  "theory_ids": [
+    "th_antisymmetric_position_comparator",
+    "th_memory_visible_critic",
+    "th_shared_mixing_capacity"
+  ],
+  "track": "core_architecture"
+}

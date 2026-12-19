@@ -13,6 +13,7 @@
       "operational_rules": [
         {
           "evidence_readouts": [
+            "rd_paired_lb_pg019_l4_settle",
             "rd_paired_lb_pg018_l4_settle",
             "rd_joint2_pg018_baseline",
             "rd_joint2_pg017_historical"
@@ -42,6 +43,7 @@
       "operational_rules": [
         {
           "evidence_readouts": [
+            "rd_paired_lb_pg019_l4_settle",
             "rd_paired_lb_pg018_l4_settle",
             "rd_joint2_pg018_baseline"
           ],
@@ -69,6 +71,7 @@
       "operational_rules": [
         {
           "evidence_readouts": [
+            "rd_paired_lb_pg019_l4_settle",
             "rd_paired_lb_pg018_l4_settle",
             "rd_joint2_pg018_baseline"
           ],
@@ -308,6 +311,7 @@
       "operational_rules": [
         {
           "evidence_readouts": [
+            "rd_identity_pres_pg019_l4_settle",
             "rd_identity_pres_pg018_l4_settle"
           ],
           "rule_id": "rule_target_residual_deadzone_anchor",
@@ -318,6 +322,7 @@
         },
         {
           "evidence_readouts": [
+            "rd_identity_pres_pg019_l4_settle",
             "rd_identity_pres_pg018_l4_settle"
           ],
           "rule_id": "rule_uniform_mean_critic_over_tail",
