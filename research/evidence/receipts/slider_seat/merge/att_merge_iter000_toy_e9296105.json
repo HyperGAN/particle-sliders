@@ -1,0 +1,100 @@
+{
+  "artifacts": {
+    "result_json": {
+      "bytes": 192284,
+      "path": "packages/particle-slider-merging/results/iter000_v7_toy.json",
+      "sha256": "sha256:e9296105d01fab5313b075850819369ff1a78688bfa4d2b58aef87b424e1fb46"
+    }
+  },
+  "attempt_id": "att_merge_iter000_toy_e9296105",
+  "candidate_id": "cand_merge_iter000",
+  "capability_ids": [
+    "cap_multi_slider_per_concept_retention"
+  ],
+  "command_argv": [
+    "python3",
+    "packages/particle-slider-merging/merging/export_leaderboard.py",
+    "--result-file",
+    "packages/particle-slider-merging/results/iter000_v7_toy.json",
+    "--emit-forge-evidence"
+  ],
+  "compat_key": "sha256:5cd22c67e2f93d0e387b3616bfcc223e4f4d516958da043aee4fd99f245eca68",
+  "control_id": "naive_weight_averaging",
+  "cost": {
+    "gpu_seconds": 0.0,
+    "judge_cache_hits": 0,
+    "judge_calls": 0,
+    "usd_spent": 0.0,
+    "wall_seconds": 163.096
+  },
+  "evidence_use": "confirmatory",
+  "log_sha256": "sha256:e9296105d01fab5313b075850819369ff1a78688bfa4d2b58aef87b424e1fb46",
+  "outcome": {
+    "diagnostics": {
+      "dev_n4_mean": 0.9418036606331992,
+      "dev_n4_worst": 0.9083020529175798,
+      "iter_id": "iter000",
+      "n4": {
+        "cross_interference": 0.008959926393097988,
+        "ensemble_mean": 0.9877605308472568,
+        "mean": 0.9361623545028083,
+        "mirage_worst": 0.5083374593147886,
+        "n_seeds": 5,
+        "naive_mean": 0.008765070499677046,
+        "oracle_gap": -0.06222454466307361,
+        "oracle_mean": 0.8739378098397346,
+        "sd": 0.012196163515630663,
+        "size_vs_single": 1.9614561027837258,
+        "unrelated_drift": 0.004301000604028116,
+        "worst": 0.8911171581101792
+      },
+      "result_file": "packages/particle-slider-merging/results/iter000_v7_toy.json",
+      "result_sha256": "sha256:e9296105d01fab5313b075850819369ff1a78688bfa4d2b58aef87b424e1fb46",
+      "seed_sets_count": 17
+    },
+    "exec_status": "completed",
+    "primary_metric": {
+      "control_value": 0.008765,
+      "min_margin": 0.927397,
+      "name": "toy_n4_per_slider_retention_mean",
+      "paired_delta": 0.927397,
+      "value": 0.936162
+    },
+    "unmeasured_cases": 0,
+    "verdict": "PASS",
+    "veto_gates": {
+      "finite_metrics": "PASS",
+      "killed_family_veto": "PASS",
+      "mirage_merge_veto": "PASS",
+      "n4_success_bar": "PASS",
+      "size_budget": "PASS"
+    }
+  },
+  "probe_id": "probe_merge_v42_toy",
+  "provenance": {
+    "core_sha": "cdd9c28305125ae832750b1e23b74127398ad177",
+    "judge_id": "local:v42_toy_retention_fp64",
+    "particlegan": {
+      "preset": "unified_v21",
+      "sources_sha256": "sha256:8f382f0f574869186eb63b4462223addc323d7008eab9923e342aa58d66a0039",
+      "version": "0.19.0"
+    },
+    "product": {
+      "commit": "cdd9c28305125ae832750b1e23b74127398ad177",
+      "model_rev": "routed-particle-toy-v7",
+      "repo": "HyperGAN/particle-sliders"
+    },
+    "runtime": {
+      "deterministic_scope": true,
+      "gpu_model": "cpu",
+      "python": "3.12"
+    }
+  },
+  "schema": "psf-receipt-v1",
+  "stage": "merge",
+  "study_id": "st_merge_toy_v42",
+  "theory_ids": [
+    "th_v42_anchored_ridge_merge"
+  ],
+  "track": "slider_seat"
+}

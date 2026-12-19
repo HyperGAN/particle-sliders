@@ -1,0 +1,105 @@
+{
+  "cohorts": [
+    {
+      "cohort": {
+        "budget_updates": 0,
+        "concept": "v42-anima-224branch-merge",
+        "judge_id": "local:anima_224_block_retention_fp64",
+        "metric_version": "v42-anima-224-v1",
+        "modality": "merge",
+        "model_rev": "anima-turbo-routed-particles-v1",
+        "particlegan_release": "0.19.0:unified_v21",
+        "product": "HyperGAN/particle-sliders",
+        "track": "slider_seat"
+      },
+      "fixed_seed_denominator": 1,
+      "rows": [
+        {
+          "candidate_id": "v4.2",
+          "control_id": "naive_weight_average",
+          "cost_totals": {
+            "gpu_seconds": 1211.311,
+            "usd_spent": 0.0,
+            "wall_seconds": 1211.311
+          },
+          "evidence_use": "confirmatory",
+          "holdout_disclosure": "disjoint-held-and-unseen-audit-draws-224-branches",
+          "interaction_verdict": null,
+          "primary_metric": {
+            "control_mean": -3.824581,
+            "mean": 0.980043,
+            "name": "anima_224_n10_min_branch_retention",
+            "paired_delta_mean": 4.804624,
+            "paired_delta_sd": 0.0,
+            "sd": 0.0,
+            "sign_p": 1.0
+          },
+          "readout_id": "rd_merge_iter210_anima_real_b5bedebc",
+          "seed_pass_ci_95": [
+            0.025,
+            1.0
+          ],
+          "seeds_passed": 1,
+          "seeds_total": 1,
+          "study_id": "st_merge_anima_real_v42",
+          "tuning_budget_disclosure": "procedure-v42-fixed-protocol-worst-first-repair",
+          "unmeasured_cases": 0,
+          "upstream_status": "current",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "cohort": {
+        "budget_updates": 0,
+        "concept": "v42-toy-multi-slider-merge",
+        "judge_id": "local:v42_toy_retention_fp64",
+        "metric_version": "v42-toy-v7-v1",
+        "modality": "merge",
+        "model_rev": "routed-particle-toy-v7",
+        "particlegan_release": "0.19.0:unified_v21",
+        "product": "HyperGAN/particle-sliders",
+        "track": "slider_seat"
+      },
+      "fixed_seed_denominator": 5,
+      "rows": [
+        {
+          "candidate_id": "cand_merge_iter000",
+          "control_id": "naive_weight_averaging",
+          "cost_totals": {
+            "gpu_seconds": 0.0,
+            "usd_spent": 0.0,
+            "wall_seconds": 163.096
+          },
+          "evidence_use": "confirmatory",
+          "holdout_disclosure": "untouched-fresh-seeds-5-17sets",
+          "interaction_verdict": null,
+          "primary_metric": {
+            "control_mean": 0.008765,
+            "mean": 0.936162,
+            "name": "toy_n4_per_slider_retention_mean",
+            "paired_delta_mean": 0.927397,
+            "paired_delta_sd": 0.0,
+            "sd": 0.012196,
+            "sign_p": 0.0625
+          },
+          "readout_id": "rd_merge_iter000_toy_e9296105",
+          "seed_pass_ci_95": [
+            0.478176,
+            1.0
+          ],
+          "seeds_passed": 5,
+          "seeds_total": 5,
+          "study_id": "st_merge_toy_v42",
+          "tuning_budget_disclosure": "tuned-on-dev-seeds-only-validated-on-untouched-fresh-seeds",
+          "unmeasured_cases": 0,
+          "upstream_status": "current",
+          "verdict": "PASS"
+        }
+      ]
+    }
+  ],
+  "modality": "merge",
+  "schema": "psf-leaderboard-v1",
+  "track": "slider_seat"
+}

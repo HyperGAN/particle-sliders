@@ -256,7 +256,9 @@
       "active_isolators": [
         "probe_merge_v42_anima_224"
       ],
-      "candidate_verdicts": {},
+      "candidate_verdicts": {
+        "v4.2": "PASS"
+      },
       "capability_id": "cap_high_branch_merge_floor_resilience",
       "diagnostic_isolators": [],
       "exercisers": [],
@@ -311,7 +313,9 @@
       "active_isolators": [
         "probe_merge_v42_anima_224"
       ],
-      "candidate_verdicts": {},
+      "candidate_verdicts": {
+        "v4.2": "PASS"
+      },
       "capability_id": "cap_merged_slider_strength_rescaling",
       "diagnostic_isolators": [],
       "exercisers": [],
@@ -337,7 +341,9 @@
       "active_isolators": [
         "probe_merge_v42_toy"
       ],
-      "candidate_verdicts": {},
+      "candidate_verdicts": {
+        "cand_merge_iter000": "PASS"
+      },
       "capability_id": "cap_multi_slider_per_concept_retention",
       "diagnostic_isolators": [],
       "exercisers": [],
