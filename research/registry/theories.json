@@ -337,6 +337,49 @@
         "research/probes/core/test_identity_preservation.py"
       ],
       "title": "Target-side residual deadzone anchoring isolates collateral teacher drift while uniform mean critics remain default"
+    },
+    {
+      "capabilities": [
+        "cap_multi_slider_per_concept_retention",
+        "cap_high_branch_merge_floor_resilience",
+        "cap_merged_slider_strength_rescaling"
+      ],
+      "description": "Merging N routed particle sliders into one compact adapter requires Procedure v4.2: (1) block-union (never weight averaging), (2) attention-mass-weighted particle clustering, (3) gradient-importance hidden pruning, (4) per-source Wd rank factorisation, (5) per-branch anchored ridge/TSVD refit with anchor weights normalized by target energy so weak canary sliders such as Dusk survive without mirage-merge collapse or plain-LS explosion, (6) scalar alpha verification (vector alpha is killed), and (7) worst-first branch repair under a repair cap plus optional scaled FP8 storage (unscaled FP8 is killed). Permanently killed families: weight averaging (naive/perm/TIES/DARE/Fisher/RegMean), global ensemble-only mirage refits, shared Wd basis / weighted / extended affine refits, plain unconditioned LS, vector alpha, and unscaled FP8.",
+      "id": "th_v42_anchored_ridge_merge",
+      "kind": "empirical_rule",
+      "open_empirical": true,
+      "operational_rules": [
+        {
+          "provider": "particle_slider_merging.v42.fit_branch_v42",
+          "rule_id": "rule_v42_block_union_anchored_ridge",
+          "seat": "merge",
+          "status": "candidate",
+          "summary": "Compose N routed particle sliders via block-union, attention-mass particle clustering, Taylor hidden pruning, per-source Wd SVD, energy-normalized per-branch anchored ridge/TSVD refit, and scalar alpha check.",
+          "track": "slider_seat"
+        },
+        {
+          "provider": "particle_slider_merging.repair.worst_first_repair",
+          "rule_id": "rule_v42_worst_first_repair_scaled_fp8",
+          "seat": "merge",
+          "status": "candidate",
+          "summary": "Close the 224-branch worst-branch retention floor (including hardest blocks 192-223) via iterative worst-first repair under a repair cap and optional scaled float8_e4m3fn storage.",
+          "track": "slider_seat"
+        },
+        {
+          "provider": "merging.candidate.KILLED_FAMILIES",
+          "rule_id": "rule_merge_killed_families_veto",
+          "seat": "merge",
+          "status": "confirmed",
+          "summary": "Reject weight averaging (naive/perm/TIES/DARE/Fisher/RegMean), global ensemble-only mirage refits, shared Wd basis / weighted / extended affine refits, plain unconditioned LS, vector alpha, and unscaled FP8.",
+          "track": "slider_seat"
+        }
+      ],
+      "provenance": [
+        "packages/particle-slider-merging/PROCEDURE.md",
+        "packages/particle-slider-merging/LEDGER.md",
+        "research/toys/R6/test_v42_anchored_ridge_merge.py"
+      ],
+      "title": "Block-union compression with energy-normalized per-branch anchored ridge refit, worst-first repair, and scaled FP8 preserves multi-slider fidelity"
     }
   ]
 }

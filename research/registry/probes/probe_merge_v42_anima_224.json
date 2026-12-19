@@ -1,0 +1,72 @@
+{
+  "code_ref": "research/toys/R6/test_v42_anchored_ridge_merge.py",
+  "description": "Procedure v4.2 224-branch Anima-geometry floor resilience, Dusk canary block-contribution retention, worst-first repair under cap, scaled FP8 vs unscaled FP8 storage fidelity, and independent per-slider strength rescaling (x0.5/x1.5, triple crossings, incremental merge-in) probe. Full real-weight GPU evidence executes packages/particle-slider-merging/merging/iter210_v42_assembled.py and exports Forge receipts bound to this probe ID.",
+  "exercises": [],
+  "isolates": [
+    "cap_high_branch_merge_floor_resilience",
+    "cap_merged_slider_strength_rescaling"
+  ],
+  "modalities": [
+    "image",
+    "video-av",
+    "text-generation"
+  ],
+  "probe_id": "probe_merge_v42_anima_224",
+  "qualification_witnesses": [
+    {
+      "bound_gates": [
+        "ensemble_retention",
+        "min_branch_retention",
+        "canary_block_contrib_retention",
+        "worst_first_repair_gain",
+        "scaled_fp8_roundtrip_fidelity",
+        "compressed_size_ratio"
+      ],
+      "capability_id": "cap_high_branch_merge_floor_resilience",
+      "goodhart_attacks": [
+        "level_collapse",
+        "noise_hiss_injection",
+        "zero_edit_trivial",
+        "missing_null_distribution"
+      ],
+      "judge_fixtures_ref": null,
+      "knockout_arms": [
+        "unscaled_fp8_storage",
+        "no_repair_compact_floor",
+        "global_only_mirage_refit"
+      ],
+      "observer_blinded": true,
+      "oracle_arm": "v42_repair_scaled_fp8",
+      "probe_id": "probe_merge_v42_anima_224"
+    },
+    {
+      "bound_gates": [
+        "strength_rescaling_05_15",
+        "opposing_sign_crossing",
+        "incremental_merge_in_fidelity",
+        "scalar_alpha_only"
+      ],
+      "capability_id": "cap_merged_slider_strength_rescaling",
+      "goodhart_attacks": [
+        "reversed_pole",
+        "dead_minus_pole",
+        "replacement_unpaired_swap",
+        "zero_edit_trivial"
+      ],
+      "judge_fixtures_ref": null,
+      "knockout_arms": [
+        "global_only_mirage_refit",
+        "naive_weight_averaging"
+      ],
+      "observer_blinded": true,
+      "oracle_arm": "v42_block_union_rescaled",
+      "probe_id": "probe_merge_v42_anima_224"
+    }
+  ],
+  "schema": "psf-probe-v1",
+  "seat": "merge",
+  "suite": "active",
+  "title": "Procedure v4.2 224-Branch Anima Floor, Worst-First Repair, Scaled FP8 & Strength-Rescaling Probe",
+  "track": "slider_seat",
+  "uses_external_judge": false
+}
