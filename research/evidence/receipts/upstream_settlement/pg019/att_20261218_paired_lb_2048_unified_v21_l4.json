@@ -1,0 +1,991 @@
+{
+  "artifacts": {
+    "benchmark_summary": "sha256:aab8156608c07715026a7eadb06d0210e5b9f58c63a864dda526b5de31baf8f4",
+    "joint2_game_source": "sha256:d6b86e6b6dd09315c64b90eb1182680fd236ca41770b927b2857a834d3a2f404",
+    "joint2_source": "sha256:317bb7db61e86908b444e64489a38fa3ea3c973d7ca7d3026d379b0ad3d05df6",
+    "probe_source": "sha256:a1a61f50a36425cb9f7308c1cb82bc2c9c4647de5f64797bcc8c66698fcfef65"
+  },
+  "attempt_id": "att_20261219_paired_lb_settle_3554931c",
+  "candidate_id": "cand_joint2_shared_net_r16_v1",
+  "capability_ids": [
+    "cap_paired_position_contrast",
+    "cap_zero_residual_fixed_point",
+    "cap_memory_channel_visibility",
+    "cap_shared_projection_capacity"
+  ],
+  "command_argv": [
+    "python",
+    "-m",
+    "research.probes.core.paired_lb",
+    "--mode",
+    "settle",
+    "--steps",
+    "2048",
+    "--milestones",
+    "60,120,256,512,1024,2048",
+    "--preset",
+    "unified_v21",
+    "--seeds",
+    "3",
+    "--device",
+    "cuda",
+    "--parallel-workers",
+    "6",
+    "--plain-arms",
+    "joint2,single-pass-mean,joint-softmin",
+    "--memory-arms",
+    "joint-memvis",
+    "--track",
+    "upstream_settlement",
+    "--evidence-use",
+    "upstream_settlement",
+    "--out",
+    "research/evidence/receipts/upstream_settlement/pg019/att_20261218_paired_lb_2048_unified_v21_l4.json"
+  ],
+  "compat_key": "sha256:3554931c3510468ed018aa75338a687c0feea4f933f87e85bda55179aeea190e",
+  "control_id": "cand_knockout_blind_critic_v1",
+  "cost": {
+    "gpu_seconds": 1221.9922,
+    "judge_cache_hits": 0,
+    "judge_calls": 0,
+    "nvml_dynamic_joules": 0.0,
+    "usd_spent": 0.0,
+    "wall_seconds": 1221.9922
+  },
+  "evidence_use": "upstream_settlement",
+  "log_sha256": "sha256:87e30be80daa5f3d7256c4f5e99835ba36c0a9dc385e6dfdbed646de464ad7dd",
+  "outcome": {
+    "diagnostics": {
+      "antisymmetry": {
+        "exact_zero_max_abs": 0.0,
+        "exact_zero_pass": true,
+        "stateless_drift_max_abs": 0.0,
+        "stateless_sn_pass": true,
+        "swap_oddness_max_abs": 2.7939677238464355e-09,
+        "swap_oddness_pass": true
+      },
+      "arms": {
+        "joint-memvis": {
+          "all_finite": true,
+          "diverged_seeds": 0,
+          "means": {
+            "baseline_pair_id": 0.7228009259259259,
+            "baseline_paired_mse": 0.4500000293590669,
+            "edit_norm_ratio": 1.00067855975444,
+            "memory_baseline_paired_mse": 0.4499999950991406,
+            "memory_edit_norm_ratio": 1.0095588062368324,
+            "memory_pair_id": 1.0,
+            "memory_paired_cosine": 0.9994466516280193,
+            "memory_paired_mse": 0.0013715509966364529,
+            "memory_relative_sse": 0.0030478911234249847,
+            "pair_id": 1.0,
+            "paired_cosine": 0.9999185082390888,
+            "paired_mse": 0.0004211739667887061,
+            "relative_sse": 0.0009359420770908201
+          },
+          "milestones": [
+            {
+              "diverged_seeds": 0,
+              "finite_seeds": 3,
+              "means": {
+                "d_loss": 1.0343329509099324,
+                "d_pen": -0.00032624476686275256,
+                "edit_norm_ratio": 0.9296856921465587,
+                "g_loss": 1.0102402965227764,
+                "memory_edit_norm_ratio": 0.996207512280951,
+                "memory_pair_id": 1.0,
+                "memory_paired_mse": 0.06316750117208407,
+                "memory_relative_sse": 0.14037222599279264,
+                "p_mem": 0.0,
+                "pair_id": 1.0,
+                "paired_mse": 0.01611680633793984,
+                "relative_sse": 0.03581512286644976,
+                "step_scale": 1.0
+              },
+              "n_seeds": 3,
+              "stds": {
+                "d_loss": 0.008573945650914839,
+                "d_pen": 0.0003951956193797525,
+                "edit_norm_ratio": 0.020953617469343558,
+                "g_loss": 0.09783033917887833,
+                "memory_edit_norm_ratio": 0.05025339279495268,
+                "memory_pair_id": 0.0,
+                "memory_paired_mse": 0.014946029640462493,
+                "memory_relative_sse": 0.033213397242208786,
+                "p_mem": 0.0,
+                "pair_id": 0.0,
+                "paired_mse": 0.0064431432088512715,
+                "relative_sse": 0.01431809503972736,
+                "step_scale": 0.0
+              },
+              "step": 60
+            },
+            {
+              "diverged_seeds": 0,
+              "finite_seeds": 3,
+              "means": {
+                "d_loss": 1.0329320033391316,
+                "d_pen": -0.0009842737859173667,
+                "edit_norm_ratio": 1.006277561406436,
+                "g_loss": 1.1152800718943279,
+                "memory_edit_norm_ratio": 1.0215275433422228,
+                "memory_pair_id": 1.0,
+                "memory_paired_mse": 0.024774641999539937,
+                "memory_relative_sse": 0.0550547604242586,
+                "p_mem": 0.0,
+                "pair_id": 1.0,
+                "paired_mse": 0.004682900029784198,
+                "relative_sse": 0.01040644379411784,
+                "step_scale": 1.0
+              },
+              "n_seeds": 3,
+              "stds": {
+                "d_loss": 0.009020162521827281,
+                "d_pen": 0.0009096886866628991,
+                "edit_norm_ratio": 0.04467244957750051,
+                "g_loss": 0.20623357400533615,
+                "memory_edit_norm_ratio": 0.06939522301212273,
+                "memory_pair_id": 0.0,
+                "memory_paired_mse": 0.008957881150717084,
+                "memory_relative_sse": 0.019906402228957766,
+                "p_mem": 0.0,
+                "pair_id": 0.0,
+                "paired_mse": 0.000801604581280115,
+                "relative_sse": 0.001781343076118588,
+                "step_scale": 0.0
+              },
+              "step": 120
+            },
+            {
+              "diverged_seeds": 0,
+              "finite_seeds": 3,
+              "means": {
+                "d_loss": 1.0340877374013264,
+                "d_pen": -0.0005707135427239033,
+                "edit_norm_ratio": 1.014008987752729,
+                "g_loss": 1.1917248169581096,
+                "memory_edit_norm_ratio": 1.0189573214858794,
+                "memory_pair_id": 1.0,
+                "memory_paired_mse": 0.004478065394406928,
+                "memory_relative_sse": 0.009951256519234078,
+                "p_mem": 0.0,
+                "pair_id": 1.0,
+                "paired_mse": 0.003966675701227898,
+                "relative_sse": 0.00881483423526396,
+                "step_scale": 1.0
+              },
+              "n_seeds": 3,
+              "stds": {
+                "d_loss": 0.004292080038760874,
+                "d_pen": 0.0009942243419878345,
+                "edit_norm_ratio": 0.08532646560571386,
+                "g_loss": 0.03889365848725446,
+                "memory_edit_norm_ratio": 0.028861619766233443,
+                "memory_pair_id": 0.0,
+                "memory_paired_mse": 0.0008226527798444724,
+                "memory_relative_sse": 0.0018281171458526663,
+                "p_mem": 0.0,
+                "pair_id": 0.0,
+                "paired_mse": 0.001893572221669314,
+                "relative_sse": 0.004207937807831495,
+                "step_scale": 0.0
+              },
+              "step": 256
+            },
+            {
+              "diverged_seeds": 0,
+              "finite_seeds": 3,
+              "means": {
+                "d_loss": 1.043127139409383,
+                "d_pen": -0.0006349510197469025,
+                "edit_norm_ratio": 0.9823851120473458,
+                "g_loss": 1.1854376395543416,
+                "memory_edit_norm_ratio": 1.012120717458173,
+                "memory_pair_id": 1.0,
+                "memory_paired_mse": 0.003653994669379747,
+                "memory_relative_sse": 0.008119988208521466,
+                "p_mem": 0.0,
+                "pair_id": 1.0,
+                "paired_mse": 0.0015743716231760112,
+                "relative_sse": 0.0034986034235312768,
+                "step_scale": 1.0
+              },
+              "n_seeds": 3,
+              "stds": {
+                "d_loss": 0.004648332552858982,
+                "d_pen": 0.0011063612450380666,
+                "edit_norm_ratio": 0.04681181730702034,
+                "g_loss": 0.08202623033141528,
+                "memory_edit_norm_ratio": 0.045029106116835194,
+                "memory_pair_id": 0.0,
+                "memory_paired_mse": 0.0014237875766744267,
+                "memory_relative_sse": 0.003163972326859113,
+                "p_mem": 0.0,
+                "pair_id": 0.0,
+                "paired_mse": 0.0009846554814044624,
+                "relative_sse": 0.00218812328337236,
+                "step_scale": 0.0
+              },
+              "step": 512
+            },
+            {
+              "diverged_seeds": 0,
+              "finite_seeds": 3,
+              "means": {
+                "d_loss": 1.039576252301534,
+                "d_pen": -0.0005295831348348656,
+                "edit_norm_ratio": 1.0027302538826308,
+                "g_loss": 0.8349749445915222,
+                "memory_edit_norm_ratio": 1.0118119552593876,
+                "memory_pair_id": 1.0,
+                "memory_paired_mse": 0.0017056774466568784,
+                "memory_relative_sse": 0.003790394349990017,
+                "p_mem": 0.0,
+                "pair_id": 1.0,
+                "paired_mse": 0.00022840866730239283,
+                "relative_sse": 0.0005075747744774466,
+                "step_scale": 0.15887154586896413
+              },
+              "n_seeds": 3,
+              "stds": {
+                "d_loss": 0.0006693507910322043,
+                "d_pen": 0.0009183353425470363,
+                "edit_norm_ratio": 0.02405808417966511,
+                "g_loss": 0.01860613748358073,
+                "memory_edit_norm_ratio": 0.05002701669957767,
+                "memory_pair_id": 0.0,
+                "memory_paired_mse": 0.0010054638606819882,
+                "memory_relative_sse": 0.0022343641321378427,
+                "p_mem": 0.0,
+                "pair_id": 0.0,
+                "paired_mse": 0.00020981958937212557,
+                "relative_sse": 0.0004662657037742787,
+                "step_scale": 0.015365968186723613
+              },
+              "step": 1024
+            },
+            {
+              "diverged_seeds": 0,
+              "finite_seeds": 3,
+              "means": {
+                "d_loss": 1.03988778591156,
+                "d_pen": -0.0006023882551057606,
+                "edit_norm_ratio": 1.00067855975444,
+                "g_loss": 0.8076126376787821,
+                "memory_edit_norm_ratio": 1.0095588062368324,
+                "memory_pair_id": 1.0,
+                "memory_paired_mse": 0.0013715509966364529,
+                "memory_relative_sse": 0.0030478911234249847,
+                "p_mem": 0.0,
+                "pair_id": 1.0,
+                "paired_mse": 0.0004211739667887061,
+                "relative_sse": 0.0009359420770908201,
+                "step_scale": 0.15000000000000002
+              },
+              "n_seeds": 3,
+              "stds": {
+                "d_loss": 0.002583676263368521,
+                "d_pen": 0.0010433877183418318,
+                "edit_norm_ratio": 0.03614317550910788,
+                "g_loss": 0.004544003161636604,
+                "memory_edit_norm_ratio": 0.043733158403599176,
+                "memory_pair_id": 0.0,
+                "memory_paired_mse": 0.0006986887960170302,
+                "memory_relative_sse": 0.001552641760025303,
+                "p_mem": 0.0,
+                "pair_id": 0.0,
+                "paired_mse": 0.00035445445532963075,
+                "relative_sse": 0.0007876764833246238,
+                "step_scale": 0.0
+              },
+              "step": 2048
+            }
+          ],
+          "n_seeds": 3,
+          "stds": {
+            "baseline_pair_id": 0.05716877954289272,
+            "baseline_paired_mse": 1.4237317403960561e-08,
+            "edit_norm_ratio": 0.03614317550910788,
+            "memory_baseline_paired_mse": 7.812981887681053e-09,
+            "memory_edit_norm_ratio": 0.043733158403599176,
+            "memory_pair_id": 0.0,
+            "memory_paired_cosine": 0.0002679205548890503,
+            "memory_paired_mse": 0.0006986887960170302,
+            "memory_relative_sse": 0.001552641760025303,
+            "pair_id": 0.0,
+            "paired_cosine": 7.074593590970797e-05,
+            "paired_mse": 0.00035445445532963075,
+            "relative_sse": 0.0007876764833246238
+          }
+        },
+        "joint-softmin": {
+          "all_finite": true,
+          "diverged_seeds": 0,
+          "means": {
+            "baseline_pair_id": 0.8107638888888888,
+            "baseline_paired_mse": 0.4499999939146508,
+            "edit_norm_ratio": 1.0041351281426276,
+            "pair_id": 1.0,
+            "paired_cosine": 0.9999499203341125,
+            "paired_mse": 0.00024370508169272096,
+            "relative_sse": 0.0005415668580557082
+          },
+          "milestones": [
+            {
+              "diverged_seeds": 0,
+              "finite_seeds": 3,
+              "means": {
+                "d_loss": 1.0508188803990681,
+                "d_pen": 0.0012937226535238249,
+                "edit_norm_ratio": 0.994061786188754,
+                "g_loss": 0.796770970026652,
+                "p_mem": 0.0,
+                "pair_id": 1.0,
+                "paired_mse": 0.01220435065145837,
+                "relative_sse": 0.027120779514338125,
+                "step_scale": 1.0
+              },
+              "n_seeds": 3,
+              "stds": {
+                "d_loss": 0.02672953936961715,
+                "d_pen": 0.0012120526022784347,
+                "edit_norm_ratio": 0.022792978799354897,
+                "g_loss": 0.0405176256017034,
+                "p_mem": 0.0,
+                "pair_id": 0.0,
+                "paired_mse": 0.0026172419514410715,
+                "relative_sse": 0.005816092833501241,
+                "step_scale": 0.0
+              },
+              "step": 60
+            },
+            {
+              "diverged_seeds": 0,
+              "finite_seeds": 3,
+              "means": {
+                "d_loss": 1.0411316553751628,
+                "d_pen": 7.619538598557796e-05,
+                "edit_norm_ratio": 1.0148489756782142,
+                "g_loss": 1.2198606332143147,
+                "p_mem": 0.0,
+                "pair_id": 1.0,
+                "paired_mse": 0.0032267512317786847,
+                "relative_sse": 0.007170558386739024,
+                "step_scale": 1.0
+              },
+              "n_seeds": 3,
+              "stds": {
+                "d_loss": 0.02295498028342574,
+                "d_pen": 0.00011553850261481719,
+                "edit_norm_ratio": 0.02739230604282069,
+                "g_loss": 0.05300828157789795,
+                "p_mem": 0.0,
+                "pair_id": 0.0,
+                "paired_mse": 0.0008423372485358074,
+                "relative_sse": 0.0018718605638655306,
+                "step_scale": 0.0
+              },
+              "step": 120
+            },
+            {
+              "diverged_seeds": 0,
+              "finite_seeds": 3,
+              "means": {
+                "d_loss": 1.0331908464431763,
+                "d_pen": 4.719482224876022e-06,
+                "edit_norm_ratio": 1.0119795985317979,
+                "g_loss": 1.1884775559107463,
+                "p_mem": 0.0,
+                "pair_id": 1.0,
+                "paired_mse": 0.0018864853133944602,
+                "relative_sse": 0.004192189639337314,
+                "step_scale": 1.0
+              },
+              "n_seeds": 3,
+              "stds": {
+                "d_loss": 0.015958337299072402,
+                "d_pen": 2.6110782337536615e-06,
+                "edit_norm_ratio": 0.016885898954211897,
+                "g_loss": 0.03727323738169152,
+                "p_mem": 0.0,
+                "pair_id": 0.0,
+                "paired_mse": 0.00015135696412157235,
+                "relative_sse": 0.00033634875957230104,
+                "step_scale": 0.0
+              },
+              "step": 256
+            },
+            {
+              "diverged_seeds": 0,
+              "finite_seeds": 3,
+              "means": {
+                "d_loss": 1.036936601003011,
+                "d_pen": 3.631033602384074e-06,
+                "edit_norm_ratio": 1.0193122447088312,
+                "g_loss": 1.051791826883952,
+                "p_mem": 0.0,
+                "pair_id": 1.0,
+                "paired_mse": 0.0023900149591025827,
+                "relative_sse": 0.005311144422174303,
+                "step_scale": 1.0
+              },
+              "n_seeds": 3,
+              "stds": {
+                "d_loss": 0.002569294629856438,
+                "d_pen": 2.4239519912084603e-06,
+                "edit_norm_ratio": 0.0442070245740072,
+                "g_loss": 0.02500039800629176,
+                "p_mem": 0.0,
+                "pair_id": 0.0,
+                "paired_mse": 0.0015142107110141338,
+                "relative_sse": 0.003364912732052983,
+                "step_scale": 0.0
+              },
+              "step": 512
+            },
+            {
+              "diverged_seeds": 0,
+              "finite_seeds": 3,
+              "means": {
+                "d_loss": 1.0400006373723347,
+                "d_pen": 1.902395486771032e-06,
+                "edit_norm_ratio": 1.0041320912488219,
+                "g_loss": 0.7890670498212179,
+                "p_mem": 0.0,
+                "pair_id": 1.0,
+                "paired_mse": 0.00024365296456217158,
+                "relative_sse": 0.0005414510422080117,
+                "step_scale": 0.15000000000000002
+              },
+              "n_seeds": 3,
+              "stds": {
+                "d_loss": 4.664516972825042e-05,
+                "d_pen": 1.6613775055828952e-06,
+                "edit_norm_ratio": 0.024161872575320105,
+                "g_loss": 0.012702840442100275,
+                "p_mem": 0.0,
+                "pair_id": 0.0,
+                "paired_mse": 0.00021027728164513046,
+                "relative_sse": 0.00046728285443005396,
+                "step_scale": 0.0
+              },
+              "step": 1024
+            },
+            {
+              "diverged_seeds": 0,
+              "finite_seeds": 3,
+              "means": {
+                "d_loss": 1.0398232539494832,
+                "d_pen": 1.065139168569355e-06,
+                "edit_norm_ratio": 1.0041351281426276,
+                "g_loss": 0.7832311391830444,
+                "p_mem": 0.0,
+                "pair_id": 1.0,
+                "paired_mse": 0.00024370508169272096,
+                "relative_sse": 0.0005415668580557082,
+                "step_scale": 0.15000000000000002
+              },
+              "n_seeds": 3,
+              "stds": {
+                "d_loss": 0.0001050555381669486,
+                "d_pen": 1.6287327669647915e-06,
+                "edit_norm_ratio": 0.024169289408415524,
+                "g_loss": 0.003187674091677171,
+                "p_mem": 0.0,
+                "pair_id": 0.0,
+                "paired_mse": 0.0002104647975677418,
+                "relative_sse": 0.00046769955648227505,
+                "step_scale": 0.0
+              },
+              "step": 2048
+            }
+          ],
+          "n_seeds": 3,
+          "stds": {
+            "baseline_pair_id": 0.03182344232608223,
+            "baseline_paired_mse": 1.0712070191473804e-08,
+            "edit_norm_ratio": 0.024169289408415524,
+            "pair_id": 0.0,
+            "paired_cosine": 3.8254551463896036e-05,
+            "paired_mse": 0.0002104647975677418,
+            "relative_sse": 0.00046769955648227505
+          }
+        },
+        "joint2": {
+          "all_finite": true,
+          "diverged_seeds": 0,
+          "means": {
+            "baseline_pair_id": 0.8107638888888888,
+            "baseline_paired_mse": 0.4499999939146508,
+            "edit_norm_ratio": 1.0043597217081202,
+            "pair_id": 1.0,
+            "paired_cosine": 0.9999507883698436,
+            "paired_mse": 0.00024092735131374575,
+            "relative_sse": 0.000535394123696181
+          },
+          "milestones": [
+            {
+              "diverged_seeds": 0,
+              "finite_seeds": 3,
+              "means": {
+                "d_loss": 1.029289960861206,
+                "d_pen": 3.874830441767211e-05,
+                "edit_norm_ratio": 0.9900185410984822,
+                "g_loss": 0.7792743047078451,
+                "p_mem": 0.0,
+                "pair_id": 1.0,
+                "paired_mse": 0.010289981567018878,
+                "relative_sse": 0.022866625964236626,
+                "step_scale": 1.0
+              },
+              "n_seeds": 3,
+              "stds": {
+                "d_loss": 0.010361382063573957,
+                "d_pen": 6.414977687785095e-05,
+                "edit_norm_ratio": 0.01956945555131279,
+                "g_loss": 0.012834396466543708,
+                "p_mem": 0.0,
+                "pair_id": 0.0,
+                "paired_mse": 0.0014431909737682078,
+                "relative_sse": 0.003207090589289682,
+                "step_scale": 0.0
+              },
+              "step": 60
+            },
+            {
+              "diverged_seeds": 0,
+              "finite_seeds": 3,
+              "means": {
+                "d_loss": 1.0324222644170125,
+                "d_pen": -0.0004823721857671141,
+                "edit_norm_ratio": 0.9810771481903537,
+                "g_loss": 1.2186429103215535,
+                "p_mem": 0.0,
+                "pair_id": 1.0,
+                "paired_mse": 0.002870624904862546,
+                "relative_sse": 0.006379166542059215,
+                "step_scale": 1.0
+              },
+              "n_seeds": 3,
+              "stds": {
+                "d_loss": 0.005936775000099419,
+                "d_pen": 0.000840302671767415,
+                "edit_norm_ratio": 0.015126296034485653,
+                "g_loss": 0.0665921497612725,
+                "p_mem": 0.0,
+                "pair_id": 0.0,
+                "paired_mse": 0.0002936090019481112,
+                "relative_sse": 0.0006524644660163732,
+                "step_scale": 0.0
+              },
+              "step": 120
+            },
+            {
+              "diverged_seeds": 0,
+              "finite_seeds": 3,
+              "means": {
+                "d_loss": 1.0477383534113567,
+                "d_pen": -0.000620884054256976,
+                "edit_norm_ratio": 1.0027306506678124,
+                "g_loss": 1.1602537234624226,
+                "p_mem": 0.0,
+                "pair_id": 1.0,
+                "paired_mse": 0.0024108019316938377,
+                "relative_sse": 0.005357337697579144,
+                "step_scale": 1.0
+              },
+              "n_seeds": 3,
+              "stds": {
+                "d_loss": 0.006823396796133466,
+                "d_pen": 0.0010761290119073112,
+                "edit_norm_ratio": 0.043726492303311826,
+                "g_loss": 0.040948500553678074,
+                "p_mem": 0.0,
+                "pair_id": 0.0,
+                "paired_mse": 0.0005248080357767718,
+                "relative_sse": 0.001166240089982401,
+                "step_scale": 0.0
+              },
+              "step": 256
+            },
+            {
+              "diverged_seeds": 0,
+              "finite_seeds": 3,
+              "means": {
+                "d_loss": 1.0396302541097004,
+                "d_pen": -0.0006347229550935177,
+                "edit_norm_ratio": 1.012221855785434,
+                "g_loss": 1.0846827427546184,
+                "p_mem": 0.0,
+                "pair_id": 1.0,
+                "paired_mse": 0.001978111020610974,
+                "relative_sse": 0.004395802333036414,
+                "step_scale": 1.0
+              },
+              "n_seeds": 3,
+              "stds": {
+                "d_loss": 0.004504945036351447,
+                "d_pen": 0.001100622265334745,
+                "edit_norm_ratio": 0.021855245623589432,
+                "g_loss": 0.05364146438403663,
+                "p_mem": 0.0,
+                "pair_id": 0.0,
+                "paired_mse": 0.00034186646748214644,
+                "relative_sse": 0.0007597033107967893,
+                "step_scale": 0.0
+              },
+              "step": 512
+            },
+            {
+              "diverged_seeds": 0,
+              "finite_seeds": 3,
+              "means": {
+                "d_loss": 1.039318362871806,
+                "d_pen": -0.0006360437074969619,
+                "edit_norm_ratio": 1.0043562132317359,
+                "g_loss": 0.7881728410720825,
+                "p_mem": 0.0,
+                "pair_id": 1.0,
+                "paired_mse": 0.00024080208002751446,
+                "relative_sse": 0.0005351157430532285,
+                "step_scale": 0.15000000000000002
+              },
+              "n_seeds": 3,
+              "stds": {
+                "d_loss": 0.0009643421484856513,
+                "d_pen": 0.0011033434461597642,
+                "edit_norm_ratio": 0.023905857851529558,
+                "g_loss": 0.01292432529288998,
+                "p_mem": 0.0,
+                "pair_id": 0.0,
+                "paired_mse": 0.00020803965376648139,
+                "relative_sse": 0.000462310347932225,
+                "step_scale": 0.0
+              },
+              "step": 1024
+            },
+            {
+              "diverged_seeds": 0,
+              "finite_seeds": 3,
+              "means": {
+                "d_loss": 1.0392827987670898,
+                "d_pen": -0.0006337207197972816,
+                "edit_norm_ratio": 1.0043597217081202,
+                "g_loss": 0.7818530003229777,
+                "p_mem": 0.0,
+                "pair_id": 1.0,
+                "paired_mse": 0.00024092735131374575,
+                "relative_sse": 0.000535394123696181,
+                "step_scale": 0.15000000000000002
+              },
+              "n_seeds": 3,
+              "stds": {
+                "d_loss": 0.0010677990900541444,
+                "d_pen": 0.0010978443169563008,
+                "edit_norm_ratio": 0.023917370239095313,
+                "g_loss": 0.006016374457899432,
+                "p_mem": 0.0,
+                "pair_id": 0.0,
+                "paired_mse": 0.000208247241317019,
+                "relative_sse": 0.0004627716536045497,
+                "step_scale": 0.0
+              },
+              "step": 2048
+            }
+          ],
+          "n_seeds": 3,
+          "stds": {
+            "baseline_pair_id": 0.03182344232608223,
+            "baseline_paired_mse": 1.0712070191473804e-08,
+            "edit_norm_ratio": 0.023917370239095313,
+            "pair_id": 0.0,
+            "paired_cosine": 3.682496106491171e-05,
+            "paired_mse": 0.000208247241317019,
+            "relative_sse": 0.0004627716536045497
+          }
+        },
+        "single-pass-mean": {
+          "all_finite": true,
+          "diverged_seeds": 0,
+          "means": {
+            "baseline_pair_id": 0.8107638888888888,
+            "baseline_paired_mse": 0.4499999939146508,
+            "edit_norm_ratio": 1.004379730015515,
+            "pair_id": 1.0,
+            "paired_cosine": 0.9999500316416029,
+            "paired_mse": 0.00024658636523580484,
+            "relative_sse": 0.0005479697105931611
+          },
+          "milestones": [
+            {
+              "diverged_seeds": 0,
+              "finite_seeds": 3,
+              "means": {
+                "d_loss": 1.0401020050048828,
+                "d_pen": 0.0002816950521567681,
+                "edit_norm_ratio": 0.9947912407938979,
+                "g_loss": 0.7768268585205078,
+                "p_mem": 0.0,
+                "pair_id": 1.0,
+                "paired_mse": 0.010117606999938477,
+                "relative_sse": 0.022483571381388637,
+                "step_scale": 1.0
+              },
+              "n_seeds": 3,
+              "stds": {
+                "d_loss": 0.01538647732161051,
+                "d_pen": 0.0002747643126564341,
+                "edit_norm_ratio": 0.018244576104276423,
+                "g_loss": 0.012901609040251675,
+                "p_mem": 0.0,
+                "pair_id": 0.0,
+                "paired_mse": 0.001092494155920072,
+                "relative_sse": 0.00242776438591971,
+                "step_scale": 0.0
+              },
+              "step": 60
+            },
+            {
+              "diverged_seeds": 0,
+              "finite_seeds": 3,
+              "means": {
+                "d_loss": 1.0475635925928752,
+                "d_pen": 3.152257401476769e-05,
+                "edit_norm_ratio": 0.9985339118273225,
+                "g_loss": 1.2335113286972046,
+                "p_mem": 0.0,
+                "pair_id": 1.0,
+                "paired_mse": 0.0033176207816134097,
+                "relative_sse": 0.007372490731634606,
+                "step_scale": 1.0
+              },
+              "n_seeds": 3,
+              "stds": {
+                "d_loss": 0.004172489282807734,
+                "d_pen": 1.3868528052337228e-05,
+                "edit_norm_ratio": 0.04194483428264542,
+                "g_loss": 0.03073321126672322,
+                "p_mem": 0.0,
+                "pair_id": 0.0,
+                "paired_mse": 0.00019765378571802916,
+                "relative_sse": 0.0004392307903109585,
+                "step_scale": 0.0
+              },
+              "step": 120
+            },
+            {
+              "diverged_seeds": 0,
+              "finite_seeds": 3,
+              "means": {
+                "d_loss": 1.0454037586847942,
+                "d_pen": 1.6402134245178484e-05,
+                "edit_norm_ratio": 1.0008128804514482,
+                "g_loss": 1.1804924011230469,
+                "p_mem": 0.0,
+                "pair_id": 1.0,
+                "paired_mse": 0.0024651039853414215,
+                "relative_sse": 0.005478008918982418,
+                "step_scale": 1.0
+              },
+              "n_seeds": 3,
+              "stds": {
+                "d_loss": 0.006547616475685248,
+                "d_pen": 1.6828078491489237e-05,
+                "edit_norm_ratio": 0.037151050068184824,
+                "g_loss": 0.08667130185427212,
+                "p_mem": 0.0,
+                "pair_id": 0.0,
+                "paired_mse": 0.0005549495507116614,
+                "relative_sse": 0.0012332211481165605,
+                "step_scale": 0.0
+              },
+              "step": 256
+            },
+            {
+              "diverged_seeds": 0,
+              "finite_seeds": 3,
+              "means": {
+                "d_loss": 1.0367038647333782,
+                "d_pen": 3.15628747671326e-06,
+                "edit_norm_ratio": 1.0041444930063799,
+                "g_loss": 1.0706415971120198,
+                "p_mem": 0.0,
+                "pair_id": 1.0,
+                "paired_mse": 0.002113030851753949,
+                "relative_sse": 0.004695624170692611,
+                "step_scale": 1.0
+              },
+              "n_seeds": 3,
+              "stds": {
+                "d_loss": 0.0015824834160232672,
+                "d_pen": 4.840642961690581e-06,
+                "edit_norm_ratio": 0.03705634637122262,
+                "g_loss": 0.040217919354151505,
+                "p_mem": 0.0,
+                "pair_id": 0.0,
+                "paired_mse": 0.000898332680590774,
+                "relative_sse": 0.0019962948569468876,
+                "step_scale": 0.0
+              },
+              "step": 512
+            },
+            {
+              "diverged_seeds": 0,
+              "finite_seeds": 3,
+              "means": {
+                "d_loss": 1.0401453971862793,
+                "d_pen": 3.6536676522776665e-06,
+                "edit_norm_ratio": 1.004383460456899,
+                "g_loss": 0.7887413501739502,
+                "p_mem": 0.0,
+                "pair_id": 1.0,
+                "paired_mse": 0.0002468630776593192,
+                "relative_sse": 0.0005485846270965673,
+                "step_scale": 0.15000000000000002
+              },
+              "n_seeds": 3,
+              "stds": {
+                "d_loss": 0.00027249321886490803,
+                "d_pen": 4.364132129917202e-06,
+                "edit_norm_ratio": 0.024428211001822298,
+                "g_loss": 0.008952824231904292,
+                "p_mem": 0.0,
+                "pair_id": 0.0,
+                "paired_mse": 0.00021746875573256126,
+                "relative_sse": 0.0004832639080982752,
+                "step_scale": 0.0
+              },
+              "step": 1024
+            },
+            {
+              "diverged_seeds": 0,
+              "finite_seeds": 3,
+              "means": {
+                "d_loss": 1.039986530939738,
+                "d_pen": 5.848309285738651e-07,
+                "edit_norm_ratio": 1.004379730015515,
+                "g_loss": 0.7811811168988546,
+                "p_mem": 0.0,
+                "pair_id": 1.0,
+                "paired_mse": 0.00024658636523580484,
+                "relative_sse": 0.0005479697105931611,
+                "step_scale": 0.15000000000000002
+              },
+              "n_seeds": 3,
+              "stds": {
+                "d_loss": 0.0002469254715157906,
+                "d_pen": 4.6704542720569197e-07,
+                "edit_norm_ratio": 0.024414881662611014,
+                "g_loss": 0.003630345249467784,
+                "p_mem": 0.0,
+                "pair_id": 0.0,
+                "paired_mse": 0.00021706983135845456,
+                "relative_sse": 0.0004823774094829083,
+                "step_scale": 0.0
+              },
+              "step": 2048
+            }
+          ],
+          "n_seeds": 3,
+          "stds": {
+            "baseline_pair_id": 0.03182344232608223,
+            "baseline_paired_mse": 1.0712070191473804e-08,
+            "edit_norm_ratio": 0.024414881662611014,
+            "pair_id": 0.0,
+            "paired_cosine": 3.8767206435181635e-05,
+            "paired_mse": 0.00021706983135845456,
+            "relative_sse": 0.0004823774094829083
+          }
+        }
+      },
+      "benchmark": "paired-lb-v2-pg018",
+      "comparisons": {
+        "memory_seed_wins": 0,
+        "memory_visibility_gain_rel_sse": null,
+        "sham_min_seed_margin": 0.9989635625941213,
+        "sham_seed_wins": 0,
+        "sham_separation_rel_sse": 0.9994646058763038
+      },
+      "config": {
+        "batch_size": 8,
+        "channels": 16,
+        "lr": null,
+        "memory_positions": 12,
+        "milestones": [
+          60,
+          120,
+          256,
+          512,
+          1024,
+          2048
+        ],
+        "mode": "settle",
+        "n_eval": 48,
+        "n_train": 128,
+        "positions": 12,
+        "preset": "unified_v21",
+        "rivals_k": 7,
+        "steps": 2048,
+        "target_baseline_mse": 0.45
+      },
+      "probe_id": "probe_core_paired_lb",
+      "seeds": [
+        20261204,
+        20261205,
+        20261206
+      ]
+    },
+    "exec_status": "completed",
+    "primary_metric": {
+      "control_value": 1.0,
+      "min_margin": 0.9989635625941213,
+      "name": "paired_relative_sse_fp64",
+      "paired_delta": 0.9994646058763038,
+      "value": 0.000535394123696181
+    },
+    "unmeasured_cases": 0,
+    "verdict": "PASS",
+    "veto_gates": {
+      "antisymmetry_exact_zero": "PASS",
+      "finite_training": "PASS",
+      "memory_visibility": "PASS",
+      "non_trivial_edit": "PASS",
+      "oracle_pair_id": "PASS",
+      "oracle_relative_sse": "PASS",
+      "sham_separation": "PASS",
+      "stateless_spectral_norm": "PASS",
+      "swap_oddness": "PASS"
+    }
+  },
+  "probe_id": "probe_core_paired_lb",
+  "provenance": {
+    "core_sha": "9648fb4e1e55a9a7c4fb713f64117e1ca628e01b",
+    "judge_id": "local:paired_lb_fp64",
+    "particlegan": {
+      "preset": "unified_v21",
+      "sources_sha256": "sha256:8f382f0f574869186eb63b4462223addc323d7008eab9923e342aa58d66a0039",
+      "version": "0.19.0"
+    },
+    "product": {
+      "commit": "9648fb4e1e55a9a7c4fb713f64117e1ca628e01b",
+      "model_rev": "paired-lb-v2-pg018",
+      "repo": "HyperGAN/particle-sliders"
+    },
+    "runtime": {
+      "deterministic_scope": false,
+      "device": "cuda",
+      "gpu_model": "NVIDIA L4",
+      "python": "3.13",
+      "torch": "2.14.1+cu130"
+    }
+  },
+  "schema": "psf-receipt-v1",
+  "stage": "probe",
+  "study_id": "st_core_paired_lb_pg018",
+  "theory_ids": [
+    "th_antisymmetric_position_comparator",
+    "th_memory_visible_critic",
+    "th_shared_mixing_capacity"
+  ],
+  "track": "upstream_settlement"
+}
