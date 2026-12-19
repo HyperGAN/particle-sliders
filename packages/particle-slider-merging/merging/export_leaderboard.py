@@ -385,9 +385,17 @@ def _extract_toy_metrics(doc: Mapping[str, Any]) -> dict[str, Any]:
         for row in ps:
             if not isinstance(row, Mapping):
                 continue
-            v42_row = row.get("v42") if isinstance(row.get("v42"), Mapping) else _deep_get(row, "methods.v42", "arms.v42")
-            if isinstance(v42_row, Mapping):
-                m = _as_float(_first_present(v42_row, "mean_retention", "per_slider_retention_mean", "mean"))
+            cand_row = (
+                row.get("candidate")
+                if isinstance(row.get("candidate"), Mapping)
+                else (
+                    row.get("v42")
+                    if isinstance(row.get("v42"), Mapping)
+                    else _deep_get(row, "methods.candidate", "arms.candidate", "methods.v42", "arms.v42")
+                )
+            )
+            if isinstance(cand_row, Mapping):
+                m = _as_float(_first_present(cand_row, "mean_retention", "per_slider_retention_mean", "mean"))
                 if m is not None:
                     vals.append(m)
         if len(vals) < 2:
@@ -401,7 +409,7 @@ def _extract_toy_metrics(doc: Mapping[str, Any]) -> dict[str, Any]:
         nb = _pick_n(fresh, n_val)
         if not nb:
             continue
-        v42 = _arm_stats(nb, ("v42", "v4.2", "v7", "candidate", "v42_anchored_ridge", "champion"))
+        v42 = _arm_stats(nb, ("candidate", "v42", "v4.2", "v7", "v42_anchored_ridge", "champion"))
         naive = _arm_stats(nb, ("naive_avg_killed", "naive_avg", "naive_weight_averaging", "naive", "weight_avg"))
         mirage = _arm_stats(nb, ("mirage_global_only_killed", "mirage", "global_only", "global_ensemble_only", "mirage_merge"))
         oracle = _arm_stats(nb, ("joint_oracle", "oracle", "jointly_trained_oracle"))
@@ -470,11 +478,13 @@ def _extract_toy_metrics(doc: Mapping[str, Any]) -> dict[str, Any]:
         seed_sets_count = len(multi)
 
     rep_n4_block = _pick_n(multi, 4)
-    rep_v42 = _arm_stats(rep_n4_block, ("v42", "v4.2", "v7", "candidate", "champion")) if rep_n4_block else {}
+    rep_v42 = _arm_stats(rep_n4_block, ("candidate", "v42", "v4.2", "v7", "champion")) if rep_n4_block else {}
     rep_bar = rep_n4_block.get("success_bar") if isinstance(rep_n4_block, Mapping) else None
+    rep_n6_block = _pick_n(multi, 6)
+    rep_v42_n6 = _arm_stats(rep_n6_block, ("candidate", "v42", "v4.2", "v7", "champion")) if rep_n6_block else {}
 
     dev_n4 = _pick_n(dev, 4)
-    dev_v42 = _arm_stats(dev_n4, ("v42", "v4.2", "v7", "candidate", "champion")) if dev_n4 else {}
+    dev_v42 = _arm_stats(dev_n4, ("candidate", "v42", "v4.2", "v7", "champion")) if dev_n4 else {}
     return {
         "rows_by_n": rows_by_n,
         "n4": n4,
@@ -482,6 +492,8 @@ def _extract_toy_metrics(doc: Mapping[str, Any]) -> dict[str, Any]:
         "dev_n4_worst": _as_float(_first_present(dev_v42, "per_slider_retention_worst", "worst_retention", "worst")),
         "rep_n4_mean": _as_float(_first_present(rep_v42, "per_slider_retention_mean", "mean_retention", "mean")),
         "rep_n4_worst": _as_float(_first_present(rep_v42, "per_slider_retention_worst", "worst_retention", "worst")),
+        "rep_n6_mean": _as_float(_first_present(rep_v42_n6, "per_slider_retention_mean", "mean_retention", "mean")),
+        "rep_n6_worst": _as_float(_first_present(rep_v42_n6, "per_slider_retention_worst", "worst_retention", "worst")),
         "rep_n4_passed": rep_bar.get("passed") if isinstance(rep_bar, Mapping) else None,
         "success_bar_passed": bar_passed,
         "seed_sets_count": seed_sets_count,
@@ -558,29 +570,48 @@ def _extract_anima_metrics(doc: Mapping[str, Any]) -> dict[str, Any]:
     overall_n10 = n10.get("overall") if isinstance(n10.get("overall"), Mapping) else n10
     repaired_n10 = n10.get("worst_first_repair") if isinstance(n10.get("worst_first_repair"), Mapping) else overall_n10
     fp8 = n10.get("scaled_fp8") if isinstance(n10.get("scaled_fp8"), Mapping) else {}
+    fp8_overall = fp8.get("overall") if isinstance(fp8.get("overall"), Mapping) else {}
+    fp8_hardest = fp8.get("hardest_range") if isinstance(fp8.get("hardest_range"), Mapping) else {}
+    fp8_storage = fp8.get("storage") if isinstance(fp8.get("storage"), Mapping) else {}
     unscaled_fp8 = n10.get("unscaled_fp8") if isinstance(n10.get("unscaled_fp8"), Mapping) else {}
     triple = n10.get("triple_crossings") if isinstance(n10.get("triple_crossings"), Mapping) else {}
     incr = n10.get("incremental_merge_in") if isinstance(n10.get("incremental_merge_in"), Mapping) else {}
     audit = n10.get("audit_draws") if isinstance(n10.get("audit_draws"), Mapping) else {}
+    audit_sfp8_overall = _deep_get(audit, "repaired_scaled_fp8.overall") or {}
     shift = n10.get("shift_scale") if isinstance(n10.get("shift_scale"), Mapping) else {}
+
+    n10_rep_raw = _first_present(repaired_n10, "repaired_branches", "repaired_count")
+    n10_rep_count = len(n10_rep_raw) if isinstance(n10_rep_raw, list) else _as_int(n10_rep_raw)
+    skip_killed = bool(_deep_get(doc, "provenance.skip_killed_controls")) or bool(unscaled_fp8.get("skipped"))
 
     return {
         "n2": _unpack_run(n2),
         "n3": _unpack_run(n3),
         "strength_rescaling_min": _as_float(_first_present(rescale, "min_retention", "worst_retention", "min")) if isinstance(rescale, Mapping) else None,
         "strength_rescaling_mean": _as_float(_first_present(rescale, "mean_retention", "mean")) if isinstance(rescale, Mapping) else None,
+        "n10_base_min": _as_float(_first_present(repaired_n10, "initial_min_score")),
         "n10_min_branch": _as_float(_first_present(repaired_n10, "min_branch_retention", "repaired_min_branch", "min_branch", "final_min_score")),
         "n10_mean": _as_float(_first_present(repaired_n10, "ensemble_retention_mean", "ensemble_retention", "mean")),
+        "n10_dusk_min": _as_float(_first_present(repaired_n10, "dusk_canary_min", "dusk_canary")),
+        "n10_repaired_branches": n10_rep_count,
+        "n10_below_98": _as_int(_first_present(repaired_n10, "branches_below_098", "below_98", "final_below_floor")),
         "n10_size_vs_summed": _as_float(_first_present(repaired_n10, "size_vs_summed_singles", "size_vs_summed")),
+        "n10_size_vs_single": _as_float(_first_present(repaired_n10, "size_vs_single")),
         "n10_hardest_192_223": ranges.get("192-223") or ranges.get("192_223") or {},
         "ranges": ranges,
         "scaled_fp8_min": _as_float(_first_present(fp8, "min_branch_retention", "min_retention", "min")),
         "scaled_fp8_delta": _as_float(_first_present(fp8, "roundtrip_delta", "max_delta", "delta")),
-        "unscaled_fp8_min": _as_float(_first_present(unscaled_fp8, "min_branch_retention", "min_retention", "min")),
+        "scaled_fp8_below_98": _as_int(_first_present(fp8_overall, "branches_below_0_98_combined", "branches_below_098")),
+        "scaled_fp8_hardest_min": _as_float(_first_present(fp8_hardest, "min_combined_branch_retention", "min_branch_retention")),
+        "scaled_fp8_compression": _as_float(_first_present(fp8_storage, "compression_vs_fp32", "compression_ratio")),
+        "scaled_fp8_bytes": _as_int(_first_present(fp8_storage, "total_fp8_bytes", "fp8_total_bytes")),
+        "unscaled_fp8_min": None if unscaled_fp8.get("skipped") else _as_float(_first_present(unscaled_fp8, "min_branch_retention", "min_retention", "min")),
         "triple_crossings_min": _as_float(_first_present(triple, "min_retention", "worst_retention", "min")),
         "incremental_merge_min": _as_float(_first_present(incr, "min_retention", "worst_retention", "min")),
         "audit_draws_min": _as_float(_first_present(audit, "min_branch_retention", "min_retention", "min")),
+        "audit_sfp8_min": _as_float(_first_present(audit_sfp8_overall, "min_combined_branch_retention", "min_branch_retention")) if isinstance(audit_sfp8_overall, Mapping) else None,
         "shift_scale_min": _as_float(_first_present(shift, "min_branch_retention", "min_retention", "min")),
+        "skip_killed_controls": skip_killed,
     }
 
 
@@ -662,19 +693,27 @@ def parse_result_file(path: Path, repo_root: Path) -> ParsedResult:
         if n4.get("naive_mean") is not None:
             parts.append(f"naive={_fmt_num(n4['naive_mean'])}")
         if tm.get("seed_sets_count"):
-            parts.append(f"{tm['seed_sets_count']} seed sets")
+            rep_txt = f"{tm['seed_sets_count']} seed sets"
+            if tm.get("rep_n4_mean") is not None:
+                rep_txt += f" (N=4 {_fmt_num(tm['rep_n4_mean'])}/{_fmt_num(tm.get('rep_n4_worst'))})"
+            parts.append(rep_txt)
         summary_text = ", ".join(parts) or "toy run recorded"
     else:
         am = _extract_anima_metrics(doc)
         parts = []
-        if am["n2"].get("ensemble_mean") is not None:
-            parts.append(f"N=2 ens={_fmt_num(am['n2']['ensemble_mean'])} dusk={_fmt_num(am['n2']['dusk_canary'])}")
-        if am["n3"].get("ensemble_mean") is not None:
-            parts.append(f"N=3 ens={_fmt_num(am['n3']['ensemble_mean'])} min={_fmt_num(am['n3']['min_branch'])}")
         if am.get("n10_min_branch") is not None:
-            parts.append(f"N=10 min={_fmt_num(am['n10_min_branch'])}")
+            base_part = f"{_fmt_num(am['n10_base_min'])}->" if am.get("n10_base_min") is not None else ""
+            parts.append(f"N=10 min={base_part}{_fmt_num(am['n10_min_branch'])}")
+        if am.get("n10_repaired_branches") is not None:
+            parts.append(f"rep={am['n10_repaired_branches']}")
+        if am.get("n10_size_vs_summed") is not None:
+            parts.append(f"size={_fmt_ratio(am['n10_size_vs_summed'])}")
         if am.get("scaled_fp8_min") is not None:
-            parts.append(f"sFP8 min={_fmt_num(am['scaled_fp8_min'])}")
+            parts.append(f"sFP8={_fmt_num(am['scaled_fp8_min'])}")
+        if am.get("audit_draws_min") is not None:
+            parts.append(f"audit={_fmt_num(am['audit_draws_min'])}")
+        if am["n2"].get("dusk_canary") is not None:
+            parts.append(f"N=2 dusk={_fmt_num(am['n2']['dusk_canary'])}")
         summary_text = ", ".join(parts) or "real Anima 224-branch run recorded"
 
     failures, hypotheses = _extract_failure_cases(doc)
@@ -711,11 +750,144 @@ def _git_head_sha(repo_root: Path) -> str:
     return "0" * 40
 
 
+def _fmt_delta(val: float | None, digits: int = 4) -> str:
+    if val is None or not math.isfinite(val):
+        return "—"
+    return f"{val:+.{digits}f}"
+
+
+def _anima_rank_key(r: ParsedResult, am: Mapping[str, Any]) -> tuple[Any, ...]:
+    """Deterministic higher-is-better ranking tuple for real 224-branch Anima N=10 results."""
+    rep_min = am.get("n10_min_branch")
+    sfp8_min = am.get("scaled_fp8_min")
+    audit_min = am.get("audit_draws_min")
+    size_sum = am.get("n10_size_vs_summed")
+    rep_cnt = am.get("n10_repaired_branches")
+    not_killed = 0 if r.verdict in ("KILL", "FAIL") else 1
+    meets_floor = 1 if (rep_min is not None and rep_min >= 0.978) else 0
+    core_vals = [v for v in (rep_min, sfp8_min, audit_min) if v is not None]
+    worst_stress = min(core_vals) if core_vals else -1e9
+    return (
+        not_killed,
+        meets_floor,
+        round(worst_stress, 4),
+        round(sfp8_min if sfp8_min is not None else -1e9, 4),
+        round(audit_min if audit_min is not None else -1e9, 4),
+        round(rep_min if rep_min is not None else -1e9, 4),
+        -(round(size_sum, 4) if size_sum is not None else 1e9),
+        -(rep_cnt if rep_cnt is not None else 10**6),
+    )
+
+
+def rank_anima_results(anima_results: Sequence[ParsedResult]) -> list[tuple[ParsedResult, dict[str, Any]]]:
+    pairs = [(r, _extract_anima_metrics(r.doc)) for r in anima_results]
+    return sorted(pairs, key=lambda pair: _anima_rank_key(pair[0], pair[1]), reverse=True)
+
+
+def select_anima_champion(
+    anima_results: Sequence[ParsedResult],
+) -> dict[str, Any]:
+    """Select the current real-Anima champion and auto-promote a winning climb candidate over v4.2."""
+    if not anima_results:
+        return {"champion": None, "champion_metrics": None, "baseline": None, "baseline_metrics": None, "promoted": False, "reason": "no real Anima results on disk"}
+
+    ranked = rank_anima_results(anima_results)
+    baseline_pair = next(
+        ((r, am) for r, am in ranked if r.iter_id == "iter210" or r.candidate_id in ("v4.2", "v42") or r.verdict == "BASELINE"),
+        None,
+    )
+    if baseline_pair is None:
+        top_r, top_am = ranked[0]
+        return {
+            "champion": top_r,
+            "champion_metrics": top_am,
+            "baseline": None,
+            "baseline_metrics": None,
+            "promoted": top_r.verdict == "KEEP",
+            "reason": "highest-ranked real Anima candidate",
+        }
+
+    base_r, base_am = baseline_pair
+
+    def _beats_baseline(r: ParsedResult, am: Mapping[str, Any]) -> tuple[bool, list[str]]:
+        if r.path == base_r.path or r.verdict in ("KILL", "FAIL"):
+            return False, []
+        # Gate 1: no regressions on core frozen floors
+        b_rep = base_am.get("n10_min_branch")
+        c_rep = am.get("n10_min_branch")
+        if b_rep is not None and (c_rep is None or c_rep < b_rep - 0.002):
+            return False, []
+        c_dusk = am["n2"].get("dusk_canary")
+        if c_dusk is not None and c_dusk < 0.98:
+            return False, []
+        c_rescale = am.get("strength_rescaling_min")
+        if c_rescale is not None and c_rescale < 0.97:
+            return False, []
+        b_audit = base_am.get("audit_draws_min")
+        c_audit = am.get("audit_draws_min")
+        if b_audit is not None and c_audit is not None and c_audit < b_audit - 0.005:
+            return False, []
+        b_size = base_am.get("n10_size_vs_summed")
+        c_size = am.get("n10_size_vs_summed")
+        if b_size is not None and c_size is not None and c_size > b_size + 0.03:
+            return False, []
+
+        # Gate 2: material improvement on at least one frozen target metric
+        wins: list[str] = []
+        b_fp8, c_fp8 = base_am.get("scaled_fp8_min"), am.get("scaled_fp8_min")
+        if b_fp8 is not None and c_fp8 is not None and (c_fp8 - b_fp8) >= 0.005:
+            wins.append(f"scaled FP8 min {b_fp8:.4f} -> {c_fp8:.4f} ({c_fp8 - b_fp8:+.4f})")
+        if b_audit is not None and c_audit is not None and (c_audit - b_audit) >= 0.003:
+            wins.append(f"audit min {b_audit:.4f} -> {c_audit:.4f} ({c_audit - b_audit:+.4f})")
+        if b_rep is not None and c_rep is not None and (c_rep - b_rep) >= 0.001:
+            wins.append(f"N=10 repaired min {b_rep:.4f} -> {c_rep:.4f} ({c_rep - b_rep:+.4f})")
+        b_cnt, c_cnt = base_am.get("n10_repaired_branches"), am.get("n10_repaired_branches")
+        if b_cnt is not None and c_cnt is not None and (b_cnt - c_cnt) >= 5:
+            wins.append(f"repaired branches {b_cnt} -> {c_cnt} ({c_cnt - b_cnt:+d})")
+        if b_size is not None and c_size is not None and (b_size - c_size) >= 0.01:
+            wins.append(f"N=10 size {b_size:.3f}x -> {c_size:.3f}x ({c_size - b_size:+.3f}x)")
+        return bool(wins), wins
+
+    for cand_r, cand_am in ranked:
+        ok, win_reasons = _beats_baseline(cand_r, cand_am)
+        if ok:
+            return {
+                "champion": cand_r,
+                "champion_metrics": cand_am,
+                "baseline": base_r,
+                "baseline_metrics": base_am,
+                "promoted": True,
+                "reason": "; ".join(win_reasons),
+            }
+
+    return {
+        "champion": base_r,
+        "champion_metrics": base_am,
+        "baseline": base_r,
+        "baseline_metrics": base_am,
+        "promoted": False,
+        "reason": "Procedure v4.2 baseline stands (no climb iteration beat all frozen gates)",
+    }
+
+
 def render_leaderboard_md(results: Sequence[ParsedResult], repo_root: Path, generated_at: str) -> str:
     """Render cofounder's exact Sliders Merge Leaderboard Markdown from verified result files."""
     core_sha = _git_head_sha(repo_root)
     toy_results = [r for r in results if r.suite == "toy"]
     anima_results = [r for r in results if r.suite == "anima_real"]
+    ranked_anima = rank_anima_results(anima_results)
+    champ_info = select_anima_champion(anima_results)
+    champ_r: ParsedResult | None = champ_info["champion"]
+    champ_am: dict[str, Any] | None = champ_info["champion_metrics"]
+    base_r: ParsedResult | None = champ_info["baseline"]
+    base_am: dict[str, Any] | None = champ_info["baseline_metrics"]
+    champ_path = champ_r.path if champ_r is not None else None
+
+    champ_label = (
+        f"`{champ_r.iter_id}` (`{champ_r.candidate_id}`) — **PROMOTED over v4.2**"
+        if (champ_r is not None and champ_info["promoted"])
+        else (f"`{champ_r.iter_id}` (`{champ_r.candidate_id}`)" if champ_r is not None else "Procedure v4.2 (`pending real GPU run`)")
+    )
 
     lines: list[str] = [
         "# Sliders Merge Leaderboard",
@@ -724,14 +896,45 @@ def render_leaderboard_md(results: Sequence[ParsedResult], repo_root: Path, gene
         "**Evidence rule:** A claim without a result file on disk does not exist.",
         "",
         f"- **Lane:** Particle Slider Merging (`slider_seat` / `merge`)",
+        f"- **Current Champion:** {champ_label}",
         f"- **Champion Procedure:** [PROCEDURE.md](PROCEDURE.md) (Procedure v4.2)",
         f"- **Research Ledger:** [LEDGER.md](LEDGER.md)",
         f"- **Core SHA:** `{core_sha[:12]}` · **Generated:** `{generated_at}` · **Verified Result Files:** `{len(results)}`",
         "",
         "---",
         "",
-        "## 1. Champion Procedure v4.2",
+        "## 1. Champion Procedure v4.2 & Current Standing",
         "",
+    ]
+
+    if champ_r is not None and champ_am is not None:
+        status_note = (
+            f"**PROMOTED NEW CHAMPION:** `{champ_r.iter_id}` (`{champ_r.candidate_id}`, sha256 `{champ_r.sha256[:12]}`) — {champ_info['reason']}."
+            if champ_info["promoted"]
+            else f"**CURRENT CHAMPION:** `{champ_r.iter_id}` (`{champ_r.candidate_id}`, sha256 `{champ_r.sha256[:12]}`) — {champ_info['reason']}."
+        )
+        lines.extend([status_note, ""])
+        if champ_info["promoted"] and base_r is not None and base_am is not None:
+            def _sub(a: float | None, b: float | None) -> float | None:
+                return (a - b) if (a is not None and b is not None) else None
+
+            c_cnt, b_cnt = champ_am.get("n10_repaired_branches"), base_am.get("n10_repaired_branches")
+            cnt_delta = f"{c_cnt - b_cnt:+d}" if (c_cnt is not None and b_cnt is not None) else "—"
+            lines.extend([
+                f"| Frozen Metric (224-Branch Anima N=10) | Baseline `{base_r.iter_id}` (`{base_r.candidate_id}`) | Champion `{champ_r.iter_id}` (`{champ_r.candidate_id}`) | Delta |",
+                "| :--- | :---: | :---: | :---: |",
+                f"| Base Min Branch (pre-repair) | `{_fmt_num(base_am.get('n10_base_min'))}` | `{_fmt_num(champ_am.get('n10_base_min'))}` | `{_fmt_delta(_sub(champ_am.get('n10_base_min'), base_am.get('n10_base_min')))}` |",
+                f"| Repaired Min Branch (all 224) | `{_fmt_num(base_am.get('n10_min_branch'))}` | `{_fmt_num(champ_am.get('n10_min_branch'))}` | `{_fmt_delta(_sub(champ_am.get('n10_min_branch'), base_am.get('n10_min_branch')))}` |",
+                f"| Repaired Branches Count | `{b_cnt if b_cnt is not None else '—'}` | `{c_cnt if c_cnt is not None else '—'}` | `{cnt_delta}` |",
+                f"| Size vs Summed Singles | `{_fmt_ratio(base_am.get('n10_size_vs_summed'), 3)}` | `{_fmt_ratio(champ_am.get('n10_size_vs_summed'), 3)}` | `{_fmt_delta(_sub(champ_am.get('n10_size_vs_summed'), base_am.get('n10_size_vs_summed')), 3)}` |",
+                f"| Scaled FP8 Min Branch | `{_fmt_num(base_am.get('scaled_fp8_min'))}` | `{_fmt_num(champ_am.get('scaled_fp8_min'))}` | `{_fmt_delta(_sub(champ_am.get('scaled_fp8_min'), base_am.get('scaled_fp8_min')))}` |",
+                f"| Scaled FP8 Hardest `192–223` Min | `{_fmt_num(base_am.get('scaled_fp8_hardest_min'))}` | `{_fmt_num(champ_am.get('scaled_fp8_hardest_min'))}` | `{_fmt_delta(_sub(champ_am.get('scaled_fp8_hardest_min'), base_am.get('scaled_fp8_hardest_min')))}` |",
+                f"| Unseen Audit Draws Min | `{_fmt_num(base_am.get('audit_draws_min'))}` | `{_fmt_num(champ_am.get('audit_draws_min'))}` | `{_fmt_delta(_sub(champ_am.get('audit_draws_min'), base_am.get('audit_draws_min')))}` |",
+                f"| Unseen Audit + Scaled FP8 Min | `{_fmt_num(base_am.get('audit_sfp8_min'))}` | `{_fmt_num(champ_am.get('audit_sfp8_min'))}` | `{_fmt_delta(_sub(champ_am.get('audit_sfp8_min'), base_am.get('audit_sfp8_min')))}` |",
+                "",
+            ])
+
+    lines.extend([
         "1. **Block-union** (never weight-average; preserves independent per-slider routing & strength rescaling)",
         "2. **Attention-mass-weighted particle clustering** (`attention_mass` + deterministic weighted Lloyd `weighted_centers`)",
         "3. **Gradient-importance hidden pruning** (1st-order Taylor saliency on `||W_u h||^2`)",
@@ -744,70 +947,95 @@ def render_leaderboard_md(results: Sequence[ParsedResult], repo_root: Path, gene
         "",
         "## 2. Real Anima 224-Branch Standings (`Moonlit`, `Dusk` Canary, `N=3`)",
         "",
-    ]
+    ])
 
-    if anima_results:
+    if ranked_anima:
         lines.extend([
-            "| Iter | Candidate | GPU | N=2 Ens / Min / Dusk | N=3 Ens / Min / Dusk | Size vs Summed | Rescale x0.5/x1.5 | Result SHA-256 |",
-            "| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |",
+            "| Rank | Iter | Candidate | GPU | N=2 Ens / Min / Dusk | N=3 Ens / Min / Dusk | Size vs Summed | Rescale x0.5/x1.5 | Result SHA-256 |",
+            "| :---: | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |",
         ])
-        for r in anima_results:
-            am = _extract_anima_metrics(r.doc)
+        for rank_idx, (r, am) in enumerate(ranked_anima, start=1):
             n2 = am["n2"]
             n3 = am["n3"]
             n2_txt = f"{_fmt_num(n2.get('ensemble_mean'))} / {_fmt_num(n2.get('min_branch'))} / {_fmt_num(n2.get('dusk_canary'))}"
             n3_txt = f"{_fmt_num(n3.get('ensemble_mean'))} / {_fmt_num(n3.get('min_branch'))} / {_fmt_num(n3.get('dusk_canary'))}"
-            sz = _fmt_ratio(n3.get("size_vs_summed") or n2.get("size_vs_summed"))
+            sz = _fmt_ratio(n3.get("size_vs_summed") or n2.get("size_vs_summed"), 3)
             rs = _fmt_num(am.get("strength_rescaling_min") or am.get("strength_rescaling_mean"))
+            badge = " ★" if champ_path == r.path else ""
             lines.append(
-                f"| `{r.iter_id}` | `{r.candidate_id}` | `{r.gpu_model}` | {n2_txt} | {n3_txt} | {sz} | {rs} | `{r.sha256[:12]}` |"
+                f"| {rank_idx} | `{r.iter_id}` | `{r.candidate_id}`{badge} | `{r.gpu_model}` | {n2_txt} | {n3_txt} | {sz} | {rs} | `{r.sha256[:12]}` |"
             )
     else:
         lines.append("_No real Anima 224-branch `results/iter*.json` artifacts on disk yet._")
 
     lines.extend([
         "",
-        "## 3. Real Anima `N=10` Battery & Hardest Range (`192–223`)",
+        "## 3. Real Anima `N=10` Battery Standings & Hardest Range (`192–223`)",
         "",
     ])
-    n10_rendered = False
-    for r in anima_results:
-        am = _extract_anima_metrics(r.doc)
-        if am.get("n10_min_branch") is None and not am["ranges"]:
-            continue
-        n10_rendered = True
+    n10_pairs = [(r, am) for r, am in ranked_anima if am.get("n10_min_branch") is not None or am["ranges"]]
+    if n10_pairs:
         lines.extend([
-            f"### `{r.iter_id}` · `{r.candidate_id}` (`{r.rel_path}`, sha256 `{r.sha256[:12]}`)",
+            "### Head-to-Head N=10 Ranking (All 224 Branches)",
             "",
-            "| N=10 Metric | Measured |",
-            "| :--- | :---: |",
-            f"| Repaired Min Branch (all 224) | `{_fmt_num(am.get('n10_min_branch'))}` |",
-            f"| Repaired Ensemble Mean | `{_fmt_num(am.get('n10_mean'))}` |",
-            f"| Size vs Summed Singles | `{_fmt_ratio(am.get('n10_size_vs_summed'))}` |",
-            f"| Scaled FP8 Min Branch (Δ round-trip) | `{_fmt_num(am.get('scaled_fp8_min'))}` (`{_fmt_num(am.get('scaled_fp8_delta'), 6)}`) |",
-            f"| Unscaled FP8 Control Min *(KILLED)* | `{_fmt_num(am.get('unscaled_fp8_min'))}` |",
-            f"| Triple Crossings Min | `{_fmt_num(am.get('triple_crossings_min'))}` |",
-            f"| Incremental Merge-In Min | `{_fmt_num(am.get('incremental_merge_min'))}` |",
-            f"| Unseen Audit Draws Min | `{_fmt_num(am.get('audit_draws_min'))}` |",
-            f"| Shift/Scale Stress Min | `{_fmt_num(am.get('shift_scale_min'))}` |",
-            "",
+            "| Rank | Iter | Candidate | Verdict | Base Min | Repaired Min | Repaired | Size/Sum | Scaled FP8 Min (Ratio) | Audit Min | Audit+sFP8 | `192–223` Min | Triple | Incr | Shift | SHA-256 |",
+            "| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
         ])
-        if am["ranges"]:
+        for rank_idx, (r, am) in enumerate(n10_pairs, start=1):
+            badge = " **CHAMPION**" if champ_path == r.path else ""
+            h192 = am.get("n10_hardest_192_223") or {}
+            fp8_ratio = f" ({_fmt_ratio(am.get('scaled_fp8_compression'), 3)})" if am.get("scaled_fp8_compression") is not None else ""
+            rep_cnt_txt = str(am["n10_repaired_branches"]) if am.get("n10_repaired_branches") is not None else "—"
+            lines.append(
+                f"| {rank_idx} | `{r.iter_id}` | `{r.candidate_id}` | **{r.verdict}**{badge} | "
+                f"{_fmt_num(am.get('n10_base_min'))} | **{_fmt_num(am.get('n10_min_branch'))}** | "
+                f"{rep_cnt_txt} | {_fmt_ratio(am.get('n10_size_vs_summed'), 3)} | "
+                f"**{_fmt_num(am.get('scaled_fp8_min'))}**{fp8_ratio} | "
+                f"{_fmt_num(am.get('audit_draws_min'))} | {_fmt_num(am.get('audit_sfp8_min'))} | "
+                f"{_fmt_num(h192.get('repaired_min'))} | {_fmt_num(am.get('triple_crossings_min'))} | "
+                f"{_fmt_num(am.get('incremental_merge_min'))} | {_fmt_num(am.get('shift_scale_min'))} | "
+                f"`{r.sha256[:12]}` |"
+            )
+        lines.append("")
+
+        for r, am in n10_pairs:
+            unscaled_txt = (
+                "`skipped (--skip-killed-controls; frozen in iter210)`"
+                if am.get("skip_killed_controls") and am.get("unscaled_fp8_min") is None
+                else f"`{_fmt_num(am.get('unscaled_fp8_min'))}`"
+            )
             lines.extend([
-                "| Branch Range | Base Min | Repaired Min | Repaired Mean | `<0.98` | `<0.90` | Repaired Count | Size vs Summed |",
-                "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+                f"### `{r.iter_id}` · `{r.candidate_id}` (`{r.rel_path}`, sha256 `{r.sha256[:12]}`)",
+                "",
+                "| N=10 Metric | Measured |",
+                "| :--- | :---: |",
+                f"| Base Min -> Repaired Min (all 224) | `{_fmt_num(am.get('n10_base_min'))}` -> **`{_fmt_num(am.get('n10_min_branch'))}`** |",
+                f"| Repaired Ensemble Mean / Repaired Branches | `{_fmt_num(am.get('n10_mean'))}` / `{am.get('n10_repaired_branches') if am.get('n10_repaired_branches') is not None else '—'}` |",
+                f"| Size vs Summed Singles | `{_fmt_ratio(am.get('n10_size_vs_summed'), 3)}` |",
+                f"| Scaled FP8 Min Branch (Δ vs FP32 / Ratio) | **`{_fmt_num(am.get('scaled_fp8_min'))}`** (`{_fmt_delta(am.get('scaled_fp8_delta'), 4)}` / `{_fmt_ratio(am.get('scaled_fp8_compression'), 3)}`) |",
+                f"| Unscaled FP8 Control Min *(KILLED)* | {unscaled_txt} |",
+                f"| Triple Crossings Min | `{_fmt_num(am.get('triple_crossings_min'))}` |",
+                f"| Incremental Merge-In Min | `{_fmt_num(am.get('incremental_merge_min'))}` |",
+                f"| Unseen Audit Draws Min (Audit + sFP8) | `{_fmt_num(am.get('audit_draws_min'))}` (`{_fmt_num(am.get('audit_sfp8_min'))}`) |",
+                f"| Shift/Scale Stress Min | `{_fmt_num(am.get('shift_scale_min'))}` |",
+                "",
             ])
-            for rname, rv in am["ranges"].items():
-                tag = f"**{rname}**" if "192" in rname else rname
-                lines.append(
-                    f"| {tag} | {_fmt_num(rv.get('base_min'))} | {_fmt_num(rv.get('repaired_min'))} | "
-                    f"{_fmt_num(rv.get('repaired_mean'))} | {rv.get('below_98') if rv.get('below_98') is not None else '—'} | "
-                    f"{rv.get('below_90') if rv.get('below_90') is not None else '—'} | "
-                    f"{rv.get('repaired_count') if rv.get('repaired_count') is not None else '—'} | "
-                    f"{_fmt_ratio(rv.get('size_vs_summed'))} |"
-                )
-            lines.append("")
-    if not n10_rendered:
+            if am["ranges"]:
+                lines.extend([
+                    "| Branch Range | Base Min | Repaired Min | Repaired Mean | `<0.98` | `<0.90` | Repaired Count | Size vs Summed |",
+                    "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+                ])
+                for rname, rv in am["ranges"].items():
+                    tag = f"**{rname}**" if "192" in rname else rname
+                    lines.append(
+                        f"| {tag} | {_fmt_num(rv.get('base_min'))} | {_fmt_num(rv.get('repaired_min'))} | "
+                        f"{_fmt_num(rv.get('repaired_mean'))} | {rv.get('below_98') if rv.get('below_98') is not None else '—'} | "
+                        f"{rv.get('below_90') if rv.get('below_90') is not None else '—'} | "
+                        f"{rv.get('repaired_count') if rv.get('repaired_count') is not None else '—'} | "
+                        f"{_fmt_ratio(rv.get('size_vs_summed'), 3)} |"
+                    )
+                lines.append("")
+    else:
         lines.append("_No real Anima N=10 battery `results/iter*.json` artifacts on disk yet._")
         lines.append("")
 
@@ -834,6 +1062,24 @@ def render_leaderboard_md(results: Sequence[ParsedResult], repo_root: Path, gene
                     f"{_fmt_num(row.get('unrelated_drift'))} | {_fmt_ratio(row.get('size_vs_single'))} | "
                     f"{_fmt_num(row.get('oracle_gap'))} | {_fmt_num(row.get('naive_mean'))} | "
                     f"{bar_str if n_val == 4 else '—'} | `{r.sha256[:12]}` |"
+                )
+
+        rep_rows = [(r, _extract_toy_metrics(r.doc)) for r in toy_results if _extract_toy_metrics(r.doc).get("rep_n4_mean") is not None]
+        if rep_rows:
+            lines.extend([
+                "",
+                "### Multi-Seed Replication Summary (`17` Untouched Seed Sets)",
+                "",
+                "| Iter | Candidate | Seed Sets | N=4 Mean / Worst | N=6 Mean / Worst | N=4 Bar | Verdict |",
+                "| :--- | :--- | :---: | :---: | :---: | :---: | :---: |",
+            ])
+            for r, tm in rep_rows:
+                rbar = "PASS" if tm.get("rep_n4_passed") is True else ("FAIL" if tm.get("rep_n4_passed") is False else "—")
+                lines.append(
+                    f"| `{r.iter_id}` | `{r.candidate_id}` | {tm.get('seed_sets_count') or '—'} | "
+                    f"{_fmt_num(tm.get('rep_n4_mean'))} / {_fmt_num(tm.get('rep_n4_worst'))} | "
+                    f"{_fmt_num(tm.get('rep_n6_mean'))} / {_fmt_num(tm.get('rep_n6_worst'))} | "
+                    f"{rbar} | **{r.verdict}** |"
                 )
     else:
         lines.append("_No CPU toy `results/iter*.json` artifacts on disk yet._")
@@ -863,9 +1109,10 @@ def render_leaderboard_md(results: Sequence[ParsedResult], repo_root: Path, gene
     ])
     if results:
         for r in results:
+            verdict_txt = f"**{r.verdict}** (CHAMPION)" if (champ_path == r.path and champ_info["promoted"]) else f"**{r.verdict}**"
             lines.append(
                 f"| `{r.iter_id}` | `{r.suite}` | `{r.candidate_id}` | {r.hypothesis} | "
-                f"{r.summary_text} | **{r.verdict}** | `{r.rel_path}` | `{r.sha256[:12]}` |"
+                f"{r.summary_text} | {verdict_txt} | `{r.rel_path}` | `{r.sha256[:12]}` |"
             )
     else:
         lines.append("| _pending_ | _—_ | _—_ | _No `results/iter*.json` files yet._ | _—_ | `PENDING` | _—_ | _—_ |")
@@ -916,6 +1163,9 @@ def update_ledger_md(ledger_path: Path, results: Sequence[ParsedResult]) -> str:
     if LEDGER_START_MARKER not in text or LEDGER_END_MARKER not in text:
         raise EvidenceError(f"{ledger_path} missing managed markers {LEDGER_START_MARKER} / {LEDGER_END_MARKER}")
 
+    champ_info = select_anima_champion([r for r in results if r.suite == "anima_real"])
+    champ_path = champ_info["champion"].path if (champ_info["champion"] is not None and champ_info["promoted"]) else None
+
     table_lines = [
         LEDGER_START_MARKER,
         "| Iter | Suite | Candidate | Hypothesis | Result File | SHA-256 | Frozen Metrics Summary | Verdict |",
@@ -923,9 +1173,10 @@ def update_ledger_md(ledger_path: Path, results: Sequence[ParsedResult]) -> str:
     ]
     if results:
         for r in results:
+            verdict_txt = f"**{r.verdict}** (CHAMPION)" if champ_path == r.path else f"**{r.verdict}**"
             table_lines.append(
                 f"| `{r.iter_id}` | `{r.suite}` | `{r.candidate_id}` | {r.hypothesis} | "
-                f"`{r.rel_path}` | `{r.sha256[:12]}` | {r.summary_text} | **{r.verdict}** |"
+                f"`{r.rel_path}` | `{r.sha256[:12]}` | {r.summary_text} | {verdict_txt} |"
             )
     else:
         table_lines.append(
@@ -996,6 +1247,20 @@ def emit_forge_evidence(
     written_receipts: list[str] = []
     written_readouts: list[str] = []
 
+    # Resolve frozen same-cohort real-Anima control baseline (e.g. from iter210_v42_anima_real.json)
+    # so climb candidates run with --skip-killed-controls inherit the exact paired control cleanly.
+    frozen_anima_ctrl_naive: tuple[float, str] | None = None
+    frozen_anima_ctrl_mirage: tuple[float, str] | None = None
+    for cand_r in results:
+        if cand_r.suite != "anima_real":
+            continue
+        cand_am = _extract_anima_metrics(cand_r.doc)
+        is_base = cand_r.iter_id == "iter210" or cand_r.verdict == "BASELINE"
+        if cand_am["n2"].get("naive_dusk") is not None and (frozen_anima_ctrl_naive is None or is_base):
+            frozen_anima_ctrl_naive = (cand_am["n2"]["naive_dusk"], cand_r.iter_id)
+        if cand_am["n2"].get("mirage_dusk") is not None and (frozen_anima_ctrl_mirage is None or is_base):
+            frozen_anima_ctrl_mirage = (cand_am["n2"]["mirage_dusk"], cand_r.iter_id)
+
     for r in results:
         slug = _slugify(f"{r.iter_id}_{r.suite}_{r.sha256[:8]}")
         attempt_id = f"att_merge_{slug}"
@@ -1051,11 +1316,20 @@ def emit_forge_evidence(
             if val is None:
                 val = am["n3"].get("ensemble_mean") or am["n2"].get("ensemble_mean")
                 pm_name = "anima_224_ensemble_retention"
-            ctrl = (
-                am["n2"].get("mirage_dusk")
-                if am["n2"].get("mirage_dusk") is not None
-                else am["n2"].get("naive_dusk")
-            )
+            prefer_naive = "naive" in r.control_id.lower()
+            inherited_ctrl_from: str | None = None
+            if prefer_naive:
+                ctrl = am["n2"].get("naive_dusk") if am["n2"].get("naive_dusk") is not None else am["n2"].get("mirage_dusk")
+                if ctrl is None and frozen_anima_ctrl_naive is not None:
+                    ctrl, inherited_ctrl_from = frozen_anima_ctrl_naive
+                elif ctrl is None and frozen_anima_ctrl_mirage is not None:
+                    ctrl, inherited_ctrl_from = frozen_anima_ctrl_mirage
+            else:
+                ctrl = am["n2"].get("mirage_dusk") if am["n2"].get("mirage_dusk") is not None else am["n2"].get("naive_dusk")
+                if ctrl is None and frozen_anima_ctrl_mirage is not None:
+                    ctrl, inherited_ctrl_from = frozen_anima_ctrl_mirage
+                elif ctrl is None and frozen_anima_ctrl_naive is not None:
+                    ctrl, inherited_ctrl_from = frozen_anima_ctrl_naive
             sd = 0.0
             seeds_total = 1
             passed = r.verdict not in ("FAIL", "KILL") and (val is not None and val >= 0.90)
@@ -1088,12 +1362,19 @@ def emit_forge_evidence(
                 "iter_id": r.iter_id,
                 "n2": am["n2"],
                 "n3": am["n3"],
+                "n10_base_min": am.get("n10_base_min"),
                 "n10_min_branch": am.get("n10_min_branch"),
                 "n10_mean": am.get("n10_mean"),
+                "n10_repaired_branches": am.get("n10_repaired_branches"),
                 "n10_size_vs_summed": am.get("n10_size_vs_summed"),
                 "hardest_192_223": am.get("n10_hardest_192_223"),
                 "scaled_fp8_min": am.get("scaled_fp8_min"),
+                "scaled_fp8_compression": am.get("scaled_fp8_compression"),
+                "audit_draws_min": am.get("audit_draws_min"),
+                "audit_sfp8_min": am.get("audit_sfp8_min"),
                 "strength_rescaling_min": am.get("strength_rescaling_min"),
+                "skip_killed_controls": am.get("skip_killed_controls"),
+                "inherited_frozen_control_from": inherited_ctrl_from,
                 "result_file": r.rel_path,
                 "result_sha256": format_sha256(r.sha256),
             }
