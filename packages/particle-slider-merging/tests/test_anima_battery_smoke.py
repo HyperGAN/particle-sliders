@@ -555,3 +555,45 @@ def test_v42_contract_integration_exact_signatures(monkeypatch):
     plain_ls = c15.eval_plain_ls_control(sources, clouds, [1.0, 1.0], x_tr, x_he, ladder.rungs[0].budget)
     assert plain_ls["killed_family"] is True
 
+
+def test_cuda_memory_helpers_safe_when_uninitialized(monkeypatch):
+    """Verify CUDA init/peak-stat helpers initialize allocator before reset and guard uninitialized state."""
+    events: list[str] = []
+    initialized = [False]
+
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+    monkeypatch.setattr(torch.cuda, "is_initialized", lambda: initialized[0])
+    monkeypatch.setattr(torch.cuda, "set_device", lambda dev: events.append(f"set_device:{dev}"))
+
+    orig_empty = torch.empty
+
+    def fake_empty(*args, **kwargs):
+        if "device" in kwargs and torch.device(kwargs["device"]).type == "cuda":
+            initialized[0] = True
+            events.append("alloc_init")
+            return orig_empty(*args, device="cpu")
+        return orig_empty(*args, **kwargs)
+
+    def fake_reset(dev):
+        assert initialized[0], "reset_peak_memory_stats called before allocator initialization!"
+        events.append(f"reset:{dev}")
+
+    monkeypatch.setattr(torch, "empty", fake_empty)
+    monkeypatch.setattr(torch.cuda, "reset_peak_memory_stats", fake_reset)
+    monkeypatch.setattr(torch.cuda, "max_memory_allocated", lambda dev: 1024 * 1024 * 42)
+    monkeypatch.setattr(torch.cuda, "empty_cache", lambda: events.append("empty_cache"))
+
+    dev = torch.device("cuda:0")
+    # Before init, _peak_vram_mb and _clear_cuda must be safe no-ops
+    assert iter210_v42_assembled._peak_vram_mb(dev) == 0.0
+    iter210_v42_assembled._clear_cuda(dev)
+    assert events == []
+
+    # _init_cuda_peak_stats initializes allocator first, then calls reset_peak_memory_stats
+    iter210_v42_assembled._init_cuda_peak_stats(dev)
+    assert events == ["set_device:cuda:0", "alloc_init", "reset:cuda:0"]
+    assert iter210_v42_assembled._peak_vram_mb(dev) == 42.0
+    iter210_v42_assembled._clear_cuda(dev)
+    assert events[-1] == "empty_cache"
+
+

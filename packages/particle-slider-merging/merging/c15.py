@@ -907,7 +907,11 @@ def load_slider_set(
     variant: str = "unit_alpha",
     cache_dir: str | Path | None = None,
 ) -> list[SliderRecord]:
-    return [load_slider_checkpoint(sid, variant=variant, cache_dir=cache_dir) for sid in slider_ids]
+    out: list[SliderRecord] = []
+    for idx, sid in enumerate(slider_ids, start=1):
+        print(f"[c15] Loading slider {idx}/{len(slider_ids)}: {sid} (variant={variant})", flush=True)
+        out.append(load_slider_checkpoint(sid, variant=variant, cache_dir=cache_dir))
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -946,10 +950,17 @@ def ensure_anima_turbo_model(
     returns immediately without re-downloading.
     """
     out_dir = Path(model_dir).expanduser().resolve()
-    if (out_dir / "modular_model_index.json").exists() and (
-        out_dir / "transformer" / "diffusion_pytorch_model.safetensors"
-    ).exists():
+    required_files = (
+        out_dir / "modular_model_index.json",
+        out_dir / "transformer" / "diffusion_pytorch_model.safetensors",
+        out_dir / "text_encoder" / "model.safetensors",
+        out_dir / "text_conditioner" / "diffusion_pytorch_model.safetensors",
+    )
+    if all(p.exists() for p in required_files):
+        print(f"[c15] Reusing converted Anima Turbo v1.1 model at {out_dir}", flush=True)
         return out_dir
+
+    print(f"[c15] Downloading & converting {ANIMA_BASE_MODEL_ID} -> {out_dir} ...", flush=True)
 
     try:
         from huggingface_hub import hf_hub_download, snapshot_download
@@ -1126,8 +1137,24 @@ def _capture_split_activations(
                 stack.callback(mod.register_forward_hook(post_hook).remove)
 
         padding_mask = torch.zeros(1, 1, height, width, device=device, dtype=dtype)
-        for prompt, seed in prompts_and_seeds:
-            embed = _encode_anima_prompt(pipe, prompt, device, dtype).to(device=device, dtype=dtype)
+        # Pre-encode prompts first so text encoders can be offloaded on 24GB GPUs
+        embeds: list[torch.Tensor] = []
+        if hasattr(pipe, "text_encoder") and hasattr(pipe, "text_conditioner"):
+            pipe.text_encoder.requires_grad_(False).eval().to(device=device)
+            pipe.text_conditioner.requires_grad_(False).eval().to(device=device)
+            for prompt, _ in prompts_and_seeds:
+                embeds.append(_encode_anima_prompt(pipe, prompt, device, dtype).detach().cpu())
+            pipe.text_encoder.to("cpu")
+            pipe.text_conditioner.to("cpu")
+            if device.type == "cuda" and torch.cuda.is_available() and torch.cuda.is_initialized():
+                torch.cuda.empty_cache()
+        else:
+            for prompt, _ in prompts_and_seeds:
+                embeds.append(_encode_anima_prompt(pipe, prompt, device, dtype).detach().cpu())
+
+        transformer.requires_grad_(False).eval().to(device=device)
+        for (_, seed), embed_cpu in zip(prompts_and_seeds, embeds, strict=True):
+            embed = embed_cpu.to(device=device, dtype=dtype)
             gen = torch.Generator(device="cpu").manual_seed(int(seed))
             latent = torch.randn(
                 1,
@@ -1210,10 +1237,9 @@ def collect_anima_activations(
     dtype = torch.bfloat16
 
     t0 = time.monotonic()
+    print(f"[c15] Loading ModularPipeline from {converted} on {dev} (bf16)...", flush=True)
     pipe = ModularPipeline.from_pretrained(str(converted), local_files_only=True)
     pipe.load_components(dtype=dtype)
-    for comp_name in ("transformer", "text_encoder", "text_conditioner"):
-        getattr(pipe, comp_name).requires_grad_(False).eval().to(device=dev)
 
     act_dir.mkdir(parents=True, exist_ok=True)
     shards_meta: dict[str, dict[str, Any]] = {}
@@ -1224,6 +1250,12 @@ def collect_anima_activations(
             ("audit", config.audit_prompts, config.audit_rows),
         )
         for split, prompts_seeds, rows in split_specs:
+            t_sp = time.monotonic()
+            print(
+                f"[c15] Capturing {split} activations ({rows} rows/branch across "
+                f"{len(prompts_seeds)} prompts x {config.steps} Euler steps)...",
+                flush=True,
+            )
             tensors = _capture_split_activations(
                 pipe,
                 prompts_seeds,
@@ -1248,12 +1280,13 @@ def collect_anima_activations(
                     "sha256": file_sha256(shard_path),
                     "rows": rows,
                 }
+            print(f"[c15] Saved {split} shards ({round(time.monotonic() - t_sp, 1)}s)", flush=True)
             del tensors
             gc.collect()
     finally:
         del pipe
         gc.collect()
-        if dev.type == "cuda":
+        if dev.type == "cuda" and torch.cuda.is_available() and torch.cuda.is_initialized():
             torch.cuda.empty_cache()
 
     manifest = {

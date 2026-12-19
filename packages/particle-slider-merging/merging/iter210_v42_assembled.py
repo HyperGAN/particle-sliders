@@ -105,14 +105,26 @@ def _gpu_name(device: torch.device) -> str:
     return "cpu"
 
 
-def _peak_vram_mb(device: torch.device) -> float:
+def _init_cuda_peak_stats(device: torch.device) -> None:
+    """Safely initialize the CUDA caching allocator before resetting peak VRAM stats.
+
+    PyTorch 2.14+cu130 raises ``RuntimeError: Invalid device argument`` if
+    ``torch.cuda.reset_peak_memory_stats(device)`` runs before the allocator is initialized.
+    """
     if device.type == "cuda" and torch.cuda.is_available():
+        torch.cuda.set_device(device)
+        _ = torch.empty(1, device=device)
+        torch.cuda.reset_peak_memory_stats(device)
+
+
+def _peak_vram_mb(device: torch.device) -> float:
+    if device.type == "cuda" and torch.cuda.is_available() and torch.cuda.is_initialized():
         return round(float(torch.cuda.max_memory_allocated(device)) / (1024.0 * 1024.0), 2)
     return 0.0
 
 
 def _clear_cuda(device: torch.device) -> None:
-    if device.type == "cuda":
+    if device.type == "cuda" and torch.cuda.is_available() and torch.cuda.is_initialized():
         torch.cuda.empty_cache()
 
 
@@ -246,6 +258,12 @@ def _fit_all_branches_initial(
     chunk = max(1, store.range_size)
     for start in range(0, len(branch_indices), chunk):
         sub_indices = branch_indices[start : start + chunk]
+        if len(branch_indices) >= 32:
+            print(
+                f"[iter210]   fitting N={len(records)} rung={rung.name} "
+                f"branches {sub_indices[0]}-{sub_indices[-1]} ({start + len(sub_indices)}/{len(branch_indices)})",
+                flush=True,
+            )
         # Batch-load the chunk from safetensors (one open per slider per 32-branch range!)
         loaded_maps = [rec.load_branches(sub_indices, device="cpu") for rec in records]
         clouds_dev = [rec.particles.to(device=device, dtype=torch.float32) for rec in records]
@@ -589,6 +607,7 @@ def run_v42_core_suite(
     cfg: BatteryConfig,
 ) -> tuple[dict[str, Any], list[BranchMergeOutput], list[BranchMergeOutput]]:
     """Run N=2 (moonlit+dusk), N=3 (moonlit+dusk+candlelit), negative controls, & strength rescaling."""
+    print(f"[iter210] Stage v42_core: N=2 {DEFAULT_N2_SLIDERS} ({len(branch_indices)} branches)...", flush=True)
     # --- N=2: moonlit + dusk ---
     n2_recs = [slider_map[s] for s in DEFAULT_N2_SLIDERS]
     n2_strengths = [1.0, 1.0]
@@ -641,6 +660,7 @@ def run_v42_core_suite(
     }
 
     # --- N=3: moonlit + dusk + candlelit ---
+    print(f"[iter210] Stage v42_core: N=3 {DEFAULT_N3_SLIDERS} ({len(branch_indices)} branches)...", flush=True)
     n3_recs = [slider_map[s] for s in DEFAULT_N3_SLIDERS]
     n3_strengths = [1.0, 1.0, 1.0]
     n3_ladder = make_budget_ladder(
@@ -678,6 +698,7 @@ def run_v42_core_suite(
     }
 
     # --- End-to-end per-slider strength rescaling (x0.5 / x1.5) on held + audit ---
+    print("[iter210] Stage v42_core: end-to-end strength rescaling (x0.5 / x1.5)...", flush=True)
     rescaling: dict[str, Any] = {"n2": {}, "n3": {}}
     rs_ens_means: list[float] = []
     rs_mins: list[float] = []
@@ -1093,10 +1114,16 @@ def run_n10_battery_suite(
     )
 
     # 1. Base v4.2 across every branch range
+    print(f"[iter210] Stage n10_battery: base v4.2 ({n} sliders x {len(branch_indices)} branches)...", flush=True)
     base_outputs = _fit_all_branches_initial(n10_recs, n10_strengths, branch_indices, store, ladder, device, cfg)
     base_agg = _aggregate_outputs(base_outputs, n10_recs, store)
 
     # 2. Worst-first repair (cap = 100%, floor_target = 0.98) with memoized refit cache
+    print(
+        f"[iter210] Stage n10_battery: worst-first repair (floor={cfg.floor_target}, "
+        f"base_min={base_agg['overall']['min_combined_branch_retention']:.4f})...",
+        flush=True,
+    )
     refit_cache: dict[tuple[int, str], BranchMergeOutput] = {(i, o.rung_name): o for i, o in enumerate(base_outputs)}
     refit_fn = _make_cached_refit_fn(n10_recs, n10_strengths, branch_indices, store, device, cfg, refit_cache)
     repaired_outputs, repair_report = run_worst_first_repair(
@@ -1107,6 +1134,13 @@ def run_n10_battery_suite(
         repair_cap=None,
     )
     repaired_agg = _aggregate_outputs(repaired_outputs, n10_recs, store)
+    print(
+        f"[iter210] Stage n10_battery: repair done (steps={repair_report['repair_steps']}, "
+        f"repaired={_repaired_count(repair_report)}, "
+        f"final_min={repaired_agg['overall']['min_combined_branch_retention']:.4f}); "
+        f"running cap sweep + FP8 + audit + crossings + incremental + shift/scale...",
+        flush=True,
+    )
 
     # 3. Repair-cap sweep (instant via refit_cache!)
     cap_sweep: list[dict[str, Any]] = []
@@ -1505,8 +1539,12 @@ def run_battery(cfg: BatteryConfig) -> dict[str, Any]:
     """Execute the configured real-Anima (or synthetic smoke) battery and return finite JSON dict."""
     t0 = time.monotonic()
     device = _resolve_device(cfg.device)
-    if device.type == "cuda" and torch.cuda.is_available():
-        torch.cuda.reset_peak_memory_stats(device)
+    _init_cuda_peak_stats(device)
+    print(
+        f"[iter210] Starting battery mode={cfg.mode} device={device} ({_gpu_name(device)}) "
+        f"synthetic={cfg.synthetic_activations}",
+        flush=True,
+    )
 
     needed_ids: list[str] = []
     if cfg.mode in ("v42_core", "full", "smoke"):
