@@ -1,0 +1,67 @@
+{
+  "attempt_hashes": {
+    "att_merge_iter000_toy_e9296105": "sha256:3a8d537876f6a349e9741b4d2cb9341e9909fe53e17a870a1d6b49541d4e2ffa"
+  },
+  "candidate_id": "cand_merge_iter000",
+  "capability_ids": [
+    "cap_multi_slider_per_concept_retention"
+  ],
+  "cohort": {
+    "budget_updates": 0,
+    "concept": "v42-toy-multi-slider-merge",
+    "judge_id": "local:v42_toy_retention_fp64",
+    "metric_version": "v42-toy-v7-v1",
+    "modality": "merge",
+    "model_rev": "routed-particle-toy-v7",
+    "particlegan_release": "0.19.0:unified_v21",
+    "product": "HyperGAN/particle-sliders",
+    "track": "slider_seat"
+  },
+  "control_id": "naive_weight_averaging",
+  "created_at": "2026-12-20T01:56:26Z",
+  "evidence_use": "confirmatory",
+  "probe_ids": [
+    "probe_merge_v42_toy"
+  ],
+  "provenance": {
+    "core_sha": "61f5f7565f66e20eb7be620a17fa6418ab54d860",
+    "particlegan": {
+      "preset": "unified_v21",
+      "sources_sha256": "sha256:8f382f0f574869186eb63b4462223addc323d7008eab9923e342aa58d66a0039",
+      "version": "0.19.0"
+    }
+  },
+  "readout_id": "rd_merge_iter000_toy_e9296105",
+  "schema": "psf-readout-v1",
+  "study_id": "st_merge_toy_v42",
+  "summary": {
+    "cost_totals": {
+      "gpu_seconds": 0.0,
+      "usd_spent": 0.0,
+      "wall_seconds": 163.096
+    },
+    "holdout_disclosure": "untouched-fresh-seeds-5-17sets",
+    "primary_metric": {
+      "control_mean": 0.008765,
+      "mean": 0.936162,
+      "name": "toy_n4_per_slider_retention_mean",
+      "paired_delta_mean": 0.927397,
+      "paired_delta_sd": 0.0,
+      "sd": 0.012196,
+      "sign_p": 0.0625
+    },
+    "seed_pass_ci_95": [
+      0.478176,
+      1.0
+    ],
+    "seeds_passed": 5,
+    "seeds_total": 5,
+    "tuning_budget_disclosure": "tuned-on-dev-seeds-only-validated-on-untouched-fresh-seeds",
+    "unmeasured_cases": 0
+  },
+  "theory_ids": [
+    "th_v42_anchored_ridge_merge"
+  ],
+  "track": "slider_seat",
+  "verdict": "PASS"
+}

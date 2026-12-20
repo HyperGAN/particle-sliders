@@ -396,6 +396,89 @@
       ],
       "title": "Invariant Background Region Preservation Outside Concept Edits",
       "track": "slider_seat"
+    },
+    {
+      "bypass_risks": [
+        "Global ensemble-only refits achieve high sum fidelity while collapsing individual constituent slider effects (mirage merges)",
+        "Weight averaging collapses routed particle adapters sharply as N increases",
+        "Unregularized least-squares refits explode under collinear or rank-deficient activation probes",
+        "Tuning hyperparameters on evaluation seeds inflates apparent retention without fresh-seed generalization"
+      ],
+      "description": "Compressing N routed particle sliders into a single compact adapter preserves every constituent slider's effect (mean and worst-slider retention) on untouched fresh seeds while bounding cross-interference, unrelated drift, oracle gap, and size ratio relative to a single adapter.",
+      "id": "cap_multi_slider_per_concept_retention",
+      "modalities": [
+        "core",
+        "image",
+        "text-generation",
+        "music",
+        "speech"
+      ],
+      "primary_observables": [
+        "per_slider_retention_mean",
+        "per_slider_retention_worst",
+        "cross_interference",
+        "unrelated_drift",
+        "merged_size_ratio",
+        "oracle_gap"
+      ],
+      "seat": "merge",
+      "theory_ids": [
+        "th_v42_anchored_ridge_merge"
+      ],
+      "title": "Multi-Slider Per-Concept Retention and Worst-Slider Survival",
+      "track": "slider_seat"
+    },
+    {
+      "bypass_risks": [
+        "High mean retention across 224 branches hides catastrophic single-branch or late-block (192-223) floor failures",
+        "Unscaled low-precision storage destroys dynamic range and collapses per-branch contributions",
+        "Evaluating only on calibration prompts masks drift on unseen audit draws or shifted and scaled activations"
+      ],
+      "description": "Full-scale multi-branch adapter merges across all 224 attention projections at N=2 through N=10 (including hardest late transformer blocks 192-223 and canary concepts) maintain high ensemble and per-slider block-contribution retention floors under compact storage precision, bounded repair caps, unseen audit draws, incremental merge-in, and activation shift/scale stress.",
+      "id": "cap_high_branch_merge_floor_resilience",
+      "modalities": [
+        "image",
+        "video-av",
+        "text-generation"
+      ],
+      "primary_observables": [
+        "ensemble_retention",
+        "min_branch_retention",
+        "canary_block_contribution_retention",
+        "compressed_size_ratio",
+        "quantization_roundtrip_delta"
+      ],
+      "seat": "merge",
+      "theory_ids": [
+        "th_v42_anchored_ridge_merge"
+      ],
+      "title": "High-Branch Multi-Slider Floor Resilience and Compact Storage Fidelity",
+      "track": "slider_seat"
+    },
+    {
+      "bypass_risks": [
+        "Global ensemble refits couple constituent blocks so rescaling one slider leaks into other sliders",
+        "Per-coordinate vector scaling breaks scalar strength monotonicity and corrupts rescaled blends"
+      ],
+      "description": "Independently rescaling constituent slider strengths (such as x0.5 / x1.5 sweeps and opposing-sign triple crossings) inside a single compressed merged adapter preserves per-slider linearity and retention without re-fitting or cross-slider leakage.",
+      "id": "cap_merged_slider_strength_rescaling",
+      "modalities": [
+        "image",
+        "text-generation",
+        "music",
+        "speech"
+      ],
+      "primary_observables": [
+        "strength_rescaling_retention_05_15",
+        "triple_crossing_retention",
+        "incremental_merge_in_retention"
+      ],
+      "seat": "merge",
+      "theory_ids": [
+        "th_v42_anchored_ridge_merge"
+      ],
+      "title": "Independent Per-Slider Strength Rescaling Inside a Merged Adapter",
+      "track": "slider_seat"
     }
   ],
   "schema": "psf-capabilities-v1"

@@ -82,6 +82,7 @@ DEFAULT_WORKERS = 2
 DEFAULT_GPU = "L4"
 DEFAULT_STAGGER_SECONDS = 10.0
 DEFAULT_BOOT_TIMEOUT = 150
+DEFAULT_BOOT_RETRIES = 1
 DEFAULT_MAX_MINUTES = 90
 DEFAULT_IDLE_GRACE_MINUTES = 10
 DEFAULT_STALL_MINUTES = 25
@@ -164,6 +165,18 @@ def _is_forbidden_env_key(key: str) -> bool:
     if upper in FORBIDDEN_ENV_EXACT:
         return True
     return any(tok in upper for tok in FORBIDDEN_ENV_TOKENS)
+
+
+def _is_allocation_refusal(output: str) -> bool:
+    """Detect HTTP 412 / TooManyAssignmentsError allocation refusals for immediate fail-fast."""
+    low = output.lower()
+    return (
+        "allocation refused" in low
+        or "precondition failed" in low
+        or "http 412" in low
+        or "412 precondition" in low
+        or "toomanyassignments" in low
+    )
 
 
 def sanitized_subprocess_env(extra: dict[str, str] | None = None) -> dict[str, str]:
@@ -734,6 +747,7 @@ class ColabWorker:
         branch_sync: dict[str, Any],
         hypergan_pin: str,
         boot_timeout: int = DEFAULT_BOOT_TIMEOUT,
+        boot_retries: int = DEFAULT_BOOT_RETRIES,
         max_minutes: int = DEFAULT_MAX_MINUTES,
         idle_grace_minutes: int = DEFAULT_IDLE_GRACE_MINUTES,
         stall_minutes: int = DEFAULT_STALL_MINUTES,
@@ -750,6 +764,7 @@ class ColabWorker:
         self.branch_sync = branch_sync
         self.hypergan_pin = hypergan_pin
         self.boot_timeout = int(boot_timeout)
+        self.boot_retries = max(1, int(boot_retries))
         self.max_seconds = int(max_minutes) * 60
         self.idle_grace_seconds = int(idle_grace_minutes) * 60
         self.stall_seconds = int(stall_minutes) * 60
@@ -775,12 +790,13 @@ class ColabWorker:
         timeout: float,
         stdin_text: str | None = None,
         capture: bool = False,
+        extra_env: dict[str, str] | None = None,
     ) -> tuple[int, str]:
         return self.runner_fn(
             ["colab", "--config", str(self.cfg), *args],
             timeout_seconds=timeout,
             stdin_text=stdin_text,
-            env=sanitized_subprocess_env(),
+            env=sanitized_subprocess_env(extra=extra_env),
             log_file=self.log,
             capture=capture,
         )
@@ -815,14 +831,27 @@ class ColabWorker:
         cmd = ["new", "-s", self.worker_name]
         if spec["colab_flag"]:
             cmd += ["--gpu", spec["colab_flag"]]
-        self._log(f"Provisioning Colab {self.gpu} VM (boot timeout {self.boot_timeout}s)...")
-        rc = 1
-        for boot_attempt in range(1, 3):
-            rc, _ = self._colab(cmd, timeout=self.boot_timeout)
+        self._log(
+            f"Provisioning Colab {self.gpu} VM (boot timeout {self.boot_timeout}s, "
+            f"boot retries {self.boot_retries})..."
+        )
+        assign_env = {"COLAB_CLI_ASSIGN_RETRIES": os.environ.get("COLAB_CLI_ASSIGN_RETRIES", "0")}
+        rc, out = 1, ""
+        for boot_attempt in range(1, self.boot_retries + 1):
+            rc, out = self._colab(cmd, timeout=self.boot_timeout, capture=True, extra_env=assign_env)
             if rc == 0:
                 break
-            if boot_attempt < 2:
-                self._log(f"colab new failed for {self.worker_name} (gpu={self.gpu}, rc={rc}); retrying in 15s...")
+            if _is_allocation_refusal(out):
+                self._log(
+                    f"Colab {self.gpu} allocation refused (HTTP 412 / TooManyAssignmentsError) "
+                    f"for {self.worker_name}; failing fast with zero inner retries."
+                )
+                break
+            if boot_attempt < self.boot_retries:
+                self._log(
+                    f"colab new failed for {self.worker_name} (gpu={self.gpu}, "
+                    f"attempt={boot_attempt}/{self.boot_retries}, rc={rc}); retrying in 15s..."
+                )
                 time.sleep(15)
         if rc != 0:
             raise RuntimeError(f"colab new failed for {self.worker_name} (gpu={self.gpu}, rc={rc})")
@@ -1086,6 +1115,7 @@ def execute_work_units(
     workers: int = DEFAULT_WORKERS,
     stagger_seconds: float = DEFAULT_STAGGER_SECONDS,
     boot_timeout: int = DEFAULT_BOOT_TIMEOUT,
+    boot_retries: int = DEFAULT_BOOT_RETRIES,
     max_minutes: int = DEFAULT_MAX_MINUTES,
     idle_grace_minutes: int = DEFAULT_IDLE_GRACE_MINUTES,
     stall_minutes: int = DEFAULT_STALL_MINUTES,
@@ -1143,6 +1173,7 @@ def execute_work_units(
             ],
             "stagger_seconds": stagger_seconds,
             "boot_timeout": boot_timeout,
+            "boot_retries": max(1, int(boot_retries)),
             "watchdog": {
                 "max_minutes": max_minutes,
                 "idle_grace_minutes": idle_grace_minutes,
@@ -1178,6 +1209,7 @@ def execute_work_units(
             branch_sync=branch_sync,
             hypergan_pin=hypergan_pin,
             boot_timeout=boot_timeout,
+            boot_retries=boot_retries,
             max_minutes=max_minutes,
             idle_grace_minutes=idle_grace_minutes,
             stall_minutes=stall_minutes,
@@ -1518,6 +1550,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_run.add_argument("--gpu", default=DEFAULT_GPU, help="Default GPU tier (cpu/T4/L4/G4/A100/H100; default: L4)")
     p_run.add_argument("--stagger-seconds", type=float, default=DEFAULT_STAGGER_SECONDS)
     p_run.add_argument("--boot-timeout", type=int, default=DEFAULT_BOOT_TIMEOUT)
+    p_run.add_argument(
+        "--boot-retries",
+        type=int,
+        default=DEFAULT_BOOT_RETRIES,
+        help="Max colab new attempts per worker (default: 1; HTTP 412 always fails fast with 0 retries)",
+    )
     p_run.add_argument("--max-minutes", type=int, default=DEFAULT_MAX_MINUTES)
     p_run.add_argument("--idle-grace-minutes", type=int, default=DEFAULT_IDLE_GRACE_MINUTES)
     p_run.add_argument("--stall-minutes", type=int, default=DEFAULT_STALL_MINUTES)
@@ -1548,6 +1586,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             workers=args.workers,
             stagger_seconds=args.stagger_seconds,
             boot_timeout=args.boot_timeout,
+            boot_retries=args.boot_retries,
             max_minutes=args.max_minutes,
             idle_grace_minutes=args.idle_grace_minutes,
             stall_minutes=args.stall_minutes,

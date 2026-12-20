@@ -43,6 +43,143 @@ def test_teaching_and_strength_measure_the_full_reply(tmp_path):
     score.assert_not_called()
 
 
+def test_truncated_teaching_candidates_cannot_be_scored_or_selected():
+    from unittest.mock import Mock
+
+    capped = dict(text="Partial", tokens=[1] * 4096, finish_reason="length")
+    plain = dict(text="Plain", tokens=[2], finish_reason="stop")
+    good = dict(text="Strong", tokens=[3], finish_reason="stop")
+    fallback = dict(text="Useful", tokens=[4], finish_reason="stop")
+    host = SimpleNamespace(skip_capped_candidates=True, encode=Mock(), reply=Mock(
+        side_effect=[plain, capped, good, fallback, capped]
+    ))
+    judge = SimpleNamespace(measure=Mock(side_effect=lambda p, r: {
+        "effect": {"Plain": 0, "Strong": .95, "Useful": .8}[r["text"]], "broken": 0,
+    }))
+    options = [
+        {"positive": "overrun", "explicit": "overrun"},
+        {"positive": "best", "explicit": "longer"},
+        {"positive": "next", "explicit": "next"},
+    ]
+    scene = flow.qualify_scene(host, judge, "A prompt", options, lambda _: None)
+    first, second, _ = scene["candidates"]
+    assert first["reply"] == second["explicit_reply"] == capped
+    assert first["score"] is second["explicit_score"] is None
+    assert "token limit" in first["reason"] and "token limit" in second["reason"]
+    assert scene["qualified"] and scene["selected_candidate"] == 2
+    assert flow.qualified_pair(scene)["positive"] == fallback
+    assert judge.measure.call_count == 3 and not flow.has_unmeasured_reply(scene, host)
+    second["score"] = None
+    assert flow.has_unmeasured_reply(scene, host)  # A missing reading on a complete reply is retryable.
+
+
+def test_truncated_plain_reply_skips_the_context_without_relaxing_admission():
+    from unittest.mock import Mock
+
+    capped = dict(text="Partial", tokens=[1], finish_reason="length")
+    host = SimpleNamespace(skip_capped_candidates=True, encode=Mock(), reply=Mock(return_value=capped))
+    judge = SimpleNamespace(measure=Mock())
+    row = flow.qualify_scene(host, judge, "A prompt", [{"positive": "cue"}], lambda _: None)
+    assert not row["qualified"] and row["neutral"] == capped and not row["candidates"]
+    assert not flow.measured_context(row) and not flow.has_unmeasured_reply(row, host)
+    judge.measure.assert_not_called()
+
+
+def test_baseline_replaces_a_truncated_control_with_a_complete_reserve(tmp_path):
+    from unittest.mock import Mock
+
+    capped = dict(text="Partial", tokens=[1], finish_reason="length")
+    complete = dict(text="Answer", tokens=[2], finish_reason="stop")
+    score = dict(effect=0, broken=0)
+    host = SimpleNamespace(skip_capped_candidates=True, reply=Mock(side_effect=[capped, complete]))
+    judge = SimpleNamespace(measure=Mock(return_value=score))
+    for _ in range(2):
+        assert flow.baseline_panel(host, judge, ["first"], ["spare"], evidence=tmp_path) == (
+            ["spare"], [(complete, score)]
+        )
+    judge.measure.assert_called_once_with("spare", complete)
+    assert host.reply.call_count == 2
+    saved = flow.read_json(tmp_path / "0.json")
+    assert saved["reply"] == capped and saved["score"] is None
+    flow.write_json(tmp_path / "0.json", dict(saved, score=score))
+    with pytest.raises(ValueError, match="token limit"):
+        flow.panel_reply(host, judge, "first", tmp_path / "0.json")
+
+
+def test_capped_treatment_rejects_only_its_strength_and_replays_without_scoring(tmp_path):
+    from unittest.mock import Mock
+
+    capped = dict(text="", tokens=[1] * 4096, finish_reason="length")
+    complete = dict(text="Answer", tokens=[2], finish_reason="stop")
+    score = dict(effect=.75, broken=0)
+    controls = [(complete, dict(effect=0, broken=0))] * 3
+    prompts = ["first", "second", "third"]
+    host = SimpleNamespace(skip_capped_candidates=True, reply=Mock(side_effect=[complete, capped]))
+    judge = SimpleNamespace(measure=Mock(return_value=score))
+    for _ in range(2):
+        row = flow.compare(host, judge, prompts, controls, 4.5, "constant", evidence=tmp_path)
+        assert not row["intact"] and row["gain"] is None
+        assert [p["on_score"] for p in row["pairs"]] == [score, None]
+        assert row["pairs"][1]["on"] == capped
+        assert row["pairs"][1]["gain"] is None
+    judge.measure.assert_called_once_with("first", complete)
+    assert host.reply.call_count == 2
+    assert not (tmp_path / "2.json").exists()
+    with pytest.raises(ValueError, match="reached the token limit"):
+        flow.compare(host, judge, prompts, controls, 4.5, "constant", evidence=tmp_path, sealed=True)
+    saved = flow.read_json(tmp_path / "1.json")
+    flow.write_json(tmp_path / "1.json", dict(saved, score=score))
+    with pytest.raises(ValueError, match="reached the token limit"):
+        flow.compare(host, judge, prompts, controls, 4.5, "constant", evidence=tmp_path)
+
+
+def test_strength_search_continues_after_capped_probe_and_seals_a_complete_winner(tmp_path):
+    from unittest.mock import Mock
+
+    complete = dict(text="Answer", tokens=[2], finish_reason="stop")
+    capped = dict(text="Partial", tokens=[1], finish_reason="length")
+    raw = tmp_path / "trained.safetensors"
+    raw.write_bytes(b"raw")
+    host = SimpleNamespace(
+        skip_capped_candidates=True, mixer=Mock(), load_adapter=Mock(return_value={"updates": 2}),
+        reply=Mock(side_effect=lambda prompt, *, strengths, profiles:
+                   capped if strengths["training"] >= 1 else complete),
+    )
+    judge = SimpleNamespace(measure=Mock(return_value=dict(effect=.75, broken=0)))
+    controls = [(complete, dict(effect=.25, broken=0))] * 2
+    def search():
+        _, winner = flow.tune_text_strength(
+            host, judge, tmp_path, raw, 2, controls, lambda *_: None, prompts=["one", "two"],
+            evidence=tmp_path / "evidence", fit_sha256="fixture",
+        )
+        assert winner["alpha"] < 1 and winner["gain"] == .5
+        assert len(winner["pairs"]) == 2 and winner["intact"]
+        return winner
+
+    before = search()
+    probes = flow.read_json(tmp_path / "strengths.json")
+    assert probes[0]["alpha"] == 1 and probes[0]["gain"] is None
+    assert all(call.args[1] == complete for call in judge.measure.call_args_list)
+    host.reply.reset_mock()
+    judge.measure.reset_mock()
+    assert before == search()
+    host.reply.assert_not_called()
+    judge.measure.assert_not_called()
+
+
+def test_capped_candidates_require_an_explicit_opt_in(tmp_path):
+    from unittest.mock import Mock
+
+    judge = flow.TextJudge(tmp_path, "warm")
+    judge.reader = Mock()
+    host = SimpleNamespace(reply=Mock(return_value=dict(text="Partial", tokens=[9], finish_reason="length")))
+    with pytest.raises(ValueError, match="token limit"):
+        flow.measured_reply(host, judge, "prompt", saved_reply=host.reply())
+    with pytest.raises(ValueError, match="token limit"):
+        flow.baseline_panel(host, judge, ["first"], ["spare"])
+    judge.reader.decide.assert_not_called()
+
+
 def test_full_training_observes_where_both_answers_end():
     from contextlib import nullcontext
     import torch
@@ -61,6 +198,49 @@ def test_full_training_observes_where_both_answers_end():
     assert short[:-1] in histories and long[:-1] in histories
     assert len(rows) <= 6
     assert all(torch.equal(row.row.neutral[:, 1:], row.row.positive[:, 1:]) for row in rows)
+
+
+def test_opening_histories_observe_teacher_choices_on_both_branches():
+    from contextlib import nullcontext
+    import torch
+
+    host = SimpleNamespace(
+        max_tokens=4096,
+        observe_teacher_openings=True,
+        mixer=SimpleNamespace(scales=lambda _: nullcontext()),
+        encode=lambda _prompt, cue="": torch.tensor([[9 if cue else 8]]),
+        response=lambda ids: ids[:, -1:].float(),
+    )
+    plain = [3, 4, 5, 6, 7, 8]
+    cued = [3, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+    pair = dict(prompt="Question", cue="Tell a story",
+                neutral=dict(tokens=plain + [2], finish_reason="stop"),
+                positive=dict(tokens=cued + [2], finish_reason="stop"))
+    expected = [cued[:i] for i in range(9)] + [plain[:4], cued, plain]
+    rows = flow.freeze_rows(host, [pair])
+    assert [r.row.latent[0].tolist() for r in rows] == expected
+    for prepared, suffix in zip(rows, expected, strict=True):
+        assert prepared.row.neutral.tolist() == [[8] + suffix]
+        assert prepared.row.positive.tolist() == [[9] + suffix]
+    host.observe_teacher_openings = False
+    assert [r.row.latent[0].tolist() for r in flow.freeze_rows(host, [pair])] == [
+        [], plain[:4], plain, cued[:5], cued,
+    ]
+
+
+def test_openings_deduplicate_short_replies_and_preserve_legacy_histories():
+    from particle_sliders_vibe.text_model import _histories
+
+    pair = dict(neutral=dict(tokens=[3, 2], finish_reason="stop"),
+                positive=dict(tokens=[3, 2], finish_reason="stop"))
+    assert _histories(pair, full=True, openings=True) == ((), (3,))
+    for side in ("neutral", "positive"):
+        pair[side]["finish_reason"] = "length"
+        with pytest.raises(ValueError, match="complete"):
+            _histories(pair, full=True, openings=True)
+        assert _histories(pair, full=False, openings=True) == ((), (3, 2))
+        pair[side]["finish_reason"] = "stop"
+
 
 def collection_host(model="tiny-aya", **options):
     return SimpleNamespace(identity={"model": model, "revision": "pinned"},

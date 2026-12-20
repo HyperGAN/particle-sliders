@@ -1,0 +1,52 @@
+{
+  "code_ref": "research/toys/R6/test_v42_anchored_ridge_merge.py",
+  "description": "Procedure v4.2 multi-seed CPU toy routed-slider merge benchmark isolating per-slider retention (mean and worst), worst-slider survival against global-only mirage merges, naive weight-averaging rejection, plain-LS stability, cross-interference, unrelated drift, and compact size ratio.",
+  "exercises": [],
+  "isolates": [
+    "cap_multi_slider_per_concept_retention"
+  ],
+  "modalities": [
+    "core",
+    "image",
+    "text-generation",
+    "music",
+    "speech"
+  ],
+  "probe_id": "probe_merge_v42_toy",
+  "qualification_witnesses": [
+    {
+      "bound_gates": [
+        "per_slider_retention_mean",
+        "per_slider_retention_worst",
+        "mirage_merge_rejection",
+        "naive_avg_margin",
+        "plain_ls_stability",
+        "merged_size_ratio",
+        "cross_interference",
+        "unrelated_drift"
+      ],
+      "capability_id": "cap_multi_slider_per_concept_retention",
+      "goodhart_attacks": [
+        "zero_edit_trivial",
+        "noop_micro_eq",
+        "missing_null_distribution",
+        "replacement_unpaired_swap"
+      ],
+      "judge_fixtures_ref": null,
+      "knockout_arms": [
+        "naive_weight_averaging",
+        "global_only_mirage_refit",
+        "plain_unconditioned_ls"
+      ],
+      "observer_blinded": true,
+      "oracle_arm": "v42_anchored_ridge",
+      "probe_id": "probe_merge_v42_toy"
+    }
+  ],
+  "schema": "psf-probe-v1",
+  "seat": "merge",
+  "suite": "active",
+  "title": "Procedure v4.2 Multi-Seed Toy Routed-Slider Merge Benchmark",
+  "track": "slider_seat",
+  "uses_external_judge": false
+}

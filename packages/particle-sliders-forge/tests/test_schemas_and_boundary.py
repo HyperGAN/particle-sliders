@@ -235,6 +235,11 @@ def test_repo_defaults_pg019_and_judge_cohorts() -> None:
     assert defaults["particlegan"]["ema_decay"] is None
     assert defaults["modality_defaults"]["core"]["readout_id"] == "rd_paired_lb_pg019_l4_settle"
     assert defaults["modality_defaults"]["core"]["candidate_id"] == "particle-joint2-r16-v1"
+    assert defaults["modality_defaults"]["merge"] == {
+        "candidate_id": "iter215",
+        "readout_id": "rd_merge_iter215_anima_real_e1797f3d",
+        "track": "slider_seat",
+    }
 
     judges = defaults["judges"]
     assert "openai_local" in judges and "openai_decisions" in judges

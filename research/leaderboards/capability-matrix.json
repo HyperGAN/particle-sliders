@@ -4,7 +4,7 @@
     "active_suite_blind_spots": [
       "cap_judge_ranking_stability"
     ],
-    "active_suite_covered_count": 15,
+    "active_suite_covered_count": 18,
     "diagnostic_only_capabilities": [
       "cap_judge_ranking_stability"
     ],
@@ -54,6 +54,15 @@
         "exercisers": [],
         "status": "active_isolated"
       },
+      "cap_high_branch_merge_floor_resilience": {
+        "active_isolators": [
+          "probe_merge_v42_anima_224"
+        ],
+        "active_suite_covered": true,
+        "diagnostic_isolators": [],
+        "exercisers": [],
+        "status": "active_isolated"
+      },
       "cap_inference_strength_calibration": {
         "active_isolators": [
           "probe_strength_frontier"
@@ -81,9 +90,27 @@
         "exercisers": [],
         "status": "active_isolated"
       },
+      "cap_merged_slider_strength_rescaling": {
+        "active_isolators": [
+          "probe_merge_v42_anima_224"
+        ],
+        "active_suite_covered": true,
+        "diagnostic_isolators": [],
+        "exercisers": [],
+        "status": "active_isolated"
+      },
       "cap_multi_adapter_gain_retention": {
         "active_isolators": [
           "probe_merge_rack_scale"
+        ],
+        "active_suite_covered": true,
+        "diagnostic_isolators": [],
+        "exercisers": [],
+        "status": "active_isolated"
+      },
+      "cap_multi_slider_per_concept_retention": {
+        "active_isolators": [
+          "probe_merge_v42_toy"
         ],
         "active_suite_covered": true,
         "diagnostic_isolators": [],
@@ -154,7 +181,7 @@
         "status": "active_isolated"
       }
     },
-    "total_capabilities": 16,
+    "total_capabilities": 19,
     "uncovered_capabilities": []
   },
   "rows": [
@@ -227,6 +254,26 @@
     },
     {
       "active_isolators": [
+        "probe_merge_v42_anima_224"
+      ],
+      "candidate_verdicts": {
+        "iter211": "PASS",
+        "iter212": "PASS",
+        "iter213_combined": "PASS",
+        "iter214": "PASS",
+        "iter215": "PASS",
+        "v4.2": "PASS"
+      },
+      "capability_id": "cap_high_branch_merge_floor_resilience",
+      "diagnostic_isolators": [],
+      "exercisers": [],
+      "seat": "merge",
+      "status": "active_isolated",
+      "title": "High-Branch Multi-Slider Floor Resilience and Compact Storage Fidelity",
+      "track": "slider_seat"
+    },
+    {
+      "active_isolators": [
         "probe_strength_frontier"
       ],
       "candidate_verdicts": {},
@@ -269,6 +316,26 @@
     },
     {
       "active_isolators": [
+        "probe_merge_v42_anima_224"
+      ],
+      "candidate_verdicts": {
+        "iter211": "PASS",
+        "iter212": "PASS",
+        "iter213_combined": "PASS",
+        "iter214": "PASS",
+        "iter215": "PASS",
+        "v4.2": "PASS"
+      },
+      "capability_id": "cap_merged_slider_strength_rescaling",
+      "diagnostic_isolators": [],
+      "exercisers": [],
+      "seat": "merge",
+      "status": "active_isolated",
+      "title": "Independent Per-Slider Strength Rescaling Inside a Merged Adapter",
+      "track": "slider_seat"
+    },
+    {
+      "active_isolators": [
         "probe_merge_rack_scale"
       ],
       "candidate_verdicts": {},
@@ -278,6 +345,25 @@
       "seat": "merge",
       "status": "active_isolated",
       "title": "Multi-Adapter Specialist Gain Retention Under Composition",
+      "track": "slider_seat"
+    },
+    {
+      "active_isolators": [
+        "probe_merge_v42_toy"
+      ],
+      "candidate_verdicts": {
+        "cand_merge_iter000": "PASS",
+        "iter211_minimax_ridge_cv": "PASS",
+        "iter212_fp8_refit_and_group_scale": "PASS",
+        "iter214_v43_guarded": "PASS",
+        "iter215_v43_champion": "PASS"
+      },
+      "capability_id": "cap_multi_slider_per_concept_retention",
+      "diagnostic_isolators": [],
+      "exercisers": [],
+      "seat": "merge",
+      "status": "active_isolated",
+      "title": "Multi-Slider Per-Concept Retention and Worst-Slider Survival",
       "track": "slider_seat"
     },
     {
