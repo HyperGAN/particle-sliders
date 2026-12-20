@@ -72,7 +72,7 @@
   },
   "probe_id": "probe_merge_v42_toy",
   "provenance": {
-    "core_sha": "ecfe110525db1e69a3154d7e8c1d00be9c283054",
+    "core_sha": "61f5f7565f66e20eb7be620a17fa6418ab54d860",
     "judge_id": "local:v42_toy_retention_fp64",
     "particlegan": {
       "preset": "unified_v21",
@@ -80,14 +80,14 @@
       "version": "0.19.0"
     },
     "product": {
-      "commit": "ecfe110525db1e69a3154d7e8c1d00be9c283054",
+      "commit": "61f5f7565f66e20eb7be620a17fa6418ab54d860",
       "model_rev": "routed-particle-toy-v7",
       "repo": "HyperGAN/particle-sliders"
     },
     "runtime": {
       "deterministic_scope": true,
       "gpu_model": "cpu",
-      "python": "3.12"
+      "python": "3.15"
     }
   },
   "schema": "psf-receipt-v1",

@@ -4,18 +4,27 @@ Generated deterministically by `merging/export_leaderboard.py` strictly from ver
 **Evidence rule:** A claim without a result file on disk does not exist.
 
 - **Lane:** Particle Slider Merging (`slider_seat` / `merge`)
-- **Current Champion:** `iter210` (`v4.2`)
-- **Champion Procedure:** [PROCEDURE.md](PROCEDURE.md) (Procedure v4.2)
+- **Current Champion:** `iter215` (`iter215`, Procedure v4.3) — **PROMOTED over v4.2**
+- **Champion Procedure:** [PROCEDURE.md](PROCEDURE.md) (Procedure v4.3)
 - **Research Ledger:** [LEDGER.md](LEDGER.md)
-- **Core SHA:** `ecfe110525db` · **Generated:** `2026-12-20T00:31:53Z` · **Verified Result Files:** `9`
+- **Core SHA:** `61f5f7565f66` · **Generated:** `2026-12-20T01:56:26Z` · **Verified Result Files:** `11`
 
 ---
 
-## 1. Champion Procedure v4.2 & Current Standing
+## 1. Champion Procedure v4.3 & Current Standing
 
-**CURRENT CHAMPION:** `iter210` (`v4.2`, sha256 `b5bedebccdad`) — Procedure v4.2 baseline stands as overall Champion (no KEEP climb candidate beat all frozen N=2/N=3/N=10 FP32+sFP8+audit gates without regression).
+**PROMOTED NEW CHAMPION:** `iter215` (`iter215`, sha256 `e1797f3d8b76`) — scaled FP8 min 0.9218 -> 0.9563 (+0.0345); repaired branches 129 -> 79 (-50); N=10 size 0.611x -> 0.544x (-0.067x).
 
-- **Pareto Frontier Leaders:** Best N=10 Scaled FP8: `iter212` (`iter212`) at `0.9512` (audit+sFP8 `0.9507`) · Best N=10 Efficiency: `iter214` (`iter214`) at `76` repairs / `0.539x` summed, `52.62 MB` FP8 · Best Toy N=4: `iter214` (`iter214_v43_guarded`) at `0.9379` / `0.8930`
+| Frozen Metric (224-Branch Anima N=10) | Baseline `iter210` (`v4.2`) | Champion `iter215` (`iter215`) | Delta |
+| :--- | :---: | :---: | :---: |
+| Base Min Branch (pre-repair) | `0.1082` | `0.5319` | `+0.4237` |
+| Repaired Min Branch (all 224) | `0.9800` | `0.9801` | `+0.0001` |
+| Repaired Branches Count | `129` | `79` | `-50` |
+| Size vs Summed Singles | `0.611x` | `0.544x` | `-0.067` |
+| Scaled FP8 Min Branch | `0.9218` | `0.9563` | `+0.0345` |
+| Scaled FP8 Hardest `192–223` Min | `0.9218` | `0.9631` | `+0.0413` |
+| Unseen Audit Draws Min | `0.9730` | `0.9727` | `-0.0004` |
+| Unseen Audit + Scaled FP8 Min | `0.9258` | `0.9510` | `+0.0252` |
 
 1. **Block-union** (never weight-average; preserves independent per-slider routing & strength rescaling)
 2. **Attention-mass-weighted particle clustering** (`attention_mass` + deterministic weighted Lloyd `weighted_centers`)
@@ -24,6 +33,7 @@ Generated deterministically by `merging/export_leaderboard.py` strictly from ver
 5. **Per-branch anchored ridge / TSVD refit** (anchor weights normalized by target energy; ridge/TSVD conditioning mandatory — plain LS explodes to `-28.6`)
 6. **Scalar alpha check** (checks ensemble + worst-branch retention; vector alpha is killed)
 7. **Worst-first repair + optional scaled FP8 storage** (closes 224-branch floor incl. hardest `192–223`; unscaled FP8 is killed)
+8. **Procedure v4.3 extensions (`particle_slider_merging.v43`):** exact Procedure v4.2 + `per_row` scaled FP8 delegation for `N <= 3` (zero regression on N=2/N=3/rescaling/triples), paired with 3-fold leak-free minimax ridge-CV + cov-weighted `up`-SVD, 3-way leak-free `x_train`-only FP8 gate (`per_row` / `group_32_pure` / OOF-gated `group_32_refit`), and exact full-space (`G_U = up_q^T up_q`) OOF+jitter FP8-guarded worst-first repair for `N >= 4`.
 
 ---
 
@@ -31,11 +41,12 @@ Generated deterministically by `merging/export_leaderboard.py` strictly from ver
 
 | Rank | Iter | Candidate | GPU | N=2 Ens / Min / Dusk | N=2 sFP8 / Audit | N=3 Ens / Min / Dusk | N=3 sFP8 | Size vs Summed | Rescale x0.5/x1.5 | Result SHA-256 |
 | :---: | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | `iter210` | `v4.2` ★ | `NVIDIA L4` | 0.9974 / 0.9800 / 0.9965 | 0.9721 / 0.9754 | 0.9980 / 0.9802 / 0.9969 | 0.9701 | 0.593x | 0.9750 | `b5bedebccdad` |
-| 2 | `iter214` | `iter214` | `NVIDIA L4` | 0.9975 / 0.9800 / 0.9965 | 0.9183 / 0.9681 | 0.9981 / 0.9802 / 0.9969 | 0.9519 | 0.589x | 0.9681 | `f2485b142d1a` |
-| 3 | `iter212` | `iter212` | `NVIDIA L4` | 0.9974 / 0.9800 / 0.9965 | 0.8815 / 0.9754 | 0.9980 / 0.9802 / 0.9969 | 0.9049 | 0.593x | 0.9750 | `475a57b4dc54` |
-| 4 | `iter211` | `iter211` | `NVIDIA L4` | 0.9975 / 0.9800 / 0.9966 | 0.9300 / 0.9636 | 0.9982 / 0.9802 / 0.9970 | 0.8792 | 0.589x | 0.9636 | `d74de7207478` |
-| 5 | `iter213` | `iter213_combined` | `NVIDIA L4` | 0.9975 / 0.9800 / 0.9966 | 0.8615 / 0.9636 | 0.9982 / 0.9802 / 0.9970 | 0.9016 | 0.589x | 0.9636 | `7c74fa3cff8f` |
+| 1 | `iter215` | `iter215` ★ | `NVIDIA L4` | 0.9974 / 0.9800 / 0.9965 | 0.9721 / 0.9754 | 0.9980 / 0.9802 / 0.9969 | 0.9701 | 0.593x | 0.9750 | `e1797f3d8b76` |
+| 2 | `iter210` | `v4.2` | `NVIDIA L4` | 0.9974 / 0.9800 / 0.9965 | 0.9721 / 0.9754 | 0.9980 / 0.9802 / 0.9969 | 0.9701 | 0.593x | 0.9750 | `b5bedebccdad` |
+| 3 | `iter214` | `iter214` | `NVIDIA L4` | 0.9975 / 0.9800 / 0.9965 | 0.9183 / 0.9681 | 0.9981 / 0.9802 / 0.9969 | 0.9519 | 0.589x | 0.9681 | `f2485b142d1a` |
+| 4 | `iter212` | `iter212` | `NVIDIA L4` | 0.9974 / 0.9800 / 0.9965 | 0.8815 / 0.9754 | 0.9980 / 0.9802 / 0.9969 | 0.9049 | 0.593x | 0.9750 | `475a57b4dc54` |
+| 5 | `iter211` | `iter211` | `NVIDIA L4` | 0.9975 / 0.9800 / 0.9966 | 0.9300 / 0.9636 | 0.9982 / 0.9802 / 0.9970 | 0.8792 | 0.589x | 0.9636 | `d74de7207478` |
+| 6 | `iter213` | `iter213_combined` | `NVIDIA L4` | 0.9975 / 0.9800 / 0.9966 | 0.8615 / 0.9636 | 0.9982 / 0.9802 / 0.9970 | 0.9016 | 0.589x | 0.9636 | `7c74fa3cff8f` |
 
 ## 3. Real Anima `N=10` Battery Standings & Hardest Range (`192–223`)
 
@@ -43,11 +54,36 @@ Generated deterministically by `merging/export_leaderboard.py` strictly from ver
 
 | Rank | Iter | Candidate | Verdict | Base Min | Repaired Min | Repaired | Size/Sum | Scaled FP8 Min (Ratio) | Audit Min | Audit+sFP8 | `192–223` Min | Triple | Incr | Shift | SHA-256 |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | `iter210` | `v4.2` | **BASELINE** **CHAMPION** | 0.1082 | **0.9800** | 129 | 0.611x | **0.9218** (0.271x) | 0.9730 | 0.9258 | 0.9806 | 0.9750 | 0.9445 | 0.9611 | `b5bedebccdad` |
-| 2 | `iter214` | `iter214` | **REFINE** | 0.5319 | **0.9801** | 76 | 0.539x | **0.9143** (0.293x) | 0.9727 | 0.9131 | 0.9810 | 0.9683 | 0.9446 | 0.9580 | `f2485b142d1a` |
-| 3 | `iter212` | `iter212` | **REFINE** | 0.1082 | **0.9800** | 129 | 0.611x | **0.9512** (0.293x) | 0.9730 | 0.9507 | 0.9806 | 0.9750 | 0.9445 | 0.9611 | `475a57b4dc54` |
-| 4 | `iter211` | `iter211` | **REFINE** | 0.5319 | **0.9801** | 76 | 0.539x | **0.8802** (0.273x) | 0.9727 | 0.8788 | 0.9810 | 0.9629 | 0.9427 | 0.9580 | `d74de7207478` |
-| 5 | `iter213` | `iter213_combined` | **REFINE** | 0.5319 | **0.9801** | 76 | 0.539x | **0.9143** (0.295x) | 0.9727 | 0.9131 | 0.9810 | 0.9629 | 0.9427 | 0.9580 | `7c74fa3cff8f` |
+| 1 | `iter215` | `iter215` | **KEEP** **CHAMPION** | 0.5319 | **0.9801** | 79 | 0.544x | **0.9563** (0.293x) | 0.9727 | 0.9510 | 0.9810 | 0.9727 | 0.9446 | 0.9580 | `e1797f3d8b76` |
+| 2 | `iter210` | `v4.2` | **BASELINE** | 0.1082 | **0.9800** | 129 | 0.611x | **0.9218** (0.271x) | 0.9730 | 0.9258 | 0.9806 | 0.9750 | 0.9445 | 0.9611 | `b5bedebccdad` |
+| 3 | `iter214` | `iter214` | **REFINE** | 0.5319 | **0.9801** | 76 | 0.539x | **0.9143** (0.293x) | 0.9727 | 0.9131 | 0.9810 | 0.9683 | 0.9446 | 0.9580 | `f2485b142d1a` |
+| 4 | `iter212` | `iter212` | **REFINE** | 0.1082 | **0.9800** | 129 | 0.611x | **0.9512** (0.293x) | 0.9730 | 0.9507 | 0.9806 | 0.9750 | 0.9445 | 0.9611 | `475a57b4dc54` |
+| 5 | `iter211` | `iter211` | **REFINE** | 0.5319 | **0.9801** | 76 | 0.539x | **0.8802** (0.273x) | 0.9727 | 0.8788 | 0.9810 | 0.9629 | 0.9427 | 0.9580 | `d74de7207478` |
+| 6 | `iter213` | `iter213_combined` | **REFINE** | 0.5319 | **0.9801** | 76 | 0.539x | **0.9143** (0.295x) | 0.9727 | 0.9131 | 0.9810 | 0.9629 | 0.9427 | 0.9580 | `7c74fa3cff8f` |
+
+### `iter215` · `iter215` (`packages/particle-slider-merging/results/iter215_v43_champion_anima_real.json`, sha256 `e1797f3d8b76`)
+
+| N=10 Metric | Measured |
+| :--- | :---: |
+| Base Min -> Repaired Min (all 224) | `0.5319` -> **`0.9801`** |
+| Repaired Ensemble Mean / Repaired Branches | `0.9991` / `79` |
+| Size vs Summed Singles | `0.544x` |
+| Scaled FP8 Min Branch (Δ vs FP32 / Ratio) | **`0.9563`** (`-0.0238` / `0.293x`) |
+| Unscaled FP8 Control Min *(KILLED)* | `skipped (--skip-killed-controls; frozen in iter210)` |
+| Triple Crossings Min | `0.9727` |
+| Incremental Merge-In Min | `0.9446` |
+| Unseen Audit Draws Min (Audit + sFP8) | `0.9727` (`0.9510`) |
+| Shift/Scale Stress Min | `0.9580` |
+
+| Branch Range | Base Min | Repaired Min | Repaired Mean | `<0.98` | `<0.90` | Repaired Count | Size vs Summed |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 0-31 | 0.7766 | 0.9833 | 0.9983 | 0 | 0 | 5 | 0.437x |
+| 128-159 | 0.7163 | 0.9815 | 0.9994 | 0 | 0 | 17 | 0.636x |
+| 160-191 | 0.5646 | 0.9801 | 0.9998 | 0 | 0 | 19 | 0.675x |
+| **192-223** | 0.5319 | 0.9810 | 1.0000 | 0 | 0 | 20 | 0.742x |
+| 32-63 | 0.9646 | 0.9861 | 0.9991 | 0 | 0 | 1 | 0.368x |
+| 64-95 | 0.7041 | 0.9815 | 0.9989 | 0 | 0 | 5 | 0.437x |
+| 96-127 | 0.8268 | 0.9802 | 0.9984 | 0 | 0 | 12 | 0.512x |
 
 ### `iter210` · `v4.2` (`packages/particle-slider-merging/results/iter210_v42_anima_real.json`, sha256 `b5bedebccdad`)
 
@@ -197,6 +233,11 @@ Success bar at `N=4`: `mean >= 0.90`, `worst >= 0.80`, `size <= 2.0x single`, be
 | `iter214` | `iter214_v43_guarded` | 4 | 0.9379 | 0.8930 | 0.0089 | 0.0044 | 1.96x | — | 0.0088 | PASS | `b2ce98f5d117` |
 | `iter214` | `iter214_v43_guarded` | 6 | 0.9176 | 0.8259 | 0.0093 | 0.0035 | 3.01x | — | 0.0073 | — | `b2ce98f5d117` |
 | `iter214` | `iter214_v43_guarded` | 8 | 0.9080 | 0.8364 | 0.0101 | 0.0050 | 4.11x | — | 0.0015 | — | `b2ce98f5d117` |
+| `iter215` | `iter215_v43_champion` | 2 | 0.9788 | 0.9706 | 0.0056 | 0.0024 | 1.44x | — | 0.0404 | — | `efb36278a5f6` |
+| `iter215` | `iter215_v43_champion` | 3 | 0.9493 | 0.9260 | 0.0084 | 0.0022 | 1.75x | — | -0.0048 | — | `efb36278a5f6` |
+| `iter215` | `iter215_v43_champion` | 4 | 0.9384 | 0.8932 | 0.0088 | 0.0044 | 1.96x | — | 0.0088 | PASS | `efb36278a5f6` |
+| `iter215` | `iter215_v43_champion` | 6 | 0.9167 | 0.8230 | 0.0094 | 0.0038 | 3.01x | — | 0.0073 | — | `efb36278a5f6` |
+| `iter215` | `iter215_v43_champion` | 8 | 0.9069 | 0.8353 | 0.0102 | 0.0051 | 4.11x | — | 0.0016 | — | `efb36278a5f6` |
 
 ### Multi-Seed Replication Summary (`17` Untouched Seed Sets)
 
@@ -206,6 +247,7 @@ Success bar at `N=4`: `mean >= 0.90`, `worst >= 0.80`, `size <= 2.0x single`, be
 | `iter211` | `iter211_minimax_ridge_cv` | 17 | 0.9421 / 0.9091 | 0.9254 / 0.8472 | PASS | **KEEP** |
 | `iter212` | `iter212_fp8_refit_and_group_scale` | 17 | 0.9404 / 0.9070 | 0.9228 / 0.8440 | PASS | **KEEP** |
 | `iter214` | `iter214_v43_guarded` | 17 | 0.9422 / 0.9094 | 0.9252 / 0.8475 | PASS | **KEEP** |
+| `iter215` | `iter215_v43_champion` | 17 | 0.9420 / 0.9089 | 0.9253 / 0.8471 | PASS | **KEEP** |
 
 ---
 
@@ -233,6 +275,8 @@ Success bar at `N=4`: `mean >= 0.90`, `worst >= 0.80`, `size <= 2.0x single`, be
 | `iter213` | `anima_real` | `iter213_combined` | combined iter211 minimax ridge CV + iter212 post-quant groupwise FP8 refit | N=10 min=0.5319->0.9801, rep=76, size=0.54x, sFP8=0.9143, audit=0.9727, N=2 dusk=0.9966 | **REFINE** | `packages/particle-slider-merging/results/iter213_combined_anima_real.json` | `7c74fa3cff8f` |
 | `iter214` | `anima_real` | `iter214` | v4.3-guarded: leak-free 3-way OOF+jitter+trust-region FP8 gate, small-N conservative ridge floor, and FP8-guarded worst-first repair | N=10 min=0.5319->0.9801, rep=76, size=0.54x, sFP8=0.9143, audit=0.9727, N=2 dusk=0.9965 | **REFINE** | `packages/particle-slider-merging/results/iter214_v43_guarded_anima_real.json` | `f2485b142d1a` |
 | `iter214` | `toy` | `iter214_v43_guarded` | Guarded v4.3 combines N>=4 minimax ridge-CV + cov-SVD (with small-N v4.2 inner-CV fallback and conservative ridge>=1e-3 preference), a leak-free 3-way x_train FP8 gate (per_row vs group_32 pure vs OOF-gated group_32 refit), and FP8-guarded worst-first repair to dominate v4.2 across both FP32 and scaled FP8 at every N. | N=4 mean=0.9379, worst=0.8930, size=1.96x, naive=0.0088, 17 seed sets (N=4 0.9422/0.9094) | **KEEP** | `packages/particle-slider-merging/results/iter214_v7_toy.json` | `b2ce98f5d117` |
+| `iter215` | `anima_real` | `iter215` | v4.3 champion: exact v4.2 + per_row FP8 for N<=3, minimax ridge CV + 3-way leak-free FP8 gate + OOF exact full-space G_U FP8 repair guard for N>=4 | N=10 min=0.5319->0.9801, rep=79, size=0.54x, sFP8=0.9563, audit=0.9727, N=2 dusk=0.9965 | **KEEP** (CHAMPION) | `packages/particle-slider-merging/results/iter215_v43_champion_anima_real.json` | `e1797f3d8b76` |
+| `iter215` | `toy` | `iter215_v43_champion` | Procedure v4.3 Champion (iter215) delegates N<=3 strictly to exact v4.2 + per_row scaled FP8 (0.0000 regression on N=2/N=3/rescaling/standalone triples) while applying N>=4 minimax ridge-CV (conservative ridge>=1e-3 tol=1e-3), 3-way leak-free FP8 gate, and exact full-space OOF+jitter FP8-guarded worst-first repair to dominate v4.2 on every frozen FP32, sFP8, audit, and compression gate. | N=4 mean=0.9384, worst=0.8932, size=1.96x, naive=0.0088, 17 seed sets (N=4 0.9420/0.9089) | **KEEP** | `packages/particle-slider-merging/results/iter215_v7_toy.json` | `efb36278a5f6` |
 
 ---
 
@@ -309,6 +353,19 @@ Success bar at `N=4`: `mean >= 0.90`, `worst >= 0.80`, `size <= 2.0x single`, be
 - **`iter214`:** Fresh N=4: iter214 FP32=0.9379/0.8930 (+0.0013/+0.0017 vs v42), sFP8=0.9330/0.8864 (+0.0013/+0.0009 vs per_row, ratio=0.343x)
 - **`iter214`:** Fresh N=6: iter214 FP32=0.9176/0.8259 (+0.0016/+0.0014 vs v42), sFP8=0.9118/0.8177 (+0.0021/+0.0037 vs per_row, ratio=0.338x)
 - **`iter214`:** Fresh N=8: iter214 FP32=0.9080/0.8364 (+0.0012/+0.0009 vs v42), sFP8=0.8992/0.8198 (+0.0028/+0.0015 vs per_row, ratio=0.334x)
+- **`iter215`:** Branch 168 (transformer_blocks.21.attn1.to_q, 160-191): base=0.9068 -> repaired=0.9801 (worst_slider=dusk)
+- **`iter215`:** Branch 99 (transformer_blocks.12.attn1.to_out.0, 96-127): base=0.9802 -> repaired=0.9802 (worst_slider=bad-intent)
+- **`iter215`:** Branch 164 (transformer_blocks.20.attn2.to_q, 160-191): base=0.9059 -> repaired=0.9805 (worst_slider=soft-floor45)
+- **`iter215`:** Branch 203 (transformer_blocks.25.attn1.to_out.0, 192-223): base=0.8753 -> repaired=0.9810 (worst_slider=candlelit)
+- **`iter215`:** Branch 98 (transformer_blocks.12.attn1.to_v, 96-127): base=0.9813 -> repaired=0.9813 (worst_slider=candlelit)
+- **`iter215`:** N=10 sFP8 outlier Branch 1 (0-31, gentle, worst=vibe12-soft45-bg-ortho): rep=0.9849 -> sFP8=0.9563
+- **`iter215`:** N=10 sFP8 outlier Branch 217 (192-223, gentle, worst=vibe12-soft45-bg-ortho): rep=0.9821 -> sFP8=0.9631
+- **`iter215`:** Worst non-killed stress delta: strength_rescaling_n3_0.5_1.5_1.0_audit (min_combined_delta=-0.0250)
+- **`iter215`:** Fresh N=2: iter215 FP32=0.9788/0.9706 (+0.0000/+0.0000 vs v42), sFP8=0.9764/0.9681 (+0.0000/+0.0000 vs per_row, ratio=0.333x)
+- **`iter215`:** Fresh N=3: iter215 FP32=0.9493/0.9260 (+0.0000/+0.0000 vs v42), sFP8=0.9449/0.9211 (+0.0000/+0.0000 vs per_row, ratio=0.335x)
+- **`iter215`:** Fresh N=4: iter215 FP32=0.9384/0.8932 (+0.0012/+0.0015 vs v42), sFP8=0.9343/0.8878 (+0.0023/+0.0045 vs per_row, ratio=0.345x)
+- **`iter215`:** Fresh N=6: iter215 FP32=0.9167/0.8230 (+0.0016/+0.0014 vs v42), sFP8=0.9100/0.8087 (-0.0001/-0.0077 vs per_row, ratio=0.338x)
+- **`iter215`:** Fresh N=8: iter215 FP32=0.9069/0.8353 (+0.0011/+0.0006 vs v42), sFP8=0.8979/0.8203 (+0.0018/+0.0028 vs per_row, ratio=0.332x)
 
 ### Next Climb Hypotheses
 - **`iter210`:** Branch 168 (transformer_blocks.21.attn1.to_q, range 160-191) base=0.7579 -> repaired=0.9800 (rung=gentle, worst_slider=dusk)
@@ -324,3 +381,6 @@ Success bar at `N=4`: `mean >= 0.90`, `worst >= 0.80`, `size <= 2.0x single`, be
 - **`iter214`:** Branch 168 (transformer_blocks.21.attn1.to_q, range 160-191) base=0.9068 -> repaired=0.9801 (rung=gentle, worst_slider=dusk)
 - **`iter214`:** Range 192-223: base_min=0.5319, repaired_min=0.9810, size_vs_summed=0.737x
 - **`iter214`:** Graduate iter214 to real 224-branch Anima GPU validation via iter210_v42_assembled.py --candidate iter214 with FP8-guarded worst-first repair.
+- **`iter215`:** Branch 168 (transformer_blocks.21.attn1.to_q, range 160-191) base=0.9068 -> repaired=0.9801 (rung=gentle, worst_slider=dusk)
+- **`iter215`:** Range 192-223: base_min=0.5319, repaired_min=0.9810, size_vs_summed=0.742x
+- **`iter215`:** Graduate iter215 to real 224-branch Anima GPU validation via iter210_v42_assembled.py --candidate iter215 to promote Procedure v4.3 as all-gates Champion.

@@ -147,6 +147,39 @@
           "verdict": "PASS"
         },
         {
+          "candidate_id": "iter215",
+          "control_id": "naive_weight_average",
+          "cost_totals": {
+            "gpu_seconds": 1915.535,
+            "usd_spent": 0.0,
+            "wall_seconds": 1915.535
+          },
+          "evidence_use": "confirmatory",
+          "holdout_disclosure": "disjoint-held-and-unseen-audit-draws-224-branches",
+          "interaction_verdict": null,
+          "primary_metric": {
+            "control_mean": -14.796307,
+            "mean": 0.980117,
+            "name": "anima_224_n10_min_branch_retention",
+            "paired_delta_mean": 15.776424,
+            "paired_delta_sd": 0.0,
+            "sd": 0.0,
+            "sign_p": 1.0
+          },
+          "readout_id": "rd_merge_iter215_anima_real_e1797f3d",
+          "seed_pass_ci_95": [
+            0.025,
+            1.0
+          ],
+          "seeds_passed": 1,
+          "seeds_total": 1,
+          "study_id": "st_merge_anima_real_v42",
+          "tuning_budget_disclosure": "procedure-v42-fixed-protocol-worst-first-repair",
+          "unmeasured_cases": 0,
+          "upstream_status": "current",
+          "verdict": "PASS"
+        },
+        {
           "candidate_id": "v4.2",
           "control_id": "naive_weight_average",
           "cost_totals": {
@@ -315,6 +348,39 @@
             "sign_p": 0.0625
           },
           "readout_id": "rd_merge_iter214_toy_b2ce98f5",
+          "seed_pass_ci_95": [
+            0.478176,
+            1.0
+          ],
+          "seeds_passed": 5,
+          "seeds_total": 5,
+          "study_id": "st_merge_toy_v42",
+          "tuning_budget_disclosure": "tuned-on-dev-seeds-only-validated-on-untouched-fresh-seeds",
+          "unmeasured_cases": 0,
+          "upstream_status": "current",
+          "verdict": "PASS"
+        },
+        {
+          "candidate_id": "iter215_v43_champion",
+          "control_id": "naive_weight_averaging",
+          "cost_totals": {
+            "gpu_seconds": 0.0,
+            "usd_spent": 0.0,
+            "wall_seconds": 360.468
+          },
+          "evidence_use": "confirmatory",
+          "holdout_disclosure": "untouched-fresh-seeds-5-17sets",
+          "interaction_verdict": null,
+          "primary_metric": {
+            "control_mean": 0.008765,
+            "mean": 0.938447,
+            "name": "toy_n4_per_slider_retention_mean",
+            "paired_delta_mean": 0.929682,
+            "paired_delta_sd": 0.0,
+            "sd": 0.012654,
+            "sign_p": 0.0625
+          },
+          "readout_id": "rd_merge_iter215_toy_efb36278",
           "seed_pass_ci_95": [
             0.478176,
             1.0

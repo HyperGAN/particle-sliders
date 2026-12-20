@@ -350,18 +350,26 @@
       "open_empirical": true,
       "operational_rules": [
         {
+          "evidence_readouts": [
+            "rd_merge_iter215_anima_real_e1797f3d",
+            "rd_merge_iter210_anima_real_b5bedebc"
+          ],
           "provider": "particle_slider_merging.v42.fit_branch_v42",
           "rule_id": "rule_v42_block_union_anchored_ridge",
           "seat": "merge",
-          "status": "candidate",
+          "status": "shipped_default",
           "summary": "Compose N routed particle sliders via block-union, attention-mass particle clustering, Taylor hidden pruning, per-source Wd SVD, energy-normalized per-branch anchored ridge/TSVD refit, and scalar alpha check.",
           "track": "slider_seat"
         },
         {
+          "evidence_readouts": [
+            "rd_merge_iter215_anima_real_e1797f3d",
+            "rd_merge_iter210_anima_real_b5bedebc"
+          ],
           "provider": "particle_slider_merging.repair.worst_first_repair",
           "rule_id": "rule_v42_worst_first_repair_scaled_fp8",
           "seat": "merge",
-          "status": "candidate",
+          "status": "shipped_default",
           "summary": "Close the 224-branch worst-branch retention floor (including hardest blocks 192-223) via iterative worst-first repair under a repair cap and optional scaled float8_e4m3fn storage.",
           "track": "slider_seat"
         },

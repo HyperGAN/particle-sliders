@@ -14,6 +14,7 @@ Denominators are fixed per cohort; `UNMEASURED` is never coerced to `0`.
 | `iter212` | `naive_weight_average` | **PASS** | `current` | 1/1 [0.03, 1.00] | 0 | 0.9800 ± 0.0000 | +15.7764 | `n/a` | $0.00 | 1031.6 |
 | `iter213_combined` | `naive_weight_average` | **PASS** | `current` | 1/1 [0.03, 1.00] | 0 | 0.9801 ± 0.0000 | +15.7764 | `n/a` | $0.00 | 1911.9 |
 | `iter214` | `naive_weight_average` | **PASS** | `current` | 1/1 [0.03, 1.00] | 0 | 0.9801 ± 0.0000 | +15.7764 | `n/a` | $0.00 | 2166.0 |
+| `iter215` | `naive_weight_average` | **PASS** | `current` | 1/1 [0.03, 1.00] | 0 | 0.9801 ± 0.0000 | +15.7764 | `n/a` | $0.00 | 1915.5 |
 | `v4.2` | `naive_weight_average` | **PASS** | `current` | 1/1 [0.03, 1.00] | 0 | 0.9800 ± 0.0000 | +15.7764 | `n/a` | $0.00 | 1211.3 |
 
 ## Cohort: `HyperGAN/particle-sliders` · `routed-particle-toy-v7` · `v42-toy-multi-slider-merge`
@@ -27,3 +28,4 @@ Denominators are fixed per cohort; `UNMEASURED` is never coerced to `0`.
 | `iter211_minimax_ridge_cv` | `naive_weight_averaging` | **PASS** | `current` | 5/5 [0.48, 1.00] | 0 | 0.9370 ± 0.0115 | +0.9283 | `n/a` | $0.00 | 0.0 |
 | `iter212_fp8_refit_and_group_scale` | `naive_weight_averaging` | **PASS** | `current` | 5/5 [0.48, 1.00] | 0 | 0.9344 ± 0.0119 | +0.9257 | `n/a` | $0.00 | 0.0 |
 | `iter214_v43_guarded` | `naive_weight_averaging` | **PASS** | `current` | 5/5 [0.48, 1.00] | 0 | 0.9379 ± 0.0121 | +0.9291 | `n/a` | $0.00 | 0.0 |
+| `iter215_v43_champion` | `naive_weight_averaging` | **PASS** | `current` | 5/5 [0.48, 1.00] | 0 | 0.9384 ± 0.0127 | +0.9297 | `n/a` | $0.00 | 0.0 |
