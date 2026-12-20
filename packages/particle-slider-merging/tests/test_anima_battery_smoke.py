@@ -1096,5 +1096,81 @@ def test_iter214_candidate_dispatch_and_fp8_guarded_repair_cache(tmp_path: Path,
     assert s1 == s2 and len(plain_calls) == 1 and plain_calls[0] == 32
 
 
+def test_iter215_live_cpu_smoke_and_aliases(tmp_path: Path):
+    """Run live CPU smoke of iter210_v42_assembled.py --candidate iter215 + verify aliases and N<=3 per_row delegation."""
+    # Verify candidate aliases resolve identically to iter215
+    for alias in ("iter215", "iter215_v43_champion", "v43_champion"):
+        fit_fn, fp8_fn, rep_fn, meta = iter210_v42_assembled._resolve_candidate_hooks(
+            iter210_v42_assembled.BatteryConfig(candidate=alias)
+        )
+        assert fit_fn is not None and fp8_fn is not None and rep_fn is not None
+        assert meta["candidate_key"] == "iter215"
+        assert meta["iteration"] == "iter215"
+        assert meta["procedure"] == "v4.3"
+        assert meta["method"] == "iter215_v43_champion"
+        assert "iter215_v43_champion:fit_branch_iter215" in meta["fit_branch_hook"]
+        assert "iter215_v43_champion:roundtrip_branch_iter215" in meta["fp8_roundtrip_hook"]
+        assert "iter215_v43_champion:fp8_guarded_repair_score_iter215" in meta["repair_metric_hook"]
+
+    out_json = tmp_path / "iter215_live_smoke.json"
+    rc = iter210_v42_assembled.main(
+        [
+            "--mode",
+            "smoke",
+            "--mini-branches",
+            "4",
+            "--device",
+            "cpu",
+            "--require-v42-package",
+            "--candidate",
+            "iter215",
+            "--skip-killed-controls",
+            "--train-rows",
+            "96",
+            "--held-rows",
+            "48",
+            "--audit-rows",
+            "48",
+            "--incremental-steps",
+            "3",
+            "--repair-caps",
+            "0,0.5,1.0",
+            "--out",
+            str(out_json),
+        ]
+    )
+    assert rc == 0
+    assert out_json.exists()
+    data = json.loads(out_json.read_text(encoding="utf-8"))
+    c15.assert_finite_json(data)
+
+    assert data["iteration"] == "iter215"
+    assert data["candidate_id"] == "iter215"
+    assert data["procedure"] == "v4.3"
+    assert data["method"] == "iter215_v43_champion"
+    assert data["used_v42_package"] is True
+    assert data["provenance"]["skip_killed_controls"] is True
+    assert "iter215_v43_champion:fit_branch_iter215" in data["provenance"]["fit_branch_hook"]
+    assert "iter215_v43_champion:roundtrip_branch_iter215" in data["provenance"]["fp8_roundtrip_hook"]
+    assert "iter215_v43_champion:fp8_guarded_repair_score_iter215" in data["provenance"]["repair_metric_hook"]
+
+    # N=2 & N=3 must strictly select per_row scaled FP8 on 100% of branches
+    n2_st = data["v42_core"]["n2_moonlit_dusk"]["scaled_fp8"]["storage"]
+    n3_st = data["v42_core"]["n3_moonlit_dusk_candlelit"]["scaled_fp8"]["storage"]
+    assert n2_st["selected_fp8_mode_counts"] == {"per_row": 4}
+    assert n3_st["selected_fp8_mode_counts"] == {"per_row": 4}
+    assert n2_st["fp8_cache_hits"] == 0  # pure v4.2 repair for N<=3 (no FP8 guard work)
+    assert n3_st["fp8_cache_hits"] == 0
+
+    # N=10 must pass repaired floor, run custom scaled FP8 hook, and emit valid storage stats
+    n10 = data["n10_battery"]
+    assert n10["repaired_v42"]["overall"]["min_combined_branch_retention"] >= 0.95
+    assert n10["scaled_fp8"]["storage"]["used_custom_fp8_hook"] is True
+    assert n10["scaled_fp8"]["fp8_total_bytes"] > 0
+    assert 0.20 < n10["scaled_fp8"]["compression_ratio"] < 0.60
+    assert n10["unscaled_fp8_control"]["skipped"] is True
+
+
+
 
 

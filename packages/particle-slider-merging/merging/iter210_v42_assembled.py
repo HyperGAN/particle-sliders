@@ -159,6 +159,9 @@ CANDIDATE_ALIASES: dict[str, str] = {
     "iter214_v43_guarded": "iter214",
     "v43": "iter214",
     "v4.3": "iter214",
+    "iter215": "iter215",
+    "iter215_v43_champion": "iter215",
+    "v43_champion": "iter215",
 }
 
 CANDIDATE_DEFAULTS: dict[str, dict[str, Any]] = {
@@ -236,6 +239,23 @@ CANDIDATE_DEFAULTS: dict[str, dict[str, Any]] = {
         ),
         "default_verdict": "REFINE",
     },
+    "iter215": {
+        "iteration": "iter215",
+        "procedure": "v4.3",
+        "candidate_id": "iter215",
+        "method": "iter215_v43_champion",
+        "fit_branch_spec": "merging.iter215_v43_champion:fit_branch_iter215",
+        "fp8_roundtrip_spec": "merging.iter215_v43_champion:roundtrip_branch_iter215",
+        "repair_metric_spec": "merging.iter215_v43_champion:fp8_guarded_repair_score_iter215",
+        "hypothesis": (
+            "Iter215 (Procedure v4.3 Champion) delegates N<=3 strictly to exact v4.2 + per_row "
+            "scaled FP8 (0.0000 regression on N=2/N=3/rescaling/standalone triples) while applying "
+            "N>=4 minimax ridge-CV + 3-way leak-free FP8 gate + exact full-space OOF+jitter "
+            "FP8-guarded worst-first repair to eliminate FP8-fragile compact outliers (like b123) "
+            "and achieve strict all-gates Pareto dominance over v4.2."
+        ),
+        "default_verdict": "REFINE",
+    },
 }
 
 
@@ -266,7 +286,7 @@ def _round_floats(obj: Any, ndigits: int = 6) -> Any:
 @dataclass
 class BatteryConfig:
     mode: str = "full"  # v42_core | n10_battery | full | smoke
-    candidate: str = "v42"  # v42 | iter211 | iter212 | iter213_combined | iter214
+    candidate: str = "v42"  # v42 | iter211 | iter212 | iter213_combined | iter214 | iter215
     iteration_id: str | None = None
     hypothesis: str | None = None
     verdict: str | None = None
@@ -2595,8 +2615,11 @@ def build_parser() -> argparse.ArgumentParser:
             "iter214_v43_guarded",
             "v43",
             "v4.3",
+            "iter215",
+            "iter215_v43_champion",
+            "v43_champion",
         ),
-        help="Merge candidate to evaluate ('v42' default; or climb candidates iter211/iter212/iter213_combined/iter214).",
+        help="Merge candidate to evaluate ('v42' default; or climb candidates iter211/iter212/iter213_combined/iter214/iter215).",
     )
     p.add_argument("--iteration-id", default=None, help="Override JSON 'iteration' label (e.g. iter211).")
     p.add_argument("--hypothesis", default=None, help="Override JSON 'hypothesis' description.")
@@ -2626,7 +2649,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--fp8-repair-floor",
         type=float,
         default=0.955,
-        help="Train-set scaled-FP8 floor target for FP8-guarded repair (--candidate iter214).",
+        help="Train-set scaled-FP8 floor target for FP8-guarded repair (--candidate iter214/iter215).",
     )
     p.add_argument(
         "--branch-ranges",
