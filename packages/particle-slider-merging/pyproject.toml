@@ -18,3 +18,6 @@ dependencies = ["torch>=2.4", "safetensors>=0.4,<1"]
 
 [project.scripts]
 particle-slider-merge = "particle_slider_merging.task:main"
+
+[tool.setuptools.packages.find]
+include = ["particle_slider_merging*", "merging*"]

@@ -523,3 +523,42 @@ def test_colab_2gpu_parallel_mocked_dispatch_retry_teardown_and_reap(temp_forge_
     assert len(reap_res["stopped_isolated"]) == 1 and reap_res["stopped_isolated"][0]["session"] == "psf-l4-w0"
     assert reap_res["skipped_stale"] == 1
     assert reap_res["unmatched_orphans"] == []
+
+
+def test_colab_boot_retries_default_and_412_fail_fast(tmp_path: Path) -> None:
+    cr = _load_ops_module("ops/colab_runner.py", "ops_colab_runner")
+    assert cr.DEFAULT_BOOT_RETRIES == 1
+
+    # Even if boot_retries=3, HTTP 412 / Allocation refused fails fast on attempt 1 with COLAB_CLI_ASSIGN_RETRIES=0
+    new_calls: list[tuple[list[str], str | None]] = []
+
+    def fake_412_runner(cmd: list[str], **kwargs: Any) -> tuple[int, str]:
+        env = kwargs.get("env") or {}
+        if "new" in cmd:
+            new_calls.append((list(cmd), env.get("COLAB_CLI_ASSIGN_RETRIES")))
+            return 1, "[colab] Allocation refused (precondition failed). TooManyAssignmentsError"
+        return 0, "ok"
+
+    worker = cr.ColabWorker(
+        worker_name="psf-g4-w0-test412",
+        gpu="G4",
+        run_dir=tmp_path / "run_412",
+        repo_root=REPO_ROOT,
+        repo_url=cr.DEFAULT_REPO_URL,
+        branch_sync={"sha": "0" * 40, "pushed": True, "bundle_path": None, "overlay_path": None},
+        hypergan_pin=cr.DEFAULT_HYPERGAN_PIN,
+        boot_retries=3,
+        runner_fn=fake_412_runner,
+        registry=cr.ActiveSessionRegistry(),
+    )
+    orig_sleep = cr.time.sleep
+    cr.time.sleep = lambda _s: None
+    try:
+        with pytest.raises(RuntimeError, match="colab new failed"):
+            worker.start()
+    finally:
+        cr.time.sleep = orig_sleep
+
+    assert len(new_calls) == 1
+    assert new_calls[0][1] == "0"
+    assert "failing fast with zero inner retries" in worker.log.read_text(encoding="utf-8")

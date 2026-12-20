@@ -1,0 +1,68 @@
+{
+  "attempt_hashes": {
+    "att_merge_iter212_anima_real_475a57b4": "sha256:2dc89c023232069f0270f678feac2ab99424763235c1a75ed4557efe55676f69"
+  },
+  "candidate_id": "iter212",
+  "capability_ids": [
+    "cap_high_branch_merge_floor_resilience",
+    "cap_merged_slider_strength_rescaling"
+  ],
+  "cohort": {
+    "budget_updates": 0,
+    "concept": "v42-anima-224branch-merge",
+    "judge_id": "local:anima_224_block_retention_fp64",
+    "metric_version": "v42-anima-224-v1",
+    "modality": "merge",
+    "model_rev": "anima-turbo-routed-particles-v1",
+    "particlegan_release": "0.19.0:unified_v21",
+    "product": "HyperGAN/particle-sliders",
+    "track": "slider_seat"
+  },
+  "control_id": "naive_weight_average",
+  "created_at": "2026-12-20T01:56:26Z",
+  "evidence_use": "confirmatory",
+  "probe_ids": [
+    "probe_merge_v42_anima_224"
+  ],
+  "provenance": {
+    "core_sha": "61f5f7565f66e20eb7be620a17fa6418ab54d860",
+    "particlegan": {
+      "preset": "unified_v21",
+      "sources_sha256": "sha256:8f382f0f574869186eb63b4462223addc323d7008eab9923e342aa58d66a0039",
+      "version": "0.19.0"
+    }
+  },
+  "readout_id": "rd_merge_iter212_anima_real_475a57b4",
+  "schema": "psf-readout-v1",
+  "study_id": "st_merge_anima_real_v42",
+  "summary": {
+    "cost_totals": {
+      "gpu_seconds": 1031.644,
+      "usd_spent": 0.0,
+      "wall_seconds": 1031.644
+    },
+    "holdout_disclosure": "disjoint-held-and-unseen-audit-draws-224-branches",
+    "primary_metric": {
+      "control_mean": -14.796307,
+      "mean": 0.980043,
+      "name": "anima_224_n10_min_branch_retention",
+      "paired_delta_mean": 15.77635,
+      "paired_delta_sd": 0.0,
+      "sd": 0.0,
+      "sign_p": 1.0
+    },
+    "seed_pass_ci_95": [
+      0.025,
+      1.0
+    ],
+    "seeds_passed": 1,
+    "seeds_total": 1,
+    "tuning_budget_disclosure": "procedure-v42-fixed-protocol-worst-first-repair",
+    "unmeasured_cases": 0
+  },
+  "theory_ids": [
+    "th_v42_anchored_ridge_merge"
+  ],
+  "track": "slider_seat",
+  "verdict": "PASS"
+}
