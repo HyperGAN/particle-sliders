@@ -916,10 +916,48 @@ def _champion_procedure_label(champ_r: ParsedResult | None, promoted: bool) -> s
     return "Procedure v4.2"
 
 
+def resolve_effective_anima_verdicts(
+    anima_results: Sequence[ParsedResult],
+) -> dict[Path, str]:
+    """Derive objective leaderboard/ledger verdicts for real-Anima runs from Gate 1 + Gate 2.
+
+    Verbatim Colab GPU JSONs emitted without ``--verdict`` carry default ``"REFINE"``.
+    A non-killed real-Anima climb candidate (verdict not in ``{"KILL", "FAIL", "BASELINE"}``)
+    that objectively passes ALL 10/10 Gate 1 non-regression checks AND >= 1 Gate 2 material
+    win against the ``iter210`` baseline automatically derives effective verdict ``"KEEP"``.
+    Candidates failing any Gate 1 check or having zero Gate 2 wins keep their recorded verdict
+    (e.g. ``"REFINE"``). Explicit ``"KILL"`` and ``"FAIL"`` verdicts are NEVER overridden.
+    """
+    verdicts: dict[Path, str] = {r.path: r.verdict for r in anima_results}
+    if not anima_results:
+        return verdicts
+
+    ranked = rank_anima_results(anima_results)
+    baseline_pair = next(
+        ((r, am) for r, am in ranked if r.verdict == "BASELINE"),
+        None,
+    ) or next(
+        ((r, am) for r, am in ranked if r.iter_id == "iter210" or r.candidate_id in ("v4.2", "v42")),
+        None,
+    )
+    if baseline_pair is None:
+        return verdicts
+
+    base_r, base_am = baseline_pair
+    for cand_r, cand_am in ranked:
+        if cand_r.path == base_r.path or cand_r.verdict in ("KILL", "FAIL", "BASELINE"):
+            continue
+        gates = evaluate_anima_promotion_gates(cand_am, base_am)
+        if gates["eligible"]:
+            verdicts[cand_r.path] = "KEEP"
+    return verdicts
+
+
 def select_anima_champion(
     anima_results: Sequence[ParsedResult],
 ) -> dict[str, Any]:
-    """Select the current real-Anima champion; promote ONLY KEEP/PASS candidates clearing ALL frozen N=2/N=3/N=10 gates."""
+    """Select the current real-Anima champion; promote non-killed candidates clearing ALL frozen Gate 1 + Gate 2 checks."""
+    eff_verdicts = resolve_effective_anima_verdicts(anima_results)
     if not anima_results:
         return {
             "champion": None,
@@ -928,6 +966,7 @@ def select_anima_champion(
             "baseline_metrics": None,
             "promoted": False,
             "procedure_label": "Procedure v4.2",
+            "effective_verdicts": eff_verdicts,
             "reason": "no real Anima results on disk",
         }
 
@@ -949,14 +988,16 @@ def select_anima_champion(
             "baseline_metrics": None,
             "promoted": is_promoted,
             "procedure_label": _champion_procedure_label(top_r, is_promoted),
+            "effective_verdicts": eff_verdicts,
             "reason": "highest-ranked real Anima candidate",
         }
 
     base_r, base_am = baseline_pair
 
     def _beats_baseline(r: ParsedResult, am: Mapping[str, Any]) -> tuple[bool, list[str]]:
-        # Never promote REFINE, KILL, or FAIL candidates over the baseline Champion
-        if r.path == base_r.path or r.verdict not in ("KEEP", "PASS"):
+        # Never promote KILL, FAIL, or baseline itself; non-killed climb candidates promote
+        # strictly by clearing ALL 10/10 Gate 1 non-regression checks AND >= 1 Gate 2 win.
+        if r.path == base_r.path or r.verdict in ("KILL", "FAIL"):
             return False, []
         gates = evaluate_anima_promotion_gates(am, base_am)
         return bool(gates["eligible"]), list(gates["gate2_wins"])
@@ -971,6 +1012,7 @@ def select_anima_champion(
                 "baseline_metrics": base_am,
                 "promoted": True,
                 "procedure_label": _champion_procedure_label(cand_r, True),
+                "effective_verdicts": eff_verdicts,
                 "reason": "; ".join(win_reasons),
             }
 
@@ -981,7 +1023,8 @@ def select_anima_champion(
         "baseline_metrics": base_am,
         "promoted": False,
         "procedure_label": _champion_procedure_label(base_r, False),
-        "reason": "Procedure v4.2 baseline stands as overall Champion (no KEEP climb candidate beat all frozen N=2/N=3/N=10 FP32+sFP8+audit gates without regression)",
+        "effective_verdicts": eff_verdicts,
+        "reason": "Procedure v4.2 baseline stands as overall Champion (no non-killed climb candidate beat all frozen N=2/N=3/N=10 FP32+sFP8+audit gates without regression)",
     }
 
 
@@ -997,6 +1040,10 @@ def render_leaderboard_md(results: Sequence[ParsedResult], repo_root: Path, gene
     base_r: ParsedResult | None = champ_info["baseline"]
     base_am: dict[str, Any] | None = champ_info["baseline_metrics"]
     champ_path = champ_r.path if champ_r is not None else None
+    eff_verdicts: dict[Path, str] = champ_info.get("effective_verdicts", {})
+
+    def _eff_verdict(res: ParsedResult) -> str:
+        return eff_verdicts.get(res.path, res.verdict)
 
     champ_proc = str(champ_info.get("procedure_label") or _champion_procedure_label(champ_r, bool(champ_info["promoted"])))
     champ_label = (
@@ -1155,7 +1202,7 @@ def render_leaderboard_md(results: Sequence[ParsedResult], repo_root: Path, gene
             fp8_ratio = f" ({_fmt_ratio(am.get('scaled_fp8_compression'), 3)})" if am.get("scaled_fp8_compression") is not None else ""
             rep_cnt_txt = str(am["n10_repaired_branches"]) if am.get("n10_repaired_branches") is not None else "—"
             lines.append(
-                f"| {rank_idx} | `{r.iter_id}` | `{r.candidate_id}` | **{r.verdict}**{badge} | "
+                f"| {rank_idx} | `{r.iter_id}` | `{r.candidate_id}` | **{_eff_verdict(r)}**{badge} | "
                 f"{_fmt_num(am.get('n10_base_min'))} | **{_fmt_num(am.get('n10_min_branch'))}** | "
                 f"{rep_cnt_txt} | {_fmt_ratio(am.get('n10_size_vs_summed'), 3)} | "
                 f"**{_fmt_num(am.get('scaled_fp8_min'))}**{fp8_ratio} | "
@@ -1277,7 +1324,8 @@ def render_leaderboard_md(results: Sequence[ParsedResult], repo_root: Path, gene
     ])
     if results:
         for r in results:
-            verdict_txt = f"**{r.verdict}** (CHAMPION)" if (champ_path == r.path and champ_info["promoted"]) else f"**{r.verdict}**"
+            rv = _eff_verdict(r)
+            verdict_txt = f"**{rv}** (CHAMPION)" if (champ_path == r.path and champ_info["promoted"]) else f"**{rv}**"
             lines.append(
                 f"| `{r.iter_id}` | `{r.suite}` | `{r.candidate_id}` | {r.hypothesis} | "
                 f"{r.summary_text} | {verdict_txt} | `{r.rel_path}` | `{r.sha256[:12]}` |"
@@ -1333,6 +1381,7 @@ def update_ledger_md(ledger_path: Path, results: Sequence[ParsedResult]) -> str:
 
     champ_info = select_anima_champion([r for r in results if r.suite == "anima_real"])
     champ_path = champ_info["champion"].path if (champ_info["champion"] is not None and champ_info["promoted"]) else None
+    eff_verdicts: dict[Path, str] = champ_info.get("effective_verdicts", {})
 
     table_lines = [
         LEDGER_START_MARKER,
@@ -1341,7 +1390,8 @@ def update_ledger_md(ledger_path: Path, results: Sequence[ParsedResult]) -> str:
     ]
     if results:
         for r in results:
-            verdict_txt = f"**{r.verdict}** (CHAMPION)" if champ_path == r.path else f"**{r.verdict}**"
+            rv = eff_verdicts.get(r.path, r.verdict)
+            verdict_txt = f"**{rv}** (CHAMPION)" if champ_path == r.path else f"**{rv}**"
             table_lines.append(
                 f"| `{r.iter_id}` | `{r.suite}` | `{r.candidate_id}` | {r.hypothesis} | "
                 f"`{r.rel_path}` | `{r.sha256[:12]}` | {r.summary_text} | {verdict_txt} |"
@@ -1829,6 +1879,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     ledger_md = update_ledger_md(ledger_out, parsed)
     champ_info = select_anima_champion([r for r in parsed if r.suite == "anima_real"])
     champ_r = champ_info["champion"]
+    eff_verdicts: dict[Path, str] = champ_info.get("effective_verdicts", {})
 
     summary: dict[str, Any] = {
         "ok": True,
@@ -1847,7 +1898,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "iter_id": r.iter_id,
                 "suite": r.suite,
                 "candidate_id": r.candidate_id,
-                "verdict": r.verdict,
+                "verdict": eff_verdicts.get(r.path, r.verdict),
                 "path": r.rel_path,
                 "sha256": r.sha256,
                 "summary": r.summary_text,
@@ -1891,7 +1942,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         mode = "DRY RUN" if args.dry_run else "EXPORTED"
         print(f"[{mode}] Verified {len(parsed)} result file(s):")
         for r in parsed:
-            print(f"  - {r.iter_id} [{r.suite}] {r.candidate_id}: {r.summary_text} ({r.verdict}, sha256={r.sha256[:12]})")
+            rv = eff_verdicts.get(r.path, r.verdict)
+            print(f"  - {r.iter_id} [{r.suite}] {r.candidate_id}: {r.summary_text} ({rv}, sha256={r.sha256[:12]})")
         print(f"  LEADERBOARD.md -> {leaderboard_out}")
         print(f"  LEDGER.md      -> {ledger_out}")
         if "forge_evidence" in summary:

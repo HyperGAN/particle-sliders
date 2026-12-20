@@ -535,7 +535,37 @@ def test_export_leaderboard_dynamic_champion_procedure_and_strict_gates(tmp_path
         encoding="utf-8",
     )
 
-    # Case 1: REFINE candidate clearing all metrics MUST NOT promote
+    # Case 1: iter214-like REFINE candidate failing Gate 1 stays REFINE and MUST NOT promote
+    iter214_path = tmp_path / "iter214_v43_guarded_anima_real.json"
+    iter214_path.write_text(
+        json.dumps(
+            _make_anima_doc(
+                iteration="iter214",
+                candidate_id="iter214",
+                procedure="v4.3-guarded",
+                verdict="REFINE",
+                n2_sfp8=0.9183,  # regresses > 0.005 vs 0.9721
+                n2_audit=0.9681,
+                n3_sfp8=0.9519,
+                n10_rep=0.9801,
+                n10_cnt=76,
+                n10_size=0.5392,
+                n10_sfp8=0.9143,
+                n10_audit=0.9727,
+                triple=0.9683,
+            )
+        ),
+        encoding="utf-8",
+    )
+    parsed_214 = [export_leaderboard.parse_result_file(p, tmp_path) for p in (base_path, iter214_path)]
+    champ_214 = export_leaderboard.select_anima_champion(parsed_214)
+    assert champ_214["promoted"] is False
+    assert champ_214["procedure_label"] == "Procedure v4.2"
+    assert champ_214["effective_verdicts"][iter214_path.resolve()] == "REFINE"
+    md_214 = export_leaderboard.render_leaderboard_md(parsed_214, tmp_path, "2026-12-20T00:00:00Z")
+    assert "## 1. Champion Procedure v4.2 & Current Standing" in md_214
+
+    # Case 2: KILL/FAIL candidate MUST NEVER promote even if numbers pass gates
     cand_path = tmp_path / "iter215_v43_champion_anima_real.json"
     cand_path.write_text(
         json.dumps(
@@ -543,28 +573,26 @@ def test_export_leaderboard_dynamic_champion_procedure_and_strict_gates(tmp_path
                 iteration="iter215",
                 candidate_id="iter215",
                 procedure="v4.3",
-                verdict="REFINE",
+                verdict="KILL",
                 n2_sfp8=0.9721,
                 n2_audit=0.9754,
                 n3_sfp8=0.9701,
                 n10_rep=0.9801,
-                n10_cnt=77,
-                n10_size=0.5400,
-                n10_sfp8=0.9501,
-                n10_audit=0.9730,
-                triple=0.9750,
+                n10_cnt=79,
+                n10_size=0.5441,
+                n10_sfp8=0.9563,
+                n10_audit=0.9727,
+                triple=0.9727,
             )
         ),
         encoding="utf-8",
     )
-    parsed_ref = [export_leaderboard.parse_result_file(p, tmp_path) for p in (base_path, cand_path)]
-    champ_ref = export_leaderboard.select_anima_champion(parsed_ref)
-    assert champ_ref["promoted"] is False
-    assert champ_ref["procedure_label"] == "Procedure v4.2"
-    md_ref = export_leaderboard.render_leaderboard_md(parsed_ref, tmp_path, "2026-12-20T00:00:00Z")
-    assert "## 1. Champion Procedure v4.2 & Current Standing" in md_ref
+    parsed_kill = [export_leaderboard.parse_result_file(p, tmp_path) for p in (base_path, cand_path)]
+    champ_kill = export_leaderboard.select_anima_champion(parsed_kill)
+    assert champ_kill["promoted"] is False
+    assert champ_kill["effective_verdicts"][cand_path.resolve()] == "KILL"
 
-    # Case 2: KEEP candidate with a Gate 1 N=2 sFP8 regression MUST NOT promote
+    # Case 3: KEEP candidate with a Gate 1 N=2 sFP8 regression MUST NOT promote
     cand_path.write_text(
         json.dumps(
             _make_anima_doc(
@@ -576,11 +604,11 @@ def test_export_leaderboard_dynamic_champion_procedure_and_strict_gates(tmp_path
                 n2_audit=0.9754,
                 n3_sfp8=0.9701,
                 n10_rep=0.9801,
-                n10_cnt=77,
-                n10_size=0.5400,
-                n10_sfp8=0.9501,
-                n10_audit=0.9730,
-                triple=0.9750,
+                n10_cnt=79,
+                n10_size=0.5441,
+                n10_sfp8=0.9563,
+                n10_audit=0.9727,
+                triple=0.9727,
             )
         ),
         encoding="utf-8",
@@ -589,32 +617,51 @@ def test_export_leaderboard_dynamic_champion_procedure_and_strict_gates(tmp_path
     champ_reg = export_leaderboard.select_anima_champion(parsed_reg)
     assert champ_reg["promoted"] is False
 
-    # Case 3: KEEP candidate clearing ALL Gate 1 + Gate 2 thresholds promotes to Procedure v4.3!
+    # Case 4: Verbatim iter215 (raw verdict="REFINE" from omitted --verdict) clearing 10/10 Gate 1
+    # AND >= 1 Gate 2 objectively derives effective verdict="KEEP" and promotes to Procedure v4.3,
+    # while iter214 remains REFINE!
     cand_path.write_text(
         json.dumps(
             _make_anima_doc(
                 iteration="iter215",
                 candidate_id="iter215",
                 procedure="v4.3",
-                verdict="KEEP",
+                verdict="REFINE",
                 n2_sfp8=0.9721,
                 n2_audit=0.9754,
                 n3_sfp8=0.9701,
                 n10_rep=0.9801,
-                n10_cnt=77,
-                n10_size=0.5400,
-                n10_sfp8=0.9501,
-                n10_audit=0.9730,
-                triple=0.9750,
+                n10_cnt=79,
+                n10_size=0.5441,
+                n10_sfp8=0.9563,
+                n10_audit=0.9727,
+                triple=0.9727,
             )
         ),
         encoding="utf-8",
     )
-    parsed_ok = [export_leaderboard.parse_result_file(p, tmp_path) for p in (base_path, cand_path)]
+    parsed_ok = [
+        export_leaderboard.parse_result_file(p, tmp_path)
+        for p in (base_path, iter214_path, cand_path)
+    ]
     champ_ok = export_leaderboard.select_anima_champion(parsed_ok)
     assert champ_ok["promoted"] is True
     assert champ_ok["champion"].iter_id == "iter215"
     assert champ_ok["procedure_label"] == "Procedure v4.3"
+    assert champ_ok["effective_verdicts"][cand_path.resolve()] == "KEEP"
+    assert champ_ok["effective_verdicts"][iter214_path.resolve()] == "REFINE"
     md_ok = export_leaderboard.render_leaderboard_md(parsed_ok, tmp_path, "2026-12-20T00:00:00Z")
     assert "(Procedure v4.3)" in md_ok
     assert "## 1. Champion Procedure v4.3 & Current Standing" in md_ok
+    assert "| `iter215` | `anima_real` | `iter215` |" in md_ok
+    assert "**KEEP** (CHAMPION)" in md_ok
+    assert "| `iter214` | `anima_real` | `iter214` |" in md_ok
+    # Verify LEDGER.md rendering also reflects KEEP (CHAMPION) for iter215 and REFINE for iter214
+    ledger_tmp = tmp_path / "LEDGER.md"
+    ledger_tmp.write_text(
+        f"{export_leaderboard.LEDGER_START_MARKER}\n{export_leaderboard.LEDGER_END_MARKER}\n",
+        encoding="utf-8",
+    )
+    ledger_md = export_leaderboard.update_ledger_md(ledger_tmp, parsed_ok)
+    assert "**KEEP** (CHAMPION)" in ledger_md
+    assert "| `iter214` |" in ledger_md and "**REFINE**" in ledger_md

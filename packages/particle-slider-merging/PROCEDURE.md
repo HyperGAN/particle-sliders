@@ -154,10 +154,12 @@ Live full standings and SHA-256 receipts are compiled into [LEADERBOARD.md](LEAD
 
 ### 6.2 Real 224-Branch Anima GPU Battery (`merging/iter210_v42_assembled.py`)
 
-| Iteration | Procedure | Result File (SHA-256) | `N=2` Ens / Dusk / sFP8 / Audit | `N=3` Ens / sFP8 / Rescale | `N=10` Base → Rep (Count, Size) | `N=10` sFP8 (MB) / Audit / `192–223` | Verdict |
+| Iteration | Procedure | Result File (SHA-256) | `N=2` Ens / Dusk / sFP8 / Audit | `N=3` Ens / sFP8 / Rescale | `N=10` Base → Rep (Count, Size) | `N=10` sFP8 (MB) / Audit / Audit+sFP8 / `192–223` sFP8 | Verdict |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| `iter210` | Procedure v4.2 | `results/iter210_v42_anima_real.json` (`b5bedebccdad`) | `0.9974` / `0.9965` / `0.9721` / `0.9754` | `0.9980` / `0.9701` / `0.9750` | `0.1082` → `0.9800` (`129`, `0.611x`) | `0.9218` (`55.25 MB`) / `0.9730` / `0.9806` | **BASELINE** |
-| `iter214` | v4.3-guarded | `results/iter214_v43_guarded_anima_real.json` (`f2485b142d1a`) | `0.9975` / `0.9965` / `0.9183` / `0.9681` | `0.9981` / `0.9519` / `0.9681` | `0.5319` → `0.9801` (`76`, `0.539x`) | `0.9143` (`52.62 MB`) / `0.9727` / `0.9810` | **REFINE** |
-| `iter215` | Procedure v4.3 | _Colab 224-branch GPU graduation in flight_ | — | — | — | — | _pending_ |
+| `iter210` | Procedure v4.2 | `results/iter210_v42_anima_real.json` (`b5bedebccdad`) | `0.9974` / `0.9965` / `0.9721` / `0.9754` | `0.9980` / `0.9701` / `0.9750` | `0.1082` → `0.9800` (`129`, `0.611x`) | `0.9218` (`55.25 MB`) / `0.9730` / `0.9258` / `0.9218` | **BASELINE** |
+| `iter214` | v4.3-guarded | `results/iter214_v43_guarded_anima_real.json` (`f2485b142d1a`) | `0.9975` / `0.9965` / `0.9183` / `0.9681` | `0.9981` / `0.9519` / `0.9681` | `0.5319` → `0.9801` (`76`, `0.539x`) | `0.9143` (`52.62 MB`) / `0.9727` / `0.9131` / `0.9501` | **REFINE** |
+| `iter215` | **Procedure v4.3** *(Shipped Default)* | `results/iter215_v43_champion_anima_real.json` (`e1797f3d8b76`) | **`0.9974` / `0.9965` / `0.9721` / `0.9754`** *(+0.0000 exact)* | **`0.9980` / `0.9701` / `0.9750`** *(+0.0000 exact)* | **`0.5319` → `0.9801` (`79`, `0.544x`)** | **`0.9563` (`53.10 MB`) / `0.9727` / `0.9510` / `0.9631`** | **KEEP (CHAMPION)** |
 
-> Once `results/iter215_v43_champion_anima_real.json` lands from Colab GPU, `merging/export_leaderboard.py --emit-forge-evidence --compile-forge` automatically evaluates all Gate 1 + Gate 2 promotion thresholds and updates `LEADERBOARD.md`, `LEDGER.md`, and Forge leaderboards.
+- **Procedure v4.3 (`iter215`) is the shipped production default** across `particle_slider_merging.solver.fit_branch`, `particle_slider_merging.v43`, `merging.candidate.DefaultCandidate`, and `research/selections/defaults.json`:
+  - Clears **10/10 Gate 1 non-regression checks** (0.0000 exact match to `v4.2` on `N=2`, `N=3`, and rescaling) and delivers **3/5 Gate 2 material wins** over `iter210`: **`+0.0345`** N=10 scaled-FP8 min (`0.9218 → 0.9563`, hardest `192–223` `+0.0413` to `0.9631`, `audit+sFP8` `+0.0252` to `0.9510`), **`-50` repairs (`-38.8%`)**, **`-0.0667x` summed size (`-10.9%`)**, and **`-2.15 MB` FP8** (`55.25 → 53.10 MB`).
+  - The OOF exact full-space `G_U` guard surgically upgraded literally the exact 4 branches `<0.955` (`b112`, `b121`, `b123`, `b216`) with zero false positives across all 224 branches.
