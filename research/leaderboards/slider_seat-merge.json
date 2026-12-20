@@ -15,6 +15,138 @@
       "fixed_seed_denominator": 1,
       "rows": [
         {
+          "candidate_id": "iter211",
+          "control_id": "naive_weight_average",
+          "cost_totals": {
+            "gpu_seconds": 1999.968,
+            "usd_spent": 0.0,
+            "wall_seconds": 1999.968
+          },
+          "evidence_use": "confirmatory",
+          "holdout_disclosure": "disjoint-held-and-unseen-audit-draws-224-branches",
+          "interaction_verdict": null,
+          "primary_metric": {
+            "control_mean": -14.796307,
+            "mean": 0.980117,
+            "name": "anima_224_n10_min_branch_retention",
+            "paired_delta_mean": 15.776424,
+            "paired_delta_sd": 0.0,
+            "sd": 0.0,
+            "sign_p": 1.0
+          },
+          "readout_id": "rd_merge_iter211_anima_real_d74de720",
+          "seed_pass_ci_95": [
+            0.025,
+            1.0
+          ],
+          "seeds_passed": 1,
+          "seeds_total": 1,
+          "study_id": "st_merge_anima_real_v42",
+          "tuning_budget_disclosure": "procedure-v42-fixed-protocol-worst-first-repair",
+          "unmeasured_cases": 0,
+          "upstream_status": "current",
+          "verdict": "PASS"
+        },
+        {
+          "candidate_id": "iter212",
+          "control_id": "naive_weight_average",
+          "cost_totals": {
+            "gpu_seconds": 1031.644,
+            "usd_spent": 0.0,
+            "wall_seconds": 1031.644
+          },
+          "evidence_use": "confirmatory",
+          "holdout_disclosure": "disjoint-held-and-unseen-audit-draws-224-branches",
+          "interaction_verdict": null,
+          "primary_metric": {
+            "control_mean": -14.796307,
+            "mean": 0.980043,
+            "name": "anima_224_n10_min_branch_retention",
+            "paired_delta_mean": 15.77635,
+            "paired_delta_sd": 0.0,
+            "sd": 0.0,
+            "sign_p": 1.0
+          },
+          "readout_id": "rd_merge_iter212_anima_real_475a57b4",
+          "seed_pass_ci_95": [
+            0.025,
+            1.0
+          ],
+          "seeds_passed": 1,
+          "seeds_total": 1,
+          "study_id": "st_merge_anima_real_v42",
+          "tuning_budget_disclosure": "procedure-v42-fixed-protocol-worst-first-repair",
+          "unmeasured_cases": 0,
+          "upstream_status": "current",
+          "verdict": "PASS"
+        },
+        {
+          "candidate_id": "iter213_combined",
+          "control_id": "naive_weight_average",
+          "cost_totals": {
+            "gpu_seconds": 1911.895,
+            "usd_spent": 0.0,
+            "wall_seconds": 1911.895
+          },
+          "evidence_use": "confirmatory",
+          "holdout_disclosure": "disjoint-held-and-unseen-audit-draws-224-branches",
+          "interaction_verdict": null,
+          "primary_metric": {
+            "control_mean": -14.796307,
+            "mean": 0.980117,
+            "name": "anima_224_n10_min_branch_retention",
+            "paired_delta_mean": 15.776424,
+            "paired_delta_sd": 0.0,
+            "sd": 0.0,
+            "sign_p": 1.0
+          },
+          "readout_id": "rd_merge_iter213_anima_real_7c74fa3c",
+          "seed_pass_ci_95": [
+            0.025,
+            1.0
+          ],
+          "seeds_passed": 1,
+          "seeds_total": 1,
+          "study_id": "st_merge_anima_real_v42",
+          "tuning_budget_disclosure": "procedure-v42-fixed-protocol-worst-first-repair",
+          "unmeasured_cases": 0,
+          "upstream_status": "current",
+          "verdict": "PASS"
+        },
+        {
+          "candidate_id": "iter214",
+          "control_id": "naive_weight_average",
+          "cost_totals": {
+            "gpu_seconds": 2166.036,
+            "usd_spent": 0.0,
+            "wall_seconds": 2166.036
+          },
+          "evidence_use": "confirmatory",
+          "holdout_disclosure": "disjoint-held-and-unseen-audit-draws-224-branches",
+          "interaction_verdict": null,
+          "primary_metric": {
+            "control_mean": -14.796307,
+            "mean": 0.980117,
+            "name": "anima_224_n10_min_branch_retention",
+            "paired_delta_mean": 15.776424,
+            "paired_delta_sd": 0.0,
+            "sd": 0.0,
+            "sign_p": 1.0
+          },
+          "readout_id": "rd_merge_iter214_anima_real_f2485b14",
+          "seed_pass_ci_95": [
+            0.025,
+            1.0
+          ],
+          "seeds_passed": 1,
+          "seeds_total": 1,
+          "study_id": "st_merge_anima_real_v42",
+          "tuning_budget_disclosure": "procedure-v42-fixed-protocol-worst-first-repair",
+          "unmeasured_cases": 0,
+          "upstream_status": "current",
+          "verdict": "PASS"
+        },
+        {
           "candidate_id": "v4.2",
           "control_id": "naive_weight_average",
           "cost_totals": {
@@ -26,10 +158,10 @@
           "holdout_disclosure": "disjoint-held-and-unseen-audit-draws-224-branches",
           "interaction_verdict": null,
           "primary_metric": {
-            "control_mean": -3.824581,
+            "control_mean": -14.796307,
             "mean": 0.980043,
             "name": "anima_224_n10_min_branch_retention",
-            "paired_delta_mean": 4.804624,
+            "paired_delta_mean": 15.77635,
             "paired_delta_sd": 0.0,
             "sd": 0.0,
             "sign_p": 1.0
@@ -84,6 +216,105 @@
             "sign_p": 0.0625
           },
           "readout_id": "rd_merge_iter000_toy_e9296105",
+          "seed_pass_ci_95": [
+            0.478176,
+            1.0
+          ],
+          "seeds_passed": 5,
+          "seeds_total": 5,
+          "study_id": "st_merge_toy_v42",
+          "tuning_budget_disclosure": "tuned-on-dev-seeds-only-validated-on-untouched-fresh-seeds",
+          "unmeasured_cases": 0,
+          "upstream_status": "current",
+          "verdict": "PASS"
+        },
+        {
+          "candidate_id": "iter211_minimax_ridge_cv",
+          "control_id": "naive_weight_averaging",
+          "cost_totals": {
+            "gpu_seconds": 0.0,
+            "usd_spent": 0.0,
+            "wall_seconds": 180.648
+          },
+          "evidence_use": "confirmatory",
+          "holdout_disclosure": "untouched-fresh-seeds-5-17sets",
+          "interaction_verdict": null,
+          "primary_metric": {
+            "control_mean": 0.008725,
+            "mean": 0.937046,
+            "name": "toy_n4_per_slider_retention_mean",
+            "paired_delta_mean": 0.928321,
+            "paired_delta_sd": 0.0,
+            "sd": 0.011496,
+            "sign_p": 0.0625
+          },
+          "readout_id": "rd_merge_iter211_toy_3a329466",
+          "seed_pass_ci_95": [
+            0.478176,
+            1.0
+          ],
+          "seeds_passed": 5,
+          "seeds_total": 5,
+          "study_id": "st_merge_toy_v42",
+          "tuning_budget_disclosure": "tuned-on-dev-seeds-only-validated-on-untouched-fresh-seeds",
+          "unmeasured_cases": 0,
+          "upstream_status": "current",
+          "verdict": "PASS"
+        },
+        {
+          "candidate_id": "iter212_fp8_refit_and_group_scale",
+          "control_id": "naive_weight_averaging",
+          "cost_totals": {
+            "gpu_seconds": 0.0,
+            "usd_spent": 0.0,
+            "wall_seconds": 180.691
+          },
+          "evidence_use": "confirmatory",
+          "holdout_disclosure": "untouched-fresh-seeds-5-17sets",
+          "interaction_verdict": null,
+          "primary_metric": {
+            "control_mean": 0.008725,
+            "mean": 0.934414,
+            "name": "toy_n4_per_slider_retention_mean",
+            "paired_delta_mean": 0.925689,
+            "paired_delta_sd": 0.0,
+            "sd": 0.011893,
+            "sign_p": 0.0625
+          },
+          "readout_id": "rd_merge_iter212_toy_f215866c",
+          "seed_pass_ci_95": [
+            0.478176,
+            1.0
+          ],
+          "seeds_passed": 5,
+          "seeds_total": 5,
+          "study_id": "st_merge_toy_v42",
+          "tuning_budget_disclosure": "tuned-on-dev-seeds-only-validated-on-untouched-fresh-seeds",
+          "unmeasured_cases": 0,
+          "upstream_status": "current",
+          "verdict": "PASS"
+        },
+        {
+          "candidate_id": "iter214_v43_guarded",
+          "control_id": "naive_weight_averaging",
+          "cost_totals": {
+            "gpu_seconds": 0.0,
+            "usd_spent": 0.0,
+            "wall_seconds": 262.39
+          },
+          "evidence_use": "confirmatory",
+          "holdout_disclosure": "untouched-fresh-seeds-5-17sets",
+          "interaction_verdict": null,
+          "primary_metric": {
+            "control_mean": 0.008758,
+            "mean": 0.937853,
+            "name": "toy_n4_per_slider_retention_mean",
+            "paired_delta_mean": 0.929095,
+            "paired_delta_sd": 0.0,
+            "sd": 0.012112,
+            "sign_p": 0.0625
+          },
+          "readout_id": "rd_merge_iter214_toy_b2ce98f5",
           "seed_pass_ci_95": [
             0.478176,
             1.0
