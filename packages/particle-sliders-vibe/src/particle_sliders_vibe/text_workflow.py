@@ -21,7 +21,7 @@ from .image_judge import JEV, Reader
 from .image_score import URL as DEFAULT_JUDGE_ENDPOINT
 from .text_backend import prompt_key, text_backend, writes_text_prompts
 from .text_model import DEFAULT_REPLY_TOKENS, PROFILE, fit, freeze_rows, text_recipe, token_gain
-from .text_replies import full_replies, require_complete
+from .text_replies import REPLY_LIMIT_ERROR, full_replies, require_complete
 
 from .teacher_admission import TeacherAdmission
 
@@ -209,6 +209,11 @@ def prepare_text_prompts(model, root, vibe, progress, provider=None, *, complete
     return _prepare_prompts(root, vibe, progress, provider, author, complete_replies, backend.completion)
 
 
+def _skip_capped_candidate(host, reply):
+    """Opt in only for models that can replace a teaching candidate or a control."""
+    return reply.get("finish_reason") == "length" and getattr(host, "skip_capped_candidates", False) is True
+
+
 def measured_reply(host, judge, prompt, cue="", *, saved_reply=None):
     # Check the backend's input format and tokenizer before requesting a sample.
     # A writer-generated input outside the host budget rejects only that trial.
@@ -219,6 +224,10 @@ def measured_reply(host, judge, prompt, cue="", *, saved_reply=None):
             return None, None, str(exc)
         saved_reply = host.reply(prompt, cue=cue)
     reply = saved_reply
+    # Keep the original tokens as evidence. A longer budget would be a different
+    # experiment, so this candidate cannot be scored or retried as a judge outage.
+    if _skip_capped_candidate(host, reply):
+        return reply, None, REPLY_LIMIT_ERROR
     score = judge.measure(prompt, reply)
     return (
         reply,
@@ -329,12 +338,15 @@ def measured_context(record):
     )
 
 
-def has_unmeasured_reply(record):
-    if record.get("neutral_score") is None and record.get("neutral") is not None:
+def has_unmeasured_reply(record, host=None):
+    def pending(score, reply):
+        return score is None and reply is not None and not _skip_capped_candidate(host, reply)
+
+    if pending(record.get("neutral_score"), record.get("neutral")):
         return True
     return any(
-        (c["score"] is None and c["reply"] is not None)
-        or (c.get("explicit_score") is None and c.get("explicit_reply") is not None)
+        pending(c["score"], c["reply"])
+        or pending(c.get("explicit_score"), c.get("explicit_reply"))
         for c in record["candidates"]
     )
 
@@ -484,7 +496,7 @@ def qualify(host, judge, root, vibe, progress, first_plan=None, provider=None, *
             return list(kept.values())
         resumed_progress(f"Reviewing saved teachers at effect cutoff {policy.minimum:.2f}")
         for past in attempts:
-            if past["slot"] in kept or "options" not in past or not has_unmeasured_reply(past):
+            if past["slot"] in kept or "options" not in past or not has_unmeasured_reply(past, host):
                 continue
             was_measured = measured_context(past)
             qualify_scene(
@@ -592,6 +604,12 @@ def panel_reply(host, judge, prompt, path, *, alpha=None, profile=None, sealed=F
         entry = dict(request=request, reply=reply, score=None)
         if path is not None:
             write_json(path, entry)
+    if _skip_capped_candidate(host, entry["reply"]):
+        # The baseline can use a reserve prompt. A strength must keep the same
+        # panel, so a capped treatment rules it out. Never seal a prefix.
+        if entry["score"] is not None or sealed:
+            require_complete(entry["reply"])
+        return entry["reply"], None
     if entry["score"] is None and not sealed:
         entry["score"] = judge.measure(prompt, entry["reply"])
         if path is not None and entry["score"] is not None:
@@ -636,7 +654,8 @@ def baseline_panel(host, judge, primary, reserve, *, evidence=None):
 
 def compare(host, judge, prompts, off, alpha, profile, *, evidence=None, sealed=False):
     pairs = []
-    for index, (prompt, (baseline, baseline_score)) in enumerate(zip(prompts, off, strict=True)):
+    panel = list(zip(prompts, off, strict=True))
+    for index, (prompt, (baseline, baseline_score)) in enumerate(panel):
         path = evidence / f"{index}.json" if evidence is not None else None
         reply, score = panel_reply(host, judge, prompt, path, alpha=alpha, profile=profile, sealed=sealed)
         intact = score is not None and score["broken"] < 0.5
@@ -655,7 +674,11 @@ def compare(host, judge, prompts, off, alpha, profile, *, evidence=None, sealed=
                 ],
             )
         )
-    intact = bool(pairs) and all(pair["intact"] for pair in pairs)
+        if _skip_capped_candidate(host, reply):
+            # Keep the failed case for replay. No later answer could make
+            # this setting intact, and it may also exhaust the token budget.
+            break
+    intact = bool(pairs) and len(pairs) == len(panel) and all(pair["intact"] for pair in pairs)
     return dict(
         alpha=alpha,
         schedule=profile,
@@ -764,7 +787,8 @@ def tune_text_strength(
             row = compare(host, judge, prompts, off, alpha, profile, **options)
             probes[profile, alpha] = row
             write_json(root / "strengths.json", list(probes.values()))
-            progress("strength", len(probes), 0, f"Measured {profile} strength {alpha:g}")
+            status = "Measured" if row["intact"] else "Rejected"
+            progress("strength", len(probes), 0, f"{status} {profile} strength {alpha:g}")
             return row["gain"] if row["intact"] else None
 
         trace = list(search_constant(score).items())
