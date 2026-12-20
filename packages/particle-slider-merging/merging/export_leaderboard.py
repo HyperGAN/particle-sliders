@@ -844,12 +844,92 @@ def rank_anima_results(anima_results: Sequence[ParsedResult]) -> list[tuple[Pars
     return sorted(pairs, key=lambda pair: _anima_rank_key(pair[0], pair[1]), reverse=True)
 
 
+def evaluate_anima_promotion_gates(
+    cand_am: Mapping[str, Any],
+    base_am: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Evaluate frozen Gate 1 (strict non-regression) and Gate 2 (material win) against baseline."""
+    gate1_failures: list[str] = []
+
+    b_rep, c_rep = base_am.get("n10_min_branch"), cand_am.get("n10_min_branch")
+    if b_rep is not None and (c_rep is None or c_rep < b_rep - 0.002):
+        gate1_failures.append(f"n10_min_branch {c_rep} < {b_rep - 0.002:.6f}")
+    c_dusk = cand_am.get("n2", {}).get("dusk_canary") if isinstance(cand_am.get("n2"), Mapping) else None
+    if c_dusk is not None and c_dusk < 0.98:
+        gate1_failures.append(f"n2.dusk_canary {c_dusk:.6f} < 0.980000")
+    c_rescale = cand_am.get("strength_rescaling_min")
+    if c_rescale is not None and c_rescale < 0.97:
+        gate1_failures.append(f"strength_rescaling_min {c_rescale:.6f} < 0.970000")
+    b_n2_fp8, c_n2_fp8 = base_am.get("n2_sfp8_min"), cand_am.get("n2_sfp8_min")
+    if b_n2_fp8 is not None and c_n2_fp8 is not None and c_n2_fp8 < b_n2_fp8 - 0.005:
+        gate1_failures.append(f"n2_sfp8_min {c_n2_fp8:.6f} < {b_n2_fp8 - 0.005:.6f}")
+    b_n3_fp8, c_n3_fp8 = base_am.get("n3_sfp8_min"), cand_am.get("n3_sfp8_min")
+    if b_n3_fp8 is not None and c_n3_fp8 is not None and c_n3_fp8 < b_n3_fp8 - 0.005:
+        gate1_failures.append(f"n3_sfp8_min {c_n3_fp8:.6f} < {b_n3_fp8 - 0.005:.6f}")
+    b_n2_aud, c_n2_aud = base_am.get("n2_audit_min"), cand_am.get("n2_audit_min")
+    if b_n2_aud is not None and c_n2_aud is not None and c_n2_aud < b_n2_aud - 0.005:
+        gate1_failures.append(f"n2_audit_min {c_n2_aud:.6f} < {b_n2_aud - 0.005:.6f}")
+    b_fp8, c_fp8 = base_am.get("scaled_fp8_min"), cand_am.get("scaled_fp8_min")
+    if b_fp8 is not None and c_fp8 is not None and c_fp8 < b_fp8 - 0.005:
+        gate1_failures.append(f"scaled_fp8_min {c_fp8:.6f} < {b_fp8 - 0.005:.6f}")
+    b_audit, c_audit = base_am.get("audit_draws_min"), cand_am.get("audit_draws_min")
+    if b_audit is not None and c_audit is not None and c_audit < b_audit - 0.005:
+        gate1_failures.append(f"audit_draws_min {c_audit:.6f} < {b_audit - 0.005:.6f}")
+    b_triple, c_triple = base_am.get("triple_crossings_min"), cand_am.get("triple_crossings_min")
+    if b_triple is not None and c_triple is not None and c_triple < b_triple - 0.005:
+        gate1_failures.append(f"triple_crossings_min {c_triple:.6f} < {b_triple - 0.005:.6f}")
+    b_size, c_size = base_am.get("n10_size_vs_summed"), cand_am.get("n10_size_vs_summed")
+    if b_size is not None and c_size is not None and c_size > b_size + 0.03:
+        gate1_failures.append(f"n10_size_vs_summed {c_size:.6f} > {b_size + 0.03:.6f}")
+
+    gate2_wins: list[str] = []
+    if b_fp8 is not None and c_fp8 is not None and (c_fp8 - b_fp8) >= 0.005:
+        gate2_wins.append(f"scaled FP8 min {b_fp8:.4f} -> {c_fp8:.4f} ({c_fp8 - b_fp8:+.4f})")
+    if b_audit is not None and c_audit is not None and (c_audit - b_audit) >= 0.003:
+        gate2_wins.append(f"audit min {b_audit:.4f} -> {c_audit:.4f} ({c_audit - b_audit:+.4f})")
+    if b_rep is not None and c_rep is not None and (c_rep - b_rep) >= 0.001:
+        gate2_wins.append(f"N=10 repaired min {b_rep:.4f} -> {c_rep:.4f} ({c_rep - b_rep:+.4f})")
+    b_cnt, c_cnt = base_am.get("n10_repaired_branches"), cand_am.get("n10_repaired_branches")
+    if b_cnt is not None and c_cnt is not None and (b_cnt - c_cnt) >= 5:
+        gate2_wins.append(f"repaired branches {b_cnt} -> {c_cnt} ({c_cnt - b_cnt:+d})")
+    if b_size is not None and c_size is not None and (b_size - c_size) >= 0.01:
+        gate2_wins.append(f"N=10 size {b_size:.3f}x -> {c_size:.3f}x ({c_size - b_size:+.3f}x)")
+
+    gate1_ok = not gate1_failures
+    gate2_ok = bool(gate2_wins)
+    return {
+        "gate1_ok": gate1_ok,
+        "gate1_failures": gate1_failures,
+        "gate2_ok": gate2_ok,
+        "gate2_wins": gate2_wins,
+        "eligible": gate1_ok and gate2_ok,
+    }
+
+
+def _champion_procedure_label(champ_r: ParsedResult | None, promoted: bool) -> str:
+    """Resolve the display procedure name (e.g. 'Procedure v4.3' when promoted, else 'Procedure v4.2')."""
+    if champ_r is not None and promoted:
+        raw_proc = _first_present(champ_r.doc, "procedure", "procedure_version")
+        if isinstance(raw_proc, str) and raw_proc.strip():
+            proc = raw_proc.strip()
+            return proc if proc.lower().startswith("procedure ") else f"Procedure {proc}"
+    return "Procedure v4.2"
+
+
 def select_anima_champion(
     anima_results: Sequence[ParsedResult],
 ) -> dict[str, Any]:
     """Select the current real-Anima champion; promote ONLY KEEP/PASS candidates clearing ALL frozen N=2/N=3/N=10 gates."""
     if not anima_results:
-        return {"champion": None, "champion_metrics": None, "baseline": None, "baseline_metrics": None, "promoted": False, "reason": "no real Anima results on disk"}
+        return {
+            "champion": None,
+            "champion_metrics": None,
+            "baseline": None,
+            "baseline_metrics": None,
+            "promoted": False,
+            "procedure_label": "Procedure v4.2",
+            "reason": "no real Anima results on disk",
+        }
 
     ranked = rank_anima_results(anima_results)
     baseline_pair = next(
@@ -861,12 +941,14 @@ def select_anima_champion(
     )
     if baseline_pair is None:
         top_r, top_am = ranked[0]
+        is_promoted = top_r.verdict in ("KEEP", "PASS")
         return {
             "champion": top_r,
             "champion_metrics": top_am,
             "baseline": None,
             "baseline_metrics": None,
-            "promoted": top_r.verdict in ("KEEP", "PASS"),
+            "promoted": is_promoted,
+            "procedure_label": _champion_procedure_label(top_r, is_promoted),
             "reason": "highest-ranked real Anima candidate",
         }
 
@@ -876,52 +958,8 @@ def select_anima_champion(
         # Never promote REFINE, KILL, or FAIL candidates over the baseline Champion
         if r.path == base_r.path or r.verdict not in ("KEEP", "PASS"):
             return False, []
-        # Gate 1: strict non-regression across ALL frozen N=2, N=3, and N=10 FP32 + sFP8 + audit + stress gates
-        b_rep, c_rep = base_am.get("n10_min_branch"), am.get("n10_min_branch")
-        if b_rep is not None and (c_rep is None or c_rep < b_rep - 0.002):
-            return False, []
-        c_dusk = am["n2"].get("dusk_canary")
-        if c_dusk is not None and c_dusk < 0.98:
-            return False, []
-        c_rescale = am.get("strength_rescaling_min")
-        if c_rescale is not None and c_rescale < 0.97:
-            return False, []
-        b_n2_fp8, c_n2_fp8 = base_am.get("n2_sfp8_min"), am.get("n2_sfp8_min")
-        if b_n2_fp8 is not None and c_n2_fp8 is not None and c_n2_fp8 < b_n2_fp8 - 0.005:
-            return False, []
-        b_n3_fp8, c_n3_fp8 = base_am.get("n3_sfp8_min"), am.get("n3_sfp8_min")
-        if b_n3_fp8 is not None and c_n3_fp8 is not None and c_n3_fp8 < b_n3_fp8 - 0.005:
-            return False, []
-        b_n2_aud, c_n2_aud = base_am.get("n2_audit_min"), am.get("n2_audit_min")
-        if b_n2_aud is not None and c_n2_aud is not None and c_n2_aud < b_n2_aud - 0.005:
-            return False, []
-        b_fp8, c_fp8 = base_am.get("scaled_fp8_min"), am.get("scaled_fp8_min")
-        if b_fp8 is not None and c_fp8 is not None and c_fp8 < b_fp8 - 0.005:
-            return False, []
-        b_audit, c_audit = base_am.get("audit_draws_min"), am.get("audit_draws_min")
-        if b_audit is not None and c_audit is not None and c_audit < b_audit - 0.005:
-            return False, []
-        b_triple, c_triple = base_am.get("triple_crossings_min"), am.get("triple_crossings_min")
-        if b_triple is not None and c_triple is not None and c_triple < b_triple - 0.005:
-            return False, []
-        b_size, c_size = base_am.get("n10_size_vs_summed"), am.get("n10_size_vs_summed")
-        if b_size is not None and c_size is not None and c_size > b_size + 0.03:
-            return False, []
-
-        # Gate 2: material improvement on at least one frozen target metric
-        wins: list[str] = []
-        if b_fp8 is not None and c_fp8 is not None and (c_fp8 - b_fp8) >= 0.005:
-            wins.append(f"scaled FP8 min {b_fp8:.4f} -> {c_fp8:.4f} ({c_fp8 - b_fp8:+.4f})")
-        if b_audit is not None and c_audit is not None and (c_audit - b_audit) >= 0.003:
-            wins.append(f"audit min {b_audit:.4f} -> {c_audit:.4f} ({c_audit - b_audit:+.4f})")
-        if b_rep is not None and c_rep is not None and (c_rep - b_rep) >= 0.001:
-            wins.append(f"N=10 repaired min {b_rep:.4f} -> {c_rep:.4f} ({c_rep - b_rep:+.4f})")
-        b_cnt, c_cnt = base_am.get("n10_repaired_branches"), am.get("n10_repaired_branches")
-        if b_cnt is not None and c_cnt is not None and (b_cnt - c_cnt) >= 5:
-            wins.append(f"repaired branches {b_cnt} -> {c_cnt} ({c_cnt - b_cnt:+d})")
-        if b_size is not None and c_size is not None and (b_size - c_size) >= 0.01:
-            wins.append(f"N=10 size {b_size:.3f}x -> {c_size:.3f}x ({c_size - b_size:+.3f}x)")
-        return bool(wins), wins
+        gates = evaluate_anima_promotion_gates(am, base_am)
+        return bool(gates["eligible"]), list(gates["gate2_wins"])
 
     for cand_r, cand_am in ranked:
         ok, win_reasons = _beats_baseline(cand_r, cand_am)
@@ -932,6 +970,7 @@ def select_anima_champion(
                 "baseline": base_r,
                 "baseline_metrics": base_am,
                 "promoted": True,
+                "procedure_label": _champion_procedure_label(cand_r, True),
                 "reason": "; ".join(win_reasons),
             }
 
@@ -941,6 +980,7 @@ def select_anima_champion(
         "baseline": base_r,
         "baseline_metrics": base_am,
         "promoted": False,
+        "procedure_label": _champion_procedure_label(base_r, False),
         "reason": "Procedure v4.2 baseline stands as overall Champion (no KEEP climb candidate beat all frozen N=2/N=3/N=10 FP32+sFP8+audit gates without regression)",
     }
 
@@ -958,8 +998,9 @@ def render_leaderboard_md(results: Sequence[ParsedResult], repo_root: Path, gene
     base_am: dict[str, Any] | None = champ_info["baseline_metrics"]
     champ_path = champ_r.path if champ_r is not None else None
 
+    champ_proc = str(champ_info.get("procedure_label") or _champion_procedure_label(champ_r, bool(champ_info["promoted"])))
     champ_label = (
-        f"`{champ_r.iter_id}` (`{champ_r.candidate_id}`) — **PROMOTED over v4.2**"
+        f"`{champ_r.iter_id}` (`{champ_r.candidate_id}`, {champ_proc}) — **PROMOTED over v4.2**"
         if (champ_r is not None and champ_info["promoted"])
         else (f"`{champ_r.iter_id}` (`{champ_r.candidate_id}`)" if champ_r is not None else "Procedure v4.2 (`pending real GPU run`)")
     )
@@ -972,13 +1013,13 @@ def render_leaderboard_md(results: Sequence[ParsedResult], repo_root: Path, gene
         "",
         f"- **Lane:** Particle Slider Merging (`slider_seat` / `merge`)",
         f"- **Current Champion:** {champ_label}",
-        f"- **Champion Procedure:** [PROCEDURE.md](PROCEDURE.md) (Procedure v4.2)",
+        f"- **Champion Procedure:** [PROCEDURE.md](PROCEDURE.md) ({champ_proc})",
         f"- **Research Ledger:** [LEDGER.md](LEDGER.md)",
         f"- **Core SHA:** `{core_sha[:12]}` · **Generated:** `{generated_at}` · **Verified Result Files:** `{len(results)}`",
         "",
         "---",
         "",
-        "## 1. Champion Procedure v4.2 & Current Standing",
+        f"## 1. Champion {champ_proc} & Current Standing",
         "",
     ]
 
@@ -1061,6 +1102,12 @@ def render_leaderboard_md(results: Sequence[ParsedResult], repo_root: Path, gene
         "5. **Per-branch anchored ridge / TSVD refit** (anchor weights normalized by target energy; ridge/TSVD conditioning mandatory — plain LS explodes to `-28.6`)",
         "6. **Scalar alpha check** (checks ensemble + worst-branch retention; vector alpha is killed)",
         "7. **Worst-first repair + optional scaled FP8 storage** (closes 224-branch floor incl. hardest `192–223`; unscaled FP8 is killed)",
+    ])
+    if champ_info["promoted"] and "v4.3" in champ_proc.lower():
+        lines.append(
+            "8. **Procedure v4.3 extensions (`particle_slider_merging.v43`):** exact Procedure v4.2 + `per_row` scaled FP8 delegation for `N <= 3` (zero regression on N=2/N=3/rescaling/triples), paired with 3-fold leak-free minimax ridge-CV + cov-weighted `up`-SVD, 3-way leak-free `x_train`-only FP8 gate (`per_row` / `group_32_pure` / OOF-gated `group_32_refit`), and exact full-space (`G_U = up_q^T up_q`) OOF+jitter FP8-guarded worst-first repair for `N >= 4`."
+        )
+    lines.extend([
         "",
         "---",
         "",
@@ -1780,12 +1827,21 @@ def main(argv: Sequence[str] | None = None) -> int:
     generated_at = _utc_now()
     leaderboard_md = render_leaderboard_md(parsed, repo_root, generated_at)
     ledger_md = update_ledger_md(ledger_out, parsed)
+    champ_info = select_anima_champion([r for r in parsed if r.suite == "anima_real"])
+    champ_r = champ_info["champion"]
 
     summary: dict[str, Any] = {
         "ok": True,
         "dry_run": bool(args.dry_run),
         "generated_at": generated_at,
         "result_count": len(parsed),
+        "champion": {
+            "iter_id": champ_r.iter_id if champ_r is not None else None,
+            "candidate_id": champ_r.candidate_id if champ_r is not None else None,
+            "procedure": champ_info.get("procedure_label", "Procedure v4.2"),
+            "promoted": bool(champ_info["promoted"]),
+            "reason": champ_info["reason"],
+        },
         "results": [
             {
                 "iter_id": r.iter_id,

@@ -256,7 +256,21 @@ def test_v42_anchored_ridge_beats_naive_averaging_and_mirage_merge() -> None:
             ),
         )
 
-        # Killed control C: legacy unregularized global pinv LS on rank-deficient probes
+        # Default solver.fit_branch (now upgraded to Procedure v4.3 anchored ridge by default)
+        _, default_ens_mom, default_part_moms = fit_branch(
+            sources,
+            clouds,
+            weights,
+            codebook,
+            down_train,
+            [s.down(x_held) for s in sources],
+            compact,
+        )
+        default_rets = [float(retention(m, 1.0)) for m in default_part_moms]
+        default_mean = sum(default_rets) / len(default_rets)
+        default_worst = min(default_rets)
+
+        # Killed control C: explicit plain unconditioned LS / pinv negative control on rank-deficient probes
         rd_sources, rd_clouds, rd_train, rd_held = _build_imbalanced_sliders(
             seed=seed + 100, n_sliders=4, d_in=48, d_out=48, rank_deficient=True
         )
@@ -269,7 +283,26 @@ def test_v42_anchored_ridge_beats_naive_averaging_and_mirage_merge() -> None:
             budget=compact,
             config=V42Config(anchor_weight=1.5, ridge=1e-2, tsvd_rtol=1e-3, alpha_check=True),
         )
-        _, legacy_ens_mom, legacy_part_moms = fit_branch(
+        rd_plain_ls = fit_branch_v42_from_x(
+            rd_sources,
+            rd_train,
+            rd_held,
+            clouds=rd_clouds,
+            weights=weights,
+            codebook=rd_v42.codebook,
+            budget=compact,
+            config=V42Config(
+                anchor_weight=0.0,
+                ridge=0.0,
+                tsvd_rtol=0.0,
+                refit_mode="plain_ls",
+                balance_up_svd=False,
+                allow_killed_controls=True,
+            ),
+        )
+        legacy_worst = float(rd_plain_ls.min_block_retention)
+        legacy_ens = float(rd_plain_ls.ensemble_retention)
+        _, _, rd_default_part_moms = fit_branch(
             rd_sources,
             rd_clouds,
             weights,
@@ -278,8 +311,7 @@ def test_v42_anchored_ridge_beats_naive_averaging_and_mirage_merge() -> None:
             [s.down(rd_held) for s in rd_sources],
             compact,
         )
-        legacy_worst = min(float(retention(m, 1.0)) for m in legacy_part_moms)
-        legacy_ens = float(retention(legacy_ens_mom, 1.0))
+        rd_default_worst = min(float(retention(m, 1.0)) for m in rd_default_part_moms)
 
         rows.append({
             "seed": seed,
@@ -287,10 +319,13 @@ def test_v42_anchored_ridge_beats_naive_averaging_and_mirage_merge() -> None:
             "v42_mean": round(float(v42_res.mean_block_retention), 6),
             "v42_worst": round(float(v42_res.min_block_retention), 6),
             "v42_size_vs_single": round(float(v42_res.size_vs_single), 6),
+            "default_fit_branch_mean": round(float(default_mean), 6),
+            "default_fit_branch_worst": round(float(default_worst), 6),
             "naive_mean": round(float(naive_mean), 6),
             "mirage_ensemble": round(float(mirage_res.ensemble_retention), 6),
             "mirage_worst": round(float(mirage_res.min_block_retention), 6),
             "rd_v42_worst": round(float(rd_v42.min_block_retention), 6),
+            "rd_default_worst": round(float(rd_default_worst), 6),
             "rd_legacy_pinv_worst": round(float(legacy_worst), 6),
             "rd_legacy_pinv_ens": round(float(legacy_ens), 6),
         })
@@ -310,6 +345,10 @@ def test_v42_anchored_ridge_beats_naive_averaging_and_mirage_merge() -> None:
     assert (mean_worst - mean_mirage_worst) >= V42_OVER_MIRAGE_WORST_MARGIN
     assert sum(r["v42_worst"] > r["mirage_worst"] for r in rows) >= MIN_WINS
     assert sum(r["rd_v42_worst"] > r["rd_legacy_pinv_worst"] for r in rows) >= MIN_WINS
+    # Default solver.fit_branch (now Procedure v4.3 anchored ridge) also defeats naive, mirage, and plain-LS controls.
+    assert sum((r["default_fit_branch_mean"] - r["naive_mean"]) >= V42_OVER_NAIVE_MIN_MARGIN for r in rows) >= MIN_WINS
+    assert sum(r["default_fit_branch_worst"] > r["mirage_worst"] for r in rows) >= MIN_WINS
+    assert sum(r["rd_default_worst"] > r["rd_legacy_pinv_worst"] for r in rows) >= MIN_WINS
 
 
 @torch.no_grad()

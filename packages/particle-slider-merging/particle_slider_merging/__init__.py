@@ -1,4 +1,4 @@
-"""Native merge task, Procedure v4.2 compression solver, worst-first repair, and scaled FP8."""
+"""Native merge task, Procedure v4.3/v4.2 compression solvers, worst-first repair, and scaled FP8."""
 
 from importlib import import_module
 
@@ -6,6 +6,7 @@ _SOLVER_EXPORTS = (
     "Budget",
     "CompactBlock",
     "CompactBranch",
+    "DEFAULT_PROCEDURE",
     "attention_mass",
     "fit_branch",
     "important_units",
@@ -23,6 +24,18 @@ _V42_EXPORTS = (
     "fit_branch_v42",
     "fit_branch_v42_from_x",
     "select_scalar_alpha",
+)
+
+_V43_EXPORTS = (
+    "GroupFP8QuantizationStats",
+    "GroupScaledFP8Payload",
+    "V43Config",
+    "dequantize_group_scaled_fp8",
+    "fit_branch_v43",
+    "fit_branch_v43_from_x",
+    "fp8_guarded_repair_score_v43",
+    "quantize_group_scaled_fp8",
+    "roundtrip_branch_v43",
 )
 
 _REPAIR_EXPORTS = (
@@ -60,6 +73,7 @@ _METRICS_EXPORTS = (
 _MODULE_MAP = {
     **{name: ".solver" for name in _SOLVER_EXPORTS},
     **{name: ".v42" for name in _V42_EXPORTS},
+    **{name: ".v43" for name in _V43_EXPORTS},
     **{name: ".repair" for name in _REPAIR_EXPORTS},
     **{name: ".fp8" for name in _FP8_EXPORTS},
     **{name: ".metrics" for name in _METRICS_EXPORTS},
@@ -68,6 +82,7 @@ _MODULE_MAP = {
 __all__ = [
     *_SOLVER_EXPORTS,
     *_V42_EXPORTS,
+    *_V43_EXPORTS,
     *_REPAIR_EXPORTS,
     *_FP8_EXPORTS,
     *_METRICS_EXPORTS,

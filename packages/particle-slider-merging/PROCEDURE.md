@@ -1,7 +1,7 @@
-# Champion Procedure v4.2 — Particle Slider Merging
+# Champion Procedures v4.2 & v4.3 — Particle Slider Merging
 
 **Lane:** Particle Slider Merging Leaderboard (`slider_seat` / `merge`)
-**Status:** Initial v4.2 specification & entry contract *(measured numbers populated automatically by `merging/export_leaderboard.py` once CPU toy and Colab GPU real-Anima `results/iter*.json` artifacts land)*.
+**Production Default Solver:** `particle_slider_merging.solver.fit_branch` (`DEFAULT_PROCEDURE = "v43"` → `particle_slider_merging.v43.fit_branch_v43`; backwards-compatible `method="v42"` preserved in `particle_slider_merging.v42`).
 
 > **Evidence Rule:** A claim without a result file on disk (`packages/particle-slider-merging/results/iter*.json`) does not exist. All leaderboard standings, ledger rows, and Forge readouts are compiled strictly from verified, finite JSON artifacts with recorded SHA-256 digests.
 
@@ -27,7 +27,7 @@ Real-weight validation targets full 224-branch Anima routed particle sliders (`a
 
 ---
 
-## 2. The 7 Mandatory Stages of Procedure v4.2
+## 2. The 7 Mandatory Stages of Procedure v4.2 (`iter210`)
 
 1. **Block-union (never weight-average):**
    Combine $N$ routed particle sliders as independent `CompactBlock` sub-branches inside one `CompactBranch` feeding a shared low-rank projection (`reduce` → `up`), never averaging weights across sliders. Each block $j \in \{0,\dots,N-1\}$ remains independently addressable so per-slider strength rescaling `forward(x, strengths=...)` works end-to-end without refitting.
@@ -47,6 +47,24 @@ Real-weight validation targets full 224-branch Anima routed particle sliders (`a
 7. **Worst-first repair + optional scaled FP8 storage:**
    - **Worst-first repair:** Iteratively upgrade the lowest-retaining branches across all 224 branches along a configurable budget ladder (`compact → medium → gentle → high → exact_union`) up to a `floor_target` (e.g. `0.98`) under an explicit `repair_cap` / size budget, specifically closing the hardest range (`192–223`).
    - **Scaled FP8 storage (optional):** Quantize tensors to `torch.float8_e4m3fn` paired with explicit FP32 scale factors (`quantize_scaled_fp8` / `dequantize_scaled_fp8`) and verify round-trip retention. **Unscaled FP8 is permanently killed.**
+
+---
+
+## 2.5 Procedure v4.3 (`iter215`, Production Default in `particle_slider_merging.v43`)
+
+Procedure v4.3 is a strict, zero-killed-family extension of Procedure v4.2 shipped directly in `particle_slider_merging/v43.py` (and wired as the default in `particle_slider_merging.solver.fit_branch` and `merging.candidate.DefaultCandidate`):
+
+- **Small-$N$ ($N \le 3$ or `exact_union=True`) — Exact Procedure v4.2 + `per_row` Scaled FP8 Delegation:**
+  - `fit_branch_v43` delegates directly to `fit_branch_v42` (0.0000 regression on $N=2$ held/audit, $N=3$ held/audit, strength rescaling, and standalone opposing-sign $N=3$ triple crossings).
+  - `roundtrip_branch_v43` delegates directly to standard `per_row` scaled FP8 (`roundtrip_branch_scaled_fp8` + `per_row` codebook).
+  - `fp8_guarded_repair_score_v43` returns pure FP32 `worst_score` immediately (pure v4.2 repair, zero overhead).
+- **Large-$N$ ($N \ge 4$) — Minimax Ridge-CV + Leak-Free 3-Way FP8 Gate + OOF Exact Full-Space `G_U` FP8 Repair Guard:**
+  1. **3-fold leak-free strided-Gram ridge CV + 2-pass minimax anchoring + activation-covariance-weighted `up`-SVD (`fit_branch_v43`):**
+     Summarizes block features and QR targets on `x_train` into 3 strided fold Gram matrices, selects ridge across `(3e-4, 1e-3, 3e-3, 1e-2, 3e-2)` with a conservative `ridge >= 1e-3` tie-break within `tol=1e-3` (guarding unseen audit draws), boosts lagging sliders via 2-pass minimax residual weighting, and factors `up`/`reduce` in the activation-covariance metric before strictly scalar `alpha` verification.
+  2. **Leak-free 3-way `x_train`-only scaled FP8 gate (`roundtrip_branch_v43`):**
+     Selects per branch strictly on `x_train` among (a) unfitted `per_row` scaled FP8, (b) `group_32_pure` scaled FP8 with lossless diagonal `up`/`reduce` equilibration, and (c) `group_32_refit` (2-stage post-quantization anchored ridge compensation gated on a 20% out-of-fold inner-val slice + 5% activation jitter + relative-move trust region).
+  3. **OOF + 5% jitter exact full-space `G_U` FP8-guarded worst-first repair (`fp8_guarded_repair_score_v43`):**
+     Splits `x_train` deterministically 80/20 (`x_fit`/`x_oof`), fits `roundtrip_branch_v43` only on `x_fit`, and evaluates mathematically exact full-`d_out`-space retention via `G_U = up_q^T up_q` (capturing 100% of orthogonal `up.weight` FP8 quantization noise) on `x_oof` and 5% jitter (`min(oof, oof_jitter)`). Branches below `fp8_floor` (default `0.955`) are upgraded by 1 rung by `worst_first_repair`; passing branches finalize once on full `x_train` and populate `fp8_cache`.
 
 ---
 
@@ -77,16 +95,15 @@ $$\text{retention}(\hat{y}, y; \alpha) = 1 - \frac{\|\alpha \hat{y} - y\|_F^2}{\
   - `block_contribution_retention` per slider (explicitly tracking **Dusk** canary!)
   - `size_vs_summed_singles` and `size_vs_single`
   - **Strength rescaling:** end-to-end `(0.5, 1.5)`, `(1.5, 0.5)`, `(0.5, 1.5, 1.0)`, `(1.5, 0.5, 1.5)`
-  - **Full $N=10$ battery:** base v4.2 vs worst-first repair (all ranges incl. hardest `192–223`), scaled FP8 vs unscaled FP8 control, triple crossings, incremental merge-in, unseen audit draws, repair-cap frontier sweep, and activation shift/scale stress.
-- **Reference targets (cofounder real-weight benchmarks):**
-  - `Moonlit + Dusk + third`: `~0.985` ensemble, `0.91–0.92` min branch, `0.982–0.985` per-slider contrib, `~0.69x` summed singles; strength rescaling `x0.5/x1.5` at `0.992+`.
-  - $N=10$ battery with worst-first repair & scaled FP8: min branch closing at `~0.9817`.
+  - **Full $N=10$ battery:** base vs worst-first repair (all ranges incl. hardest `192–223`), scaled FP8 vs unscaled FP8 control, triple crossings, incremental merge-in, unseen audit draws, repair-cap frontier sweep, and activation shift/scale stress.
+- **Promotion gates (`export_leaderboard.py:select_anima_champion`):**
+  - Only `verdict in {"KEEP", "PASS"}` candidates clearing **all** Gate 1 non-regression floors vs `iter210` (`N=2`/`N=3`/`N=10` FP32, sFP8, audit, rescaling, triple crossings, size) **and** achieving a material Gate 2 win are promoted over `iter210`.
 
 ---
 
 ## 4. Killed Families (Never Re-Enter)
 
-Every candidate in `merging/candidate.py` and `merging/export_leaderboard.py` enforces a hard veto against re-entering any killed family:
+Every production entry point (`particle_slider_merging.{solver,v42,v43,fp8}`, `merging/candidate.py`, `merging/export_leaderboard.py`) enforces a hard veto against re-entering any killed family:
 
 | Family ID | Description | Why Killed |
 | :--- | :--- | :--- |
@@ -122,6 +139,25 @@ Every candidate in `merging/candidate.py` and `merging/export_leaderboard.py` en
 
 ---
 
-## 6. Measured Champion Summary
+## 6. Verified Measured Summary (On-Disk Artifacts)
 
-> _Pending real `results/iter*.json` artifacts from CPU toy (`merging/v7.py`) and Colab GPU real-Anima (`merging/iter210_v42_assembled.py`) runs. Once generated, `merging/export_leaderboard.py` writes the live standings to `LEADERBOARD.md`, updates `LEDGER.md`, and compiles `research/leaderboards/slider_seat-merge.{json,md}`._
+Live full standings and SHA-256 receipts are compiled into [LEADERBOARD.md](LEADERBOARD.md), [LEDGER.md](LEDGER.md), and `research/leaderboards/slider_seat-merge.{json,md}`.
+
+### 6.1 CPU Toy Harness (`merging/v7.py`, Untouched Fresh & 17-Seed Replication)
+
+| Iteration | Procedure | Result File (SHA-256) | Fresh `N=4` Mean / Worst (Size) | 17-Seed `N=4` Mean / Worst | 17-Seed `N=6` Mean / Worst | Verdict |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| `iter000` | Procedure v4.2 | `results/iter000_v7_toy.json` (`e9296105d01f`) | `0.9362` / `0.8911` (`1.96x`) | `0.9404` / `0.9071` | `0.9239` / `0.8454` | **BASELINE** |
+| `iter215` | Procedure v4.3 | `results/iter215_v7_toy.json` (`efb36278a5f6`) | `0.9384` / `0.8932` (`1.96x`) | `0.9420` / `0.9089` | `0.9253` / `0.8471` | **KEEP** |
+
+- `iter215` matches `v4.2` bit-for-bit at `N=2` (`0.9788`/`0.9706`) and `N=3` (`0.9493`/`0.9260`) with `100% per_row` FP8, clears the `N=4` success bar (`naive = 0.0088`), and improves both FP32 and sFP8 across `N=4, 6, 8` on fresh and 17-seed replication.
+
+### 6.2 Real 224-Branch Anima GPU Battery (`merging/iter210_v42_assembled.py`)
+
+| Iteration | Procedure | Result File (SHA-256) | `N=2` Ens / Dusk / sFP8 / Audit | `N=3` Ens / sFP8 / Rescale | `N=10` Base → Rep (Count, Size) | `N=10` sFP8 (MB) / Audit / `192–223` | Verdict |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| `iter210` | Procedure v4.2 | `results/iter210_v42_anima_real.json` (`b5bedebccdad`) | `0.9974` / `0.9965` / `0.9721` / `0.9754` | `0.9980` / `0.9701` / `0.9750` | `0.1082` → `0.9800` (`129`, `0.611x`) | `0.9218` (`55.25 MB`) / `0.9730` / `0.9806` | **BASELINE** |
+| `iter214` | v4.3-guarded | `results/iter214_v43_guarded_anima_real.json` (`f2485b142d1a`) | `0.9975` / `0.9965` / `0.9183` / `0.9681` | `0.9981` / `0.9519` / `0.9681` | `0.5319` → `0.9801` (`76`, `0.539x`) | `0.9143` (`52.62 MB`) / `0.9727` / `0.9810` | **REFINE** |
+| `iter215` | Procedure v4.3 | _Colab 224-branch GPU graduation in flight_ | — | — | — | — | _pending_ |
+
+> Once `results/iter215_v43_champion_anima_real.json` lands from Colab GPU, `merging/export_leaderboard.py --emit-forge-evidence --compile-forge` automatically evaluates all Gate 1 + Gate 2 promotion thresholds and updates `LEADERBOARD.md`, `LEDGER.md`, and Forge leaderboards.

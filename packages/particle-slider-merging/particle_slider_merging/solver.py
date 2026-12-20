@@ -1,5 +1,4 @@
 """Fit independent routed blocks to a signed ensemble on deployment activations."""
-from copy import deepcopy
 from dataclasses import dataclass
 import math
 
@@ -184,69 +183,101 @@ def important_units(branch, u, particles, hidden, *, probe_cap=1024):
     ]
 
 
-def _features(branch, xs, clouds, bases):
-    return torch.cat([block.features((x @ basis) @ basis.T, clouds)
-                      for block, x, basis in zip(branch.blocks, xs, bases, strict=True)], dim=-1)
+DEFAULT_PROCEDURE = "v43"
+
+_KILLED_METHOD_MAP = {
+    "weight_averaging": "weight_averaging",
+    "weight_avg": "weight_averaging",
+    "naive_avg": "weight_averaging",
+    "naive_averaging": "weight_averaging",
+    "perm_avg": "weight_averaging",
+    "permutation_avg": "weight_averaging",
+    "ties": "weight_averaging",
+    "dare": "weight_averaging",
+    "fisher": "weight_averaging",
+    "regmean": "weight_averaging",
+    "global_only": "global_only_mirage_refit",
+    "global_only_mirage": "global_only_mirage_refit",
+    "global_only_mirage_refit": "global_only_mirage_refit",
+    "mirage": "global_only_mirage_refit",
+    "shared_wd": "shared_wd_basis",
+    "shared_wd_basis": "shared_wd_basis",
+    "weighted_refit": "weighted_refit",
+    "extended_affine": "extended_affine_refit",
+    "extended_affine_refit": "extended_affine_refit",
+    "plain_ls": "plain_ls_refit",
+    "plain_ls_refit": "plain_ls_refit",
+    "pinv": "plain_ls_refit",
+    "vector_alpha": "vector_alpha",
+    "unscaled_fp8": "unscaled_fp8",
+}
 
 
 @torch.no_grad()
-def fit_branch(sources, clouds, weights, codebook, train, held, budget):
-    """train/held contain aligned native down projections for every source.
+def fit_branch(
+    sources,
+    clouds,
+    weights,
+    codebook,
+    train,
+    held,
+    budget,
+    *,
+    method=None,
+    v42_config=None,
+):
+    """Fit one merged CompactBranch on aligned native down-projections ``train``/``held``.
 
-    QR preserves Euclidean errors while keeping the ensemble target in its
-    exact output subspace. One rank-revealing ordinary LS fits all blocks.
+    Defaults to ``DEFAULT_PROCEDURE`` (Procedure v4.3: exact Procedure v4.2 anchored
+    ridge/TSVD for ``N <= 3`` and 3-fold minimax ridge-CV + cov-weighted ``up``-SVD
+    for ``N >= 4``), preserving full API and ``state_dict`` backwards compatibility:
+
+    - Accepts either ``list[Tensor]`` (``N`` tensors of shape ``[rows, rank]``) or a
+      stacked 3D ``Tensor`` of shape ``(N, rows, rank)`` for ``train`` and ``held``.
+    - Returns ``(branch, ensemble_moments, block_moments)`` where moments are CPU
+      FP64 3-vectors ``[||pred||^2, <pred, truth>, ||truth||^2]``.
     """
-    blocks, bases = [], []
-    for source, cloud, x in zip(sources, clouds, train, strict=True):
-        rank, width = source.down.weight.shape
-        block = CompactBlock(width, rank, cloud.shape[1], deepcopy(source.routed.router), budget).to(x)
-        if budget.down == rank:
-            basis = torch.eye(rank, device=x.device)
-            block.down.weight.copy_(source.down.weight)
-        else:
-            u, s, vh = torch.linalg.svd(source.down.weight, full_matrices=False)
-            basis = u[:, :budget.down].contiguous()
-            block.down.weight.copy_(s[:budget.down, None] * vh[:budget.down])
-        block.expand.weight.copy_(basis)
-        keep = important_units(source, x[:1024], cloud, budget.hidden)
-        previous = torch.arange(rank + cloud.shape[1], device=x.device)
-        for layer, selected in zip((0, 2, 4, 6), keep + [torch.arange(rank, device=x.device)]):
-            old, new = source.routed.net[layer], block.net[layer]
-            new.weight.copy_(old.weight[selected][:, previous])
-            new.bias.copy_(old.bias[selected])
-            previous = selected
-        blocks.append(block)
-        bases.append(basis)
-    up = torch.cat([src.up.weight * w for src, w in zip(sources, weights, strict=True)], dim=1)
-    q, r = torch.linalg.qr(up, mode="reduced")
-    rank = sources[0].down.out_features
-    k = min(budget.up, *r.shape)
-    branch = CompactBranch(blocks, up.shape[0], rank, k).to(up)
-    def targets(xs):
-        return [src.routed(x, cloud) @ part.T for src, x, cloud, part in
-                zip(sources, xs, clouds, r.split(rank, dim=1), strict=True)]
-    design = _features(branch, train, codebook, bases)
-    target = torch.stack(targets(train)).sum(0)
-    # SVD handles rank-deficient probes (especially repeated text embeddings).
-    # Solve for the correction to the exact union. Unobservable directions
-    # retain their original source contribution. Use the numerical rank of
-    # the FP32 activations even though the small solve accumulates in FP64.
-    prior = r.T.double()
-    design = design.double()
-    inverse = torch.linalg.pinv(design, rtol=max(design.shape) * torch.finfo(torch.float32).eps)
-    fit = prior + inverse @ (target.double() - design @ prior)
-    u, s, vh = torch.linalg.svd(fit.T, full_matrices=False)
-    branch.reduce.weight.copy_(vh[:k])
-    left = (u[:, :k] * s[:k]).float()
-    branch.up.weight.copy_(q @ left)
-    refit = left @ branch.reduce.weight
-    held_features = _features(branch, held, codebook, bases)
-    actual = [f @ w.T for f, w in zip(held_features.split(rank, 1), refit.split(rank, 1))]
-    expected = targets(held)
-    def moments(pred, truth):
-        return torch.stack([pred.double().square().sum(), (pred.double() * truth).sum(),
-                            truth.double().square().sum()]).cpu()
-    return branch, moments(sum(actual), sum(expected)), [moments(a,b) for a,b in zip(actual,expected)]
+    from .v42 import KILLED_FAMILIES, KilledFamilyError, fit_branch_v42
+    from .v43 import V43Config, fit_branch_v43
+
+    active = DEFAULT_PROCEDURE if method is None else str(method).strip().lower().replace("-", "_")
+    if active in _KILLED_METHOD_MAP:
+        fam = _KILLED_METHOD_MAP[active]
+        raise KilledFamilyError(fam, KILLED_FAMILIES[fam])
+
+    if active in ("v43", "v4.3"):
+        result = fit_branch_v43(
+            sources,
+            train,
+            None,
+            clouds=clouds,
+            weights=weights,
+            codebook=codebook,
+            budget=budget,
+            held_down_inputs=held,
+            config=v42_config,
+            rung_name="v43",
+            exact_union=False,
+        )
+    elif active in ("v42", "v4.2"):
+        cfg = v42_config.v42 if isinstance(v42_config, V43Config) else v42_config
+        result = fit_branch_v42(
+            sources,
+            train,
+            None,
+            clouds=clouds,
+            weights=weights,
+            codebook=codebook,
+            budget=budget,
+            held_down_inputs=held,
+            config=cfg,
+            rung_name="v42",
+            exact_union=False,
+        )
+    else:
+        raise ValueError(f"Unknown merge method {method!r}; expected 'v43' or 'v42'")
+
+    return result.branch, result.ensemble_moments, result.block_moments
 
 
 def retention(moments, alpha):
