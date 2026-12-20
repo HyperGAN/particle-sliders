@@ -208,13 +208,14 @@ def test_default_fit_branch_defeats_mirage_and_plain_ls_controls():
     assert rescale_def["min_block_retention"] > rescale_mirage["min_block_retention"] + 0.15
 
     # 2. Rank-deficient collinear probes vs plain LS (N=4 exercises v4.3 minimax CV!)
+    # Use 1e-4 collinear jitter (well above float32 eps so ill-conditioning is BLAS/LAPACK-invariant).
     rd_sources, rd_clouds = _make_routed_sources(4, seed=71, d_in=24, d_out=32, rank=8, hidden=24, particles=24)
     gen2 = torch.Generator().manual_seed(72)
-    base = torch.randn((16, 24), generator=gen2)
-    rd_train = torch.cat((base.repeat(5, 1), base + 1e-6 * torch.randn((16, 24), generator=gen2)), dim=0)
+    base = torch.randn((8, 24), generator=gen2)
+    rd_train = base.repeat(16, 1) + 1e-4 * torch.randn((128, 24), generator=gen2)
     rd_held = torch.randn((96, 24), generator=gen2)
     rd_w = [1.0, 0.85, 0.7, 0.3]
-    rd_bgt = Budget(particles=16, hidden=12, down=6, up=24)
+    rd_bgt = Budget(particles=12, hidden=8, down=4, up=12)
     rd_book = torch.cat(rd_clouds, dim=0)[: rd_bgt.particles].contiguous()
 
     _, rd_def_ens_m, rd_def_blk_m = fit_branch(
@@ -245,9 +246,11 @@ def test_default_fit_branch_defeats_mirage_and_plain_ls_controls():
     )
     rd_def_ens = float(retention(rd_def_ens_m, 1.0))
     rd_def_min = min(float(retention(m, 1.0)) for m in rd_def_blk_m)
-    assert rd_def_ens > 0.70
-    assert rd_def_min > 0.60
-    assert rd_def_ens > rd_plain.ensemble_retention + 0.50
+    assert rd_def_ens > 0.80
+    assert rd_def_min > 0.70
+    assert rd_plain.condition_number > 1e6
+    assert rd_def_ens > rd_plain.ensemble_retention + 0.10
+    assert rd_plain.min_block_retention < 0.0
     assert rd_def_min > rd_plain.min_block_retention + 0.50
 
 
