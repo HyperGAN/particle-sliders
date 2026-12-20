@@ -199,6 +199,49 @@ def test_full_training_observes_where_both_answers_end():
     assert len(rows) <= 6
     assert all(torch.equal(row.row.neutral[:, 1:], row.row.positive[:, 1:]) for row in rows)
 
+
+def test_opening_histories_observe_teacher_choices_on_both_branches():
+    from contextlib import nullcontext
+    import torch
+
+    host = SimpleNamespace(
+        max_tokens=4096,
+        observe_teacher_openings=True,
+        mixer=SimpleNamespace(scales=lambda _: nullcontext()),
+        encode=lambda _prompt, cue="": torch.tensor([[9 if cue else 8]]),
+        response=lambda ids: ids[:, -1:].float(),
+    )
+    plain = [3, 4, 5, 6, 7, 8]
+    cued = [3, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+    pair = dict(prompt="Question", cue="Tell a story",
+                neutral=dict(tokens=plain + [2], finish_reason="stop"),
+                positive=dict(tokens=cued + [2], finish_reason="stop"))
+    expected = [cued[:i] for i in range(9)] + [plain[:4], cued, plain]
+    rows = flow.freeze_rows(host, [pair])
+    assert [r.row.latent[0].tolist() for r in rows] == expected
+    for prepared, suffix in zip(rows, expected, strict=True):
+        assert prepared.row.neutral.tolist() == [[8] + suffix]
+        assert prepared.row.positive.tolist() == [[9] + suffix]
+    host.observe_teacher_openings = False
+    assert [r.row.latent[0].tolist() for r in flow.freeze_rows(host, [pair])] == [
+        [], plain[:4], plain, cued[:5], cued,
+    ]
+
+
+def test_openings_deduplicate_short_replies_and_preserve_legacy_histories():
+    from particle_sliders_vibe.text_model import _histories
+
+    pair = dict(neutral=dict(tokens=[3, 2], finish_reason="stop"),
+                positive=dict(tokens=[3, 2], finish_reason="stop"))
+    assert _histories(pair, full=True, openings=True) == ((), (3,))
+    for side in ("neutral", "positive"):
+        pair[side]["finish_reason"] = "length"
+        with pytest.raises(ValueError, match="complete"):
+            _histories(pair, full=True, openings=True)
+        assert _histories(pair, full=False, openings=True) == ((), (3, 2))
+        pair[side]["finish_reason"] = "stop"
+
+
 def collection_host(model="tiny-aya", **options):
     return SimpleNamespace(identity={"model": model, "revision": "pinned"},
                            encode=lambda *_: None, **options)

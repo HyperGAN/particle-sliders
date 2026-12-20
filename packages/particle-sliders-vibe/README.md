@@ -222,6 +222,17 @@ In earlier ParticleGAN 0.12.0 EMPF rhyme trials, three longer Glimmer candidates
 stopped for broken replies at updates 448, 224 and 336 respectively. Each quarter of the update budget saves RAW weights and
 records the integrity of a generated reply at strength one. The final RAW goes through calibration even if that diagnostic reply breaks.
 
+A text host can set `observe_teacher_openings = True` when a shared first word
+hides an important difference in the next few words. When freezing new
+complete replies, this takes the first zero through eight tokens of the
+instructed answer, the first four neutral tokens and both final histories.
+Both conditions receive exactly the same continuation at each observation.
+Short replies can yield duplicate histories, which are counted once per pair.
+The stop tokens are excluded. The default policy, legacy short replies and
+previously frozen targets retain their original positions. Measure effect
+and breakage across strengths before opting in. The [Glimmer 1.5 experiment](https://github.com/HyperGAN/muse-glimmer-particle-sliders/blob/a6f11d8/research/RESULTS.md#the-first-nine-decisions-on-the-road)
+found a stronger effect and a narrower usable range.
+
 Use `--teacher-source PRIOR_RUN` with the same phrase and a new `--out` directory
 to continue an interrupted Glimmer, Tiny Aya or Inkling teacher search. The
 trainer checks the saved model identity, reply token budget and judge rubric.
