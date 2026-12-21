@@ -313,6 +313,27 @@ subjects. The model sees an example only when collecting a styled teacher.
 Ranking, its replacements and confirmation have their own reserved prefixes.
 Resumed collection and frozen refits exclude them from training.
 
+When the requested form needs different subject matter or a different answer
+cue, set `TextBackend.select_completion` to a function of the vibe. Return the
+default collection for ordinary requests. A specialized collection can supply
+its own topics and a versioned `CompletionWriter`. Its `prepare_scene` function
+turns validated author output into one neutral prefix and three pairs of
+worked examples. The prompt receipt saves both the authored rows and the
+actual inputs shown in Studio. Change the writer version whenever the format
+changes. The teacher journal records that version so a resumed search cannot
+mix examples from different formats.
+
+When collection stops partway through the first round, a continuation
+checks the writer, task, inputs, hashes and prepared examples against the
+saved plan. It keeps earlier decisions and uses the remaining topics
+without calling the writer again. If there is no complete matching plan,
+the writer prepares another round for the missing topics.
+
+The model can return a rejection reason from
+`teacher_rejection(prompt, cue, reply)` when a continuation copies a hidden
+example. The trainer retains the reply and reason, skips the judge call and
+tries another example. The judge sees only the neutral prefix and continuation.
+
 Override `TextModel.completion_stop(prompt_length)` to return a Transformers
 stopping criterion for the end of one passage. The judge reads the continuation
 against the exact prefix. If the token budget expires first, the reading stays
@@ -352,3 +373,11 @@ cutoff by five percentage points and reuses measured candidates. The native
 quality and gain checks apply at every cutoff. Set
 `SLIDERS_VIBE_TEACHER_BATCH_SIZE` to change the default of eight measured
 attempts. Teacher receipts record cutoff changes.
+
+For long demonstrations, set `CompletionWriter.batch_size` to the number of
+topics that fit in one writer response. The default is three. Set
+`example_words` and `example_chars` to bound each example separately.
+Neutral prompts keep the same limits. A backend can set `TextBackend.reply_tokens` so CLI
+recovery accepts its saved budget. Other backends keep their existing limit.
+A model can supply `completion_options(prompt, cue, input_length)` for
+format-specific generation settings such as chunking a long prefix.
