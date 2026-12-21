@@ -150,16 +150,19 @@ class Backend:
         return row.neutral + delta
 
 
-def fixture(*, memory=False, critic=None, **options):
+def fixture(*, memory=False, critic=None, device="cpu", **options):
     if version("particlegan") != "0.19.1":
         pytest.skip("The joint2 profile uses ParticleGAN 0.19.1")
-    with torch.random.fork_rng(devices=[]):
+    devices = [torch.cuda.current_device()] if device == "cuda" else []
+    with torch.random.fork_rng(devices=devices):
         torch.manual_seed(71)
         backend = Backend()
         critic = critic if critic is not None else joint_critic(4, memory=memory)
+        backend.network.to(device)
+        critic.to(device)
         receipt = initialize_fresh(backend.network, critic, seed=71, cohort_id="test",
                                    source_identity={"id": "toy"}, particles=backend.network.particles)
-        x = torch.randn(6, 4, 2, 2)
+        x = torch.randn(6, 4, 2, 2, device=device)
         targets = x + .2 * x.sin() + .3
         rows = [Row({"x": a}, t, a) for a, t in zip(x.split(1), targets.split(1))]
         game = Joint2Game(backend, rows, critic, conditions=pair_condition(targets, x),

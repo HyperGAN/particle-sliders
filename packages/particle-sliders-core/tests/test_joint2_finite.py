@@ -97,42 +97,44 @@ def test_validation_packs_bounded_groups_and_reads_one_boolean(monkeypatch):
     assert reads == [(torch.bool, 1)]
 
 
+@pytest.mark.parametrize("device", DEVICES)
+@pytest.mark.parametrize("bad", ["nan", "inf", "-inf"])
 @pytest.mark.parametrize("phase", ["critic", "generator"])
 @pytest.mark.parametrize("field", ["gradients", "parameters"])
-def test_bad_live_update_fails_closed(monkeypatch, phase, field):
-    from particle_sliders import joint2_game
+def test_bad_live_update_fails_closed(monkeypatch, device, bad, phase, field):
     from test_joint2 import fixture
 
-    game, _ = fixture()
+    game, _ = fixture(device=device)
     module = game.critic if phase == "critic" else game.network
     optimizer = game.opt_d if phase == "critic" else game.opt_g
+    parameter = list(module.parameters())[-1]
     step = optimizer.step
     stepped = []
 
+    @torch.no_grad()
+    def corrupt(tensor):
+        tensor.view(-1)[-1] = float(bad)
+
+    # Inject after backward or after the real optimizer step. Leave the
+    # predicate, its dispatch, and both engine boundaries intact.
+    if field == "gradients":
+        parameter.register_post_accumulate_grad_hook(lambda p: corrupt(p.grad))
+
     def record_step(*args, **kwargs):
         stepped.append(True)
-        return step(*args, **kwargs)
-
-    def inject_and_check(tensors):
-        # Inject just inside the real engine boundary and run the batched
-        # predicate on CPU, including the optimizer's actual gradient layout.
-        values = list(tensors)
-        leaves = {id(p.grad if field == "gradients" else p) for p in module.parameters()}
-        if values and id(values[-1]) in leaves:
-            with torch.no_grad():
-                values[-1].fill_(float("nan"))
-        return _finite_blocks(values)
+        result = step(*args, **kwargs)
+        if field == "parameters":
+            corrupt(parameter)
+        return result
 
     monkeypatch.setattr(optimizer, "step", record_step)
-    monkeypatch.setattr(joint2_game, "_all_finite", inject_and_check)
     with pytest.raises(FloatingPointError, match=f"nonfinite {field}"):
         game.step()
-    assert bool(stepped) == (field == "parameters")
+    assert len(stepped) == int(field == "parameters")
     assert game.completed_steps == 0
-    with pytest.raises(RuntimeError, match="failed update"):
-        game.state_dict()
-    with pytest.raises(RuntimeError, match="failed update"):
-        game.step()
+    for action in (game.state_dict, game.export_state_dict, game.step):
+        with pytest.raises(RuntimeError, match="failed update"):
+            action()
 
 
 @pytest.mark.parametrize("device", DEVICES)
