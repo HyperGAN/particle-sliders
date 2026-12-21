@@ -77,6 +77,16 @@ Times below are totals over the listed seeds. Effects count held-out inputs wher
 
 Both builds left the second song unchanged for YuE2 3B on seed 19 and for the earlier FTW build on seed 1. Both changed only two of six greedy Tiny Aya replies in 16 updates, even though the next-token logits changed on all six. These are failures of the short-run effect check. They are included in the timing totals. On the single short FTW run the whole fit slowed down despite faster updates. Model loading and initialization can outweigh small savings on a cold start.
 
+### Follow-up on the unchanged YuE2 3B song
+
+The 3B model was retested on seed 19 with ParticleGAN 0.19.1 and the standard 128 updates. Regenerating the four training pairs produced the same 13 semantic histories. This is a single targeted pair, separate from the three-seed estimates. The candidate ran first on the same shared GPU. Both the release and update budget differ from the earlier 16-update screen.
+
+| Model | Updates | Stock (s) | Grouped (s) | Time saved |
+| --- | ---: | ---: | ---: | ---: |
+| YuE2 3B | 128 | 628.2 | 260.9 | 58.5% |
+
+All 128 training updates, four RAW exports, four recovery packets and both reloaded songs matched between builds. Strength one changed 68 and 88 of 100 semantic tokens for the respective inputs. Both waveforms changed. Restarting the grouped build from update 64 matched all remaining updates, both exports and both recovery states.
+
 ## Other observations
 
 **Keep Anima activation checkpointing enabled on shared GPUs.** With the grouped checks held fixed, turning it off reduced summed fit time from 398.7s to 305.5s (23.4% saved) over three 16-update pairs. All 48 updates, four exports per pair and six generated pictures matched. Peak allocated memory rose from 5.87 to 17.91 GiB. A separate 256-step attempt ran out of GPU memory on its first update when a second workload started loading. That attempt contributed no timing. Activation checkpointing controls recomputation during backpropagation. It is independent of saving recovery files. No default was changed in these trials.
