@@ -93,14 +93,15 @@ def test_raw_release_and_trainer_are_bound_to_each_other(name, old):
     assert profile.matches_raw_geometry(historical, pg_version=old)
     assert profile.matches_raw_geometry(historical_v20, pg_version='0.18.0')
     assert profile.matches_raw_geometry(historical_v20, pg_version='0.18.1')
-    assert profile.matches_raw_geometry(current, pg_version='0.19.0')
+    for release in ('0.19.0', '0.19.1'):
+        assert profile.matches_raw_geometry(current, pg_version=release)
+        assert not profile.matches_raw_geometry(historical, pg_version=release)
+        assert not profile.matches_raw_geometry(historical_v20, pg_version=release)
     assert not profile.matches_raw_geometry(current, pg_version=old)
     assert not profile.matches_raw_geometry(current, pg_version='0.18.0')
     assert not profile.matches_raw_geometry(current, pg_version='0.18.1')
     assert not profile.matches_raw_geometry(historical, pg_version='0.18.0')
     assert not profile.matches_raw_geometry(historical, pg_version='0.18.1')
-    assert not profile.matches_raw_geometry(historical, pg_version='0.19.0')
-    assert not profile.matches_raw_geometry(historical_v20, pg_version='0.19.0')
     assert not profile.matches_raw_geometry(current, pg_version=None)
     assert not profile.matches_raw_geometry(current, pg_version='9.9.9')
     assert profile.matches_raw_geometry(historical)
@@ -125,10 +126,10 @@ def test_audio_raw_preserves_release_and_rejects_mixed_stamps(tmp_path, name, ol
         save_file({"x": torch.ones(1)}, str(path), metadata={"audio_slider": json.dumps(record)})
         return record
 
-    for version, preset in [(old, "unified_v17"), ("0.18.0", "unified_v20"), ("0.18.1", "unified_v20"), ("0.19.0", "unified_v21")]:
+    for version, preset in [(old, "unified_v17"), ("0.18.0", "unified_v20"), ("0.18.1", "unified_v20"), ("0.19.0", "unified_v21"), ("0.19.1", "unified_v21")]:
         record = write(version, preset)
         assert audio.read_record(path) == record
-    for version, preset in [(old, "unified_v20"), (old, "unified_v21"), ("0.18.0", "unified_v17"), ("0.18.0", "unified_v21"), ("0.18.1", "unified_v17"), ("0.18.1", "unified_v21"), ("0.19.0", "unified_v20"), ("0.10.0", "unified_v17")]:
+    for version, preset in [(old, "unified_v20"), (old, "unified_v21"), ("0.18.0", "unified_v17"), ("0.18.0", "unified_v21"), ("0.18.1", "unified_v17"), ("0.18.1", "unified_v21"), ("0.19.0", "unified_v20"), ("0.19.1", "unified_v20"), ("0.10.0", "unified_v17")]:
         write(version, preset)
         with pytest.raises(ValueError, match="Unsupported audio RAW"):
             audio.read_record(path)

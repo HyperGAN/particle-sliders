@@ -92,7 +92,7 @@ matched baseline. The winning caption, seed, audio hashes and readings bind the
 native responses. YuE2 uses the selected semantic histories. Music3 uses
 the audio-start prefill. ACE contrasts the two planned captions on matched
 native DiT trajectories. All four fresh runs use `particle-joint2-r16-v1`
-on ParticleGAN 0.19.0 with Unified v21. Intermediate checkpoints support
+on ParticleGAN 0.19.1 with Unified v21. Intermediate checkpoints support
 recovery. The trainer compares strengths on the final requested update.
 
 The private Studio ACE planner opts into `ordered-audio-json-v2` for new runs.
@@ -210,7 +210,7 @@ positions near where the shorter and longer responses end. Fresh
 `particle-joint2-r16-v1` text fits use rank-16 routed attention branches,
 a shared 256 × 4 particle bank, one width-384 mixing network and alpha 8.
 Each row carries its target and neutral hidden vector into the stock
-ParticleGAN 0.19.0 Unified v21 update. The Joint2 critic scores the two
+ParticleGAN 0.19.1 Unified v21 update. The Joint2 critic scores the two
 orderings of the candidate and target with a shared encoder at sigma 0.15.
 New DOWN matrices and the bank receive scoped initialization.
 The backbone stays frozen and all UP matrices start at zero. Tiny Aya takes 448 updates on a 1,024-step

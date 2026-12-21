@@ -28,7 +28,7 @@ Denominators are fixed per cohort; `UNMEASURED` is never coerced to `0`.
 
 | Candidate | Control | Verdict | Upstream | Seeds (95% CI) | Unmeasured | Primary Mean ± SD | Paired Delta | Interaction | USD | GPU-s |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `cand_joint2-tail_plus_anchor_pg018` | `cand_joint2_pg018` | **PASS** | `current` | 5/5 [0.48, 1.00] | 0 | 0.0410 ± 0.0160 | +0.1336 | `overlap` | $0.00 | 517.5 |
+| `cand_joint2-tail_plus_anchor_pg018` | `cand_joint2_pg018` | **PASS** | `stale_upstream` | 5/5 [0.48, 1.00] | 0 | 0.0410 ± 0.0160 | +0.1336 | `overlap` | $0.00 | 517.5 |
 
 ## Cohort: `HyperGAN/particle-sliders` · `particle-joint2-r16-v1` · `paired-response-mse`
 
@@ -55,4 +55,4 @@ Denominators are fixed per cohort; `UNMEASURED` is never coerced to `0`.
 
 | Candidate | Control | Verdict | Upstream | Seeds (95% CI) | Unmeasured | Primary Mean ± SD | Paired Delta | Interaction | USD | GPU-s |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `cand_joint2_shared_net_r16_v1` | `cand_knockout_blind_critic_v1` | **PASS** | `current` | 5/5 [0.48, 1.00] | 0 | 0.0242 ± 0.0043 | +1.6991 | `n/a` | $0.00 | 470.4 |
+| `cand_joint2_shared_net_r16_v1` | `cand_knockout_blind_critic_v1` | **PASS** | `stale_upstream` | 5/5 [0.48, 1.00] | 0 | 0.0242 ± 0.0043 | +1.6991 | `n/a` | $0.00 | 470.4 |

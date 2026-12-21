@@ -15,7 +15,7 @@ from .reference import RoutedMLP
 
 
 PROFILE = "anima-2b-v2"
-PG_RAW_VERSIONS = ("0.16.2", "0.17.0", "0.18.0", "0.18.1", PG_VERSION)
+PG_RAW_VERSIONS = ("0.16.2", "0.17.0", "0.18.0", "0.18.1", "0.19.0", PG_VERSION)
 RANK = 16
 PARTICLES = 256
 PARTICLE_DIM = 4

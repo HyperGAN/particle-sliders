@@ -643,7 +643,7 @@ def build_bootstrap_script(
         uv pip install --system --no-build-isolation {hypergan_q}
         uv pip install --system --no-deps --require-hashes -r packages/particle-sliders-core/requirements-engine.txt
         uv pip install --system --no-build-isolation --no-deps {editable_args}
-        python3 -c "import importlib.metadata, torch, particlegan, hypergan, particle_sliders, particle_sliders_forge; pg_ver = importlib.metadata.version('particlegan'); assert pg_ver == '0.19.0', pg_ver; print('[vm] verified imports:', torch.__version__, 'cuda:', torch.cuda.is_available(), 'pg:', pg_ver)"
+        python3 -c "import importlib.metadata, torch, particlegan, hypergan, particle_sliders, particle_sliders_forge; pg_ver = importlib.metadata.version('particlegan'); assert pg_ver == '0.19.1', pg_ver; print('[vm] verified imports:', torch.__version__, 'cuda:', torch.cuda.is_available(), 'pg:', pg_ver)"
         touch /content/forge_heartbeat
         echo "[vm] Bootstrap complete at $(git rev-parse --short HEAD)"
         """

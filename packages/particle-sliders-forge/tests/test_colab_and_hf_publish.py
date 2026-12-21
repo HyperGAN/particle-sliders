@@ -347,7 +347,7 @@ def test_colab_prepare_branch_bundle_and_bootstrap_script(tmp_path: Path) -> Non
     assert "https://github.com/HyperGAN/particle-sliders.git" in script
     assert "torch>=2.13,<3" in script
     assert "--no-deps --require-hashes -r packages/particle-sliders-core/requirements-engine.txt" in script
-    assert "assert pg_ver == '0.19.0'" in script
+    assert "assert pg_ver == '0.19.1'" in script
     assert "packages/particle-slider-merging" in script
     assert "packages/particle-sliders-core" in script
     assert "packages/particle-sliders-vibe" in script
