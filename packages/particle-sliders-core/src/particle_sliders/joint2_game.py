@@ -20,7 +20,7 @@ class Joint2Game(ConditionalParticleGAN):
     The backend supplies the native matched teacher rows, a joint2 (or
     joint-memvis) critic and the shared-net adapter. Learning rates and
     schedules belong to the product profile and are recorded by the engine.
-    Fresh training uses ParticleGAN 0.19.0's unified_v21 preset.
+    Fresh training uses ParticleGAN 0.19.1's unified_v21 preset.
     """
 
     def __init__(self, backend, prepared_rows, critic, *, particles, response_domain="continuous_field",

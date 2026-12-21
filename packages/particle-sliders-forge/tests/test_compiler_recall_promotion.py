@@ -118,9 +118,12 @@ def test_single_ingestion_compiler_validation_resettlement_and_recall(temp_forge
     chk = compile_repo(temp_forge_repo, check_only=True, rebuild_recall_index=False)
     assert chk["ok"] is True
 
-    # Automatic resettlement flags historical 0.17.0 and 0.18.x rows against 0.19.0 defaults
+    # The 0.19.1 patch changes the prior, even though the preset name is unchanged.
     resettle = detect_resettlement(temp_forge_repo)
-    assert resettle["stale_count"] == 4
+    assert resettle["current_particlegan"]["version"] == "0.19.1"
+    assert resettle["stale_count"] == len(resettle["stale_readouts"]) == 17
+    assert resettle["fresh_readout_ids"] == []
+    assert "rd_paired_lb_pg019_l4_settle" in {r["readout_id"] for r in resettle["stale_readouts"]}
     stale_ids = {row["readout_id"] for row in resettle["stale_readouts"]}
     assert "rd_joint2_pg017_historical" in stale_ids
     assert "rd_joint2_pg018_baseline" in stale_ids

@@ -151,8 +151,8 @@ class Backend:
 
 
 def fixture(*, memory=False, critic=None, **options):
-    if version("particlegan") != "0.19.0":
-        pytest.skip("The joint2 profile uses ParticleGAN 0.19.0")
+    if version("particlegan") != "0.19.1":
+        pytest.skip("The joint2 profile uses ParticleGAN 0.19.1")
     with torch.random.fork_rng(devices=[]):
         torch.manual_seed(71)
         backend = Backend()

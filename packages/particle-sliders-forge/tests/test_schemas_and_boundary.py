@@ -153,7 +153,7 @@ def test_ownership_receipt_track_and_steering_guards() -> None:
 
     # Upstream settlement mode unlocks UPSTREAM_LOCKED and tags evidence_use
     up = ownership_receipt(
-        {"particlegan.version": "0.19.0", "particlegan.preset": "unified_v21"},
+        {"particlegan.version": "0.19.1", "particlegan.preset": "unified_v21"},
         track="upstream_settlement",
         boundary_mode="upstream_settlement",
     )
@@ -230,7 +230,7 @@ def test_repo_defaults_pg019_and_judge_cohorts() -> None:
         expected_schema="psf-defaults-v1",
     )
     assert defaults["default_stamp"] == "particle-joint2-r16-v1"
-    assert defaults["particlegan"]["version"] == "0.19.0"
+    assert defaults["particlegan"]["version"] == "0.19.1"
     assert defaults["particlegan"]["preset"] == "unified_v21"
     assert defaults["particlegan"]["ema_decay"] is None
     assert defaults["modality_defaults"]["core"]["readout_id"] == "rd_paired_lb_pg019_l4_settle"

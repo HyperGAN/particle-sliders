@@ -17,6 +17,7 @@ _RAW_PRESETS = {
     "0.17.0": "unified_v17",
     "0.18.0": "unified_v20",
     "0.18.1": "unified_v20",
+    "0.19.0": "unified_v21",
     PG_VERSION: DEFAULT_PRESET,
 }
 

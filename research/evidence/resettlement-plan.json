@@ -1,27 +1,13 @@
 {
   "current_particlegan": {
     "preset": "unified_v21",
-    "sources_sha256": "sha256:8f382f0f574869186eb63b4462223addc323d7008eab9923e342aa58d66a0039",
-    "version": "0.19.0"
+    "sources_sha256": "sha256:e1ab63318555264e3220dd7a0fb2db511f77737fa1c3b12824ce32279f4967ec",
+    "version": "0.19.1"
   },
-  "fresh_count": 13,
-  "fresh_readout_ids": [
-    "rd_identity_pres_pg019_l4_settle",
-    "rd_merge_iter000_toy_e9296105",
-    "rd_merge_iter210_anima_real_b5bedebc",
-    "rd_merge_iter211_anima_real_d74de720",
-    "rd_merge_iter211_toy_3a329466",
-    "rd_merge_iter212_anima_real_475a57b4",
-    "rd_merge_iter212_toy_f215866c",
-    "rd_merge_iter213_anima_real_7c74fa3c",
-    "rd_merge_iter214_anima_real_f2485b14",
-    "rd_merge_iter214_toy_b2ce98f5",
-    "rd_merge_iter215_anima_real_e1797f3d",
-    "rd_merge_iter215_toy_efb36278",
-    "rd_paired_lb_pg019_l4_settle"
-  ],
+  "fresh_count": 0,
+  "fresh_readout_ids": [],
   "schema": "psf-resettlement-plan-v1",
-  "stale_count": 4,
+  "stale_count": 17,
   "stale_readouts": [
     {
       "candidate_id": "cand_joint2-tail_plus_anchor_pg018",
@@ -38,8 +24,37 @@
       },
       "readout_id": "rd_identity_pres_pg018_l4_settle",
       "reasons": [
-        "particlegan_version '0.18.0' != '0.19.0'",
+        "particlegan_version '0.18.0' != '0.19.1'",
         "particlegan_preset 'unified_v20' != 'unified_v21'",
+        "particlegan_sources_sha256 mismatch"
+      ],
+      "recommended_command": [
+        "slider-forge",
+        "plan",
+        "--study",
+        "st_resettle_cand_joint2-tail_plus_anchor_pg018",
+        "--candidate",
+        "cand_joint2-tail_plus_anchor_pg018"
+      ],
+      "status": "stale_upstream",
+      "track": "core_architecture"
+    },
+    {
+      "candidate_id": "cand_joint2-tail_plus_anchor_pg018",
+      "cohort": {
+        "budget_updates": 120,
+        "concept": "identity-sign-background-preservation",
+        "judge_id": "local:identity_preservation_fp64",
+        "metric_version": "identity-preservation-v1-pg018",
+        "modality": "core",
+        "model_rev": "identity-preservation-v1-pg018",
+        "particlegan_release": "0.19.0:unified_v21",
+        "product": "HyperGAN/particle-sliders",
+        "track": "core_architecture"
+      },
+      "readout_id": "rd_identity_pres_pg019_l4_settle",
+      "reasons": [
+        "particlegan_version '0.19.0' != '0.19.1'",
         "particlegan_sources_sha256 mismatch"
       ],
       "recommended_command": [
@@ -68,7 +83,7 @@
       },
       "readout_id": "rd_joint2_pg017_historical",
       "reasons": [
-        "particlegan_version '0.17.0' != '0.19.0'",
+        "particlegan_version '0.17.0' != '0.19.1'",
         "particlegan_preset 'unified_v17' != 'unified_v21'",
         "particlegan_sources_sha256 mismatch"
       ],
@@ -98,7 +113,7 @@
       },
       "readout_id": "rd_joint2_pg018_baseline",
       "reasons": [
-        "particlegan_version '0.18.0' != '0.19.0'",
+        "particlegan_version '0.18.0' != '0.19.1'",
         "particlegan_preset 'unified_v20' != 'unified_v21'",
         "particlegan_sources_sha256 mismatch"
       ],
@@ -112,6 +127,325 @@
       ],
       "status": "stale_upstream",
       "track": "core_architecture"
+    },
+    {
+      "candidate_id": "cand_merge_iter000",
+      "cohort": {
+        "budget_updates": 0,
+        "concept": "v42-toy-multi-slider-merge",
+        "judge_id": "local:v42_toy_retention_fp64",
+        "metric_version": "v42-toy-v7-v1",
+        "modality": "merge",
+        "model_rev": "routed-particle-toy-v7",
+        "particlegan_release": "0.19.0:unified_v21",
+        "product": "HyperGAN/particle-sliders",
+        "track": "slider_seat"
+      },
+      "readout_id": "rd_merge_iter000_toy_e9296105",
+      "reasons": [
+        "particlegan_version '0.19.0' != '0.19.1'",
+        "particlegan_sources_sha256 mismatch"
+      ],
+      "recommended_command": [
+        "slider-forge",
+        "plan",
+        "--study",
+        "st_resettle_cand_merge_iter000",
+        "--candidate",
+        "cand_merge_iter000"
+      ],
+      "status": "stale_upstream",
+      "track": "slider_seat"
+    },
+    {
+      "candidate_id": "v4.2",
+      "cohort": {
+        "budget_updates": 0,
+        "concept": "v42-anima-224branch-merge",
+        "judge_id": "local:anima_224_block_retention_fp64",
+        "metric_version": "v42-anima-224-v1",
+        "modality": "merge",
+        "model_rev": "anima-turbo-routed-particles-v1",
+        "particlegan_release": "0.19.0:unified_v21",
+        "product": "HyperGAN/particle-sliders",
+        "track": "slider_seat"
+      },
+      "readout_id": "rd_merge_iter210_anima_real_b5bedebc",
+      "reasons": [
+        "particlegan_version '0.19.0' != '0.19.1'",
+        "particlegan_sources_sha256 mismatch"
+      ],
+      "recommended_command": [
+        "slider-forge",
+        "plan",
+        "--study",
+        "st_resettle_v4.2",
+        "--candidate",
+        "v4.2"
+      ],
+      "status": "stale_upstream",
+      "track": "slider_seat"
+    },
+    {
+      "candidate_id": "iter211",
+      "cohort": {
+        "budget_updates": 0,
+        "concept": "v42-anima-224branch-merge",
+        "judge_id": "local:anima_224_block_retention_fp64",
+        "metric_version": "v42-anima-224-v1",
+        "modality": "merge",
+        "model_rev": "anima-turbo-routed-particles-v1",
+        "particlegan_release": "0.19.0:unified_v21",
+        "product": "HyperGAN/particle-sliders",
+        "track": "slider_seat"
+      },
+      "readout_id": "rd_merge_iter211_anima_real_d74de720",
+      "reasons": [
+        "particlegan_version '0.19.0' != '0.19.1'",
+        "particlegan_sources_sha256 mismatch"
+      ],
+      "recommended_command": [
+        "slider-forge",
+        "plan",
+        "--study",
+        "st_resettle_iter211",
+        "--candidate",
+        "iter211"
+      ],
+      "status": "stale_upstream",
+      "track": "slider_seat"
+    },
+    {
+      "candidate_id": "iter211_minimax_ridge_cv",
+      "cohort": {
+        "budget_updates": 0,
+        "concept": "v42-toy-multi-slider-merge",
+        "judge_id": "local:v42_toy_retention_fp64",
+        "metric_version": "v42-toy-v7-v1",
+        "modality": "merge",
+        "model_rev": "routed-particle-toy-v7",
+        "particlegan_release": "0.19.0:unified_v21",
+        "product": "HyperGAN/particle-sliders",
+        "track": "slider_seat"
+      },
+      "readout_id": "rd_merge_iter211_toy_3a329466",
+      "reasons": [
+        "particlegan_version '0.19.0' != '0.19.1'",
+        "particlegan_sources_sha256 mismatch"
+      ],
+      "recommended_command": [
+        "slider-forge",
+        "plan",
+        "--study",
+        "st_resettle_iter211_minimax_ridge_cv",
+        "--candidate",
+        "iter211_minimax_ridge_cv"
+      ],
+      "status": "stale_upstream",
+      "track": "slider_seat"
+    },
+    {
+      "candidate_id": "iter212",
+      "cohort": {
+        "budget_updates": 0,
+        "concept": "v42-anima-224branch-merge",
+        "judge_id": "local:anima_224_block_retention_fp64",
+        "metric_version": "v42-anima-224-v1",
+        "modality": "merge",
+        "model_rev": "anima-turbo-routed-particles-v1",
+        "particlegan_release": "0.19.0:unified_v21",
+        "product": "HyperGAN/particle-sliders",
+        "track": "slider_seat"
+      },
+      "readout_id": "rd_merge_iter212_anima_real_475a57b4",
+      "reasons": [
+        "particlegan_version '0.19.0' != '0.19.1'",
+        "particlegan_sources_sha256 mismatch"
+      ],
+      "recommended_command": [
+        "slider-forge",
+        "plan",
+        "--study",
+        "st_resettle_iter212",
+        "--candidate",
+        "iter212"
+      ],
+      "status": "stale_upstream",
+      "track": "slider_seat"
+    },
+    {
+      "candidate_id": "iter212_fp8_refit_and_group_scale",
+      "cohort": {
+        "budget_updates": 0,
+        "concept": "v42-toy-multi-slider-merge",
+        "judge_id": "local:v42_toy_retention_fp64",
+        "metric_version": "v42-toy-v7-v1",
+        "modality": "merge",
+        "model_rev": "routed-particle-toy-v7",
+        "particlegan_release": "0.19.0:unified_v21",
+        "product": "HyperGAN/particle-sliders",
+        "track": "slider_seat"
+      },
+      "readout_id": "rd_merge_iter212_toy_f215866c",
+      "reasons": [
+        "particlegan_version '0.19.0' != '0.19.1'",
+        "particlegan_sources_sha256 mismatch"
+      ],
+      "recommended_command": [
+        "slider-forge",
+        "plan",
+        "--study",
+        "st_resettle_iter212_fp8_refit_and_group_scale",
+        "--candidate",
+        "iter212_fp8_refit_and_group_scale"
+      ],
+      "status": "stale_upstream",
+      "track": "slider_seat"
+    },
+    {
+      "candidate_id": "iter213_combined",
+      "cohort": {
+        "budget_updates": 0,
+        "concept": "v42-anima-224branch-merge",
+        "judge_id": "local:anima_224_block_retention_fp64",
+        "metric_version": "v42-anima-224-v1",
+        "modality": "merge",
+        "model_rev": "anima-turbo-routed-particles-v1",
+        "particlegan_release": "0.19.0:unified_v21",
+        "product": "HyperGAN/particle-sliders",
+        "track": "slider_seat"
+      },
+      "readout_id": "rd_merge_iter213_anima_real_7c74fa3c",
+      "reasons": [
+        "particlegan_version '0.19.0' != '0.19.1'",
+        "particlegan_sources_sha256 mismatch"
+      ],
+      "recommended_command": [
+        "slider-forge",
+        "plan",
+        "--study",
+        "st_resettle_iter213_combined",
+        "--candidate",
+        "iter213_combined"
+      ],
+      "status": "stale_upstream",
+      "track": "slider_seat"
+    },
+    {
+      "candidate_id": "iter214",
+      "cohort": {
+        "budget_updates": 0,
+        "concept": "v42-anima-224branch-merge",
+        "judge_id": "local:anima_224_block_retention_fp64",
+        "metric_version": "v42-anima-224-v1",
+        "modality": "merge",
+        "model_rev": "anima-turbo-routed-particles-v1",
+        "particlegan_release": "0.19.0:unified_v21",
+        "product": "HyperGAN/particle-sliders",
+        "track": "slider_seat"
+      },
+      "readout_id": "rd_merge_iter214_anima_real_f2485b14",
+      "reasons": [
+        "particlegan_version '0.19.0' != '0.19.1'",
+        "particlegan_sources_sha256 mismatch"
+      ],
+      "recommended_command": [
+        "slider-forge",
+        "plan",
+        "--study",
+        "st_resettle_iter214",
+        "--candidate",
+        "iter214"
+      ],
+      "status": "stale_upstream",
+      "track": "slider_seat"
+    },
+    {
+      "candidate_id": "iter214_v43_guarded",
+      "cohort": {
+        "budget_updates": 0,
+        "concept": "v42-toy-multi-slider-merge",
+        "judge_id": "local:v42_toy_retention_fp64",
+        "metric_version": "v42-toy-v7-v1",
+        "modality": "merge",
+        "model_rev": "routed-particle-toy-v7",
+        "particlegan_release": "0.19.0:unified_v21",
+        "product": "HyperGAN/particle-sliders",
+        "track": "slider_seat"
+      },
+      "readout_id": "rd_merge_iter214_toy_b2ce98f5",
+      "reasons": [
+        "particlegan_version '0.19.0' != '0.19.1'",
+        "particlegan_sources_sha256 mismatch"
+      ],
+      "recommended_command": [
+        "slider-forge",
+        "plan",
+        "--study",
+        "st_resettle_iter214_v43_guarded",
+        "--candidate",
+        "iter214_v43_guarded"
+      ],
+      "status": "stale_upstream",
+      "track": "slider_seat"
+    },
+    {
+      "candidate_id": "iter215",
+      "cohort": {
+        "budget_updates": 0,
+        "concept": "v42-anima-224branch-merge",
+        "judge_id": "local:anima_224_block_retention_fp64",
+        "metric_version": "v42-anima-224-v1",
+        "modality": "merge",
+        "model_rev": "anima-turbo-routed-particles-v1",
+        "particlegan_release": "0.19.0:unified_v21",
+        "product": "HyperGAN/particle-sliders",
+        "track": "slider_seat"
+      },
+      "readout_id": "rd_merge_iter215_anima_real_e1797f3d",
+      "reasons": [
+        "particlegan_version '0.19.0' != '0.19.1'",
+        "particlegan_sources_sha256 mismatch"
+      ],
+      "recommended_command": [
+        "slider-forge",
+        "plan",
+        "--study",
+        "st_resettle_iter215",
+        "--candidate",
+        "iter215"
+      ],
+      "status": "stale_upstream",
+      "track": "slider_seat"
+    },
+    {
+      "candidate_id": "iter215_v43_champion",
+      "cohort": {
+        "budget_updates": 0,
+        "concept": "v42-toy-multi-slider-merge",
+        "judge_id": "local:v42_toy_retention_fp64",
+        "metric_version": "v42-toy-v7-v1",
+        "modality": "merge",
+        "model_rev": "routed-particle-toy-v7",
+        "particlegan_release": "0.19.0:unified_v21",
+        "product": "HyperGAN/particle-sliders",
+        "track": "slider_seat"
+      },
+      "readout_id": "rd_merge_iter215_toy_efb36278",
+      "reasons": [
+        "particlegan_version '0.19.0' != '0.19.1'",
+        "particlegan_sources_sha256 mismatch"
+      ],
+      "recommended_command": [
+        "slider-forge",
+        "plan",
+        "--study",
+        "st_resettle_iter215_v43_champion",
+        "--candidate",
+        "iter215_v43_champion"
+      ],
+      "status": "stale_upstream",
+      "track": "slider_seat"
     },
     {
       "candidate_id": "cand_joint2_shared_net_r16_v1",
@@ -128,8 +462,37 @@
       },
       "readout_id": "rd_paired_lb_pg018_l4_settle",
       "reasons": [
-        "particlegan_version '0.18.0' != '0.19.0'",
+        "particlegan_version '0.18.0' != '0.19.1'",
         "particlegan_preset 'unified_v20' != 'unified_v21'",
+        "particlegan_sources_sha256 mismatch"
+      ],
+      "recommended_command": [
+        "slider-forge",
+        "plan",
+        "--study",
+        "st_resettle_cand_joint2_shared_net_r16_v1",
+        "--candidate",
+        "cand_joint2_shared_net_r16_v1"
+      ],
+      "status": "stale_upstream",
+      "track": "core_architecture"
+    },
+    {
+      "candidate_id": "cand_joint2_shared_net_r16_v1",
+      "cohort": {
+        "budget_updates": 60,
+        "concept": "paired-response-settle",
+        "judge_id": "local:paired_lb_fp64",
+        "metric_version": "paired-lb-v2-pg018",
+        "modality": "core",
+        "model_rev": "paired-lb-v2-pg018",
+        "particlegan_release": "0.19.0:unified_v21",
+        "product": "HyperGAN/particle-sliders",
+        "track": "core_architecture"
+      },
+      "readout_id": "rd_paired_lb_pg019_l4_settle",
+      "reasons": [
+        "particlegan_version '0.19.0' != '0.19.1'",
         "particlegan_sources_sha256 mismatch"
       ],
       "recommended_command": [

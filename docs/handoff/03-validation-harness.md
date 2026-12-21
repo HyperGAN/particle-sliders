@@ -13,7 +13,7 @@ use the source and ParticleGAN version recorded for that revision.
 ```sh
 python -m venv .venv && . .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install 'particlegan==0.19.0' -e './packages/particle-sliders-core[test,serialization]' numpy
+python -m pip install 'particlegan==0.19.1' -e './packages/particle-sliders-core[test,serialization]' numpy
 python -c "from importlib.metadata import version; print(version('torch'), version('particlegan'))"
 ```
 
@@ -109,7 +109,7 @@ One JSON file per run at `docs/research/receipts/<ID>/<PR>-<head|main>.json`
   "repo_sha": "commit the run executed",
   "pr_head_sha": "head SHA of the PR at run time",
   "test_file": "path",
-  "env": {"python": "3.11.9", "torch": "2.13.0", "particlegan": "0.19.0", "device": "cpu", "host": "hostname"},
+  "env": {"python": "3.11.9", "torch": "2.13.0", "particlegan": "0.19.1", "device": "cpu", "host": "hostname"},
   "seeds": [0, 1, 2, 3, 4],
   "exit_code": 0,
   "wall_seconds": 212.4,
