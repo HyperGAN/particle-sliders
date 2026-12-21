@@ -14,6 +14,40 @@ from .joint2 import (
 from .engine import ConditionalParticleGAN, PG_SOURCE_COMMIT, PG_WHEEL_SHA256  # noqa: F401
 
 
+@torch.no_grad()
+def _finite_blocks(tensors):
+    """Use the same elementwise predicate, with one host read per check.
+
+    Joint2 has thousands of small FP32 leaves. Pack their flat views in
+    bounded groups so validation doesn't need a second copy of the adapter.
+    Check oversized leaves directly.
+    """
+    limit = 1 << 20  # At most 4 MiB of packed FP32 values per group.
+    flags, block = [], []
+    elements = 0
+    for tensor in tensors:
+        if block and elements + tensor.numel() > limit:
+            flags.append(torch.isfinite(torch.cat(block)).all())
+            block, elements = [], 0
+        if tensor.numel() > limit:
+            flags.append(torch.isfinite(tensor).all())
+        else:
+            block.append(tensor.view(-1))
+            elements += tensor.numel()
+    if block:
+        flags.append(torch.isfinite(torch.cat(block)).all())
+    return not flags or bool(torch.stack(flags).all())
+
+
+def _all_finite(tensors):
+    values = list(tensors)
+    if (values and values[0].is_cuda
+            and all(t.device == values[0].device and t.dtype == torch.float32
+                    and t.is_contiguous() for t in values)):
+        return _finite_blocks(values)
+    return all(torch.isfinite(t).all() for t in values)
+
+
 class Joint2Game(ConditionalParticleGAN):
     """Use the stock engine's real/fake draw, losses, optimizers and RAW export.
 
@@ -61,6 +95,16 @@ class Joint2Game(ConditionalParticleGAN):
                          penalty_input_domain=penalty_input_domain, boundary_mode=boundary_mode, **options)
         self._signature["formulation"] = geometry(forms.pop())
         self._signature["implementation_sources"][__name__] = sha256(Path(__file__).read_bytes()).hexdigest()
+
+    @staticmethod
+    def _require_finite_gradients(module):
+        if not _all_finite(p.grad for p in module.parameters() if p.grad is not None):
+            raise FloatingPointError("nonfinite gradients")
+
+    @staticmethod
+    def _require_finite_parameters(module):
+        if not _all_finite(module.parameters()):
+            raise FloatingPointError("nonfinite parameters after optimizer step")
 
     def federated_parameters(self) -> dict[str, nn.Parameter]:
         """Expose live trainables to HyperGAN only between complete local updates.
