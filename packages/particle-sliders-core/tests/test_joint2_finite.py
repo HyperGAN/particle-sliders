@@ -133,3 +133,31 @@ def test_bad_live_update_fails_closed(monkeypatch, phase, field):
         game.state_dict()
     with pytest.raises(RuntimeError, match="failed update"):
         game.step()
+
+
+@pytest.mark.parametrize("device", DEVICES)
+def test_dispatch_only_packs_same_device_contiguous_cuda_fp32(device, monkeypatch):
+    from particle_sliders import joint2_game
+
+    calls = []
+
+    def record(values):
+        calls.append(len(values))
+        return _finite_blocks(values)
+
+    monkeypatch.setattr(joint2_game, "_finite_blocks", record)
+    matrix = torch.ones(3, 4, device=device)
+    # Exercise each fallback independently. A finite double would overflow
+    # if accidentally narrowed to FP32 before the check.
+    for other in (matrix.clone().T, matrix.half(), torch.tensor(1.e60, device=device, dtype=torch.float64),
+                  torch.ones(1, device="cpu")):
+        assert _all_finite([matrix, other])
+        other.fill_(float("nan"))
+        assert not _all_finite([matrix, other])
+    assert not calls
+    p = nn.Parameter(matrix)
+    module = nn.ParameterList([p, nn.Parameter(matrix.clone())])
+    p.grad = torch.zeros_like(p)
+    Joint2Game._require_finite_gradients(module)
+    Joint2Game._require_finite_parameters(module)
+    assert calls == ([1, 2] if device == "cuda" else [])
