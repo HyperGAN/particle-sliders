@@ -1,6 +1,6 @@
-# ParticleGAN 0.19.0 for new paired fits
+# ParticleGAN 0.19.0 rollout archive
 
-Use **ParticleGAN 0.19.0** with **`unified_v21`**. Start with the product's installation instructions and a clean environment. For an existing training run, keep its original environment.
+For fresh paired fits on `develop`, see the [ParticleGAN 0.20.0 installation and verification guide](particlegan-0.20.0.md). The 0.19.0 rollout used **ParticleGAN 0.19.0** with **`unified_v21`**. For an existing training run, keep its original environment.
 
 The [upstream release](https://github.com/HyperGAN/ParticleGAN/blob/da0ae7bd4eb186fb7d7a91a0857103f9884c8ae8/CHANGELOG.md) promotes `unified_v21` as the default Five-Laws formulation (while preserving `unified_v20` byte-for-byte for explicit selection) and directly closes PR #748 slider-adapter coverage Gaps 1–5:
 - High-D Empirical-Bayes Dual/Ring CondFiber Bank (up to 8192D) and carrier-chord lockdown removal, preventing false `step_scale = 0.15` critic lockdown on high-SNR residual conditional fibers and eliminating `B = 2` bipolar `z`-splitting.
