@@ -92,7 +92,7 @@ matched baseline. The winning caption, seed, audio hashes and readings bind the
 native responses. YuE2 uses the selected semantic histories. Music3 uses
 the audio-start prefill. ACE contrasts the two planned captions on matched
 native DiT trajectories. All four fresh runs use `particle-joint2-r16-v1`
-on ParticleGAN 0.19.0 with Unified v21. Intermediate checkpoints support
+on ParticleGAN 0.20.0 with Unified v22. Intermediate checkpoints support
 recovery. The trainer compares strengths on the final requested update.
 
 The private Studio ACE planner opts into `ordered-audio-json-v2` for new runs.
@@ -210,7 +210,7 @@ positions near where the shorter and longer responses end. Fresh
 `particle-joint2-r16-v1` text fits use rank-16 routed attention branches,
 a shared 256 × 4 particle bank, one width-384 mixing network and alpha 8.
 Each row carries its target and neutral hidden vector into the stock
-ParticleGAN 0.19.0 Unified v21 update. The Joint2 critic scores the two
+ParticleGAN 0.20.0 Unified v22 update. The Joint2 critic scores the two
 orderings of the candidate and target with a shared encoder at sigma 0.15.
 New DOWN matrices and the bank receive scoped initialization.
 The backbone stays frozen and all UP matrices start at zero. Tiny Aya takes 448 updates on a 1,024-step
@@ -298,7 +298,7 @@ the phrase, and stronger training instructions for the 24 contexts. The initial
 plan is saved before GPU admission. A prompt-only retry reuses completed batches
 from `prompt-rewrites/`. Set `INKLING_PROMPT_MODEL` to override Gemini Flash.
 Inkling generates matched replies and Jev scores the original phrase. The winning
-treatment’s stronger instruction supplies the positive target for stock Unified v21
+treatment’s stronger instruction supplies the positive target for stock Unified v22
 training on the final attention block. Inkling runs 448 updates on a 1,024-step
 optimizer schedule and uses the final RAW for Anima’s constant-strength search and verifies the full scalar trace before
 judging the reserved setting on separate held-out prompts. An intact, positive
@@ -312,6 +312,27 @@ The writer proposes neutral prefixes and three worked examples about other
 subjects. The model sees an example only when collecting a styled teacher.
 Ranking, its replacements and confirmation have their own reserved prefixes.
 Resumed collection and frozen refits exclude them from training.
+
+When the requested form needs different subject matter or a different answer
+cue, set `TextBackend.select_completion` to a function of the vibe. Return the
+default collection for ordinary requests. A specialized collection can supply
+its own topics and a versioned `CompletionWriter`. Its `prepare_scene` function
+turns validated author output into one neutral prefix and three pairs of
+worked examples. The prompt receipt saves both the authored rows and the
+actual inputs shown in Studio. Change the writer version whenever the format
+changes. The teacher journal records that version so a resumed search cannot
+mix examples from different formats.
+
+When collection stops partway through the first round, a continuation
+checks the writer, task, inputs, hashes and prepared examples against the
+saved plan. It keeps earlier decisions and uses the remaining topics
+without calling the writer again. If there is no complete matching plan,
+the writer prepares another round for the missing topics.
+
+The model can return a rejection reason from
+`teacher_rejection(prompt, cue, reply)` when a continuation copies a hidden
+example. The trainer retains the reply and reason, skips the judge call and
+tries another example. The judge sees only the neutral prefix and continuation.
 
 Override `TextModel.completion_stop(prompt_length)` to return a Transformers
 stopping criterion for the end of one passage. The judge reads the continuation
@@ -352,3 +373,11 @@ cutoff by five percentage points and reuses measured candidates. The native
 quality and gain checks apply at every cutoff. Set
 `SLIDERS_VIBE_TEACHER_BATCH_SIZE` to change the default of eight measured
 attempts. Teacher receipts record cutoff changes.
+
+For long demonstrations, set `CompletionWriter.batch_size` to the number of
+topics that fit in one writer response. The default is three. Set
+`example_words` and `example_chars` to bound each example separately.
+Neutral prompts keep the same limits. A backend can set `TextBackend.reply_tokens` so CLI
+recovery accepts its saved budget. Other backends keep their existing limit.
+A model can supply `completion_options(prompt, cue, input_length)` for
+format-specific generation settings such as chunking a long prefix.

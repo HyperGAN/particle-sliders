@@ -276,9 +276,11 @@ def test_raw_v20_configs_step_zero_softmax_and_sparse_updates(monkeypatch, case_
         adapter.close()
 
 
-@pytest.mark.parametrize("preset", ["unified_v21", "unified_v20"])
+@pytest.mark.parametrize("preset", ["unified_v22", "unified_v21", "unified_v20"])
 def test_hooks_has_cont_cond_law245_and_constant_lr_across_2048(preset: str):
-    if preset == "unified_v21":
+    if preset == "unified_v22":
+        from particlegan._unified_v22.critic import _lookup_t1c_capture_parts
+    elif preset == "unified_v21":
         from particlegan._unified_v21.critic import _lookup_t1c_capture_parts
     else:
         from particlegan._unified_v20.critic import _lookup_t1c_capture_parts
@@ -328,7 +330,7 @@ def test_hooks_has_cont_cond_law245_and_constant_lr_across_2048(preset: str):
             assert f"{preset}_ell" in m
             assert f"{preset}_step_scale" in m
             assert f"{preset}_cond_strata" in m
-        if preset == "unified_v21":
+        if preset in ("unified_v21", "unified_v22"):
             assert hasattr(game.opt_d.record, "p_mem")
             assert hasattr(game.opt_d.record, "ema_rt")
             assert 0.0 <= float(game.opt_d.record.p_mem) <= 1.0
@@ -357,7 +359,7 @@ def test_hooks_has_cont_cond_law245_and_constant_lr_across_2048(preset: str):
 
 
 def test_raw_v20_preset_validation_strict_boundary_and_cross_preset_checkpoint_rejection(tmp_path: Path):
-    assert RawV20Config().preset == engine_mod.DEFAULT_PRESET == "unified_v21"
+    assert RawV20Config().preset == engine_mod.DEFAULT_PRESET == "unified_v22"
     with pytest.raises(ValueError, match="preset"):
         RawV20Config(preset="unified_v99")
 
@@ -375,16 +377,16 @@ def test_raw_v20_preset_validation_strict_boundary_and_cross_preset_checkpoint_r
         adapter.close()
 
     # Cross-preset checkpoint loading must fail closed.
-    _m21, a21, g21, _r21 = _build_fixture(preset="unified_v21", num_particles=32, z_dim=4, seed=11)
+    _m22, a22, g22, _r22 = _build_fixture(preset="unified_v22", num_particles=32, z_dim=4, seed=11)
     _m20, a20, g20, _r20 = _build_fixture(preset="unified_v20", num_particles=32, z_dim=4, seed=11)
     try:
-        g21.step()
-        ckpt = tmp_path / "v21_raw.safetensors"
-        g21.export_raw_checkpoint(ckpt)
+        g22.step()
+        ckpt = tmp_path / "v22_raw.safetensors"
+        g22.export_raw_checkpoint(ckpt)
         with pytest.raises(ValueError, match="config differs"):
             g20.load_raw_checkpoint(ckpt)
     finally:
-        a21.close()
+        a22.close()
         a20.close()
 
 

@@ -21,8 +21,8 @@ MIN_ROOT_FREE_GIB = 30.0
 RUN_META_SCHEMA = "anima-raw-v20-run-meta-v1"
 GPU_METRICS_SCHEMA = "anima-raw-v20-gpu-metrics-v1"
 
-SUPPORTED_PRESETS: tuple[str, ...] = ("unified_v20", "unified_v21")
-DEFAULT_PRESET: str = "unified_v21"
+SUPPORTED_PRESETS: tuple[str, ...] = ("unified_v20", "unified_v21", "unified_v22")
+DEFAULT_PRESET: str = "unified_v22"
 
 ANIMA_MODEL_ID = "circlestone-labs/Anima:turbo-v1.1"
 ANIMA_SAMPLER_LABEL = "Euler10-CFG1"

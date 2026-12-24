@@ -50,7 +50,7 @@ def geometry(formulation=PROFILE, *, pg_version=PG_VERSION):
 
 LEGACY_FORMAT = "text-vibe-routed-empf-v1"
 LEGACY_PG_VERSION = "0.12.0"
-ROUTED_PG_VERSIONS = ("0.16.0", "0.16.2", "0.17.0", "0.18.0", "0.18.1", PG_VERSION)
+ROUTED_PG_VERSIONS = ("0.16.0", "0.16.2", "0.17.0", "0.18.0", "0.18.1", "0.19.0", "0.19.1", PG_VERSION)
 PROJECTIONS = ("q_proj", "k_proj", "v_proj", "o_proj")
 
 
@@ -375,6 +375,9 @@ class TextModel:
             stack.callback(guard.remove)
             boundary = self.completion_stop(ids.shape[1])
             stop_options = {"stopping_criteria": [boundary]} if boundary is not None else {}
+            options = getattr(self, "completion_options", None)
+            if options is not None:
+                stop_options.update(options(prompt, cue, ids.shape[1]))
             out = self.model.generate(
                 input_ids=ids,
                 attention_mask=torch.ones_like(ids),
