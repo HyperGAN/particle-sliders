@@ -444,7 +444,7 @@ def ensure_teacher_cache(
 
 
 def _patch_fresh_trainer_preset_guard(ls_training: Any) -> None:
-    """Allow unmodified anima-particle-sliders@5d9dfa2f FreshTrainer to run unified_v21 & unified_v20 on PG 0.19.0."""
+    """Allow unmodified anima-particle-sliders@5d9dfa2f FreshTrainer to run unified_v22, unified_v21 & unified_v20 on PG 0.20.0."""
     init_fn = ls_training.FreshTrainer.__init__
     if getattr(init_fn, "_anima_v21_compat_patched", False):
         return
@@ -455,15 +455,15 @@ def _patch_fresh_trainer_preset_guard(ls_training: Any) -> None:
     replacements = [
         (
             old_allowed,
-            "if preset not in ('unified_v21', 'unified_v20', \"empf\", \"bispf_optimized\"):",
+            "if preset not in ('unified_v22', 'unified_v21', 'unified_v20', \"empf\", \"bispf_optimized\"):",
         ),
         (
             'if (not (joint or joint2) and architecture not in ARCHITECTURES) or preset != "unified_v20" or fork is not None:',
-            'if (not (joint or joint2) and architecture not in ARCHITECTURES) or preset not in ("unified_v21", "unified_v20") or fork is not None:',
+            'if (not (joint or joint2) and architecture not in ARCHITECTURES) or preset not in ("unified_v22", "unified_v21", "unified_v20") or fork is not None:',
         ),
         (
             "if (preset, sigma, response_scale) != (JOINT2_PRESET, SIGMA, RESPONSE_SCALE):",
-            'if preset not in ("unified_v21", "unified_v20") or (sigma, response_scale) != (SIGMA, RESPONSE_SCALE):',
+            'if preset not in ("unified_v22", "unified_v21", "unified_v20") or (sigma, response_scale) != (SIGMA, RESPONSE_SCALE):',
         ),
         (
             "            self.game = Joint2Game(self.backend, rows, critic,\n"
@@ -493,7 +493,7 @@ def _patch_fresh_trainer_preset_guard(ls_training: Any) -> None:
 
 def apply_anima_0181_compat_shim(particle_sliders_sha: str) -> None:
     """In-process compatibility shim allowing unmodified anima-particle-sliders 0.18.0 locks
-    to run Config A under particle-sliders-core 0.18.1+/0.19.0 + particlegan 0.19.0 (unified_v21/v20)
+    to run Config A under particle-sliders-core 0.18.1+/0.20.0 + particlegan 0.20.0 (unified_v22/v21/v20)
     without editing any file in anima-particle-sliders."""
     os.environ["ANIMA_VERIFY_ENVIRONMENT"] = "0"
     from particle_sliders import engine as ps_engine
@@ -802,7 +802,9 @@ def _extract_engine_diagnostics(step_metrics: dict[str, Any], game: Any) -> dict
     opt_d = getattr(game, "opt_d", None)
     rec = getattr(opt_d, "record", None)
 
-    step_scale = step_metrics.get("unified_v21_step_scale")
+    step_scale = step_metrics.get("unified_v22_step_scale")
+    if step_scale is None:
+        step_scale = step_metrics.get("unified_v21_step_scale")
     if step_scale is None:
         step_scale = step_metrics.get("unified_v20_step_scale")
     if step_scale is None and rec is not None:

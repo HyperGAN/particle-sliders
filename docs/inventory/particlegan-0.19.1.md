@@ -1,6 +1,6 @@
-# ParticleGAN 0.19.1 for new paired fits
+# ParticleGAN 0.19.1 rollout archive
 
-Fresh Joint2 and Anima V2 games use **ParticleGAN 0.19.1** and **Unified v21**.
+For fresh paired fits on `develop`, see the [ParticleGAN 0.20.0 installation and verification guide](particlegan-0.20.0.md). The 0.19.1 rollout used **ParticleGAN 0.19.1** and **Unified v21**. Keep the original environment for an existing training run.
 The [prior implementation](https://github.com/HyperGAN/ParticleGAN/blob/1391eca6a39564977f554a5855e14d64332d0349/particlegan/_unified_v21/prior.py)
 retries the Burg calculation in double precision on CPU and CUDA if the
 single-precision Cholesky factorization fails. It rebuilds the matrix from

@@ -37,7 +37,7 @@ from .restoration import native_cleanup
 RAW_V20_CHECKPOINT_SCHEMA = "raw-v20-adapter-v1"
 RAW_V20_FULL_SCHEMA = "raw-v20-full-v1"
 DEFAULT_TARGETS: tuple[str, ...] = ("to_q", "to_k", "to_v", "to_out.0")
-SUPPORTED_RAW_PRESETS: tuple[str, ...] = ("unified_v20", "unified_v21")
+SUPPORTED_RAW_PRESETS: tuple[str, ...] = ("unified_v20", "unified_v21", "unified_v22")
 _MEDOID_TENSOR_KEY = "__raw_v20_medoid_z__"
 
 
@@ -795,7 +795,7 @@ class RawV20Game:
         if (
             recipe.effective_critic_formulation not in SUPPORTED_RAW_PRESETS
             or recipe.effective_critic_formulation != config.preset
-            or recipe.optimizer_family not in ("unified_v20_equil", "unified_v21_equil")
+            or recipe.optimizer_family not in ("unified_v20_equil", "unified_v21_equil", "unified_v22_equil")
             or recipe.optimizer_family != expected_optimizer_family
             or recipe.ema_decay != 0.0
         ):

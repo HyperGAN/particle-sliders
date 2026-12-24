@@ -118,9 +118,9 @@ def test_single_ingestion_compiler_validation_resettlement_and_recall(temp_forge
     chk = compile_repo(temp_forge_repo, check_only=True, rebuild_recall_index=False)
     assert chk["ok"] is True
 
-    # The 0.19.1 patch changes the prior, even though the preset name is unchanged.
+    # ParticleGAN 0.20.0 promotes unified_v22, flagging prior 0.19.x/0.18.x/0.17.0 readouts for resettlement.
     resettle = detect_resettlement(temp_forge_repo)
-    assert resettle["current_particlegan"]["version"] == "0.19.1"
+    assert resettle["current_particlegan"]["version"] == "0.20.0"
     assert resettle["stale_count"] == len(resettle["stale_readouts"]) == 17
     assert resettle["fresh_readout_ids"] == []
     assert "rd_paired_lb_pg019_l4_settle" in {r["readout_id"] for r in resettle["stale_readouts"]}

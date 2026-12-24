@@ -43,7 +43,7 @@ def test_experiment_matrix_has_all_configs_and_invariants():
     assert list(configs.EXPERIMENT_MATRIX.keys()) == expected_ids
 
     for cid, cfg in configs.EXPERIMENT_MATRIX.items():
-        assert cfg.preset == configs.DEFAULT_PRESET == "unified_v21"
+        assert cfg.preset == configs.DEFAULT_PRESET == "unified_v22"
         assert cfg.ema_decay == 0.0
         assert cfg.total_steps == 2048
         assert cfg.batch_size == (4 if cid == "E3_raw_v20_z32_B4_d36" else 2)
@@ -1036,8 +1036,12 @@ def test_large_file_ssh_streaming_download_verification_and_watchdog_fix(tmp_pat
     assert stop_cmds[1][3] == "stop"
 
 
-def test_pg019_unified_v21_preset_forwarding_comma_configs_and_bootstrap(tmp_path):
+def test_pg020_unified_v22_preset_forwarding_comma_configs_and_bootstrap(tmp_path):
     # 1. Config preset override & forwarding in to_raw_v20_kwargs()
+    cfg_v22 = configs.get_experiment_config("B_raw_v20_minimal", lr_profile="tuned", preset="unified_v22")
+    assert cfg_v22.preset == "unified_v22"
+    assert cfg_v22.to_raw_v20_kwargs()["preset"] == "unified_v22"
+
     cfg_v21 = configs.get_experiment_config("B_raw_v20_minimal", lr_profile="tuned", preset="unified_v21")
     assert cfg_v21.preset == "unified_v21"
     assert cfg_v21.to_raw_v20_kwargs()["preset"] == "unified_v21"
@@ -1049,7 +1053,7 @@ def test_pg019_unified_v21_preset_forwarding_comma_configs_and_bootstrap(tmp_pat
     with pytest.raises(ValueError, match="Unknown preset"):
         configs.get_experiment_config("B_raw_v20_minimal", preset="unified_v99")
 
-    # 2. Comma-separated --configs + --preset unified_v21 + --suffix v21 in colab_launch
+    # 2. Comma-separated --configs + --preset unified_v22 + --suffix v22 in colab_launch
     parser = colab_launch.build_parser()
     args = parser.parse_args([
         "--study-root", str(tmp_path / "study"),
@@ -1058,8 +1062,8 @@ def test_pg019_unified_v21_preset_forwarding_comma_configs_and_bootstrap(tmp_pat
         "--configs", "B_raw_v20_minimal,A_baseline_joint2",
         "--concept", "candlelit",
         "--lr-profile", "tuned",
-        "--preset", "unified_v21",
-        "--suffix", "v21",
+        "--preset", "unified_v22",
+        "--suffix", "v22",
         "--gpu", "H100,A100",
         "--fallback-gpu", "A100,L4,G4",
         "--workers", "2",
@@ -1068,10 +1072,10 @@ def test_pg019_unified_v21_preset_forwarding_comma_configs_and_bootstrap(tmp_pat
     ])
     units = colab_launch.build_units_from_args(args)
     assert [u.config.config_id for u in units] == ["B_raw_v20_minimal", "A_baseline_joint2"]
-    assert [u.config.preset for u in units] == ["unified_v21", "unified_v21"]
+    assert [u.config.preset for u in units] == ["unified_v22", "unified_v22"]
     assert [u.gpu for u in units] == ["H100", "A100"]
-    assert units[0].run_id == "B_raw_v20_minimal__candlelit__seed1__lr-tuned__v21"
-    assert units[1].run_id == "A_baseline_joint2__candlelit__seed1__lr-tuned__v21"
+    assert units[0].run_id == "B_raw_v20_minimal__candlelit__seed1__lr-tuned__v22"
+    assert units[1].run_id == "A_baseline_joint2__candlelit__seed1__lr-tuned__v22"
 
     for unit in units:
         argv = unit.build_remote_argv(
@@ -1079,12 +1083,12 @@ def test_pg019_unified_v21_preset_forwarding_comma_configs_and_bootstrap(tmp_pat
             model_dir="/content/anima",
             cache_root="/content/cache",
         )
-        assert argv[argv.index("--preset") + 1] == "unified_v21"
+        assert argv[argv.index("--preset") + 1] == "unified_v22"
         parsed = train_and_render.build_parser().parse_args(argv[3:])
-        assert parsed.preset == "unified_v21"
+        assert parsed.preset == "unified_v22"
 
-    # 3. Bootstrap asserts ParticleGAN 0.19.0 and HyperGAN 2.8.0 pin matches pyproject.toml
-    assert "7eb783bbb8ee7c4ef83732328edc923f4fac8015" in colab_launch.DEFAULT_HYPERGAN_PIN
+    # 3. Bootstrap asserts ParticleGAN 0.20.0 and HyperGAN 2.9.0 pin matches pyproject.toml
+    assert "9d2139a5688cff956dd96f42f010b0c7bace553b" in colab_launch.DEFAULT_HYPERGAN_PIN
     assert colab_launch.resolve_hypergan_pin(colab_launch.REPO_ROOT) == colab_launch.DEFAULT_HYPERGAN_PIN
     plan = colab_launch.execute_launch(
         colab_launch.REPO_ROOT,
@@ -1096,14 +1100,20 @@ def test_pg019_unified_v21_preset_forwarding_comma_configs_and_bootstrap(tmp_pat
     )
     for gpu in ("H100", "A100"):
         boot = plan["bootstrap_preview"][gpu]
-        assert "pg_ver == '0.19.0'" in boot
-        assert "pg_ver == '0.18.1'" not in boot
-        assert "7eb783bbb8ee7c4ef83732328edc923f4fac8015" in boot
+        assert "pg_ver == '0.20.0'" in boot
+        assert "pg_ver == '0.19.0'" not in boot
+        assert "9d2139a5688cff956dd96f42f010b0c7bace553b" in boot
 
 
 def test_extract_engine_diagnostics_and_fresh_trainer_preset_shim(tmp_path):
     rec = SimpleNamespace(_step_scale=0.875, p_mem=0.12, ema_rt=0.34)
     fake_game = SimpleNamespace(opt_d=SimpleNamespace(record=rec))
+
+    diag_v22 = train_and_render._extract_engine_diagnostics(
+        {"unified_v22_step_scale": 0.95, "unified_v22_ell": 0.52},
+        fake_game,
+    )
+    assert diag_v22 == {"step_scale": 0.95, "p_mem": 0.12, "ema_rt": 0.34}
 
     diag_v21 = train_and_render._extract_engine_diagnostics(
         {"unified_v21_step_scale": 0.91, "unified_v21_ell": 0.5},
@@ -1118,9 +1128,9 @@ def test_extract_engine_diagnostics_and_fresh_trainer_preset_shim(tmp_path):
     assert diag_v20 == {"step_scale": 0.15, "p_mem": 0.12, "ema_rt": 0.34}
 
     line = train_and_render._format_step_progress(
-        "B_raw_v20_minimal", 32, 2048, 120.0, {"d_loss": 0.5, "g_loss": 0.2, "lr_g": 0.00075, **diag_v21}
+        "B_raw_v20_minimal", 32, 2048, 120.0, {"d_loss": 0.5, "g_loss": 0.2, "lr_g": 0.00075, **diag_v22}
     )
-    assert "step_scale=0.91" in line
+    assert "step_scale=0.95" in line
     assert "p_mem=0.12" in line
 
     # Verify _patch_fresh_trainer_preset_guard handles exact 5d9dfa2f FreshTrainer.__init__ guards idempotently
@@ -1172,16 +1182,20 @@ class FreshTrainer:
     assert spec is not None and spec.loader is not None
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    # Pre-patch: unified_v21 fails with ValueError
+    # Pre-patch: unified_v22 fails with ValueError
     with pytest.raises(ValueError, match="unsupported Anima training preset"):
-        mod.FreshTrainer(preset="unified_v21")
+        mod.FreshTrainer(preset="unified_v22")
 
     train_and_render._patch_fresh_trainer_preset_guard(mod)
     train_and_render._patch_fresh_trainer_preset_guard(mod)  # idempotent
 
+    t22 = mod.FreshTrainer(preset="unified_v22")
+    assert t22.game.kwargs["preset"] == "unified_v22"
+    assert t22.game.kwargs["boundary_mode"] == "strict"
+
     t21 = mod.FreshTrainer(preset="unified_v21")
     assert t21.game.kwargs["preset"] == "unified_v21"
-    assert t21.game.kwargs["boundary_mode"] == "strict"
+    assert t21.game.kwargs["boundary_mode"] == "upstream_settlement"
 
     t20 = mod.FreshTrainer(preset="unified_v20")
     assert t20.game.kwargs["preset"] == "unified_v20"
