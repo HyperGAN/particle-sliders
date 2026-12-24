@@ -35,7 +35,7 @@ def test_geometry_is_the_handoff_recipe():
     assert (g["particles"], g["particle_dim"]) == (256, 4)
     assert (g["critic"], g["pooling"], g["antisymmetric"]) == ("joint2", "mean", True)
     assert (g["critic_width"], g["hidden_layers"], g["spectral_norm"]) == (128, 2, "fixed-stateless")
-    assert (g["preset"], g["sigma"], g["response_scale"]) == ("unified_v21", .15, 1.)
+    assert (g["preset"], g["sigma"], g["response_scale"]) == ("unified_v22", .15, 1.)
     m = geometry("joint-memvis")
     assert (m["critic"], m["pooling"], m["antisymmetric"]) == ("joint-memvis", "mean", False)
     with pytest.raises(ValueError):
@@ -151,8 +151,8 @@ class Backend:
 
 
 def fixture(*, memory=False, critic=None, device="cpu", **options):
-    if version("particlegan") != "0.19.1":
-        pytest.skip("The joint2 profile uses ParticleGAN 0.19.1")
+    if version("particlegan") != "0.20.0":
+        pytest.skip("The joint2 profile uses ParticleGAN 0.20.0")
     devices = [torch.cuda.current_device()] if device == "cuda" else []
     with torch.random.fork_rng(devices=devices):
         torch.manual_seed(71)
@@ -319,8 +319,8 @@ def test_hypergan_loopback_merge_reaches_raw_and_resumes_with_native_full():
 def test_profile_rejects_a_different_noise_law_or_preset():
     with pytest.raises(ValueError, match="sigma"):
         fixture(sigma=0.25)
-    with pytest.raises(ValueError, match="unified_v21"):
-        fixture(preset="unified_v20")
+    with pytest.raises(ValueError, match="unified_v22"):
+        fixture(preset="unified_v21")
 
 
 def test_attention_adapter_owns_one_net_one_bank_and_hooks_native_slices():

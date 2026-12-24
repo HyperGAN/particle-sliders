@@ -69,7 +69,7 @@ COLAB_GPU_SPECS: dict[str, dict[str, Any]] = {
 DEFAULT_REPO_URL = "https://github.com/HyperGAN/particle-sliders.git"
 DEFAULT_HYPERGAN_PIN = (
     "hypergan[components] @ git+https://github.com/HyperGAN/HyperGAN.git"
-    "@7eb783bbb8ee7c4ef83732328edc923f4fac8015"
+    "@9d2139a5688cff956dd96f42f010b0c7bace553b"
 )
 EDITABLE_PACKAGES = (
     "packages/particle-slider-merging",
@@ -643,7 +643,7 @@ def build_bootstrap_script(
         uv pip install --system --no-build-isolation {hypergan_q}
         uv pip install --system --no-deps --require-hashes -r packages/particle-sliders-core/requirements-engine.txt
         uv pip install --system --no-build-isolation --no-deps {editable_args}
-        python3 -c "import importlib.metadata, torch, particlegan, hypergan, particle_sliders, particle_sliders_forge; pg_ver = importlib.metadata.version('particlegan'); assert pg_ver == '0.19.1', pg_ver; print('[vm] verified imports:', torch.__version__, 'cuda:', torch.cuda.is_available(), 'pg:', pg_ver)"
+        python3 -c "import importlib.metadata, torch, particlegan, hypergan, particle_sliders, particle_sliders_forge; pg_ver = importlib.metadata.version('particlegan'); assert pg_ver == '0.20.0', pg_ver; print('[vm] verified imports:', torch.__version__, 'cuda:', torch.cuda.is_available(), 'pg:', pg_ver)"
         touch /content/forge_heartbeat
         echo "[vm] Bootstrap complete at $(git rev-parse --short HEAD)"
         """
