@@ -31,7 +31,26 @@ The search compared **171 distinct rules** on 286 development requests. Each ste
 
 **What changed.** Every arm saw the literal instruction. The shared fit learned how to weigh image changes and text similarity. Generator adaptation allowed the slopes to vary across eight editor configurations, without an identity bonus. Request adaptation allowed category-specific slopes and features contrasting a visible target with a plausible mistake. The generator and request terms are additive. A completely separate fit for each exact prompt and model would need more data. We tuned a scoring rule over frozen encoders, without fine-tuning a vision model or calling a new VLM.
 
-**What the mean hides.** Only **11** ordered test pairs came from the same generator configuration. The selected judge got **5/11** right compared with **8/11** for the shared rule. Among all pairs involving a particular editor, the selected judge reached 60.0% on 155 Ovis-U1 pairs but 46.9% on 81 Step1X pairs. These overlapping slices measure judge agreement on different mixes of opponents. [All model and request breakdowns](../../research/probes/judge_accuracy/results/editreward-results.json)
+### Which generators did we test?
+
+Only **11** ordered test pairs came from the same generator configuration. The selected judge got **5/11** right compared with **8/11** for the shared rule. Seven of those eleven involved Step1X v2n.
+
+Each percentage below counts all ordered pairs involving the named editor, **including cross-editor pairs**. An editor appears once per pair. Cross-editor pairs appear on two rows, so the rows overlap. These are raw pair percentages. The main leaderboard weights requests equally.
+
+| Editor in the pair | Pairs | Same editor on both sides | Literal | Shared | Generator | Request | Both |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| BAGEL | 120 | 0 | 41.7% | 50.0% | 49.2% | 55.0% | 49.2% |
+| BAGEL Think | 98 | 0 | 50.0% | 52.0% | 53.1% | 52.0% | 50.0% |
+| FLUX Kontext | 144 | 1 | 49.3% | 45.1% | 47.2% | 50.7% | 49.3% |
+| OmniGen2 | 96 | 0 | 54.2% | 62.5% | 60.4% | 65.6% | 57.3% |
+| Ovis-U1 | 155 | 1 | 42.6% | 60.0% | 60.0% | 63.2% | 60.0% |
+| Qwen Edit | 160 | 2 | 45.0% | 52.5% | 53.1% | 55.0% | 55.6% |
+| Step1X | 81 | 0 | 59.3% | 49.4% | 49.4% | 53.1% | 46.9% |
+| Step1X v2n | 175 | 7 | 43.4% | 56.6% | 56.6% | 61.7% | 60.0% |
+
+For a user requesting a particular style, the question is whether a judge can choose between settings of the **same** slider. That evidence is still sparse. Even the public request categories range from 47 local edits to just two lighting requests. [Model and request breakdowns](../../research/probes/judge_accuracy/results/editreward-results.json)
+
+### Did it track both aspects of the edit?
 
 | Secondary question | Literal | Frozen overall choice | Fit for this question | Ordered pairs |
 | --- | ---: | ---: | ---: | ---: |
@@ -56,7 +75,16 @@ We verified 56 original images and 336 edited images against the archived jobs. 
 | Human instruction-following selection | 70.98% | 37/56 | Public editing requests only |
 | Human overall selection | 57.41% | 28/56 | Public editing requests only |
 
-The shared fit gained 0.66 points over Studio (−0.31 to +1.75). Across 16 held-out seeds, it improved on four, tied on ten and lost on two. When we held out an entire vibe, it picked 55/56 versus 53/56 for the vibe-specific rule. The human-trained instruction judge picked a top-rated edit in 16/16 Prismatic scenes and **0/12 Stained-glass sunlight scenes**. The label source, editing task and generator all changed together. This transfer check cannot attribute the loss to any one of them. [Native results](../../research/probes/judge_accuracy/results/native-results.json) · [Transfer results](../../research/probes/judge_accuracy/results/transfer-results.json)
+The shared fit gained 0.66 points over Studio (−0.31 to +1.75). Across 16 held-out seeds, it improved on four, tied on ten and lost on two. When we held out an entire vibe, it picked 55/56 versus 53/56 for the vibe-specific rule. Here are the top-rated edits picked in each vibe when holding out render seeds for the Anima fits.
+
+| Vibe | Studio | Anima shared | Anima per vibe | Human instruction fit | Human overall fit |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Stained-glass sunlight | 12/12 | 12/12 | 12/12 | 0/12 | 1/12 |
+| Gravity reversal | 11/12 | 12/12 | 11/12 | 6/12 | 5/12 |
+| Prismatic motion echoes | 14/16 | 15/16 | 15/16 | 16/16 | 8/16 |
+| Moonprint cyanotype | 16/16 | 16/16 | 16/16 | 15/16 | 14/16 |
+
+The human-trained instruction judge picked a top-rated edit in 16/16 Prismatic scenes and **0/12 Stained-glass sunlight scenes**. The label source, editing task and generator all changed together. This transfer check cannot attribute the loss to any one of them. [Native results](../../research/probes/judge_accuracy/results/native-results.json) · [Transfer results](../../research/probes/judge_accuracy/results/transfer-results.json)
 
 ### Ranking and passing need different tests
 
@@ -84,4 +112,4 @@ The highest overall accuracy hid **zero recall on Prismatic**. After finding tha
 1. **Fix the comparison.** Keep the exact generator revision, judge revision, source scene, seed and requested prompt. Compare two edits from that generator. Hide recipes, dose, scores and output names. Collect independent votes for requested effect, protected details, coherence and final choice. Use [the offline packet](../../research/probes/judge_accuracy/README.md#collect-same-model-votes) for the mechanics.
 2. **State the evidence before seeing the outputs.** For Stained-glass sunlight look for projected colored light on existing surfaces. A stained-glass window alone is a plausible mistake. Close-up permits cropping. Fluffy permits fur changes while protecting framing. Keep the full user wording and let people judge it without seeing the machine's proposed answer.
 3. **Compare like with like.** Within a generator and reader version, try shared weights, prompt-specific evidence and calibrated pass decisions. Keep the current rule for unsupported cases. Report false passes, missed clear effects and selection changes by prompt. Compare average cost per decision and count unreadable cases. This pilot used local CPU inference and cached readings. It did not measure fresh provider latency or cost.
-4. **Reserve untouched cases.** Use the 168 archived comparisons for practice or development. Freeze a candidate before fresh human testing. Keep groups of related scenes together, and report new scenes and new vibes separately. Require a meaningful paired gain against the current reader, with no unacceptable loss on a protected attribute or a rare vibe, before changing defaults.
+4. **Reserve untouched cases.** Use the 168 archived comparisons for practice or development. Freeze a candidate before fresh human testing. Keep groups of related scenes together, and report new scenes and new vibes separately. For the next test, require at least +2 points of agreement against the incumbent, a positive lower paired bound and at most a 2-point loss in top choices. A specialized rule should also beat the shared fit on fresh cases in its intended group. Predeclare acceptable false-pass and missed-effect rates per vibe before testing.
