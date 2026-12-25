@@ -7,6 +7,8 @@ import itertools
 import json
 from pathlib import Path
 
+from .splits import normalized
+
 HERE = Path(__file__).resolve().parent
 READINGS = HERE.parents[2] / 'docs/formulation-leaderboard'
 NATIVE = {
@@ -58,7 +60,7 @@ def editreward(root, images):
                                                    k=k, edits={}, preferences={}))
                 require((case['off'], case['request'], case['k']) == (off, r['instruction'], k),
                         f'inconsistent panel {uid}')
-                a, b = r['comparison_type'][::len(r['comparison_type']) - 1]
+                a, b = r['comparison_type'][0], r['comparison_type'][-1]
                 require((uid, a, b) not in pairs, f'duplicate comparison {uid}')
                 pairs.add((uid, a, b))
                 rank = r['ranking']
@@ -96,7 +98,7 @@ def native(root, images):
             require(sweep['provider']['provider'] == 'TrainingReader'
                     and sweep['provider']['settings'].startswith('db56d1fe'), 'changed reader')
             spec = read(run / 'spec.json')
-            seeds = {s['id']: s['seed'] for s in spec['confirmation']}
+            scenes = {s['id']: s for s in spec['confirmation']}
             originals = read(Path(binding['inputs']) / 'comparison-panels.json')
             renders = {read(p)['image']['sha256']: p.with_name('image.png')
                        for p in (run / 'images').glob('*/render.json')}
@@ -104,7 +106,9 @@ def native(root, images):
                 uid = vibe + '/' + scene
                 off_ref = originals[scene]['off']
                 off = put(images, Path(off_ref['path']).read_bytes(), off_ref['sha256'])
-                header = dict(id=uid, off=off, request=spec['vibe'], seed=seeds[scene], vibe=vibe)
+                neutral = normalized(scenes[scene]['neutral'])
+                header = dict(id=uid, off=off, request=spec['vibe'], seed=scenes[scene]['seed'],
+                              scene_hash=hashlib.sha256(neutral.encode()).hexdigest(), vibe=vibe)
                 case = cases.setdefault(uid, dict(**header, edits={}))
                 require(all(case[k] == v for k,v in header.items()), 'shared OFF mismatch')
                 for strength, field in [('half', 'half_selected'), ('full', 'selected')]:
