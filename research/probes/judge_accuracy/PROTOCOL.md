@@ -42,3 +42,7 @@ Keep the single joint-preference comparison above as primary. The human benchmar
 ### Cross-check after opening both studies
 
 Can the public human preference rules rank unseen Anima outputs without using Studio or fitting on Anima? Apply all frozen rules from the overall and instruction-following searches to the same 56 native scenes. Use the human development split for fitting, the Anima generator as unseen and the request category returned by the original rubric. Compare with literal SigLIP2 and Studio. These are different reference questions and the native labels have been examined, so this is an exploratory transfer check only. Do not use it to change the locked selections.
+
+### Wording check prompted by the transfer failure
+
+The full Stained-glass sunlight instruction uses a space after its short name, while the three other Anima requests use a comma. Only the first missed the named target and foil in the frozen parser. On the 12 already examined sunlight scenes, retain the full literal request, original image features, original request category, fitted human rules and all labels. Substitute only the existing named target and foil. Compare the original and revised instruction and overall rankings with Studio, literal SigLIP2, and simple target and target-minus-foil similarities. Measure top choices and ordered-pair agreement. Do not change the original study, modify the wording in response to scores or promote the new parser from this diagnostic.
