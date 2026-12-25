@@ -12,5 +12,6 @@ During parallel replays, use `python scripts/research_ledger.py validate --in-fl
 
 ## Audits and protocols
 
+- See which judges agree with human edit preferences and how they transfer to Anima. [Judge accuracy](judge-accuracy.md)
 - Compare correct abstentions on missing evidence with unnecessary abstentions on answerable or altered prompts at two strengths of the same RAW adapter. [Tiny Aya paired abstention](tiny-aya-grounding-abstention.md)
 - Plan matched native teacher and student runs for measuring token overlap and rollout effects. [Native distillation comparisons](native-distillation-protocol.md)
