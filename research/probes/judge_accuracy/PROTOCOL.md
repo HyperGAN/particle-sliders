@@ -26,3 +26,7 @@ Use local frozen image/text features, source preservation and visual-quality sig
 ### Additional diagnostic declared after a development check
 
 A smoke test of one native training fold found high agreement on strictly ordered pairs. Test a second decision on the same retrospective data. Can we predict whether the requested effect is **clear**, with partial and absent both counting as negative? Keep this separate from the ranking experiment. Compare the Studio cutoff of 0.75, a shared cutoff, and per-vibe cutoffs shrunk toward it. Choose thresholds on training seeds only by balanced accuracy, break ties toward 0.75, and select shrinkage from 0, 0.25, 0.5, 0.75 and 1 using inner folds. Report false accepts and missed clear edits alongside balanced accuracy. No production threshold changes.
+
+### Exploratory follow-up after the threshold comparison
+
+Threshold tuning recovered more of the 65 clear Anima edits but increased false accepts. Evaluate whether mapping evidence to a probability of clear can reduce both errors. Keep the same seed groups and AI reference, which have now been examined. Use nested cross-validation to select regularization by mean squared probability error (Brier score) and compare four logistic calibrators at probability 0.5. Use the Studio rating alone, rating with per-vibe slopes and bias, rating with frozen prompt evidence, and all three. Pool unfamiliar vibes back to the global model. Use no generator bonus or training metadata. Compare errors against the existing 0.75 rule. This follow-up cannot promote a judge.
