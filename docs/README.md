@@ -10,6 +10,7 @@ This repository documents the shared core and its integration contracts.
 - [Core API map](shared-core.md): ownership boundaries and integration points.
 - [From a vibe to a released slider](vibe.md) covers teacher selection, target preparation, ParticleGAN training, alpha search and the sample leaderboard.
 - [Single-GPU Joint2 timing](joint2-training-speed.md) compares matched image, music and text fits, recovery and output checks.
+- [Leaderboard roadmap](research/leaderboards.md) ranks 18 experiments and defines what would qualify a winner.
 - [Paired-response leaderboard](FORMULATION_LEADERBOARD_PAIRED.md) compares pointwise and paired-form critics on held-out inputs.
 - [Scheduled slider strength](strength-schedules.md) for qualifying and using a schedule across products.
 - [Development](development.md): install, build, test and contribute.
