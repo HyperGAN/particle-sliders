@@ -91,3 +91,22 @@ def test_future_scoring_is_label_free_and_matches_transfer():
     calculated = predict(data)
     for key, values in calculated.items():
         np.testing.assert_allclose(values, [float(r[key]) for r in expected], atol=1e-9, rtol=0)
+
+
+def test_wording_changes_only_named_evidence(tmp_path):
+    from .wording import evaluate
+
+    changes = RESULTS / "wording.csv"
+    recorded = read(RESULTS / "wording-results.json")
+    replay = evaluate(changes)
+    assert replay == recorded
+    transfer = read(RESULTS / "transfer-results.json")["scores"]
+    for name in ("effect_selected", "reference_selected"):
+        original = transfer[name]["by_request_type"]["sunlight"]
+        before = replay["scores"]["original_" + name]
+        assert before["top"] == original["top"]
+        assert before["agreement"] == pytest.approx(original["agreement"])
+    changed = tmp_path / "changed.csv"
+    changed.write_text(changes.read_text().replace("clip_target", "reference"))
+    with pytest.raises(ValueError, match="changed columns"):
+        evaluate(changed)

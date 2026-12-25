@@ -86,6 +86,21 @@ The shared fit gained 0.66 points over Studio (−0.31 to +1.75). Across 16 held
 
 The human-trained instruction judge picked a top-rated edit in 16/16 Prismatic scenes and **0/12 Stained-glass sunlight scenes**. The label source, editing task and generator all changed together. This transfer check cannot attribute the loss to any one of them. [Native results](../../research/probes/judge_accuracy/results/native-results.json) · [Transfer results](../../research/probes/judge_accuracy/results/transfer-results.json)
 
+### Does a more specific rubric fix sunlight?
+
+The archived request continued after “Stained-glass sunlight” without a comma. Our frozen parser used the general lighting rule. After seeing the failure, we kept the full request and fitted weights fixed, and swapped in the existing short name’s description of projected light and its near miss, a colorful window without projection. We reused the same 12 scenes and 125 ordered pairs.
+
+| Sunlight scoring rule | Agreement | Top-rated edit |
+| --- | ---: | ---: |
+| Studio | 98.5% | 12/12 |
+| Literal SigLIP2 change | 95.5% | 12/12 |
+| SigLIP2 change toward the specific positive description | 94.8% | 12/12 |
+| SigLIP2 change toward the positive description minus the near miss | 47.4% | 7/12 |
+| Human instruction fit with original wording | 12.0% | 0/12 |
+| Same fit with the named contrast | 11.3% | 0/12 |
+
+The more specific wording did not rescue the transferred judge. On this request, automatically subtracting similarity to a lookalike cost five top choices. Keep the full requested wording as a control and test lookalikes as a separate question. This [diagnostic](../../research/probes/judge_accuracy/results/wording-results.json) was prompted by the failure and needs independent confirmation.
+
 ### Ranking and passing need different tests
 
 Only 65 of 336 edits were rated clear. We used the [Studio rubric’s 0.75 boundary](../formulation-leaderboard/anima-toy-located-score.md) on the absolute ON score. Getting the order right can coexist with a poor pass threshold. We separately fit cutoffs and probabilities on training seeds. Balanced accuracy equally weights recall of clear edits and correct rejection of the other 271.

@@ -18,10 +18,11 @@ cmp "$data/selection.json" "$out/selection.json"
 python -m "$probe.study" test "$data/editreward.csv" "$out" --lock "$data/selection.json"
 python -m "$probe.study" native "$data/native.csv" "$out"
 python -m "$probe.transfer" --audit "$out"
+python -m "$probe.wording" "$out"
 python -m pytest -q -p no:cacheprovider research/probes/judge_accuracy
 ```
 
-The human test verifies the CSV digest and repeats development to check the [pre-test selection](https://github.com/HyperGAN/particle-sliders/commit/24e73ec35de08ec2bfdab7224e59f07089ac2097). Human development reads only folds 0–4. Fold −1 is excluded from every fit. The output directory receives predictions, summaries and complete search traces, including rejected candidates. The native command also runs a leave-one-vibe-out comparison, cutoff tuning and the exploratory probability checks. The transfer command fits only on human development rows.
+The human test verifies the CSV digest and repeats development to check the [pre-test selection](https://github.com/HyperGAN/particle-sliders/commit/24e73ec35de08ec2bfdab7224e59f07089ac2097). Human development reads only folds 0–4. Fold −1 is excluded from every fit. The output directory receives predictions, summaries and complete search traces, including rejected candidates. The native command also runs a leave-one-vibe-out comparison, cutoff tuning and the exploratory probability checks. The transfer command fits only on human development rows. The wording command replaces just six text-derived values per sunlight edit using the pre-existing short name.
 
 The human test has now been opened. Replays verify the calculations. Future designs need fresh confirmation cases. Keep new scenes, generator revisions and new vibes identifiable.
 
@@ -102,3 +103,12 @@ python -m "$probe.evidence" "$CACHE" "$corpus" "$CACHE/$corpus.csv"
 ```
 
 The cache contains original bytes and text. Do not commit it. Raw floating-point readings can vary by library build or processor. A changed CSV must be tracked as a separate experiment. The fixed inputs in [results](results/) are the basis for the recorded study.
+
+To regenerate the exploratory [sunlight wording comparison](../../../docs/research/judge-accuracy.md#does-a-more-specific-rubric-fix-sunlight), keep the native cache and add text features for the short name. The full literal request, reference ratings, fitted rules and image embeddings stay fixed.
+
+```sh
+printf '%s\n' '{"contrast":{"request":"Stained-glass sunlight"}}' > "$CACHE/wording.json"
+OMP_NUM_THREADS=3 MKL_NUM_THREADS=3 "$ENCODER_PYTHON" -m "$probe.text_features" "$CACHE" wording siglip "$SIGLIP"
+OMP_NUM_THREADS=3 MKL_NUM_THREADS=3 "$ENCODER_PYTHON" -m "$probe.text_features" "$CACHE" wording clip "$CLIP"
+python -m "$probe.wording" "$CACHE" --cache "$CACHE"
+```
