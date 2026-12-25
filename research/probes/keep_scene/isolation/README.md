@@ -1,5 +1,9 @@
 # Slider isolation experiments
 
+[Open the main research README with the leaderboard, metrics, scoring commands and submission guide](https://github.com/HyperGAN/particle-sliders/blob/research/slider-isolation-lab/README.md)
+
+[Browse the exact settings and code for every variant](https://github.com/HyperGAN/particle-sliders/blob/9ae86d8f99e47e245e91b9202e6e803abfb84eff/research/probes/keep_scene/isolation/benchmark/RECIPES.md)
+
 The goal is to increase the requested change while keeping unrelated details of the scene. These are research implementations. Nothing here changes the default Particle Sliders behavior.
 
 ## Starting points
