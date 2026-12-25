@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import calibration
+from . import calibration, clear
 from .climb import search
 from .metrics import report
 from .panels import file_hash
@@ -55,6 +55,8 @@ def run_native(path, output):
     ref = dict(data_sha256=file_hash(path))
     cal, cuts = calibration.evaluate(d)
     ref['clear'] = cal
+    ref['followup'], probabilities = clear.comparison(d)
+    predictions_csv(output / 'native-clear-probabilities.csv', d, probabilities, all_rows)
     for mode, labels in [('scene',d.folds),('transfer',d.vibes)]:
         preds, trace = native(d, labels)
         ref[mode] = report(d,preds,all_rows)

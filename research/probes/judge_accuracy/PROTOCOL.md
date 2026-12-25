@@ -30,3 +30,7 @@ A smoke test of one native training fold found high agreement on strictly ordere
 ### Exploratory follow-up after the threshold comparison
 
 Threshold tuning recovered more of the 65 clear Anima edits but increased false accepts. Evaluate whether mapping evidence to a probability of clear can reduce both errors. Keep the same seed groups and AI reference, which have now been examined. Use nested cross-validation to select regularization by mean squared probability error (Brier score) and compare four logistic calibrators at probability 0.5. Use the Studio rating alone, rating with per-vibe slopes and bias, rating with frozen prompt evidence, and all three. Pool unfamiliar vibes back to the global model. Use no generator bonus or training metadata. Compare errors against the existing 0.75 rule. This follow-up cannot promote a judge.
+
+### Sparse-vibe follow-up after inspecting per-vibe failures
+
+The pooled accuracy gain from adding a vibe-specific intercept and slope hid zero recall on the four clear Prismatic outputs. Test two safeguards on this already-explored panel with the same model. First, require support from at least five distinct training scenes containing a clear edit and five containing a negative. Second, also require lower total error and no loss of balanced accuracy versus the control in that vibe's inner-fold predictions. Fall back to Studio at 0.75 otherwise. A new request with no calibration panel also falls back. Treat both as new hypotheses for a fresh test. Keep the failing result visible.
