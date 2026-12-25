@@ -38,3 +38,7 @@ The pooled accuracy gain from adding a vibe-specific intercept and slope hid zer
 ### Human diagnostic breakdown specified before the human search
 
 Keep the single joint-preference comparison above as primary. The human benchmark also gives separate instruction-following and visual-quality scores. Check the same frozen joint winner against each dimension. Run the same search on development scores for each dimension separately and lock those two selections at the same time. Report their reserved results as secondary, including ties. Do not substitute a secondary result for the primary decision. Count score-order reversals by rescoring candidate rows in reverse order. This tests the scalar ranking code only. It cannot check the original human or AI readers for order bias.
+
+### Cross-check after opening both studies
+
+Can the public human preference rules rank unseen Anima outputs without using Studio or fitting on Anima? Apply all frozen rules from the overall and instruction-following searches to the same 56 native scenes. Use the human development split for fitting, the Anima generator as unseen and the request category returned by the original rubric. Compare with literal SigLIP2 and Studio. These are different reference questions and the native labels have been examined, so this is an exploratory transfer check only. Do not use it to change the locked selections.
