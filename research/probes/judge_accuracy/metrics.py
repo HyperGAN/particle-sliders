@@ -68,11 +68,11 @@ def summary(data, scores, use):
     )
 
 
-def report(data, predictions, use):
+def report(data, predictions, use, baselines=("control", "shared")):
     records = {name: summary(data, scores, use) for name, scores in predictions.items()}
     values = {name: data.metrics(scores) for name, scores in predictions.items()}
     deltas = {}
-    for baseline in ("control", "shared"):
+    for baseline in baselines:
         for name in values:
             if name == baseline:
                 continue

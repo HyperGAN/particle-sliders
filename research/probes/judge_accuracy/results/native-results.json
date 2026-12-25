@@ -1,0 +1,1653 @@
+{
+  "clear": {
+    "folds": {
+      "0": {
+        "inner": {
+          "0.0": 0.8334860808798259,
+          "0.25": 0.8176194294879139,
+          "0.5": 0.8109176308855539,
+          "0.75": 0.8207698476343224,
+          "1.0": 0.8165311032191545
+        },
+        "local": {
+          "cyanotype": 0.75,
+          "gravity": 0.4,
+          "prismatic": 0.51,
+          "sunlight": 0.54
+        },
+        "shared": 0.51,
+        "shrink_to_local": 0.0
+      },
+      "1": {
+        "inner": {
+          "0.0": 0.8788274831964152,
+          "0.25": 0.8741598207617625,
+          "0.5": 0.888722927557879,
+          "0.75": 0.8863890963405526,
+          "1.0": 0.8576362957430919
+        },
+        "local": {
+          "cyanotype": 0.75,
+          "gravity": 0.71,
+          "prismatic": 0.75,
+          "sunlight": 0.54
+        },
+        "shared": 0.57,
+        "shrink_to_local": 0.5
+      },
+      "2": {
+        "inner": {
+          "0.0": 0.8687445127304653,
+          "0.25": 0.8687445127304653,
+          "0.5": 0.8516242317822651,
+          "0.75": 0.8492829967808019,
+          "1.0": 0.8175299970734562
+        },
+        "local": {
+          "cyanotype": 0.76,
+          "gravity": 0.71,
+          "prismatic": 0.51,
+          "sunlight": 0.57
+        },
+        "shared": 0.57,
+        "shrink_to_local": 0.0
+      },
+      "3": {
+        "inner": {
+          "0.0": 0.8606615059817031,
+          "0.25": 0.8655876143560872,
+          "0.5": 0.8705137227304716,
+          "0.75": 0.8779028852920479,
+          "1.0": 0.8750879662209712
+        },
+        "local": {
+          "cyanotype": 0.75,
+          "gravity": 0.4,
+          "prismatic": 0.51,
+          "sunlight": 0.54
+        },
+        "shared": 0.51,
+        "shrink_to_local": 0.75
+      }
+    },
+    "shared": {
+      "all": {
+        "accuracy": 0.8214285714285714,
+        "balanced": 0.8659097360204371,
+        "clear": 65,
+        "false_accepts": 56,
+        "missed": 4,
+        "other": 271
+      },
+      "by_vibe": {
+        "cyanotype": {
+          "accuracy": 0.84375,
+          "balanced": 0.9127906976744187,
+          "clear": 10,
+          "false_accepts": 15,
+          "missed": 0,
+          "other": 86
+        },
+        "gravity": {
+          "accuracy": 0.75,
+          "balanced": 0.7824675324675325,
+          "clear": 28,
+          "false_accepts": 16,
+          "missed": 2,
+          "other": 44
+        },
+        "prismatic": {
+          "accuracy": 0.7916666666666666,
+          "balanced": 0.7717391304347826,
+          "clear": 4,
+          "false_accepts": 19,
+          "missed": 1,
+          "other": 92
+        },
+        "sunlight": {
+          "accuracy": 0.9027777777777778,
+          "balanced": 0.9170363797692991,
+          "clear": 23,
+          "false_accepts": 6,
+          "missed": 1,
+          "other": 49
+        }
+      }
+    },
+    "studio": {
+      "all": {
+        "accuracy": 0.8601190476190477,
+        "balanced": 0.7729491910303719,
+        "clear": 65,
+        "false_accepts": 23,
+        "missed": 24,
+        "other": 271
+      },
+      "by_vibe": {
+        "cyanotype": {
+          "accuracy": 0.96875,
+          "balanced": 0.9825581395348837,
+          "clear": 10,
+          "false_accepts": 3,
+          "missed": 0,
+          "other": 86
+        },
+        "gravity": {
+          "accuracy": 0.75,
+          "balanced": 0.7305194805194806,
+          "clear": 28,
+          "false_accepts": 8,
+          "missed": 10,
+          "other": 44
+        },
+        "prismatic": {
+          "accuracy": 0.8645833333333334,
+          "balanced": 0.8097826086956521,
+          "clear": 4,
+          "false_accepts": 12,
+          "missed": 1,
+          "other": 92
+        },
+        "sunlight": {
+          "accuracy": 0.8194444444444444,
+          "balanced": 0.717391304347826,
+          "clear": 23,
+          "false_accepts": 0,
+          "missed": 13,
+          "other": 49
+        }
+      }
+    },
+    "vibe": {
+      "all": {
+        "accuracy": 0.8273809523809523,
+        "balanced": 0.863752483678683,
+        "clear": 65,
+        "false_accepts": 53,
+        "missed": 5,
+        "other": 271
+      },
+      "by_vibe": {
+        "cyanotype": {
+          "accuracy": 0.8854166666666666,
+          "balanced": 0.936046511627907,
+          "clear": 10,
+          "false_accepts": 11,
+          "missed": 0,
+          "other": 86
+        },
+        "gravity": {
+          "accuracy": 0.7222222222222222,
+          "balanced": 0.7532467532467533,
+          "clear": 28,
+          "false_accepts": 17,
+          "missed": 3,
+          "other": 44
+        },
+        "prismatic": {
+          "accuracy": 0.8020833333333334,
+          "balanced": 0.7771739130434783,
+          "clear": 4,
+          "false_accepts": 18,
+          "missed": 1,
+          "other": 92
+        },
+        "sunlight": {
+          "accuracy": 0.8888888888888888,
+          "balanced": 0.9068322981366459,
+          "clear": 23,
+          "false_accepts": 7,
+          "missed": 1,
+          "other": 49
+        }
+      }
+    }
+  },
+  "data_sha256": "05cf39bf2f007281464ec7f9acb0d2ad8df6e4e71e08381da78244fd245c3938",
+  "followup": {
+    "evidence": {
+      "accuracy": 0.8720238095238095,
+      "accuracy_vs_studio": {
+        "delta": 0.011904761904761904,
+        "groups": 16,
+        "interval": [
+          -0.024242424242424242,
+          0.04597701149425287
+        ],
+        "panels": 336
+      },
+      "balanced": 0.7803292648311098,
+      "brier": 0.08730149493878699,
+      "by_vibe": {
+        "cyanotype": {
+          "accuracy": 0.9583333333333334,
+          "balanced": 0.8883720930232558,
+          "clear": 10,
+          "false_accepts": 2,
+          "missed": 2,
+          "other": 86
+        },
+        "gravity": {
+          "accuracy": 0.6805555555555556,
+          "balanced": 0.6282467532467533,
+          "clear": 28,
+          "false_accepts": 6,
+          "missed": 17,
+          "other": 44
+        },
+        "prismatic": {
+          "accuracy": 0.8854166666666666,
+          "balanced": 0.7010869565217391,
+          "clear": 4,
+          "false_accepts": 9,
+          "missed": 2,
+          "other": 92
+        },
+        "sunlight": {
+          "accuracy": 0.9305555555555556,
+          "balanced": 0.914374445430346,
+          "clear": 23,
+          "false_accepts": 2,
+          "missed": 3,
+          "other": 49
+        }
+      },
+      "clear": 65,
+      "false_accepts": 19,
+      "missed": 24,
+      "other": 271,
+      "penalty": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "evidence_vibe": {
+      "accuracy": 0.8839285714285714,
+      "accuracy_vs_studio": {
+        "delta": 0.023809523809523808,
+        "groups": 16,
+        "interval": [
+          -0.020476973684210517,
+          0.06140350877192982
+        ],
+        "panels": 336
+      },
+      "balanced": 0.7877093386318479,
+      "brier": 0.08425118248939734,
+      "by_vibe": {
+        "cyanotype": {
+          "accuracy": 0.9583333333333334,
+          "balanced": 0.8883720930232558,
+          "clear": 10,
+          "false_accepts": 2,
+          "missed": 2,
+          "other": 86
+        },
+        "gravity": {
+          "accuracy": 0.6666666666666666,
+          "balanced": 0.6298701298701299,
+          "clear": 28,
+          "false_accepts": 9,
+          "missed": 15,
+          "other": 44
+        },
+        "prismatic": {
+          "accuracy": 0.9583333333333334,
+          "balanced": 0.5,
+          "clear": 4,
+          "false_accepts": 0,
+          "missed": 4,
+          "other": 92
+        },
+        "sunlight": {
+          "accuracy": 0.9027777777777778,
+          "balanced": 0.8939662821650399,
+          "clear": 23,
+          "false_accepts": 4,
+          "missed": 3,
+          "other": 49
+        }
+      },
+      "clear": 65,
+      "false_accepts": 15,
+      "missed": 24,
+      "other": 271,
+      "penalty": [
+        10.0,
+        1.0,
+        1.0,
+        10.0
+      ]
+    },
+    "literal": {
+      "accuracy": 0.8333333333333334,
+      "accuracy_vs_studio": {
+        "delta": -0.026785714285714284,
+        "groups": 16,
+        "interval": [
+          -0.05172413793103448,
+          -0.005847953216374269
+        ],
+        "panels": 336
+      },
+      "balanced": 0.7329548680102185,
+      "brier": 0.09864339432951345,
+      "by_vibe": {
+        "cyanotype": {
+          "accuracy": 0.9270833333333334,
+          "balanced": 0.9593023255813953,
+          "clear": 10,
+          "false_accepts": 7,
+          "missed": 0,
+          "other": 86
+        },
+        "gravity": {
+          "accuracy": 0.6805555555555556,
+          "balanced": 0.6412337662337663,
+          "clear": 28,
+          "false_accepts": 8,
+          "missed": 15,
+          "other": 44
+        },
+        "prismatic": {
+          "accuracy": 0.8541666666666666,
+          "balanced": 0.6847826086956521,
+          "clear": 4,
+          "false_accepts": 12,
+          "missed": 2,
+          "other": 92
+        },
+        "sunlight": {
+          "accuracy": 0.8333333333333334,
+          "balanced": 0.7506654835847382,
+          "clear": 23,
+          "false_accepts": 1,
+          "missed": 11,
+          "other": 49
+        }
+      },
+      "clear": 65,
+      "false_accepts": 28,
+      "missed": 28,
+      "other": 271,
+      "penalty": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "literal_vibe": {
+      "accuracy": 0.8898809523809523,
+      "accuracy_vs_studio": {
+        "delta": 0.02976190476190476,
+        "groups": 16,
+        "interval": [
+          0.0,
+          0.05757575757575758
+        ],
+        "panels": 336
+      },
+      "balanced": 0.7972466647743401,
+      "brier": 0.08228226900879017,
+      "by_vibe": {
+        "cyanotype": {
+          "accuracy": 0.9791666666666666,
+          "balanced": 0.9883720930232558,
+          "clear": 10,
+          "false_accepts": 2,
+          "missed": 0,
+          "other": 86
+        },
+        "gravity": {
+          "accuracy": 0.6527777777777778,
+          "balanced": 0.625,
+          "clear": 28,
+          "false_accepts": 11,
+          "missed": 14,
+          "other": 44
+        },
+        "prismatic": {
+          "accuracy": 0.9583333333333334,
+          "balanced": 0.5,
+          "clear": 4,
+          "false_accepts": 0,
+          "missed": 4,
+          "other": 92
+        },
+        "sunlight": {
+          "accuracy": 0.9166666666666666,
+          "balanced": 0.881100266193434,
+          "clear": 23,
+          "false_accepts": 1,
+          "missed": 5,
+          "other": 49
+        }
+      },
+      "clear": 65,
+      "false_accepts": 14,
+      "missed": 23,
+      "other": 271,
+      "penalty": [
+        10.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "score": {
+      "accuracy": 0.8511904761904762,
+      "accuracy_vs_studio": {
+        "delta": -0.008928571428571428,
+        "groups": 16,
+        "interval": [
+          -0.021212121212121213,
+          0.002976190476190476
+        ],
+        "panels": 336
+      },
+      "balanced": 0.7732614249219416,
+      "brier": 0.09474685604987317,
+      "by_vibe": {
+        "cyanotype": {
+          "accuracy": 0.9375,
+          "balanced": 0.9651162790697674,
+          "clear": 10,
+          "false_accepts": 6,
+          "missed": 0,
+          "other": 86
+        },
+        "gravity": {
+          "accuracy": 0.7361111111111112,
+          "balanced": 0.7126623376623377,
+          "clear": 28,
+          "false_accepts": 8,
+          "missed": 11,
+          "other": 44
+        },
+        "prismatic": {
+          "accuracy": 0.8541666666666666,
+          "balanced": 0.8043478260869565,
+          "clear": 4,
+          "false_accepts": 13,
+          "missed": 1,
+          "other": 92
+        },
+        "sunlight": {
+          "accuracy": 0.8472222222222222,
+          "balanced": 0.7608695652173914,
+          "clear": 23,
+          "false_accepts": 0,
+          "missed": 11,
+          "other": 49
+        }
+      },
+      "clear": 65,
+      "false_accepts": 27,
+      "missed": 23,
+      "other": 271,
+      "penalty": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "score_vibe": {
+      "accuracy": 0.8928571428571429,
+      "accuracy_vs_studio": {
+        "delta": 0.03273809523809524,
+        "groups": 16,
+        "interval": [
+          0.0029239766081871343,
+          0.058823529411764705
+        ],
+        "panels": 336
+      },
+      "balanced": 0.8166335509508942,
+      "brier": 0.0756917648003643,
+      "by_vibe": {
+        "cyanotype": {
+          "accuracy": 0.96875,
+          "balanced": 0.9383720930232557,
+          "clear": 10,
+          "false_accepts": 2,
+          "missed": 1,
+          "other": 86
+        },
+        "gravity": {
+          "accuracy": 0.7083333333333334,
+          "balanced": 0.6964285714285714,
+          "clear": 28,
+          "false_accepts": 11,
+          "missed": 10,
+          "other": 44
+        },
+        "prismatic": {
+          "accuracy": 0.9583333333333334,
+          "balanced": 0.5,
+          "clear": 4,
+          "false_accepts": 0,
+          "missed": 4,
+          "other": 92
+        },
+        "sunlight": {
+          "accuracy": 0.8888888888888888,
+          "balanced": 0.8606921029281278,
+          "clear": 23,
+          "false_accepts": 3,
+          "missed": 5,
+          "other": 49
+        }
+      },
+      "clear": 65,
+      "false_accepts": 16,
+      "missed": 20,
+      "other": 271,
+      "penalty": [
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ]
+    },
+    "studio": {
+      "accuracy": 0.8601190476190477,
+      "balanced": 0.7729491910303719,
+      "clear": 65,
+      "false_accepts": 23,
+      "missed": 24,
+      "other": 271
+    }
+  },
+  "safeguards": {
+    "audit": [
+      {
+        "candidate": {
+          "accuracy": 0.9583333333333334,
+          "balanced": 0.921875,
+          "clear": 8,
+          "false_accepts": 2,
+          "missed": 1,
+          "other": 64
+        },
+        "control": {
+          "accuracy": 0.9722222222222222,
+          "balanced": 0.984375,
+          "clear": 8,
+          "false_accepts": 2,
+          "missed": 0,
+          "other": 64
+        },
+        "fold": 0,
+        "supported": true,
+        "use_local": false,
+        "vibe": "cyanotype"
+      },
+      {
+        "candidate": {
+          "accuracy": 0.6666666666666666,
+          "balanced": 0.6121212121212121,
+          "clear": 15,
+          "false_accepts": 8,
+          "missed": 8,
+          "other": 33
+        },
+        "control": {
+          "accuracy": 0.75,
+          "balanced": 0.7454545454545454,
+          "clear": 15,
+          "false_accepts": 8,
+          "missed": 4,
+          "other": 33
+        },
+        "fold": 0,
+        "supported": true,
+        "use_local": false,
+        "vibe": "gravity"
+      },
+      {
+        "candidate": {
+          "accuracy": 0.9444444444444444,
+          "balanced": 0.5,
+          "clear": 4,
+          "false_accepts": 0,
+          "missed": 4,
+          "other": 68
+        },
+        "control": {
+          "accuracy": 0.8472222222222222,
+          "balanced": 0.8014705882352942,
+          "clear": 4,
+          "false_accepts": 10,
+          "missed": 1,
+          "other": 68
+        },
+        "fold": 0,
+        "supported": false,
+        "use_local": false,
+        "vibe": "prismatic"
+      },
+      {
+        "candidate": {
+          "accuracy": 0.8888888888888888,
+          "balanced": 0.8486842105263157,
+          "clear": 16,
+          "false_accepts": 2,
+          "missed": 4,
+          "other": 38
+        },
+        "control": {
+          "accuracy": 0.8518518518518519,
+          "balanced": 0.75,
+          "clear": 16,
+          "false_accepts": 0,
+          "missed": 8,
+          "other": 38
+        },
+        "fold": 0,
+        "supported": true,
+        "use_local": true,
+        "vibe": "sunlight"
+      },
+      {
+        "candidate": {
+          "accuracy": 0.9583333333333334,
+          "balanced": 0.9131868131868132,
+          "clear": 7,
+          "false_accepts": 2,
+          "missed": 1,
+          "other": 65
+        },
+        "control": {
+          "accuracy": 0.9722222222222222,
+          "balanced": 0.9846153846153847,
+          "clear": 7,
+          "false_accepts": 2,
+          "missed": 0,
+          "other": 65
+        },
+        "fold": 1,
+        "supported": true,
+        "use_local": false,
+        "vibe": "cyanotype"
+      },
+      {
+        "candidate": {
+          "accuracy": 0.8333333333333334,
+          "balanced": 0.8342857142857143,
+          "clear": 25,
+          "false_accepts": 6,
+          "missed": 4,
+          "other": 35
+        },
+        "control": {
+          "accuracy": 0.8333333333333334,
+          "balanced": 0.8114285714285714,
+          "clear": 25,
+          "false_accepts": 2,
+          "missed": 8,
+          "other": 35
+        },
+        "fold": 1,
+        "supported": true,
+        "use_local": false,
+        "vibe": "gravity"
+      },
+      {
+        "candidate": {
+          "accuracy": 0.9722222222222222,
+          "balanced": 0.5,
+          "clear": 2,
+          "false_accepts": 0,
+          "missed": 2,
+          "other": 70
+        },
+        "control": {
+          "accuracy": 0.8611111111111112,
+          "balanced": 0.9285714285714286,
+          "clear": 2,
+          "false_accepts": 10,
+          "missed": 0,
+          "other": 70
+        },
+        "fold": 1,
+        "supported": false,
+        "use_local": false,
+        "vibe": "prismatic"
+      },
+      {
+        "candidate": {
+          "accuracy": 0.8703703703703703,
+          "balanced": 0.8472222222222222,
+          "clear": 18,
+          "false_accepts": 3,
+          "missed": 4,
+          "other": 36
+        },
+        "control": {
+          "accuracy": 0.7962962962962963,
+          "balanced": 0.6944444444444444,
+          "clear": 18,
+          "false_accepts": 0,
+          "missed": 11,
+          "other": 36
+        },
+        "fold": 1,
+        "supported": true,
+        "use_local": true,
+        "vibe": "sunlight"
+      },
+      {
+        "candidate": {
+          "accuracy": 0.9861111111111112,
+          "balanced": 0.9921875,
+          "clear": 8,
+          "false_accepts": 1,
+          "missed": 0,
+          "other": 64
+        },
+        "control": {
+          "accuracy": 0.9722222222222222,
+          "balanced": 0.984375,
+          "clear": 8,
+          "false_accepts": 2,
+          "missed": 0,
+          "other": 64
+        },
+        "fold": 2,
+        "supported": true,
+        "use_local": true,
+        "vibe": "cyanotype"
+      },
+      {
+        "candidate": {
+          "accuracy": 0.5740740740740741,
+          "balanced": 0.5411931818181819,
+          "clear": 22,
+          "false_accepts": 9,
+          "missed": 14,
+          "other": 32
+        },
+        "control": {
+          "accuracy": 0.7037037037037037,
+          "balanced": 0.6931818181818181,
+          "clear": 22,
+          "false_accepts": 8,
+          "missed": 8,
+          "other": 32
+        },
+        "fold": 2,
+        "supported": true,
+        "use_local": false,
+        "vibe": "gravity"
+      },
+      {
+        "candidate": {
+          "accuracy": 0.9722222222222222,
+          "balanced": 0.5,
+          "clear": 2,
+          "false_accepts": 0,
+          "missed": 2,
+          "other": 70
+        },
+        "control": {
+          "accuracy": 0.8611111111111112,
+          "balanced": 0.6857142857142857,
+          "clear": 2,
+          "false_accepts": 9,
+          "missed": 1,
+          "other": 70
+        },
+        "fold": 2,
+        "supported": false,
+        "use_local": false,
+        "vibe": "prismatic"
+      },
+      {
+        "candidate": {
+          "accuracy": 0.9259259259259259,
+          "balanced": 0.918796992481203,
+          "clear": 19,
+          "false_accepts": 2,
+          "missed": 2,
+          "other": 35
+        },
+        "control": {
+          "accuracy": 0.8333333333333334,
+          "balanced": 0.763157894736842,
+          "clear": 19,
+          "false_accepts": 0,
+          "missed": 9,
+          "other": 35
+        },
+        "fold": 2,
+        "supported": true,
+        "use_local": true,
+        "vibe": "sunlight"
+      },
+      {
+        "candidate": {
+          "accuracy": 0.9583333333333334,
+          "balanced": 0.9131868131868132,
+          "clear": 7,
+          "false_accepts": 2,
+          "missed": 1,
+          "other": 65
+        },
+        "control": {
+          "accuracy": 0.9583333333333334,
+          "balanced": 0.976923076923077,
+          "clear": 7,
+          "false_accepts": 3,
+          "missed": 0,
+          "other": 65
+        },
+        "fold": 3,
+        "supported": true,
+        "use_local": false,
+        "vibe": "cyanotype"
+      },
+      {
+        "candidate": {
+          "accuracy": 0.6851851851851852,
+          "balanced": 0.6633522727272727,
+          "clear": 22,
+          "false_accepts": 7,
+          "missed": 10,
+          "other": 32
+        },
+        "control": {
+          "accuracy": 0.7037037037037037,
+          "balanced": 0.6789772727272727,
+          "clear": 22,
+          "false_accepts": 6,
+          "missed": 10,
+          "other": 32
+        },
+        "fold": 3,
+        "supported": true,
+        "use_local": false,
+        "vibe": "gravity"
+      },
+      {
+        "candidate": {
+          "accuracy": 0.9444444444444444,
+          "balanced": 0.5,
+          "clear": 4,
+          "false_accepts": 0,
+          "missed": 4,
+          "other": 68
+        },
+        "control": {
+          "accuracy": 0.8888888888888888,
+          "balanced": 0.8235294117647058,
+          "clear": 4,
+          "false_accepts": 7,
+          "missed": 1,
+          "other": 68
+        },
+        "fold": 3,
+        "supported": false,
+        "use_local": false,
+        "vibe": "prismatic"
+      },
+      {
+        "candidate": {
+          "accuracy": 0.8518518518518519,
+          "balanced": 0.8042763157894737,
+          "clear": 16,
+          "false_accepts": 3,
+          "missed": 5,
+          "other": 38
+        },
+        "control": {
+          "accuracy": 0.7962962962962963,
+          "balanced": 0.65625,
+          "clear": 16,
+          "false_accepts": 0,
+          "missed": 11,
+          "other": 38
+        },
+        "fold": 3,
+        "supported": true,
+        "use_local": true,
+        "vibe": "sunlight"
+      }
+    ],
+    "guarded": {
+      "accuracy": 0.8720238095238095,
+      "accuracy_vs_studio": {
+        "delta": 0.011904761904761904,
+        "groups": 16,
+        "interval": [
+          -0.005747126436781609,
+          0.02976190476190476
+        ],
+        "panels": 336
+      },
+      "applied": 96,
+      "balanced": 0.8212602895259722,
+      "by_vibe": {
+        "cyanotype": {
+          "accuracy": 0.9583333333333334,
+          "balanced": 0.9325581395348838,
+          "clear": 10,
+          "false_accepts": 3,
+          "missed": 1,
+          "other": 86
+        },
+        "gravity": {
+          "accuracy": 0.75,
+          "balanced": 0.7305194805194806,
+          "clear": 28,
+          "false_accepts": 8,
+          "missed": 10,
+          "other": 44
+        },
+        "prismatic": {
+          "accuracy": 0.8645833333333334,
+          "balanced": 0.8097826086956521,
+          "clear": 4,
+          "false_accepts": 12,
+          "missed": 1,
+          "other": 92
+        },
+        "sunlight": {
+          "accuracy": 0.8888888888888888,
+          "balanced": 0.8606921029281278,
+          "clear": 23,
+          "false_accepts": 3,
+          "missed": 5,
+          "other": 49
+        }
+      },
+      "clear": 65,
+      "false_accepts": 26,
+      "missed": 17,
+      "other": 271
+    },
+    "support": {
+      "accuracy": 0.8660714285714286,
+      "accuracy_vs_studio": {
+        "delta": 0.005952380952380952,
+        "groups": 16,
+        "interval": [
+          -0.011695906432748537,
+          0.024691358024691357
+        ],
+        "panels": 336
+      },
+      "applied": 240,
+      "balanced": 0.8175702526256032,
+      "by_vibe": {
+        "cyanotype": {
+          "accuracy": 0.96875,
+          "balanced": 0.9383720930232557,
+          "clear": 10,
+          "false_accepts": 2,
+          "missed": 1,
+          "other": 86
+        },
+        "gravity": {
+          "accuracy": 0.7083333333333334,
+          "balanced": 0.6964285714285714,
+          "clear": 28,
+          "false_accepts": 11,
+          "missed": 10,
+          "other": 44
+        },
+        "prismatic": {
+          "accuracy": 0.8645833333333334,
+          "balanced": 0.8097826086956521,
+          "clear": 4,
+          "false_accepts": 12,
+          "missed": 1,
+          "other": 92
+        },
+        "sunlight": {
+          "accuracy": 0.8888888888888888,
+          "balanced": 0.8606921029281278,
+          "clear": 23,
+          "false_accepts": 3,
+          "missed": 5,
+          "other": 49
+        }
+      },
+      "clear": 65,
+      "false_accepts": 28,
+      "missed": 17,
+      "other": 271
+    }
+  },
+  "scene": {
+    "contrasts": {
+      "control-shared": {
+        "agreement": {
+          "delta": -0.006570332959221848,
+          "groups": 16,
+          "interval": [
+            -0.017503466032877796,
+            0.003144654088050318
+          ],
+          "panels": 54
+        },
+        "top": {
+          "delta": -0.03571428571428571,
+          "groups": 16,
+          "interval": [
+            -0.08928571428571429,
+            0.0
+          ],
+          "panels": 56
+        }
+      },
+      "selected-control": {
+        "agreement": {
+          "delta": 0.0032033295922184817,
+          "groups": 16,
+          "interval": [
+            -0.009586606808829027,
+            0.015631718975468965
+          ],
+          "panels": 54
+        },
+        "top": {
+          "delta": 0.017857142857142856,
+          "groups": 16,
+          "interval": [
+            -0.03773584905660377,
+            0.07547169811320754
+          ],
+          "panels": 56
+        }
+      },
+      "selected-shared": {
+        "agreement": {
+          "delta": -0.003367003367003366,
+          "groups": 16,
+          "interval": [
+            -0.010695187165775399,
+            0.0
+          ],
+          "panels": 54
+        },
+        "top": {
+          "delta": -0.017857142857142856,
+          "groups": 16,
+          "interval": [
+            -0.05660377358490566,
+            0.0
+          ],
+          "panels": 56
+        }
+      },
+      "shared-control": {
+        "agreement": {
+          "delta": 0.006570332959221848,
+          "groups": 16,
+          "interval": [
+            -0.003144654088050318,
+            0.017503466032877796
+          ],
+          "panels": 54
+        },
+        "top": {
+          "delta": 0.03571428571428571,
+          "groups": 16,
+          "interval": [
+            0.0,
+            0.08928571428571429
+          ],
+          "panels": 56
+        }
+      },
+      "vibe-control": {
+        "agreement": {
+          "delta": -0.0005377852600074811,
+          "groups": 16,
+          "interval": [
+            -0.014103507326315318,
+            0.013182914032198076
+          ],
+          "panels": 54
+        },
+        "top": {
+          "delta": 0.017857142857142856,
+          "groups": 16,
+          "interval": [
+            -0.03773584905660377,
+            0.07547169811320754
+          ],
+          "panels": 56
+        }
+      },
+      "vibe-shared": {
+        "agreement": {
+          "delta": -0.007108118219229329,
+          "groups": 16,
+          "interval": [
+            -0.01589973812196034,
+            0.0
+          ],
+          "panels": 54
+        },
+        "top": {
+          "delta": -0.017857142857142856,
+          "groups": 16,
+          "interval": [
+            -0.05660377358490566,
+            0.0
+          ],
+          "panels": 56
+        }
+      }
+    },
+    "scores": {
+      "control": {
+        "agreement": 0.9765478862701085,
+        "by_generator": {
+          "anima": {
+            "pair_agreement": 0.9761904761904762,
+            "pairs": 504
+          }
+        },
+        "by_request_type": {
+          "cyanotype": {
+            "agreement": 1.0,
+            "requests": 16,
+            "top": 1.0
+          },
+          "gravity": {
+            "agreement": 0.9444444444444444,
+            "requests": 12,
+            "top": 0.9166666666666666
+          },
+          "prismatic": {
+            "agreement": 0.9669349747474748,
+            "requests": 16,
+            "top": 0.875
+          },
+          "sunlight": {
+            "agreement": 0.9848484848484849,
+            "requests": 12,
+            "top": 1.0
+          }
+        },
+        "candidates": 336,
+        "groups": 16,
+        "informative": 54,
+        "ordered_pairs": 504,
+        "prediction_ties": 0,
+        "reference_ties": 336,
+        "requests": 56,
+        "same_generator": {
+          "agreement": 0.9765478862701085,
+          "pairs": 504
+        },
+        "top": 0.9464285714285714,
+        "top_informative": 0.9444444444444444
+      },
+      "selected": {
+        "agreement": 0.979751215862327,
+        "by_generator": {
+          "anima": {
+            "pair_agreement": 0.9781746031746031,
+            "pairs": 504
+          }
+        },
+        "by_request_type": {
+          "cyanotype": {
+            "agreement": 1.0,
+            "requests": 16,
+            "top": 1.0
+          },
+          "gravity": {
+            "agreement": 0.9373737373737374,
+            "requests": 12,
+            "top": 0.9166666666666666
+          },
+          "prismatic": {
+            "agreement": 0.9930555555555556,
+            "requests": 16,
+            "top": 0.9375
+          },
+          "sunlight": {
+            "agreement": 0.9703282828282828,
+            "requests": 12,
+            "top": 1.0
+          }
+        },
+        "candidates": 336,
+        "groups": 16,
+        "informative": 54,
+        "ordered_pairs": 504,
+        "prediction_ties": 0,
+        "reference_ties": 336,
+        "requests": 56,
+        "same_generator": {
+          "agreement": 0.979751215862327,
+          "pairs": 504
+        },
+        "top": 0.9642857142857143,
+        "top_informative": 0.9629629629629629
+      },
+      "shared": {
+        "agreement": 0.9831182192293304,
+        "by_generator": {
+          "anima": {
+            "pair_agreement": 0.9821428571428571,
+            "pairs": 504
+          }
+        },
+        "by_request_type": {
+          "cyanotype": {
+            "agreement": 1.0,
+            "requests": 16,
+            "top": 1.0
+          },
+          "gravity": {
+            "agreement": 0.9555555555555555,
+            "requests": 12,
+            "top": 1.0
+          },
+          "prismatic": {
+            "agreement": 0.9930555555555556,
+            "requests": 16,
+            "top": 0.9375
+          },
+          "sunlight": {
+            "agreement": 0.9703282828282828,
+            "requests": 12,
+            "top": 1.0
+          }
+        },
+        "candidates": 336,
+        "groups": 16,
+        "informative": 54,
+        "ordered_pairs": 504,
+        "prediction_ties": 0,
+        "reference_ties": 336,
+        "requests": 56,
+        "same_generator": {
+          "agreement": 0.9831182192293304,
+          "pairs": 504
+        },
+        "top": 0.9821428571428571,
+        "top_informative": 0.9814814814814815
+      },
+      "vibe": {
+        "agreement": 0.976010101010101,
+        "by_generator": {
+          "anima": {
+            "pair_agreement": 0.9742063492063492,
+            "pairs": 504
+          }
+        },
+        "by_request_type": {
+          "cyanotype": {
+            "agreement": 1.0,
+            "requests": 16,
+            "top": 1.0
+          },
+          "gravity": {
+            "agreement": 0.9262626262626263,
+            "requests": 12,
+            "top": 0.9166666666666666
+          },
+          "prismatic": {
+            "agreement": 0.9930555555555556,
+            "requests": 16,
+            "top": 0.9375
+          },
+          "sunlight": {
+            "agreement": 0.9627525252525252,
+            "requests": 12,
+            "top": 1.0
+          }
+        },
+        "candidates": 336,
+        "groups": 16,
+        "informative": 54,
+        "ordered_pairs": 504,
+        "prediction_ties": 0,
+        "reference_ties": 336,
+        "requests": 56,
+        "same_generator": {
+          "agreement": 0.976010101010101,
+          "pairs": 504
+        },
+        "top": 0.9642857142857143,
+        "top_informative": 0.9629629629629629
+      }
+    },
+    "visits": {
+      "0": 47,
+      "1": 34,
+      "2": 46,
+      "3": 36
+    },
+    "winners": {
+      "0": "vibe",
+      "1": "shared",
+      "2": "shared",
+      "3": "shared"
+    }
+  },
+  "transfer": {
+    "contrasts": {
+      "control-shared": {
+        "agreement": {
+          "delta": -0.0032033295922184817,
+          "groups": 16,
+          "interval": [
+            -0.01580771658896659,
+            0.009529586961780356
+          ],
+          "panels": 54
+        },
+        "top": {
+          "delta": -0.03571428571428571,
+          "groups": 16,
+          "interval": [
+            -0.08928571428571429,
+            0.0
+          ],
+          "panels": 56
+        }
+      },
+      "selected-control": {
+        "agreement": {
+          "delta": 0.0032033295922184817,
+          "groups": 16,
+          "interval": [
+            -0.00952958696178036,
+            0.015807716588966583
+          ],
+          "panels": 54
+        },
+        "top": {
+          "delta": 0.03571428571428571,
+          "groups": 16,
+          "interval": [
+            0.0,
+            0.08928571428571429
+          ],
+          "panels": 56
+        }
+      },
+      "selected-shared": {
+        "agreement": {
+          "delta": 0.0,
+          "groups": 16,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "panels": 54
+        },
+        "top": {
+          "delta": 0.0,
+          "groups": 16,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "panels": 56
+        }
+      },
+      "shared-control": {
+        "agreement": {
+          "delta": 0.0032033295922184817,
+          "groups": 16,
+          "interval": [
+            -0.00952958696178036,
+            0.015807716588966583
+          ],
+          "panels": 54
+        },
+        "top": {
+          "delta": 0.03571428571428571,
+          "groups": 16,
+          "interval": [
+            0.0,
+            0.08928571428571429
+          ],
+          "panels": 56
+        }
+      },
+      "vibe-control": {
+        "agreement": {
+          "delta": -0.007645903479236814,
+          "groups": 16,
+          "interval": [
+            -0.0254703149156416,
+            0.009433962264150943
+          ],
+          "panels": 54
+        },
+        "top": {
+          "delta": 0.0,
+          "groups": 16,
+          "interval": [
+            -0.07142857142857142,
+            0.07142857142857142
+          ],
+          "panels": 56
+        }
+      },
+      "vibe-shared": {
+        "agreement": {
+          "delta": -0.010849233071455296,
+          "groups": 16,
+          "interval": [
+            -0.022958116518722583,
+            -0.001984126984126985
+          ],
+          "panels": 54
+        },
+        "top": {
+          "delta": -0.03571428571428571,
+          "groups": 16,
+          "interval": [
+            -0.08928571428571429,
+            0.0
+          ],
+          "panels": 56
+        }
+      }
+    },
+    "scores": {
+      "control": {
+        "agreement": 0.9765478862701085,
+        "by_generator": {
+          "anima": {
+            "pair_agreement": 0.9761904761904762,
+            "pairs": 504
+          }
+        },
+        "by_request_type": {
+          "cyanotype": {
+            "agreement": 1.0,
+            "requests": 16,
+            "top": 1.0
+          },
+          "gravity": {
+            "agreement": 0.9444444444444444,
+            "requests": 12,
+            "top": 0.9166666666666666
+          },
+          "prismatic": {
+            "agreement": 0.9669349747474748,
+            "requests": 16,
+            "top": 0.875
+          },
+          "sunlight": {
+            "agreement": 0.9848484848484849,
+            "requests": 12,
+            "top": 1.0
+          }
+        },
+        "candidates": 336,
+        "groups": 16,
+        "informative": 54,
+        "ordered_pairs": 504,
+        "prediction_ties": 0,
+        "reference_ties": 336,
+        "requests": 56,
+        "same_generator": {
+          "agreement": 0.9765478862701085,
+          "pairs": 504
+        },
+        "top": 0.9464285714285714,
+        "top_informative": 0.9444444444444444
+      },
+      "selected": {
+        "agreement": 0.9797512158623269,
+        "by_generator": {
+          "anima": {
+            "pair_agreement": 0.9781746031746031,
+            "pairs": 504
+          }
+        },
+        "by_request_type": {
+          "cyanotype": {
+            "agreement": 0.9943181818181819,
+            "requests": 16,
+            "top": 1.0
+          },
+          "gravity": {
+            "agreement": 0.9555555555555555,
+            "requests": 12,
+            "top": 1.0
+          },
+          "prismatic": {
+            "agreement": 0.9930555555555556,
+            "requests": 16,
+            "top": 0.9375
+          },
+          "sunlight": {
+            "agreement": 0.9627525252525252,
+            "requests": 12,
+            "top": 1.0
+          }
+        },
+        "candidates": 336,
+        "groups": 16,
+        "informative": 54,
+        "ordered_pairs": 504,
+        "prediction_ties": 0,
+        "reference_ties": 336,
+        "requests": 56,
+        "same_generator": {
+          "agreement": 0.9797512158623269,
+          "pairs": 504
+        },
+        "top": 0.9821428571428571,
+        "top_informative": 0.9814814814814815
+      },
+      "shared": {
+        "agreement": 0.9797512158623269,
+        "by_generator": {
+          "anima": {
+            "pair_agreement": 0.9781746031746031,
+            "pairs": 504
+          }
+        },
+        "by_request_type": {
+          "cyanotype": {
+            "agreement": 0.9943181818181819,
+            "requests": 16,
+            "top": 1.0
+          },
+          "gravity": {
+            "agreement": 0.9555555555555555,
+            "requests": 12,
+            "top": 1.0
+          },
+          "prismatic": {
+            "agreement": 0.9930555555555556,
+            "requests": 16,
+            "top": 0.9375
+          },
+          "sunlight": {
+            "agreement": 0.9627525252525252,
+            "requests": 12,
+            "top": 1.0
+          }
+        },
+        "candidates": 336,
+        "groups": 16,
+        "informative": 54,
+        "ordered_pairs": 504,
+        "prediction_ties": 0,
+        "reference_ties": 336,
+        "requests": 56,
+        "same_generator": {
+          "agreement": 0.9797512158623269,
+          "pairs": 504
+        },
+        "top": 0.9821428571428571,
+        "top_informative": 0.9814814814814815
+      },
+      "vibe": {
+        "agreement": 0.9689019827908717,
+        "by_generator": {
+          "anima": {
+            "pair_agreement": 0.9662698412698413,
+            "pairs": 504
+          }
+        },
+        "by_request_type": {
+          "cyanotype": {
+            "agreement": 0.9943181818181819,
+            "requests": 16,
+            "top": 1.0
+          },
+          "gravity": {
+            "agreement": 0.8969696969696969,
+            "requests": 12,
+            "top": 0.8333333333333334
+          },
+          "prismatic": {
+            "agreement": 0.9930555555555556,
+            "requests": 16,
+            "top": 0.9375
+          },
+          "sunlight": {
+            "agreement": 0.9627525252525252,
+            "requests": 12,
+            "top": 1.0
+          }
+        },
+        "candidates": 336,
+        "groups": 16,
+        "informative": 54,
+        "ordered_pairs": 504,
+        "prediction_ties": 0,
+        "reference_ties": 336,
+        "requests": 56,
+        "same_generator": {
+          "agreement": 0.9689019827908717,
+          "pairs": 504
+        },
+        "top": 0.9464285714285714,
+        "top_informative": 0.9444444444444444
+      }
+    },
+    "visits": {
+      "cyanotype": 60,
+      "gravity": 48,
+      "prismatic": 46,
+      "sunlight": 49
+    },
+    "winners": {
+      "cyanotype": "vibe",
+      "gravity": "shared",
+      "prismatic": "shared",
+      "sunlight": "shared"
+    }
+  }
+}
