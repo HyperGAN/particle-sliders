@@ -34,3 +34,7 @@ Threshold tuning recovered more of the 65 clear Anima edits but increased false 
 ### Sparse-vibe follow-up after inspecting per-vibe failures
 
 The pooled accuracy gain from adding a vibe-specific intercept and slope hid zero recall on the four clear Prismatic outputs. Test two safeguards on this already-explored panel with the same model. First, require support from at least five distinct training scenes containing a clear edit and five containing a negative. Second, also require lower total error and no loss of balanced accuracy versus the control in that vibe's inner-fold predictions. Fall back to Studio at 0.75 otherwise. A new request with no calibration panel also falls back. Treat both as new hypotheses for a fresh test. Keep the failing result visible.
+
+### Human diagnostic breakdown specified before the human search
+
+Keep the single joint-preference comparison above as primary. The human benchmark also gives separate instruction-following and visual-quality scores. Check the same frozen joint winner against each dimension. Run the same search on development scores for each dimension separately and lock those two selections at the same time. Report their reserved results as secondary, including ties. Do not substitute a secondary result for the primary decision. Count score-order reversals by rescoring candidate rows in reverse order. This tests the scalar ranking code only. It cannot check the original human or AI readers for order bias.
