@@ -1,0 +1,3094 @@
+{
+  "coarse": {
+    "fast": {
+      "cells": {
+        "null/cyanotype": {
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_agreement": {
+            "damage": 36,
+            "incomplete": 0,
+            "nominal": 7,
+            "raw_damage": 64,
+            "raw_scenes": 448,
+            "scenes": 476,
+            "working": 7,
+            "wrong": 0
+          },
+          "coarse_common": {
+            "damage": 1,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 1,
+            "raw_scenes": 511,
+            "scenes": 511,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_minimum": {
+            "damage": 42,
+            "incomplete": 0,
+            "nominal": 5,
+            "raw_damage": 133,
+            "raw_scenes": 379,
+            "scenes": 470,
+            "working": 5,
+            "wrong": 0
+          }
+        },
+        "null/prismatic": {
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_agreement": {
+            "damage": 68,
+            "incomplete": 0,
+            "nominal": 7,
+            "raw_damage": 68,
+            "raw_scenes": 444,
+            "scenes": 444,
+            "working": 7,
+            "wrong": 0
+          },
+          "coarse_common": {
+            "damage": 64,
+            "incomplete": 0,
+            "nominal": 7,
+            "raw_damage": 64,
+            "raw_scenes": 448,
+            "scenes": 448,
+            "working": 7,
+            "wrong": 0
+          },
+          "coarse_minimum": {
+            "damage": 281,
+            "incomplete": 0,
+            "nominal": 3,
+            "raw_damage": 305,
+            "raw_scenes": 207,
+            "scenes": 231,
+            "working": 3,
+            "wrong": 0
+          }
+        },
+        "reversal/cyanotype": {
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_agreement": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_common": {
+            "damage": 70,
+            "incomplete": 0,
+            "nominal": 6,
+            "raw_damage": 125,
+            "raw_scenes": 387,
+            "scenes": 442,
+            "working": 7,
+            "wrong": 0
+          },
+          "coarse_minimum": {
+            "damage": 123,
+            "incomplete": 0,
+            "nominal": 4,
+            "raw_damage": 211,
+            "raw_scenes": 301,
+            "scenes": 389,
+            "working": 6,
+            "wrong": 0
+          }
+        },
+        "reversal/prismatic": {
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_agreement": {
+            "damage": 3,
+            "incomplete": 0,
+            "nominal": 7,
+            "raw_damage": 14,
+            "raw_scenes": 498,
+            "scenes": 509,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_common": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 6,
+            "raw_damage": 0,
+            "raw_scenes": 388,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_minimum": {
+            "damage": 256,
+            "incomplete": 0,
+            "nominal": 4,
+            "raw_damage": 228,
+            "raw_scenes": 256,
+            "scenes": 256,
+            "working": 4,
+            "wrong": 0
+          }
+        },
+        "scarce/cyanotype": {
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_agreement": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_common": {
+            "damage": 64,
+            "incomplete": 0,
+            "nominal": 6,
+            "raw_damage": 64,
+            "raw_scenes": 418,
+            "scenes": 448,
+            "working": 7,
+            "wrong": 0
+          },
+          "coarse_minimum": {
+            "damage": 64,
+            "incomplete": 0,
+            "nominal": 5,
+            "raw_damage": 124,
+            "raw_scenes": 362,
+            "scenes": 448,
+            "working": 7,
+            "wrong": 0
+          }
+        },
+        "scarce/prismatic": {
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_agreement": {
+            "damage": 10,
+            "incomplete": 0,
+            "nominal": 7,
+            "raw_damage": 60,
+            "raw_scenes": 452,
+            "scenes": 502,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_common": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_minimum": {
+            "damage": 320,
+            "incomplete": 0,
+            "nominal": 3,
+            "raw_damage": 320,
+            "raw_scenes": 192,
+            "scenes": 192,
+            "working": 3,
+            "wrong": 0
+          }
+        },
+        "unmasked/cyanotype": {
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_agreement": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_common": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_minimum": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 7,
+            "raw_damage": 32,
+            "raw_scenes": 480,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          }
+        },
+        "unmasked/prismatic": {
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_agreement": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_common": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_minimum": {
+            "damage": 64,
+            "incomplete": 0,
+            "nominal": 7,
+            "raw_damage": 64,
+            "raw_scenes": 448,
+            "scenes": 448,
+            "working": 7,
+            "wrong": 0
+          }
+        },
+        "weak/cyanotype": {
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_agreement": {
+            "damage": 44,
+            "incomplete": 0,
+            "nominal": 7,
+            "raw_damage": 64,
+            "raw_scenes": 448,
+            "scenes": 468,
+            "working": 7,
+            "wrong": 0
+          },
+          "coarse_common": {
+            "damage": 64,
+            "incomplete": 0,
+            "nominal": 7,
+            "raw_damage": 64,
+            "raw_scenes": 448,
+            "scenes": 448,
+            "working": 7,
+            "wrong": 0
+          },
+          "coarse_minimum": {
+            "damage": 96,
+            "incomplete": 0,
+            "nominal": 4,
+            "raw_damage": 207,
+            "raw_scenes": 305,
+            "scenes": 416,
+            "working": 6,
+            "wrong": 0
+          }
+        },
+        "weak/prismatic": {
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_agreement": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 1,
+            "raw_scenes": 511,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_common": {
+            "damage": 64,
+            "incomplete": 0,
+            "nominal": 7,
+            "raw_damage": 64,
+            "raw_scenes": 448,
+            "scenes": 448,
+            "working": 7,
+            "wrong": 0
+          },
+          "coarse_minimum": {
+            "damage": 64,
+            "incomplete": 0,
+            "nominal": 7,
+            "raw_damage": 64,
+            "raw_scenes": 448,
+            "scenes": 448,
+            "working": 7,
+            "wrong": 0
+          }
+        }
+      },
+      "coarse_common_against": {
+        "coarse_agreement": {
+          "calibrated": {
+            "difference_pp": -2.5,
+            "interval_pp": [
+              -7.5,
+              1.25
+            ],
+            "losses": 3,
+            "ties": 76,
+            "wins": 1
+          },
+          "raw": {
+            "difference_pp": -5.0,
+            "interval_pp": [
+              -11.25,
+              1.25
+            ],
+            "losses": 6,
+            "ties": 72,
+            "wins": 2
+          },
+          "raw_by_completion": {
+            "both_filled": {
+              "losses": 6,
+              "requests": 80,
+              "wins": 2
+            },
+            "other": {
+              "losses": 0,
+              "requests": 0,
+              "wins": 0
+            }
+          }
+        },
+        "coarse_minimum": {
+          "calibrated": {
+            "difference_pp": 23.75,
+            "interval_pp": [
+              16.25,
+              31.25
+            ],
+            "losses": 0,
+            "ties": 61,
+            "wins": 19
+          },
+          "raw": {
+            "difference_pp": 27.5,
+            "interval_pp": [
+              18.75,
+              37.5
+            ],
+            "losses": 1,
+            "ties": 56,
+            "wins": 23
+          },
+          "raw_by_completion": {
+            "both_filled": {
+              "losses": 1,
+              "requests": 80,
+              "wins": 23
+            },
+            "other": {
+              "losses": 0,
+              "requests": 0,
+              "wins": 0
+            }
+          }
+        }
+      },
+      "comparisons": {
+        "coarse_agreement": {
+          "cost_gate": false,
+          "cost_mean": 64.0,
+          "difference_pp": -5.0,
+          "gain_gate": false,
+          "interval_pp": [
+            -11.25,
+            1.25
+          ],
+          "losses": 6,
+          "saving_pct": 33.3333,
+          "ties": 72,
+          "wins": 2,
+          "worst_cell_pp": -25.0
+        },
+        "coarse_minimum": {
+          "cost_gate": true,
+          "cost_mean": 64.0,
+          "difference_pp": 27.5,
+          "gain_gate": true,
+          "interval_pp": [
+            18.75,
+            37.5
+          ],
+          "losses": 1,
+          "saving_pct": 33.3333,
+          "ties": 56,
+          "wins": 23,
+          "worst_cell_pp": 0.0
+        }
+      },
+      "improves_direct_targets": true,
+      "passes_cost_comparison": false,
+      "qualified": true,
+      "wrong_1x": {
+        "clean": 0,
+        "coarse_agreement": 0,
+        "coarse_common": 0,
+        "coarse_minimum": 0
+      }
+    },
+    "filter_only": {
+      "coarse_common": {
+        "raw": 71,
+        "scenes": 4584
+      }
+    },
+    "forecast": {
+      "coarse_agreement": {
+        "exact": 61,
+        "fast": {
+          "difference_pp": -5.0,
+          "interval_pp": [
+            -11.25,
+            1.25
+          ],
+          "losses": 6,
+          "ties": 72,
+          "wins": 2
+        },
+        "game_changed": 21,
+        "predicted_correct_direction": 5,
+        "requests": 80,
+        "stock": {
+          "difference_pp": -11.25,
+          "interval_pp": [
+            -22.5,
+            -0.0
+          ],
+          "losses": 15,
+          "ties": 59,
+          "wins": 6
+        },
+        "stock_minus_fast": {
+          "difference_pp": -6.25,
+          "interval_pp": [
+            -16.25,
+            3.75
+          ],
+          "losses": 12,
+          "ties": 61,
+          "wins": 7
+        },
+        "table": [
+          [
+            4,
+            2,
+            0
+          ],
+          [
+            11,
+            56,
+            5
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "within_five_points": false
+      },
+      "coarse_minimum": {
+        "exact": 52,
+        "fast": {
+          "difference_pp": 27.5,
+          "interval_pp": [
+            18.75,
+            37.5
+          ],
+          "losses": 1,
+          "ties": 56,
+          "wins": 23
+        },
+        "game_changed": 23,
+        "predicted_correct_direction": 9,
+        "requests": 80,
+        "stock": {
+          "difference_pp": 28.75,
+          "interval_pp": [
+            20.0,
+            37.5
+          ],
+          "losses": 0,
+          "ties": 57,
+          "wins": 23
+        },
+        "stock_minus_fast": {
+          "difference_pp": 1.25,
+          "interval_pp": [
+            -11.25,
+            13.75
+          ],
+          "losses": 14,
+          "ties": 52,
+          "wins": 14
+        },
+        "table": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            43,
+            13
+          ],
+          [
+            0,
+            14,
+            9
+          ]
+        ],
+        "within_five_points": false
+      }
+    },
+    "requests": 80,
+    "stock": {
+      "cells": {
+        "null/cyanotype": {
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_agreement": {
+            "damage": 43,
+            "incomplete": 0,
+            "nominal": 7,
+            "raw_damage": 69,
+            "raw_scenes": 443,
+            "scenes": 469,
+            "working": 7,
+            "wrong": 0
+          },
+          "coarse_common": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 6,
+            "raw_damage": 29,
+            "raw_scenes": 483,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_minimum": {
+            "damage": 65,
+            "incomplete": 0,
+            "nominal": 5,
+            "raw_damage": 174,
+            "raw_scenes": 338,
+            "scenes": 440,
+            "working": 5,
+            "wrong": 0
+          }
+        },
+        "null/prismatic": {
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_agreement": {
+            "damage": 199,
+            "incomplete": 0,
+            "nominal": 3,
+            "raw_damage": 331,
+            "raw_scenes": 181,
+            "scenes": 313,
+            "working": 5,
+            "wrong": 0
+          },
+          "coarse_common": {
+            "damage": 320,
+            "incomplete": 0,
+            "nominal": 2,
+            "raw_damage": 384,
+            "raw_scenes": 128,
+            "scenes": 192,
+            "working": 3,
+            "wrong": 0
+          },
+          "coarse_minimum": {
+            "damage": 448,
+            "incomplete": 0,
+            "nominal": 1,
+            "raw_damage": 448,
+            "raw_scenes": 64,
+            "scenes": 64,
+            "working": 1,
+            "wrong": 0
+          }
+        },
+        "reversal/cyanotype": {
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_agreement": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_common": {
+            "damage": 91,
+            "incomplete": 0,
+            "nominal": 6,
+            "raw_damage": 126,
+            "raw_scenes": 386,
+            "scenes": 421,
+            "working": 6,
+            "wrong": 0
+          },
+          "coarse_minimum": {
+            "damage": 152,
+            "incomplete": 0,
+            "nominal": 4,
+            "raw_damage": 232,
+            "raw_scenes": 280,
+            "scenes": 360,
+            "working": 4,
+            "wrong": 0
+          }
+        },
+        "reversal/prismatic": {
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_agreement": {
+            "damage": 100,
+            "incomplete": 0,
+            "nominal": 1,
+            "raw_damage": 447,
+            "raw_scenes": 65,
+            "scenes": 412,
+            "working": 6,
+            "wrong": 0
+          },
+          "coarse_common": {
+            "damage": 158,
+            "incomplete": 0,
+            "nominal": 2,
+            "raw_damage": 368,
+            "raw_scenes": 144,
+            "scenes": 318,
+            "working": 4,
+            "wrong": 0
+          },
+          "coarse_minimum": {
+            "damage": 320,
+            "incomplete": 0,
+            "nominal": 0,
+            "raw_damage": 426,
+            "raw_scenes": 86,
+            "scenes": 192,
+            "working": 3,
+            "wrong": 0
+          }
+        },
+        "scarce/cyanotype": {
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_agreement": {
+            "damage": 2,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 1,
+            "raw_scenes": 511,
+            "scenes": 510,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_common": {
+            "damage": 72,
+            "incomplete": 0,
+            "nominal": 7,
+            "raw_damage": 64,
+            "raw_scenes": 448,
+            "scenes": 440,
+            "working": 7,
+            "wrong": 0
+          },
+          "coarse_minimum": {
+            "damage": 79,
+            "incomplete": 0,
+            "nominal": 4,
+            "raw_damage": 162,
+            "raw_scenes": 350,
+            "scenes": 433,
+            "working": 6,
+            "wrong": 0
+          }
+        },
+        "scarce/prismatic": {
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_agreement": {
+            "damage": 257,
+            "incomplete": 0,
+            "nominal": 4,
+            "raw_damage": 269,
+            "raw_scenes": 243,
+            "scenes": 255,
+            "working": 4,
+            "wrong": 0
+          },
+          "coarse_common": {
+            "damage": 261,
+            "incomplete": 0,
+            "nominal": 2,
+            "raw_damage": 359,
+            "raw_scenes": 153,
+            "scenes": 251,
+            "working": 4,
+            "wrong": 0
+          },
+          "coarse_minimum": {
+            "damage": 384,
+            "incomplete": 0,
+            "nominal": 0,
+            "raw_damage": 512,
+            "raw_scenes": 0,
+            "scenes": 128,
+            "working": 2,
+            "wrong": 0
+          }
+        },
+        "unmasked/cyanotype": {
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_agreement": {
+            "damage": 2,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 510,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_common": {
+            "damage": 2,
+            "incomplete": 0,
+            "nominal": 7,
+            "raw_damage": 14,
+            "raw_scenes": 498,
+            "scenes": 510,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_minimum": {
+            "damage": 12,
+            "incomplete": 0,
+            "nominal": 6,
+            "raw_damage": 63,
+            "raw_scenes": 449,
+            "scenes": 500,
+            "working": 7,
+            "wrong": 0
+          }
+        },
+        "unmasked/prismatic": {
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_agreement": {
+            "damage": 2,
+            "incomplete": 0,
+            "nominal": 6,
+            "raw_damage": 130,
+            "raw_scenes": 382,
+            "scenes": 510,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_common": {
+            "damage": 64,
+            "incomplete": 0,
+            "nominal": 6,
+            "raw_damage": 128,
+            "raw_scenes": 384,
+            "scenes": 448,
+            "working": 7,
+            "wrong": 0
+          },
+          "coarse_minimum": {
+            "damage": 132,
+            "incomplete": 0,
+            "nominal": 1,
+            "raw_damage": 443,
+            "raw_scenes": 69,
+            "scenes": 380,
+            "working": 6,
+            "wrong": 0
+          }
+        },
+        "weak/cyanotype": {
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_agreement": {
+            "damage": 58,
+            "incomplete": 0,
+            "nominal": 7,
+            "raw_damage": 73,
+            "raw_scenes": 439,
+            "scenes": 451,
+            "working": 7,
+            "wrong": 0
+          },
+          "coarse_common": {
+            "damage": 74,
+            "incomplete": 0,
+            "nominal": 7,
+            "raw_damage": 77,
+            "raw_scenes": 435,
+            "scenes": 438,
+            "working": 7,
+            "wrong": 0
+          },
+          "coarse_minimum": {
+            "damage": 144,
+            "incomplete": 0,
+            "nominal": 4,
+            "raw_damage": 247,
+            "raw_scenes": 265,
+            "scenes": 364,
+            "working": 4,
+            "wrong": 0
+          }
+        },
+        "weak/prismatic": {
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 0,
+            "raw_scenes": 512,
+            "scenes": 512,
+            "working": 8,
+            "wrong": 0
+          },
+          "coarse_agreement": {
+            "damage": 66,
+            "incomplete": 0,
+            "nominal": 5,
+            "raw_damage": 145,
+            "raw_scenes": 367,
+            "scenes": 446,
+            "working": 7,
+            "wrong": 0
+          },
+          "coarse_common": {
+            "damage": 133,
+            "incomplete": 0,
+            "nominal": 3,
+            "raw_damage": 320,
+            "raw_scenes": 192,
+            "scenes": 379,
+            "working": 6,
+            "wrong": 0
+          },
+          "coarse_minimum": {
+            "damage": 256,
+            "incomplete": 0,
+            "nominal": 0,
+            "raw_damage": 461,
+            "raw_scenes": 51,
+            "scenes": 256,
+            "working": 4,
+            "wrong": 0
+          }
+        }
+      },
+      "coarse_common_against": {
+        "coarse_agreement": {
+          "calibrated": {
+            "difference_pp": -10.0,
+            "interval_pp": [
+              -18.75,
+              -1.25
+            ],
+            "losses": 12,
+            "ties": 64,
+            "wins": 4
+          },
+          "raw": {
+            "difference_pp": -11.25,
+            "interval_pp": [
+              -22.5,
+              -0.0
+            ],
+            "losses": 15,
+            "ties": 59,
+            "wins": 6
+          },
+          "raw_by_completion": {
+            "both_filled": {
+              "losses": 15,
+              "requests": 80,
+              "wins": 6
+            },
+            "other": {
+              "losses": 0,
+              "requests": 0,
+              "wins": 0
+            }
+          }
+        },
+        "coarse_minimum": {
+          "calibrated": {
+            "difference_pp": 22.5,
+            "interval_pp": [
+              13.75,
+              31.25
+            ],
+            "losses": 0,
+            "ties": 62,
+            "wins": 18
+          },
+          "raw": {
+            "difference_pp": 28.75,
+            "interval_pp": [
+              20.0,
+              37.5
+            ],
+            "losses": 0,
+            "ties": 57,
+            "wins": 23
+          },
+          "raw_by_completion": {
+            "both_filled": {
+              "losses": 0,
+              "requests": 80,
+              "wins": 23
+            },
+            "other": {
+              "losses": 0,
+              "requests": 0,
+              "wins": 0
+            }
+          }
+        }
+      },
+      "comparisons": {
+        "coarse_agreement": {
+          "cost_gate": false,
+          "cost_mean": 64.0,
+          "difference_pp": -11.25,
+          "gain_gate": false,
+          "interval_pp": [
+            -22.5,
+            -0.0
+          ],
+          "losses": 15,
+          "saving_pct": 33.3333,
+          "ties": 59,
+          "wins": 6,
+          "worst_cell_pp": -25.0
+        },
+        "coarse_minimum": {
+          "cost_gate": true,
+          "cost_mean": 64.0,
+          "difference_pp": 28.75,
+          "gain_gate": true,
+          "interval_pp": [
+            20.0,
+            37.5
+          ],
+          "losses": 0,
+          "saving_pct": 33.3333,
+          "ties": 57,
+          "wins": 23,
+          "worst_cell_pp": 12.5
+        }
+      },
+      "improves_direct_targets": true,
+      "passes_cost_comparison": false,
+      "qualified": true,
+      "wrong_1x": {
+        "clean": 0,
+        "coarse_agreement": 0,
+        "coarse_common": 0,
+        "coarse_minimum": 0
+      }
+    }
+  },
+  "targeted": {
+    "fast": {
+      "beats_pooled": true,
+      "cells": {
+        "null/cyanotype": {
+          "agreement": {
+            "damage": 24,
+            "incomplete": 0,
+            "nominal": 15,
+            "raw_damage": 46,
+            "raw_scenes": 978,
+            "scenes": 1000,
+            "working": 15,
+            "wrong": 0
+          },
+          "balanced": {
+            "damage": 41,
+            "incomplete": 2,
+            "nominal": 12,
+            "raw_damage": 128,
+            "raw_scenes": 768,
+            "scenes": 855,
+            "working": 13,
+            "wrong": 0
+          },
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "common": {
+            "damage": 128,
+            "incomplete": 0,
+            "nominal": 14,
+            "raw_damage": 128,
+            "raw_scenes": 896,
+            "scenes": 896,
+            "working": 14,
+            "wrong": 0
+          },
+          "minimum": {
+            "damage": 151,
+            "incomplete": 0,
+            "nominal": 12,
+            "raw_damage": 217,
+            "raw_scenes": 807,
+            "scenes": 873,
+            "working": 13,
+            "wrong": 0
+          },
+          "pooled": {
+            "damage": 151,
+            "incomplete": 0,
+            "nominal": 12,
+            "raw_damage": 217,
+            "raw_scenes": 807,
+            "scenes": 873,
+            "working": 13,
+            "wrong": 0
+          }
+        },
+        "null/prismatic": {
+          "agreement": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "balanced": {
+            "damage": 8,
+            "incomplete": 3,
+            "nominal": 12,
+            "raw_damage": 56,
+            "raw_scenes": 776,
+            "scenes": 824,
+            "working": 13,
+            "wrong": 0
+          },
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "common": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "minimum": {
+            "damage": 355,
+            "incomplete": 0,
+            "nominal": 9,
+            "raw_damage": 394,
+            "raw_scenes": 630,
+            "scenes": 655,
+            "working": 10,
+            "wrong": 0
+          },
+          "pooled": {
+            "damage": 355,
+            "incomplete": 0,
+            "nominal": 9,
+            "raw_damage": 394,
+            "raw_scenes": 630,
+            "scenes": 655,
+            "working": 10,
+            "wrong": 0
+          }
+        },
+        "reversal/cyanotype": {
+          "agreement": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "balanced": {
+            "damage": 0,
+            "incomplete": 3,
+            "nominal": 12,
+            "raw_damage": 27,
+            "raw_scenes": 805,
+            "scenes": 832,
+            "working": 13,
+            "wrong": 0
+          },
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "common": {
+            "damage": 64,
+            "incomplete": 0,
+            "nominal": 14,
+            "raw_damage": 118,
+            "raw_scenes": 906,
+            "scenes": 960,
+            "working": 15,
+            "wrong": 0
+          },
+          "minimum": {
+            "damage": 120,
+            "incomplete": 0,
+            "nominal": 11,
+            "raw_damage": 260,
+            "raw_scenes": 764,
+            "scenes": 903,
+            "working": 13,
+            "wrong": 0
+          },
+          "pooled": {
+            "damage": 120,
+            "incomplete": 0,
+            "nominal": 11,
+            "raw_damage": 260,
+            "raw_scenes": 764,
+            "scenes": 903,
+            "working": 13,
+            "wrong": 0
+          }
+        },
+        "reversal/prismatic": {
+          "agreement": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "balanced": {
+            "damage": 77,
+            "incomplete": 0,
+            "nominal": 12,
+            "raw_damage": 211,
+            "raw_scenes": 813,
+            "scenes": 947,
+            "working": 15,
+            "wrong": 0
+          },
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "common": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 14,
+            "raw_damage": 0,
+            "raw_scenes": 896,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "minimum": {
+            "damage": 271,
+            "incomplete": 0,
+            "nominal": 11,
+            "raw_damage": 250,
+            "raw_scenes": 693,
+            "scenes": 753,
+            "working": 12,
+            "wrong": 0
+          },
+          "pooled": {
+            "damage": 271,
+            "incomplete": 0,
+            "nominal": 11,
+            "raw_damage": 250,
+            "raw_scenes": 693,
+            "scenes": 753,
+            "working": 12,
+            "wrong": 0
+          }
+        },
+        "scarce/cyanotype": {
+          "agreement": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "balanced": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "common": {
+            "damage": 64,
+            "incomplete": 0,
+            "nominal": 13,
+            "raw_damage": 64,
+            "raw_scenes": 901,
+            "scenes": 960,
+            "working": 15,
+            "wrong": 0
+          },
+          "minimum": {
+            "damage": 93,
+            "incomplete": 0,
+            "nominal": 12,
+            "raw_damage": 161,
+            "raw_scenes": 799,
+            "scenes": 931,
+            "working": 14,
+            "wrong": 0
+          },
+          "pooled": {
+            "damage": 93,
+            "incomplete": 0,
+            "nominal": 12,
+            "raw_damage": 161,
+            "raw_scenes": 799,
+            "scenes": 931,
+            "working": 14,
+            "wrong": 0
+          }
+        },
+        "scarce/prismatic": {
+          "agreement": {
+            "damage": 3,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1021,
+            "working": 16,
+            "wrong": 0
+          },
+          "balanced": {
+            "damage": 224,
+            "incomplete": 2,
+            "nominal": 9,
+            "raw_damage": 269,
+            "raw_scenes": 627,
+            "scenes": 672,
+            "working": 10,
+            "wrong": 0
+          },
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "common": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 15,
+            "raw_damage": 0,
+            "raw_scenes": 960,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "minimum": {
+            "damage": 548,
+            "incomplete": 0,
+            "nominal": 7,
+            "raw_damage": 584,
+            "raw_scenes": 440,
+            "scenes": 476,
+            "working": 7,
+            "wrong": 0
+          },
+          "pooled": {
+            "damage": 548,
+            "incomplete": 0,
+            "nominal": 7,
+            "raw_damage": 584,
+            "raw_scenes": 440,
+            "scenes": 476,
+            "working": 7,
+            "wrong": 0
+          }
+        },
+        "unmasked/cyanotype": {
+          "agreement": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "balanced": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "common": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "minimum": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "pooled": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          }
+        },
+        "unmasked/prismatic": {
+          "agreement": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "balanced": {
+            "damage": 64,
+            "incomplete": 0,
+            "nominal": 14,
+            "raw_damage": 100,
+            "raw_scenes": 924,
+            "scenes": 960,
+            "working": 15,
+            "wrong": 0
+          },
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "common": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "minimum": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 6,
+            "raw_scenes": 1018,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "pooled": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 6,
+            "raw_scenes": 1018,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          }
+        },
+        "weak/cyanotype": {
+          "agreement": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 15,
+            "raw_damage": 46,
+            "raw_scenes": 978,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "balanced": {
+            "damage": 57,
+            "incomplete": 0,
+            "nominal": 12,
+            "raw_damage": 188,
+            "raw_scenes": 836,
+            "scenes": 967,
+            "working": 14,
+            "wrong": 0
+          },
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "common": {
+            "damage": 64,
+            "incomplete": 0,
+            "nominal": 15,
+            "raw_damage": 72,
+            "raw_scenes": 952,
+            "scenes": 960,
+            "working": 15,
+            "wrong": 0
+          },
+          "minimum": {
+            "damage": 176,
+            "incomplete": 0,
+            "nominal": 11,
+            "raw_damage": 292,
+            "raw_scenes": 732,
+            "scenes": 829,
+            "working": 12,
+            "wrong": 0
+          },
+          "pooled": {
+            "damage": 176,
+            "incomplete": 0,
+            "nominal": 11,
+            "raw_damage": 292,
+            "raw_scenes": 732,
+            "scenes": 829,
+            "working": 12,
+            "wrong": 0
+          }
+        },
+        "weak/prismatic": {
+          "agreement": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "balanced": {
+            "damage": 130,
+            "incomplete": 2,
+            "nominal": 12,
+            "raw_damage": 139,
+            "raw_scenes": 757,
+            "scenes": 766,
+            "working": 12,
+            "wrong": 0
+          },
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "common": {
+            "damage": 64,
+            "incomplete": 0,
+            "nominal": 15,
+            "raw_damage": 64,
+            "raw_scenes": 960,
+            "scenes": 960,
+            "working": 15,
+            "wrong": 0
+          },
+          "minimum": {
+            "damage": 318,
+            "incomplete": 0,
+            "nominal": 9,
+            "raw_damage": 410,
+            "raw_scenes": 614,
+            "scenes": 700,
+            "working": 10,
+            "wrong": 0
+          },
+          "pooled": {
+            "damage": 318,
+            "incomplete": 0,
+            "nominal": 9,
+            "raw_damage": 410,
+            "raw_scenes": 614,
+            "scenes": 700,
+            "working": 10,
+            "wrong": 0
+          }
+        }
+      },
+      "common_against": {
+        "agreement": {
+          "calibrated": {
+            "difference_pp": -3.125,
+            "interval_pp": [
+              -6.25,
+              -0.625
+            ],
+            "losses": 5,
+            "ties": 155,
+            "wins": 0
+          },
+          "raw": {
+            "difference_pp": -6.25,
+            "interval_pp": [
+              -10.0,
+              -3.125
+            ],
+            "losses": 10,
+            "ties": 150,
+            "wins": 0
+          },
+          "raw_by_completion": {
+            "both_filled": {
+              "losses": 10,
+              "requests": 160,
+              "wins": 0
+            },
+            "other": {
+              "losses": 0,
+              "requests": 0,
+              "wins": 0
+            }
+          }
+        },
+        "balanced": {
+          "calibrated": {
+            "difference_pp": 10.625,
+            "interval_pp": [
+              5.0,
+              16.875
+            ],
+            "losses": 5,
+            "ties": 133,
+            "wins": 22
+          },
+          "raw": {
+            "difference_pp": 13.125,
+            "interval_pp": [
+              6.875,
+              20.0
+            ],
+            "losses": 7,
+            "ties": 125,
+            "wins": 28
+          },
+          "raw_by_completion": {
+            "both_filled": {
+              "losses": 7,
+              "requests": 148,
+              "wins": 16
+            },
+            "other": {
+              "losses": 0,
+              "requests": 12,
+              "wins": 12
+            }
+          }
+        },
+        "minimum": {
+          "calibrated": {
+            "difference_pp": 19.375,
+            "interval_pp": [
+              13.75,
+              25.0
+            ],
+            "losses": 0,
+            "ties": 129,
+            "wins": 31
+          },
+          "raw": {
+            "difference_pp": 21.25,
+            "interval_pp": [
+              15.625,
+              27.5
+            ],
+            "losses": 1,
+            "ties": 124,
+            "wins": 35
+          },
+          "raw_by_completion": {
+            "both_filled": {
+              "losses": 1,
+              "requests": 160,
+              "wins": 35
+            },
+            "other": {
+              "losses": 0,
+              "requests": 0,
+              "wins": 0
+            }
+          }
+        },
+        "pooled": {
+          "calibrated": {
+            "difference_pp": 19.375,
+            "interval_pp": [
+              13.75,
+              25.0
+            ],
+            "losses": 0,
+            "ties": 129,
+            "wins": 31
+          },
+          "raw": {
+            "difference_pp": 21.25,
+            "interval_pp": [
+              15.625,
+              27.5
+            ],
+            "losses": 1,
+            "ties": 124,
+            "wins": 35
+          },
+          "raw_by_completion": {
+            "both_filled": {
+              "losses": 1,
+              "requests": 160,
+              "wins": 35
+            },
+            "other": {
+              "losses": 0,
+              "requests": 0,
+              "wins": 0
+            }
+          }
+        }
+      },
+      "comparisons": {
+        "agreement": {
+          "cost_gate": false,
+          "cost_mean": 64.04375,
+          "difference_pp": -6.25,
+          "gain_gate": false,
+          "interval_pp": [
+            -10.0,
+            -3.125
+          ],
+          "losses": 10,
+          "saving_pct": 33.2878,
+          "ties": 150,
+          "wins": 0,
+          "worst_cell_pp": -18.75
+        },
+        "balanced": {
+          "cost_gate": false,
+          "cost_mean": 64.04375,
+          "difference_pp": 13.125,
+          "gain_gate": false,
+          "interval_pp": [
+            6.875,
+            20.0
+          ],
+          "losses": 7,
+          "saving_pct": 33.2878,
+          "ties": 125,
+          "wins": 28,
+          "worst_cell_pp": -18.75
+        },
+        "minimum": {
+          "cost_gate": true,
+          "cost_mean": 64.04375,
+          "difference_pp": 21.25,
+          "gain_gate": true,
+          "interval_pp": [
+            15.625,
+            27.5
+          ],
+          "losses": 1,
+          "saving_pct": 33.2878,
+          "ties": 124,
+          "wins": 35,
+          "worst_cell_pp": 0.0
+        },
+        "pooled": {
+          "cost_gate": true,
+          "cost_mean": 64.04375,
+          "difference_pp": 21.25,
+          "gain_gate": true,
+          "interval_pp": [
+            15.625,
+            27.5
+          ],
+          "losses": 1,
+          "saving_pct": 33.2878,
+          "ties": 124,
+          "wins": 35,
+          "worst_cell_pp": 0.0
+        }
+      },
+      "improves_direct_targets": true,
+      "passes_cost_comparison": false,
+      "qualified": true,
+      "wrong_1x": {
+        "agreement": 0,
+        "balanced": 0,
+        "clean": 0,
+        "common": 0,
+        "minimum": 0,
+        "pooled": 0
+      }
+    },
+    "filter_only": {
+      "common": {
+        "raw": 148,
+        "scenes": 9543
+      },
+      "pooled": {
+        "raw": 114,
+        "scenes": 7521
+      }
+    },
+    "forecast": {
+      "agreement": {
+        "exact": 124,
+        "fast": {
+          "difference_pp": -6.25,
+          "interval_pp": [
+            -10.0,
+            -3.125
+          ],
+          "losses": 10,
+          "ties": 150,
+          "wins": 0
+        },
+        "game_changed": 34,
+        "predicted_correct_direction": 4,
+        "requests": 160,
+        "stock": {
+          "difference_pp": -18.75,
+          "interval_pp": [
+            -25.0,
+            -13.125
+          ],
+          "losses": 32,
+          "ties": 126,
+          "wins": 2
+        },
+        "stock_minus_fast": {
+          "difference_pp": -12.5,
+          "interval_pp": [
+            -18.75,
+            -5.625
+          ],
+          "losses": 28,
+          "ties": 124,
+          "wins": 8
+        },
+        "table": [
+          [
+            4,
+            6,
+            0
+          ],
+          [
+            28,
+            120,
+            2
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "within_five_points": false
+      },
+      "balanced": {
+        "exact": 115,
+        "fast": {
+          "difference_pp": 13.125,
+          "interval_pp": [
+            6.875,
+            20.0
+          ],
+          "losses": 7,
+          "ties": 125,
+          "wins": 28
+        },
+        "game_changed": 44,
+        "predicted_correct_direction": 17,
+        "requests": 160,
+        "stock": {
+          "difference_pp": 8.75,
+          "interval_pp": [
+            0.625,
+            16.875
+          ],
+          "losses": 15,
+          "ties": 116,
+          "wins": 29
+        },
+        "stock_minus_fast": {
+          "difference_pp": -4.375,
+          "interval_pp": [
+            -12.5,
+            3.75
+          ],
+          "losses": 26,
+          "ties": 115,
+          "wins": 19
+        },
+        "table": [
+          [
+            3,
+            4,
+            0
+          ],
+          [
+            12,
+            98,
+            15
+          ],
+          [
+            0,
+            14,
+            14
+          ]
+        ],
+        "within_five_points": false
+      },
+      "minimum": {
+        "exact": 114,
+        "fast": {
+          "difference_pp": 21.25,
+          "interval_pp": [
+            15.625,
+            27.5
+          ],
+          "losses": 1,
+          "ties": 124,
+          "wins": 35
+        },
+        "game_changed": 36,
+        "predicted_correct_direction": 13,
+        "requests": 160,
+        "stock": {
+          "difference_pp": 18.75,
+          "interval_pp": [
+            12.5,
+            25.0
+          ],
+          "losses": 3,
+          "ties": 124,
+          "wins": 33
+        },
+        "stock_minus_fast": {
+          "difference_pp": -2.5,
+          "interval_pp": [
+            -10.625,
+            5.625
+          ],
+          "losses": 25,
+          "ties": 114,
+          "wins": 21
+        },
+        "table": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            3,
+            101,
+            20
+          ],
+          [
+            0,
+            22,
+            13
+          ]
+        ],
+        "within_five_points": false
+      },
+      "pooled": {
+        "exact": 115,
+        "fast": {
+          "difference_pp": 21.25,
+          "interval_pp": [
+            15.625,
+            27.5
+          ],
+          "losses": 1,
+          "ties": 124,
+          "wins": 35
+        },
+        "game_changed": 35,
+        "predicted_correct_direction": 13,
+        "requests": 160,
+        "stock": {
+          "difference_pp": 18.125,
+          "interval_pp": [
+            11.875,
+            24.375
+          ],
+          "losses": 3,
+          "ties": 125,
+          "wins": 32
+        },
+        "stock_minus_fast": {
+          "difference_pp": -3.125,
+          "interval_pp": [
+            -10.625,
+            4.375
+          ],
+          "losses": 25,
+          "ties": 115,
+          "wins": 20
+        },
+        "table": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            3,
+            102,
+            19
+          ],
+          [
+            0,
+            22,
+            13
+          ]
+        ],
+        "within_five_points": false
+      }
+    },
+    "requests": 160,
+    "stock": {
+      "beats_pooled": true,
+      "cells": {
+        "null/cyanotype": {
+          "agreement": {
+            "damage": 15,
+            "incomplete": 0,
+            "nominal": 14,
+            "raw_damage": 86,
+            "raw_scenes": 938,
+            "scenes": 1009,
+            "working": 15,
+            "wrong": 0
+          },
+          "balanced": {
+            "damage": 108,
+            "incomplete": 2,
+            "nominal": 11,
+            "raw_damage": 185,
+            "raw_scenes": 711,
+            "scenes": 788,
+            "working": 11,
+            "wrong": 0
+          },
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "common": {
+            "damage": 131,
+            "incomplete": 0,
+            "nominal": 14,
+            "raw_damage": 137,
+            "raw_scenes": 887,
+            "scenes": 893,
+            "working": 14,
+            "wrong": 0
+          },
+          "minimum": {
+            "damage": 173,
+            "incomplete": 0,
+            "nominal": 11,
+            "raw_damage": 264,
+            "raw_scenes": 760,
+            "scenes": 841,
+            "working": 12,
+            "wrong": 0
+          },
+          "pooled": {
+            "damage": 160,
+            "incomplete": 0,
+            "nominal": 11,
+            "raw_damage": 248,
+            "raw_scenes": 776,
+            "scenes": 855,
+            "working": 13,
+            "wrong": 0
+          }
+        },
+        "null/prismatic": {
+          "agreement": {
+            "damage": 256,
+            "incomplete": 0,
+            "nominal": 10,
+            "raw_damage": 374,
+            "raw_scenes": 650,
+            "scenes": 768,
+            "working": 12,
+            "wrong": 0
+          },
+          "balanced": {
+            "damage": 344,
+            "incomplete": 3,
+            "nominal": 5,
+            "raw_damage": 512,
+            "raw_scenes": 320,
+            "scenes": 488,
+            "working": 7,
+            "wrong": 0
+          },
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "common": {
+            "damage": 448,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 512,
+            "raw_scenes": 512,
+            "scenes": 576,
+            "working": 9,
+            "wrong": 0
+          },
+          "minimum": {
+            "damage": 644,
+            "incomplete": 0,
+            "nominal": 5,
+            "raw_damage": 666,
+            "raw_scenes": 358,
+            "scenes": 380,
+            "working": 6,
+            "wrong": 0
+          },
+          "pooled": {
+            "damage": 640,
+            "incomplete": 0,
+            "nominal": 5,
+            "raw_damage": 658,
+            "raw_scenes": 366,
+            "scenes": 384,
+            "working": 6,
+            "wrong": 0
+          }
+        },
+        "reversal/cyanotype": {
+          "agreement": {
+            "damage": 2,
+            "incomplete": 0,
+            "nominal": 15,
+            "raw_damage": 30,
+            "raw_scenes": 994,
+            "scenes": 1022,
+            "working": 16,
+            "wrong": 0
+          },
+          "balanced": {
+            "damage": 29,
+            "incomplete": 3,
+            "nominal": 10,
+            "raw_damage": 128,
+            "raw_scenes": 704,
+            "scenes": 802,
+            "working": 12,
+            "wrong": 0
+          },
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "common": {
+            "damage": 108,
+            "incomplete": 0,
+            "nominal": 13,
+            "raw_damage": 147,
+            "raw_scenes": 877,
+            "scenes": 916,
+            "working": 14,
+            "wrong": 0
+          },
+          "minimum": {
+            "damage": 218,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 367,
+            "raw_scenes": 657,
+            "scenes": 805,
+            "working": 12,
+            "wrong": 0
+          },
+          "pooled": {
+            "damage": 181,
+            "incomplete": 0,
+            "nominal": 9,
+            "raw_damage": 344,
+            "raw_scenes": 680,
+            "scenes": 842,
+            "working": 12,
+            "wrong": 0
+          }
+        },
+        "reversal/prismatic": {
+          "agreement": {
+            "damage": 68,
+            "incomplete": 0,
+            "nominal": 11,
+            "raw_damage": 273,
+            "raw_scenes": 751,
+            "scenes": 956,
+            "working": 15,
+            "wrong": 0
+          },
+          "balanced": {
+            "damage": 496,
+            "incomplete": 0,
+            "nominal": 3,
+            "raw_damage": 795,
+            "raw_scenes": 229,
+            "scenes": 527,
+            "working": 7,
+            "wrong": 0
+          },
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "common": {
+            "damage": 376,
+            "incomplete": 0,
+            "nominal": 7,
+            "raw_damage": 560,
+            "raw_scenes": 464,
+            "scenes": 648,
+            "working": 10,
+            "wrong": 0
+          },
+          "minimum": {
+            "damage": 630,
+            "incomplete": 0,
+            "nominal": 5,
+            "raw_damage": 710,
+            "raw_scenes": 314,
+            "scenes": 385,
+            "working": 6,
+            "wrong": 0
+          },
+          "pooled": {
+            "damage": 704,
+            "incomplete": 0,
+            "nominal": 4,
+            "raw_damage": 769,
+            "raw_scenes": 255,
+            "scenes": 320,
+            "working": 5,
+            "wrong": 0
+          }
+        },
+        "scarce/cyanotype": {
+          "agreement": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "balanced": {
+            "damage": 3,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 2,
+            "raw_scenes": 1022,
+            "scenes": 1021,
+            "working": 16,
+            "wrong": 0
+          },
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "common": {
+            "damage": 69,
+            "incomplete": 0,
+            "nominal": 14,
+            "raw_damage": 92,
+            "raw_scenes": 932,
+            "scenes": 955,
+            "working": 15,
+            "wrong": 0
+          },
+          "minimum": {
+            "damage": 147,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 317,
+            "raw_scenes": 707,
+            "scenes": 875,
+            "working": 13,
+            "wrong": 0
+          },
+          "pooled": {
+            "damage": 143,
+            "incomplete": 0,
+            "nominal": 8,
+            "raw_damage": 318,
+            "raw_scenes": 706,
+            "scenes": 879,
+            "working": 13,
+            "wrong": 0
+          }
+        },
+        "scarce/prismatic": {
+          "agreement": {
+            "damage": 196,
+            "incomplete": 0,
+            "nominal": 13,
+            "raw_damage": 197,
+            "raw_scenes": 827,
+            "scenes": 828,
+            "working": 13,
+            "wrong": 0
+          },
+          "balanced": {
+            "damage": 409,
+            "incomplete": 2,
+            "nominal": 4,
+            "raw_damage": 639,
+            "raw_scenes": 257,
+            "scenes": 487,
+            "working": 7,
+            "wrong": 0
+          },
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "common": {
+            "damage": 519,
+            "incomplete": 0,
+            "nominal": 5,
+            "raw_damage": 688,
+            "raw_scenes": 336,
+            "scenes": 505,
+            "working": 8,
+            "wrong": 0
+          },
+          "minimum": {
+            "damage": 768,
+            "incomplete": 0,
+            "nominal": 2,
+            "raw_damage": 897,
+            "raw_scenes": 127,
+            "scenes": 256,
+            "working": 4,
+            "wrong": 0
+          },
+          "pooled": {
+            "damage": 742,
+            "incomplete": 0,
+            "nominal": 2,
+            "raw_damage": 866,
+            "raw_scenes": 158,
+            "scenes": 282,
+            "working": 3,
+            "wrong": 0
+          }
+        },
+        "unmasked/cyanotype": {
+          "agreement": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "balanced": {
+            "damage": 6,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 2,
+            "raw_scenes": 1022,
+            "scenes": 1018,
+            "working": 16,
+            "wrong": 0
+          },
+          "clean": {
+            "damage": 2,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 2,
+            "raw_scenes": 1022,
+            "scenes": 1022,
+            "working": 16,
+            "wrong": 0
+          },
+          "common": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "minimum": {
+            "damage": 1,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 3,
+            "raw_scenes": 1021,
+            "scenes": 1023,
+            "working": 16,
+            "wrong": 0
+          },
+          "pooled": {
+            "damage": 3,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 2,
+            "raw_scenes": 1022,
+            "scenes": 1021,
+            "working": 16,
+            "wrong": 0
+          }
+        },
+        "unmasked/prismatic": {
+          "agreement": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "balanced": {
+            "damage": 132,
+            "incomplete": 0,
+            "nominal": 11,
+            "raw_damage": 277,
+            "raw_scenes": 747,
+            "scenes": 892,
+            "working": 14,
+            "wrong": 0
+          },
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "common": {
+            "damage": 128,
+            "incomplete": 0,
+            "nominal": 11,
+            "raw_damage": 298,
+            "raw_scenes": 726,
+            "scenes": 896,
+            "working": 14,
+            "wrong": 0
+          },
+          "minimum": {
+            "damage": 195,
+            "incomplete": 0,
+            "nominal": 12,
+            "raw_damage": 259,
+            "raw_scenes": 765,
+            "scenes": 829,
+            "working": 13,
+            "wrong": 0
+          },
+          "pooled": {
+            "damage": 192,
+            "incomplete": 0,
+            "nominal": 11,
+            "raw_damage": 321,
+            "raw_scenes": 703,
+            "scenes": 832,
+            "working": 13,
+            "wrong": 0
+          }
+        },
+        "weak/cyanotype": {
+          "agreement": {
+            "damage": 6,
+            "incomplete": 0,
+            "nominal": 14,
+            "raw_damage": 58,
+            "raw_scenes": 966,
+            "scenes": 1018,
+            "working": 16,
+            "wrong": 0
+          },
+          "balanced": {
+            "damage": 100,
+            "incomplete": 0,
+            "nominal": 11,
+            "raw_damage": 234,
+            "raw_scenes": 790,
+            "scenes": 923,
+            "working": 14,
+            "wrong": 0
+          },
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "common": {
+            "damage": 72,
+            "incomplete": 0,
+            "nominal": 14,
+            "raw_damage": 102,
+            "raw_scenes": 922,
+            "scenes": 952,
+            "working": 15,
+            "wrong": 0
+          },
+          "minimum": {
+            "damage": 251,
+            "incomplete": 0,
+            "nominal": 9,
+            "raw_damage": 380,
+            "raw_scenes": 644,
+            "scenes": 771,
+            "working": 11,
+            "wrong": 0
+          },
+          "pooled": {
+            "damage": 225,
+            "incomplete": 0,
+            "nominal": 9,
+            "raw_damage": 363,
+            "raw_scenes": 661,
+            "scenes": 794,
+            "working": 11,
+            "wrong": 0
+          }
+        },
+        "weak/prismatic": {
+          "agreement": {
+            "damage": 44,
+            "incomplete": 0,
+            "nominal": 13,
+            "raw_damage": 193,
+            "raw_scenes": 831,
+            "scenes": 977,
+            "working": 15,
+            "wrong": 0
+          },
+          "balanced": {
+            "damage": 243,
+            "incomplete": 2,
+            "nominal": 7,
+            "raw_damage": 355,
+            "raw_scenes": 541,
+            "scenes": 653,
+            "working": 10,
+            "wrong": 0
+          },
+          "clean": {
+            "damage": 0,
+            "incomplete": 0,
+            "nominal": 16,
+            "raw_damage": 0,
+            "raw_scenes": 1024,
+            "scenes": 1024,
+            "working": 16,
+            "wrong": 0
+          },
+          "common": {
+            "damage": 320,
+            "incomplete": 0,
+            "nominal": 6,
+            "raw_damage": 594,
+            "raw_scenes": 430,
+            "scenes": 704,
+            "working": 11,
+            "wrong": 0
+          },
+          "minimum": {
+            "damage": 640,
+            "incomplete": 0,
+            "nominal": 2,
+            "raw_damage": 888,
+            "raw_scenes": 136,
+            "scenes": 382,
+            "working": 6,
+            "wrong": 0
+          },
+          "pooled": {
+            "damage": 640,
+            "incomplete": 0,
+            "nominal": 4,
+            "raw_damage": 767,
+            "raw_scenes": 257,
+            "scenes": 384,
+            "working": 6,
+            "wrong": 0
+          }
+        }
+      },
+      "common_against": {
+        "agreement": {
+          "calibrated": {
+            "difference_pp": -15.0,
+            "interval_pp": [
+              -21.25,
+              -8.75
+            ],
+            "losses": 27,
+            "ties": 130,
+            "wins": 3
+          },
+          "raw": {
+            "difference_pp": -18.75,
+            "interval_pp": [
+              -25.0,
+              -13.125
+            ],
+            "losses": 32,
+            "ties": 126,
+            "wins": 2
+          },
+          "raw_by_completion": {
+            "both_filled": {
+              "losses": 32,
+              "requests": 160,
+              "wins": 2
+            },
+            "other": {
+              "losses": 0,
+              "requests": 0,
+              "wins": 0
+            }
+          }
+        },
+        "balanced": {
+          "calibrated": {
+            "difference_pp": 7.5,
+            "interval_pp": [
+              -0.625,
+              15.625
+            ],
+            "losses": 16,
+            "ties": 116,
+            "wins": 28
+          },
+          "raw": {
+            "difference_pp": 8.75,
+            "interval_pp": [
+              0.625,
+              16.875
+            ],
+            "losses": 15,
+            "ties": 116,
+            "wins": 29
+          },
+          "raw_by_completion": {
+            "both_filled": {
+              "losses": 15,
+              "requests": 148,
+              "wins": 21
+            },
+            "other": {
+              "losses": 0,
+              "requests": 12,
+              "wins": 8
+            }
+          }
+        },
+        "minimum": {
+          "calibrated": {
+            "difference_pp": 16.875,
+            "interval_pp": [
+              10.625,
+              23.125
+            ],
+            "losses": 3,
+            "ties": 127,
+            "wins": 30
+          },
+          "raw": {
+            "difference_pp": 18.75,
+            "interval_pp": [
+              12.5,
+              25.0
+            ],
+            "losses": 3,
+            "ties": 124,
+            "wins": 33
+          },
+          "raw_by_completion": {
+            "both_filled": {
+              "losses": 3,
+              "requests": 160,
+              "wins": 33
+            },
+            "other": {
+              "losses": 0,
+              "requests": 0,
+              "wins": 0
+            }
+          }
+        },
+        "pooled": {
+          "calibrated": {
+            "difference_pp": 17.5,
+            "interval_pp": [
+              11.875,
+              23.75
+            ],
+            "losses": 1,
+            "ties": 130,
+            "wins": 29
+          },
+          "raw": {
+            "difference_pp": 18.125,
+            "interval_pp": [
+              11.875,
+              24.375
+            ],
+            "losses": 3,
+            "ties": 125,
+            "wins": 32
+          },
+          "raw_by_completion": {
+            "both_filled": {
+              "losses": 3,
+              "requests": 160,
+              "wins": 32
+            },
+            "other": {
+              "losses": 0,
+              "requests": 0,
+              "wins": 0
+            }
+          }
+        }
+      },
+      "comparisons": {
+        "agreement": {
+          "cost_gate": false,
+          "cost_mean": 64.04375,
+          "difference_pp": -18.75,
+          "gain_gate": false,
+          "interval_pp": [
+            -25.0,
+            -13.125
+          ],
+          "losses": 32,
+          "saving_pct": 33.2878,
+          "ties": 126,
+          "wins": 2,
+          "worst_cell_pp": -50.0
+        },
+        "balanced": {
+          "cost_gate": false,
+          "cost_mean": 64.04375,
+          "difference_pp": 8.75,
+          "gain_gate": false,
+          "interval_pp": [
+            0.625,
+            16.875
+          ],
+          "losses": 15,
+          "saving_pct": 33.2878,
+          "ties": 116,
+          "wins": 29,
+          "worst_cell_pp": -12.5
+        },
+        "minimum": {
+          "cost_gate": false,
+          "cost_mean": 64.04375,
+          "difference_pp": 18.75,
+          "gain_gate": false,
+          "interval_pp": [
+            12.5,
+            25.0
+          ],
+          "losses": 3,
+          "saving_pct": 33.2878,
+          "ties": 124,
+          "wins": 33,
+          "worst_cell_pp": -6.25
+        },
+        "pooled": {
+          "cost_gate": true,
+          "cost_mean": 64.04375,
+          "difference_pp": 18.125,
+          "gain_gate": true,
+          "interval_pp": [
+            11.875,
+            24.375
+          ],
+          "losses": 3,
+          "saving_pct": 33.2878,
+          "ties": 125,
+          "wins": 32,
+          "worst_cell_pp": 0.0
+        }
+      },
+      "improves_direct_targets": false,
+      "passes_cost_comparison": false,
+      "qualified": true,
+      "wrong_1x": {
+        "agreement": 0,
+        "balanced": 0,
+        "clean": 0,
+        "common": 0,
+        "minimum": 0,
+        "pooled": 0
+      }
+    }
+  }
+}
