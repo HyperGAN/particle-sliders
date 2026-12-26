@@ -1,0 +1,419 @@
+{
+  "cells": {
+    "first/cyan": {
+      "mean": {
+        "by_group": [
+          16,
+          15,
+          16,
+          15
+        ],
+        "dose_high": 0,
+        "dose_low": 2,
+        "excess": 0,
+        "passing": 62,
+        "weak": 0,
+        "working": true,
+        "wrong": []
+      },
+      "mean_neutral": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dose_high": 0,
+        "dose_low": 64,
+        "excess": 41,
+        "passing": 0,
+        "weak": 0,
+        "working": false,
+        "wrong": []
+      },
+      "palette": {
+        "by_group": [
+          6,
+          8,
+          8,
+          12
+        ],
+        "dose_high": 0,
+        "dose_low": 25,
+        "excess": 8,
+        "passing": 34,
+        "weak": 0,
+        "working": false,
+        "wrong": []
+      },
+      "rotate": {
+        "by_group": [
+          12,
+          13,
+          10,
+          14
+        ],
+        "dose_high": 0,
+        "dose_low": 11,
+        "excess": 7,
+        "passing": 49,
+        "weak": 0,
+        "working": false,
+        "wrong": []
+      },
+      "shared": {
+        "by_group": [
+          16,
+          15,
+          16,
+          16
+        ],
+        "dose_high": 0,
+        "dose_low": 0,
+        "excess": 1,
+        "passing": 63,
+        "weak": 0,
+        "working": true,
+        "wrong": []
+      }
+    },
+    "first/sepia": {
+      "mean": {
+        "by_group": [
+          12,
+          11,
+          13,
+          14
+        ],
+        "dose_high": 0,
+        "dose_low": 1,
+        "excess": 14,
+        "passing": 50,
+        "weak": 0,
+        "working": false,
+        "wrong": []
+      },
+      "mean_neutral": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dose_high": 0,
+        "dose_low": 63,
+        "excess": 41,
+        "passing": 0,
+        "weak": 0,
+        "working": false,
+        "wrong": []
+      },
+      "palette": {
+        "by_group": [
+          7,
+          8,
+          9,
+          7
+        ],
+        "dose_high": 0,
+        "dose_low": 10,
+        "excess": 28,
+        "passing": 31,
+        "weak": 0,
+        "working": false,
+        "wrong": []
+      },
+      "rotate": {
+        "by_group": [
+          12,
+          11,
+          13,
+          14
+        ],
+        "dose_high": 0,
+        "dose_low": 1,
+        "excess": 14,
+        "passing": 50,
+        "weak": 0,
+        "working": false,
+        "wrong": []
+      },
+      "shared": {
+        "by_group": [
+          14,
+          12,
+          14,
+          14
+        ],
+        "dose_high": 0,
+        "dose_low": 0,
+        "excess": 10,
+        "passing": 54,
+        "weak": 0,
+        "working": true,
+        "wrong": []
+      }
+    },
+    "second/cyan": {
+      "mean": {
+        "by_group": [
+          16,
+          15,
+          14,
+          16
+        ],
+        "dose_high": 0,
+        "dose_low": 1,
+        "excess": 2,
+        "passing": 61,
+        "weak": 0,
+        "working": true,
+        "wrong": []
+      },
+      "mean_neutral": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dose_high": 0,
+        "dose_low": 64,
+        "excess": 45,
+        "passing": 0,
+        "weak": 0,
+        "working": false,
+        "wrong": []
+      },
+      "palette": {
+        "by_group": [
+          6,
+          10,
+          7,
+          13
+        ],
+        "dose_high": 0,
+        "dose_low": 23,
+        "excess": 9,
+        "passing": 36,
+        "weak": 0,
+        "working": false,
+        "wrong": []
+      },
+      "rotate": {
+        "by_group": [
+          16,
+          14,
+          15,
+          16
+        ],
+        "dose_high": 0,
+        "dose_low": 1,
+        "excess": 2,
+        "passing": 61,
+        "weak": 0,
+        "working": true,
+        "wrong": []
+      },
+      "shared": {
+        "by_group": [
+          16,
+          16,
+          15,
+          16
+        ],
+        "dose_high": 0,
+        "dose_low": 0,
+        "excess": 1,
+        "passing": 63,
+        "weak": 0,
+        "working": true,
+        "wrong": []
+      }
+    },
+    "second/sepia": {
+      "mean": {
+        "by_group": [
+          16,
+          15,
+          15,
+          15
+        ],
+        "dose_high": 0,
+        "dose_low": 0,
+        "excess": 3,
+        "passing": 61,
+        "weak": 0,
+        "working": true,
+        "wrong": []
+      },
+      "mean_neutral": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dose_high": 0,
+        "dose_low": 63,
+        "excess": 54,
+        "passing": 0,
+        "weak": 0,
+        "working": false,
+        "wrong": []
+      },
+      "palette": {
+        "by_group": [
+          16,
+          16,
+          15,
+          16
+        ],
+        "dose_high": 0,
+        "dose_low": 1,
+        "excess": 0,
+        "passing": 63,
+        "weak": 0,
+        "working": true,
+        "wrong": []
+      },
+      "rotate": {
+        "by_group": [
+          14,
+          13,
+          14,
+          15
+        ],
+        "dose_high": 0,
+        "dose_low": 0,
+        "excess": 8,
+        "passing": 56,
+        "weak": 0,
+        "working": true,
+        "wrong": []
+      },
+      "shared": {
+        "by_group": [
+          6,
+          7,
+          11,
+          6
+        ],
+        "dose_high": 1,
+        "dose_low": 0,
+        "excess": 34,
+        "passing": 30,
+        "weak": 0,
+        "working": false,
+        "wrong": []
+      }
+    }
+  },
+  "checks": {
+    "beats_neutral_each_tint": true,
+    "both_tints": true,
+    "more_fits": true,
+    "more_scenes": true,
+    "no_wrong_style": true,
+    "three_of_four": true
+  },
+  "overall": {
+    "mean": {
+      "fits": 4,
+      "other": 0,
+      "passing": 234,
+      "working": 3
+    },
+    "mean_neutral": {
+      "fits": 4,
+      "other": 0,
+      "passing": 0,
+      "working": 0
+    },
+    "palette": {
+      "fits": 4,
+      "other": 0,
+      "passing": 164,
+      "working": 1
+    },
+    "rotate": {
+      "fits": 4,
+      "other": 0,
+      "passing": 216,
+      "working": 2
+    },
+    "shared": {
+      "fits": 4,
+      "other": 0,
+      "passing": 210,
+      "working": 3
+    }
+  },
+  "passes": true,
+  "styles": {
+    "cyan": {
+      "mean": {
+        "fits": 2,
+        "other": 0,
+        "passing": 123,
+        "working": 2
+      },
+      "mean_neutral": {
+        "fits": 2,
+        "other": 0,
+        "passing": 0,
+        "working": 0
+      },
+      "palette": {
+        "fits": 2,
+        "other": 0,
+        "passing": 70,
+        "working": 0
+      },
+      "rotate": {
+        "fits": 2,
+        "other": 0,
+        "passing": 110,
+        "working": 1
+      },
+      "shared": {
+        "fits": 2,
+        "other": 0,
+        "passing": 126,
+        "working": 2
+      }
+    },
+    "sepia": {
+      "mean": {
+        "fits": 2,
+        "other": 0,
+        "passing": 111,
+        "working": 1
+      },
+      "mean_neutral": {
+        "fits": 2,
+        "other": 0,
+        "passing": 0,
+        "working": 0
+      },
+      "palette": {
+        "fits": 2,
+        "other": 0,
+        "passing": 94,
+        "working": 1
+      },
+      "rotate": {
+        "fits": 2,
+        "other": 0,
+        "passing": 106,
+        "working": 1
+      },
+      "shared": {
+        "fits": 2,
+        "other": 0,
+        "passing": 84,
+        "working": 1
+      }
+    }
+  }
+}
