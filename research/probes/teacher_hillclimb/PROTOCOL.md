@@ -154,3 +154,25 @@ test, keep the original scene order and compare a within-scene early stop
 to trying all three at the complete original budget. The latter answers
 whether there were redundant renders. No claim of wall-time savings,
 unseen images, new wording or training results follows from this replay.
+
+### Additional transfer checks
+
+The 96-render proxy test improved when balancing frames. Because framing
+actually determines the correct response in that task, run two additional
+checks before drawing conclusions. Use the first 24 requests of each family
+from the allocation test with the unchanged 96-step released game and the
+same fixed and active plans. Compare paired results to the fast solver on
+those precise requests. This is a transfer diagnostic, not a fresh holdout.
+
+On a new pixel task, the edit follows image content regardless of framing.
+Use synthetic neutral drawings and two requested image operators, cyanotype
+tones and paired prismatic outlines. Compare the **already locked** plans
+without retuning. A shared linear filter trained on 16 matched pairs must
+act on new shapes. Compute dose and spill in whole-image RGB space with
+the same relative thresholds, calibration grid and 64-scene rule. Verify
+against directly rendered pixels. Require ≥95% clean training success in
+both families and reject no change, the wrong effect and a doubled dose.
+Hold out 256 requests per effect using seeds 400000–400255 and 401000–401255.
+Keep both positive and negative results. Archive a fixed example for each
+effect using the first seed and a first held-out scene, never the best case.
+This tests the simulation assumptions, not transfer to a diffusion model.

@@ -11,9 +11,9 @@ import numpy as np
 
 from . import archive, transfer
 from .policy import COUNT, TREATMENTS, Pool, choose
-from .study import DATA, N_DEV, N_TEST, dump, locked
+from .study import DATA, N_DEV, N_STOCK, N_TEST, dump, locked
 from .summarize import paired
-from .toy import CAP, DEVELOPMENT, FAMILIES, make, run
+from .toy import CAP, DEVELOPMENT, FAMILIES, fit, make, run
 
 BUDGET = 96
 
@@ -86,12 +86,12 @@ def prepared(family, seed):
     return task, order
 
 
-def trial(item, rule, plan):
+def trial(item, rule, plan, learner=fit):
     task, order = item
     ids, cost = collect(
         task.pool, order, rule, plan, review=task.review if rule.review else None
     )
-    return run(task, ids), len(ids), cost
+    return run(task, ids, learner), len(ids), cost
 
 
 def optimize(tasks, rule):
@@ -144,45 +144,47 @@ def fixed_plans():
     ]
 
 
-def test(out):
-    plans = fixed_plans()
-    result = {}
-    with (out / "allocation.csv").open("w", newline="") as file:
+COLUMNS = [
+    "seed",
+    "arm",
+    "plan",
+    "cost",
+    "starts",
+    "checks",
+    "teachers",
+    "working",
+    "scenes",
+    "damage",
+    "nominal",
+    "alpha",
+]
+
+
+def confirm(out, stock_family=None):
+    if stock_family is None:
+        learner, size, name = fit, N_TEST, "allocation"
+    else:
+        from .stock import fit as learner
+
+        size, name = N_STOCK, "stock-allocation-" + FAMILIES[stock_family].name
+    with (out / f"{name}.csv").open("w", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
-        writer.writerow(
-            [
-                "seed",
-                "arm",
-                "plan",
-                "cost",
-                "starts",
-                "checks",
-                "teachers",
-                "working",
-                "scenes",
-                "damage",
-                "nominal",
-                "alpha",
-            ]
-        )
-        for name, rule, winner in plans:
-            totals = {}
-            changes = []
+        writer.writerow(COLUMNS)
+        for arm, rule, winner in fixed_plans():
             for i, f in enumerate(FAMILIES):
-                ok = []
-                counts = {}
+                if stock_family is not None and stock_family != i:
+                    continue
                 for variant, plan in [("fixed", DEFAULT), ("active", winner)]:
-                    group = []
-                    for j in range(N_TEST):
+                    for j in range(size):
                         seed = 300000 + 1000 * i + j
-                        v, size, cost = trial(prepared(f, seed), rule, plan)
+                        v, count, cost = trial(prepared(f, seed), rule, plan, learner)
                         writer.writerow(
                             [
                                 seed,
-                                name,
+                                arm,
                                 variant,
                                 *cost,
-                                size,
+                                count,
                                 int(v.working),
                                 v.scenes,
                                 v.damage,
@@ -190,31 +192,81 @@ def test(out):
                                 v.alpha,
                             ]
                         )
-                        group.append([int(v.working), size, *cost, v.scenes])
-                    work, size, renders, starts, checks, scenes = np.array(group).T
-                    ok.append(work)
-                    counts[variant] = {
-                        "working": int(work.sum()),
-                        "incomplete": int((size < COUNT).sum()),
-                        "renders": int(renders.sum()),
-                        "starts": int(starts.sum()),
-                        "checks": int(checks.sum()),
-                        "scenes": int(scenes.sum()),
-                    }
-                totals[f.name] = counts
-                changes.append(ok[1] - ok[0])
-            delta = np.array(changes)
-            stats = paired(delta)
-            result[name] = {
-                "families": totals,
-                "paired": stats,
-                "gate": bool(
-                    delta.mean() >= 0.05
-                    and delta.mean(1).min() >= -0.05
-                    and stats["interval_pp"][0] > 0
-                ),
-            }
-    dump(out / "allocation.json", result)
+                        if stock_family is not None:
+                            file.flush()
+    if stock_family is None:
+        dump(out / "allocation.json", summarize(out))
+
+
+def summarize(out, stock=False, subset=False):
+    size = N_STOCK if stock or subset else N_TEST
+    files = (
+        [out / f"stock-allocation-{f.name}.csv" for f in FAMILIES]
+        if stock
+        else [out / "allocation.csv"]
+    )
+    raw = {}
+    for path in files:
+        with path.open() as file:
+            for row in csv.DictReader(file):
+                key = (row.pop("arm"), row.pop("plan"), int(row.pop("seed")))
+                archive.require(key not in raw, "duplicate result")
+                raw[key] = row
+    result = {}
+    for arm in ("free", "review"):
+        totals, changes = {}, []
+        for i, f in enumerate(FAMILIES):
+            ok, counts = [], {}
+            for variant in ("fixed", "active"):
+                group = []
+                for j in range(size):
+                    r = raw[arm, variant, 300000 + 1000 * i + j]
+                    group.append(
+                        [
+                            int(r[k])
+                            for k in (
+                                "working",
+                                "teachers",
+                                "cost",
+                                "starts",
+                                "checks",
+                                "scenes",
+                            )
+                        ]
+                    )
+                work, count, renders, starts, checks, scenes = np.array(group).T
+                archive.require(
+                    np.all(renders == BUDGET)
+                    and not np.any((work > 0) & (count < COUNT)),
+                    "bad costs or counts",
+                )
+                ok.append(work)
+                counts[variant] = {
+                    "working": int(work.sum()),
+                    "incomplete": int((count < COUNT).sum()),
+                    "renders": int(renders.sum()),
+                    "starts": int(starts.sum()),
+                    "checks": int(checks.sum()),
+                    "scenes": int(scenes.sum()),
+                }
+            totals[f.name] = counts
+            changes.append(ok[1] - ok[0])
+        delta = np.array(changes)
+        stats = paired(delta)
+        result[arm] = {
+            "families": totals,
+            "paired": stats,
+            "gate": None
+            if stock or subset
+            else bool(
+                delta.mean() >= 0.05
+                and delta.mean(1).min() >= -0.05
+                and stats["interval_pp"][0] > 0
+            ),
+        }
+    if stock:
+        result["same_seeds_fast"] = summarize(out, subset=True)
+    return result
 
 
 def replay(out):
@@ -280,8 +332,18 @@ def replay(out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=("develop", "test", "replay"))
+    parser.add_argument(
+        "stage", choices=("develop", "test", "replay", "stock", "summary")
+    )
     parser.add_argument("out", type=Path)
+    parser.add_argument("--family", type=int, choices=range(len(FAMILIES)))
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    {"develop": develop, "test": test, "replay": replay}[args.stage](args.out)
+    if args.stage == "stock":
+        if args.family is None:
+            parser.error("Specify --family for each stock shard")
+        confirm(args.out, args.family)
+    elif args.stage == "summary":
+        dump(args.out / "stock-allocation.json", summarize(args.out, stock=True))
+    else:
+        {"develop": develop, "test": confirm, "replay": replay}[args.stage](args.out)
