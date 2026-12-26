@@ -137,3 +137,25 @@ def test_first_scene_per_cell_and_full_summary():
             assert tuple(int(row[k]) for k in s.METRICS) == s.evaluate(
                 task, *s.teachers(task, ids)
             )
+
+
+def test_gate_uses_balanced_even_when_fixed_is_first(monkeypatch):
+    # The default comparison has two controls. A win over an easy fixed
+    # recipe alone must not clear the primary screen.
+    monkeypatch.setattr(s, "N", 1)
+    monkeypatch.setattr(s, "paired", lambda d: {"interval_pp": [100 * d.mean()] * 2})
+    rows = []
+    for c, e, k in s.tasks(False):
+        for arm in s.ARMS:
+            ok = int(arm != "fixed")
+            rows.append(
+                dict(
+                    zip(
+                        ["condition", "effect", "seed", "arm", *s.METRICS],
+                        [c, e, k, arm, 16, ok, ok * 64, ok, ok * 64, 16],
+                        strict=True,
+                    )
+                )
+            )
+    assert not s.summarize(rows)["gate"]
+    assert s.summarize(rows, reference="fixed")["gate"]

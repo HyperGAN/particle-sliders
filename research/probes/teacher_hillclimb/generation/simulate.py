@@ -187,7 +187,7 @@ def collect(task, plan, rule):
     return result
 
 
-def summarize(rows, *, arms=ARMS, expected=None, subsets=None):
+def summarize(rows, *, arms=ARMS, expected=None, subsets=None, reference="balanced"):
     if expected is None:
         expected = tasks(False)
     if subsets is None:
@@ -234,11 +234,11 @@ def summarize(rows, *, arms=ARMS, expected=None, subsets=None):
             field: {arm: paired(difference(arm, field)[indices]) for arm in arms[1:-1]}
             for field in ("raw", "calibrated")
         }
-    diff = difference(arms[1], "raw")[subsets["primary"]]
+    diff = difference(reference, "raw")[subsets["primary"]]
     gate = (
         data["clean"]["raw"].mean(axis=1).min() >= 0.95
         and diff.mean() >= 0.05
-        and tests["primary"]["raw"][arms[1]]["interval_pp"][0] > 0
+        and tests["primary"]["raw"][reference]["interval_pp"][0] > 0
         and diff.mean(axis=1).min() >= -0.05
     )
     return {"gate": bool(gate), "per_cell": N, "cells": panel, "tests": tests}

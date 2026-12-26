@@ -213,6 +213,7 @@ def summarize(rows):
     output = s.summarize(
         rows,
         arms=ARMS,
+        reference="original",
         expected=tasks(False),
         subsets={
             "primary": slice(10),
