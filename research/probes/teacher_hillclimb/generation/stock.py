@@ -107,8 +107,9 @@ def fit_shard(out, shard, *, supplement=False):
     fit_trials(out, shard, tag, panel(shard, supplement=supplement))
 
 
-def fit_trials(out, shard, tag, trials):
-    from ..field import fit
+def fit_trials(out, shard, tag, trials, *, fit=None):
+    if fit is None:
+        from ..field import fit
 
     config = field_control.locked()
     with (out / f"{tag}-{shard}.csv").open("w", newline="") as f:
