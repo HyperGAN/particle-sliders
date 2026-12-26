@@ -1,0 +1,174 @@
+{
+  "coarse": {
+    "calibrated": {
+      "paired": {
+        "ablation-scores": {
+          "difference_pp": -0.156,
+          "interval_pp": [
+            -1.016,
+            0.703
+          ],
+          "losses": 17,
+          "ties": 1248,
+          "wins": 15
+        },
+        "agreement-ablation": {
+          "difference_pp": 15.859,
+          "interval_pp": [
+            13.984,
+            17.812
+          ],
+          "losses": 0,
+          "ties": 1077,
+          "wins": 203
+        },
+        "scores-original": {
+          "difference_pp": 3.125,
+          "interval_pp": [
+            1.562,
+            4.688
+          ],
+          "losses": 34,
+          "ties": 1172,
+          "wins": 74
+        }
+      },
+      "total": {
+        "ablation": 964,
+        "agreement": 1167,
+        "clean": 1280,
+        "original": 926,
+        "scores": 966,
+        "shuffled": 884
+      }
+    },
+    "raw": {
+      "paired": {
+        "ablation-scores": {
+          "difference_pp": 0.625,
+          "interval_pp": [
+            -0.234,
+            1.562
+          ],
+          "losses": 13,
+          "ties": 1246,
+          "wins": 21
+        },
+        "agreement-ablation": {
+          "difference_pp": 21.719,
+          "interval_pp": [
+            19.607,
+            23.906
+          ],
+          "losses": 0,
+          "ties": 1002,
+          "wins": 278
+        },
+        "scores-original": {
+          "difference_pp": 3.594,
+          "interval_pp": [
+            1.797,
+            5.391
+          ],
+          "losses": 49,
+          "ties": 1136,
+          "wins": 95
+        }
+      },
+      "total": {
+        "ablation": 843,
+        "agreement": 1121,
+        "clean": 1280,
+        "original": 789,
+        "scores": 835,
+        "shuffled": 749
+      }
+    }
+  },
+  "test": {
+    "calibrated": {
+      "paired": {
+        "ablation-scores": {
+          "difference_pp": 0.0,
+          "interval_pp": [
+            -0.234,
+            0.234
+          ],
+          "losses": 1,
+          "ties": 1278,
+          "wins": 1
+        },
+        "agreement-ablation": {
+          "difference_pp": 0.859,
+          "interval_pp": [
+            0.391,
+            1.406
+          ],
+          "losses": 0,
+          "ties": 1269,
+          "wins": 11
+        },
+        "scores-original": {
+          "difference_pp": 7.578,
+          "interval_pp": [
+            6.172,
+            8.984
+          ],
+          "losses": 0,
+          "ties": 1183,
+          "wins": 97
+        }
+      },
+      "total": {
+        "ablation": 1254,
+        "agreement": 1265,
+        "clean": 1280,
+        "original": 1157,
+        "scores": 1254,
+        "shuffled": 1243
+      }
+    },
+    "raw": {
+      "paired": {
+        "ablation-scores": {
+          "difference_pp": 0.312,
+          "interval_pp": [
+            0.078,
+            0.625
+          ],
+          "losses": 0,
+          "ties": 1276,
+          "wins": 4
+        },
+        "agreement-ablation": {
+          "difference_pp": 0.859,
+          "interval_pp": [
+            0.391,
+            1.406
+          ],
+          "losses": 0,
+          "ties": 1269,
+          "wins": 11
+        },
+        "scores-original": {
+          "difference_pp": 10.859,
+          "interval_pp": [
+            9.219,
+            12.5
+          ],
+          "losses": 1,
+          "ties": 1139,
+          "wins": 140
+        }
+      },
+      "total": {
+        "ablation": 1242,
+        "agreement": 1253,
+        "clean": 1280,
+        "original": 1099,
+        "scores": 1238,
+        "shuffled": 1220
+      }
+    }
+  }
+}
