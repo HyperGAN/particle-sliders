@@ -17,6 +17,7 @@ from . import (
     output_votes,
     palette,
     portrait,
+    print_review,
     prints,
     render,
     simulate,
@@ -25,6 +26,8 @@ from . import (
 
 KINDS = (
     "print-votes",
+    "review-reader",
+    "review-votes",
     "ink-reader",
     "ink-votes",
     "color-votes",
@@ -56,6 +59,13 @@ def material(source, cache, kind):
         prints.verify(source)
         groups = votes.choices(source)
         items = {(i, e, k) for (_, e, _), rows in groups.items() for i, k in rows}
+        jobs = [job for b in prints.BLOCKS for job in prints.jobs(b)]
+        signature = "print-source.json"
+    elif kind.startswith("review-"):
+        pools = print_review.panels(source)
+        if kind == "review-votes":
+            print_review.verified(pools, source)
+        items = print_review.union(pools, valid=kind == "review-reader")
         jobs = [job for b in prints.BLOCKS for job in prints.jobs(b)]
         signature = "print-source.json"
     elif kind.startswith("iris-"):
@@ -118,7 +128,7 @@ def unpack(folder, mapping, reader):
 
 def run(source, cache, private, kind, out=None):
     """Passing out collects grades. Otherwise only the private images are written."""
-    readers = ("d",) if kind in ("ink-reader", "iris-reader") else votes.READERS
+    readers = ("d",) if kind.endswith("-reader") else votes.READERS
     images = dict(material(source, cache, kind))
     rows = []
     styles = {"ink": ("ink",), "iris": portrait.PANELS}

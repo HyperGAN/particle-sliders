@@ -139,14 +139,14 @@ def choices(source: Path):
     return groups
 
 
-def readings(path, union):
+def readings(path, union, *, readers=READERS):
     """Combine checks inside each reading before counting useful votes."""
     votes = {k: {} for k in union}
     for scene, effect, action, reader, *grades in records(path, HEAD):
         k = int(scene), effect, int(action)
         require(k in votes, "vote outside selection union")
         require(
-            reader in READERS and reader not in votes[k], "invalid or duplicate reader"
+            reader in readers and reader not in votes[k], "invalid or duplicate reader"
         )
         off, on, match, intact = map(int, grades)
         require(
@@ -161,7 +161,7 @@ def readings(path, union):
             "useful": visible and match == intact == 1,
             "unknown": min(off, on, match, intact) < 0,
         }
-    require(all(len(v) == len(READERS) for v in votes.values()), "incomplete votes")
+    require(all(set(v) == set(readers) for v in votes.values()), "incomplete votes")
     return votes
 
 
