@@ -112,3 +112,13 @@ def test_strength_graph_has_one_mark_per_paired_request():
     assert len(tree.findall(".//{*}path")) == 162
     with pytest.raises(ValueError):
         chart(actual[:, 1:], actual)
+
+
+def test_strength_readout_refuses_changed_predictions(tmp_path):
+    for name in sf.FROZEN:
+        (tmp_path / name).write_bytes((sf.simulate.DATA / name).read_bytes())
+    assert sf.verified(tmp_path) == sf.FROZEN
+    with (tmp_path / sf.FILE).open("ab") as output:
+        output.write(b"\n")
+    with pytest.raises(ValueError, match="different pre-training"):
+        sf.evaluate(tmp_path)

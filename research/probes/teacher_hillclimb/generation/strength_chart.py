@@ -18,6 +18,7 @@ CONDITIONS = {
 
 
 def results(source):
+    strength_forecast.verified(source)
     rows = list(
         votes.records(source / strength_forecast.FILE, strength_forecast.HEADER)
     )

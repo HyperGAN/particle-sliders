@@ -29,6 +29,20 @@ DRAW = "strength-sample.csv"
 COLUMNS = (*stock.HEAD[:3], "priority_weight", "uniform_weight", "cell_weight")
 
 
+# Frozen in 7131e139, before any strength trial was trained.
+FROZEN = {
+    amplitude.PLAN: "f2a6c2bedaab18dd325181b58f4fa11cc6375905306c54d5e942ed12e836295b",
+    FILE: "29ef921ecafe906a1ee7ec7e8cd85049c5410d3a2409af0d38dc8fd9676c9346",
+    DRAW: "ca89459f882897dd2a6c5650b1c5759b197c71147f1677a67f423b7a248f3b75",
+}
+
+
+def verified(source):
+    receipts = {name: archive.digest((source / name).read_bytes()) for name in FROZEN}
+    require(receipts == FROZEN, "different pre-training records")
+    return receipts
+
+
 def library(source):
     """One row of three observations for each earlier request, ordered by price."""
     catalog = {}
@@ -134,6 +148,7 @@ def predict(out, source):
 
 
 def evaluate(source):
+    receipts = verified(source)
     rows = list(votes.records(source / FILE, HEADER))
     predictions, draw = arrange(rows)
     require(
@@ -168,10 +183,7 @@ def evaluate(source):
     f = np.rint(24 * (predictions[0, :, 2] - predictions[1, :, 2])) / 24
     w = np.array([r[-3:] for r in draw]).T
     report["sample"] = sample.measure(y[0] - y[1], f, w)
-    report["receipts"] = {
-        name: archive.digest((source / name).read_bytes())
-        for name in (amplitude.PLAN, FILE, DRAW)
-    }
+    report["receipts"] = receipts
     return report
 
 
