@@ -202,9 +202,53 @@ def sampling(panels=("prices", "strength")):
         print("Cost and precision check passed?", "yes" if audit["passes"] else "no")
 
 
+def stream_prices():
+    """Refit and check the prices, all 64+64 tests and paired predictions."""
+    from .. import archive
+    from . import stream_readout
+
+    print("Checking the stopped collections and 0.20.1 game filters...", flush=True)
+    data = stream_readout.calculate(DATA, DATA)
+    require(data == archive.read(DATA / "stream.json"), "different price results")
+    game = data["stock"]
+    print("Success on both the drawings and the new photographic shapes")
+    print(
+        f"{'Treatment':24} {'Renders':>7} {'Short':>6} {'Fast':>6} {'Game':>6} {'Total':>6}"
+    )
+    for name, price in data["costs"].items():
+        a, b = (data[model]["totals"][name]["joint"] for model in forecast.LEARNERS)
+        print(
+            f"{name:24} {price['mean']:7.2f} {price['short']:6} {a:6} {b:6} {price['n']:6}"
+        )
+    print("The stopped top six minus each control, in percentage points")
+    for key, row in {**game["price_tests"], **game["ranking_tests"]}.items():
+        joint = row["joint"]
+        lo, hi = joint["interval_pp"]
+        ok = game["ordered_passes"].get(key, game["ranking_passes"])
+        print(
+            f"{key:16} {joint['wins']:3} wins {joint['losses']:3} losses "
+            f"{joint['difference_pp']:+6.2f} [{lo:+.2f}, {hi:+.2f}]   "
+            f"{'passed' if ok else 'no credit'}"
+        )
+    print("Game minus cheap prediction, with paired intervals")
+    for key, entry in data["predictions"].items():
+        for method, r in entry["models"].items():
+            d = r["game_minus_estimate"]
+            lo, hi = d["interval_pp"]
+            print(
+                f"{key:16} {method:10} {d['difference_pp']:+6.2f} [{lo:+.2f}, {hi:+.2f}] "
+                f"{'inside' if r['within_five_points'] else 'outside'} +/-5 points"
+            )
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--stream",
+        action="store_true",
+        help="Check stopping at 24 or more starts on drawings and photographs.",
+    )
     mode.add_argument(
         "--sampling",
         action="store_true",
@@ -226,6 +270,10 @@ def main(argv=None):
         help="ParticleGAN version used for the stored game fits.",
     )
     args = parser.parse_args(argv)
+    if args.stream:
+        if args.release == "0.20.0":
+            parser.error("the early collection panel used 0.20.1 exclusively")
+        return stream_prices()
     if args.sampling:
         if args.release:
             parser.error("the two screening comparisons use different releases")
