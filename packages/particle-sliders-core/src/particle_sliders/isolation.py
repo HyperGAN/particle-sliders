@@ -1122,6 +1122,18 @@ class PairedUpCalibrator:
                     rms_step *= damp_scale
                     max_op *= damp_scale
 
+            # A nonzero solve can round away in the native storage dtype.
+            # Never label an unchanged adapter as a corrected teacher.
+            if fallback is None and all(
+                torch.equal(orig + delta, orig)
+                for orig, delta in zip(self._originals, deltas, strict=True)
+            ):
+                fallback = "identity"
+                deltas = [torch.zeros_like(orig) for orig in self._originals]
+                damp_scale = rms_step = max_op = 0.0
+                if validation:
+                    val_orth_ratio = val_gain_ratio = 1.0
+
             self._deltas = tuple(deltas)
             self._report = CalibrationReport(
                 objective=self.config.objective,

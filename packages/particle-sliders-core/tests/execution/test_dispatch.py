@@ -375,6 +375,29 @@ def test_session_device_override_is_effective(tmp_path):
     with pytest.raises(ValueError,match='effective session'):validate_resolved(r)
 
 
+def test_export_policy_dispatched_separately_from_format_and_training_identity(product, tmp_path):
+    from particle_sliders.execution.local import command_for
+    config = dict(backend='fixture', cohort='cpu', options={'steps': 2})
+    implicit = resolve_request(config, base=tmp_path)
+    assert 'export_policy' not in implicit['output']
+    for policy in ('raw', 'paired-up-v2'):
+        explicit = resolve_request(config, base=tmp_path, export_policy=policy)
+        assert explicit['resolved']['semantic_sha256'] == implicit['resolved']['semantic_sha256']
+        command, _, _ = command_for(explicit, 'config', 'output')
+        assert command[command.index('--export-policy') + 1] == policy
+        assert command[command.index('--selection') + 1] == 'raw'
+        assert command[command.index('--export-format') + 1] == 'v1'
+    with pytest.raises(ValueError, match='unsupported export policy'):
+        resolve_request(config, base=tmp_path, export_policy='v2')
+    with pytest.raises(ValueError, match='native profile owns export_policy'):
+        request_for(product, tmp_path, export_policy='raw')
+    spec = deepcopy(product[1])
+    spec['capabilities']['export_policy'] = True
+    native = resolve_request({'steps': 5}, base=tmp_path, profile=spec, export_policy='raw')
+    command, _, _ = command_for(native, 'config', 'output')
+    assert command[command.index('--export-policy') + 1] == 'raw'
+
+
 def test_native_selection_must_be_confirmed_by_worker(product,tmp_path):
     spec=deepcopy(product[1]);spec['capabilities']['selection']=True
     worker=tmp_path/'worker.py'

@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 
 from .request import REQUEST_SCHEMA, read_json, resolve_request
+from .session_worker import EXPORT_POLICIES
 
 
 def should_dispatch(argv):
@@ -80,6 +81,8 @@ def main(argv=None):
         reporting.add_argument('--no-reporting', action='store_true', help='disable configured reporting for this run')
         command.add_argument('--selection', choices=('raw',))
         command.add_argument('--export-format', choices=('v1', 'v2', 'both'))
+        command.add_argument('--export-policy', choices=EXPORT_POLICIES,
+                             help='delivery weights after training, independent of packet format')
         command.add_argument('--stop-after', type=int)
         command.add_argument('--check', action='store_true', help='run product validation without training')
     merge = commands.add_parser('merge', help="combine signed native sliders into one adapter")
@@ -145,7 +148,9 @@ def main(argv=None):
             request = resolve_request(read_json(config_path), base=config_path.parent,
                 profile=args.profile, runner=args.runner, output=args.out, resume=args.resume,
                 checkpoint_every=args.checkpoint_every, device=args.device, selection=args.selection,
-                export_format=args.export_format, stop_after=args.stop_after, runtime_python=args.runtime_python, reporting=reporting, no_reporting=args.no_reporting, default_reporting=default_reporting)
+                export_format=args.export_format, export_policy=args.export_policy, stop_after=args.stop_after,
+                runtime_python=args.runtime_python, reporting=reporting, no_reporting=args.no_reporting,
+                default_reporting=default_reporting)
             if args.operation == 'plan':
                 result = request
             elif args.check:
