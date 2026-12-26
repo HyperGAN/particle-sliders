@@ -1,11 +1,12 @@
 """Train from immutable fields with the product's stock ParticleGAN implementation."""
+from contextlib import nullcontext
 import os
 from importlib.metadata import version
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import torch
 
-from . import digest, file_digest, read_json, write_json
+from . import digest, file_digest, read_json, weight_export, write_json
 from .image_run import pin
 from .image_targets import TrainingRows, save_tensors
 
@@ -37,6 +38,7 @@ def verify_finished(done, path, manifest, fingerprint):
     saved = read_json(done)
     if saved["manifest"] != fingerprint or saved["raw"] != pin(path):
         raise ValueError("frozen adapter changed")
+    weight_export.verify(path, saved.get("export_v2"), policy=manifest.get("export_policy"))
     if "sidecars" in saved:
         hashes = {suffix: file_digest(path.with_suffix(suffix)) for suffix in (".engine.json", ".scoped.json")}
         if hashes != saved["sidecars"]:
@@ -141,6 +143,9 @@ def train(run, shards, reader, *, formulation=_HOST_DEFAULT):
                     preset=DEFAULT_PRESET, particlegan=version("particlegan"), updates=UPDATES, horizon=HORIZON,
                     seed=SEED, batch_size=2, ema_decay=None)
     manifest_path = root/"manifest.json"
+    policy = weight_export.fit_policy(manifest_path)
+    if policy:
+        manifest["export_policy"] = policy
     capable = getattr(host, "training_formulation", None)
     if manifest_path.exists():
         saved_formulation = read_json(manifest_path).get("formulation")
@@ -203,7 +208,9 @@ def train(run, shards, reader, *, formulation=_HOST_DEFAULT):
                 if not snapshot.exists():
                     os.link(ckpt,snapshot)
                 write_json(root/"progress.json",record)
-                check_checkpoint(run, reader, step, fingerprint)
+                # Screen the final candidate inside its export context below.
+                if step < UPDATES or not policy:
+                    check_checkpoint(run, reader, step, fingerprint)
                 print(f"training {step}/{UPDATES}",flush=True)
         if initial:
             game.load_state_dict(initial["game"])
@@ -225,14 +232,27 @@ def train(run, shards, reader, *, formulation=_HOST_DEFAULT):
         normalization = dict(profile=profile, ema_decay=None)
         if formulation:
             normalization.update(formulation=formulation, geometry=manifest["geometry"])
-        raw = export_raw(adapter, raw_path, model_identity=host.runtime.identity,
-                         normalization=normalization,
-                         manifest_hash=fingerprint, step=UPDATES)
+        context = nullcontext()
+        if policy:
+            from particle_sliders.export_v2 import export_weights
+
+            # All positions on both trajectories belong to the same teacher.
+            context = export_weights(game, policy=policy, adapter=adapter,
+                                     groups=lambda i, row: i // rows.count)
+        with context as proof:
+            if policy:
+                check_checkpoint(run, reader, UPDATES, fingerprint)
+            raw = export_raw(adapter, raw_path, model_identity=host.runtime.identity,
+                             normalization=normalization,
+                             manifest_hash=fingerprint, step=UPDATES)
+        finished = dict(manifest=fingerprint, raw=raw)
+        if policy:
+            finished["export_v2"] = weight_export.bind(raw_path, proof)
         hashes = {}
         for suffix, contents in export_sidecars(manifest, raw["sha256"], report).items():
             path = raw_path.with_suffix(suffix)
             write_json(path, contents)
             hashes[suffix] = file_digest(path)
-        write_json(done, dict(manifest=fingerprint, raw=raw, sidecars=hashes))
+        write_json(done, dict(finished, sidecars=hashes))
     rows.load.cache_clear()
     return raw

@@ -24,6 +24,7 @@ from particle_sliders.calibration import effective_dose, read_calibration
 from particle_sliders.engine import ConditionalParticleGAN, DEFAULT_PRESET, PG_VERSION
 from particlegan import init as pg_init
 
+from . import digest, weight_export
 from .text_backend import TextRecipe, text_backend
 from .text_device import check_resources
 from .text_replies import LEGACY_REPLY_TOKENS as DEFAULT_REPLY_TOKENS
@@ -540,6 +541,16 @@ class TeacherProbe:
         )
 
 
+def _teacher_group(index, prepared):
+    """All offsets of one matched token history must stay in one fold."""
+    row = prepared.row
+    history = 0 if row.latent is None else row.latent.shape[-1]
+    prefix = row.neutral.shape[-1] - history
+    if prefix <= 0:
+        raise ValueError("Missing neutral prefix in frozen text teacher")
+    return digest(row.neutral[..., :prefix].tolist())
+
+
 def fit(
     host,
     rows,
@@ -556,6 +567,8 @@ def fit(
     formulation=PROFILE,
 ):
     """Fit with stock ParticleGAN, batch two and product training rates."""
+    from particle_sliders.export_v2 import EXPORT_V2, export_weights
+
     if formulation not in (None, *PROFILES):
         raise ValueError("Unknown text training formulation")
     installed = require_formulation(fresh=formulation is not None)
@@ -634,7 +647,7 @@ def fit(
     ):
         raise RuntimeError("Expected the stock ParticleGAN formulation and live weights")
 
-    def save_raw(path):
+    def save_raw(path, proof):
         meta = dict(
             format=PROFILE_FORMATS.get(formulation, FORMAT),
             identity=host.identity,
@@ -656,6 +669,8 @@ def fit(
             )}
             meta.update(formulation=formulation, geometry=geometry(formulation), initialization=initialization,
                         engine=provenance)
+        if proof is not None:
+            meta.update(export_policy=EXPORT_V2)
         temp = path.with_suffix(".partial")
         save_file(
             {k: v.detach().cpu().contiguous() for k, v in adapter.state_dict().items()},
@@ -663,6 +678,8 @@ def fit(
             metadata={"text_vibe": json.dumps(meta)},
         )
         temp.replace(path)
+        if proof is not None:
+            weight_export.bind(path, proof)
         return meta
 
     with ExitStack() as stack:
@@ -688,6 +705,11 @@ def fit(
                 row.update(seconds=seconds, steps_per_second=1 / seconds)
             checkpoint_due = step % max(1, steps // 4) == 0 or step == steps
             with ExitStack() as inference:
+                # Fit on the original matched histories with gradient checkpointing
+                # still enabled. Only the final endpoint enters strength selection.
+                proof = None
+                if step == steps:
+                    proof = inference.enter_context(export_weights(game, groups=_teacher_group))
                 if step == 1 or step % 16 == 0 or checkpoint_due:
                     for block in host.tower.layers:
                         inference.callback(setattr, block, "training", block.training)
@@ -697,7 +719,7 @@ def fit(
                 progress(step, steps)
                 if checkpoint_due:
                     checkpoint = path if step == steps else path.with_name(f"raw-{step}.safetensors")
-                    meta = save_raw(checkpoint)
+                    meta = save_raw(checkpoint, proof)
                     if check_output is not None:
                         check_output(step)
     if game.completed_steps != steps:
