@@ -1597,3 +1597,47 @@ present. Apply the clean control to all three styles, silver included,
 when assessing the general median. Keep the original shared palette
 signal criterion on the two tints and report the all-style check on
 that plan separately.
+
+## Which part of the ten-retry plan helps at a fixed price?
+
+**Separate matched diagnostic.** The preceding 1,680 forecasts have
+been frozen. Training on those requests has not started. The fast
+test favors putting spare attempts on the weakest valid edits. The
+primary game comparison changes both price and target construction.
+It cannot tell us whether using the median helps at the intermediate
+price or whether a random order would do equally well.
+
+Keep the 160 new requests and 80 coarse repeats. Cross the two
+placements of the optional retries (random, weakest valid first)
+with the two training targets (observed, median). Every cell in
+this two-by-two comparison pays the same cost **on each draw**.
+Use the exact randomization of the earlier fast experiment,
+including its seed. Both start from the same minimum collection.
+Neither sees a candidate before paying for it. Keep the agreement
+rank, framing bonus, 16 scenes, 128 steps and paired training seeds.
+Raw and median targets for one placement use the identical ordered
+teacher list. Reuse the already planned ten-retry median fits.
+Archive all four ordered selection digests, costs and raw fast
+forecasts before running the 720 additional attempts. Report these
+separately. No additional independent requests or parameter choices.
+
+On the 160 targeted draws, measure the cost of **removing each part
+from the chosen recipe**. First replace median with direct training
+at the chosen placement. Then replace the chosen placement with
+random order at the median target. A positive value means the chosen
+recipe was better at raw 1×. Use the original per-request bootstrap.
+For the two removals show 97.5% two-sided intervals (1.25th and
+98.75th percentiles), along with the ordinary 95% intervals. Credit
+a component on this experiment only if its adjusted lower bound is
+positive and both clean and wrong-effect checks pass. Keep the five
+point improvement and five point worst-cell limit for labeling a
+gain large. Do not use this check to revise any earlier threshold.
+
+Show the other two edges and the difference of the placement effects
+with and without the median as descriptive results. Neither pair of
+edges can be added without specifying which route was taken. Repeat
+the table with the fast fit on these exact teachers and the second
+reading on the 80-request subset. Check the sign and the existing
+five-point tolerance of the paired fast prediction errors. Assign
+zero to incomplete fits and keep their actual costs. These analyses
+share outcomes with the main comparison.
