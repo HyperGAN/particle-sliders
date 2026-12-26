@@ -7,6 +7,7 @@ No private images or neural image model are needed.
 
 import argparse
 import csv
+from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 
@@ -188,7 +189,20 @@ def render(gray, features, weight, alpha):
     return neutral + alpha * (features @ weight)
 
 
-def experiment(effect, seed, plans, *, show=None, compare=None):
+@dataclass(frozen=True)
+class Draw:
+    calibration: np.ndarray
+    test: np.ndarray
+    first: int
+    indices: np.ndarray
+    gram: np.ndarray
+    coef: np.ndarray
+    pool: Pool
+    checks: np.ndarray
+    order: np.ndarray
+
+
+def prepare(effect, seed):
     rng = np.random.default_rng(seed)
 
     examples = {}
@@ -201,14 +215,22 @@ def experiment(effect, seed, plans, *, show=None, compare=None):
     cal, test = panel(1, 6), panel(2, 16)
     frame = rng.integers(4, size=CAP)
     # Draw without replacement within a request. Other fits resample this bank.
-    gram, zones = bank(0, frame, rng.choice(96, CAP, replace=False))
+    indices = rng.choice(96, CAP, replace=False)
+    gram, zones = bank(0, frame, indices)
     coef, measured, checks = proposals(rng, effect, zones)
     p = Pool(frame, *measured)
     order = rng.random((CAP, 3)).argsort(1)
+    return Draw(cal, test, examples[2], indices, gram, coef, p, checks, order)
+
+
+def experiment(effect, seed, plans, *, show=None, compare=None):
+    draw = prepare(effect, seed)
+    cal, test, gram, coef = draw.calibration, draw.test, draw.gram, draw.coef
+    p, checks, order = draw.pool, draw.checks, draw.order
     goal = filters(effect)[0]
     clean = fit(gram[:COUNT], np.broadcast_to(goal, (COUNT, *goal.shape)))
     if show is not None:
-        gray, x = drawing(2, 0, examples[2])
+        gray, x = drawing(2, 0, draw.first)
         show["off"] = render(gray, x, clean, 0)
         show["goal"] = render(gray, x, goal, 1.0)
     result = {"clean": score(cal, test, clean, goal)}

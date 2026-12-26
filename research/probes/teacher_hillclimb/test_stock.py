@@ -65,3 +65,22 @@ def test_invalid_pairs_fail_before_training():
     x[0, 0] = np.nan
     with pytest.raises(ValueError, match="finite"):
         fit(x, y, seed=1)
+
+
+def test_field_game_consumes_full_rgb_geometry():
+    from . import field, pixels
+    from .field_study import maps, training
+
+    draw = pixels.prepare("cyanotype", 933)
+    x, y = maps(draw, *training(draw, "cyanotype", None))
+    assert x.shape == (16, 4096, 13)
+    assert y.shape == (16, 4096, 3)
+    t = field.image(torch.tensor(y))
+    assert t.shape == (16, 3, 64, 64)
+    np.testing.assert_array_equal(t.permute(0, 2, 3, 1).reshape(16, 4096, 3).numpy(), y)
+    before = torch.random.get_rng_state()
+    w = field.fit(x, y, seed=933, steps=3)
+    assert torch.equal(before, torch.random.get_rng_state())
+    assert w.shape == (13, 3) and np.isfinite(w).all() and np.any(w)
+    with pytest.raises(ValueError, match="complete"):
+        field.fit(x[:15], y[:15], seed=933)
