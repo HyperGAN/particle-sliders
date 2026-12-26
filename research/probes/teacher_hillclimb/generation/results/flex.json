@@ -1,0 +1,410 @@
+{
+  "requests": 1280,
+  "trace": [
+    {
+      "eligible": true,
+      "passing": 80517,
+      "raw": 1253,
+      "rule": null,
+      "spent": 122880,
+      "worst_loss": 0
+    },
+    {
+      "eligible": false,
+      "passing": 79217,
+      "raw": 1226,
+      "rule": {
+        "clear": 0.5,
+        "discount": 0.0,
+        "partial": 0.75
+      },
+      "spent": 102644,
+      "worst_loss": 7
+    },
+    {
+      "eligible": false,
+      "passing": 79180,
+      "raw": 1225,
+      "rule": {
+        "clear": 0.5,
+        "discount": 0.01,
+        "partial": 0.75
+      },
+      "spent": 102281,
+      "worst_loss": 7
+    },
+    {
+      "eligible": false,
+      "passing": 79153,
+      "raw": 1224,
+      "rule": {
+        "clear": 0.5,
+        "discount": 0.03,
+        "partial": 0.75
+      },
+      "spent": 102139,
+      "worst_loss": 7
+    },
+    {
+      "eligible": false,
+      "passing": 79567,
+      "raw": 1233,
+      "rule": {
+        "clear": 0.5,
+        "discount": 0.0,
+        "partial": 0.8
+      },
+      "spent": 103946,
+      "worst_loss": 6
+    },
+    {
+      "eligible": false,
+      "passing": 79531,
+      "raw": 1232,
+      "rule": {
+        "clear": 0.5,
+        "discount": 0.01,
+        "partial": 0.8
+      },
+      "spent": 103226,
+      "worst_loss": 7
+    },
+    {
+      "eligible": false,
+      "passing": 79436,
+      "raw": 1229,
+      "rule": {
+        "clear": 0.5,
+        "discount": 0.03,
+        "partial": 0.8
+      },
+      "spent": 102886,
+      "worst_loss": 7
+    },
+    {
+      "eligible": false,
+      "passing": 79598,
+      "raw": 1234,
+      "rule": {
+        "clear": 0.8,
+        "discount": 0.0,
+        "partial": 0.8
+      },
+      "spent": 105278,
+      "worst_loss": 5
+    },
+    {
+      "eligible": false,
+      "passing": 79562,
+      "raw": 1233,
+      "rule": {
+        "clear": 0.8,
+        "discount": 0.01,
+        "partial": 0.8
+      },
+      "spent": 104095,
+      "worst_loss": 6
+    },
+    {
+      "eligible": false,
+      "passing": 79521,
+      "raw": 1232,
+      "rule": {
+        "clear": 0.8,
+        "discount": 0.03,
+        "partial": 0.8
+      },
+      "spent": 103578,
+      "worst_loss": 6
+    },
+    {
+      "eligible": false,
+      "passing": 79765,
+      "raw": 1240,
+      "rule": {
+        "clear": 0.5,
+        "discount": 0.0,
+        "partial": 0.85
+      },
+      "spent": 105876,
+      "worst_loss": 6
+    },
+    {
+      "eligible": false,
+      "passing": 79716,
+      "raw": 1239,
+      "rule": {
+        "clear": 0.5,
+        "discount": 0.01,
+        "partial": 0.85
+      },
+      "spent": 104708,
+      "worst_loss": 6
+    },
+    {
+      "eligible": false,
+      "passing": 79715,
+      "raw": 1239,
+      "rule": {
+        "clear": 0.5,
+        "discount": 0.03,
+        "partial": 0.85
+      },
+      "spent": 104029,
+      "worst_loss": 7
+    },
+    {
+      "eligible": false,
+      "passing": 79802,
+      "raw": 1240,
+      "rule": {
+        "clear": 0.8,
+        "discount": 0.0,
+        "partial": 0.85
+      },
+      "spent": 107208,
+      "worst_loss": 6
+    },
+    {
+      "eligible": false,
+      "passing": 79799,
+      "raw": 1240,
+      "rule": {
+        "clear": 0.8,
+        "discount": 0.01,
+        "partial": 0.85
+      },
+      "spent": 105577,
+      "worst_loss": 6
+    },
+    {
+      "eligible": false,
+      "passing": 79759,
+      "raw": 1239,
+      "rule": {
+        "clear": 0.8,
+        "discount": 0.03,
+        "partial": 0.85
+      },
+      "spent": 104721,
+      "worst_loss": 7
+    },
+    {
+      "eligible": false,
+      "passing": 80122,
+      "raw": 1243,
+      "rule": {
+        "clear": 0.5,
+        "discount": 0.0,
+        "partial": 0.9
+      },
+      "spent": 108274,
+      "worst_loss": 4
+    },
+    {
+      "eligible": false,
+      "passing": 80054,
+      "raw": 1242,
+      "rule": {
+        "clear": 0.5,
+        "discount": 0.01,
+        "partial": 0.9
+      },
+      "spent": 106774,
+      "worst_loss": 4
+    },
+    {
+      "eligible": false,
+      "passing": 80015,
+      "raw": 1241,
+      "rule": {
+        "clear": 0.5,
+        "discount": 0.03,
+        "partial": 0.9
+      },
+      "spent": 105595,
+      "worst_loss": 5
+    },
+    {
+      "eligible": false,
+      "passing": 80200,
+      "raw": 1245,
+      "rule": {
+        "clear": 0.8,
+        "discount": 0.0,
+        "partial": 0.9
+      },
+      "spent": 109606,
+      "worst_loss": 3
+    },
+    {
+      "eligible": false,
+      "passing": 80132,
+      "raw": 1244,
+      "rule": {
+        "clear": 0.8,
+        "discount": 0.01,
+        "partial": 0.9
+      },
+      "spent": 107643,
+      "worst_loss": 3
+    },
+    {
+      "eligible": false,
+      "passing": 80029,
+      "raw": 1242,
+      "rule": {
+        "clear": 0.8,
+        "discount": 0.03,
+        "partial": 0.9
+      },
+      "spent": 106287,
+      "worst_loss": 4
+    },
+    {
+      "eligible": false,
+      "passing": 80177,
+      "raw": 1244,
+      "rule": {
+        "clear": 0.9,
+        "discount": 0.0,
+        "partial": 0.9
+      },
+      "spent": 113194,
+      "worst_loss": 3
+    },
+    {
+      "eligible": false,
+      "passing": 80109,
+      "raw": 1243,
+      "rule": {
+        "clear": 0.9,
+        "discount": 0.01,
+        "partial": 0.9
+      },
+      "spent": 110426,
+      "worst_loss": 3
+    },
+    {
+      "eligible": false,
+      "passing": 80070,
+      "raw": 1242,
+      "rule": {
+        "clear": 0.9,
+        "discount": 0.03,
+        "partial": 0.9
+      },
+      "spent": 108410,
+      "worst_loss": 4
+    },
+    {
+      "eligible": true,
+      "passing": 80277,
+      "raw": 1248,
+      "rule": {
+        "clear": 0.5,
+        "discount": 0.0,
+        "partial": 0.95
+      },
+      "spent": 110484,
+      "worst_loss": 2
+    },
+    {
+      "eligible": true,
+      "passing": 80276,
+      "raw": 1248,
+      "rule": {
+        "clear": 0.5,
+        "discount": 0.01,
+        "partial": 0.95
+      },
+      "spent": 108954,
+      "worst_loss": 2
+    },
+    {
+      "eligible": true,
+      "passing": 80216,
+      "raw": 1247,
+      "rule": {
+        "clear": 0.5,
+        "discount": 0.03,
+        "partial": 0.95
+      },
+      "spent": 107195,
+      "worst_loss": 2
+    },
+    {
+      "eligible": true,
+      "passing": 80355,
+      "raw": 1250,
+      "rule": {
+        "clear": 0.8,
+        "discount": 0.0,
+        "partial": 0.95
+      },
+      "spent": 111816,
+      "worst_loss": 1
+    },
+    {
+      "eligible": true,
+      "passing": 80354,
+      "raw": 1250,
+      "rule": {
+        "clear": 0.8,
+        "discount": 0.01,
+        "partial": 0.95
+      },
+      "spent": 109823,
+      "worst_loss": 1
+    },
+    {
+      "eligible": true,
+      "passing": 80230,
+      "raw": 1248,
+      "rule": {
+        "clear": 0.8,
+        "discount": 0.03,
+        "partial": 0.95
+      },
+      "spent": 107887,
+      "worst_loss": 2
+    },
+    {
+      "eligible": true,
+      "passing": 80366,
+      "raw": 1250,
+      "rule": {
+        "clear": 0.9,
+        "discount": 0.0,
+        "partial": 0.95
+      },
+      "spent": 115404,
+      "worst_loss": 1
+    },
+    {
+      "eligible": true,
+      "passing": 80365,
+      "raw": 1250,
+      "rule": {
+        "clear": 0.9,
+        "discount": 0.01,
+        "partial": 0.95
+      },
+      "spent": 112606,
+      "worst_loss": 1
+    },
+    {
+      "eligible": true,
+      "passing": 80305,
+      "raw": 1249,
+      "rule": {
+        "clear": 0.9,
+        "discount": 0.03,
+        "partial": 0.95
+      },
+      "spent": 110010,
+      "worst_loss": 2
+    }
+  ],
+  "winner": 27
+}

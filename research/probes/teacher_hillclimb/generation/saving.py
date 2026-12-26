@@ -27,6 +27,9 @@ class Rule:
     matched: float = 0.5
     on: float = 0.0
 
+    def omit(self, valid, review, matched, on):
+        return (review >= self.grade) & (matched >= self.matched) & (on >= self.on)
+
 
 GRID = [
     None,
@@ -57,11 +60,11 @@ def buy(table, order, rule, *, random_seed=None):
     skip = np.zeros(n, dtype=bool)
     if rule is not None:
         valid = table.valid[rows, first]
-        skip = (
-            valid
-            & (table.review[rows, first] >= rule.grade)
-            & (table.matched[rows, first] >= rule.matched)
-            & (table.on[rows, first] >= rule.on)
+        skip = valid & rule.omit(
+            valid,
+            table.review[rows, first],
+            table.matched[rows, first],
+            table.on[rows, first],
         )
         if random_seed is not None:
             rng = np.random.default_rng([random_seed, 852])
@@ -175,7 +178,7 @@ def compare(cost, delta):
     }
 
 
-def summarize(rows, *, arms=ARMS, expected=None):
+def summarize(rows, *, arms=ARMS, expected=None, matched_from=2):
     expected = tasks(False) if expected is None else expected
     require(
         [
@@ -211,7 +214,7 @@ def summarize(rows, *, arms=ARMS, expected=None):
             and np.isin(cal, [0, 1]).all()
             and (cost[:, :, 0] == 96).all()
             and (cost >= 64).all()
-            and (cost[:, :, 2:] == cost[:, :, 2:3]).all()
+            and (cost[:, :, matched_from:] == cost[:, :, -1:]).all()
             and (cost[:, :, :1] >= cost).all()
             and ("minimal" not in arms or (cost >= cost[:, :, 1:2]).all()),
             "invalid budget",

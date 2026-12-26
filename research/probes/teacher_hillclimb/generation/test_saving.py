@@ -158,3 +158,74 @@ def test_keep_all_when_every_scene_is_invalid_or_only_one_qualifies():
         pairs = saving.observations(t, sparse, paid, study.locked()[1])
         final = trim.pay(paid, pairs, order, agreement.ranks()[1], trim.Plan(20, None))
         assert final.sum() == 64 - k and len(pairs.pick(agreement.ranks()[1])) == k
+
+
+def test_fixed_cut_summary_and_ablation_preserve_budget():
+    import csv
+
+    from ..archive import read
+    from . import trim
+
+    with (s.DATA / "trim-test.csv").open() as f:
+        data = list(csv.DictReader(f))
+    assert trim.summarize(data) == read(s.DATA / "trim-test.json")
+    with pytest.raises(ValueError):
+        trim.summarize([*data[:-1], dict(data[-1], cost=87)])
+    with pytest.raises(ValueError):
+        trim.summarize(data[:-1])
+    for idx in range(0, len(data), saving.N * 10):
+        first = data[idx]
+        t = s.draw(first["effect"], first["condition"], int(first["seed"]), 48)
+        for j, reader in enumerate(saving.READERS):
+            actual = list(
+                trim.measures(
+                    t,
+                    reader,
+                    trim.strategies(),
+                    study.locked()[1],
+                    agreement.ranks()[1],
+                )
+            )
+            assert [list(map(str, row)) for row in actual] == [
+                [r[k] for k in saving.COLUMNS[4:]]
+                for r in data[idx + 5 * j : idx + 5 * j + 5]
+            ]
+
+
+def test_flex_only_uses_firsts():
+    from . import flex
+
+    t = s.draw("prismatic", "scarce", 32, 48)
+    m = saving.view(t, "targeted")
+    ordered = retry.schedule(32, t.seed)
+    first = np.zeros_like(m.valid)
+    first[np.arange(32), ordered[:, 0]] = True
+    changed = replace(
+        m,
+        valid=m.valid | ~first,
+        matched=np.where(first, m.matched, 0.0),
+        review=np.where(first, m.review, 1.0),
+    )
+    for rule in flex.GRID:
+        left = saving.buy(m, ordered, rule)
+        right = saving.buy(changed, ordered, rule)
+        np.testing.assert_array_equal(left, right)
+        full = saving.buy(m, ordered, None)
+        np.testing.assert_array_equal((left & m.valid).any(1), (full & m.valid).any(1))
+    rule = flex.Rule(0.90, 0.50, 0.01)
+    valid = np.arange(32) < 22
+    grades = np.array([0.0, 0.5, 1.0, 0.5] * 8)
+    matched = np.array([0.95, 0.90, 0.5, 0.85] * 8)
+    assert rule.omit(valid, grades, matched, None)[:4].tolist() == [
+        False,
+        True,
+        True,
+        False,
+    ]
+    valid[:] = True
+    assert rule.omit(valid, grades, matched, None)[:4].tolist() == [
+        False,
+        True,
+        True,
+        True,
+    ]

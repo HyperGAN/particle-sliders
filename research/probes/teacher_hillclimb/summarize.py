@@ -15,14 +15,14 @@ SAMPLES = 10000
 SCENES = 16 * N_GROUP
 
 
-def paired(delta):
+def paired(delta, *, quantiles=(0.025, 0.975)):
     """Independent requests within each family, fixed equal family weights."""
     rng = np.random.default_rng(20261226)
     draws = np.zeros(SAMPLES)
     for group in delta:
         take = rng.integers(len(group), size=(SAMPLES, len(group)))
         draws += group[take].mean(1) / len(delta)
-    lo, hi = np.quantile(draws, [0.025, 0.975])
+    lo, hi = np.quantile(draws, quantiles)
     return {
         "difference_pp": round(float(delta.mean() * 100), 3),
         "interval_pp": [round(float(x * 100), 3) for x in (lo, hi)],
