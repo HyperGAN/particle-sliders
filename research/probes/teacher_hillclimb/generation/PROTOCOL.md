@@ -2127,3 +2127,48 @@ has 192 fitted or missing rows including the cheap controls. The
 supplement has 64. Check the exact same ordered teacher choices for
 the full menu after skipping edits of rejected starts.
 
+
+## Can we tell when a partial audit is precise enough?
+
+The error measures for [the first sample](results/sample.json) need
+both fits on every request. In a new search we would like to decide
+when to stop using **only results already purchased**. Add this
+separate test before any of the 320 strength requests are trained.
+Use the 160 earlier requests for development and the 320 for a fresh
+check. Keep the full study and its decisions unchanged.
+
+**Sampling.** Start with the committed priority sample. Run both plans
+on the most uncertain three eighths of requests and a simple random
+one fifth of the rest. That costs half the paired fits. If necessary
+add a random quarter of the whole panel from the untested requests
+without replacement. For this second batch, permute those remaining
+indices in panel order with NumPy default_rng and seed 871000 for
+160 or 872000 for 320. Commit both schedules before training. At
+each look estimate the change with the same forecast correction,
+weighting the random stratum by five or five thirds respectively.
+Keep every failure. If both looks fall short, buy all remaining fits.
+
+**Confidence.** A paired outcome is a win, loss or tie. The contribution
+from the certainty stratum is known exactly. For each possible total of
+wins, losses and ties among the other five eighths, compute the
+probability of each sample count by sampling without replacement. Sum
+the probabilities no greater than that of the observed counts, including
+all ties. Keep the proposed population if this sum exceeds 1/40. Take
+the smallest and largest overall changes among retained populations.
+Use integer combination counts to compare probabilities.
+
+This gives at least 97.5% coverage at each of the two planned looks.
+The probability of missing the true panel average at either is at
+most 5% under the sampling design. The same bound holds if we stop
+early. Stop only if both ends of the interval are within **five
+percentage points** of the corrected estimate. The point estimate
+can be biased after stopping. The interval concerns the mean over
+the fixed requests. It cannot guarantee anything about new draws,
+individual conditions, fit integrity or the ordered cost claims.
+
+Count a useful early stop if it saves at least a quarter of the
+paired fits and the full average is inside the interval and within
+five points of the estimate. Verify against all paired outcomes.
+The extra fits for that verification, the initial forecasts and
+the historical training are outside the hypothetical savings.
+
