@@ -84,9 +84,7 @@ def priorities(pairs, order, initial, rank):
     )
     valid = np.flatnonzero(single & eligible)
     invalid = np.flatnonzero(single & ~eligible)
-    grade = rank.grade * pairs.checks - pairs.gaps @ np.array(
-        [rank.direction, rank.length]
-    )
+    grade = pairs.adjustment(rank)
     values = policy.scores(pairs.pool, rank.selector(), grade)[valid, 0]
     good = valid[np.argsort(values, kind="stable")]
     mid = len(good) // 2

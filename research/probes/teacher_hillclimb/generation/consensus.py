@@ -33,6 +33,11 @@ GRID = tuple(Rule(*row) for row in product(K, QUANTILES, MIX))
 
 def estimates(gram, cross, rules):
     """Calculate one common edit per rule from X'X and X'Y on 16 scenes."""
+    return scaled(gram, cross, rules)[0]
+
+
+def scaled(gram, cross, rules, *, direction=None):
+    """Control which rows supply the median. All 16 set the scale and units."""
     require(
         gram.ndim == cross.ndim == 3
         and gram.shape[0] == COUNT
@@ -44,8 +49,20 @@ def estimates(gram, cross, rules):
     )
     require(rules and all(r in GRID for r in rules), "unknown consensus rule")
     a = np.linalg.solve(gram + 0.001 * np.eye(gram.shape[1]), cross)
-    center = np.median(a, axis=0)
-    mad = np.median(np.abs(a - center), axis=0)
+    rows = a
+    if direction is not None:
+        ids = np.asarray(direction)
+        require(
+            ids.ndim == 1
+            and ids.dtype.kind in "iu"
+            and len(ids) > 0
+            and np.all((ids >= 0) & (ids < COUNT))
+            and len(np.unique(ids)) == len(ids),
+            "invalid direction rows",
+        )
+        rows = a[ids]
+    center = np.median(rows, axis=0)
+    mad = np.median(np.abs(rows - center), axis=0)
     # Above 2 even the smallest nonzero shrinkage (0.25) sets a tap to
     # zero. Cap the ratio before squaring so tiny centers remain finite
     # and the unshrunk rule never multiplies zero by infinity.
@@ -69,7 +86,7 @@ def estimates(gram, cross, rules):
     ratio = np.divide(desired, scale, out=np.ones_like(scale), where=scale > 0)
     result = w * ratio.clip(0.5, 1.5)[:, None, None]
     require(np.isfinite(result).all(), "nonfinite common filter")
-    return result
+    return result, ((ratio < 0.5) | (ratio > 1.5) | ((scale == 0) & (desired > 0)))
 
 
 def clean(x, differences, rule):

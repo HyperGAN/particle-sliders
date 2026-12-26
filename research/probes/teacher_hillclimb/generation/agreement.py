@@ -56,11 +56,13 @@ class Pairs:
     # Per valid cell, its distance to a leave-one-scene-out reference.
     gaps: np.ndarray
 
-    def pick(self, rank):
-        check = self.checks * rank.grade - self.gaps @ np.array(
+    def adjustment(self, rank):
+        return self.checks * rank.grade - self.gaps @ np.array(
             [rank.direction, rank.length]
         )
-        choices = choose(self.pool, rank.selector(), check)
+
+    def pick(self, rank):
+        choices = choose(self.pool, rank.selector(), self.adjustment(rank))
         ids = self.keys.ravel()[choices]
         require((ids >= 0).all(), "chose padding")
         return ids

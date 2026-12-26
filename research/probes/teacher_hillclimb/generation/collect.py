@@ -34,10 +34,13 @@ class Collection:
     chosen: tuple[tuple[int, int], ...]
     common: np.ndarray | None
     eligible: tuple[tuple[int, int], ...]
+    starts: int = 32
+    direction: tuple[tuple[int, int], ...] = ()
+    limited: bool = False
 
     @property
     def renders(self):
-        return 32 + len(self.bought)
+        return self.starts + len(self.bought)
 
     def readiness(self, reviews=None):
         """Count distinct scenes before fitting. No visual evidence is inferred.
@@ -142,6 +145,91 @@ def schedule(order, admitted, acquire, observe, *, plan, max_renders):
     return paid, ids
 
 
+def prompts(seed, actions):
+    if actions is None:
+        order = retry.schedule(32, seed)
+    else:
+        require(
+            isinstance(actions, tuple)
+            and len(actions) == 2
+            and all(type(k) is int and 0 <= k < menu.ACTIONS for k in actions)
+            and actions[0] != actions[1],
+            "need two distinct action IDs",
+        )
+        other = tuple(k for k in range(menu.ACTIONS) if k not in actions)
+        order = np.tile(actions + other, (32, 1))
+    return order
+
+
+class Purchases:
+    """Store only the neutral features and edit measurements already bought."""
+
+    def __init__(self, start, edit):
+        self.start, self.edit = start, edit
+        self.neutral, self.x, self.cross, self.bought = [], [], {}, []
+        shape = (32, menu.ACTIONS)
+        self.table = menu.Menu(
+            np.zeros(32, dtype=int),
+            np.zeros(32),
+            *(np.zeros(shape) for _ in range(3)),
+            np.zeros(shape, dtype=bool),
+            np.zeros(shape),
+        )
+
+    def open(self, i):
+        require(i == len(self.x), "buy starts in order")
+        item = self.start(i)
+        features = np.array(item.features, dtype=np.float64, copy=True)
+        require(
+            features.ndim == 2
+            and min(features.shape) > 0
+            and (not self.x or self.x[0].shape == features.shape)
+            and np.isfinite(features).all()
+            and isinstance(item.frame, (int, np.integer))
+            and 0 <= item.score <= 1
+            and item.grade in (-1, 0, 1, 2)
+            and isinstance(item.admitted, (bool, np.bool_)),
+            "invalid neutral",
+        )
+        self.neutral.append(item)
+        self.x.append(features)
+        self.table.frame[i] = item.frame
+        self.table.off[i] = item.score
+        return item.admitted and item.score <= 0.35
+
+    def acquire(self, i, k):
+        self.bought.append((i, k))
+        value = self.edit(i, k)
+        if value is None:
+            return False
+        raw = np.asarray(value.change)
+        require(raw.dtype.kind in "fi", "use signed RGB differences")
+        change = raw.astype(np.float64, copy=False)
+        require(
+            self.neutral[i].score <= 0.35
+            and self.neutral[i].score < value.score <= 1
+            and 0.5 <= value.quality <= 1
+            and 0.5 <= value.match <= 1
+            and change.shape == (len(self.x[i]), 3)
+            and np.isfinite(change).all(),
+            "invalid accepted edit",
+        )
+        table = self.table
+        table.on[i, k] = value.score
+        table.quality[i, k] = value.quality
+        table.matched[i, k] = value.match
+        table.review[i, k] = policy.evidence(self.neutral[i].grade, value.grade)
+        table.valid[i, k] = True
+        self.cross[i, k] = self.x[i].T @ change
+        return True
+
+    def gram(self):
+        return np.stack([a.T @ a for a in self.x])
+
+    def products(self):
+        return np.array([self.cross[key] for key in sorted(self.cross)])
+
+
 def run(
     start,
     edit,
@@ -173,82 +261,30 @@ def run(
     if upper_quartile:
         rule = replace(rule, quantile=0.75)
     require(rule.mix == 1, "need a wholly shared filter")
-    if actions is None:
-        order = retry.schedule(32, seed)
-    else:
-        require(
-            isinstance(actions, tuple)
-            and len(actions) == 2
-            and all(type(k) is int and 0 <= k < menu.ACTIONS for k in actions)
-            and actions[0] != actions[1],
-            "need two distinct action IDs",
-        )
-        other = tuple(k for k in range(menu.ACTIONS) if k not in actions)
-        order = np.tile(actions + other, (32, 1))
-    neutral, x = [], []
-    for i in range(32):
-        item = start(i)
-        features = np.array(item.features, dtype=np.float64, copy=True)
-        require(
-            features.ndim == 2
-            and min(features.shape) > 0
-            and (not x or x[0].shape == features.shape)
-            and np.isfinite(features).all()
-            and isinstance(item.frame, (int, np.integer))
-            and 0 <= item.score <= 1
-            and item.grade in (-1, 0, 1, 2)
-            and isinstance(item.admitted, (bool, np.bool_)),
-            "invalid neutral",
-        )
-        neutral.append(item)
-        x.append(features)
-    gram = np.stack([a.T @ a for a in x])
-    admitted = np.array([item.admitted and item.score <= 0.35 for item in neutral])
-    table = menu.Menu(
-        np.array([item.frame for item in neutral]),
-        np.array([item.score for item in neutral]),
-        *(np.zeros(order.shape) for _ in range(3)),
-        np.zeros(order.shape, dtype=bool),
-        np.zeros(order.shape),
-    )
-    cross, bought = {}, []
-
-    def acquire(i, k):
-        bought.append((i, k))
-        value = edit(i, k)
-        if value is None:
-            return False
-        raw = np.asarray(value.change)
-        require(raw.dtype.kind in "fi", "use signed RGB differences")
-        change = raw.astype(np.float64, copy=False)
-        require(
-            table.off[i] <= 0.35
-            and table.off[i] < value.score <= 1
-            and 0.5 <= value.quality <= 1
-            and 0.5 <= value.match <= 1
-            and change.shape == (len(x[i]), 3)
-            and np.isfinite(change).all(),
-            "invalid accepted edit",
-        )
-        table.on[i, k] = value.score
-        table.quality[i, k] = value.quality
-        table.matched[i, k] = value.match
-        table.review[i, k] = policy.evidence(neutral[i].grade, value.grade)
-        table.valid[i, k] = True
-        cross[i, k] = x[i].T @ change
-        return True
+    order = prompts(seed, actions)
+    inputs = Purchases(start, edit)
+    admitted = np.array([inputs.open(i) for i in range(32)], dtype=bool)
+    gram = inputs.gram()
 
     def observations(paid):
-        products = np.array([cross[key] for key in sorted(cross)])
-        return agreement.paid(table, paid, gram, products, scoring, admitted=admitted)
+        return agreement.paid(
+            inputs.table, paid, gram, inputs.products(), scoring, admitted=admitted
+        )
 
     _, ids = schedule(
-        order, admitted, acquire, observations, plan=plan, max_renders=max_renders
+        order,
+        admitted,
+        inputs.acquire,
+        observations,
+        plan=plan,
+        max_renders=max_renders,
     )
     chosen = tuple(divmod(int(key), menu.ACTIONS) for key in ids)
     common = None
     if len(chosen) == policy.COUNT:
         common = consensus.estimates(
-            gram[[i for i, _ in chosen]], np.stack([cross[k] for k in chosen]), [rule]
+            gram[[i for i, _ in chosen]],
+            np.stack([inputs.cross[k] for k in chosen]),
+            [rule],
         )[0]
-    return Collection(tuple(bought), chosen, common, tuple(cross))
+    return Collection(tuple(inputs.bought), chosen, common, tuple(inputs.cross))
