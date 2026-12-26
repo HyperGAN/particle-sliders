@@ -15,14 +15,16 @@ from ..summarize import paired
 from . import amplitude, forecast, geometry, release, simulate, stock, textures
 
 TAG = "texture"
+INITIAL = "unoptimized"
 ARMS = ("clean", "middle", "upper")
+CONTROL = ("clean", "upper")
 BANKS = ("drawings", "test", "heldout", "both")
 
 
-def panel(shard=None, *, source=simulate.DATA):
-    gram = textures.moments(textures.locked(source))
+def panel(shard=None, *, source=simulate.DATA, initial=False):
+    gram = textures.moments(textures.locked(source, initial=initial))
     for task, head, ids, coef in amplitude.panel(shard, source=source):
-        if head[3] in ARMS:
+        if head[3] in (CONTROL if initial else ARMS):
             require(
                 len(ids) == head[4] and (len(ids) < COUNT or (coef == coef[0]).all()),
                 "one shared target required",
@@ -41,7 +43,7 @@ def teaching(x, task, scenes, coef):
     return x, x @ coef
 
 
-def fit(out, source, shard):
+def fit(out, source, shard, *, initial=False):
     from .. import field
 
     require(
@@ -50,19 +52,21 @@ def fit(out, source, shard):
     stock.fit_trials(
         out,
         shard,
-        TAG,
-        panel(shard, source=source),
+        INITIAL if initial else TAG,
+        panel(shard, source=source, initial=initial),
         fit=partial(field.fit, release=release.VERSION),
-        prepare=partial(teaching, textures.locked(source)),
+        prepare=partial(teaching, textures.locked(source, initial=initial)),
     )
 
 
-def measure(data, learner, arm, fold):
+def measure(data, learner, arm, fold, *, limit=15):
+    j = geometry.LIMITS.index(limit)
+
     def value(k):
         row = data[*k, arm, learner]
         if fold == "both":
-            return min(row["drawings"][1], row["heldout"][1])
-        return row[fold][1]
+            return min(row["drawings"][j], row["heldout"][j])
+        return row[fold][j]
 
     return np.array([value(k) for k in amplitude.tasks()]).reshape(
         len(stock.CELLS), amplitude.N
@@ -93,12 +97,12 @@ def contrast(before, after):
     }
 
 
-def report(earlier, new, learner):
+def report(earlier, new, learner, arms=ARMS):
     result = {}
     for fold in BANKS:
         result[fold] = {
             a: contrast(*(measure(data, learner, a, fold) for data in (earlier, new)))
-            for a in ARMS
+            for a in arms
         }
     wrong = sum(
         int(v[k][-1])
@@ -124,6 +128,31 @@ def report(earlier, new, learner):
         }
     )
     return result
+
+
+def search_result(original, start, final, learner, primary):
+    """Separate the value of varying inputs from the 23 subsequent changes."""
+    comparisons = {}
+    for name, a, b in (("variety", original, start), ("search", start, final)):
+        result = report(a, b, learner, CONTROL)
+        result["stricter_joint"] = contrast(
+            *(measure(t, learner, "upper", "both", limit=10) for t in (a, b))
+        )
+        comparisons[name] = result
+    baseline, search = comparisons.values()
+    joint = search["both"]["upper"]
+    comparisons["credited"] = (
+        primary["joint_passes"]
+        and baseline["clean_passes"]
+        and not baseline["wrong"]
+        and search["clean_passes"]
+        and not search["wrong"]
+        and joint["difference_pp"] >= 2
+        and joint["interval_pp"][0] > 0
+        and joint["worst_cell_pp"] >= -5
+        and all(search[k]["upper"]["preserved"] for k in ("drawings", "heldout"))
+    )
+    return comparisons
 
 
 def illustrate(source):
@@ -181,23 +210,36 @@ def illustrate(source):
     return out
 
 
-def evaluate(out, source, parts):
+def evaluate(out, source, parts, *, initial=False):
     banks = geometry.banks(source)
+    tag = INITIAL if initial else TAG
+    trials = partial(panel, source=source, initial=initial)
     stock.replay(
         out,
         parts or source,
-        TAG,
-        panel(source=source),
+        tag,
+        trials(),
         shards=parts is not None,
         raw_wrong=True,
     )
     earlier = geometry.replay(
         source, amplitude.TAG, amplitude.panel(source=source), banks
     )
-    new = geometry.replay(out, TAG, panel(source=source), banks)
+    new = geometry.replay(out, tag, trials(), banks)
+    arms = CONTROL if initial else ARMS
     require(
-        set(new) == {k for k in earlier if k[3] in ARMS}, "unmatched texture replay"
+        set(new) == {k for k in earlier if k[3] in arms}, "unmatched texture replay"
     )
+    if initial:
+        final = geometry.replay(source, TAG, panel(source=source), banks)
+        primary = {k: report(earlier, final, k) for k in forecast.LEARNERS}
+        require(primary == archive.read(source / (TAG + ".json")), "changed primary")
+        result = {
+            k: search_result(earlier, new, final, k, primary[k])
+            for k in forecast.LEARNERS
+        }
+        study.dump(out / (tag + ".json"), result)
+        return
     result = {k: report(earlier, new, k) for k in forecast.LEARNERS}
     study.dump(out / (TAG + ".json"), result)
     illustrate(source).save(out / "texture-pairs.png")
@@ -209,12 +251,13 @@ if __name__ == "__main__":
     p.add_argument("out", type=Path)
     p.add_argument("--source", type=Path, default=simulate.DATA)
     p.add_argument("--parts", type=Path)
+    p.add_argument("--initial", action="store_true", help="Use the starting bank")
     p.add_argument("--shard", type=int, choices=range(stock.SHARDS))
     args = p.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     if args.stage == "fit":
         if args.shard is None:
             p.error("need --shard")
-        fit(args.out, args.source, args.shard)
+        fit(args.out, args.source, args.shard, initial=args.initial)
     else:
-        evaluate(args.out, args.source, args.parts)
+        evaluate(args.out, args.source, args.parts, initial=args.initial)

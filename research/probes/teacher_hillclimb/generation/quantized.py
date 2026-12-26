@@ -77,6 +77,7 @@ def audit(source, tag, trials):
             release.TAG,
             amplitude.TAG,
             texture_game.TAG,
+            texture_game.INITIAL,
         )
     )
     rows = votes.records(source / f"{tag}.csv", names)
@@ -132,6 +133,7 @@ def studies():
     yield release.TAG, release.panel()
     yield amplitude.TAG, amplitude.panel()
     yield texture_game.TAG, texture_game.panel()
+    yield texture_game.INITIAL, texture_game.panel(initial=True)
 
 
 if __name__ == "__main__":

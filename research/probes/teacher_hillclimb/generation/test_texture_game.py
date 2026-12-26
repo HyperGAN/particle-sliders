@@ -77,3 +77,46 @@ def test_rendered_neutral_tiles_are_the_training_inputs():
             values = bank[i, :, 1].reshape(64, 64)
             np.testing.assert_array_equal(patch[..., 0], np.rint(255 * values))
             np.testing.assert_array_equal(patch[..., 0], patch[..., 2])
+
+
+def test_initial_design_fixes_the_filter_and_changes_only_training_inputs():
+    initial = t.textures.locked(initial=True)
+    chosen = t.textures.locked()
+    assert t.textures.signature(t.textures.START) == t.textures.START_SHA
+    assert not np.array_equal(chosen, initial)
+    primary = (job for job in t.panel(0) if job[1][3] in t.CONTROL)
+    alternative = t.panel(0, initial=True)
+    for _ in range(2):
+        task, head, scenes, filter_ = next(primary)
+        other, receipt, slots, coef = next(alternative)
+        assert receipt == head
+        np.testing.assert_array_equal(task.test, other.test)
+        np.testing.assert_array_equal(scenes, slots)
+        np.testing.assert_array_equal(filter_, coef)
+        x, y = t.teaching(initial, other, slots, coef)
+        np.testing.assert_array_equal(y, x @ filter_)
+        with pytest.raises(ValueError, match="neutral bank"):
+            t.teaching(chosen, other, slots, coef)
+
+
+def test_improving_the_start_is_a_separate_decision():
+    start, final = {}, {}
+    for i, k in enumerate(t.amplitude.tasks()):
+        for arm in t.ARMS:
+            key = (*k, arm, "stock")
+            before = int(arm == "clean" or i % 32 >= 3)
+            if arm in t.CONTROL:
+                start[key] = {f: [0, before, 1, 0] for f in t.BANKS[:-1]}
+            final[key] = {f: [0, 1, 1, 0] for f in t.BANKS[:-1]}
+
+    def result(passed=True):
+        return t.search_result(start, start, final, "stock", {"joint_passes": passed})
+
+    assert result()["credited"]
+    assert not result(False)["credited"]
+    assert not result()["search"]["stricter_joint"]["gain"]
+    assert not t.search_result(final, final, final, "stock", {"joint_passes": True})[
+        "credited"
+    ]
+    start[*next(t.amplitude.tasks()), "clean", "stock"]["heldout"][-1] = 1
+    assert not result()["credited"]

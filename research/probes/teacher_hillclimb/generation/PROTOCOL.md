@@ -2519,4 +2519,3 @@ for both designs. The smaller two-point threshold here asks if
 the additional computation earns a measurable advantage once
 the varied fields are already available. It does not change
 the five-point threshold for the whole intervention.
-

@@ -15,6 +15,7 @@ DEV = "texture-development.json"
 LOCK = "texture-design.json"
 POOL = tuple(product((1, 2, 4, 8, 16), (0.1, 0.25, 0.5, 0.75, 0.9), range(5), range(3)))
 START = tuple(range(0, len(POOL), 24))
+START_SHA = "45cab4f38ccf0a4c0f17e6008c96305f313fc23a5844f2eded494d5e50cd97b3"
 EPS = 1e-8
 
 
@@ -116,7 +117,7 @@ def signature(ids):
     return archive.digest(gray.tobytes())
 
 
-def locked(source=simulate.DATA):
+def locked(source=simulate.DATA, *, initial=False):
     record = archive.read(source / LOCK)
     ids = record["trace"][-1]["ids"]
     require(
@@ -127,6 +128,12 @@ def locked(source=simulate.DATA):
         and archive.digest((source / DEV).read_bytes()) == record["development_sha256"],
         "different neutral design",
     )
+    if initial:
+        ids = record["trace"][0]["ids"]
+        require(
+            ids == list(START) and signature(ids) == START_SHA,
+            "different initial design",
+        )
     return np.stack([pixels.features(texture(i)) for i in ids])
 
 
