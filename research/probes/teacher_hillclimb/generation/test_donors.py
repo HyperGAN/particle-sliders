@@ -37,3 +37,44 @@ def test_counts_include_unavailable_sets_and_ties():
         assert r["better"] == (0 if selected in (0, 3) else 2)
         assert r["tied"] == 2
         assert r["counts"][0] == r["counts"][-1] == 2
+
+
+def test_selector_credit_is_separate_from_a_print_improvement():
+    from . import donor_check as dc
+
+    reference = {str(x): {"working": x == 1} for x in dc.readout.DOSES}
+    fits = {
+        "stock": {
+            k: {
+                "working": (
+                    3 if k == "exact" else 2 if k in ("approved", "all") else 0
+                ),
+                "other": 0,
+            }
+            for k in dc.INSPECT
+        }
+    }
+    seen = {
+        k: {
+            "working": k in ("approved", "exact"),
+            "useful": 64 if k in ("approved", "exact") else 0,
+        }
+        for k in dc.INSPECT
+    }
+    report = dc.decision(fits, seen, reference)
+    assert report["passes"] and not report["beats_all_positive"]
+    fits["stock"]["all"]["working"] = 1
+    assert dc.decision(fits, seen, reference)["beats_all_positive"]
+    seen["identity"]["useful"] = 9
+    assert not dc.decision(fits, seen, reference)["passes"]
+    seen["identity"]["useful"] = 0
+    fits["stock"]["shared"]["working"] = 2
+    assert not dc.decision(fits, seen, reference)["passes"]
+
+
+def test_all_subsets_count_and_no_archive_positions_change():
+    index, good, w = d.alternatives(d.simulate.DATA)
+    assert good.shape == (8008,) and good[index]
+    selected = {c.target: a for c, a in d.design(d.simulate.DATA)}["approved"]
+    np.testing.assert_array_equal(w[good[:index].sum()], selected)
+    assert w.shape == (good.sum(), 4, 3)

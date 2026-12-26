@@ -55,14 +55,17 @@ def pairs(x, selected):
 def measure(out, source, root):
     plan, load = moonprint.private(root, source)
     rows = moonprint.table(source)
+    images = (load(v, pos) for v, pos in plan["test"])
+    record(out / MEASURE, source, rows, filters(rows), images, links(source))
+
+
+def record(path, source, rows, chosen, inputs, files):
     goals = standards.standards(source)
-    chosen = filters(rows)
     full = exports(rows, goals)
     digests = []
 
     def images():
-        for i, (v, pos) in enumerate(plan["test"]):
-            x = load(v, pos)
+        for i, x in enumerate(inputs):
             require(
                 all(color.edit(x, w, 0.0) is x for _, w in full.values()), "OFF changed"
             )
@@ -71,10 +74,10 @@ def measure(out, source, root):
             )
             yield i, x
 
-    manifest = {"files": links(source), "off_bitwise": True, "pixels": digests}
+    manifest = {"files": files, "off_bitwise": True, "pixels": digests}
     panel, values = standards.measure_rows(images(), manifest, goals, full)
     study.dump(
-        out / MEASURE,
+        path,
         {
             "panel": panel,
             "moments": values,
@@ -84,17 +87,20 @@ def measure(out, source, root):
 
 
 def checked(source):
-    rows = moonprint.table(source)
+    return verify(source, moonprint.table(source), MEASURE, INSPECT, links(source))
+
+
+def verify(source, rows, name, inspect, files):
     goals = standards.standards(source)
-    data = archive.read(source / MEASURE)
+    data = archive.read(source / name)
     panel, values = data["panel"], data["moments"]
     record = panel["source"]
     full = exports(rows, goals)
     require(
-        record["files"] == links(source)
+        record["files"] == files
         and record["off_bitwise"] is True
         and len(record["pixels"]) == 64
-        and all(set(x) == set(INSPECT) for x in record["pixels"])
+        and all(set(x) == set(inspect) for x in record["pixels"])
         and values.keys() == full.keys()
         and not np.any(values["cyan-0.0"])
         and data["receipt"] == readout.receipt(full, goals, values, panel),
@@ -104,12 +110,12 @@ def checked(source):
     return rows, goals, panel, gram, values
 
 
-def assign(panel):
+def assign(panel, inspect=INSPECT):
     """Merge identical pairs only for the same neutral."""
     assignment = {}
     for i, digests in enumerate(panel["source"]["pixels"]):
         seen = {}
-        for j, name in enumerate(INSPECT):
+        for j, name in enumerate(inspect):
             digest = digests[name]
             require(
                 len(digest) == 64 and len(bytes.fromhex(digest)) == 32,
@@ -121,11 +127,15 @@ def assign(panel):
 
 def displays(source, root):
     rows, _, panel, _, _ = checked(source)
-    assignment = assign(panel)
-    chosen = filters(rows)
     plan, load = moonprint.private(root, source)
-    for i, (v, pos) in enumerate(plan["test"]):
-        for j, (name, images) in enumerate(pairs(load(v, pos), chosen)):
+    inputs = (load(v, pos) for v, pos in plan["test"])
+    yield from checked_pairs(inputs, panel, filters(rows))
+
+
+def checked_pairs(inputs, panel, chosen):
+    assignment = assign(panel, chosen)
+    for i, x in zip(SCENES, inputs, strict=True):
+        for j, (name, images) in enumerate(pairs(x, chosen)):
             require(
                 output_votes.identity(*images) == panel["source"]["pixels"][i][name],
                 "different Moonprint display",
@@ -151,13 +161,17 @@ def visual(source, panel):
         receipt(source, source) == archive.read(source / LINK),
         "different inspection or votes",
     )
-    assignment = assign(panel)
+    return summarize(panel, source / VOTES, INSPECT, "mean")
+
+
+def summarize(panel, path, inspect, proposal):
+    assignment = assign(panel, inspect)
     union = set(assignment.values())
-    held = votes.readings(source / VOTES, union)
+    held = votes.readings(path, union)
     metrics = ("visible", "match", "intact", "useful", "unknown")
     passed = {}
     scores = {}
-    for name in INSPECT:
+    for name in inspect:
         labels = [held[assignment[i, name]] for i in SCENES]
         flags = {
             k: np.array([sum(row[k] for row in item.values()) >= 2 for item in labels])
@@ -169,10 +183,8 @@ def visual(source, panel):
             **{k: int(values.sum()) for k, values in flags.items()},
         }
     for name, flags in passed.items():
-        scores[name].update(
-            mean_wins=int((passed["mean"] & ~flags).sum()),
-            mean_losses=int((flags & ~passed["mean"]).sum()),
-        )
+        scores[name][proposal + "_wins"] = int((passed[proposal] & ~flags).sum())
+        scores[name][proposal + "_losses"] = int((flags & ~passed[proposal]).sum())
     return {"distinct_pairs": len(union), "counts": scores}
 
 
@@ -206,8 +218,7 @@ def decision(numeric, seen, checks):
     }
 
 
-def evaluate(source):
-    rows, goals, panel, gram, values = checked(source)
+def numerical(rows, goals, panel, gram, values):
     controls = {
         str(a): standards.visible(panel, "cyan", values[f"cyan-{a}"])
         for a in readout.DOSES
@@ -223,7 +234,13 @@ def evaluate(source):
         arm["working"] += int(result["working"])
         arm["other"] += int(bool(result["wrong"]))
         arm["passing"] += result["passing"]
-    seen = visual(source, panel)
+    return by_arm, controls
+
+
+def evaluate(source):
+    data = checked(source)
+    by_arm, controls = numerical(*data)
+    seen = visual(source, data[2])
     return {
         "controls": controls,
         "fits": by_arm,

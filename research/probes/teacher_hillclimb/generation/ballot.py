@@ -35,6 +35,8 @@ KINDS = (
     "iris-reader",
     "iris-votes",
     "moonprint-votes",
+    "donors-anima-votes",
+    "donors-heldout-votes",
 )
 FORM = ("id", "off", "on", "match", "intact", "reason")
 ROLES = ("off", "on")
@@ -50,6 +52,11 @@ def design_for(kind):
 
 def material(source, cache, kind):
     """Only the coordinator receives the identities and exact private render cache."""
+    if kind.startswith("donors-"):
+        from . import donor_check
+
+        yield from donor_check.displays(source, cache, kind.split("-")[1])
+        return
     if kind == "moonprint-votes":
         from . import moonprint_readout
 
@@ -149,7 +156,12 @@ def run(source, cache, private, kind, out=None):
     readers = ("d",) if kind.endswith("-reader") else votes.READERS
     images = dict(material(source, cache, kind))
     rows = []
-    styles = {"ink": ("ink",), "iris": portrait.PANELS, "moonprint": ("cyan",)}
+    styles = {
+        "ink": ("ink",),
+        "iris": portrait.PANELS,
+        "moonprint": ("cyan",),
+        "donors": ("cyan",),
+    }
     for style in styles.get(kind.split("-")[0], design_for(kind).styles):
         keys = [q for q in images if q[1] == style]
         for reader in readers:
@@ -182,6 +194,12 @@ def run(source, cache, private, kind, out=None):
             from . import moonprint_readout
 
             moonprint_readout.seal(source, out)
+        if kind.startswith("donors-"):
+            from . import donor_check
+
+            donor_check.study.dump(
+                out / (kind + ".json"), donor_check.receipt(source, out, kind)
+            )
 
 
 if __name__ == "__main__":

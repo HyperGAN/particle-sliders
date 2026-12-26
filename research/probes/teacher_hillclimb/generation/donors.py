@@ -70,7 +70,9 @@ def plan(source):
     data = archive.read(source / SOURCE)
     rows = data["bands"]
     require(
-        all(data[k] == original[k] for k in ("sources", "training"))
+        archive.digest((source / SOURCE).read_bytes())
+        == "4693e425f20014c7f03ba058646c65240399839c45629944347851685be7353f"
+        and all(data[k] == original[k] for k in ("sources", "training"))
         and len(rows) == COUNT,
         "different collection",
     )
