@@ -1264,3 +1264,59 @@ a twofold speedup for practical interest. Never substitute this
 surrogate into the full-cost trials. Avoid extrapolation to
 nonlinear critics, denoising or native Anima training.
 
+
+## Can we supply an effect that scarcely appeared in the original menu?
+
+In the all-option Anima audit, even a perfect selector with access to
+every recorded alternative could find only three useful iris scenes
+out of sixteen. The 174 attempted positives accumulated 171 individual
+readings with at least one unknown. If the relevant part of the image
+is too small to inspect, change **what is framed** before collecting
+a teacher. This is a new, separate test on SD-Turbo with no Anima
+prompts. Do not compare across models as if these were paired requests.
+
+Use two independent panels of 24 adult portrait descriptions. For
+each description and its seed, compare a head-and-shoulders portrait
+with an extreme close-up of one open eye. Hold the subject details,
+photo cues, light, noise, three positive wordings, 384 px resolution
+and all renderer settings fixed. Each framing gets its own neutral
+and three positives. Use the same one-step model, 96 renders per
+framing per panel and **384 renders in total**. Each framing requires
+one set of descriptions, no extra retries. Publish the exact prompt
+generator and seed range before rendering. Neither framing can see
+the other's results. Do not tune or discard failed examples.
+
+Use the existing definition. A clear effect requires unmistakable
+colored glass panes with dark leading **inside the anatomical iris**.
+Ordinary sparkling eyes, glasses, external lenses, frames or straps
+alone count as absent. Mark partial for a plausible stained-glass
+pattern inside the iris missing distinct pane boundaries. Mark
+unreadable when the eye cannot be judged. Require the same subject
+and shot, similar pose, viewpoint and layout, and an intact positive.
+In a single eye, check the same visible eye, gaze and lid shape and
+the surrounding features. Full-face identity cannot be established
+from a crop. Report the difference in scoreability separately.
+
+Each panel has one selector and three separate evaluators. Give each
+a shuffled mix of its 144 pairs without method, scene, prompts,
+render scores, decisions or other judgments. Framing itself is
+visible. Lock the choices made by the [ink rule](ink.py) before
+opening any evaluation. It needs a readable increase, match and
+integrity. Prefer clear positives, then larger increases, then
+stored order. Use at most one per description and leave short
+collections short. A useful pair requires two complete votes as
+in the print study. Count unknowns as misses. Report eligible,
+selected, useful, unknown, matched and intact counts, the maximum
+distinct useful scenes capped at 16 per panel, and scene gains and
+losses with any useful option. Count performance by positive wording
+to identify possible distractions without choosing a winner.
+
+The primary comparison is useful teachers out of **32 slots** per
+framing. Require at least four extra useful teachers overall, no
+decline on either panel and improvement on both in distinct scenes
+with a useful option before proposing an expanded framing trial.
+Report whether 16 training examples are available separately. Even
+a successful result would concern acquisition only. A close-up
+teacher could fail to transfer to ordinary portraits. Never use
+these images in the print experiment or as training data.
+
