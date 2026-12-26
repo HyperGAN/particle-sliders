@@ -1,0 +1,590 @@
+{
+  "eligible": {
+    "cyanotype": {
+      "arms": {
+        "case": {
+          "b": 1,
+          "both": 1,
+          "c": 1,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "free": {
+          "b": 1,
+          "both": 1,
+          "c": 1,
+          "changed": 1,
+          "gained": 0,
+          "lost": 0
+        },
+        "original": {
+          "b": 1,
+          "both": 1,
+          "c": 1,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "review": {
+          "b": 1,
+          "both": 1,
+          "c": 1,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "review_only": {
+          "b": 1,
+          "both": 1,
+          "c": 1,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "strength": {
+          "b": 1,
+          "both": 1,
+          "c": 1,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "ceiling": 1,
+      "disagree": 0,
+      "distinct": 16,
+      "eligible_successes": 1,
+      "options": 20
+    },
+    "gravity": {
+      "arms": {
+        "case": {
+          "b": 8,
+          "both": 8,
+          "c": 12,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "free": {
+          "b": 7,
+          "both": 7,
+          "c": 11,
+          "changed": 1,
+          "gained": 0,
+          "lost": 1
+        },
+        "original": {
+          "b": 8,
+          "both": 8,
+          "c": 12,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "review": {
+          "b": 8,
+          "both": 8,
+          "c": 11,
+          "changed": 2,
+          "gained": 1,
+          "lost": 1
+        },
+        "review_only": {
+          "b": 9,
+          "both": 9,
+          "c": 12,
+          "changed": 1,
+          "gained": 1,
+          "lost": 0
+        },
+        "strength": {
+          "b": 8,
+          "both": 8,
+          "c": 12,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "ceiling": 10,
+      "disagree": 4,
+      "distinct": 16,
+      "eligible_successes": 11,
+      "options": 23
+    },
+    "iris": {
+      "arms": {
+        "case": {
+          "b": 3,
+          "both": 3,
+          "c": 3,
+          "changed": 3,
+          "gained": 1,
+          "lost": 0
+        },
+        "free": {
+          "b": 4,
+          "both": 4,
+          "c": 4,
+          "changed": 5,
+          "gained": 2,
+          "lost": 0
+        },
+        "original": {
+          "b": 2,
+          "both": 2,
+          "c": 2,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "review": {
+          "b": 4,
+          "both": 4,
+          "c": 4,
+          "changed": 5,
+          "gained": 2,
+          "lost": 0
+        },
+        "review_only": {
+          "b": 4,
+          "both": 4,
+          "c": 4,
+          "changed": 4,
+          "gained": 2,
+          "lost": 0
+        },
+        "strength": {
+          "b": 2,
+          "both": 2,
+          "c": 2,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "ceiling": 4,
+      "disagree": 0,
+      "distinct": 16,
+      "eligible_successes": 4,
+      "options": 26
+    },
+    "prismatic": {
+      "arms": {
+        "case": {
+          "b": 4,
+          "both": 2,
+          "c": 2,
+          "changed": 2,
+          "gained": 0,
+          "lost": 1
+        },
+        "free": {
+          "b": 4,
+          "both": 2,
+          "c": 2,
+          "changed": 2,
+          "gained": 0,
+          "lost": 1
+        },
+        "original": {
+          "b": 4,
+          "both": 3,
+          "c": 3,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "review": {
+          "b": 4,
+          "both": 2,
+          "c": 2,
+          "changed": 2,
+          "gained": 0,
+          "lost": 1
+        },
+        "review_only": {
+          "b": 4,
+          "both": 2,
+          "c": 2,
+          "changed": 2,
+          "gained": 0,
+          "lost": 1
+        },
+        "strength": {
+          "b": 4,
+          "both": 3,
+          "c": 3,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "ceiling": 3,
+      "disagree": 2,
+      "distinct": 16,
+      "eligible_successes": 4,
+      "options": 20
+    },
+    "sunlight": {
+      "arms": {
+        "case": {
+          "b": 10,
+          "both": 10,
+          "c": 11,
+          "changed": 3,
+          "gained": 2,
+          "lost": 3
+        },
+        "free": {
+          "b": 10,
+          "both": 10,
+          "c": 11,
+          "changed": 3,
+          "gained": 2,
+          "lost": 3
+        },
+        "original": {
+          "b": 11,
+          "both": 11,
+          "c": 11,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "review": {
+          "b": 10,
+          "both": 10,
+          "c": 11,
+          "changed": 3,
+          "gained": 2,
+          "lost": 3
+        },
+        "review_only": {
+          "b": 10,
+          "both": 10,
+          "c": 11,
+          "changed": 3,
+          "gained": 2,
+          "lost": 3
+        },
+        "strength": {
+          "b": 11,
+          "both": 11,
+          "c": 11,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "ceiling": 11,
+      "disagree": 2,
+      "distinct": 16,
+      "eligible_successes": 14,
+      "options": 21
+    }
+  },
+  "grade_agreement": 328,
+  "grade_counts": {
+    "b": {
+      "-1": 21,
+      "0": 199,
+      "1": 104,
+      "2": 53
+    },
+    "c": {
+      "0": 218,
+      "1": 104,
+      "2": 55
+    }
+  },
+  "valid": {
+    "cyanotype": {
+      "arms": {
+        "case": {
+          "b": 1,
+          "both": 1,
+          "c": 1,
+          "changed": 3,
+          "gained": 0,
+          "lost": 0
+        },
+        "free": {
+          "b": 1,
+          "both": 1,
+          "c": 1,
+          "changed": 5,
+          "gained": 0,
+          "lost": 0
+        },
+        "original": {
+          "b": 1,
+          "both": 1,
+          "c": 1,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "review": {
+          "b": 1,
+          "both": 1,
+          "c": 1,
+          "changed": 5,
+          "gained": 0,
+          "lost": 0
+        },
+        "review_only": {
+          "b": 1,
+          "both": 1,
+          "c": 1,
+          "changed": 5,
+          "gained": 0,
+          "lost": 0
+        },
+        "strength": {
+          "b": 1,
+          "both": 1,
+          "c": 1,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "ceiling": 1,
+      "disagree": 0,
+      "distinct": 25,
+      "eligible_successes": 1,
+      "options": 35
+    },
+    "gravity": {
+      "arms": {
+        "case": {
+          "b": 8,
+          "both": 8,
+          "c": 12,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "free": {
+          "b": 8,
+          "both": 8,
+          "c": 12,
+          "changed": 2,
+          "gained": 1,
+          "lost": 1
+        },
+        "original": {
+          "b": 8,
+          "both": 8,
+          "c": 12,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "review": {
+          "b": 9,
+          "both": 9,
+          "c": 12,
+          "changed": 3,
+          "gained": 2,
+          "lost": 1
+        },
+        "review_only": {
+          "b": 8,
+          "both": 8,
+          "c": 12,
+          "changed": 2,
+          "gained": 1,
+          "lost": 1
+        },
+        "strength": {
+          "b": 8,
+          "both": 8,
+          "c": 12,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "ceiling": 11,
+      "disagree": 6,
+      "distinct": 20,
+      "eligible_successes": 12,
+      "options": 32
+    },
+    "iris": {
+      "arms": {
+        "case": {
+          "b": 3,
+          "both": 3,
+          "c": 3,
+          "changed": 4,
+          "gained": 1,
+          "lost": 0
+        },
+        "free": {
+          "b": 4,
+          "both": 4,
+          "c": 4,
+          "changed": 7,
+          "gained": 2,
+          "lost": 0
+        },
+        "original": {
+          "b": 2,
+          "both": 2,
+          "c": 2,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "review": {
+          "b": 4,
+          "both": 4,
+          "c": 4,
+          "changed": 8,
+          "gained": 2,
+          "lost": 0
+        },
+        "review_only": {
+          "b": 4,
+          "both": 4,
+          "c": 4,
+          "changed": 7,
+          "gained": 2,
+          "lost": 0
+        },
+        "strength": {
+          "b": 2,
+          "both": 2,
+          "c": 2,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "ceiling": 4,
+      "disagree": 0,
+      "distinct": 31,
+      "eligible_successes": 5,
+      "options": 58
+    },
+    "prismatic": {
+      "arms": {
+        "case": {
+          "b": 4,
+          "both": 2,
+          "c": 2,
+          "changed": 3,
+          "gained": 0,
+          "lost": 1
+        },
+        "free": {
+          "b": 4,
+          "both": 2,
+          "c": 2,
+          "changed": 4,
+          "gained": 0,
+          "lost": 1
+        },
+        "original": {
+          "b": 4,
+          "both": 3,
+          "c": 3,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "review": {
+          "b": 4,
+          "both": 2,
+          "c": 2,
+          "changed": 4,
+          "gained": 0,
+          "lost": 1
+        },
+        "review_only": {
+          "b": 4,
+          "both": 2,
+          "c": 2,
+          "changed": 3,
+          "gained": 0,
+          "lost": 1
+        },
+        "strength": {
+          "b": 4,
+          "both": 3,
+          "c": 3,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "ceiling": 3,
+      "disagree": 2,
+      "distinct": 19,
+      "eligible_successes": 4,
+      "options": 26
+    },
+    "sunlight": {
+      "arms": {
+        "case": {
+          "b": 9,
+          "both": 9,
+          "c": 10,
+          "changed": 5,
+          "gained": 2,
+          "lost": 4
+        },
+        "free": {
+          "b": 8,
+          "both": 7,
+          "c": 8,
+          "changed": 5,
+          "gained": 1,
+          "lost": 5
+        },
+        "original": {
+          "b": 11,
+          "both": 11,
+          "c": 11,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "review": {
+          "b": 10,
+          "both": 8,
+          "c": 9,
+          "changed": 7,
+          "gained": 2,
+          "lost": 5
+        },
+        "review_only": {
+          "b": 13,
+          "both": 12,
+          "c": 13,
+          "changed": 7,
+          "gained": 4,
+          "lost": 3
+        },
+        "strength": {
+          "b": 11,
+          "both": 11,
+          "c": 11,
+          "changed": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "ceiling": 16,
+      "disagree": 8,
+      "distinct": 46,
+      "eligible_successes": 24,
+      "options": 85
+    }
+  }
+}
