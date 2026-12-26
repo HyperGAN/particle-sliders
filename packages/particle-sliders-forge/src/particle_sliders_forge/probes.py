@@ -382,7 +382,7 @@ def run_stage_a_probe(
         "provenance": {
             "core_sha": "0" * 40,
             "particlegan": {
-                "version": "0.20.0",
+                "version": "0.20.1",
                 "preset": "unified_v22",
                 "sources_sha256": format_sha256(sha256_canonical({"probe_id": probe_id, "code_sha": code_sha})),
             },

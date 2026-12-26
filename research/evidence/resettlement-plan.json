@@ -1,8 +1,8 @@
 {
   "current_particlegan": {
     "preset": "unified_v22",
-    "sources_sha256": "sha256:44ffe805c6a7b5d06c4613bfc8c124b3dba47bb4574e5268e2c5a770d78b14d4",
-    "version": "0.20.0"
+    "sources_sha256": "sha256:ff5d32d2b453a3f8f743f27f5e05051a62c99f3d9eeaba62f5b417b91048ebd0",
+    "version": "0.20.1"
   },
   "fresh_count": 0,
   "fresh_readout_ids": [],
@@ -24,7 +24,7 @@
       },
       "readout_id": "rd_identity_pres_pg018_l4_settle",
       "reasons": [
-        "particlegan_version '0.18.0' != '0.20.0'",
+        "particlegan_version '0.18.0' != '0.20.1'",
         "particlegan_preset 'unified_v20' != 'unified_v22'",
         "particlegan_sources_sha256 mismatch"
       ],
@@ -54,7 +54,7 @@
       },
       "readout_id": "rd_identity_pres_pg019_l4_settle",
       "reasons": [
-        "particlegan_version '0.19.0' != '0.20.0'",
+        "particlegan_version '0.19.0' != '0.20.1'",
         "particlegan_preset 'unified_v21' != 'unified_v22'",
         "particlegan_sources_sha256 mismatch"
       ],
@@ -84,7 +84,7 @@
       },
       "readout_id": "rd_joint2_pg017_historical",
       "reasons": [
-        "particlegan_version '0.17.0' != '0.20.0'",
+        "particlegan_version '0.17.0' != '0.20.1'",
         "particlegan_preset 'unified_v17' != 'unified_v22'",
         "particlegan_sources_sha256 mismatch"
       ],
@@ -114,7 +114,7 @@
       },
       "readout_id": "rd_joint2_pg018_baseline",
       "reasons": [
-        "particlegan_version '0.18.0' != '0.20.0'",
+        "particlegan_version '0.18.0' != '0.20.1'",
         "particlegan_preset 'unified_v20' != 'unified_v22'",
         "particlegan_sources_sha256 mismatch"
       ],
@@ -144,7 +144,7 @@
       },
       "readout_id": "rd_merge_iter000_toy_e9296105",
       "reasons": [
-        "particlegan_version '0.19.0' != '0.20.0'",
+        "particlegan_version '0.19.0' != '0.20.1'",
         "particlegan_preset 'unified_v21' != 'unified_v22'",
         "particlegan_sources_sha256 mismatch"
       ],
@@ -174,7 +174,7 @@
       },
       "readout_id": "rd_merge_iter210_anima_real_b5bedebc",
       "reasons": [
-        "particlegan_version '0.19.0' != '0.20.0'",
+        "particlegan_version '0.19.0' != '0.20.1'",
         "particlegan_preset 'unified_v21' != 'unified_v22'",
         "particlegan_sources_sha256 mismatch"
       ],
@@ -204,7 +204,7 @@
       },
       "readout_id": "rd_merge_iter211_anima_real_d74de720",
       "reasons": [
-        "particlegan_version '0.19.0' != '0.20.0'",
+        "particlegan_version '0.19.0' != '0.20.1'",
         "particlegan_preset 'unified_v21' != 'unified_v22'",
         "particlegan_sources_sha256 mismatch"
       ],
@@ -234,7 +234,7 @@
       },
       "readout_id": "rd_merge_iter211_toy_3a329466",
       "reasons": [
-        "particlegan_version '0.19.0' != '0.20.0'",
+        "particlegan_version '0.19.0' != '0.20.1'",
         "particlegan_preset 'unified_v21' != 'unified_v22'",
         "particlegan_sources_sha256 mismatch"
       ],
@@ -264,7 +264,7 @@
       },
       "readout_id": "rd_merge_iter212_anima_real_475a57b4",
       "reasons": [
-        "particlegan_version '0.19.0' != '0.20.0'",
+        "particlegan_version '0.19.0' != '0.20.1'",
         "particlegan_preset 'unified_v21' != 'unified_v22'",
         "particlegan_sources_sha256 mismatch"
       ],
@@ -294,7 +294,7 @@
       },
       "readout_id": "rd_merge_iter212_toy_f215866c",
       "reasons": [
-        "particlegan_version '0.19.0' != '0.20.0'",
+        "particlegan_version '0.19.0' != '0.20.1'",
         "particlegan_preset 'unified_v21' != 'unified_v22'",
         "particlegan_sources_sha256 mismatch"
       ],
@@ -324,7 +324,7 @@
       },
       "readout_id": "rd_merge_iter213_anima_real_7c74fa3c",
       "reasons": [
-        "particlegan_version '0.19.0' != '0.20.0'",
+        "particlegan_version '0.19.0' != '0.20.1'",
         "particlegan_preset 'unified_v21' != 'unified_v22'",
         "particlegan_sources_sha256 mismatch"
       ],
@@ -354,7 +354,7 @@
       },
       "readout_id": "rd_merge_iter214_anima_real_f2485b14",
       "reasons": [
-        "particlegan_version '0.19.0' != '0.20.0'",
+        "particlegan_version '0.19.0' != '0.20.1'",
         "particlegan_preset 'unified_v21' != 'unified_v22'",
         "particlegan_sources_sha256 mismatch"
       ],
@@ -384,7 +384,7 @@
       },
       "readout_id": "rd_merge_iter214_toy_b2ce98f5",
       "reasons": [
-        "particlegan_version '0.19.0' != '0.20.0'",
+        "particlegan_version '0.19.0' != '0.20.1'",
         "particlegan_preset 'unified_v21' != 'unified_v22'",
         "particlegan_sources_sha256 mismatch"
       ],
@@ -414,7 +414,7 @@
       },
       "readout_id": "rd_merge_iter215_anima_real_e1797f3d",
       "reasons": [
-        "particlegan_version '0.19.0' != '0.20.0'",
+        "particlegan_version '0.19.0' != '0.20.1'",
         "particlegan_preset 'unified_v21' != 'unified_v22'",
         "particlegan_sources_sha256 mismatch"
       ],
@@ -444,7 +444,7 @@
       },
       "readout_id": "rd_merge_iter215_toy_efb36278",
       "reasons": [
-        "particlegan_version '0.19.0' != '0.20.0'",
+        "particlegan_version '0.19.0' != '0.20.1'",
         "particlegan_preset 'unified_v21' != 'unified_v22'",
         "particlegan_sources_sha256 mismatch"
       ],
@@ -474,7 +474,7 @@
       },
       "readout_id": "rd_paired_lb_pg018_l4_settle",
       "reasons": [
-        "particlegan_version '0.18.0' != '0.20.0'",
+        "particlegan_version '0.18.0' != '0.20.1'",
         "particlegan_preset 'unified_v20' != 'unified_v22'",
         "particlegan_sources_sha256 mismatch"
       ],
@@ -504,7 +504,7 @@
       },
       "readout_id": "rd_paired_lb_pg019_l4_settle",
       "reasons": [
-        "particlegan_version '0.19.0' != '0.20.0'",
+        "particlegan_version '0.19.0' != '0.20.1'",
         "particlegan_preset 'unified_v21' != 'unified_v22'",
         "particlegan_sources_sha256 mismatch"
       ],

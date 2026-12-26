@@ -151,8 +151,8 @@ class Backend:
 
 
 def fixture(*, memory=False, critic=None, device="cpu", **options):
-    if version("particlegan") != "0.20.0":
-        pytest.skip("The joint2 profile uses ParticleGAN 0.20.0")
+    if version("particlegan") != "0.20.1":
+        pytest.skip("The joint2 profile uses ParticleGAN 0.20.1")
     devices = [torch.cuda.current_device()] if device == "cuda" else []
     with torch.random.fork_rng(devices=devices):
         torch.manual_seed(71)

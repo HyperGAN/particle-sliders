@@ -79,7 +79,7 @@ DEFAULT_DIFFUSERS_PIN = (
 )
 DEFAULT_HYPERGAN_PIN = (
     "hypergan[components] @ git+https://github.com/HyperGAN/HyperGAN.git"
-    "@8eba0e15a5c0865b8d8fdf603ef35edb8756f279"
+    "@c667a8eb5d4be43484be6c519d378f53c1d8f1ac"
 )
 EDITABLE_PACKAGES = (
     "packages/particle-slider-merging",
@@ -780,7 +780,7 @@ def build_bootstrap_script(
           git checkout {anima_sha_q}
         fi
 
-        # 3. Verify/install PyTorch + ParticleGAN 0.20.0 + HyperGAN 2.10.0 + particle-sliders + Anima deps
+        # 3. Verify/install PyTorch + ParticleGAN 0.20.1 + HyperGAN 2.10.1 + particle-sliders + Anima deps
         cd /content/particle-sliders
         if ! python3 -c "import re, torch; m = re.match(r'^(\\d+)\\.(\\d+)', torch.__version__); v = (int(m.group(1)), int(m.group(2))) if m else (0, 0); ok = (2, 13) <= v < (3, 0) {cuda_check}; print('[vm] preinstalled torch:', torch.__version__, 'cuda:', torch.cuda.is_available(), 'ok:', ok); raise SystemExit(0 if ok else 1)"; then
           echo "[vm] Upgrading torch to satisfy torch>=2.13,<3 via uv..."
@@ -795,7 +795,7 @@ def build_bootstrap_script(
         uv pip install --system --no-deps {diffusers_q}
         uv pip install --system --no-build-isolation --no-deps -e /content/anima-particle-sliders
 
-        python3 -c "import importlib.metadata, torch, particlegan, hypergan, particle_sliders, particle_sliders.raw_v20_game, diffusers, transformers, accelerate, scipy, lumen_studio, lumen_studio_scoped; pg_ver = importlib.metadata.version('particlegan'); hg_ver = importlib.metadata.version('hypergan'); assert pg_ver == '0.20.0', pg_ver; assert (not {str(bool(require_cuda))}) or torch.cuda.is_available(), 'CUDA unavailable after bootstrap'; print('[vm] verified imports:', torch.__version__, 'cuda:', torch.cuda.is_available(), 'pg:', pg_ver, 'hg:', hg_ver)"
+        python3 -c "import importlib.metadata, torch, particlegan, hypergan, particle_sliders, particle_sliders.raw_v20_game, diffusers, transformers, accelerate, scipy, lumen_studio, lumen_studio_scoped; pg_ver = importlib.metadata.version('particlegan'); hg_ver = importlib.metadata.version('hypergan'); assert pg_ver == '0.20.1', pg_ver; assert (not {str(bool(require_cuda))}) or torch.cuda.is_available(), 'CUDA unavailable after bootstrap'; print('[vm] verified imports:', torch.__version__, 'cuda:', torch.cuda.is_available(), 'pg:', pg_ver, 'hg:', hg_ver)"
         touch /content/anima_heartbeat
         echo "[vm] Bootstrap complete: particle-sliders=$(git -C /content/particle-sliders rev-parse --short HEAD) anima=$(git -C /content/anima-particle-sliders rev-parse --short HEAD)"
         """

@@ -69,6 +69,7 @@ def pack(tmp_path, name, pairs):
     ("0.18.1", None), ("0.18.1", CYCLE28_PROFILE), ("0.18.1", PROFILE),
     ("0.19.0", None), ("0.19.0", CYCLE28_PROFILE), ("0.19.0", PROFILE),
     ("0.19.1", None), ("0.19.1", CYCLE28_PROFILE), ("0.19.1", PROFILE),
+    ("0.20.0", None), ("0.20.0", CYCLE28_PROFILE), ("0.20.0", PROFILE),
     (PAIRED_PG_VERSION, PROFILE),
 ])
 def test_signed_token_schedules_and_nested_file_survive_source_removal(tmp_path, release, paired):
@@ -89,7 +90,7 @@ def test_signed_token_schedules_and_nested_file_survive_source_removal(tmp_path,
     assert meta["particlegan"] == release
     if paired:
         expected_preset = (
-            "unified_v22" if release == "0.20.0"
+            "unified_v22" if release in ("0.20.0", "0.20.1")
             else "unified_v21" if release in ("0.19.0", "0.19.1")
             else "unified_v20" if release in ("0.18.0", "0.18.1")
             else "unified_v17"

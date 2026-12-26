@@ -18,8 +18,8 @@ class ShapeBackend(Backend):
 
 @pytest.fixture(autouse=True)
 def released_profile():
-    if version('particlegan') != '0.20.0':
-        pytest.skip('Anima V2 uses the release 0.20.0 penalty')
+    if version('particlegan') != '0.20.1':
+        pytest.skip('Anima V2 uses the release 0.20.1 penalty')
     previous = torch.get_num_threads()
     try:
         torch.set_num_threads(1)

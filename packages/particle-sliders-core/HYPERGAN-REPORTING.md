@@ -1,7 +1,7 @@
 # HyperGAN develop reporting
 
 The optional reporter uses the actual observation implementation from HyperGAN
-develop commit `8eba0e15a5c0865b8d8fdf603ef35edb8756f279`. It verifies the full Python
+develop commit `c667a8eb5d4be43484be6c519d378f53c1d8f1ac`. It verifies the full Python
 source digest before importing `ObservationIO`, `Throughput`, the event reader,
 and the canonical summary writer. It runs separately with CUDA hidden and never
 imports Torch or the model. Training code, weights, checkpoints and native logs
@@ -16,8 +16,8 @@ Configure the host once with JSON at
   "kind": "hypergan-develop",
   "runtime_python": "/path/to/reporting-environment/bin/python",
   "runtime_path": "/path/to/pinned/parent-of-hypergan-package",
-  "runtime_commit": "8eba0e15a5c0865b8d8fdf603ef35edb8756f279",
-  "runtime_sha256": "40cdee5ed0a944944155a76adbab4e773577bd310611bc9ed8f7cd85f8e9472c"
+  "runtime_commit": "c667a8eb5d4be43484be6c519d378f53c1d8f1ac",
+  "runtime_sha256": "a0bd2dff40f3c403ed8bf98baf95cb6d0642533e4cda4155f221e1e222ebfb21"
 }
 ```
 
@@ -37,8 +37,8 @@ CUDA_VISIBLE_DEVICES='' /path/to/reporting-environment/bin/python \
   /path/to/particle_sliders/execution/reporting.py \
   --run /path/to/controller-output --follow \
   --runtime-path /path/to/pinned/parent-of-hypergan-package \
-  --runtime-commit 8eba0e15a5c0865b8d8fdf603ef35edb8756f279 \
-  --runtime-sha256 40cdee5ed0a944944155a76adbab4e773577bd310611bc9ed8f7cd85f8e9472c
+  --runtime-commit c667a8eb5d4be43484be6c519d378f53c1d8f1ac \
+  --runtime-sha256 a0bd2dff40f3c403ed8bf98baf95cb6d0642533e4cda4155f221e1e222ebfb21
 ```
 
 Add `--check` instead of `--follow` to validate the reporter without an existing

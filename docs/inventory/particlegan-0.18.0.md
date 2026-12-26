@@ -1,6 +1,6 @@
 # ParticleGAN 0.18.0 rollout archive
 
-For fresh paired fits, see the [ParticleGAN 0.20.0 installation and verification guide](particlegan-0.20.0.md). The original rollout used **ParticleGAN 0.18.0** and **`unified_v20`**. Keep the original environment for an existing training run.
+For fresh paired fits, see the [ParticleGAN 0.20.1 installation and verification guide](particlegan-0.20.1.md). The original rollout used **ParticleGAN 0.18.0** and **`unified_v20`**. Keep the original environment for an existing training run.
 
 [ParticleGAN release](https://github.com/HyperGAN/ParticleGAN/releases/tag/v0.18.0) · [PyPI wheel](https://pypi.org/project/particlegan/0.18.0/) · [Engine compatibility](../../packages/particle-sliders-core/COMPATIBILITY.md)
 

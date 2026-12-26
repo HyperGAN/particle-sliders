@@ -7,8 +7,8 @@ name = "slider-vector-example"
 version = "1.0.0"
 requires-python = ">=3.11"
 dependencies = [
-    "particle-sliders-core @ git+https://github.com/HyperGAN/particle-sliders.git@2ce2b835e326b48d1316dfcc4a9b628a7d84e82c#subdirectory=packages/particle-sliders-core",
-    "particlegan==0.20.0",
+    "particle-sliders-core @ git+https://github.com/HyperGAN/particle-sliders.git@34a7273c172cf4d6c3863c7e17137f876519c755#subdirectory=packages/particle-sliders-core",
+    "particlegan==0.20.1",
 ]
 
 [tool.setuptools]
