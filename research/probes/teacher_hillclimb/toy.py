@@ -89,7 +89,7 @@ def _grades(score):
     return np.digitize(score, [0.25, 0.78])
 
 
-def make(family, seed):
+def make(family, seed, *, full_stream=False):
     """Independent streams for training, clean controls, calibration and final scenes."""
     draws = np.random.SeedSequence(seed).spawn(5)
     rng = np.random.default_rng(draws[0])
@@ -148,7 +148,7 @@ def make(family, seed):
     structural = (rng.random(shape) > 0.05) & (rng.random((CAP, 1)) > 0.05)
     passed = structural & (off <= 0.5) & (quality >= 0.5)
     admitted, spent = sequential(np.where(passed, (on - off) * quality, -np.inf))
-    take = slice(0, spent)
+    take = slice(0, CAP if full_stream else spent)
     pool = Pool(
         frame[take],
         off[take, 0],
