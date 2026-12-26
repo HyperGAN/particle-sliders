@@ -1906,3 +1906,61 @@ strength before display. This is a screening test on known panels.
 Any positive claim needs new collections, controls including clean
 training and independent blind inspection of new outputs.
 
+## Can we change the strength of the target before training?
+
+The [74-render result](results/middle-game.json) identified 24 failed
+requests out of 160, including 22 outlines. Every failed scene on
+that plan exceeded the unwanted-change threshold. The median filter
+itself passed 159 requests before training. On the 22 missed outlines
+its average projection onto the intended change was about 0.86
+versus 0.99 for the other 58. For the 14 outline requests that
+the full median alone recovered, the mean projection rose from
+about 0.86 to 0.96. Orthogonal error of the teacher moved very little.
+These outcomes suggested the next experiment. The 160 requests
+now count as development for it.
+
+Freeze one change. Estimate the same median direction from the
+same 16 paid examples, then use the **75th percentile** of the 16
+response lengths in place of the 50th. Keep the same common bank
+of selected neutrals for computing lengths and the 0.5 to 1.5 limit
+on rescaling. Do not select the percentile by effect, read a
+reference, adjust the game or turn the finished slider up or down.
+Use `consensus.Rule(0, 0.75, 1)`. This rule was in the earlier cheap
+grid at the minimum price. The simple fast fit chose the median
+strength there.
+
+Use the [0.20.1 stack](release.py) on **320 new requests**, 32
+per task and proposal condition. Number cells and draw proposals
+as in [the 240](stock.py), with seeds 860000 + 1000i + j,
+0 ≤ i < 10 and 0 ≤ j < 32. Commit all choices and fast forecasts
+before any training on these seeds. Compare seven plans under the
+targeted check. They are exact, full direct, full median strength,
+full upper quartile, minimum upper quartile, ten retries with median
+strength and ten retries with upper quartile. Reuse the exact controls
+for the first eight per cell with the coarse check and repeat full
+direct, full median and both ten-retry plans on that subset. Charge
+for every purchased proposal and count every missing fit as a loss of
+the slot. The clean control makes no purchases. Keep the same paired
+training budget and the same test for a working slider at raw 1×.
+
+Use these tests in order on the 320 targeted trials with the released
+game. Stop credit at the first failure and report every contrast.
+
+1. **Better at equal price.** Ten retries with the upper quartile
+   must gain at least five points against ten with the median. The
+   95% paired interval must exclude zero.
+2. **Cheaper than full direct.** Mean cost must be at most 76.8 and
+   the lower end of the interval for the difference in working rates
+   against full direct must exceed −2 points.
+3. **Cheaper than full median.** Repeat the cost test against the
+   stronger observed result at full price on the earlier 160.
+
+At each step no condition may lose more than five percentage points,
+so losing two out of 32 in a cell disqualifies a claim. Require at
+least 31/32 clean passes per cell and no wrong effect at raw or
+calibrated strength. Use the original 10,000 paired within-cell
+resamples. Report the minimum and full upper quartile, both effects
+separately, the coarse subset and eight-bit display check as
+diagnostics. Include the full upper quartile as the comparator
+with equal target construction. No claim about a general advantage
+for stronger edits or the prints follows from these drawings.
