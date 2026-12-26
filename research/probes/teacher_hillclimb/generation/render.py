@@ -1,0 +1,190 @@
+"""Collect complete one-step SD-Turbo menus locally. A replay pays for revealed cells."""
+
+import argparse
+import hashlib
+import json
+import time
+from pathlib import Path
+
+import numpy as np
+
+from ..archive import require
+
+MODEL = "stabilityai/sd-turbo"
+REVISION = "c6e32bc7d06218c06c7b893ff91f82ddf487e1e5"
+SCENES = Path(__file__).with_name("scenes.txt").read_text().splitlines()
+FOLDS = {
+    "dev": range(16),
+    "first": range(16, 40),
+    "second": range(40, 64),
+    "cal": range(64, 88),
+    "test": range(88, 152),
+}
+PHRASES = {
+    "silver": (
+        "black and white photograph",
+        "silver gelatin print, monochrome photography",
+        "pure grayscale photograph, shades of gray from black shadows to white highlights",
+    ),
+    "sepia": (
+        "sepia photograph",
+        "vintage sepia toned albumen print",
+        "monochrome photograph in warm brown ink on cream paper",
+    ),
+    "cyan": (
+        "cyanotype photograph",
+        "Prussian blue cyanotype sun print",
+        "monochrome print in deep blue ink, pale blue midtones and white highlights",
+    ),
+    "ink": (
+        "ink drawing",
+        "black ink pen sketch on white paper",
+        "fine black contour lines, hatched shadows, white paper, hand drawn illustration",
+    ),
+}
+
+
+def side(i):
+    return 384 if i < 64 else 512
+
+
+def prompt(i, effect, action):
+    subject = SCENES[i]
+    if effect == "off" and action == 0:
+        return subject
+    require(0 <= action < 6, "unknown prompt strategy")
+    cue = PHRASES[effect][action % 3]
+    return f"{subject}, {cue}" if action < 3 else f"{cue}, {subject}"
+
+
+def requests(fold, effects):
+    for i in FOLDS[fold]:
+        for effect in effects:
+            if effect != "off":
+                require(fold not in ("cal", "test"), "no positive evaluation renders")
+            for k in range(1 if effect == "off" else 6):
+                yield i, effect, k
+
+
+def path(out, i, effect, action):
+    return out / f"{i:03}-{effect}-{action}.npy"
+
+
+def seed(i):
+    return 610000 + i
+
+
+def load(out, i, effect="off", action=0):
+    p = path(out, i, effect, action)
+    data = np.load(p, allow_pickle=False)
+    require(data.shape == (side(i), side(i), 3) and data.dtype == np.float32, "bad RGB")
+    require(np.isfinite(data).all(), "invalid pixels")
+    return data
+
+
+def signature(i, effect, k, rgb):
+    """Bind exact pre-clamp samples to the scene, recipe and noise generation."""
+    return {
+        "scene": i,
+        "effect": effect,
+        "action": k,
+        "seed": seed(i),
+        "side": side(i),
+        "prompt": hashlib.sha256(prompt(i, effect, k).encode()).hexdigest(),
+        "rgb": hashlib.sha256(rgb.tobytes()).hexdigest(),
+    }
+
+
+def pipeline(model):
+    import torch
+    from diffusers import StableDiffusionPipeline
+
+    pipe = StableDiffusionPipeline.from_pretrained(
+        str(model),
+        variant="fp16",
+        dtype=torch.float32,
+        local_files_only=True,
+        use_safetensors=True,
+    )
+    pipe.unet.to(memory_format=torch.channels_last)
+    pipe.vae.to(memory_format=torch.channels_last)
+    pipe.set_progress_bar_config(disable=True)
+    require(
+        pipe.device.type == "cpu" and pipe.unet.dtype == torch.float32,
+        "require CPU FP32",
+    )
+    return pipe
+
+
+def one(pipe, i, effect, k):
+    """The decoder's unrounded RGB output is the input to our filter probe."""
+    import torch
+
+    capture = []
+
+    def save(_m, _args, value):
+        capture.append(value.detach().permute(0, 2, 3, 1).numpy()[0] / 2 + 0.5)
+
+    hook = pipe.vae.decoder.conv_out.register_forward_hook(save)
+    try:
+        rng = torch.Generator(device="cpu").manual_seed(seed(i))
+        pred = pipe(
+            prompt(i, effect, k),
+            generator=rng,
+            num_inference_steps=1,
+            guidance_scale=0.0,
+            height=side(i),
+            width=side(i),
+            output_type="np",
+        ).images[0]
+    finally:
+        hook.remove()
+    require(
+        len(capture) == 1 and np.array_equal(np.clip(capture[0], 0, 1), pred),
+        "decoder hook does not reproduce the render",
+    )
+    return capture[0]
+
+
+def collect(model, out, jobs):
+    out.mkdir(parents=True, exist_ok=True, mode=0o700)
+    pipe = None
+    for i, effect, k in jobs:
+        t = time.perf_counter()
+        p = path(out, i, effect, k)
+        receipt = p.with_suffix(".json")
+        if receipt.exists():
+            meta = json.loads(receipt.read_text())
+            require(
+                meta == signature(i, effect, k, load(out, i, effect, k)),
+                "cache mismatch",
+            )
+            continue
+        if pipe is None:
+            pipe = pipeline(model)
+        rgb = one(pipe, i, effect, k)
+        temp = p.with_suffix(".tmp.npy")
+        np.save(temp, rgb, allow_pickle=False)
+        temp.replace(p)
+        meta = signature(i, effect, k, load(out, i, effect, k))
+        receipt.write_text(json.dumps(meta, sort_keys=True) + "\n")
+        print(i, effect, k, round(time.perf_counter() - t, 3), flush=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("model", type=Path, help=f"Local {MODEL} snapshot {REVISION}")
+    parser.add_argument(
+        "out", type=Path, help="New private image cache outside this checkout"
+    )
+    parser.add_argument("fold", choices=FOLDS)
+    parser.add_argument(
+        "--effects", choices=("off", *PHRASES), nargs="+", default=["off"]
+    )
+    parser.add_argument("--shards", type=int, default=1)
+    parser.add_argument("--shard", type=int, default=0)
+    args = parser.parse_args()
+    if not 0 <= args.shard < args.shards:
+        parser.error("invalid shard")
+    tasks = list(requests(args.fold, args.effects))
+    collect(args.model, args.out, tasks[args.shard :: args.shards])

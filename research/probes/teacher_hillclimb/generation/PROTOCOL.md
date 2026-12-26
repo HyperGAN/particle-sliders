@@ -42,3 +42,62 @@ The reference is two or more useful votes. Count gains and losses out of
 one observed request and an external diagnostic of the earlier rule.
 No tuning, sampling interval, native training or promotion follows from it.
 
+
+## A fresh complete menu from a frozen image model
+
+Instead of assigning a success probability to each prompt in the main
+generation test, render every alternative on a real one-step generator.
+This is a local [SD-Turbo](https://huggingface.co/stabilityai/sd-turbo)
+experiment with anonymous still life, wildlife, landscape and architecture
+or transport captions. It tests the collection decision on another model.
+It cannot predict a new Anima image. Do not publish the renders or weights.
+
+A 512 px teapot pilot (seed 85311) checked runtime, determinism and prompt
+sensitivity. Moving "black and white photograph" to the front or back
+changed the fruit in the shot. A cyanotype suffix made a faintly tinted
+image. The pilot is excluded. Use the saved [scene order](scenes.txt) and
+[six prompt variants](render.py) without pruning. For each request, write
+a short cue, a medium-specific cue and a visual description. Try each as
+a suffix (0, 1, 2) and a prefix (3, 4, 5). Same noise for all variants
+and their neutral. Use identical starting neutrals across the three print
+styles, with separate decisions for each style. Rejected attempts count.
+Use one denoising step, no classifier-free guidance, no conditioned
+negative, the original decoder and the original tokenization.
+
+| Zero-based scene rows | Use |
+| --- | --- |
+| 0–15 | Development of prompts, rules and checks |
+| 16–39 | First confirmation collection |
+| 40–63 | Second confirmation collection with no carryover |
+| 64–87 | Neutral images only for development and optional calibration |
+| 88–151 | Neutral images only for evaluating the final fits |
+
+Adjacent blocks of four always include one scene per group. Use 384 px
+for collection to reduce CPU cost and 512 px for evaluation. Use all
+three print styles (silver, sepia and cyan) in development and confirmation.
+An optional out-of-family transfer uses ink line drawing with separate
+visual checks and no promise that a color adapter can represent a drawing.
+Reserve the confirmation decisions, paired labels and final fit outcomes
+until after the respective rules are committed.
+
+**Decision.** Which three prompts should be rendered? A single request
+pays for 24 OFF and 72 ON renders. A computer can see only cells it paid
+for. An adaptive policy starts fresh on each request. Hold the final
+selector constant when comparing generation. Keep one option per scene,
+16 slots, count unfilled slots as misses, include failed fits. Compare
+with three suffixes, three prefixes, randomized balanced allocation,
+the best fixed triple from development, and a feedback control with
+the same adaptive code but incorrect attribution of *paid* observations.
+Record the actual cost of the complete counterfactual menu separately.
+
+**Decision measure.** Count the number of useful pairs out of 16 on
+the two untouched collections per print style using separate role-aware
+blinded inspection. Credit no benefit from an effect that changes the
+subject or shot, destroys integrity, or is already clear at OFF. Hide the
+arm and numerical reader. Judge a repeated pair once per reader. Freeze
+the full set of comparisons and visual rubrics before collecting votes.
+Check both the original 1× slider outcome and teacher yield. These are
+separate claims. The full training and validation conditions, including
+negative controls for easy palette shortcuts, must be committed before
+testing. Use a disjoint subset for all pilot fits.
+
