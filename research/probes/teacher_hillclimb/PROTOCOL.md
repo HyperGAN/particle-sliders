@@ -223,3 +223,25 @@ votes per pair. Count unknowns as non-passes. Report counts for each session,
 unanimous agreement, and the majority on scene match and integrity separately.
 Compare only the frozen proposals to their own baseline, with the same
 rubrics and denominators on both sides. No policy tuning follows this check.
+
+### Does protecting incumbents help a trained slider?
+
+Apply the frozen clear-replacement rule from the archive to fresh synthetic
+requests. Keep each sequential collector's **paid prefix** and use exactly
+the same order of priorities as in the archive. Use the original ordinal
+grades, since a difference of one grade alone cannot distinguish absent to
+partial from partial to clear. Never change an already clear incumbent.
+When capped below 16 incumbents, record a failure for both members of that
+comparison. Also replay the two earlier full-pool selectors on that prefix.
+Keep the same training, calibration, controls, first-try metric and +5 point
+screen as in the active experiment. No search or optimization here.
+
+Use 256 seeds per response family starting at 500000 + 1000i and 256 per
+pixel effect at 510000 + 1000i. The latter keep the previous 24-scene cap.
+Compare sequential against conservative replacement with the stock game
+on the first 24 new response requests per family. Retain the sequential
+input order when the entire cache is unchanged. For changed caches keep
+retained teachers in their slots and insert the new ones in rank order.
+Report mean substitutions and extra image grades, including valid options
+that did not enter the final cache. As elsewhere, this is a test of a
+policy on two specific toy distributions. No additional tuning on Anima.
