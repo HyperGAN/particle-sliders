@@ -122,6 +122,11 @@ summary{cursor:pointer;font-size:15px;font-weight:650}
 </header>
 <h1>What did ten retries buy?</h1>
 <p>Try a different collection plan. Both learners get the same teachers and one fit per request.</p>
+<div class="filters" id="mode" aria-label="Comparison" style="margin-top:16px">
+<button value="prices" aria-pressed="true">Compare budgets</button>
+<button value="same" aria-pressed="false">Hold cost fixed</button>
+</div>
+<p class="small" id="question" style="margin-top:6px"></p>
 <div class="controls">
 <label>Review<select id="reader">
 <option value="targeted">Targeted · 160 draws</option>
@@ -198,12 +203,20 @@ summary{cursor:pointer;font-size:15px;font-weight:650}
 "use strict";
 const $=id=>document.getElementById(id);
 const data=JSON.parse($("results").textContent);
-const labels={
+const budgets={
   balanced:"24 × 3 · original",agreement:"32 × 2 · direct",
   minimum:"Minimum · direct",pooled:"Minimum · pooled",common:"Minimum · median",
   middle:"10 retries · median",full_common:"32 × 2 · median"
 };
+const equal={
+  random_direct:"Random · direct",random_median:"Random · median",
+  placed_direct:"Weak first · direct",middle:"Weak first · median"
+};
+let labels=budgets;
 const notes={
+  random_direct:"Place optional retries at random after reaching 16 teachers. Use the measured changes.",
+  random_median:"Buy the same images as random with direct targets. Teach the median change.",
+  placed_direct:"Retry the weakest valid edits first. Use the measured changes on the same pairs as the selected median recipe.",
   balanced:"Buy 24 neutral scenes with three edits each. Use the original ranking.",
   agreement:"Buy two edits on each of 32 neutral scenes and rank by agreement. Use the measured changes.",
   minimum:"Buy one edit on each of 32 scenes. Retry failed scenes only until 16 qualify. Use the measured changes.",
@@ -233,6 +246,7 @@ const filterLabel={all:"All",win:"Wins",loss:"Losses",diff:"Models disagree"};
 const signed=n=>(n>0?"+":"")+n;
 function table(){
   const who=$("reader").value;
+  show("question",labels===equal?"Only retry placement and target construction vary. Each plan pays for the same number of renders on each draw.":"Compare the selected row with the base. Choose a row to see the paired change.");
   rows=data.tests.filter(t=>(who==="targeted"||t.arms.coarse_agreement) &&
     ($("effect").value==="both"||t.effect===$("effect").value));
   const names=Object.keys(labels).filter(k=>get(rows[0],k));
@@ -370,6 +384,11 @@ function render(){
   show("tip",error?"The two fitted panels show absolute error from the full target at 4×. Black indicates a match.":"Dose measures the intended change in this scene. Spill measures unwanted change relative to the full target.");
 }
 options("scene",Array.from({length:64},(_,i)=>[i,"Scene "+(i+1)]),0);
+for(const b of $("mode").children)b.onclick=()=>{
+  labels=b.value==="same"?equal:budgets;
+  for(const other of $("mode").children)other.setAttribute("aria-pressed",String(other===b));
+  base=b.value==="same"?"placed_direct":"agreement";trial="middle";filter="all";table();
+};
 for(const id of ["reader","effect"])$(id).onchange=table;
 $("base").onchange=()=>{const old=base;base=$("base").value;if(base===trial)trial=old;table()};
 for(const b of $("filter").children)b.onclick=()=>{filter=b.value;requests()};

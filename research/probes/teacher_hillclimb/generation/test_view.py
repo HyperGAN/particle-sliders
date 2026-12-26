@@ -35,25 +35,33 @@ def test_lookup_uses_the_saved_heldout_field(tmp_path, monkeypatch):
     monkeypatch.setattr(view.g, "tasks", lambda: [key])
     goal = pixels.filters(e)[0]
     names = [*view.ARMS, *("coarse_" + n for n in view.BOTH)]
-    for module, group in ((view.g, names[:9]), (view.middle_game, names[9:])):
+    extras = [*view.EXTRA, *("coarse_" + k for k in view.EXTRA)]
+    for module, label, group in (
+        (view.g, view.g.TRIALS, names[:9]),
+        (view.middle_game, view.middle_game.TRIALS, names[9:]),
+        (view.factorial, view.factorial.TAG, extras),
+    ):
         parts, weights, price = [], [], []
         cases = {"fast": [], "stock": []}
         for arm in group:
             head = [c, e, seed, arm, 16, "key"]
             parts.append((task, head, np.arange(16), np.repeat(goal[None], 16, axis=0)))
             weights.append([*map(str, head), *map(str, goal.ravel())])
-            price.append([*head[:4], 96, "", ""])
+            if module is view.factorial:
+                price.append([*head, 96, 1])
+            else:
+                price.append([*head[:4], 96, "", ""])
             for method, rows in cases.items():
                 rows.append([method, *head, *stock.metrics(task, goal), 0])
         monkeypatch.setattr(module, "panel", lambda parts=parts: parts)
         for suffix, header, values in (
             ("", stock.columns(True), [*cases["stock"], *cases["fast"]]),
-            ("-cost", view.g.LEDGER, price),
+            ("-plan", view.factorial.COLUMNS, price)
+            if module is view.factorial
+            else ("-cost", view.g.LEDGER, price),
             ("-weights", stock.WEIGHTS, weights),
         ):
-            with (tmp_path / f"{module.TRIALS}{suffix}.csv").open(
-                "w", newline=""
-            ) as file:
+            with (tmp_path / f"{label}{suffix}.csv").open("w", newline="") as file:
                 writer = csv.writer(file)
                 writer.writerow(header)
                 writer.writerows(values)
@@ -62,6 +70,16 @@ def test_lookup_uses_the_saved_heldout_field(tmp_path, monkeypatch):
     assert len(trial["ids"]) == 64
     assert trial["arms"]["middle"]["stock"]["n"] == 64
     assert trial["arms"]["agreement"]["fast"]["ok"] == 1
+    assert (
+        trial["arms"]["coarse_placed_direct"]["price"]
+        == trial["arms"]["coarse_middle"]["price"]
+    )
+    ledger = tmp_path / view.factorial.PLAN
+    before = ledger.read_text()
+    ledger.write_text(before.replace(",96,1", ",89,1", 1))
+    with pytest.raises(ValueError, match="unequal cost"):
+        view.measurements(tmp_path)
+    ledger.write_text(before)
     path = tmp_path / f"{view.middle_game.TRIALS}.csv"
     path.write_text(path.read_text().replace("key", "other", 1))
     with pytest.raises(ValueError, match="display score"):

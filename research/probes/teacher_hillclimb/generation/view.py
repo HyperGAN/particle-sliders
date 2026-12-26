@@ -12,7 +12,7 @@ from .. import pixels
 from ..archive import require
 from ..policy import COUNT
 from . import consensus_game as g
-from . import middle_game, stock
+from . import factorial, middle_game, stock
 from .simulate import DATA
 
 ARMS = (
@@ -26,6 +26,7 @@ ARMS = (
     "clean",
 )
 BOTH = ("agreement", "common", "middle", "full_common", "minimum")
+EXTRA = factorial.ARMS[:-1]
 ROOT = Path(__file__).parent
 
 
@@ -75,15 +76,24 @@ def measurements(source):
     }
     require(len(lookup) == 384, "ambiguous drawing")
     tests = {}
-    for mod in (g, middle_game):
-        saved = stock.read_exports(source, False, mod.TRIALS)
-        with (source / f"{mod.TRIALS}.csv").open() as file:
+    for name, panel in (
+        (g.TRIALS, g.panel),
+        (middle_game.TRIALS, middle_game.panel),
+        (factorial.TAG, factorial.panel),
+    ):
+        saved = stock.read_exports(source, False, name)
+        with (source / f"{name}.csv").open() as file:
             rows = list(csv.DictReader(file))
-        with (source / f"{mod.TRIALS}-cost.csv").open() as file:
-            fees = list(csv.DictReader(file))
+        cost_file = factorial.PLAN if name == factorial.TAG else f"{name}-cost.csv"
+        with (source / cost_file).open() as file:
+            fees = [
+                r
+                for r in csv.DictReader(file)
+                if name != factorial.TAG or r["arm"].removeprefix("coarse_") in EXTRA
+            ]
         require(len(rows) == len(saved) * 2, "unpaired outcomes")
         pairs = zip(
-            mod.panel(),
+            panel(),
             saved,
             fees,
             rows[: len(saved)],
@@ -129,10 +139,14 @@ def measurements(source):
             }
     require(list(tests) == [seed for _, _, seed in g.tasks()], "missing requests")
     for seed, t in tests.items():
-        names = set(ARMS)
+        names = {*ARMS, *EXTRA}
         if seed % 1000 < g.N // 2:
-            names.update("coarse_" + k for k in BOTH)
+            names.update("coarse_" + k for k in (*BOTH, *EXTRA))
         require(t["arms"].keys() == names, "changed controls")
+        for prefix in ("", "coarse_"):
+            if prefix + "middle" in names:
+                prices = {t["arms"][prefix + arm]["price"] for arm in factorial.ARMS}
+                require(len(prices) == 1, "unequal cost in matched comparison")
     return {**settings(), "tests": list(tests.values())}
 
 
