@@ -1,0 +1,206 @@
+# Which paired checks improve the archived Anima selections?
+
+[Experiment summary](../../../../docs/research/teacher-generation.md) · [Original study](../../../../docs/research/teacher-construction.md) · [Reproduce the measurements](README.md#recalculate-from-the-public-data)
+
+These comparisons concern **the examples used for teaching**. There
+are five requests with 16 slots each. Two separate inspections compare
+the same selection strategies. Each uses the same judgments for every
+candidate in a comparison. They disagree on some images. A sixth
+lighting request and two tests of lower quality scores are separate.
+
+| Decision | Evidence |
+| --- | --- |
+| Which examples to change | Protect a pair a reader would keep. Under one reading this improved 30 to 35 useful pairs. The second reading went from 20 to 24. |
+| Which image to inspect first | Check strong alternatives before weak incumbents. This saved 138 inspections on three replays while preserving every choice. |
+| When to generate more | For the irises only three scenes in 16 could be filled with useful examples even with hindsight and every rejected image. |
+| Whether to loosen a threshold | Keep the original checks. A few quality-only failures deserve a closer look. Eligibility for training remains untested. |
+
+## What did each review select?
+
+**Inspect a proposed replacement together with its neutral.** A
+colored window can make a good picture and a bad teacher for light
+projected *through* stained glass. Even a perfect light pattern fails
+if the person or shot changes. This makes rating the positive alone
+a weak check.
+
+We had 236 admissible edits for 141 scenes across five earlier
+collections. The original references and selections were known.
+One AI session per concept group judged OFF and ON together.
+It saw the requested effect but no prompt, score or prior grade.
+Keep the existing teacher if the reader approves it. Otherwise,
+admit only an approved alternative, respecting one teacher per scene.
+Leave the remaining slots to the original choices. We
+[locked the choices](https://github.com/HyperGAN/particle-sliders/commit/4b3037eb4daccb3eb43fadb573c9a3ca0d78fbb6)
+before three other sessions per group judged all 236 pairs.
+
+A useful vote requires a readable OFF below clear, a clear ON, a
+matching subject and shot, and an intact positive. At least two
+readers must each give a complete useful vote. The ceiling allows
+hindsight on these same votes, one choice per scene up to 16.
+
+| Useful teachers out of 16 | Original | One image at a time | Paired review | Synthetic rank | Ceiling |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Moonprint cyanotype | 7 | 7 | 7 | 6 | 7 |
+| Gravity reversal | 7 | 8 | 7 | 8 | 8 |
+| Stained-glass irises | 1 | 2 | 2 | 2 | 2 |
+| Prismatic echoes | 6 | 6 | 6 | 6 | 6 |
+| Stained-glass sunlight | 9 | 11 | 13 | 11 | 16 |
+| **Across 80 slots** | **30** | **34** | **35** | **33** | **39** |
+
+The [paired selection](results/anima.json)
+changed eight slots. Six useful pairs entered and one left. The number
+with matching subjects and intact positives went from 65 to 66.
+Four of the five net gains came from sunlight. **One pair** separated
+paired and individual review overall. The synthetic rank changed
+37 slots to gain three. Its simpler scores-only version also got 33.
+
+The gain persisted when each of the four sessions took its turn as
+selector (+5, +5, +6, +6). Those rotations overlap. On the older
+individual-image definition, paired selection moved from 25 to 29
+clear examples and individual selection to 30. Of the 87 pairs in the
+[earlier comparison](../../../../docs/research/teacher-construction.md), old and new paired
+readings agreed on 77. Readers share a model family, and a paired
+evaluation could favor a paired selector. These counts measure
+example quality. The archived alternatives lack the complete inputs
+for a matched native fit.
+
+A separate [soft evening light request](results/evening.json)
+had 486 attempts, 129 measured positives, 41 valid pairs and 18 valid
+authored prompts. Individual review at the historical floor left the
+original 16 in place. With the wider pool it changed one teacher.
+Both sets had 14 useful pairs. The ceiling rose from 14 to 15.
+A better pool alone does not guarantee a better selection.
+
+## What did the fallback recover in the archive?
+
+Divide the saved render budgets across two or three alternatives per
+accepted start. Include every rejected neutral. Using 75% of the original
+cost per concept and [512 possible orderings](results/replay.json),
+two attempts filled all 16 slots 1,714 times out of 2,560, versus 1,536
+with three. Three attempts succeeded on every ordering of cyanotype,
+iris and sunlight and none of gravity or echoes. Two attempts gained
+ground on the last two but gave up 27 complete cyanotype sets.
+
+The [fallback](results/rescue-anima-lock.json)
+kept **all** complete selections and spent the same 733 renders
+across the five concepts. Starting from three attempts, it reached
+1,986 complete sets, gaining 262 on gravity and 188 on echoes. With
+incomplete sets worth zero, average useful pairs across the five
+requests went from 17 to 21.19 of 80. If partial collections count
+too, the [corresponding change](results/rescue-anima.json)
+was 25 to 25.45.
+
+At a different cost, 521 renders, two attempts on the first 32
+admitted starts per concept yielded 823 complete sets. Fallback
+reached 946. Useful pairs rose from 10.76 to 11.96 when only complete
+sets counted, but fell from 21.72 to 21.00 if partial sets counted.
+The fixed and flexible savings rules used about 479 and 506 renders,
+respectively, with 19.65 and 21.80 useful pairs including partial
+sets. Counting rejected neutrals, the full and fallback plans here
+averaged 104.2 renders per concept. Fixed and flexible savings
+averaged 95.8 and 101.2. The 512 orderings reuse the same
+images. They tell us how sensitive the result is to order.
+
+## Where do we lose useful examples?
+
+A separate audit mixed all 236 valid pairs with 466 earlier
+rejections. Three AI readers per group got different random orders,
+with decisions and scores hidden. A pair needed two complete useful
+votes. Two roles had no earlier exposure to these concepts in this
+archive. The third had seen some of the earlier 87 pairs. Requiring
+both new roles to agree gives a stricter check. Each cell below
+counts the **most** useful teachers a perfect selector could find,
+with at most one teacher per scene.
+
+| Pool, each row includes the one above | Majority / 80 | Both new readers / 80 |
+| --- | ---: | ---: |
+| Original effect floor | 21 | 19 |
+| Remove the effect floor alone | 29 | 26 |
+| Also count low quality or match scores | 39 | 31 |
+| Also count high OFF or nonpositive gain | 39 | 31 |
+| Also count ambiguous structure | 45 | 38 |
+| Everything, even explicit structural failures | 47 | 41 |
+
+![Of 80 slots, 24 were useful selections, 5 more were available, 10 were excluded by quality or match, 8 by other checks and 33 lacked any useful proposal.](results/supply.svg)
+
+The [702-pair audit](results/supply.json)
+points to **two problems**. The scores can miss examples. Seven of
+the ten extra slots at the third row were cyanotype. Yet even with
+every rejection available, at least 33 slots would still have no
+useful teacher. Stained-glass irises reached only 3/16. Rendering
+closer views and checking eye visibility could matter more for that
+request than another change in scoring.
+
+These are new readings. They agreed with the earlier paired inspection
+on 216/236 shared pairs (37 useful, 179 other). The earlier reference
+alone passed 15 and the later one alone passed five. The resulting
+valid ceilings were 39 and 29. Compare methods **within** a reading.
+Do not subtract totals from different readings.
+
+### What deserves another look?
+
+Of the 207 pairs that failed only the quality or match checks, 43 still
+had a passing match. Fourteen of those 43 were useful under the new
+majority, compared with just 5/164 with a low match. None of the 702
+recorded quality scores exceeded match. A low match always coincided
+with low quality here. [Counting only the 43 extra pairs](results/overlap.json)
+would raise the hindsight ceiling from 29 to 35 on the majority and
+26 to 29 on the stricter reference. A passing visual inspection does
+not establish safety for training. We kept every gate intact.
+
+The [historical score](https://github.com/HyperGAN/anima-particle-sliders/blob/31f8d4ac993908b3b15f7f8aea5d1243abf300ab/research/vibe-regime/scene_score.py#L49-L50)
+takes the worst of four terms. Two are the intactness scores at OFF
+and ON. The other two are the match and the penalty for increasing
+the estimated defect level. With the original
+[0.30 span](https://github.com/HyperGAN/anima-particle-sliders/blob/31f8d4ac993908b3b15f7f8aea5d1243abf300ab/lumen_studio/study/working_score.py#L47)
+an increase above 0.15 fails even if each image passes on its own.
+This [reproduced all 702 quality scores](results/components.json).
+Of the 43 quality-only failures, 39 failed solely on that increase.
+The majority called all 39 intact, **25** matching and only **11**
+useful. Those 11 would add at most five useful slots.
+
+We then tested whether a reviewer could find enough missed examples
+on separate requests to justify another inspection. In a private
+archived request, the review fell short of the required five distinct
+confirmed prompts. In the
+[lighting request](results/light.json)
+no pair failed on quality alone. Of 39 pairs failing both scores,
+the reader recommended 11 and the reference confirmed six. All six
+came from two prompts already covered by valid teachers. The valid
+pool alone had 16 useful prompts under this new reading. We found
+no case for a general change to either cutoff.
+
+### How many pairs must someone inspect?
+
+Start with the strongest alternative by ON score. A useful challenger can trigger
+a check on the existing teacher. If the current teacher is also
+useful, protect it. If the candidate is from a new scene, look for
+a weak incumbent starting with the lowest score. Skip confirmed
+scenes. Once 14 current choices are confirmed useful, make sure a
+weak incumbent remains before inspecting another challenger.
+A shortcut for three remaining alternatives on the same scene
+never triggered here. Cache each answer so no one grades the same
+pair twice.
+
+The [chosen order](inspect_pairs.py)
+gave exactly the same 16 choices in the same slots for every replay.
+
+| Checks on the 236 valid pairs | Incumbents first | Challengers first | Hindsight minimum |
+| --- | ---: | ---: | ---: |
+| [Development, four readers](results/checks-dev.json) | 778 | 606 | 571 |
+| [Separate replay, three readers](results/checks-test.json) | 544 | 406 | 386 |
+
+That is a **25.4% reduction** on the second replay. Each reader saved
+checks overall, although sunlight cost each reader three additional
+checks. The lower bound uses the answers in hindsight. It counts the
+smallest number of answers sufficient to certify a choice and cannot
+be used to pick the next question. An actual reader may answer
+differently in a shorter session.
+
+A hard limit changes the tradeoff. With the original paired selector
+and the new majority, full review took 166 checks and improved
+20 → 24 useful slots. All four net gains were from sunlight. A
+[cap of 16 per concept](results/limited.json)
+used 74 checks but recovered only **one** of those four net gains.
+A cap of 32 used 112 and recovered two. Neither cap recovers most
+of the available improvement in this replay.

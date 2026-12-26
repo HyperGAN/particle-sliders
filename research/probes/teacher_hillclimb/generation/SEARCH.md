@@ -1,0 +1,225 @@
+# How we chose the collection rule
+
+[Results on the released trainer](../../../../docs/research/teacher-generation.md) · [Run these tests](README.md#search-on-cpu) · [Frozen plan](PROTOCOL.md)
+
+**Start with a cheap fit whose target you know.** One request must
+produce 16 pairs of a neutral scene and an edit. A single fit at
+unadjusted 1× must then work on at least 52/64 new scenes and
+at least eight of each group of 16. Each new scene needs 75–125%
+of the desired change and at most 15% off-target change. An incomplete
+collection counts as a failed request. Each neutral or edit costs one
+render. Review time is separate.
+
+A toy can tell us what a method needs to work. Here a synthetic proposal
+can contain the right change, a convincing substitute and a change
+elsewhere in the scene. We can tell an accurate cyanotype transformation
+from a blue cast even if a crude reader cannot. For search we generate
+[changes on drawings](../pixels.py) and reuse their pixel sums. This lets
+us score a first fit without running a new training loop for every choice.
+
+## How much can a prompt tell us?
+
+There are six possible wordings. For a fraction of scenes in each
+request, their order predicts edit quality. For the rest, the order is
+random. We hide both the order and the fraction. One condition has
+useful ordering on three quarters of the scenes. In another it carries
+no information. In a third the best and worst prompts switch partway
+through. In four of the five conditions we also draw patterns of
+unavailable edits from the original archive. The
+[simulator](simulate.py) holds the entire menu constant across policies.
+The collector only sees the choices it paid for. This tests the value
+of prompt feedback **given** different degrees of consistency. Real
+images get a separate experiment.
+
+## Which change won on the cheap problem?
+
+A 96-render collection can buy 24 neutral scenes and three edits per
+scene, or 32 neutrals and two edits per scene. Each plan can use 16 pairs.
+A scene with three good edits still fills only one slot. That makes a new
+scene especially useful when only a few scenes have a valid edit.
+
+We ran each comparison on new draws. The two requested edits are
+cyan and magenta motion echoes that follow a shape, and a cyanotype
+mapping across the entire image. The learner sees 13 fixed features
+including intensities, edges and neighboring pixels. They can express
+both target functions exactly. The cheap solver works from sums of
+pixel products and gets both clean controls right. The full trainer
+receives 64 × 64 RGB change images on exactly the same selected pairs.
+
+| Decision at 96 renders | Control → trial at 1× | Paired change in percentage points | Interpretation |
+| --- | ---: | ---: | --- |
+| [Adapt the wording](results/feedback-test.json) | 656 → 658 / 768 | +0.26 [−2.34, +2.87] | Little advantage over rotating prompts. On 256 requests where preferences reversed, 16 wins and 36 losses. |
+| [Move retries to weaker scenes](results/retry-test.json) | 1,058 → 1,090 / 1,280 | +2.50 [+0.94, +4.06] | Helpful, below the five-point threshold. |
+| [Buy more distinct scenes](results/breadth-test.json) | 1,044 → 1,109 / 1,280 | +5.08 [+2.97, +7.19] | 32 × 2 left no short collections. It recovered 71 successes from 90 short requests but lost six net on the others. |
+| [Improve the rank on 32 × 2](results/agreement-test.json) | 1,099 → 1,253 / 1,280 | +12.03 [+10.31, +13.75] | All collections filled. The advantage came from which pairs trained the slider. |
+
+The first row pools the three conditions with a persistent, helpful
+wording. The others include two additional conditions with no stable
+advantage or a reversal. These are different test sets. Adding the gains
+would overstate what one recipe achieves. Intervals use 10,000 paired
+resamples of whole requests within fixed conditions and effects.
+
+### What the ranking learned
+
+A vivid example can depict the wrong change. To check the edit itself,
+estimate a small linear filter from each paid pair. Compare what it does
+to what the other scenes' filters do on the same bank of neutral images.
+Leave the candidate's entire scene out of the comparison so a second
+edit of that scene cannot certify it. This measures whether the change
+recurs across scenes. A recurring mistake can also pass.
+
+The winning [rank](results/agreement.json)
+weights a separate effect check and a close match heavily. Its score is
+`ON × quality² + 4 × match + 2 × review − 2 × direction distance`.
+The review is half the grade gain, zero for an unreadable image.
+Give each framing group a diminishing bonus of 1, ½, ⅓ and so on.
+Pick only hard-valid teachers, at most one per scene. The search dropped
+the amplitude penalty. A separate ranking using only scores kept
+quality to the first power. To isolate direction, remove only the last
+term while leaving the square in place.
+
+| Reading supplied to the rank | Original | Scores alone | Exact rule without direction | Full rule | Extra from direction |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Targeted | 1,099 | 1,238 | 1,242 | 1,253 | +11 |
+| Coarse, shared with ON | 789 | 835 | 843 | 1,121 | +278 |
+
+All columns use the [same 1,280 requests](results/ablation.json).
+The targeted check can use the regions where the requested edit belongs.
+The coarse check thresholds the positive score again. Comparing edits
+across scenes helped most when the two readings made the same mistakes.
+Whether a simple RGB descriptor captures the desired concept is a
+separate question. A global color change is much easier to describe
+this way than floating objects or stained glass inside irises.
+
+## How to recover a short collection
+
+When the system needs 16 distinct teachers and a short collection always
+fails, it can postpone optional renders without risking a request that
+would already succeed. Give every candidate a stable noise seed and ID.
+Assume a fixed schedule with a known validity check per paid candidate.
+Keep the same ordered choices and training seed on complete requests.
+
+1. Walk the normal schedule. Pay for each neutral, including rejections.
+   Once a scene has one valid edit, reserve the cost of its remaining
+   attempts. Continue counting those attempts against the budget.
+2. Count the scenes that have a valid edit. A reserved attempt can only
+   improve a scene that already has one. This count is therefore exactly
+   what the full schedule would deliver.
+3. At 16 or more, render all reservations and run the original selector
+   in its original order. Below 16, try new scenes or extra edits of
+   failed scenes until filled or out of opportunities. Restore any
+   remaining reservations in order.
+
+In the [implementation](rescue.py),
+24 × 3 can borrow the eight extra starts from 32 × 2. The latter can try
+the third edit on an unsuccessful scene among the first 24. The
+guarantee concerns the set of **complete** baseline requests. If scoring
+changes with batch order, a method trains on short caches, or stopping
+the current batch changes future seeds, this argument no longer applies.
+
+[On 1,024 new simulated requests](results/rescue-toy.json),
+half with much heavier failures, 24 × 3 gained 69 complete collections
+and **21 working sliders** (414 → 435). The wide plan with the better
+rank gained 33 collections and **four working sliders** (505 → 509).
+Every original full selection stayed identical. Even a guaranteed
+improvement in fill can deliver little if the extra pairs teach the
+wrong edit.
+
+## When can we spend less?
+
+Each test kept the same 32 starts. If the first edit was invalid, we
+always paid for the second. Each row used fresh draws and the same
+full-cost comparator on those draws. The screen requires at least 10%
+savings, a paired lower bound above −2 points and no condition losing
+more than five points. All numbers below count changes in working
+sliders out of 2,560 paired requests per reading.
+
+| Rule | Mean renders with a targeted check | Targeted change | Coarse change |
+| --- | ---: | ---: | ---: |
+| [Good grade, match ≥0.90](results/saving-test.json) | 88.41 | −2 | −41 |
+| [Skip ten strong repeats](results/trim-test.json) | 86.00 | −28 | −45 |
+| [Let the threshold vary](results/flex-test.json) | 83.69 | −2 | −215 |
+
+The first method missed the savings target. No fixed cut passed the
+development limits for both readers, so the middle row tests the
+prespecified fallback. The last search was specific to a targeted
+check. It passed 2,520 requests, down from 2,522 at full cost (99%
+paired interval for the change −0.31 to +0.12 points). It saved 12.8%
+of renders. It gave up 8.40 points when the grade merely repeated
+the positive score. The shortcut requires the targeted check.
+
+The [flexible rule](flex.py)
+skips a second edit when a valid first edit gains two grades. With a
+one-grade gain, require match ≥0.95. Reduce this floor by 0.03 per valid
+first attempt beyond 22 in the batch. A two-grade gain still has to
+clear the ordinary 0.50 match gate. The extra cost of a targeted check
+matters in a live workflow. The experiment counts renders only.
+
+## How can ten retries help?
+
+Suppose each scene needs the same transformation. A dark halo that
+appears on five of the positives might be an accident. A colored
+outline that appears in the same place relative to the subject
+across most scenes could be part of the requested edit. Estimate
+the change separately, then ask what the estimates have in common.
+
+1. Pay for 32 neutrals and one edit per scene. If fewer than 16
+   scenes pass, try the second wording on failed scenes until 16
+   qualify or the supply runs out. This is the **minimum** plan.
+2. For the **ten-retry** plan, if the minimum needed fewer
+   than ten second attempts, spend the difference. Retry the weakest valid edits first. Use
+   failed scenes after that. The **full** plan buys both edits on
+   every scene. All three plans re-rank the options actually paid for.
+3. Fit a linear filter from the observed change in each of 16 chosen
+   pairs. Take the median of each coefficient. On the bank of those
+   16 neutral images, scale the resulting filter to the median
+   response magnitude of the individual filters. Limit the multiplier
+   to 0.5–1.5. Apply this common filter to each chosen neutral to
+   obtain the target for the final fit.
+
+The median is a strong assumption. If the effect should depend on
+the scene in a way that these features cannot describe, this can
+erase the desired change. Recurring mistakes can survive. The
+estimated filter can itself be applied to a drawing. We also score
+that option before any second fit.
+
+### Where the price came from
+
+On 320 development draws with two kinds of review, the
+[60-way search](results/consensus.json)
+chose the median without a further penalty for variable coefficients.
+At 64.07 renders the ordinary direct fit passed **915** of 1,280
+fresh requests under targeted review. Pooled least squares gave the
+same count. The median improved that to **1,149**. With 96 renders
+ordinary agreement reached **1,260** and the median **1,277**.
+[Rotating the feature coordinates](results/consensus-test.json)
+before taking the median cut the minimum plan to **1,078**, even
+though the available images were identical. The coordinates matter.
+
+That gap motivated a [48-rule search](results/middle.json)
+on another 320 requests. The ten-retry plan and one twelve-retry
+plan both gave 315 targeted and 304 coarse successes. Ten won on
+passing scenes (39,744 vs 39,697). It also spent less. It was both
+the best fixed count and the overall winner, so its results appear
+twice in the
+[test data](results/middle-test.json).
+Each column below has 2,560 fresh draws, shared by all rows.
+
+| Collection and training target | Mean renders | Targeted review | Coarse review |
+| --- | ---: | ---: | ---: |
+| Minimum, median | 64.09 | 2,297 | 2,173 |
+| Random placement of the extra attempts, median | 74.02 | 2,464 | 2,334 |
+| Ten retries, direct | 74.02 | 2,413 | 2,008 |
+| **Ten retries, median** | **74.02** | **2,523** | **2,426** |
+| Full, direct | 96 | 2,524 | 2,247 |
+| Full, median | 96 | 2,551 | 2,503 |
+
+At **22.9% lower render cost**, ten retries plus the median gave
+21 wins and 22 losses against full direct under targeted review.
+The difference was −0.04 points [−0.55, +0.47]. With coarse review
+it won 224 and lost 45 (+6.99 points [5.78, 8.20]). At the same
+price, prioritizing weak valid attempts beat random placement by
+2.30 points and 3.59 points respectively. The most successful plan
+still spent 96. Switching from **full median** to ten retries cost
+28 and 77 successes. The comparison with full direct would hide
+that tradeoff.
