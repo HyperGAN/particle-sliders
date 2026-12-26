@@ -765,3 +765,72 @@ comparison may displace an earlier primary comparison. Retest on
 the released game at the original 95% level. For print styles these
 remain descriptive diagnostics because the two numerical readings
 share pixel measurements.
+
+## How much headroom is actually present in the five Anima archives?
+
+No tuning and no new generation on these archives. The existing
+individual grades, earlier 87 paired reviews, validity flags and
+teacher choices are known. Transfer the newly locked synthetic rules
+unchanged. Obtain a new, separate role-aware reference covering
+**every valid pair**. This is a descriptive replay on familiar concepts.
+The readers are AI sessions in the same model family. Neither a new
+reader assignment nor varying prompt order creates a new Anima request.
+
+**Priority comparison.** Can one paired inspection identify useful
+replacements better than the historical selector and the previous
+individual-image inspection? For every one of the 236 admissible
+options across the five earlier collections, show one selector session
+the neutral and positive together. Use the same [paired rubric](../PROTOCOL.md)
+as in the 87-pair inspection, including the concept-specific definitions.
+Do not show any scores, other grades, method, selection, prompts,
+thresholds or filenames identifying the option. Use a fresh random
+ordering per role and concept group. Give each group to sessions that
+did not inspect that group's original images. A role is local to this
+test. A given session may review a different group in another role.
+
+1. Compare original, previous replacement using individual reader A,
+   and replacement with a single paired selector. Use the same frozen
+   replacement rule in both cases. Prefer a useful pair, then an
+   incumbent, then a higher historical positive score. Break ties by
+   stored order and admit one per scene. For the new selector, useful
+   requires OFF 0 or 1, ON 2, match 1 and intact 1 in the same vote.
+   Check that querying incumbents first, then alternatives by score,
+   skipping scenes with a useful teacher and stopping at 16 useful
+   scenes, gives identical choices. Report the number of pair checks
+   needed and distinguish the cost of the evaluation.
+2. Lock the selections before opening any new held-out paired votes.
+   Have three other sessions per concept group judge the entire pool
+   under the same rubric in separate orders. Require at least two
+   complete useful votes. Count each method's useful pairs, gains and
+   losses from the original, each individual reader, agreement,
+   unknowns and the hindsight ceiling at one teacher per scene and
+   16 per concept. Keep the earlier paired results separate. Report
+   a rotation of each of the four roles as selector against the other
+   three. These are sensitivity checks on overlapping data.
+3. Apply the old reviewed rank and the frozen score, ablation and
+   agreement variants to all three observed options per admitted
+   neutral, using A for the reviewed grade. Use the same affine RGB
+   descriptor as on prints, on 64 × 64 area means from the 512 px
+   archived PNGs. Share only non-spatial cross-products and counts.
+   Compare with the original using the three held-out paired votes.
+   This diagnostic concerns selection on the complete recorded pool.
+4. Separately check the cost plans on the **first 32 accepted OFFs**
+   per archive, plus every intervening rejected OFF at one render
+   apiece. All five have at least 32 accepted starts. Randomly order
+   the three recorded alternatives at each accepted start, with the
+   same 512 orderings as the earlier replay. Take the first two for
+   the complete agreement plan and apply both qualifying skip rules
+   to that same order. Charge each purchased image, including failed
+   attempts. Compare mean renders, fill and useful slots out of 16.
+   The remaining starts and the third alternative cannot enter these
+   decisions. The first 32 accepted starts alone lack enough eligible
+   scenes for some concepts. Show those failures, and do not interpret
+   shuffled orders as uncertainty across users.
+
+Prefer retaining the existing selector if the new paired rule loses
+more than two useful teachers on any one concept, or has fewer than
+five net additional useful teachers across 80 slots. Even clearing
+that screen only supports further testing. The reference shares the
+format and potential biases of that selector, so also check against
+the original B and C individual-image definition and report changes in
+majority preservation. Do not infer that a trained Anima slider works.
