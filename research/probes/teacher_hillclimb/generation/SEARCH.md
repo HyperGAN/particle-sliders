@@ -316,3 +316,39 @@ None cleared the accuracy requirement. For example, the toy called
 a tie correctly on **218 of 240** draws in the targeted direction
 test. It missed every actual change. A high overall agreement rate
 can be misleading for hill climbing.
+
+
+### Could earlier errors help?
+
+We [revisited the same eight misses](results/backtest.json)
+after seeing them. For each prompt condition, hide both edits and
+all the game results for that condition. Choose among 15 models
+on the remaining four conditions using only the first three
+collection plans. A model adds one measured training error from
+each of 24 earlier draws to the fast target estimate. Its prediction
+is the fraction that would pass. A separate control uses past
+frequencies for an edit and the fast pass or fail.
+
+Every fold selected the model matching both the fitted edit and
+the size of the training error, with no rescaling. The
+[paired bootstrap](backtest.py) repeats that choice on every
+resample. Three comparisons met the five-point tolerance with this
+correction. Only the retry comparison did so with the frequency
+estimate.
+
+| Change | Corrected estimate | Game minus estimate, 95% interval |
+| --- | ---: | ---: |
+| New 32 × 2 rule vs original 24 × 3 | +27.27 | [−8.21, −0.57] |
+| Buy 32 × 2 only | +5.59 | [−5.87, +2.97] |
+| Rerank the 32 × 2 pool | +21.68 | [−7.10, +1.16] |
+| Reassign retries on 24 starts | +2.76 | [−3.91, +2.66] |
+| Add only direction, targeted check | +4.60 | [−4.76, +2.08] |
+| Add only direction, coarse check | +28.82 | [−13.33, −2.57] |
+| Skip ten repeats | −2.66 | [−6.16, +1.63] |
+| Vary the threshold | −1.96 | [−4.48, +1.82] |
+
+The correction overshot the combined gain of 22.92 points. A
+forecast accurate within five points could still miss a loss
+large enough to matter at the two-point savings threshold. The
+[price experiment](results/uncertainty-test.json) has separate
+draws and predictions recorded before those fits started.
