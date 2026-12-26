@@ -86,7 +86,7 @@ jobs:
             "packages/particle-sliders-core[test,joint2]" \
             "packages/particle-sliders-vibe[test]" \
             packages/particle-sliders-forge \
-            "particlegan==0.20.0" \
+            "particlegan==0.20.1" \
             numpy scipy pillow safetensors==0.8.0 pytest
           python -m pip install --no-deps -e packages/particle-slider-merging
       - name: Run promoted research toys

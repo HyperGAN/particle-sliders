@@ -15,7 +15,7 @@ Interactive static dashboard for [HyperGAN/particle-sliders](https://github.com/
 
 ## What This Space Shows
 
-- **Defaults & Upstream Status:** Current default stamp (`particle-joint2-r16-v1`), pinned `particlegan==0.20.0` / `unified_v22` RAW-weight contract, and live resettlement badges (`current` vs `stale_upstream`).
+- **Defaults & Upstream Status:** Current default stamp (`particle-joint2-r16-v1`), pinned `particlegan==0.20.1` / `unified_v22` RAW-weight contract, and live resettlement badges (`current` vs `stale_upstream`).
 - **Cohort-Partitioned Leaderboards:** Strictly isolated cohorts across tracks and modalities showing `PASS`/`FAIL`/`BLOCKED`/`UNMEASURED` verdicts, paired multi-seed deltas, 95% Clopper-Pearson intervals, GPU cohorts, tuning/holdout disclosures, and resettlement notices.
 - **Capability × Candidate Matrix & Blind Spots:** Active-suite witness coverage across all registered capabilities with an explicit panel calling out diagnostic-only or uncovered blind spots.
 - **Theories & Operational Rules:** Living registry of structural laws, empirical rules, principles, and hypotheses linked to capabilities, provenance, and shipped/candidate operational rules.

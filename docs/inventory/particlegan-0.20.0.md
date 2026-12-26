@@ -1,6 +1,6 @@
-# ParticleGAN 0.20.0 for new paired fits
+# ParticleGAN 0.20.0 rollout archive
 
-Use **ParticleGAN 0.20.0** with **`unified_v22`**. Start with the product's installation instructions and a clean environment. For an existing training run, keep its original environment.
+For fresh paired fits on `develop`, see the [ParticleGAN 0.20.1 installation and verification guide](particlegan-0.20.1.md). The 0.20.0 rollout used **ParticleGAN 0.20.0** with **`unified_v22`**. For an existing training run, keep its original environment.
 
 The [upstream release](https://github.com/HyperGAN/ParticleGAN/blob/a331118b525893459d79a3f982e73575f871f0ec/CHANGELOG.md) promotes `unified_v22` as the default Five-Laws formulation (while preserving `unified_v21` and `unified_v20` byte-for-byte for explicit selection) and closes 3D `[B, L, D]` sequence, Transformer, and high-cardinality discrete-fiber gaps:
 - 3D `[B, L, D]` sequence-tensor, `Conv1d`, and per-expert 3D MoE `[E, out, in]` Polar Newton-Schulz parity across `critic.py`, `penalty.py`, `optimizer.py`, `loss.py`, `obs_metric.py`, `prior.py`, and `fibers.py`.

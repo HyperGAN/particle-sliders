@@ -444,7 +444,7 @@ def ensure_teacher_cache(
 
 
 def _patch_fresh_trainer_preset_guard(ls_training: Any) -> None:
-    """Allow unmodified anima-particle-sliders@5d9dfa2f FreshTrainer to run unified_v22, unified_v21 & unified_v20 on PG 0.20.0."""
+    """Allow unmodified anima-particle-sliders@5d9dfa2f FreshTrainer to run unified_v22, unified_v21 & unified_v20 on PG 0.20.1."""
     init_fn = ls_training.FreshTrainer.__init__
     if getattr(init_fn, "_anima_v21_compat_patched", False):
         return
@@ -493,7 +493,7 @@ def _patch_fresh_trainer_preset_guard(ls_training: Any) -> None:
 
 def apply_anima_0181_compat_shim(particle_sliders_sha: str) -> None:
     """In-process compatibility shim allowing unmodified anima-particle-sliders 0.18.0 locks
-    to run Config A under particle-sliders-core 0.18.1+/0.20.0 + particlegan 0.20.0 (unified_v22/v21/v20)
+    to run Config A under particle-sliders-core 0.18.1+/0.20.1 + particlegan 0.20.1 (unified_v22/v21/v20)
     without editing any file in anima-particle-sliders."""
     os.environ["ANIMA_VERIFY_ENVIRONMENT"] = "0"
     from particle_sliders import engine as ps_engine
