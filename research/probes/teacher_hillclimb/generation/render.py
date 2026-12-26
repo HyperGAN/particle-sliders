@@ -95,6 +95,66 @@ def signature(i, effect, k, rgb):
     }
 
 
+MODEL_FILES = Path(__file__).with_name("model.json")
+MODEL_DIGEST = "85b7d646407c5a3f94adf5ca0c3d876170ef18e442496c8d39b1cf96ca8666bc"
+
+
+def verify_model(model):
+    manifest = MODEL_FILES.read_bytes()
+    require(
+        hashlib.sha256(manifest).hexdigest() == MODEL_DIGEST, "model manifest mismatch"
+    )
+    for name, expected in json.loads(manifest).items():
+        with (model / name).open("rb") as f:
+            require(
+                hashlib.file_digest(f, "sha256").hexdigest() == expected,
+                f"different {name}",
+            )
+
+
+def settings():
+    return {
+        "model": MODEL,
+        "revision": REVISION,
+        "model_files": MODEL_DIGEST,
+        "inference_steps": 1,
+        "guidance": 0,
+        "precision": "FP32 from FP16",
+        "device": "cpu",
+        "memory_format": "channels_last",
+        "scenes": hashlib.sha256(
+            Path(__file__).with_name("scenes.txt").read_bytes()
+        ).hexdigest(),
+        "phrases": hashlib.sha256(
+            json.dumps(PHRASES, sort_keys=True).encode()
+        ).hexdigest(),
+    }
+
+
+def verify_cache(out, jobs):
+    """Bind an order-independent menu digest to the exact generator and noise settings."""
+    cells = []
+    for job in sorted(jobs):
+        p = path(out, *job)
+        meta = signature(*job, load(out, *job))
+        require(
+            meta == json.loads(p.with_suffix(".json").read_text()), "cache mismatch"
+        )
+        cells.append(meta)
+    require(
+        len(cells) > 0
+        and len({(m["scene"], m["effect"], m["action"]) for m in cells}) == len(cells),
+        "empty or duplicate menu entries",
+    )
+    return {
+        **settings(),
+        "renders": len(cells),
+        "receipt": hashlib.sha256(
+            json.dumps([settings(), cells], sort_keys=True).encode()
+        ).hexdigest(),
+    }
+
+
 def pipeline(model):
     import torch
     from diffusers import StableDiffusionPipeline
@@ -187,4 +247,5 @@ if __name__ == "__main__":
     if not 0 <= args.shard < args.shards:
         parser.error("invalid shard")
     tasks = list(requests(args.fold, args.effects))
+    verify_model(args.model)
     collect(args.model, args.out, tasks[args.shard :: args.shards])
