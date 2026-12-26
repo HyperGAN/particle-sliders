@@ -32,14 +32,30 @@ def transport(off, on):
     return design @ (b - a) + (min(2.0, sb / sa) - 1) * residual
 
 
+def shared(negatives, examples):
+    """Estimate each image's palette from the other 15 images only."""
+    curves = np.stack([line(x)[1] for x in examples])
+    medians = np.stack(
+        [np.median(np.delete(curves, i, axis=0), axis=0) for i in range(COUNT)]
+    )
+    # Channel-wise medians need not have zero luma, even if every input does.
+    y = palette.luma(negatives)
+    design = np.stack((y, np.ones_like(y)), axis=-1)
+    return y[..., None] + design @ chroma(medians) - negatives
+
+
 def targets(negatives, positives, variant):
     """The learner receives only frozen arrays for one full collection."""
+    if variant == "shared_neutral":
+        positives = negatives
     require(
         negatives.shape == positives.shape == (COUNT, 64 * 64, 3)
         and np.isfinite(negatives).all()
         and np.isfinite(positives).all(),
         "need 16 finite image pairs",
     )
+    if variant in ("shared", "shared_neutral"):
+        return shared(negatives, positives)
     if variant == "direct":
         return positives - negatives
     if variant in ("neutral", "rotate"):

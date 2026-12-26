@@ -50,6 +50,48 @@ def test_transport_handles_unmatched_pixels_and_color_free_control():
             c.targets(data, y, kind)
 
 
+def test_shared_recovers_affine_ink_despite_seven_outliers():
+    x = sample()
+    y = palette.luma(x)[..., None]
+    slope, shift = c.chroma(np.array([[0.2, 0.1, -0.3], [-0.1, 0.05, 0.15]]))
+    wanted = y + y * slope + shift
+    positives = wanted[::-1, ::-1].copy()
+    positives[:7] = x[:7]  # at least eight of the other fifteen remain exact
+    change = c.targets(x, positives, "shared")
+    np.testing.assert_allclose(x + change, wanted, atol=1e-12, rtol=0)
+    np.testing.assert_allclose(palette.luma(change), 0, atol=1e-12)
+
+
+def test_shared_excludes_own_positive_and_projects_both_medians():
+    x = sample()
+    y = palette.luma(x)[..., None]
+    curves = c.chroma(np.random.default_rng(391).normal(size=(16, 2, 3)) * 0.1)
+    positives = y + y * curves[:, :1] + curves[:, 1:]
+    change = c.targets(x, positives, "shared")
+    other = np.median(curves[1:], axis=0)
+    assert (np.abs(palette.luma(other)) > 1e-4).all()
+    slope, shift = c.chroma(other)
+    np.testing.assert_allclose(
+        x[0] + change[0], y[0] + y[0] * slope + shift, atol=1e-12, rtol=0
+    )
+    np.testing.assert_allclose(palette.luma(change), 0, atol=1e-12)
+    positives[0] = x[0]
+    changed = c.targets(x, positives, "shared")
+    np.testing.assert_array_equal(changed[0], change[0])
+    assert np.max(np.abs(changed[1:] - change[1:])) > 1e-4
+
+
+def test_shared_neutral_never_reads_positives():
+    x = sample()
+    expected = c.targets(x, x, "shared")
+    for unused in (None, x[::-1], np.full_like(x, np.nan)):
+        np.testing.assert_array_equal(c.targets(x, unused, "shared_neutral"), expected)
+    with pytest.raises(ValueError):
+        c.targets(x, np.full_like(x, np.nan), "shared")
+    with pytest.raises(ValueError):
+        c.targets(x[:15], None, "shared_neutral")
+
+
 def test_display_sums_distinguish_clipped_changes():
     x = sample()[0].reshape(64, 64, 3)
     ref = c.curve([[0.12, 0.01, -0.1], [0.06, 0.02, -0.03]])

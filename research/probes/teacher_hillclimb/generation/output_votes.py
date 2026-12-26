@@ -34,6 +34,7 @@ def trials(source):
         if (
             case.arm == "clean"
             or case.arm == "agreement"
+            or (case.arm in decoder.COMMON and case.target in decoder.SHARED)
             or (case.arm in decoder.CONTROLS and case.target in ("direct", "palette"))
         ):
             yield i, case, w

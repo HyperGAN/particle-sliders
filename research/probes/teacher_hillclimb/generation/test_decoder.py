@@ -14,7 +14,8 @@ from .test_votes import fixture
 pytestmark = pytest.mark.research
 
 
-def test_neutral_control_never_opens_positives(monkeypatch):
+@pytest.mark.parametrize("target", ["neutral", "shared_neutral"])
+def test_neutral_control_never_opens_positives(monkeypatch, target):
     rng = np.random.default_rng(503)
     base = rng.normal(0, 0.33, (16, 4096, 3))
 
@@ -24,13 +25,11 @@ def test_neutral_control_never_opens_positives(monkeypatch):
 
     monkeypatch.setattr(color, "area_fields", neutral)
     case = decoder.Case(
-        "first", "silver", "agreement", "neutral", tuple((i, 1) for i in range(16, 32))
+        "first", "silver", "agreement", target, tuple((i, 1) for i in range(16, 32))
     )
     x, y = decoder.tensors(None, case)
     np.testing.assert_array_equal(x[..., :3], base)
-    np.testing.assert_array_equal(
-        y, color.targets(base, np.zeros_like(base), "neutral")
-    )
+    np.testing.assert_array_equal(y, color.targets(base, np.zeros_like(base), target))
     with pytest.raises(ValueError, match="leaked"):
         decoder.tensors(None, case, np.zeros((4, 3)))
     with pytest.raises(ValueError, match="underfilled"):
@@ -76,7 +75,14 @@ def make_experiment(root, monkeypatch):
     decoder.combine(root, root, root)
     rows = decoder.table(root)
     assert (
-        len(rows) == 792 + 48 * (len(prints.DISCOUNTED) + len(prints.FALLBACKS))
+        len(rows)
+        == 24
+        * (
+            1
+            + 2 * len(prints.ARMS)
+            + 2 * len(decoder.CONTROLS)
+            + len(decoder.COMMON) * len(decoder.SHARED)
+        )
         and len({c.selection for c, _, _, _ in rows if c.arm == "clean"}) == 6
     )
     assert all((w is None) == (not c.complete) for c, _, _, w in rows)
@@ -154,7 +160,7 @@ def test_blind_first_seed_pair_deduplication_and_short_fits(tmp_path, monkeypatc
     monkeypatch.setattr(audit, "display", mock)
     audit.prepare(tmp_path, tmp_path, None)
     selections = audit.groups(tmp_path)
-    assert len(selections) == 60
+    assert len(selections) == 84
     assert selections["second", "silver", "balanced", "palette"] == []
     union = {k for cells in selections.values() for k in cells}
     assert len(union) == 8 * 3 * 2
@@ -177,3 +183,5 @@ def test_blind_first_seed_pair_deduplication_and_short_fits(tmp_path, monkeypatc
     assert result["overall"]["balanced/palette"]["slots"] == 48
     assert result["styles"]["silver"]["balanced/palette"]["judged"] == 8
     assert result["overall"]["agreement/direct"]["useful"] == 0
+    assert result["overall"]["agreement/shared"]["judged"] == 48
+    assert result["overall"]["minimum/shared_neutral"]["judged"] == 0

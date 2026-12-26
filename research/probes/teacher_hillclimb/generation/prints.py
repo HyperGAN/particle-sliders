@@ -20,7 +20,7 @@ WIDE = ("wide", "scores", "ablation", "agreement")
 VISUAL = ("visual", "visual_agreement")
 DESCRIPTIONS = (2, 5)
 STANDARD = (*BASE, *WIDE, *VISUAL)
-DISCOUNTED = economize.ARMS
+DISCOUNTED = (*economize.ARMS, "minimum")
 FALLBACKS = {"balanced_rescue": "balanced", "agreement_rescue": "agreement"}
 ARMS = (*STANDARD, *DISCOUNTED, *FALLBACKS)
 HEAD = ("block", "effect", "arm", "slot", "scene", "action")
@@ -170,6 +170,26 @@ def wide_table(rows, block, effect):
     return palette.panel(packed, scenes, effect), set(local)
 
 
+def minimum(valid, order):
+    """Pay the 32 first attempts, then stop when 16 distinct scenes qualify."""
+    require(
+        valid.shape == (32, menu.ACTIONS) and order.shape == valid.shape,
+        "expected 32 scenes",
+    )
+    first, second = order[:, :2].T
+    require((first != second).all(), "duplicate action")
+    mask = np.zeros_like(valid)
+    mask[np.arange(32), first] = True
+    passed = valid[np.arange(32), first]
+    count = int(passed.sum())
+    for i in np.flatnonzero(~passed):
+        if count >= COUNT:
+            break
+        mask[i, second[i]] = True
+        count += int(valid[i, second[i]])
+    return mask
+
+
 def compare(block, effect, rows, book, locked):
     full, present = wide_table(rows, block, effect)
     table = breadth.prefix(full, 24)
@@ -227,6 +247,8 @@ def compare(block, effect, rows, book, locked):
         economize.choices(full, trial, full_rank, economize.plans(), observations)
     )
     order = retry.schedule(32, trial)
+    small = minimum(full.valid, order)
+    choices["minimum"] = observations(small).pick(full_rank), small
     for name, baseline in FALLBACKS.items():
         mask = rescue.purchase(full.valid, order, baseline)
         new = rescue.choose(full, mask, gram, cross(mask), baseline)

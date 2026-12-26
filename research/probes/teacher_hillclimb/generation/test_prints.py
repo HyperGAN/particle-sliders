@@ -185,3 +185,27 @@ def test_print_rescue_borrows_complementary_cell(baseline):
         if previous != baseline:
             for expected, actual in zip(cases[previous], cases[arm], strict=True):
                 np.testing.assert_array_equal(expected, actual)
+
+
+def test_minimum_cost_keeps_every_possible_fit_and_hides_unseen_cells():
+    for seed in range(64):
+        rng = np.random.default_rng(seed)
+        order = retry.schedule(32, seed)
+        valid = rng.random(order.shape) < seed / 63
+        full = valid[np.arange(32)[:, None], order[:, :2]]
+        mask = prints.minimum(valid, order)
+        assert 32 <= mask.sum() <= 64
+        assert np.array_equal(mask[np.arange(32), order[:, 0]], np.ones(32, bool))
+        assert not (mask[np.arange(32), order[:, 1]] & full[:, 0]).any()
+        assert not mask[np.arange(32)[:, None], order[:, 2:]].any()
+        assert min(16, int((mask & valid).any(1).sum())) == min(
+            16, int(full.any(1).sum())
+        )
+        hidden = np.where(mask, valid, ~valid)
+        np.testing.assert_array_equal(mask, prints.minimum(hidden, order))
+        if full[:, 0].sum() >= 16:
+            assert mask.sum() == 32
+        elif full.any(1).sum() >= 16:
+            assert int((mask & valid).sum()) == 16
+        else:
+            assert mask.sum() == 64 - full[:, 0].sum()
