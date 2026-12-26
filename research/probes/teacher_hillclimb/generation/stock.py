@@ -162,13 +162,19 @@ def metrics(task, w):
     )
 
 
-def report(rows, plans=ARMS, n=N):
+def report(rows, plans=ARMS, n=N, *, expected=None):
     winner = plans[-1]
+    keys = [t for t in (tasks() if expected is None else expected) if t[2] % 1000 < n]
+    require(
+        len(set(keys)) == len(CELLS) * n
+        and [t[:2] for t in keys] == [c for c in CELLS for _ in range(n)],
+        "invalid release trial keys",
+    )
     rows = [r for r in rows if r["arm"] in plans and r["seed"] % 1000 < n]
     for arm in plans:
         require(
             [(r["condition"], r["effect"], r["seed"]) for r in rows if r["arm"] == arm]
-            == [t for t in tasks() if t[2] % 1000 < n],
+            == keys,
             "missing, duplicate or unordered release trial",
         )
     for r in rows:
