@@ -14,7 +14,7 @@ Run these commands from the repository root in a clean Python 3.11+ environment 
 
 ```sh
 python -m pip install --no-deps --require-hashes -r packages/particle-sliders-core/requirements-engine.txt
-python -m pip install 'particle-sliders-core[joint2,serialization] @ git+https://github.com/HyperGAN/particle-sliders.git@f5fbe3403a881c7be3838f42864c2d2918af8b8c#subdirectory=packages/particle-sliders-core'
+python -m pip install 'particle-sliders-core[joint2,serialization] @ git+https://github.com/HyperGAN/particle-sliders.git@2ce2b835e326b48d1316dfcc4a9b628a7d84e82c#subdirectory=packages/particle-sliders-core'
 python -m pip check
 python - <<'PY'
 from importlib.metadata import version
@@ -32,8 +32,8 @@ Expect `0.20.0` / `unified_v22` and commit `a331118b525893459d79a3f982e73575f871
 | Component | Tested source | Availability |
 | --- | --- | --- |
 | [ParticleGAN 0.20.0](https://github.com/HyperGAN/ParticleGAN/releases/tag/v0.20.0) | [`a331118b`](https://github.com/HyperGAN/ParticleGAN/commit/a331118b525893459d79a3f982e73575f871f0ec) · wheel SHA-256 `c2e29cb04b49ab490e63295887d2a75a1d2890f36d6224fecb8c8bce8018d344` · sources SHA-256 `44ffe805c6a7b5d06c4613bfc8c124b3dba47bb4574e5268e2c5a770d78b14d4` | Published wheel |
-| HyperGAN 2.9.0 | [`9d2139a5`](https://github.com/HyperGAN/HyperGAN/commit/9d2139a5688cff956dd96f42f010b0c7bace553b) · reporting source SHA-256 `53e77b802fd524548679343c2388f9605f710dbc662de5bd903e18f7eddbdd15` | Same source tree as [v2.9.0](https://github.com/HyperGAN/HyperGAN/releases/tag/v2.9.0) |
-| Shared core 0.20.0 | [`f5fbe340`](https://github.com/HyperGAN/particle-sliders/tree/f5fbe3403a881c7be3838f42864c2d2918af8b8c/packages/particle-sliders-core) | On `develop` · install from Git |
+| HyperGAN 2.10.0 | [`8eba0e15`](https://github.com/HyperGAN/HyperGAN/commit/8eba0e15a5c0865b8d8fdf603ef35edb8756f279) · reporting source SHA-256 `40cdee5ed0a944944155a76adbab4e773577bd310611bc9ed8f7cd85f8e9472c` | Same source tree as [v2.10.0](https://github.com/HyperGAN/HyperGAN/releases/tag/v2.10.0) |
+| Shared core 0.20.0 | [`2ce2b835`](https://github.com/HyperGAN/particle-sliders/tree/2ce2b835e326b48d1316dfcc4a9b628a7d84e82c/packages/particle-sliders-core) | On `develop` · install from Git |
 
 ## Open an existing file
 

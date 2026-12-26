@@ -73,7 +73,7 @@ The paired-response leaderboard compares cycle28 with its pointwise critic and w
 
 ## Shared core
 
-Core **0.20.0** uses Python 3.11+, PyTorch 2.13–2.x and HyperGAN 2.9.0’s component API.
+Core **0.20.0** uses Python 3.11+, PyTorch 2.13–2.x and HyperGAN 2.10.0’s component API.
 Fresh conditional training uses **ParticleGAN 0.20.0** and **Unified v22**.
 See the [installation, checkpoint and product verification guide](docs/inventory/particlegan-0.20.0.md) for `develop`.
 When upgrading an existing environment, install the

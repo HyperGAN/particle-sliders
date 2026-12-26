@@ -79,7 +79,7 @@ DEFAULT_DIFFUSERS_PIN = (
 )
 DEFAULT_HYPERGAN_PIN = (
     "hypergan[components] @ git+https://github.com/HyperGAN/HyperGAN.git"
-    "@9d2139a5688cff956dd96f42f010b0c7bace553b"
+    "@8eba0e15a5c0865b8d8fdf603ef35edb8756f279"
 )
 EDITABLE_PACKAGES = (
     "packages/particle-slider-merging",
@@ -780,7 +780,7 @@ def build_bootstrap_script(
           git checkout {anima_sha_q}
         fi
 
-        # 3. Verify/install PyTorch + ParticleGAN 0.20.0 + HyperGAN 2.9.0 + particle-sliders + Anima deps
+        # 3. Verify/install PyTorch + ParticleGAN 0.20.0 + HyperGAN 2.10.0 + particle-sliders + Anima deps
         cd /content/particle-sliders
         if ! python3 -c "import re, torch; m = re.match(r'^(\\d+)\\.(\\d+)', torch.__version__); v = (int(m.group(1)), int(m.group(2))) if m else (0, 0); ok = (2, 13) <= v < (3, 0) {cuda_check}; print('[vm] preinstalled torch:', torch.__version__, 'cuda:', torch.cuda.is_available(), 'ok:', ok); raise SystemExit(0 if ok else 1)"; then
           echo "[vm] Upgrading torch to satisfy torch>=2.13,<3 via uv..."

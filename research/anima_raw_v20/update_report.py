@@ -875,7 +875,7 @@ def render_report_markdown(
         "# Anima Raw ParticleGAN `unified_v20` Slider Study — Living Report",
         "",
         f"**Last Updated:** {_utc_now()}  ",
-        "**Base Branch:** `origin/develop` (`particlegan==0.20.0`, `unified_v22`, `hypergan==2.9.0`, RAW weights, `ema_decay=None`; archived `0.19.x`/`unified_v21` and `0.18.1`/`unified_v20` controls preserved)  ",
+        "**Base Branch:** `origin/develop` (`particlegan==0.20.0`, `unified_v22`, `hypergan==2.10.0`, RAW weights, `ema_decay=None`; archived `0.19.x`/`unified_v21` and `0.18.1`/`unified_v20` controls preserved)  ",
         "**Base Model & Sampler:** `circlestone-labs/Anima:turbo-v1.1`, `512×512`, Euler 10 steps, CFG 1.0, shift 3.0  ",
         "**Checkpoints Evaluated:** `t ∈ {64, 128, 256, 448, 768, 1024, 1536, 2048}` (4.5× overtraining, constant LR)",
         "",
