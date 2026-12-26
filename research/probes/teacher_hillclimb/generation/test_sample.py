@@ -65,3 +65,32 @@ def test_informative_forecast_fits_budget_and_beats_both_simple_samples():
     assert result["passes"]
     assert result["full_pp"] == 50
     assert result["designs"]["priority"]["rms_pp"] > 0
+
+
+def test_evaluation_binds_the_two_complete_game_tables_and_plan(tmp_path):
+    import csv
+
+    u = sample.uncertainty
+    for name in (sample.FILE, u.FILE):
+        (tmp_path / name).write_bytes((sample.DATA / name).read_bytes())
+    forecasts = list(sample.votes.records(tmp_path / u.FILE, u.HEAD))
+    columns = sample.stock.columns(True)
+    for group, rows in ((u.g, forecasts[:1200]), (u.middle_game, forecasts[1200:])):
+        with (tmp_path / f"{group.TRIALS}.csv").open("w", newline="") as file:
+            writer = csv.DictWriter(file, fieldnames=columns)
+            writer.writeheader()
+            for model in ("stock", "fast"):
+                for row in rows:
+                    bit = row[6] if model == "fast" else int(row[3] == "middle")
+                    fields = dict(zip(sample.stock.HEAD, row[:6], strict=True))
+                    writer.writerow({**fields, "learner": model, "nominal": bit})
+    result = sample.evaluate(tmp_path)
+    assert result["full_pp"] == 100 and result["forecast_pp"] == 6.25
+    assert result["designs"]["uniform"]["estimate_pp"] == 100
+    with (tmp_path / sample.FILE).open("ab") as file:
+        file.write(b"\n")
+    with pytest.raises(ValueError, match="sample changed"):
+        sample.evaluate(tmp_path)
+    (tmp_path / u.FILE).write_bytes(b"")
+    with pytest.raises(ValueError, match="forecasts changed"):
+        sample.evaluate(tmp_path)
