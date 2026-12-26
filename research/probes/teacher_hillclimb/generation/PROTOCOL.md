@@ -911,3 +911,56 @@ targets and the same three seeds. Preserve every complete baseline fit.
 As before, the ink check is on teachers and uses the separate selection
 reader. Treat savings in stored work from reusing identical fits as
 distinct from the per-request render budgets.
+
+## Is the limitation in the proposals or in the admission checks?
+
+The first complete paired audit found that 39 out of 80 slots could
+have useful examples among 236 valid pairs, with 35 selected by paired
+replacement. The earlier inspection had no reference on the other
+466 measured proposals. A low ceiling can reflect a poor menu, an
+inaccurate admission test, or both. Keep all selection decisions and
+integrity requirements intact. This is an audit of potential missed
+opportunities. No rejected proposal becomes a training example.
+
+Obtain three complete paired readings of **all 702** recorded attempts
+using the same role-aware rubric as before. Interleave admitted and
+rejected proposals without revealing membership. Use independently
+shuffled orders for each role within each of four groups (prismatic
+and gravity together, cyanotype, sunlight, iris). Show each reader
+the effect and two images without prompt, scores or earlier grades.
+Assign U and V to sessions that previously examined other concepts
+in this archive. W may have seen the corresponding subset of the
+earlier 87 paired examples. Report both a two-out-of-three reference
+and a sensitivity analysis requiring independent complete useful
+votes by U and V. Also show each role, unanimous counts, unknowns,
+disagreements, and concordance with the earlier reference on the 236
+shared pairs. Readers share a model family and sessions are reused
+across disjoint effects. Treat these readings as sensitivity checks.
+Do not pool votes from the separate stages.
+
+For each concept, count distinct scenes with any useful pair, capped
+at 16. Report the following **nested hindsight ceilings** under the
+new reference and the gains at each step. Never select on these votes.
+
+1. Historical admission with its final score floor.
+2. The existing broader validity test.
+3. Structurally passing and positive-gain with a qualifying neutral,
+   ignoring only the scalar quality and match cutoffs for this count.
+4. Both structures passing, regardless of scalar readings.
+5. Both structures passing or ambiguous, with no explicit failure.
+6. All observed alternatives, including explicit structural failures.
+
+Also split hard rejections into mutually exclusive reasons in this order:
+any explicit structure failure, ambiguous structure, failed neutral
+or nonpositive gain, low quality or match. For each category count
+options, distinct scenes, visible effect, intact and matched positives,
+and complete useful votes. Report useful scenes that have no useful
+valid alternative. A pair can be visually useful under this rubric yet
+inappropriate for training. No causal inference or tuning a gate on this
+audit. The total possible uplift is the full-menu ceiling minus the
+valid ceiling on the same readings. The remaining unfillable slots
+measure what no selector could recover on the recorded scenes.
+A gain of five or more slots on both references from the scalar
+quality and match step alone warrants a separate prospective audit of
+those scores before spending more on renders. It does not authorize
+relaxing a hard check. Show the evidence by concept either way.
