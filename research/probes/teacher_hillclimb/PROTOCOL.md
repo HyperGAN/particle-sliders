@@ -204,3 +204,22 @@ the incumbent and rotate the three AI reading sessions so each supplies the
 additional check once. Each comparison uses the two remaining readers as
 its joint reference. The rotations reuse data and cannot be pooled as
 independent replications. No further threshold selection on this archive.
+
+### Paired preservation check
+
+A's seven broader replacements increased clear pairs by five against B and
+C. Four net gains came from sunlight, where the stored average scene match
+fell. Keep A's choices unchanged and inspect the union of 80 incumbents
+and seven alternatives in three new blinded sessions, D, E and F. These
+are additional readings of **the same data by the same model family**.
+They do not add independent subjects, human labels or fresh vibes.
+
+Show each original and its positive together with roles known, in shuffled
+order, with neither membership nor earlier grades. Ask separately about
+effect at OFF and ON, scene match, and visible integrity. For a useful pair
+require a readable OFF below clear, a clear positive, a preserved scene
+and an intact positive in the **same** reading. Require two of three such
+votes per pair. Count unknowns as non-passes. Report counts for each session,
+unanimous agreement, and the majority on scene match and integrity separately.
+Compare only the frozen proposals to their own baseline, with the same
+rubrics and denominators on both sides. No policy tuning follows this check.
