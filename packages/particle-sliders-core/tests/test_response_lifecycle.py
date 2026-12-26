@@ -263,8 +263,36 @@ def test_cli_response_capabilities_and_outputs(tmp_path, vector, capsys):
     main(['capabilities', '--interface', 'response', '--config', str(path)])
     assert json.loads(capsys.readouterr().out)['response_domain'] == 'continuous_vector'
     main(['train', '--interface', 'response', '--config', str(path), '--out', str(tmp_path / 'run'),
-          '--stop-after', '2', '--export-format', 'both'])
+          '--stop-after', '2', '--export-format', 'both', '--export-policy', 'raw'])
+    assert json.loads((tmp_path / 'run/manifest.json').read_text())['export']['policy'] == 'raw'
     main(['evaluate', '--interface', 'response', '--config', str(path),
           '--resume', str(tmp_path / 'run/training.pt'), '--out', str(tmp_path / 'probe.pt')])
     probe = torch.load(tmp_path / 'probe.pt', weights_only=True)
     assert probe['kind'] == 'native_final_hidden_fixture' and not probe['quality_validated']
+
+
+def test_default_response_worker_uses_paired_delivery(tmp_path, vector, monkeypatch):
+    from particle_sliders.execution.session_worker import main
+    from particle_sliders.export_v2 import verify_receipt
+    from particle_sliders.native_lora import LoRANetwork
+
+    class NativeLoRA(vector.Native):
+        def __init__(self, model_file):
+            super().__init__(model_file)
+            self.model = torch.nn.Linear(1, 32, bias=False).requires_grad_(False)
+            self.model.weight.zero_()
+            self.adapter = LoRANetwork(self.model, rank=1, target_plan=[('edit', self.model)])
+            self.network = vector.AdapterParameters(self.adapter.named_parameters(), self.scaled)
+
+        def response(self, *, strength=1., seed=0, value=None):
+            return (self.base if value is None else value) + strength * self.model(torch.ones(1, 1))
+
+    monkeypatch.setattr(vector, 'Native', NativeLoRA)
+    output = tmp_path / 'response-run'
+    path = tmp_path / 'config.json'
+    path.write_text(json.dumps(config(tmp_path).as_dict()))
+    main(['--interface', 'response', '--config', str(path), '--output', str(output),
+          '--stop-after', '2', '--export-format', 'v2'])
+    receipt = verify_receipt(output / 'adapter-v2.pt')
+    assert receipt['report']['num_sites'] == 1
+    assert receipt['report']['num_groups'] + receipt['validation_groups'] == 4

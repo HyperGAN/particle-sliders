@@ -1,5 +1,7 @@
 # Model-independent Particle Sliders core
 
+See [Export v2](EXPORT-V2.md) for fresh teacher delivery, strength search and distillation.
+
 Core 0.18.1 uses the HyperGAN component interface. Product repositories
 depend on this core and register or inject their
 native factories. The core never constructs a named pretrained model. For model setup, training

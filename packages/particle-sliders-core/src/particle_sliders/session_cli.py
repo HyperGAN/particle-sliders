@@ -1,7 +1,6 @@
 """Installed CLI for registered image backends; all models must be locally staged."""
 import argparse
 from dataclasses import asdict
-import hashlib
 import json
 import sys
 from pathlib import Path
@@ -26,7 +25,8 @@ def main(argv=None):
 
 def legacy_main(argv=None):
     import torch
-    from .lifecycle import SessionConfig, atomic_save, atomic_json, backend, open_session
+    from .execution.session_worker import EXPORT_POLICIES, deliver, export_policy, save_checkpoint
+    from .lifecycle import SessionConfig, atomic_save, backend, open_session
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('operation', choices=('capabilities', 'train', 'evaluate', 'render', 'infer'))
     parser.add_argument('--interface', choices=('image', 'response'), default='image')
@@ -40,6 +40,8 @@ def legacy_main(argv=None):
     parser.add_argument('--export-format', choices=('v1', 'v2', 'both'), default='v1',
                         help='train exports: v1 adapter.pt, v2 native-only adapter-v2.pt, or both')
     parser.add_argument('--selection', choices=('raw',), default='raw')
+    parser.add_argument('--export-policy', choices=EXPORT_POLICIES,
+                        help='delivery weights after training, independent of packet format')
     parser.add_argument('--row', type=int, default=0)
     parser.add_argument('--seed', type=int, default=0)
     parser.add_argument('--strength', type=float, default=1.)
@@ -50,6 +52,8 @@ def legacy_main(argv=None):
         parser.error('--split applies only to evaluate')
     if args.operation != 'train' and args.export_format != 'v1':
         parser.error('--export-format applies only to train')
+    if args.operation != 'train' and args.export_policy is not None:
+        parser.error('--export-policy applies only to train')
     if args.operation == 'infer':
         return infer(args, parser)
     if args.config is None:
@@ -66,31 +70,38 @@ def legacy_main(argv=None):
         parser.error('--out is required')
     if args.operation == 'train' and args.out.exists() and any(args.out.iterdir()):
         raise ValueError('training output must be a new empty directory to preserve existing receipts')
+    if args.operation == 'train':
+        policy = export_policy(args.export_policy, args.resume)
     native = json.loads(args.native.read_text()) if args.native else {}
     references = native.get('images')
-    with open_registered(config, resume=args.resume, artifact=args.artifact,
-                      operation=args.operation, strength=args.strength, references=bool(references), output_type=native.get('output_type'), native_request=native) as session:
+    native_training = (getattr(resolve(config.backend), 'open_training', None)
+                       if args.operation == 'train' and args.artifact is None else None)
+    context = (native_training(config, resume=args.resume) if callable(native_training)
+               else open_registered(config, resume=args.resume, artifact=args.artifact,
+                   operation=args.operation, strength=args.strength, references=bool(references),
+                   output_type=native.get('output_type'), native_request=native))
+    with context as session:
         if args.operation == 'train':
             if args.export_format in ('v2', 'both'):
                 from .inference import InferenceSpec
                 from .lifecycle import UnsupportedOperation
                 if not isinstance(session.binding.inference, InferenceSpec):
                     raise UnsupportedOperation('v2 export requires a product native-only InferenceSpec before training')
+            horizon = session.game.recipe.total_steps
+            target = horizon if args.stop_after is None else args.stop_after
+            if not 0 < target <= horizon or session.game.completed_steps > target:
+                raise ValueError('stop-after must be positive and within the remaining fixed budget')
             args.out.mkdir(parents=True, exist_ok=True)
             with (args.out / 'metrics.jsonl').open('a') as stream:
-                session.train(stop_after=args.stop_after,
-                    on_step=lambda metrics: stream.write(json.dumps(metrics, allow_nan=False) + '\n'))
-            session.checkpoint(args.out / 'training.pt')
-            names = ['training.pt', 'metrics.jsonl']
-            if args.export_format in ('v1', 'both'):
-                session.export(args.out / 'adapter.pt', selection=args.selection)
-                names.append('adapter.pt')
-            if args.export_format in ('v2', 'both'):
-                session.export_inference(args.out / 'adapter-v2.pt', selection=args.selection)
-                names.append('adapter-v2.pt')
-            files = {name: hashlib.sha256((args.out / name).read_bytes()).hexdigest() for name in names}
-            atomic_json(args.out / 'manifest.json', dict(manifest=session.manifest,
-                completed_steps=session.game.completed_steps, files=files))
+                if session.game.completed_steps < target:
+                    session.train(stop_after=target,
+                        on_step=lambda metrics: stream.write(json.dumps(metrics, allow_nan=False) + '\n'))
+            if session.game.completed_steps != target:
+                raise RuntimeError('session did not reach the requested update boundary')
+            marker = save_checkpoint(session, args.out / 'training.pt', policy,
+                                     marker=args.out / 'checkpoint.json')
+            deliver(session, args.out, marker, selection=args.selection, export_format=args.export_format,
+                    extra_files=('training.pt', 'checkpoint.json', 'metrics.jsonl'))
         elif args.operation == 'evaluate':
             atomic_save(args.out, {'kind': getattr(session.capabilities, 'response_kind', 'native velocity response'), 'quality_validated': False,
                 'split': args.split, 'row': args.row, 'seed': args.seed, 'strength': args.strength,
