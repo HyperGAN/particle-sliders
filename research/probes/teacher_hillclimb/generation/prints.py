@@ -17,7 +17,9 @@ from . import simulate as s
 BLOCKS = ("first", "second")
 BASE = ("suffix", "prefix", "balanced", "fixed", "sham", "adaptive", "retry")
 WIDE = ("wide", "scores", "ablation", "agreement")
-ARMS = (*BASE, *WIDE)
+VISUAL = ("visual", "visual_agreement")
+DESCRIPTIONS = (2, 5)
+ARMS = (*BASE, *WIDE, *VISUAL)
 HEAD = ("block", "effect", "arm", "slot", "scene", "action")
 
 
@@ -42,8 +44,23 @@ def extra_jobs(block, effects=palette.PRINTS):
                 yield i, effect, int(k)
 
 
+def extra_with_descriptions(block):
+    ordered = list(extra_jobs(block))
+    for i, e, k in ordered:
+        yield i, e, k
+        # Keep each new neutral before its positives. Never duplicate a charge.
+        if e == "off":
+            for name in palette.PRINTS:
+                for j in DESCRIPTIONS:
+                    if (i, name, j) not in ordered:
+                        yield i, name, j
+
+
 def jobs(block):
-    return [*render.requests(block, ("off", *palette.PRINTS)), *extra_jobs(block)]
+    return [
+        *render.requests(block, ("off", *palette.PRINTS)),
+        *extra_with_descriptions(block),
+    ]
 
 
 def area(rgb):
@@ -77,7 +94,7 @@ def measures(cache, block):
         values = palette.measure(neutral, palette.describe(palette.display(rgb)), e)
         rows.append(dict(zip(palette.HEAD, [i, e, k, *values], strict=True)))
         position = indices(block).index(i)
-        if k in seen[e][position]:
+        if k in seen[e][position] or k in DESCRIPTIONS:
             diff = area(rgb) - x[:, :3]
             book[str(i)]["cross"][f"{e}-{k}"] = (x.T @ diff).tolist()
     return rows, book
@@ -123,11 +140,13 @@ def wide_table(rows, block, effect):
         for r in rows
         if r["effect"] == effect and r["scene"] in scenes
     }
-    require(len(local) == 24 * 6 + 8 * 2, "incorrect count of treatments")
+    require(
+        set(local) == {(i, k) for i, e, k in jobs(block) if e == effect},
+        "incorrect treatments",
+    )
     packed = []
     for i in scenes:
         measured = [k for k in range(6) if (i, k) in local]
-        require(len(measured) == (6 if i in scenes[:24] else 2), "wrong menu")
         example = local[i, measured[0]]
         for k in range(6):
             if (i, k) in local:
@@ -173,19 +192,29 @@ def compare(block, effect, rows, book, locked):
     choices["wide"] = wide, used
     scenes = indices(block)
     gram = np.array([book[str(i)]["gram"] for i in scenes])
-    cross = np.array(
-        [
-            book[str(scenes[r])]["cross"][f"{effect}-{k}"]
-            for r, k in zip(*np.nonzero(used & full.valid), strict=True)
-        ]
-    )
-    pairs = agreement.paid(full, used, gram, cross, rule)
+
+    def observations(mask):
+        cross = np.array(
+            [
+                book[str(scenes[r])]["cross"][f"{effect}-{k}"]
+                for r, k in zip(*np.nonzero(mask & full.valid), strict=True)
+            ]
+        )
+        return agreement.paid(full, mask, gram, cross, rule)
+
+    pairs = observations(used)
     require(np.array_equal(wide, pairs.pick(agreement.Rank())), "new wide baseline")
     scores, full_rank = agreement.ranks()
     for name, rank in zip(
         WIDE[1:], (scores, replace(full_rank, direction=0.0), full_rank), strict=True
     ):
         choices[name] = pairs.pick(rank), used
+
+    visual = np.zeros_like(used)
+    visual[:, DESCRIPTIONS] = True
+    descriptions = observations(visual)
+    choices["visual"] = descriptions.pick(agreement.Rank()), visual
+    choices["visual_agreement"] = descriptions.pick(full_rank), visual
 
     for ids, paid in choices.values():
         require(
@@ -264,7 +293,9 @@ if __name__ == "__main__":
             parser.error("provide --model and --cache")
         render.verify_model(args.model)
         render.collect(
-            args.model, args.cache, [job for b in BLOCKS for job in extra_jobs(b)]
+            args.model,
+            args.cache,
+            [job for b in BLOCKS for job in extra_with_descriptions(b)],
         )
     if args.stage == "dev":
         if args.cache:

@@ -15,16 +15,17 @@ def test_render_cost_and_roles():
     assert len(jobs) == 304
     for b in prints.BLOCKS:
         records = prints.jobs(b)
-        assert len(set(records)) == len(records) == 512
+        assert len(set(records)) == len(records) == 512 + {"first": 33, "second": 36}[b]
         assert all(render.side(i) == 384 for i, _, _ in records)
         for e in palette.PRINTS:
             order = retry.schedule(32, prints.seed(b, e))
             for j, i in enumerate(prints.indices(b)):
                 assert all((i, e, a) in records for a in order[j, :2])
+                assert all((i, e, a) in records for a in prints.DESCRIPTIONS)
         jobs.extend(records)
     for fold in ("cal", "test"):
         jobs.extend(render.requests(fold, ("off",)))
-    assert len(jobs) == len(set(jobs)) == 1416
+    assert len(jobs) == len(set(jobs)) == 1416 + 69
 
 
 def tones():
@@ -102,6 +103,11 @@ def test_private_render_free_replay_and_priority(tmp_path):
         assert len(mask) + mask.sum() == 96
         if name in prints.WIDE:
             np.testing.assert_array_equal(mask, cases["wide"][1])
+        if name in prints.VISUAL:
+            assert (
+                mask[:, prints.DESCRIPTIONS].all()
+                and np.isin(ids % 6, prints.DESCRIPTIONS).all()
+            )
         if name in prints.BASE[:6]:
             assert (mask.sum(1) == 3).all()
     assert (cases["wide"][1].sum(1) == 2).all()
@@ -114,3 +120,31 @@ def test_private_render_free_replay_and_priority(tmp_path):
     panel = menu.Counter(m).buy(np.tile([0, 1, 5], (16, 1)))
     assert panel.reward(m.off, "clear").sum() == 16
     assert study.locked()[1].peers == 0
+
+
+def test_new_description_cells_cannot_affect_primary_comparisons():
+    b, e = "second", "cyan"
+    ordinary = set(prints.extra_jobs(b))
+    added = set(prints.extra_with_descriptions(b)) - ordinary
+    lock = prints.optimize(fake_table(render.requests("dev", palette.PRINTS)))
+    data = fake_table(prints.jobs(b))
+    # Plan a deliberately incomplete extra pool with just a handful of valid images.
+    book = {
+        str(i): {
+            "gram": np.eye(4),
+            "cross": {f"{e}-{k}": np.ones((4, 3)) for k in range(6)},
+        }
+        for i in prints.indices(b)
+    }
+    baseline = prints.compare(b, e, data, book, lock)
+    for r in data:
+        if (r["scene"], r["effect"], r["action"]) in added:
+            r.update(valid=0, on=0.0, on_grade=-1)
+    masked = prints.compare(b, e, data, book, lock)
+    for arm in prints.BASE + prints.WIDE:
+        for old, new in zip(baseline[arm], masked[arm], strict=True):
+            np.testing.assert_array_equal(old, new)
+    for r in data:
+        r.update(valid=0, on=0.0, on_grade=-1)
+    empty = prints.compare(b, e, data, book, lock)
+    assert all(len(ids) == 0 for ids, _ in empty.values())

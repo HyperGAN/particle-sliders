@@ -25,6 +25,9 @@ CONTRASTS = (
     ("wide", "balanced"),
     ("agreement", "wide"),
     ("agreement", "ablation"),
+    ("visual", "wide"),
+    ("visual_agreement", "agreement"),
+    ("visual_agreement", "visual"),
 )
 
 
@@ -56,7 +59,7 @@ def choices(source: Path):
     allowed = {}
     for b, e, arm in groups:
         orders = paid[f"{b}/{e}/{arm}"]
-        wide = arm in prints.WIDE
+        wide = arm in prints.WIDE + prints.VISUAL
         n = 32 if wide else 24
         require(isinstance(orders, list) and len(orders) == n, "invalid paid scenes")
         for order in orders:
@@ -69,7 +72,9 @@ def choices(source: Path):
                 "invalid paid actions",
             )
         require(n + sum(map(len, orders)) == 96, "invalid budget")
-        if wide:
+        if arm in prints.VISUAL:
+            require(orders == [list(prints.DESCRIPTIONS)] * n, "different descriptions")
+        if arm in prints.WIDE:
             require(orders == paid[f"{b}/{e}/wide"], "different wide purchases")
         allowed[b, e, arm] = dict(zip(prints.indices(b)[:n], orders, strict=True))
 
