@@ -186,11 +186,15 @@ def collect(task, plan, rule):
     return result
 
 
-def summarize(rows):
+def summarize(rows, *, arms=ARMS, expected=None, subsets=None):
+    if expected is None:
+        expected = tasks(False)
+    if subsets is None:
+        subsets = {"primary": slice(6), "null": slice(6, 8), "reversal": slice(8, 10)}
     cells = [(c, e) for c in CONDITIONS for e in pixels.EFFECTS]
     require(
         [(r["condition"], r["effect"], int(r["seed"]), r["arm"]) for r in rows]
-        == [(*t, arm) for t in tasks(False) for arm in ARMS],
+        == [(*t, arm) for t in expected for arm in arms],
         "missing, duplicate or unordered trial",
     )
     data = {
@@ -200,7 +204,7 @@ def summarize(rows):
             )
             for k in METRICS
         }
-        for a in ARMS
+        for a in arms
     }
     for arm in data.values():
         incomplete = arm["teachers"] < COUNT
@@ -221,19 +225,15 @@ def summarize(rows):
     }
 
     def difference(other, field):
-        return data["adaptive"][field] - data[other][field]
+        return data[arms[-1]][field] - data[other][field]
 
     tests = {}
-    for subset, indices in (
-        ("primary", slice(6)),
-        ("null", slice(6, 8)),
-        ("reversal", slice(8, 10)),
-    ):
+    for subset, indices in subsets.items():
         tests[subset] = {
-            field: {arm: paired(difference(arm, field)[indices]) for arm in ARMS[1:-1]}
+            field: {arm: paired(difference(arm, field)[indices]) for arm in arms[1:-1]}
             for field in ("raw", "calibrated")
         }
-    diff = difference("balanced", "raw")[:6]
+    diff = difference("balanced", "raw")[subsets["primary"]]
     gate = (
         data["clean"]["raw"].mean(axis=1).min() >= 0.95
         and diff.mean() >= 0.05

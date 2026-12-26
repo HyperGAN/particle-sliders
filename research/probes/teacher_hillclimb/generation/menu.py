@@ -51,7 +51,8 @@ class Readings:
     review: np.ndarray
 
     def reward(self, off, kind):
-        gain = (self.on - off[:, None]) * self.quality
+        baseline = off if self.on.ndim == 1 else off[:, None]
+        gain = (self.on - baseline) * self.quality
         if kind == "gain":
             value = gain
         elif kind == "grade":
