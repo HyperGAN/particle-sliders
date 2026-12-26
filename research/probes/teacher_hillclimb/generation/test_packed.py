@@ -66,3 +66,40 @@ def test_compression_requires_finite_paired_fields():
     ):
         with pytest.raises(ValueError, match="incompatible"):
             compress(a, b)
+
+
+def test_replay_checks_each_arm_and_selection():
+    from . import bridge
+    from .test_game import observations
+
+    rows = [
+        r
+        for r in observations()
+        if not r["arm"].startswith("coarse") or r["seed"] % 1000 < 12
+    ]
+    inputs = [r.copy() for r in rows]
+    report = bridge.summarize(inputs, rows, 100, 50)
+    assert report["passes"] and report["speedup"] == 2
+    assert report["arms"]["coarse_agreement"]["requests"] == 120
+    assert not bridge.summarize(inputs, rows, 100, 50.1)["passes"]
+    a = [r for r in inputs if r["arm"] == "agreement"]
+    b = [r for r in inputs if r["arm"] == "balanced" and r["nominal"]]
+    for i in range(13):
+        a[i]["nominal"] = 0
+        b[i]["nominal"] = 0
+    checks = bridge.summarize(inputs, rows, 100, 20)["checks"]
+    assert checks["within_five_points"] and not checks["matches_at_least_95_percent"]
+    a[0]["selection_sha256"] = "changed"
+    with pytest.raises(ValueError, match="different choices"):
+        bridge.summarize(inputs, rows, 100, 20)
+
+
+def test_packed_pilot_and_full_resolution_control():
+    from .. import archive
+    from . import packed, simulate
+
+    received = archive.read(simulate.DATA / "packed-pilot.json")
+    assert packed.pilot(received)["qualified"]
+    received["fits"][0]["weight"] = np.zeros((13, 3)).tolist()
+    with pytest.raises(ValueError, match="different compact pilot"):
+        packed.pilot(received)
