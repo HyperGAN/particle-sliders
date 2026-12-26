@@ -105,6 +105,12 @@ def tensors(cache, case, goal=None):
 
 
 def fit(out, source, cache, shard):
+    prints.verify(source)
+    cases = design(votes.choices(source), shard)
+    train(out / f"decoder-{shard}.csv", cases, source, cache)
+
+
+def train(path, cases, source, cache):
     from ..field import fit as game
 
     config = standards.locked(source)["config"]
@@ -114,14 +120,12 @@ def fit(out, source, cache, shard):
         render.verify_cache(cache, jobs) == archive.read(source / "print-source.json"),
         "different training images",
     )
-    prints.verify(source)
-    groups = votes.choices(source)
     # A restored collection repeats the same ordered pairs and seed.
     trained = {}
-    with (out / f"decoder-{shard}.csv").open("w", newline="") as file:
+    with path.open("w", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(COLUMNS)
-        for case in design(groups, shard):
+        for case in cases:
             if case.complete:
                 x, y = tensors(
                     cache, case, goals[case.effect] if case.arm == "clean" else None
@@ -153,11 +157,14 @@ def table(source, parts=None):
         if parts is None
         else [parts / f"decoder-{i}.csv" for i in range(len(votes.CELLS))]
     )
+    return validated(paths, design(votes.choices(source)))
+
+
+def validated(paths, cases):
+    """Require the ordered, paired attempts for the specified teacher sets."""
     records = (row for path in paths for row in votes.records(path, COLUMNS))
     trials = (
-        (case, learner, seed)
-        for case in design(votes.choices(source))
-        for learner, seed in case.attempts()
+        (case, learner, seed) for case in cases for learner, seed in case.attempts()
     )
     rows = []
     trained = {}

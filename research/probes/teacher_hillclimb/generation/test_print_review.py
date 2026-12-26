@@ -80,3 +80,51 @@ def test_original_charge_and_visual_choices():
     for pool in panels.values():
         assert r.review(pool, lambda k: True, None)[0] == pool.original
         assert r.review(pool, lambda k: False, None)[0] == pool.original
+
+
+def test_decoder_replay_uses_original_controls_and_fresh_receipts(
+    tmp_path, monkeypatch
+):
+    import numpy as np
+
+    from . import decoder, prints, review_fit, standards
+    from .test_decoder import make_experiment
+
+    make_experiment(tmp_path, monkeypatch)
+    selections = {
+        f"{b}/{e}/{review_fit.BASE}": {
+            "16": {"selected": [(i, e, 2) for i in prints.indices(b)[:16]]}
+        }
+        for b, e in votes.CELLS
+    }
+    monkeypatch.setattr(r, "panels", lambda source: {})
+    monkeypatch.setattr(r, "verified", lambda pools, source: selections)
+    goals = standards.standards(tmp_path)
+    with (tmp_path / review_fit.FILE).open("w", newline="") as file:
+        w = csv.writer(file)
+        w.writerow(decoder.COLUMNS)
+        for case in review_fit.cases(tmp_path):
+            for trial in case.attempts():
+                w.writerow([*case.head(*trial), *goals[case.effect].ravel()])
+
+    def observe(_cache, _fold, goals, selected):
+        rows = r.archive.read(tmp_path / "color-test.json")["rows"]
+        m = rows[0]["energy"]["silver"]
+        values = {}
+        for k, (e, weights) in selected.items():
+            a = round(np.linalg.norm(weights) / np.linalg.norm(goals[e]), 3)
+            values[k] = [[int(a * m), int(a * a * m)]] * 64
+        return {"rows": rows}, values
+
+    monkeypatch.setattr(standards, "observe", observe)
+    review_fit.measure(tmp_path, tmp_path, None)
+    review_fit.evaluate(tmp_path, tmp_path)
+    scored = r.archive.read(tmp_path / "review-fits.json")
+    s = scored["stock"]["all"]
+    assert s["clean"]["visible"] == s["direct"]["paired"]["wins"] == 18
+    assert s["direct"]["paired"]["both_complete"] == 0
+    assert scored["fast"]["styles"]["cyan"]["palette"]["after"]["passing"] == 128
+    path = tmp_path / "review-visible.csv"
+    path.write_text(path.read_text().replace("200000000", "210000000", 1))
+    with pytest.raises(ValueError, match="stale display"):
+        review_fit.evaluate(tmp_path, tmp_path)

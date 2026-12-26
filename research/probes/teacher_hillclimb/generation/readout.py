@@ -83,12 +83,12 @@ def measure(out, source, cache, shard):
     write(out / f"visible-{shard}.csv", values)
 
 
-def collect(source, rows, goals, parts=None):
+def collect(source, rows, goals, parts=None, *, prefix="color"):
     """Verify every exported filter has all 64 scenes, in order, on one fixed bank."""
     shards = range(len(votes.CELLS))
     if parts is None:
-        panel = archive.read(source / "color-test.json")
-        paths = [source / "color-visible.csv"]
+        panel = archive.read(source / f"{prefix}-test.json")
+        paths = [source / f"{prefix}-visible.csv"]
     else:
         panels = [archive.read(parts / f"test-{i}.json") for i in shards]
         stamps = [p.pop("receipt") for p in panels]
@@ -227,6 +227,22 @@ def summarize(rows, checks, qualified):
     return result
 
 
+def outcomes(rows, goals, cal, test, panel, values):
+    records = []
+    for i, (case, learner, seed, w) in enumerate(rows):
+        head = case.head(learner, seed)
+        metrics = score(w, case.effect, values.get(str(i)), goals, cal, test, panel)
+        records.append(dict(zip(OUTCOMES, [*head, *metrics], strict=True)))
+    return records
+
+
+def write_scores(path, records):
+    with path.open("w", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=OUTCOMES, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(records)
+
+
 def evaluate(out, source, parts=None):
     rows = decoder.table(source)
     goals = standards.standards(source)
@@ -236,15 +252,8 @@ def evaluate(out, source, parts=None):
     if parts is not None:
         study.dump(out / "color-test.json", panel)
         write(out / "color-visible.csv", values)
-    records = []
-    for i, (case, learner, seed, w) in enumerate(rows):
-        head = case.head(learner, seed)
-        metrics = score(w, case.effect, values.get(str(i)), goals, cal, test, panel)
-        records.append(dict(zip(OUTCOMES, [*head, *metrics], strict=True)))
-    with (out / "color.csv").open("w", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=OUTCOMES, lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(records)
+    records = outcomes(rows, goals, cal, test, panel, values)
+    write_scores(out / "color.csv", records)
     checks = {
         e: {str(d): standards.visible(panel, e, values[f"{e}-{d}"]) for d in DOSES}
         for e in palette.PRINTS
