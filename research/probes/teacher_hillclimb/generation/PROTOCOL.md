@@ -1458,3 +1458,45 @@ control used the multiplier selected on known calibration references.
 Require **both** that control and the wrong effect at unadjusted 1×
 to yield zero passes here. Keep them separate in the exports. Neither
 control changes the 1× endpoint or chooses which fit to use.
+
+## Will the same median edit work on a real generator?
+
+The search chose ten second attempts, prioritizing weak valid edits.
+In its separate fast confirmation it used about 74 renders and lost
+one net first fit in 2,560 under targeted review. The new game tests
+have not started yet. SD-Turbo confirmation rendering is under way.
+No scores or visual judgments from those images have been inspected.
+
+Apply the [exact ten-retry rule](results/middle.json) to each of the
+six 32-scene print collections before opening any evaluations. Keep
+all original gates, the two original schedules as separate controls,
+the 16 slots and the direction-based ranking. Use the paid print
+measurements already specified. No extra image is needed. Call
+this purchase `middle`. Include its ordered choices, costs, teacher
+judgments and direct and palette targets like the other plans. Add
+the original shared palette with positive and neutral-only inputs,
+including the first-seed output inspection for both.
+
+At each of the three prices (minimum, middle, full agreement), also
+apply the exact [median construction](results/consensus.json) to the
+four neutral features [R,G,B,1] and observed, direct RGB differences.
+The only change from the toy is the existing decoder feature bank.
+The constructor takes products of the 64 × 64 area means on the
+selected pairs. As a negative control, replace positives with other
+selected neutrals, rotating the ordered 16 by one. Preserve the
+actual selections, three paired game seeds, fast learner, wrong-style
+and clean controls, display rounding and first-seed convolution
+and visual checks. Count a shortfall as a failed fit. Use the same
+blind first eight outputs and shuffled union as the original trial.
+
+Compare the median of direct filters with direct training at the
+same price, and with the print-specific shared palette. Show both
+the numeric and visual counts by style. Use the same signal test as
+before, with four of six passing game fits **in each tint**, both
+measures above the corresponding neutral-only control for each tint,
+all clean checks and no wrong-style raw passes. Report the cost
+comparison of middle to full for each type of shared target, holding
+the type fixed. Use the same ≤76.8 mean cost, no net loss and at
+most one paired loss per style. The primary print tests and the
+minimum-cost shared palette test keep their original cases and
+criteria. A win on the synthetic operators need not transfer here.
