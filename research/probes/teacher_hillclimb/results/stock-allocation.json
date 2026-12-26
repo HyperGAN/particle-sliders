@@ -1,0 +1,592 @@
+{
+  "free": {
+    "families": {
+      "lookalike": {
+        "active": {
+          "checks": 0,
+          "damage": 535,
+          "incomplete": 0,
+          "nominal": 2,
+          "renders": 2304,
+          "scenes": 980,
+          "starts": 732,
+          "working": 3
+        },
+        "fixed": {
+          "checks": 0,
+          "damage": 680,
+          "incomplete": 0,
+          "nominal": 1,
+          "renders": 2304,
+          "scenes": 786,
+          "starts": 576,
+          "working": 3
+        }
+      },
+      "misleading": {
+        "active": {
+          "checks": 0,
+          "damage": 1367,
+          "incomplete": 0,
+          "nominal": 0,
+          "renders": 2304,
+          "scenes": 153,
+          "starts": 819,
+          "working": 0
+        },
+        "fixed": {
+          "checks": 0,
+          "damage": 1382,
+          "incomplete": 0,
+          "nominal": 0,
+          "renders": 2304,
+          "scenes": 129,
+          "starts": 576,
+          "working": 0
+        }
+      },
+      "noisy": {
+        "active": {
+          "checks": 0,
+          "damage": 413,
+          "incomplete": 0,
+          "nominal": 1,
+          "renders": 2304,
+          "scenes": 1027,
+          "starts": 740,
+          "working": 4
+        },
+        "fixed": {
+          "checks": 0,
+          "damage": 438,
+          "incomplete": 0,
+          "nominal": 2,
+          "renders": 2304,
+          "scenes": 954,
+          "starts": 576,
+          "working": 6
+        }
+      },
+      "plain": {
+        "active": {
+          "checks": 0,
+          "damage": 266,
+          "incomplete": 0,
+          "nominal": 5,
+          "renders": 2304,
+          "scenes": 1213,
+          "starts": 743,
+          "working": 10
+        },
+        "fixed": {
+          "checks": 0,
+          "damage": 203,
+          "incomplete": 0,
+          "nominal": 11,
+          "renders": 2304,
+          "scenes": 1313,
+          "starts": 576,
+          "working": 17
+        }
+      },
+      "rare-framing": {
+        "active": {
+          "checks": 0,
+          "damage": 244,
+          "incomplete": 0,
+          "nominal": 6,
+          "renders": 2304,
+          "scenes": 1206,
+          "starts": 732,
+          "working": 12
+        },
+        "fixed": {
+          "checks": 0,
+          "damage": 317,
+          "incomplete": 0,
+          "nominal": 3,
+          "renders": 2304,
+          "scenes": 1124,
+          "starts": 576,
+          "working": 10
+        }
+      },
+      "whole-scene": {
+        "active": {
+          "checks": 0,
+          "damage": 693,
+          "incomplete": 0,
+          "nominal": 3,
+          "renders": 2304,
+          "scenes": 792,
+          "starts": 743,
+          "working": 6
+        },
+        "fixed": {
+          "checks": 0,
+          "damage": 773,
+          "incomplete": 0,
+          "nominal": 2,
+          "renders": 2304,
+          "scenes": 692,
+          "starts": 576,
+          "working": 2
+        }
+      }
+    },
+    "gate": null,
+    "paired": {
+      "difference_pp": -2.083,
+      "interval_pp": [
+        -9.028,
+        4.861
+      ],
+      "losses": 16,
+      "ties": 115,
+      "wins": 13
+    }
+  },
+  "review": {
+    "families": {
+      "lookalike": {
+        "active": {
+          "checks": 1881,
+          "damage": 467,
+          "incomplete": 0,
+          "nominal": 3,
+          "renders": 2304,
+          "scenes": 1001,
+          "starts": 668,
+          "working": 5
+        },
+        "fixed": {
+          "checks": 1888,
+          "damage": 538,
+          "incomplete": 0,
+          "nominal": 1,
+          "renders": 2304,
+          "scenes": 940,
+          "starts": 576,
+          "working": 5
+        }
+      },
+      "misleading": {
+        "active": {
+          "checks": 2061,
+          "damage": 1140,
+          "incomplete": 0,
+          "nominal": 0,
+          "renders": 2304,
+          "scenes": 370,
+          "starts": 661,
+          "working": 0
+        },
+        "fixed": {
+          "checks": 2094,
+          "damage": 1207,
+          "incomplete": 0,
+          "nominal": 0,
+          "renders": 2304,
+          "scenes": 303,
+          "starts": 576,
+          "working": 0
+        }
+      },
+      "noisy": {
+        "active": {
+          "checks": 1883,
+          "damage": 385,
+          "incomplete": 0,
+          "nominal": 4,
+          "renders": 2304,
+          "scenes": 1099,
+          "starts": 652,
+          "working": 8
+        },
+        "fixed": {
+          "checks": 1902,
+          "damage": 418,
+          "incomplete": 0,
+          "nominal": 3,
+          "renders": 2304,
+          "scenes": 1001,
+          "starts": 576,
+          "working": 6
+        }
+      },
+      "plain": {
+        "active": {
+          "checks": 2056,
+          "damage": 208,
+          "incomplete": 0,
+          "nominal": 8,
+          "renders": 2304,
+          "scenes": 1269,
+          "starts": 685,
+          "working": 13
+        },
+        "fixed": {
+          "checks": 2032,
+          "damage": 219,
+          "incomplete": 0,
+          "nominal": 9,
+          "renders": 2304,
+          "scenes": 1282,
+          "starts": 576,
+          "working": 16
+        }
+      },
+      "rare-framing": {
+        "active": {
+          "checks": 1958,
+          "damage": 182,
+          "incomplete": 0,
+          "nominal": 9,
+          "renders": 2304,
+          "scenes": 1316,
+          "starts": 673,
+          "working": 17
+        },
+        "fixed": {
+          "checks": 1975,
+          "damage": 267,
+          "incomplete": 0,
+          "nominal": 5,
+          "renders": 2304,
+          "scenes": 1170,
+          "starts": 576,
+          "working": 9
+        }
+      },
+      "whole-scene": {
+        "active": {
+          "checks": 2040,
+          "damage": 548,
+          "incomplete": 0,
+          "nominal": 4,
+          "renders": 2304,
+          "scenes": 931,
+          "starts": 672,
+          "working": 7
+        },
+        "fixed": {
+          "checks": 2068,
+          "damage": 643,
+          "incomplete": 0,
+          "nominal": 1,
+          "renders": 2304,
+          "scenes": 817,
+          "starts": 576,
+          "working": 2
+        }
+      }
+    },
+    "gate": null,
+    "paired": {
+      "difference_pp": 8.333,
+      "interval_pp": [
+        0.694,
+        15.972
+      ],
+      "losses": 13,
+      "ties": 106,
+      "wins": 25
+    }
+  },
+  "same_seeds_fast": {
+    "free": {
+      "families": {
+        "lookalike": {
+          "active": {
+            "checks": 0,
+            "damage": 486,
+            "incomplete": 0,
+            "nominal": 2,
+            "renders": 2304,
+            "scenes": 1014,
+            "starts": 732,
+            "working": 3
+          },
+          "fixed": {
+            "checks": 0,
+            "damage": 632,
+            "incomplete": 0,
+            "nominal": 3,
+            "renders": 2304,
+            "scenes": 828,
+            "starts": 576,
+            "working": 3
+          }
+        },
+        "misleading": {
+          "active": {
+            "checks": 0,
+            "damage": 1346,
+            "incomplete": 0,
+            "nominal": 0,
+            "renders": 2304,
+            "scenes": 166,
+            "starts": 819,
+            "working": 0
+          },
+          "fixed": {
+            "checks": 0,
+            "damage": 1353,
+            "incomplete": 0,
+            "nominal": 0,
+            "renders": 2304,
+            "scenes": 149,
+            "starts": 576,
+            "working": 0
+          }
+        },
+        "noisy": {
+          "active": {
+            "checks": 0,
+            "damage": 378,
+            "incomplete": 0,
+            "nominal": 4,
+            "renders": 2304,
+            "scenes": 1064,
+            "starts": 740,
+            "working": 7
+          },
+          "fixed": {
+            "checks": 0,
+            "damage": 485,
+            "incomplete": 0,
+            "nominal": 4,
+            "renders": 2304,
+            "scenes": 909,
+            "starts": 576,
+            "working": 4
+          }
+        },
+        "plain": {
+          "active": {
+            "checks": 0,
+            "damage": 226,
+            "incomplete": 0,
+            "nominal": 13,
+            "renders": 2304,
+            "scenes": 1274,
+            "starts": 743,
+            "working": 15
+          },
+          "fixed": {
+            "checks": 0,
+            "damage": 249,
+            "incomplete": 0,
+            "nominal": 10,
+            "renders": 2304,
+            "scenes": 1231,
+            "starts": 576,
+            "working": 12
+          }
+        },
+        "rare-framing": {
+          "active": {
+            "checks": 0,
+            "damage": 239,
+            "incomplete": 0,
+            "nominal": 11,
+            "renders": 2304,
+            "scenes": 1245,
+            "starts": 732,
+            "working": 14
+          },
+          "fixed": {
+            "checks": 0,
+            "damage": 300,
+            "incomplete": 0,
+            "nominal": 8,
+            "renders": 2304,
+            "scenes": 1130,
+            "starts": 576,
+            "working": 9
+          }
+        },
+        "whole-scene": {
+          "active": {
+            "checks": 0,
+            "damage": 674,
+            "incomplete": 0,
+            "nominal": 5,
+            "renders": 2304,
+            "scenes": 819,
+            "starts": 743,
+            "working": 6
+          },
+          "fixed": {
+            "checks": 0,
+            "damage": 800,
+            "incomplete": 0,
+            "nominal": 2,
+            "renders": 2304,
+            "scenes": 687,
+            "starts": 576,
+            "working": 1
+          }
+        }
+      },
+      "gate": null,
+      "paired": {
+        "difference_pp": 11.111,
+        "interval_pp": [
+          4.167,
+          18.056
+        ],
+        "losses": 6,
+        "ties": 116,
+        "wins": 22
+      }
+    },
+    "review": {
+      "families": {
+        "lookalike": {
+          "active": {
+            "checks": 1881,
+            "damage": 385,
+            "incomplete": 0,
+            "nominal": 8,
+            "renders": 2304,
+            "scenes": 1079,
+            "starts": 668,
+            "working": 8
+          },
+          "fixed": {
+            "checks": 1888,
+            "damage": 540,
+            "incomplete": 0,
+            "nominal": 3,
+            "renders": 2304,
+            "scenes": 950,
+            "starts": 576,
+            "working": 5
+          }
+        },
+        "misleading": {
+          "active": {
+            "checks": 2061,
+            "damage": 1137,
+            "incomplete": 0,
+            "nominal": 0,
+            "renders": 2304,
+            "scenes": 369,
+            "starts": 661,
+            "working": 0
+          },
+          "fixed": {
+            "checks": 2094,
+            "damage": 1179,
+            "incomplete": 0,
+            "nominal": 0,
+            "renders": 2304,
+            "scenes": 304,
+            "starts": 576,
+            "working": 0
+          }
+        },
+        "noisy": {
+          "active": {
+            "checks": 1883,
+            "damage": 378,
+            "incomplete": 0,
+            "nominal": 5,
+            "renders": 2304,
+            "scenes": 1109,
+            "starts": 652,
+            "working": 7
+          },
+          "fixed": {
+            "checks": 1902,
+            "damage": 422,
+            "incomplete": 0,
+            "nominal": 6,
+            "renders": 2304,
+            "scenes": 1025,
+            "starts": 576,
+            "working": 7
+          }
+        },
+        "plain": {
+          "active": {
+            "checks": 2056,
+            "damage": 213,
+            "incomplete": 0,
+            "nominal": 14,
+            "renders": 2304,
+            "scenes": 1286,
+            "starts": 685,
+            "working": 14
+          },
+          "fixed": {
+            "checks": 2032,
+            "damage": 251,
+            "incomplete": 0,
+            "nominal": 10,
+            "renders": 2304,
+            "scenes": 1252,
+            "starts": 576,
+            "working": 12
+          }
+        },
+        "rare-framing": {
+          "active": {
+            "checks": 1958,
+            "damage": 239,
+            "incomplete": 0,
+            "nominal": 14,
+            "renders": 2304,
+            "scenes": 1280,
+            "starts": 673,
+            "working": 16
+          },
+          "fixed": {
+            "checks": 1975,
+            "damage": 305,
+            "incomplete": 0,
+            "nominal": 8,
+            "renders": 2304,
+            "scenes": 1156,
+            "starts": 576,
+            "working": 9
+          }
+        },
+        "whole-scene": {
+          "active": {
+            "checks": 2040,
+            "damage": 558,
+            "incomplete": 0,
+            "nominal": 5,
+            "renders": 2304,
+            "scenes": 940,
+            "starts": 672,
+            "working": 7
+          },
+          "fixed": {
+            "checks": 2068,
+            "damage": 678,
+            "incomplete": 0,
+            "nominal": 1,
+            "renders": 2304,
+            "scenes": 802,
+            "starts": 576,
+            "working": 1
+          }
+        }
+      },
+      "gate": null,
+      "paired": {
+        "difference_pp": 12.5,
+        "interval_pp": [
+          5.556,
+          20.139
+        ],
+        "losses": 8,
+        "ties": 110,
+        "wins": 26
+      }
+    }
+  }
+}

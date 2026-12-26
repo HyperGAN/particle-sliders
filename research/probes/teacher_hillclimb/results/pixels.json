@@ -1,0 +1,68 @@
+{
+  "cyanotype": {
+    "active_vs_fixed": {
+      "free": {
+        "difference_pp": -1.562,
+        "interval_pp": [
+          -3.906,
+          0.781
+        ],
+        "losses": 7,
+        "ties": 246,
+        "wins": 3
+      },
+      "review": {
+        "difference_pp": 0.391,
+        "interval_pp": [
+          0.0,
+          1.172
+        ],
+        "losses": 0,
+        "ties": 255,
+        "wins": 1
+      }
+    },
+    "clean_pass": true,
+    "working": {
+      "clean": 256,
+      "free_active": 247,
+      "free_fixed": 251,
+      "review_active": 256,
+      "review_fixed": 255,
+      "sequential": 216
+    }
+  },
+  "prismatic": {
+    "active_vs_fixed": {
+      "free": {
+        "difference_pp": -7.422,
+        "interval_pp": [
+          -12.5,
+          -2.344
+        ],
+        "losses": 33,
+        "ties": 209,
+        "wins": 14
+      },
+      "review": {
+        "difference_pp": 0.391,
+        "interval_pp": [
+          -1.562,
+          2.344
+        ],
+        "losses": 3,
+        "ties": 249,
+        "wins": 4
+      }
+    },
+    "clean_pass": true,
+    "working": {
+      "clean": 256,
+      "free_active": 134,
+      "free_fixed": 153,
+      "review_active": 241,
+      "review_fixed": 240,
+      "sequential": 108
+    }
+  }
+}

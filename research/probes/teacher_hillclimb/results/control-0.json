@@ -1,0 +1,75 @@
+{
+  "config": {
+    "lr": 0.0125,
+    "rotate": false,
+    "steps": 96
+  },
+  "runs": [
+    {
+      "alpha": 1.05,
+      "damage": 0,
+      "effect": "prismatic",
+      "error": 0.0027669828133572716,
+      "nominal": 1,
+      "scenes": 64,
+      "seed": 811,
+      "working": 1,
+      "wrong": 0
+    },
+    {
+      "alpha": 0.7,
+      "damage": 18,
+      "effect": "cyanotype",
+      "error": 0.0604156825051542,
+      "nominal": 0,
+      "scenes": 46,
+      "seed": 811,
+      "working": 0,
+      "wrong": 0
+    },
+    {
+      "alpha": 1.05,
+      "damage": 0,
+      "effect": "prismatic",
+      "error": 0.0051083102317629634,
+      "nominal": 1,
+      "scenes": 64,
+      "seed": 812,
+      "working": 1,
+      "wrong": 0
+    },
+    {
+      "alpha": 0.7,
+      "damage": 20,
+      "effect": "cyanotype",
+      "error": 0.06706818884578325,
+      "nominal": 0,
+      "scenes": 44,
+      "seed": 812,
+      "working": 0,
+      "wrong": 0
+    },
+    {
+      "alpha": 1.0,
+      "damage": 0,
+      "effect": "prismatic",
+      "error": 0.00394014507298142,
+      "nominal": 1,
+      "scenes": 64,
+      "seed": 813,
+      "working": 1,
+      "wrong": 0
+    },
+    {
+      "alpha": 0.95,
+      "damage": 0,
+      "effect": "cyanotype",
+      "error": 0.008569531885993338,
+      "nominal": 1,
+      "scenes": 64,
+      "seed": 813,
+      "working": 1,
+      "wrong": 0
+    }
+  ]
+}

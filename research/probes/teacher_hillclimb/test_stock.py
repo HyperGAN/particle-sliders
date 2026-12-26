@@ -1,0 +1,86 @@
+"""Check that the fixed stock game can learn clean effects at the published strength."""
+
+import numpy as np
+import pytest
+import torch
+
+from research.probes.teacher_hillclimb.stock import fit
+
+pytestmark = pytest.mark.research
+SEEDS = (201, 202, 203, 204, 205)
+
+
+def _panel(seed):
+    rng = np.random.default_rng(seed)
+    families = np.linalg.qr(rng.normal(size=(4, 4)))[0]
+    edits = np.pad(np.linalg.qr(rng.normal(size=(4, 4)))[0], ((0, 0), (0, 4)))
+
+    def sample(size):
+        index = np.arange(size) % 4
+        x = np.column_stack([families[index], rng.normal(0, 0.25, (size, 2))])
+        return x, edits[index]
+
+    return sample(16), sample(64)
+
+
+def _works(predicted, target):
+    gain = (predicted * target).sum(axis=1)
+    damage = np.linalg.norm(predicted - gain[:, None] * target, axis=1)
+    good = (np.abs(gain - 1) <= 0.25) & (damage <= 0.15)
+    return good.mean() >= 0.80 and good.reshape(-1, 4).sum(axis=0).min() >= 8
+
+
+@pytest.mark.parametrize("seed", SEEDS)
+def test_clean_fit_and_shifted_family_control(seed):
+    (x, y), (test_x, test_y) = _panel(seed)
+    weight = fit(x, y, seed=seed)
+    assert weight.shape == (6, 8)
+    assert _works(test_x @ weight, test_y)
+    # Preserve every target and its frequency while misaligning all four families.
+    wrong = fit(x, np.roll(y, 1, axis=0), seed=seed)
+    assert not _works(test_x @ wrong, test_y)
+
+
+def test_null_teachers_cannot_make_the_clean_slider():
+    (x, y), (test_x, test_y) = _panel(42)
+    weight = fit(x, np.zeros_like(y), seed=42)
+    assert not _works(test_x @ weight, test_y)
+
+
+def test_private_random_stream_and_repeatable_export():
+    (x, y), _ = _panel(42)
+    before = torch.random.get_rng_state()
+    first = fit(x, y, seed=71, steps=3)
+    assert torch.equal(before, torch.random.get_rng_state())
+    np.testing.assert_array_equal(fit(x, y, seed=71, steps=3), first)
+    assert not np.array_equal(fit(x, y, seed=72, steps=3), first)
+
+
+def test_invalid_pairs_fail_before_training():
+    (x, y), _ = _panel(44)
+    with pytest.raises(ValueError, match="paired rows"):
+        fit(x, y[1:], seed=1)
+    with pytest.raises(ValueError, match="paired rows"):
+        fit(x[0], y[0], seed=1)
+    x[0, 0] = np.nan
+    with pytest.raises(ValueError, match="finite"):
+        fit(x, y, seed=1)
+
+
+def test_field_game_consumes_full_rgb_geometry():
+    from . import field, pixels
+    from .field_study import maps, training
+
+    draw = pixels.prepare("cyanotype", 933)
+    x, y = maps(draw, *training(draw, "cyanotype", None))
+    assert x.shape == (16, 4096, 13)
+    assert y.shape == (16, 4096, 3)
+    t = field.image(torch.tensor(y))
+    assert t.shape == (16, 3, 64, 64)
+    np.testing.assert_array_equal(t.permute(0, 2, 3, 1).reshape(16, 4096, 3).numpy(), y)
+    before = torch.random.get_rng_state()
+    w = field.fit(x, y, seed=933, steps=3)
+    assert torch.equal(before, torch.random.get_rng_state())
+    assert w.shape == (13, 3) and np.isfinite(w).all() and np.any(w)
+    with pytest.raises(ValueError, match="complete"):
+        field.fit(x[:15], y[:15], seed=933)
