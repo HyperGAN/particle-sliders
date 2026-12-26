@@ -598,8 +598,8 @@ calibration scenes, using the same grid as the synthetic test. Report
 a matched table on the two panels, with separate entries for the
 change in selection and in target construction. Compare agreement
 against balanced on direct targets, then palette against direct using
-the same choices. The three seeds test training variability, not three
-new concepts. No population intervals on six collections.
+the same choices. The three seeds measure training variability
+within a single concept. No population intervals on six collections.
 
 **Controls.** Fit exact teachers on the first 16 neutrals per panel.
 Test the learned effects against the other pre-clamp references. Fail
@@ -950,9 +950,9 @@ new reference and the gains at each step. Never select on these votes.
 5. Both structures passing or ambiguous, with no explicit failure.
 6. All observed alternatives, including explicit structural failures.
 
-Also split hard rejections into mutually exclusive reasons in this order:
-any explicit structure failure, ambiguous structure, failed neutral
-or nonpositive gain, low quality or match. For each category count
+Assign each hard rejection its first applicable reason. Check for
+explicit structure failure, then ambiguous structure, failed neutral
+or nonpositive gain, then low quality or match. For each category count
 options, distinct scenes, visible effect, intact and matched positives,
 and complete useful votes. Report useful scenes that have no useful
 valid alternative. A pair can be visually useful under this rubric yet
@@ -1543,7 +1543,7 @@ with the same effect and raw prediction, adding one success and
 one failure. Freeze the model and the 1,680 predicted probabilities
 on the 160 fresh requests and coarse subset **before** training on
 any of them. This uses earlier paid game results. The additional
-cost includes their reuse, not another full fit.
+cost covers reusing these results without refitting.
 
 Primary forecast check is ten retries with the median against
 full-cost direct agreement, targeted review, all 160 requests.
@@ -1693,8 +1693,8 @@ of them to set the sample. It adds no new independent draws. It cannot
 certify the clean controls, the worst cell or the safety of a rule.
 Those still need full checks. It excludes the one-time cost of learning
 from earlier game fits and the cost of the cheap forecasts themselves.
-It measures sampling error for this panel, not uncertainty on future
-tasks or the chance of meeting the two-point cost gate.
+It measures sampling error for this panel. It cannot establish
+uncertainty on future tasks or the chance of meeting the two-point cost gate.
 
 
 ## Can earlier training errors explain the eight missed forecasts?
@@ -2035,7 +2035,7 @@ collection. No fit uses any of the 64 test images. Run the same
 ridge fit and three 192-update 0.20.0 fits for every attempt.
 Use training seeds 890000 + 1000b + 10i + j, where b = 0 to 3,
 i = 0 for sepia and 1 for cyan, j = 0 to 2. These are repeated
-seeds on eight collections, not independent requests per seed.
+seeds on eight collections. Each collection counts as one request.
 
 **Decision.** Use the original held-out 1× displayed score and
 unchanged three style references. Compare the counts of first
