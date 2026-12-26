@@ -202,9 +202,7 @@ def plan(source):
     return buf.getvalue().encode(), result
 
 
-def evaluate(source, label):
-    raw, schedules = plan(source)
-    require(raw == (source / FILE).read_bytes(), "different audit schedule")
+def differences(source, label):
     if label == "prices":
         rows = uncertainty.outcomes_by_request(source)
         outcomes = np.array(
@@ -217,7 +215,13 @@ def evaluate(source, label):
         require(label == "strength", "unknown panel")
         outcomes = sf.observed(source, votes.records(source / sf.FILE, sf.HEADER))
     require(np.isin(outcomes, [0, 1]).all(), "invalid game result")
-    game = outcomes[0] - outcomes[1]
+    return outcomes[0] - outcomes[1]
+
+
+def evaluate(source, label):
+    raw, schedules = plan(source)
+    require(raw == (source / FILE).read_bytes(), "different audit schedule")
+    game = differences(source, label)
     result = audit(*schedules[label], game.__getitem__)
     last = result["looks"][-1]
     truth = 100 * int(game.sum()) / len(game)
