@@ -2237,3 +2237,60 @@ mean than matched, direct and neutral mean, and no more than eight
 on unchanged images. Report gains and losses on the same scenes.
 Require both tests to support the overall claim. No promotion can
 follow from the result on one collection.
+
+## Can we check fewer pairs by bounding the number of changes left?
+
+The preceding two-look rule cannot certify five points at its
+first look on either panel. We checked every possible first
+sample in [the regression test](test_stopping.py). Keep that rule
+and its reporting unchanged. Try one further design for a **single**
+paired screening decision. This test uses the known prices for
+development. Freeze its rule and order on the 320 before opening
+any strength outcomes. It is a separate test with its own error
+budget. Do not choose a procedure based on which estimate it gives.
+
+**Measure.** On N fixed requests let a change mean the two plans
+disagree on success. Pay for both plans on a priority list, then
+in a uniformly random order without replacement on the rest.
+Count the signed net wins observed so far, divided by **all N**,
+treating uninspected pairs as ties. The estimate can be biased.
+However, if only k = N / 20 changes or fewer remain, the final
+average cannot be more than five points away even if they all
+go in the same direction.
+
+**Stopping rule.** With M pairs left after the priority list, choose
+a boundary t(x) for each number x of changes seen in that random
+sample. Stop once at least t(x) have been checked in random order.
+Choose the earliest nondecreasing boundaries, in increasing x,
+for which a population with exactly K = k + x + 1 changes has
+probability at most 1/20 of stopping with x or fewer observed. Count
+all sequences of K changes in M positions. Count prefixes that first
+stop at each boundary, subtracting those stopped earlier. Finish at
+M − k at the latest. Verify the resulting error probability for
+**every K from 0 to M**. The probability that more than k changes
+are unseen at stopping must be at most 5% for each K. This is a
+fixed-panel guarantee over the random permutation.
+
+**Priority.** Use the two sealed pass probabilities from 24
+simulations. Rank by p(1−q) + q(1−p), largest first, breaking ties by
+panel order. This estimates the chance of disagreement if the fits
+are independent. Compare taking zero, one, two, three or four eighths
+in that order. Predict each cost by treating the remaining changes
+as independent Bernoulli draws with the above probabilities. Use
+the exact mean cost conditional on their total K, averaged over
+that predicted count distribution. Choose the lowest predicted
+cost, preferring fewer priority pairs on a tie. The independence
+assumptions affect only how we budget, never the coverage bound.
+
+**Controls and decision.** Compare the expected cost conditional
+on the actual number of changes with no priority list and with
+the original uncertainty list of three eighths, using the same
+stopping boundaries for each pool size. Run one fixed draw of each
+strategy, permuting the remaining indices in panel order with
+NumPy default_rng and seed 873000 for prices or 874000 for strength.
+Use only the chosen design for the decision. Require the estimate
+on this draw to land within five points of the actual mean and its
+expected paired cost to be at most 75% of all requests and strictly
+below uniform. Record the observed cost separately. Repeat the
+[earlier scope limits](#can-we-tell-when-a-partial-audit-is-precise-enough).
+No subgroup, safety, or promotion decision can be made this way.
