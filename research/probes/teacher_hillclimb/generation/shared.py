@@ -11,9 +11,7 @@ from . import decoder, output_votes, palette, readout, simulate, votes
 CASES = (("clean", "exact"),) + tuple(
     (a, t) for a in decoder.COMMON for t in ("direct", "palette", *decoder.ESTIMATES)
 )
-VISUAL = ["identity/zero"] + [
-    "/".join(k) for k in CASES if k[0] != "minimum" or k[1] in decoder.ESTIMATES
-]
+VISUAL = ["identity/zero", *("/".join(k) for k in CASES)]
 PAIRS = {
     "minimum_vs_agreement": (("minimum", "shared"), ("agreement", "shared")),
     "middle_vs_agreement": (("middle", "shared"), ("agreement", "shared")),
@@ -124,10 +122,14 @@ def gates(styles, overall, checks):
                 "visual_beats_neutral": visual[key] > visual[control],
             }
         specific = overall["stock"]["other"][key] == 0
+        clean_ok = all(clean["stock"].values())
         return {
+            "all_clean": clean_ok,
             "tinted": tinted,
             "no_wrong_style": specific,
-            "passes": specific and all(all(v.values()) for v in tinted.values()),
+            "passes": specific
+            and (target == "shared" or clean_ok)
+            and all(all(v.values()) for v in tinted.values()),
         }
 
     def saving(plans, arm, contrast):

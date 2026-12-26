@@ -169,7 +169,7 @@ def test_blind_first_seed_pair_deduplication_and_short_fits(tmp_path, monkeypatc
         "balanced": raw,
         "visual_agreement": raw,
         "agreement": (*raw, "neutral", "rotate", *transforms),
-        "minimum": transforms,
+        "minimum": (*raw, *transforms),
         "middle": (*raw, *transforms),
     }
     assert set(selections) == {

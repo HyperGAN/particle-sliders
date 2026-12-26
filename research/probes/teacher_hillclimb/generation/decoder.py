@@ -36,6 +36,13 @@ class Case:
         return len(self.choices) == COUNT
 
     @property
+    def inspect(self):
+        """Use the same first-seed cases in the visual and convolution checks."""
+        return self.arm in ("clean", *COMMON) or (
+            self.arm in CONTROLS and self.target in ("direct", "palette")
+        )
+
+    @property
     def selection(self):
         raw = json.dumps([self.block, self.effect, self.choices], separators=(",", ":"))
         return hashlib.sha256(raw.encode()).hexdigest()

@@ -129,7 +129,7 @@ def test_fast_diagnostic_and_stock_specificity(reports):
 
 
 def test_ten_retry_filters_and_palette_stay_separate(reports):
-    rows, visual, teachers, _ = reports
+    rows, visual, teachers, checks = reports
     for b, e in votes.CELLS:
         teachers["renders"][f"{b}/{e}/minimum"] = 64
         teachers["renders"][f"{b}/{e}/middle"] = 74
@@ -140,6 +140,13 @@ def test_ten_retry_filters_and_palette_stay_separate(reports):
         if r["target"] == "consensus" and r["learner"] == "stock":
             r["visible"] = "1"
     assert shared.evaluate(Path())["gates"]["middle_consensus"]["passes"]
+    checks["controls"]["silver"]["0.5"]["working"] = True
+    gates = shared.evaluate(Path())["gates"]
+    assert not gates["consensus"]["middle"]["passes"]
+    assert (
+        gates["stock"]["middle"]["passes"] and not gates["stock"]["middle"]["all_clean"]
+    )
+    checks["controls"]["silver"]["0.5"]["working"] = False
     visual["first/cyan"]["middle/consensus"]["useful"] = 1
     gates = shared.evaluate(Path())["gates"]
     assert not gates["middle_consensus"]["passes"]

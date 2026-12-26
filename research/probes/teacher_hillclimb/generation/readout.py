@@ -258,18 +258,7 @@ def verify(out, source, model, cache):
 
     weights = {}
     for i, (case, learner, seed, w) in enumerate(decoder.table(source)):
-        if (
-            learner == "stock"
-            and seed % 10 == 0
-            and (
-                (
-                    case.arm in ("clean", "middle", *decoder.CONTROLS)
-                    and case.target in ("exact", "direct", "palette")
-                )
-                or (case.arm in decoder.COMMON and case.target in decoder.ESTIMATES)
-            )
-            and w is not None
-        ):
+        if learner == "stock" and seed % 10 == 0 and case.inspect and w is not None:
             weights[str(i)] = w
     index = render.FOLDS["test"][0]
     result = fuse.verify(model, cache, weights, index)

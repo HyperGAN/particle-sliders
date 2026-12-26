@@ -31,12 +31,7 @@ def trials(source):
     for i, (case, learner, seed, w) in enumerate(table):
         if learner != "stock" or seed % 10 != 0:
             continue
-        if (
-            case.arm == "clean"
-            or case.arm in ("agreement", "middle")
-            or (case.arm in decoder.COMMON and case.target in decoder.ESTIMATES)
-            or (case.arm in decoder.CONTROLS and case.target in ("direct", "palette"))
-        ):
+        if case.inspect:
             yield i, case, w
     for j, (b, e) in enumerate(votes.CELLS):
         yield (
