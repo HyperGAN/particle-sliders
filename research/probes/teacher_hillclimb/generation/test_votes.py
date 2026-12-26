@@ -16,7 +16,7 @@ def fixture(root, groups, exceptions=None):
     for b, e in votes.CELLS:
         for arm in prints.ARMS:
             order = [[0, 1, 2]] * 24 if arm != "prefix" else [[3, 4, 5]] * 24
-            if arm in prints.WIDE:
+            if arm in prints.WIDE + prints.DISCOUNTED:
                 order = [[0, 1]] * 32
             if arm in prints.VISUAL:
                 order = [list(prints.DESCRIPTIONS)] * 32
@@ -57,7 +57,7 @@ def test_pair_union_underfill_and_joint_votes(tmp_path):
         },
     )
     selected = votes.choices(tmp_path)
-    assert len(selected) == 78
+    assert len(selected) == len(prints.ARMS) * 6
     assert selected[fixed] == [(23, 0), (21, 0), (22, 0)]
     assert selected["first", "silver", "wide"] == []
     result = votes.evaluate(tmp_path)

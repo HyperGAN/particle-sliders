@@ -11,7 +11,7 @@ import numpy as np
 from .. import archive, study
 from ..archive import require
 from ..policy import COUNT
-from . import agreement, breadth, menu, palette, render, retry
+from . import agreement, breadth, economize, menu, palette, render, retry
 from . import simulate as s
 
 BLOCKS = ("first", "second")
@@ -19,7 +19,9 @@ BASE = ("suffix", "prefix", "balanced", "fixed", "sham", "adaptive", "retry")
 WIDE = ("wide", "scores", "ablation", "agreement")
 VISUAL = ("visual", "visual_agreement")
 DESCRIPTIONS = (2, 5)
-ARMS = (*BASE, *WIDE, *VISUAL)
+STANDARD = (*BASE, *WIDE, *VISUAL)
+DISCOUNTED = economize.ARMS
+ARMS = (*STANDARD, *DISCOUNTED)
 HEAD = ("block", "effect", "arm", "slot", "scene", "action")
 
 
@@ -216,10 +218,21 @@ def compare(block, effect, rows, book, locked):
     choices["visual"] = descriptions.pick(agreement.Rank()), visual
     choices["visual_agreement"] = descriptions.pick(full_rank), visual
 
-    for ids, paid in choices.values():
+    choices.update(
+        economize.choices(full, trial, full_rank, economize.plans(), observations)
+    )
+    for name, (ids, paid) in choices.items():
+        total = len(paid) + int(paid.sum())
         require(
-            len(paid) + paid.sum() == 96 and paid.any(axis=1).all(), "unmatched budget"
+            paid.any(axis=1).all()
+            and (64 <= total <= 96 if name in DISCOUNTED else total == 96),
+            "unmatched budget",
         )
+        if name in DISCOUNTED:
+            require(
+                not (paid & ~used).any() and len(ids) == len(wide),
+                "extra purchases or changed fill",
+            )
         require(
             all(
                 (scenes[r], k) in present

@@ -75,20 +75,23 @@ def panel(shard=None, *, supplement=False):
         if supplement:
             choices = extra(task, choices["breadth"][1], plan, rule, ranks)
         for arm, (ids, seen) in choices.items():
-            scenes, coef = s.teachers(task, ids)
-            h = hashlib.sha256()
-            if seen is not None:
-                require(
-                    len(seen) + seen.sum() == breadth.RENDERS
-                    and seen.ravel()[ids].all(),
-                    "unpaid teacher",
-                )
-                h.update(seen.tobytes())
-                h.update(ids.astype("<i4").tobytes())
-            h.update(task.indices[scenes].astype("<i4").tobytes())
-            h.update(task.menu.frame[scenes].astype("<i4").tobytes())
-            head = [c, e, seed, arm, len(scenes), h.hexdigest()]
-            yield task, head, scenes, coef
+            yield packet(task, c, arm, ids, seen)
+
+
+def packet(task, c, arm, ids, seen, *, cost=breadth.RENDERS):
+    scenes, coef = s.teachers(task, ids)
+    h = hashlib.sha256()
+    if seen is not None:
+        require(
+            len(seen) + seen.sum() == cost and seen.ravel()[ids].all(),
+            "unpaid teacher",
+        )
+        h.update(seen.tobytes())
+        h.update(ids.astype("<i4").tobytes())
+    h.update(task.indices[scenes].astype("<i4").tobytes())
+    h.update(task.menu.frame[scenes].astype("<i4").tobytes())
+    head = [c, task.effect, task.seed, arm, len(scenes), h.hexdigest()]
+    return task, head, scenes, coef
 
 
 def training(task, scenes, coef):
@@ -100,14 +103,18 @@ def training(task, scenes, coef):
 
 
 def fit_shard(out, shard, *, supplement=False):
+    tag = "ranking" if supplement else "game"
+    fit_trials(out, shard, tag, panel(shard, supplement=supplement))
+
+
+def fit_trials(out, shard, tag, trials):
     from ..field import fit
 
-    tag = "ranking" if supplement else "game"
     config = field_control.locked()
     with (out / f"{tag}-{shard}.csv").open("w", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(WEIGHTS)
-        for task, head, scenes, coef in panel(shard, supplement=supplement):
+        for task, head, scenes, coef in trials:
             values = [""] * len(field_study.COEF)
             if len(scenes) == COUNT:
                 w = fit(*training(task, scenes, coef), seed=task.seed, **config)
@@ -278,13 +285,10 @@ def fidelity(results):
     return report
 
 
-def evaluate(out, source, *, shards=False, supplement=False):
-    tag = "ranking" if supplement else "game"
+def replay(out, source, tag, trials, *, shards=False):
     saved = read_exports(source, shards, tag)
     results = {"stock": [], "fast": []}
-    for (task, head, scenes, coef), stored in zip(
-        panel(supplement=supplement), saved, strict=True
-    ):
+    for (task, head, scenes, coef), stored in zip(trials, saved, strict=True):
         require(
             len(stored) == len(WEIGHTS) and stored[: len(HEAD)] == list(map(str, head)),
             "mismatched selection or trial",
@@ -310,23 +314,35 @@ def evaluate(out, source, *, shards=False, supplement=False):
         writer.writeheader()
         for group in results.values():
             writer.writerows(group)
+    return results
+
+
+def add_controls(results, path, arms):
+    with path.open() as file:
+        reader = csv.DictReader(file)
+        require(reader.fieldnames == OUTCOMES, "wrong controls")
+        for row in reader:
+            if row["arm"] in arms:
+                for name in (
+                    "seed",
+                    "teachers",
+                    "nominal",
+                    "working",
+                    "wrong",
+                    "scenes",
+                    "damage",
+                    "raw_scenes",
+                    "raw_damage",
+                ):
+                    row[name] = int(row[name])
+                results[row["learner"]].append(row)
+
+
+def evaluate(out, source, *, shards=False, supplement=False):
+    tag = "ranking" if supplement else "game"
+    results = replay(out, source, tag, panel(supplement=supplement), shards=shards)
     if supplement:
-        with (out / "game.csv").open() as file:
-            for row in csv.DictReader(file):
-                if row["arm"] in ARMS:
-                    for name in (
-                        "seed",
-                        "teachers",
-                        "nominal",
-                        "working",
-                        "wrong",
-                        "scenes",
-                        "damage",
-                        "raw_scenes",
-                        "raw_damage",
-                    ):
-                        row[name] = int(row[name])
-                    results[row["learner"]].append(row)
+        add_controls(results, out / "game.csv", ARMS)
         summary = {
             k: {
                 "ordinary": report(group, ORDINARY),

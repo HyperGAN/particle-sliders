@@ -100,7 +100,13 @@ def test_private_render_free_replay_and_priority(tmp_path):
     for name, (ids, mask) in cases.items():
         assert len(ids) == 16 and len(set(ids // 6)) == 16
         assert mask.ravel()[ids].all()
-        assert len(mask) + mask.sum() == 96
+        if name in prints.DISCOUNTED:
+            assert (
+                64 <= len(mask) + mask.sum() <= 96
+                and not (mask & ~cases["wide"][1]).any()
+            )
+        else:
+            assert len(mask) + mask.sum() == 96
         if name in prints.WIDE:
             np.testing.assert_array_equal(mask, cases["wide"][1])
         if name in prints.VISUAL:
@@ -141,7 +147,7 @@ def test_new_description_cells_cannot_affect_primary_comparisons():
         if (r["scene"], r["effect"], r["action"]) in added:
             r.update(valid=0, on=0.0, on_grade=-1)
     masked = prints.compare(b, e, data, book, lock)
-    for arm in prints.BASE + prints.WIDE:
+    for arm in prints.BASE + prints.WIDE + prints.DISCOUNTED:
         for old, new in zip(baseline[arm], masked[arm], strict=True):
             np.testing.assert_array_equal(old, new)
     for r in data:

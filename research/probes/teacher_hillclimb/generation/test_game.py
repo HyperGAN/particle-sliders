@@ -105,3 +105,53 @@ def test_supplement_uses_its_own_paid_pool_and_identical_clean_task():
             0,
         )
         assert stock.metrics(t, None) == (0,) * 8
+
+
+def test_savings_screen_is_a_noninferiority_test():
+    from . import economize
+
+    rows = observations()
+    ledger = []
+    for c, e, k in stock.tasks():
+        ledger.append([c, e, k, "trim", 86])
+    rows.extend([dict(r, arm="trim") for r in rows if r["arm"] == "agreement"])
+    assert economize.report(rows, "trim", ledger)["gate"]
+    assert not economize.report(rows, "trim", [[*r[:4], 87] for r in ledger])["gate"]
+    with pytest.raises(ValueError, match="costs"):
+        economize.report(rows, "trim", ledger[:-1])
+    for r in rows:
+        if r["arm"] == "trim" and r["seed"] % 1000 < 1:
+            r["nominal"] = 0
+    assert not economize.report(rows, "trim", ledger)["gate"]
+
+
+def test_supplement_uses_confirmed_rules_and_matches_synthetic_replay(monkeypatch):
+    from .. import study
+    from . import agreement, economize, flex, simulate, trim
+
+    monkeypatch.setattr(
+        stock,
+        "tasks",
+        lambda shard: [("weak", "prismatic", 91), ("null", "cyanotype", 92)],
+    )
+    expected = tuple(economize.plans())
+    log = []
+    gen = economize.panel(0, ledger=log)
+    for _ in range(2):
+        rows = [next(gen) for _ in expected]
+        t = rows[0][0]
+        results = flex.trial(
+            t,
+            "targeted",
+            study.locked()[1],
+            agreement.ranks()[1],
+            trim.locked(),
+            flex.locked(),
+        )
+        for (task, head, scenes, coef), entry in zip(
+            rows, log[-len(rows) :], strict=True
+        ):
+            key = "fixed_cut" if head[3] == "trim" else "skip"
+            chosen = next(x for x in results if x[0] == key)
+            assert entry[:4] == head[:4] and entry[-1] == chosen[1]
+            assert simulate.evaluate(task, scenes, coef) == chosen[2:]

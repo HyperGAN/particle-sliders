@@ -28,6 +28,7 @@ CONTRASTS = (
     ("visual", "wide"),
     ("visual_agreement", "agreement"),
     ("visual_agreement", "visual"),
+    *((a, "agreement") for a in prints.DISCOUNTED),
 )
 
 
@@ -59,7 +60,8 @@ def choices(source: Path):
     allowed = {}
     for b, e, arm in groups:
         orders = paid[f"{b}/{e}/{arm}"]
-        wide = arm in prints.WIDE + prints.VISUAL
+        discount = arm in prints.DISCOUNTED
+        wide = discount or arm in prints.WIDE + prints.VISUAL
         n = 32 if wide else 24
         require(isinstance(orders, list) and len(orders) == n, "invalid paid scenes")
         for order in orders:
@@ -68,10 +70,24 @@ def choices(source: Path):
                 and order
                 and all(type(a) is int and 0 <= a < menu.ACTIONS for a in order)
                 and order == sorted(set(order))
-                and (arm == "retry" or len(order) == (2 if wide else 3)),
+                and (
+                    arm == "retry"
+                    or len(order) == (2 if wide else 3)
+                    or (discount and len(order) == 1)
+                ),
                 "invalid paid actions",
             )
-        require(n + sum(map(len, orders)) == 96, "invalid budget")
+        cost = n + sum(map(len, orders))
+        require(64 <= cost <= 96 if discount else cost == 96, "invalid budget")
+        if discount:
+            full = paid[f"{b}/{e}/wide"]
+            require(
+                all(
+                    set(row) <= set(whole)
+                    for row, whole in zip(orders, full, strict=True)
+                ),
+                "extra purchases",
+            )
         if arm in prints.VISUAL:
             require(orders == [list(prints.DESCRIPTIONS)] * n, "different descriptions")
         if arm in prints.WIDE:
@@ -197,6 +213,12 @@ def evaluate(source: Path):
         "blocks": {b: report([(b, e) for e in palette.PRINTS]) for b in prints.BLOCKS},
         "cells": {f"{b}/{e}": report([(b, e)]) for b, e in CELLS},
         "screens": screens,
+        "renders": {
+            k: len(orders) + sum(map(len, orders))
+            for k, orders in json.loads(
+                (source / "print-paid.json").read_text()
+            ).items()
+        },
     }
 
 
