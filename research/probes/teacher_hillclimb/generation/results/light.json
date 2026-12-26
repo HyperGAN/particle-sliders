@@ -1,0 +1,59 @@
+{
+  "groups": {
+    "both": {
+      "additional_prompts": 0,
+      "ceiling_after_referrals": 16,
+      "ceiling_with_valid": 16,
+      "confirmed": 6,
+      "confirmed_new_prompts": 0,
+      "confirmed_prompts": 2,
+      "individual": {
+        "d": 6,
+        "e": 9,
+        "f": 8
+      },
+      "options": 39,
+      "reviewer": 11,
+      "unanimous": 5,
+      "useful": 6,
+      "useful_prompts": 2
+    },
+    "quality": {
+      "additional_prompts": 0,
+      "ceiling_after_referrals": 16,
+      "ceiling_with_valid": 16,
+      "confirmed": 0,
+      "confirmed_new_prompts": 0,
+      "confirmed_prompts": 0,
+      "individual": {
+        "d": 0,
+        "e": 0,
+        "f": 0
+      },
+      "options": 0,
+      "reviewer": 0,
+      "unanimous": 0,
+      "useful": 0,
+      "useful_prompts": 0
+    },
+    "valid": {
+      "additional_prompts": 0,
+      "ceiling_after_referrals": 16,
+      "ceiling_with_valid": 16,
+      "confirmed": 30,
+      "confirmed_new_prompts": 0,
+      "confirmed_prompts": 15,
+      "individual": {
+        "d": 32,
+        "e": 31,
+        "f": 33
+      },
+      "options": 41,
+      "reviewer": 31,
+      "unanimous": 30,
+      "useful": 32,
+      "useful_prompts": 16
+    }
+  },
+  "human_audit": false
+}
