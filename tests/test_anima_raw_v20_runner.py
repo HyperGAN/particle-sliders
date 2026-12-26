@@ -1087,8 +1087,8 @@ def test_pg020_unified_v22_preset_forwarding_comma_configs_and_bootstrap(tmp_pat
         parsed = train_and_render.build_parser().parse_args(argv[3:])
         assert parsed.preset == "unified_v22"
 
-    # 3. Bootstrap asserts ParticleGAN 0.20.0 and HyperGAN 2.9.0 pin matches pyproject.toml
-    assert "9d2139a5688cff956dd96f42f010b0c7bace553b" in colab_launch.DEFAULT_HYPERGAN_PIN
+    # 3. Bootstrap asserts ParticleGAN 0.20.0 and HyperGAN 2.10.0 pin matches pyproject.toml
+    assert "8eba0e15a5c0865b8d8fdf603ef35edb8756f279" in colab_launch.DEFAULT_HYPERGAN_PIN
     assert colab_launch.resolve_hypergan_pin(colab_launch.REPO_ROOT) == colab_launch.DEFAULT_HYPERGAN_PIN
     plan = colab_launch.execute_launch(
         colab_launch.REPO_ROOT,
@@ -1102,7 +1102,7 @@ def test_pg020_unified_v22_preset_forwarding_comma_configs_and_bootstrap(tmp_pat
         boot = plan["bootstrap_preview"][gpu]
         assert "pg_ver == '0.20.0'" in boot
         assert "pg_ver == '0.19.0'" not in boot
-        assert "9d2139a5688cff956dd96f42f010b0c7bace553b" in boot
+        assert "8eba0e15a5c0865b8d8fdf603ef35edb8756f279" in boot
 
 
 def test_extract_engine_diagnostics_and_fresh_trainer_preset_shim(tmp_path):
