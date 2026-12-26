@@ -1,0 +1,117 @@
+"""Check every charge before examining a grade and preserve complete baselines."""
+
+import numpy as np
+import pytest
+
+from .. import archive, policy, study, transfer
+from . import agreement, breadth, menu, replay, rescue, rescue_archive, retry
+from . import simulate as s
+
+pytestmark = pytest.mark.research
+
+
+def test_all_intermediate_cuts_including_rejected_offs():
+    n = 32
+    for seed in range(4):
+        rng = np.random.default_rng(seed)
+        valid = rng.random((n, 3)) < 0.4
+        order = rng.random((n, 3)).argsort(1)
+        rejected = rng.random(n) < 0.15
+        schedule = []
+        for i, row in enumerate(order):
+            schedule.append((i, None))
+            if not rejected[i]:
+                schedule.extend((i, j) for j in row)
+        old = np.zeros_like(valid)
+        for budget, (i, j) in enumerate(schedule, 1):
+            if j is not None:
+                old[i, j] = True
+            got = rescue.collect(valid, order, 3, budget=budget, rejected=rejected)
+            assert got.scheduled_starts == i + 1
+            np.testing.assert_array_equal(old, got.scheduled)
+            assert not got.paid[rejected].any()
+            assert got.starts + got.paid.sum() == budget
+            assert (old & ~got.paid).sum() == got.redirected
+            before = (valid & old).any(1)
+            after = (valid & got.paid).any(1)
+            assert not (before & ~after).any()
+            if before.sum() >= policy.COUNT:
+                np.testing.assert_array_equal(got.paid, old)
+
+
+def test_masks_change_only_incomplete_requests_and_never_depend_on_skipped_values():
+    for seed in range(12):
+        order = retry.schedule(32, seed)
+        rng = np.random.default_rng(seed)
+        for baseline, n, width in (("balanced", 24, 3), ("agreement", 32, 2)):
+            original = np.zeros((32, 6), dtype=bool)
+            original[np.arange(n)[:, None], order[:n, :width]] = True
+            potential = np.zeros_like(original)
+            potential[np.arange(32)[:, None], order[:, :2]] = True
+            potential[np.arange(24), order[:24, 2]] = True
+            for fraction in (0.0, 0.1, 0.25, 0.32, 0.4, 0.6, 1.0):
+                valid = rng.random(original.shape) < fraction
+                mask = rescue.purchase(valid, order, baseline)
+                assert len(mask) + mask.sum() == 96
+                assert not (mask & ~potential[: len(mask)]).any()
+                hidden = np.logical_not(valid)
+                hidden[: len(mask)][mask] = valid[: len(mask)][mask]
+                np.testing.assert_array_equal(
+                    mask, rescue.purchase(hidden, order, baseline)
+                )
+                before = (valid & original).any(1).sum()
+                after = (valid[: len(mask)] & mask).any(1).sum()
+                assert after >= before
+                if before >= policy.COUNT:
+                    np.testing.assert_array_equal(mask, original[:n])
+
+
+def test_both_plans_rescue_exactly_one():
+    order = retry.schedule(32, 51)
+    valid = np.zeros((32, 6), dtype=bool)
+    valid[np.arange(15), order[:15, 0]] = True
+    valid[24, order[24, 1]] = True
+    first = rescue.purchase(valid, order, "balanced")
+    assert len(first) == 25 and first[24, order[24, 1]]
+    valid[24] = False
+    valid[22, order[22, 2]] = True
+    second = rescue.purchase(valid, order, "agreement")
+    assert second[22, order[22, 2]]
+    assert not second[23, order[23, 2]]
+
+
+def test_filled_rank_keeps_slot_order_with_both_plans():
+    rule = study.locked()[1]
+    for seed in range(5):
+        t = s.draw("prismatic", "unmasked", seed, 48)
+        previous = menu.collect(breadth.prefix(t.menu, 24), "balanced", rule, seed)[0]
+        wide = agreement.prepare(t, breadth.locked(), rule).pick(agreement.ranks()[1])
+        assert len(previous) == len(wide) == policy.COUNT
+        for baseline, ids in (("balanced", previous), ("agreement", wide)):
+            got, _ = rescue.select(t, baseline)
+            np.testing.assert_array_equal(ids, got)
+
+
+def test_archive_keeps_original_replay_ids():
+    from dataclasses import replace
+
+    from .. import active
+    from . import anima
+
+    rows = archive.load()
+    a = transfer.ratings("a", rows)
+    frames = archive.read(study.DATA / "frames.json")
+    for v, table in anima.pools(rows):
+        pool, review, rejected, budget = replay.budget(table, frames[v], a)
+        order = np.random.default_rng(999).random(pool.valid.shape).argsort(1)
+        _, ids, _ = rescue_archive.three(pool, review, budget, rejected, order)
+        original, _ = active.collect(
+            pool,
+            order,
+            study.locked()[1],
+            replace(active.DEFAULT, limit=3),
+            review=review,
+            rejected=rejected,
+            budget=budget,
+        )
+        assert ids == original

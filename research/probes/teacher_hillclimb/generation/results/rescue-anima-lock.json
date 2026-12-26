@@ -1,0 +1,185 @@
+{
+  "orders": 512,
+  "pools": {
+    "cyanotype": {
+      "three": {
+        "fallback": {
+          "filled": 512,
+          "mean_slots": 16.0,
+          "mean_starts": 45.0
+        },
+        "mean_redirected": 0.0,
+        "mean_reserved": 26.056640625,
+        "original": {
+          "filled": 512,
+          "mean_slots": 16.0,
+          "mean_starts": 45.0
+        },
+        "renders": 165,
+        "rescued": 0,
+        "sha256": "14bc2639afbf20854bcd17d70fe5d66ac1f30b1d6b33e793ecde057ed866885f"
+      },
+      "two": {
+        "fallback": {
+          "filled": 34,
+          "mean_slots": 13.669921875,
+          "mean_starts": 35.0
+        },
+        "mean_redirected": 7.5859375,
+        "mean_reserved": 8.0,
+        "original": {
+          "filled": 15,
+          "mean_slots": 13.087890625,
+          "mean_starts": 35.0
+        },
+        "renders": 99,
+        "rescued": 19,
+        "sha256": "c8ae89ee05a2478d904b546ae06eb70a1bbebe2cecde9ae8336d2b049ad7e569"
+      }
+    },
+    "gravity": {
+      "three": {
+        "fallback": {
+          "filled": 262,
+          "mean_slots": 15.2578125,
+          "mean_starts": 54.353515625
+        },
+        "mean_redirected": 16.1640625,
+        "mean_reserved": 17.623046875,
+        "original": {
+          "filled": 0,
+          "mean_slots": 12.654296875,
+          "mean_starts": 44.0
+        },
+        "renders": 118,
+        "rescued": 262,
+        "sha256": "5916c5cc83b10d87a77aa553815406759e8055913a1614e00dafaa4d5952270d"
+      },
+      "two": {
+        "fallback": {
+          "filled": 337,
+          "mean_slots": 15.380859375,
+          "mean_starts": 58.0
+        },
+        "mean_redirected": 4.11328125,
+        "mean_reserved": 9.888671875,
+        "original": {
+          "filled": 276,
+          "mean_slots": 15.171875,
+          "mean_starts": 58.0
+        },
+        "renders": 122,
+        "rescued": 61,
+        "sha256": "b0d7188e0863285ba58a05cb0f70856802c36d4c7d4fca5cb5f5b8678c8190f5"
+      }
+    },
+    "iris": {
+      "three": {
+        "fallback": {
+          "filled": 512,
+          "mean_slots": 16.0,
+          "mean_starts": 45.0
+        },
+        "mean_redirected": 0.0,
+        "mean_reserved": 30.31640625,
+        "original": {
+          "filled": 512,
+          "mean_slots": 16.0,
+          "mean_starts": 45.0
+        },
+        "renders": 174,
+        "rescued": 0,
+        "sha256": "15bbc36da15e15ca85ea04b7fc3024f1b7a43b44ebcb901f025a4e48c9456df2"
+      },
+      "two": {
+        "fallback": {
+          "filled": 0,
+          "mean_slots": 11.64453125,
+          "mean_starts": 33.0
+        },
+        "mean_redirected": 7.3515625,
+        "mean_reserved": 7.3515625,
+        "original": {
+          "filled": 0,
+          "mean_slots": 10.986328125,
+          "mean_starts": 33.0
+        },
+        "renders": 97,
+        "rescued": 0,
+        "sha256": "533b7818783f991f01169fb338841e1e8c4d4078464b77633bbc7f7b87310fe8"
+      }
+    },
+    "prismatic": {
+      "three": {
+        "fallback": {
+          "filled": 188,
+          "mean_slots": 15.11328125,
+          "mean_starts": 37.26171875
+        },
+        "mean_redirected": 14.56640625,
+        "mean_reserved": 16.669921875,
+        "original": {
+          "filled": 0,
+          "mean_slots": 13.0,
+          "mean_starts": 32.0
+        },
+        "renders": 107,
+        "rescued": 188,
+        "sha256": "da33eef6aab713de74d338e059e61ff79ecef12df8fb790a77c852cb0be4f13c"
+      },
+      "two": {
+        "fallback": {
+          "filled": 63,
+          "mean_slots": 13.873046875,
+          "mean_starts": 39.0
+        },
+        "mean_redirected": 7.017578125,
+        "mean_reserved": 7.716796875,
+        "original": {
+          "filled": 20,
+          "mean_slots": 12.974609375,
+          "mean_starts": 39.0
+        },
+        "renders": 103,
+        "rescued": 43,
+        "sha256": "436de05dea8710da506a9c9a2c071e83c35e4e8605b608534df1c7d09cb1b666"
+      }
+    },
+    "sunlight": {
+      "three": {
+        "fallback": {
+          "filled": 512,
+          "mean_slots": 16.0,
+          "mean_starts": 46.0
+        },
+        "mean_redirected": 0.0,
+        "mean_reserved": 48.494140625,
+        "original": {
+          "filled": 512,
+          "mean_slots": 16.0,
+          "mean_starts": 46.0
+        },
+        "renders": 169,
+        "rescued": 0,
+        "sha256": "c4dff7bb7081b27269a7d9db5aea5eec80d8e61b82fd741ec18098ea2b99d61e"
+      },
+      "two": {
+        "fallback": {
+          "filled": 512,
+          "mean_slots": 16.0,
+          "mean_starts": 36.0
+        },
+        "mean_redirected": 0.0,
+        "mean_reserved": 17.109375,
+        "original": {
+          "filled": 512,
+          "mean_slots": 16.0,
+          "mean_starts": 36.0
+        },
+        "renders": 100,
+        "rescued": 0,
+        "sha256": "e49c9fba3fdbffd800728ef0008ea2385e4eb7d06c621dae71b396d1eab2a35a"
+      }
+    }
+  }
+}

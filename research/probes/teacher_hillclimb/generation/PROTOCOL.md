@@ -911,4 +911,3 @@ targets and the same three seeds. Preserve every complete baseline fit.
 As before, the ink check is on teachers and uses the separate selection
 reader. Treat savings in stored work from reusing identical fits as
 distinct from the per-request render budgets.
-
