@@ -66,7 +66,9 @@ def evidence(off, on):
     off, on = np.asarray(off), np.asarray(on)
     if not np.isin(off, [-1, 0, 1, 2]).all() or not np.isin(on, [-1, 0, 1, 2]).all():
         raise ValueError("Unknown visual grade")
-    return np.where((off < 0) | (on < 0), 0.0, (on - off) / 2.0)
+    # Unsigned reader output can still have a negative change.
+    change = np.subtract(on, off, dtype=np.float64)
+    return np.where((off < 0) | (on < 0), 0.0, change / 2.0)
 
 
 def scores(pool, rule, review=None):

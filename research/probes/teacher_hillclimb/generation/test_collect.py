@@ -91,3 +91,26 @@ def test_stops_on_malformed_callbacks():
         collect.run(lambda i: collect.Neutral(i, np.nan, 0, x), wrong, seed=1)
     with pytest.raises(ValueError, match="price"):
         collect.run(base, wrong, seed=1, plan="unbounded")
+
+
+def test_unsigned_rgb_differences_cannot_be_silently_used():
+    grid = np.ones((256, 2))
+
+    def start(i):
+        return collect.Neutral(i % 4, 0.15, np.uint8(1), grid)
+
+    def edit(i, k):
+        return collect.Edit(
+            0.7, np.uint8(0), 0.9, 0.9, np.zeros((256, 3), dtype=np.uint8)
+        )
+
+    with pytest.raises(ValueError, match="signed RGB"):
+        collect.run(start, edit, seed=1)
+
+
+def test_redundant_features_at_large_pixel_counts():
+    gram = np.full((16, 2, 2), 256.0**2)
+    change = np.array([0.5, 0.2, -0.4])
+    cross = np.ones((16, 2, 1)) * change * 256.0**2
+    gaps = agreement.gaps(gram, np.arange(16), cross, np.ones(16, dtype=bool))
+    np.testing.assert_allclose(gaps, 0, atol=1e-9)

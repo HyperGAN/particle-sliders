@@ -84,6 +84,8 @@ def test_order_ties_rejections_and_declining_coverage():
 
 
 def test_review_does_not_reward_unknowns():
+    assert evidence(np.uint8(1), np.uint8(0)) == -0.5
+    assert evidence(np.uint8([2, 1]), np.uint8([0, 2])).tolist() == [-1.0, 0.5]
     assert evidence([0, 2, 0, 1, -1], [2, 1, -1, 2, 2]).tolist() == [
         1.0,
         -0.5,

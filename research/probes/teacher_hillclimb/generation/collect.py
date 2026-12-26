@@ -86,7 +86,9 @@ def run(start, edit, *, seed, plan="middle"):
         value = edit(i, k)
         if value is None:
             return
-        change = np.asarray(value.change, dtype=np.float64)
+        raw = np.asarray(value.change)
+        require(raw.dtype.kind in "fi", "use signed RGB differences")
+        change = raw.astype(np.float64, copy=False)
         require(
             table.off[i] <= 0.35
             and table.off[i] < value.score <= 1

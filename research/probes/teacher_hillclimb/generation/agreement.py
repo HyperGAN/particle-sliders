@@ -84,7 +84,15 @@ def gaps(gram, scene, cross, reference):
         return np.zeros((len(scene), 2))
     eye = np.eye(gram.shape[-1])
     w = np.linalg.solve(gram[scene] + 0.001 * eye, cross)
-    transform = np.linalg.cholesky(gram.mean(0) + 1e-12 * eye).T
+    metric = gram.mean(0)
+    try:
+        transform = np.linalg.cholesky(metric + 1e-12 * eye).T
+    except np.linalg.LinAlgError:
+        # On a large pixel grid the fixed increment can round to zero.
+        # A repeated feature is redundant, but its pixel metric is still valid.
+        scale = max(1.0, np.trace(metric))
+        eps = 4 * np.finfo(float).eps * scale
+        transform = np.linalg.cholesky(metric + eps * eye).T
     z = (transform @ w).reshape(len(scene), -1)
     amplitude = np.maximum(1e-12, np.linalg.norm(z, axis=1))
     unit = z / amplitude[:, None]
