@@ -21,6 +21,7 @@ from . import (
     release,
     rescue_game,
     stock,
+    texture_game,
     votes,
 )
 from .simulate import DATA, works
@@ -75,6 +76,7 @@ def audit(source, tag, trials):
             factorial.TAG,
             release.TAG,
             amplitude.TAG,
+            texture_game.TAG,
         )
     )
     rows = votes.records(source / f"{tag}.csv", names)
@@ -129,6 +131,7 @@ def studies():
     yield factorial.TAG, factorial.panel()
     yield release.TAG, release.panel()
     yield amplitude.TAG, amplitude.panel()
+    yield texture_game.TAG, texture_game.panel()
 
 
 if __name__ == "__main__":

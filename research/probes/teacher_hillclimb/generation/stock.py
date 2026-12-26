@@ -107,7 +107,7 @@ def fit_shard(out, shard, *, supplement=False):
     fit_trials(out, shard, tag, panel(shard, supplement=supplement))
 
 
-def fit_trials(out, shard, tag, trials, *, fit=None):
+def fit_trials(out, shard, tag, trials, *, fit=None, prepare=training):
     if fit is None:
         from ..field import fit
 
@@ -118,7 +118,7 @@ def fit_trials(out, shard, tag, trials, *, fit=None):
         for task, head, scenes, coef in trials:
             values = [""] * len(field_study.COEF)
             if len(scenes) == COUNT:
-                w = fit(*training(task, scenes, coef), seed=task.seed, **config)
+                w = fit(*prepare(task, scenes, coef), seed=task.seed, **config)
                 require(np.isfinite(w).all(), "nonfinite export")
                 values = w.ravel().tolist()
             writer.writerow([*head, *values])
