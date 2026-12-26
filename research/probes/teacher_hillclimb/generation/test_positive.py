@@ -108,3 +108,48 @@ def test_positive_pass_does_not_imply_selection_or_half_price():
     assert decision["passes"] and not decision["suffix_passes"]
     visual["styles"]["cyan"]["positive/neutral"]["useful"] = 24
     assert not r.decision(data, visual)["passes"]
+
+
+def test_stop_only_after_both_bands_and_never_buy_another():
+    called = []
+
+    def next_attempt(i, k):
+        called.append((i, k))
+        assert i < 5
+        if i in (0, 2):
+            return None
+        return tinted()
+
+    fit = p.collect("cyan", next_attempt, suffix_only=True, stop_after=3)
+    assert fit.renders == 5 and called == [(j, 2) for j in range(5)]
+    assert fit.measurements == (3, 3)
+    with pytest.raises(ValueError, match="stopping"):
+        p.collect("cyan", next_attempt, suffix_only=True, stop_after=2)
+    good = p.read_one(tinted(), "cyan")
+    missing = {"grade": 2, "bands": [good["bands"][0], None]}
+    observed = p.estimate(
+        ([(2, r)] for r in (missing, good, good, good, good)), stop_after=3
+    )
+    assert observed["prompts"] == 4 and observed["measurements"] == [4, 3]
+
+
+def test_stop_requires_both_tints():
+    from . import positive_stop as s
+
+    by_request = {
+        b + "/" + e: {
+            "working": s.DRAWS,
+            "scenes": s.DRAWS * 64,
+            "wrong": 0,
+            "purchases": 24 * s.DRAWS,
+        }
+        for b, e in p.cells(True)
+    }
+    reference = s.summarize(by_request)["styles"]
+    assert s.summarize(by_request, reference)["accepted"]
+    row = by_request["first/cyan"]
+    for name in ("wrong", "working", "scenes", "purchases"):
+        before = row[name]
+        row[name] = before + 1 if name in ("wrong", "purchases") else 0
+        assert not s.summarize(by_request, reference)["accepted"]
+        row[name] = before

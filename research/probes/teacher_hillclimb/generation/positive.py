@@ -41,8 +41,13 @@ def by_prompt(options):
     return result
 
 
-def estimate(groups, *, clear=True):
-    values, used = [], []
+def estimate(groups, *, clear=True, stop_after=None):
+    if stop_after is not None:
+        require(
+            clear and type(stop_after) is int and 3 <= stop_after <= 32,
+            "invalid stopping count",
+        )
+    values, used, counts = [], [], [0, 0]
     for i, options in enumerate(groups):
         accepted = []
         for action, item in options:
@@ -50,8 +55,14 @@ def estimate(groups, *, clear=True):
             if not clear or item["grade"] == 2:
                 used.append([i, action])
                 accepted.append(item)
-        values.append(by_prompt(accepted))
-    return dict(donors.estimate(values), used=used)
+        current = by_prompt(accepted)
+        values.append(current)
+        if stop_after is not None:
+            for j, entry in enumerate(current):
+                counts[j] += int(entry is not None)
+            if min(counts) >= stop_after:
+                break
+    return dict(donors.estimate(values), used=used, prompts=len(values))
 
 
 @dataclass(frozen=True)
@@ -65,25 +76,29 @@ class Print:
         return color.edit(rgb, self.weight, alpha)
 
 
-def collect(style, positive, *, suffix_only=False):
+def collect(style, positive, *, suffix_only=False, stop_after=None):
     """Ask positive(scene, action) for unit-scale RGB. A failed call may return None."""
     require(
-        style in marginal.TINTS and type(suffix_only) is bool,
+        style in marginal.TINTS
+        and type(suffix_only) is bool
+        and (suffix_only or stop_after is None),
         "expected a print request",
     )
     order = prints.DESCRIPTIONS[:1] if suffix_only else prints.DESCRIPTIONS
-    groups = []
-    for i in range(32):
-        current = []
-        for k in order:
-            rgb = positive(i, k)
-            if rgb is not None:
-                current.append((k, read_one(rgb, style)))
-        groups.append(current)
-    result = estimate(groups)
+
+    def groups():
+        for i in range(32):
+            current = []
+            for k in order:
+                rgb = positive(i, k)
+                if rgb is not None:
+                    current.append((k, read_one(rgb, style)))
+            yield current
+
+    result = estimate(groups(), stop_after=stop_after)
     w = result["weight"]
     return Print(
-        32 * len(order),
+        result["prompts"] * len(order),
         tuple(result["measurements"]),
         None if w is None else np.array(w),
     )
@@ -131,8 +146,7 @@ def extract(source, cache, dev):
     return {"manifest": archive.digest((source / manifest).read_bytes()), "rows": table}
 
 
-def plan(source, dev=False):
-    """Check the full audit trail. Give the estimator only its own purchases."""
+def catalog(source, dev):
     data = archive.read(source / source_name(dev))
     manifest = "print-source.json" if dev else "confirm-source.json"
     require(
@@ -153,6 +167,12 @@ def plan(source, dev=False):
         lookup = {(i, mode, k): item for i, mode, k, item in rows}
         for key in jobs(b, e, "clear"):
             require(lookup[key]["grade"] == grades[key], "different positive grade")
+        yield b, e, lookup
+
+
+def plan(source, dev=False):
+    """Check the full audit trail. Give the estimator only its own purchases."""
+    for b, e, lookup in catalog(source, dev):
         for arm in ARMS:
             purchases = list(jobs(b, e, arm))
             require(len(purchases) == PRICES[arm], "wrong price")
