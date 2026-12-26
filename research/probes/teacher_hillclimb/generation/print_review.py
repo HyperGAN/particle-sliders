@@ -56,11 +56,8 @@ def union(pools, *, valid):
     return {key for p in pools.values() for key in (p.priority if valid else p.paid)}
 
 
-def review(pool, read, limit):
-    """Keep original order. A short collection stays short and costs no reviews."""
-    if len(pool.original) < COUNT:
-        return pool.original, ()
-    rows = [
+def candidates(pool):
+    return [
         {
             "vibe": e,
             "scene": i,
@@ -72,6 +69,13 @@ def review(pool, read, limit):
         for key in (*pool.original, *sorted(pool.priority.keys() - set(pool.original)))
         for i, e, k in (key,)
     ]
+
+
+def review(pool, read, limit):
+    """Keep original order. A short collection stays short and costs no reviews."""
+    if len(pool.original) < COUNT:
+        return pool.original, ()
+    rows = candidates(pool)
 
     def item(key):
         e, i, k = key
@@ -147,6 +151,10 @@ def count(pool, groups, good):
 def evaluate(source):
     pools = panels(source)
     frozen = verified(pools, source)
+    return summarize(source, pools, frozen)
+
+
+def summarize(source, pools, frozen):
     grades = votes.readings(source / "review-votes.csv", union(pools, valid=False))
     useful = {k for k, g in grades.items() if sum(r["useful"] for r in g.values()) >= 2}
     records = {name: count(p, frozen[name], useful) for name, p in pools.items()}
