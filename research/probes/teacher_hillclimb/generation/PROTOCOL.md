@@ -272,3 +272,22 @@ wins and losses into requests completed by both and the rest. Report
 the outcome even if the screen fails. Use one matched training seed per
 request. Each test scene is a measurement on that fit.
 
+
+## A descriptive allocation check on the five earlier Anima pools
+
+Reapply 32 × 2 versus 24 × 3 as the number of alternatives per accepted
+start. Keep the earlier [75% cost ceiling](../PROTOCOL.md#additional-transfer-checks)
+per concept, rounded down. Keep the actual original start order and
+charge one for rejected OFFs, without inventing any missing alternatives.
+For accepted starts charge one for the neutral and either two or three
+positives. A final partial batch can use the last allowed renders.
+Uniformly permute the observed three treatments within each start,
+sharing each order across both plans. Average over 512 ordering draws
+with seeds 0–511. Use the original reviewed rule and relaxed validity
+gate with reader A and report how many of 16 slots are clear to both B
+and C, how many slots fill and how often a whole collection is possible.
+Record counts per pool. These are counterfactual orderings of known
+choices. They add no independent concepts or readers, and the grades
+were already examined. No tuning on these data. Do not infer any
+training result or assign a significance level to these repetitions.
+
