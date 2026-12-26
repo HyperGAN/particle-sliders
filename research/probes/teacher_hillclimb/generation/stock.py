@@ -3,6 +3,7 @@
 import argparse
 import csv
 import hashlib
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -11,7 +12,7 @@ from .. import field_control, field_study, pixels, study
 from ..archive import require
 from ..policy import COUNT
 from ..summarize import paired
-from . import breadth, menu, retry
+from . import agreement, breadth, menu, retry
 from . import simulate as s
 
 N = 24
@@ -30,9 +31,35 @@ def tasks(shard=None):
                 yield c, e, 680000 + 1000 * i + j
 
 
-def panel(shard=None):
+ORDINARY = ("clean", "breadth", "scores", "ablation", "agreement")
+COARSE = ("clean", "coarse_original", "coarse_ablation", "coarse_agreement")
+
+
+def extra(task, mask, plan, rule, ranks):
+    scores, full = ranks
+    remove = replace(full, direction=0.0)
+    pairs = agreement.prepare(task, plan, rule)
+    choices = {
+        name: (pairs.pick(rank), mask)
+        for name, rank in zip(ORDINARY[2:], (scores, remove, full), strict=True)
+    }
+    if task.seed % 1000 < N // 2:
+        pairs = agreement.prepare(task, plan, rule, coarse=True)
+        choices.update(
+            {
+                name: (pairs.pick(rank), mask)
+                for name, rank in zip(
+                    COARSE[1:], (agreement.Rank(), remove, full), strict=True
+                )
+            }
+        )
+    return choices
+
+
+def panel(shard=None, *, supplement=False):
     rule = study.locked()[1]
     plan, prior = breadth.locked(), retry.locked()
+    ranks = agreement.ranks() if supplement else None
     for c, e, seed in tasks(shard):
         task = s.draw(e, c, seed, n=breadth.STREAM)
         first = breadth.prefix(task.menu, 24)
@@ -45,6 +72,8 @@ def panel(shard=None):
             "retry": retry.collect(first, prior, rule, seed),
             "breadth": breadth.collect(task.menu, plan, rule, seed),
         }
+        if supplement:
+            choices = extra(task, choices["breadth"][1], plan, rule, ranks)
         for arm, (ids, seen) in choices.items():
             scenes, coef = s.teachers(task, ids)
             h = hashlib.sha256()
@@ -70,14 +99,15 @@ def training(task, scenes, coef):
     return x, x @ coef
 
 
-def fit_shard(out, shard):
+def fit_shard(out, shard, *, supplement=False):
     from ..field import fit
 
+    tag = "ranking" if supplement else "game"
     config = field_control.locked()
-    with (out / f"game-{shard}.csv").open("w", newline="") as f:
+    with (out / f"{tag}-{shard}.csv").open("w", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(WEIGHTS)
-        for task, head, scenes, coef in panel(shard):
+        for task, head, scenes, coef in panel(shard, supplement=supplement):
             values = [""] * len(field_study.COEF)
             if len(scenes) == COUNT:
                 w = fit(*training(task, scenes, coef), seed=task.seed, **config)
@@ -87,11 +117,11 @@ def fit_shard(out, shard):
             f.flush()
 
 
-def read_exports(folder, shards):
+def read_exports(folder, shards, tag="game"):
     paths = (
-        [folder / f"game-{i}.csv" for i in range(SHARDS)]
+        [folder / f"{tag}-{i}.csv" for i in range(SHARDS)]
         if shards
-        else [folder / "game-weights.csv"]
+        else [folder / f"{tag}-weights.csv"]
     )
     table = []
     for p in paths:
@@ -124,11 +154,13 @@ def metrics(task, w):
     )
 
 
-def report(rows):
+def report(rows, plans=ARMS, n=N):
+    winner = plans[-1]
+    rows = [r for r in rows if r["arm"] in plans and r["seed"] % 1000 < n]
     cells = {}
     for i, (c, e) in enumerate(CELLS):
         arms = {}
-        for arm in ARMS:
+        for arm in plans:
             group = [
                 r
                 for r in rows
@@ -136,7 +168,7 @@ def report(rows):
             ]
             require(
                 [r["seed"] for r in group]
-                == list(range(680000 + 1000 * i, 680000 + 1000 * i + N)),
+                == list(range(680000 + 1000 * i, 680000 + 1000 * i + n)),
                 "trial order",
             )
             arms[arm] = {
@@ -158,14 +190,14 @@ def report(rows):
 
     def values(arm, field):
         return np.array([r[field] for r in rows if r["arm"] == arm]).reshape(
-            len(CELLS), N
+            len(CELLS), n
         )
 
     def compare(other):
-        both = (values("breadth", "teachers") == COUNT) & (
+        both = (values(winner, "teachers") == COUNT) & (
             values(other, "teachers") == COUNT
         )
-        diff = values("breadth", "nominal") - values(other, "nominal")
+        diff = values(winner, "nominal") - values(other, "nominal")
         split = {}
         for name, mask in (("both_filled", both), ("other", ~both)):
             split[name] = {
@@ -176,34 +208,35 @@ def report(rows):
         return {
             "raw": paired(diff),
             "raw_by_completion": split,
-            "calibrated": paired(
-                values("breadth", "working") - values(other, "working")
-            ),
+            "calibrated": paired(values(winner, "working") - values(other, "working")),
         }
 
-    clean = values("clean", "nominal").sum(axis=1).min() >= 23
+    clean = values("clean", "nominal").sum(axis=1).min() >= n - 1
     wrong = sum(r["wrong"] for r in rows)
-    comparisons = {a: compare(a) for a in ("balanced", "retry")}
-    diff = values("breadth", "nominal") - values("balanced", "nominal")
+    comparisons = {a: compare(a) for a in plans[1:-1]}
+    diff = values(winner, "nominal") - values(plans[1], "nominal")
     gate = (
         clean
         and wrong == 0
         and diff.mean() >= 0.05
         and diff.mean(1).min() >= -0.05
-        and comparisons["balanced"]["raw"]["interval_pp"][0] > 0
+        and comparisons[plans[1]]["raw"]["interval_pp"][0] > 0
     )
     return {
         "cells": cells,
-        "breadth_against": comparisons,
+        f"{winner}_against": comparisons,
         "qualified": bool(clean and wrong == 0),
         "gate": bool(gate),
     }
 
 
-def evaluate(out, source, *, shards=False):
-    saved = read_exports(source, shards)
+def evaluate(out, source, *, shards=False, supplement=False):
+    tag = "ranking" if supplement else "game"
+    saved = read_exports(source, shards, tag)
     results = {"stock": [], "fast": []}
-    for (task, head, scenes, coef), stored in zip(panel(), saved, strict=True):
+    for (task, head, scenes, coef), stored in zip(
+        panel(supplement=supplement), saved, strict=True
+    ):
         require(
             len(stored) == len(WEIGHTS) and stored[: len(HEAD)] == list(map(str, head)),
             "mismatched selection or trial",
@@ -220,18 +253,42 @@ def evaluate(out, source, *, shards=False):
             results[learner].append(
                 dict(zip(OUTCOMES, [learner, *head, *metrics(task, w)], strict=True))
             )
-    with (out / "game-weights.csv").open("w", newline="") as file:
+    with (out / f"{tag}-weights.csv").open("w", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(WEIGHTS)
         writer.writerows(saved)
-    with (out / "game.csv").open("w", newline="") as file:
+    with (out / f"{tag}.csv").open("w", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=OUTCOMES, lineterminator="\n")
         writer.writeheader()
         for group in results.values():
             writer.writerows(group)
-    study.dump(
-        out / "game.json", {key: report(group) for key, group in results.items()}
-    )
+    if supplement:
+        with (out / "game.csv").open() as file:
+            for row in csv.DictReader(file):
+                if row["arm"] in ("clean", "breadth"):
+                    for name in (
+                        "seed",
+                        "teachers",
+                        "nominal",
+                        "working",
+                        "wrong",
+                        "scenes",
+                        "damage",
+                        "raw_scenes",
+                        "raw_damage",
+                    ):
+                        row[name] = int(row[name])
+                    results[row["learner"]].append(row)
+        summary = {
+            k: {
+                "ordinary": report(group, ORDINARY),
+                "coarse": report(group, COARSE, N // 2),
+            }
+            for k, group in results.items()
+        }
+    else:
+        summary = {key: report(group) for key, group in results.items()}
+    study.dump(out / f"{tag}.json", summary)
 
 
 if __name__ == "__main__":
@@ -241,11 +298,14 @@ if __name__ == "__main__":
     parser.add_argument("--shard", type=int, choices=range(SHARDS))
     parser.add_argument("--source", type=Path, default=s.DATA)
     parser.add_argument("--combine", action="store_true")
+    parser.add_argument("--supplement", action="store_true")
     args = parser.parse_args()
     args.out.mkdir(exist_ok=True, parents=True)
     if args.stage == "fit":
         if args.shard is None:
             parser.error("Specify --shard")
-        fit_shard(args.out, args.shard)
+        fit_shard(args.out, args.shard, supplement=args.supplement)
     else:
         evaluate(args.out, args.source, shards=args.combine)
+        if args.supplement:
+            evaluate(args.out, args.source, shards=args.combine, supplement=True)
