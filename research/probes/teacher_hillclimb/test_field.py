@@ -51,8 +51,9 @@ def test_full_image_responses_are_gated_per_effect():
         for _ in range(field_study.N)
     ]
     assert field_study.totals(full)["gate"]
-    full[0]["wrong"] = 1
-    assert not field_study.totals(full)["qualified"]
-    full[0]["wrong"] = 0
+    for i in range(0, len(full), field_study.N):
+        full[i]["wrong"] = 1
+        assert not field_study.totals(full)["qualified"]
+        full[i]["wrong"] = 0
     full[0]["working"] = full[1]["working"] = 0
     assert not field_study.totals(full)["qualified"]

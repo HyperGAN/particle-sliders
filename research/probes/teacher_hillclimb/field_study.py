@@ -130,7 +130,8 @@ def totals(records):
             }
         delta.append(by_arm["replacement"] - by_arm["sequential"])
     valid = all(
-        a["clean"]["working"] >= 23 and not a["clean"]["wrong"] for a in arms.values()
+        a["clean"]["working"] >= 23 and not any(v["wrong"] for v in a.values())
+        for a in arms.values()
     )
     diff = np.array(delta)
     stats = paired(diff)
