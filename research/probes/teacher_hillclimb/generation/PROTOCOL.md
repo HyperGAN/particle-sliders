@@ -1500,3 +1500,62 @@ the type fixed. Use the same ≤76.8 mean cost, no net loss and at
 most one paired loss per style. The primary print tests and the
 minimum-cost shared palette test keep their original cases and
 criteria. A win on the synthetic operators need not transfer here.
+
+## Can past game fits correct the cheap forecast?
+
+The first 240-draw test showed that the fast learner overstates
+absolute working rates. The new 160 full-game draws have not started.
+Try to predict a **probability** of a raw 1× pass from the fixed
+fast estimate and errors on previously released training data.
+Keep every learner, collection, gate and earlier forecast unchanged.
+This diagnostic is about the estimate of a decision's effect. Do not
+use it to pick teachers, change the reference, or re-grade an outcome.
+
+Use the [previous 48 draws](../results/field.json) as a bank of
+training errors. For each of the four earlier arms recover the
+neutral-only whitening transform used at training. Let R be the
+upper Cholesky factor of the mean of XᵀX over the 16 teachers, plus
+10⁻⁸ I before factorization. Let W be the quick regression and V
+the exported game filter. Store R(V−W), the fitted response RW and
+the square root of mean squared residual length per teacher.
+These statistics use only observed teaching images. Keep separate
+banks of 24 prior training draws for each edit.
+
+On a new complete collection try one residual per previous draw,
+retaining all 24 draws. Try using that draw's clean residual, the
+one from the arm nearest in training residual length, or the one
+nearest jointly in residual length and fitted response. Use Euclidean
+distance and original arm order to resolve ties. Multiply the chosen
+errors by 0.5, 0.75, 1, 1.25 or 1.5. Convert back with the inverse of
+the current R and add to W. Score each prediction using the new
+synthetic request's test images exactly as in the original fast
+estimate. The predicted probability is the fraction passing at 1×.
+Short collections still give zero. Neither the new game outcomes
+nor test images can influence which errors are selected.
+
+Tune one of these 15 models on the already reported 240 requests
+using just the original balanced, retry and breadth attempts (720
+rows). Minimize mean squared probability error, also called Brier
+score, breaking ties by listed order. Compare against both the raw
+0/1 regression prediction and a simple frequency estimate. For the
+latter use observed game successes among complete development rows
+with the same effect and raw prediction, adding one success and
+one failure. Freeze the model and the 1,680 predicted probabilities
+on the 160 fresh requests and coarse subset **before** training on
+any of them. This uses earlier paid game results. The additional
+cost includes their reuse, not another full fit.
+
+Primary forecast check is ten retries with the median against
+full-cost direct agreement, targeted review, all 160 requests.
+For each request take the difference of the two predicted
+probabilities and subtract it from the change in the actual pass
+bits. Require the 95% interval for the mean discrepancy strictly
+inside ±5 points as before. Separately average squared probability
+error over the two plans within a request. Require a positive
+paired lower bound for the reduction versus raw to credit improved
+probability forecasts. Report the same comparison with the simple
+frequency estimate, paired uncertainty, the calibration of each
+plan and a separate coarse reading. Use the existing ten-cell
+paired bootstrap throughout. Do not treat lower probability error
+alone as sufficient evidence for predicting the size of an effect.
+No claim about other learner classes or new requests outside the toy.
