@@ -267,3 +267,52 @@ All six timings include their scoring or prediction work. The first
 is a rerun. The others are the original commands. The forecast uses
 already fitted examples from the earlier game trials. Their training
 cost is separate.
+
+
+## What happened when we trained on the cheaper selections?
+
+Two rules saved at least 10% on their separate fast tests under
+targeted review. We [tested them on the game](results/budget.json)
+without changing how any of the 16 pairs were used for training.
+The same 240 requests as the main ranking experiment each had
+enough teachers under all three schedules.
+
+| Schedule | Mean renders | Fast at 1× | Game at 1× | Game wins / losses against full |
+| --- | ---: | ---: | ---: | ---: |
+| Full, 32 × 2 | 96 | 234 | 202 | — |
+| Skip ten repeats | 86 | 230 | 190 | 7 / 19 |
+| Vary the threshold | 83.63 | 233 | 194 | 5 / 13 |
+
+Skipping ten second attempts cost **5.00 points** [−8.75, −1.25]
+and varying the threshold cost **3.33 points** [−6.67, 0].
+Both fell short of the two-point margin. Their largest losses were
+in the same condition. When prompt order carried no information, the
+game produced 21 working outline sliders in 24 requests at full cost.
+Skipping ten gave 14 and the variable threshold gave 16. The
+[actual render counts](results/budget-cost.csv) for the latter ranged
+from 68 to 95. Neither changed which scenes were eligible.
+
+### Predicting a change is harder than predicting a tie
+
+[The matched comparison](results/forecast.json)
+asks if the paired 95% interval for the full effect minus the
+fast estimate fits strictly between −5 and +5 percentage points.
+The table includes every preselected contrast. A right call requires
+predicting both that the game outcome changes and in which direction.
+Calibrated outcomes do not enter.
+
+| Change | Fast, points | Game, points | Interval for game minus fast | Right calls among changed outcomes |
+| --- | ---: | ---: | ---: | ---: |
+| New 32 × 2 rule vs original 24 × 3 | +17.50 | +22.92 | [+0.42, +10.42] | 29 / 57 |
+| Buy 32 × 2 only | +4.58 | +4.17 | [−6.67, +5.83] | 17 / 48 |
+| Rerank the 32 × 2 pool | +12.92 | +18.75 | [+0.42, +11.25] | 17 / 51 |
+| Reassign retries on 24 starts | +1.67 | +2.08 | [−4.17, +5.42] | 8 / 29 |
+| Add only direction, targeted check | +0.83 | +3.33 | [−1.25, +6.25] | 0 / 20 |
+| Add only direction, coarse check | +21.67 | +20.83 | [−10.00, +7.50] | 11 / 27 |
+| Skip ten repeats | −1.67 | −5.00 | [−7.50, +0.83] | 0 / 26 |
+| Vary the threshold | −0.42 | −3.33 | [−6.25, +0.42] | 0 / 18 |
+
+None cleared the accuracy requirement. For example, the toy called
+a tie correctly on **218 of 240** draws in the targeted direction
+test. It missed every actual change. A high overall agreement rate
+can be misleading for hill climbing.
