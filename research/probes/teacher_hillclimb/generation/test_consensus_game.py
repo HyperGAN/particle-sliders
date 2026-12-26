@@ -67,6 +67,7 @@ def mock():
                     "nominal": wins,
                     "working": wins,
                     "wrong": 0,
+                    "wrong_1x": 0,
                     "scenes": 64 * wins,
                     "raw_scenes": 64 * wins,
                     "raw_damage": 0,
@@ -117,3 +118,72 @@ def test_rejects_missing_draw_or_inconsistent_budget():
     next(r for r in ledger if r[3] == "pooled")[4] += 1
     with pytest.raises(ValueError, match="charges"):
         g.summarize(data, ledger, coarse=False)
+
+
+def test_raw_wrong_effect_is_distinct_from_earlier_calibrated_control():
+    c, e, seed = next(consensus.tasks(True))
+    task = consensus.s.draw(e, c, seed, n=consensus.breadth.STREAM)
+    other = stock.field_control.wrong_effect(e)
+    assert stock.wrong_at_one(task, other) == 1
+    assert stock.wrong_at_one(task, None) == 0
+    assert stock.wrong_at_one(task, other * 0.6) == 0
+    assert stock.metrics(task, other * 0.6)[5] == 1
+
+
+@pytest.mark.parametrize("coarse", [False, True])
+def test_extra_arms_hold_their_own_budget_and_match_full_selections(coarse):
+    from . import middle_game
+
+    data, _ = mock()
+    ledger = []
+    for c, e, seed in g.tasks():
+        for prefix in ("", "coarse_") if seed % 1000 < 8 else ("",):
+            for arm, cost in (("full_common", 96), ("middle", 74)):
+                name = prefix + arm
+                ledger.append([c, e, seed, name, cost, 1, 64])
+                for rows in data.values():
+                    rows.append(
+                        dict(
+                            rows[0],
+                            condition=c,
+                            effect=e,
+                            seed=seed,
+                            arm=name,
+                            selection_sha256=str(seed),
+                        )
+                    )
+    assert len(ledger) == 480
+    result = middle_game.summarize(data, ledger, coarse=coarse)
+    assert result["stock"]["passes_cost_comparison"]
+    assert result["stock"]["construction_at_full"]["difference_pp"] == 0
+    assert result["construction_forecast"]["within_five_points"]
+    data["stock"][0]["wrong_1x"] = 1
+    assert not middle_game.summarize(data, ledger, coarse=coarse)["stock"]["qualified"]
+    prefix = "coarse_" if coarse else ""
+    next(r for r in data["stock"] if r["arm"] == prefix + "full_common")[
+        "selection_sha256"
+    ] = "tampered"
+    with pytest.raises(ValueError, match="different full selections"):
+        middle_game.summarize(data, ledger, coarse=coarse)
+
+
+def test_full_common_coefficients_and_middle_charge_on_development(monkeypatch):
+    from . import middle, middle_game
+
+    monkeypatch.setattr(g, "tasks", lambda _: [next(middle.tasks(True))])
+    raw = {head[3]: (t, head, scenes, coef) for t, head, scenes, coef in g.panel()}
+    ledger = []
+    extra = list(middle_game.panel(ledger=ledger))
+    assert len(extra) == 4
+    for (t, head, scenes, coef), row in zip(extra, ledger, strict=True):
+        name = head[3]
+        prefix = "coarse_" if name.startswith("coarse_") else ""
+        if name == prefix + "full_common":
+            _, h, i, orig = raw[prefix + "agreement"]
+            assert head[4:] == h[4:]
+            np.testing.assert_array_equal(i, scenes)
+            w = consensus.targets(t.gram[i], orig, consensus.locked())[0]
+            np.testing.assert_array_equal(w, coef)
+            assert row[4] == 96
+        else:
+            assert 64 <= row[4] <= 96

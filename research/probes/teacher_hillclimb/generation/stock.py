@@ -292,7 +292,18 @@ def fidelity(results):
     return report
 
 
-def replay(out, source, tag, trials, *, shards=False):
+def columns(raw_wrong):
+    return [*OUTCOMES, "wrong_1x"] if raw_wrong else OUTCOMES
+
+
+def wrong_at_one(task, w):
+    if w is None:
+        return 0
+    other = field_control.wrong_effect(task.effect)
+    return int(s.works(pixels.passing(*pixels.readings(task.test, w, other))))
+
+
+def replay(out, source, tag, trials, *, shards=False, raw_wrong=False):
     saved = read_exports(source, shards, tag)
     results = {"stock": [], "fast": []}
     for (task, head, scenes, coef), stored in zip(trials, saved, strict=True):
@@ -309,25 +320,28 @@ def replay(out, source, tag, trials, *, shards=False):
             require(np.isfinite(w).all(), "nonfinite weights")
             weights = {"stock": w, "fast": pixels.fit(task.gram[scenes], coef)}
         for learner, w in weights.items():
-            results[learner].append(
-                dict(zip(OUTCOMES, [learner, *head, *metrics(task, w)], strict=True))
-            )
+            row = dict(zip(OUTCOMES, [learner, *head, *metrics(task, w)], strict=True))
+            if raw_wrong:
+                row["wrong_1x"] = wrong_at_one(task, w)
+            results[learner].append(row)
     with (out / f"{tag}-weights.csv").open("w", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(WEIGHTS)
         writer.writerows(saved)
     with (out / f"{tag}.csv").open("w", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=OUTCOMES, lineterminator="\n")
+        writer = csv.DictWriter(
+            file, fieldnames=columns(raw_wrong), lineterminator="\n"
+        )
         writer.writeheader()
         for group in results.values():
             writer.writerows(group)
     return results
 
 
-def add_controls(results, path, arms):
+def add_controls(results, path, arms, *, raw_wrong=False):
     with path.open() as file:
         reader = csv.DictReader(file)
-        require(reader.fieldnames == OUTCOMES, "wrong controls")
+        require(reader.fieldnames == columns(raw_wrong), "wrong controls")
         for row in reader:
             if row["arm"] in arms:
                 for name in (
@@ -342,6 +356,8 @@ def add_controls(results, path, arms):
                     "raw_damage",
                 ):
                     row[name] = int(row[name])
+                if raw_wrong:
+                    row["wrong_1x"] = int(row["wrong_1x"])
                 results[row["learner"]].append(row)
 
 

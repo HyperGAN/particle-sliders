@@ -1452,3 +1452,9 @@ low-cost question and its gates.
   reading. Do not attribute gains to retry placement without a
   positive lower bound versus matched random placement in the fast
   test. The related comparisons are exploratory.
+
+For clarity before the 160 fresh game draws, the earlier wrong-effect
+control used the multiplier selected on known calibration references.
+Require **both** that control and the wrong effect at unadjusted 1×
+to yield zero passes here. Keep them separate in the exports. Neither
+control changes the 1× endpoint or chooses which fit to use.

@@ -78,6 +78,22 @@ def panel(shard=None, *, ledger=None):
             yield task, head, scenes, coef
 
 
+def checked(rows, plans, n, keys):
+    report = stock.report(rows, plans, n, expected=keys)
+    report.pop("gate")  # The primary question concerns cost at similar quality.
+    counts = dict.fromkeys(plans, 0)
+    for r in rows:
+        if r["arm"] in plans and r["seed"] % 1000 < n:
+            require(
+                r["wrong_1x"] in (0, 1) and (r["teachers"] == 16 or not r["wrong_1x"]),
+                "invalid wrong effect",
+            )
+            counts[r["arm"]] += r["wrong_1x"]
+    report["wrong_1x"] = counts
+    report["qualified"] = report["qualified"] and not any(counts.values())
+    return report
+
+
 def summarize(data, ledger, *, coarse):
     plans = COARSE if coarse else ORDINARY
     n = N // 2 if coarse else N
@@ -107,8 +123,7 @@ def summarize(data, ledger, *, coarse):
     identity = None
     for method in forecast.LEARNERS:
         rows = data[method]
-        report = stock.report(rows, plans, n, expected=keys)
-        report.pop("gate")  # The primary question concerns cost at similar quality.
+        report = checked(rows, plans, n, keys)
         matched = None
         for arm in plans:
             group = [r for r in rows if r["arm"] == arm and r["seed"] % 1000 < n]
@@ -160,7 +175,9 @@ def summarize(data, ledger, *, coarse):
 
 def evaluate(out, source, *, shards=False):
     ledger = []
-    data = stock.replay(out, source, TRIALS, panel(ledger=ledger), shards=shards)
+    data = stock.replay(
+        out, source, TRIALS, panel(ledger=ledger), shards=shards, raw_wrong=True
+    )
     with (out / f"{TRIALS}-cost.csv").open("w", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(LEDGER)
