@@ -155,3 +155,35 @@ def test_supplement_uses_confirmed_rules_and_matches_synthetic_replay(monkeypatc
             chosen = next(x for x in results if x[0] == key)
             assert entry[:4] == head[:4] and entry[-1] == chosen[1]
             assert simulate.evaluate(task, scenes, coef) == chosen[2:]
+
+
+def test_quick_replay_detects_changed_teachers_and_skipped_trials(capsys):
+    from . import __main__ as quick
+    from .simulate import DATA
+
+    rows = stock.read_exports(DATA, False)
+    sample = next(stock.panel())
+    with pytest.raises(ValueError, match="mismatched selection"):
+        list(stock.fitted([rows[1]], [sample]))
+    with pytest.raises(ValueError):
+        list(stock.fitted([rows[0]], []))
+
+    task, _, complete = next(stock.fitted(rows[:1], [sample]))
+    plans = {"a": "First", "b": "Last"}
+    trials = []
+    keys = []
+    for j, (condition, effect) in enumerate(stock.CELLS):
+        key = condition, effect, j
+        keys.append(key)
+        # Use the same measured field within each pair. Short collections count.
+        trials.append((task, [*key, "a"], {"stock": None, "fast": None}))
+        trials.append((task, [*key, "b"], complete))
+    scores, change = quick.compare(trials, keys, plans)
+    # Reusing the prismatic fit for cyanotype must fail on that half.
+    assert change["stock"]["wins"] == change["fast"]["wins"] == len(keys) // 2
+    assert change["stock_minus_fast"]["difference_pp"] == 0
+    quick.show(scores, change, plans)
+    console = capsys.readouterr().out
+    assert "10 requests" in console and "+50.00" in console
+    with pytest.raises(ValueError, match="missing or reordered"):
+        quick.compare(trials[:-1], keys, plans)

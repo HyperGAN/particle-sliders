@@ -303,9 +303,8 @@ def wrong_at_one(task, w):
     return int(s.works(pixels.passing(*pixels.readings(task.test, w, other))))
 
 
-def replay(out, source, tag, trials, *, shards=False, raw_wrong=False):
-    saved = read_exports(source, shards, tag)
-    results = {"stock": [], "fast": []}
+def fitted(saved, trials):
+    """Verify the paid selection, refit the fast model and pair it with the game."""
     for (task, head, scenes, coef), stored in zip(trials, saved, strict=True):
         require(
             len(stored) == len(WEIGHTS) and stored[: len(HEAD)] == list(map(str, head)),
@@ -319,6 +318,13 @@ def replay(out, source, tag, trials, *, shards=False, raw_wrong=False):
             w = np.asarray(coeff, dtype=float).reshape(13, 3)
             require(np.isfinite(w).all(), "nonfinite weights")
             weights = {"stock": w, "fast": pixels.fit(task.gram[scenes], coef)}
+        yield task, head, weights
+
+
+def replay(out, source, tag, trials, *, shards=False, raw_wrong=False):
+    saved = read_exports(source, shards, tag)
+    results = {"stock": [], "fast": []}
+    for task, head, weights in fitted(saved, trials):
         for learner, w in weights.items():
             row = dict(zip(OUTCOMES, [learner, *head, *metrics(task, w)], strict=True))
             if raw_wrong:
