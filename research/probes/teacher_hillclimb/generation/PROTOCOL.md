@@ -2655,3 +2655,82 @@ banks pass. Credit **the selector** separately only with more
 working fits *and* useful displays than the all-positive curve
 on both banks. A result on photos describes applying a color
 map to other inputs. It cannot validate a new Anima request.
+
+## Can positive examples alone teach a print?
+
+A special case can dispense with matched subjects. Once the task
+is restricted to an affine print that preserves brightness, a
+positive can reveal the desired tint at a known brightness. The
+[archived comparison](#can-six-reviewed-positives-supply-the-missing-color)
+estimated this directly from two bands. On the old Anima test
+images it missed the photographic reference, with or without
+selector review. The chosen donors had stronger blue than the
+SD-Turbo reference. An exploratory check on those same outputs
+also tried reducing the color and making the paper white. A
+half tint reached only 33 out of 64 scenes before clipping for
+the chosen donors and 35 for all positives. Leave those probes
+there. Freeze a separate **within-generator** test before reading
+the new photographs, their numerical results or any votes.
+
+**Buy positive images only.** The reconstruction rule gets no
+OFF, paired positive score, style standard, alignment, vote or
+training result. For each of the same 32 new prompts buy two
+positives, one with the explicit print description first, one
+with it last. This costs **64** renders instead of 96. For each
+positive use the existing automated clear grade of two for the
+requested print on that image alone. Use only the clear positives.
+Take the [two-band measurements](color.py) on displayed RGB.
+Take the median of available observations within each prompt
+and then the median across prompts for each band. Subtract
+residual brightness and apply the resulting linear color curve
+directly. Count an insufficient band as a failure. Require at
+least 100 pixels per band observation and three contributing
+prompts for each band. All 32 starts and their action order are
+fixed independently of measurements.
+
+This estimator has the same structure as the numerical standard.
+The standard used different prompts and all six alternatives.
+The estimator only has two. The test asks if the style on new
+prompts is reproducible from a smaller collection of **other**
+images. It cannot establish the best definition of the style.
+The blind outputs test whether the result also looks useful.
+
+**Controls.** Compare the full estimate with using all 64
+positives regardless of grade and with doing the same using
+the 32 neutral images alone. As a second cost check, try **32**
+positive renders, only the description suffix, with the same
+grade rule. The control outputs use the same two-band procedure.
+Measure all four methods on the earlier four collections and
+their 64 test images for development, then on the new eight
+collections and their 64 new images. Freeze this plan for both.
+No tuning or change of menu can follow the development result.
+
+**Primary decision.** Score the direct color map at 1×. Compare
+to the first game seed trained on the paired mean of 15 and to
+its corresponding direct ridge map. There is one estimate per
+request. Use the same 64 displayed images and 52/64 test with
+eight per group. Keep failures on every method. Check OFF and
+folding into the frozen decoder as before, the original four
+reference doses and wrong styles. Also report the two remaining
+game seeds separately. Include an exact first-seed game control
+and identity in the visual comparison, with the same inspection
+procedure on the first eight images per request. Use a separate
+shuffle. Share votes only for identical images of the same scene
+and tint.
+
+For a positive decision on the 64-render method require at least
+three of four working prints and 24 of 32 useful displays per tint,
+no wrong-style passes for it, and the reference doses to work
+only at 1×. Require the exact game controls in the visual panel
+to get at least 24 and identity at most four useful slots per
+tint. Require no loss in either tint against either paired method
+on either success count, and strictly more of both successes
+than using neutral images. Credit the grade rule separately
+only with more working prints overall than using all positives,
+and no loss on either count per tint. Report the 32-render
+diagnostic separately, requiring all primary checks and no loss
+to the 64-render plan in either count per tint to recommend
+the smaller price. A success qualifies only a direct affine
+print on these images. No game or alignment would be needed
+for that restricted use. These are prices in a replay, the
+experiment already bought the full menu.
