@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 
+import numpy as np
 import pytest
 
 from . import active, confirmation, economy, paired, replace, study, summarize, transfer
@@ -85,3 +86,57 @@ def test_all_confirmations_charge_each_requested_scene():
             if int(row[arm + "_working"]):
                 assert int(row[arm + "_scenes"]) >= 52
                 assert float(row[arm + "_alpha"]) > 0
+
+
+def test_full_image_replay_without_engine(tmp_path):
+    from . import explorer, field_control, field_study
+
+    assert field_control.locked() == recorded("field-lock.json")["config"]
+    field_study.evaluate(DATA, tmp_path)
+    for name in ("field.csv", "field.json"):
+        assert (tmp_path / name).read_bytes() == (DATA / name).read_bytes()
+    fresh = explorer.dataset(DATA)
+    stored = (DATA / "explorer.html").read_text()
+    template = (DATA.parent / "viewer.html").read_text()
+    before, after = template.split("__MEASUREMENTS__")
+    assert stored.startswith(before) and stored.endswith(after)
+    data = json.loads(stored[len(before) : -len(after)])
+    assert data["goals"] == fresh["goals"]
+    np.testing.assert_allclose(data["params"], fresh["params"], atol=1e-12, rtol=0)
+    with (tmp_path / "field.csv").open() as file:
+        rows = {
+            (r["effect"], int(r["seed"]), r["arm"]): r
+            for r in csv.DictReader(file)
+            if r["learner"] == "stock"
+        }
+    for effect, group in data["tests"].items():
+        for trial, actual in zip(group, fresh["tests"][effect], strict=True):
+            assert (
+                trial["seed"] == actual["seed"]
+                and trial["indices"] == actual["indices"]
+            )
+            for arm in field_study.ARMS:
+                r = rows[effect, trial["seed"], arm]
+                m = trial[arm]
+                if m is None:
+                    assert int(r["teachers"]) < 16 and actual[arm] is None
+                    continue
+                assert len(m["w"]) == 39 and m["w"] == actual[arm]["w"]
+                assert m["a"] == actual[arm]["a"]
+                for key in ("g", "s"):
+                    np.testing.assert_allclose(
+                        m[key], actual[arm][key], atol=1e-10, rtol=0
+                    )
+                for column, a in [("working", m["a"]), ("nominal", 1.0)]:
+                    valid = [
+                        abs(a * g - 1) <= 0.25 and a * s <= 0.15
+                        for g, s in zip(m["g"], m["s"], strict=True)
+                    ]
+                    if column == "working":
+                        assert sum(valid) == int(r["scenes"])
+                    assert int(r[column]) == (
+                        sum(valid) >= 52
+                        and min(sum(valid[i : i + 16]) for i in range(0, 64, 16)) >= 8
+                    )
+    explorer.export(tmp_path, data)
+    assert stored == (tmp_path / "explorer.html").read_text()
