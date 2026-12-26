@@ -363,3 +363,72 @@ ablation post hoc, plus the fixed score-only rule versus the original.
 These diagnostics add no trials. Their purpose is to isolate which part
 of the combined rule warrants the extra calculation.
 
+
+## SD-Turbo comparisons and the separate 32-scene extension
+
+A locked synthetic winner now requires 32 starts. Preserve the two
+24-scene pools and their full menus. Append the first eight
+[additional descriptions](additional-scenes.txt) to the first pool and
+the last eight to the second, with two new descriptions in each group.
+Use the same 384 px settings for the new images. Generate exactly the
+two prompts called for by the frozen 32 × 2 schedule on the extra
+scenes. Do not invent four missing outcomes. Use seeds
+710000 + 1000b + i for the schedule, b = 0 or 1 for the pool and i =
+0, 1, 2 for silver, sepia, cyan respectively. Within a pool share OFF
+images across effects. Balance cost per method and request, charging
+the shared OFFs to each. More neutral descriptions are required for
+the wide plan.
+
+For the three-per-scene comparison, choose a fixed triple separately
+for each print style from all 20 possibilities on the 16 development
+scenes. Maximize the count of scenes with a valid two-grade success,
+then the count with any valid edit, then the sum of best reviewed
+scores for those scenes. Keep lexicographically first on ties.
+Compare the locked feedback plan with this fixed control as primary.
+Also report suffix, prefix, balanced rotation, wrong feedback and
+24-scene retries. The feedback plan counts only a two-grade jump,
+from absent to clear. A clear ON and partial OFF can still pass
+the broader visual audit.
+
+The 32 × 2 extension compares original reviewed rank, retuned scores,
+the full agreement rank and that rank with zero direction weight.
+Use the same paid pairs in all four. Compute the agreement terms for
+real data from an affine RGB model with a constant term, using 64 × 64
+area means of rendered neutral and positive pixels. Fit each pair's
+descriptor on the RGB change. Keep this separate from fitted slider
+evaluation. Archive cross products for the public selection replay.
+The main extended comparison is the whole agreement policy versus
+24 × 3 balanced. Also split out 32 × 2 versus 24 × 3 with the same
+ranking and agreement versus original on the same wide pool.
+
+**Visual evaluation.** For each effect blind three AI sessions to
+selection, method, phrase, scores, seed, goals of the comparison and
+each other's votes. Show OFF and ON side by side for the union of
+selected pairs. Present each distinct pair once to each reviewer in a
+separately shuffled order. Use one complete vote for effect and
+preservation as in the evening audit, with two of three complete votes
+required. Score an incomplete cache out of 16. Require a grade of
+2 at ON and 0 or 1 at OFF. A subject should be recognizably the same
+with similar pose, viewpoint and layout. Tolerate changes in lighting,
+color, texture and small incidental detail. Reject a major change of
+scene or subject or a seriously broken positive. Use −1 for unreadable.
+
+- Silver requires a black-and-white photograph over the full image.
+  Trace tint is acceptable. A visibly colored focal object, merely muted
+  colors or a strongly tinted print is insufficient.
+- Sepia requires a photographic print in a continuous palette of warm
+  brown or golden ink, with lighter warm or cream highlights. An orange
+  subject, ordinary warm lighting or full-color objects are insufficient.
+- Cyan requires a full-scene cyanotype with blue shadows, light blue
+  midtones and pale highlights. A blue sky, cool tint or blue objects
+  alone are insufficient.
+
+Use the change in useful pairs out of the 96 possible slots per method,
+with concept- and collection-level counts, gains and losses reported
+separately. Each primary comparison merits further testing if it gains
+at least five slots overall without a loss over two slots for any one
+style, summed across both collections. This is a descriptive screen on
+three concepts and two panels of scenes. No significance test on
+repeated reviewers or on slots shared across methods. Do not carry
+this threshold over to the finished-slider comparison.
+

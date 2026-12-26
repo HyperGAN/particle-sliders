@@ -13,6 +13,7 @@ from ..archive import require
 MODEL = "stabilityai/sd-turbo"
 REVISION = "c6e32bc7d06218c06c7b893ff91f82ddf487e1e5"
 SCENES = Path(__file__).with_name("scenes.txt").read_text().splitlines()
+EXTRA = Path(__file__).with_name("additional-scenes.txt").read_text().splitlines()
 FOLDS = {
     "dev": range(16),
     "first": range(16, 40),
@@ -45,11 +46,11 @@ PHRASES = {
 
 
 def side(i):
-    return 384 if i < 64 else 512
+    return 512 if 64 <= i < len(SCENES) else 384
 
 
 def prompt(i, effect, action):
-    subject = SCENES[i]
+    subject = (SCENES + EXTRA)[i]
     if effect == "off" and action == 0:
         return subject
     require(0 <= action < 6, "unknown prompt strategy")
@@ -124,6 +125,9 @@ def settings():
         "memory_format": "channels_last",
         "scenes": hashlib.sha256(
             Path(__file__).with_name("scenes.txt").read_bytes()
+        ).hexdigest(),
+        "extension": hashlib.sha256(
+            Path(__file__).with_name("additional-scenes.txt").read_bytes()
         ).hexdigest(),
         "phrases": hashlib.sha256(
             json.dumps(PHRASES, sort_keys=True).encode()
