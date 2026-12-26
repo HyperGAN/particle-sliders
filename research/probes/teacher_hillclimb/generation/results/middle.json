@@ -1,0 +1,871 @@
+{
+  "fixed": 25,
+  "requests_per_reader": 320,
+  "trace": [
+    {
+      "coarse": {
+        "raw": 277,
+        "scenes": 17922,
+        "spent": 22418
+      },
+      "eligible": true,
+      "plan": {
+        "base": 6,
+        "deficit": "fixed",
+        "invalid": "first"
+      },
+      "targeted": {
+        "raw": 287,
+        "scenes": 18579,
+        "spent": 22418
+      }
+    },
+    {
+      "coarse": {
+        "raw": 294,
+        "scenes": 18972,
+        "spent": 22418
+      },
+      "eligible": true,
+      "plan": {
+        "base": 6,
+        "deficit": "fixed",
+        "invalid": "last"
+      },
+      "targeted": {
+        "raw": 311,
+        "scenes": 19901,
+        "spent": 22418
+      }
+    },
+    {
+      "coarse": {
+        "raw": 294,
+        "scenes": 18972,
+        "spent": 22418
+      },
+      "eligible": true,
+      "plan": {
+        "base": 6,
+        "deficit": "fixed",
+        "invalid": "middle"
+      },
+      "targeted": {
+        "raw": 311,
+        "scenes": 19901,
+        "spent": 22418
+      }
+    },
+    {
+      "coarse": {
+        "raw": 278,
+        "scenes": 17902,
+        "spent": 22170
+      },
+      "eligible": true,
+      "plan": {
+        "base": 6,
+        "deficit": "eligible",
+        "invalid": "first"
+      },
+      "targeted": {
+        "raw": 293,
+        "scenes": 18904,
+        "spent": 22170
+      }
+    },
+    {
+      "coarse": {
+        "raw": 297,
+        "scenes": 19154,
+        "spent": 22170
+      },
+      "eligible": true,
+      "plan": {
+        "base": 6,
+        "deficit": "eligible",
+        "invalid": "last"
+      },
+      "targeted": {
+        "raw": 315,
+        "scenes": 20187,
+        "spent": 22170
+      }
+    },
+    {
+      "coarse": {
+        "raw": 296,
+        "scenes": 19121,
+        "spent": 22170
+      },
+      "eligible": true,
+      "plan": {
+        "base": 6,
+        "deficit": "eligible",
+        "invalid": "middle"
+      },
+      "targeted": {
+        "raw": 314,
+        "scenes": 20123,
+        "spent": 22170
+      }
+    },
+    {
+      "coarse": {
+        "raw": 293,
+        "scenes": 18774,
+        "spent": 24640
+      },
+      "eligible": false,
+      "plan": {
+        "base": 6,
+        "deficit": "clear",
+        "invalid": "first"
+      },
+      "targeted": {
+        "raw": 304,
+        "scenes": 19538,
+        "spent": 24444
+      }
+    },
+    {
+      "coarse": {
+        "raw": 302,
+        "scenes": 19524,
+        "spent": 24640
+      },
+      "eligible": false,
+      "plan": {
+        "base": 6,
+        "deficit": "clear",
+        "invalid": "last"
+      },
+      "targeted": {
+        "raw": 316,
+        "scenes": 20224,
+        "spent": 24444
+      }
+    },
+    {
+      "coarse": {
+        "raw": 303,
+        "scenes": 19552,
+        "spent": 24640
+      },
+      "eligible": false,
+      "plan": {
+        "base": 6,
+        "deficit": "clear",
+        "invalid": "middle"
+      },
+      "targeted": {
+        "raw": 316,
+        "scenes": 20221,
+        "spent": 24444
+      }
+    },
+    {
+      "coarse": {
+        "raw": 283,
+        "scenes": 18211,
+        "spent": 24219
+      },
+      "eligible": true,
+      "plan": {
+        "base": 6,
+        "deficit": "consistent",
+        "invalid": "first"
+      },
+      "targeted": {
+        "raw": 302,
+        "scenes": 19444,
+        "spent": 23895
+      }
+    },
+    {
+      "coarse": {
+        "raw": 300,
+        "scenes": 19383,
+        "spent": 24219
+      },
+      "eligible": true,
+      "plan": {
+        "base": 6,
+        "deficit": "consistent",
+        "invalid": "last"
+      },
+      "targeted": {
+        "raw": 316,
+        "scenes": 20218,
+        "spent": 23895
+      }
+    },
+    {
+      "coarse": {
+        "raw": 300,
+        "scenes": 19405,
+        "spent": 24219
+      },
+      "eligible": true,
+      "plan": {
+        "base": 6,
+        "deficit": "consistent",
+        "invalid": "middle"
+      },
+      "targeted": {
+        "raw": 316,
+        "scenes": 20221,
+        "spent": 23895
+      }
+    },
+    {
+      "coarse": {
+        "raw": 279,
+        "scenes": 17968,
+        "spent": 23054
+      },
+      "eligible": true,
+      "plan": {
+        "base": 8,
+        "deficit": "fixed",
+        "invalid": "first"
+      },
+      "targeted": {
+        "raw": 292,
+        "scenes": 18849,
+        "spent": 23054
+      }
+    },
+    {
+      "coarse": {
+        "raw": 297,
+        "scenes": 19213,
+        "spent": 23054
+      },
+      "eligible": true,
+      "plan": {
+        "base": 8,
+        "deficit": "fixed",
+        "invalid": "last"
+      },
+      "targeted": {
+        "raw": 314,
+        "scenes": 20118,
+        "spent": 23054
+      }
+    },
+    {
+      "coarse": {
+        "raw": 297,
+        "scenes": 19213,
+        "spent": 23054
+      },
+      "eligible": true,
+      "plan": {
+        "base": 8,
+        "deficit": "fixed",
+        "invalid": "middle"
+      },
+      "targeted": {
+        "raw": 314,
+        "scenes": 20118,
+        "spent": 23054
+      }
+    },
+    {
+      "coarse": {
+        "raw": 279,
+        "scenes": 18002,
+        "spent": 22680
+      },
+      "eligible": true,
+      "plan": {
+        "base": 8,
+        "deficit": "eligible",
+        "invalid": "first"
+      },
+      "targeted": {
+        "raw": 295,
+        "scenes": 19036,
+        "spent": 22680
+      }
+    },
+    {
+      "coarse": {
+        "raw": 297,
+        "scenes": 19115,
+        "spent": 22680
+      },
+      "eligible": true,
+      "plan": {
+        "base": 8,
+        "deficit": "eligible",
+        "invalid": "last"
+      },
+      "targeted": {
+        "raw": 313,
+        "scenes": 20028,
+        "spent": 22680
+      }
+    },
+    {
+      "coarse": {
+        "raw": 297,
+        "scenes": 19088,
+        "spent": 22680
+      },
+      "eligible": true,
+      "plan": {
+        "base": 8,
+        "deficit": "eligible",
+        "invalid": "middle"
+      },
+      "targeted": {
+        "raw": 314,
+        "scenes": 20092,
+        "spent": 22680
+      }
+    },
+    {
+      "coarse": {
+        "raw": 296,
+        "scenes": 19006,
+        "spent": 25276
+      },
+      "eligible": false,
+      "plan": {
+        "base": 8,
+        "deficit": "clear",
+        "invalid": "first"
+      },
+      "targeted": {
+        "raw": 311,
+        "scenes": 19984,
+        "spent": 25082
+      }
+    },
+    {
+      "coarse": {
+        "raw": 305,
+        "scenes": 19555,
+        "spent": 25276
+      },
+      "eligible": false,
+      "plan": {
+        "base": 8,
+        "deficit": "clear",
+        "invalid": "last"
+      },
+      "targeted": {
+        "raw": 317,
+        "scenes": 20288,
+        "spent": 25082
+      }
+    },
+    {
+      "coarse": {
+        "raw": 304,
+        "scenes": 19571,
+        "spent": 25276
+      },
+      "eligible": false,
+      "plan": {
+        "base": 8,
+        "deficit": "clear",
+        "invalid": "middle"
+      },
+      "targeted": {
+        "raw": 317,
+        "scenes": 20284,
+        "spent": 25082
+      }
+    },
+    {
+      "coarse": {
+        "raw": 293,
+        "scenes": 18813,
+        "spent": 24855
+      },
+      "eligible": false,
+      "plan": {
+        "base": 8,
+        "deficit": "consistent",
+        "invalid": "first"
+      },
+      "targeted": {
+        "raw": 307,
+        "scenes": 19730,
+        "spent": 24533
+      }
+    },
+    {
+      "coarse": {
+        "raw": 303,
+        "scenes": 19588,
+        "spent": 24855
+      },
+      "eligible": false,
+      "plan": {
+        "base": 8,
+        "deficit": "consistent",
+        "invalid": "last"
+      },
+      "targeted": {
+        "raw": 317,
+        "scenes": 20288,
+        "spent": 24533
+      }
+    },
+    {
+      "coarse": {
+        "raw": 303,
+        "scenes": 19545,
+        "spent": 24855
+      },
+      "eligible": false,
+      "plan": {
+        "base": 8,
+        "deficit": "consistent",
+        "invalid": "middle"
+      },
+      "targeted": {
+        "raw": 317,
+        "scenes": 20285,
+        "spent": 24533
+      }
+    },
+    {
+      "coarse": {
+        "raw": 283,
+        "scenes": 18200,
+        "spent": 23690
+      },
+      "eligible": true,
+      "plan": {
+        "base": 10,
+        "deficit": "fixed",
+        "invalid": "first"
+      },
+      "targeted": {
+        "raw": 296,
+        "scenes": 19043,
+        "spent": 23690
+      }
+    },
+    {
+      "coarse": {
+        "raw": 304,
+        "scenes": 19581,
+        "spent": 23690
+      },
+      "eligible": true,
+      "plan": {
+        "base": 10,
+        "deficit": "fixed",
+        "invalid": "last"
+      },
+      "targeted": {
+        "raw": 315,
+        "scenes": 20163,
+        "spent": 23690
+      }
+    },
+    {
+      "coarse": {
+        "raw": 303,
+        "scenes": 19510,
+        "spent": 23690
+      },
+      "eligible": true,
+      "plan": {
+        "base": 10,
+        "deficit": "fixed",
+        "invalid": "middle"
+      },
+      "targeted": {
+        "raw": 313,
+        "scenes": 20055,
+        "spent": 23690
+      }
+    },
+    {
+      "coarse": {
+        "raw": 283,
+        "scenes": 18177,
+        "spent": 23195
+      },
+      "eligible": true,
+      "plan": {
+        "base": 10,
+        "deficit": "eligible",
+        "invalid": "first"
+      },
+      "targeted": {
+        "raw": 296,
+        "scenes": 19105,
+        "spent": 23195
+      }
+    },
+    {
+      "coarse": {
+        "raw": 300,
+        "scenes": 19284,
+        "spent": 23195
+      },
+      "eligible": true,
+      "plan": {
+        "base": 10,
+        "deficit": "eligible",
+        "invalid": "last"
+      },
+      "targeted": {
+        "raw": 313,
+        "scenes": 20035,
+        "spent": 23195
+      }
+    },
+    {
+      "coarse": {
+        "raw": 300,
+        "scenes": 19281,
+        "spent": 23195
+      },
+      "eligible": true,
+      "plan": {
+        "base": 10,
+        "deficit": "eligible",
+        "invalid": "middle"
+      },
+      "targeted": {
+        "raw": 314,
+        "scenes": 20093,
+        "spent": 23195
+      }
+    },
+    {
+      "coarse": {
+        "raw": 298,
+        "scenes": 19189,
+        "spent": 25914
+      },
+      "eligible": false,
+      "plan": {
+        "base": 10,
+        "deficit": "clear",
+        "invalid": "first"
+      },
+      "targeted": {
+        "raw": 314,
+        "scenes": 20165,
+        "spent": 25722
+      }
+    },
+    {
+      "coarse": {
+        "raw": 308,
+        "scenes": 19714,
+        "spent": 25914
+      },
+      "eligible": false,
+      "plan": {
+        "base": 10,
+        "deficit": "clear",
+        "invalid": "last"
+      },
+      "targeted": {
+        "raw": 317,
+        "scenes": 20288,
+        "spent": 25722
+      }
+    },
+    {
+      "coarse": {
+        "raw": 305,
+        "scenes": 19602,
+        "spent": 25914
+      },
+      "eligible": false,
+      "plan": {
+        "base": 10,
+        "deficit": "clear",
+        "invalid": "middle"
+      },
+      "targeted": {
+        "raw": 317,
+        "scenes": 20291,
+        "spent": 25722
+      }
+    },
+    {
+      "coarse": {
+        "raw": 295,
+        "scenes": 18944,
+        "spent": 25493
+      },
+      "eligible": false,
+      "plan": {
+        "base": 10,
+        "deficit": "consistent",
+        "invalid": "first"
+      },
+      "targeted": {
+        "raw": 313,
+        "scenes": 20113,
+        "spent": 25171
+      }
+    },
+    {
+      "coarse": {
+        "raw": 306,
+        "scenes": 19586,
+        "spent": 25493
+      },
+      "eligible": false,
+      "plan": {
+        "base": 10,
+        "deficit": "consistent",
+        "invalid": "last"
+      },
+      "targeted": {
+        "raw": 317,
+        "scenes": 20288,
+        "spent": 25171
+      }
+    },
+    {
+      "coarse": {
+        "raw": 304,
+        "scenes": 19538,
+        "spent": 25493
+      },
+      "eligible": false,
+      "plan": {
+        "base": 10,
+        "deficit": "consistent",
+        "invalid": "middle"
+      },
+      "targeted": {
+        "raw": 317,
+        "scenes": 20284,
+        "spent": 25171
+      }
+    },
+    {
+      "coarse": {
+        "raw": 291,
+        "scenes": 18649,
+        "spent": 24327
+      },
+      "eligible": true,
+      "plan": {
+        "base": 12,
+        "deficit": "fixed",
+        "invalid": "first"
+      },
+      "targeted": {
+        "raw": 296,
+        "scenes": 19062,
+        "spent": 24327
+      }
+    },
+    {
+      "coarse": {
+        "raw": 304,
+        "scenes": 19574,
+        "spent": 24327
+      },
+      "eligible": true,
+      "plan": {
+        "base": 12,
+        "deficit": "fixed",
+        "invalid": "last"
+      },
+      "targeted": {
+        "raw": 314,
+        "scenes": 20093,
+        "spent": 24327
+      }
+    },
+    {
+      "coarse": {
+        "raw": 304,
+        "scenes": 19540,
+        "spent": 24327
+      },
+      "eligible": true,
+      "plan": {
+        "base": 12,
+        "deficit": "fixed",
+        "invalid": "middle"
+      },
+      "targeted": {
+        "raw": 315,
+        "scenes": 20157,
+        "spent": 24327
+      }
+    },
+    {
+      "coarse": {
+        "raw": 290,
+        "scenes": 18571,
+        "spent": 23833
+      },
+      "eligible": true,
+      "plan": {
+        "base": 12,
+        "deficit": "eligible",
+        "invalid": "first"
+      },
+      "targeted": {
+        "raw": 304,
+        "scenes": 19500,
+        "spent": 23833
+      }
+    },
+    {
+      "coarse": {
+        "raw": 301,
+        "scenes": 19331,
+        "spent": 23833
+      },
+      "eligible": true,
+      "plan": {
+        "base": 12,
+        "deficit": "eligible",
+        "invalid": "last"
+      },
+      "targeted": {
+        "raw": 315,
+        "scenes": 20163,
+        "spent": 23833
+      }
+    },
+    {
+      "coarse": {
+        "raw": 301,
+        "scenes": 19345,
+        "spent": 23833
+      },
+      "eligible": true,
+      "plan": {
+        "base": 12,
+        "deficit": "eligible",
+        "invalid": "middle"
+      },
+      "targeted": {
+        "raw": 315,
+        "scenes": 20157,
+        "spent": 23833
+      }
+    },
+    {
+      "coarse": {
+        "raw": 302,
+        "scenes": 19389,
+        "spent": 26552
+      },
+      "eligible": false,
+      "plan": {
+        "base": 12,
+        "deficit": "clear",
+        "invalid": "first"
+      },
+      "targeted": {
+        "raw": 318,
+        "scenes": 20354,
+        "spent": 26362
+      }
+    },
+    {
+      "coarse": {
+        "raw": 309,
+        "scenes": 19835,
+        "spent": 26552
+      },
+      "eligible": false,
+      "plan": {
+        "base": 12,
+        "deficit": "clear",
+        "invalid": "last"
+      },
+      "targeted": {
+        "raw": 317,
+        "scenes": 20288,
+        "spent": 26362
+      }
+    },
+    {
+      "coarse": {
+        "raw": 307,
+        "scenes": 19705,
+        "spent": 26552
+      },
+      "eligible": false,
+      "plan": {
+        "base": 12,
+        "deficit": "clear",
+        "invalid": "middle"
+      },
+      "targeted": {
+        "raw": 318,
+        "scenes": 20354,
+        "spent": 26362
+      }
+    },
+    {
+      "coarse": {
+        "raw": 298,
+        "scenes": 19191,
+        "spent": 26131
+      },
+      "eligible": false,
+      "plan": {
+        "base": 12,
+        "deficit": "consistent",
+        "invalid": "first"
+      },
+      "targeted": {
+        "raw": 315,
+        "scenes": 20228,
+        "spent": 25811
+      }
+    },
+    {
+      "coarse": {
+        "raw": 309,
+        "scenes": 19778,
+        "spent": 26131
+      },
+      "eligible": false,
+      "plan": {
+        "base": 12,
+        "deficit": "consistent",
+        "invalid": "last"
+      },
+      "targeted": {
+        "raw": 317,
+        "scenes": 20288,
+        "spent": 25811
+      }
+    },
+    {
+      "coarse": {
+        "raw": 305,
+        "scenes": 19602,
+        "spent": 26131
+      },
+      "eligible": false,
+      "plan": {
+        "base": 12,
+        "deficit": "consistent",
+        "invalid": "middle"
+      },
+      "targeted": {
+        "raw": 318,
+        "scenes": 20354,
+        "spent": 25811
+      }
+    }
+  ],
+  "winner": 25
+}
