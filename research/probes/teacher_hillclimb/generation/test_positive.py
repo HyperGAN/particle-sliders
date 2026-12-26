@@ -153,3 +153,23 @@ def test_stop_requires_both_tints():
         row[name] = before + 1 if name in ("wrong", "purchases") else 0
         assert not s.summarize(by_request, reference)["accepted"]
         row[name] = before
+
+
+def test_swatches_use_real_code_values_and_preserve_missing_first_fit():
+    import xml.etree.ElementTree as et
+
+    from . import print_chart as chart
+
+    zero = np.zeros((4, 3))
+    off = chart.swatches(zero)
+    assert len(off) == 14 and off[0] == "#0d0d0d" and off[-1] == "#d9d926"
+    white = chart.swatches(np.vstack((zero[:3], np.ones(3))))
+    assert white == ["#ffffff"] * 14
+    data = {
+        (key, e, b): (None, 0) if b == "set1" else (white, 1)
+        for key in chart.ROWS
+        for b, e in chart.confirm.CELLS
+    }
+    root = et.fromstring(chart.chart(data, dict.fromkeys(chart.marginal.TINTS, zero)))
+    labels = list(root.itertext())
+    assert labels.count("No filter") == labels.count("3 / 4") == 2 * len(chart.ROWS)
