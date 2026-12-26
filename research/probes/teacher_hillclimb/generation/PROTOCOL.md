@@ -1155,3 +1155,60 @@ No tuning on either test reference. All of these are cost replays with
 fixed answers, without charging for the new evaluation votes. A
 different sequence or shorter context could affect live judgments.
 
+
+## What should get a second inspection?
+
+The 702-option audit met the trigger to examine the scalar scores. Of
+207 pairs that failed only the quality or match check, 43 had a passing
+match and low quality, and 164 were low on both measures. No measured
+quality exceeded the match score. In this data a low match always
+implies low quality. Report their overlap and the opportunity in each
+group, holding all other checks fixed. This is a post hoc breakdown,
+with no causal attribution to a scoring component.
+
+Before any new ratings, test a **review queue** on separate stored
+data. A flag requires two passing structure checks, acceptable OFF,
+positive gain, match ≥0.50 and quality <0.50. This is for auditing
+the scores. Keep all flagged pairs out of training. For comparison,
+also audit pairs failing both checks, without pooling them with the
+flags. Never relax a hard check, use the review as an automatic
+override, or combine votes across tasks.
+
+Use a separate archived request for a full-scene paint treatment. The
+request was chosen for having the largest known pool of quality-only
+flags among available single-request archives with 16 retained teachers.
+The 213 comparisons consist of 167 valid, 44 flagged and 2 failing
+both. Its record, images, specifications and ratings stay private.
+A successful positive should look painted in transparent washes on
+paper with value variation and organic pigment edges or brushwork.
+Flat pastel color, blur or an unchanged digital drawing is insufficient.
+
+Separately, the earlier evening request has 41 valid, zero flagged
+and 39 failing both. Its valid-pair grades are known. Use a new
+independent order including all 80 to check the double failures as
+a separate diagnostic. Preserve the same lighting definition. Exclude
+119 starts with unmeasured positives, as well as all ambiguous or
+failed structures and nonpositive gains. Count distinct authored
+prompts in both tests, collapsing retries.
+
+For each request mix all three groups. Have one blinded AI session
+review the pairs in a randomized order. Require a complete vote for
+effect, identity of subject and shot, and integrity as above. Lock
+the referrals before reading three other sessions' separate grades.
+The reference requires two useful votes, with unanimous and separate
+reader counts for sensitivity. Record which failures are also useful
+according to the reference, the number caught by the reviewer and
+the additional distinct scenes relative to valid pairs alone. Report
+the 16-slot ceiling even when many more than 16 scenes have a useful
+pair.
+
+Pay for one review per flagged pair in the proposed queue. The blind
+evaluation requires additional readings on all three groups. Regard
+the queue as worth a separate human audit if at least five **distinct
+flagged scenes** have a same-pair useful vote from the reviewer and
+reference, and at least 75% of forwarded flags are confirmed. Raising
+the ceiling requires useful flags on otherwise missing scenes and
+room under the cap. Report these tests separately. Archived flags
+and decisions cover one chosen request. This check cannot estimate
+how often new users would benefit.
+
