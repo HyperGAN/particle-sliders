@@ -270,3 +270,58 @@ def test_rounded_away_half_precision_correction_is_identity():
     with export_weights(g, config=CalibrationConfig(max_rms=1e-10)) as info:
         assert info["status"] == "identity" and info["report"]["damp_scale"] == 0
         assert torch.equal(g.network.up.weight, before)
+
+
+@pytest.mark.parametrize("container", ["module", "flat", "property", "mixed"])
+def test_graph_output_in_wrappers_and_registered_containers(container):
+    from contextlib import nullcontext
+    from particle_sliders.backends import AdapterParameters
+
+    g = game()
+    original = g.network.requires_grad_(True)
+    host = nn.Module()
+    host.graph = nn.Module()
+    host.graph.nodes = nn.ModuleDict({"n_down": original.down, "n_up": original.up})
+    if container == "property":
+        host.lora_down = original.down
+        host.lora_up = original.up
+    if container == "mixed":
+        host.other = CoupledAdapter().requires_grad_(True)
+    if container in ("flat", "mixed"):
+        named = [(f"adapters.2.{k}", p) for k, p in host.named_parameters()]
+        host = AdapterParameters(named, lambda _: nullcontext())
+    metadata = getattr(host, "names", None)
+    down = original.down.weight.detach().clone()
+    up = original.up.weight.detach().clone()
+    with export_weights(g, adapter=host) as receipt:
+        assert receipt["status"] == "calibrated"
+        assert receipt["report"]["num_sites"] == (2 if container == "mixed" else 1)
+        assert not torch.equal(original.up.weight, up)
+        assert torch.equal(original.down.weight, down)
+    assert torch.equal(original.up.weight, up)
+    assert getattr(host, "names", None) == metadata
+
+
+@pytest.mark.parametrize("case", ["missing", "rank", "alias", "orphan", "notgraph", "duplicate"])
+def test_graph_sites_reject_unsafe_or_unrelated_nodes(case):
+    g = game()
+    up = g.network.up.weight
+    down = g.network.down.weight
+    named = nn.Module()
+    prefix = "readout.graph.nodes."
+    named.names = [prefix + "n_up.weight", prefix + "n_down.weight"]
+    if case == "missing":
+        named.names[1] = "other.graph.nodes.n_down.weight"
+    elif case == "rank":
+        down = nn.Parameter(torch.randn(4, 2))
+    elif case == "alias":
+        down = nn.Parameter(up.detach())
+    elif case == "orphan":
+        named.names[0] = "n_up.weight"
+    elif case == "notgraph":
+        named.names[0] = "readout.othergraph.nodes.n_up.weight"
+    elif case == "duplicate":
+        named.names[1] = named.names[0]
+    named.weights = nn.ParameterList([up, down])
+    with pytest.raises(ValueError, match=r"projection|Duplicate"), export_weights(g, adapter=named):
+        pass

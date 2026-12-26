@@ -546,6 +546,20 @@ def _peft_active_keys(module: nn.Module, lora_b: Mapping[str, Any]) -> list[str]
     return [k for k in keys if k in lora_b]
 
 
+def _graph_up_parameters(named: Mapping[str, nn.Parameter]) -> Iterable[tuple[str, nn.Parameter]]:
+    """Resolve only complete low-rank pairs in HNDL's registered node layout."""
+    suffix = "graph.nodes.n_up.weight"
+    for name, up in named.items():
+        if not (name == suffix or name.endswith("." + suffix)):
+            continue
+        down = named.get(name.removesuffix(suffix) + "graph.nodes.n_down.weight")
+        if down is None or up.ndim != 2 or down.ndim != 2 or up.shape[1] != down.shape[0]:
+            raise ValueError(f"Missing or mismatched low-rank graph projection pair at {name!r}")
+        if up is down or up.untyped_storage().data_ptr() == down.untyped_storage().data_ptr():
+            raise ValueError(f"Aliased graph projection pair at {name!r}")
+        yield name, up
+
+
 def extract_up_sites(
     adapter: Any,
     *,
@@ -556,7 +570,7 @@ def extract_up_sites(
     Supports ``SharedNetAttentionAdapter`` / ``SharedNetBranch`` /
     ``SharedNetProjection`` (any rank), ``routed_mixer.Branch``,
     ``TinyParticleProjection``, ``LoRANetwork`` / ``LoRAModule`` (``Linear``,
-    1x1 ``Conv1d``, 1x1 ``Conv2d``, including heterogeneous ranks), PEFT
+    1x1 ``Conv1d``, 1x1 ``Conv2d``, including heterogeneous ranks), HNDL graph pairs, PEFT
     ``LoraLayer`` (``.lora_B``), or an explicit ``params`` override.
     Rejects aliased storage and non-floating parameters.
     """
@@ -577,6 +591,11 @@ def extract_up_sites(
             if id(mod) in seen_modules:
                 continue
             seen_modules.add(id(mod))
+            # Some graph hosts have no .up or .lora_up property. Others expose
+            # both a property and a registered path. Deduplicate by leaf below.
+            if prefix == "graph.nodes" or prefix.endswith(".graph.nodes"):
+                named = {f"{prefix}.{name}": p for name, p in mod.named_parameters(remove_duplicate=False)}
+                candidates.extend(_graph_up_parameters(named))
             up_mod = getattr(mod, "up", None)
             down_mod = getattr(mod, "down", None)
             if isinstance(up_mod, (nn.Linear, nn.Conv1d, nn.Conv2d)) and isinstance(
