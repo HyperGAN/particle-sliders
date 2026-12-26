@@ -1,0 +1,773 @@
+{
+  "both_new": {
+    "concepts": {
+      "cyanotype": {
+        "0": {
+          "changed": 0,
+          "checks": 0,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 3
+        },
+        "16": {
+          "changed": 0,
+          "checks": 16,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 3
+        },
+        "32": {
+          "changed": 0,
+          "checks": 19,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 3
+        },
+        "8": {
+          "changed": 0,
+          "checks": 8,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 3
+        },
+        "full": {
+          "changed": 0,
+          "checks": 19,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 3
+        }
+      },
+      "gravity": {
+        "0": {
+          "changed": 0,
+          "checks": 0,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 4
+        },
+        "16": {
+          "changed": 0,
+          "checks": 16,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 4
+        },
+        "32": {
+          "changed": 0,
+          "checks": 19,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 4
+        },
+        "8": {
+          "changed": 0,
+          "checks": 8,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 4
+        },
+        "full": {
+          "changed": 0,
+          "checks": 19,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 4
+        }
+      },
+      "iris": {
+        "0": {
+          "changed": 0,
+          "checks": 0,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 1
+        },
+        "16": {
+          "changed": 2,
+          "checks": 16,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 1
+        },
+        "32": {
+          "changed": 2,
+          "checks": 32,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 1
+        },
+        "8": {
+          "changed": 0,
+          "checks": 8,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 1
+        },
+        "full": {
+          "changed": 2,
+          "checks": 42,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 1
+        }
+      },
+      "prismatic": {
+        "0": {
+          "changed": 0,
+          "checks": 0,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 0
+        },
+        "16": {
+          "changed": 0,
+          "checks": 10,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 0
+        },
+        "32": {
+          "changed": 0,
+          "checks": 10,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 0
+        },
+        "8": {
+          "changed": 0,
+          "checks": 8,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 0
+        },
+        "full": {
+          "changed": 0,
+          "checks": 10,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 0
+        }
+      },
+      "sunlight": {
+        "0": {
+          "changed": 0,
+          "checks": 0,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 10
+        },
+        "16": {
+          "changed": 2,
+          "checks": 16,
+          "gained": 1,
+          "lost": 0,
+          "net": 1,
+          "useful": 11
+        },
+        "32": {
+          "changed": 3,
+          "checks": 32,
+          "gained": 2,
+          "lost": 0,
+          "net": 2,
+          "useful": 12
+        },
+        "8": {
+          "changed": 0,
+          "checks": 8,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 10
+        },
+        "full": {
+          "changed": 6,
+          "checks": 76,
+          "gained": 5,
+          "lost": 1,
+          "net": 4,
+          "useful": 14
+        }
+      }
+    },
+    "passes": false,
+    "total": {
+      "0": {
+        "changed": 0,
+        "checks": 0,
+        "gained": 0,
+        "lost": 0,
+        "net": 0,
+        "useful": 18
+      },
+      "16": {
+        "changed": 4,
+        "checks": 74,
+        "gained": 1,
+        "lost": 0,
+        "net": 1,
+        "useful": 19
+      },
+      "32": {
+        "changed": 5,
+        "checks": 112,
+        "gained": 2,
+        "lost": 0,
+        "net": 2,
+        "useful": 20
+      },
+      "8": {
+        "changed": 0,
+        "checks": 40,
+        "gained": 0,
+        "lost": 0,
+        "net": 0,
+        "useful": 18
+      },
+      "full": {
+        "changed": 8,
+        "checks": 166,
+        "gained": 5,
+        "lost": 1,
+        "net": 4,
+        "useful": 22
+      }
+    }
+  },
+  "development": {
+    "concepts": {
+      "cyanotype": {
+        "0": {
+          "changed": 0,
+          "checks": 0,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 7
+        },
+        "16": {
+          "changed": 0,
+          "checks": 16,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 7
+        },
+        "32": {
+          "changed": 0,
+          "checks": 19,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 7
+        },
+        "8": {
+          "changed": 0,
+          "checks": 8,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 7
+        },
+        "full": {
+          "changed": 0,
+          "checks": 19,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 7
+        }
+      },
+      "gravity": {
+        "0": {
+          "changed": 0,
+          "checks": 0,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 7
+        },
+        "16": {
+          "changed": 0,
+          "checks": 16,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 7
+        },
+        "32": {
+          "changed": 0,
+          "checks": 19,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 7
+        },
+        "8": {
+          "changed": 0,
+          "checks": 8,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 7
+        },
+        "full": {
+          "changed": 0,
+          "checks": 19,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 7
+        }
+      },
+      "iris": {
+        "0": {
+          "changed": 0,
+          "checks": 0,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 1
+        },
+        "16": {
+          "changed": 2,
+          "checks": 16,
+          "gained": 1,
+          "lost": 0,
+          "net": 1,
+          "useful": 2
+        },
+        "32": {
+          "changed": 2,
+          "checks": 32,
+          "gained": 1,
+          "lost": 0,
+          "net": 1,
+          "useful": 2
+        },
+        "8": {
+          "changed": 0,
+          "checks": 8,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 1
+        },
+        "full": {
+          "changed": 2,
+          "checks": 42,
+          "gained": 1,
+          "lost": 0,
+          "net": 1,
+          "useful": 2
+        }
+      },
+      "prismatic": {
+        "0": {
+          "changed": 0,
+          "checks": 0,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 6
+        },
+        "16": {
+          "changed": 0,
+          "checks": 10,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 6
+        },
+        "32": {
+          "changed": 0,
+          "checks": 10,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 6
+        },
+        "8": {
+          "changed": 0,
+          "checks": 8,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 6
+        },
+        "full": {
+          "changed": 0,
+          "checks": 10,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 6
+        }
+      },
+      "sunlight": {
+        "0": {
+          "changed": 0,
+          "checks": 0,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 9
+        },
+        "16": {
+          "changed": 2,
+          "checks": 16,
+          "gained": 1,
+          "lost": 0,
+          "net": 1,
+          "useful": 10
+        },
+        "32": {
+          "changed": 3,
+          "checks": 32,
+          "gained": 2,
+          "lost": 0,
+          "net": 2,
+          "useful": 11
+        },
+        "8": {
+          "changed": 0,
+          "checks": 8,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 9
+        },
+        "full": {
+          "changed": 6,
+          "checks": 76,
+          "gained": 5,
+          "lost": 1,
+          "net": 4,
+          "useful": 13
+        }
+      }
+    },
+    "passes": false,
+    "total": {
+      "0": {
+        "changed": 0,
+        "checks": 0,
+        "gained": 0,
+        "lost": 0,
+        "net": 0,
+        "useful": 30
+      },
+      "16": {
+        "changed": 4,
+        "checks": 74,
+        "gained": 2,
+        "lost": 0,
+        "net": 2,
+        "useful": 32
+      },
+      "32": {
+        "changed": 5,
+        "checks": 112,
+        "gained": 3,
+        "lost": 0,
+        "net": 3,
+        "useful": 33
+      },
+      "8": {
+        "changed": 0,
+        "checks": 40,
+        "gained": 0,
+        "lost": 0,
+        "net": 0,
+        "useful": 30
+      },
+      "full": {
+        "changed": 8,
+        "checks": 166,
+        "gained": 6,
+        "lost": 1,
+        "net": 5,
+        "useful": 35
+      }
+    }
+  },
+  "primary": {
+    "concepts": {
+      "cyanotype": {
+        "0": {
+          "changed": 0,
+          "checks": 0,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 3
+        },
+        "16": {
+          "changed": 0,
+          "checks": 16,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 3
+        },
+        "32": {
+          "changed": 0,
+          "checks": 19,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 3
+        },
+        "8": {
+          "changed": 0,
+          "checks": 8,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 3
+        },
+        "full": {
+          "changed": 0,
+          "checks": 19,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 3
+        }
+      },
+      "gravity": {
+        "0": {
+          "changed": 0,
+          "checks": 0,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 5
+        },
+        "16": {
+          "changed": 0,
+          "checks": 16,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 5
+        },
+        "32": {
+          "changed": 0,
+          "checks": 19,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 5
+        },
+        "8": {
+          "changed": 0,
+          "checks": 8,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 5
+        },
+        "full": {
+          "changed": 0,
+          "checks": 19,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 5
+        }
+      },
+      "iris": {
+        "0": {
+          "changed": 0,
+          "checks": 0,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 1
+        },
+        "16": {
+          "changed": 2,
+          "checks": 16,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 1
+        },
+        "32": {
+          "changed": 2,
+          "checks": 32,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 1
+        },
+        "8": {
+          "changed": 0,
+          "checks": 8,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 1
+        },
+        "full": {
+          "changed": 2,
+          "checks": 42,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 1
+        }
+      },
+      "prismatic": {
+        "0": {
+          "changed": 0,
+          "checks": 0,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 1
+        },
+        "16": {
+          "changed": 0,
+          "checks": 10,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 1
+        },
+        "32": {
+          "changed": 0,
+          "checks": 10,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 1
+        },
+        "8": {
+          "changed": 0,
+          "checks": 8,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 1
+        },
+        "full": {
+          "changed": 0,
+          "checks": 10,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 1
+        }
+      },
+      "sunlight": {
+        "0": {
+          "changed": 0,
+          "checks": 0,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 10
+        },
+        "16": {
+          "changed": 2,
+          "checks": 16,
+          "gained": 1,
+          "lost": 0,
+          "net": 1,
+          "useful": 11
+        },
+        "32": {
+          "changed": 3,
+          "checks": 32,
+          "gained": 2,
+          "lost": 0,
+          "net": 2,
+          "useful": 12
+        },
+        "8": {
+          "changed": 0,
+          "checks": 8,
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "useful": 10
+        },
+        "full": {
+          "changed": 6,
+          "checks": 76,
+          "gained": 5,
+          "lost": 1,
+          "net": 4,
+          "useful": 14
+        }
+      }
+    },
+    "passes": false,
+    "total": {
+      "0": {
+        "changed": 0,
+        "checks": 0,
+        "gained": 0,
+        "lost": 0,
+        "net": 0,
+        "useful": 20
+      },
+      "16": {
+        "changed": 4,
+        "checks": 74,
+        "gained": 1,
+        "lost": 0,
+        "net": 1,
+        "useful": 21
+      },
+      "32": {
+        "changed": 5,
+        "checks": 112,
+        "gained": 2,
+        "lost": 0,
+        "net": 2,
+        "useful": 22
+      },
+      "8": {
+        "changed": 0,
+        "checks": 40,
+        "gained": 0,
+        "lost": 0,
+        "net": 0,
+        "useful": 20
+      },
+      "full": {
+        "changed": 8,
+        "checks": 166,
+        "gained": 5,
+        "lost": 1,
+        "net": 4,
+        "useful": 24
+      }
+    }
+  }
+}

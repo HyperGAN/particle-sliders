@@ -1,0 +1,2477 @@
+{
+  "audit_quality_or_match": true,
+  "concepts": {
+    "cyanotype": {
+      "agreement_with_previous": {
+        "both": 3,
+        "neither": 27,
+        "new_only": 0,
+        "previous_only": 5
+      },
+      "both_new": {
+        "categories": {
+          "ambiguous_structure": {
+            "effect": 8,
+            "intact": 65,
+            "match": 28,
+            "missing_from_valid": 3,
+            "options": 65,
+            "preserved": 28,
+            "scenes": 36,
+            "useful": 3,
+            "useful_scenes": 3
+          },
+          "failed_structure": {
+            "effect": 0,
+            "intact": 2,
+            "match": 1,
+            "missing_from_valid": 0,
+            "options": 2,
+            "preserved": 1,
+            "scenes": 2,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "neutral_or_gain": {
+            "effect": 0,
+            "intact": 0,
+            "match": 0,
+            "missing_from_valid": 0,
+            "options": 0,
+            "preserved": 0,
+            "scenes": 0,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "quality_or_match": {
+            "effect": 12,
+            "intact": 60,
+            "match": 27,
+            "missing_from_valid": 4,
+            "options": 60,
+            "preserved": 27,
+            "scenes": 38,
+            "useful": 5,
+            "useful_scenes": 5
+          },
+          "valid": {
+            "effect": 3,
+            "intact": 35,
+            "match": 30,
+            "missing_from_valid": 0,
+            "options": 35,
+            "preserved": 30,
+            "scenes": 25,
+            "useful": 3,
+            "useful_scenes": 3
+          }
+        },
+        "missing_from_all": 6,
+        "potential_beyond_valid": 7,
+        "stages": {
+          "all": {
+            "added": 0,
+            "ceiling": 10,
+            "options": 162,
+            "useful": 11,
+            "useful_scenes": 10
+          },
+          "ambiguous": {
+            "added": 3,
+            "ceiling": 10,
+            "options": 160,
+            "useful": 11,
+            "useful_scenes": 10
+          },
+          "floor": {
+            "added": 3,
+            "ceiling": 3,
+            "options": 20,
+            "useful": 3,
+            "useful_scenes": 3
+          },
+          "gain": {
+            "added": 4,
+            "ceiling": 7,
+            "options": 95,
+            "useful": 8,
+            "useful_scenes": 7
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 7,
+            "options": 95,
+            "useful": 8,
+            "useful_scenes": 7
+          },
+          "valid": {
+            "added": 0,
+            "ceiling": 3,
+            "options": 35,
+            "useful": 3,
+            "useful_scenes": 3
+          }
+        }
+      },
+      "majority": {
+        "categories": {
+          "ambiguous_structure": {
+            "effect": 8,
+            "intact": 65,
+            "match": 30,
+            "missing_from_valid": 3,
+            "options": 65,
+            "preserved": 30,
+            "scenes": 36,
+            "useful": 3,
+            "useful_scenes": 3
+          },
+          "failed_structure": {
+            "effect": 1,
+            "intact": 2,
+            "match": 1,
+            "missing_from_valid": 0,
+            "options": 2,
+            "preserved": 1,
+            "scenes": 2,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "neutral_or_gain": {
+            "effect": 0,
+            "intact": 0,
+            "match": 0,
+            "missing_from_valid": 0,
+            "options": 0,
+            "preserved": 0,
+            "scenes": 0,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "quality_or_match": {
+            "effect": 15,
+            "intact": 60,
+            "match": 27,
+            "missing_from_valid": 7,
+            "options": 60,
+            "preserved": 27,
+            "scenes": 38,
+            "useful": 8,
+            "useful_scenes": 8
+          },
+          "valid": {
+            "effect": 3,
+            "intact": 35,
+            "match": 30,
+            "missing_from_valid": 0,
+            "options": 35,
+            "preserved": 30,
+            "scenes": 25,
+            "useful": 3,
+            "useful_scenes": 3
+          }
+        },
+        "missing_from_all": 5,
+        "potential_beyond_valid": 8,
+        "stages": {
+          "all": {
+            "added": 0,
+            "ceiling": 11,
+            "options": 162,
+            "useful": 14,
+            "useful_scenes": 11
+          },
+          "ambiguous": {
+            "added": 1,
+            "ceiling": 11,
+            "options": 160,
+            "useful": 14,
+            "useful_scenes": 11
+          },
+          "floor": {
+            "added": 3,
+            "ceiling": 3,
+            "options": 20,
+            "useful": 3,
+            "useful_scenes": 3
+          },
+          "gain": {
+            "added": 7,
+            "ceiling": 10,
+            "options": 95,
+            "useful": 11,
+            "useful_scenes": 10
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 10,
+            "options": 95,
+            "useful": 11,
+            "useful_scenes": 10
+          },
+          "valid": {
+            "added": 0,
+            "ceiling": 3,
+            "options": 35,
+            "useful": 3,
+            "useful_scenes": 3
+          }
+        }
+      },
+      "readings_with_unknowns": 0,
+      "split": 20,
+      "u": {
+        "missing_from_all": 6,
+        "potential_beyond_valid": 7,
+        "stages": {
+          "all": {
+            "added": 0,
+            "ceiling": 10,
+            "options": 162,
+            "useful": 12,
+            "useful_scenes": 10
+          },
+          "ambiguous": {
+            "added": 3,
+            "ceiling": 10,
+            "options": 160,
+            "useful": 12,
+            "useful_scenes": 10
+          },
+          "floor": {
+            "added": 3,
+            "ceiling": 3,
+            "options": 20,
+            "useful": 3,
+            "useful_scenes": 3
+          },
+          "gain": {
+            "added": 4,
+            "ceiling": 7,
+            "options": 95,
+            "useful": 9,
+            "useful_scenes": 7
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 7,
+            "options": 95,
+            "useful": 9,
+            "useful_scenes": 7
+          },
+          "valid": {
+            "added": 0,
+            "ceiling": 3,
+            "options": 35,
+            "useful": 3,
+            "useful_scenes": 3
+          }
+        }
+      },
+      "unanimous": {
+        "missing_from_all": 9,
+        "potential_beyond_valid": 4,
+        "stages": {
+          "all": {
+            "added": 0,
+            "ceiling": 7,
+            "options": 162,
+            "useful": 8,
+            "useful_scenes": 7
+          },
+          "ambiguous": {
+            "added": 1,
+            "ceiling": 7,
+            "options": 160,
+            "useful": 8,
+            "useful_scenes": 7
+          },
+          "floor": {
+            "added": 3,
+            "ceiling": 3,
+            "options": 20,
+            "useful": 3,
+            "useful_scenes": 3
+          },
+          "gain": {
+            "added": 3,
+            "ceiling": 6,
+            "options": 95,
+            "useful": 7,
+            "useful_scenes": 6
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 6,
+            "options": 95,
+            "useful": 7,
+            "useful_scenes": 6
+          },
+          "valid": {
+            "added": 0,
+            "ceiling": 3,
+            "options": 35,
+            "useful": 3,
+            "useful_scenes": 3
+          }
+        }
+      },
+      "v": {
+        "missing_from_all": 0,
+        "potential_beyond_valid": 9,
+        "stages": {
+          "all": {
+            "added": 0,
+            "ceiling": 16,
+            "options": 162,
+            "useful": 26,
+            "useful_scenes": 20
+          },
+          "ambiguous": {
+            "added": 0,
+            "ceiling": 16,
+            "options": 160,
+            "useful": 25,
+            "useful_scenes": 19
+          },
+          "floor": {
+            "added": 7,
+            "ceiling": 7,
+            "options": 20,
+            "useful": 7,
+            "useful_scenes": 7
+          },
+          "gain": {
+            "added": 9,
+            "ceiling": 16,
+            "options": 95,
+            "useful": 17,
+            "useful_scenes": 16
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 16,
+            "options": 95,
+            "useful": 17,
+            "useful_scenes": 16
+          },
+          "valid": {
+            "added": 0,
+            "ceiling": 7,
+            "options": 35,
+            "useful": 7,
+            "useful_scenes": 7
+          }
+        }
+      },
+      "w": {
+        "missing_from_all": 5,
+        "potential_beyond_valid": 8,
+        "stages": {
+          "all": {
+            "added": 0,
+            "ceiling": 11,
+            "options": 162,
+            "useful": 12,
+            "useful_scenes": 11
+          },
+          "ambiguous": {
+            "added": 2,
+            "ceiling": 11,
+            "options": 160,
+            "useful": 12,
+            "useful_scenes": 11
+          },
+          "floor": {
+            "added": 3,
+            "ceiling": 3,
+            "options": 20,
+            "useful": 3,
+            "useful_scenes": 3
+          },
+          "gain": {
+            "added": 6,
+            "ceiling": 9,
+            "options": 95,
+            "useful": 10,
+            "useful_scenes": 9
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 9,
+            "options": 95,
+            "useful": 10,
+            "useful_scenes": 9
+          },
+          "valid": {
+            "added": 0,
+            "ceiling": 3,
+            "options": 35,
+            "useful": 3,
+            "useful_scenes": 3
+          }
+        }
+      }
+    },
+    "gravity": {
+      "agreement_with_previous": {
+        "both": 9,
+        "neither": 21,
+        "new_only": 0,
+        "previous_only": 2
+      },
+      "both_new": {
+        "categories": {
+          "ambiguous_structure": {
+            "effect": 9,
+            "intact": 25,
+            "match": 8,
+            "missing_from_valid": 3,
+            "options": 25,
+            "preserved": 8,
+            "scenes": 15,
+            "useful": 4,
+            "useful_scenes": 4
+          },
+          "failed_structure": {
+            "effect": 0,
+            "intact": 1,
+            "match": 1,
+            "missing_from_valid": 0,
+            "options": 2,
+            "preserved": 1,
+            "scenes": 2,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "neutral_or_gain": {
+            "effect": 0,
+            "intact": 1,
+            "match": 1,
+            "missing_from_valid": 0,
+            "options": 1,
+            "preserved": 1,
+            "scenes": 1,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "quality_or_match": {
+            "effect": 10,
+            "intact": 39,
+            "match": 8,
+            "missing_from_valid": 1,
+            "options": 39,
+            "preserved": 8,
+            "scenes": 25,
+            "useful": 2,
+            "useful_scenes": 1
+          },
+          "valid": {
+            "effect": 12,
+            "intact": 32,
+            "match": 18,
+            "missing_from_valid": 0,
+            "options": 32,
+            "preserved": 18,
+            "scenes": 20,
+            "useful": 7,
+            "useful_scenes": 5
+          }
+        },
+        "missing_from_all": 8,
+        "potential_beyond_valid": 3,
+        "stages": {
+          "all": {
+            "added": 0,
+            "ceiling": 8,
+            "options": 99,
+            "useful": 13,
+            "useful_scenes": 8
+          },
+          "ambiguous": {
+            "added": 2,
+            "ceiling": 8,
+            "options": 97,
+            "useful": 13,
+            "useful_scenes": 8
+          },
+          "floor": {
+            "added": 5,
+            "ceiling": 5,
+            "options": 23,
+            "useful": 6,
+            "useful_scenes": 5
+          },
+          "gain": {
+            "added": 1,
+            "ceiling": 6,
+            "options": 71,
+            "useful": 9,
+            "useful_scenes": 6
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 6,
+            "options": 72,
+            "useful": 9,
+            "useful_scenes": 6
+          },
+          "valid": {
+            "added": 0,
+            "ceiling": 5,
+            "options": 32,
+            "useful": 7,
+            "useful_scenes": 5
+          }
+        }
+      },
+      "majority": {
+        "categories": {
+          "ambiguous_structure": {
+            "effect": 9,
+            "intact": 25,
+            "match": 10,
+            "missing_from_valid": 3,
+            "options": 25,
+            "preserved": 10,
+            "scenes": 15,
+            "useful": 4,
+            "useful_scenes": 4
+          },
+          "failed_structure": {
+            "effect": 0,
+            "intact": 1,
+            "match": 1,
+            "missing_from_valid": 0,
+            "options": 2,
+            "preserved": 1,
+            "scenes": 2,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "neutral_or_gain": {
+            "effect": 0,
+            "intact": 1,
+            "match": 1,
+            "missing_from_valid": 0,
+            "options": 1,
+            "preserved": 1,
+            "scenes": 1,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "quality_or_match": {
+            "effect": 11,
+            "intact": 39,
+            "match": 11,
+            "missing_from_valid": 1,
+            "options": 39,
+            "preserved": 11,
+            "scenes": 25,
+            "useful": 2,
+            "useful_scenes": 1
+          },
+          "valid": {
+            "effect": 15,
+            "intact": 32,
+            "match": 23,
+            "missing_from_valid": 0,
+            "options": 32,
+            "preserved": 23,
+            "scenes": 20,
+            "useful": 9,
+            "useful_scenes": 6
+          }
+        },
+        "missing_from_all": 7,
+        "potential_beyond_valid": 3,
+        "stages": {
+          "all": {
+            "added": 0,
+            "ceiling": 9,
+            "options": 99,
+            "useful": 15,
+            "useful_scenes": 9
+          },
+          "ambiguous": {
+            "added": 2,
+            "ceiling": 9,
+            "options": 97,
+            "useful": 15,
+            "useful_scenes": 9
+          },
+          "floor": {
+            "added": 6,
+            "ceiling": 6,
+            "options": 23,
+            "useful": 8,
+            "useful_scenes": 6
+          },
+          "gain": {
+            "added": 1,
+            "ceiling": 7,
+            "options": 71,
+            "useful": 11,
+            "useful_scenes": 7
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 7,
+            "options": 72,
+            "useful": 11,
+            "useful_scenes": 7
+          },
+          "valid": {
+            "added": 0,
+            "ceiling": 6,
+            "options": 32,
+            "useful": 9,
+            "useful_scenes": 6
+          }
+        }
+      },
+      "readings_with_unknowns": 0,
+      "split": 9,
+      "u": {
+        "missing_from_all": 3,
+        "potential_beyond_valid": 4,
+        "stages": {
+          "all": {
+            "added": 0,
+            "ceiling": 13,
+            "options": 99,
+            "useful": 20,
+            "useful_scenes": 13
+          },
+          "ambiguous": {
+            "added": 2,
+            "ceiling": 13,
+            "options": 97,
+            "useful": 20,
+            "useful_scenes": 13
+          },
+          "floor": {
+            "added": 9,
+            "ceiling": 9,
+            "options": 23,
+            "useful": 10,
+            "useful_scenes": 9
+          },
+          "gain": {
+            "added": 2,
+            "ceiling": 11,
+            "options": 71,
+            "useful": 16,
+            "useful_scenes": 11
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 11,
+            "options": 72,
+            "useful": 16,
+            "useful_scenes": 11
+          },
+          "valid": {
+            "added": 0,
+            "ceiling": 9,
+            "options": 32,
+            "useful": 12,
+            "useful_scenes": 9
+          }
+        }
+      },
+      "unanimous": {
+        "missing_from_all": 8,
+        "potential_beyond_valid": 3,
+        "stages": {
+          "all": {
+            "added": 0,
+            "ceiling": 8,
+            "options": 99,
+            "useful": 13,
+            "useful_scenes": 8
+          },
+          "ambiguous": {
+            "added": 2,
+            "ceiling": 8,
+            "options": 97,
+            "useful": 13,
+            "useful_scenes": 8
+          },
+          "floor": {
+            "added": 5,
+            "ceiling": 5,
+            "options": 23,
+            "useful": 6,
+            "useful_scenes": 5
+          },
+          "gain": {
+            "added": 1,
+            "ceiling": 6,
+            "options": 71,
+            "useful": 9,
+            "useful_scenes": 6
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 6,
+            "options": 72,
+            "useful": 9,
+            "useful_scenes": 6
+          },
+          "valid": {
+            "added": 0,
+            "ceiling": 5,
+            "options": 32,
+            "useful": 7,
+            "useful_scenes": 5
+          }
+        }
+      },
+      "v": {
+        "missing_from_all": 7,
+        "potential_beyond_valid": 3,
+        "stages": {
+          "all": {
+            "added": 0,
+            "ceiling": 9,
+            "options": 99,
+            "useful": 14,
+            "useful_scenes": 9
+          },
+          "ambiguous": {
+            "added": 2,
+            "ceiling": 9,
+            "options": 97,
+            "useful": 14,
+            "useful_scenes": 9
+          },
+          "floor": {
+            "added": 6,
+            "ceiling": 6,
+            "options": 23,
+            "useful": 7,
+            "useful_scenes": 6
+          },
+          "gain": {
+            "added": 1,
+            "ceiling": 7,
+            "options": 71,
+            "useful": 10,
+            "useful_scenes": 7
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 7,
+            "options": 72,
+            "useful": 10,
+            "useful_scenes": 7
+          },
+          "valid": {
+            "added": 0,
+            "ceiling": 6,
+            "options": 32,
+            "useful": 8,
+            "useful_scenes": 6
+          }
+        }
+      },
+      "w": {
+        "missing_from_all": 6,
+        "potential_beyond_valid": 4,
+        "stages": {
+          "all": {
+            "added": 0,
+            "ceiling": 10,
+            "options": 99,
+            "useful": 16,
+            "useful_scenes": 10
+          },
+          "ambiguous": {
+            "added": 2,
+            "ceiling": 10,
+            "options": 97,
+            "useful": 16,
+            "useful_scenes": 10
+          },
+          "floor": {
+            "added": 6,
+            "ceiling": 6,
+            "options": 23,
+            "useful": 8,
+            "useful_scenes": 6
+          },
+          "gain": {
+            "added": 2,
+            "ceiling": 8,
+            "options": 71,
+            "useful": 12,
+            "useful_scenes": 8
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 8,
+            "options": 72,
+            "useful": 12,
+            "useful_scenes": 8
+          },
+          "valid": {
+            "added": 0,
+            "ceiling": 6,
+            "options": 32,
+            "useful": 9,
+            "useful_scenes": 6
+          }
+        }
+      }
+    },
+    "iris": {
+      "agreement_with_previous": {
+        "both": 2,
+        "neither": 54,
+        "new_only": 1,
+        "previous_only": 1
+      },
+      "both_new": {
+        "categories": {
+          "ambiguous_structure": {
+            "effect": 1,
+            "intact": 24,
+            "match": 22,
+            "missing_from_valid": 0,
+            "options": 27,
+            "preserved": 19,
+            "scenes": 21,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "failed_structure": {
+            "effect": 0,
+            "intact": 4,
+            "match": 5,
+            "missing_from_valid": 0,
+            "options": 6,
+            "preserved": 4,
+            "scenes": 6,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "neutral_or_gain": {
+            "effect": 0,
+            "intact": 11,
+            "match": 6,
+            "missing_from_valid": 0,
+            "options": 11,
+            "preserved": 6,
+            "scenes": 10,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "quality_or_match": {
+            "effect": 0,
+            "intact": 51,
+            "match": 59,
+            "missing_from_valid": 0,
+            "options": 72,
+            "preserved": 40,
+            "scenes": 37,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "valid": {
+            "effect": 3,
+            "intact": 58,
+            "match": 55,
+            "missing_from_valid": 0,
+            "options": 58,
+            "preserved": 55,
+            "scenes": 31,
+            "useful": 2,
+            "useful_scenes": 2
+          }
+        },
+        "missing_from_all": 14,
+        "potential_beyond_valid": 0,
+        "stages": {
+          "all": {
+            "added": 0,
+            "ceiling": 2,
+            "options": 174,
+            "useful": 2,
+            "useful_scenes": 2
+          },
+          "ambiguous": {
+            "added": 0,
+            "ceiling": 2,
+            "options": 168,
+            "useful": 2,
+            "useful_scenes": 2
+          },
+          "floor": {
+            "added": 1,
+            "ceiling": 1,
+            "options": 26,
+            "useful": 1,
+            "useful_scenes": 1
+          },
+          "gain": {
+            "added": 0,
+            "ceiling": 2,
+            "options": 130,
+            "useful": 2,
+            "useful_scenes": 2
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 2,
+            "options": 141,
+            "useful": 2,
+            "useful_scenes": 2
+          },
+          "valid": {
+            "added": 1,
+            "ceiling": 2,
+            "options": 58,
+            "useful": 2,
+            "useful_scenes": 2
+          }
+        }
+      },
+      "majority": {
+        "categories": {
+          "ambiguous_structure": {
+            "effect": 1,
+            "intact": 26,
+            "match": 23,
+            "missing_from_valid": 0,
+            "options": 27,
+            "preserved": 22,
+            "scenes": 21,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "failed_structure": {
+            "effect": 0,
+            "intact": 5,
+            "match": 5,
+            "missing_from_valid": 0,
+            "options": 6,
+            "preserved": 5,
+            "scenes": 6,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "neutral_or_gain": {
+            "effect": 0,
+            "intact": 11,
+            "match": 7,
+            "missing_from_valid": 0,
+            "options": 11,
+            "preserved": 7,
+            "scenes": 10,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "quality_or_match": {
+            "effect": 0,
+            "intact": 72,
+            "match": 60,
+            "missing_from_valid": 0,
+            "options": 72,
+            "preserved": 60,
+            "scenes": 37,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "valid": {
+            "effect": 4,
+            "intact": 58,
+            "match": 55,
+            "missing_from_valid": 0,
+            "options": 58,
+            "preserved": 55,
+            "scenes": 31,
+            "useful": 3,
+            "useful_scenes": 3
+          }
+        },
+        "missing_from_all": 13,
+        "potential_beyond_valid": 0,
+        "stages": {
+          "all": {
+            "added": 0,
+            "ceiling": 3,
+            "options": 174,
+            "useful": 3,
+            "useful_scenes": 3
+          },
+          "ambiguous": {
+            "added": 0,
+            "ceiling": 3,
+            "options": 168,
+            "useful": 3,
+            "useful_scenes": 3
+          },
+          "floor": {
+            "added": 1,
+            "ceiling": 1,
+            "options": 26,
+            "useful": 1,
+            "useful_scenes": 1
+          },
+          "gain": {
+            "added": 0,
+            "ceiling": 3,
+            "options": 130,
+            "useful": 3,
+            "useful_scenes": 3
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 3,
+            "options": 141,
+            "useful": 3,
+            "useful_scenes": 3
+          },
+          "valid": {
+            "added": 2,
+            "ceiling": 3,
+            "options": 58,
+            "useful": 3,
+            "useful_scenes": 3
+          }
+        }
+      },
+      "readings_with_unknowns": 171,
+      "split": 2,
+      "u": {
+        "missing_from_all": 14,
+        "potential_beyond_valid": 0,
+        "stages": {
+          "all": {
+            "added": 0,
+            "ceiling": 2,
+            "options": 174,
+            "useful": 2,
+            "useful_scenes": 2
+          },
+          "ambiguous": {
+            "added": 0,
+            "ceiling": 2,
+            "options": 168,
+            "useful": 2,
+            "useful_scenes": 2
+          },
+          "floor": {
+            "added": 1,
+            "ceiling": 1,
+            "options": 26,
+            "useful": 1,
+            "useful_scenes": 1
+          },
+          "gain": {
+            "added": 0,
+            "ceiling": 2,
+            "options": 130,
+            "useful": 2,
+            "useful_scenes": 2
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 2,
+            "options": 141,
+            "useful": 2,
+            "useful_scenes": 2
+          },
+          "valid": {
+            "added": 1,
+            "ceiling": 2,
+            "options": 58,
+            "useful": 2,
+            "useful_scenes": 2
+          }
+        }
+      },
+      "unanimous": {
+        "missing_from_all": 14,
+        "potential_beyond_valid": 0,
+        "stages": {
+          "all": {
+            "added": 0,
+            "ceiling": 2,
+            "options": 174,
+            "useful": 2,
+            "useful_scenes": 2
+          },
+          "ambiguous": {
+            "added": 0,
+            "ceiling": 2,
+            "options": 168,
+            "useful": 2,
+            "useful_scenes": 2
+          },
+          "floor": {
+            "added": 1,
+            "ceiling": 1,
+            "options": 26,
+            "useful": 1,
+            "useful_scenes": 1
+          },
+          "gain": {
+            "added": 0,
+            "ceiling": 2,
+            "options": 130,
+            "useful": 2,
+            "useful_scenes": 2
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 2,
+            "options": 141,
+            "useful": 2,
+            "useful_scenes": 2
+          },
+          "valid": {
+            "added": 1,
+            "ceiling": 2,
+            "options": 58,
+            "useful": 2,
+            "useful_scenes": 2
+          }
+        }
+      },
+      "v": {
+        "missing_from_all": 12,
+        "potential_beyond_valid": 0,
+        "stages": {
+          "all": {
+            "added": 0,
+            "ceiling": 4,
+            "options": 174,
+            "useful": 4,
+            "useful_scenes": 4
+          },
+          "ambiguous": {
+            "added": 0,
+            "ceiling": 4,
+            "options": 168,
+            "useful": 4,
+            "useful_scenes": 4
+          },
+          "floor": {
+            "added": 2,
+            "ceiling": 2,
+            "options": 26,
+            "useful": 2,
+            "useful_scenes": 2
+          },
+          "gain": {
+            "added": 0,
+            "ceiling": 4,
+            "options": 130,
+            "useful": 4,
+            "useful_scenes": 4
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 4,
+            "options": 141,
+            "useful": 4,
+            "useful_scenes": 4
+          },
+          "valid": {
+            "added": 2,
+            "ceiling": 4,
+            "options": 58,
+            "useful": 4,
+            "useful_scenes": 4
+          }
+        }
+      },
+      "w": {
+        "missing_from_all": 13,
+        "potential_beyond_valid": 0,
+        "stages": {
+          "all": {
+            "added": 0,
+            "ceiling": 3,
+            "options": 174,
+            "useful": 3,
+            "useful_scenes": 3
+          },
+          "ambiguous": {
+            "added": 0,
+            "ceiling": 3,
+            "options": 168,
+            "useful": 3,
+            "useful_scenes": 3
+          },
+          "floor": {
+            "added": 1,
+            "ceiling": 1,
+            "options": 26,
+            "useful": 1,
+            "useful_scenes": 1
+          },
+          "gain": {
+            "added": 0,
+            "ceiling": 3,
+            "options": 130,
+            "useful": 3,
+            "useful_scenes": 3
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 3,
+            "options": 141,
+            "useful": 3,
+            "useful_scenes": 3
+          },
+          "valid": {
+            "added": 2,
+            "ceiling": 3,
+            "options": 58,
+            "useful": 3,
+            "useful_scenes": 3
+          }
+        }
+      }
+    },
+    "prismatic": {
+      "agreement_with_previous": {
+        "both": 2,
+        "neither": 18,
+        "new_only": 0,
+        "previous_only": 6
+      },
+      "both_new": {
+        "categories": {
+          "ambiguous_structure": {
+            "effect": 4,
+            "intact": 37,
+            "match": 24,
+            "missing_from_valid": 2,
+            "options": 40,
+            "preserved": 22,
+            "scenes": 25,
+            "useful": 2,
+            "useful_scenes": 2
+          },
+          "failed_structure": {
+            "effect": 8,
+            "intact": 20,
+            "match": 11,
+            "missing_from_valid": 3,
+            "options": 20,
+            "preserved": 11,
+            "scenes": 16,
+            "useful": 4,
+            "useful_scenes": 3
+          },
+          "neutral_or_gain": {
+            "effect": 0,
+            "intact": 0,
+            "match": 0,
+            "missing_from_valid": 0,
+            "options": 0,
+            "preserved": 0,
+            "scenes": 0,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "quality_or_match": {
+            "effect": 0,
+            "intact": 16,
+            "match": 6,
+            "missing_from_valid": 0,
+            "options": 16,
+            "preserved": 6,
+            "scenes": 13,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "valid": {
+            "effect": 0,
+            "intact": 26,
+            "match": 20,
+            "missing_from_valid": 0,
+            "options": 26,
+            "preserved": 20,
+            "scenes": 19,
+            "useful": 0,
+            "useful_scenes": 0
+          }
+        },
+        "missing_from_all": 11,
+        "potential_beyond_valid": 5,
+        "stages": {
+          "all": {
+            "added": 3,
+            "ceiling": 5,
+            "options": 102,
+            "useful": 6,
+            "useful_scenes": 5
+          },
+          "ambiguous": {
+            "added": 2,
+            "ceiling": 2,
+            "options": 82,
+            "useful": 2,
+            "useful_scenes": 2
+          },
+          "floor": {
+            "added": 0,
+            "ceiling": 0,
+            "options": 20,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "gain": {
+            "added": 0,
+            "ceiling": 0,
+            "options": 42,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 0,
+            "options": 42,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "valid": {
+            "added": 0,
+            "ceiling": 0,
+            "options": 26,
+            "useful": 0,
+            "useful_scenes": 0
+          }
+        }
+      },
+      "majority": {
+        "categories": {
+          "ambiguous_structure": {
+            "effect": 6,
+            "intact": 37,
+            "match": 24,
+            "missing_from_valid": 4,
+            "options": 40,
+            "preserved": 22,
+            "scenes": 25,
+            "useful": 4,
+            "useful_scenes": 4
+          },
+          "failed_structure": {
+            "effect": 11,
+            "intact": 20,
+            "match": 12,
+            "missing_from_valid": 4,
+            "options": 20,
+            "preserved": 12,
+            "scenes": 16,
+            "useful": 5,
+            "useful_scenes": 4
+          },
+          "neutral_or_gain": {
+            "effect": 0,
+            "intact": 0,
+            "match": 0,
+            "missing_from_valid": 0,
+            "options": 0,
+            "preserved": 0,
+            "scenes": 0,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "quality_or_match": {
+            "effect": 4,
+            "intact": 16,
+            "match": 6,
+            "missing_from_valid": 2,
+            "options": 16,
+            "preserved": 6,
+            "scenes": 13,
+            "useful": 2,
+            "useful_scenes": 2
+          },
+          "valid": {
+            "effect": 2,
+            "intact": 26,
+            "match": 23,
+            "missing_from_valid": 0,
+            "options": 26,
+            "preserved": 23,
+            "scenes": 19,
+            "useful": 2,
+            "useful_scenes": 1
+          }
+        },
+        "missing_from_all": 8,
+        "potential_beyond_valid": 7,
+        "stages": {
+          "all": {
+            "added": 2,
+            "ceiling": 8,
+            "options": 102,
+            "useful": 13,
+            "useful_scenes": 8
+          },
+          "ambiguous": {
+            "added": 3,
+            "ceiling": 6,
+            "options": 82,
+            "useful": 8,
+            "useful_scenes": 6
+          },
+          "floor": {
+            "added": 1,
+            "ceiling": 1,
+            "options": 20,
+            "useful": 2,
+            "useful_scenes": 1
+          },
+          "gain": {
+            "added": 2,
+            "ceiling": 3,
+            "options": 42,
+            "useful": 4,
+            "useful_scenes": 3
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 3,
+            "options": 42,
+            "useful": 4,
+            "useful_scenes": 3
+          },
+          "valid": {
+            "added": 0,
+            "ceiling": 1,
+            "options": 26,
+            "useful": 2,
+            "useful_scenes": 1
+          }
+        }
+      },
+      "readings_with_unknowns": 0,
+      "split": 15,
+      "u": {
+        "missing_from_all": 6,
+        "potential_beyond_valid": 9,
+        "stages": {
+          "all": {
+            "added": 2,
+            "ceiling": 10,
+            "options": 102,
+            "useful": 16,
+            "useful_scenes": 10
+          },
+          "ambiguous": {
+            "added": 5,
+            "ceiling": 8,
+            "options": 82,
+            "useful": 10,
+            "useful_scenes": 8
+          },
+          "floor": {
+            "added": 1,
+            "ceiling": 1,
+            "options": 20,
+            "useful": 3,
+            "useful_scenes": 1
+          },
+          "gain": {
+            "added": 2,
+            "ceiling": 3,
+            "options": 42,
+            "useful": 5,
+            "useful_scenes": 3
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 3,
+            "options": 42,
+            "useful": 5,
+            "useful_scenes": 3
+          },
+          "valid": {
+            "added": 0,
+            "ceiling": 1,
+            "options": 26,
+            "useful": 3,
+            "useful_scenes": 1
+          }
+        }
+      },
+      "unanimous": {
+        "missing_from_all": 12,
+        "potential_beyond_valid": 4,
+        "stages": {
+          "all": {
+            "added": 2,
+            "ceiling": 4,
+            "options": 102,
+            "useful": 4,
+            "useful_scenes": 4
+          },
+          "ambiguous": {
+            "added": 2,
+            "ceiling": 2,
+            "options": 82,
+            "useful": 2,
+            "useful_scenes": 2
+          },
+          "floor": {
+            "added": 0,
+            "ceiling": 0,
+            "options": 20,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "gain": {
+            "added": 0,
+            "ceiling": 0,
+            "options": 42,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 0,
+            "options": 42,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "valid": {
+            "added": 0,
+            "ceiling": 0,
+            "options": 26,
+            "useful": 0,
+            "useful_scenes": 0
+          }
+        }
+      },
+      "v": {
+        "missing_from_all": 9,
+        "potential_beyond_valid": 7,
+        "stages": {
+          "all": {
+            "added": 3,
+            "ceiling": 7,
+            "options": 102,
+            "useful": 8,
+            "useful_scenes": 7
+          },
+          "ambiguous": {
+            "added": 3,
+            "ceiling": 4,
+            "options": 82,
+            "useful": 4,
+            "useful_scenes": 4
+          },
+          "floor": {
+            "added": 0,
+            "ceiling": 0,
+            "options": 20,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "gain": {
+            "added": 1,
+            "ceiling": 1,
+            "options": 42,
+            "useful": 1,
+            "useful_scenes": 1
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 1,
+            "options": 42,
+            "useful": 1,
+            "useful_scenes": 1
+          },
+          "valid": {
+            "added": 0,
+            "ceiling": 0,
+            "options": 26,
+            "useful": 0,
+            "useful_scenes": 0
+          }
+        }
+      },
+      "w": {
+        "missing_from_all": 8,
+        "potential_beyond_valid": 7,
+        "stages": {
+          "all": {
+            "added": 2,
+            "ceiling": 8,
+            "options": 102,
+            "useful": 12,
+            "useful_scenes": 8
+          },
+          "ambiguous": {
+            "added": 3,
+            "ceiling": 6,
+            "options": 82,
+            "useful": 8,
+            "useful_scenes": 6
+          },
+          "floor": {
+            "added": 1,
+            "ceiling": 1,
+            "options": 20,
+            "useful": 2,
+            "useful_scenes": 1
+          },
+          "gain": {
+            "added": 2,
+            "ceiling": 3,
+            "options": 42,
+            "useful": 4,
+            "useful_scenes": 3
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 3,
+            "options": 42,
+            "useful": 4,
+            "useful_scenes": 3
+          },
+          "valid": {
+            "added": 0,
+            "ceiling": 1,
+            "options": 26,
+            "useful": 2,
+            "useful_scenes": 1
+          }
+        }
+      }
+    },
+    "sunlight": {
+      "agreement_with_previous": {
+        "both": 21,
+        "neither": 59,
+        "new_only": 4,
+        "previous_only": 1
+      },
+      "both_new": {
+        "categories": {
+          "ambiguous_structure": {
+            "effect": 20,
+            "intact": 53,
+            "match": 40,
+            "missing_from_valid": 9,
+            "options": 54,
+            "preserved": 39,
+            "scenes": 38,
+            "useful": 16,
+            "useful_scenes": 16
+          },
+          "failed_structure": {
+            "effect": 1,
+            "intact": 4,
+            "match": 3,
+            "missing_from_valid": 0,
+            "options": 5,
+            "preserved": 3,
+            "scenes": 5,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "neutral_or_gain": {
+            "effect": 0,
+            "intact": 1,
+            "match": 1,
+            "missing_from_valid": 0,
+            "options": 1,
+            "preserved": 1,
+            "scenes": 1,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "quality_or_match": {
+            "effect": 7,
+            "intact": 20,
+            "match": 11,
+            "missing_from_valid": 5,
+            "options": 20,
+            "preserved": 11,
+            "scenes": 17,
+            "useful": 7,
+            "useful_scenes": 6
+          },
+          "valid": {
+            "effect": 25,
+            "intact": 84,
+            "match": 62,
+            "missing_from_valid": 0,
+            "options": 85,
+            "preserved": 62,
+            "scenes": 46,
+            "useful": 21,
+            "useful_scenes": 18
+          }
+        },
+        "missing_from_all": 0,
+        "potential_beyond_valid": 0,
+        "stages": {
+          "all": {
+            "added": 0,
+            "ceiling": 16,
+            "options": 165,
+            "useful": 44,
+            "useful_scenes": 31
+          },
+          "ambiguous": {
+            "added": 0,
+            "ceiling": 16,
+            "options": 160,
+            "useful": 44,
+            "useful_scenes": 31
+          },
+          "floor": {
+            "added": 10,
+            "ceiling": 10,
+            "options": 21,
+            "useful": 12,
+            "useful_scenes": 10
+          },
+          "gain": {
+            "added": 0,
+            "ceiling": 16,
+            "options": 105,
+            "useful": 28,
+            "useful_scenes": 23
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 16,
+            "options": 106,
+            "useful": 28,
+            "useful_scenes": 23
+          },
+          "valid": {
+            "added": 6,
+            "ceiling": 16,
+            "options": 85,
+            "useful": 21,
+            "useful_scenes": 18
+          }
+        }
+      },
+      "majority": {
+        "categories": {
+          "ambiguous_structure": {
+            "effect": 23,
+            "intact": 53,
+            "match": 40,
+            "missing_from_valid": 11,
+            "options": 54,
+            "preserved": 39,
+            "scenes": 38,
+            "useful": 19,
+            "useful_scenes": 19
+          },
+          "failed_structure": {
+            "effect": 1,
+            "intact": 4,
+            "match": 3,
+            "missing_from_valid": 0,
+            "options": 5,
+            "preserved": 3,
+            "scenes": 5,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "neutral_or_gain": {
+            "effect": 0,
+            "intact": 1,
+            "match": 1,
+            "missing_from_valid": 0,
+            "options": 1,
+            "preserved": 1,
+            "scenes": 1,
+            "useful": 0,
+            "useful_scenes": 0
+          },
+          "quality_or_match": {
+            "effect": 7,
+            "intact": 20,
+            "match": 11,
+            "missing_from_valid": 5,
+            "options": 20,
+            "preserved": 11,
+            "scenes": 17,
+            "useful": 7,
+            "useful_scenes": 6
+          },
+          "valid": {
+            "effect": 31,
+            "intact": 84,
+            "match": 63,
+            "missing_from_valid": 0,
+            "options": 85,
+            "preserved": 63,
+            "scenes": 46,
+            "useful": 25,
+            "useful_scenes": 20
+          }
+        },
+        "missing_from_all": 0,
+        "potential_beyond_valid": 0,
+        "stages": {
+          "all": {
+            "added": 0,
+            "ceiling": 16,
+            "options": 165,
+            "useful": 51,
+            "useful_scenes": 34
+          },
+          "ambiguous": {
+            "added": 0,
+            "ceiling": 16,
+            "options": 160,
+            "useful": 51,
+            "useful_scenes": 34
+          },
+          "floor": {
+            "added": 10,
+            "ceiling": 10,
+            "options": 21,
+            "useful": 12,
+            "useful_scenes": 10
+          },
+          "gain": {
+            "added": 0,
+            "ceiling": 16,
+            "options": 105,
+            "useful": 32,
+            "useful_scenes": 25
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 16,
+            "options": 106,
+            "useful": 32,
+            "useful_scenes": 25
+          },
+          "valid": {
+            "added": 6,
+            "ceiling": 16,
+            "options": 85,
+            "useful": 25,
+            "useful_scenes": 20
+          }
+        }
+      },
+      "readings_with_unknowns": 0,
+      "split": 21,
+      "u": {
+        "missing_from_all": 0,
+        "potential_beyond_valid": 0,
+        "stages": {
+          "all": {
+            "added": 0,
+            "ceiling": 16,
+            "options": 165,
+            "useful": 50,
+            "useful_scenes": 33
+          },
+          "ambiguous": {
+            "added": 0,
+            "ceiling": 16,
+            "options": 160,
+            "useful": 50,
+            "useful_scenes": 33
+          },
+          "floor": {
+            "added": 10,
+            "ceiling": 10,
+            "options": 21,
+            "useful": 13,
+            "useful_scenes": 10
+          },
+          "gain": {
+            "added": 0,
+            "ceiling": 16,
+            "options": 105,
+            "useful": 31,
+            "useful_scenes": 24
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 16,
+            "options": 106,
+            "useful": 31,
+            "useful_scenes": 24
+          },
+          "valid": {
+            "added": 6,
+            "ceiling": 16,
+            "options": 85,
+            "useful": 24,
+            "useful_scenes": 19
+          }
+        }
+      },
+      "unanimous": {
+        "missing_from_all": 0,
+        "potential_beyond_valid": 0,
+        "stages": {
+          "all": {
+            "added": 0,
+            "ceiling": 16,
+            "options": 165,
+            "useful": 39,
+            "useful_scenes": 29
+          },
+          "ambiguous": {
+            "added": 0,
+            "ceiling": 16,
+            "options": 160,
+            "useful": 39,
+            "useful_scenes": 29
+          },
+          "floor": {
+            "added": 9,
+            "ceiling": 9,
+            "options": 21,
+            "useful": 11,
+            "useful_scenes": 9
+          },
+          "gain": {
+            "added": 0,
+            "ceiling": 16,
+            "options": 105,
+            "useful": 24,
+            "useful_scenes": 21
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 16,
+            "options": 106,
+            "useful": 24,
+            "useful_scenes": 21
+          },
+          "valid": {
+            "added": 7,
+            "ceiling": 16,
+            "options": 85,
+            "useful": 18,
+            "useful_scenes": 16
+          }
+        }
+      },
+      "v": {
+        "missing_from_all": 0,
+        "potential_beyond_valid": 0,
+        "stages": {
+          "all": {
+            "added": 0,
+            "ceiling": 16,
+            "options": 165,
+            "useful": 50,
+            "useful_scenes": 35
+          },
+          "ambiguous": {
+            "added": 0,
+            "ceiling": 16,
+            "options": 160,
+            "useful": 50,
+            "useful_scenes": 35
+          },
+          "floor": {
+            "added": 10,
+            "ceiling": 10,
+            "options": 21,
+            "useful": 12,
+            "useful_scenes": 10
+          },
+          "gain": {
+            "added": 0,
+            "ceiling": 16,
+            "options": 105,
+            "useful": 32,
+            "useful_scenes": 26
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 16,
+            "options": 106,
+            "useful": 32,
+            "useful_scenes": 26
+          },
+          "valid": {
+            "added": 6,
+            "ceiling": 16,
+            "options": 85,
+            "useful": 24,
+            "useful_scenes": 20
+          }
+        }
+      },
+      "w": {
+        "missing_from_all": 0,
+        "potential_beyond_valid": 0,
+        "stages": {
+          "all": {
+            "added": 0,
+            "ceiling": 16,
+            "options": 165,
+            "useful": 50,
+            "useful_scenes": 34
+          },
+          "ambiguous": {
+            "added": 0,
+            "ceiling": 16,
+            "options": 160,
+            "useful": 50,
+            "useful_scenes": 34
+          },
+          "floor": {
+            "added": 9,
+            "ceiling": 9,
+            "options": 21,
+            "useful": 11,
+            "useful_scenes": 9
+          },
+          "gain": {
+            "added": 0,
+            "ceiling": 16,
+            "options": 105,
+            "useful": 31,
+            "useful_scenes": 26
+          },
+          "structure": {
+            "added": 0,
+            "ceiling": 16,
+            "options": 106,
+            "useful": 31,
+            "useful_scenes": 26
+          },
+          "valid": {
+            "added": 7,
+            "ceiling": 16,
+            "options": 85,
+            "useful": 24,
+            "useful_scenes": 20
+          }
+        }
+      }
+    }
+  },
+  "overall": {
+    "agreement_with_previous": {
+      "both": 37,
+      "neither": 179,
+      "new_only": 5,
+      "previous_only": 15
+    },
+    "both_new": {
+      "categories": {
+        "ambiguous_structure": {
+          "effect": 42,
+          "intact": 204,
+          "match": 122,
+          "missing_from_valid": 17,
+          "options": 211,
+          "preserved": 116,
+          "scenes": 135,
+          "useful": 25,
+          "useful_scenes": 25
+        },
+        "failed_structure": {
+          "effect": 9,
+          "intact": 31,
+          "match": 21,
+          "missing_from_valid": 3,
+          "options": 35,
+          "preserved": 20,
+          "scenes": 31,
+          "useful": 4,
+          "useful_scenes": 3
+        },
+        "neutral_or_gain": {
+          "effect": 0,
+          "intact": 13,
+          "match": 8,
+          "missing_from_valid": 0,
+          "options": 13,
+          "preserved": 8,
+          "scenes": 12,
+          "useful": 0,
+          "useful_scenes": 0
+        },
+        "quality_or_match": {
+          "effect": 29,
+          "intact": 186,
+          "match": 111,
+          "missing_from_valid": 10,
+          "options": 207,
+          "preserved": 92,
+          "scenes": 130,
+          "useful": 14,
+          "useful_scenes": 12
+        },
+        "valid": {
+          "effect": 43,
+          "intact": 235,
+          "match": 185,
+          "missing_from_valid": 0,
+          "options": 236,
+          "preserved": 185,
+          "scenes": 141,
+          "useful": 33,
+          "useful_scenes": 28
+        }
+      },
+      "missing_from_all": 39,
+      "potential_beyond_valid": 15,
+      "stages": {
+        "all": {
+          "added": 3,
+          "ceiling": 41,
+          "options": 702,
+          "useful": 76,
+          "useful_scenes": 56
+        },
+        "ambiguous": {
+          "added": 7,
+          "ceiling": 38,
+          "options": 667,
+          "useful": 72,
+          "useful_scenes": 53
+        },
+        "floor": {
+          "added": 19,
+          "ceiling": 19,
+          "options": 110,
+          "useful": 22,
+          "useful_scenes": 19
+        },
+        "gain": {
+          "added": 5,
+          "ceiling": 31,
+          "options": 443,
+          "useful": 47,
+          "useful_scenes": 38
+        },
+        "structure": {
+          "added": 0,
+          "ceiling": 31,
+          "options": 456,
+          "useful": 47,
+          "useful_scenes": 38
+        },
+        "valid": {
+          "added": 7,
+          "ceiling": 26,
+          "options": 236,
+          "useful": 33,
+          "useful_scenes": 28
+        }
+      }
+    },
+    "majority": {
+      "categories": {
+        "ambiguous_structure": {
+          "effect": 47,
+          "intact": 206,
+          "match": 127,
+          "missing_from_valid": 21,
+          "options": 211,
+          "preserved": 123,
+          "scenes": 135,
+          "useful": 30,
+          "useful_scenes": 30
+        },
+        "failed_structure": {
+          "effect": 13,
+          "intact": 32,
+          "match": 22,
+          "missing_from_valid": 4,
+          "options": 35,
+          "preserved": 22,
+          "scenes": 31,
+          "useful": 5,
+          "useful_scenes": 4
+        },
+        "neutral_or_gain": {
+          "effect": 0,
+          "intact": 13,
+          "match": 9,
+          "missing_from_valid": 0,
+          "options": 13,
+          "preserved": 9,
+          "scenes": 12,
+          "useful": 0,
+          "useful_scenes": 0
+        },
+        "quality_or_match": {
+          "effect": 37,
+          "intact": 207,
+          "match": 115,
+          "missing_from_valid": 15,
+          "options": 207,
+          "preserved": 115,
+          "scenes": 130,
+          "useful": 19,
+          "useful_scenes": 17
+        },
+        "valid": {
+          "effect": 55,
+          "intact": 235,
+          "match": 194,
+          "missing_from_valid": 0,
+          "options": 236,
+          "preserved": 194,
+          "scenes": 141,
+          "useful": 42,
+          "useful_scenes": 33
+        }
+      },
+      "missing_from_all": 33,
+      "potential_beyond_valid": 18,
+      "stages": {
+        "all": {
+          "added": 2,
+          "ceiling": 47,
+          "options": 702,
+          "useful": 96,
+          "useful_scenes": 65
+        },
+        "ambiguous": {
+          "added": 6,
+          "ceiling": 45,
+          "options": 667,
+          "useful": 91,
+          "useful_scenes": 63
+        },
+        "floor": {
+          "added": 21,
+          "ceiling": 21,
+          "options": 110,
+          "useful": 26,
+          "useful_scenes": 21
+        },
+        "gain": {
+          "added": 10,
+          "ceiling": 39,
+          "options": 443,
+          "useful": 61,
+          "useful_scenes": 48
+        },
+        "structure": {
+          "added": 0,
+          "ceiling": 39,
+          "options": 456,
+          "useful": 61,
+          "useful_scenes": 48
+        },
+        "valid": {
+          "added": 8,
+          "ceiling": 29,
+          "options": 236,
+          "useful": 42,
+          "useful_scenes": 33
+        }
+      }
+    },
+    "readings_with_unknowns": 171,
+    "split": 67,
+    "u": {
+      "missing_from_all": 29,
+      "potential_beyond_valid": 20,
+      "stages": {
+        "all": {
+          "added": 2,
+          "ceiling": 51,
+          "options": 702,
+          "useful": 100,
+          "useful_scenes": 68
+        },
+        "ambiguous": {
+          "added": 10,
+          "ceiling": 49,
+          "options": 667,
+          "useful": 94,
+          "useful_scenes": 66
+        },
+        "floor": {
+          "added": 24,
+          "ceiling": 24,
+          "options": 110,
+          "useful": 30,
+          "useful_scenes": 24
+        },
+        "gain": {
+          "added": 8,
+          "ceiling": 39,
+          "options": 443,
+          "useful": 63,
+          "useful_scenes": 47
+        },
+        "structure": {
+          "added": 0,
+          "ceiling": 39,
+          "options": 456,
+          "useful": 63,
+          "useful_scenes": 47
+        },
+        "valid": {
+          "added": 7,
+          "ceiling": 31,
+          "options": 236,
+          "useful": 44,
+          "useful_scenes": 34
+        }
+      }
+    },
+    "unanimous": {
+      "missing_from_all": 43,
+      "potential_beyond_valid": 11,
+      "stages": {
+        "all": {
+          "added": 2,
+          "ceiling": 37,
+          "options": 702,
+          "useful": 66,
+          "useful_scenes": 50
+        },
+        "ambiguous": {
+          "added": 5,
+          "ceiling": 35,
+          "options": 667,
+          "useful": 64,
+          "useful_scenes": 48
+        },
+        "floor": {
+          "added": 18,
+          "ceiling": 18,
+          "options": 110,
+          "useful": 21,
+          "useful_scenes": 18
+        },
+        "gain": {
+          "added": 4,
+          "ceiling": 30,
+          "options": 443,
+          "useful": 42,
+          "useful_scenes": 35
+        },
+        "structure": {
+          "added": 0,
+          "ceiling": 30,
+          "options": 456,
+          "useful": 42,
+          "useful_scenes": 35
+        },
+        "valid": {
+          "added": 8,
+          "ceiling": 26,
+          "options": 236,
+          "useful": 30,
+          "useful_scenes": 26
+        }
+      }
+    },
+    "v": {
+      "missing_from_all": 28,
+      "potential_beyond_valid": 19,
+      "stages": {
+        "all": {
+          "added": 3,
+          "ceiling": 52,
+          "options": 702,
+          "useful": 102,
+          "useful_scenes": 75
+        },
+        "ambiguous": {
+          "added": 5,
+          "ceiling": 49,
+          "options": 667,
+          "useful": 97,
+          "useful_scenes": 71
+        },
+        "floor": {
+          "added": 25,
+          "ceiling": 25,
+          "options": 110,
+          "useful": 28,
+          "useful_scenes": 25
+        },
+        "gain": {
+          "added": 11,
+          "ceiling": 44,
+          "options": 443,
+          "useful": 64,
+          "useful_scenes": 54
+        },
+        "structure": {
+          "added": 0,
+          "ceiling": 44,
+          "options": 456,
+          "useful": 64,
+          "useful_scenes": 54
+        },
+        "valid": {
+          "added": 8,
+          "ceiling": 33,
+          "options": 236,
+          "useful": 43,
+          "useful_scenes": 37
+        }
+      }
+    },
+    "w": {
+      "missing_from_all": 32,
+      "potential_beyond_valid": 19,
+      "stages": {
+        "all": {
+          "added": 2,
+          "ceiling": 48,
+          "options": 702,
+          "useful": 93,
+          "useful_scenes": 66
+        },
+        "ambiguous": {
+          "added": 7,
+          "ceiling": 46,
+          "options": 667,
+          "useful": 89,
+          "useful_scenes": 64
+        },
+        "floor": {
+          "added": 20,
+          "ceiling": 20,
+          "options": 110,
+          "useful": 25,
+          "useful_scenes": 20
+        },
+        "gain": {
+          "added": 10,
+          "ceiling": 39,
+          "options": 443,
+          "useful": 60,
+          "useful_scenes": 49
+        },
+        "structure": {
+          "added": 0,
+          "ceiling": 39,
+          "options": 456,
+          "useful": 60,
+          "useful_scenes": 49
+        },
+        "valid": {
+          "added": 9,
+          "ceiling": 29,
+          "options": 236,
+          "useful": 41,
+          "useful_scenes": 33
+        }
+      }
+    }
+  }
+}
