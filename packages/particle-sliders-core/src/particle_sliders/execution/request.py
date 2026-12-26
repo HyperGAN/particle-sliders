@@ -146,6 +146,12 @@ def validate_resolved(request):
                 raise ValueError('unsupported artifact selection or export format')
             if profile['config_kind'] == 'native' and not profile['capabilities'].get(key, False):
                 raise ValueError('native profile owns ' + key + '; override is unsupported')
+    if 'export_policy' in output:
+        from .session_worker import EXPORT_POLICIES
+        if output['export_policy'] not in EXPORT_POLICIES:
+            raise ValueError('unsupported export policy')
+        if profile['config_kind'] == 'native' and not profile['capabilities'].get('export_policy', False):
+            raise ValueError('native profile owns export_policy; override is unsupported')
     device = execution.get('device')
     fixed = profile.get('runtime', {}).get('device') if execution['runner'] == 'local' else None
     if device is not None and (not isinstance(device, str) or not device):
@@ -181,7 +187,8 @@ def validate_reporting(value):
 
 
 def resolve_request(config, *, base=None, profile=None, runner=None, output=None, resume=None,
-                    checkpoint_every=None, device=None, selection=None, export_format=None, stop_after=None, runtime_python=None, reporting=None, no_reporting=False, default_reporting=None):
+                    checkpoint_every=None, device=None, selection=None, export_format=None, export_policy=None,
+                    stop_after=None, runtime_python=None, reporting=None, no_reporting=False, default_reporting=None):
     base = Path(base or '.').resolve()
     value = deepcopy(config)
     if not isinstance(value, dict):
@@ -252,6 +259,9 @@ def resolve_request(config, *, base=None, profile=None, runner=None, output=None
             raise ValueError('native profile owns ' + key + '; override is unsupported')
         if supported:
             out[key] = override if override is not None else out.get(key, default)
+    # Only the selected runtime knows its solver support and the FULL's policy.
+    if export_policy is not None:
+        out['export_policy'] = export_policy
 
     if resume is not None:
         execution['resume'] = str(resume) if '://' in str(resume) else str((base / str(resume)).resolve())

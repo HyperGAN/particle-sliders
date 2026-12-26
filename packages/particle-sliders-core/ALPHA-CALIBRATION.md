@@ -3,6 +3,54 @@
 A slider fit searches the dose at which the slider is best. The answer is part
 of the artifact, and every runtime serves it at strength 1.0.
 
+## Selecting one constant strength
+
+`particle_sliders.scalar_search.search_constant(score)` starts at 1.0 and
+refines around the strongest measured score. The default maximum is 5.0
+and tolerance is 1/32. Return a finite number for a measured score and
+`None` for an ineligible observation. Measure OFF separately at zero.
+
+To find the lowest tested dose meeting a threshold even when the response
+rises and falls, supply a grid. The search visits each distinct strength in
+ascending order once. All points must be positive and within the maximum.
+
+```python
+from particle_sliders.scalar_search import search_constant, select_constant, verify_search
+
+grid = [.25, .5, .75, 1., 1.25]
+trials = search_constant(score, grid=grid)
+alpha = select_constant(trials, target=.6)
+verify_search(list(trials.items()), alpha, grid=grid, target=.6)
+```
+
+Without a target, selection maximizes the signed score and breaks ties
+toward the lower strength. Selection returns `None` if no measurement
+qualifies. Keep the ordered pairs at full precision and replay them with
+the same search options. Replay checks the probe order and selection.
+The caller verifies the underlying measurements and held-out results.
+
+### Looking for a stronger peak
+
+Set `hillclimb=True` when a stronger effect can reappear beyond an early
+decline. Two rounds of the adaptive walk precede range checks at quarter
+steps through 2, then 2.5 and 3. The spacing doubles every three probes
+above 3. The search includes the exact maximum and refines both sides of
+the current leader until the neighboring strengths are within tolerance
+or the search reaches a boundary. This samples peaks and can miss a narrow
+one between probes.
+
+```python
+options = dict(hillclimb=True, maximum=3., tolerance=1/128)
+trials = search_constant(score, **options)
+alpha = select_constant(trials, minimum_score=0.)
+verify_search(list(trials.items()), alpha, minimum_score=0., **options)
+```
+
+Negative scores guide the climb. `minimum_score=0.` selects the best
+nonnegative measurement, including zero, or returns `None` if all fail.
+Use either a score floor or a target. A fixed grid and hillclimbing are
+separate search modes.
+
 ## The field
 
 The slider family's embedded metadata record (`text_vibe`, `text_distillation`,

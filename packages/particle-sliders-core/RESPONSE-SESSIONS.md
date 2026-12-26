@@ -70,6 +70,13 @@ V1 export needs the matching prepared session to load; v2 uses a separate
 Neither is a training resume checkpoint. Fresh sessions explicitly disable
 weight EMA; only raw selection is supported.
 
+The low-level exports above snapshot the current adapter. A fresh
+`particle-slider train` command applies the [paired-up-v2 delivery policy](TRAINING-COMMAND.md#session-artifact-selection)
+to both inference formats by default, after saving the resumable training
+state. Use `--export-policy raw` for the unmodified snapshot. Evaluating
+`--resume training.pt` measures the training weights. To measure the delivered
+adapter use `--artifact adapter.pt` or the native inference command.
+
 ```sh
 particle-slider capabilities --interface response --config local-product.json
 particle-slider train --interface response --config local-product.json \

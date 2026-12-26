@@ -1,5 +1,7 @@
 # One training command, separate native environments
 
+Fresh paired training uses [Export v2](EXPORT-V2.md) for the delivered adapter.
+
 Use the shared command after following the [product repository](../../docs/products.md)'s setup and installing its training profile:
 
 ```sh
@@ -108,7 +110,7 @@ completed steps. Checkpoint directories expose a completion marker
 Native workers must handle termination and stop/reap their own descendant groups.
 Native artifact selection and export format belong to that worker by default;
 the controller does not label its output as raw or a particular export version. Explicit
-`--selection` / `--export-format` overrides require matching boolean profile
+`--selection`, `--export-format` and `--export-policy` overrides require matching boolean profile
 capabilities, are forwarded as worker arguments, and must be confirmed in the
 worker result. An unsupported override fails before launch. A fixed native
 device must match its profile; a flexible native `--device` override similarly
@@ -192,10 +194,26 @@ recorded metrics and attaching to an existing run.
 
 ## Session artifact selection
 
+Fresh image and response sessions default to `--export-policy paired-up-v2`.
+At the requested stop, including a positive `--stop-after`, the worker saves
+the full training checkpoint first. It then fits the paired output projections
+on frozen training responses and writes the selected inference files in one
+temporary calibration context. A gate can retain the original weights. The
+manifest records the outcome, the full checkpoint digest and the delivered
+file digests. Each paired export also has a `.export-v2.json` receipt. Use the
+delivered adapter and its receipt for strength search and distillation.
+
+`--export-policy raw` skips calibration. The equivalent request field is
+`output.export_policy`. The default on resume follows the policy recorded
+in `checkpoint.json` beside `training.pt`. Older unmarked checkpoints retain
+raw delivery. A pinned worker without the calibration module warns and keeps
+its old default. An explicit or resumed paired policy requires module support.
+Calibration errors leave the training checkpoint available for a retry.
+
 For the exact SessionConfig route, `--export-format v1` retains `adapter.pt`.
 Use `--export-format v2` for `adapter-v2.pt`, or `both` for both.
-`--selection raw` applies to each. V2 requires a product `InferenceSpec` before
-training starts; missing support refuses before updates or output creation.
+`--selection raw` selects live training weights for either delivery policy.
+The v2 file format requires a product `InferenceSpec` before training starts.
 `training.pt` remains the full source/cohort-bound resume checkpoint.
 
 ```sh

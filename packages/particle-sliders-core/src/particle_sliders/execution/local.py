@@ -192,6 +192,8 @@ def command_for(request, config, artifacts, *, check=False):
             command += ['--resume', request['execution']['resume']]
         if request['execution'].get('stop_after'):
             command += ['--stop-after', str(request['execution']['stop_after'])]
+    if 'export_policy' in request['output']:
+        command += ['--export-policy', request['output']['export_policy']]
     if check:
         command.append('--check')
     env = dict(os.environ)
@@ -361,6 +363,8 @@ def _execute(request, *, on_checkpoint=None, on_progress=None):
         for key in ('selection', 'export_format'):
             if key in request['output'] and spec['config_kind'] == 'native' and native.get(key) != request['output'][key]:
                 raise RuntimeError('native worker did not confirm requested ' + key)
+        if 'export_policy' in request['output'] and native.get('export_policy') != request['output']['export_policy']:
+            raise RuntimeError('worker did not confirm requested export_policy')
         paths = {}
         for key in ('checkpoint', 'adapter'):
             if not isinstance(native.get(key), str):
