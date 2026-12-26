@@ -1641,3 +1641,57 @@ reading on the 80-request subset. Check the sign and the existing
 five-point tolerance of the paired fast prediction errors. Assign
 zero to incomplete fits and keep their actual costs. These analyses
 share outcomes with the main comparison.
+
+
+## Can half the full fits recover the change on the whole panel?
+
+The fast learner predicted a gain of 17.50 points on the original
+240 requests. The released trainer gained 22.92. Few cheap fits
+failed at the better rank, leaving little room to predict a further
+gain. On the fresh 160 **targeted** price comparisons we have already
+seen all [pre-training probabilities](results/predictions.csv) but
+have not begun any game fits. The full game comparison will still run
+in its entirety. Add one audit of a cheaper way to measure it. The
+aim is to recover the finite panel's mean paired difference, including
+the particular training seeds, with half its two-arm evaluations.
+
+1. Compare ten retries with the median against full direct agreement.
+   Let `p` and `q` be the frozen residual-based probabilities for that
+   pair. Its predicted gain `f` is `p − q`. Use `p(1−p) + q(1−q)` to
+   order requests by uncertainty. This gives priority to ambiguous
+   predictions. It need not be a good model of actual variance.
+2. Pay for both game fits on the top 60 requests. Of the remaining
+   100, randomly sample 20 without replacement and pay for both fits.
+   Give everyone a chance of review. Use independent NumPy permutations
+   of the canonical request order with seed 850000, first for tie
+   breaking and then for sampling. Each permutation assigns keys to
+   the 160 requests. Lower keys come first. Rank on integer counts out of 24
+   to avoid round-off in ties. Record the sample before training.
+3. For each audited pair observe the actual signed change `d` at raw
+   1×. Add the mean predicted gain over all 160 to the sum of the
+   observed errors `d − f` divided by 160. Count errors from the top
+   group once and those from the sample five times. Conditional on
+   this finite panel and the ranking, each error contributes once in
+   expectation, even with poor predictions. Do not clip the estimate.
+4. Run the same calculation with no prediction correction on that same
+   sample. Also use an ordinary random 80 from the sampling permutation
+   with and without the correction. Compare draw errors and exact
+   sampling root mean square errors in percentage points. For a
+   remaining population of size R and uniform sample of size m, the
+   variance is `(R/160)² × (1 − m/R) × S²/m`. Compute S² with denominator
+   R−1 over that remainder, using errors for correction and observed
+   differences otherwise. Include an additional reference using a
+   random eight per cell without correction, summing within-cell
+   variance contributions with squared weights. Use the same ordering
+   of random keys within each cell.
+
+Require ≤2.5 points of sampling root mean square error for the proposed
+estimate, strictly lower than for both plain random designs, and ≤5
+points absolute error on the locked draw. Show the same-budget controls
+regardless. This diagnostic uses all outcomes to measure error, none
+of them to set the sample. It adds no new independent draws. It cannot
+certify the clean controls, the worst cell or the safety of a rule.
+Those still need full checks. It excludes the one-time cost of learning
+from earlier game fits and the cost of the cheap forecasts themselves.
+It measures sampling error for this panel, not uncertainty on future
+tasks or the chance of meeting the two-point cost gate.
