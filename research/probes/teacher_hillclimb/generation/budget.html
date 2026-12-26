@@ -165,7 +165,7 @@ summary{cursor:pointer;font-size:15px;font-weight:650}
 <button value="diff">Models disagree</button>
 </div>
 </div>
-<p class="small">Wins and losses use the game at 1×. A disagreement means the fast learner predicted a different change in outcome.</p>
+<p class="small">Wins and losses use the game at 1×. The page opens on the first request where the plans differ. A disagreement means the fast learner predicted a different change in outcome.</p>
 <div class="controls">
 <label class="wide">Request<select id="request"></select></label>
 <label>Test scene<select id="scene"></select></label>
@@ -319,7 +319,14 @@ function requests(){
   }
   const subset=rows.filter(filters[filter]);
   bySeed=Object.fromEntries(subset.map(t=>[t.seed,t]));
-  options("request",subset.map(t=>[t.seed,effectName[t.effect]+" · "+t.cell+" · "+t.seed]),$("request").value);
+  const current=$("request").value;
+  const firstChange=current?null:subset.find(t=>delta(t,"stock"));
+  options("request",subset.map(t=>[t.seed,effectName[t.effect]+" · "+t.cell+" · "+t.seed]),firstChange?.seed??current);
+  if(firstChange){
+    const before=flags(get(firstChange,base).stock);
+    const scene=flags(get(firstChange,trial).stock).findIndex((v,i)=>v!==before[i]);
+    $("scene").value=String(Math.max(scene,0));
+  }
   render();
 }
 function decode(s){
@@ -439,7 +446,7 @@ function render(){
   effect=t.effect;
   const x=drawing(data.params[scene>>4][t.ids[scene]]);
   paint($("original"),x,null,0);paint($("goal"),x,data.goals[effect],1);
-  show("sceneNote","Scene "+(scene+1)+" of 64 · Group "+((scene>>4)+1)+" of 4");
+  show("sceneNote","Scene "+(scene+1)+"/64 · Group "+((scene>>4)+1)+"/4");
   show("goalNote",effectName[effect]+" at the requested strength");
   show("dose",strength.toFixed(2)+"×");
   for(const [suffix,key] of [["A",base],["B",trial]]){
@@ -447,14 +454,20 @@ function render(){
     show("name"+suffix,labels[key]);canvas.style.visibility=w?"visible":"hidden";
     const note=$("note"+suffix);note.replaceChildren();
     const verdict=document.createElement("b");verdict.className=fit.ok?"ok":"miss";
-    verdict.textContent=w?((fit.ok?"Pass":"Miss")+" at 1× · "+fit.n+"/64"):"No fit · "+arm.teachers+"/16";
+    verdict.textContent=w?("Slider "+(fit.ok?"passes":"misses")+" · "+fit.n+"/64"):"No fit · "+arm.teachers+"/16";
     note.append(verdict);
-    if(w){paint(canvas,x,w,strength,error);note.append(readings(x,w,strength))}
+    if(w){
+      paint(canvas,x,w,strength,error);
+      const pass=flags(fit)[scene],here=document.createElement("b");
+      here.className=pass?"ok":"miss";
+      here.textContent="Scene "+(pass?"passes":"misses")+" at 1×";
+      note.append(here,readings(x,w,strength));
+    }
     else note.append("Too few eligible scenes");
   }
   showScenes(t,learner,scene);
   showPairs();
-  show("tip",error?"The two fitted panels show absolute error from the full target at 4×. Black indicates a match.":"Dose measures the intended change in this scene. Spill measures unwanted change relative to the full target.");
+  show("tip","Both verdicts use 1×. "+(error?"The two fitted panels show absolute error from the full target at 4×. Black indicates a match.":"Dose measures the intended change in this scene at the preview strength. Spill measures unwanted change relative to the full target."));
 }
 options("scene",Array.from({length:64},(_,i)=>[i,"Scene "+(i+1)]),0);
 for(const b of $("mode").children)b.onclick=()=>{
