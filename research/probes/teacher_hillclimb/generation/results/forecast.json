@@ -1,0 +1,434 @@
+{
+  "agreement_vs_ablation": {
+    "exact": 218,
+    "fast": {
+      "difference_pp": 0.833,
+      "interval_pp": [
+        0.0,
+        2.083
+      ],
+      "losses": 0,
+      "ties": 238,
+      "wins": 2
+    },
+    "game_changed": 20,
+    "predicted_correct_direction": 0,
+    "requests": 240,
+    "stock": {
+      "difference_pp": 3.333,
+      "interval_pp": [
+        -0.0,
+        6.667
+      ],
+      "losses": 6,
+      "ties": 220,
+      "wins": 14
+    },
+    "stock_minus_fast": {
+      "difference_pp": 2.5,
+      "interval_pp": [
+        -1.25,
+        6.25
+      ],
+      "losses": 8,
+      "ties": 218,
+      "wins": 14
+    },
+    "table": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        6,
+        218,
+        14
+      ],
+      [
+        0,
+        2,
+        0
+      ]
+    ],
+    "within_five_points": false
+  },
+  "agreement_vs_balanced": {
+    "exact": 197,
+    "fast": {
+      "difference_pp": 17.5,
+      "interval_pp": [
+        12.917,
+        22.5
+      ],
+      "losses": 1,
+      "ties": 196,
+      "wins": 43
+    },
+    "game_changed": 57,
+    "predicted_correct_direction": 29,
+    "requests": 240,
+    "stock": {
+      "difference_pp": 22.917,
+      "interval_pp": [
+        17.917,
+        27.917
+      ],
+      "losses": 1,
+      "ties": 183,
+      "wins": 56
+    },
+    "stock_minus_fast": {
+      "difference_pp": 5.417,
+      "interval_pp": [
+        0.417,
+        10.417
+      ],
+      "losses": 15,
+      "ties": 197,
+      "wins": 28
+    },
+    "table": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        168,
+        27
+      ],
+      [
+        0,
+        14,
+        29
+      ]
+    ],
+    "within_five_points": false
+  },
+  "agreement_vs_breadth": {
+    "exact": 190,
+    "fast": {
+      "difference_pp": 12.917,
+      "interval_pp": [
+        9.167,
+        17.083
+      ],
+      "losses": 1,
+      "ties": 207,
+      "wins": 32
+    },
+    "game_changed": 51,
+    "predicted_correct_direction": 17,
+    "requests": 240,
+    "stock": {
+      "difference_pp": 18.75,
+      "interval_pp": [
+        13.75,
+        23.75
+      ],
+      "losses": 3,
+      "ties": 189,
+      "wins": 48
+    },
+    "stock_minus_fast": {
+      "difference_pp": 5.833,
+      "interval_pp": [
+        0.417,
+        11.25
+      ],
+      "losses": 18,
+      "ties": 190,
+      "wins": 32
+    },
+    "table": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        3,
+        173,
+        31
+      ],
+      [
+        0,
+        15,
+        17
+      ]
+    ],
+    "within_five_points": false
+  },
+  "breadth_vs_balanced": {
+    "exact": 185,
+    "fast": {
+      "difference_pp": 4.583,
+      "interval_pp": [
+        -0.417,
+        9.583
+      ],
+      "losses": 15,
+      "ties": 199,
+      "wins": 26
+    },
+    "game_changed": 48,
+    "predicted_correct_direction": 17,
+    "requests": 240,
+    "stock": {
+      "difference_pp": 4.167,
+      "interval_pp": [
+        -1.667,
+        9.583
+      ],
+      "losses": 19,
+      "ties": 192,
+      "wins": 29
+    },
+    "stock_minus_fast": {
+      "difference_pp": -0.417,
+      "interval_pp": [
+        -6.667,
+        5.833
+      ],
+      "losses": 28,
+      "ties": 185,
+      "wins": 27
+    },
+    "table": [
+      [
+        3,
+        12,
+        0
+      ],
+      [
+        16,
+        168,
+        15
+      ],
+      [
+        0,
+        12,
+        14
+      ]
+    ],
+    "within_five_points": false
+  },
+  "coarse_agreement_vs_coarse_ablation": {
+    "exact": 89,
+    "fast": {
+      "difference_pp": 21.667,
+      "interval_pp": [
+        15.0,
+        28.333
+      ],
+      "losses": 0,
+      "ties": 94,
+      "wins": 26
+    },
+    "game_changed": 27,
+    "predicted_correct_direction": 11,
+    "requests": 120,
+    "stock": {
+      "difference_pp": 20.833,
+      "interval_pp": [
+        14.167,
+        28.333
+      ],
+      "losses": 1,
+      "ties": 93,
+      "wins": 26
+    },
+    "stock_minus_fast": {
+      "difference_pp": -0.833,
+      "interval_pp": [
+        -10.0,
+        7.5
+      ],
+      "losses": 16,
+      "ties": 89,
+      "wins": 15
+    },
+    "table": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        78,
+        15
+      ],
+      [
+        0,
+        15,
+        11
+      ]
+    ],
+    "within_five_points": false
+  },
+  "flex_vs_agreement": {
+    "exact": 221,
+    "fast": {
+      "difference_pp": -0.417,
+      "interval_pp": [
+        -1.25,
+        0.0
+      ],
+      "losses": 1,
+      "ties": 239,
+      "wins": 0
+    },
+    "game_changed": 18,
+    "predicted_correct_direction": 0,
+    "requests": 240,
+    "stock": {
+      "difference_pp": -3.333,
+      "interval_pp": [
+        -6.667,
+        0.0
+      ],
+      "losses": 13,
+      "ties": 222,
+      "wins": 5
+    },
+    "stock_minus_fast": {
+      "difference_pp": -2.917,
+      "interval_pp": [
+        -6.25,
+        0.417
+      ],
+      "losses": 13,
+      "ties": 221,
+      "wins": 6
+    },
+    "table": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        13,
+        221,
+        5
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "within_five_points": false
+  },
+  "retry_vs_balanced": {
+    "exact": 201,
+    "fast": {
+      "difference_pp": 1.667,
+      "interval_pp": [
+        -2.083,
+        5.833
+      ],
+      "losses": 11,
+      "ties": 214,
+      "wins": 15
+    },
+    "game_changed": 29,
+    "predicted_correct_direction": 8,
+    "requests": 240,
+    "stock": {
+      "difference_pp": 2.083,
+      "interval_pp": [
+        -2.083,
+        6.667
+      ],
+      "losses": 12,
+      "ties": 211,
+      "wins": 17
+    },
+    "stock_minus_fast": {
+      "difference_pp": 0.417,
+      "interval_pp": [
+        -4.167,
+        5.417
+      ],
+      "losses": 19,
+      "ties": 201,
+      "wins": 20
+    },
+    "table": [
+      [
+        2,
+        9,
+        0
+      ],
+      [
+        10,
+        193,
+        11
+      ],
+      [
+        0,
+        9,
+        6
+      ]
+    ],
+    "within_five_points": false
+  },
+  "trim_vs_agreement": {
+    "exact": 210,
+    "fast": {
+      "difference_pp": -1.667,
+      "interval_pp": [
+        -3.333,
+        -0.417
+      ],
+      "losses": 4,
+      "ties": 236,
+      "wins": 0
+    },
+    "game_changed": 26,
+    "predicted_correct_direction": 0,
+    "requests": 240,
+    "stock": {
+      "difference_pp": -5.0,
+      "interval_pp": [
+        -8.75,
+        -1.25
+      ],
+      "losses": 19,
+      "ties": 214,
+      "wins": 7
+    },
+    "stock_minus_fast": {
+      "difference_pp": -3.333,
+      "interval_pp": [
+        -7.5,
+        0.833
+      ],
+      "losses": 19,
+      "ties": 210,
+      "wins": 11
+    },
+    "table": [
+      [
+        0,
+        4,
+        0
+      ],
+      [
+        19,
+        210,
+        7
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "within_five_points": false
+  }
+}
