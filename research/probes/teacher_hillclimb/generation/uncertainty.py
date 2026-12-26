@@ -20,6 +20,8 @@ GRID = tuple(product(("clean", "scatter", "joint"), (0.5, 0.75, 1, 1.25, 1.5)))
 NAMES = ("raw", "frequency", "residual")
 HEAD = [*stock.HEAD, *NAMES]
 FILE = "predictions.csv"
+# Recorded at c8f1140d before training the new game fits.
+FROZEN = "7055f62843a74504c18a78c629e807b6f3f613e5097fa29822e976f809995c9e"
 
 
 @dataclass(frozen=True)
@@ -158,6 +160,20 @@ def predict(source, out):
     require(count == 1680, "missing forecast")
 
 
+def reliability(y, p):
+    """Report mean versus observed accuracy in four probability ranges per plan."""
+    bins = np.digitize(p, [0.25, 0.5, 0.75])
+    return [
+        {
+            "lower": j / 4,
+            "attempts": int(np.sum(bins == j)),
+            "forecast": float(p[bins == j].mean()),
+            "observed": float(y[bins == j].mean()),
+        }
+        for j in np.unique(bins)
+    ]
+
+
 def check(y, p):
     """Axes are plan (ten retries, full), cell and paired draw."""
     require(
@@ -185,6 +201,9 @@ def check(y, p):
         lo, hi = error["interval_points"]
         estimates[key] = {
             "rates": value.mean((1, 2)).tolist(),
+            "by_probability": [
+                reliability(a, b) for a, b in zip(y, value, strict=True)
+            ],
             "brier": float(losses[key].mean()),
             "estimated_effect_pp": round(float(100 * effect.mean()), 3),
             "game_minus_estimate": error,
@@ -206,6 +225,8 @@ def check(y, p):
 
 
 def evaluate(source):
+    require(archive.digest((source / FILE).read_bytes()) == FROZEN, "forecasts changed")
+
     def outcomes(learner):
         for tag in (g.TRIALS, middle_game.TRIALS):
             for row in votes.records(source / f"{tag}.csv", stock.columns(True)):

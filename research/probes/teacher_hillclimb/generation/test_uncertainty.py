@@ -80,3 +80,21 @@ def test_calibration_and_predicting_differences_are_distinct():
     assert biased["models"]["residual"]["game_minus_estimate"]["mean_points"] == 20
     with pytest.raises(ValueError):
         u.check(y, dict(p, residual=y + 0.01))
+
+
+def test_forecast_receipt_and_reliability_bin_boundaries(tmp_path):
+    assert u.archive.digest((u.s.DATA / u.FILE).read_bytes()) == u.FROZEN
+    with (tmp_path / u.FILE).open("wb") as f:
+        f.write((u.s.DATA / u.FILE).read_bytes() + b"\n")
+    with pytest.raises(ValueError, match="forecasts changed"):
+        u.evaluate(tmp_path)
+    bins = u.reliability(
+        np.array([0, 0, 1, 1, 0]), np.array([0.0, 0.25, 0.5, 0.75, 1.0])
+    )
+    assert [item["attempts"] for item in bins] == [1, 1, 1, 2]
+    assert bins[-1] == {
+        "lower": 0.75,
+        "attempts": 2,
+        "forecast": 0.875,
+        "observed": 0.5,
+    }
