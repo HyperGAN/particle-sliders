@@ -37,7 +37,7 @@ class Collection:
         return 32 + len(self.bought)
 
 
-def run(start, edit, *, seed, plan="middle"):
+def run(start, edit, *, seed, plan="middle", max_renders=96):
     """Use 32 measured neutrals. Return None from edit on any rejection.
 
     start(scene) returns a Neutral. edit(scene, action) returns an Edit or
@@ -45,11 +45,19 @@ def run(start, edit, *, seed, plan="middle"):
     For a complete collection, the new teaching difference is X @ common
     on the feature matrix X of each chosen neutral. This recipe assumes
     the same linear transformation can describe every scene.
+    max_renders includes all 32 neutrals. It may truncate the search for
+    the sixteenth teacher. A partial collection cannot return a filter.
     """
     require(plan in ("minimum", "middle", "full"), "unknown price")
     scoring, rank = study.locked()[1], agreement.ranks()[1]
     budget, rule = middle.locked()[0], consensus.locked()
     require(rule.mix == 1, "need a wholly shared filter")
+    floor = {"minimum": 64, "middle": 64 + budget.base, "full": 96}[plan]
+    require(
+        isinstance(max_renders, (int, np.integer)) and floor <= max_renders <= 96,
+        f"max_renders must be between {floor} and 96 for {plan}",
+    )
+    retries = int(max_renders) - 64
     order = retry.schedule(32, seed)
     neutral, x = [], []
     for i in range(32):
@@ -80,6 +88,7 @@ def run(start, edit, *, seed, plan="middle"):
 
     def acquire(i, k):
         i, k = int(i), int(k)
+        require(32 + len(bought) < max_renders, "render limit reached")
         require(not paid[i, k], "duplicate order")
         paid[i, k] = True
         bought.append((i, k))
@@ -111,11 +120,14 @@ def run(start, edit, *, seed, plan="middle"):
 
     for i, k in enumerate(order[:, 0]):
         acquire(i, k)
-    for i in np.flatnonzero(~table.valid.any(1)):
+    for i in np.flatnonzero(~table.valid.any(1))[:retries]:
         if len(cross) >= policy.COUNT:
             break
         acquire(i, order[i, 1])
-    require(np.array_equal(paid, saving.minimum(table.valid, order)), "minimum differs")
+    require(
+        np.array_equal(paid, saving.minimum(table.valid, order, retries=retries)),
+        "minimum differs",
+    )
     if plan == "middle":
         final = middle.priorities(observations(), order, paid, rank).pay(budget)
     elif plan == "full":

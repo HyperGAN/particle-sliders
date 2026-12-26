@@ -223,3 +223,20 @@ price, prioritizing weak valid attempts beat random placement by
 still spent 96. Switching from **full median** to ten retries cost
 28 and 77 successes. The comparison with full direct would hide
 that tradeoff.
+
+### What if 74 is a hard limit?
+
+The ten-retry rule is a floor on second attempts. If 16 distinct
+scenes still have not qualified, it can keep trying up to 96 renders.
+In the [2,560 paired requests](results/middle-test.csv), 2,552 cost
+exactly 74 and eight cost 75–84. Only three of the eight yielded a
+working slider per reading.
+
+The [collector](collect.py) now accepts a hard limit of 74. We
+replayed every overrun and 20 ordinary readings. In each overrun the
+first 74 calls were identical and fewer than 16 teachers qualified.
+The capped plan must score zero there. All other selections stay
+unchanged. This gives **2,520** targeted successes and **2,423**
+coarse successes under the hard cap. This is an after-the-fact cost
+check on the same fast test. The original comparison above includes
+the extra renders and the three successes.

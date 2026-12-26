@@ -114,3 +114,41 @@ def test_redundant_features_at_large_pixel_counts():
     cross = np.ones((16, 2, 1)) * change * 256.0**2
     gaps = agreement.gaps(gram, np.arange(16), cross, np.ones(16, dtype=bool))
     np.testing.assert_allclose(gaps, 0, atol=1e-9)
+
+
+@pytest.mark.parametrize("available,expected", [(5, 15), (6, 16), (16, 16)])
+def test_optional_hard_cap_can_stop_short_of_the_sixteenth_teacher(available, expected):
+    calls = []
+
+    def start(i):
+        calls.append((i, None))
+        return collect.Neutral(i % 4, 0.1, 0, np.ones((16, 1)))
+
+    def edit(i, k):
+        first = (i, k) not in calls and not any(
+            a == i and b is not None for a, b in calls
+        )
+        calls.append((i, k))
+        if first and i >= available:
+            return None
+        return collect.Edit(0.9, 2, 0.95, 0.92, np.ones((16, 3)) * 0.2)
+
+    with pytest.raises(ValueError, match="max_renders"):
+        collect.run(start, edit, seed=12, max_renders=73)
+    assert not calls
+    capped = collect.run(start, edit, seed=12, max_renders=74)
+    assert len(calls) == capped.renders == 74
+    assert len(capped.chosen) == expected
+    assert (capped.common is None) == (expected < 16)
+    calls.clear()
+    original = collect.run(start, edit, seed=12)
+    assert original.bought[:42] == capped.bought
+    assert len(original.chosen) == 16
+    assert original.renders == max(74, 64 + 16 - available)
+    if expected == 16:
+        assert original.chosen == capped.chosen
+        np.testing.assert_array_equal(capped.common, original.common)
+    calls.clear()
+    first = collect.run(start, edit, seed=12, plan="minimum", max_renders=64)
+    assert len(calls) == first.renders == 64
+    assert len(first.chosen) == available

@@ -53,8 +53,11 @@ def tasks(dev):
             yield c, e, start + k
 
 
-def minimum(valid, order):
-    """Pay the 32 first attempts, then stop when 16 distinct scenes qualify."""
+def minimum(valid, order, *, retries=32):
+    """Pay for 32 edits, then retry until 16 qualify or the allowance runs out."""
+    require(
+        isinstance(retries, (int, np.integer)) and 0 <= retries <= 32, "bad retry count"
+    )
     require(
         valid.shape == (32, menu.ACTIONS) and order.shape == valid.shape,
         "expected 32 scenes",
@@ -65,7 +68,7 @@ def minimum(valid, order):
     mask[np.arange(32), first] = True
     passed = valid[np.arange(32), first]
     count = int(passed.sum())
-    for i in np.flatnonzero(~passed):
+    for i in np.flatnonzero(~passed)[:retries]:
         if count >= COUNT:
             break
         mask[i, second[i]] = True
