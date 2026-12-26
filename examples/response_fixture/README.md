@@ -18,7 +18,7 @@ cat > config.json <<'JSON'
 JSON
 particle-slider capabilities --interface response --config config.json
 particle-slider train --interface response --config config.json --out run \
-  --stop-after 2 --export-format both --selection raw
+  --stop-after 2 --export-format both --selection raw --export-policy raw
 particle-slider evaluate --interface response --config config.json \
   --resume run/training.pt --strength .5 --out response.pt
 printf '{"model_file":"base.txt"}' > native.json
@@ -26,6 +26,9 @@ rm rows.txt
 particle-slider infer --artifact run/adapter-v2.pt --runtime native.json \
   --mode response --strength .5 --out data-free-response.pt
 ```
+
+This synthetic edit vector has no adapter output projections, so it uses
+an explicit raw export. Fresh paired adapters use [Export v2](../../packages/particle-sliders-core/EXPORT-V2.md).
 
 To resume training, restore the same local rows file and use the same source pin,
 configuration and original total budget. Inference needs only `base.txt` and the

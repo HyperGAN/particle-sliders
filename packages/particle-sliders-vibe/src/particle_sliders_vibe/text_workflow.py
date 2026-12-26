@@ -16,7 +16,7 @@ from safetensors.torch import load_file, save_file
 
 from particle_sliders.backends import PreparedResponse, ResponseRow
 
-from . import canonical, digest, file_digest, read_json, write_json
+from . import canonical, digest, file_digest, read_json, weight_export, write_json
 from .image_judge import JEV, Reader
 from .image_score import URL as DEFAULT_JUDGE_ENDPOINT
 from .text_backend import prompt_key, text_backend, writes_text_prompts
@@ -811,7 +811,8 @@ def tune_text_strength(
     from particle_sliders.scalar_search import search_constant, verify_search
 
     host.mixer.close()
-    # The search itself measures raw doses, so the RAW attaches uncalibrated.
+    # The trained weights already include any V2 correction. Search doses
+    # directly, without multiplying by a serving alpha.
     config = host.load_adapter("training", raw, calibrated=False)
     if config["updates"] != updates:
         raise ValueError("Final RAW update count differs from the fit budget")
@@ -922,6 +923,7 @@ def load_completed_fit(root, vibe, binding, plan, *, matches_frozen_identity=Non
         raise ValueError("Saved text fit belongs to a different model, vibe, judge or evaluation plan")
     if record["raw_sha256"] != file_digest(raw) or record["source"] != fit_inputs(root):
         raise ValueError("Saved text fit differs from its committed RAW or frozen inputs")
+    weight_export.verify(raw, record.get("export_v2"), policy=record["fit"].get("export_policy"))
     return record
 
 
@@ -935,6 +937,9 @@ def stage_completed_fit(source, root, vibe, binding, plan, *, matches_frozen_ide
         root.mkdir(parents=True, exist_ok=False)
         for name in ("trained.safetensors", "frozen-source.json", "teachers.json", "frozen-targets.pt"):
             shutil.copyfile(source / name, root / name)
+        if "export_v2" in record:
+            sidecar = weight_export.sidecar("trained.safetensors")
+            shutil.copyfile(source / sidecar, root / sidecar)
         for name in ("training-selection.json", "strengths.json", "confirmation-selection.json"):
             if (source / name).is_file():
                 shutil.copyfile(source / name, root / name)
@@ -947,10 +952,13 @@ def stage_completed_fit(source, root, vibe, binding, plan, *, matches_frozen_ide
             for name in ("publication.json", "slider.partial.safetensors", "slider.safetensors", "result.json"):
                 if (source / name).is_file():
                     shutil.copyfile(source / name, root / name)
+            sidecar = weight_export.sidecar("slider.safetensors")
+            if (source / sidecar).is_file():
+                shutil.copyfile(source / sidecar, root / sidecar)
         write_json(root / "fit-complete.json", record)
 
 
-def publish_text_fit(root, publication, fit_sha256, *, report=None, advisory_final=False):
+def publish_text_fit(root, publication, fit_sha256, *, report=None, advisory_final=False, raw_proof=None):
     output = root / "slider.safetensors"
     candidate = root / "slider.partial.safetensors"
     result = root / "result.json"
@@ -968,10 +976,18 @@ def publish_text_fit(root, publication, fit_sha256, *, report=None, advisory_fin
     target = output if output.is_file() else candidate
     if file_digest(target) != record["adapter_sha256"]:
         raise ValueError("Published text adapter differs from the verified replay")
+    policy = record["report"].get("export_policy")
+    expected = dict(raw_proof, sha256=record["adapter_sha256"]) if raw_proof else None
+    if record["report"].get("export_v2") != expected or bool(policy) != bool(raw_proof):
+        raise ValueError("Published text export differs from the trained weight correction")
     if result.is_file() and read_json(result) != record["report"]:
         raise ValueError("Saved text result differs from the verified publication")
     if target == candidate:
         candidate.replace(output)
+    if raw_proof and not result.exists():
+        # Recovery can stop between artifact promotion and writing result.json.
+        weight_export.bind(output, raw_proof)
+    weight_export.verify(output, expected, policy=policy)
     if not result.is_file():
         write_json(result, record["report"])
     return output, record["report"]
@@ -995,9 +1011,10 @@ def finish_text_fit(host, vibe, root, binding, plan, progress, provider, *, advi
                                     matches_frozen_identity=getattr(host, "matches_frozen_identity", None))
         raw = root / "trained.safetensors"
         fit_sha256 = digest(record)
+        proof = record.get("export_v2")
         publication = root / "publication.json"
         if publication.is_file():
-            return publish_text_fit(root, publication, fit_sha256, advisory_final=advisory_final)
+            return publish_text_fit(root, publication, fit_sha256, advisory_final=advisory_final, raw_proof=proof)
 
         judge = text_judge(host.identity["model"], root, vibe, provider)
         evidence = root / "qualification" / fit_sha256
@@ -1038,7 +1055,10 @@ def finish_text_fit(host, vibe, root, binding, plan, progress, provider, *, advi
             ranking=winner,
             replay_tokens=replay["tokens"],
         )
-        return publish_text_fit(root, publication, fit_sha256, report=report, advisory_final=advisory_final)
+        if proof:
+            report["export_v2"] = dict(proof, sha256=file_digest(candidate))
+        return publish_text_fit(root, publication, fit_sha256, report=report,
+                                advisory_final=advisory_final, raw_proof=proof)
 
 
 def train_vibe(
@@ -1130,7 +1150,7 @@ def train_vibe(
     checks = []
 
     def check_output(step):
-        # Record an uncalibrated diagnostic. Only the held-out panel at the
+        # Record a unit-strength diagnostic. Only the held-out panel at the
         # selected strength determines whether the final adapter qualifies.
         prompt = pairs[len(checks) % len(pairs)]["prompt"]
         reply = host.reply(prompt, strengths={"training": 1.0})
@@ -1155,10 +1175,15 @@ def train_vibe(
         ),
     )
 
+    from particle_sliders.export_v2 import EXPORT_V2, verify_receipt
+
+    if config.get("export_policy") != EXPORT_V2:
+        raise ValueError("Fresh text fit omitted its Export V2 policy")
+    proof = verify_receipt(path)
     write_json(
         root / "fit-complete.json",
         dict(format="text-vibe-fit-v1", vibe=vibe, binding=binding, evaluation=plan,
-             fit=config, raw_sha256=file_digest(path), source=fit_inputs(root),
+             fit=config, raw_sha256=file_digest(path), source=fit_inputs(root), export_v2=proof,
              teachers=len(pairs), frozen_rows=len(rows)),
     )
     return finish_text_fit(host, vibe, root, binding, plan, progress, provider, advisory_final=advisory_final)

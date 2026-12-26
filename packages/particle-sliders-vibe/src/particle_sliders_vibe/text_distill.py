@@ -13,7 +13,7 @@ from particle_sliders.joint2 import SharedNetBranch
 from safetensors.torch import load_file, save_file
 from torch.nn import functional as F
 
-from . import canonical, collection_lock, digest, file_digest, read_json, write_json
+from . import canonical, collection_lock, digest, file_digest, read_json, weight_export, write_json
 from .text_device import check_resources, text_host
 from .text_replies import LEGACY_REPLY_TOKENS, require_complete
 
@@ -208,12 +208,29 @@ def _teacher_report(run, source):
         fit = read_json(run / "fit-complete.json")
         if publication["fit_sha256"] != digest(fit) or fit["source"]["teachers_sha256"] != file_digest(journal):
             raise ValueError("Text distillation inputs differ from the completed fit")
+        report = publication["report"]
+        policy = fit.get("fit", {}).get("export_policy")
+        proof = weight_export.verify(source, report.get("export_v2"), policy=policy)
+        if policy != report.get("export_policy"):
+            raise ValueError("Text teacher export policy differs from the completed fit")
+        if proof:
+            raw = run / "trained.safetensors"
+            original = weight_export.verify(raw, fit.get("export_v2"), policy=policy)
+            if (original["sha256"] != fit["raw_sha256"] or report["raw_sha256"] != fit["raw_sha256"]
+                    or proof != dict(original, sha256=publication["adapter_sha256"])):
+                raise ValueError("Text teacher correction differs from the completed fit")
+            fitted, delivered = load_file(raw), load_file(source)
+            if fitted.keys() != delivered.keys() or any(
+                not torch.equal(value, delivered[name]) for name, value in fitted.items()
+            ):
+                raise ValueError("Released text weights differ from the fitted Export V2 teacher")
         budget = fit.get("binding", {}).get("max_tokens", LEGACY_REPLY_TOKENS)
-        return publication["report"], False, budget
+        return report, False, budget
 
     # Older native workers committed their frozen and final RAW files before
     # writing the report with the exact replayed held-out tokens.
     report = read_json(run / "result.json")
+    weight_export.verify(source, report.get("export_v2"), policy=None)
     frozen = read_json(run / "frozen-source.json")
     raw = run / "trained.safetensors"
     if (frozen["format"] != "text-vibe-frozen-v1"
@@ -259,6 +276,8 @@ def distill_text_vibe(host, run, *, output=None, progress=lambda *_: None, judge
     # Train against the source at its calibrated dose. A calibrated export serves
     # that dose at strength 1.0; an older export is raw, so its strength is the dose.
     teacher = load_calibration(source, "text_vibe", warn=False)
+    if "export_v2" in report and not teacher.calibrated:
+        raise ValueError("Export V2 text teacher has no searched serving dose")
     if teacher.calibrated and teacher.alpha != dose:
         raise ValueError("Text distillation teacher calibration differs from its fit report")
     strength = 1.0 if teacher.calibrated else dose
@@ -271,6 +290,8 @@ def distill_text_vibe(host, run, *, output=None, progress=lambda *_: None, judge
         strength=dose, schedule=report["schedule"], prompts_sha256=digest((train, held_out)),
         reply_tokens=reply_tokens, ridge_fraction=RIDGE_FRACTION,
     )
+    if "export_v2" in report:
+        identity["teacher_export_sha256"] = digest(report["export_v2"])
     weights = root / "adapter_model.safetensors"
     config = root / "adapter_config.json"
     with collection_lock(root):

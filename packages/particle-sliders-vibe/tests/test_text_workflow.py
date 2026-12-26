@@ -247,6 +247,20 @@ def collection_host(model="tiny-aya", **options):
                            encode=lambda *_: None, **options)
 
 
+def test_weight_export_groups_complete_prefixes_across_histories():
+    import torch
+    from particle_sliders_vibe.text_model import _teacher_group
+
+    def group(ids, history=None):
+        row = SimpleNamespace(neutral=torch.tensor([ids]), latent=None if history is None else torch.tensor([history]))
+        return _teacher_group(0, SimpleNamespace(row=row))
+
+    assert group([1, 2]) == group([1, 2], []) == group([1, 2, 7, 9], [7, 9])
+    assert group([1, 2]) != group([1, 3])
+    with pytest.raises(ValueError, match="prefix"):
+        group([1, 2], [1, 2])
+
+
 def test_text_fit_flushes_optimizer_metrics_before_each_progress_update(tmp_path, monkeypatch):
     import json
 
@@ -254,6 +268,8 @@ def test_text_fit_flushes_optimizer_metrics_before_each_progress_update(tmp_path
     from safetensors import safe_open
     from particle_sliders_vibe import text_model
     from particle_sliders.backends import PreparedResponse, ResponseRow
+    from particle_sliders.export_v2 import EXPORT_V2, verify_receipt
+    from particle_sliders_vibe import weight_export
 
     tower = torch.nn.Module()
     layer = torch.nn.Module()
@@ -269,7 +285,7 @@ def test_text_fit_flushes_optimizer_metrics_before_each_progress_update(tmp_path
     monkeypatch.setattr(text_model, "check_resources", lambda: None)
     rows = []
     for value in torch.eye(4).split(1):
-        row = ResponseRow(value, value + .25, None, value)
+        row = ResponseRow(value, value + .25, None, value[:, :0])
         rows.append(PreparedResponse(row, host.response(value + .25), host.response(value)))
 
     updates = []
@@ -283,9 +299,18 @@ def test_text_fit_flushes_optimizer_metrics_before_each_progress_update(tmp_path
         updates.append(step)
 
     checkpoints = []
+    snapshots = []
+
+    def capture(step):
+        checkpoints.append(step)
+        snapshots.append(host.response(rows[0].row.neutral).detach().clone())
+
     raw = tmp_path / "trained.safetensors"
     config = text_model.fit(host, rows, raw, steps=8, horizon=8,
-                            progress=progress, check_output=checkpoints.append)
+                            progress=progress, check_output=capture)
+    assert config["export_policy"] == EXPORT_V2
+    assert verify_receipt(raw)["sha256"] == flow.file_digest(raw)
+    assert all(not weight_export.sidecar(path).exists() for path in tmp_path.glob("raw-*.safetensors"))
     assert config["preset"] == "unified_v22"
     assert config["particlegan"] == "0.20.1"
     assert config["formulation"] == text_model.PROFILE == "particle-joint2-r16-v1"
@@ -298,7 +323,7 @@ def test_text_fit_flushes_optimizer_metrics_before_each_progress_update(tmp_path
     assert torch.equal(host.response(rows[0].row.neutral), rows[0].neutral)
     assert host.load_adapter("reload", raw)["geometry"] == config["geometry"]
     with host.mixer.scales({"reload": 1.}):
-        torch.testing.assert_close(host.response(rows[0].row.neutral), trained)
+        torch.testing.assert_close(host.response(rows[0].row.neutral), snapshots[-1])
     assert config["ema_decay"] is None and config["weights"] == "raw"
     with safe_open(raw, framework="pt") as file:
         assert json.loads(flow.canonical(config)) == json.loads(file.metadata()["text_vibe"])
@@ -465,7 +490,7 @@ def test_token_profiles_have_equal_dose_across_the_first_eight_tokens():
 
 
 @pytest.mark.parametrize("model", ["glimmer", "tiny-aya"])
-def test_publish_replayed_calibrated_strength_without_confirmation(monkeypatch, tmp_path, model):
+def test_publish_replayed_calibrated_strength_without_confirmation(monkeypatch, tmp_path, model, v2_proof):
     import json
     from dataclasses import dataclass
     from safetensors import safe_open
@@ -522,8 +547,9 @@ def test_publish_replayed_calibrated_strength_without_confirmation(monkeypatch, 
     monkeypatch.setattr(flow, "TextJudge", lambda *args: judge)
 
     def fit(host, rows, path, *, steps, check_output, **options):
-        meta = dict(updates=steps, weights="raw")
+        meta = dict(updates=steps, weights="raw", export_policy=v2_proof["policy"])
         save_file(dict(a=torch.ones(1)), path, metadata={"text_vibe": json.dumps(meta)})
+        flow.weight_export.bind(path, v2_proof)
         check_output(steps)
         return meta
 
@@ -531,6 +557,12 @@ def test_publish_replayed_calibrated_strength_without_confirmation(monkeypatch, 
     root = tmp_path / "run"
     out, report = flow.train_vibe(Host(), "warmth", root, steps=1, progress=lambda *_: None)
     assert out.is_file()
+    from particle_sliders.export_v2 import verify_receipt
+
+    fitted = verify_receipt(root / "trained.safetensors")
+    assert fitted == flow.read_json(root / "fit-complete.json")["export_v2"]
+    assert fitted["sha256"] != report["export_v2"]["sha256"]
+    assert verify_receipt(out) == dict(fitted, sha256=flow.file_digest(out)) == report["export_v2"]
     assert abs(report["alpha"] - 0.25) <= 1 / 32 and report["schedule"] == "late"
     assert "confirmation" not in report
     assert not (root / "confirmation.json").exists()
@@ -558,7 +590,7 @@ def test_publish_replayed_calibrated_strength_without_confirmation(monkeypatch, 
     ],
 )
 @pytest.mark.parametrize("gain", [1., 0., -.25])
-def test_resumes_completed_fit_from_bound_evidence(monkeypatch, tmp_path, model, interruption, gain):
+def test_resumes_completed_fit_from_bound_evidence(monkeypatch, tmp_path, model, interruption, gain, v2_proof):
     import json
     from dataclasses import dataclass
     from safetensors import safe_open
@@ -599,8 +631,9 @@ def test_resumes_completed_fit_from_bound_evidence(monkeypatch, tmp_path, model,
 
     def fit(host, rows, path, *, steps, **options):
         calls.append(("fit", steps, None))
-        meta = dict(identity=host.identity, updates=steps, weights="raw")
+        meta = dict(identity=host.identity, updates=steps, weights="raw", export_policy=v2_proof["policy"])
         save_file(dict(a=torch.ones(1)), path, metadata={"text_vibe": json.dumps(meta)})
+        flow.weight_export.bind(path, v2_proof)
         return meta
 
     def load_plan(root, *args, **options):

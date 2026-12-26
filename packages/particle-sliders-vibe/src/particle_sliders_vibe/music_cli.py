@@ -5,7 +5,7 @@ import json
 from importlib import import_module
 from pathlib import Path
 
-from . import read_json
+from . import read_json, weight_export
 from .music_judge import JUDGE, WRITER
 from .music_workflow import MusicVibeRun, ref_file
 
@@ -69,7 +69,10 @@ def replay(model, options, outcome_path, out, *, prompt=None, lyrics=None, seed=
     out = Path(out).resolve()
     if out.exists() or out.suffix != ".mp3":
         raise ValueError("Choose a new MP3 output path")
-    host.render(settings, out, ref_file(root, outcome.get("adapter", outcome["raw"])))
+    artifact = ref_file(root, outcome.get("adapter", outcome["raw"]))
+    proof = outcome.get("export_v2")
+    weight_export.verify(artifact, proof, policy=proof["policy"] if proof else None)
+    host.render(settings, out, artifact)
     return out
 
 
