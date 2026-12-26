@@ -173,3 +173,11 @@ def test_budget_needs_all_seeds_and_checks_competing_references():
         st.visible(cal, "silver", [[0, 0]] * 23)
     with pytest.raises(ValueError):
         st.bank(cal, "test")
+
+
+def test_identity_does_not_change_quantization_ties():
+    values = np.array([0.5078431367874146, 0.0, 1.0], dtype=np.float32).reshape(1, 1, 3)
+    base = c.codes(values)
+    assert base[0, 0, 0] == 130
+    np.testing.assert_array_equal(c.codes(c.edit(values, np.zeros((4, 3)))), base)
+    assert c.moments(values, base, np.ones_like(values), np.zeros((4, 3))) == (0, 0)

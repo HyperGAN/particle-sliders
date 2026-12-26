@@ -86,6 +86,8 @@ def collect(source, rows, goals, parts=None):
     for (k, i), row in zip(expected, records, strict=True):
         require(row[:2] == [k, str(i)], "different fit or scene")
         result[k].append([int(x) for x in row[2:]])
+    for effect in palette.PRINTS:
+        require(not np.any(result[f"{effect}-0.0"]), "nonzero displayed identity")
     return panel, result
 
 

@@ -153,7 +153,10 @@ def full_gram(rgb):
 
 def codes(x):
     """Exactly represent the displayed RGB byte values using floating-point integers."""
-    return np.rint(np.clip(x, 0, 1) * 255).astype(np.float64, copy=False)
+    # Match the pipeline's FP32 rounding on both sides. Multiplying FP32
+    # and FP64 values by 255 before unifying them can change ties at OFF.
+    visible = np.clip(np.asarray(x, dtype=np.float32), 0.0, 1.0)
+    return np.rint(visible * 255).astype(np.float64)
 
 
 def dots(a, b):
