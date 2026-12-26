@@ -159,3 +159,43 @@ sampling, a positive lower interval and no loss over five points in any
 of those six cells. Treat no persistence and reversal as separate failure
 tests. A pass is conditional evidence about an assumption of the toy.
 
+
+## Should the next retry go to another scene?
+
+The first confirmation gave adaptive feedback 658/768 versus 656 for
+balanced prompts, with 37 versus 25 unfilled requests. When preferences
+reversed the adaptive rule lost 20 of 256. Try the **location of a retry**
+instead of learning a favorite wording. Keep all 24 original starts.
+Use the exact same per-scene balanced triples for the first three possible
+attempts as before, randomizing the order within each triple. Randomize
+the order of the three remaining options. A policy can only move an
+attempt from one scene to another. Reveal 72 distinct ON cells in total.
+There is no charge reduction for failing a gate.
+
+Vary one or two initial attempts per scene. Retry based on the best
+observed quality-adjusted gain, clear grade, their mixture or the frozen
+selector's score. A scene with no valid option takes priority. Vary the
+extra charge in the priority score for each previous attempt, the retry
+batch size and the per-scene cap (four through six). Break priority ties by
+a seeded permutation. No learned prompt preference. Use the very same
+reviewed selector including the frame bonus. Its peer weight is zero,
+so computing the best observed candidate per scene before the 16-slot
+selection is equivalent for any number of attempts.
+
+Use new development draws from all five conditions in the same order
+as the feedback test. Take 24 requests per cell with seeds from
+640000 + 1000i. Apply coordinate ascent with the same two raw 1× criteria.
+Lock the plan before using 128 new requests per cell from 650000 + 1000i.
+Rerun fixed, balanced and the previous adaptive policy as baselines.
+Include a placebo that shuffles retry priority among eligible scenes
+solely from already revealed outcomes, leaving the final selector intact.
+Retain both raw and calibrated measurements.
+
+The primary comparison is retries versus balanced on **all ten cells**.
+Require at least +5 points at 1×, a positive paired lower bound, no cell
+loss over 5 points and ≥95% clean passes in each cell. Report unfilled
+collections and passing teachers separately. A stricter check also asks
+for a positive lower bound against the randomized retry placebo. Use
+the locked rule unchanged on the SD-Turbo menus regardless of this
+outcome. Keep the original three-per-scene comparison separate.
+
