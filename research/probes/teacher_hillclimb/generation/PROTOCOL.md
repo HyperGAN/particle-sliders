@@ -1212,3 +1212,55 @@ room under the cap. Report these tests separately. Archived flags
 and decisions cover one chosen request. This check cannot estimate
 how often new users would benefit.
 
+
+## Can we keep the training game on a much smaller problem?
+
+The fast solver changes the learning objective. Try a middle ground
+for the two RGB toys, which have a linear adapter and a critic that
+takes inner products. The original game fits are finishing. These
+outcomes are still unopened. Keep all earlier comparisons intact.
+Predefine this separate replication before inspecting the originals.
+
+For each selected pair, write the 4,096 neutral feature rows as
+X and the RGB differences as Y. Use thin QR of X alone, X = QR,
+in double precision. The new neutral rows are R with three zero
+rows appended. The first target rows are QᵀY. In the remaining
+three rows put the triangular factor from QR of Y − Q(QᵀY).
+Preserve the joint matrix of inner products of X and Y, including
+the residual. The neutral depends only on X. Supply the 16 RGB
+vectors as a genuine **packed** response of shape (1, 16, 3), using
+the released continuous_packed domain. Do not reinterpret them as a
+spatial image. Keep the 16 examples, full batch, whitening, initial
+weights, raw gain convention, learning rate, scale, sigma, seeds and
+128 steps of the released game. Use the exact same ordinary inputs
+before compression. No changes to ParticleGAN, its optimizer, noise,
+loss, gradient path or penalties.
+
+This construction preserves deterministic linear dot products for
+each example. Random draws and training can depend on dimension,
+layout and numerical precision. Do not claim identical games or
+trajectories. First check matrix reconstruction, predictions and
+two clean operators on development seeds with no tuning. Require
+a numerically valid packed fit and both clean effects working at
+1× before running a large replay.
+
+Use the same 240 requests in 20 shards, starting with the original
+four arms. Add full agreement, its exact direction ablation and
+both corresponding coarse arms on the same 120 coarse requests.
+Use the same held-out drawings at **full resolution**, scoring and
+wrong-effect checks. On the main combined agreement versus balanced
+contrast, require the 95% interval on the difference in paired changes
+to fall strictly within ±5 percentage points of the full game, at
+least 95% matching outcomes on each of these two individual arms,
+at least 23 clean passes per 24 in each cell and zero wrong-effect
+passes. Count changes with the correct sign separately. Report the
+same diagnostics for breadth and retries plus the ranking and its
+direction term. Treat these as secondary.
+
+Time the original four-arm replays only, using summed user and system
+CPU seconds as above. Charge materializing the high-resolution
+teachers, the reductions, startup and the export. Require at least
+a twofold speedup for practical interest. Never substitute this
+surrogate into the full-cost trials. Avoid extrapolation to
+nonlinear critics, denoising or native Anima training.
+
