@@ -54,7 +54,18 @@ def record(t, w, receipt, method, head):
         and int(receipt["raw_scenes"]) == values[6],
         "display score differs from the saved result",
     )
-    return {"ok": values[3], "n": values[6], "w": preview(w)}
+    mask = None
+    if w is not None:
+        goal = pixels.filters(t.effect)[0]
+        hits = pixels.passing(*pixels.readings(t.test, w, goal))
+        require(hits.shape == (64,) and hits.sum() == values[6], "wrong scene count")
+        # One bit per drawing, in display order. Omit uniform masks.
+        if 0 < values[6] < 64:
+            mask = base64.b64encode(np.packbits(hits).tobytes()).decode("ascii")
+    result = {"ok": values[3], "n": values[6], "w": preview(w)}
+    if mask:
+        result["mask"] = mask
+    return result
 
 
 def measurements(source):

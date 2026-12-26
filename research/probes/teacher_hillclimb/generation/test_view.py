@@ -85,3 +85,29 @@ def test_static_table_is_accessible_and_keeps_denominators():
     assert svg.count(">160/160<") == svg.count(">0/80<") == len(view.BOTH)
     with pytest.raises(ValueError, match="incomplete"):
         view.chart({"tests": groups[1:]})
+
+
+def test_full_precision_scene_mask_uses_display_order():
+    task, head, _, _ = next(stock.panel())
+    goal, other, _ = pixels.filters(task.effect)
+    _, spill = pixels.readings(task.test, other, goal)
+    w = goal + other * (pixels.SPILL_LIMIT / np.median(spill))
+    flags = pixels.passing(*pixels.readings(task.test, w, goal))
+    assert 0 < flags.sum() < 64
+
+    def receipt(weight):
+        return dict(
+            zip(
+                stock.OUTCOMES,
+                ["stock", *map(str, head), *stock.metrics(task, weight)],
+                strict=True,
+            )
+        )
+
+    record = view.record(task, w, receipt(w), "stock", head)
+    packed = base64.b64decode(record["mask"], validate=True)
+    np.testing.assert_array_equal(
+        np.unpackbits(np.frombuffer(packed, dtype=np.uint8)), flags
+    )
+    assert "mask" not in view.record(task, goal, receipt(goal), "stock", head)
+    assert "mask" not in view.record(task, None, receipt(None), "stock", head)

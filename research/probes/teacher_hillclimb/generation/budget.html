@@ -99,6 +99,21 @@ footer strong{color:var(--ink)}footer p+p{margin-top:6px}
  figure h3,figcaption{padding:7px 8px}
  figure h3{font-size:13px}
 }
+details{padding:10px 12px;margin-top:12px;background:white;border:1px solid var(--line);border-radius:8px}
+summary{cursor:pointer;font-size:15px;font-weight:650}
+.sheet{display:grid;grid-template-columns:minmax(138px,auto) repeat(16,minmax(0,1fr));gap:5px;align-items:center;margin-top:9px}
+.sheet strong{font-weight:600;font-size:14px}
+.sheet strong span{display:block;font-weight:500;font-size:13px;color:var(--sub)}
+.sheet button{background:var(--paper);font-size:13px;line-height:1.25;min-height:42px;text-align:center;border:1px solid transparent;padding:1px;font-weight:550}
+.sheet button[aria-current=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.sheet i{border-radius:3px;display:inline-block;width:47%;margin:1%;font-style:normal;font-size:12px;line-height:1.45;font-weight:700;background:#e2e5e7;color:#384446}
+.sheet .hit{background:#c6ebdc;color:#094f42}.sheet .fail{background:#fee1d3;color:#882700}
+.sheet .below{color:var(--danger)}
+@media(max-width:850px){
+  .sheet{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+  .sheet strong{grid-column:1/-1}.sheet strong span{display:inline;margin-left:8px}
+}
+@media(max-width:400px){.sheet strong span{display:block;margin-left:0}.sheet i{font-size:10px}}
 </style>
 <main>
 <header>
@@ -162,6 +177,12 @@ footer strong{color:var(--ink)}footer p+p{margin-top:6px}
 <figure><h3 id="nameB"></h3><canvas width="64" height="64" id="b"></canvas><figcaption id="noteB"></figcaption></figure>
 </div>
 <p class="small" id="tip"></p>
+<details id="coverage">
+<summary>See all 64 test scenes at 1×</summary>
+<p class="small">Choose a scene to inspect it above. Each tile shows the base on the left and selected plan on the right. The verdicts stay at 1× when the dial moves.</p>
+<p class="small" id="mapNote"></p>
+<div id="tiles"></div>
+</details>
 </section>
 <footer>
 <div><strong>What counts as a pass?</strong>
@@ -282,6 +303,50 @@ function readings(x,w,a){
   const strength=dot/unit,spill=Math.sqrt(Math.max(0,size/unit-strength**2));
   return "Dose "+(strength*100).toFixed(1)+"% · Spill "+(spill*100).toFixed(1)+"%";
 }
+function flags(fit){
+  if(!fit.w)return Array(64).fill(null);
+  if(!fit.mask)return Array(64).fill(fit.n===64);
+  const raw=atob(fit.mask);
+  return Array.from({length:64},(_,i)=>Boolean(raw.charCodeAt(i>>3)&(128>>(i%8))));
+}
+let mapKey="";
+function showScenes(t,learner,scene){
+  const key=[t.seed,learner,$("reader").value,base,trial].join("-");
+  if(mapKey!==key){
+    mapKey=key;
+    const sets=[base,trial].map(k=>flags(get(t,k)[learner]));
+    const count=(j,start)=>sets[j][start]===null?"No fit":sets[j].slice(start,start+16).filter(Boolean).length+"/16";
+    const verdict=v=>v===null?"no fit":v?"pass":"miss";
+    show("mapNote","✓ Pass · × Miss · – No fit. Each group needs at least 8/16. "+(learner==="stock"?"Showing the released game.":"Showing the fast estimate."));
+    $("tiles").replaceChildren();
+    for(let start=0;start<64;start+=16){
+      const row=document.createElement("div"),head=document.createElement("strong"),totals=document.createElement("span");
+      row.className="sheet";
+      head.textContent="Group "+(1+start/16);
+      totals.textContent="Base "+count(0,start)+" · Pick "+count(1,start);
+      if(sets.some(xs=>xs.slice(start,start+16).filter(Boolean).length<8))totals.className="below";
+      head.append(totals);row.append(head);
+      for(let i=start;i<start+16;i++){
+        const b=document.createElement("button");
+        b.title="Scene "+(i+1)+". Base "+verdict(sets[0][i])+", selected "+verdict(sets[1][i])+".";
+        b.setAttribute("aria-label",b.title);
+        b.append(String(i+1),document.createElement("br"));
+        for(const set of sets){
+          const v=set[i],icon=document.createElement("i");
+          icon.className=v===null?"none":v?"hit":"fail";
+          icon.textContent=v===null?"–":v?"✓":"×";b.append(icon);
+        }
+        b.onclick=()=>{
+          $("scene").value=i;render();
+          document.querySelector(".cards").scrollIntoView({block:"nearest"});
+        };
+        row.append(b);
+      }
+      $("tiles").append(row);
+    }
+  }
+  $("tiles").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-current",String(scene===i)));
+}
 function render(){
   const t=bySeed[$("request").value],scene=Number($("scene").value);
   const learner=$("learner").value,strength=$("strength").value/100;
@@ -301,6 +366,7 @@ function render(){
     if(w){paint(canvas,x,w,strength,error);note.append(readings(x,w,strength))}
     else note.append("Too few eligible scenes");
   }
+  showScenes(t,learner,scene);
   show("tip",error?"The two fitted panels show absolute error from the full target at 4×. Black indicates a match.":"Dose measures the intended change in this scene. Spill measures unwanted change relative to the full target.");
 }
 options("scene",Array.from({length:64},(_,i)=>[i,"Scene "+(i+1)]),0);
