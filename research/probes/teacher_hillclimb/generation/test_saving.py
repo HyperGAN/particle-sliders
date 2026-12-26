@@ -229,3 +229,34 @@ def test_flex_only_uses_firsts():
         True,
         True,
     ]
+
+
+def test_targeted_only_confirmation_uses_the_locked_second_search():
+    import csv
+
+    from ..archive import read
+    from . import flex, trim
+
+    with (s.DATA / "flex-test.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    summary = flex.summarize(rows)
+    assert summary == read(s.DATA / "flex-test.json")
+    assert summary["targeted"]["advance"] and not summary["coarse"]["gate"]
+    with pytest.raises(ValueError):
+        flex.summarize([*rows[:-1], dict(rows[-1], cost=63)])
+    for idx in range(0, len(rows), saving.N * 10):
+        row = rows[idx]
+        task = s.draw(row["effect"], row["condition"], int(row["seed"]), 48)
+        for j, reader in enumerate(saving.READERS):
+            actual = flex.trial(
+                task,
+                reader,
+                study.locked()[1],
+                agreement.ranks()[1],
+                trim.locked(),
+                flex.locked(),
+            )
+            assert [list(map(str, item)) for item in actual] == [
+                [r[k] for k in saving.COLUMNS[4:]]
+                for r in rows[idx + 5 * j : idx + 5 * j + 5]
+            ]
