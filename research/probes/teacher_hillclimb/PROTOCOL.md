@@ -111,3 +111,46 @@ that number to quality-weighted gain. Use the same rules in Anima. Intervals
 are the 2.5th and 97.5th percentiles of paired resamples of whole requests
 within each family, with equal family weights. Scores describe this simulator
 and its mix of cases only.
+
+## Follow-up after fixed-pool confirmation
+
+The first comparison found no wins in the misleading family and poor
+transfer to the five archived pools. The archives offer little choice at
+the original floor. Test whether we can spend the next render better.
+This follow-up keeps every published first-stage result. It is a new
+hypothesis with new random requests. The Anima replay is now exploratory.
+
+**Active collection.** Match a 96-render limit, charging one for a fresh
+neutral and one per attempted positive. Allocate to more scenes or more
+treatments within a scene. Both arms have the same 64 authored contexts
+available. Neither sees future readings. Preserve the validity gates and
+16 different teachers. Compare against all three treatments on 24 scenes,
+using the same frozen selector from the first search in both arms. Test the
+existing-score and extra-review settings separately. Only the latter can
+consult the ordinal check. Keep the primary measure, calibration, fast
+learner and per-family weights. An incomplete selection is a failed request.
+
+Start from three attempts with no early stop. Climb one coordinate at a time
+over the maximum attempts (1, 2, 3), the quality-weighted gain at which to
+stop trying the current scene (0, .20, .35, .50, .65, .80 or never), whether
+to stop only after a targeted gain of at least .5 or 1 where available,
+and whether to cycle through the supplied framing groups. Keep the first
+search's tie rule. Randomize treatment order within each scene to avoid a
+planted advantage from knowing which paraphrase is strongest. Use a fresh
+64 requests per original development family (seeds 200000 + 1000i through
++63). Commit the chosen plans before testing all six families on 256 fresh
+requests each (300000 + 1000i through +255). Compare paired working rates.
+As in the original screen require a gain of at least 5 points, a positive
+lower bound and no family loss over 5 points versus the matched fixed plan.
+
+**Saved-image replay.** For each observed Anima pool allow 75% of its
+recorded neutral plus positive renders, rounded down. Unknown, never
+rendered images cannot be filled in. Use the broader same-integrity gate
+for all arms and compare independent clear pairs in 16 slots. Count
+unfilled slots as misses and report whether the full cache was collected.
+Anima rejects some neutrals before attempting any treatments. Charge one
+for those starts, preserving their positions. As a separate conservative
+test, keep the original scene order and compare a within-scene early stop
+to trying all three at the complete original budget. The latter answers
+whether there were redundant renders. No claim of wall-time savings,
+unseen images, new wording or training results follows from this replay.
