@@ -61,6 +61,7 @@ class Request:
     family: str
     pool: Pool
     review: np.ndarray
+    clear: np.ndarray
     sequential: list
     x: np.ndarray
     responses: np.ndarray
@@ -175,6 +176,7 @@ def make(family, seed, *, full_stream=False):
         family.name,
         pool,
         review[take],
+        ((off_grade < 2) & (on_grade == 2))[take],
         admitted,
         train.x[take],
         response[take],

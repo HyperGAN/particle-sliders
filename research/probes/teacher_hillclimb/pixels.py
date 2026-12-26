@@ -181,7 +181,7 @@ def render(gray, features, weight, alpha):
     return neutral + alpha * (features @ weight)
 
 
-def experiment(effect, seed, plans, *, show=None):
+def experiment(effect, seed, plans, *, show=None, compare=None):
     rng = np.random.default_rng(seed)
 
     examples = {}
@@ -216,8 +216,11 @@ def experiment(effect, seed, plans, *, show=None):
         if show is not None:
             show[name] = render(gray, x, w, result[name][2])
 
-    ids, _ = sequential(np.where(p.valid, p.case, -np.inf)[:24])
+    ids, spent = sequential(np.where(p.valid, p.case, -np.inf)[:24])
     train("sequential", ids)
+    if compare is not None:
+        for name, chosen in compare(p, ids, spent, checks).items():
+            train(name, chosen)
     for name, rule, active in plans:
         for variant, plan in (("fixed", DEFAULT), ("active", active)):
             ids, _ = collect(

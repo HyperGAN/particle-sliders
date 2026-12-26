@@ -8,19 +8,38 @@ from .policy import COUNT
 from .study import dump
 
 
-def repair(rows, grades):
-    """Input consists of one already gated pool. Use only one visual reading."""
+def protect(candidates, original):
+    """Use (id, scene, clear, score) rows in input order. Preserve retained slots."""
+    if len(original) < COUNT:
+        return list(original)
+    incumbent = set(original)
     rank = sorted(
-        rows,
-        key=lambda r: (transfer.clear(grades, transfer.key(r)), r["kept"], r["boss"]),
-        reverse=True,
+        candidates, key=lambda r: (r[2], r[0] in incumbent, r[3]), reverse=True
     )
     kept = {}
-    for r in rank:
-        kept.setdefault(r["scene"], transfer.key(r))
+    for item, scene, _, _ in rank:
+        kept.setdefault(scene, item)
         if len(kept) == COUNT:
             break
-    return set(kept.values())
+    archive.require(len(kept) == COUNT, "incomplete pool")
+    revised = set(kept.values())
+    new = iter(k for k in kept.values() if k not in incumbent)
+    return [k if k in revised else next(new) for k in original]
+
+
+def repair(rows, grades):
+    """Input consists of one already gated pool. Use only one visual reading."""
+    original = [transfer.key(r) for r in rows if r["kept"]]
+    candidates = [
+        (
+            transfer.key(r),
+            r["scene"],
+            transfer.clear(grades, transfer.key(r)),
+            r["boss"],
+        )
+        for r in rows
+    ]
+    return set(protect(candidates, original))
 
 
 def inspect():
