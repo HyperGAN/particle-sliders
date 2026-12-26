@@ -254,3 +254,35 @@ calibrated spill. Require all previously saved trial fields to reproduce
 exactly. This adds a diagnostic and cannot change the chosen rule. Show
 the first held-out image in the first replacement trial of each pixel
 effect (510000 and 511000), whether any fit succeeded or failed.
+
+### Can the released trainer learn both complete RGB effects?
+
+The first two toys separate the released vector game from image learning.
+Bridge them with a separate full-image experiment. Give the pinned stock
+game 16 true RGB response fields of shape 1 × 3 × 64 × 64, one per pair.
+The adapter and critic each learn a 13-tap RGB filter from neutral pixels.
+Decorrelate input features using only the 16 neutral maps and invert the
+basis at export. Use the ordinary image penalty, a response scale of 16
+and a full batch. No change to the upstream game. Check exports on held-out
+shapes using the same pixel measure, including the nominal strength.
+
+Pilot clean checks on seeds 901–903 exposed excess spill on cyanotype at
+96 steps and rate 0.0125. Use **only clean teachers** to size the learner.
+Try 96 steps at 0.0125, 128 at 0.00625 and 192 at 0.005 with a critic rate
+three times the generator rate. Fixed sigma 0.05. Try the input basis
+as is and after one fixed orthogonal rotation (seed 42) shared across
+requests, scenes and effects. Develop on three seeds per effect (811–813).
+Pick the cheapest setting with six clean successes, breaking ties by lowest
+mean squared full-dose error on the panel. A fitted effect scored as the
+other must fail. Publish every attempt. If none works, document that before
+any other approach. Freeze the setting before the test. No policy refitting.
+
+On 24 new requests per effect (520000–520023 and 521000–521023), use
+the preceding paid-prefix design. Train clean, sequential, conservative
+replacement and full reviewed selection. Compare replacement to sequential
+as the main contrast. Keep unfilled requests as failures and preserve all
+other controls. Cross-check these precise draws with the cheap learner.
+Show the first held-out test scene on each first seed, including the learned
+clean adapter. Require ≥23/24 working clean fits for each effect, zero
+wrong-effect passes, a paired gain of ≥5 points with a positive lower bound
+and no family loss above five points. These screens only qualify a toy.
