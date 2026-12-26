@@ -7,7 +7,7 @@ from torch import nn
 
 from .pixels import SIDE
 from .policy import COUNT
-from .stock import D_LR_MULT, LR, STEPS, _Pair, _projection
+from .stock import D_LR_MULT, LR, STEPS, _Pair, _projection, require_release
 
 SCALE = 16.0
 SIGMA = 0.05
@@ -62,11 +62,7 @@ def fit(
         raise ValueError("Need 16 complete matched color fields")
     if not (np.isfinite(features).all() and np.isfinite(changes).all()):
         raise ValueError("Nonfinite field")
-    if release not in ("0.20.0", "0.20.1") or (
-        engine.PG_VERSION,
-        engine.DEFAULT_PRESET,
-    ) != (release, "unified_v22"):
-        raise RuntimeError(f"This study requires ParticleGAN {release} and Unified v22")
+    require_release(release)
     # Decorrelate using the selected neutrals alone. No targets enter this
     # invertible change of features. Leave the RGB field intact.
     gram = (features.transpose(0, 2, 1) @ features).mean(0)

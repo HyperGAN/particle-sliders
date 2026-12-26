@@ -66,3 +66,33 @@ def test_updated_fit_can_fail_the_controls_while_the_gains_match(price):
     report = score()
     assert report["vs_original"]["within_five_points"]
     assert not report["passes_gain"] and not report["passes_cost"]
+
+
+@pytest.mark.parametrize("price", [True, False])
+def test_terminal_version_option_separates_the_two_panels(monkeypatch, price):
+    from . import __main__ as quick
+
+    expected = list(release.consensus_game.tasks() if price else stock.tasks())
+    keys = [next(stock.tasks()), next(release.consensus_game.tasks())]
+
+    def stored(source, shards, tag):
+        assert tag == "release" and not shards
+        return [None]
+
+    def trials(saved, panel):
+        assert saved == [None]
+        for key in keys:
+            yield None, [*key, "agreement"], {}
+
+    def compare(data, tasks, plans):
+        assert list(tasks) == expected
+        assert [tuple(row[1][:3]) for row in data] == expected[:1]
+        assert "scores" not in plans and "agreement" in plans
+        assert ("middle" in plans) == price
+        return None, None
+
+    monkeypatch.setattr(stock, "read_exports", stored)
+    monkeypatch.setattr(stock, "fitted", trials)
+    monkeypatch.setattr(quick, "compare", compare)
+    monkeypatch.setattr(quick, "show", lambda *args: None)
+    quick.run(price, release.VERSION)

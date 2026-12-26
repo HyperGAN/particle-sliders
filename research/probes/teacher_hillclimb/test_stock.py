@@ -1,13 +1,30 @@
 """Check that the fixed stock game can learn clean effects at the published strength."""
 
+from functools import partial
+
 import numpy as np
 import pytest
 import torch
 
-from research.probes.teacher_hillclimb.stock import fit
+from . import stock
 
 pytestmark = pytest.mark.research
 SEEDS = (201, 202, 203, 204, 205)
+# Exercise the installed supported release without altering the experiment defaults.
+RELEASE = stock.engine.PG_VERSION
+fit = partial(stock.fit, release=RELEASE)
+
+
+def test_wrong_stack_is_never_accepted():
+    (x, y), _ = _panel(201)
+    other = "0.20.1" if RELEASE == "0.20.0" else "0.20.0"
+    with pytest.raises(RuntimeError, match="requires ParticleGAN"):
+        stock.fit(x, y, seed=201, release=other)
+    with pytest.raises(RuntimeError, match="requires ParticleGAN"):
+        stock.require_release("unsupported")
+    if RELEASE != "0.20.0":
+        with pytest.raises(RuntimeError, match="requires ParticleGAN 0.20.0"):
+            stock.fit(x, y, seed=201)
 
 
 def _panel(seed):
@@ -79,7 +96,7 @@ def test_field_game_consumes_full_rgb_geometry():
     assert t.shape == (16, 3, 64, 64)
     np.testing.assert_array_equal(t.permute(0, 2, 3, 1).reshape(16, 4096, 3).numpy(), y)
     before = torch.random.get_rng_state()
-    w = field.fit(x, y, seed=933, steps=3)
+    w = field.fit(x, y, seed=933, steps=3, release=RELEASE)
     assert torch.equal(before, torch.random.get_rng_state())
     assert w.shape == (13, 3) and np.isfinite(w).all() and np.any(w)
     with pytest.raises(ValueError, match="complete"):
@@ -95,6 +112,8 @@ def test_four_affine_color_inputs_are_opt_in():
     target = x @ rng.normal(0, 0.04, (4, 3))
     with pytest.raises(ValueError, match="complete"):
         field.fit(x, target, seed=70)
-    w = field.fit(x, target, seed=70, steps=3, width=4)
+    w = field.fit(x, target, seed=70, steps=3, width=4, release=RELEASE)
     assert w.shape == (4, 3) and np.isfinite(w).all() and np.any(w)
-    np.testing.assert_array_equal(w, field.fit(x, target, seed=70, steps=3, width=4))
+    np.testing.assert_array_equal(
+        w, field.fit(x, target, seed=70, steps=3, width=4, release=RELEASE)
+    )

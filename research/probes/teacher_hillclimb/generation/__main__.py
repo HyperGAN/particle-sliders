@@ -7,7 +7,7 @@ import numpy as np
 
 from .. import pixels
 from ..archive import require
-from . import consensus_game, forecast, middle_game, stock
+from . import consensus_game, forecast, middle_game, release, stock
 from .simulate import DATA, works
 
 
@@ -63,31 +63,48 @@ def show(scores, change, plans):
     )
 
 
-def run(prices):
+def run(prices, version="0.20.0"):
     def trial(tag, panel):
         return stock.fitted(stock.read_exports(DATA, False, tag), panel)
 
     if prices:
-        data = trial(consensus_game.TRIALS, consensus_game.panel())
-        extra = trial(middle_game.TRIALS, middle_game.panel())
         plans = {
             "agreement": "Full, direct",
+            "balanced": "24 x 3, original",
+            "minimum": "Minimum, direct",
             "common": "Minimum, median",
             "full_common": "Full, median",
             "middle": "Ten retries, median",
         }
-        tasks = consensus_game.tasks()
+        tasks = list(consensus_game.tasks())
     else:
-        data = trial("game", stock.panel())
-        extra = trial("ranking", stock.panel(supplement=True))
         plans = {
             "balanced": "24 x 3, original",
             "breadth": "32 x 2, original",
             "scores": "32 x 2, new scores",
             "agreement": "32 x 2, new rank",
         }
-        tasks = stock.tasks()
-    show(*compare(chain(data, extra), tasks, plans), plans)
+        tasks = list(stock.tasks())
+
+    if version == release.VERSION:
+        # The patch replication covers both panels but omits the scores-only arm.
+        plans.pop("scores", None)
+        keys = set(tasks)
+        data = (
+            row
+            for row in trial(release.TAG, release.panel())
+            if tuple(row[1][:3]) in keys
+        )
+    elif prices:
+        data = chain(
+            trial(consensus_game.TRIALS, consensus_game.panel()),
+            trial(middle_game.TRIALS, middle_game.panel()),
+        )
+    else:
+        data = chain(
+            trial("game", stock.panel()), trial("ranking", stock.panel(supplement=True))
+        )
+    show(*compare(data, tasks, plans), plans)
 
 
 if __name__ == "__main__":
@@ -97,9 +114,15 @@ if __name__ == "__main__":
         action="store_true",
         help="Use the fresh 160 requests instead of the 240-request ranking test.",
     )
+    parser.add_argument(
+        "--release",
+        choices=("0.20.0", release.VERSION),
+        default="0.20.0",
+        help="ParticleGAN version used for the stored game fits.",
+    )
     args = parser.parse_args()
     print(
-        "Refitting fast models and rescoring saved game filters on drawings...",
+        f"Refitting fast models and rescoring saved ParticleGAN {args.release} filters on drawings...",
         flush=True,
     )
-    run(args.prices)
+    run(args.prices, args.release)

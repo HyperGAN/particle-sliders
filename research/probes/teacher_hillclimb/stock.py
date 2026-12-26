@@ -54,7 +54,16 @@ class _Critic(nn.Module):
         return (self.projection(condition) * response).sum(dim=1)
 
 
-def fit(x, y, *, seed, steps=STEPS):
+def require_release(release):
+    """The historical experiments remain explicitly pinned to their original release."""
+    if release not in ("0.20.0", "0.20.1") or (
+        engine.PG_VERSION,
+        engine.DEFAULT_PRESET,
+    ) != (release, "unified_v22"):
+        raise RuntimeError(f"This study requires ParticleGAN {release} and Unified v22")
+
+
+def fit(x, y, *, seed, steps=STEPS, release="0.20.0"):
     """Return raw W from N selected [features, residual] pairs for x_eval @ W.
 
     Use one full batch for both phases of every update. The engine verifies
@@ -62,8 +71,7 @@ def fit(x, y, *, seed, steps=STEPS):
     Run multiple fits in one CPU process to amortize the PyTorch import.
     Keep OMP_NUM_THREADS, MKL_NUM_THREADS and OPENBLAS_NUM_THREADS at one.
     """
-    if (engine.PG_VERSION, engine.DEFAULT_PRESET) != ("0.20.0", "unified_v22"):
-        raise RuntimeError("This probe requires ParticleGAN 0.20.0 and Unified v22")
+    require_release(release)
     x, y = (
         torch.tensor(np.ascontiguousarray(a), dtype=torch.float32, device="cpu")
         for a in (x, y)
