@@ -2294,3 +2294,44 @@ expected paired cost to be at most 75% of all requests and strictly
 below uniform. Record the observed cost separately. Repeat the
 [earlier scope limits](#can-we-tell-when-a-partial-audit-is-precise-enough).
 No subgroup, safety, or promotion decision can be made this way.
+
+## Do the same edits work on unfamiliar shapes?
+
+A drawing comparison could depend on the chosen limit for
+unwanted change or the small set of shapes. Before opening the
+0.20.1 results, keep all 400 matched requests and 320 new
+ones, including every short collection. Take the frozen game
+filters and the corresponding ridge fits, without calibration.
+Check the same request outcomes at three limits on unwanted
+change (10, 15 and 20 percent), holding the dose and coverage
+requirements fixed. Only 15 percent counts for the original
+decision. Report the others as a sensitivity check.
+
+**Change the input, hold the operator fixed.** In addition to the
+original drawing bank for each request, take every neutral from
+each of the two photographic test banks. The first 64 already
+served as test scenes for the print experiment. The next 64 have
+yet to be generated. Keep the original four groups of 16 in each.
+Average each displayed image into 64 × 64 pixels, then take luma
+using the same weights as the print study. Apply the same 13
+neighborhood features, including wraparound at the edge, the same
+two desired changes and the same filters fitted only on drawings.
+Score in unrounded RGB change space, as on drawings. A scene with
+no target energy (sum of squares ≤ 1e−12) always fails. Keep the
+per-image feature products for replay. Verify the resulting
+decisions independently against pixel changes on the private images.
+
+Compare 32 × 2 with agreement against the original 24 × 3 on
+the 240 and separately on the 160. On the 320 compare upper
+quartile against median with ten retries. Also show the full
+direct and full median results. The **second photographic bank**
+is the test. For each contrast require the original gain test
+at the 15% limit on both drawings and this second bank to
+support transfer. Require at least 95% clean passes within each
+of the ten cells and no wrong-effect passes at 1×. Give the
+original paired intervals conditional on these images. The
+two banks and three limits reuse the same fits. Never pool their
+denominators. This checks dependence on image geometry. The
+goals are still the two drawing operators, distinct from the
+photographic print references. We do not ask a generator to
+produce the desired ON image in this check.
