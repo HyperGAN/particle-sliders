@@ -834,3 +834,81 @@ that screen only supports further testing. The reference shares the
 format and potential biases of that selector, so also check against
 the original B and C individual-image definition and report changes in
 majority preservation. Do not infer that a trained Anima slider works.
+
+## What if the fixed plan would fail to collect 16 scenes?
+
+We know the available archive masks and the earlier partial-budget
+results. At the first 32 accepted starts, 32 × 2 fills only 823 of 2,560
+archive orderings even before the paired evaluation. Use this fact to
+design a separate fallback. Keep all earlier comparisons unchanged.
+No search on the new reference votes, print confirmations or game fits.
+
+**Protect complete requests.** This applies only when there is a
+fixed count of attempts per accepted scene, known hard validity per
+paid option, a selector that keeps one option per scene until full,
+and a missing fit is a failure. Require stable render identities
+(scene, action and noise independent of evaluation order). In the
+baseline schedule, after the first valid choice for a scene, mark any
+remaining tries on that scene as reserved, without rendering them.
+Charge their places to the baseline budget. Continue until the end of
+the original schedule. There are now exactly as many scenes with an
+eligible teacher as the entire fixed plan would have found.
+
+- With at least 16 eligible scenes, render every reservation and run
+  exactly the original selection in its original order. Verify identical
+  purchases and ordered teacher IDs. Use the same fit and training seed.
+- With fewer than 16, spend reservations on the complementary schedule
+  in scene order until 16 are available, or the budget or additional
+  opportunities run out. For 24 × 3, try up to two edits per new scene
+  on the last eight starts, charging for OFF too. Skip its second try
+  if the first passes. Only buy a new OFF if at least two renders remain.
+  For 32 × 2, try the third edit on unsuccessful scenes in the first 24.
+  Use the same shuffled order for the first three actions in both
+  schedules. Spend any leftover reservations in their original order.
+  Keep the same selector as the corresponding baseline, including its
+  treatment tie order. Report rescued caches, successful fits and
+  failures, separately. The fallback cannot improve an already complete
+  collection. No promise about the quality of a partial cache or an
+  application that trains on fewer than 16 teachers.
+
+**Archive.** Keep the 512 permutations. On the recorded 75% budget
+with three tries per admitted start, extend the stream up to its
+recorded end when needed. Use the reviewed A rank on both sides as
+in [the allocation replay](replay.py). The last partially funded
+scene can also use its next try if unsuccessful. Charge each rejected
+OFF. With two tries, use the first 32 accepted starts and their actual
+costs as above. Compare the agreement rule with its fallback, using
+the third alternative only on failed scenes among the first 24
+accepted starts. Lock the selections before opening the three paired
+evaluation ballots. Count complete collections and majority-useful
+teachers in complete collections, crediting zero to incomplete
+requests. Also show useful pairs without this condition for clarity.
+These are descriptive comparisons on previously studied menus.
+
+**Independent synthetic test.** Test both pairs of plans on a new
+panel of 256 draws of each pixel effect for the prior scarce condition
+and a strong mask. Use seeds 790000 + 1000i + j with conditions in
+that order and effects in their usual order inside each. For the strong
+mask use the same scarce draw, then intersect each scene's validity for
+the first three scheduled edits with a fresh uniformly permuted archived
+validity triple, sampled with replacement from the 234 triples using
+NumPy seed [seed, 790]. Keep direction, edges, scores, sham effects
+and calibration targets as drawn. Pay 96 per request. Report each cell,
+raw successes as primary, mean fill, rescues and unexpected changes.
+No optimization or comparisons of held-out results to pick the fallback.
+Apply both fallback rules also to the 240 earlier game requests with
+the same test panels and seeds, reusing every complete baseline fit.
+Only newly filled requests need new fits. Show how many of those pass
+the original test at 1×. Report the same clean and wrong-effect checks.
+
+**Real generator.** Apply both fallback schedules in a separate
+diagnostic on the previously reserved prints and ink menus. Use only
+the same paid cells plus the stated substitutions from the other plan.
+Keep the original primary comparisons. Inspect any new print pairs
+together with the same union of choices. If new complete caches
+appear, train and evaluate them with the same direct and palette
+targets and the same three seeds. Preserve every complete baseline fit.
+As before, the ink check is on teachers and uses the separate selection
+reader. Treat savings in stored work from reusing identical fits as
+distinct from the per-request render budgets.
+
