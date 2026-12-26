@@ -57,7 +57,13 @@ def drawing(split, frame, index):
     )
     gray[(r < 0.82) & (r > 0.76)] = 0.45
     gray[radius < size * 0.12] = 0.95
+    return gray.reshape(-1, 1), features(gray)
 
+
+def features(gray):
+    """The 13 taps of the drawing study on a neutral 64 by 64 luma image."""
+    if gray.shape != (SIDE, SIDE) or not np.isfinite(gray).all():
+        raise ValueError("Expected a finite grayscale field")
     mask = gray > 0.5
     boundary = mask & ~np.logical_and.reduce(
         [np.roll(mask, i, axis=j) for i in (-1, 1) for j in (0, 1)]
@@ -72,7 +78,7 @@ def drawing(split, frame, index):
     taps[7][overlap] *= 0.5
     taps[9][overlap] *= 0.5
     taps += [np.roll(mask, -6, axis=1) * (~mask) * (1 - gray), (1 - mask) * gray]
-    return gray.reshape(-1, 1), np.stack(taps, axis=-1).reshape(SIDE * SIDE, -1)
+    return np.stack(taps, axis=-1).reshape(SIDE * SIDE, -1)
 
 
 def filters(effect):
