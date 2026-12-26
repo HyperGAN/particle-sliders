@@ -472,3 +472,49 @@ in the same table, as well as the fast learner's paired estimate on
 exactly the same selections. This adds no trials or tuning. Retain the
 two pre-specified primary comparisons and their own screens.
 
+
+
+## Two additional checks before opening the confirmation images
+
+**Name the process or describe what it looks like?** In the development
+pilot, asking for a cyanotype sometimes just produced a blue border or
+a green picture. For a separate diagnostic, try only the two explicit
+visual descriptions (actions 2 and 5) at every one of the same 32 starts.
+Reuse the already scheduled cells. This takes 33 and 36 additional
+384 px renders on the two extensions, respectively. No further tuning or
+new wording. Compare against the balanced two-attempt schedule with
+the original rank, then with the agreement rank on both sides. Each
+method still pays for 32 neutrals and 64 positives. Report the number
+of useful pairs and the gains and losses in each style. Keep these
+secondary comparisons distinct from both primary comparisons.
+
+**An effect that requires more than color.** Use the reserved ink drawing
+request on both existing panels. Check breadth alone, keeping one
+selector throughout. Use the same 24 × 3 balanced and 32 × 2 schedules
+with seeds 710003 and 711003. The 48 wide attempts at the first 24
+starts are a subset of the 72 balanced attempts. Spend 16 more on the
+last eight for a total of 88 unique positives per panel. Both policies
+pay 96 units including their own share of neutrals. The generator,
+noise and resolution stay fixed.
+
+- Ink means a drawing constructed from black or very dark pen strokes,
+  clear outlines and optionally hatching on light paper over the scene.
+  A monochrome photo, washed-out colors or a frame around a photo
+  are insufficient. Use the same paired grades and preservation rubric
+  as the other print styles.
+- A separate blinded AI session supplies the selection grades for all
+  distinct paid pairs. Require a readable OFF below clear, a readable
+  ON stronger than OFF, a matched shot and an intact positive. Take a
+  clear ON first, then a larger grade increase. Break ties by the
+  authored scene number then action number, both increasing. Keep one
+  per scene until 16 slots fill. Save these choices before opening the
+  evaluation grades.
+- Three other blinded sessions separately rate all 176 pairs. Use the
+  same majority of complete votes. Count useful choices out of 16 and
+  **all distinct paid scenes** with at least one useful option. Report
+  each panel and the total. More useful choices in both panels supports
+  breadth for this one additional request. A tie or reversal does not.
+  Also count opportunities on the shared scenes and on the extension
+  separately. This cannot validate a slider or a population of requests.
+  No color heuristic, loss, training or tuning on this fourth request.
+
