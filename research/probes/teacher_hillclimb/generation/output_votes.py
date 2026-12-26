@@ -10,7 +10,7 @@ import numpy as np
 
 from .. import archive, study
 from ..archive import require
-from . import color, decoder, palette, prints, render, simulate, votes
+from . import color, decoder, readout, render, simulate, votes
 
 SCENES = render.FOLDS["test"][:8]
 HEAD = (
@@ -25,15 +25,15 @@ HEAD = (
 )
 
 
-def trials(source):
+def trials(source, design=readout.ORIGINAL):
     """Retain fixed first-seed trials, including the ones without a completed fit."""
-    table = decoder.table(source)
+    table = design.table(source)
     for i, (case, learner, seed, w) in enumerate(table):
         if learner != "stock" or seed % 10 != 0:
             continue
         if case.inspect:
             yield i, case, w
-    for j, (b, e) in enumerate(votes.CELLS):
+    for j, (b, e) in enumerate(design.cells):
         yield (
             len(table) + j,
             decoder.Case(b, e, "identity", "zero", ()),
@@ -53,18 +53,18 @@ def display(cache, scene, w):
     )
 
 
-def prepare(out, source, cache):
+def prepare(out, source, cache, design=readout.ORIGINAL):
     require(
-        render.verify_cache(cache, render.requests("test", ("off",)))
-        == archive.read(source / "color-test.json")["source"],
+        render.verify_cache(cache, render.requests(design.fold, ("off",)))
+        == archive.read(source / f"{design.name}-test.json")["source"],
         "different evaluation images",
     )
     lookup = {}
-    with (out / "color-inspect.csv").open("w", newline="") as file:
+    with (out / f"{design.name}-inspect.csv").open("w", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(HEAD)
-        for j, case, w in trials(source):
-            for i in SCENES:
+        for j, case, w in trials(source, design):
+            for i in design.scenes:
                 target = digest = ""
                 if w is not None:
                     digest = identity(*display(cache, i, w))
@@ -82,38 +82,43 @@ def prepare(out, source, cache):
                     ]
                 )
 
-    study.dump(out / "color-inspect.json", inspection(source, out))
+    study.dump(out / f"{design.name}-inspect.json", inspection(source, out, design))
 
 
-def inspection(source, out):
+def inspection(source, out, design=readout.ORIGINAL):
     """Bind all trial numbers, including missing and deduplicated displays."""
     return {
-        "parameters": archive.digest((source / "color-parameters.csv").read_bytes()),
-        "inputs": archive.digest((source / "color-test.json").read_bytes()),
-        "mapping": archive.digest((out / "color-inspect.csv").read_bytes()),
+        "parameters": archive.digest(
+            (source / f"{design.name}-parameters.csv").read_bytes()
+        ),
+        "inputs": archive.digest((source / f"{design.name}-test.json").read_bytes()),
+        "mapping": archive.digest((out / f"{design.name}-inspect.csv").read_bytes()),
     }
 
 
-def receipt(source, out):
+def receipt(source, out, design=readout.ORIGINAL):
     return {
-        "inspection": archive.digest((source / "color-inspect.json").read_bytes()),
-        "votes": archive.digest((out / "color-votes.csv").read_bytes()),
+        "inspection": archive.digest(
+            (source / f"{design.name}-inspect.json").read_bytes()
+        ),
+        "votes": archive.digest((out / f"{design.name}-votes.csv").read_bytes()),
     }
 
 
-def seal(source, out):
-    study.dump(out / "color-votes.json", receipt(source, out))
+def seal(source, out, design=readout.ORIGINAL):
+    study.dump(out / f"{design.name}-votes.json", receipt(source, out, design))
 
 
-def groups(source):
+def groups(source, design=readout.ORIGINAL):
     require(
-        inspection(source, source) == archive.read(source / "color-inspect.json"),
+        inspection(source, source, design)
+        == archive.read(source / f"{design.name}-inspect.json"),
         "stale inspection",
     )
     lookup = {}
     sets = defaultdict(list)
-    rows = votes.records(source / "color-inspect.csv", HEAD)
-    items = ((j, c, w, i) for j, c, w in trials(source) for i in SCENES)
+    rows = votes.records(source / f"{design.name}-inspect.csv", HEAD)
+    items = ((j, c, w, i) for j, c, w in trials(source, design) for i in design.scenes)
     for (j, c, w, i), r in zip(items, rows, strict=True):
         require(
             r[:6] == [str(j), str(i), c.block, c.effect, c.arm, c.target],
@@ -133,14 +138,15 @@ def groups(source):
     return sets
 
 
-def evaluate(source):
-    assigned = groups(source)
+def evaluate(source, design=readout.ORIGINAL):
+    assigned = groups(source, design)
     require(
-        receipt(source, source) == archive.read(source / "color-votes.json"),
+        receipt(source, source, design)
+        == archive.read(source / f"{design.name}-votes.json"),
         "stale votes",
     )
     union = {item for values in assigned.values() for item in values}
-    received = votes.readings(source / "color-votes.csv", union)
+    received = votes.readings(source / f"{design.name}-votes.csv", union)
 
     def report(cells):
         by_arm = defaultdict(list)
@@ -157,7 +163,7 @@ def evaluate(source):
                 for q in items
             ]
             result[k] = {
-                "slots": len(SCENES) * len(cells),
+                "slots": len(design.scenes) * len(cells),
                 "judged": len(items),
                 **{
                     f: sum(r[f] >= 2 for r in counts)
@@ -174,9 +180,11 @@ def evaluate(source):
 
     return {
         "unique_pairs": len(union),
-        "overall": report(votes.CELLS),
-        "styles": {e: report([(b, e) for b in prints.BLOCKS]) for e in palette.PRINTS},
-        "cells": {f"{b}/{e}": report([(b, e)]) for b, e in votes.CELLS},
+        "overall": report(design.cells),
+        "styles": {
+            e: report([c for c in design.cells if c[1] == e]) for e in design.styles
+        },
+        "cells": {f"{b}/{e}": report([(b, e)]) for b, e in design.cells},
     }
 
 

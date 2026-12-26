@@ -15,10 +15,10 @@ from . import (
     ink,
     iris,
     output_votes,
-    palette,
     portrait,
     print_review,
     prints,
+    readout,
     render,
     simulate,
     votes,
@@ -31,6 +31,7 @@ KINDS = (
     "ink-reader",
     "ink-votes",
     "color-votes",
+    "confirm-votes",
     "iris-reader",
     "iris-votes",
 )
@@ -38,14 +39,25 @@ FORM = ("id", "off", "on", "match", "intact", "reason")
 ROLES = ("off", "on")
 
 
+def design_for(kind):
+    if kind == "confirm-votes":
+        from .confirm_readout import DESIGN
+
+        return DESIGN
+    return readout.ORIGINAL
+
+
 def material(source, cache, kind):
     """Only the coordinator receives the identities and exact private render cache."""
-    if kind == "color-votes":
-        groups = output_votes.groups(source)
-        weights = {j: w for j, _, w in output_votes.trials(source)}
+    if kind in ("color-votes", "confirm-votes"):
+        design = design_for(kind)
+        groups = output_votes.groups(source, design)
+        weights = {j: w for j, _, w in output_votes.trials(source, design)}
         checks = {
             (int(r[1]), r[3], int(r[6])): r[7]
-            for r in votes.records(source / "color-inspect.csv", output_votes.HEAD)
+            for r in votes.records(
+                source / f"{design.name}-inspect.csv", output_votes.HEAD
+            )
             if r[6]
         }
         for i, e, j in sorted({q for cases in groups.values() for q in cases}):
@@ -132,7 +144,7 @@ def run(source, cache, private, kind, out=None):
     images = dict(material(source, cache, kind))
     rows = []
     styles = {"ink": ("ink",), "iris": portrait.PANELS}
-    for style in styles.get(kind.split("-")[0], palette.PRINTS):
+    for style in styles.get(kind.split("-")[0], design_for(kind).styles):
         keys = [q for q in images if q[1] == style]
         for reader in readers:
             folder = private / f"{style}-{reader}"
@@ -158,8 +170,8 @@ def run(source, cache, private, kind, out=None):
             writer = csv.writer(file, lineterminator="\n")
             writer.writerow(votes.HEAD)
             writer.writerows(sorted(rows))
-        if kind == "color-votes":
-            output_votes.seal(source, out)
+        if kind in ("color-votes", "confirm-votes"):
+            output_votes.seal(source, out, design_for(kind))
 
 
 if __name__ == "__main__":

@@ -5,6 +5,8 @@ import csv
 import hashlib
 import json
 from collections import defaultdict
+from collections.abc import Callable
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -36,25 +38,44 @@ OUTCOMES = decoder.HEAD + list(MEASURES)
 DOSES = (0.0, 0.5, 1.0, 2.0)
 
 
-def exports(rows, goals, shard):
-    b, e = votes.CELLS[shard]
+@dataclass(frozen=True)
+class Panel:
+    name: str
+    fold: str
+    cells: tuple
+    table: Callable
+
+    @property
+    def styles(self):
+        return tuple(dict.fromkeys(e for _, e in self.cells))
+
+    @property
+    def scenes(self):
+        return render.FOLDS[self.fold][:8]
+
+
+ORIGINAL = Panel("color", "test", tuple(votes.CELLS), decoder.table)
+
+
+def exports(rows, goals, shard, design=ORIGINAL):
+    b, e = design.cells[shard]
     result = {
         str(i): (e, w)
         for i, (case, _, _, w) in enumerate(rows)
         if (case.block, case.effect) == (b, e) and w is not None
     }
-    if shard < len(palette.PRINTS):
+    if e not in {effect for _, effect in design.cells[:shard]}:
         for dose in DOSES:
             result[f"{e}-{dose}"] = (e, goals[e] * dose)
     return result
 
 
-def write(path, items):
+def write(path, items, design=ORIGINAL):
     with path.open("w", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(MOMENTS)
         for k, measurements in items.items():
-            for i, pair in zip(render.FOLDS["test"], measurements, strict=True):
+            for i, pair in zip(render.FOLDS[design.fold], measurements, strict=True):
                 writer.writerow([k, i, *pair])
 
 
@@ -74,18 +95,19 @@ def receipt(selected, goals, values, panel):
     return h.hexdigest()
 
 
-def measure(out, source, cache, shard):
+def measure(out, source, cache, shard, design=ORIGINAL):
     goals = standards.standards(source)
-    selected = exports(decoder.table(source), goals, shard)
-    panel, values = standards.observe(cache, "test", goals, selected)
+    selected = exports(design.table(source), goals, shard, design)
+    panel, values = standards.observe(cache, design.fold, goals, selected)
     panel["receipt"] = receipt(selected, goals, values, panel)
     study.dump(out / f"test-{shard}.json", panel)
-    write(out / f"visible-{shard}.csv", values)
+    write(out / f"visible-{shard}.csv", values, design)
 
 
-def collect(source, rows, goals, parts=None, *, prefix="color"):
+def collect(source, rows, goals, parts=None, *, prefix=None, design=ORIGINAL):
     """Verify every exported filter has all 64 scenes, in order, on one fixed bank."""
-    shards = range(len(votes.CELLS))
+    prefix = prefix or design.name
+    shards = range(len(design.cells))
     if parts is None:
         panel = archive.read(source / f"{prefix}-test.json")
         paths = [source / f"{prefix}-visible.csv"]
@@ -99,18 +121,21 @@ def collect(source, rows, goals, parts=None, *, prefix="color"):
     expected = (
         (key, i)
         for s in shards
-        for key in exports(rows, goals, s)
-        for i in render.FOLDS["test"]
+        for key in exports(rows, goals, s, design)
+        for i in render.FOLDS[design.fold]
     )
     result = defaultdict(list)
     for (k, i), row in zip(expected, records, strict=True):
         require(row[:2] == [k, str(i)], "different fit or scene")
         result[k].append([int(x) for x in row[2:]])
-    for effect in palette.PRINTS:
+    for effect in design.styles:
         require(not np.any(result[f"{effect}-0.0"]), "nonzero displayed identity")
     require(
         panel["receipts"]
-        == [receipt(exports(rows, goals, j), goals, result, panel) for j in shards],
+        == [
+            receipt(exports(rows, goals, j, design), goals, result, panel)
+            for j in shards
+        ],
         "stale display measurements",
     )
     return panel, result
@@ -243,35 +268,40 @@ def write_scores(path, records):
         writer.writerows(records)
 
 
-def evaluate(out, source, parts=None):
-    rows = decoder.table(source)
+def scored(out, source, parts=None, design=ORIGINAL):
+    rows = design.table(source)
     goals = standards.standards(source)
-    panel, values = collect(source, rows, goals, parts)
+    panel, values = collect(source, rows, goals, parts, design=design)
     cal = standards.bank(archive.read(source / "color-cal.json"), "cal")
-    test = standards.bank(panel, "test")
+    test = standards.bank(panel, design.fold)
     if parts is not None:
-        study.dump(out / "color-test.json", panel)
-        write(out / "color-visible.csv", values)
+        study.dump(out / f"{design.name}-test.json", panel)
+        write(out / f"{design.name}-visible.csv", values, design)
     records = outcomes(rows, goals, cal, test, panel, values)
-    write_scores(out / "color.csv", records)
+    write_scores(out / f"{design.name}.csv", records)
     checks = {
         e: {str(d): standards.visible(panel, e, values[f"{e}-{d}"]) for d in DOSES}
-        for e in palette.PRINTS
+        for e in design.styles
     }
+    return records, checks
+
+
+def evaluate(out, source, parts=None):
+    records, checks = scored(out, source, parts)
     result = summarize(records, checks, standards.locked(source)["qualified"])
     study.dump(out / "color.json", result)
 
 
-def verify(out, source, model, cache):
+def verify(out, source, model, cache, design=ORIGINAL):
     from . import fuse
 
     weights = {}
-    for i, (case, learner, seed, w) in enumerate(decoder.table(source)):
+    for i, (case, learner, seed, w) in enumerate(design.table(source)):
         if learner == "stock" and seed % 10 == 0 and case.inspect and w is not None:
             weights[str(i)] = w
-    index = render.FOLDS["test"][0]
+    index = design.scenes[0]
     result = fuse.verify(model, cache, weights, index)
-    study.dump(out / "color-fusion.json", result)
+    study.dump(out / f"{design.name}-fusion.json", result)
 
 
 if __name__ == "__main__":
