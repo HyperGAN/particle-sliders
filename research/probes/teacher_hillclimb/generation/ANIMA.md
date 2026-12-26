@@ -204,3 +204,28 @@ and the new majority, full review took 166 checks and improved
 used 74 checks but recovered only **one** of those four net gains.
 A cap of 32 used 112 and recovered two. Neither cap recovers most
 of the available improvement in this replay.
+
+### Does it help to decide which question matters most?
+
+In a later [print comparison](PRINTS.md#when-should-one-answer-be-enough)
+we tried spending one answer at a time on the candidate most
+likely to change the best available set. This allows a swap
+without confirming both sides. We also [replayed it here](results/questions.json),
+using the initial paired selector and the majority from the
+702-pair audit. We already knew these evaluations. This is a
+retrospective check on the same five requests.
+
+| Method | Questions | Useful / 80 | Gained | Lost |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 0 | 20 | 0 | 0 |
+| At most 16, protect incumbents | 74 | 21 | 1 | 0 |
+| Check the original 16, allow unchecked replacements | 80 | 21 | 2 | 1 |
+| Random 16, allow unchecked replacements | 80 | 20 | 3 | 3 |
+| Choose each next question | 80 | 23 | 3 | 0 |
+| Complete protected review | 166 | 24 | 5 | 1 |
+| Check every eligible pair | 236 | 24 | 5 | 1 |
+
+Adaptive review with 16 answers recovered three of the four net
+gains from the full inspection. Complete review by both rules chose
+the same sets. The random comparison is one ordering per request
+with seeds 0 to 4 in name order and the common date seed 20261226.
