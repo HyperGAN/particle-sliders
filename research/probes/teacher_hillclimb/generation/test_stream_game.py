@@ -77,3 +77,68 @@ def test_shards_and_repeated_residuals(monkeypatch):
     assert sg.predictions(
         (*job[:2], job[2][:12], job[3][:12]), job[0].test, history
     ) == [0, 0]
+
+
+def outcome_table():
+    table, cost = {}, {}
+    for name in (*sg.TARGETED, *sg.COARSE):
+        n = sg.SUBSET if name in sg.COARSE else sg.N
+        values = np.ones((10, n), dtype=int)
+        if name in ("random", "stopped_all"):
+            values[:, :4] = 0
+        table[name] = {
+            "drawings": values.copy(),
+            "heldout": values.copy(),
+            "joint": values.copy(),
+            "strict": values.copy(),
+            "wrong": 0,
+        }
+        cost[name] = {"mean": 50 if "stopped" in name or name == "random" else 74}
+    return table, cost
+
+
+def test_zero_loss_bound_and_nonzero_monotonicity():
+    from . import stream_readout as r
+
+    assert r.loss_bound(0, 320) == pytest.approx(100 * (1 - 0.05 ** (1 / 320)))
+    bounds = [r.loss_bound(i, 320) for i in range(321)]
+    assert bounds[0] > 0 and bounds[-1] == 100 and np.all(np.diff(bounds) > 0)
+    assert r.loss_bound(2, 320) > 2 > r.loss_bound(1, 320)
+    with pytest.raises(ValueError):
+        r.loss_bound(4, 3)
+
+
+def test_price_gate_and_ranking_require_each_control(monkeypatch):
+    from . import stream_readout as r
+
+    # Shortcut the resampling for this logic test.
+    monkeypatch.setattr(
+        sg.texture_game,
+        "paired",
+        lambda d: {"interval_pp": [d.mean() * 100] * 2, "losses": int((d < 0).sum())},
+    )
+    table, cost = outcome_table()
+    report = r.report(table, cost)
+    assert report["ranking_passes"] and all(report["ordered_passes"].values())
+    cost["ten"]["mean"] = 52
+    table["random"]["joint"][:] = 1
+    report = r.report(table, cost)
+    assert list(report["ordered_passes"].values()) == [True, False, False, False]
+    assert not report["ranking_passes"]
+    table, cost = outcome_table()
+    table["stopped"]["heldout"][2, :6] = 0
+    table["stopped"]["joint"][2, :6] = 0
+    report = r.report(table, cost)
+    assert not report["ranking_passes"] and not any(report["ordered_passes"].values())
+    table, cost = outcome_table()
+    table["clean"]["heldout"][0, :2] = 0
+    assert not r.report(table, cost)["qualified"]
+    table, cost = outcome_table()
+    table["ten_all"]["wrong"] = 1
+    assert not r.report(table, cost)["qualified"]
+
+
+def test_tampered_predictions_rejected_before_training(tmp_path):
+    (tmp_path / sg.PLAN).write_text("changed")
+    with pytest.raises(ValueError, match="plan"):
+        next(sg.panel(source=tmp_path))

@@ -31,6 +31,7 @@ from . import (
 
 TAG = "stream"
 PLAN = TAG + "-plan.csv"
+FROZEN = "b191d8a7bb2b490923358dc64bef4c1c331e886e8c42cfa1444fa49d5b689f5a"
 HEAD = [*stock.HEAD, "starts", "renders", "direction", "limited", "targets_sha256"]
 COLUMNS = [*HEAD, "raw_joint", "matched_joint_of_24"]
 BASELINES = ("ten_all", "ten", "full_all", "full")
@@ -155,6 +156,9 @@ def predict(out, source, cache):
 
 
 def panel(shard=None, *, source=simulate.DATA, ledger=None):
+    require(
+        archive.digest((source / PLAN).read_bytes()) == FROZEN, "changed stream plan"
+    )
     wanted = set(tasks(shard))
     rows = (
         r

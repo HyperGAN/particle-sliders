@@ -21,6 +21,7 @@ from . import (
     release,
     rescue_game,
     stock,
+    stream_game,
     texture_game,
     votes,
 )
@@ -78,6 +79,7 @@ def audit(source, tag, trials):
             amplitude.TAG,
             texture_game.TAG,
             texture_game.INITIAL,
+            stream_game.TAG,
         )
     )
     rows = votes.records(source / f"{tag}.csv", names)
@@ -134,6 +136,7 @@ def studies():
     yield amplitude.TAG, amplitude.panel()
     yield texture_game.TAG, texture_game.panel()
     yield texture_game.INITIAL, texture_game.panel(initial=True)
+    yield stream_game.TAG, stream_game.panel()
 
 
 if __name__ == "__main__":
