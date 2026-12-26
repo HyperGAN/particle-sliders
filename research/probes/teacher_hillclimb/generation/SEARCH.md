@@ -490,3 +490,65 @@ at least two retained populations gave average changes over ten
 points apart. No estimate can be within five points of both. The
 earliest possible stop here is three quarters. That leaves a
 quarter of the paired fits to save.
+
+### Can we stop sooner when few pairs change?
+
+**Count how many untested results could matter.** On a panel of
+160 requests, even eight missed wins would alter the answer by
+only five points. The same applies to any mix of eight wins and
+losses. In a [second test](remaining.py), divide the observed net
+wins by the **entire panel size**, treating the unchecked pairs as
+ties. Stop once there is a sufficiently small risk of leaving
+more than eight changes behind. On 320 requests the corresponding
+limit is 16 changes.
+
+First, buy paired fits for requests where the cheap predictions
+suggest the trainers will disagree. Randomly order the remaining
+requests and work through them. The more changes appear, the longer
+the required audit. The only information the stopping rule needs
+from this random sample is how many pairs changed.
+
+The cheap forecasts set the priority list. If they give the two
+plans chances p and q, estimate disagreement as p(1−q) + q(1−p).
+Try reserving zero, one, two, three or four eighths of the budget
+for the highest of these scores. Predict the average number of
+fits needed for each priority list, pretending the outcomes are
+independent. Choose the lowest. A poor independence assumption
+could waste fits. It cannot make the error guarantee too optimistic.
+
+| [Earlier price comparison](results/remaining-prices.json) | Priority pairs | Pairs used / 160 | Mean pairs needed | Estimate, points |
+| --- | ---: | ---: | ---: | ---: |
+| Random order only | 0 | 115 | 118.34 | 0 |
+| Previous uncertainty order | 60 | 88 | 99.76 | −0.63 |
+| Predict disagreement | 20 | 113 | 104.44 | −1.25 |
+| Full panel | — | 160 | 160 | −1.25 |
+
+Both ranked plans beat random order on expected cost. The previous
+uncertainty list did better here than the new one. The latter
+guessed it would need only 77 pairs on average. Its last two
+untested changes happened to cancel on the recorded draw. These
+figures reuse the 160 development requests. The separate
+[320-request test](results/remaining-strength.json) uses the
+[order fixed before training](results/remaining-plan.json).
+
+**Why does the guarantee survive repeated checks?** Given M random
+positions and K changes, all ways of placing the K changes among
+the M positions are equally likely. Suppose the rule has now
+seen x changes. Pick the earliest allowed stopping point at which
+the risk of leaving more than the limit unseen is acceptable.
+The calculation includes every way the audit could already have
+stopped. Count the prefixes that first stop here by subtracting
+the strings that already stopped from all prefixes with x changes.
+Multiply by the number of ways to place the remaining changes in
+the untested positions. The [implementation](remaining.py) repeats
+this count over all possible K and requires the risk to be at most
+5% for each one. The same counts give exact mean costs conditional
+on K. We [checked them](test_remaining.py) independently by extending
+surviving prefixes one step at a time and by brute force on small
+panels.
+
+The estimate can be biased towards a tie. The guarantee concerns
+the chance of exceeding five points of absolute error under the
+random draw, for **one prespecified comparison**. It does not apply
+conditionally on stopping at a particular cost. All outcomes were
+purchased to verify the predicted savings.

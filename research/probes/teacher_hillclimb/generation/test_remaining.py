@@ -115,3 +115,15 @@ def test_invalid_plan_or_counts_do_not_buy_fits():
     for size in (160, 320):
         result = r.run(list(range(size)), 0, lambda _: 1)
         assert result["pairs"] == size * 19 // 20 and result["estimate_pp"] == 95
+
+
+def test_small_price_replay_reports_actual_and_expected_cost(capsys):
+    from . import __main__ as quick
+
+    quick.sampling(("prices",))
+    report = capsys.readouterr().out
+    assert "160 requests" in report and "-1.25" in report
+    assert "104.44" in report and "113" in report
+    assert "118.34" in report and "99.76" in report
+    with pytest.raises(SystemExit):
+        quick.main(["--release", "0.20.1", "--sampling"])

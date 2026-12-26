@@ -163,9 +163,53 @@ def strength():
     print("Half-sample precision check passed?", "yes" if audit["passes"] else "no")
 
 
+def sampling(panels=("prices", "strength")):
+    """Repeat both screening decisions. The full game was run to check the estimates."""
+    from . import remaining, stopping
+
+    titles = {
+        "prices": "Ten retries with median vs full direct, 0.20.0",
+        "strength": "Ten retries at upper quartile vs median, 0.20.1",
+    }
+    print("Paired requests. All fits ran to check these possible savings.")
+    print("Error and changes are in percentage points at raw 1x.")
+    for key in panels:
+        looks = stopping.evaluate(DATA, key)
+        audit = remaining.evaluate(DATA, key)
+        full = looks["full_pp"]
+        require(full == audit["full_pp"], "different comparison")
+        size = looks["pairs"] + looks["saved"]
+        print(f"\n{titles[key]} · {size} requests · full change {full:+.2f}")
+        print("Two planned looks")
+        for step in looks["looks"]:
+            lo, hi = step["interval_pp"]
+            print(
+                f"  {step['paired_requests']} pairs   {step['estimate_pp']:+.2f}  "
+                f"[{lo:+.2f}, {hi:+.2f}]  {'stop' if step['stop'] else 'continue'}"
+            )
+        print("Bound remaining changes    Paid    Mean cost   Estimate    Error")
+        for order, label in (
+            ("uniform", "Uniform"),
+            ("uncertainty", "Earlier priority"),
+            ("proposed", "Predict disagreement"),
+        ):
+            row = audit["designs"][order]
+            value = row["estimate_pp"]
+            print(
+                f"  {label:22} {row['pairs']:5} {row['expected_pairs']:12.2f}"
+                f" {value:+10.2f} {value - full:+8.2f}"
+            )
+        print("Cost and precision check passed?", "yes" if audit["passes"] else "no")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--sampling",
+        action="store_true",
+        help="Check both partial audits against all paid game outcomes.",
+    )
     mode.add_argument(
         "--strength",
         action="store_true",
@@ -182,6 +226,10 @@ def main(argv=None):
         help="ParticleGAN version used for the stored game fits.",
     )
     args = parser.parse_args(argv)
+    if args.sampling:
+        if args.release:
+            parser.error("the two screening comparisons use different releases")
+        return sampling()
     if args.strength and args.release == "0.20.0":
         parser.error("the strength panel used 0.20.1 exclusively")
     version = args.release or (release.VERSION if args.strength else "0.20.0")
