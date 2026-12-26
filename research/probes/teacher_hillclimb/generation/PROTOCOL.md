@@ -1559,3 +1559,25 @@ plan and a separate coarse reading. Use the existing ten-cell
 paired bootstrap throughout. Do not treat lower probability error
 alone as sufficient evidence for predicting the size of an effect.
 No claim about other learner classes or new requests outside the toy.
+
+## Do the displayed RGB values give the same decision?
+
+The RGB game and cheap score test floating-point changes before any
+display clipping. The offline explorer shows clipped eight-bit pixels.
+Check how often this distinction changes a verdict. This is a
+diagnostic after opening the original 960 attempts and before opening
+the ranking, cheaper plans, packed game or new 160-request outcomes.
+It does not change any result or choose a method.
+
+Use all stored game weights and their exact held-out drawings, keeping
+short requests as failures. Verify the pass count at 1× by directly
+rendering RGB differences for every scene before clipping. Test the
+other effect at 1× as well, including on the early draws where only
+the calibrated wrong-effect check was required. Separately clamp
+the neutral, requested, predicted and wrong-effect reference images
+to [0, 1]. Multiply by 255 and round to nearest integer, resolving ties
+to even. Use the same thresholds on the resulting pixel differences.
+Report the changes from failure to success and vice versa, by plan.
+Keep full-precision parameters for both. Include the packed fit only
+as a separate model. Do not infer human visual approval, perceptual
+distance or an independent replication from the extra computation.
