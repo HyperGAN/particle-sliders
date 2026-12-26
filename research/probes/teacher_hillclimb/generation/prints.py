@@ -11,7 +11,7 @@ import numpy as np
 from .. import archive, study
 from ..archive import require
 from ..policy import COUNT
-from . import agreement, breadth, economize, menu, palette, render, retry
+from . import agreement, breadth, economize, menu, palette, render, rescue, retry
 from . import simulate as s
 
 BLOCKS = ("first", "second")
@@ -21,7 +21,8 @@ VISUAL = ("visual", "visual_agreement")
 DESCRIPTIONS = (2, 5)
 STANDARD = (*BASE, *WIDE, *VISUAL)
 DISCOUNTED = economize.ARMS
-ARMS = (*STANDARD, *DISCOUNTED)
+FALLBACKS = {"balanced_rescue": "balanced", "agreement_rescue": "agreement"}
+ARMS = (*STANDARD, *DISCOUNTED, *FALLBACKS)
 HEAD = ("block", "effect", "arm", "slot", "scene", "action")
 
 
@@ -195,14 +196,18 @@ def compare(block, effect, rows, book, locked):
     scenes = indices(block)
     gram = np.array([book[str(i)]["gram"] for i in scenes])
 
-    def observations(mask):
-        cross = np.array(
+    def cross(mask):
+        return np.array(
             [
                 book[str(scenes[r])]["cross"][f"{effect}-{k}"]
-                for r, k in zip(*np.nonzero(mask & full.valid), strict=True)
+                for r, k in zip(
+                    *np.nonzero(mask & full.valid[: len(mask)]), strict=True
+                )
             ]
         )
-        return agreement.paid(full, mask, gram, cross, rule)
+
+    def observations(mask):
+        return agreement.paid(full, mask, gram, cross(mask), rule)
 
     pairs = observations(used)
     require(np.array_equal(wide, pairs.pick(agreement.Rank())), "new wide baseline")
@@ -221,6 +226,20 @@ def compare(block, effect, rows, book, locked):
     choices.update(
         economize.choices(full, trial, full_rank, economize.plans(), observations)
     )
+    order = retry.schedule(32, trial)
+    for name, baseline in FALLBACKS.items():
+        mask = rescue.purchase(full.valid, order, baseline)
+        new = rescue.choose(full, mask, gram, cross(mask), baseline)
+        old, before = choices[baseline]
+        require(
+            len(new) >= len(old)
+            and (
+                len(old) < COUNT
+                or (np.array_equal(mask, before) and np.array_equal(old, new))
+            ),
+            "changed a complete print collection",
+        )
+        choices[name] = new, mask
     for name, (ids, paid) in choices.items():
         total = len(paid) + int(paid.sum())
         require(

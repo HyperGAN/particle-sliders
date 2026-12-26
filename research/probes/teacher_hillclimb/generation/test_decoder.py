@@ -76,7 +76,7 @@ def make_experiment(root, monkeypatch):
     decoder.combine(root, root, root)
     rows = decoder.table(root)
     assert (
-        len(rows) == 792 + 48 * len(prints.DISCOUNTED)
+        len(rows) == 792 + 48 * (len(prints.DISCOUNTED) + len(prints.FALLBACKS))
         and len({c.selection for c, _, _, _ in rows if c.arm == "clean"}) == 6
     )
     assert all((w is None) == (not c.complete) for c, _, _, w in rows)

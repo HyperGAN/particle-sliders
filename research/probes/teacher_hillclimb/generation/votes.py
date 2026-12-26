@@ -29,6 +29,7 @@ CONTRASTS = (
     ("visual_agreement", "agreement"),
     ("visual_agreement", "visual"),
     *((a, "agreement") for a in prints.DISCOUNTED),
+    *prints.FALLBACKS.items(),
 )
 
 
@@ -62,8 +63,13 @@ def choices(source: Path):
         orders = paid[f"{b}/{e}/{arm}"]
         discount = arm in prints.DISCOUNTED
         wide = discount or arm in prints.WIDE + prints.VISUAL
-        n = 32 if wide else 24
-        require(isinstance(orders, list) and len(orders) == n, "invalid paid scenes")
+        fallback = arm in prints.FALLBACKS
+        require(isinstance(orders, list), "invalid paid scenes")
+        n = len(orders)
+        if arm == "balanced_rescue":
+            require(24 <= n <= 32, "invalid fallback count")
+        else:
+            require(n == (32 if wide or fallback else 24), "invalid paid scenes")
         for order in orders:
             require(
                 isinstance(order, list)
@@ -72,6 +78,7 @@ def choices(source: Path):
                 and order == sorted(set(order))
                 and (
                     arm == "retry"
+                    or (fallback and len(order) <= 3)
                     or len(order) == (2 if wide else 3)
                     or (discount and len(order) == 1)
                 ),
@@ -79,6 +86,15 @@ def choices(source: Path):
             )
         cost = n + sum(map(len, orders))
         require(64 <= cost <= 96 if discount else cost == 96, "invalid budget")
+        if fallback:
+            schedule = paid[f"{b}/{e}/balanced"] + paid[f"{b}/{e}/wide"][24:]
+            require(
+                all(
+                    set(cur) <= set(ref)
+                    for cur, ref in zip(orders, schedule[:n], strict=True)
+                ),
+                "unavailable fallback action",
+            )
         if discount:
             full = paid[f"{b}/{e}/wide"]
             require(
@@ -105,6 +121,21 @@ def choices(source: Path):
         require(k in allowed[key].get(i, ()), "unknown scene or unpaid action")
         require(all(j != i for j, _ in chosen), "duplicate scene")
         chosen.append((i, k))
+    for b, e in CELLS:
+        for arm, base in prints.FALLBACKS.items():
+            original = groups[b, e, base]
+            fallback = groups[b, e, arm]
+            require(
+                len(fallback) >= len(original)
+                and (
+                    len(original) < COUNT
+                    or (
+                        paid[f"{b}/{e}/{arm}"] == paid[f"{b}/{e}/{base}"]
+                        and original == fallback
+                    )
+                ),
+                "lost a teacher or changed a complete request",
+            )
     return groups
 
 

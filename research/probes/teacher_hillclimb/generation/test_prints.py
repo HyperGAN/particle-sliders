@@ -154,3 +154,34 @@ def test_new_description_cells_cannot_affect_primary_comparisons():
         r.update(valid=0, on=0.0, on_grade=-1)
     empty = prints.compare(b, e, data, book, lock)
     assert all(len(ids) == 0 for ids, _ in empty.values())
+
+
+@pytest.mark.parametrize("baseline", ("balanced", "agreement"))
+def test_print_rescue_borrows_complementary_cell(baseline):
+    b, e = "first", "cyan"
+    lock = prints.optimize(fake_table(render.requests("dev", palette.PRINTS)))
+    order = retry.schedule(32, prints.seed(b, e))
+    needed = {(i, order[i, 0]) for i in range(15)}
+    last = (24, order[24, 1]) if baseline == "balanced" else (21, order[21, 2])
+    needed.add(last)
+    data = fake_table(prints.jobs(b))
+    scenes = prints.indices(b)
+    for r in data:
+        r["valid"] = int((scenes.index(r["scene"]), r["action"]) in needed)
+    book = {
+        str(i): {
+            "gram": np.eye(4),
+            "cross": {f"{e}-{k}": np.ones((4, 3)) for k in range(6)},
+        }
+        for i in scenes
+    }
+    cases = prints.compare(b, e, data, book, lock)
+    original, _ = cases[baseline]
+    new, mask = cases[baseline + "_rescue"]
+    assert len(original) == 15 and len(new) == 16
+    assert mask[last] and (6 * last[0] + last[1]) in new
+    assert int(mask.sum()) + len(mask) == 96
+    for arm, previous in prints.FALLBACKS.items():
+        if previous != baseline:
+            for expected, actual in zip(cases[previous], cases[arm], strict=True):
+                np.testing.assert_array_equal(expected, actual)

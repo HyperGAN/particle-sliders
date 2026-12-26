@@ -102,6 +102,8 @@ def fit(out, source, cache, shard):
         "different training images",
     )
     groups = votes.choices(source)
+    # A restored collection repeats the same ordered pairs and seed.
+    trained = {}
     with (out / f"decoder-{shard}.csv").open("w", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(COLUMNS)
@@ -112,7 +114,10 @@ def fit(out, source, cache, shard):
                 )
             for learner, seed in case.attempts():
                 values = [""] * len(WEIGHT)
-                if case.complete:
+                key = (case.selection, case.target, learner, seed)
+                if key in trained:
+                    values = trained[key]
+                elif case.complete:
                     w = (
                         color.linear(x, y)
                         if learner == "fast"
@@ -123,6 +128,7 @@ def fit(out, source, cache, shard):
                         "invalid decoder coefficients",
                     )
                     values = w.ravel().tolist()
+                    trained[key] = values
                 writer.writerow([*case.head(learner, seed), *values])
                 file.flush()
 
@@ -140,6 +146,7 @@ def table(source, parts=None):
         for learner, seed in case.attempts()
     )
     rows = []
+    trained = {}
     for (case, learner, seed), row in zip(trials, records, strict=True):
         require(
             case.head(learner, seed) == row[: len(HEAD)],
@@ -150,6 +157,11 @@ def table(source, parts=None):
         if case.complete:
             w = np.asarray(values, dtype=float).reshape(4, 3)
             require(np.isfinite(w).all(), "invalid decoder coefficients")
+            key = (case.selection, case.target, learner, seed)
+            require(
+                np.array_equal(trained.setdefault(key, w), w),
+                "different fit on identical inputs",
+            )
         else:
             require(not any(values), "unexpected fit on short collection")
         rows.append((case, learner, seed, w))

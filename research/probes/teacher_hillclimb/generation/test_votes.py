@@ -12,6 +12,7 @@ CLEAR = (1, 2, 1, 1)
 
 
 def fixture(root, groups, exceptions=None):
+    groups = groups.copy()
     paid = {}
     for b, e in votes.CELLS:
         for arm in prints.ARMS:
@@ -22,6 +23,10 @@ def fixture(root, groups, exceptions=None):
                 order = [list(prints.DESCRIPTIONS)] * 32
             if arm == "retry":
                 order[:2] = [[0], [0, 1, 2, 3, 4]]
+            if arm in prints.FALLBACKS:
+                base = prints.FALLBACKS[arm]
+                order = paid[f"{b}/{e}/{base}"]
+                groups.setdefault((b, e, arm), groups.get((b, e, base), []))
             paid[f"{b}/{e}/{arm}"] = order
     dump(root / "print-paid.json", paid)
     items = set()
@@ -203,3 +208,12 @@ def test_ballot_strips_notes_and_rejects_replaced_pixels(tmp_path, monkeypatch):
     Image.fromarray(blank).save(work / "ink-b" / "case-002-on.png")
     with pytest.raises(ValueError, match="different ballot"):
         ballot.run(None, None, work, "ink-votes", tmp_path)
+
+
+def test_complete_baseline_cannot_change_during_rescue(tmp_path):
+    before = ("first", "silver", "balanced")
+    after = (*before[:2], "balanced_rescue")
+    pairs = [(i, 0) for i in prints.indices("first")[:16]]
+    fixture(tmp_path, {before: pairs, after: pairs[::-1]})
+    with pytest.raises(ValueError, match="changed a complete request"):
+        votes.choices(tmp_path)
