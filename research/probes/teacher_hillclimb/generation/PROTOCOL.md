@@ -1083,3 +1083,38 @@ needs mean cost at most 76.8 (20% savings), no net loss of successful
 raw fits overall and at most one lost fit per style against full
 agreement with shared construction. Do not declare equivalence or
 generalization beyond these six collections.
+
+## Does the cheap solver predict the size of the improvement?
+
+The first batch of released RGB fits is still in progress. We have
+seen no outcomes on the 240 evaluation draws. The existing [prediction
+table](stock.py) measures whether both learners agree on individual
+requests. Correctly predicting common successes can make that rate look
+good even when a solver fails to predict the effect of a decision.
+
+Add a paired diagnostic of the change itself. For every draw take
+the difference of the two raw 1× success bits under a comparison.
+Then subtract the fast learner's difference from the released game's.
+Keep both learners, both arms, and all missing fits together. Use the
+same 10,000 stratified request resamples. Compare the 95% interval for
+this difference in changes to **±5 percentage points**, the same scale
+as the original improvement threshold. Also report the 3 × 3 table of
+loss, tie and win predictions, and separate coverage of the requests
+where the released game actually changes outcome. No p-values, pooling
+of tests, additional optimization, or new fits.
+
+The main question concerns 24 × 3 versus 32 × 2 with the new rank on
+the same 240 requests. Show both component steps, targeted retries,
+rank against exact direction ablation with both readers and the two
+reduced budgets separately. With a coarse reader there are 120 draws.
+A sign match or high overall agreement alone is insufficient to claim
+similar magnitudes. Treat an interval strictly within the band as
+compatible with that tolerance for this panel only. Disagreement on
+particular draws can remain. Preserve every original outcome and
+screen regardless of this diagnostic.
+
+Time the fast learner over the same 20 original shards with process
+startup, request creation, collection and fitted parameter export as
+in the stock fits. Use summed user and system CPU seconds for both and
+exclude the separate scoring pass. Verify raw predicted outputs by
+replaying the exports. Cost comparisons apply only to this CPU workload.
