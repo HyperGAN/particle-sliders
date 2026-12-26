@@ -17,6 +17,7 @@ from . import (
     economize,
     factorial,
     middle_game,
+    release,
     rescue_game,
     stock,
     votes,
@@ -66,7 +67,7 @@ def render(task, w):
 def audit(source, tag, trials):
     """Replay only the exported game weights. Keep a record of every verdict change."""
     names = stock.columns(
-        tag in (consensus_game.TRIALS, middle_game.TRIALS, factorial.TAG)
+        tag in (consensus_game.TRIALS, middle_game.TRIALS, factorial.TAG, release.TAG)
     )
     rows = votes.records(source / f"{tag}.csv", names)
     log = (dict(zip(names, r, strict=True)) for r in rows if r[0] != "fast")
@@ -118,6 +119,7 @@ def studies():
     yield consensus_game.TRIALS, consensus_game.panel()
     yield middle_game.TRIALS, middle_game.panel()
     yield factorial.TAG, factorial.panel()
+    yield release.TAG, release.panel()
 
 
 if __name__ == "__main__":

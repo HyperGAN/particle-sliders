@@ -42,7 +42,17 @@ class _Critic(nn.Module):
         return (image(self.projection(x)) * response).sum((1, 2, 3))
 
 
-def fit(features, changes, *, seed, steps=STEPS, lr=LR, rotate=False, width=TAPS):
+def fit(
+    features,
+    changes,
+    *,
+    seed,
+    steps=STEPS,
+    lr=LR,
+    rotate=False,
+    width=TAPS,
+    release="0.20.0",
+):
     """Only the 16 neutral feature maps and rendered RGB differences enter training."""
     if (
         width not in (4, TAPS)
@@ -52,8 +62,11 @@ def fit(features, changes, *, seed, steps=STEPS, lr=LR, rotate=False, width=TAPS
         raise ValueError("Need 16 complete matched color fields")
     if not (np.isfinite(features).all() and np.isfinite(changes).all()):
         raise ValueError("Nonfinite field")
-    if (engine.PG_VERSION, engine.DEFAULT_PRESET) != ("0.20.0", "unified_v22"):
-        raise RuntimeError("This study requires ParticleGAN 0.20.0 and Unified v22")
+    if release not in ("0.20.0", "0.20.1") or (
+        engine.PG_VERSION,
+        engine.DEFAULT_PRESET,
+    ) != (release, "unified_v22"):
+        raise RuntimeError(f"This study requires ParticleGAN {release} and Unified v22")
     # Decorrelate using the selected neutrals alone. No targets enter this
     # invertible change of features. Leave the RGB field intact.
     gram = (features.transpose(0, 2, 1) @ features).mean(0)
