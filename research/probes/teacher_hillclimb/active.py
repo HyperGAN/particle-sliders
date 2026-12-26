@@ -12,7 +12,7 @@ import numpy as np
 from . import archive, transfer
 from .policy import COUNT, TREATMENTS, Pool, choose
 from .study import DATA, N_DEV, N_STOCK, N_TEST, dump, locked
-from .summarize import paired
+from .summarize import SCENES, paired
 from .toy import CAP, DEVELOPMENT, FAMILIES, fit, make, run
 
 BUDGET = 96
@@ -212,6 +212,8 @@ def summarize(out, stock=False, subset=False):
                 key = (row.pop("arm"), row.pop("plan"), int(row.pop("seed")))
                 archive.require(key not in raw, "duplicate result")
                 raw[key] = row
+    require_n = len(FAMILIES) * 4 * (N_STOCK if stock else N_TEST)
+    archive.require(len(raw) == require_n, "unexpected allocation trials")
     result = {}
     for arm in ("free", "review"):
         totals, changes = {}, []
@@ -231,13 +233,24 @@ def summarize(out, stock=False, subset=False):
                                 "starts",
                                 "checks",
                                 "scenes",
+                                "damage",
+                                "nominal",
                             )
                         ]
                     )
-                work, count, renders, starts, checks, scenes = np.array(group).T
+                work, count, renders, starts, checks, scenes, damage, nominal = (
+                    np.array(group).T
+                )
                 archive.require(
                     np.all(renders == BUDGET)
-                    and not np.any((work > 0) & (count < COUNT)),
+                    and np.isin(work, (0, 1)).all()
+                    and np.isin(nominal, (0, 1)).all()
+                    and np.all((starts >= BUDGET // 4) & (starts <= CAP))
+                    and np.all((0 <= count) & (count <= COUNT))
+                    and np.all(
+                        (0 <= scenes) & (0 <= damage) & (scenes + damage <= SCENES)
+                    )
+                    and not np.any(((work + nominal + scenes) > 0) & (count < COUNT)),
                     "bad costs or counts",
                 )
                 ok.append(work)
@@ -248,6 +261,8 @@ def summarize(out, stock=False, subset=False):
                     "starts": int(starts.sum()),
                     "checks": int(checks.sum()),
                     "scenes": int(scenes.sum()),
+                    "damage": int(damage.sum()),
+                    "nominal": int(nominal.sum()),
                 }
             totals[f.name] = counts
             changes.append(ok[1] - ok[0])

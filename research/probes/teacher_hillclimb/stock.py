@@ -10,9 +10,8 @@ from operator import index
 
 import numpy as np
 import torch
-from torch import nn
-
 from particle_sliders import engine
+from torch import nn
 
 STEPS = 96
 SIGMA = 0.15
@@ -66,11 +65,14 @@ def fit(x, y, *, seed, steps=STEPS):
     if (engine.PG_VERSION, engine.DEFAULT_PRESET) != ("0.20.0", "unified_v22"):
         raise RuntimeError("This probe requires ParticleGAN 0.20.0 and Unified v22")
     x, y = (
-        torch.tensor(np.ascontiguousarray(a), dtype=torch.float32, device="cpu") for a in (x, y)
+        torch.tensor(np.ascontiguousarray(a), dtype=torch.float32, device="cpu")
+        for a in (x, y)
     )
     if x.ndim != 2 or y.ndim != 2 or len(x) != len(y) or not 2 <= len(x) <= 512:
         raise ValueError("Expected 2 to 512 paired rows in two matrices")
-    if min(x.shape[1], y.shape[1]) == 0 or not all(torch.isfinite(a).all() for a in (x, y)):
+    if min(x.shape[1], y.shape[1]) == 0 or not all(
+        torch.isfinite(a).all() for a in (x, y)
+    ):
         raise ValueError("Expected nonempty finite input and target coordinates")
     rows = [_Pair(u, v, torch.zeros_like(v)) for u, v in zip(x.split(1), y.split(1))]
     with torch.random.fork_rng(devices=[]):

@@ -152,6 +152,11 @@ def extract(folder, vibe, expected):
     doc = read(path)
     floor = doc["admission"]["minimum_score"] / 100
     frames = sorted({r["framing"] for r in doc["record"]})
+    require(
+        [frames.index(r["framing"]) + 1 for r in doc["record"]]
+        == read(TABLE.with_name("frames.json"))[vibe],
+        "authored framing schedule changed",
+    )
     for i, row in enumerate(doc["record"], 1):
         verify_image(folder, row["neutral"])
         require(
