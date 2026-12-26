@@ -11,7 +11,16 @@ import numpy as np
 from .. import pixels, study
 from ..archive import require
 from ..policy import COUNT
-from . import bridge, consensus_game, economize, middle_game, rescue_game, stock, votes
+from . import (
+    bridge,
+    consensus_game,
+    economize,
+    factorial,
+    middle_game,
+    rescue_game,
+    stock,
+    votes,
+)
 from .simulate import DATA, works
 
 
@@ -56,7 +65,9 @@ def render(task, w):
 
 def audit(source, tag, trials):
     """Replay only the exported game weights. Keep a record of every verdict change."""
-    names = stock.columns(tag in (consensus_game.TRIALS, middle_game.TRIALS))
+    names = stock.columns(
+        tag in (consensus_game.TRIALS, middle_game.TRIALS, factorial.TAG)
+    )
     rows = votes.records(source / f"{tag}.csv", names)
     log = (dict(zip(names, r, strict=True)) for r in rows if r[0] != "fast")
     saved = stock.read_exports(source, False, tag)
@@ -106,6 +117,7 @@ def studies():
     yield "packed", chain(bridge.panel(), bridge.panel(extra=True))
     yield consensus_game.TRIALS, consensus_game.panel()
     yield middle_game.TRIALS, middle_game.panel()
+    yield factorial.TAG, factorial.panel()
 
 
 if __name__ == "__main__":
