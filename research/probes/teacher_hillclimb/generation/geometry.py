@@ -165,17 +165,38 @@ def compare(data, tasks, arms, left="agreement", right="balanced"):
     return outputs
 
 
-def evaluate(source):
+def banks(source):
     stored = archive.read(source / FILE)
-    banks = {
+    return {
         fold: bank(
             stored[fold], fold, archive.read(source / (tag + "-test.json"))["source"]
         )
         for fold, tag in FOLDS.items()
     }
-    earlier = replay(source, release.TAG, release.panel(), banks)
-    fresh = replay(source, amplitude.TAG, amplitude.panel(source=source), banks)
+
+
+def evaluate(source):
+    images = banks(source)
+    development = replay(
+        source, consensus_game.TRIALS, consensus_game.panel(), {"test": images["test"]}
+    )
+    earlier = replay(source, release.TAG, release.panel(), images)
+    fresh = replay(source, amplitude.TAG, amplitude.panel(source=source), images)
     return {
+        "development": {
+            method: {
+                e: {
+                    fold: sum(
+                        int(v[fold][1])
+                        for k, v in development.items()
+                        if k[1] == e and k[3:] == ("clean", method)
+                    )
+                    for fold in ("drawings", "test")
+                }
+                for e in pixels.EFFECTS
+            }
+            for method in forecast.LEARNERS
+        },
         "rank": compare(earlier, stock.tasks(), release.RANKS),
         "prices": compare(earlier, consensus_game.tasks(), release.PRICES),
         "strength": compare(

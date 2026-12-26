@@ -3,6 +3,8 @@ import pytest
 
 from . import geometry as g
 
+pytestmark = pytest.mark.research
+
 
 def test_same_taps_on_drawings_and_mean_displayed_colors():
     gray, x = g.pixels.drawing(0, 2, 4)

@@ -5,6 +5,8 @@ import pytest
 
 from . import upgrade as u
 
+pytestmark = pytest.mark.research
+
 
 def test_nearest_24_count_net_wins_and_losses_on_the_same_requests():
     library = np.array([[3.0, -1]] * 5 + [[2.0, 1]] * 10 + [[1.0, 0]] * 65)
