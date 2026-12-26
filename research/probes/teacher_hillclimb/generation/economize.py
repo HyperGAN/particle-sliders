@@ -26,10 +26,11 @@ def plans():
     return rules
 
 
-def choices(table, seed, rank, rules, observe):
-    order = retry.schedule(32, seed)
+def choices(table, seed, rank, rules, observe, *, order=None):
+    if order is None:
+        order = retry.schedule(32, seed)
     full = saving.buy(table, order, None)
-    initial = saving.buy(table, order, saving.Rule())
+    initial = saving.buy(table, order, saving.MANDATORY)
     observed = observe(initial)
     result = {}
     for name, rule in rules.items():

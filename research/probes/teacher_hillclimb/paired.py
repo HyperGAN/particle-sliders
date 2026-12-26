@@ -24,8 +24,8 @@ def arms():
     return original, revised
 
 
-def load(required, path=DATA / "paired-grades.csv"):
-    labels = {name: {} for name in READERS}
+def load(required, path=DATA / "paired-grades.csv", *, readers=READERS):
+    labels = {name: {} for name in readers}
     with path.open() as file:
         for row in csv.DictReader(file):
             item = transfer.key(row)

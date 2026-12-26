@@ -31,6 +31,9 @@ class Rule:
         return (review >= self.grade) & (matched >= self.matched) & (on >= self.on)
 
 
+# A negative independent grade cannot make a valid edit require a retry.
+MANDATORY = Rule(grade=-1.0, matched=0.0)
+
 GRID = [
     None,
     *[

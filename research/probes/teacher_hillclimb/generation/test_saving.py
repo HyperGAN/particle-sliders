@@ -260,3 +260,15 @@ def test_targeted_only_confirmation_uses_the_locked_second_search():
                 [r[k] for k in saving.COLUMNS[4:]]
                 for r in rows[idx + 5 * j : idx + 5 * j + 5]
             ]
+
+
+def test_mandatory_second_pass_uses_validity_alone():
+    t = s.draw("cyanotype", "scarce", 31, 48)
+    order = retry.schedule(32, t.seed)
+    m = saving.view(t, "targeted")
+    first = m.valid[np.arange(32), order[:, 0]]
+    assert first.any() and not first.all()
+    for grade in (-1.0, -0.5, 0.0, 1.0):
+        table = replace(m, review=np.full_like(m.review, grade))
+        mask = saving.buy(table, order, saving.MANDATORY)
+        np.testing.assert_array_equal(mask.sum(1), 2 - first)

@@ -64,7 +64,7 @@ def measures(t, reader, policies, rule, rank, *, dev=False):
     table = saving.view(t, reader)
     order = retry.schedule(32, t.seed)
     full = saving.buy(table, order, None)
-    initial = saving.buy(table, order, saving.Rule())
+    initial = saving.buy(table, order, saving.MANDATORY)
     pairs = saving.observations(t, table, initial, rule)
     cache = {}
     for label, plan in policies:

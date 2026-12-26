@@ -105,8 +105,8 @@ def paid(table, mask, gram, cross, rule):
     require(
         mask.shape == table.valid.shape
         and mask.dtype == bool
-        and np.isin(mask.sum(1), [1, 2]).all(),
-        "need one or two per scene",
+        and np.isin(mask.sum(1), [1, 2, 3]).all(),
+        "need one to three per scene",
     )
     n = len(mask)
     keys = np.full((n, TREATMENTS), -1, dtype=int)
