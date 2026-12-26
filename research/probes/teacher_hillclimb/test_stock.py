@@ -84,3 +84,17 @@ def test_field_game_consumes_full_rgb_geometry():
     assert w.shape == (13, 3) and np.isfinite(w).all() and np.any(w)
     with pytest.raises(ValueError, match="complete"):
         field.fit(x[:15], y[:15], seed=933)
+
+
+def test_four_affine_color_inputs_are_opt_in():
+    from . import field
+
+    rng = np.random.default_rng(70)
+    x = rng.random((16, 4096, 4))
+    x[..., 3] = 1
+    target = x @ rng.normal(0, 0.04, (4, 3))
+    with pytest.raises(ValueError, match="complete"):
+        field.fit(x, target, seed=70)
+    w = field.fit(x, target, seed=70, steps=3, width=4)
+    assert w.shape == (4, 3) and np.isfinite(w).all() and np.any(w)
+    np.testing.assert_array_equal(w, field.fit(x, target, seed=70, steps=3, width=4))

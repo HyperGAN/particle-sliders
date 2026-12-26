@@ -20,8 +20,8 @@ def image(values):
 
 
 class _Adapter:
-    def __init__(self):
-        self.network = _projection(TAPS, 3)
+    def __init__(self, width):
+        self.network = _projection(width, 3)
 
     def generated(self, pair):
         return image(self.network(pair.row)) * SCALE
@@ -33,33 +33,35 @@ class _Adapter:
 class _Critic(nn.Module):
     """Learn a shared RGB template as a function of the neutral drawing."""
 
-    def __init__(self):
+    def __init__(self, width):
         super().__init__()
-        self.projection = _projection(TAPS, 3)
+        self.projection = _projection(width, 3)
 
     def forward(self, response, condition):
-        x = condition.reshape(-1, SIDE * SIDE, TAPS)
+        x = condition.reshape(-1, SIDE * SIDE, self.projection.in_features)
         return (image(self.projection(x)) * response).sum((1, 2, 3))
 
 
-def fit(features, changes, *, seed, steps=STEPS, lr=LR, rotate=False):
+def fit(features, changes, *, seed, steps=STEPS, lr=LR, rotate=False, width=TAPS):
     """Only the 16 neutral feature maps and rendered RGB differences enter training."""
-    if features.shape != (COUNT, SIDE * SIDE, TAPS) or changes.shape != (
-        COUNT,
-        SIDE * SIDE,
-        3,
+    if (
+        width not in (4, TAPS)
+        or features.shape != (COUNT, SIDE * SIDE, width)
+        or changes.shape != (COUNT, SIDE * SIDE, 3)
     ):
         raise ValueError("Need 16 complete matched color fields")
     if not (np.isfinite(features).all() and np.isfinite(changes).all()):
         raise ValueError("Nonfinite field")
     if (engine.PG_VERSION, engine.DEFAULT_PRESET) != ("0.20.0", "unified_v22"):
         raise RuntimeError("This study requires ParticleGAN 0.20.0 and Unified v22")
-    # Decorrelate the 13 inputs using the selected neutrals alone. No targets
-    # enter this invertible change of features. Leave the RGB field intact.
+    # Decorrelate using the selected neutrals alone. No targets enter this
+    # invertible change of features. Leave the RGB field intact.
     gram = (features.transpose(0, 2, 1) @ features).mean(0)
-    basis = np.linalg.inv(np.linalg.cholesky(gram + 1e-8 * np.eye(TAPS)).T)
+    basis = np.linalg.inv(np.linalg.cholesky(gram + 1e-8 * np.eye(width)).T)
     if rotate:
-        rotation, _ = np.linalg.qr(np.random.default_rng(42).normal(size=(TAPS, TAPS)))
+        rotation, _ = np.linalg.qr(
+            np.random.default_rng(42).normal(size=(width, width))
+        )
         basis = basis @ rotation
     x = torch.tensor(features @ basis, dtype=torch.float32, device="cpu")
     y = image(torch.tensor(changes, dtype=torch.float32, device="cpu"))
@@ -69,9 +71,9 @@ def fit(features, changes, *, seed, steps=STEPS, lr=LR, rotate=False):
     ]
     with torch.random.fork_rng(devices=[]):
         game = engine.ConditionalParticleGAN(
-            _Adapter(),
+            _Adapter(width),
             rows,
-            _Critic(),
+            _Critic(width),
             conditions=x.flatten(1),
             response_domain="continuous_field",
             penalty_input_domain="auto",

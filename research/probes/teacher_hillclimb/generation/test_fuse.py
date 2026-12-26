@@ -7,10 +7,11 @@ from types import SimpleNamespace
 
 import numpy as np
 import pytest
+import torch
 
 from . import fuse, render
 
-torch = pytest.importorskip("torch")
+pytestmark = pytest.mark.research
 EDIT = np.array([[0.7, 0.1, -0.4], [-0.25, 0, 0.5], [0, -1, 1], [-0.2, 0.2, 0.1]])
 
 
