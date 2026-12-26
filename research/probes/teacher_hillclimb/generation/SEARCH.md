@@ -482,3 +482,11 @@ least 95% coverage for the **fixed panel**, conditional on the
 priority list and forecasts, under simple random sampling of the
 remainder. The point estimate can be biased after stopping.
 [Try the callback](README.md#when-to-stop-a-paired-comparison).
+
+**A limitation of this particular interval** is that the first look
+always continues. We checked [every possible first sample](test_stopping.py).
+For all 231 triples on the smaller panel and all 861 on the larger,
+at least two retained populations gave average changes over ten
+points apart. No estimate can be within five points of both. The
+earliest possible stop here is three quarters. That leaves a
+quarter of the paired fits to save.

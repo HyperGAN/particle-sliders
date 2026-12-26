@@ -100,3 +100,31 @@ def test_bad_plan_never_touches_a_fit():
         s.audit(f, stage, lambda i: None)
     with pytest.raises(ValueError):
         s.limits(9, 1, 0, 9)
+
+
+@pytest.mark.parametrize("size", [160, 320])
+def test_half_panel_cannot_certify_five_points(size):
+    """Find two retained populations over ten points apart for EVERY first sample."""
+    n = size // 8
+    pool = 5 * n
+    gap = size // 10 + 1
+
+    def witnesses(wins, losses, ties):
+        keep = s.retention(pool, wins, losses, ties)
+
+        def possible(net):
+            low = max(wins, losses + net)
+            high = (pool + net - ties) // 2
+            # Start near the observed proportion of discordant cases.
+            order = sorted(
+                range(low, high + 1),
+                key=lambda w: abs(2 * w - net - 5 * (wins + losses)),
+            )
+            return any(keep(w, w - net, pool - 2 * w + net) for w in order)
+
+        center = 5 * (wins - losses)
+        offsets = sorted(range(gap + 1), key=lambda i: abs(gap - 2 * i))
+        return any(possible(center - i) and possible(center - i + gap) for i in offsets)
+
+    for observed in s.counts(n):
+        assert witnesses(*observed), observed

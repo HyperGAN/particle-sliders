@@ -32,22 +32,15 @@ def counts(size):
             yield w, l, size - w - l
 
 
-@lru_cache(maxsize=1024)
-def limits(size, wins, losses, ties):
-    """Invert exact tests for the unknown total wins minus losses.
+@lru_cache(maxsize=8)
+def combinations(size, n):
+    return [[comb(r, i) for i in range(min(n, r) + 1)] for r in range(size + 1)]
 
-    Under each proposed population, outcomes at least as unlikely as the
-    observed triple (including ties in probability) form the rejection tail.
-    The common denominator is C(size, n). Spend 1/40 at each of two looks.
-    """
-    observed = wins, losses, ties
-    n = sum(observed)
-    require(
-        all(type(x) is int and x >= 0 for x in (*observed, size))
-        and 0 < n <= size <= 200,
-        "need integer sample counts within a population of 1 to 200",
-    )
-    choose = [[comb(r, i) for i in range(min(n, r) + 1)] for r in range(size + 1)]
+
+def retention(size, wins, losses, ties):
+    """Return a test for feasible populations containing the observed triple."""
+    n = wins + losses + ties
+    choose = combinations(size, n)
     total = comb(size, n)
     max_events = comb(n + 2, 2)
 
@@ -68,6 +61,25 @@ def limits(size, wins, losses, ties):
                         return True
         return False
 
+    return keep
+
+
+@lru_cache(maxsize=1024)
+def limits(size, wins, losses, ties):
+    """Invert exact tests for the unknown total wins minus losses.
+
+    Under each proposed population, outcomes at least as unlikely as the
+    observed triple (including ties in probability) form the rejection tail.
+    The common denominator is C(size, n). Spend 1/40 at each of two looks.
+    """
+    observed = wins, losses, ties
+    n = sum(observed)
+    require(
+        all(type(x) is int and x >= 0 for x in (*observed, size))
+        and 0 < n <= size <= 200,
+        "need integer sample counts within a population of 1 to 200",
+    )
+    keep = retention(size, wins, losses, ties)
     retained = [
         wins + u - losses - v
         for u, v, z in counts(size - n)
