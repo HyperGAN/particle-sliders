@@ -87,8 +87,34 @@ def prepare(out, source, cache):
                     ]
                 )
 
+    study.dump(out / "color-inspect.json", inspection(source, out))
+
+
+def inspection(source, out):
+    """Bind all trial numbers, including missing and deduplicated displays."""
+    return {
+        "parameters": archive.digest((source / "color-parameters.csv").read_bytes()),
+        "inputs": archive.digest((source / "color-test.json").read_bytes()),
+        "mapping": archive.digest((out / "color-inspect.csv").read_bytes()),
+    }
+
+
+def receipt(source, out):
+    return {
+        "inspection": archive.digest((source / "color-inspect.json").read_bytes()),
+        "votes": archive.digest((out / "color-votes.csv").read_bytes()),
+    }
+
+
+def seal(source, out):
+    study.dump(out / "color-votes.json", receipt(source, out))
+
 
 def groups(source):
+    require(
+        inspection(source, source) == archive.read(source / "color-inspect.json"),
+        "stale inspection",
+    )
     lookup = {}
     sets = defaultdict(list)
     rows = votes.records(source / "color-inspect.csv", HEAD)
@@ -114,6 +140,10 @@ def groups(source):
 
 def evaluate(source):
     assigned = groups(source)
+    require(
+        receipt(source, source) == archive.read(source / "color-votes.json"),
+        "stale votes",
+    )
     union = {item for values in assigned.values() for item in values}
     received = votes.readings(source / "color-votes.csv", union)
 

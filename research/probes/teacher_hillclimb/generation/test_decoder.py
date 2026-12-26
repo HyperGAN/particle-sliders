@@ -176,6 +176,7 @@ def test_blind_first_seed_pair_deduplication_and_short_fits(tmp_path, monkeypatc
         for k in sorted(union):
             for reader in votes.READERS:
                 out.writerow([*k, reader, 0, 2 * int(k in good), 1, 1])
+    audit.seal(tmp_path, tmp_path)
     result = audit.evaluate(tmp_path)
     assert result["overall"]["clean/exact"]["useful"] == 48
     assert result["overall"]["identity/zero"]["useful"] == 0
@@ -185,3 +186,25 @@ def test_blind_first_seed_pair_deduplication_and_short_fits(tmp_path, monkeypatc
     assert result["overall"]["agreement/direct"]["useful"] == 0
     assert result["overall"]["agreement/shared"]["judged"] == 48
     assert result["overall"]["minimum/shared_neutral"]["judged"] == 0
+    for name, error in [
+        ("color-parameters.csv", "stale inspection"),
+        ("color-test.json", "stale inspection"),
+        ("color-inspect.csv", "stale inspection"),
+        ("color-votes.csv", "stale votes"),
+    ]:
+        p = tmp_path / name
+        past = p.read_bytes()
+        p.write_bytes(past + b"\n")
+        with pytest.raises(ValueError, match=error):
+            audit.evaluate(tmp_path)
+        p.write_bytes(past)
+    # Even a fresh inspection of a different fit cannot inherit the old votes.
+    w = tmp_path / "color-parameters.csv"
+    rows = list(csv.reader(w.read_text().splitlines()))
+    assert rows[2][2:5] == ["clean", "exact", "stock"]
+    rows[2][-1] = str(float(rows[2][-1]) + 0.01)
+    with w.open("w", newline="") as f:
+        csv.writer(f, lineterminator="\n").writerows(rows)
+    audit.prepare(tmp_path, tmp_path, None)
+    with pytest.raises(ValueError, match="stale votes"):
+        audit.evaluate(tmp_path)

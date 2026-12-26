@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import io
 from dataclasses import replace
 from itertools import combinations
 from pathlib import Path
@@ -293,7 +294,7 @@ def compare(block, effect, rows, book, locked):
     return choices
 
 
-def select(out, source):
+def decisions(source):
     rows = palette.read(source / "print-measures.csv")
     require(
         [(r["scene"], r["effect"], r["action"]) for r in rows]
@@ -307,7 +308,7 @@ def select(out, source):
         "development lock changed",
     )
     orders = {}
-    with (out / "print-choices.csv").open("w", newline="") as file:
+    with io.StringIO(newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(HEAD)
         for b in BLOCKS:
@@ -318,7 +319,22 @@ def select(out, source):
                     ]
                     for slot, j in enumerate(ids, 1):
                         writer.writerow([b, e, arm, slot, indices(b)[j // 6], j % 6])
+        return file.getvalue().encode("ascii"), orders
+
+
+def select(out, source):
+    slots, orders = decisions(source)
+    (out / "print-choices.csv").write_bytes(slots)
     study.dump(out / "print-paid.json", orders)
+
+
+def verify(source):
+    """Rebuild every paid menu and teacher choice before using it."""
+    slots, orders = decisions(source)
+    require(
+        slots == (source / "print-choices.csv").read_bytes(), "different teacher order"
+    )
+    require(orders == archive.read(source / "print-paid.json"), "different purchases")
 
 
 def extract(cache, out):

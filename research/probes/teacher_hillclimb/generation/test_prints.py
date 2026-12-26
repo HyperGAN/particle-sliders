@@ -238,3 +238,32 @@ def test_extraction_covers_third_attempts_without_inventing_extra_actions(monkey
             for arm, base in prints.FALLBACKS.items():
                 for old, new in zip(cases[base], cases[arm], strict=True):
                     np.testing.assert_array_equal(old, new)
+
+
+def test_print_decisions_must_replay_before_opening_votes(tmp_path):
+    from ..study import dump
+    from . import votes
+
+    jobs = [j for b in prints.BLOCKS for j in prints.jobs(b)]
+    palette.save(tmp_path / "print-measures.csv", fake_table(jobs))
+    book = {
+        str(i): {"gram": np.eye(4).tolist(), "cross": {}}
+        for i, e, k in jobs
+        if e == "off"
+    }
+    for i, e, k in jobs:
+        if e != "off":
+            book[str(i)]["cross"][f"{e}-{k}"] = np.ones((4, 3)).tolist()
+    dump(tmp_path / "print-products.json", book)
+    prints.select(tmp_path, tmp_path)
+    prints.verify(tmp_path)
+    assert votes.choices(tmp_path)
+    choices = tmp_path / "print-choices.csv"
+    past = choices.read_bytes()
+    choices.write_bytes(b"\n".join(past.split(b"\n")[:-2]) + b"\n")
+    with pytest.raises(ValueError, match="different teacher order"):
+        votes.evaluate(tmp_path)
+    choices.write_bytes(past)
+    dump(tmp_path / "print-paid.json", {})
+    with pytest.raises(ValueError, match="different purchases"):
+        votes.evaluate(tmp_path)

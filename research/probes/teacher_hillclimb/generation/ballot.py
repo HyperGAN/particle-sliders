@@ -35,6 +35,7 @@ def material(source, cache, kind):
             yield (i, e, j), pair
         return
     if kind == "print-votes":
+        prints.verify(source)
         groups = votes.choices(source)
         items = {(i, e, k) for (_, e, _), rows in groups.items() for i, k in rows}
         jobs = [job for b in prints.BLOCKS for job in prints.jobs(b)]
@@ -122,6 +123,8 @@ def run(source, cache, private, kind, out=None):
             writer = csv.writer(file, lineterminator="\n")
             writer.writerow(votes.HEAD)
             writer.writerows(sorted(rows))
+        if kind == "color-votes":
+            output_votes.seal(source, out)
 
 
 if __name__ == "__main__":

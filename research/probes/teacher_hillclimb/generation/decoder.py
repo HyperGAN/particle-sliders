@@ -106,6 +106,7 @@ def fit(out, source, cache, shard):
         render.verify_cache(cache, jobs) == archive.read(source / "print-source.json"),
         "different training images",
     )
+    prints.verify(source)
     groups = votes.choices(source)
     # A restored collection repeats the same ordered pairs and seed.
     trained = {}

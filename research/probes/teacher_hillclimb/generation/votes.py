@@ -213,6 +213,11 @@ def summarize(sets, votes, slots):
 
 
 def evaluate(source: Path):
+    prints.verify(source)
+    return tally(source)
+
+
+def tally(source: Path):
     groups = choices(source)
     votes = readings(
         source / "print-votes.csv",

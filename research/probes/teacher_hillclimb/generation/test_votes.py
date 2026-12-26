@@ -65,7 +65,7 @@ def test_pair_union_underfill_and_joint_votes(tmp_path):
     assert len(selected) == len(prints.ARMS) * 6
     assert selected[fixed] == [(23, 0), (21, 0), (22, 0)]
     assert selected["first", "silver", "wide"] == []
-    result = votes.evaluate(tmp_path)
+    result = votes.tally(tmp_path)
     overall = result["overall"]
     assert overall["union"]["selected"] == 5
     assert overall["arms"]["fixed"] == {
@@ -105,7 +105,7 @@ def test_screen_boundary_and_combined_style_loss(tmp_path):
             ("second", "sepia", "balanced"): [(40, 0)],
         },
     )
-    result = votes.evaluate(tmp_path)
+    result = votes.tally(tmp_path)
     feedback = result["screens"]["adaptive_vs_fixed"]
     extra = result["screens"]["agreement_vs_balanced"]
     assert feedback["delta"] == extra["delta"] == 5
@@ -163,7 +163,7 @@ def test_missing_duplicate_invalid_or_extra_vote(tmp_path, row):
     path = tmp_path / "print-votes.csv"
     path.write_text("\n".join([*path.read_text().splitlines()[:-1], row]))
     with pytest.raises(ValueError):
-        votes.evaluate(tmp_path)
+        votes.tally(tmp_path)
 
 
 def test_ballot_strips_notes_and_rejects_replaced_pixels(tmp_path, monkeypatch):
