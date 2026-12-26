@@ -1,0 +1,1147 @@
+{
+  "concepts": {
+    "cyanotype": {
+      "arms": {
+        "ablation": {
+          "clear_both": 1,
+          "effect": 6,
+          "gained": 0,
+          "individual": {
+            "d": 6,
+            "e": 5,
+            "f": 6
+          },
+          "intact": 16,
+          "lost": 1,
+          "match": 11,
+          "preserved": 11,
+          "selected": 16,
+          "split": 1,
+          "swaps": 9,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 6
+        },
+        "agreement": {
+          "clear_both": 1,
+          "effect": 6,
+          "gained": 0,
+          "individual": {
+            "d": 6,
+            "e": 5,
+            "f": 6
+          },
+          "intact": 16,
+          "lost": 1,
+          "match": 13,
+          "preserved": 13,
+          "selected": 16,
+          "split": 1,
+          "swaps": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 6
+        },
+        "historical": {
+          "clear_both": 1,
+          "effect": 8,
+          "gained": 0,
+          "individual": {
+            "d": 7,
+            "e": 6,
+            "f": 9
+          },
+          "intact": 16,
+          "lost": 0,
+          "match": 11,
+          "preserved": 11,
+          "selected": 16,
+          "split": 3,
+          "swaps": 0,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 7
+        },
+        "individual": {
+          "clear_both": 1,
+          "effect": 8,
+          "gained": 0,
+          "individual": {
+            "d": 7,
+            "e": 6,
+            "f": 9
+          },
+          "intact": 16,
+          "lost": 0,
+          "match": 11,
+          "preserved": 11,
+          "selected": 16,
+          "split": 3,
+          "swaps": 0,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 7
+        },
+        "paired": {
+          "clear_both": 1,
+          "effect": 8,
+          "gained": 0,
+          "individual": {
+            "d": 7,
+            "e": 6,
+            "f": 9
+          },
+          "intact": 16,
+          "lost": 0,
+          "match": 11,
+          "preserved": 11,
+          "selected": 16,
+          "split": 3,
+          "swaps": 0,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 7
+        },
+        "review": {
+          "clear_both": 1,
+          "effect": 7,
+          "gained": 0,
+          "individual": {
+            "d": 6,
+            "e": 5,
+            "f": 8
+          },
+          "intact": 16,
+          "lost": 1,
+          "match": 10,
+          "preserved": 10,
+          "selected": 16,
+          "split": 3,
+          "swaps": 5,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 6
+        },
+        "scores": {
+          "clear_both": 1,
+          "effect": 7,
+          "gained": 0,
+          "individual": {
+            "d": 7,
+            "e": 6,
+            "f": 7
+          },
+          "intact": 16,
+          "lost": 0,
+          "match": 11,
+          "preserved": 11,
+          "selected": 16,
+          "split": 1,
+          "swaps": 8,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 7
+        }
+      },
+      "ceiling": 7,
+      "eligible": 35,
+      "split": 5,
+      "unknowns": 0,
+      "usable_options": 8
+    },
+    "gravity": {
+      "arms": {
+        "ablation": {
+          "clear_both": 8,
+          "effect": 11,
+          "gained": 2,
+          "individual": {
+            "d": 6,
+            "e": 7,
+            "f": 9
+          },
+          "intact": 16,
+          "lost": 1,
+          "match": 12,
+          "preserved": 12,
+          "selected": 16,
+          "split": 4,
+          "swaps": 3,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 8
+        },
+        "agreement": {
+          "clear_both": 8,
+          "effect": 10,
+          "gained": 2,
+          "individual": {
+            "d": 6,
+            "e": 7,
+            "f": 9
+          },
+          "intact": 16,
+          "lost": 1,
+          "match": 12,
+          "preserved": 12,
+          "selected": 16,
+          "split": 4,
+          "swaps": 4,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 8
+        },
+        "historical": {
+          "clear_both": 8,
+          "effect": 10,
+          "gained": 0,
+          "individual": {
+            "d": 6,
+            "e": 7,
+            "f": 8
+          },
+          "intact": 16,
+          "lost": 0,
+          "match": 11,
+          "preserved": 11,
+          "selected": 16,
+          "split": 4,
+          "swaps": 0,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 7
+        },
+        "individual": {
+          "clear_both": 8,
+          "effect": 11,
+          "gained": 2,
+          "individual": {
+            "d": 6,
+            "e": 7,
+            "f": 9
+          },
+          "intact": 16,
+          "lost": 1,
+          "match": 11,
+          "preserved": 11,
+          "selected": 16,
+          "split": 4,
+          "swaps": 2,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 8
+        },
+        "paired": {
+          "clear_both": 8,
+          "effect": 10,
+          "gained": 0,
+          "individual": {
+            "d": 6,
+            "e": 7,
+            "f": 8
+          },
+          "intact": 16,
+          "lost": 0,
+          "match": 11,
+          "preserved": 11,
+          "selected": 16,
+          "split": 4,
+          "swaps": 0,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 7
+        },
+        "review": {
+          "clear_both": 9,
+          "effect": 11,
+          "gained": 1,
+          "individual": {
+            "d": 6,
+            "e": 7,
+            "f": 9
+          },
+          "intact": 16,
+          "lost": 0,
+          "match": 12,
+          "preserved": 12,
+          "selected": 16,
+          "split": 4,
+          "swaps": 3,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 8
+        },
+        "scores": {
+          "clear_both": 8,
+          "effect": 11,
+          "gained": 2,
+          "individual": {
+            "d": 6,
+            "e": 7,
+            "f": 9
+          },
+          "intact": 16,
+          "lost": 1,
+          "match": 12,
+          "preserved": 12,
+          "selected": 16,
+          "split": 4,
+          "swaps": 3,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 8
+        }
+      },
+      "ceiling": 8,
+      "eligible": 32,
+      "split": 6,
+      "unknowns": 0,
+      "usable_options": 11
+    },
+    "iris": {
+      "arms": {
+        "ablation": {
+          "clear_both": 4,
+          "effect": 3,
+          "gained": 1,
+          "individual": {
+            "d": 3,
+            "e": 2,
+            "f": 2
+          },
+          "intact": 16,
+          "lost": 0,
+          "match": 15,
+          "preserved": 15,
+          "selected": 16,
+          "split": 3,
+          "swaps": 9,
+          "unanimous": 1,
+          "unknowns": 16,
+          "useful": 2
+        },
+        "agreement": {
+          "clear_both": 4,
+          "effect": 3,
+          "gained": 1,
+          "individual": {
+            "d": 3,
+            "e": 3,
+            "f": 2
+          },
+          "intact": 16,
+          "lost": 0,
+          "match": 15,
+          "preserved": 15,
+          "selected": 16,
+          "split": 2,
+          "swaps": 11,
+          "unanimous": 2,
+          "unknowns": 17,
+          "useful": 2
+        },
+        "historical": {
+          "clear_both": 2,
+          "effect": 2,
+          "gained": 0,
+          "individual": {
+            "d": 1,
+            "e": 1,
+            "f": 1
+          },
+          "intact": 16,
+          "lost": 0,
+          "match": 15,
+          "preserved": 15,
+          "selected": 16,
+          "split": 0,
+          "swaps": 0,
+          "unanimous": 1,
+          "unknowns": 19,
+          "useful": 1
+        },
+        "individual": {
+          "clear_both": 3,
+          "effect": 3,
+          "gained": 1,
+          "individual": {
+            "d": 2,
+            "e": 1,
+            "f": 2
+          },
+          "intact": 16,
+          "lost": 0,
+          "match": 15,
+          "preserved": 15,
+          "selected": 16,
+          "split": 1,
+          "swaps": 1,
+          "unanimous": 1,
+          "unknowns": 16,
+          "useful": 2
+        },
+        "paired": {
+          "clear_both": 4,
+          "effect": 3,
+          "gained": 1,
+          "individual": {
+            "d": 2,
+            "e": 2,
+            "f": 2
+          },
+          "intact": 16,
+          "lost": 0,
+          "match": 15,
+          "preserved": 15,
+          "selected": 16,
+          "split": 2,
+          "swaps": 2,
+          "unanimous": 1,
+          "unknowns": 13,
+          "useful": 2
+        },
+        "review": {
+          "clear_both": 4,
+          "effect": 3,
+          "gained": 1,
+          "individual": {
+            "d": 3,
+            "e": 2,
+            "f": 2
+          },
+          "intact": 16,
+          "lost": 0,
+          "match": 14,
+          "preserved": 14,
+          "selected": 16,
+          "split": 3,
+          "swaps": 8,
+          "unanimous": 1,
+          "unknowns": 19,
+          "useful": 2
+        },
+        "scores": {
+          "clear_both": 4,
+          "effect": 3,
+          "gained": 1,
+          "individual": {
+            "d": 3,
+            "e": 2,
+            "f": 2
+          },
+          "intact": 16,
+          "lost": 0,
+          "match": 14,
+          "preserved": 14,
+          "selected": 16,
+          "split": 3,
+          "swaps": 9,
+          "unanimous": 1,
+          "unknowns": 16,
+          "useful": 2
+        }
+      },
+      "ceiling": 2,
+      "eligible": 58,
+      "split": 3,
+      "unknowns": 63,
+      "usable_options": 3
+    },
+    "prismatic": {
+      "arms": {
+        "ablation": {
+          "clear_both": 3,
+          "effect": 5,
+          "gained": 0,
+          "individual": {
+            "d": 4,
+            "e": 4,
+            "f": 5
+          },
+          "intact": 16,
+          "lost": 1,
+          "match": 14,
+          "preserved": 14,
+          "selected": 16,
+          "split": 2,
+          "swaps": 4,
+          "unanimous": 3,
+          "unknowns": 0,
+          "useful": 5
+        },
+        "agreement": {
+          "clear_both": 2,
+          "effect": 6,
+          "gained": 1,
+          "individual": {
+            "d": 5,
+            "e": 5,
+            "f": 6
+          },
+          "intact": 16,
+          "lost": 1,
+          "match": 15,
+          "preserved": 15,
+          "selected": 16,
+          "split": 2,
+          "swaps": 4,
+          "unanimous": 4,
+          "unknowns": 0,
+          "useful": 6
+        },
+        "historical": {
+          "clear_both": 3,
+          "effect": 6,
+          "gained": 0,
+          "individual": {
+            "d": 5,
+            "e": 5,
+            "f": 6
+          },
+          "intact": 16,
+          "lost": 0,
+          "match": 15,
+          "preserved": 15,
+          "selected": 16,
+          "split": 2,
+          "swaps": 0,
+          "unanimous": 4,
+          "unknowns": 0,
+          "useful": 6
+        },
+        "individual": {
+          "clear_both": 3,
+          "effect": 6,
+          "gained": 0,
+          "individual": {
+            "d": 5,
+            "e": 5,
+            "f": 6
+          },
+          "intact": 16,
+          "lost": 0,
+          "match": 15,
+          "preserved": 15,
+          "selected": 16,
+          "split": 2,
+          "swaps": 0,
+          "unanimous": 4,
+          "unknowns": 0,
+          "useful": 6
+        },
+        "paired": {
+          "clear_both": 3,
+          "effect": 6,
+          "gained": 0,
+          "individual": {
+            "d": 5,
+            "e": 5,
+            "f": 6
+          },
+          "intact": 16,
+          "lost": 0,
+          "match": 15,
+          "preserved": 15,
+          "selected": 16,
+          "split": 2,
+          "swaps": 0,
+          "unanimous": 4,
+          "unknowns": 0,
+          "useful": 6
+        },
+        "review": {
+          "clear_both": 2,
+          "effect": 6,
+          "gained": 1,
+          "individual": {
+            "d": 5,
+            "e": 5,
+            "f": 6
+          },
+          "intact": 16,
+          "lost": 1,
+          "match": 14,
+          "preserved": 14,
+          "selected": 16,
+          "split": 2,
+          "swaps": 4,
+          "unanimous": 4,
+          "unknowns": 0,
+          "useful": 6
+        },
+        "scores": {
+          "clear_both": 3,
+          "effect": 6,
+          "gained": 0,
+          "individual": {
+            "d": 5,
+            "e": 5,
+            "f": 6
+          },
+          "intact": 16,
+          "lost": 0,
+          "match": 14,
+          "preserved": 14,
+          "selected": 16,
+          "split": 2,
+          "swaps": 3,
+          "unanimous": 4,
+          "unknowns": 0,
+          "useful": 6
+        }
+      },
+      "ceiling": 6,
+      "eligible": 26,
+      "split": 2,
+      "unknowns": 0,
+      "usable_options": 8
+    },
+    "sunlight": {
+      "arms": {
+        "ablation": {
+          "clear_both": 11,
+          "effect": 13,
+          "gained": 6,
+          "individual": {
+            "d": 8,
+            "e": 10,
+            "f": 11
+          },
+          "intact": 16,
+          "lost": 5,
+          "match": 13,
+          "preserved": 13,
+          "selected": 16,
+          "split": 5,
+          "swaps": 9,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 10
+        },
+        "agreement": {
+          "clear_both": 11,
+          "effect": 13,
+          "gained": 7,
+          "individual": {
+            "d": 9,
+            "e": 11,
+            "f": 11
+          },
+          "intact": 16,
+          "lost": 5,
+          "match": 14,
+          "preserved": 14,
+          "selected": 16,
+          "split": 4,
+          "swaps": 10,
+          "unanimous": 8,
+          "unknowns": 0,
+          "useful": 11
+        },
+        "historical": {
+          "clear_both": 11,
+          "effect": 11,
+          "gained": 0,
+          "individual": {
+            "d": 9,
+            "e": 9,
+            "f": 10
+          },
+          "intact": 16,
+          "lost": 0,
+          "match": 13,
+          "preserved": 13,
+          "selected": 16,
+          "split": 1,
+          "swaps": 0,
+          "unanimous": 9,
+          "unknowns": 0,
+          "useful": 9
+        },
+        "individual": {
+          "clear_both": 15,
+          "effect": 15,
+          "gained": 2,
+          "individual": {
+            "d": 11,
+            "e": 11,
+            "f": 12
+          },
+          "intact": 16,
+          "lost": 0,
+          "match": 12,
+          "preserved": 12,
+          "selected": 16,
+          "split": 1,
+          "swaps": 4,
+          "unanimous": 11,
+          "unknowns": 0,
+          "useful": 11
+        },
+        "paired": {
+          "clear_both": 13,
+          "effect": 15,
+          "gained": 5,
+          "individual": {
+            "d": 11,
+            "e": 13,
+            "f": 14
+          },
+          "intact": 16,
+          "lost": 1,
+          "match": 14,
+          "preserved": 14,
+          "selected": 16,
+          "split": 3,
+          "swaps": 6,
+          "unanimous": 11,
+          "unknowns": 0,
+          "useful": 13
+        },
+        "review": {
+          "clear_both": 8,
+          "effect": 10,
+          "gained": 4,
+          "individual": {
+            "d": 6,
+            "e": 8,
+            "f": 10
+          },
+          "intact": 16,
+          "lost": 5,
+          "match": 12,
+          "preserved": 12,
+          "selected": 16,
+          "split": 4,
+          "swaps": 7,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 8
+        },
+        "scores": {
+          "clear_both": 11,
+          "effect": 13,
+          "gained": 6,
+          "individual": {
+            "d": 8,
+            "e": 10,
+            "f": 11
+          },
+          "intact": 16,
+          "lost": 5,
+          "match": 13,
+          "preserved": 13,
+          "selected": 16,
+          "split": 5,
+          "swaps": 9,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 10
+        }
+      },
+      "ceiling": 16,
+      "eligible": 85,
+      "split": 11,
+      "unknowns": 0,
+      "usable_options": 22
+    }
+  },
+  "orders": 512,
+  "overall": {
+    "arms": {
+      "ablation": {
+        "clear_both": 27,
+        "effect": 38,
+        "gained": 9,
+        "individual": {
+          "d": 27,
+          "e": 28,
+          "f": 33
+        },
+        "intact": 80,
+        "lost": 8,
+        "match": 65,
+        "preserved": 65,
+        "selected": 80,
+        "split": 15,
+        "swaps": 34,
+        "unanimous": 21,
+        "unknowns": 16,
+        "useful": 31
+      },
+      "agreement": {
+        "clear_both": 26,
+        "effect": 38,
+        "gained": 11,
+        "individual": {
+          "d": 29,
+          "e": 31,
+          "f": 34
+        },
+        "intact": 80,
+        "lost": 8,
+        "match": 69,
+        "preserved": 69,
+        "selected": 80,
+        "split": 13,
+        "swaps": 37,
+        "unanimous": 24,
+        "unknowns": 17,
+        "useful": 33
+      },
+      "historical": {
+        "clear_both": 25,
+        "effect": 37,
+        "gained": 0,
+        "individual": {
+          "d": 28,
+          "e": 28,
+          "f": 34
+        },
+        "intact": 80,
+        "lost": 0,
+        "match": 65,
+        "preserved": 65,
+        "selected": 80,
+        "split": 10,
+        "swaps": 0,
+        "unanimous": 25,
+        "unknowns": 19,
+        "useful": 30
+      },
+      "individual": {
+        "clear_both": 30,
+        "effect": 43,
+        "gained": 5,
+        "individual": {
+          "d": 31,
+          "e": 30,
+          "f": 38
+        },
+        "intact": 80,
+        "lost": 1,
+        "match": 64,
+        "preserved": 64,
+        "selected": 80,
+        "split": 11,
+        "swaps": 7,
+        "unanimous": 27,
+        "unknowns": 16,
+        "useful": 34
+      },
+      "paired": {
+        "clear_both": 29,
+        "effect": 42,
+        "gained": 6,
+        "individual": {
+          "d": 31,
+          "e": 33,
+          "f": 39
+        },
+        "intact": 80,
+        "lost": 1,
+        "match": 66,
+        "preserved": 66,
+        "selected": 80,
+        "split": 14,
+        "swaps": 8,
+        "unanimous": 27,
+        "unknowns": 13,
+        "useful": 35
+      },
+      "review": {
+        "clear_both": 24,
+        "effect": 37,
+        "gained": 7,
+        "individual": {
+          "d": 26,
+          "e": 27,
+          "f": 35
+        },
+        "intact": 80,
+        "lost": 7,
+        "match": 62,
+        "preserved": 62,
+        "selected": 80,
+        "split": 16,
+        "swaps": 27,
+        "unanimous": 21,
+        "unknowns": 19,
+        "useful": 30
+      },
+      "scores": {
+        "clear_both": 27,
+        "effect": 40,
+        "gained": 9,
+        "individual": {
+          "d": 29,
+          "e": 30,
+          "f": 35
+        },
+        "intact": 80,
+        "lost": 6,
+        "match": 64,
+        "preserved": 64,
+        "selected": 80,
+        "split": 15,
+        "swaps": 32,
+        "unanimous": 23,
+        "unknowns": 16,
+        "useful": 33
+      }
+    },
+    "ceiling": 39,
+    "eligible": 236,
+    "split": 27,
+    "unknowns": 63,
+    "usable_options": 52
+  },
+  "paired_screen": {
+    "by_concept": {
+      "cyanotype": 0,
+      "gravity": 0,
+      "iris": 1,
+      "prismatic": 0,
+      "sunlight": 4
+    },
+    "delta": 5,
+    "passes": true
+  },
+  "prefix_mean_useful": {
+    "cyanotype": {
+      "flex": 3.76953125,
+      "full": 3.76953125,
+      "trim": 3.44140625
+    },
+    "gravity": {
+      "flex": 5.640625,
+      "full": 5.640625,
+      "trim": 4.8125
+    },
+    "iris": {
+      "flex": 0.681640625,
+      "full": 0.681640625,
+      "trim": 0.498046875
+    },
+    "prismatic": {
+      "flex": 4.384765625,
+      "full": 4.384765625,
+      "trim": 4.20703125
+    },
+    "sunlight": {
+      "flex": 7.3203125,
+      "full": 7.244140625,
+      "trim": 6.69140625
+    }
+  },
+  "rotations": {
+    "d": {
+      "concepts": {
+        "cyanotype": {
+          "checks": 32,
+          "gained": 0,
+          "historical": 6,
+          "lost": 0,
+          "paired": 6,
+          "swaps": 0
+        },
+        "gravity": {
+          "checks": 26,
+          "gained": 0,
+          "historical": 6,
+          "lost": 0,
+          "paired": 6,
+          "swaps": 0
+        },
+        "iris": {
+          "checks": 55,
+          "gained": 1,
+          "historical": 1,
+          "lost": 0,
+          "paired": 2,
+          "swaps": 2
+        },
+        "prismatic": {
+          "checks": 24,
+          "gained": 0,
+          "historical": 6,
+          "lost": 0,
+          "paired": 6,
+          "swaps": 0
+        },
+        "sunlight": {
+          "checks": 71,
+          "gained": 5,
+          "historical": 10,
+          "lost": 1,
+          "paired": 14,
+          "swaps": 7
+        }
+      },
+      "total": {
+        "checks": 208,
+        "gained": 6,
+        "historical": 29,
+        "lost": 1,
+        "paired": 34,
+        "swaps": 9
+      }
+    },
+    "e": {
+      "concepts": {
+        "cyanotype": {
+          "checks": 33,
+          "gained": 0,
+          "historical": 7,
+          "lost": 0,
+          "paired": 7,
+          "swaps": 0
+        },
+        "gravity": {
+          "checks": 24,
+          "gained": 0,
+          "historical": 7,
+          "lost": 0,
+          "paired": 7,
+          "swaps": 0
+        },
+        "iris": {
+          "checks": 56,
+          "gained": 1,
+          "historical": 1,
+          "lost": 0,
+          "paired": 2,
+          "swaps": 2
+        },
+        "prismatic": {
+          "checks": 23,
+          "gained": 0,
+          "historical": 5,
+          "lost": 0,
+          "paired": 5,
+          "swaps": 0
+        },
+        "sunlight": {
+          "checks": 45,
+          "gained": 6,
+          "historical": 10,
+          "lost": 1,
+          "paired": 15,
+          "swaps": 7
+        }
+      },
+      "total": {
+        "checks": 181,
+        "gained": 7,
+        "historical": 30,
+        "lost": 1,
+        "paired": 36,
+        "swaps": 9
+      }
+    },
+    "f": {
+      "concepts": {
+        "cyanotype": {
+          "checks": 31,
+          "gained": 0,
+          "historical": 6,
+          "lost": 0,
+          "paired": 6,
+          "swaps": 0
+        },
+        "gravity": {
+          "checks": 25,
+          "gained": 0,
+          "historical": 6,
+          "lost": 0,
+          "paired": 6,
+          "swaps": 1
+        },
+        "iris": {
+          "checks": 56,
+          "gained": 1,
+          "historical": 1,
+          "lost": 0,
+          "paired": 2,
+          "swaps": 1
+        },
+        "prismatic": {
+          "checks": 23,
+          "gained": 0,
+          "historical": 5,
+          "lost": 0,
+          "paired": 5,
+          "swaps": 0
+        },
+        "sunlight": {
+          "checks": 41,
+          "gained": 5,
+          "historical": 9,
+          "lost": 0,
+          "paired": 14,
+          "swaps": 6
+        }
+      },
+      "total": {
+        "checks": 176,
+        "gained": 6,
+        "historical": 27,
+        "lost": 0,
+        "paired": 33,
+        "swaps": 8
+      }
+    },
+    "s": {
+      "concepts": {
+        "cyanotype": {
+          "checks": 33,
+          "gained": 0,
+          "historical": 7,
+          "lost": 0,
+          "paired": 7,
+          "swaps": 0
+        },
+        "gravity": {
+          "checks": 25,
+          "gained": 0,
+          "historical": 7,
+          "lost": 0,
+          "paired": 7,
+          "swaps": 0
+        },
+        "iris": {
+          "checks": 55,
+          "gained": 1,
+          "historical": 1,
+          "lost": 0,
+          "paired": 2,
+          "swaps": 2
+        },
+        "prismatic": {
+          "checks": 24,
+          "gained": 0,
+          "historical": 6,
+          "lost": 0,
+          "paired": 6,
+          "swaps": 0
+        },
+        "sunlight": {
+          "checks": 76,
+          "gained": 5,
+          "historical": 9,
+          "lost": 1,
+          "paired": 13,
+          "swaps": 6
+        }
+      },
+      "total": {
+        "checks": 213,
+        "gained": 6,
+        "historical": 30,
+        "lost": 1,
+        "paired": 35,
+        "swaps": 8
+      }
+    }
+  }
+}

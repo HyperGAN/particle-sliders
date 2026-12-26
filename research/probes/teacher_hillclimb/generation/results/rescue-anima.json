@@ -1,0 +1,112 @@
+{
+  "cyanotype": {
+    "three": {
+      "fallback": {
+        "useful": 7.0,
+        "useful_if_filled_else_zero": 7.0
+      },
+      "original": {
+        "useful": 7.0,
+        "useful_if_filled_else_zero": 7.0
+      }
+    },
+    "two": {
+      "fallback": {
+        "useful": 3.45703125,
+        "useful_if_filled_else_zero": 0.298828125
+      },
+      "original": {
+        "useful": 3.76953125,
+        "useful_if_filled_else_zero": 0.134765625
+      }
+    }
+  },
+  "gravity": {
+    "three": {
+      "fallback": {
+        "useful": 4.27734375,
+        "useful_if_filled_else_zero": 2.359375
+      },
+      "original": {
+        "useful": 5.0,
+        "useful_if_filled_else_zero": 0.0
+      }
+    },
+    "two": {
+      "fallback": {
+        "useful": 5.263671875,
+        "useful_if_filled_else_zero": 3.76171875
+      },
+      "original": {
+        "useful": 5.640625,
+        "useful_if_filled_else_zero": 3.169921875
+      }
+    }
+  },
+  "iris": {
+    "three": {
+      "fallback": {
+        "useful": 1.0,
+        "useful_if_filled_else_zero": 1.0
+      },
+      "original": {
+        "useful": 1.0,
+        "useful_if_filled_else_zero": 1.0
+      }
+    },
+    "two": {
+      "fallback": {
+        "useful": 0.498046875,
+        "useful_if_filled_else_zero": 0.0
+      },
+      "original": {
+        "useful": 0.681640625,
+        "useful_if_filled_else_zero": 0.0
+      }
+    }
+  },
+  "prismatic": {
+    "three": {
+      "fallback": {
+        "useful": 4.16796875,
+        "useful_if_filled_else_zero": 1.828125
+      },
+      "original": {
+        "useful": 3.0,
+        "useful_if_filled_else_zero": 0.0
+      }
+    },
+    "two": {
+      "fallback": {
+        "useful": 4.541015625,
+        "useful_if_filled_else_zero": 0.66015625
+      },
+      "original": {
+        "useful": 4.384765625,
+        "useful_if_filled_else_zero": 0.2109375
+      }
+    }
+  },
+  "sunlight": {
+    "three": {
+      "fallback": {
+        "useful": 9.0,
+        "useful_if_filled_else_zero": 9.0
+      },
+      "original": {
+        "useful": 9.0,
+        "useful_if_filled_else_zero": 9.0
+      }
+    },
+    "two": {
+      "fallback": {
+        "useful": 7.244140625,
+        "useful_if_filled_else_zero": 7.244140625
+      },
+      "original": {
+        "useful": 7.244140625,
+        "useful_if_filled_else_zero": 7.244140625
+      }
+    }
+  }
+}

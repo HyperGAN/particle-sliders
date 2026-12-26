@@ -89,3 +89,28 @@ def test_sibling_cannot_borrow_an_unpurchased_cross_product():
         mask[:, 4] = True
         with pytest.raises(ValueError, match="invalid archive action"):
             observe(mask)
+
+
+def test_full_paired_audit_and_hindsight_bounds():
+    rows = archive.load()
+    universe = {transfer.key(r) for r in rows if r["valid"]}
+    group = {arm: set() for arm in anima.ALL}
+    for v, arm, i, j in votes.records(DATA / "anima-choices.csv", anima.FIELDS):
+        group[arm].add((v, int(i), int(j)))
+    held = paired.load(universe, DATA / "anima-votes.csv")
+    main = archive.read(DATA / "anima.json")
+    both = [transfer.ratings(k, rows) for k in "bc"]
+    clear = {x for x in universe if all(transfer.clear(t, x) for t in both)}
+    summary = anima.account(group, held, clear, universe)
+    assert main["overall"] == summary
+    assert all(
+        r["useful"] <= summary["ceiling"] <= r["selected"]
+        for r in summary["arms"].values()
+    )
+    assert summary["ceiling"] == sum(c["ceiling"] for c in main["concepts"].values())
+    assert (
+        main["rotations"]["s"]["total"]["paired"] == summary["arms"]["paired"]["useful"]
+    )
+    assert summary["arms"]["paired"]["useful"] - summary["arms"]["historical"][
+        "useful"
+    ] == sum(main["paired_screen"]["by_concept"].values())
