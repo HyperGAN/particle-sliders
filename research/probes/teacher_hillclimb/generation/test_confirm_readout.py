@@ -11,6 +11,7 @@ from . import (
     color,
     confirm,
     decoder,
+    fuse,
     output_votes,
     palette,
     readout,
@@ -107,6 +108,17 @@ def test_confirmed_panel_requires_visual_gain_and_exact_controls(tmp_path, monke
             for r in votes.READERS:
                 writer.writerow([*ident, r, 0, 2 * int(on.any()), 1, 1])
     output_votes.seal(p, p, design)
+    monkeypatch.setattr(
+        fuse,
+        "verify",
+        lambda m, cache, weights, i: {
+            "scene": i,
+            "off_bitwise": True,
+            "max_abs": 1e-6,
+            "errors_by_weight": {k: [0, 1e-6, 1e-6] for k in weights},
+        },
+    )
+    readout.verify(p, p, None, None, design)
     c.audit(p, p)
     report = archive.read(p / "confirm-audit.json")
     assert report["decision"]["passes"]
@@ -125,3 +137,11 @@ def test_confirmed_panel_requires_visual_gain_and_exact_controls(tmp_path, monke
     assert cyan["visual_agreement/mean"]["useful"] == 24
     cyan["visual_agreement/mean_neutral"]["useful"] = 24
     assert not c.decision(before, visual)["passes"]
+    saved = archive.read(p / "confirm-fusion.json")
+    saved["off_bitwise"] = False
+    study.dump(p / "confirm-fusion.json", saved)
+    with pytest.raises(ValueError, match="fusion"):
+        c.audit(p, p)
+    study.dump(p / "confirm.json", {})
+    with pytest.raises(ValueError, match="numerical summary"):
+        c.audit(p, p)

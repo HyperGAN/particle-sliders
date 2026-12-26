@@ -278,7 +278,8 @@ def scored(out, source, parts=None, design=ORIGINAL):
         study.dump(out / f"{design.name}-test.json", panel)
         write(out / f"{design.name}-visible.csv", values, design)
     records = outcomes(rows, goals, cal, test, panel, values)
-    write_scores(out / f"{design.name}.csv", records)
+    if out is not None:
+        write_scores(out / f"{design.name}.csv", records)
     checks = {
         e: {str(d): standards.visible(panel, e, values[f"{e}-{d}"]) for d in DOSES}
         for e in design.styles
@@ -292,15 +293,28 @@ def evaluate(out, source, parts=None):
     study.dump(out / "color.json", result)
 
 
-def verify(out, source, model, cache, design=ORIGINAL):
-    from . import fuse
-
+def first_weights(source, design):
+    """One first-seed filter for each complete condition in the visual audit."""
     weights = {}
     for i, (case, learner, seed, w) in enumerate(design.table(source)):
         if learner == "stock" and seed % 10 == 0 and case.inspect and w is not None:
             weights[str(i)] = w
+    return weights
+
+
+def verify(out, source, model, cache, design=ORIGINAL):
+    from . import fuse
+
+    weights = first_weights(source, design)
     index = design.scenes[0]
     result = fuse.verify(model, cache, weights, index)
+    if design != ORIGINAL:
+        result["parameters"] = archive.digest(
+            (source / f"{design.name}-parameters.csv").read_bytes()
+        )
+        result["inputs"] = archive.digest(
+            (source / f"{design.name}-test.json").read_bytes()
+        )
     study.dump(out / f"{design.name}-fusion.json", result)
 
 

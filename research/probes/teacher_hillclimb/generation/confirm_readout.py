@@ -122,17 +122,45 @@ def discount_decision(results, visual, primary):
 def evaluate(out, source, parts=None):
     rows, checks = readout.scored(out, source, parts, DESIGN)
     require(standards.locked(source)["qualified"], "pilot did not qualify")
-    study.dump(out / "confirm.json", dict(summary(rows), controls=checks))
+    result = dict(summary(rows), controls=checks)
+    if out is not None:
+        study.dump(out / "confirm.json", result)
+    return result
+
+
+def checked_fusion(source):
+    record = archive.read(source / "confirm-fusion.json")
+    errors = record["errors_by_weight"]
+    require(
+        record["scene"] == DESIGN.scenes[0]
+        and record["off_bitwise"] is True
+        and record["parameters"]
+        == archive.digest((source / "confirm-parameters.csv").read_bytes())
+        and record["inputs"]
+        == archive.digest((source / "confirm-test.json").read_bytes())
+        and errors.keys() == readout.first_weights(source, DESIGN).keys()
+        and all(
+            len(t) == 3 and t[0] == 0 and all(0 <= v <= 5e-5 for v in t)
+            for t in errors.values()
+        )
+        and record["max_abs"] == max(map(max, errors.values())),
+        "missing or stale confirmation fusion",
+    )
+    return archive.digest((source / "confirm-fusion.json").read_bytes())
 
 
 def audit(out, source):
     visual = output_votes.evaluate(source, DESIGN)
-    result = archive.read(source / "confirm.json")
+    result = evaluate(None, source)
+    require(
+        archive.read(source / "confirm.json") == result, "different numerical summary"
+    )
     primary = decision(result, visual)
     study.dump(
         out / "confirm-audit.json",
         {
             "visual": visual,
+            "fusion_sha256": checked_fusion(source),
             "decision": primary,
             "discount": discount_decision(result, visual, primary),
         },
