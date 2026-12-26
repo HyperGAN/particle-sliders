@@ -720,3 +720,48 @@ priority to first attempts that already look consistent.
    Do not assume early savings in image counts imply a reduction
    in elapsed time. The first, compulsory and optional rounds are
    sequential.
+
+## When a separate check can recognize the intended effect
+
+The preceding cut reduced the average to 86 renders, but lost 28
+of the 2,515 targeted successes. The two earlier searches sought one
+rule to protect
+both a specific reading and one derived from coarse color. A collector
+knows whether it has a separate, effect-specific check. Make one last
+cost attempt for that situation. Do not apply its threshold by default
+to a single coarse detector. Keep every result from earlier attempts.
+
+Use all 32 first attempts. Always retry invalid firsts. Always retry if
+the grade increase divided by two is below ½. For a one-grade improvement,
+skip a second attempt above a match floor of 0.75, 0.80, 0.85, 0.90 or
+0.95. For a two-grade improvement allow a lower match floor of 0.5, 0.8
+or 0.9, constrained to be no larger than the one-grade floor. As an
+optional adaptation, reduce both floors by 0, 0.01 or 0.03 per valid
+first beyond 22. Include equality at each floor. The dividing count
+reflects the 21–22 mean valid firsts in the sparse development cells.
+The hard admission criteria remain in force.
+
+Use 128 new draws per cell from 770000 + 1000i for development.
+Use **only targeted grades for selection**. Retain the original
+full schedule as a fallback. Seek at most half a point of overall
+1× loss and at most three points lost in any cell. Minimize cost
+then maximize raw successes, then passing scenes. Break ties in
+grid order (one-grade floor, two-grade floor, decrement).
+
+Use 256 new draws per cell from 780000 + 1000i for confirmation.
+Compare the full agreement rule, the fixed cut, the new plan,
+removing just the decrement, and matched random skipping. Use exactly the earlier
+10% savings, two-point paired margin and five-point per-cell
+limits. For this third search, also require a **99% paired lower
+bound** above −2 points for the primary targeted result. Repeat
+with coarse grades as a separate stress test, without selecting
+on that outcome. End the cost search here.
+
+The fixed cut has already earned the two supplemental checks above.
+Also test the new plan on both sets only if it passes these stricter
+targeted limits, averages no more than 86 renders and the paired 95%
+lower bound against the fixed cut is positive. Neither supplemental
+comparison may displace an earlier primary comparison. Retest on
+the released game at the original 95% level. For print styles these
+remain descriptive diagnostics because the two numerical readings
+share pixel measurements.
