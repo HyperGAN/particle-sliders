@@ -128,17 +128,19 @@ def evaluate(out, source, parts=None):
     return result
 
 
-def checked_fusion(source):
-    record = archive.read(source / "confirm-fusion.json")
+def checked_fusion(source, design=DESIGN):
+    prefix = design.name
+    path = source / f"{prefix}-fusion.json"
+    record = archive.read(path)
     errors = record["errors_by_weight"]
     require(
-        record["scene"] == DESIGN.scenes[0]
+        record["scene"] == design.scenes[0]
         and record["off_bitwise"] is True
         and record["parameters"]
-        == archive.digest((source / "confirm-parameters.csv").read_bytes())
+        == archive.digest((source / f"{prefix}-parameters.csv").read_bytes())
         and record["inputs"]
-        == archive.digest((source / "confirm-test.json").read_bytes())
-        and errors.keys() == readout.first_weights(source, DESIGN).keys()
+        == archive.digest((source / f"{prefix}-test.json").read_bytes())
+        and errors.keys() == readout.first_weights(source, design).keys()
         and all(
             len(t) == 3 and t[0] == 0 and all(0 <= v <= 5e-5 for v in t)
             for t in errors.values()
@@ -146,7 +148,7 @@ def checked_fusion(source):
         and record["max_abs"] == max(map(max, errors.values())),
         "missing or stale confirmation fusion",
     )
-    return archive.digest((source / "confirm-fusion.json").read_bytes())
+    return archive.digest(path.read_bytes())
 
 
 def audit(out, source):
@@ -167,28 +169,32 @@ def audit(out, source):
     )
 
 
-if __name__ == "__main__":
-    p = argparse.ArgumentParser(description=__doc__)
+def run(description, design, score, inspect):
+    p = argparse.ArgumentParser(description=description)
     p.add_argument("stage", choices=("measure", "evaluate", "fuse", "prepare", "audit"))
     p.add_argument("out", type=Path)
     p.add_argument("--source", type=Path, default=simulate.DATA)
-    p.add_argument("--shard", type=int, choices=range(len(DESIGN.cells)))
+    p.add_argument("--shard", type=int, choices=range(len(design.cells)))
     p.add_argument("--parts", type=Path)
     p.add_argument("--cache", type=Path)
     p.add_argument("--model", type=Path)
     args = p.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     if args.stage == "evaluate":
-        evaluate(args.out, args.source, args.parts)
+        score(args.out, args.source, args.parts)
     elif args.stage == "audit":
-        audit(args.out, args.source)
+        inspect(args.out, args.source)
     elif not args.cache:
         p.error("specify a private cache")
     elif args.stage == "prepare":
-        output_votes.prepare(args.out, args.source, args.cache, DESIGN)
+        output_votes.prepare(args.out, args.source, args.cache, design)
     elif args.stage == "fuse" and args.model:
-        readout.verify(args.out, args.source, args.model, args.cache, DESIGN)
+        readout.verify(args.out, args.source, args.model, args.cache, design)
     elif args.stage == "measure" and args.shard is not None:
-        readout.measure(args.out, args.source, args.cache, args.shard, DESIGN)
+        readout.measure(args.out, args.source, args.cache, args.shard, design)
     else:
         p.error("specify --shard to measure or --model to fuse")
+
+
+if __name__ == "__main__":
+    run(__doc__, DESIGN, evaluate, audit)

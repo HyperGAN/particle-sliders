@@ -44,6 +44,13 @@ class Panel:
     fold: str
     cells: tuple
     table: Callable
+    include_fast: bool = False
+
+    def inspect(self, case, learner, seed):
+        return case.inspect and (
+            (learner == "stock" and seed % 10 == 0)
+            or (learner == "fast" and self.include_fast)
+        )
 
     @property
     def styles(self):
@@ -297,7 +304,7 @@ def first_weights(source, design):
     """One first-seed filter for each complete condition in the visual audit."""
     weights = {}
     for i, (case, learner, seed, w) in enumerate(design.table(source)):
-        if learner == "stock" and seed % 10 == 0 and case.inspect and w is not None:
+        if design.inspect(case, learner, seed) and w is not None:
             weights[str(i)] = w
     return weights
 

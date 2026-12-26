@@ -32,6 +32,7 @@ KINDS = (
     "ink-votes",
     "color-votes",
     "confirm-votes",
+    "charts-votes",
     "iris-reader",
     "iris-votes",
     "moonprint-votes",
@@ -43,6 +44,10 @@ ROLES = ("off", "on")
 
 
 def design_for(kind):
+    if kind == "charts-votes":
+        from .chart_readout import DESIGN
+
+        return DESIGN
     if kind == "confirm-votes":
         from .confirm_readout import DESIGN
 
@@ -62,7 +67,7 @@ def material(source, cache, kind):
 
         yield from moonprint_readout.displays(source, cache)
         return
-    if kind in ("color-votes", "confirm-votes"):
+    if kind in ("color-votes", "confirm-votes", "charts-votes"):
         design = design_for(kind)
         groups = output_votes.groups(source, design)
         weights = {j: w for j, _, w in output_votes.trials(source, design)}
@@ -188,7 +193,7 @@ def run(source, cache, private, kind, out=None):
             writer = csv.writer(file, lineterminator="\n")
             writer.writerow(votes.HEAD)
             writer.writerows(sorted(rows))
-        if kind in ("color-votes", "confirm-votes"):
+        if kind in ("color-votes", "confirm-votes", "charts-votes"):
             output_votes.seal(source, out, design_for(kind))
         if kind == "moonprint-votes":
             from . import moonprint_readout

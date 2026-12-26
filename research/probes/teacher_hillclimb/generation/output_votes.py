@@ -29,9 +29,7 @@ def trials(source, design=readout.ORIGINAL):
     """Retain fixed first-seed trials, including the ones without a completed fit."""
     table = design.table(source)
     for i, (case, learner, seed, w) in enumerate(table):
-        if learner != "stock" or seed % 10 != 0:
-            continue
-        if case.inspect:
+        if design.inspect(case, learner, seed):
             yield i, case, w
     for j, (b, e) in enumerate(design.cells):
         yield (
