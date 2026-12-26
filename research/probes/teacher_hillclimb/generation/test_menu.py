@@ -17,7 +17,10 @@ pytestmark = pytest.mark.research
 
 def test_splits_and_tokens():
     assert len(set(render.SCENES)) == 152
-    assert [i for rows in render.FOLDS.values() for i in rows] == list(range(152))
+    assert [i for rows in render.FOLDS.values() for i in rows] == [
+        *range(152),
+        *range(400, 592),
+    ]
     assert len({render.seed(i) for i in range(152)}) == 152
     for fold in ("dev", "first", "second"):
         for i in render.FOLDS[fold]:
@@ -29,6 +32,27 @@ def test_splits_and_tokens():
         assert all(render.side(i) == 512 for i in render.FOLDS[fold])
         with pytest.raises(ValueError):
             list(render.requests(fold, ["silver"]))
+
+
+def test_new_description_pool_and_test_bank_are_disjoint():
+    jobs = list(render.requests("confirmation", ("off", "sepia", "cyan")))
+    heldout = list(render.requests("heldout", ("off",)))
+    assert len(set(jobs)) == len(jobs) == 640 and len(heldout) == 64
+    assert jobs[:5] == [
+        (400, "off", 0),
+        (400, "sepia", 2),
+        (400, "sepia", 5),
+        (400, "cyan", 2),
+        (400, "cyan", 5),
+    ]
+    assert len({render.seed(i) for i, _, _ in jobs + heldout}) == 192
+    assert len({render.prompt(*k) for k in jobs + heldout}) == 704
+    assert all(render.side(i) == 384 for i, _, _ in jobs)
+    assert all(render.side(i) == 512 for i, _, _ in heldout)
+    with pytest.raises(ValueError):
+        list(render.requests("heldout", ["sepia"]))
+    with pytest.raises(ValueError):
+        render.prompt(528, "cyan", 2)
 
 
 def test_signature(tmp_path):

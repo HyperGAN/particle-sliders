@@ -2002,3 +2002,64 @@ requests from the 24-simulation probabilities and 40 random others
 with weight five. Use the same controls and decision rule, including
 uniform and 16-per-cell sampling. Also show the forecast correction
 on that last sample. Run **all** game fits to check the result.
+
+## Does averaging the other scenes work on new photographs?
+
+The [small screen](results/marginal.json) passed. The mean of the
+other 15 palettes worked on three of four known collections, compared
+with one matched and two rotated. There were 234, 164 and 216 passing
+scenes out of 256, respectively. The shared palette without residual
+transfer also passed three fits. No new game or photographic evidence
+entered that screen. Keep the original results. Try this one comparison
+on new photographs.
+
+**New images.** Fix [192 more captions](print-confirmation.txt),
+32 per collection for four independent purchases, followed by 64
+further neutral subjects for testing. Keep groups interleaved as
+before. Use the same SD-Turbo pipeline, resolution and one-step
+parameters, with noise seed 880000 plus the zero-based row number.
+For each collection and each of sepia and cyan, buy a neutral and
+the explicit description as suffix and prefix (2, 5) for every
+scene. Pay 96 per request. The two tints can share cached neutrals.
+Render 640 images for the collections and 64 for the final test.
+Do not score the new images before freezing the captions and recipe.
+
+**Teaching.** Repeat the full agreement ranking on the explicit
+descriptions. Keep the same 16 ordered choices for all five observed
+targets, counting incomplete collections as failures. At fixed
+render cost compare the matched palette, the one-slot rotation, the
+mean of transfers from all 15 other positives, the same mean using
+only the 15 other neutrals and the earlier shared median palette.
+Keep the exact teaching control on the first 16 neutrals in every
+collection. No fit uses any of the 64 test images. Run the same
+ridge fit and three 192-update 0.20.0 fits for every attempt.
+Use training seeds 890000 + 1000b + 10i + j, where b = 0 to 3,
+i = 0 for sepia and 1 for cyan, j = 0 to 2. These are repeated
+seeds on eight collections, not independent requests per seed.
+
+**Decision.** Use the original held-out 1× displayed score and
+unchanged three style references. Compare the counts of first
+fits passing on at least 52 scenes and eight per group. Require
+the exact response to pass, zero, half and double to fail, all
+12 exact game fits per tint to pass and no other-style success
+at raw strength before clipping for the control or the proposed
+mean. Report the other targets' wrong-style counts as well.
+Check the final decoder convolution as before on the first new
+test image with each complete first-seed filter.
+
+Repeat blind first-seed inspection on the first eight new subjects
+per collection and tint with all six targets plus identity. Share
+votes for identical displays within a style and scene. Use the
+same visual rubric, three-reader majority, unknowns and missing
+fits as before, for 32 visual slots per tint and target.
+
+To support a gain from the mean, require the clean and specificity
+checks, at least eight of 12 successful game fits per tint, more
+game successes overall than matched and rotated transfer, no net
+loss to either in a tint, and more than the neutral-only average
+on both the numerical and visual counts in both tints. Also require
+at least as many useful displayed pairs as the matched palette
+in each tint. Report the shared palette separately. This is a
+descriptive decision on eight specific collections. The test
+cannot establish a benefit on a different generator or family
+of edits.

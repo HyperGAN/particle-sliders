@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import time
+from functools import cache
 from pathlib import Path
 
 import numpy as np
@@ -21,6 +22,8 @@ FOLDS = {
     "second": range(40, 64),
     "cal": range(64, 88),
     "test": range(88, 152),
+    "confirmation": range(400, 528),
+    "heldout": range(528, 592),
 }
 PHRASES = {
     "silver": (
@@ -46,14 +49,37 @@ PHRASES = {
 }
 
 
+@cache
+def confirmation():
+    rows = Path(__file__).with_name("print-confirmation.txt").read_text().splitlines()
+    require(
+        len(rows) == 192
+        and len(set(rows + SCENES + EXTRA)) == 192 + len(SCENES) + len(EXTRA),
+        "incomplete or repeated print captions",
+    )
+    return rows
+
+
 def side(i):
-    return 512 if 64 <= i < len(SCENES) else 384
+    return 512 if 64 <= i < len(SCENES) or i in FOLDS["heldout"] else 384
 
 
 def prompt(i, effect, action):
-    if i >= portrait.START:
+    if i in FOLDS["confirmation"] or i in FOLDS["heldout"]:
+        require(
+            (effect == "off" and action == 0)
+            or (
+                i in FOLDS["confirmation"]
+                and effect in ("sepia", "cyan")
+                and action in (2, 5)
+            ),
+            "unplanned confirmation render",
+        )
+        subject = confirmation()[i - FOLDS["confirmation"].start]
+    elif i >= portrait.START:
         return portrait.prompt(i, effect, action)
-    subject = (SCENES + EXTRA)[i]
+    else:
+        subject = (SCENES + EXTRA)[i]
     if effect == "off" and action == 0:
         return subject
     require(0 <= action < 6, "unknown prompt strategy")
@@ -64,10 +90,19 @@ def prompt(i, effect, action):
 def requests(fold, effects):
     for i in FOLDS[fold]:
         for effect in effects:
-            if effect != "off":
-                require(fold not in ("cal", "test"), "no positive evaluation renders")
-            for k in range(1 if effect == "off" else 6):
-                yield i, effect, k
+            if effect == "off":
+                yield i, effect, 0
+            elif fold == "confirmation":
+                require(effect in ("sepia", "cyan"), "unknown print style")
+                for k in (2, 5):
+                    yield i, effect, k
+            else:
+                require(
+                    fold not in ("cal", "test", "heldout"),
+                    "no positive evaluation renders",
+                )
+                for k in range(6):
+                    yield i, effect, k
 
 
 def path(out, i, effect, action):
@@ -75,6 +110,8 @@ def path(out, i, effect, action):
 
 
 def seed(i):
+    if i in FOLDS["confirmation"] or i in FOLDS["heldout"]:
+        return 880000 + i - FOLDS["confirmation"].start
     return portrait.seed(i) if i >= portrait.START else 610000 + i
 
 
