@@ -6,6 +6,7 @@ until we know whether the fixed schedule fills. Decisions below query
 only OFF rejections and paid validity bits. Ranking happens afterward.
 """
 
+from collections.abc import Callable
 from dataclasses import dataclass
 
 import numpy as np
@@ -24,19 +25,33 @@ class Collection:
     scheduled: np.ndarray
     reserved: int
     redirected: int
+    eligible: np.ndarray
 
 
-def collect(valid, order, limit, *, budget, rejected=None):
-    """Return paid and counterfactual *schedule* masks, never unseen grades.
+def run(
+    order: np.ndarray,
+    limit: int,
+    *,
+    width: int,
+    budget: int,
+    start: Callable[[int], bool],
+    edit: Callable[[int, int], bool],
+) -> Collection:
+    """Collect online. Call the supplied functions once per charged render.
 
-    In the two-attempt setting all 32 rows are admitted. In the
-    three-attempt archive replay we retain the rejected starts too.
-    If the budget cuts through a start, finish it before new starts.
+    start(i) buys OFF and returns whether edits are allowed. edit(i, k)
+    buys action k there and returns its hard validity. Use stable per-cell
+    seeds and save scores and images in the caller. Only use paid cells to
+    rank afterward. No images or grades are required up front.
+
+    Three-attempt schedules support rejected starts, with enough rows to
+    spend the original budget. Two-attempt schedules require exactly 32
+    admitted starts. If a callback fails, the caller owns any partial work.
     """
-    n, width = valid.shape
+    require(order.ndim == 2 and budget > 0, "invalid schedule or budget")
+    n = len(order)
     require(
         limit in (2, 3)
-        and order.shape[0] == n
         and order.shape[1] >= 3
         and np.issubdtype(order.dtype, np.integer)
         and np.all((order[:, :3] >= 0) & (order[:, :3] < width))
@@ -44,32 +59,44 @@ def collect(valid, order, limit, *, budget, rejected=None):
         "need ordered distinct actions",
     )
     require(
-        limit == 3 or (rejected is None and budget == 96 and n == 32),
+        limit == 3 or (budget == 96 and n == 32),
         "two attempts require the complete 32-start schedule",
     )
     scheduled = np.zeros((n, width), dtype=bool)
     paid = np.zeros_like(scheduled)
+    eligible = np.zeros_like(paid)
     occupied = np.zeros(n, dtype=bool)
     pending = []
     starts = 0
     spent = 0
+
+    def begin():
+        nonlocal spent, starts
+        require(starts < n and spent < budget, "exhausted starts or budget")
+        i = starts
+        starts += 1
+        spent += 1
+        allowed = start(i)
+        require(isinstance(allowed, (bool, np.bool_)), "expected an OFF admission bit")
+        require(limit == 3 or allowed, "two-attempt trial requires admitted starts")
+        return i, allowed
 
     def buy(i, k):
         nonlocal spent
         require(not paid[i, k] and spent < budget, "duplicate or over budget")
         spent += 1
         paid[i, k] = True
-        occupied[i] |= valid[i, k]
+        passed = edit(i, k)
+        require(isinstance(passed, (bool, np.bool_)), "expected an edit validity bit")
+        eligible[i, k] = passed
+        occupied[i] |= passed
 
     # Count all slots of the original order without looking through a
     # reservation. Remember an incomplete last start, including a bare OFF.
     partial = None
     while spent + len(pending) < budget:
-        require(starts < n, "cannot spend the original allowance")
-        i = starts
-        starts += 1
-        spent += 1
-        if rejected is not None and rejected[i]:
+        i, allowed = begin()
+        if not allowed:
             continue
         for j, k in enumerate(order[i, :limit]):
             if spent + len(pending) == budget:
@@ -99,10 +126,8 @@ def collect(valid, order, limit, *, budget, rejected=None):
                         break
                     buy(i, k)
             while starts < n and spent + 2 <= budget and occupied.sum() < COUNT:
-                i = starts
-                starts += 1
-                spent += 1
-                if rejected is not None and rejected[i]:
+                i, allowed = begin()
+                if not allowed:
                     continue
                 for k in order[i, :2]:
                     if spent == budget or occupied[i]:
@@ -119,7 +144,24 @@ def collect(valid, order, limit, *, budget, rejected=None):
         and (not enough or (starts == before and np.array_equal(paid, scheduled))),
         "changed complete schedule or incorrect charge",
     )
-    return Collection(starts, paid, before, scheduled, len(pending), changed)
+    return Collection(starts, paid, before, scheduled, len(pending), changed, eligible)
+
+
+def collect(valid, order, limit, *, budget, rejected=None):
+    """Replay using exactly the same callbacks as live collection."""
+    require(
+        valid.shape[0] == len(order)
+        and (rejected is None or len(rejected) == len(order)),
+        "unpaired schedule",
+    )
+    return run(
+        order,
+        limit,
+        width=valid.shape[1],
+        budget=budget,
+        start=lambda i: rejected is None or not rejected[i],
+        edit=lambda i, k: valid[i, k],
+    )
 
 
 def purchase(valid, order, baseline):

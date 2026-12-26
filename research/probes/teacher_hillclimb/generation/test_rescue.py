@@ -115,3 +115,48 @@ def test_archive_keeps_original_replay_ids():
             budget=budget,
         )
         assert ids == original
+
+
+@pytest.mark.parametrize("limit", [2, 3])
+def test_online_callbacks_only_buy_paid_cells(limit):
+    for seed in range(16):
+        rng = np.random.default_rng(seed)
+        attempts = retry.schedule(32, seed)
+        valid = rng.random((32, 6)) < 0.1 + 0.035 * seed
+        rejected = (rng.random(32) < 0.2) & (limit == 3)
+        events = []
+
+        def start(i, log=events, invalid=rejected):
+            assert len(log) < 96 and (i, None) not in log
+            log.append((i, None))
+            return not invalid[i]
+
+        def edit(i, k, log=events, invalid=rejected, bits=valid):
+            assert len(log) < 96 and (i, None) in log and not invalid[i]
+            assert (i, k) not in log
+            log.append((i, k))
+            return bits[i, k]
+
+        budget = 96 if limit == 2 else 79
+        got = rescue.run(
+            attempts, limit, width=6, budget=budget, start=start, edit=edit
+        )
+        assert len(events) == budget and got.starts == sum(j is None for _, j in events)
+        assert {cell for cell in events if cell[1] is not None} == set(
+            zip(*np.nonzero(got.paid), strict=True)
+        )
+        np.testing.assert_array_equal(got.eligible, valid & got.paid)
+        assert not got.paid[rejected].any()
+        assert sum(got.scheduled.any(1)) <= got.scheduled_starts
+
+
+def test_fail_explicitly_on_invalid_assumptions():
+    order = retry.schedule(32, 1)
+    with pytest.raises(ValueError, match="admitted starts"):
+        rescue.run(
+            order, 2, width=6, budget=96, start=lambda i: False, edit=lambda i, k: True
+        )
+    with pytest.raises(ValueError, match="validity bit"):
+        rescue.run(
+            order, 3, width=6, budget=96, start=lambda i: True, edit=lambda i, k: np.nan
+        )
