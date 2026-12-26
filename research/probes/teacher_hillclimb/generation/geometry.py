@@ -33,9 +33,10 @@ def features(rgb):
     return pixels.features(gray.reshape(64, 64))
 
 
-def extract(cache):
+def extract(cache, folds=FOLDS):
     result = {}
-    for fold in FOLDS:
+    for fold in folds:
+        require(fold in FOLDS, "unknown photographic test")
         manifest = render.verify_cache(cache, render.requests(fold, ("off",)))
         rows = []
         for i in render.FOLDS[fold]:
