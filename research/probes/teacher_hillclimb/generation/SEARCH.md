@@ -442,3 +442,43 @@ In a new search this could halve the paired training runs.
 It still requires forecasting the entire panel and can miss an
 individual condition's worst failures. It gives no uncertainty
 estimate for a new effect or a different training recipe.
+
+### When is it safe to stop?
+
+**Twenty ties leave room for a surprise.** In the first panel, all
+20 randomly checked pairs from the remaining 100 tied. Yet we could
+only narrow the average change over the 160 requests to between
+**−10.63 and +9.38 points**. The earlier estimate of typical error
+used every result. This [check](stopping.py) uses only the results
+available so far.
+
+We [planned](results/stopping-plan.csv) two looks at the average,
+first after buying half the paired fits and then after three
+quarters. Stop if the interval lies within five points of the
+corrected estimate. Otherwise finish all the fits. On the original
+[160 requests](results/stopping-prices.json) the next 40 random pairs
+also tied. By then the interval had narrowed to **[−2.50, +1.25]**
+and the estimate was +0.01. The full value was −1.25. This is a
+retrospective illustration. We set the second sample and the stopping
+rule after seeing the price experiment and before training on
+[320 strength requests](results/stopping-strength.json).
+
+**How can an interval work without a model of the training error?**
+Suppose the remaining pool of 100 contains exactly ten wins, two
+losses and 88 ties. We can count all ways to draw the 20 without
+replacement and compute the probability of each combination of
+win, loss and tie counts. For this proposed population add up
+probabilities no larger than that of the observed counts. Reject
+it if this sum is at most one in 40. Repeat for every possible
+population. The [implementation](stopping.py) uses integer counts,
+including every tie in probability. Add the exact net wins in the
+certainty group and take the smallest and largest average changes
+left. Repeat with the larger sample if needed.
+
+At each look the chance of rejecting the true population is at
+most one in 40. Across the two looks it is at most one in 20,
+even when the second look depends on the first. This gives at
+least 95% coverage for the **fixed panel**, conditional on the
+priority list and forecasts, under simple random sampling of the
+remainder. The point estimate can be biased after stopping.
+[Try the callback](README.md#when-to-stop-a-paired-comparison).

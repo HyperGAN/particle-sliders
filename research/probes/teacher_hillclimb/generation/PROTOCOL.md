@@ -2172,3 +2172,68 @@ five points of the estimate. Verify against all paired outcomes.
 The extra fits for that verification, the initial forecasts and
 the historical training are outside the hypothetical savings.
 
+
+## What can one archived Anima collection teach about color?
+
+**Separate transfer check.** The Moonprint cyanotype request is
+the one of the five for which a global color transform is plausible.
+The historical selection and the paired review kept the exact same
+16 pairs. Freeze those pairs in increasing scene order. Change
+only what we teach from them. This retrospective check trains
+a four-input RGB filter on archived displays. It makes no new
+Anima generations and does not train the Anima model. Keep images,
+prompts, paths, seeds from the private archive and reader notes
+private. No training choice or score threshold may be tuned here.
+
+**Test set.** Use 64 archived neutral outputs, 16 each from the
+prismatic, iris, gravity and sunlight runs in that order. Inspecting
+only the metadata, we found 68 distinct scene IDs available after
+excluding all training IDs. Interleave the four sources for 16
+rounds. Choose the first unused ID appearing in the fewest of the
+four pools, breaking ties in the original source order. Check that
+all 80 scene IDs and seeds are different and that evaluation images
+share no bytes with the training pairs. Keep all selected neutrals,
+including any rejected starts. Commit the scene positions before
+preparing the targets. Some IDs were attempted and left unused in
+the Moonprint run. The 64 outputs have not taught this filter but
+the archives and earlier judgments were available. These are
+neither new requests nor an untouched prompt bank.
+
+**Fits.** Use 64 × 64 area means of each 512 px RGB image in [0,1]
+and the same 0.20.0 print game with 192 updates and no EMA. Run
+seeds 900000, 900001 and 900002 and the cheap ridge fit for all
+eight targets. Include the exact control, direct RGB change,
+matched palette, shifted palette, mean of 15 other positive
+transfers, the same mean of other **neutral** transfers, shared
+median palette and median filter. Use the exact [print reference](results/color-reference.json)
+only for scoring and the clean control. Take no image, reference
+or reviewed grade from the evaluation set into any training
+decision. Save all filters before inspecting their effects.
+
+**Score.** Use the original displayed fidelity test after clipping
+and rounding at 512 px. The group floor applies to each of the four
+source runs. Require a bitwise identity at OFF, the 1× reference
+to pass, zero, half and double to fail, all three clean game fits
+to pass, and neither the clean nor proposed mean to pass for another
+style before clipping. The primary comparison is the separate
+mean of 15 transfers against **matched palette transfer**. To claim
+a numerical gain require at least two of three working mean fits
+and more than matched, direct and neutral-only. Report all eight
+plans and the cheap fits regardless. This measures resemblance
+to a print defined on a different generator. A failure could also
+reflect that choice of standard.
+
+**Blind image check.** Inspect all 64 pairs for each of the first
+game seed's exact, direct, matched, mean, neutral mean and shared
+palette outputs. Also include the cheap mean and the unchanged
+image. Shuffle the roles of the plans independently for three AI
+readers and share votes for identical pairs on the same scene.
+Hide source, method, weights, scores, other judgments and prompt.
+Identify OFF and ON. Use the original cyanotype rubric and majority
+of complete votes for a useful change. Count unknowns as misses.
+To support the gain visually require at least 52 useful pairs
+out of 64 with eight in each group on both clean and mean, more on
+mean than matched, direct and neutral mean, and no more than eight
+on unchanged images. Report gains and losses on the same scenes.
+Require both tests to support the overall claim. No promotion can
+follow from the result on one collection.
