@@ -209,3 +209,32 @@ def test_minimum_cost_keeps_every_possible_fit_and_hides_unseen_cells():
             assert int((mask & valid).sum()) == 16
         else:
             assert mask.sum() == 64 - full[:, 0].sum()
+
+
+def test_extraction_covers_third_attempts_without_inventing_extra_actions(monkeypatch):
+    """Exercise the real extraction path, including each fallback's purchases."""
+    neutral, gray = tones()
+    colors = {
+        "off": neutral,
+        "silver": gray,
+        "sepia": np.clip(gray + [0.09, 0.01, -0.10], 0, 1),
+        "cyan": np.clip(gray + [-0.12, 0.01, 0.12], 0, 1),
+    }
+    lock = prints.optimize(fake_table(render.requests("dev", palette.PRINTS)))
+    monkeypatch.setattr(render, "load", lambda path, i, e, k: colors[e])
+    for b in prints.BLOCKS:
+        data, book = prints.measures(None, b)
+        assert all(r["valid"] for r in data)
+        for e in palette.PRINTS:
+            order = retry.schedule(32, prints.seed(b, e))
+            third = set(order[:24, 2]) - set(prints.DESCRIPTIONS)
+            assert third
+            for j, i in enumerate(prints.indices(b)):
+                keys = book[str(i)]["cross"]
+                count = 3 if j < 24 else 2
+                need = set(order[j, :count]) | set(prints.DESCRIPTIONS)
+                assert {k for k in range(6) if f"{e}-{k}" in keys} == need
+            cases = prints.compare(b, e, data, book, lock)
+            for arm, base in prints.FALLBACKS.items():
+                for old, new in zip(cases[base], cases[arm], strict=True):
+                    np.testing.assert_array_equal(old, new)

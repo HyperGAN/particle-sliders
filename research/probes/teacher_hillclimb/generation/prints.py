@@ -83,8 +83,8 @@ def features(x):
 
 
 def measures(cache, block):
-    """Read present cells only. Store scores and compact cross-products for 32 × 2."""
-    seen = {e: retry.schedule(32, seed(block, e))[:, :2] for e in palette.PRINTS}
+    """Store cross-products for wide, description and fallback schedules."""
+    seen = {e: retry.schedule(32, seed(block, e)) for e in palette.PRINTS}
     book = {}
     rows = []
     for i, e, k in jobs(block):
@@ -97,7 +97,9 @@ def measures(cache, block):
         values = palette.measure(neutral, palette.describe(palette.display(rgb)), e)
         rows.append(dict(zip(palette.HEAD, [i, e, k, *values], strict=True)))
         position = indices(block).index(i)
-        if k in seen[e][position] or k in DESCRIPTIONS:
+        # Each fallback may pay for a third attempt only on the original 24.
+        count = 3 if position < 24 else 2
+        if k in seen[e][position, :count] or k in DESCRIPTIONS:
             diff = area(rgb) - x[:, :3]
             book[str(i)]["cross"][f"{e}-{k}"] = (x.T @ diff).tolist()
     return rows, book
