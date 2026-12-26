@@ -964,3 +964,53 @@ A gain of five or more slots on both references from the scalar
 quality and match step alone warrants a separate prospective audit of
 those scores before spending more on renders. It does not authorize
 relaxing a hard check. Show the evidence by concept either way.
+
+## Can paired review be cheaper without changing a single choice?
+
+Use only the **236 valid options**. The primary selection remains fixed.
+This is an additional study of the number of queried **pair** grades
+when using protected replacement. Grade values are fixed per item.
+A real reviewer could answer differently if shown fewer items or a
+different order. Charge one inspection for a pair, independently of
+render cost. The reference is the incumbent-first short circuit already
+checked on S, D, E and F. Its counts were 213, 208, 181 and 176.
+These four tables are known development data for this question.
+
+Consider non-incumbents in descending score and stored tie order.
+Ignore a challenger if its scene has a confirmed useful teacher.
+If the challenger is useful, confirm the incumbent in its scene
+before changing it. If the scene is new, test current incumbents in
+reverse priority order until finding a weak one to replace. Protect
+every confirmed useful choice. Cache every inspected item. The final
+selected pairs, including replacement slot order, must be identical
+to full [protected replacement](../replace.py).
+
+We tried two shortcuts on the four known tables. First, check an
+incumbent early if at least A competing options in its scene remain.
+Second, when at least B teachers are confirmed, examine incumbents
+weakest first until a weakness is confirmed or the cache is certified.
+Use A in {1, 2, 3, 10} and B in {0, 4, 6, 8, 10, 12, 14, 16}. A = 3
+and 10 have identical behavior since there are at most two competitors
+beside an incumbent. The first minimum was A = 3 and B = 14. Lock this
+choice, which means waiting for a useful challenger and checking for
+early completion when at most two slots remain in doubt. Development
+cost was 166 + 165 + 141 + 134 = 606 checks, down from 778.
+
+Also compute a lower bound on the number of queried bits required to
+certify the outcome under arbitrary assignments of the other bits.
+A selected proposal must outrank its unselected siblings and every
+unselected proposal from an unrepresented scene. Mark any item whose
+bit is necessary on its own, then match remaining pairwise constraints
+between selected and unselected items. Each disjoint comparison needs a
+different bit. This certificate uses hindsight and cannot select pairs.
+
+While the full-menu audit is being graded and before reading any of
+its judgments, reserve its U, V and W votes **on the same 236** as a
+separate cost replay. Evaluate each as if supplying the selector's
+fixed grades. Do not reuse any grade between these three experiments.
+Compare total inspections, each role and each concept, and report
+regressions. Require exact slot equality on all replays and a reduction
+of at least 15% in total to recommend testing the query order. Do not
+change any of the audit's reference calculations, admission criteria
+or observed selections. The votes cover familiar examples and the
+ordering experiment cannot establish speed in a live review.
