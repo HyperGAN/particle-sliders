@@ -52,7 +52,11 @@ class SecondRound:
         more = rows[: max(0, target - spent)]
         paid = self.initial.copy()
         paid[more, self.action[more]] = True
-        require(paid.sum() == 32 + np.clip(target, spent, 32), "bad second round")
+        # An OFF rejection can leave fewer than 32 scenes with a second option.
+        available = int(self.initial.sum()) + len(rows)
+        require(
+            paid.sum() == min(available, 32 + max(target, spent)), "bad second round"
+        )
         return paid
 
 

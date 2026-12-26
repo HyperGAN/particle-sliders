@@ -108,13 +108,17 @@ def gaps(gram, scene, cross, reference):
     )
 
 
-def paid(table, mask, gram, cross, rule):
+def paid(table, mask, gram, cross, rule, *, admitted=None):
     """Package visible measurements. Cross products follow row-major valid order."""
+    if admitted is None:
+        admitted = np.ones(len(mask), dtype=bool)
     require(
         mask.shape == table.valid.shape
         and mask.dtype == bool
-        and np.isin(mask.sum(1), [1, 2, 3]).all(),
-        "need one to three per scene",
+        and admitted.dtype == bool
+        and np.array_equal(mask.any(1), admitted)
+        and (mask.sum(1) <= 3).all(),
+        "need one to three per admitted scene",
     )
     n = len(mask)
     keys = np.full((n, TREATMENTS), -1, dtype=int)

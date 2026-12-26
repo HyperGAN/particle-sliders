@@ -162,3 +162,69 @@ def test_optional_hard_cap_can_stop_short_of_the_sixteenth_teacher(available, ex
     first = collect.run(start, edit, seed=12, plan="minimum", max_renders=64)
     assert len(calls) == first.renders == 64
     assert len(first.chosen) == available
+
+
+@pytest.mark.parametrize("admitted", [0, 7, 16, 21, 28, 32])
+@pytest.mark.parametrize("plan", ["minimum", "middle", "full"])
+def test_paid_menu_skips_impossible_offs_and_reinvests_only_at_middle_price(
+    admitted, plan
+):
+    calls = []
+    features = np.arange(12.0).reshape(4, 3)
+
+    def start(i):
+        return collect.Neutral(
+            i % 4,
+            0.1 if i < admitted or i % 2 else 0.36,
+            0,
+            features,
+            admitted=i < admitted or i % 2 == 0,
+        )
+
+    def edit(i, k):
+        assert i < admitted and (i, k) not in calls and k in (2, 5)
+        calls.append((i, k))
+        return collect.Edit(0.9, 2, 0.9, 0.9, 0.01 * features)
+
+    result = collect.run(
+        start,
+        edit,
+        seed=981,
+        plan=plan,
+        actions=(2, 5),
+        max_renders=96 if plan == "full" else 74,
+    )
+    count = {
+        "minimum": admitted,
+        "middle": min(42, 2 * admitted),
+        "full": 2 * admitted,
+    }[plan]
+    assert result.renders == 32 + count
+    assert result.bought == tuple(calls)
+    assert calls[:admitted] == [(i, 2) for i in range(admitted)]
+    assert len(result.chosen) == min(16, admitted)
+    assert all(k == 2 for _, k in result.chosen)
+    assert (result.common is None) == (admitted < 16)
+
+
+def test_ten_retries_reassigns_cancelled_attempts_to_incomplete_set():
+    def start(i):
+        return collect.Neutral(i % 4, 0.5 if i < 6 else 0.1, 0, np.ones((4, 1)))
+
+    def edit(i, k):
+        assert i >= 6
+        if k == 2:
+            return None
+        return collect.Edit(0.8, 2, 0.95, 0.9, np.ones((4, 3)))
+
+    discounted = collect.run(start, edit, seed=7, max_renders=74, actions=(2, 5))
+    assert discounted.renders == 74 and len(discounted.chosen) == 16
+    assert discounted.bought[26:] == tuple((i, 5) for i in range(6, 22))
+    for actions in [(2, 2), (-1, 2), (5, 6), ("2", 5), [2, 5]]:
+        with pytest.raises(ValueError, match="distinct action"):
+            collect.run(
+                lambda _: pytest.fail("paid for malformed input"),
+                edit,
+                seed=7,
+                actions=actions,
+            )
