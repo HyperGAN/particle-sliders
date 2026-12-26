@@ -157,8 +157,27 @@ def metrics(task, w):
 def report(rows, plans=ARMS, n=N):
     winner = plans[-1]
     rows = [r for r in rows if r["arm"] in plans and r["seed"] % 1000 < n]
+    for arm in plans:
+        require(
+            [(r["condition"], r["effect"], r["seed"]) for r in rows if r["arm"] == arm]
+            == [t for t in tasks() if t[2] % 1000 < n],
+            "missing, duplicate or unordered release trial",
+        )
+    for r in rows:
+        require(
+            0 <= r["teachers"] <= COUNT
+            and all(r[k] in (0, 1) for k in ("working", "nominal", "wrong")),
+            "invalid trial",
+        )
+        require(
+            r["teachers"] == COUNT
+            or not any(
+                r[k] for k in ("working", "nominal", "scenes", "raw_scenes", "wrong")
+            ),
+            "incomplete fit passed",
+        )
     cells = {}
-    for i, (c, e) in enumerate(CELLS):
+    for c, e in CELLS:
         arms = {}
         for arm in plans:
             group = [
@@ -166,11 +185,6 @@ def report(rows, plans=ARMS, n=N):
                 for r in rows
                 if r["condition"] == c and r["effect"] == e and r["arm"] == arm
             ]
-            require(
-                [r["seed"] for r in group]
-                == list(range(680000 + 1000 * i, 680000 + 1000 * i + n)),
-                "trial order",
-            )
             arms[arm] = {
                 "incomplete": sum(r["teachers"] < COUNT for r in group),
                 **{
@@ -230,6 +244,40 @@ def report(rows, plans=ARMS, n=N):
     }
 
 
+def contrast(group):
+    """One paired change on the same 240 requests, including failures to fill."""
+    plans = ("clean", "balanced", "agreement")
+    result = report(group, plans)
+    return result["agreement_against"]["balanced"]
+
+
+def fidelity(results):
+    """How often did the cheap solver get a request's outcome right?"""
+    report = {}
+    for arm in ARMS + ORDINARY[2:] + COARSE[1:]:
+
+        def rows(key, arm=arm):
+            return [r for r in results[key] if r["arm"] == arm]
+
+        fast, stock = rows("fast"), rows("stock")
+        require(
+            fast
+            and [[r[k] for k in HEAD] for r in fast]
+            == [[r[k] for k in HEAD] for r in stock],
+            "unpaired predictions",
+        )
+        matrix = np.zeros((2, 2), dtype=int)
+        for a, b in zip(fast, stock, strict=True):
+            matrix[a["nominal"], b["nominal"]] += 1
+        report[arm] = {
+            "both_fail": int(matrix[0, 0]),
+            "stock_only": int(matrix[0, 1]),
+            "fast_only": int(matrix[1, 0]),
+            "both_pass": int(matrix[1, 1]),
+        }
+    return report
+
+
 def evaluate(out, source, *, shards=False, supplement=False):
     tag = "ranking" if supplement else "game"
     saved = read_exports(source, shards, tag)
@@ -265,7 +313,7 @@ def evaluate(out, source, *, shards=False, supplement=False):
     if supplement:
         with (out / "game.csv").open() as file:
             for row in csv.DictReader(file):
-                if row["arm"] in ("clean", "breadth"):
+                if row["arm"] in ARMS:
                     for name in (
                         "seed",
                         "teachers",
@@ -283,9 +331,11 @@ def evaluate(out, source, *, shards=False, supplement=False):
             k: {
                 "ordinary": report(group, ORDINARY),
                 "coarse": report(group, COARSE, N // 2),
+                "combined_vs_balanced": contrast(group),
             }
             for k, group in results.items()
         }
+        study.dump(out / "fidelity.json", fidelity(results))
     else:
         summary = {key: report(group) for key, group in results.items()}
     study.dump(out / f"{tag}.json", summary)

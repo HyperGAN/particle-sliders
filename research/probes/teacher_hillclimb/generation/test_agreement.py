@@ -66,3 +66,37 @@ def test_saved_image_replay():
     assert rows == read(s.DATA / "replay.json")
     assert sum(x["renders"] for x in rows["pools"].values()) == 733
     assert sum(x["three"]["filled"] for x in rows["pools"].values()) == 1536
+
+
+def test_two_readers_and_direction_ablation_from_saved_rows():
+    import csv
+
+    from ..archive import read
+    from . import ablate
+
+    with (s.DATA / "ablation.csv").open() as f:
+        extra = list(csv.DictReader(f))
+    for which in ("test", "coarse"):
+        with (s.DATA / f"agreement-{which}.csv").open() as f:
+            rows = list(csv.DictReader(f))
+        assert a.summarize(rows) == read(s.DATA / f"agreement-{which}.json")
+        addon = [dict(r, arm="ablation") for r in extra if r["reader"] == which]
+        packed = []
+        for start, row in zip(range(0, len(rows), len(a.ARMS)), addon, strict=True):
+            for r in (*rows[start : start + len(a.ARMS)], row):
+                packed.append(
+                    [
+                        r["condition"],
+                        r["effect"],
+                        int(r["seed"]),
+                        r["arm"],
+                        *(int(r[k]) for k in s.METRICS),
+                    ]
+                )
+        assert ablate.measure(packed) == read(s.DATA / "ablation.json")[which]
+        with pytest.raises(ValueError):
+            ablate.measure(packed[:-1])
+        # Replay one complete group of decisions directly from the draws.
+        from itertools import islice
+
+        assert packed[:6] == list(islice(ablate.rows(which == "coarse"), 6))
