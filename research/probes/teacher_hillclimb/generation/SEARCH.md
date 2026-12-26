@@ -352,3 +352,36 @@ forecast accurate within five points could still miss a loss
 large enough to matter at the two-point savings threshold. The
 [price experiment](results/uncertainty-test.json) has separate
 draws and predictions recorded before those fits started.
+
+### Did a smaller version of the same game do better?
+
+For a [second proxy](packed.py) we compressed 4,096 feature
+rows and their corresponding RGB changes to 16 rows per scene.
+The linear predictions and target changes retain their dot products
+within a scene. The axes of two different scenes may now represent
+different things. Interactions across samples, noise and penalties
+can also change. We used the released packed domain, the same
+128 updates and the original full-resolution test drawings.
+
+| Change | Compact gain | Full gain | Full minus compact, 95% interval | Right calls among changes |
+| --- | ---: | ---: | ---: | ---: |
+| New 32 × 2 vs original 24 × 3 | +10.83 | +22.92 | [+6.67, +17.50] | 16 / 57 |
+| Buy 32 × 2 only | +4.17 | +4.17 | [−6.25, +5.83] | 10 / 48 |
+| Rerank the 32 × 2 pool | +6.67 | +18.75 | [+6.25, +17.92] | 5 / 51 |
+| Reassign retries on 24 starts | +1.25 | +2.08 | [−4.17, +5.83] | 4 / 29 |
+| Add only direction, targeted | 0 | +3.33 | [0, +6.67] | 0 / 20 |
+| Add only direction, coarse | +13.33 | +20.83 | [−1.67, +16.69] | 2 / 27 |
+
+[All 1,680 comparisons](results/packed.json) used the same
+teacher choices as their full-resolution counterparts. The compact
+version passed all 240 clean controls and never passed for a wrong
+effect. Still, only 174 of 240 pass decisions on the original
+24 × 3 plan agreed with full training. On the new 32 × 2 plan,
+203 of 240 agreed. Both missed the 95% requirement. In the second
+row, even the **exact same average effect** hid different decisions
+on individual draws.
+
+[The matched 960 attempts](results/packed-time.json) took 8,432 CPU
+seconds, below 13,905 but short of the twofold speed target. This
+method cost about 179 times as much as the fast linear fit and
+gave a less accurate estimate of the main effect.
