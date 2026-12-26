@@ -119,3 +119,57 @@ def test_knot_medians_use_one_vote_per_scene():
     with pytest.raises(ValueError):
         c.references(records[:-1])
     assert c.bands(np.zeros((64, 64, 3))) == [None, None]
+
+
+def test_budget_needs_all_seeds_and_checks_competing_references():
+    from . import render
+    from . import standards as st
+
+    rows = [
+        {
+            "scene": i,
+            "gram": (np.eye(4) * 512**2).tolist(),
+            "energy": dict.fromkeys(palette.PRINTS, 200000000),
+        }
+        for i in render.FOLDS["cal"]
+    ]
+    cal = {"rows": rows}
+    goals = {
+        name: c.curve([tone, tone])
+        for name, tone in zip(
+            palette.PRINTS, ([0, 0, 0], [0.2, 0, -0.2], [-0.2, 0, 0.2]), strict=True
+        )
+    }
+
+    def clean(index):
+        return {
+            "config": st.CONFIGS[index],
+            "fits": [
+                {
+                    "effect": e,
+                    "seed": k,
+                    "weight": goals[e].tolist(),
+                    "display": [[200000000, 200000000]] * 24,
+                }
+                for e, k in st.tasks()
+            ],
+        }
+
+    first = clean(0)
+    assert st.budget([first], cal, goals)["qualified"]
+    with pytest.raises(ValueError, match="past qualification"):
+        st.budget([first, clean(1)], cal, goals)
+    first["fits"][0]["weight"] = goals["cyan"].tolist()
+    assert not st.budget([first], cal, goals)["qualified"]
+    first["fits"][0]["display"] = [[0, 0]] * 24
+    second = clean(1)
+    both = st.budget([first, second], cal, goals)
+    assert both["config"] == st.CONFIGS[1] and both["qualified"]
+    assert both["trace"][0]["correct"] == 8 and both["trace"][0]["wrong"] == 1
+    second["fits"].pop()
+    with pytest.raises(ValueError, match="different pilot"):
+        st.budget([first, second], cal, goals)
+    with pytest.raises(ValueError, match="measurement"):
+        st.visible(cal, "silver", [[0, 0]] * 23)
+    with pytest.raises(ValueError):
+        st.bank(cal, "test")
