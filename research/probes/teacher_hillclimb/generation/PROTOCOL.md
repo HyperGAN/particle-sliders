@@ -2381,3 +2381,65 @@ paired lower bound, worst-cell and control checks against that
 plan. Report the full upper-quartile and ten-retry upper-quartile
 counts alongside. The purchased outcomes are a replay. All 320
 full collections and all training attempts enter the study cost.
+
+## Can more varied neutrals teach the same filter better?
+
+On the earlier 160 fits under 0.20.0, every game trained on
+the exact drawing rule passed on drawings. On the **first** 64
+photographic geometries only 61 of 80 outline fits and 29 of 80
+cyanotype fits passed. Ridge passed all 160 in both places.
+Even when we knew which rule to teach, training it on a narrow
+range of gray shapes left errors on unfamiliar inputs. This
+development result motivates a further change to training pairs.
+The original geometry test and its decisions remain unchanged.
+
+**Intervention.** Once 16 paid examples have identified a single
+linear filter, it can also generate a target on a different neutral.
+The tasks here allow us to draw such inputs without calling an
+image model. Try 16 fixed gray textures with a range of contrasts,
+sizes of uniform regions and frequencies of edges. Apply the
+estimated filter to the 13 features of each new neutral. Keep
+the filter coefficients fixed. Do not estimate them again on
+the textures. No texture enters selection, ranking or pricing.
+In particular this requires that we already have a common
+transformation, so it does not apply to the direct arm.
+
+**Cheap design.** Measure the average product XᵀX of features on
+the 384 training drawings and separately on the 16 development
+neutral photographs. Exclude all test images and ON images. For
+a proposed bank with mean product H and a development product G,
+score trace((H + 1e−8 I)⁻¹ G) / 13. This measures how an isotropic
+error in the game's transformed coordinates would carry over to
+the development images. Minimize the larger of the two scores.
+The model for error could be wrong. Generate a fixed pool of
+textures, then repeatedly replace one slot by a different texture
+if that improves the objective. Record the pool, the start and
+all changes. Commit the final 16 before any game fits on textures.
+All requests and both effects use the same bank in the same order.
+
+**Test.** Reuse the 320 targeted requests in the strength study,
+including the exact control, both ten-retry targets, their game
+seeds and training budget. Change only the neutral fields on
+which the common edit is demonstrated. Compare three new attempts
+on each request against the original attempts with that strength.
+Use ParticleGAN 0.20.1, the same initialization and 128 updates.
+Short sets count as failures. Confirm all scoring on the same
+individual drawings and the two photographic banks. Count the
+number that pass on **both** the drawings and the second bank
+at 1×. Keep the 15% limit and the original paired intervals.
+Also show each bank separately and the performance of the cheap fit.
+
+The primary comparison uses **ten retries with upper-quartile
+strength** on the second photographic bank. Require a gain of
+five percentage points or more, a positive lower bound and no
+condition losing over five points. On drawings require a lower
+bound above −2 points and no condition losing over five. Require
+at least 31/32 exact controls trained on textures passing per
+cell on each of these two tests, and no wrong-effect passes.
+If these hold, require the same gain test on the joint outcome
+to credit improved reliability across both inputs. Show the
+median as a matched diagnostic. This is an attempt to fix a
+failed clean control. Report that failure independently. An
+improvement would show how to teach these two known operators
+on a wider variety of inputs. It would not establish that a
+generator can learn a new effect from gray textures.
