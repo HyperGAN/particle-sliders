@@ -241,7 +241,6 @@ coarse successes under the hard cap. This is an after-the-fact cost
 check on the same fast test. The original comparison above includes
 the extra renders and the three successes.
 
-
 ## How fast was the search?
 
 The [matched timing](results/timing.json) covers 960 attempts on the
@@ -267,7 +266,6 @@ All six timings include their scoring or prediction work. The first
 is a rerun. The others are the original commands. The forecast uses
 already fitted examples from the earlier game trials. Their training
 cost is separate.
-
 
 ## What happened when we trained on the cheaper selections?
 
@@ -316,7 +314,6 @@ None cleared the accuracy requirement. For example, the toy called
 a tie correctly on **218 of 240** draws in the targeted direction
 test. It missed every actual change. A high overall agreement rate
 can be misleading for hill climbing.
-
 
 ### Could earlier errors help?
 
@@ -385,3 +382,63 @@ on individual draws.
 seconds, below 13,905 but short of the twofold speed target. This
 method cost about 179 times as much as the fast linear fit and
 gave a less accurate estimate of the main effect.
+
+## How many game fits do we need?
+
+**Use earlier errors.** For each cheap fit, simulate 24 possible
+game fits by adding errors observed in the earlier study. Match
+them using the estimated edit and how closely it fits the training
+images. Choose how to match on 720 earlier training attempts.
+[Freeze the probabilities](results/predictions.csv)
+before starting the fresh runs. A predicted 18 successes in those
+24 simulations gives the new fit a 75% chance of working. A
+separate baseline uses frequencies for the same effect and
+cheap pass or fail.
+
+The [forecast](results/uncertainty-test.json)
+made better probability estimates for individual fits with targeted
+review. Its Brier score, the average squared error for a binary
+outcome, fell from 0.134 for hard yes/no predictions to 0.106. Simple
+frequencies scored 0.122. With coarse review, simple frequencies
+won (0.123 versus 0.180 using historical errors).
+
+This forecast was a poor guide to the **choice**. At ten retries
+with a median target it predicted a gain of 6.25 points over full
+direct. The measured change was −1.25. The 95% interval for the
+discrepancy was [−11.62, −3.54]. On outlines alone it expected
+almost 80/80 to pass with ten retries, against 58 observed.
+The earlier errors came from different teaching targets.
+
+### Could we check half as many pairs?
+
+For the 160-request comparison of ten retries against the full
+direct fit, we [assigned 80 pairs](results/sample.csv)
+to a smaller test before training. Run both fits for the 60 most
+uncertain predictions. Take 20 random pairs from the other 100.
+Correct the cheap estimate using each observed error once in the
+first group and five times in the second. Each error contributes once
+on average. If the forecast is poor, the correction can be noisy.
+We ran all 160 to measure the error of this procedure.
+
+| Method | Estimated change, points | Error on this draw | RMS error across possible samples |
+| --- | ---: | ---: | ---: |
+| Uniform sample | +3.75 | +5.00 | 2.51 |
+| Eight from each of ten conditions | −2.50 | −1.25 | 2.51 |
+| Uniform sample with correction | +0.99 | +2.24 | 2.26 |
+| Prioritize uncertain pairs | −0.63 | +0.63 | 2.17 |
+| Prioritize and correct | +0.05 | +1.30 | **1.76** |
+| All 160 | −1.25 | 0 | 0 |
+
+The [combined procedure](results/sample.json)
+met the planned precision criterion. On this particular draw,
+priority alone got closer. We used the [finite-population variance](sample.py)
+of the measured errors to calculate the root mean squared error
+over repeat samples of this **fixed panel**. Only 20 pairs were
+random under the priority plan. The forecast predicted zero
+change on all 20. Accounting for the unsampled forecasts then
+moved the estimate by +0.68 points.
+
+In a new search this could halve the paired training runs.
+It still requires forecasting the entire panel and can miss an
+individual condition's worst failures. It gives no uncertainty
+estimate for a new effect or a different training recipe.
