@@ -80,3 +80,21 @@ def test_frozen_results_replay_every_held_answer():
     assert stages["all"]["options"] == 702
     assert stages["all"]["ceiling"] + report["missing_from_all"] == 80
     assert sum(c["options"] for c in report["categories"].values()) == 702
+
+
+def test_slot_figure_counts_each_scene_once():
+    import xml.etree.ElementTree as xml
+
+    from . import chart
+
+    svg = chart.chart(supply.DATA)
+    assert svg == (supply.DATA / "supply.svg").read_text()
+    slots = [
+        r
+        for r in xml.fromstring(svg).iter("{http://www.w3.org/2000/svg}rect")
+        if r.attrib["width"] == "26"
+    ]
+    assert len(slots) == len(chart.NAMES) * 16
+    assert [
+        sum(x.attrib["fill"] == color for x in slots) for color, _ in chart.KEY
+    ] == [24, 5, 10, 8, 33]
