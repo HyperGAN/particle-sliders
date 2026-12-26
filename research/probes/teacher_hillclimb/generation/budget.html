@@ -114,6 +114,13 @@ summary{cursor:pointer;font-size:15px;font-weight:650}
   .sheet strong{grid-column:1/-1}.sheet strong span{display:inline;margin-left:8px}
 }
 @media(max-width:400px){.sheet strong span{display:block;margin-left:0}.sheet i{font-size:10px}}
+#choices{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:12px}
+#choices button{padding:3px;font-size:12px;border-color:#c7d3cf;min-width:0}
+#choices canvas{border-radius:4px;margin-bottom:2px}
+#choices button[aria-pressed=true]{background:var(--green);box-shadow:0 0 0 1px var(--green)}
+#teachers select{font-size:13px}
+#training[hidden]{display:none}
+@media(max-width:620px){#choices{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 <main>
 <header>
@@ -182,6 +189,23 @@ summary{cursor:pointer;font-size:15px;font-weight:650}
 <figure><h3 id="nameB"></h3><canvas width="64" height="64" id="b"></canvas><figcaption id="noteB"></figcaption></figure>
 </div>
 <p class="small" id="tip"></p>
+<details id="teachers">
+<summary>Inspect the training pairs</summary>
+<p class="small">Pick a paid edit. Compare what the collector saw with the target supplied to both learners. The desired edit is shown for evaluation only.</p>
+<div class="controls">
+<label>Show pairs from<select id="from"><option value="trial">Selected plan</option><option value="base">Base plan</option></select></label>
+<label class="wide">Teaching example<select id="example"></select></label>
+</div>
+<p class="small" id="overlap"></p>
+<div id="choices"></div>
+<div class="cards" id="training">
+<figure><h3>OFF</h3><canvas width="64" height="64" id="start"></canvas><figcaption id="startNote"></figcaption></figure>
+<figure><h3>Paid edit</h3><canvas width="64" height="64" id="observed"></canvas><figcaption id="observedNote"></figcaption></figure>
+<figure><h3>Used to train</h3><canvas width="64" height="64" id="teaching"></canvas><figcaption id="teachingNote"></figcaption></figure>
+<figure><h3>Desired edit</h3><canvas width="64" height="64" id="ideal"></canvas><figcaption id="idealNote"></figcaption></figure>
+</div>
+<p class="small" id="pairNote"></p>
+</details>
 <details id="coverage">
 <summary>See all 64 test scenes at 1×</summary>
 <p class="small">Choose a scene to inspect it above. Each tile shows the base on the left and selected plan on the right. The verdicts stay at 1× when the dial moves.</p>
@@ -361,6 +385,54 @@ function showScenes(t,learner,scene){
   }
   $("tiles").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-current",String(scene===i)));
 }
+let lastShelf="";
+function showPairs(){
+  if(!$("teachers").open)return;
+  const t=bySeed[$("request").value],isBase=$("from").value==="base";
+  const key=isBase?base:trial,arm=get(t,key),other=get(t,isBase?trial:base).selected;
+  const a=arm.selected,src=i=>Math.floor(i/6),same=i=>other.includes(i),seen=i=>other.some(k=>src(k)===src(i));
+  const tag=i=>same(i)?"Same pair":seen(i)?"Other edit":"Only here";
+  const grid=$("choices"),pick=$("example");
+  const stamp=[t.seed,base,trial,$("reader").value,isBase,labels===equal].join(".");
+  function features(i){
+    const pair=t.pairs[i];
+    return drawing(data.starts[pair.frame][pair.image]);
+  }
+  if(lastShelf!==stamp){
+    lastShelf=stamp;
+    const old=pick.value,shared=a.filter(same).length,changed=a.filter(i=>seen(i)&&!same(i)).length;
+    const detail=changed?" They use different edits on "+changed+(changed===1?" shared scene.":" shared scenes."):"";
+    show("overlap",labels[key]+" · "+a.length+"/16 collected. The two plans share "+shared+(shared===1?" exact pair.":" exact pairs.")+detail);
+    grid.replaceChildren();
+    options("example",a.map((i,n)=>[i,(n+1)+" · Scene "+(src(i)+1)+" · "+tag(i)]),old);
+    a.forEach((i,n)=>{
+      const button=document.createElement("button"),thumb=document.createElement("canvas");
+      thumb.width=thumb.height=64;
+      paint(thumb,features(i),decode(t.pairs[i].w),1);
+      button.setAttribute("aria-label","Example "+(n+1)+", scene "+(src(i)+1)+", "+tag(i));
+      button.append(thumb, String(n+1));
+      button.onclick=()=>{pick.value=i;showPairs()};
+      grid.append(button);
+    });
+  }
+  $("training").hidden=!a.length;
+  pick.disabled=!a.length;
+  if(!a.length){show("pairNote","No qualifying pairs. Neither learner could fit.");return}
+  const i=Number(pick.value),pair=t.pairs[i],x=features(i),paid=decode(pair.w);
+  for(let j=0;j<a.length;j++)grid.children[j].setAttribute("aria-pressed",String(i===a[j]));
+  const target=arm.target?decode(arm.target):paid;
+  const mode=key==="pooled"?"Pooled":arm.target?"Median":"Direct";
+  paint($("start"),x,null,0);paint($("observed"),x,paid,1);
+  paint($("ideal"),x,data.goals[t.effect],1);
+  $("teaching").style.visibility=arm.teachers===16?"visible":"hidden";
+  if(arm.teachers===16)paint($("teaching"),x,target,1);
+  const grade=$("reader").value==="coarse"?pair.coarse:pair.grade;
+  show("startNote","Training scene "+(src(i)+1)+" · Group "+(pair.frame+1));
+  show("observedNote",readings(x,paid,1));
+  show("teachingNote",arm.teachers===16?mode+" · "+readings(x,target,1):"No fit · Too few teachers");
+  show("idealNote",effectName[t.effect]+" at 1×");
+  show("pairNote","Wording "+(i%6+1)+" · Effect grade "+grade+"/2 · Match "+pair.match.toFixed(2)+". These panels stay at 1×. The measured dose and spill use the desired edit and play no part in selecting teachers.");
+}
 function render(){
   const t=bySeed[$("request").value],scene=Number($("scene").value);
   const learner=$("learner").value,strength=$("strength").value/100;
@@ -381,6 +453,7 @@ function render(){
     else note.append("Too few eligible scenes");
   }
   showScenes(t,learner,scene);
+  showPairs();
   show("tip",error?"The two fitted panels show absolute error from the full target at 4×. Black indicates a match.":"Dose measures the intended change in this scene. Spill measures unwanted change relative to the full target.");
 }
 options("scene",Array.from({length:64},(_,i)=>[i,"Scene "+(i+1)]),0);
@@ -392,6 +465,8 @@ for(const b of $("mode").children)b.onclick=()=>{
 for(const id of ["reader","effect"])$(id).onchange=table;
 $("base").onchange=()=>{const old=base;base=$("base").value;if(base===trial)trial=old;table()};
 for(const b of $("filter").children)b.onclick=()=>{filter=b.value;requests()};
+$("teachers").ontoggle=showPairs;
+for(const id of ["from","example"])$(id).onchange=showPairs;
 for(const id of ["scene","learner","request"])$(id).onchange=render;
 $("strength").oninput=render;
 $("off").onclick=()=>{$("strength").value=0;render()};

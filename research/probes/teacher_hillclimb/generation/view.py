@@ -12,7 +12,7 @@ from .. import pixels
 from ..archive import require
 from ..policy import COUNT
 from . import consensus_game as g
-from . import factorial, middle_game, stock
+from . import factorial, menu, middle_game, stock
 from .simulate import DATA
 
 ARMS = (
@@ -41,6 +41,7 @@ def preview(w):
 
 def settings():
     return {
+        "starts": [[pixels.parameters(0, f, j) for j in range(96)] for f in range(4)],
         "params": [[pixels.parameters(2, f, j) for j in range(96)] for f in range(4)],
         "goals": {e: pixels.filters(e)[0].ravel().tolist() for e in pixels.EFFECTS},
     }
@@ -69,13 +70,68 @@ def record(t, w, receipt, method, head):
     return result
 
 
+SHARED = {"full_common", "common", "middle", "random_median", "pooled"}
+
+
+def inputs(test, task, head, scenes, coef, choices):
+    """Join each constructed target to the observed pair with its selection receipt."""
+    _, _, seed, name, count, digest = head
+    if name == "clean":
+        return {}
+    require(len(scenes) == len(coef) == count, "different number of teachers")
+    shared = name.removeprefix("coarse_") in SHARED
+    if not shared:
+        # A raw filter identifies exactly one of the six edits on this scene.
+        # Keep only purchased, selected pairs. No held-out images enter selection.
+        chosen = []
+        for i, w in zip(scenes, coef, strict=True):
+            same = np.flatnonzero((task.coef[i] == w).all(axis=(1, 2)))
+            require(len(same) == 1 and task.menu.valid[i, same[0]], "unmatched teacher")
+            k = int(same[0])
+            key = int(i) * menu.ACTIONS + k
+            item = {
+                "frame": int(task.menu.frame[i]),
+                "image": int(task.indices[i]),
+                "grade": int(2 * task.menu.review[i, k]),
+                "coarse": int(np.digitize(task.menu.on[i, k], [0.23, 0.75])),
+                "match": round(float(task.menu.matched[i, k]), 4),
+                "w": preview(w),
+            }
+            require(test["pairs"].setdefault(key, item) == item, "different paid pair")
+            chosen.append(key)
+        require(
+            choices.setdefault((seed, digest), chosen) == chosen, "different choices"
+        )
+    elif count == COUNT:
+        require(np.all(coef == coef[0]), "expected one common teaching filter")
+    return {
+        "receipt": (seed, digest),
+        "starts": scenes.tolist(),
+        "target": preview(coef[0]) if shared and count == COUNT else None,
+    }
+
+
+def connect(test, choices):
+    """Some shared targets are visited before their corresponding direct arm."""
+    for name, arm in test["arms"].items():
+        if name != "clean":
+            receipt = arm.pop("receipt")
+            require(receipt in choices, "missing observed training pairs")
+            ids = choices[receipt]
+            require(
+                arm.pop("starts") == [i // menu.ACTIONS for i in ids],
+                "changed teacher order",
+            )
+            arm["selected"] = ids
+
+
 def measurements(source):
     # Identify each held-out drawing by its actual saved feature products.
     lookup = {
         pixels.scene(2, f, i)[0].tobytes(): i for f in range(4) for i in range(96)
     }
     require(len(lookup) == 384, "ambiguous drawing")
-    tests = {}
+    tests, choices = {}, {}
     for name, panel in (
         (g.TRIALS, g.panel),
         (middle_game.TRIALS, middle_game.panel),
@@ -117,6 +173,7 @@ def measurements(source):
                     "cell": c,
                     "ids": ids,
                     "arms": {},
+                    "pairs": {},
                 }
             require(
                 exported[: len(head)] == list(map(str, head))
@@ -132,6 +189,7 @@ def measurements(source):
                 w = np.array(raw, dtype=float).reshape(13, 3)
                 fast = pixels.fit(task.gram[scenes], coef)
             tests[seed]["arms"][arm] = {
+                **inputs(tests[seed], task, head, scenes, coef, choices),
                 "price": int(fee["renders"]),
                 "teachers": count,
                 "stock": record(task, w, game, "stock", head),
@@ -139,6 +197,7 @@ def measurements(source):
             }
     require(list(tests) == [seed for _, _, seed in g.tasks()], "missing requests")
     for seed, t in tests.items():
+        connect(t, choices)
         names = {*ARMS, *EXTRA}
         if seed % 1000 < g.N // 2:
             names.update("coarse_" + k for k in (*BOTH, *EXTRA))
@@ -221,6 +280,85 @@ def chart(data):
     return "\n".join([*parts, "</g>", "</svg>", ""])
 
 
+def illustration(data):
+    """Show the largest target adjustment on the first collection of each edit."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    side = 192
+    page = Image.new("RGB", (1266, 534), "#eff4f2")
+    draw = ImageDraw.Draw(page)
+    heading = ImageFont.load_default(size=23)
+    small = ImageFont.load_default(size=18)
+    for column, title in enumerate(
+        (
+            "OFF",
+            "Paid edit",
+            "Training target",
+            "Desired edit",
+            "Error before",
+            "Error after",
+        )
+    ):
+        draw.text(
+            (114 + 207 * column, 28), title, fill="#142728", font=heading, anchor="mm"
+        )
+
+    def unpack(value):
+        return (
+            np.frombuffer(base64.b64decode(value, validate=True), dtype="<f4")
+            .reshape(13, 3)
+            .astype(float)
+        )
+
+    for row, e in enumerate(pixels.EFFECTS):
+        t = next(t for t in data["tests"] if t["effect"] == e)
+        plan = t["arms"]["middle"]
+        require(len(plan["selected"]) == COUNT and plan["target"], "missing example")
+        shared = unpack(plan["target"])
+
+        def example(code, t=t, shared=shared):
+            pair = t["pairs"][code]
+            gray, x = pixels.drawing(0, pair["frame"], pair["image"])
+            paid = x @ unpack(pair["w"])
+            target = x @ shared
+            return np.sum((paid - target) ** 2), gray, x, paid, target
+
+        pos, (_, gray, x, paid, target) = max(
+            enumerate(map(example, plan["selected"]), 1), key=lambda v: v[1][0]
+        )
+        goal = x @ pixels.filters(e)[0]
+        a, b = np.abs(paid - goal), np.abs(target - goal)
+        values = (gray, gray + paid, gray + target, gray + goal, 4 * a, 4 * b)
+        labels = (
+            "Outlines" if e == "prismatic" else "Cyanotype",
+            f"Example {pos} of 16",
+            "Median",
+            "For scoring only",
+            *(
+                f"{100 * np.linalg.norm(err) / np.linalg.norm(goal):.1f}% relative error"
+                for err in (a, b)
+            ),
+        )
+        top = 53 + 238 * row
+        for j, (rgb, note) in enumerate(zip(values, labels, strict=True)):
+            codes = np.rint(
+                255 * np.clip(np.broadcast_to(rgb, paid.shape), 0, 1)
+            ).astype("uint8")
+            image = Image.fromarray(codes.reshape(64, 64, 3))
+            left = 18 + 207 * j
+            page.paste(
+                image.resize((side, side), Image.Resampling.NEAREST), (left, top)
+            )
+            draw.text(
+                (left + side // 2, top + 212),
+                note,
+                fill="#244844",
+                font=small,
+                anchor="mm",
+            )
+    return page
+
+
 def export(out, data):
     # Reuse the original 64 × 64 renderer so the two visual studies stay aligned.
     old = (ROOT.parent / "viewer.html").read_text()
@@ -244,4 +382,5 @@ if __name__ == "__main__":
     args.out.mkdir(exist_ok=True, parents=True)
     records = measurements(args.source)
     export(args.out, records)
+    illustration(records).save(args.out / "teachers.png")
     (args.out / "budget.svg").write_text(chart(records))
