@@ -2781,3 +2781,62 @@ visually useful displays against 32 in either tint and mean price
 at most 24 to credit the further saving. Show all eight prices
 and results. The same full menu is available in the audit.
 Only purchases made up to the stopping point may enter a decision.
+
+## Can fewer examples define the direction?
+
+We still need 16 distinct scenes. Must all 16 have equal influence
+on which change we teach? No 0.20.1 game result has been opened.
+The original prices, strength and texture tests stand independently.
+
+**Exploration.** We revisited the 320 old ten-retry development draws
+with the targeted check. We tried 22 to 32 starts in steps of two,
+prices between 56 and 96 when feasible, and assigning retries to weak
+edits. We inspected multiple ways to estimate a shared filter, including
+component medians and means, normalizing each estimate by its size,
+selecting a central example, choosing examples close to the common
+direction, and measuring the size on a subset or the entire set.
+We varied the number of examples used for the direction among four,
+six, eight, twelve and sixteen. This was exploration on known draws.
+
+At exactly **64 purchases**, one positive on each of 32 neutrals,
+three sets were short. With the median of all 16 estimates and
+upper-quartile length the fast solver got 277 successes. Several
+methods fit all 317 complete requests, including the median on the
+top six and the median on the top four with length still measured
+on all 16. Fewer starts sometimes left too few teachers even with
+retries. This suggested a different way to **stop buying starts**.
+We selected six to retain more independent directions among these
+two tied medians. In the exploration we allowed unrestricted scaling
+of subset medians. Restore the original factor-of-two lower limit
+and 1.5 upper limit for every method below. Recalculate the
+64-purchase comparison under that common rule.
+
+**Proposed rule.** Use the original order for 32 starts, one edit
+per admitted scene. Stop once 16 distinct scenes qualify and a
+minimum number of starts has been reached. If 32 starts are still
+short, buy a second edit for each eligible failed start, in order,
+until 16 qualify or there are no more. Each neutral and each edit
+costs one. Do not look at even a neutral or a feature from a later
+scene. A hard limit may still leave too few pairs. Keep every
+shortfall. The 32-start version without a hard limit has exactly
+the same purchases as the original minimum.
+
+Choose the usual 16 by agreement, including the diminishing framing
+bonus. Among these 16 order by the same score **without** the framing
+bonus, breaking ties by selection order. Take the component median
+of the first six ridge estimates. Set its length by the original
+75th percentile of the response norms across **all 16**, measured
+on the selected neutral fields with the original clip. Keep the
+training set size at 16. No prompt label, score or reference from
+a new test image enters estimation.
+
+**Select a floor on development.** Try 16, 20, 24, 28 and 32
+starts as minimums, using the same 320 familiar development draws.
+Run both the targeted and coarse checks. Score the fast fit on
+the original drawings. Use the same 16 selected fields for this
+screen. Keep any floor with at least 98% working fits overall with targeted feedback,
+at least 30/32 in each group with targeted feedback, and at least
+90% working overall with coarse feedback. Choose the least mean
+cost among these, breaking ties in favor of the smaller floor.
+If none qualify, report the miss and stop this search. Lock
+before checking a new draw or fitting the game.
