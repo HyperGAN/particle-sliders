@@ -81,3 +81,21 @@ def test_doubled_half_sample_and_predictions_are_paired():
     assert d["passes"]
     with pytest.raises(ValueError):
         sf.arrange(rows + rows[:1])
+
+
+def test_strength_cli_keeps_panels_and_versions_separate(monkeypatch):
+    from . import __main__ as cli
+
+    calls = []
+    monkeypatch.setattr(
+        cli, "run", lambda prices, version: calls.append((prices, version))
+    )
+    monkeypatch.setattr(cli, "strength", lambda: calls.append("strength"))
+    cli.main([])
+    cli.main(["--prices", "--release", "0.20.1"])
+    cli.main(["--strength"])
+    assert calls == [(False, "0.20.0"), (True, "0.20.1"), "strength"]
+    with pytest.raises(SystemExit):
+        cli.main(["--strength", "--prices"])
+    with pytest.raises(SystemExit):
+        cli.main(["--strength", "--release", "0.20.0"])

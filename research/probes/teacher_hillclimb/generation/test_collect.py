@@ -12,7 +12,8 @@ pytestmark = pytest.mark.research
 
 @pytest.mark.parametrize("reader", saving.READERS)
 @pytest.mark.parametrize("plan", ("full", "minimum", "middle"))
-def test_online_matches_exhaustive_replay(plan, reader):
+@pytest.mark.parametrize("upper", (False, True))
+def test_online_matches_exhaustive_replay(plan, reader, upper):
     c, e, seed = next(middle.tasks(True))
     task = s.draw(e, c, seed, n=breadth.STREAM)
     scoring, rank = study.locked()[1], agreement.ranks()[1]
@@ -39,7 +40,7 @@ def test_online_matches_exhaustive_replay(plan, reader):
             starts[i] @ task.coef[i, k],
         )
 
-    result = collect.run(start, attempt, seed=seed, plan=plan)
+    result = collect.run(start, attempt, seed=seed, plan=plan, upper_quartile=upper)
     mask = {
         "full": full,
         "minimum": second.initial,
@@ -51,7 +52,8 @@ def test_online_matches_exhaustive_replay(plan, reader):
     assert set(result.bought) == set(zip(*np.nonzero(mask), strict=True))
     assert result.chosen == tuple(divmod(int(i), 6) for i in expected)
     scenes, coef = s.teachers(task, expected)
-    w = consensus.targets(task.gram[scenes], coef, consensus.locked())[1]
+    rule = consensus.Rule(0, 0.75, 1) if upper else consensus.locked()
+    w = consensus.targets(task.gram[scenes], coef, rule)[1]
     np.testing.assert_allclose(result.common, w, atol=1e-9, rtol=1e-9)
 
 

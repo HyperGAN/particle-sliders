@@ -107,9 +107,50 @@ def run(prices, version="0.20.0"):
     show(*compare(data, tasks, plans), plans)
 
 
-if __name__ == "__main__":
+def strength():
+    """Check the public paired answer against a fresh replay of both filters."""
+    from . import amplitude, strength_forecast
+
+    plans = {
+        "middle": "Ten retries, median strength",
+        "agreement": "Full, direct",
+        "full_common": "Full, median strength",
+        "full_upper": "Full, upper quartile",
+        "minimum_upper": "Minimum, upper quartile",
+        "upper": "Ten retries, upper quartile",
+    }
+    stored = stock.read_exports(DATA, False, amplitude.TAG)
+    scores, change = compare(
+        stock.fitted(stored, amplitude.panel()), amplitude.tasks(), plans
+    )
+    report = strength_forecast.evaluate(DATA)
+    require(report["game"] == change["stock"], "stored and replayed gains disagree")
+    show(scores, change, plans)
+    print("Earlier training errors matched by strength")
+    model = report["models"]["matched"]
+    gap = model["game_minus_estimate"]
+    lo, hi = gap["interval_points"]
+    print(f"Predicted gain   {model['estimated_effect_pp']:+6.2f} points")
+    print(f"Game minus prediction {gap['mean_points']:+6.2f}  [{lo:+.2f}, {hi:+.2f}]")
+    print(
+        "Discrepancy interval inside +/-5 points?",
+        "yes" if model["within_five_points"] else "no",
+    )
+    estimate = report["sample"]["designs"]["proposed"]
+    print(
+        f"Half sample      {estimate['estimate_pp']:+6.2f} points, finite-panel RMS error {estimate['rms_pp']:.2f}"
+    )
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--strength",
+        action="store_true",
+        help="Check teacher strength on the new 320-request 0.20.1 panel.",
+    )
+    mode.add_argument(
         "--prices",
         action="store_true",
         help="Use the fresh 160 requests instead of the 240-request ranking test.",
@@ -117,12 +158,21 @@ if __name__ == "__main__":
     parser.add_argument(
         "--release",
         choices=("0.20.0", release.VERSION),
-        default="0.20.0",
         help="ParticleGAN version used for the stored game fits.",
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    if args.strength and args.release == "0.20.0":
+        parser.error("the strength panel used 0.20.1 exclusively")
+    version = args.release or (release.VERSION if args.strength else "0.20.0")
     print(
-        f"Refitting fast models and rescoring saved ParticleGAN {args.release} filters on drawings...",
+        f"Refitting fast models and rescoring saved ParticleGAN {version} filters on drawings...",
         flush=True,
     )
-    run(args.prices, args.release)
+    if args.strength:
+        strength()
+    else:
+        run(args.prices, version)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,6 +1,6 @@
 """Collect the frozen research recipe one paid image at a time. No test scenes."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 
@@ -37,7 +37,7 @@ class Collection:
         return 32 + len(self.bought)
 
 
-def run(start, edit, *, seed, plan="middle", max_renders=96):
+def run(start, edit, *, seed, plan="middle", max_renders=96, upper_quartile=False):
     """Use 32 measured neutrals. Return None from edit on any rejection.
 
     start(scene) returns a Neutral. edit(scene, action) returns an Edit or
@@ -47,10 +47,15 @@ def run(start, edit, *, seed, plan="middle", max_renders=96):
     the same linear transformation can describe every scene.
     max_renders includes all 32 neutrals. It may truncate the search for
     the sixteenth teacher. A partial collection cannot return a filter.
+    upper_quartile changes only the estimated target magnitude, using
+    the 75th percentile of the 16 response lengths instead of the 50th.
     """
     require(plan in ("minimum", "middle", "full"), "unknown price")
     scoring, rank = study.locked()[1], agreement.ranks()[1]
     budget, rule = middle.locked()[0], consensus.locked()
+    require(isinstance(upper_quartile, bool), "expected a boolean strength option")
+    if upper_quartile:
+        rule = replace(rule, quantile=0.75)
     require(rule.mix == 1, "need a wholly shared filter")
     floor = {"minimum": 64, "middle": 64 + budget.base, "full": 96}[plan]
     require(
