@@ -1,0 +1,88 @@
+{
+  "changes": [
+    [
+      "scarce",
+      "cyanotype",
+      681002,
+      "coarse_ablation",
+      57,
+      54
+    ],
+    [
+      "unmasked",
+      "cyanotype",
+      683019,
+      "agreement",
+      55,
+      61
+    ]
+  ],
+  "counts": {
+    "ablation": {
+      "attempts": 240,
+      "complete": 240,
+      "different_scenes": 22,
+      "displayed": 194,
+      "gained": 0,
+      "lost": 0,
+      "raw": 194,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "agreement": {
+      "attempts": 240,
+      "complete": 240,
+      "different_scenes": 17,
+      "displayed": 203,
+      "gained": 1,
+      "lost": 0,
+      "raw": 202,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "coarse_ablation": {
+      "attempts": 120,
+      "complete": 120,
+      "different_scenes": 24,
+      "displayed": 46,
+      "gained": 0,
+      "lost": 1,
+      "raw": 47,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "coarse_agreement": {
+      "attempts": 120,
+      "complete": 120,
+      "different_scenes": 17,
+      "displayed": 72,
+      "gained": 0,
+      "lost": 0,
+      "raw": 72,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "coarse_original": {
+      "attempts": 120,
+      "complete": 120,
+      "different_scenes": 12,
+      "displayed": 50,
+      "gained": 0,
+      "lost": 0,
+      "raw": 50,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "scores": {
+      "attempts": 240,
+      "complete": 240,
+      "different_scenes": 30,
+      "displayed": 198,
+      "gained": 0,
+      "lost": 0,
+      "raw": 198,
+      "wrong": 0,
+      "wrong_displayed": 0
+    }
+  }
+}
