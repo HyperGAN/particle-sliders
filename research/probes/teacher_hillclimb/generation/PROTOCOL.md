@@ -2587,3 +2587,71 @@ game arm and more than the corresponding neutral-only charts
 before claiming a visible improvement under the numerical rule.
 Distinguish usefulness from fidelity, and again show W directly.
 No decision for this check can qualify a failed primary test.
+
+## Can six reviewed positives supply the missing color?
+
+Of the [archived Moonprint fits](results/moonprint.json), only
+the exact control passed. The first-seed average of 15 transfers
+had one useful display out of 64, and the shared palette had two.
+This motivates an **exploratory follow-up**. Keep that failure.
+Freeze this comparison before extracting a new palette, judging
+any revised output or generating the second set of 64 SD-Turbo
+test neutrals. The original 64 archived outputs are now development
+for this question. There is only one Moonprint request.
+
+**Donors.** Use the same 16 paid pairs in the same order. The
+original selector s judged six useful at the time, requiring an
+intact positive with stronger clear color and a matching shot.
+Use only that selector. No vote from any of the other readers or
+from the resulting displays can choose a donor. Use the six
+approved positive images to measure a common color transformation.
+For each image take the median deviation from gray in each of
+two brightness bands, 0.30 and 0.70 with a tolerance of 0.10.
+Use the existing [band measurement and curve](color.py) with
+at least 100 pixels per observation and three observations per
+band. Pool by channel median across the observed donors, then
+remove any luma component. Keep all 16 original training neutrals
+and teach this same curve on each. This uses the same form of
+curve as the numerical reference, estimated from the archived
+Anima images alone. A visual check is essential because a method
+that resembles the reference estimator can have an advantage
+under the numerical score.
+
+**Matched controls.** Also estimate a curve using all 16 positives
+and one using the six corresponding neutrals. Neither uses the
+reference colors. An insufficient band counts as a failed fit.
+Compare to the earlier shared palette and exact controls without
+retraining them. Run the same ridge and three game seeds per
+new target. Record the parameters before measuring the displays.
+A separate diagnostic shows where the chosen six rank among all
+8,008 sets of six positives. Count continuous 1× scene passes
+before clipping for each directly applied curve. An unavailable
+curve scores zero. This measures the value of donor selection on
+this pool, without 8,008 new training runs. Do not use this
+ordering to change the method.
+
+**Two banks.** Repeat the original numerical and blind checks
+on the archived outputs. Separately use the 64 new SD-Turbo
+test neutrals at their original resolution to test transfer to
+other inputs. Use the *same* fitted weights on each bank. Check
+exact OFF, the four reference doses, style specificity and
+displayed 1× performance as before. Include the first game seed
+of the three new targets, the old shared palette, the exact
+control, the selected-donor ridge fit and identity in each
+inspection. Use a new shuffle and three readers per display.
+Require a fresh majority for every comparison. Reuse a ballot
+only for identical displays of the same scene.
+
+**Decision.** On each bank require all three exact fits to work,
+at least two of three for the six positives and more than for the
+same six neutrals and the old shared palette. Require no wrong-style
+passes on the exact or proposed game fits and only 1× to pass
+among the four reference doses. Require both the exact and
+proposed first-seed displays to meet the original 52/64 and
+eight-per-group screen and the proposal to beat the neutral and
+shared controls in useful count. Allow up to eight useful identity
+votes by majority. Count the procedure as supported only if both
+banks pass. Credit **the selector** separately only with more
+working fits *and* useful displays than the all-positive curve
+on both banks. A result on photos describes applying a color
+map to other inputs. It cannot validate a new Anima request.
