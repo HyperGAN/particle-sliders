@@ -19,7 +19,9 @@ import torch
 from torch import nn
 
 from .export_receipt import EXPORT_V2, RAW, SCHEMA, verify_receipt, write_receipt
-from .isolation import CalibrationConfig, CalibrationExample, calibrated_export, extract_up_sites
+from .isolation import (
+    CalibrationConfig, CalibrationExample, _graph_up_parameters, calibrated_export, extract_up_sites,
+)
 from .lifecycle import _network_observation
 
 
@@ -120,11 +122,12 @@ def _sites(adapter, explicit):
     elif isinstance(getattr(adapter, "weights", None), nn.ParameterList) and hasattr(adapter, "names"):
         # AdapterParameters registers the original leaves under numeric keys.
         # Resolve only its owned LoRA up projections, never the base model.
-        owned = {}
-        for name, param in zip(adapter.names, adapter.weights, strict=True):
+        named = dict(zip(adapter.names, adapter.weights, strict=True))
+        if len(named) != len(adapter.names):
+            raise ValueError("Duplicate named adapter parameter")
+        owned = dict(_graph_up_parameters(named))
+        for name, param in named.items():
             if re.search(r"(?:^|\.)(?:up|lora_up|lora_B(?:\.[^.]+)?)\.weight$", name):
-                if name in owned:
-                    raise ValueError("Duplicate named output projection")
                 owned[name] = param
         resolved = extract_up_sites(None, params=owned)
     else:
