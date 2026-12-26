@@ -137,3 +137,43 @@ def test_replay_and_mutations(tmp_path, monkeypatch):
     table.write_text(table.read_text().replace("720000", "720010", 1))
     with pytest.raises(ValueError, match="wrong case"):
         decoder.table(tmp_path)
+
+
+def test_blind_first_seed_pair_deduplication_and_short_fits(tmp_path, monkeypatch):
+    from . import output_votes as audit
+
+    make_experiment(tmp_path, monkeypatch)
+    meta = json.loads((tmp_path / "color-test.json").read_text())
+    study.dump(tmp_path / "color-test.json", dict(meta, source="demo"))
+    monkeypatch.setattr(render, "verify_cache", lambda cache, jobs: "demo")
+
+    def mock(cache, i, w):
+        a = np.zeros((1, 1, 3), dtype=np.uint8)
+        return a, a + int(np.any(w))
+
+    monkeypatch.setattr(audit, "display", mock)
+    audit.prepare(tmp_path, tmp_path, None)
+    selections = audit.groups(tmp_path)
+    assert len(selections) == 60
+    assert selections["second", "silver", "balanced", "palette"] == []
+    union = {k for cells in selections.values() for k in cells}
+    assert len(union) == 8 * 3 * 2
+    good = {
+        k
+        for (_, _, arm, target), cases in selections.items()
+        if arm == "clean"
+        for k in cases
+    }
+    with (tmp_path / "color-votes.csv").open("w") as f:
+        out = csv.writer(f)
+        out.writerow(votes.HEAD)
+        for k in sorted(union):
+            for reader in votes.READERS:
+                out.writerow([*k, reader, 0, 2 * int(k in good), 1, 1])
+    result = audit.evaluate(tmp_path)
+    assert result["overall"]["clean/exact"]["useful"] == 48
+    assert result["overall"]["identity/zero"]["useful"] == 0
+    assert result["overall"]["balanced/palette"]["useful"] == 40
+    assert result["overall"]["balanced/palette"]["slots"] == 48
+    assert result["styles"]["silver"]["balanced/palette"]["judged"] == 8
+    assert result["overall"]["agreement/direct"]["useful"] == 0
