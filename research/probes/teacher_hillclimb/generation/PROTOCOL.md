@@ -1695,3 +1695,36 @@ Those still need full checks. It excludes the one-time cost of learning
 from earlier game fits and the cost of the cheap forecasts themselves.
 It measures sampling error for this panel, not uncertainty on future
 tasks or the chance of meeting the two-point cost gate.
+
+
+## Can earlier training errors explain the eight missed forecasts?
+
+**Retrospective diagnostic.** On the opened 240 requests and their
+120 coarse rereadings, none of the eight paired intervals for game
+minus fast landed inside ±5 points. Revisit them using the 15 existing
+probability models and the simple frequency control. The fresh
+160-draw forecasts, half-panel check and all planned fits stay fixed.
+
+Leave out one of the five prompt conditions at a time. For each
+held-out condition use the other four conditions, both edits and
+all 24 draws. Use **only** the three original development arms
+(balanced, retry and breadth) for choosing a model. This gives 576
+rows per fold. Minimize mean squared probability error with the
+original grid order on ties. Use integer success counts out of 24
+for exact ties. Fit the simple control using only complete training
+rows of the same edit and fast outcome. Add one success and one
+failure. For both predictions a short collection still earns zero.
+
+Compare mean predicted and measured changes at 1× on the same eight
+contrasts. Score the difference between the game and the estimate
+on 10,000 paired bootstrap resamples. Refit the probabilities and
+select the prediction rule again within each resample. Resample
+requests within the same ten cells as before. For the coarse subset,
+resample the first and second half of the draws separately. Use both
+halves for training and only the first for the held-out scores.
+Keep the original historical error bank fixed. Compare the raw
+bootstrap to the published one and report the same ±5 point check
+for each method. These are overlapping contrasts. This diagnostic
+can explain failures of the earlier screening tool. It cannot
+validate a new recipe, establish transfer to different edits or
+replace the prospective price experiment.
