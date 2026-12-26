@@ -518,3 +518,115 @@ noise and resolution stay fixed.
   separately. This cannot validate a slider or a population of requests.
   No color heuristic, loss, training or tuning on this fourth request.
 
+
+
+## Does a complete print slider work on the frozen generator?
+
+This is a bounded task with an actual one-step image generator. Restrict
+the learned slider to an affine color change in the last convolution
+of its variational decoder. The denoiser, sampler, latent path, upstream
+decoder and prompts remain frozen. The model class can express these
+print references exactly. It cannot add ink strokes, direct the light
+in a scene, move geometry or stand in for native Anima training.
+
+**Reference edits for evaluation.** Silver is a known mathematical
+edit, replace each RGB triplet by its luma. There is no unique sepia
+or cyan curve. Define repeatable reference prints separately from
+visual judgments. Estimate a common tint at lumas 0.30 and 0.70 from
+the development renders only. For each numerically clear ON, take the
+median of each channel minus luma in the corresponding ±0.10 band of
+visible pixels, requiring at least 100 pixels. Take channel medians
+across qualifying actions within a scene, then across scenes. Remove
+the remaining luma component. Require at least three development scenes
+for each knot. Interpolate or extrapolate linearly. Archive the knots
+and do not update them after development. Distance from this particular
+standard is a fidelity diagnostic. A human could prefer a different
+hue. Keep the role-blind numerical selection and role-aware visual
+evaluations separate from reference fidelity.
+
+**Training.** Let u be the pre-clamp decoder output scaled by ½ and
+shifted by ½. Use [R, G, B, 1] as features on the 64 × 64 area averages
+of u. Learn a 4 × 3 change W on the 16 paid teachers and apply
+u + α [u, 1] W at the actual 512 px evaluation resolution. No fitting
+on test or calibration scenes. Keep all proposals and the admission
+checks as they are. Test two ways of preparing the fixed RGB targets
+before either learner sees them.
+
+1. **Direct.** Subtract the neutral from its positive at each position.
+   The teacher can change layout even with matched noise.
+2. **Palette.** Preserve the neutral's luma. Separately regress each
+   image's chroma (RGB minus luma) against its own luma and a constant.
+   Predict the positive's chroma at the neutral luma. Add the original
+   neutral chroma residual scaled by the ratio of positive to neutral
+   residual RMS. Add 1e−12 to each mean square before taking square
+   roots and cap the ratio at 2. Subtract the original chroma. This
+   method intentionally assumes a color-only edit. It gets no style ID,
+   desired palette, development target, other pair or future image.
+
+For each of the 13 collection rules and six requests, train on both
+targets when there are 16 distinct eligible scenes. Failure to collect
+all 16 is a failed request under both targets. Use least squares with
+0.001 ridge for a cheap prediction. Separately train the released RGB
+game with only the input width changed from 13 to 4. Keep the same
+full-batch protocol, D multiplier, response scale and sigma. Use three
+paired training seeds 720000 + 1000b + 10i + j with b and i as above,
+j = 0, 1, 2. Each is a separate first attempt. Never choose the best
+seed or combine their outputs.
+
+**Pilot budget.** On the 16 development neutrals with exact teaching,
+try the original 128 updates at 0.00625 first, followed only if needed
+by 192 at 0.005 and 256 at 0.003125. No rotation. For each reference
+use seeds 719000 + 10i + j, j = 0, 1, 2. Stop at the first budget at
+which every fit passes on the 24 calibration scenes (≥20/24 with
+≥3/6 per group at 1×), with zero passes for the other effects. If
+none qualifies, keep the budget with the most correct fits, then the
+fewest wrong fits, breaking ties by smaller budget. Mark the experiment
+unqualified. Freeze before training on the two reserved collections.
+
+**Endpoint.** Primary numerical outcome is **silver at 1× on visible
+RGB**, compared to the silver reference. Also show both tinted
+references and results by style. For each of the 64 new neutrals,
+apply the reference and learned maps to unrounded u, clip each of
+OFF, reference and output to [0, 1], then round to 8-bit RGB. Compute
+dose and spill on the two resulting changes from displayed OFF. A
+reference change below 0.01 RMS counts as a miss and remains in the
+denominator. Keep 75–125% dose, ≤15% spill, ≥52/64 good scenes and
+≥8/16 within each of the four interleaved groups. Save sufficient
+statistics for a separate exact replay **before** display clipping.
+For that diagnostic also report one oracle gain selected on the 24
+calibration scenes, using the same grid as the synthetic test. Report
+a matched table on the two panels, with separate entries for the
+change in selection and in target construction. Compare agreement
+against balanced on direct targets, then palette against direct using
+the same choices. The three seeds test training variability, not three
+new concepts. No population intervals on six collections.
+
+**Controls.** Fit exact teachers on the first 16 neutrals per panel.
+Test the learned effects against the other pre-clamp references. Fail
+qualification of a style if any of its six clean game fits fails its
+visible raw test or passes another pre-clamp reference at 1×.
+Test the reference itself and zero, half and double responses. For
+balanced, agreement and the explicit-description agreement arm, give
+the palette constructor either positives from other scenes or just
+neutrals from other scenes. In both cases rotate the ordered 16 by
+one position. This retains every image on the respective side.
+A neutral-only success provides no evidence of learning from positive
+teachers. Equal success after rotating same-style positives weakens
+the case for matching a positive to a particular scene. Test exact
+OFF and linear half strength before clipping. Verify folded decoder
+convolutions on the first held-out image at 0, ½ and 1, with bitwise
+OFF and absolute error ≤0.00005 in pre-clamp RGB. This check concerns
+the final convolution, with a single forward pass to obtain its input.
+
+**Additional visible check.** Use the first eight held-out neutral
+images (two per group), first training seed, both panels and three
+styles. For balanced, agreement and explicit-description agreement,
+inspect direct and palette results, plus the rotated and neutral-only
+palette controls for agreement. Include clean and identity controls.
+Show the union of distinct displayed OFF and 1× pairs in separate
+shuffled orders to three AI sessions with the same visual criteria
+as the teacher audit. One pair can support several comparisons. Count
+missing fits as misses. Report the numbers separately from template
+fidelity. Shared neutral inputs, readers, fits and styles preclude
+treating the individual votes as independent evidence.
+
