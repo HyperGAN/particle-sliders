@@ -1,6 +1,7 @@
 # Allow reviewers to expand the generated trial tables separately from their source.
 results/*-test.csv linguist-generated=true
 results/*-weights.csv linguist-generated=true
+results/*-parameters.csv linguist-generated=true
 results/*-visible.csv linguist-generated=true
 results/*-products.json linguist-generated=true
 results/*-test.json linguist-generated=true
@@ -19,3 +20,6 @@ results/packed.csv linguist-generated=true
 results/ranking.csv linguist-generated=true
 results/release.csv linguist-generated=true
 results/rescue-toy.csv linguist-generated=true
+results/stream.csv linguist-generated=true
+results/texture.csv linguist-generated=true
+results/unoptimized.csv linguist-generated=true
