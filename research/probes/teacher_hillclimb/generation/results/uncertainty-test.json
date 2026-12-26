@@ -1,0 +1,414 @@
+{
+  "coarse": {
+    "beats_frequency": false,
+    "beats_raw": true,
+    "brier_reduction_times_100": {
+      "frequency": {
+        "interval_points": [
+          -9.848,
+          -1.683
+        ],
+        "mean_points": -5.747
+      },
+      "raw": {
+        "interval_points": [
+          1.866,
+          7.196
+        ],
+        "mean_points": 4.459
+      }
+    },
+    "game": {
+      "difference_pp": 5.0,
+      "interval_pp": [
+        -3.75,
+        13.75
+      ],
+      "losses": 5,
+      "ties": 66,
+      "wins": 9
+    },
+    "game_rates": [
+      0.7625,
+      0.7125
+    ],
+    "models": {
+      "frequency": {
+        "brier": 0.12294205995769103,
+        "by_probability": [
+          [
+            {
+              "attempts": 1,
+              "forecast": 0.05263157894736842,
+              "lower": 0.0,
+              "observed": 0.0
+            },
+            {
+              "attempts": 40,
+              "forecast": 0.5714285714285714,
+              "lower": 0.5,
+              "observed": 0.55
+            },
+            {
+              "attempts": 39,
+              "forecast": 0.9300911854103342,
+              "lower": 0.75,
+              "observed": 1.0
+            }
+          ],
+          [
+            {
+              "attempts": 5,
+              "forecast": 0.027870813397129185,
+              "lower": 0.0,
+              "observed": 0.0
+            },
+            {
+              "attempts": 37,
+              "forecast": 0.5714285714285716,
+              "lower": 0.5,
+              "observed": 0.5135135135135135
+            },
+            {
+              "attempts": 38,
+              "forecast": 0.9300911854103342,
+              "lower": 0.75,
+              "observed": 1.0
+            }
+          ]
+        ],
+        "estimated_effect_pp": 3.197,
+        "game_minus_estimate": {
+          "interval_points": [
+            -5.847,
+            9.7
+          ],
+          "mean_points": 1.803
+        },
+        "rates": [
+          0.7397916333386657,
+          0.7078209531929436
+        ],
+        "within_five_points": false
+      },
+      "raw": {
+        "brier": 0.225,
+        "by_probability": [
+          [
+            {
+              "attempts": 1,
+              "forecast": 0.0,
+              "lower": 0.0,
+              "observed": 0.0
+            },
+            {
+              "attempts": 79,
+              "forecast": 1.0,
+              "lower": 0.75,
+              "observed": 0.7721518987341772
+            }
+          ],
+          [
+            {
+              "attempts": 5,
+              "forecast": 0.0,
+              "lower": 0.0,
+              "observed": 0.0
+            },
+            {
+              "attempts": 75,
+              "forecast": 1.0,
+              "lower": 0.75,
+              "observed": 0.76
+            }
+          ]
+        ],
+        "estimated_effect_pp": 5.0,
+        "game_minus_estimate": {
+          "interval_points": [
+            -8.75,
+            8.75
+          ],
+          "mean_points": 0.0
+        },
+        "rates": [
+          0.9875,
+          0.9375
+        ],
+        "within_five_points": false
+      },
+      "residual": {
+        "brier": 0.1804144965277778,
+        "by_probability": [
+          [
+            {
+              "attempts": 2,
+              "forecast": 0.0,
+              "lower": 0.0,
+              "observed": 0.5
+            },
+            {
+              "attempts": 78,
+              "forecast": 0.9973290598290598,
+              "lower": 0.75,
+              "observed": 0.7692307692307693
+            }
+          ],
+          [
+            {
+              "attempts": 8,
+              "forecast": 0.026041666666666664,
+              "lower": 0.0,
+              "observed": 0.0
+            },
+            {
+              "attempts": 1,
+              "forecast": 0.3333333333333333,
+              "lower": 0.25,
+              "observed": 0.0
+            },
+            {
+              "attempts": 8,
+              "forecast": 0.6666666666666667,
+              "lower": 0.5,
+              "observed": 0.25
+            },
+            {
+              "attempts": 63,
+              "forecast": 0.9490740740740742,
+              "lower": 0.75,
+              "observed": 0.873015873015873
+            }
+          ]
+        ],
+        "estimated_effect_pp": 15.156,
+        "game_minus_estimate": {
+          "interval_points": [
+            -18.229,
+            -1.823
+          ],
+          "mean_points": -10.156
+        },
+        "rates": [
+          0.9723958333333333,
+          0.8208333333333332
+        ],
+        "within_five_points": false
+      }
+    },
+    "plans": [
+      "middle",
+      "agreement"
+    ],
+    "requests": 80
+  },
+  "targeted": {
+    "beats_frequency": false,
+    "beats_raw": true,
+    "brier_reduction_times_100": {
+      "frequency": {
+        "interval_points": [
+          -1.337,
+          4.461
+        ],
+        "mean_points": 1.608
+      },
+      "raw": {
+        "interval_points": [
+          1.229,
+          4.534
+        ],
+        "mean_points": 2.803
+      }
+    },
+    "game": {
+      "difference_pp": -1.25,
+      "interval_pp": [
+        -5.625,
+        3.75
+      ],
+      "losses": 9,
+      "ties": 144,
+      "wins": 7
+    },
+    "game_rates": [
+      0.85,
+      0.8625
+    ],
+    "models": {
+      "frequency": {
+        "brier": 0.12242350142550222,
+        "by_probability": [
+          [
+            {
+              "attempts": 1,
+              "forecast": 0.05263157894736842,
+              "lower": 0.0,
+              "observed": 0.0
+            },
+            {
+              "attempts": 80,
+              "forecast": 0.5714285714285713,
+              "lower": 0.5,
+              "observed": 0.725
+            },
+            {
+              "attempts": 79,
+              "forecast": 0.9300911854103342,
+              "lower": 0.75,
+              "observed": 0.9873417721518988
+            }
+          ],
+          [
+            {
+              "attempts": 2,
+              "forecast": 0.05263157894736842,
+              "lower": 0.0,
+              "observed": 0.0
+            },
+            {
+              "attempts": 80,
+              "forecast": 0.5714285714285713,
+              "lower": 0.5,
+              "observed": 0.7875
+            },
+            {
+              "attempts": 78,
+              "forecast": 0.9300911854103342,
+              "lower": 0.75,
+              "observed": 0.9615384615384616
+            }
+          ]
+        ],
+        "estimated_effect_pp": 0.548,
+        "game_minus_estimate": {
+          "interval_points": [
+            -6.25,
+            3.125
+          ],
+          "mean_points": -1.798
+        },
+        "rates": [
+          0.7452757558790593,
+          0.7397916333386657
+        ],
+        "within_five_points": false
+      },
+      "raw": {
+        "brier": 0.134375,
+        "by_probability": [
+          [
+            {
+              "attempts": 1,
+              "forecast": 0.0,
+              "lower": 0.0,
+              "observed": 0.0
+            },
+            {
+              "attempts": 159,
+              "forecast": 1.0,
+              "lower": 0.75,
+              "observed": 0.8553459119496856
+            }
+          ],
+          [
+            {
+              "attempts": 2,
+              "forecast": 0.0,
+              "lower": 0.0,
+              "observed": 0.0
+            },
+            {
+              "attempts": 158,
+              "forecast": 1.0,
+              "lower": 0.75,
+              "observed": 0.8734177215189873
+            }
+          ]
+        ],
+        "estimated_effect_pp": 0.625,
+        "game_minus_estimate": {
+          "interval_points": [
+            -6.25,
+            3.125
+          ],
+          "mean_points": -1.875
+        },
+        "rates": [
+          0.99375,
+          0.9875
+        ],
+        "within_five_points": false
+      },
+      "residual": {
+        "brier": 0.10634765625,
+        "by_probability": [
+          [
+            {
+              "attempts": 2,
+              "forecast": 0.041666666666666664,
+              "lower": 0.0,
+              "observed": 0.5
+            },
+            {
+              "attempts": 1,
+              "forecast": 0.375,
+              "lower": 0.25,
+              "observed": 1.0
+            },
+            {
+              "attempts": 157,
+              "forecast": 0.9981422505307854,
+              "lower": 0.75,
+              "observed": 0.8535031847133758
+            }
+          ],
+          [
+            {
+              "attempts": 5,
+              "forecast": 0.058333333333333334,
+              "lower": 0.0,
+              "observed": 0.0
+            },
+            {
+              "attempts": 3,
+              "forecast": 0.3194444444444444,
+              "lower": 0.25,
+              "observed": 0.0
+            },
+            {
+              "attempts": 2,
+              "forecast": 0.5833333333333333,
+              "lower": 0.5,
+              "observed": 0.0
+            },
+            {
+              "attempts": 150,
+              "forecast": 0.965,
+              "lower": 0.75,
+              "observed": 0.92
+            }
+          ]
+        ],
+        "estimated_effect_pp": 6.25,
+        "game_minus_estimate": {
+          "interval_points": [
+            -11.615,
+            -3.541
+          ],
+          "mean_points": -7.5
+        },
+        "rates": [
+          0.9822916666666668,
+          0.9197916666666666
+        ],
+        "within_five_points": false
+      }
+    },
+    "plans": [
+      "middle",
+      "agreement"
+    ],
+    "requests": 160
+  }
+}
