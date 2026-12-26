@@ -291,3 +291,44 @@ choices. They add no independent concepts or readers, and the grades
 were already examined. No tuning on these data. Do not infer any
 training result or assign a significance level to these repetitions.
 
+
+## Can agreement between edits improve already complete collections?
+
+The 32 × 2 result eliminated underfill in its main test. It did not
+improve the conditional count among requests already complete at 24 × 3.
+Hold the selected prompt plan and paid cell order fixed at 32 × 2.
+Try to remove convincing but inconsistent changes before the single fit.
+
+1. Take the original reviewed selection on this same paid subset.
+2. Summarize each **valid paid** image pair with a least-squares filter
+   using only its own neutral features and observed RGB change. Use
+   0.001 ridge. A projected filter's length is its RMS response on the
+   common bank of the 32 paid neutral images, up to a common factor.
+3. For each candidate exclude every pair of its own scene from the
+   original selection. Measure the distance between its unit response and
+   the normalized mean of those other unit responses. Also measure how
+   far its amplitude is from the other responses' median, as an absolute
+   log ratio. These are data-derived estimates of a recurring edit.
+   No oracle direction, requested amplitude, hidden coefficient array,
+   test inputs or calibration outputs go into the scoring function.
+4. Subtract nonnegative multiples of these two distances from the reviewed
+   rank. Keep the hard gates, the 16 slots and at most one pair per scene.
+   Tune an ordinary score-only rerank including the original ordinal check
+   as a strong control. Then start there and allow the two distance
+   penalties as additional coordinates. Shuffle the distance pairs among
+   paid valid options for a negative control. A dominant substitute might
+   fool agreement across images too.
+
+Use 32 new development requests per cell starting at 690000 + 1000i
+and 128 new test requests per cell starting at 700000 + 1000i,
+same ten cells and raw then passing-scene criteria as before. Put
+both search paths in the lock before evaluating them. Require +5 points
+over the original 32 × 2 selection with positive paired lower bound and
+no cell loss over five points. Also compare with the score-only search
+and shuffled descriptors before attributing any gains to agreement.
+Measure how a shared error in both checks affects this result separately,
+by using the coarse ON score alone to grade the positive as absent
+below 0.23, partial below 0.75 and clear otherwise, with the same
+available options, true images, selected rules and test seeds. This
+last test is sensitivity to the reader and shares all the original draws.
+
