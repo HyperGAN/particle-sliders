@@ -176,3 +176,15 @@ Hold out 256 requests per effect using seeds 400000–400255 and 401000–401255
 Keep both positive and negative results. Archive a fixed example for each
 effect using the first seed and a first held-out scene, never the best case.
 This tests the simulation assumptions, not transfer to a diffusion model.
+
+Pixel details were settled using clean controls and a check of reading ranges,
+before trying the frozen selectors here. The two operators share a bank
+of 13 intensity, edge and neighborhood features. Use floating point RGB
+before display clipping, pooled least squares with 0.001 ridge, and the
+first study's calibration and relative tolerances. Each request samples
+a collection, calibration and disjoint-frequency test panel from a fixed
+procedural bank. Seeds vary the proposed treatments and examples, not the
+definition of each operator. Include the shared sequential baseline with
+a 24-scene cap. The 96-render comparison is fixed versus active with each
+locked selector. Filmstrip columns are OFF, sequential, fixed, active,
+active with an extra reader and target. A missing fit gets a blank tile.
