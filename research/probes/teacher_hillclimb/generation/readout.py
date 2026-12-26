@@ -2,6 +2,8 @@
 
 import argparse
 import csv
+import hashlib
+import json
 from collections import defaultdict
 from pathlib import Path
 
@@ -56,10 +58,27 @@ def write(path, items):
                 writer.writerow([k, i, *pair])
 
 
+def receipt(selected, goals, values, panel):
+    """Bind the pixel sums to this exact neutral bank, curve and exported filter."""
+    h = hashlib.sha256()
+    h.update(
+        json.dumps(
+            {k: v for k, v in panel.items() if k != "receipts"}, sort_keys=True
+        ).encode()
+    )
+    for key, (effect, w) in selected.items():
+        h.update(json.dumps([key, effect]).encode())
+        h.update(np.asarray(goals[effect], dtype="<f8").tobytes())
+        h.update(np.asarray(w, dtype="<f8").tobytes())
+        h.update(np.asarray(values[key], dtype="<i8").tobytes())
+    return h.hexdigest()
+
+
 def measure(out, source, cache, shard):
     goals = standards.standards(source)
     selected = exports(decoder.table(source), goals, shard)
     panel, values = standards.observe(cache, "test", goals, selected)
+    panel["receipt"] = receipt(selected, goals, values, panel)
     study.dump(out / f"test-{shard}.json", panel)
     write(out / f"visible-{shard}.csv", values)
 
@@ -72,8 +91,9 @@ def collect(source, rows, goals, parts=None):
         paths = [source / "color-visible.csv"]
     else:
         panels = [archive.read(parts / f"test-{i}.json") for i in shards]
+        stamps = [p.pop("receipt") for p in panels]
         require(all(p == panels[0] for p in panels), "different evaluation panels")
-        panel = panels[0]
+        panel = dict(panels[0], receipts=stamps)
         paths = [parts / f"visible-{i}.csv" for i in shards]
     records = (row for path in paths for row in votes.records(path, MOMENTS))
     expected = (
@@ -88,6 +108,11 @@ def collect(source, rows, goals, parts=None):
         result[k].append([int(x) for x in row[2:]])
     for effect in palette.PRINTS:
         require(not np.any(result[f"{effect}-0.0"]), "nonzero displayed identity")
+    require(
+        panel["receipts"]
+        == [receipt(exports(rows, goals, j), goals, result, panel) for j in shards],
+        "stale display measurements",
+    )
     return panel, result
 
 

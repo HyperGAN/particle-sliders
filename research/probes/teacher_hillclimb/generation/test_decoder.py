@@ -101,7 +101,9 @@ def make_experiment(root, monkeypatch):
         for key, (e, w) in exports.items():
             alpha = round(np.linalg.norm(w) / np.linalg.norm(goals[e]), 3)
             sums[key] = [[int(alpha * magnitude), int(alpha**2 * magnitude)]] * 64
-        study.dump(root / f"test-{j}.json", bank("test"))
+        meta = bank("test")
+        meta["receipt"] = readout.receipt(exports, goals, sums, meta)
+        study.dump(root / f"test-{j}.json", meta)
         readout.write(root / f"visible-{j}.csv", sums)
     readout.evaluate(root, root, parts=root)
     return rows
@@ -122,6 +124,10 @@ def test_replay_and_mutations(tmp_path, monkeypatch):
     before = (tmp_path / "color.csv").read_bytes()
     readout.evaluate(tmp_path, tmp_path)
     assert before == (tmp_path / "color.csv").read_bytes()
+    first = rows[0][3]
+    first[0, 0] += 1e-8
+    with pytest.raises(ValueError, match="stale display"):
+        readout.collect(tmp_path, rows, standards.standards(tmp_path))
     display = tmp_path / "color-visible.csv"
     content = display.read_text()
     display.write_text(content.replace("0,88,", "0,89,", 1))
