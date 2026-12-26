@@ -238,3 +238,37 @@ needs additional scenes, predefine a separate extension before looking
 at those images. Measure both the total allowed budget and the number
 of distinct prompt descriptions required. Do not add gains across tests.
 
+
+## Independent confirmation with the released image trainer
+
+The 32 × 2 plan cleared the fast screen by one request, from 1,044 to
+1,109 out of 1,280 at raw 1×. It rescued 71 of the 90 previously
+unfilled requests but lost six net on requests filled by both methods.
+Do not treat the three identical wide-plan columns in this file as
+replications. The optimum has no reallocatable retries. It is exactly
+32 × 2.
+
+Use another **24 fresh requests per cell** (240 in total), starting at
+680000 + 1000i, with the same i order and 48-start stream as the breadth
+experiment. Generate all ten cells before calculating the reported result.
+Compare balanced 24 × 3, targeted retries at 24 starts, and balanced
+32 × 2 under the same review, admission and training constraints. Use
+exact teaching as a separate feasibility control. Fit both the cheap
+regression and [the same full RGB game](../field.py) on the identical
+16 teachers. Use the [previously fixed budget](../results/field-lock.json)
+with no changes. The game gets neutral features and full rendered pixel
+changes. No intervention on its objective, optimizers or gradients.
+Score the exported response on 64 evaluation drawings. Report raw,
+calibrated, incomplete, excess spill, and passing scenes. Hash the paid
+selections, preserve the fitted coefficients for numerical replay,
+and keep failures.
+
+Primary comparison is the released trainer at raw strength on 32 × 2
+versus balanced 24 × 3, all ten cells. Keep the +5 point threshold and
+positive paired lower bound. Keep the limit of five points lost per
+cell. Require ≥23/24 raw successes on clean examples per cell and zero
+calibrated passes for the other effect across every arm. Split matched
+wins and losses into requests completed by both and the rest. Report
+the outcome even if the screen fails. Use one matched training seed per
+request. Each test scene is a measurement on that fit.
+
