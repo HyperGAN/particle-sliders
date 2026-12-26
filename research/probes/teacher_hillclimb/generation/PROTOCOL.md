@@ -1876,3 +1876,33 @@ strength. Report matches on exported coefficients and on individual
 the fast fit using the paired ±5 point criterion. Repeat the
 display check. Do not infer that a release has identical behavior
 on other models or tasks from these examples.
+
+## Is using a positive from the same scene necessary for a color transfer?
+
+The two print panels are now exploratory. With descriptions in both
+positions, [shifting the positive examples](results/color.csv) by one
+place gave more passing scenes in 11 of the 12 tint comparisons
+(two panels × two tints × three game seeds). Under the released
+game the shifted positives reached 247/384 sepia scenes and 329/384
+cyan scenes, against 30 and 253 in the matched case. That is evidence
+against a simple interpretation of per-scene correspondence in
+this narrow setting. A particular shift might also be lucky.
+
+Keep exactly the ordered 16 choices from `visual_agreement` on each
+of these four collections. Use the existing palette transfer from
+each of the other 15 positives to each neutral, including the ratio
+of chroma residuals, and average the 15 resulting RGB changes. Repeat
+with the other 15 neutrals only. Include the original shared palette
+estimate without the residual term for context. No new hue, scoring
+standard, gain, search, reader or render. Check only the cheap ridge
+fit against the matched and shifted fits on the original test images.
+
+To justify another collection, require three of four raw displayed
+passes with at least one in each tint. Require more passes than
+matched, shifted and neutral-only averaging, more passing scenes
+than matched and shifted overall, more passing scenes than the
+neutral-only average in each tint and no other-style passes at raw
+strength before display. This is a screening test on known panels.
+Any positive claim needs new collections, controls including clean
+training and independent blind inspection of new outputs.
+
