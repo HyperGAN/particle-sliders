@@ -92,3 +92,47 @@ def test_development_trace():
     got = q.develop(DATA)
     assert got == read(DATA / "checks-dev.json")
     assert got["total"]["challenger_first"] < got["total"]["incumbent_first"]
+
+
+def test_budget_is_a_real_prefix_and_two_inspected_answers_are_required():
+    from .. import archive
+    from . import limited
+
+    rows = [r for r in archive.load() if r["valid"] and r["vibe"] == "sunlight"]
+    original, priority = q.order(rows)
+    for seed in (0, 1, 2, 3, 4):
+        rng = np.random.default_rng(seed)
+        positive = {k for k in priority if rng.random() < seed / 4}
+        full, answers = q.inspect(rows, positive.__contains__)
+        for n in (None, 0, 1, 2, 8, 16, 32, 90):
+            prefix = answers[:n]
+            log = []
+
+            def review(k, log=log, prefix=prefix, good=positive):
+                assert k == prefix[len(log)]
+                log.append(k)
+                return k in good
+
+            result, paid = limited.select(rows, review, n)
+            assert paid == prefix == tuple(log)
+            if n in (None, 90):
+                assert full == result
+            if n in (0, 1):
+                assert result == original
+            assert set(result) - set(original) <= set(prefix) & positive
+            assert set(original) - set(result) <= set(prefix) - positive
+            ranked = [
+                (
+                    transfer.key(r),
+                    r["scene"],
+                    transfer.key(r) in positive
+                    if transfer.key(r) in paid
+                    else r["kept"],
+                    r["boss"],
+                )
+                for r in rows
+            ]
+            assert result == repair.protect(ranked, original)
+    for bad in (-1, True, 1.1):
+        with pytest.raises(ValueError, match="invalid limit"):
+            limited.select(rows, pytest.fail, bad)
