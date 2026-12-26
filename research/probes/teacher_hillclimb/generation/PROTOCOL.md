@@ -1839,3 +1839,40 @@ priority order. An incomplete collection again stays unchanged.
   If the print rule clears the first two comparisons on descriptions,
   add the exact same 48 decoder checks for it, still without changing
   the original results or adding to the number of independent draws.
+
+## Does the result survive the ParticleGAN 0.20.1 update?
+
+The [development branch](https://github.com/HyperGAN/particle-sliders/commit/14e01df6880af0bc8c24a8ee133a3bffb3b647f8)
+moved to 0.20.1 while the price experiment was running. Keep every
+original run on 0.20.0 and keep the earlier targets, selection,
+training budget and criteria intact. Before scoring the fresh price
+experiment or running the updated game, commit this separate check.
+It changes only the release of the packaged stack. Use the 0.20.1
+core and ParticleGAN, HyperGAN 2.10.1, the same 2.13.0 torch CPU
+path and the release's own Unified v22 defaults. Keep the explicit
+training settings including 128 updates unchanged. No optimizer,
+gradient, noise or game change in this repository.
+
+Repeat the main targeted comparisons on **all original requests**.
+There are no new independent observations. The first panel includes
+clean, 24 × 3, 32 × 2 on the original score and full agreement
+(240 × 4). The fresh price panel includes clean, 24 × 3, full direct
+agreement, minimum direct, minimum median, ten-retry median and full
+median (160 × 7). Reuse every paid decision, training seed and
+held-out scene. Include failed collections in 2,080 attempts. Use
+the same two public panel definitions, verify the original ordered
+receipts and re-evaluate both sets of saved weights. The test
+concerns the drawing tasks only.
+
+For the 240, check the full original-to-agreement change and the
+same-pool rank improvement. For the 160, check ten retries with a
+median target against full direct. Include the change from direct
+to median at full cost and the other costs as diagnostics. Keep
+the five-point gain and two-point cost margins and the same limit
+on loss per condition. Require at least 23 clean passes of 24 and
+15 of 16 respectively per cell, with no wrong effect at either
+strength. Report matches on exported coefficients and on individual
+1× decisions separately. Compare changes between releases and with
+the fast fit using the paired ±5 point criterion. Repeat the
+display check. Do not infer that a release has identical behavior
+on other models or tasks from these examples.
