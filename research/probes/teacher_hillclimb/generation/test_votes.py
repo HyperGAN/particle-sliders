@@ -159,3 +159,47 @@ def test_missing_duplicate_invalid_or_extra_vote(tmp_path, row):
     path.write_text("\n".join([*path.read_text().splitlines()[:-1], row]))
     with pytest.raises(ValueError):
         votes.evaluate(tmp_path)
+
+
+def test_ballot_strips_notes_and_rejects_replaced_pixels(tmp_path, monkeypatch):
+    import numpy as np
+    from PIL import Image
+
+    from . import ballot
+
+    blank = np.zeros((3, 4, 3), dtype=np.uint8)
+
+    def synthetic(*args):
+        for n in range(1, 15):
+            yield (n, "ink", 1), (blank, blank + n)
+
+    monkeypatch.setattr(ballot, "material", synthetic)
+    work = tmp_path / "private"
+    ballot.run(None, None, work, "ink-votes")
+    mapping = []
+    for reader in votes.READERS:
+        folder = work / f"ink-{reader}"
+        order = []
+        with (folder / "ratings.csv").open("w") as f:
+            out = csv.writer(f)
+            out.writerow(ballot.FORM)
+            for q in sorted(folder.glob("*-on.png")):
+                with Image.open(q) as im:
+                    n = im.getpixel((0, 0))[0]
+                order.append(n)
+                out.writerow([q.stem[:-3], 0, 2 if n % 2 else 1, 1, 1, "private note"])
+        mapping.append(tuple(order))
+    assert len(set(mapping)) == 3
+    ballot.run(None, None, work, "ink-votes", tmp_path)
+    data = tmp_path / "ink-votes.csv"
+    assert "private note" not in data.read_text()
+    labels = votes.readings(data, [k for k, _ in synthetic()])
+    assert len(labels) == 14
+    assert all(
+        v["useful"] == (k[0] % 2 == 1)
+        for k, pair in labels.items()
+        for v in pair.values()
+    )
+    Image.fromarray(blank).save(work / "ink-b" / "case-002-on.png")
+    with pytest.raises(ValueError, match="different ballot"):
+        ballot.run(None, None, work, "ink-votes", tmp_path)
