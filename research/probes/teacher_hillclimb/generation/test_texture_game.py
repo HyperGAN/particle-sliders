@@ -64,3 +64,16 @@ def test_bad_controls_block_credits():
     assert t.report(prior, new, "stock")["joint_passes"]
     row[-1] = 1
     assert not t.report(prior, new, "stock")["joint_passes"]
+
+
+def test_rendered_neutral_tiles_are_the_training_inputs():
+    example = np.asarray(t.illustrate(t.simulate.DATA))
+    bank = t.textures.locked()
+    assert example.shape == (574, 1256, 3)
+    for col, i in ((1, 13), (2, 0)):
+        for y in (81, 330):
+            x = 18 + 414 * col
+            patch = example[y : y + 192 : 3, x : x + 192 : 3]
+            values = bank[i, :, 1].reshape(64, 64)
+            np.testing.assert_array_equal(patch[..., 0], np.rint(255 * values))
+            np.testing.assert_array_equal(patch[..., 0], patch[..., 2])

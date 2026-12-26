@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .. import pixels, study
+from .. import archive, pixels, study
 from ..archive import require
 from ..policy import COUNT
 from ..summarize import paired
@@ -126,6 +126,61 @@ def report(earlier, new, learner):
     return result
 
 
+def illustrate(source):
+    """Show the same teaching rule on an original input and two textures."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    design = archive.read(source / textures.LOCK)["trace"][-1]["ids"]
+    x = textures.locked(source)
+    out = Image.new("RGB", (1256, 574), "#edf3f0")
+    pen = ImageDraw.Draw(out)
+    title = ImageFont.load_default(size=22)
+    note = ImageFont.load_default(size=18)
+    for j, label in enumerate(
+        (
+            "Original teaching pair",
+            "Texture with 16 px tiles",
+            "Texture with 4 px tiles",
+        )
+    ):
+        center = 214 + 414 * j
+        pen.text((center, 28), label, fill="#11292b", anchor="mm", font=title)
+        for side, text in ((-1, "Neutral"), (1, "Target")):
+            pen.text(
+                (center + side * 100, 57), text, fill="#355e54", anchor="mm", font=note
+            )
+    for row, label in enumerate(("Colored outlines", "Cyanotype")):
+        task, head, ids, coef = next(
+            job
+            for job in amplitude.panel(row * 2, source=source)
+            if job[1][3] == "upper"
+        )
+        i = ids[0]
+        pairs = [pixels.drawing(0, task.menu.frame[i], task.indices[i])]
+        for k, b in ((13, 16), (0, 4)):
+            require(textures.POOL[design[k]][0] == b, "different tile size")
+            pairs.append((textures.texture(design[k]).reshape(-1, 1), x[k]))
+        y = 81 + 249 * row
+        for j, (gray, features) in enumerate(pairs):
+            for index, strength in enumerate((0.0, 1.0)):
+                rgb = pixels.render(gray, features, coef[0], strength)
+                codes = (
+                    np.rint(rgb.clip(0, 1) * 255).astype(np.uint8).reshape(64, 64, 3)
+                )
+                tile = Image.fromarray(codes).resize(
+                    (192, 192), Image.Resampling.NEAREST
+                )
+                out.paste(tile, (18 + 414 * j + 200 * index, y))
+        pen.text(
+            (18, y + 212),
+            f"{label}   /   request {head[2]}   /   same estimated change on all three neutrals",
+            font=note,
+            fill="#29414a",
+            anchor="lm",
+        )
+    return out
+
+
 def evaluate(out, source, parts):
     banks = geometry.banks(source)
     stock.replay(
@@ -145,6 +200,7 @@ def evaluate(out, source, parts):
     )
     result = {k: report(earlier, new, k) for k in forecast.LEARNERS}
     study.dump(out / (TAG + ".json"), result)
+    illustrate(source).save(out / "texture-pairs.png")
 
 
 if __name__ == "__main__":
