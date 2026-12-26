@@ -2519,3 +2519,71 @@ for both designs. The smaller two-point threshold here asks if
 the additional computation earns a measurable advantage once
 the varied fields are already available. It does not change
 the five-point threshold for the whole intervention.
+
+## Can a color chart teach a print to the frozen generator?
+
+This extends the idea of choosing varied training inputs to the
+[separate test of prints](#does-averaging-the-other-scenes-work-on-new-photographs)
+on SD-Turbo. No new collection or test result from those photographs,
+or game result from the texture experiment, has been opened. Keep
+all their decisions intact. Use only the eight full-price sets.
+The same 64 new photographs will test both ideas. These are related
+experiments on eight collections.
+
+**Separate two changes.** Let X be the 16 selected neutral RGB
+fields with a constant column and Y their desired changes from
+averaging 15 other positive transfers. Let W be the already planned
+ridge fit from X to Y. Compare training the 0.20.0 game on these
+three pairs of arrays, with the same 192 updates and three seeds.
+
+1. **Original** X and Y.
+2. **One common map** X and XW. This removes anything the single
+   linear map cannot teach.
+3. **Color chart** C and CW. The same W now generates the target
+   on sixteen synthetic charts. No new diffusion render is needed.
+
+Each chart has 64 × 64 pixels, equally divided among the 16
+possible patterns of four bits. Give each RGB channel 75% of
+one common bit and 25% of its own bit. The channels are correlated
+at 0.9. Shuffle the pixels separately for each chart. Check full
+rank, then use the same change of basis as on photographs. We
+chose 25% after comparing feature products and the size of clean
+targets with those on the original development images. The
+projected errors had 0.71 times the average energy of training on
+the development images themselves under an isotropic error model.
+The largest transformed target coefficient was below nine, close
+to eight on development images. Larger proportions increased
+the target size. These calculations use no new photos or fits.
+
+For both new methods train exact controls and a map estimated
+by averaging **neutral** donors in place of positives. For clean
+controls use the same 16 chosen neutrals, falling back to the
+first 16 starts if the set was short. All other short sets count
+as failures. This adds 144 game attempts. Reuse the existing
+mean and neutral estimates. Compare to applying W directly
+without any additional game training. The ridge result gets one
+attempt per collection.
+
+**Decision.** Use the original four-group 1× displayed score.
+The chart versus the same map on photographs isolates the choice
+of inputs. Require more game successes than both photographic
+arms across the 24 attempts, no loss to either in either tint,
+at least eight of 12 for each tint and more than the chart's
+neutral-only control for both. Require all clean controls on
+both banks to pass, no wrong-style passes for those controls
+or the proposed chart, and the original checks with the exact
+reference at zero, half, full and double strength. Use the
+same convolution check at zero, half and full strength. Count
+wins and losses for each change. Also compare each game seed
+to the directly deployed ridge map separately. A chart win
+over other game fits alone cannot show value over using W.
+
+Inspect displayed results in a separate shuffle of the first
+eight test scenes with the same rules as the primary print study.
+Include both controls for each new arm, the first game seed of
+each arm, W and its neutral-only version, and identity. Require
+at least as many useful chart pairs per tint as either photographic
+game arm and more than the corresponding neutral-only charts
+before claiming a visible improvement under the numerical rule.
+Distinguish usefulness from fidelity, and again show W directly.
+No decision for this check can qualify a failed primary test.
