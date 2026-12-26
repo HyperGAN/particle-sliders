@@ -168,15 +168,8 @@ def breakdown(actual, forecast, priority):
     return result
 
 
-def evaluate(source):
-    receipts = verified(source)
-    rows = list(votes.records(source / FILE, HEADER))
-    predictions, draw = arrange(rows)
-    require(
-        [[str(x) for x in r] for r in draw]
-        == list(votes.records(source / DRAW, COLUMNS)),
-        "different sample",
-    )
+def observed(source, rows):
+    """Return paired game outcomes in the same order as the forecast panel."""
     results = {}
     for r in votes.records(source / (amplitude.TAG + ".csv"), stock.columns(True)):
         if r[4] not in ARMS:
@@ -190,9 +183,21 @@ def evaluate(source):
         require(results.pop(("fast", *head)) == int(row[-3]), "different fast score")
         actual[head[:4]] = results.pop(("stock", *head))
     require(not results, "unexpected trial")
-    y = np.array(
+    return np.array(
         [[actual[c, e, str(seed), a] for c, e, seed in amplitude.tasks()] for a in ARMS]
     )
+
+
+def evaluate(source):
+    receipts = verified(source)
+    rows = list(votes.records(source / FILE, HEADER))
+    predictions, draw = arrange(rows)
+    require(
+        [[str(x) for x in r] for r in draw]
+        == list(votes.records(source / DRAW, COLUMNS)),
+        "different sample",
+    )
+    y = observed(source, rows)
     shape = (2, len(stock.CELLS), amplitude.N)
     report = uncertainty.check(
         y.reshape(shape),
