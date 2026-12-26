@@ -1014,3 +1014,72 @@ of at least 15% in total to recommend testing the query order. Do not
 change any of the audit's reference calculations, admission criteria
 or observed selections. The votes cover familiar examples and the
 ordering experiment cannot establish speed in a live review.
+
+## Can one shared palette teach a print with fewer paid images?
+
+The 192-update clean pilot passed all nine fits. The confirmation
+renders are in progress. We have seen no measurements or grading of
+those images. Keep the original training, tests, references, primary
+comparisons and earlier cost studies unchanged. This is a separate
+color-only hypothesis. A print style can be shared by many subjects.
+A pixelwise subtraction can carry a change of layout into the target.
+Even independently matching the two palettes can transfer stray
+subject colors. Try estimating one characteristic palette from
+**other scenes' positives** without looking at the requested hue.
+
+**Construction.** For each selected positive on the same 64 × 64 grid,
+regress chroma on that image's luma and an intercept, as in the
+earlier palette method. For each neutral, exclude the positive for
+that scene. Take the coordinatewise median of the slope and intercept
+matrices from the other 15 positives. Remove any luma component from
+both coefficient vectors. At each pixel of the neutral, keep luma and
+substitute this estimated chroma at that luma. Use the resulting
+difference as the target. The routine receives no effect ID, reference
+knots, grades, original prompts or held-out inputs. It assumes a
+photographic print using a single ink palette and directly enforces
+constant luma. It will not express an effect requiring different
+parts of the image to change independently.
+
+Make a paired negative control by estimating the curve from 15
+other *neutral* images instead, never consulting a positive. A
+hard-coded grayscale conversion already solves the mathematical
+silver task. Any claim about learning a specific palette from
+positives must come from the two tinted effects and corresponding
+controls. Their standard was estimated on development images under
+an affine model, so also compare blind visual outcomes. No attempt
+to learn this specialized method from the ink drawings.
+
+**Collection.** Use exactly the 32 × 2 agreement schedule and rank
+in a second arm called `minimum`. Purchase 32 neutrals and only the
+first attempt at each. If there are fewer than 16 eligible scenes,
+buy second attempts on invalid scenes in order until there are 16
+or no such scenes remain. Recalculate the agreement ranking on
+the actual purchases. There is no foreknowledge of the results of a
+second attempt. Both schedules must allow the same number of
+teachers up to 16. Charge every attempted image. This is distinct
+from the constant-cost fallback that leaves a complete baseline
+unchanged. It can change a complete selection.
+
+**Checks.** Include minimum in the same anonymous teacher evaluation.
+Compare direct and palette on it as before. Add shared and shared
+neutral-only targets on agreement and minimum. Keep the same three
+seeds, both learners, exact controls, 1× held-out measurements, all
+failed collections, and the blind visual test on the first eight
+evaluation scenes at the first game seed. In the additional blind
+test show the two new targets on both plans. Also report first-seed
+convolution checks for these four new cases where available. No
+additional rendering or training-seed search.
+
+Separate two questions. At fixed full cost, does shared outperform
+palette on agreement? At fixed shared construction, what is lost by
+reducing collection? Tabulate all six collections. Require all clean
+controls for the relevant styles, no wrong-style 1× successes of the
+new shared estimates on positives, at least four of six raw game
+passes in **each** tinted style and more successes on each than its
+matched neutral-only control. Both the numerical and separate visual
+readings must favor positives over neutral-only examples in each
+tinted style to claim a positive-specific signal. A cost result also
+needs mean cost at most 76.8 (20% savings), no net loss of successful
+raw fits overall and at most one lost fit per style against full
+agreement with shared construction. Do not declare equivalence or
+generalization beyond these six collections.
