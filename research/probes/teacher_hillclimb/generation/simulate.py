@@ -57,7 +57,8 @@ class Task:
     test: np.ndarray
 
 
-def draw(effect, condition, seed):
+def draw(effect, condition, seed, n=ROWS):
+    require(n % 4 == 0 and 16 <= n <= 96, "need complete training blocks")
     probability, scarce, reverse = CONDITIONS[condition]
     rng = np.random.default_rng(seed)
 
@@ -66,8 +67,8 @@ def draw(effect, condition, seed):
         return pixels.bank(split, np.repeat(np.arange(4), size), indices)[0]
 
     cal, test = panel(1, 6), panel(2, 16)
-    frame = np.hstack([rng.permutation(4) for _ in range(ROWS // 4)])
-    indices = rng.choice(96, ROWS, replace=False)
+    frame = np.hstack([rng.permutation(4) for _ in range(n // 4)])
+    indices = rng.choice(96, n, replace=False)
     gram, zones = pixels.bank(0, frame, indices)
     siblings = [pixels.proposals(rng, effect, zones) for _ in range(2)]
     coef = np.concatenate([a for a, _, _ in siblings], axis=1)
@@ -77,8 +78,8 @@ def draw(effect, condition, seed):
     checks = np.hstack([c for _, _, c in siblings])
 
     if scarce:
-        failed = rng.random(ROWS) < 0.5
-        copied = flags()[rng.integers(len(flags()), size=ROWS)]
+        failed = rng.random(n) < 0.5
+        copied = flags()[rng.integers(len(flags()), size=n)]
         masks = np.hstack([rng.permuted(copied, axis=1) for _ in range(2)])
         valid[failed] &= masks[failed]
 
@@ -89,11 +90,11 @@ def draw(effect, condition, seed):
     # pixel error. Use truth only to construct the latent treatment mapping.
     ranking = sq_error.argsort(axis=1)
     if reverse:
-        ranking[ROWS // 2 :] = ranking[ROWS // 2 :, ::-1]
+        ranking[12:] = ranking[12:, ::-1]
     order = rng.random(on.shape).argsort(axis=1)
-    stable = rng.random(ROWS) < probability
+    stable = rng.random(n) < probability
     order[stable] = ranking[stable][:, rng.permutation(menu.ACTIONS)]
-    rows = np.arange(ROWS)[:, None]
+    rows = np.arange(n)[:, None]
     table = menu.Menu(
         frame, off, *(x[rows, order] for x in (on, quality, match, valid, checks))
     )

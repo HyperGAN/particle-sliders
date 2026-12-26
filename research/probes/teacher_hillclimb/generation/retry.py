@@ -55,7 +55,9 @@ def rank(r, off, rule):
 
 
 class Budget:
-    def __init__(self, table):
+    def __init__(self, table, renders=None):
+        n = len(table.frame)
+        self.allowance = n * TREATMENTS if renders is None else renders - n
         self._table = table
         self.seen = np.zeros_like(table.valid)
 
@@ -68,15 +70,11 @@ class Budget:
             and (rows < len(self.seen)).all()
             and (cols < menu.ACTIONS).all()
             and not self.seen[rows, cols].any()
-            and self.seen.sum() + len(rows) <= TREATMENTS * len(self.seen),
+            and self.seen.sum() + len(rows) <= self.allowance
+            and np.unique(rows * menu.ACTIONS + cols).size == len(rows),
             "invalid or duplicate acquisition",
         )
         self.seen[rows, cols] = True
-        require(
-            self.seen[rows, cols].sum() == len(rows)
-            and np.unique(rows * menu.ACTIONS + cols).size == len(rows),
-            "duplicate batch entry",
-        )
         t = self._table
         return menu.Readings(
             *(a[rows, cols] for a in (t.on, t.quality, t.matched, t.valid, t.review))
@@ -86,7 +84,7 @@ class Budget:
         t = self._table
         n = len(self.seen)
         require(
-            self.seen.sum() == n * TREATMENTS and self.seen.any(1).all(),
+            self.seen.sum() == self.allowance and self.seen.any(1).all(),
             "unspent or missing attempts",
         )
         rows, cols = np.nonzero(self.seen)
@@ -106,7 +104,7 @@ class Budget:
         return scenes * menu.ACTIONS + keep.flat[ids]
 
 
-def play(buy, off, plan, seed, rule, *, placebo=False):
+def play(buy, off, plan, seed, rule, *, allowance, placebo=False):
     """Use only paid observations. Never inspect unrevealed alternatives."""
     require(
         plan.start in (1, 2)
@@ -115,6 +113,7 @@ def play(buy, off, plan, seed, rule, *, placebo=False):
         "invalid retry plan",
     )
     n = len(off)
+    require(n * plan.start <= allowance <= n * plan.cap, "infeasible budget")
     order = schedule(n, seed)
     rng = np.random.default_rng([seed, 802])
     counts = np.zeros(n, dtype=int)
@@ -132,7 +131,7 @@ def play(buy, off, plan, seed, rule, *, placebo=False):
 
     for _ in range(plan.start):
         spend(np.arange(n))
-    left = n * (TREATMENTS - plan.start)
+    left = allowance - n * plan.start
     while left:
         offered = np.flatnonzero(counts < plan.cap)
         priority = best[offered] + plan.charge * counts[offered]
@@ -145,9 +144,11 @@ def play(buy, off, plan, seed, rule, *, placebo=False):
         left -= len(take)
 
 
-def collect(table, plan, rule, seed, *, placebo=False):
-    shop = Budget(table)
-    play(shop.buy, table.off, plan, seed, rule, placebo=placebo)
+def collect(table, plan, rule, seed, *, placebo=False, renders=None):
+    shop = Budget(table, renders)
+    play(
+        shop.buy, table.off, plan, seed, rule, allowance=shop.allowance, placebo=placebo
+    )
     return shop.finish(rule), shop.seen
 
 
@@ -159,8 +160,7 @@ def tasks(dev):
                 yield c, e, start + k
 
 
-def develop():
-    samples = [s.draw(effect, c, seed) for c, effect, seed in tasks(True)]
+def search(samples, first, candidates, pick):
     rule = study.locked()[1]
     trace = []
 
@@ -168,17 +168,17 @@ def develop():
     def score(plan):
         passes = scenes = 0
         for task in samples:
-            ids = collect(task.menu, plan, rule, task.seed)[0]
+            ids = pick(task.menu, plan, rule, task.seed)[0]
             a, b = s.evaluate(task, *s.teachers(task, ids), dev=True)
             passes += a
             scenes += b
         trace.append({"plan": asdict(plan), "working": passes, "passing": scenes})
         return passes, scenes
 
-    path = [Plan()]
+    path = [first]
     while True:
         base = path[-1]
-        plans = [replace(base, **{k: v}) for k, values in GRID.items() for v in values]
+        plans = candidates(base)
         winner = max([base, *plans], key=score)
         if winner == base:
             return {
@@ -188,6 +188,15 @@ def develop():
                 "trace": trace,
             }
         path.append(winner)
+
+
+def neighbors(base):
+    return [replace(base, **{k: v}) for k, values in GRID.items() for v in values]
+
+
+def develop():
+    samples = [s.draw(effect, c, seed) for c, effect, seed in tasks(True)]
+    return search(samples, Plan(), neighbors, collect)
 
 
 def locked():
@@ -202,11 +211,11 @@ def selections(t, plan, feedback, rule):
     return base
 
 
-def summarize(rows):
+def summarize(rows, arms=ARMS, expected=None):
     return s.summarize(
         rows,
-        arms=ARMS,
-        expected=tasks(False),
+        arms=arms,
+        expected=tasks(False) if expected is None else expected,
         subsets={
             "primary": slice(10),
             "stable": slice(6),
@@ -216,21 +225,31 @@ def summarize(rows):
     )
 
 
-def confirm(out):
+def record(out, name, panel, plans, score, n=s.ROWS):
     rule = study.locked()[1]
-    feedback, plan = s.locked(), locked()
     rows = []
     columns = ["condition", "effect", "seed", "arm", *s.METRICS]
-    for c, effect, seed in tasks(False):
-        t = s.draw(effect, c, seed)
-        for name, ids in selections(t, plan, feedback, rule).items():
-            record = [c, effect, seed, name, *s.evaluate(t, *s.teachers(t, ids))]
+    for c, effect, seed in panel:
+        t = s.draw(effect, c, seed, n=n)
+        for arm, ids in plans(t, rule).items():
+            record = [c, effect, seed, arm, *s.evaluate(t, *s.teachers(t, ids))]
             rows.append(dict(zip(columns, record, strict=True)))
-    with (out / "retry-test.csv").open("w", newline="") as file:
+    with (out / f"{name}-test.csv").open("w", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=columns, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    study.dump(out / "retry-test.json", summarize(rows))
+    study.dump(out / f"{name}-test.json", score(rows))
+
+
+def confirm(out):
+    feedback, plan = s.locked(), locked()
+    record(
+        out,
+        "retry",
+        tasks(False),
+        lambda t, rule: selections(t, plan, feedback, rule),
+        summarize,
+    )
 
 
 if __name__ == "__main__":
