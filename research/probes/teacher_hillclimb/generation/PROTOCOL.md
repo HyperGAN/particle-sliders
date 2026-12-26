@@ -199,3 +199,42 @@ for a positive lower bound against the randomized retry placebo. Use
 the locked rule unchanged on the SD-Turbo menus regardless of this
 outcome. Keep the original three-per-scene comparison separate.
 
+
+## Does the number of distinct starts matter more than another retry?
+
+The retry comparison improved by 2.5 points, below the 5-point threshold.
+22 of the 32 additional successes were requests that previously could
+not fill. Reopen a single related question at **96 total renders**.
+Pay separately for each new OFF. Keep the final scoring rule, 16 slots,
+outcome definitions, reading budget (one per render) and number of fits
+identical. This comparison can need more distinct scene descriptions.
+It does not imply equal authoring cost or latency.
+
+Extend the common stream to 48 training scenes. Starts use a prefix of
+that stream. Keep the same five conditions, with reversal still after
+the first 12 scenes. Test 20 through 48 initial neutrals in increments
+of four and one or two first attempts per scene, jointly constrained by
+the render allowance. Optimize the retry parameters on the same grid
+as before. Always consider all feasible start count and initial attempt
+pairs, even if this requires changing the cap to make a configuration
+feasible. Retain the best count of raw 1× successes, then raw passing
+scenes, keeping the incumbent on ties. Start at 24 with the previous
+retry plan. No change to the rating or training code.
+
+Use 32 new development requests per cell starting at 660000 + 1000i.
+Freeze the plan. Evaluate 128 new requests per cell starting at
+670000 + 1000i. Compare balanced 24 × 3, the locked 24-scene retry rule,
+32 × 2 and the new rule. Also evaluate assigning the new rule's retry
+priorities at random, if it has any retries. Exclude the exact teaching
+control from render comparisons. Use the same first-try criteria as the
+retry comparison against balanced 24 × 3 and also report the incremental
+gain over the 24-scene retry rule. The five-point screen applies to
+the total gain over balanced. In particular report cases that failed
+because fewer than 16 scenes were collectable. Confirm a promising
+result with full image fits before drawing a conclusion.
+
+The SD-Turbo 24-scene collections stay as specified. If the locked rule
+needs additional scenes, predefine a separate extension before looking
+at those images. Measure both the total allowed budget and the number
+of distinct prompt descriptions required. Do not add gains across tests.
+
