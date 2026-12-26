@@ -2,11 +2,13 @@
 
 [Experiment summary](../../../../docs/research/teacher-generation.md) · [Original study](../../../../docs/research/teacher-construction.md) · [Reproduce the measurements](README.md#recalculate-from-the-public-data)
 
-These comparisons concern **the examples used for teaching**. There
+The first comparisons concern **the examples used for teaching**. There
 are five requests with 16 slots each. Two separate inspections compare
 the same selection strategies. Each uses the same judgments for every
 candidate in a comparison. They disagree on some images. A sixth
 lighting request and two tests of lower quality scores are separate.
+The [color check](#what-can-we-learn-from-the-16-moonprint-teachers)
+then tests a filter on archived displays. No Anima model was trained.
 
 | Decision | Evidence |
 | --- | --- |
@@ -229,3 +231,63 @@ Adaptive review with 16 answers recovered three of the four net
 gains from the full inspection. Complete review by both rules chose
 the same sets. The random comparison is one ordering per request
 with seeds 0 to 4 in name order and the common date seed 20261226.
+
+## What can we learn from the 16 Moonprint teachers?
+
+Moonprint asks for a cyanotype. A single color map can apply a
+blue print to any displayed image. Here we can test what the
+archive taught a small filter. We cannot test a change to the
+underlying Anima generator. All the changes below happen on
+images it already produced.
+
+**Hold the examples fixed.** The historical and paired selectors
+picked exactly the same 16 Moonprint pairs. Fit the
+[photographic print model](PRINTS.md#what-the-slider-could-change)
+on those 16, using a ridge fit and three seeds of the 192-update
+game for each target. The desired color curve comes from different
+images made on SD-Turbo. Only the exact teaching control gets the
+numerical reference. An edit could fall short of that particular
+shade of blue and still look like a cyanotype.
+
+**Test on 64 different outputs.** We fixed 16 neutrals from
+each of the other four Anima requests [before preparing the
+targets](results/moonprint-plan.json). All 80 scene IDs and
+seeds were different. Thirty-six of the 64 test IDs had also
+been attempted in the original Moonprint collection, without
+entering the 16 chosen pairs. The archive had already been seen
+in the earlier selection experiments. The images are different
+from the training images. This is a retrospective comparison.
+
+The [numerical score](results/moonprint.json) requires a close
+match on at least 52 of 64 displayed outputs, including eight
+of 16 per group. The exact reference passed on all 64 at 1×
+and none at zero, half or double. OFF was unchanged. As a
+[separate check](results/moonprint-votes.csv), three AI readers
+inspected 512 pairs each, with the methods hidden. Each inspected
+method uses all 64 subjects. Game displays use the first seed.
+The last column counts where the proposed average of 15 positive
+transfers won and lost to each row on the same 64 displays.
+A dash means that comparison was outside the plan.
+
+| Target | Game / 3 | Game scenes / 192 | Ridge scenes / 64 | Useful displays / 64 | Mean won / lost |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Exact | 3 | 192 | 64 | 62 | 0 / 61 |
+| Direct | 0 | 0 | 0 | 0 | 1 / 0 |
+| Matched palette | 0 | 0 | 0 | 1 | 0 / 0 |
+| Shift by one | 0 | 0 | 0 | — | — |
+| Average of 15 positives | 0 | 0 | 0 | 1 | — |
+| Average of 15 neutrals | 0 | 0 | 0 | 0 | 1 / 0 |
+| Shared palette | 0 | 47 | 25 | 2 | 0 / 1 |
+| Median filter | 0 | 0 | 0 | — | — |
+| Ridge, 15 positives | — | — | — | 2 | 0 / 1 |
+| Unchanged | — | — | — | 0 | 1 / 0 |
+
+All three exact fits worked. The [observed targets](results/moonprint-parameters.csv)
+gave no working fits, with either learner, and no other style passed.
+The proposed average and matched palette each produced **one
+useful display**, on the same scene. The shared palette passed
+the numerical scene test more often yet produced just two useful
+displays. The direct RGB change produced none. With the exact
+curve the first game fit produced **62 useful displays**. The
+filter could represent a useful print. These ways of estimating
+it from the teaching pairs did not recover one.
