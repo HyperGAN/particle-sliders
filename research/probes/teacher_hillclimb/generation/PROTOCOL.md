@@ -1786,3 +1786,56 @@ before scoring. Report paired changes, wrong styles, clean controls
 and displayed passing-scene counts. This additional check measures
 numerical fidelity only. It does not change the separate blind
 inspection of the original decoder outcomes.
+
+## Which single answer would change the most choices?
+
+The protected rule has now chosen four swaps in 96 paired checks on
+the description menu. Even four perfect swaps cannot meet the
+five-pair screen. The separate majority on the 643 paid options has
+not started. Leave the protected test intact and try one change
+before asking the reference readers. This is a new follow-up prompted
+by the number of changes. The first teacher audit and the d-reader
+choices are already available. No new render, training labels from
+the other panel or tuning on these answers.
+
+Use exactly the same priority order as [protected review](limited.py).
+Give the N eligible candidates values (N − j + ½)/N for positions
+j = 1 through N, with the current 16 choices ahead of alternatives.
+Use these ranks as rough probabilities for allocating questions.
+They are not calibrated. To choose 16 items, sort by current value,
+break ties by initial order and take the first 16 distinct scenes.
+This maximizes the sum of the values. Keep the returned set in
+original slot order, filling vacated slots with new choices in
+priority order. An incomplete collection again stays unchanged.
+
+- For each unread option, compute the best achievable sum with
+  its value set to one and the best with it set to zero. Weight
+  these by its current estimate and the complement. Ask about the
+  option with the largest expected improvement over the current
+  maximum, breaking numerical ties at 12 decimal places by original
+  order. Set the answer to one for approval, zero for rejection.
+  Leave all other values unchanged. Repeat for 16 inspections.
+  A previously rejected teacher can now be replaced by an
+  uninspected option. Keep hard eligibility and distinct scenes.
+- Use the same updating and final selection for two equal-cost
+  controls. Check all 16 initial choices, or a random 16 eligible
+  options in one draw with NumPy default_rng seeded by the original
+  print schedule seed and 20261226. Also show checking every eligible
+  pair. Verify that no inspection reproduces the original choices
+  and the all-answers result keeps the same set as full protection.
+  If there are ties among approved choices, report any difference
+  between the two complete sets instead of assuming equality.
+- Freeze the new checks and choices **before the new majority reads
+  the images**. Compare the active rule against both zero checks
+  and the protected 16 on the description menu. Look for five
+  additional useful teachers and no loss over two per style against
+  both. The rotation is a separate sensitivity check. Require the
+  same margin against each static 16-question control to attribute
+  an advantage to the adaptive ordering.
+- Replay the order on the five earlier Anima requests, using their
+  original priority and selector and the evaluation from the
+  separate 702-pair audit. Their votes are already known. Report
+  this as a retrospective check with no tuning or statistical credit.
+  If the print rule clears the first two comparisons on descriptions,
+  add the exact same 48 decoder checks for it, still without changing
+  the original results or adding to the number of independent draws.
