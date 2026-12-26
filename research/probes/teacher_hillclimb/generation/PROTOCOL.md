@@ -1320,3 +1320,84 @@ a successful result would concern acquisition only. A close-up
 teacher could fail to transfer to ordinary portraits. Never use
 these images in the print experiment or as training data.
 
+
+## Can a common edit remove accidental changes and save a third of the renders?
+
+The earlier cheaper schedules depended on a strong reader. In the
+synthetic problems each true edit is the same linear filter in every
+scene. If one feature changes by different amounts across teachers,
+that component could be unwanted. Estimate a common edit from **only the
+16 chosen pairs**. Supply a cleaned change at each original neutral.
+This uses a strong assumption about the desired transformation. It is
+inappropriate when different scenes need different effects.
+
+The earlier 240-draw breadth comparison is known. The extra rankings,
+packed fits and lower-budget checks are still running. Keep those
+comparisons unchanged. Use fresh seeds for both search and deployment
+in this separate experiment. Use the original ten cells, 48-start
+stream, targeted and coarse readings, and 1× criterion. No oracle
+strength selection. There is one matched training seed per request.
+
+1. Use exactly [the minimum schedule](prints.py) from the print study.
+   Buy all 32 first attempts. If necessary, buy second attempts in
+   scene order only where the first failed, until 16 scenes qualify
+   or no chances remain. This preserves whether 32 × 2 would fill.
+   Apply the fixed agreement ranking on the paid pool. The full
+   32 × 2 comparison uses the identical ranking.
+2. For each teacher estimate the RGB change filter A by least squares
+   from its 13 neutral features and the observed difference, with
+   0.001 ridge. Compute the entrywise median m of the 16 filters
+   and median absolute deviation d from m. Keep
+   `m × max(0, 1 − k × (d/|m|)²)`, defining zero entries as zero.
+   Try k in 0, 0.25, 0.5, 1, 2 and 4. A shared entry with little
+   variation keeps most of its magnitude. Greater variation suppresses
+   it regardless of sign.
+3. Either keep that scale or rescale the common filter to the 25th,
+   50th, 75th or 87.5th percentile of the original 16 magnitudes,
+   limiting the multiplier to [0.5, 1.5]. Measure every magnitude on
+   all 16 paid neutral feature maps combined. Mix the common change
+   at each scene with that scene's actual change, using common weights
+   of ½ or 1. The baseline pooled control uses one least-squares
+   filter fitted on all 16 raw pairs without suppression or rescaling.
+4. Score all 60 settings with the fast learner on 32 new draws per
+   cell from 800000 + 1000i. Maximize total raw working sliders across
+   both readings, then passing scenes, then prefer earlier grid order
+   (k, scale, common weight, in the orders above). Do not use the test
+   to choose a method or adjust the goal. Record the winner and counts.
+   The two readings of a request share exactly the same renders.
+5. Confirm on 128 new draws per cell from 810000 + 1000i. Compare
+   full-cost agreement, minimum with raw pairs, minimum with pooled
+   regression, and minimum with the locked recipe. Include the same
+   locked recipe on the full-cost selection. As an extra stress, apply
+   the minimum recipe in a randomly rotated feature basis per request
+   and transform back before fitting, keeping all images intact. This
+   changes what a sparse coordinate means. It tests how much the
+   result depends on the hand-designed basis. Neither diagnostic can
+   change the chosen setting.
+
+Repeat on **16 further fresh requests per cell** from 820000 + 1000i
+with the released full RGB game, the original 128 steps and the same
+fast learner on each selection. Include exact training, the original
+balanced 24 × 3, full agreement, direct minimum, pooled regression on
+minimum and the new minimum recipe in every cell. On the first eight
+per cell include full agreement, direct minimum and the new minimum
+recipe using coarse grades. Preserve incomplete requests. Compare
+the fast and full changes, including losses, using the same paired
+resamples and ±5 point band as before. The linear filter used to
+construct a target could be used directly on these toys. Also
+report its own untrained 1× result before drawing conclusions about
+the need for another fit.
+
+The main comparison is the **new rule against full agreement on the
+160 fresh draws at 1× using targeted grades**, with a mean render
+cost of at most 76.8, a paired 95% lower bound above −2 points and
+no cell losing more than five points. Require at least 15 clean
+successes per 16 draws in every cell and zero wrong-effect passes.
+To credit the new construction rather than just the purchase plan,
+also require at least five points gained against direct minimum,
+a positive lower bound and no loss above five points in any cell.
+Report the pooled regression comparison separately. Only credit
+a benefit beyond pooling if its paired lower bound is positive.
+Coarse results are a separate sensitivity check. The fresh draws
+check transfer across proposals and fits of these two operators.
+They cannot establish transfer to new effects or image models.
