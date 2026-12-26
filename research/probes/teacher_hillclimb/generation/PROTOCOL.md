@@ -2461,3 +2461,29 @@ choosing 40 **among the 160 outline requests only**, using the
 same signed exact tail calculation. Require the same 0.025 limit
 to claim information beyond the task name. This adds no credit
 to the original decision.
+
+## Can the cheap forecast predict the effect of changing neutrals?
+
+The strength trials have started. No 0.20.1 outcomes have been
+opened. No texture fits have started and none of the second
+photographic test bank has been generated. Use the same prediction
+method as the [strength forecast](#can-we-forecast-the-effect-of-strength-before-spending-on-game-fits)
+without tuning. Make a prediction about the **difference**
+between teaching the 75th-percentile target on textures and
+teaching it on the chosen drawings at ten retries. Use the
+first 64 photographic geometries as the cheap test for both
+sets of simulated filters. This bank is development. Compare
+against the game on the 64 **other** photographic geometries.
+
+Include all 320 targeted requests and treat short collections as
+failures. Freeze the raw prediction, the probability from all 80
+earlier ten-retry residuals and the probability from 24 matched
+residuals for each fit. Matching uses the response length on the
+fields used for training, hence a different length for textures.
+Use no outcomes or images from the second bank. Repeat the strict
+paired ±5 point prediction test for the matched forecast. Report
+its error by task and the mean squared probability error over the
+640 attempts. Also require lower squared error than the raw point
+forecast for a useful improvement. Report both controls even if
+the matched prediction fails. No choice of field, fit or threshold
+depends on these forecasts.
