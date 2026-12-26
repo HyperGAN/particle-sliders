@@ -2443,3 +2443,21 @@ failed clean control. Report that failure independently. An
 improvement would show how to teach these two known operators
 on a wider variety of inputs. It would not establish that a
 generator can learn a new effect from gray textures.
+
+### How sensitive is the purchase decision to the upgrade limit?
+
+Before opening any new outcomes, an independent review identified
+a problem with treating the 40 upgrades as fixed in the original
+bootstrap. Resampling those requests gives from 30 to 50 upgrades
+in the central 95% of draws. Keep that comparison for the existing
+assignment. Also repeat the same 10,000 within-cell resamples,
+reassigning exactly 40 slots each time. In each new panel, apply
+the frozen permutation to its slots, then sort by forecast and
+take 40. Count repeated entries as requests with the same score
+and observed win. Recheck the −2 point lower bound on this version
+before recommending a fixed-capacity policy. The 40 choices were
+all for outlines. As a second diagnostic compare their yield to
+choosing 40 **among the 160 outline requests only**, using the
+same signed exact tail calculation. Require the same 0.025 limit
+to claim information beyond the task name. This adds no credit
+to the original decision.
