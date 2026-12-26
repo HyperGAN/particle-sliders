@@ -103,16 +103,19 @@ def gaps(gram, scene, cross, reference):
 def paid(table, mask, gram, cross, rule):
     """Package visible measurements. Cross products follow row-major valid order."""
     require(
-        mask.shape == table.valid.shape and (mask.sum(1) == 2).all(),
-        "need two per scene",
+        mask.shape == table.valid.shape
+        and mask.dtype == bool
+        and np.isin(mask.sum(1), [1, 2]).all(),
+        "need one or two per scene",
     )
     n = len(mask)
     keys = np.full((n, TREATMENTS), -1, dtype=int)
-    keys[:, :2] = np.flatnonzero(mask).reshape(n, 2)
+    positions = np.arange(TREATMENTS)[None, :] < mask.sum(1, keepdims=True)
+    keys[positions] = np.flatnonzero(mask)
 
     def observed(data):
         out = np.zeros_like(keys, dtype=data.dtype)
-        out[:, :2] = data[mask].reshape(n, 2)
+        out[positions] = data[mask]
         return out
 
     p = Pool(
