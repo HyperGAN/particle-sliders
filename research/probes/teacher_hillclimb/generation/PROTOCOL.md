@@ -2487,3 +2487,36 @@ its error by task and the mean squared probability error over the
 forecast for a useful improvement. Report both controls even if
 the matched prediction fails. No choice of field, fit or threshold
 depends on these forecasts.
+
+## Does optimizing the texture bank earn its keep?
+
+The initial bank in the [design trace](results/texture-design.json)
+already scored 0.88 on photographic inputs, down from 5.01 on
+the original training drawings. After 23 replacements this fell
+to 0.68. This is a calculation with feature matrices. Simply
+using a variety of texture sizes might give most of the benefit.
+
+Before training on either bank, fix a control using those initial
+16 fields (pool indices 0, 24, …, 360), without a single
+replacement. Use the same clean and ten-retry upper-quartile
+targets and the same seeds on all 320 requests. This adds 640
+attempts at 128 updates on ParticleGAN 0.20.1. Count short sets
+as failures and keep the same 15% unwanted-change limit. Measure
+the gain from the initial to the final bank on the **joint**
+outcome. Also report the change from the original drawings to
+the initial bank. Keep separate counts on drawings and each
+photographic bank. Show the joint result at 10% as a sensitivity
+check. A gain there alone cannot qualify the proposed change.
+
+To credit the search require the primary joint test above to
+have passed, plus a gain of at least two percentage points on
+the joint outcome over the initial bank, a positive paired
+lower bound, no cell losing more than five points, and the same
+preservation test on drawings and the second photographic bank
+separately. Require at least 31 of 32 exact controls to pass
+per cell on both tests, and no wrong-effect passes on either,
+for both designs. The smaller two-point threshold here asks if
+the additional computation earns a measurable advantage once
+the varied fields are already available. It does not change
+the five-point threshold for the whole intervention.
+
