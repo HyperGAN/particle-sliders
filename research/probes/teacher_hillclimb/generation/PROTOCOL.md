@@ -629,3 +629,48 @@ as the teacher audit. One pair can support several comparisons. Count
 missing fits as misses. Report the numbers separately from template
 fidelity. Shared neutral inputs, readers, fits and styles preclude
 treating the individual votes as independent evidence.
+
+## Can a qualified first attempt save a render?
+
+The 32 × 2 agreement plan passed 1,253/1,280 with targeted grades.
+Test whether we can spend less while retaining that improvement.
+Hold 32 starts fixed. Reveal all 32 neutrals and just the first
+treatment at each, in the same seeded order used for 32 × 2. Always
+try the second treatment if the first is invalid. This preserves every
+scene that can supply at least one qualifying pair. It does not
+guarantee the selected pairs are equally good.
+
+Allow skipping the second treatment only if the first one is valid
+and meets thresholds on grade increase divided by two (0, ½ or 1),
+similarity (0.5, 0.75, 0.85, 0.90 or 0.95) and ON score (0, 0.5,
+0.75 or 0.9). Keep the same locked agreement selector, computed on
+the purchased subset. Consider the original fixed plan as a fallback.
+Apply the same rules to both targeted and coarse grades.
+
+- Develop on 32 new draws in each of the ten cells beginning at
+  730000 + 1000i. Accept at most one point of pooled raw 1× loss and
+  five points of loss within any cell for **each** reader condition
+  against the full rule. Minimize combined renders among these plans,
+  then maximize total raw successes, then passing scenes. Use grid
+  order on ties. Persist the complete search before opening new draws.
+- Confirm on 256 fresh draws per cell starting at 740000 + 1000i.
+  Include the previous full plan, skipping every eligible second
+  attempt, and a same-cost control that skips uniformly among eligible
+  scenes, using only the first attempts. Retain all four sets of
+  results for both readers. These use the same images for the two
+  grade definitions. The primary endpoint is raw 1×. Report calibrated
+  outcomes as a diagnostic.
+- A successful screen saves at least 10% of the average render cost
+  (≤86.4 instead of 96), has a paired 95% lower bound at least −2
+  percentage points, loses at most five points in each cell, and
+  leaves the eligible scenes unchanged on every request. Use the same
+  stratified bootstrap as above. Assess the readers separately.
+  Also report the paired difference against random skipping.
+- If the targeted reader clears this screen, run the locked skip plan
+  on the existing 240 released-game requests with that reader before
+  drawing conclusions. Report against the complete agreement rule
+  with the same cost and noninferiority criteria and clean and
+  wrong-effect controls. Also include a supplementary independent
+  cost comparison on both SD-Turbo panels before examining any of
+  their measurements. Do not replace the original comparisons. A
+  failure to confirm is evidence against reducing the default budget.
