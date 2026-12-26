@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Teacher budgets · Particle Sliders</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142728;--sub:#4a6264;--green:#046654;--accent:#235e9e;--line:#c7d3cf;--paper:#f6f8f5;--good:#d3ebe1;--blue:#dce9fa;--danger:#8e351a}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1010px,94%);margin:auto;padding:20px 0 40px}
+header,.controls,.strip,.cell,.meter,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header{border-bottom:1px solid var(--line);padding-bottom:12px;justify-content:space-between;font-size:14px}
+header b{font-size:16px;letter-spacing:-.02em}
+.logo{display:inline-flex;vertical-align:middle;gap:3px;margin-right:7px;transform:skew(-17deg)}
+.logo i{width:6px;height:20px;background:#167961}.logo i+i{background:#2675ac}.logo i:last-child{background:#e68535}
+h1,h2,h3,p,figure{margin:0}
+h1{margin:24px 0 5px;font-size:clamp(29px,5vw,46px);line-height:1.08;letter-spacing:-.046em}
+h2{font-size:23px;line-height:1.2;letter-spacing:-.03em}
+.small,footer,figcaption{font-size:14px;color:var(--sub)}
+.controls{align-items:flex-end;margin:17px 0 13px}
+label{font-size:13px;color:var(--sub);font-weight:600;min-width:0}
+label select{margin-top:4px}
+select,button{font:inherit;font-size:14px;font-weight:560;border:1px solid #a9bbb6;color:var(--ink);background:#fff;border-radius:6px;padding:8px 11px;min-height:39px;max-width:100%}
+button,select,input{cursor:pointer;accent-color:var(--green)}
+select{display:block;width:100%;text-overflow:ellipsis}
+button:disabled{opacity:.45;cursor:default}
+button:hover:not(:disabled){border-color:var(--green);background:#eef7f2}
+button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--ink);color:white;border-color:var(--ink)}
+:focus-visible{outline:3px solid #d87818;outline-offset:2px}
+.controls label{flex:1 1 185px}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:left}
+th,td{padding:8px 14px;border-bottom:1px solid #deE5e1;font-weight:450}
+th:first-child{width:40%}th:nth-child(2){width:14%}
+thead{background:#eef2ee;font-size:13px;color:var(--sub)}
+thead th{font-weight:650}
+td,th:not(:first-child){text-align:right}
+tr:last-child td,tr:last-child th{border-bottom:0}
+tbody tr[data-trial=true]{background:#edf7f0;box-shadow:inset 4px 0 var(--green)}
+tbody tr[data-base=true]{background:#eff5fb;box-shadow:inset 4px 0 var(--accent)}
+tbody button{padding:0;min-height:30px;text-align:left;border:0;background:none;line-height:1.3}
+tbody button:disabled{opacity:1}
+tbody th small{float:right;padding-top:6px;font-size:12px;font-weight:650;color:var(--green)}
+tbody tr[data-base=true] small{color:var(--accent)}
+.bar{display:block;padding:3px 8px;line-height:1.55;font-weight:620;font-size:15px;background:linear-gradient(to right,var(--fill) var(--part),#f2f4f3 var(--part));border-radius:4px}
+tfoot{background:#eff4f2}
+#methodNote{font-size:14px;padding:10px 14px;border-top:1px solid var(--line)}
+#compare{background:#173332;color:white;padding:14px 18px}
+#compare .headline{font-size:18px;font-weight:620}
+#compare .small{color:#d6e9e4;margin-top:4px}
+#preview{padding-top:24px}
+#preview p{margin:6px 0}
+.strip{justify-content:space-between}
+.filters{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.filters button{font-size:13px;padding:7px 9px}
+#preview .controls{margin-top:10px}
+#preview .wide{flex-grow:1.8}
+.meter{gap:10px;padding:10px 12px;background:#e6ece8;border-radius:8px}
+.meter label{color:var(--ink);font-size:14px}
+.meter input{min-width:80px;flex:1;height:24px}
+.meter output{width:64px;font-size:16px;font-weight:700;text-align:center}
+.meter button{padding:6px 10px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
+figure{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:white}
+figure h3{padding:10px 12px;font-size:15px;letter-spacing:-.01em;line-height:1.25}
+canvas{display:block;width:100%;height:auto;aspect-ratio:1;image-rendering:pixelated;background:#f4f5f2}
+figcaption{padding:10px 12px;line-height:1.45}
+figcaption b{display:block;color:var(--ink)}
+.ok{color:var(--green)}.miss{color:var(--danger)}
+footer{margin-top:20px;border-top:1px solid var(--line);padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+footer strong{color:var(--ink)}footer p+p{margin-top:6px}
+@media(max-width:750px){
+ .controls{gap:7px}.controls label{flex-basis:145px}
+ td,th{padding:7px 9px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ tbody th small{float:none;display:block;padding:0}
+ .strip{gap:8px}footer{grid-template-columns:1fr;gap:10px}
+}
+@media(max-width:535px){
+ #preview .controls .wide{flex-basis:100%}
+ main{padding-top:12px}
+ header{gap:4px;font-size:12px}
+ header b{font-size:14px}
+ h1{margin-top:18px}
+ .controls{margin:12px 0}
+ select{padding:7px 5px;font-size:14px}
+ td,th{padding:6px;font-size:13px} th:first-child{width:36%}th:nth-child(2){width:15%}
+ thead th{font-size:11px}thead th:nth-child(2){padding:3px}th:nth-child(2){width:17%}
+ tbody button{font-size:12.5px}
+ .bar{padding:4px 3px;font-size:12.5px}
+ #compare{padding:12px}
+ #methodNote,.small,footer,figcaption{font-size:13px}
+ #compare .headline{font-size:16px}
+ .meter{gap:5px;padding:9px}
+ .meter label{display:none}
+ .meter button{padding:5px 8px}
+ .filters button{font-size:12px;padding:6px}
+ figure h3,figcaption{padding:7px 8px}
+ figure h3{font-size:13px}
+}
+</style>
+<main>
+<header>
+<b><span aria-hidden="true" class="logo"><i></i><i></i><i></i></span>Particle Sliders</b>
+<span>Teacher construction · Synthetic RGB</span>
+</header>
+<h1>What did ten retries buy?</h1>
+<p>Try a different collection plan. Both learners get the same teachers and one fit per request.</p>
+<div class="controls">
+<label>Review<select id="reader">
+<option value="targeted">Targeted · 160 draws</option>
+<option value="paired">Targeted · matched 80</option>
+<option value="coarse">Coarse · matched 80</option>
+</select></label>
+<label>Requested edit<select id="effect">
+<option value="both">Both edits</option>
+<option value="prismatic">Prismatic echoes</option>
+<option value="cyanotype">Cyanotype</option>
+</select></label>
+<label>Compare against<select id="base"></select></label>
+</div>
+<div class="panel">
+<table aria-label="First-fit successes at one times strength">
+<thead><tr><th>Choose a plan</th><th>Renders</th><th>Game at 1×</th><th>Fast at 1×</th></tr></thead>
+<tbody id="plans"></tbody>
+</table>
+<div id="methodNote"></div>
+<div id="compare" aria-live="polite"><p id="summary" class="headline"></p><p id="pattern" class="small"></p></div>
+</div>
+<section id="preview">
+<div class="strip">
+<h2>Inspect a request</h2>
+<div class="filters" id="filter" aria-label="Request filter">
+<button value="all" aria-pressed="true">All</button>
+<button value="win">Wins</button>
+<button value="loss">Losses</button>
+<button value="diff">Models disagree</button>
+</div>
+</div>
+<p class="small">Wins and losses use the game at 1×. A disagreement means the fast learner predicted a different change in outcome.</p>
+<div class="controls">
+<label class="wide">Request<select id="request"></select></label>
+<label>Test scene<select id="scene"></select></label>
+<label>Preview learner<select id="learner">
+<option value="stock">Released game</option>
+<option value="fast">Fast estimate</option>
+</select></label>
+</div>
+<div class="meter">
+<label for="strength">Preview strength</label>
+<input type="range" id="strength" min="0" max="150" value="100" step="5" aria-label="Preview strength">
+<output for="strength" id="dose"></output>
+<button id="off">OFF</button>
+<button id="reset">1×</button>
+<button id="errors" aria-pressed="false">Error ×4</button>
+</div>
+<div class="cards">
+<figure><h3>OFF</h3><canvas width="64" height="64" id="original"></canvas><figcaption id="sceneNote"></figcaption></figure>
+<figure><h3>Target at 1×</h3><canvas width="64" height="64" id="goal"></canvas><figcaption id="goalNote"></figcaption></figure>
+<figure><h3 id="nameA"></h3><canvas width="64" height="64" id="a"></canvas><figcaption id="noteA"></figcaption></figure>
+<figure><h3 id="nameB"></h3><canvas width="64" height="64" id="b"></canvas><figcaption id="noteB"></figcaption></figure>
+</div>
+<p class="small" id="tip"></p>
+</section>
+<footer>
+<div><strong>What counts as a pass?</strong>
+<p>At 1× the fit must work on at least 52 of 64 new drawings, including at least eight of 16 in each group. Each pass needs 75–125% dose and at most 15% unwanted change. Short collections count as misses.</p>
+<p>These are repeated draws from two fixed edits. The experiment has no measurements of a finished Anima slider.</p></div>
+<div><strong>How to read this page</strong>
+<p>Renders are average simulated cost per request. The game trains on full 64 × 64 RGB changes. The fast estimate fits least squares on the same features. Targeted review checks the relevant areas. Coarse review reuses the positive score.</p>
+<p>The dial changes the previews only. The table uses the original full-precision scores. The preview filters use single precision. Colors clip to the display range.</p></div>
+</footer>
+</main>
+<script type="application/json" id="results">__DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("results").textContent);
+const labels={
+  balanced:"24 × 3 · original",agreement:"32 × 2 · direct",
+  minimum:"Minimum · direct",pooled:"Minimum · pooled",common:"Minimum · median",
+  middle:"10 retries · median",full_common:"32 × 2 · median"
+};
+const notes={
+  balanced:"Buy 24 neutral scenes with three edits each. Use the original ranking.",
+  agreement:"Buy two edits on each of 32 neutral scenes and rank by agreement. Use the measured changes.",
+  minimum:"Buy one edit on each of 32 scenes. Retry failed scenes only until 16 qualify. Use the measured changes.",
+  pooled:"Fit one least-squares filter on the minimum set. Teach its predicted change at every neutral.",
+  common:"Use the minimum set. Combine the 16 change filters using their entrywise median and median magnitude.",
+  middle:"Start with the minimum set and top up to ten second attempts. Retry the weakest valid edits first. Teach the median change.",
+  full_common:"Rank the full 32 × 2 menu by agreement. Teach the median change on the same 16 pairs."
+};
+const effectName={prismatic:"Prismatic echoes",cyanotype:"Cyanotype"};
+let effect="prismatic",trial="middle",base="agreement",filter="all",error=false;
+let rows=[],bySeed={};
+const show=(id,s)=>{$(id).textContent=s};
+const options=(id,items,value)=>{
+  const e=$(id);e.replaceChildren(...items.map(([v,s])=>new Option(s,v)));
+  if(items.some(([v])=>String(v)===String(value)))e.value=value;
+};
+const get=(t,arm)=>t.arms[($("reader").value==="coarse"?"coarse_":"")+arm];
+const total=(arm,fn)=>rows.reduce((n,t)=>n+fn(get(t,arm)),0);
+const cost=arm=>total(arm,a=>a.price)/rows.length;
+const num=n=>n.toFixed(2).replace(/\.?0+$/,"");
+const delta=(t,m)=>get(t,trial)[m].ok-get(t,base)[m].ok;
+const filters={
+  all:()=>true,win:t=>delta(t,"stock")>0,loss:t=>delta(t,"stock")<0,
+  diff:t=>delta(t,"stock")!==delta(t,"fast")
+};
+const filterLabel={all:"All",win:"Wins",loss:"Losses",diff:"Models disagree"};
+const signed=n=>(n>0?"+":"")+n;
+function table(){
+  const who=$("reader").value;
+  rows=data.tests.filter(t=>(who==="targeted"||t.arms.coarse_agreement) &&
+    ($("effect").value==="both"||t.effect===$("effect").value));
+  const names=Object.keys(labels).filter(k=>get(rows[0],k));
+  if(!names.includes(base))base="agreement";
+  if(!names.includes(trial)||trial===base)trial=base==="middle"?"agreement":"middle";
+  options("base",names.map(k=>[k,labels[k]]),base);
+  $("plans").replaceChildren();
+  for(const key of names){
+    const tr=document.createElement("tr");
+    tr.dataset.trial=key===trial;tr.dataset.base=key===base;
+    const title=document.createElement("th");title.scope="row";
+    const pick=document.createElement("button");pick.textContent=labels[key];pick.disabled=key===base;
+    pick.setAttribute("aria-label","Compare "+labels[key]+" against "+labels[base]);
+    pick.onclick=()=>{trial=key;table();$("plans").querySelector('[data-trial="true"] button').focus({preventScroll:true})};
+    title.append(pick);
+    if(key===trial||key===base){
+      const badge=document.createElement("small");badge.textContent=key===trial?"Selected":"Base";title.append(badge);
+    }
+    tr.append(title);
+    const td=document.createElement("td");td.textContent=num(cost(key));tr.append(td);
+    for(const [k,fill] of [["stock","var(--good)"],["fast","var(--blue)"]]){
+      const count=total(key,a=>a[k].ok);
+      const cell=document.createElement("td"),bar=document.createElement("span");
+      bar.className="bar";bar.style.setProperty("--part",100*count/rows.length+"%");bar.style.setProperty("--fill",fill);
+      bar.textContent=count+"/"+rows.length;bar.title=(100*count/rows.length).toFixed(1)+"%";
+      cell.append(bar);tr.append(cell);
+    }
+    $("plans").append(tr);
+  }
+  show("methodNote",notes[trial]);
+  const n=rows.length, spent=cost(trial)-cost(base);
+  const net=k=>rows.reduce((x,t)=>x+delta(t,k),0);
+  const pp=k=>signed(Number((net(k)*100/n).toFixed(2)))+" pp";
+  const price=Math.abs(spent)<1e-8?"same cost":(100*Math.abs(spent)/cost(base)).toFixed(1)+"% "+(spent>0?"more":"fewer")+" renders";
+  const wins=rows.filter(filters.win).length,losses=rows.filter(filters.loss).length;
+  show("summary","Game "+pp("stock")+" · Fast "+pp("fast")+" · "+price);
+  show("pattern",wins+" wins, "+losses+" losses and "+(n-wins-losses)+" ties for the selected plan. Changes are in percentage points.");
+  requests();
+}
+function requests(){
+  if(!rows.some(filters[filter]))filter="all";
+  for(const b of $("filter").children){
+    const count=rows.filter(filters[b.value]).length;
+    b.textContent=filterLabel[b.value]+" "+count;b.disabled=!count;
+    b.setAttribute("aria-pressed",String(filter===b.value));
+  }
+  const subset=rows.filter(filters[filter]);
+  bySeed=Object.fromEntries(subset.map(t=>[t.seed,t]));
+  options("request",subset.map(t=>[t.seed,effectName[t.effect]+" · "+t.cell+" · "+t.seed]),$("request").value);
+  render();
+}
+function decode(s){
+  if(!s)return null;
+  const bytes=Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const view=new DataView(bytes.buffer);
+  return Array.from({length:39},(_,i)=>view.getFloat32(4*i,true));
+}
+__DRAW__
+function readings(x,w,a){
+  let dot=0,unit=0,size=0;
+  for(let i=0;i<4096;i++)for(let c=0;c<3;c++){
+    let predicted=0,goal=0;
+    for(let j=0;j<13;j++){
+      predicted+=x[i*13+j]*w[3*j+c]*a;goal+=x[i*13+j]*data.goals[effect][3*j+c];
+    }
+    dot+=predicted*goal;unit+=goal*goal;size+=predicted*predicted;
+  }
+  const strength=dot/unit,spill=Math.sqrt(Math.max(0,size/unit-strength**2));
+  return "Dose "+(strength*100).toFixed(1)+"% · Spill "+(spill*100).toFixed(1)+"%";
+}
+function render(){
+  const t=bySeed[$("request").value],scene=Number($("scene").value);
+  const learner=$("learner").value,strength=$("strength").value/100;
+  effect=t.effect;
+  const x=drawing(data.params[scene>>4][t.ids[scene]]);
+  paint($("original"),x,null,0);paint($("goal"),x,data.goals[effect],1);
+  show("sceneNote","Scene "+(scene+1)+" of 64 · Group "+((scene>>4)+1)+" of 4");
+  show("goalNote",effectName[effect]+" at the requested strength");
+  show("dose",strength.toFixed(2)+"×");
+  for(const [suffix,key] of [["A",base],["B",trial]]){
+    const canvas=$(suffix.toLowerCase()),arm=get(t,key),fit=arm[learner],w=decode(fit.w);
+    show("name"+suffix,labels[key]);canvas.style.visibility=w?"visible":"hidden";
+    const note=$("note"+suffix);note.replaceChildren();
+    const verdict=document.createElement("b");verdict.className=fit.ok?"ok":"miss";
+    verdict.textContent=w?((fit.ok?"Pass":"Miss")+" at 1× · "+fit.n+"/64"):"No fit · "+arm.teachers+"/16";
+    note.append(verdict);
+    if(w){paint(canvas,x,w,strength,error);note.append(readings(x,w,strength))}
+    else note.append("Too few eligible scenes");
+  }
+  show("tip",error?"The two fitted panels show absolute error from the full target at 4×. Black indicates a match.":"Dose measures the intended change in this scene. Spill measures unwanted change relative to the full target.");
+}
+options("scene",Array.from({length:64},(_,i)=>[i,"Scene "+(i+1)]),0);
+for(const id of ["reader","effect"])$(id).onchange=table;
+$("base").onchange=()=>{const old=base;base=$("base").value;if(base===trial)trial=old;table()};
+for(const b of $("filter").children)b.onclick=()=>{filter=b.value;requests()};
+for(const id of ["scene","learner","request"])$(id).onchange=render;
+$("strength").oninput=render;
+$("off").onclick=()=>{$("strength").value=0;render()};
+$("reset").onclick=()=>{$("strength").value=100;render()};
+$("errors").onclick=()=>{error=!error;$("errors").setAttribute("aria-pressed",String(error));render()};
+table();
+</script>
+</html>
