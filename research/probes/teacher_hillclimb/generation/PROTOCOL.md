@@ -674,3 +674,49 @@ Apply the same rules to both targeted and coarse grades.
   cost comparison on both SD-Turbo panels before examining any of
   their measurements. Do not replace the original comparisons. A
   failure to confirm is evidence against reducing the default budget.
+
+## Spend second attempts on the less consistent scenes
+
+The previous rule saved 7.91% and lost two of 2,560 targeted successes.
+It missed the 10% target and lost 41 coarse-reader successes.
+Keep all thresholds and the original 32 × 2 comparator unchanged.
+Instead of a per-scene threshold, skip a fixed number of edits, giving
+priority to first attempts that already look consistent.
+
+1. Buy the first treatment at every scene and make the mandatory
+   second attempts for invalid first treatments. This exactly determines
+   the set of eligible scenes. Use the ranks and cross-scene distances
+   on this small paid set only.
+2. Among valid first attempts, retain the K strongest without trying
+   another version. Buy a second attempt everywhere else. If there
+   are fewer than K valid firsts, use all of them. Rank candidates
+   with the ordinary score of the agreement arm before its framing
+   bonus, varying just its direction penalty (0, 2 or 6). Also try
+   ordering by smallest direction gap alone with the ordinary score
+   as a tiebreak. Use scene order on remaining ties. Search K from
+   10 through 20 in steps of two. Recompute the original agreement
+   selection on the resulting observations for every variant.
+3. Develop on 64 new draws per cell starting at 750000 + 1000i under
+   both grade conditions. Keep the same development limits (≤1 point
+   of pooled loss and ≤5 points in every cell for each reader).
+   Among eligible plans minimize cost, then maximize summed successful
+   requests, then passing scenes. Break ties by smaller direction
+   penalty in the order above. If none qualify, report that fact and
+   test the plan with the smallest worst pooled loss across readers,
+   then the largest summed raw pass count, then lowest cost.
+4. Freeze and confirm on 256 draws per cell from 760000 + 1000i.
+   Use the full plan, the previous threshold rule, a matched random
+   ordering, the no-direction ranking at matched K, and the winner.
+   Preserve the paired screens from the preceding section. Credit
+   any additional benefit from direction only when the paired lower
+   bound against the same K without direction is positive.
+5. As before, a pass with targeted grades triggers checks on the
+   existing released-game trials and reserved print images. Use the
+   240 paired requests and corresponding controls. Retest the plan
+   in isolation at reduced cost against the original agreement rule.
+   Include this one supplementary SD-Turbo arm in the same blind
+   teacher check and fit both kinds of target with the predeclared
+   seeds, controls and endpoints. Do not expand primary comparisons.
+   Do not assume early savings in image counts imply a reduction
+   in elapsed time. The first, compulsory and optional rounds are
+   sequential.
