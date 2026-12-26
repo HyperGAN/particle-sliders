@@ -99,3 +99,16 @@ def test_strength_cli_keeps_panels_and_versions_separate(monkeypatch):
         cli.main(["--strength", "--prices"])
     with pytest.raises(SystemExit):
         cli.main(["--strength", "--release", "0.20.0"])
+
+
+def test_strength_graph_has_one_mark_per_paired_request():
+    import xml.etree.ElementTree as ET
+
+    from .strength_chart import chart
+
+    actual = np.tile([[1, 0, 1, 0], [0, 1, 1, 0]], 80)
+    tree = ET.fromstring(chart(actual, actual / 2))
+    assert len(tree.findall(".//{*}circle")) == 162
+    assert len(tree.findall(".//{*}path")) == 162
+    with pytest.raises(ValueError):
+        chart(actual[:, 1:], actual)
