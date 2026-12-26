@@ -2840,3 +2840,86 @@ at least 30/32 in each group with targeted feedback, and at least
 cost among these, breaking ties in favor of the smaller floor.
 If none qualify, report the miss and stop this search. Lock
 before checking a new draw or fitting the game.
+
+### Test the 24-start floor on new requests
+
+The [development screen](results/stream-dev.json) chose 24 starts.
+By the time we had 16 eligible teachers, we had used 50.21 renders
+on average. The fast solver succeeded on 315 requests with targeted
+review and 288 with coarse review. Both shorter schedules missed
+the coarse requirement. Keep 24 and all other choices fixed. No
+0.20.1 or fresh print result has informed this decision.
+
+**A fourth panel.** For each of the original ten cells, use 32
+fresh draws, seeds 930000 + 1000 times the zero-based cell index
+plus 0 through 31. Keep the same synthetic generator, original
+policy and new 0.20.1 stack. Score one game fit at raw 1×.
+Use the same [16 final textures](results/texture-design.json)
+for training every filter, including the clean control, on every
+arm. We have not yet evaluated that bank with the game. Compare
+the six best teachers for direction at each of four prices.
+
+- Stop buying starts after at least 24 and 16 qualified scenes.
+  Buy recovery attempts only if still short at 32 starts.
+- Require 32 starts, with the same recovery rule.
+- Require 32 starts and use the original ten-retry budget.
+- Use both edits on each of 32 starts.
+
+Keep all 16 to set the length at every price. On the same stopped
+selection, use the original direction from all 16 or a uniformly
+sampled six from the chosen 16. Sample without replacement using
+NumPy default_rng([seed, 930]). Also teach the original median
+direction from all 16 at the ten-retry and full prices. On the
+first eight requests per cell use coarse grading as a diagnostic
+on the stopped top six, stopped all 16 and ten retries with both
+definitions. These are repeated measures. Including exact targets,
+this gives 3,200 attempts, each using 128 updates with the same
+training seed across conditions. Freeze purchases, direction
+indices, scale limit hits, target hashes and forecasts first.
+Include shortfalls even if one price always fills the set.
+
+**Primary price comparison.** Can the stopped top six replace the
+ten-retry plan with all 16? To count as a success the **same fit**
+must work both on the original 64 test drawings and on the second
+set of 64 photographic geometries, using the same four-group rule
+and 15% error limit on each bank. The requests are new and these
+evaluation banks are reused. Keep the first photos for development.
+Check exact OFF, linear half strength and the 8-bit drawing result
+as before. Require at least 31/32 clean successes per cell on
+each bank and no wrong-effect pass on either bank. Require at least
+10% lower mean price, a paired 95% lower bound above −2 points
+and no loss over five points in any cell. Apply these quality
+requirements jointly and on each bank separately. After this
+comparison, apply the same checks in order against ten retries
+with the top six and full price with both directions, starting
+with all 16. Stop credit at the first miss. Report the 32-start
+price separately. Credit the **ranking** at the stopped price
+only with at least five points gain, lower bound above zero, no
+cell losing more than five points on the joint outcome and the
+separate bank preservation checks, against *both* controls.
+Keep the tighter 10% tolerance and coarse checks descriptive.
+
+**Uncertainty near the ceiling.** In addition to the original
+paired intervals, report an upper bound on losses alone. For
+observed loss share p in n independent draws, find q above p
+where n times binary relative entropy D(p‖q) equals log(20).
+This is a one-sided 95% Chernoff bound on the mean loss probability.
+The Bernoulli probabilities may vary. The product of the moment
+generating functions is at most the corresponding product at their
+mean, by the arithmetic–geometric mean inequality. With zero losses
+the bound is 1 − 0.05^(1/n). It gives no credit for wins, assumes
+independent requests conditional on the fixed banks, and applies
+one comparison at a time.
+
+**Does the toy show these changes?** Before fitting the game,
+predict both the primary price effect and the effect of using the
+top six instead of all 16 at the stopped price. As before, compare
+a direct ridge fit with the 24 matched-error simulations based
+on the earlier 160 price requests. Predict joint success using
+the first photographic bank in place of the second. Use the
+same error realization on drawings and photographs for each fit.
+On the new requests require the whole paired 95% interval of the
+difference between game and prediction inside ±5 points for
+each effect. A predicted tie for everyone is particularly easy
+to get on this panel. Report how many actual changes the fast
+fit got right.
