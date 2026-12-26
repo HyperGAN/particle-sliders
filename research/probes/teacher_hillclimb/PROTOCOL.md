@@ -86,3 +86,28 @@ errors preclude promotion. Keep all source images private.
 A native release would need fresh unseen requests, equal collection and
 training budgets, at least three native seeds, separate blind human reference
 judgments of finished outputs, integrity checks and exported OFF/1× replay.
+
+### Calculation lock
+
+For family index i in the listed order in toy.py, develop on seeds
+10000 + 1000i through +63 and reserve 100000 + 1000i through +255.
+Use the first 24 reserved requests per family for the unchanged stock game,
+paired to the fast fit. Report that subset separately. The two extra families
+are absent from development. For the fast proxy solve a six-input linear
+least-squares problem with fixed ridge 0.01. The stock comparison uses
+the identical features, training pairs, calibration and test scenes and a
+linear adapter, 96 full-batch steps, sigma 0.15, generator rate 0.0125,
+critic rate 0.0375, no EMA. Clean inputs were used to size this training
+budget. The game is fixed across policies. Do not replace a failing arm.
+
+Stop the stream when the shared sequential collector fills or reaches 64
+scene attempts. At each step evaluate all changes to one parameter over
+the finite grid in policy.py. Take the candidate with the most working
+sliders, then most passing scenes. Break ties by staying put, then by grid
+order. Start each search at quality-weighted gain. Publish all distinct
+settings attempted. A targeted check uses (positive grade − neutral grade)/2
+or zero for an unreadable image. The simple review control adds four times
+that number to quality-weighted gain. Use the same rules in Anima. Intervals
+are the 2.5th and 97.5th percentiles of paired resamples of whole requests
+within each family, with equal family weights. Scores describe this simulator
+and its mix of cases only.
