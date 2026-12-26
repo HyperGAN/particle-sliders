@@ -26,19 +26,30 @@ SIDE = 64
 FOLDS = ((3, 4, 6), (7, 8), (5, 9, 11))
 
 
+def parameters(split, frame, index):
+    """The geometry of one drawing, also used to replay it in the browser."""
+    rng = np.random.default_rng([6365, split, frame, index])
+    return (
+        36 + rng.uniform(-2.0, 2.0),
+        31 + rng.uniform(-3.0, 3.0),
+        rng.uniform(-0.6, 0.6),
+        FOLDS[split][index % len(FOLDS[split])],
+        (16, 20, 14, 18)[frame] * rng.uniform(0.9, 1.1),
+        rng.uniform(0.12, 0.27),
+        rng.uniform(-3, 3),
+    )
+
+
 def drawing(split, frame, index):
     """An ink shape and its surrounding field. Compute features from gray pixels only."""
-    rng = np.random.default_rng([6365, split, frame, index])
+    cx, cy, rotation, petals, size, bump, phase = parameters(split, frame, index)
     y, x = np.mgrid[:SIDE, :SIDE]
-    x = x - (36 + rng.uniform(-2.0, 2.0))
-    y = y - (31 + rng.uniform(-3.0, 3.0))
+    x, y = x - cx, y - cy
     radius = np.hypot(x, y)
-    angle = np.arctan2(y, x) + rng.uniform(-0.6, 0.6)
-    petals = FOLDS[split][index % len(FOLDS[split])]
-    size = (16, 20, 14, 18)[frame] * rng.uniform(0.9, 1.1)
-    r = radius / (size * (1 + rng.uniform(0.12, 0.27) * np.cos(petals * angle)))
+    angle = np.arctan2(y, x) + rotation
+    r = radius / (size * (1 + bump * np.cos(petals * angle)))
     form = (r < 1.0) & (r > 0.25)
-    light = 0.5 + 0.5 * np.cos(0.16 * x + 0.1 * y + rng.uniform(-3, 3))
+    light = 0.5 + 0.5 * np.cos(0.16 * x + 0.1 * y + phase)
     gray = np.where(
         form,
         0.64 + 0.29 * light,
@@ -193,13 +204,17 @@ def render(gray, features, weight, alpha):
 class Draw:
     calibration: np.ndarray
     test: np.ndarray
-    first: int
+    test_indices: np.ndarray
     indices: np.ndarray
     gram: np.ndarray
     coef: np.ndarray
     pool: Pool
     checks: np.ndarray
     order: np.ndarray
+
+    @property
+    def first(self):
+        return int(self.test_indices[0])
 
 
 def prepare(effect, seed):
@@ -209,7 +224,7 @@ def prepare(effect, seed):
 
     def panel(split, n):
         idx = np.hstack([rng.choice(96, n, replace=False) for _ in range(4)])
-        examples[split] = int(idx[0])
+        examples[split] = idx
         return bank(split, np.repeat(np.arange(4), n), idx)[0]
 
     cal, test = panel(1, 6), panel(2, 16)
