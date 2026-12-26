@@ -101,3 +101,61 @@ separate claims. The full training and validation conditions, including
 negative controls for easy palette shortcuts, must be committed before
 testing. Use a disjoint subset for all pilot fits.
 
+
+## Can cheap feedback learn a useful wording before a collection ends?
+
+Separate the value of a feedback rule from the question of whether a
+generator has stable wording preferences. Use the previous 64 px image
+task with its original two edits, readers, feature bank and individual
+proposal distribution. Draw two independent triplets of proposals per
+training drawing. They share the neutral and image geometry, with sibling
+difficulty shared within each triplet. Keep all six edits, readings and
+failures fixed. The following stress test changes their mapping to the
+six recipe IDs, which are drawn anew for every request.
+
+Start with a random permutation per drawing. On a fraction p of drawings,
+instead put the six proposals in order of relative squared RGB error using
+a single hidden permutation of the action IDs. No target, error, rank,
+hidden mapping, frequency or future reading is available to the collector.
+The task deliberately makes the ordering repeatable in these conditions.
+It measures the benefit *if* some prompt strategies generalize within a
+request. The complete SD-Turbo experiment tests that assumption separately.
+
+Use 24 training scenes per request and the original calibration and test
+geometry. Draw the four framing groups in random order within blocks of
+four. Use the previous reviewed selector on the three observed edits per
+scene, exactly 96 simulated renders. Include a screen for render failures
+by independently masking options in half of the **training scenes**
+according to sibling validity from the first five historical collections.
+Draw a random complete triple of historical flags within each such scene
+and independently permute those three flags for each half of the six
+candidates. Make the choice to apply this mask independently per scene
+with probability 0.5. This intervention changes only the availability
+of a proposal. It has no privileged association with its strategy ID.
+Always charge for failed attempts. Keep an unmasked replication.
+
+**Development.** Optimize on 48 seeds per image operator in each of two
+conditions, scarce with p = 0.5 and unmasked with p = 0.75. Seed start
+620000 + 1000i, condition major, prismatic first. Compare rewards based on
+quality-adjusted gain, the optional visual grade, their mixture or a
+binary clear grade, zero for failed candidates. Try different balanced
+pilot lengths, optimism for little-tested strategies and history decay.
+Keep the duration of a feedback round fixed within a policy. Maximize
+**raw 1.00 first-try passes** then raw passing scenes, retaining the first
+candidate on ties. Publish the search and freeze before testing.
+
+**Confirmation.** Use 128 fresh requests per operator and condition with
+seed start 630000 + 1000i, in this order. Run scarce p = 0.5, unmasked
+p = 0.75, scarce p = 0.25, scarce p = 0 (no persistence) and scarce
+p = 0.75 with the hidden ranking reversed after the first 12 scenes.
+Compare the locked policy with a fixed triple, balanced sampling and
+incorrect feedback. Also fit exact teachers, which must work ≥95% of the
+time per operator. Use the preceding 52/64 and 8/16 group floors for
+75–125% dose and ≤15% spill. Unfilled fits fail. Report raw and separately
+calibrated performance. Use 10,000 paired bootstrap resamples of complete
+requests within fixed cells. The primary comparison pools the first three
+conditions with equal weights. Require ≥5 percentage points versus balanced
+sampling, a positive lower interval and no loss over five points in any
+of those six cells. Treat no persistence and reversal as separate failure
+tests. A pass is conditional evidence about an assumption of the toy.
+
