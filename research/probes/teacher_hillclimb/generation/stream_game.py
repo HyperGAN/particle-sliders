@@ -15,6 +15,7 @@ from ..policy import COUNT
 from . import (
     agreement,
     breadth,
+    collect,
     geometry,
     middle,
     release,
@@ -174,6 +175,72 @@ def panel(shard=None, *, source=simulate.DATA, ledger=None):
         yield job
 
 
+def checked_purchase(t, head, coefficients, receipt, floor):
+    """Rebuild this request through the public callbacks on complete RGB fields."""
+    reader = "coarse" if head[3].startswith("coarse_") else "targeted"
+    view = saving.view(t, reader)
+    seen = {}
+    actions = []
+
+    def start(i):
+        require(i == len(seen), "repeated or skipped start")
+        x = pixels.drawing(0, view.frame[i], t.indices[i])[1]
+        seen[i] = x
+        return collect.Neutral(view.frame[i], view.off[i], 0, x)
+
+    def edit(i, k):
+        require(i in seen and (i, k) not in actions, "invalid purchase order")
+        actions.append((i, k))
+        if not view.valid[i, k]:
+            return None
+        return collect.Edit(
+            view.on[i, k],
+            int(2 * view.review[i, k]),
+            view.quality[i, k],
+            view.matched[i, k],
+            seen[i] @ t.coef[i, k],
+        )
+
+    result = stream.run(start, edit, seed=t.seed, floor=floor)
+    mask = np.zeros_like(view.valid[: len(seen)])
+    for i, k in actions:
+        mask[i, k] = True
+
+    def keys(pairs):
+        return np.array([i * mask.shape[1] + k for i, k in pairs], dtype=int)
+
+    _, actual, _, _ = stock.packet(
+        t, head[0], head[3], keys(result.chosen), mask, cost=result.renders
+    )
+    require(
+        actual == head
+        and result.bought == tuple(actions)
+        and result.starts == len(seen) == int(receipt["starts"])
+        and result.renders == int(receipt["renders"])
+        and keys(result.direction).tolist()
+        == list(map(int, receipt["direction"].split()))
+        and result.limited == bool(int(receipt["limited"])),
+        "different purchases through the public interface",
+    )
+    if head[4] < COUNT:
+        require(result.common is None, "trained on incomplete collection")
+        return 0.0
+    error = float(np.max(np.abs(coefficients - result.common)))
+    require(error < 1.0e-9, "different estimate from full pixels")
+    return error
+
+
+def verify(source):
+    floor = stream.locked(source)
+    records = []
+    errors = []
+    for t, head, _, coef in panel(source=source, ledger=records):
+        if head[3] in ("stopped", "coarse_stopped"):
+            errors.append(checked_purchase(t, head, coef, records[-1], floor))
+    require(len(errors) == (N + SUBSET) * len(stock.CELLS), "missing callback check")
+    return {"collections": len(errors), "max_abs": max(errors)}
+
+
 def fit(out, source, shard):
     from .. import field
 
@@ -190,7 +257,7 @@ def fit(out, source, shard):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=("predict", "fit"))
+    parser.add_argument("stage", choices=("predict", "fit", "verify"))
     parser.add_argument("out", type=Path)
     parser.add_argument("--source", type=Path, default=simulate.DATA)
     parser.add_argument("--cache", type=Path)
@@ -199,6 +266,8 @@ if __name__ == "__main__":
     args.out.mkdir(exist_ok=True, parents=True)
     if args.stage == "predict":
         predict(args.out, args.source, args.cache)
+    elif args.stage == "verify":
+        study.dump(args.out / "stream-callbacks.json", verify(args.source))
     elif args.shard is None:
         parser.error("fit requires --shard")
     else:
