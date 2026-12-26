@@ -1,0 +1,200 @@
+{
+  "blocks": {
+    "first": {
+      "arms": {
+        "balanced": {
+          "disagreement": 8,
+          "individual": {
+            "a": 9,
+            "b": 13,
+            "c": 11
+          },
+          "opportunities": {
+            "extension": 0,
+            "shared": 18,
+            "total": 18
+          },
+          "paid": 72,
+          "paid_useful": 42,
+          "selected": 16,
+          "selection_disagreement": 3,
+          "selection_unknowns": 0,
+          "slots": 16,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 13
+        },
+        "wide": {
+          "disagreement": 8,
+          "individual": {
+            "a": 10,
+            "b": 13,
+            "c": 11
+          },
+          "opportunities": {
+            "extension": 4,
+            "shared": 17,
+            "total": 21
+          },
+          "paid": 64,
+          "paid_useful": 35,
+          "selected": 16,
+          "selection_disagreement": 2,
+          "selection_unknowns": 0,
+          "slots": 16,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 14
+        }
+      },
+      "delta": 1,
+      "gained": 6,
+      "lost": 5,
+      "union": {
+        "disagreement": 36,
+        "individual": {
+          "a": 32,
+          "b": 50,
+          "c": 44
+        },
+        "pairs": 88,
+        "selection_disagreement": 13,
+        "selection_unknowns": 0,
+        "unanimous": 21,
+        "unknowns": 0,
+        "useful": 48
+      }
+    },
+    "second": {
+      "arms": {
+        "balanced": {
+          "disagreement": 6,
+          "individual": {
+            "a": 10,
+            "b": 13,
+            "c": 13
+          },
+          "opportunities": {
+            "extension": 0,
+            "shared": 15,
+            "total": 15
+          },
+          "paid": 72,
+          "paid_useful": 39,
+          "selected": 16,
+          "selection_disagreement": 4,
+          "selection_unknowns": 0,
+          "slots": 16,
+          "unanimous": 9,
+          "unknowns": 0,
+          "useful": 12
+        },
+        "wide": {
+          "disagreement": 6,
+          "individual": {
+            "a": 11,
+            "b": 12,
+            "c": 13
+          },
+          "opportunities": {
+            "extension": 4,
+            "shared": 15,
+            "total": 19
+          },
+          "paid": 64,
+          "paid_useful": 34,
+          "selected": 16,
+          "selection_disagreement": 4,
+          "selection_unknowns": 0,
+          "slots": 16,
+          "unanimous": 9,
+          "unknowns": 0,
+          "useful": 12
+        }
+      },
+      "delta": 0,
+      "gained": 4,
+      "lost": 4,
+      "union": {
+        "disagreement": 19,
+        "individual": {
+          "a": 41,
+          "b": 49,
+          "c": 50
+        },
+        "pairs": 88,
+        "selection_disagreement": 9,
+        "selection_unknowns": 0,
+        "unanimous": 37,
+        "unknowns": 0,
+        "useful": 47
+      }
+    }
+  },
+  "overall": {
+    "arms": {
+      "balanced": {
+        "disagreement": 14,
+        "individual": {
+          "a": 19,
+          "b": 26,
+          "c": 24
+        },
+        "opportunities": {
+          "extension": 0,
+          "shared": 33,
+          "total": 33
+        },
+        "paid": 144,
+        "paid_useful": 81,
+        "selected": 32,
+        "selection_disagreement": 7,
+        "selection_unknowns": 0,
+        "slots": 32,
+        "unanimous": 15,
+        "unknowns": 0,
+        "useful": 25
+      },
+      "wide": {
+        "disagreement": 14,
+        "individual": {
+          "a": 21,
+          "b": 25,
+          "c": 24
+        },
+        "opportunities": {
+          "extension": 8,
+          "shared": 32,
+          "total": 40
+        },
+        "paid": 128,
+        "paid_useful": 69,
+        "selected": 32,
+        "selection_disagreement": 6,
+        "selection_unknowns": 0,
+        "slots": 32,
+        "unanimous": 15,
+        "unknowns": 0,
+        "useful": 26
+      }
+    },
+    "delta": 1,
+    "gained": 10,
+    "lost": 9,
+    "union": {
+      "disagreement": 55,
+      "individual": {
+        "a": 73,
+        "b": 99,
+        "c": 94
+      },
+      "pairs": 176,
+      "selection_disagreement": 22,
+      "selection_unknowns": 0,
+      "unanimous": 58,
+      "unknowns": 0,
+      "useful": 95
+    }
+  },
+  "supports_breadth": false
+}
