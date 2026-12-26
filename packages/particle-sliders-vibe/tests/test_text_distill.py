@@ -186,6 +186,44 @@ def test_calibrated_teacher_is_distilled_at_its_searched_dose(tmp_path):
     assert receipt["sample"]["particle"] == receipt["sample"]["regular"]
 
 
+def test_export_v2_teacher_verifies_fitted_and_delivered_tensors_before_cache_reuse(tmp_path, v2_proof):
+    from particle_sliders_vibe import weight_export
+
+    host, teacher, _ = calibrated_run(tmp_path)
+    raw = tmp_path / "trained.safetensors"
+    save_file(load_file(teacher), raw)
+    fitted = weight_export.bind(raw, v2_proof)
+    served = weight_export.bind(teacher, fitted)
+    assert fitted["sha256"] != served["sha256"]
+    fit_path, publication_path = tmp_path / "fit-complete.json", tmp_path / "publication.json"
+    fit = dict(read_json(fit_path), fit={"export_policy": fitted["policy"]},
+               raw_sha256=fitted["sha256"], export_v2=fitted)
+    write_json(fit_path, fit)
+    publication = dict(read_json(publication_path), fit_sha256=digest(fit))
+    publication["report"].update(export_policy=served["policy"], export_v2=served, raw_sha256=fitted["sha256"])
+    write_json(publication_path, publication)
+    weights, _, receipt = distill_text_vibe(host, tmp_path)
+    assert receipt["identity"]["teacher_export_sha256"] == digest(served)
+    state = load_file(weights)
+    a = state["base_model.model.layers.0.lora_A.weight"]
+    b = state["base_model.model.layers.0.lora_B.weight"]
+    torch.testing.assert_close(b @ a, 1.25 * torch.diag(torch.tensor([.75, 1.])), rtol=.02, atol=.01)
+    write_json(weight_export.sidecar(teacher), dict(served, sha256="0" * 64))
+    with pytest.raises(ValueError):
+        distill_text_vibe(host, tmp_path)
+    write_json(weight_export.sidecar(teacher), served)
+    # Even a consistent replacement receipt cannot make two sets of weights equal.
+    save_file(dict(load_file(teacher), up=2 * torch.eye(2)), raw)
+    changed = dict(fitted, sha256=file_digest(raw))
+    write_json(weight_export.sidecar(raw), changed)
+    fit.update(export_v2=changed, raw_sha256=changed["sha256"])
+    write_json(fit_path, fit)
+    publication["report"]["raw_sha256"] = changed["sha256"]
+    write_json(publication_path, dict(publication, fit_sha256=digest(fit)))
+    with pytest.raises(ValueError, match="Released text weights"):
+        distill_text_vibe(host, tmp_path)
+
+
 def test_distilled_lora_must_reproduce_the_calibrated_effect_at_one(tmp_path):
     host, _, calibrated = calibrated_run(tmp_path)
     judge = SimpleNamespace(measure=lambda prompt, reply: {

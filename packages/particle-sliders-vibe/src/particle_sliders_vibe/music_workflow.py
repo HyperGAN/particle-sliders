@@ -20,6 +20,7 @@ from . import (
     file_digest,
     read_json,
     refused_music_receipt,
+    weight_export,
     write_json,
 )
 from .music_judge import (
@@ -270,6 +271,19 @@ def final_checkpoint(raws, steps):
     if len(final) != 1:
         raise ValueError(f"Expected one final music checkpoint at update {steps}")
     return final[0]
+
+
+def _selected_export(root, raw):
+    """Check the final projection correction before measuring any serving dose."""
+    config = root / "fit" / "config.json"
+    policy = read_json(config).get("export_policy") if config.is_file() else None
+    path = ref_file(root, raw)
+    if policy is None:
+        return weight_export.verify(path, None, policy=None)
+    receipt = read_json(root / "fit" / f"{raw['step']:05d}" / "receipt.json")
+    if raw != dict(receipt["raw"], step=receipt["step"]):
+        raise ValueError("Music search requires the selected final checkpoint")
+    return weight_export.verify(path, receipt.get("export_v2"), policy=policy)
 
 
 def _valid_gain(gain):
@@ -799,9 +813,11 @@ class MusicVibeRun:
             saved = read_json(spec_path)
             if "final_samples" not in saved:
                 self.spec.pop("final_samples", None)
-            if "final_samples" not in saved and self.spec["audio_rubric"] == saved.get("audio_rubric"):
-                # Only product-pinned loader revisions may reuse the original paid keys.
-                prior = getattr(self.host, "previous_identities", (getattr(self.host, "previous_identity", None),))
+            if self.spec["audio_rubric"] == saved.get("audio_rubric"):
+                # Only product-pinned transitions may reuse the original paid keys.
+                prior = [getattr(self.host, "previous_fit_identity", None)]
+                if "final_samples" not in saved:
+                    prior.extend(getattr(self.host, "previous_identities", (getattr(self.host, "previous_identity", None),)))
                 for previous in prior:
                     if previous is not None and digest(saved["product"]) == digest(previous):
                         self.spec["product"] = previous
@@ -871,6 +887,7 @@ class MusicVibeRun:
                 self.root, rows, self.spec["steps"], self.seed, self.report
             )
             raw = final_checkpoint(raws, self.spec["steps"])
+            proof = _selected_export(self.root, raw)
             self.report("strength", "Choosing the default strength by comparing four settings with Off")
             # A legacy run may already have reserved a search on an earlier
             # checkpoint. Preserve its evidence without spending on a new panel.
@@ -918,6 +935,14 @@ class MusicVibeRun:
                 if file_digest(adapter) != serving["sha256"]:
                     raise ValueError("Published music slider differs from the replay")
                 release["adapter"] = pin(self.root, adapter)
+            if proof:
+                if serving:
+                    if (self.root / "outcome.json").exists():
+                        proof = weight_export.verify(adapter, dict(proof, sha256=serving["sha256"]),
+                                                     policy=proof["policy"])
+                    else:
+                        proof = weight_export.bind(adapter, proof)
+                release["export_v2"] = proof
             outcome = self.bound_write(
                 "outcome.json",
                 {

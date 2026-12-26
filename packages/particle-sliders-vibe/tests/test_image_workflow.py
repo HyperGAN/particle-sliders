@@ -301,6 +301,25 @@ def qualification(tmp_path, monkeypatch):
     return run, raw, reader, rendered, judged, baselines
 
 
+def test_image_search_and_delivery_retain_verified_weights(tmp_path, qualification, v2_proof):
+    from particle_sliders.export_v2 import EXPORT_V2, verify_receipt
+    from particle_sliders_vibe import digest, weight_export, write_json
+
+    run, raw, reader, rendered, _, _ = qualification
+    manifest = {"export_policy": EXPORT_V2}
+    write_json(run.root / "fit/manifest.json", manifest)
+    proof = weight_export.bind(raw["path"], v2_proof)
+    write_json(run.root / "fit/finished.json", dict(raw=raw, manifest=digest(manifest), export_v2=proof))
+    result = flow.evaluate(run, raw, {"kept": {}}, reader, False)
+    assert result["export_v2"] == proof == verify_receipt(result["slider"]["path"])
+    assert result["slider"]["sha256"] == raw["sha256"] == proof["sha256"]
+    rendered.clear()
+    write_json(weight_export.sidecar(raw["path"]), dict(proof, sha256="0" * 64))
+    with pytest.raises(ValueError):
+        flow.evaluate(run, raw, {"kept": {}}, reader, False)
+    assert not rendered
+
+
 def test_failed_heldout_stops_before_any_slider_is_published(tmp_path, qualification):
     run, raw, reader, _, judged, _ = qualification
     measure = reader.measure

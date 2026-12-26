@@ -14,7 +14,7 @@ Run these commands from the repository root in a clean Python 3.11+ environment 
 
 ```sh
 python -m pip install --no-deps --require-hashes -r packages/particle-sliders-core/requirements-engine.txt
-python -m pip install 'particle-sliders-core[joint2,serialization] @ git+https://github.com/HyperGAN/particle-sliders.git@34a7273c172cf4d6c3863c7e17137f876519c755#subdirectory=packages/particle-sliders-core'
+python -m pip install 'particle-sliders-core[joint2,serialization] @ git+https://github.com/HyperGAN/particle-sliders.git@8648327d94919549e57a06978dad1c800f3995f9#subdirectory=packages/particle-sliders-core'
 python -m pip check
 python - <<'PY'
 from importlib.metadata import version
@@ -33,7 +33,7 @@ Expect `0.20.1` / `unified_v22` and commit `fc2311d7768d25500ad33c591963eb34fa4a
 | --- | --- | --- |
 | [ParticleGAN 0.20.1](https://github.com/HyperGAN/ParticleGAN/releases/tag/v0.20.1) | [`fc2311d7`](https://github.com/HyperGAN/ParticleGAN/commit/fc2311d7768d25500ad33c591963eb34fa4ad49e) · wheel SHA-256 `19b914fd7066ae3cf2ca5bcc744d7e46928d3176a82669483aeb43d899a0079b` · sources SHA-256 `ff5d32d2b453a3f8f743f27f5e05051a62c99f3d9eeaba62f5b417b91048ebd0` | Published wheel |
 | HyperGAN 2.10.1 | [`c667a8eb`](https://github.com/HyperGAN/HyperGAN/commit/c667a8eb5d4be43484be6c519d378f53c1d8f1ac) · reporting source SHA-256 `a0bd2dff40f3c403ed8bf98baf95cb6d0642533e4cda4155f221e1e222ebfb21` | Same source tree as [v2.10.1](https://github.com/HyperGAN/HyperGAN/releases/tag/v2.10.1) |
-| Shared core 0.20.1 | [`34a7273c`](https://github.com/HyperGAN/particle-sliders/tree/34a7273c172cf4d6c3863c7e17137f876519c755/packages/particle-sliders-core) | On `develop` · install from Git |
+| Shared core 0.20.1 | [`8648327d`](https://github.com/HyperGAN/particle-sliders/tree/8648327d94919549e57a06978dad1c800f3995f9/packages/particle-sliders-core) | On `develop` · install from Git |
 
 ## Open an existing file
 

@@ -885,8 +885,12 @@ def test_listening_warnings_must_match_complete_scores():
 
 
 @pytest.mark.parametrize("improved", [True, False])
-def test_playback_uses_the_calibrated_serving_copy_once(tmp_path, improved):
+@pytest.mark.parametrize("use_v2", [True, False])
+def test_playback_uses_the_calibrated_serving_copy_once(tmp_path, improved, use_v2, request):
     from particle_sliders.calibration import load_calibration
+    from particle_sliders_vibe import weight_export
+
+    proof = request.getfixturevalue("v2_proof") if use_v2 else None
 
     class Native(Host):
         identity = {"id": "yue2-ftw-4.6b", "native_export": "calibrated-audio-v1"}
@@ -898,6 +902,10 @@ def test_playback_uses_the_calibrated_serving_copy_once(tmp_path, improved):
             record = {"model": self.identity["id"], "completed_steps": steps}
             header = json.dumps({"__metadata__": {"audio_slider": json.dumps(record)}}).encode()
             raw.write_bytes(struct.pack("<Q", len(header)) + header + b"weights")
+            if proof:
+                write_json(root / "fit/config.json", dict(export_policy=proof["policy"]))
+                write_json(root / "fit" / f"{steps:05d}" / "receipt.json",
+                           dict(step=steps, raw=pin(root, raw), export_v2=weight_export.bind(raw, proof)))
             return [dict(pin(root, raw), step=steps)]
 
         def render(self, settings, path, artifact):
@@ -916,6 +924,13 @@ def test_playback_uses_the_calibrated_serving_copy_once(tmp_path, improved):
     assert result["raw"]["step"] == 4
     adapter = run.root / result["adapter"]["path"]
     assert adapter.read_bytes().endswith(b"weights")
+    if proof:
+        from particle_sliders.export_v2 import verify_receipt
+
+        assert verify_receipt(adapter) == result["export_v2"] == dict(proof, sha256=file_digest(adapter))
+        assert result["export_v2"]["sha256"] != result["raw"]["sha256"]
+    else:
+        assert "export_v2" not in result
     assert load_calibration(adapter).alpha == (0.5 if improved else 0.25)
     assert load_calibration(adapter).confirmation == "not-run"
     if not improved:

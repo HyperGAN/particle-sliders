@@ -27,6 +27,29 @@ and stops. Running the same command again requests a replacement batch under a
 fresh ID. Completed renders and scores are reused. A pending provider call still
 requires reconciliation before `--retry-pending` retries its original ID.
 
+## Export V2 and serving strength
+
+Fresh native image, text and music fits apply `paired-up-v2` at the final
+training update. The correction uses only frozen training examples. Timesteps
+from one image teacher, offsets from one text prompt and histories from one
+song stay in the same group. Earlier snapshots and optimizer recovery files
+keep their original training weights. Existing fits resume their recorded
+policy, including older runs without a correction.
+
+The engine still selects live RAW weights with EMA disabled. Export V2
+adjusts their output projections before strength search. An `identity` result
+means the calibration gate retained the original weights. The search measures
+the exported candidate and chooses its serving alpha. Image sliders carry that
+setting in `slider/use.json`. Text and native music sliders include the setting
+in the delivered file so a public strength of one applies the selected dose once.
+
+Keep the adjacent `.export-v2.json` files with the run. Each binds the
+correction report to its adapter's SHA-256. Stamping serving metadata
+changes the file digest while preserving the fitted tensors. The final
+result records the delivered adapter's receipt under `export_v2`. Text
+distillation verifies both copies and loads the replayed slider as teacher.
+
+## Train an image vibe
 
 Image products that implement a native `VibeHost` can call `image_cli.entry` to train a
 visual effect from a phrase. A prompt writer authors three matched treatments for each

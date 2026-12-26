@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 import torch
 from PIL import Image, ImageDraw, ImageFont
 
-from . import digest, read_json, write_json
+from . import digest, read_json, weight_export, write_json
 from .image_gallery import teacher_gallery
 from .image_judge import Reader, ambiguous_structure, needs_panel_reading, panel_result, read_candidates
 from .image_run import pin
@@ -559,6 +559,12 @@ def evaluate(run, raw, teachers, reader, measure, *, advisory_final=False):
     """Export a measured slider. Studio can keep a weak slider with its actual review."""
     if pin(raw["path"]) != raw:
         raise ValueError("RAW adapter differs from the fitted checkpoint")
+    fit = run.root / "fit"
+    manifest = read_json(fit / "manifest.json") if (fit / "manifest.json").exists() else {}
+    finished = read_json(fit / "finished.json") if (fit / "finished.json").exists() else {}
+    proof = weight_export.verify(raw["path"], finished.get("export_v2"), policy=manifest.get("export_policy"))
+    if proof and (finished["manifest"] != digest(manifest) or finished["raw"] != raw):
+        raise ValueError("Image export differs from its fitted checkpoint")
     reservation = run.root / "qualification-selection.json"
     binding = dict(run=digest(run.identity), raw=raw, teachers=digest(teachers), updates=UPDATES)
     legacy_alpha, legacy = _legacy_panels(run, raw)
@@ -613,6 +619,9 @@ def evaluate(run, raw, teachers, reader, measure, *, advisory_final=False):
         staging = Path(directory)
         for suffix in (".safetensors", ".engine.json", ".scoped.json"):
             shutil.copyfile(Path(raw["path"]).with_suffix(suffix), staging / target.with_suffix(suffix).name)
+        if proof:
+            shutil.copyfile(weight_export.sidecar(raw["path"]), weight_export.sidecar(staging / target.name))
+            weight_export.verify(staging / target.name, proof, policy=manifest["export_policy"])
         sheet(
             [(c, off[c], on[c]) for c in off],
             staging / "samples.jpg",
@@ -622,6 +631,8 @@ def evaluate(run, raw, teachers, reader, measure, *, advisory_final=False):
         )
         for path in staging.iterdir():
             path.replace(dest / path.name)
+    if proof:
+        result["export_v2"] = weight_export.verify(target, proof, policy=manifest["export_policy"])
     write_json(
         dest / "use.json",
         dict(
@@ -635,6 +646,7 @@ def evaluate(run, raw, teachers, reader, measure, *, advisory_final=False):
             # Searched serving alpha (particle_sliders.calibration). The exported
             # tensors are a byte copy of the RAW, so the record travels here.
             calibration=image_calibration(selection, review),
+            **({"export_v2": proof} if proof else {}),
         ),
     )
     result.update(slider=pin(target), samples=dict(sheet=pin(dest / "samples.jpg"), off=off, on=on))
