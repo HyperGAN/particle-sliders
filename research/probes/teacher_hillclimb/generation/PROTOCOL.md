@@ -1118,3 +1118,40 @@ startup, request creation, collection and fitted parameter export as
 in the stock fits. Use summed user and system CPU seconds for both and
 exclude the separate scoring pass. Verify raw predicted outputs by
 replaying the exports. Cost comparisons apply only to this CPU workload.
+
+## How much can a creator get from sixteen paired checks?
+
+The complete review order minimizes the number of checks while
+preserving a specific result. Some creators can only afford a fixed
+amount of review. Before opening U, V or W, lock a **budget of 16
+checks per concept** (one check per teacher slot) in the same order.
+A check means reading one OFF and ON together, including preservation.
+Keep any uninspected incumbent in preference to a challenger. Only
+certified improvements can enter. This may miss good alternatives.
+It does not promise the exact full selection until all needed checks
+are complete.
+
+Stop just before the first inspection that would exceed the budget.
+Think of the unobserved incumbents as useful and the unobserved
+alternatives as unhelpful. Apply the existing protected replacement
+to this completion of the grades. Record inspected IDs, changes and
+ordered slot IDs. Confirm every added pair has a favorable inspected
+vote, every removed pair an unfavorable inspected vote, and all
+sixteen chosen pairs have distinct scenes and pass the same validity
+checks. No changes to the policies, gates, full-menu ceilings or
+original choices.
+
+Apply this to the **same valid pools and selector S**, whose full
+choices and prior reference are known. Save the choices before
+seeing the new votes. Use the separate U, V, W majority on these
+236 pairs for scoring, never selection. Require at least four extra
+useful slots across 80 relative to the incumbent, at least 80% of
+the gain from a complete S review, no loss over two slots per
+concept, and at most half as many checks as full challenger-first.
+This screen only supports a new trial. Show the development reference
+D, E, F, sensitivity to agreement of U and V alone, and budgets of
+0, 8, 32 and unlimited. The order was developed on the same images.
+No tuning on either test reference. All of these are cost replays with
+fixed answers, without charging for the new evaluation votes. A
+different sequence or shorter context could affect live judgments.
+
