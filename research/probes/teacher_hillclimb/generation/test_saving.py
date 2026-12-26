@@ -102,3 +102,59 @@ def test_published_savings_screen():
                 [r[k] for k in saving.COLUMNS[4:]]
                 for r in rows[idx + 4 * j : idx + 4 * j + 4]
             ]
+
+
+def test_compulsory_round_hides_optional_scores_and_images():
+    from . import trim
+
+    t = s.draw("cyanotype", "scarce", 31, 48)
+    order = retry.schedule(32, t.seed)
+    table = saving.view(t, "targeted")
+    mandatory = saving.buy(table, order, saving.Rule())
+    rule = study.locked()[1]
+    rank = agreement.ranks()[1]
+    first = saving.observations(t, table, mandatory, rule)
+    altered = replace(
+        table,
+        **{
+            k: np.where(mandatory, getattr(table, k), np.nan)
+            for k in ("on", "quality", "matched", "review")
+        },
+        valid=table.valid | ~mandatory,
+    )
+    coef = t.coef.copy()
+    coef[:32][~mandatory] = np.nan
+    assert np.array_equal(saving.buy(altered, order, saving.Rule()), mandatory)
+    hidden = saving.observations(replace(t, coef=coef), altered, mandatory, rule)
+    for plan in trim.GRID:
+        paid = trim.pay(mandatory, first, order, rank, plan)
+        np.testing.assert_array_equal(
+            paid, trim.pay(mandatory, hidden, order, rank, plan)
+        )
+        assert (
+            paid.sum()
+            == trim.pay(mandatory, first, order, rank, plan, random_seed=41).sum()
+        )
+        assert not (mandatory & ~paid).any()
+        assert (paid & table.valid).any(1).tolist() == (mandatory & table.valid).any(
+            1
+        ).tolist()
+    # A third edited version or a second attempt at an already used cell is impossible.
+    assert not (paid & ~saving.buy(table, order, None)).any()
+
+
+def test_keep_all_when_every_scene_is_invalid_or_only_one_qualifies():
+    from . import trim
+
+    t = s.draw("prismatic", "null", 48, 48)
+    order = retry.schedule(32, t.seed)
+    table = saving.view(t, "coarse")
+    for k in (0, 1):
+        valid = np.zeros_like(table.valid)
+        rows = np.flatnonzero(table.valid[np.arange(32), order[:, 0]])[:k]
+        valid[rows, order[rows, 0]] = True
+        sparse = replace(table, valid=valid)
+        paid = saving.buy(sparse, order, saving.Rule())
+        pairs = saving.observations(t, sparse, paid, study.locked()[1])
+        final = trim.pay(paid, pairs, order, agreement.ranks()[1], trim.Plan(20, None))
+        assert final.sum() == 64 - k and len(pairs.pick(agreement.ranks()[1])) == k

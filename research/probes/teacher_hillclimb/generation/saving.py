@@ -80,11 +80,14 @@ def view(task, reader):
     return table
 
 
-def choose(task, table, paid, scoring, rank):
+def observations(task, table, paid, scoring):
     scenes, cols = np.nonzero(paid & table.valid)
     cross = task.gram[scenes] @ task.coef[scenes, cols]
-    options = agreement.paid(table, paid, task.gram[:32], cross, scoring)
-    return options.pick(rank)
+    return agreement.paid(table, paid, task.gram[:32], cross, scoring)
+
+
+def choose(task, table, paid, scoring, rank):
+    return observations(task, table, paid, scoring).pick(rank)
 
 
 def measures(task, reader, rules, scoring, rank, *, dev):
@@ -172,7 +175,8 @@ def compare(cost, delta):
     }
 
 
-def summarize(rows):
+def summarize(rows, *, arms=ARMS, expected=None):
+    expected = tasks(False) if expected is None else expected
     require(
         [
             (r["reader"], r["condition"], r["effect"], int(r["seed"]), r["arm"])
@@ -180,9 +184,9 @@ def summarize(rows):
         ]
         == [
             (reader, *task, arm)
-            for task in tasks(False)
+            for task in expected
             for reader in READERS
-            for arm in ARMS
+            for arm in arms
         ],
         "changed saving comparisons",
     )
@@ -191,7 +195,7 @@ def summarize(rows):
 
         def matrix(key, j=j):
             return np.array([int(r[key]) for r in rows]).reshape(
-                len(CELLS), N, len(READERS), len(ARMS)
+                len(CELLS), N, len(READERS), len(arms)
             )[:, :, j]
 
         cost, raw, cal, teachers = map(
@@ -206,10 +210,10 @@ def summarize(rows):
             np.isin(raw, [0, 1]).all()
             and np.isin(cal, [0, 1]).all()
             and (cost[:, :, 0] == 96).all()
-            and (cost[:, :, 1] >= 64).all()
-            and (cost[:, :, 2] == cost[:, :, 3]).all()
+            and (cost >= 64).all()
+            and (cost[:, :, 2:] == cost[:, :, 2:3]).all()
             and (cost[:, :, :1] >= cost).all()
-            and (cost >= cost[:, :, 1:2]).all(),
+            and ("minimal" not in arms or (cost >= cost[:, :, 1:2]).all()),
             "invalid budget",
         )
         cells = {}
@@ -221,7 +225,7 @@ def summarize(rows):
                     "calibrated": int(cal[i, :, k].sum()),
                     "incomplete": int((teachers[i, :, k] < 16).sum()),
                 }
-                for k, arm in enumerate(ARMS)
+                for k, arm in enumerate(arms)
             }
         reports[reader] = {
             "cells": cells,
@@ -232,14 +236,14 @@ def summarize(rows):
                     "raw": int(raw[:, :, k].sum()),
                     "calibrated": int(cal[:, :, k].sum()),
                 }
-                for k, a in enumerate(ARMS)
+                for k, a in enumerate(arms)
             },
             "skip_vs": {
                 a: {
                     "raw": paired(raw[:, :, -1] - raw[:, :, k]),
                     "calibrated": paired(cal[:, :, -1] - cal[:, :, k]),
                 }
-                for k, a in enumerate(ARMS[:-1])
+                for k, a in enumerate(arms[:-1])
             },
         }
     return reports
