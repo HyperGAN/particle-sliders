@@ -1581,3 +1581,19 @@ Report the changes from failure to success and vice versa, by plan.
 Keep full-precision parameters for both. Include the packed fit only
 as a separate model. Do not infer human visual approval, perceptual
 distance or an independent replication from the extra computation.
+
+## Checklist before any print choices or evaluation
+
+A code review caught a missing comparison in the planned eight-image
+inspection. To implement the declared same-price contrasts, include
+**both direct and palette** for the minimum plan, exactly as for
+middle and agreement. The three prices each have these two targets
+plus four shared targets, including their negative controls.
+The other agreement controls, two alternative selectors, exact
+teachers and zero dial remain in the inspection. Verify the same
+first-seed fits at the decoder convolution when available. This
+requires no new training, images or decisions about which arm to
+present. Apply the clean control to all three styles, silver included,
+when assessing the general median. Keep the original shared palette
+signal criterion on the two tints and report the all-style check on
+that plan separately.
