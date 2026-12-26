@@ -1,0 +1,88 @@
+# Does choosing better teachers increase first-try success?
+
+26 December 2026. Frozen before the first selection search or new image readings.
+The four prior Anima label totals, a difficult iris example, the counts of usable
+candidates, and exploratory clean-learner checks are known. These informed the design.
+
+## Decision
+
+Choose 16 distinct positive/neutral pairs from a measured image collection.
+Compare the shared image workflow's sequential acceptance with reselecting
+from **exactly the scenes and options it paid for**, including the last batch.
+Keep one positive per scene, positive gain, neutral, structural, quality and
+matching checks. Log underfilled requests as failures. No new proposals or
+extra fits for the challenger. The stock image collector and the historical
+Anima workflow have different cutoffs. Replay each in its own setting.
+
+## One primary measure
+
+Report the percentage of synthetic requests where a single fit at its published
+1× passes at least 80% of fresh scenes **and** at least half in each of four
+framing groups. Balance groups with 16 examples each. A scene passes when
+the intended response is within 25% of the full target and the norm of the
+unwanted change is at most 15% of the target norm. Decompose the output
+along the exact requested edit and its orthogonal complement. Require
+bit-exact OFF. Half strength must land halfway in this linear task and is
+not independent evidence. Count each independent request once. Report
+scene success and damage separately. Fit one global strength per request
+on a separate balanced calibration panel, shared grid and rule across arms,
+and show uncalibrated results too. This privileged calibration measures what
+collection can do with good calibration. Never choose strength per test case.
+
+The cheap learner is a fixed linear adapter. Before search, require at least
+95% working requests in each development family when *trained* with 16
+clean, balanced examples. Require failure on zero and wrong-location
+controls. Check the same ceiling on every reserved family and report failures.
+Separately run the released ParticleGAN game on a smaller paired sample with
+the same data and frozen settings. A cheap learner's gains alone cannot
+qualify a production recipe.
+
+Start from descending quality-adjusted effect gain. Climb one coordinate at
+a time on development requests, with variations in absolute effect versus
+gain, preservation weight, evidence from other treatments of the same scene
+and framing coverage. Expose measured scores and framing only. The selector
+never sees target errors, hidden example quality, simulator identity or
+evaluation scenes. Compare to descending positive strength, descending
+quality-adjusted gain, a random valid choice, shuffled signals and the
+sequential incumbent. Run a separate search allowing one additional
+concept-specific visual check. Keep its costs and results separate.
+
+Use 64 development draws per family and 256 fresh draws per family at
+confirmation, including unseen conditions with changed score reliability.
+Freeze simulator details, seeds, search grid, tie handling and calculation
+code before tuning. Commit the chosen rules before opening confirmation.
+Resample whole paired requests within family 10,000 times. To advance the
+primary zero-extra-reading winner, require at least +5 percentage points
+versus sequential admission, a positive paired 95% lower bound versus both
+sequential and descending case, and no family loss over 5 points versus
+sequential. Report any failure. Other comparisons are diagnostic.
+
+## Separate Anima check
+
+Use five saved pools with all original scores. Four have prior blind effect
+audits and the fifth, stained-glass irises, tests a known eyewear shortcut.
+There are 702 positive treatments. For the visual audit take all positive-gain
+treatments with passing structure, neutral score ≤0.35, quality and match
+both ≥0.50, plus their distinct originals. This gives 236 options in 141
+scenes. Keep the historical 16 per pool as the comparator. Also show results
+restricted to the final historical positive-score floors. Relaxing only this
+floor is a research comparison. It must never bypass the integrity checks.
+
+For each effect, randomize the individual images with anonymous IDs and
+hide treatment roles, scores, recipe, and selection. Three separate sessions
+of the same AI model grade each image absent, partial, clear, or unreadable.
+Reader A may supply a targeted check. Readers B and C are reserved for
+evaluation. They never see one another's decisions. Keep refusals and
+unreadable images in the denominator. Lock the selections before joining
+the reserved ratings. Score an admitted pair a success when B and C both
+see a clear positive effect and neither sees a clear effect at OFF, with all
+four readings available. Report each reader, disagreements and per-effect
+counts. Show the most such pairs possible with perfect hindsight, one per
+scene. This ceiling cannot compete as a selector. Compare the toy decisions
+without refitting. These are AI readings of the **teachers**, not human votes
+or fresh native slider fits. A small number of concepts and correlated reader
+errors preclude promotion. Keep all source images private.
+
+A native release would need fresh unseen requests, equal collection and
+training budgets, at least three native seeds, separate blind human reference
+judgments of finished outputs, integrity checks and exported OFF/1× replay.
