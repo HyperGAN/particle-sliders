@@ -1,0 +1,219 @@
+{
+  "choice": 24,
+  "floors": {
+    "16": {
+      "coarse": {
+        "by_cell": [
+          24,
+          28,
+          28,
+          30,
+          24,
+          28,
+          29,
+          29,
+          30,
+          26
+        ],
+        "complete": 319,
+        "limited": 3,
+        "passing_scenes": 17702,
+        "renders": 14274,
+        "working": 276
+      },
+      "targeted": {
+        "by_cell": [
+          32,
+          32,
+          32,
+          31,
+          32,
+          31,
+          30,
+          32,
+          31,
+          31
+        ],
+        "complete": 319,
+        "limited": 1,
+        "passing_scenes": 20093,
+        "renders": 14274,
+        "working": 314
+      }
+    },
+    "20": {
+      "coarse": {
+        "by_cell": [
+          24,
+          28,
+          28,
+          32,
+          24,
+          28,
+          29,
+          29,
+          30,
+          26
+        ],
+        "complete": 319,
+        "limited": 4,
+        "passing_scenes": 17830,
+        "renders": 14820,
+        "working": 278
+      },
+      "targeted": {
+        "by_cell": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          31,
+          30,
+          32,
+          31,
+          31
+        ],
+        "complete": 319,
+        "limited": 1,
+        "passing_scenes": 20157,
+        "renders": 14820,
+        "working": 315
+      }
+    },
+    "24": {
+      "coarse": {
+        "by_cell": [
+          26,
+          29,
+          31,
+          32,
+          26,
+          29,
+          29,
+          29,
+          30,
+          27
+        ],
+        "complete": 319,
+        "limited": 3,
+        "passing_scenes": 18433,
+        "renders": 16068,
+        "working": 288
+      },
+      "targeted": {
+        "by_cell": [
+          32,
+          32,
+          32,
+          32,
+          31,
+          31,
+          31,
+          32,
+          31,
+          31
+        ],
+        "complete": 319,
+        "limited": 1,
+        "passing_scenes": 20157,
+        "renders": 16068,
+        "working": 315
+      }
+    },
+    "28": {
+      "coarse": {
+        "by_cell": [
+          26,
+          31,
+          30,
+          32,
+          28,
+          29,
+          29,
+          31,
+          29,
+          29
+        ],
+        "complete": 319,
+        "limited": 5,
+        "passing_scenes": 18850,
+        "renders": 18088,
+        "working": 294
+      },
+      "targeted": {
+        "by_cell": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          31,
+          31,
+          32,
+          32,
+          31
+        ],
+        "complete": 319,
+        "limited": 1,
+        "passing_scenes": 20288,
+        "renders": 18088,
+        "working": 317
+      }
+    },
+    "32": {
+      "coarse": {
+        "by_cell": [
+          29,
+          30,
+          30,
+          32,
+          28,
+          30,
+          28,
+          32,
+          29,
+          31
+        ],
+        "complete": 319,
+        "limited": 2,
+        "passing_scenes": 19136,
+        "renders": 20516,
+        "working": 299
+      },
+      "targeted": {
+        "by_cell": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ],
+        "complete": 319,
+        "limited": 1,
+        "passing_scenes": 20416,
+        "renders": 20516,
+        "working": 319
+      }
+    }
+  },
+  "strict64": {
+    "all": {
+      "complete": 317,
+      "limited": 7,
+      "passing_scenes": 17883,
+      "working": 277
+    },
+    "top": {
+      "complete": 317,
+      "limited": 1,
+      "passing_scenes": 20288,
+      "working": 317
+    }
+  }
+}
