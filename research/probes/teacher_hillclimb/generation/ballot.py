@@ -10,9 +10,27 @@ from PIL import Image
 
 from .. import archive
 from ..archive import require
-from . import color, ink, output_votes, palette, prints, render, simulate, votes
+from . import (
+    color,
+    ink,
+    iris,
+    output_votes,
+    palette,
+    portrait,
+    prints,
+    render,
+    simulate,
+    votes,
+)
 
-KINDS = ("print-votes", "ink-reader", "ink-votes", "color-votes")
+KINDS = (
+    "print-votes",
+    "ink-reader",
+    "ink-votes",
+    "color-votes",
+    "iris-reader",
+    "iris-votes",
+)
 FORM = ("id", "off", "on", "match", "intact", "reason")
 ROLES = ("off", "on")
 
@@ -40,13 +58,19 @@ def material(source, cache, kind):
         items = {(i, e, k) for (_, e, _), rows in groups.items() for i, k in rows}
         jobs = [job for b in prints.BLOCKS for job in prints.jobs(b)]
         signature = "print-source.json"
+    elif kind.startswith("iris-"):
+        jobs = iris.jobs()
+        items = {k for k in jobs if k[1] != "off"}
+        signature = "iris-source.json"
+        if kind == "iris-votes":
+            iris.verified(source)
     else:
         items = {job for b in prints.BLOCKS for job in ink.jobs(b)}
         jobs = [
             (i, "off", 0) for b in prints.BLOCKS for i in prints.indices(b)
         ] + sorted(items)
         signature = "ink-source.json"
-    if kind != "ink-reader":
+    if kind not in ("ink-reader", "iris-reader"):
         require(
             render.verify_cache(cache, jobs) == archive.read(source / signature),
             "different private inputs",
@@ -94,10 +118,11 @@ def unpack(folder, mapping, reader):
 
 def run(source, cache, private, kind, out=None):
     """Passing out collects grades. Otherwise only the private images are written."""
-    readers = ("d",) if kind == "ink-reader" else votes.READERS
+    readers = ("d",) if kind in ("ink-reader", "iris-reader") else votes.READERS
     images = dict(material(source, cache, kind))
     rows = []
-    for style in ("ink",) if kind.startswith("ink-") else palette.PRINTS:
+    styles = {"ink": ("ink",), "iris": portrait.PANELS}
+    for style in styles.get(kind.split("-")[0], palette.PRINTS):
         keys = [q for q in images if q[1] == style]
         for reader in readers:
             folder = private / f"{style}-{reader}"
