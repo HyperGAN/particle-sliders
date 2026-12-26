@@ -1,0 +1,66 @@
+{
+  "changes": [
+    [
+      "weak",
+      "cyanotype",
+      685014,
+      "retry",
+      52,
+      51
+    ],
+    [
+      "null",
+      "prismatic",
+      686019,
+      "retry",
+      52,
+      51
+    ]
+  ],
+  "counts": {
+    "balanced": {
+      "attempts": 240,
+      "complete": 224,
+      "different_scenes": 20,
+      "displayed": 147,
+      "gained": 0,
+      "lost": 0,
+      "raw": 147,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "breadth": {
+      "attempts": 240,
+      "complete": 240,
+      "different_scenes": 31,
+      "displayed": 157,
+      "gained": 0,
+      "lost": 0,
+      "raw": 157,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "clean": {
+      "attempts": 240,
+      "complete": 240,
+      "different_scenes": 0,
+      "displayed": 240,
+      "gained": 0,
+      "lost": 0,
+      "raw": 240,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "retry": {
+      "attempts": 240,
+      "complete": 230,
+      "different_scenes": 27,
+      "displayed": 150,
+      "gained": 0,
+      "lost": 2,
+      "raw": 152,
+      "wrong": 0,
+      "wrong_displayed": 0
+    }
+  }
+}
