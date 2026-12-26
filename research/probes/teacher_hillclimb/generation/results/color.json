@@ -1,0 +1,4625 @@
+{
+  "controls": {
+    "cyan": {
+      "0.0": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dose_high": 0,
+        "dose_low": 64,
+        "excess": 0,
+        "passing": 0,
+        "weak": 0,
+        "working": false
+      },
+      "0.5": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dose_high": 0,
+        "dose_low": 64,
+        "excess": 0,
+        "passing": 0,
+        "weak": 0,
+        "working": false
+      },
+      "1.0": {
+        "by_group": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "dose_high": 0,
+        "dose_low": 0,
+        "excess": 0,
+        "passing": 64,
+        "weak": 0,
+        "working": true
+      },
+      "2.0": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dose_high": 64,
+        "dose_low": 0,
+        "excess": 31,
+        "passing": 0,
+        "weak": 0,
+        "working": false
+      }
+    },
+    "sepia": {
+      "0.0": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dose_high": 0,
+        "dose_low": 64,
+        "excess": 0,
+        "passing": 0,
+        "weak": 0,
+        "working": false
+      },
+      "0.5": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dose_high": 0,
+        "dose_low": 64,
+        "excess": 0,
+        "passing": 0,
+        "weak": 0,
+        "working": false
+      },
+      "1.0": {
+        "by_group": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "dose_high": 0,
+        "dose_low": 0,
+        "excess": 0,
+        "passing": 64,
+        "weak": 0,
+        "working": true
+      },
+      "2.0": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dose_high": 64,
+        "dose_low": 0,
+        "excess": 13,
+        "passing": 0,
+        "weak": 0,
+        "working": false
+      }
+    },
+    "silver": {
+      "0.0": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dose_high": 0,
+        "dose_low": 64,
+        "excess": 0,
+        "passing": 0,
+        "weak": 0,
+        "working": false
+      },
+      "0.5": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dose_high": 0,
+        "dose_low": 64,
+        "excess": 0,
+        "passing": 0,
+        "weak": 0,
+        "working": false
+      },
+      "1.0": {
+        "by_group": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "dose_high": 0,
+        "dose_low": 0,
+        "excess": 0,
+        "passing": 64,
+        "weak": 0,
+        "working": true
+      },
+      "2.0": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dose_high": 64,
+        "dose_low": 0,
+        "excess": 5,
+        "passing": 0,
+        "weak": 0,
+        "working": false
+      }
+    }
+  },
+  "fast": {
+    "all": {
+      "direct_agreement_vs_balanced": {
+        "both_complete": 4,
+        "losses": 0,
+        "ties": 6,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      },
+      "palette_agreement_vs_balanced": {
+        "both_complete": 4,
+        "losses": 0,
+        "ties": 6,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      },
+      "target_changes": {
+        "agreement": {
+          "both_complete": 5,
+          "losses": 0,
+          "ties": 4,
+          "wins": 2,
+          "wins_minus_losses_if_both_complete": 2
+        },
+        "balanced": {
+          "both_complete": 4,
+          "losses": 0,
+          "ties": 4,
+          "wins": 2,
+          "wins_minus_losses_if_both_complete": 2
+        },
+        "visual_agreement": {
+          "both_complete": 6,
+          "losses": 0,
+          "ties": 3,
+          "wins": 3,
+          "wins_minus_losses_if_both_complete": 3
+        }
+      },
+      "trials": {
+        "ablation/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 0
+        },
+        "ablation/palette": {
+          "calibrated": 3,
+          "continuous": 2,
+          "other": 0,
+          "passing": 151,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 2
+        },
+        "adaptive/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 2,
+          "requests": 6,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "adaptive/palette": {
+          "calibrated": 2,
+          "continuous": 2,
+          "other": 0,
+          "passing": 134,
+          "requests": 6,
+          "unfilled": 3,
+          "visible": 2
+        },
+        "agreement/consensus": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 0
+        },
+        "agreement/consensus_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 0
+        },
+        "agreement/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 0
+        },
+        "agreement/neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 1,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 0
+        },
+        "agreement/palette": {
+          "calibrated": 3,
+          "continuous": 2,
+          "other": 0,
+          "passing": 150,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 2
+        },
+        "agreement/rotate": {
+          "calibrated": 3,
+          "continuous": 2,
+          "other": 0,
+          "passing": 194,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 2
+        },
+        "agreement/shared": {
+          "calibrated": 2,
+          "continuous": 2,
+          "other": 0,
+          "passing": 197,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 2
+        },
+        "agreement/shared_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 11,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 0
+        },
+        "agreement_rescue/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 0
+        },
+        "agreement_rescue/palette": {
+          "calibrated": 3,
+          "continuous": 2,
+          "other": 0,
+          "passing": 150,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 2
+        },
+        "balanced/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 6,
+          "unfilled": 2,
+          "visible": 0
+        },
+        "balanced/neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 6,
+          "unfilled": 2,
+          "visible": 0
+        },
+        "balanced/palette": {
+          "calibrated": 2,
+          "continuous": 2,
+          "other": 0,
+          "passing": 146,
+          "requests": 6,
+          "unfilled": 2,
+          "visible": 2
+        },
+        "balanced/rotate": {
+          "calibrated": 2,
+          "continuous": 2,
+          "other": 0,
+          "passing": 147,
+          "requests": 6,
+          "unfilled": 2,
+          "visible": 2
+        },
+        "balanced_rescue/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 0
+        },
+        "balanced_rescue/palette": {
+          "calibrated": 2,
+          "continuous": 2,
+          "other": 0,
+          "passing": 156,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 2
+        },
+        "clean/exact": {
+          "calibrated": 6,
+          "continuous": 6,
+          "other": 0,
+          "passing": 384,
+          "requests": 6,
+          "unfilled": 0,
+          "visible": 6
+        },
+        "fixed/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 1,
+          "requests": 6,
+          "unfilled": 2,
+          "visible": 0
+        },
+        "fixed/palette": {
+          "calibrated": 2,
+          "continuous": 2,
+          "other": 0,
+          "passing": 149,
+          "requests": 6,
+          "unfilled": 2,
+          "visible": 2
+        },
+        "flex/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 0
+        },
+        "flex/palette": {
+          "calibrated": 3,
+          "continuous": 2,
+          "other": 0,
+          "passing": 150,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 2
+        },
+        "middle/consensus": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 0
+        },
+        "middle/consensus_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 0
+        },
+        "middle/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 1,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 0
+        },
+        "middle/palette": {
+          "calibrated": 2,
+          "continuous": 2,
+          "other": 0,
+          "passing": 156,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 2
+        },
+        "middle/shared": {
+          "calibrated": 2,
+          "continuous": 2,
+          "other": 0,
+          "passing": 238,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 2
+        },
+        "middle/shared_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 11,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 0
+        },
+        "minimum/consensus": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 0
+        },
+        "minimum/consensus_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 0
+        },
+        "minimum/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 0
+        },
+        "minimum/palette": {
+          "calibrated": 2,
+          "continuous": 2,
+          "other": 0,
+          "passing": 156,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 2
+        },
+        "minimum/shared": {
+          "calibrated": 3,
+          "continuous": 2,
+          "other": 0,
+          "passing": 237,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 2
+        },
+        "minimum/shared_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 7,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 0
+        },
+        "prefix/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 2,
+          "requests": 6,
+          "unfilled": 2,
+          "visible": 0
+        },
+        "prefix/palette": {
+          "calibrated": 2,
+          "continuous": 2,
+          "other": 0,
+          "passing": 141,
+          "requests": 6,
+          "unfilled": 2,
+          "visible": 2
+        },
+        "retry/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 6,
+          "unfilled": 2,
+          "visible": 0
+        },
+        "retry/palette": {
+          "calibrated": 2,
+          "continuous": 2,
+          "other": 0,
+          "passing": 146,
+          "requests": 6,
+          "unfilled": 2,
+          "visible": 2
+        },
+        "scores/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 0
+        },
+        "scores/palette": {
+          "calibrated": 3,
+          "continuous": 2,
+          "other": 0,
+          "passing": 151,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 2
+        },
+        "sham/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 1,
+          "requests": 6,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "sham/palette": {
+          "calibrated": 2,
+          "continuous": 2,
+          "other": 0,
+          "passing": 134,
+          "requests": 6,
+          "unfilled": 3,
+          "visible": 2
+        },
+        "suffix/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 1,
+          "requests": 6,
+          "unfilled": 2,
+          "visible": 0
+        },
+        "suffix/palette": {
+          "calibrated": 2,
+          "continuous": 2,
+          "other": 0,
+          "passing": 151,
+          "requests": 6,
+          "unfilled": 2,
+          "visible": 2
+        },
+        "trim/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 0
+        },
+        "trim/palette": {
+          "calibrated": 3,
+          "continuous": 2,
+          "other": 0,
+          "passing": 146,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 2
+        },
+        "visual/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 6,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "visual/palette": {
+          "calibrated": 4,
+          "continuous": 3,
+          "other": 0,
+          "passing": 278,
+          "requests": 6,
+          "unfilled": 0,
+          "visible": 3
+        },
+        "visual_agreement/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 6,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "visual_agreement/neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 6,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "visual_agreement/palette": {
+          "calibrated": 4,
+          "continuous": 3,
+          "other": 0,
+          "passing": 288,
+          "requests": 6,
+          "unfilled": 0,
+          "visible": 3
+        },
+        "visual_agreement/rotate": {
+          "calibrated": 5,
+          "continuous": 4,
+          "other": 0,
+          "passing": 341,
+          "requests": 6,
+          "unfilled": 0,
+          "visible": 4
+        },
+        "wide/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 0
+        },
+        "wide/palette": {
+          "calibrated": 2,
+          "continuous": 2,
+          "other": 0,
+          "passing": 149,
+          "requests": 6,
+          "unfilled": 1,
+          "visible": 2
+        }
+      }
+    },
+    "styles": {
+      "cyan": {
+        "direct_agreement_vs_balanced": {
+          "both_complete": 0,
+          "losses": 0,
+          "ties": 2,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        "palette_agreement_vs_balanced": {
+          "both_complete": 0,
+          "losses": 0,
+          "ties": 2,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        "qualified": true,
+        "target_changes": {
+          "agreement": {
+            "both_complete": 1,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0,
+            "wins_minus_losses_if_both_complete": 0
+          },
+          "balanced": {
+            "both_complete": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0,
+            "wins_minus_losses_if_both_complete": 0
+          },
+          "visual_agreement": {
+            "both_complete": 2,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0,
+            "wins_minus_losses_if_both_complete": 0
+          }
+        },
+        "trials": {
+          "ablation/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "ablation/palette": {
+            "calibrated": 1,
+            "continuous": 0,
+            "other": 0,
+            "passing": 4,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "adaptive/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 2,
+            "visible": 0
+          },
+          "adaptive/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 2,
+            "visible": 0
+          },
+          "agreement/consensus": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "agreement/consensus_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "agreement/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "agreement/neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "agreement/palette": {
+            "calibrated": 1,
+            "continuous": 0,
+            "other": 0,
+            "passing": 2,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "agreement/rotate": {
+            "calibrated": 1,
+            "continuous": 0,
+            "other": 0,
+            "passing": 42,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "agreement/shared": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 25,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "agreement/shared_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "agreement_rescue/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "agreement_rescue/palette": {
+            "calibrated": 1,
+            "continuous": 0,
+            "other": 0,
+            "passing": 2,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "balanced/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 2,
+            "visible": 0
+          },
+          "balanced/neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 2,
+            "visible": 0
+          },
+          "balanced/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 2,
+            "visible": 0
+          },
+          "balanced/rotate": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 2,
+            "visible": 0
+          },
+          "balanced_rescue/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "balanced_rescue/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 10,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "clean/exact": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 128,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "fixed/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "fixed/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 16,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "flex/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "flex/palette": {
+            "calibrated": 1,
+            "continuous": 0,
+            "other": 0,
+            "passing": 5,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "middle/consensus": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "middle/consensus_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "middle/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "middle/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 9,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "middle/shared": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 34,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "middle/shared_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "minimum/consensus": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "minimum/consensus_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "minimum/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "minimum/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 9,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "minimum/shared": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 34,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "minimum/shared_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "prefix/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 2,
+            "visible": 0
+          },
+          "prefix/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 2,
+            "visible": 0
+          },
+          "retry/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 2,
+            "visible": 0
+          },
+          "retry/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 2,
+            "visible": 0
+          },
+          "scores/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "scores/palette": {
+            "calibrated": 1,
+            "continuous": 0,
+            "other": 0,
+            "passing": 4,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "sham/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 2,
+            "visible": 0
+          },
+          "sham/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 2,
+            "visible": 0
+          },
+          "suffix/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "suffix/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 16,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "trim/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "trim/palette": {
+            "calibrated": 1,
+            "continuous": 0,
+            "other": 0,
+            "passing": 2,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "visual/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "visual/palette": {
+            "calibrated": 1,
+            "continuous": 0,
+            "other": 0,
+            "passing": 63,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "visual_agreement/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "visual_agreement/neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "visual_agreement/palette": {
+            "calibrated": 1,
+            "continuous": 0,
+            "other": 0,
+            "passing": 70,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "visual_agreement/rotate": {
+            "calibrated": 2,
+            "continuous": 1,
+            "other": 0,
+            "passing": 110,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 1
+          },
+          "wide/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "wide/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 1,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          }
+        }
+      },
+      "sepia": {
+        "direct_agreement_vs_balanced": {
+          "both_complete": 2,
+          "losses": 0,
+          "ties": 2,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        "palette_agreement_vs_balanced": {
+          "both_complete": 2,
+          "losses": 0,
+          "ties": 2,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        "qualified": true,
+        "target_changes": {
+          "agreement": {
+            "both_complete": 2,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0,
+            "wins_minus_losses_if_both_complete": 0
+          },
+          "balanced": {
+            "both_complete": 2,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0,
+            "wins_minus_losses_if_both_complete": 0
+          },
+          "visual_agreement": {
+            "both_complete": 2,
+            "losses": 0,
+            "ties": 1,
+            "wins": 1,
+            "wins_minus_losses_if_both_complete": 1
+          }
+        },
+        "trials": {
+          "ablation/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "ablation/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 23,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "adaptive/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "adaptive/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 10,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "agreement/consensus": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement/consensus_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement/neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 1,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 23,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement/rotate": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 28,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement/shared": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 47,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement/shared_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 4,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement_rescue/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement_rescue/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 23,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "balanced/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "balanced/neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "balanced/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 21,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "balanced/rotate": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 23,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "balanced_rescue/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "balanced_rescue/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 21,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "clean/exact": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 128,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "fixed/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "fixed/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 9,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "flex/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "flex/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 23,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "middle/consensus": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "middle/consensus_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "middle/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "middle/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 26,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "middle/shared": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 80,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "middle/shared_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 2,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "minimum/consensus": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "minimum/consensus_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "minimum/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "minimum/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 25,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "minimum/shared": {
+            "calibrated": 1,
+            "continuous": 0,
+            "other": 0,
+            "passing": 79,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "minimum/shared_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 2,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "prefix/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "prefix/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 17,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "retry/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "retry/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 21,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "scores/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "scores/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 23,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "sham/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "sham/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 10,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "suffix/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "suffix/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 10,
+            "requests": 2,
+            "unfilled": 1,
+            "visible": 0
+          },
+          "trim/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "trim/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 22,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "visual/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "visual/palette": {
+            "calibrated": 1,
+            "continuous": 1,
+            "other": 0,
+            "passing": 91,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 1
+          },
+          "visual_agreement/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "visual_agreement/neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "visual_agreement/palette": {
+            "calibrated": 1,
+            "continuous": 1,
+            "other": 0,
+            "passing": 94,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 1
+          },
+          "visual_agreement/rotate": {
+            "calibrated": 1,
+            "continuous": 1,
+            "other": 0,
+            "passing": 106,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 1
+          },
+          "wide/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "wide/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 24,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          }
+        }
+      },
+      "silver": {
+        "direct_agreement_vs_balanced": {
+          "both_complete": 2,
+          "losses": 0,
+          "ties": 2,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        "palette_agreement_vs_balanced": {
+          "both_complete": 2,
+          "losses": 0,
+          "ties": 2,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        "qualified": true,
+        "target_changes": {
+          "agreement": {
+            "both_complete": 2,
+            "losses": 0,
+            "ties": 0,
+            "wins": 2,
+            "wins_minus_losses_if_both_complete": 2
+          },
+          "balanced": {
+            "both_complete": 2,
+            "losses": 0,
+            "ties": 0,
+            "wins": 2,
+            "wins_minus_losses_if_both_complete": 2
+          },
+          "visual_agreement": {
+            "both_complete": 2,
+            "losses": 0,
+            "ties": 0,
+            "wins": 2,
+            "wins_minus_losses_if_both_complete": 2
+          }
+        },
+        "trials": {
+          "ablation/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "ablation/palette": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 124,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "adaptive/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 2,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "adaptive/palette": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 124,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "agreement/consensus": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement/consensus_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement/neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement/palette": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 125,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "agreement/rotate": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 124,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "agreement/shared": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 125,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "agreement/shared_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 7,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement_rescue/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement_rescue/palette": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 125,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "balanced/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "balanced/neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "balanced/palette": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 125,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "balanced/rotate": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 124,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "balanced_rescue/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "balanced_rescue/palette": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 125,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "clean/exact": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 128,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "fixed/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 1,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "fixed/palette": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 124,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "flex/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "flex/palette": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 122,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "middle/consensus": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "middle/consensus_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "middle/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 1,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "middle/palette": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 121,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "middle/shared": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 124,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "middle/shared_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 9,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "minimum/consensus": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "minimum/consensus_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "minimum/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "minimum/palette": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 122,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "minimum/shared": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 124,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "minimum/shared_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 5,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "prefix/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 2,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "prefix/palette": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 124,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "retry/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "retry/palette": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 125,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "scores/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "scores/palette": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 124,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "sham/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 1,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "sham/palette": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 124,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "suffix/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 1,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "suffix/palette": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 125,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "trim/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "trim/palette": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 122,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "visual/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "visual/palette": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 124,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "visual_agreement/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "visual_agreement/neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "visual_agreement/palette": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 124,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "visual_agreement/rotate": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 125,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "wide/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "wide/palette": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 124,
+            "requests": 2,
+            "unfilled": 0,
+            "visible": 2
+          }
+        }
+      }
+    }
+  },
+  "pilot": true,
+  "stock": {
+    "all": {
+      "direct_agreement_vs_balanced": {
+        "both_complete": 12,
+        "losses": 0,
+        "ties": 18,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      },
+      "palette_agreement_vs_balanced": {
+        "both_complete": 12,
+        "losses": 2,
+        "ties": 14,
+        "wins": 2,
+        "wins_minus_losses_if_both_complete": 0
+      },
+      "target_changes": {
+        "agreement": {
+          "both_complete": 15,
+          "losses": 0,
+          "ties": 14,
+          "wins": 4,
+          "wins_minus_losses_if_both_complete": 4
+        },
+        "balanced": {
+          "both_complete": 12,
+          "losses": 0,
+          "ties": 14,
+          "wins": 4,
+          "wins_minus_losses_if_both_complete": 4
+        },
+        "visual_agreement": {
+          "both_complete": 18,
+          "losses": 0,
+          "ties": 13,
+          "wins": 5,
+          "wins_minus_losses_if_both_complete": 5
+        }
+      },
+      "trials": {
+        "ablation/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "ablation/palette": {
+          "calibrated": 4,
+          "continuous": 4,
+          "other": 0,
+          "passing": 358,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 4
+        },
+        "adaptive/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 5,
+          "requests": 18,
+          "unfilled": 9,
+          "visible": 0
+        },
+        "adaptive/palette": {
+          "calibrated": 6,
+          "continuous": 5,
+          "other": 0,
+          "passing": 383,
+          "requests": 18,
+          "unfilled": 9,
+          "visible": 5
+        },
+        "agreement/consensus": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 1,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "agreement/consensus_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "agreement/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "agreement/neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 1,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "agreement/palette": {
+          "calibrated": 5,
+          "continuous": 5,
+          "other": 0,
+          "passing": 408,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 4
+        },
+        "agreement/rotate": {
+          "calibrated": 7,
+          "continuous": 5,
+          "other": 0,
+          "passing": 482,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 5
+        },
+        "agreement/shared": {
+          "calibrated": 6,
+          "continuous": 4,
+          "other": 0,
+          "passing": 483,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 4
+        },
+        "agreement/shared_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 23,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "agreement_rescue/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "agreement_rescue/palette": {
+          "calibrated": 5,
+          "continuous": 5,
+          "other": 0,
+          "passing": 408,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 4
+        },
+        "balanced/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 1,
+          "requests": 18,
+          "unfilled": 6,
+          "visible": 0
+        },
+        "balanced/neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 18,
+          "unfilled": 6,
+          "visible": 0
+        },
+        "balanced/palette": {
+          "calibrated": 4,
+          "continuous": 4,
+          "other": 0,
+          "passing": 374,
+          "requests": 18,
+          "unfilled": 6,
+          "visible": 4
+        },
+        "balanced/rotate": {
+          "calibrated": 4,
+          "continuous": 4,
+          "other": 0,
+          "passing": 382,
+          "requests": 18,
+          "unfilled": 6,
+          "visible": 4
+        },
+        "balanced_rescue/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 1,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "balanced_rescue/palette": {
+          "calibrated": 6,
+          "continuous": 4,
+          "other": 0,
+          "passing": 377,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 4
+        },
+        "clean/exact": {
+          "calibrated": 18,
+          "continuous": 18,
+          "other": 0,
+          "passing": 1100,
+          "requests": 18,
+          "unfilled": 0,
+          "visible": 17
+        },
+        "fixed/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 2,
+          "requests": 18,
+          "unfilled": 6,
+          "visible": 0
+        },
+        "fixed/palette": {
+          "calibrated": 4,
+          "continuous": 3,
+          "other": 0,
+          "passing": 315,
+          "requests": 18,
+          "unfilled": 6,
+          "visible": 3
+        },
+        "flex/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "flex/palette": {
+          "calibrated": 4,
+          "continuous": 2,
+          "other": 0,
+          "passing": 325,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 2
+        },
+        "middle/consensus": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "middle/consensus_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "middle/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 2,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "middle/palette": {
+          "calibrated": 1,
+          "continuous": 1,
+          "other": 0,
+          "passing": 310,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "middle/shared": {
+          "calibrated": 6,
+          "continuous": 5,
+          "other": 0,
+          "passing": 593,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 5
+        },
+        "middle/shared_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 7,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "minimum/consensus": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "minimum/consensus_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "minimum/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "minimum/palette": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 306,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "minimum/shared": {
+          "calibrated": 10,
+          "continuous": 7,
+          "other": 0,
+          "passing": 657,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 7
+        },
+        "minimum/shared_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 13,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "prefix/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 1,
+          "requests": 18,
+          "unfilled": 6,
+          "visible": 0
+        },
+        "prefix/palette": {
+          "calibrated": 5,
+          "continuous": 5,
+          "other": 0,
+          "passing": 363,
+          "requests": 18,
+          "unfilled": 6,
+          "visible": 5
+        },
+        "retry/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 18,
+          "unfilled": 6,
+          "visible": 0
+        },
+        "retry/palette": {
+          "calibrated": 3,
+          "continuous": 4,
+          "other": 0,
+          "passing": 358,
+          "requests": 18,
+          "unfilled": 6,
+          "visible": 4
+        },
+        "scores/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "scores/palette": {
+          "calibrated": 5,
+          "continuous": 5,
+          "other": 0,
+          "passing": 396,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 5
+        },
+        "sham/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 2,
+          "requests": 18,
+          "unfilled": 9,
+          "visible": 0
+        },
+        "sham/palette": {
+          "calibrated": 6,
+          "continuous": 5,
+          "other": 0,
+          "passing": 380,
+          "requests": 18,
+          "unfilled": 9,
+          "visible": 5
+        },
+        "suffix/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 2,
+          "requests": 18,
+          "unfilled": 6,
+          "visible": 0
+        },
+        "suffix/palette": {
+          "calibrated": 4,
+          "continuous": 4,
+          "other": 0,
+          "passing": 367,
+          "requests": 18,
+          "unfilled": 6,
+          "visible": 4
+        },
+        "trim/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "trim/palette": {
+          "calibrated": 4,
+          "continuous": 4,
+          "other": 0,
+          "passing": 387,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 4
+        },
+        "visual/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 18,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "visual/palette": {
+          "calibrated": 7,
+          "continuous": 5,
+          "other": 0,
+          "passing": 504,
+          "requests": 18,
+          "unfilled": 0,
+          "visible": 4
+        },
+        "visual_agreement/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 18,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "visual_agreement/neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 2,
+          "requests": 18,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "visual_agreement/palette": {
+          "calibrated": 7,
+          "continuous": 6,
+          "other": 0,
+          "passing": 591,
+          "requests": 18,
+          "unfilled": 0,
+          "visible": 5
+        },
+        "visual_agreement/rotate": {
+          "calibrated": 11,
+          "continuous": 9,
+          "other": 0,
+          "passing": 893,
+          "requests": 18,
+          "unfilled": 0,
+          "visible": 9
+        },
+        "wide/direct": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "wide/palette": {
+          "calibrated": 4,
+          "continuous": 3,
+          "other": 0,
+          "passing": 308,
+          "requests": 18,
+          "unfilled": 3,
+          "visible": 3
+        }
+      }
+    },
+    "styles": {
+      "cyan": {
+        "direct_agreement_vs_balanced": {
+          "both_complete": 0,
+          "losses": 0,
+          "ties": 6,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        "palette_agreement_vs_balanced": {
+          "both_complete": 0,
+          "losses": 0,
+          "ties": 6,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        "qualified": true,
+        "target_changes": {
+          "agreement": {
+            "both_complete": 3,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0,
+            "wins_minus_losses_if_both_complete": 0
+          },
+          "balanced": {
+            "both_complete": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0,
+            "wins_minus_losses_if_both_complete": 0
+          },
+          "visual_agreement": {
+            "both_complete": 6,
+            "losses": 0,
+            "ties": 4,
+            "wins": 2,
+            "wins_minus_losses_if_both_complete": 2
+          }
+        },
+        "trials": {
+          "ablation/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "ablation/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "adaptive/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 6,
+            "visible": 0
+          },
+          "adaptive/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 6,
+            "visible": 0
+          },
+          "agreement/consensus": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "agreement/consensus_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "agreement/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "agreement/neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "agreement/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 1,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "agreement/rotate": {
+            "calibrated": 2,
+            "continuous": 0,
+            "other": 0,
+            "passing": 61,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "agreement/shared": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 60,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "agreement/shared_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "agreement_rescue/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "agreement_rescue/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 1,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "balanced/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 6,
+            "visible": 0
+          },
+          "balanced/neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 6,
+            "visible": 0
+          },
+          "balanced/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 6,
+            "visible": 0
+          },
+          "balanced/rotate": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 6,
+            "visible": 0
+          },
+          "balanced_rescue/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "balanced_rescue/palette": {
+            "calibrated": 2,
+            "continuous": 0,
+            "other": 0,
+            "passing": 3,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "clean/exact": {
+            "calibrated": 6,
+            "continuous": 6,
+            "other": 0,
+            "passing": 372,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 6
+          },
+          "fixed/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "fixed/palette": {
+            "calibrated": 1,
+            "continuous": 0,
+            "other": 0,
+            "passing": 11,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "flex/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "flex/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 1,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "middle/consensus": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "middle/consensus_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "middle/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "middle/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 3,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "middle/shared": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 93,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "middle/shared_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "minimum/consensus": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "minimum/consensus_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "minimum/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "minimum/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 3,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "minimum/shared": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 93,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "minimum/shared_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "prefix/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 6,
+            "visible": 0
+          },
+          "prefix/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 6,
+            "visible": 0
+          },
+          "retry/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 6,
+            "visible": 0
+          },
+          "retry/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 6,
+            "visible": 0
+          },
+          "scores/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "scores/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "sham/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 6,
+            "visible": 0
+          },
+          "sham/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 6,
+            "visible": 0
+          },
+          "suffix/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "suffix/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 14,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "trim/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "trim/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 1,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "visual/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "visual/palette": {
+            "calibrated": 3,
+            "continuous": 0,
+            "other": 0,
+            "passing": 139,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "visual_agreement/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "visual_agreement/neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "visual_agreement/palette": {
+            "calibrated": 2,
+            "continuous": 2,
+            "other": 0,
+            "passing": 253,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "visual_agreement/rotate": {
+            "calibrated": 6,
+            "continuous": 4,
+            "other": 0,
+            "passing": 329,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 4
+          },
+          "wide/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "wide/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          }
+        }
+      },
+      "sepia": {
+        "direct_agreement_vs_balanced": {
+          "both_complete": 6,
+          "losses": 0,
+          "ties": 6,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        "palette_agreement_vs_balanced": {
+          "both_complete": 6,
+          "losses": 0,
+          "ties": 6,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        "qualified": true,
+        "target_changes": {
+          "agreement": {
+            "both_complete": 6,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0,
+            "wins_minus_losses_if_both_complete": 0
+          },
+          "balanced": {
+            "both_complete": 6,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0,
+            "wins_minus_losses_if_both_complete": 0
+          },
+          "visual_agreement": {
+            "both_complete": 6,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0,
+            "wins_minus_losses_if_both_complete": 0
+          }
+        },
+        "trials": {
+          "ablation/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "ablation/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 59,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "adaptive/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "adaptive/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 27,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "agreement/consensus": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement/consensus_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement/neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 1,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 70,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement/rotate": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 75,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement/shared": {
+            "calibrated": 1,
+            "continuous": 0,
+            "other": 0,
+            "passing": 100,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement/shared_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 11,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement_rescue/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement_rescue/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 70,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "balanced/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "balanced/neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "balanced/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 67,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "balanced/rotate": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 67,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "balanced_rescue/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "balanced_rescue/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 67,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "clean/exact": {
+            "calibrated": 6,
+            "continuous": 6,
+            "other": 0,
+            "passing": 376,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 6
+          },
+          "fixed/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "fixed/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 26,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "flex/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "flex/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 58,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "middle/consensus": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "middle/consensus_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "middle/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "middle/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 82,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "middle/shared": {
+            "calibrated": 2,
+            "continuous": 1,
+            "other": 0,
+            "passing": 179,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 1
+          },
+          "middle/shared_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 3,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "minimum/consensus": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "minimum/consensus_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "minimum/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "minimum/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 76,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "minimum/shared": {
+            "calibrated": 4,
+            "continuous": 1,
+            "other": 0,
+            "passing": 193,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 1
+          },
+          "minimum/shared_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 4,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "prefix/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "prefix/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 49,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "retry/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "retry/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 63,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "scores/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "scores/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 57,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "sham/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "sham/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 27,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "suffix/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "suffix/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 37,
+            "requests": 6,
+            "unfilled": 3,
+            "visible": 0
+          },
+          "trim/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "trim/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 67,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "visual/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "visual/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 45,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "visual_agreement/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "visual_agreement/neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 2,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "visual_agreement/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 30,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "visual_agreement/rotate": {
+            "calibrated": 1,
+            "continuous": 1,
+            "other": 0,
+            "passing": 247,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 1
+          },
+          "wide/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "wide/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 74,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          }
+        }
+      },
+      "silver": {
+        "direct_agreement_vs_balanced": {
+          "both_complete": 6,
+          "losses": 0,
+          "ties": 6,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        "palette_agreement_vs_balanced": {
+          "both_complete": 6,
+          "losses": 2,
+          "ties": 2,
+          "wins": 2,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        "qualified": false,
+        "target_changes": {
+          "agreement": {
+            "both_complete": 6,
+            "losses": 0,
+            "ties": 2,
+            "wins": 4,
+            "wins_minus_losses_if_both_complete": 4
+          },
+          "balanced": {
+            "both_complete": 6,
+            "losses": 0,
+            "ties": 2,
+            "wins": 4,
+            "wins_minus_losses_if_both_complete": 4
+          },
+          "visual_agreement": {
+            "both_complete": 6,
+            "losses": 0,
+            "ties": 3,
+            "wins": 3,
+            "wins_minus_losses_if_both_complete": 3
+          }
+        },
+        "trials": {
+          "ablation/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "ablation/palette": {
+            "calibrated": 4,
+            "continuous": 4,
+            "other": 0,
+            "passing": 299,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 4
+          },
+          "adaptive/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 5,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "adaptive/palette": {
+            "calibrated": 6,
+            "continuous": 5,
+            "other": 0,
+            "passing": 356,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 5
+          },
+          "agreement/consensus": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 1,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement/consensus_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement/neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement/palette": {
+            "calibrated": 5,
+            "continuous": 5,
+            "other": 0,
+            "passing": 337,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 4
+          },
+          "agreement/rotate": {
+            "calibrated": 5,
+            "continuous": 5,
+            "other": 0,
+            "passing": 346,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 5
+          },
+          "agreement/shared": {
+            "calibrated": 5,
+            "continuous": 4,
+            "other": 0,
+            "passing": 323,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 4
+          },
+          "agreement/shared_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 12,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement_rescue/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "agreement_rescue/palette": {
+            "calibrated": 5,
+            "continuous": 5,
+            "other": 0,
+            "passing": 337,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 4
+          },
+          "balanced/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 1,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "balanced/neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "balanced/palette": {
+            "calibrated": 4,
+            "continuous": 4,
+            "other": 0,
+            "passing": 307,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 4
+          },
+          "balanced/rotate": {
+            "calibrated": 4,
+            "continuous": 4,
+            "other": 0,
+            "passing": 315,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 4
+          },
+          "balanced_rescue/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 1,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "balanced_rescue/palette": {
+            "calibrated": 4,
+            "continuous": 4,
+            "other": 0,
+            "passing": 307,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 4
+          },
+          "clean/exact": {
+            "calibrated": 6,
+            "continuous": 6,
+            "other": 0,
+            "passing": 352,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 5
+          },
+          "fixed/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 2,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "fixed/palette": {
+            "calibrated": 3,
+            "continuous": 3,
+            "other": 0,
+            "passing": 278,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 3
+          },
+          "flex/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "flex/palette": {
+            "calibrated": 4,
+            "continuous": 2,
+            "other": 0,
+            "passing": 266,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 2
+          },
+          "middle/consensus": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "middle/consensus_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "middle/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 2,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "middle/palette": {
+            "calibrated": 1,
+            "continuous": 1,
+            "other": 0,
+            "passing": 225,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "middle/shared": {
+            "calibrated": 4,
+            "continuous": 4,
+            "other": 0,
+            "passing": 321,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 4
+          },
+          "middle/shared_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 4,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "minimum/consensus": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "minimum/consensus_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "minimum/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "minimum/palette": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 227,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "minimum/shared": {
+            "calibrated": 6,
+            "continuous": 6,
+            "other": 0,
+            "passing": 371,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 6
+          },
+          "minimum/shared_neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 9,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "prefix/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 1,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "prefix/palette": {
+            "calibrated": 5,
+            "continuous": 5,
+            "other": 0,
+            "passing": 314,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 5
+          },
+          "retry/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "retry/palette": {
+            "calibrated": 3,
+            "continuous": 4,
+            "other": 0,
+            "passing": 295,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 4
+          },
+          "scores/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "scores/palette": {
+            "calibrated": 5,
+            "continuous": 5,
+            "other": 0,
+            "passing": 339,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 5
+          },
+          "sham/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 2,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "sham/palette": {
+            "calibrated": 6,
+            "continuous": 5,
+            "other": 0,
+            "passing": 353,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 5
+          },
+          "suffix/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 2,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "suffix/palette": {
+            "calibrated": 4,
+            "continuous": 4,
+            "other": 0,
+            "passing": 316,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 4
+          },
+          "trim/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "trim/palette": {
+            "calibrated": 4,
+            "continuous": 4,
+            "other": 0,
+            "passing": 319,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 4
+          },
+          "visual/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "visual/palette": {
+            "calibrated": 4,
+            "continuous": 5,
+            "other": 0,
+            "passing": 320,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 4
+          },
+          "visual_agreement/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "visual_agreement/neutral": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "visual_agreement/palette": {
+            "calibrated": 5,
+            "continuous": 4,
+            "other": 0,
+            "passing": 308,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 3
+          },
+          "visual_agreement/rotate": {
+            "calibrated": 4,
+            "continuous": 4,
+            "other": 0,
+            "passing": 317,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 4
+          },
+          "wide/direct": {
+            "calibrated": 0,
+            "continuous": 0,
+            "other": 0,
+            "passing": 0,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 0
+          },
+          "wide/palette": {
+            "calibrated": 4,
+            "continuous": 3,
+            "other": 0,
+            "passing": 234,
+            "requests": 6,
+            "unfilled": 0,
+            "visible": 3
+          }
+        }
+      }
+    }
+  }
+}
