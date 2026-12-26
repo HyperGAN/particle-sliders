@@ -245,3 +245,12 @@ retained teachers in their slots and insert the new ones in rank order.
 Report mean substitutions and extra image grades, including valid options
 that did not enter the final cache. As elsewhere, this is a test of a
 policy on two specific toy distributions. No additional tuning on Anima.
+
+### Sensitivity to calibration
+
+After seeing the primary replacement results, repeat the same requests
+with the same fits and record the uncalibrated 1.00 result as well as
+calibrated spill. Require all previously saved trial fields to reproduce
+exactly. This adds a diagnostic and cannot change the chosen rule. Show
+the first held-out image in the first replacement trial of each pixel
+effect (510000 and 511000), whether any fit succeeded or failed.
