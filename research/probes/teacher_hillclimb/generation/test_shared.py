@@ -22,6 +22,7 @@ def reports(monkeypatch):
             "arms": {a: {"selected": 16, "useful": 12} for a in decoder.COMMON}
         }
         teachers["renders"][cell + "/minimum"] = 76
+        teachers["renders"][cell + "/middle"] = 86
         teachers["renders"][cell + "/agreement"] = 96
         visual["cells"][cell] = {
             k: {"judged": 8, "useful": 5 if k.endswith("neutral") else 6}
@@ -125,3 +126,24 @@ def test_fast_diagnostic_and_stock_specificity(reports):
             r["visible"] = str(int(int(r["seed"]) % 10 < 2))
     gates = shared.evaluate(Path())["gates"]
     assert not any(plan["passes"] for plan in gates["stock"].values())
+
+
+def test_ten_retry_filters_and_palette_stay_separate(reports):
+    rows, visual, teachers, _ = reports
+    for b, e in votes.CELLS:
+        teachers["renders"][f"{b}/{e}/minimum"] = 64
+        teachers["renders"][f"{b}/{e}/middle"] = 74
+    gates = shared.evaluate(Path())["gates"]
+    assert gates["middle_shared"]["passes"] and gates["cost"]["passes"]
+    assert not gates["middle_consensus"]["passes"]
+    for r in rows:
+        if r["target"] == "consensus" and r["learner"] == "stock":
+            r["visible"] = "1"
+    assert shared.evaluate(Path())["gates"]["middle_consensus"]["passes"]
+    visual["first/cyan"]["middle/consensus"]["useful"] = 1
+    gates = shared.evaluate(Path())["gates"]
+    assert not gates["middle_consensus"]["passes"]
+    assert gates["middle_shared"]["passes"] and gates["cost"]["passes"]
+    teachers["renders"]["second/sepia/middle"] = 63
+    with pytest.raises(ValueError, match="collection cost"):
+        shared.evaluate(Path())

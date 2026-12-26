@@ -10,8 +10,9 @@ import numpy as np
 
 from .. import archive, study
 from ..archive import require
+from ..policy import COUNT
 from ..summarize import paired
-from . import agreement, breadth, retry
+from . import agreement, breadth, menu, retry
 from . import simulate as s
 
 READERS = ("targeted", "coarse")
@@ -50,6 +51,26 @@ def tasks(dev):
         start = (730000 if dev else 740000) + 1000 * i
         for k in range(32 if dev else N):
             yield c, e, start + k
+
+
+def minimum(valid, order):
+    """Pay the 32 first attempts, then stop when 16 distinct scenes qualify."""
+    require(
+        valid.shape == (32, menu.ACTIONS) and order.shape == valid.shape,
+        "expected 32 scenes",
+    )
+    first, second = order[:, :2].T
+    require((first != second).all(), "duplicate action")
+    mask = np.zeros_like(valid)
+    mask[np.arange(32), first] = True
+    passed = valid[np.arange(32), first]
+    count = int(passed.sum())
+    for i in np.flatnonzero(~passed):
+        if count >= COUNT:
+            break
+        mask[i, second[i]] = True
+        count += int(valid[i, second[i]])
+    return mask
 
 
 def buy(table, order, rule, *, random_seed=None):

@@ -15,8 +15,9 @@ from ..policy import COUNT
 from . import color, palette, prints, render, simulate, standards, votes
 
 CONTROLS = ("balanced", "agreement", "visual_agreement")
-COMMON = ("agreement", "minimum")
+COMMON = ("agreement", "minimum", "middle")
 SHARED = ("shared", "shared_neutral")
+ESTIMATES = (*SHARED, "consensus", "consensus_neutral")
 WEIGHT = [f"{channel}_to_{out}" for channel in ("r", "g", "b", "bias") for out in "rgb"]
 HEAD = ["block", "effect", "arm", "target", "learner", "seed", "teachers", "selection"]
 COLUMNS = HEAD + WEIGHT
@@ -75,7 +76,7 @@ def design(groups, shard=None):
                 for kind in ("neutral", "rotate"):
                     yield Case(b, e, arm, kind, pairs)
             if arm in COMMON:
-                for kind in SHARED:
+                for kind in ESTIMATES:
                     yield Case(b, e, arm, kind, pairs)
 
 
@@ -90,7 +91,7 @@ def tensors(cache, case, goal=None):
     require(goal is None, "reference leaked into observed targets")
     positives = (
         negatives
-        if case.target in ("neutral", "shared_neutral")
+        if case.target in ("neutral", "shared_neutral", "consensus_neutral")
         else color.area_fields(cache, [(i, case.effect, k) for i, k in case.choices])
     )
     return x, color.targets(negatives, positives, case.target)

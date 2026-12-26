@@ -11,7 +11,7 @@ import numpy as np
 from .. import archive, policy, study
 from ..archive import require
 from ..summarize import paired
-from . import agreement, breadth, consensus, prints, retry, saving
+from . import agreement, breadth, consensus, retry, saving
 from . import simulate as s
 
 DEV = 32
@@ -97,7 +97,7 @@ def priorities(pairs, order, initial, rank):
 def setup(task, reader, scoring, rank):
     table = saving.view(task, reader)
     order = retry.schedule(32, task.seed)
-    first = prints.minimum(table.valid, order)
+    first = saving.minimum(table.valid, order)
     pairs = saving.observations(task, table, first, scoring)
     return table, saving.buy(table, order, None), priorities(pairs, order, first, rank)
 

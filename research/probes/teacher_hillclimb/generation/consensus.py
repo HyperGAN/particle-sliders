@@ -12,7 +12,7 @@ from .. import archive, pixels, study
 from ..archive import require
 from ..policy import COUNT
 from ..summarize import paired
-from . import agreement, breadth, prints, retry, saving
+from . import agreement, breadth, retry, saving
 from . import simulate as s
 
 K = (0, 0.25, 0.5, 1, 2, 4)
@@ -94,7 +94,7 @@ def targets(gram, coef, rule, *, rotation=None):
 def choices(task, reader, scoring, rank):
     view = saving.view(task, reader)
     order = retry.schedule(32, task.seed)
-    short = prints.minimum(view.valid, order)
+    short = saving.minimum(view.valid, order)
     full = saving.buy(view, order, None)
     require(
         not (short & ~full).any()

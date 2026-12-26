@@ -12,7 +12,18 @@ import numpy as np
 from .. import archive, study
 from ..archive import require
 from ..policy import COUNT
-from . import agreement, breadth, economize, menu, palette, render, rescue, retry
+from . import (
+    agreement,
+    breadth,
+    economize,
+    menu,
+    middle,
+    palette,
+    render,
+    rescue,
+    retry,
+    saving,
+)
 from . import simulate as s
 
 BLOCKS = ("first", "second")
@@ -21,7 +32,7 @@ WIDE = ("wide", "scores", "ablation", "agreement")
 VISUAL = ("visual", "visual_agreement")
 DESCRIPTIONS = (2, 5)
 STANDARD = (*BASE, *WIDE, *VISUAL)
-DISCOUNTED = (*economize.ARMS, "minimum")
+DISCOUNTED = (*economize.ARMS, "minimum", "middle")
 FALLBACKS = {"balanced_rescue": "balanced", "agreement_rescue": "agreement"}
 ARMS = (*STANDARD, *DISCOUNTED, *FALLBACKS)
 HEAD = ("block", "effect", "arm", "slot", "scene", "action")
@@ -173,24 +184,7 @@ def wide_table(rows, block, effect):
     return palette.panel(packed, scenes, effect), set(local)
 
 
-def minimum(valid, order):
-    """Pay the 32 first attempts, then stop when 16 distinct scenes qualify."""
-    require(
-        valid.shape == (32, menu.ACTIONS) and order.shape == valid.shape,
-        "expected 32 scenes",
-    )
-    first, second = order[:, :2].T
-    require((first != second).all(), "duplicate action")
-    mask = np.zeros_like(valid)
-    mask[np.arange(32), first] = True
-    passed = valid[np.arange(32), first]
-    count = int(passed.sum())
-    for i in np.flatnonzero(~passed):
-        if count >= COUNT:
-            break
-        mask[i, second[i]] = True
-        count += int(valid[i, second[i]])
-    return mask
+minimum = saving.minimum
 
 
 def compare(block, effect, rows, book, locked):
@@ -251,7 +245,11 @@ def compare(block, effect, rows, book, locked):
     )
     order = retry.schedule(32, trial)
     small = minimum(full.valid, order)
-    choices["minimum"] = observations(small).pick(full_rank), small
+    initial = observations(small)
+    choices["minimum"] = initial.pick(full_rank), small
+    attempts = middle.priorities(initial, order, small, full_rank)
+    partial = attempts.pay(middle.locked()[0])
+    choices["middle"] = observations(partial).pick(full_rank), partial
     for name, baseline in FALLBACKS.items():
         mask = rescue.purchase(full.valid, order, baseline)
         new = rescue.choose(full, mask, gram, cross(mask), baseline)

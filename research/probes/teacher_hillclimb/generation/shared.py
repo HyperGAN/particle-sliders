@@ -9,13 +9,23 @@ from ..policy import COUNT
 from . import decoder, output_votes, palette, readout, simulate, votes
 
 CASES = (("clean", "exact"),) + tuple(
-    (a, t) for a in decoder.COMMON for t in ("direct", "palette", *decoder.SHARED)
+    (a, t) for a in decoder.COMMON for t in ("direct", "palette", *decoder.ESTIMATES)
 )
 VISUAL = ["identity/zero"] + [
-    "/".join(k) for k in CASES if k[0] != "minimum" or k[1] in decoder.SHARED
+    "/".join(k) for k in CASES if k[0] != "minimum" or k[1] in decoder.ESTIMATES
 ]
 PAIRS = {
     "minimum_vs_agreement": (("minimum", "shared"), ("agreement", "shared")),
+    "middle_vs_agreement": (("middle", "shared"), ("agreement", "shared")),
+    "middle_consensus_vs_agreement": (
+        ("middle", "consensus"),
+        ("agreement", "consensus"),
+    ),
+    **{
+        f"{a}_consensus_vs_{t}": ((a, "consensus"), (a, t))
+        for a in decoder.COMMON
+        for t in ("consensus_neutral", "direct", "shared")
+    },
     "shared_vs_palette": (("agreement", "shared"), ("agreement", "palette")),
     "minimum_palette_vs_direct": (("minimum", "palette"), ("minimum", "direct")),
     **{
@@ -100,9 +110,9 @@ def gates(styles, overall, checks):
                 and raw["visible"]["clean/exact"] == raw["attempts_per_case"]
                 and not raw["other"]["clean/exact"]
             )
-    plans = {}
-    for arm in decoder.COMMON:
-        key, control = f"{arm}/shared", f"{arm}/shared_neutral"
+
+    def signal(arm, target):
+        key, control = f"{arm}/{target}", f"{arm}/{target}_neutral"
         tinted = {}
         for e in ("sepia", "cyan"):
             raw = styles[e]["stock"]["visible"]
@@ -114,25 +124,33 @@ def gates(styles, overall, checks):
                 "visual_beats_neutral": visual[key] > visual[control],
             }
         specific = overall["stock"]["other"][key] == 0
-        plans[arm] = {
+        return {
             "tinted": tinted,
             "no_wrong_style": specific,
             "passes": specific and all(all(v.values()) for v in tinted.values()),
         }
-    cost = {
-        "both_plans_pass": all(p["passes"] for p in plans.values()),
-        "all_clean": all(clean["stock"].values()),
-        "within_budget": overall["mean_renders"]["minimum"] <= 76.8,
-        "no_net_loss": overall["stock"]["paired"]["minimum_vs_agreement"]["delta"] >= 0,
-        "loss_limit": all(
-            s["stock"]["paired"]["minimum_vs_agreement"]["losses"] <= 1
-            for s in styles.values()
-        ),
-    }
+
+    def saving(plans, arm, contrast):
+        conditions = {
+            "both_plans_pass": plans["agreement"]["passes"] and plans[arm]["passes"],
+            "all_clean": all(clean["stock"].values()),
+            "within_budget": overall["mean_renders"][arm] <= 76.8,
+            "no_net_loss": overall["stock"]["paired"][contrast]["delta"] >= 0,
+            "loss_limit": all(
+                s["stock"]["paired"][contrast]["losses"] <= 1 for s in styles.values()
+            ),
+        }
+        return {**conditions, "passes": all(conditions.values())}
+
+    plans = {a: signal(a, "shared") for a in decoder.COMMON}
+    common = {a: signal(a, "consensus") for a in decoder.COMMON}
     return {
         "clean": clean,
         "stock": plans,
-        "cost": {**cost, "passes": all(cost.values())},
+        "cost": saving(plans, "minimum", "minimum_vs_agreement"),
+        "consensus": common,
+        "middle_shared": saving(plans, "middle", "middle_vs_agreement"),
+        "middle_consensus": saving(common, "middle", "middle_consensus_vs_agreement"),
     }
 
 
@@ -181,7 +199,7 @@ def evaluate(source):
     for group in cells.values():
         cost = group["mean_renders"]
         require(
-            cost["agreement"] == 96 and 64 <= cost["minimum"] <= 96,
+            cost["agreement"] == 96 and 64 <= cost["minimum"] <= cost["middle"] <= 96,
             "invalid collection cost",
         )
         require(

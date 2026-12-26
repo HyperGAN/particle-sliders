@@ -5,7 +5,7 @@ import numpy as np
 from .. import pixels
 from ..archive import require
 from ..policy import COUNT
-from . import palette, prints, render
+from . import consensus, palette, prints, render
 
 KNOTS = (0.30, 0.70)
 MIN_RMS = 0.01
@@ -54,6 +54,12 @@ def targets(negatives, positives, variant):
         and np.isfinite(positives).all(),
         "need 16 finite image pairs",
     )
+    if variant in ("consensus", "consensus_neutral"):
+        if variant == "consensus_neutral":
+            positives = np.roll(negatives, 1, axis=0)
+        return consensus.clean(
+            inputs(negatives), positives - negatives, consensus.locked()
+        )
     if variant in ("shared", "shared_neutral"):
         return shared(negatives, positives)
     if variant == "direct":

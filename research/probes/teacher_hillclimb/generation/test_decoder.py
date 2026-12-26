@@ -14,7 +14,7 @@ from .test_votes import fixture
 pytestmark = pytest.mark.research
 
 
-@pytest.mark.parametrize("target", ["neutral", "shared_neutral"])
+@pytest.mark.parametrize("target", ["neutral", "shared_neutral", "consensus_neutral"])
 def test_neutral_control_never_opens_positives(monkeypatch, target):
     rng = np.random.default_rng(503)
     base = rng.normal(0, 0.33, (16, 4096, 3))
@@ -81,7 +81,7 @@ def make_experiment(root, monkeypatch):
             1
             + 2 * len(prints.ARMS)
             + 2 * len(decoder.CONTROLS)
-            + len(decoder.COMMON) * len(decoder.SHARED)
+            + len(decoder.COMMON) * len(decoder.ESTIMATES)
         )
         and len({c.selection for c, _, _, _ in rows if c.arm == "clean"}) == 6
     )
@@ -160,7 +160,24 @@ def test_blind_first_seed_pair_deduplication_and_short_fits(tmp_path, monkeypatc
     monkeypatch.setattr(audit, "display", mock)
     audit.prepare(tmp_path, tmp_path, None)
     selections = audit.groups(tmp_path)
-    assert len(selections) == 84
+    # All tested styles, including the underfilled entries, keep their identities.
+    transforms = ("shared", "shared_neutral", "consensus", "consensus_neutral")
+    raw = ("direct", "palette")
+    expected = {
+        "clean": ("exact",),
+        "identity": ("zero",),
+        "balanced": raw,
+        "visual_agreement": raw,
+        "agreement": (*raw, "neutral", "rotate", *transforms),
+        "minimum": transforms,
+        "middle": (*raw, *transforms),
+    }
+    assert set(selections) == {
+        (b, e, arm, kind)
+        for b, e in votes.CELLS
+        for arm, kinds in expected.items()
+        for kind in kinds
+    }
     assert selections["second", "silver", "balanced", "palette"] == []
     union = {k for cells in selections.values() for k in cells}
     assert len(union) == 8 * 3 * 2

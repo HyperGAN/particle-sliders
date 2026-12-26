@@ -223,3 +223,22 @@ def test_identity_does_not_change_quantization_ties():
     assert base[0, 0, 0] == 130
     np.testing.assert_array_equal(c.codes(c.edit(values, np.zeros((4, 3)))), base)
     assert c.moments(values, base, np.ones_like(values), np.zeros((4, 3))) == (0, 0)
+
+
+def test_common_filter_uses_only_selected_difference_products():
+    from . import consensus
+
+    x = sample()
+    on = x + np.array([-0.06, 0.04, 0.07])
+    actual = c.targets(x, on, "consensus")
+    expected = consensus.clean(c.inputs(x), on - x, consensus.locked())
+    np.testing.assert_array_equal(actual, expected)
+    np.testing.assert_allclose(actual, on - x, rtol=0, atol=2e-6)
+    control = c.targets(x, on, "consensus_neutral")
+    np.testing.assert_array_equal(
+        control, c.targets(x, np.zeros_like(x), "consensus_neutral")
+    )
+    np.testing.assert_allclose(
+        control, c.targets(x, np.roll(x, 1, axis=0), "consensus")
+    )
+    assert not np.allclose(control, actual)

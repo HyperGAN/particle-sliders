@@ -97,6 +97,8 @@ def test_private_render_free_replay_and_priority(tmp_path):
     }
     cases = prints.compare(b, e, data, book, locked)
     assert tuple(cases) == prints.ARMS
+    assert cases["middle"][1].sum() == 42
+    assert not (cases["minimum"][1] & ~cases["middle"][1]).any()
     for name, (ids, mask) in cases.items():
         assert len(ids) == 16 and len(set(ids // 6)) == 16
         assert mask.ravel()[ids].all()
