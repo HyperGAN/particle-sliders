@@ -70,3 +70,35 @@ def test_cost_alone_cannot_pass():
     assert not saving.compare(cost, raw)["gate"]
     raw[:, :3] = -1
     assert not saving.compare(cost, raw)["gate"]
+
+
+def test_published_savings_screen():
+    import csv
+
+    from ..archive import read
+
+    with (s.DATA / "saving-test.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    assert saving.summarize(rows) == read(s.DATA / "saving-test.json")
+    with pytest.raises(ValueError):
+        saving.summarize(rows[:-1])
+    plan = saving.locked()
+    policies = list(zip(saving.ARMS, (None, saving.Rule(), plan, plan), strict=True))
+    for idx in range(0, len(rows), saving.N * 8):
+        first = rows[idx]
+        task = s.draw(first["effect"], first["condition"], int(first["seed"]), n=48)
+        for j, reader in enumerate(saving.READERS):
+            actual = list(
+                saving.measures(
+                    task,
+                    reader,
+                    policies,
+                    study.locked()[1],
+                    agreement.ranks()[1],
+                    dev=False,
+                )
+            )
+            assert [list(map(str, item)) for item in actual] == [
+                [r[k] for k in saving.COLUMNS[4:]]
+                for r in rows[idx + 4 * j : idx + 4 * j + 4]
+            ]
