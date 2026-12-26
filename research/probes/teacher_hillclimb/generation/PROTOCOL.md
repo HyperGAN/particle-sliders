@@ -1401,3 +1401,54 @@ a benefit beyond pooling if its paired lower bound is positive.
 Coarse results are a separate sensitivity check. The fresh draws
 check transfer across proposals and fits of these two operators.
 They cannot establish transfer to new effects or image models.
+
+## Can a few retries close the gap?
+
+On the cheap test the median at median magnitude improved the minimum
+plan substantially but fell behind ordinary full-cost agreement.
+At 96 renders the same construction with coarse review gave 1,243
+successes, up from 1,126. Keep the locked constructor unchanged. The
+new 160 game draws have not begun. Add a separate full-cost arm and a
+search for a middle price before running them. Keep the original
+low-cost question and its gates.
+
+- Always buy the minimum plan first. It makes 32 first attempts,
+  then any retries needed to find 16 eligible scenes. On that paid
+  pool, count eligible scenes, clear eligible scenes (review at least
+  one on the scale of [evidence](../policy.py)), and clear eligible
+  scenes with direction distance ≤0.35. A short pool that cannot fill
+  stays short.
+- Choose **total** second attempts from a base of 6, 8, 10 or 12.
+  Try that base alone or add one of the following deficits, which
+  may be negative. Use 22 minus eligible, 14 minus clear eligible,
+  or 12 minus clear consistent. Bound the resulting count between
+  the second attempts already spent and 32. Do not use the outcomes
+  of any future attempt to set its price.
+- Among scenes still having only one attempt, prioritize the weakest
+  valid first grades by the existing agreement score without the
+  framing bonus. Place invalid scenes first, last, or between the
+  two halves of the valid ladder. Within invalids break ties by the
+  original order. Pick all retries at once. Recompute the ordinary
+  agreement rank on the final paid set. As a control, spend the
+  same number of attempts from the same minimum pool, assigning the
+  optional ones in random order.
+- Use 32 fresh development requests per cell from 830000 + 1000i,
+  testing all 48 schedules with both readers. Among plans spending
+  at most 76.8 per request on average under **each** reader, maximize
+  the sum of raw successes, breaking ties by passing scenes, fewer
+  renders and listed order. Among eligible constant budgets also
+  lock the best one separately. On 256 new requests per cell from
+  840000 + 1000i compare the winner, fixed cap, randomly placed
+  retries, minimum and full cost with common targets. Include the
+  original full cost and the chosen middle price with raw targets.
+- On the same 160 fresh game draws and 80 coarse readings as in the
+  preceding section, add only the new middle price and full-cost
+  common targets. Compare the middle price to ordinary full
+  agreement at 1×. Apply the same cost and qualification gates.
+  Compare to full agreement with common targets separately. Also
+  report full-price common targets versus full-price raw targets,
+  as a test of construction alone. No new statistical units.
+  Report paired change, losses and worst cell separately for each
+  reading. Do not attribute gains to retry placement without a
+  positive lower bound versus matched random placement in the fast
+  test. The related comparisons are exploratory.
