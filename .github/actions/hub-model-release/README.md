@@ -12,7 +12,7 @@ and `github-hosted` runner, and grant `repo.content.write` to the one model.
    staging workflow only for artifacts already cleared for public distribution.
    Add new versioned paths for historical checkpoints, samples, and reports.
 3. From a checkout of the action at the exact commit pinned in the model's
-   workflow, install `huggingface_hub==1.19.0` and generate the manifest. Run
+   workflow, install `huggingface_hub==2.8.0` and generate the manifest. Run
    this command in the model's GitHub checkout and pass the actual repo and SHA.
 
    ```sh
