@@ -1,0 +1,133 @@
+"""End-to-end replay with planted color changes and missing selections."""
+
+import csv
+import json
+from dataclasses import replace
+
+import numpy as np
+import pytest
+
+from .. import study
+from . import color, decoder, palette, prints, readout, render, standards, votes
+from .test_votes import fixture
+
+pytestmark = pytest.mark.research
+
+
+def test_neutral_control_never_opens_positives(monkeypatch):
+    rng = np.random.default_rng(503)
+    base = rng.normal(0, 0.33, (16, 4096, 3))
+
+    def neutral(cache, jobs):
+        assert len(jobs) == 16 and all(e == "off" for _, e, _ in jobs)
+        return base
+
+    monkeypatch.setattr(color, "area_fields", neutral)
+    case = decoder.Case(
+        "first", "silver", "agreement", "neutral", tuple((i, 1) for i in range(16, 32))
+    )
+    x, y = decoder.tensors(None, case)
+    np.testing.assert_array_equal(x[..., :3], base)
+    np.testing.assert_array_equal(
+        y, color.targets(base, np.zeros_like(base), "neutral")
+    )
+    with pytest.raises(ValueError, match="leaked"):
+        decoder.tensors(None, case, np.zeros((4, 3)))
+    with pytest.raises(ValueError, match="underfilled"):
+        decoder.tensors(None, replace(case, choices=case.choices[:-1]))
+
+
+def make_experiment(root, monkeypatch):
+    styles = palette.PRINTS
+    goals = {
+        e: color.curve([k, k])
+        for e, k in zip(
+            styles, ([0, 0, 0], [0.2, 0, -0.2], [-0.2, 0, 0.2]), strict=True
+        )
+    }
+    monkeypatch.setattr(standards, "standards", lambda source: goals)
+    monkeypatch.setattr(standards, "locked", lambda source: {"qualified": True})
+    valid = {
+        (b, e, arm): [(i, 0) for i in prints.indices(b)[:16]]
+        for b, e in votes.CELLS
+        for arm in ("agreement", "balanced")
+    }
+    valid.pop(("second", "silver", "balanced"))
+    fixture(root, valid)
+    groups = votes.choices(root)
+    for j in range(len(votes.CELLS)):
+        with (root / f"decoder-{j}.csv").open("w") as file:
+            w = csv.writer(file)
+            w.writerow(decoder.COLUMNS)
+            for case in decoder.design(groups, j):
+                # Only exact and aligned targets pass in this fixture.
+                raw = (
+                    goals[case.effect]
+                    if case.target in ("palette", "exact")
+                    else np.zeros((4, 3))
+                )
+                for key in case.attempts():
+                    w.writerow(
+                        [
+                            *case.head(*key),
+                            *(raw.ravel() if case.complete else [""] * 12),
+                        ]
+                    )
+    decoder.combine(root, root, root)
+    rows = decoder.table(root)
+    assert (
+        len(rows) == 792
+        and len({c.selection for c, _, _, _ in rows if c.arm == "clean"}) == 6
+    )
+    assert all((w is None) == (not c.complete) for c, _, _, w in rows)
+    magnitude = 200_000_000
+
+    def bank(fold):
+        return {
+            "rows": [
+                {
+                    "scene": i,
+                    "gram": (np.eye(4) * 512**2).tolist(),
+                    "energy": dict.fromkeys(styles, magnitude),
+                }
+                for i in render.FOLDS[fold]
+            ]
+        }
+
+    study.dump(root / "color-cal.json", bank("cal"))
+    for j in range(len(votes.CELLS)):
+        exports = readout.exports(rows, goals, j)
+        sums = {}
+        for key, (e, w) in exports.items():
+            alpha = round(np.linalg.norm(w) / np.linalg.norm(goals[e]), 3)
+            sums[key] = [[int(alpha * magnitude), int(alpha**2 * magnitude)]] * 64
+        study.dump(root / f"test-{j}.json", bank("test"))
+        readout.write(root / f"visible-{j}.csv", sums)
+    readout.evaluate(root, root, parts=root)
+    return rows
+
+
+def test_replay_and_mutations(tmp_path, monkeypatch):
+    rows = make_experiment(tmp_path, monkeypatch)
+    result = json.loads((tmp_path / "color.json").read_text())
+    s = result["stock"]["styles"]["silver"]
+    assert s["qualified"]
+    assert s["trials"]["agreement/palette"]["visible"] == 6
+    assert s["trials"]["balanced/palette"]["unfilled"] == 3
+    assert s["palette_agreement_vs_balanced"]["wins"] == 3
+    assert s["palette_agreement_vs_balanced"]["wins_minus_losses_if_both_complete"] == 0
+    assert s["target_changes"]["agreement"]["wins"] == 6
+    assert s["target_changes"]["balanced"]["wins"] == 3
+    assert len(rows) == len((tmp_path / "color.csv").read_text().splitlines()) - 1
+    before = (tmp_path / "color.csv").read_bytes()
+    readout.evaluate(tmp_path, tmp_path)
+    assert before == (tmp_path / "color.csv").read_bytes()
+    display = tmp_path / "color-visible.csv"
+    content = display.read_text()
+    display.write_text(content.replace("0,88,", "0,89,", 1))
+    with pytest.raises(ValueError, match="different fit"):
+        readout.evaluate(tmp_path, tmp_path)
+    table = tmp_path / "color-parameters.csv"
+    table.write_text(table.read_text().replace("720000", "720010", 1))
+    with pytest.raises(ValueError, match="wrong case"):
+        decoder.table(tmp_path)

@@ -629,4 +629,3 @@ as the teacher audit. One pair can support several comparisons. Count
 missing fits as misses. Report the numbers separately from template
 fidelity. Shared neutral inputs, readers, fits and styles preclude
 treating the individual votes as independent evidence.
-
