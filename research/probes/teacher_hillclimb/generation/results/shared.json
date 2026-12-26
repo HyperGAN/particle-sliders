@@ -1,0 +1,3772 @@
+{
+  "cells": {
+    "first/cyan": {
+      "fast": {
+        "attempts_per_case": 1,
+        "other": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 0,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        },
+        "paired": {
+          "agreement_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "agreement_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "agreement_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "agreement_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_consensus_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_palette_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "shared_vs_palette": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        },
+        "visible": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 1,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        }
+      },
+      "mean_renders": {
+        "agreement": 96.0,
+        "middle": 88.0,
+        "minimum": 88.0
+      },
+      "selected": {
+        "agreement": 12,
+        "middle": 12,
+        "minimum": 12
+      },
+      "stock": {
+        "attempts_per_case": 3,
+        "other": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 0,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        },
+        "paired": {
+          "agreement_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "agreement_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "agreement_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "agreement_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_consensus_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "minimum_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "minimum_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "minimum_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "minimum_palette_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "minimum_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "minimum_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "shared_vs_palette": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          }
+        },
+        "visible": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 3,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        }
+      },
+      "teacher_slots": 16,
+      "useful": {
+        "agreement": 2,
+        "middle": 1,
+        "minimum": 1
+      },
+      "visual_judged": {
+        "agreement/consensus": 0,
+        "agreement/consensus_neutral": 0,
+        "agreement/direct": 0,
+        "agreement/palette": 0,
+        "agreement/shared": 0,
+        "agreement/shared_neutral": 0,
+        "clean/exact": 8,
+        "identity/zero": 8,
+        "middle/consensus": 0,
+        "middle/consensus_neutral": 0,
+        "middle/direct": 0,
+        "middle/palette": 0,
+        "middle/shared": 0,
+        "middle/shared_neutral": 0,
+        "minimum/consensus": 0,
+        "minimum/consensus_neutral": 0,
+        "minimum/direct": 0,
+        "minimum/palette": 0,
+        "minimum/shared": 0,
+        "minimum/shared_neutral": 0
+      },
+      "visual_slots": 8,
+      "visual_useful": {
+        "agreement/consensus": 0,
+        "agreement/consensus_neutral": 0,
+        "agreement/direct": 0,
+        "agreement/palette": 0,
+        "agreement/shared": 0,
+        "agreement/shared_neutral": 0,
+        "clean/exact": 8,
+        "identity/zero": 0,
+        "middle/consensus": 0,
+        "middle/consensus_neutral": 0,
+        "middle/direct": 0,
+        "middle/palette": 0,
+        "middle/shared": 0,
+        "middle/shared_neutral": 0,
+        "minimum/consensus": 0,
+        "minimum/consensus_neutral": 0,
+        "minimum/direct": 0,
+        "minimum/palette": 0,
+        "minimum/shared": 0,
+        "minimum/shared_neutral": 0
+      }
+    },
+    "first/sepia": {
+      "fast": {
+        "attempts_per_case": 1,
+        "other": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 0,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        },
+        "paired": {
+          "agreement_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "agreement_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "agreement_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "agreement_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_consensus_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_palette_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "shared_vs_palette": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        },
+        "visible": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 1,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        }
+      },
+      "mean_renders": {
+        "agreement": 96.0,
+        "middle": 74.0,
+        "minimum": 64.0
+      },
+      "selected": {
+        "agreement": 16,
+        "middle": 16,
+        "minimum": 16
+      },
+      "stock": {
+        "attempts_per_case": 3,
+        "other": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 0,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        },
+        "paired": {
+          "agreement_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "agreement_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "agreement_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "agreement_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_consensus_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_consensus_vs_shared": {
+            "delta": -1,
+            "losses": 1,
+            "ties": 2,
+            "wins": 0
+          },
+          "middle_vs_agreement": {
+            "delta": 1,
+            "losses": 0,
+            "ties": 2,
+            "wins": 1
+          },
+          "middle_vs_neutral": {
+            "delta": 1,
+            "losses": 0,
+            "ties": 2,
+            "wins": 1
+          },
+          "minimum_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "minimum_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "minimum_consensus_vs_shared": {
+            "delta": -1,
+            "losses": 1,
+            "ties": 2,
+            "wins": 0
+          },
+          "minimum_palette_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "minimum_vs_agreement": {
+            "delta": 1,
+            "losses": 0,
+            "ties": 2,
+            "wins": 1
+          },
+          "minimum_vs_neutral": {
+            "delta": 1,
+            "losses": 0,
+            "ties": 2,
+            "wins": 1
+          },
+          "shared_vs_palette": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          }
+        },
+        "visible": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 3,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 1,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 1,
+          "minimum/shared_neutral": 0
+        }
+      },
+      "teacher_slots": 16,
+      "useful": {
+        "agreement": 8,
+        "middle": 10,
+        "minimum": 9
+      },
+      "visual_judged": {
+        "agreement/consensus": 8,
+        "agreement/consensus_neutral": 8,
+        "agreement/direct": 8,
+        "agreement/palette": 8,
+        "agreement/shared": 8,
+        "agreement/shared_neutral": 8,
+        "clean/exact": 8,
+        "identity/zero": 8,
+        "middle/consensus": 8,
+        "middle/consensus_neutral": 8,
+        "middle/direct": 8,
+        "middle/palette": 8,
+        "middle/shared": 8,
+        "middle/shared_neutral": 8,
+        "minimum/consensus": 8,
+        "minimum/consensus_neutral": 8,
+        "minimum/direct": 8,
+        "minimum/palette": 8,
+        "minimum/shared": 8,
+        "minimum/shared_neutral": 8
+      },
+      "visual_slots": 8,
+      "visual_useful": {
+        "agreement/consensus": 2,
+        "agreement/consensus_neutral": 0,
+        "agreement/direct": 5,
+        "agreement/palette": 5,
+        "agreement/shared": 7,
+        "agreement/shared_neutral": 0,
+        "clean/exact": 8,
+        "identity/zero": 0,
+        "middle/consensus": 6,
+        "middle/consensus_neutral": 0,
+        "middle/direct": 8,
+        "middle/palette": 5,
+        "middle/shared": 8,
+        "middle/shared_neutral": 0,
+        "minimum/consensus": 7,
+        "minimum/consensus_neutral": 0,
+        "minimum/direct": 8,
+        "minimum/palette": 5,
+        "minimum/shared": 7,
+        "minimum/shared_neutral": 0
+      }
+    },
+    "first/silver": {
+      "fast": {
+        "attempts_per_case": 1,
+        "other": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 0,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        },
+        "paired": {
+          "agreement_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "agreement_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "agreement_consensus_vs_shared": {
+            "delta": -1,
+            "losses": 1,
+            "ties": 0,
+            "wins": 0
+          },
+          "agreement_vs_neutral": {
+            "delta": 1,
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "middle_consensus_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_consensus_vs_shared": {
+            "delta": -1,
+            "losses": 1,
+            "ties": 0,
+            "wins": 0
+          },
+          "middle_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_vs_neutral": {
+            "delta": 1,
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "minimum_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_consensus_vs_shared": {
+            "delta": -1,
+            "losses": 1,
+            "ties": 0,
+            "wins": 0
+          },
+          "minimum_palette_vs_direct": {
+            "delta": 1,
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "minimum_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_vs_neutral": {
+            "delta": 1,
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "shared_vs_palette": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        },
+        "visible": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 1,
+          "agreement/shared": 1,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 1,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 1,
+          "middle/shared": 1,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 1,
+          "minimum/shared": 1,
+          "minimum/shared_neutral": 0
+        }
+      },
+      "mean_renders": {
+        "agreement": 96.0,
+        "middle": 74.0,
+        "minimum": 64.0
+      },
+      "selected": {
+        "agreement": 16,
+        "middle": 16,
+        "minimum": 16
+      },
+      "stock": {
+        "attempts_per_case": 3,
+        "other": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 0,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        },
+        "paired": {
+          "agreement_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "agreement_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "agreement_consensus_vs_shared": {
+            "delta": -2,
+            "losses": 2,
+            "ties": 1,
+            "wins": 0
+          },
+          "agreement_vs_neutral": {
+            "delta": 2,
+            "losses": 0,
+            "ties": 1,
+            "wins": 2
+          },
+          "middle_consensus_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_consensus_vs_shared": {
+            "delta": -2,
+            "losses": 2,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_vs_agreement": {
+            "delta": 0,
+            "losses": 1,
+            "ties": 1,
+            "wins": 1
+          },
+          "middle_vs_neutral": {
+            "delta": 2,
+            "losses": 0,
+            "ties": 1,
+            "wins": 2
+          },
+          "minimum_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "minimum_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "minimum_consensus_vs_shared": {
+            "delta": -3,
+            "losses": 3,
+            "ties": 0,
+            "wins": 0
+          },
+          "minimum_palette_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "minimum_vs_agreement": {
+            "delta": 1,
+            "losses": 0,
+            "ties": 2,
+            "wins": 1
+          },
+          "minimum_vs_neutral": {
+            "delta": 3,
+            "losses": 0,
+            "ties": 0,
+            "wins": 3
+          },
+          "shared_vs_palette": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          }
+        },
+        "visible": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 2,
+          "agreement/shared": 2,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 2,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 2,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 3,
+          "minimum/shared_neutral": 0
+        }
+      },
+      "teacher_slots": 16,
+      "useful": {
+        "agreement": 6,
+        "middle": 4,
+        "minimum": 7
+      },
+      "visual_judged": {
+        "agreement/consensus": 8,
+        "agreement/consensus_neutral": 8,
+        "agreement/direct": 8,
+        "agreement/palette": 8,
+        "agreement/shared": 8,
+        "agreement/shared_neutral": 8,
+        "clean/exact": 8,
+        "identity/zero": 8,
+        "middle/consensus": 8,
+        "middle/consensus_neutral": 8,
+        "middle/direct": 8,
+        "middle/palette": 8,
+        "middle/shared": 8,
+        "middle/shared_neutral": 8,
+        "minimum/consensus": 8,
+        "minimum/consensus_neutral": 8,
+        "minimum/direct": 8,
+        "minimum/palette": 8,
+        "minimum/shared": 8,
+        "minimum/shared_neutral": 8
+      },
+      "visual_slots": 8,
+      "visual_useful": {
+        "agreement/consensus": 4,
+        "agreement/consensus_neutral": 0,
+        "agreement/direct": 4,
+        "agreement/palette": 1,
+        "agreement/shared": 4,
+        "agreement/shared_neutral": 0,
+        "clean/exact": 7,
+        "identity/zero": 0,
+        "middle/consensus": 0,
+        "middle/consensus_neutral": 0,
+        "middle/direct": 5,
+        "middle/palette": 1,
+        "middle/shared": 2,
+        "middle/shared_neutral": 0,
+        "minimum/consensus": 0,
+        "minimum/consensus_neutral": 0,
+        "minimum/direct": 5,
+        "minimum/palette": 0,
+        "minimum/shared": 5,
+        "minimum/shared_neutral": 0
+      }
+    },
+    "second/cyan": {
+      "fast": {
+        "attempts_per_case": 1,
+        "other": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 0,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        },
+        "paired": {
+          "agreement_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "agreement_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "agreement_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "agreement_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_consensus_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_palette_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "shared_vs_palette": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        },
+        "visible": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 1,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        }
+      },
+      "mean_renders": {
+        "agreement": 96.0,
+        "middle": 84.0,
+        "minimum": 84.0
+      },
+      "selected": {
+        "agreement": 16,
+        "middle": 16,
+        "minimum": 16
+      },
+      "stock": {
+        "attempts_per_case": 3,
+        "other": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 0,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        },
+        "paired": {
+          "agreement_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "agreement_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "agreement_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "agreement_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_consensus_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "minimum_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "minimum_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "minimum_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "minimum_palette_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "minimum_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "minimum_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "shared_vs_palette": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          }
+        },
+        "visible": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 3,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        }
+      },
+      "teacher_slots": 16,
+      "useful": {
+        "agreement": 5,
+        "middle": 5,
+        "minimum": 5
+      },
+      "visual_judged": {
+        "agreement/consensus": 8,
+        "agreement/consensus_neutral": 8,
+        "agreement/direct": 8,
+        "agreement/palette": 8,
+        "agreement/shared": 8,
+        "agreement/shared_neutral": 8,
+        "clean/exact": 8,
+        "identity/zero": 8,
+        "middle/consensus": 8,
+        "middle/consensus_neutral": 8,
+        "middle/direct": 8,
+        "middle/palette": 8,
+        "middle/shared": 8,
+        "middle/shared_neutral": 8,
+        "minimum/consensus": 8,
+        "minimum/consensus_neutral": 8,
+        "minimum/direct": 8,
+        "minimum/palette": 8,
+        "minimum/shared": 8,
+        "minimum/shared_neutral": 8
+      },
+      "visual_slots": 8,
+      "visual_useful": {
+        "agreement/consensus": 0,
+        "agreement/consensus_neutral": 0,
+        "agreement/direct": 2,
+        "agreement/palette": 0,
+        "agreement/shared": 8,
+        "agreement/shared_neutral": 0,
+        "clean/exact": 8,
+        "identity/zero": 0,
+        "middle/consensus": 4,
+        "middle/consensus_neutral": 0,
+        "middle/direct": 2,
+        "middle/palette": 0,
+        "middle/shared": 8,
+        "middle/shared_neutral": 0,
+        "minimum/consensus": 4,
+        "minimum/consensus_neutral": 0,
+        "minimum/direct": 2,
+        "minimum/palette": 0,
+        "minimum/shared": 8,
+        "minimum/shared_neutral": 0
+      }
+    },
+    "second/sepia": {
+      "fast": {
+        "attempts_per_case": 1,
+        "other": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 0,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        },
+        "paired": {
+          "agreement_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "agreement_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "agreement_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "agreement_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_consensus_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_palette_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "shared_vs_palette": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        },
+        "visible": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 1,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        }
+      },
+      "mean_renders": {
+        "agreement": 96.0,
+        "middle": 74.0,
+        "minimum": 74.0
+      },
+      "selected": {
+        "agreement": 16,
+        "middle": 16,
+        "minimum": 16
+      },
+      "stock": {
+        "attempts_per_case": 3,
+        "other": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 0,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        },
+        "paired": {
+          "agreement_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "agreement_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "agreement_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "agreement_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_consensus_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "minimum_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "minimum_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "minimum_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "minimum_palette_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "minimum_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "minimum_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "shared_vs_palette": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          }
+        },
+        "visible": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 3,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        }
+      },
+      "teacher_slots": 16,
+      "useful": {
+        "agreement": 10,
+        "middle": 7,
+        "minimum": 7
+      },
+      "visual_judged": {
+        "agreement/consensus": 8,
+        "agreement/consensus_neutral": 8,
+        "agreement/direct": 8,
+        "agreement/palette": 8,
+        "agreement/shared": 8,
+        "agreement/shared_neutral": 8,
+        "clean/exact": 8,
+        "identity/zero": 8,
+        "middle/consensus": 8,
+        "middle/consensus_neutral": 8,
+        "middle/direct": 8,
+        "middle/palette": 8,
+        "middle/shared": 8,
+        "middle/shared_neutral": 8,
+        "minimum/consensus": 8,
+        "minimum/consensus_neutral": 8,
+        "minimum/direct": 8,
+        "minimum/palette": 8,
+        "minimum/shared": 8,
+        "minimum/shared_neutral": 8
+      },
+      "visual_slots": 8,
+      "visual_useful": {
+        "agreement/consensus": 2,
+        "agreement/consensus_neutral": 0,
+        "agreement/direct": 8,
+        "agreement/palette": 6,
+        "agreement/shared": 5,
+        "agreement/shared_neutral": 0,
+        "clean/exact": 8,
+        "identity/zero": 0,
+        "middle/consensus": 3,
+        "middle/consensus_neutral": 0,
+        "middle/direct": 8,
+        "middle/palette": 8,
+        "middle/shared": 6,
+        "middle/shared_neutral": 0,
+        "minimum/consensus": 3,
+        "minimum/consensus_neutral": 0,
+        "minimum/direct": 8,
+        "minimum/palette": 8,
+        "minimum/shared": 6,
+        "minimum/shared_neutral": 0
+      }
+    },
+    "second/silver": {
+      "fast": {
+        "attempts_per_case": 1,
+        "other": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 0,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        },
+        "paired": {
+          "agreement_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "agreement_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "agreement_consensus_vs_shared": {
+            "delta": -1,
+            "losses": 1,
+            "ties": 0,
+            "wins": 0
+          },
+          "agreement_vs_neutral": {
+            "delta": 1,
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "middle_consensus_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_consensus_vs_shared": {
+            "delta": -1,
+            "losses": 1,
+            "ties": 0,
+            "wins": 0
+          },
+          "middle_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_vs_neutral": {
+            "delta": 1,
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "minimum_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_consensus_vs_shared": {
+            "delta": -1,
+            "losses": 1,
+            "ties": 0,
+            "wins": 0
+          },
+          "minimum_palette_vs_direct": {
+            "delta": 1,
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "minimum_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "minimum_vs_neutral": {
+            "delta": 1,
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "shared_vs_palette": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          }
+        },
+        "visible": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 1,
+          "agreement/shared": 1,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 1,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 1,
+          "middle/shared": 1,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 1,
+          "minimum/shared": 1,
+          "minimum/shared_neutral": 0
+        }
+      },
+      "mean_renders": {
+        "agreement": 96.0,
+        "middle": 74.0,
+        "minimum": 64.0
+      },
+      "selected": {
+        "agreement": 16,
+        "middle": 16,
+        "minimum": 16
+      },
+      "stock": {
+        "attempts_per_case": 3,
+        "other": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 0,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        },
+        "paired": {
+          "agreement_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "agreement_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "agreement_consensus_vs_shared": {
+            "delta": -2,
+            "losses": 2,
+            "ties": 1,
+            "wins": 0
+          },
+          "agreement_vs_neutral": {
+            "delta": 2,
+            "losses": 0,
+            "ties": 1,
+            "wins": 2
+          },
+          "middle_consensus_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "middle_consensus_vs_shared": {
+            "delta": -2,
+            "losses": 2,
+            "ties": 1,
+            "wins": 0
+          },
+          "middle_vs_agreement": {
+            "delta": 0,
+            "losses": 1,
+            "ties": 1,
+            "wins": 1
+          },
+          "middle_vs_neutral": {
+            "delta": 2,
+            "losses": 0,
+            "ties": 1,
+            "wins": 2
+          },
+          "minimum_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "minimum_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "minimum_consensus_vs_shared": {
+            "delta": -3,
+            "losses": 3,
+            "ties": 0,
+            "wins": 0
+          },
+          "minimum_palette_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 3,
+            "wins": 0
+          },
+          "minimum_vs_agreement": {
+            "delta": 1,
+            "losses": 0,
+            "ties": 2,
+            "wins": 1
+          },
+          "minimum_vs_neutral": {
+            "delta": 3,
+            "losses": 0,
+            "ties": 0,
+            "wins": 3
+          },
+          "shared_vs_palette": {
+            "delta": 0,
+            "losses": 1,
+            "ties": 1,
+            "wins": 1
+          }
+        },
+        "visible": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 2,
+          "agreement/shared": 2,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 3,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 2,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 3,
+          "minimum/shared_neutral": 0
+        }
+      },
+      "teacher_slots": 16,
+      "useful": {
+        "agreement": 7,
+        "middle": 6,
+        "minimum": 6
+      },
+      "visual_judged": {
+        "agreement/consensus": 8,
+        "agreement/consensus_neutral": 8,
+        "agreement/direct": 8,
+        "agreement/palette": 8,
+        "agreement/shared": 8,
+        "agreement/shared_neutral": 8,
+        "clean/exact": 8,
+        "identity/zero": 8,
+        "middle/consensus": 8,
+        "middle/consensus_neutral": 8,
+        "middle/direct": 8,
+        "middle/palette": 8,
+        "middle/shared": 8,
+        "middle/shared_neutral": 8,
+        "minimum/consensus": 8,
+        "minimum/consensus_neutral": 8,
+        "minimum/direct": 8,
+        "minimum/palette": 8,
+        "minimum/shared": 8,
+        "minimum/shared_neutral": 8
+      },
+      "visual_slots": 8,
+      "visual_useful": {
+        "agreement/consensus": 0,
+        "agreement/consensus_neutral": 0,
+        "agreement/direct": 3,
+        "agreement/palette": 1,
+        "agreement/shared": 4,
+        "agreement/shared_neutral": 0,
+        "clean/exact": 6,
+        "identity/zero": 0,
+        "middle/consensus": 0,
+        "middle/consensus_neutral": 0,
+        "middle/direct": 4,
+        "middle/palette": 0,
+        "middle/shared": 5,
+        "middle/shared_neutral": 0,
+        "minimum/consensus": 0,
+        "minimum/consensus_neutral": 0,
+        "minimum/direct": 8,
+        "minimum/palette": 0,
+        "minimum/shared": 5,
+        "minimum/shared_neutral": 0
+      }
+    }
+  },
+  "gates": {
+    "clean": {
+      "fast": {
+        "cyan": true,
+        "sepia": true,
+        "silver": true
+      },
+      "stock": {
+        "cyan": true,
+        "sepia": true,
+        "silver": false
+      }
+    },
+    "consensus": {
+      "agreement": {
+        "all_clean": false,
+        "no_wrong_style": true,
+        "passes": false,
+        "tinted": {
+          "cyan": {
+            "beats_neutral": false,
+            "clean": true,
+            "four_of_six": false,
+            "visual_beats_neutral": false
+          },
+          "sepia": {
+            "beats_neutral": false,
+            "clean": true,
+            "four_of_six": false,
+            "visual_beats_neutral": true
+          }
+        }
+      },
+      "middle": {
+        "all_clean": false,
+        "no_wrong_style": true,
+        "passes": false,
+        "tinted": {
+          "cyan": {
+            "beats_neutral": false,
+            "clean": true,
+            "four_of_six": false,
+            "visual_beats_neutral": true
+          },
+          "sepia": {
+            "beats_neutral": false,
+            "clean": true,
+            "four_of_six": false,
+            "visual_beats_neutral": true
+          }
+        }
+      },
+      "minimum": {
+        "all_clean": false,
+        "no_wrong_style": true,
+        "passes": false,
+        "tinted": {
+          "cyan": {
+            "beats_neutral": false,
+            "clean": true,
+            "four_of_six": false,
+            "visual_beats_neutral": true
+          },
+          "sepia": {
+            "beats_neutral": false,
+            "clean": true,
+            "four_of_six": false,
+            "visual_beats_neutral": true
+          }
+        }
+      }
+    },
+    "cost": {
+      "all_clean": false,
+      "both_plans_pass": false,
+      "loss_limit": true,
+      "no_net_loss": true,
+      "passes": false,
+      "within_budget": true
+    },
+    "middle_consensus": {
+      "all_clean": false,
+      "both_plans_pass": false,
+      "loss_limit": true,
+      "no_net_loss": true,
+      "passes": false,
+      "within_budget": false
+    },
+    "middle_shared": {
+      "all_clean": false,
+      "both_plans_pass": false,
+      "loss_limit": false,
+      "no_net_loss": true,
+      "passes": false,
+      "within_budget": false
+    },
+    "stock": {
+      "agreement": {
+        "all_clean": false,
+        "no_wrong_style": true,
+        "passes": false,
+        "tinted": {
+          "cyan": {
+            "beats_neutral": false,
+            "clean": true,
+            "four_of_six": false,
+            "visual_beats_neutral": true
+          },
+          "sepia": {
+            "beats_neutral": false,
+            "clean": true,
+            "four_of_six": false,
+            "visual_beats_neutral": true
+          }
+        }
+      },
+      "middle": {
+        "all_clean": false,
+        "no_wrong_style": true,
+        "passes": false,
+        "tinted": {
+          "cyan": {
+            "beats_neutral": false,
+            "clean": true,
+            "four_of_six": false,
+            "visual_beats_neutral": true
+          },
+          "sepia": {
+            "beats_neutral": true,
+            "clean": true,
+            "four_of_six": false,
+            "visual_beats_neutral": true
+          }
+        }
+      },
+      "minimum": {
+        "all_clean": false,
+        "no_wrong_style": true,
+        "passes": false,
+        "tinted": {
+          "cyan": {
+            "beats_neutral": false,
+            "clean": true,
+            "four_of_six": false,
+            "visual_beats_neutral": true
+          },
+          "sepia": {
+            "beats_neutral": true,
+            "clean": true,
+            "four_of_six": false,
+            "visual_beats_neutral": true
+          }
+        }
+      }
+    }
+  },
+  "overall": {
+    "fast": {
+      "attempts_per_case": 6,
+      "other": {
+        "agreement/consensus": 0,
+        "agreement/consensus_neutral": 0,
+        "agreement/direct": 0,
+        "agreement/palette": 0,
+        "agreement/shared": 0,
+        "agreement/shared_neutral": 0,
+        "clean/exact": 0,
+        "middle/consensus": 0,
+        "middle/consensus_neutral": 0,
+        "middle/direct": 0,
+        "middle/palette": 0,
+        "middle/shared": 0,
+        "middle/shared_neutral": 0,
+        "minimum/consensus": 0,
+        "minimum/consensus_neutral": 0,
+        "minimum/direct": 0,
+        "minimum/palette": 0,
+        "minimum/shared": 0,
+        "minimum/shared_neutral": 0
+      },
+      "paired": {
+        "agreement_consensus_vs_consensus_neutral": {
+          "delta": 0,
+          "losses": 0,
+          "ties": 6,
+          "wins": 0
+        },
+        "agreement_consensus_vs_direct": {
+          "delta": 0,
+          "losses": 0,
+          "ties": 6,
+          "wins": 0
+        },
+        "agreement_consensus_vs_shared": {
+          "delta": -2,
+          "losses": 2,
+          "ties": 4,
+          "wins": 0
+        },
+        "agreement_vs_neutral": {
+          "delta": 2,
+          "losses": 0,
+          "ties": 4,
+          "wins": 2
+        },
+        "middle_consensus_vs_agreement": {
+          "delta": 0,
+          "losses": 0,
+          "ties": 6,
+          "wins": 0
+        },
+        "middle_consensus_vs_consensus_neutral": {
+          "delta": 0,
+          "losses": 0,
+          "ties": 6,
+          "wins": 0
+        },
+        "middle_consensus_vs_direct": {
+          "delta": 0,
+          "losses": 0,
+          "ties": 6,
+          "wins": 0
+        },
+        "middle_consensus_vs_shared": {
+          "delta": -2,
+          "losses": 2,
+          "ties": 4,
+          "wins": 0
+        },
+        "middle_vs_agreement": {
+          "delta": 0,
+          "losses": 0,
+          "ties": 6,
+          "wins": 0
+        },
+        "middle_vs_neutral": {
+          "delta": 2,
+          "losses": 0,
+          "ties": 4,
+          "wins": 2
+        },
+        "minimum_consensus_vs_consensus_neutral": {
+          "delta": 0,
+          "losses": 0,
+          "ties": 6,
+          "wins": 0
+        },
+        "minimum_consensus_vs_direct": {
+          "delta": 0,
+          "losses": 0,
+          "ties": 6,
+          "wins": 0
+        },
+        "minimum_consensus_vs_shared": {
+          "delta": -2,
+          "losses": 2,
+          "ties": 4,
+          "wins": 0
+        },
+        "minimum_palette_vs_direct": {
+          "delta": 2,
+          "losses": 0,
+          "ties": 4,
+          "wins": 2
+        },
+        "minimum_vs_agreement": {
+          "delta": 0,
+          "losses": 0,
+          "ties": 6,
+          "wins": 0
+        },
+        "minimum_vs_neutral": {
+          "delta": 2,
+          "losses": 0,
+          "ties": 4,
+          "wins": 2
+        },
+        "shared_vs_palette": {
+          "delta": 0,
+          "losses": 0,
+          "ties": 6,
+          "wins": 0
+        }
+      },
+      "visible": {
+        "agreement/consensus": 0,
+        "agreement/consensus_neutral": 0,
+        "agreement/direct": 0,
+        "agreement/palette": 2,
+        "agreement/shared": 2,
+        "agreement/shared_neutral": 0,
+        "clean/exact": 6,
+        "middle/consensus": 0,
+        "middle/consensus_neutral": 0,
+        "middle/direct": 0,
+        "middle/palette": 2,
+        "middle/shared": 2,
+        "middle/shared_neutral": 0,
+        "minimum/consensus": 0,
+        "minimum/consensus_neutral": 0,
+        "minimum/direct": 0,
+        "minimum/palette": 2,
+        "minimum/shared": 2,
+        "minimum/shared_neutral": 0
+      }
+    },
+    "mean_renders": {
+      "agreement": 96.0,
+      "middle": 78.0,
+      "minimum": 73.0
+    },
+    "selected": {
+      "agreement": 92,
+      "middle": 92,
+      "minimum": 92
+    },
+    "stock": {
+      "attempts_per_case": 18,
+      "other": {
+        "agreement/consensus": 0,
+        "agreement/consensus_neutral": 0,
+        "agreement/direct": 0,
+        "agreement/palette": 0,
+        "agreement/shared": 0,
+        "agreement/shared_neutral": 0,
+        "clean/exact": 0,
+        "middle/consensus": 0,
+        "middle/consensus_neutral": 0,
+        "middle/direct": 0,
+        "middle/palette": 0,
+        "middle/shared": 0,
+        "middle/shared_neutral": 0,
+        "minimum/consensus": 0,
+        "minimum/consensus_neutral": 0,
+        "minimum/direct": 0,
+        "minimum/palette": 0,
+        "minimum/shared": 0,
+        "minimum/shared_neutral": 0
+      },
+      "paired": {
+        "agreement_consensus_vs_consensus_neutral": {
+          "delta": 0,
+          "losses": 0,
+          "ties": 18,
+          "wins": 0
+        },
+        "agreement_consensus_vs_direct": {
+          "delta": 0,
+          "losses": 0,
+          "ties": 18,
+          "wins": 0
+        },
+        "agreement_consensus_vs_shared": {
+          "delta": -4,
+          "losses": 4,
+          "ties": 14,
+          "wins": 0
+        },
+        "agreement_vs_neutral": {
+          "delta": 4,
+          "losses": 0,
+          "ties": 14,
+          "wins": 4
+        },
+        "middle_consensus_vs_agreement": {
+          "delta": 0,
+          "losses": 0,
+          "ties": 18,
+          "wins": 0
+        },
+        "middle_consensus_vs_consensus_neutral": {
+          "delta": 0,
+          "losses": 0,
+          "ties": 18,
+          "wins": 0
+        },
+        "middle_consensus_vs_direct": {
+          "delta": 0,
+          "losses": 0,
+          "ties": 18,
+          "wins": 0
+        },
+        "middle_consensus_vs_shared": {
+          "delta": -5,
+          "losses": 5,
+          "ties": 13,
+          "wins": 0
+        },
+        "middle_vs_agreement": {
+          "delta": 1,
+          "losses": 2,
+          "ties": 13,
+          "wins": 3
+        },
+        "middle_vs_neutral": {
+          "delta": 5,
+          "losses": 0,
+          "ties": 13,
+          "wins": 5
+        },
+        "minimum_consensus_vs_consensus_neutral": {
+          "delta": 0,
+          "losses": 0,
+          "ties": 18,
+          "wins": 0
+        },
+        "minimum_consensus_vs_direct": {
+          "delta": 0,
+          "losses": 0,
+          "ties": 18,
+          "wins": 0
+        },
+        "minimum_consensus_vs_shared": {
+          "delta": -7,
+          "losses": 7,
+          "ties": 11,
+          "wins": 0
+        },
+        "minimum_palette_vs_direct": {
+          "delta": 0,
+          "losses": 0,
+          "ties": 18,
+          "wins": 0
+        },
+        "minimum_vs_agreement": {
+          "delta": 3,
+          "losses": 0,
+          "ties": 15,
+          "wins": 3
+        },
+        "minimum_vs_neutral": {
+          "delta": 7,
+          "losses": 0,
+          "ties": 11,
+          "wins": 7
+        },
+        "shared_vs_palette": {
+          "delta": 0,
+          "losses": 1,
+          "ties": 16,
+          "wins": 1
+        }
+      },
+      "visible": {
+        "agreement/consensus": 0,
+        "agreement/consensus_neutral": 0,
+        "agreement/direct": 0,
+        "agreement/palette": 4,
+        "agreement/shared": 4,
+        "agreement/shared_neutral": 0,
+        "clean/exact": 17,
+        "middle/consensus": 0,
+        "middle/consensus_neutral": 0,
+        "middle/direct": 0,
+        "middle/palette": 0,
+        "middle/shared": 5,
+        "middle/shared_neutral": 0,
+        "minimum/consensus": 0,
+        "minimum/consensus_neutral": 0,
+        "minimum/direct": 0,
+        "minimum/palette": 0,
+        "minimum/shared": 7,
+        "minimum/shared_neutral": 0
+      }
+    },
+    "teacher_slots": 96,
+    "useful": {
+      "agreement": 38,
+      "middle": 33,
+      "minimum": 35
+    },
+    "visual_judged": {
+      "agreement/consensus": 40,
+      "agreement/consensus_neutral": 40,
+      "agreement/direct": 40,
+      "agreement/palette": 40,
+      "agreement/shared": 40,
+      "agreement/shared_neutral": 40,
+      "clean/exact": 48,
+      "identity/zero": 48,
+      "middle/consensus": 40,
+      "middle/consensus_neutral": 40,
+      "middle/direct": 40,
+      "middle/palette": 40,
+      "middle/shared": 40,
+      "middle/shared_neutral": 40,
+      "minimum/consensus": 40,
+      "minimum/consensus_neutral": 40,
+      "minimum/direct": 40,
+      "minimum/palette": 40,
+      "minimum/shared": 40,
+      "minimum/shared_neutral": 40
+    },
+    "visual_slots": 48,
+    "visual_useful": {
+      "agreement/consensus": 8,
+      "agreement/consensus_neutral": 0,
+      "agreement/direct": 22,
+      "agreement/palette": 13,
+      "agreement/shared": 28,
+      "agreement/shared_neutral": 0,
+      "clean/exact": 45,
+      "identity/zero": 0,
+      "middle/consensus": 13,
+      "middle/consensus_neutral": 0,
+      "middle/direct": 27,
+      "middle/palette": 14,
+      "middle/shared": 29,
+      "middle/shared_neutral": 0,
+      "minimum/consensus": 14,
+      "minimum/consensus_neutral": 0,
+      "minimum/direct": 31,
+      "minimum/palette": 13,
+      "minimum/shared": 31,
+      "minimum/shared_neutral": 0
+    }
+  },
+  "styles": {
+    "cyan": {
+      "fast": {
+        "attempts_per_case": 2,
+        "other": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 0,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        },
+        "paired": {
+          "agreement_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "agreement_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "agreement_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "agreement_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "middle_consensus_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "middle_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "middle_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "middle_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "middle_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "middle_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "minimum_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "minimum_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "minimum_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "minimum_palette_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "minimum_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "minimum_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "shared_vs_palette": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          }
+        },
+        "visible": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 2,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        }
+      },
+      "mean_renders": {
+        "agreement": 96.0,
+        "middle": 86.0,
+        "minimum": 86.0
+      },
+      "selected": {
+        "agreement": 28,
+        "middle": 28,
+        "minimum": 28
+      },
+      "stock": {
+        "attempts_per_case": 6,
+        "other": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 0,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        },
+        "paired": {
+          "agreement_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "agreement_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "agreement_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "agreement_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "middle_consensus_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "middle_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "middle_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "middle_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "middle_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "middle_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "minimum_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "minimum_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "minimum_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "minimum_palette_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "minimum_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "minimum_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "shared_vs_palette": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          }
+        },
+        "visible": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 6,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        }
+      },
+      "teacher_slots": 32,
+      "useful": {
+        "agreement": 7,
+        "middle": 6,
+        "minimum": 6
+      },
+      "visual_judged": {
+        "agreement/consensus": 8,
+        "agreement/consensus_neutral": 8,
+        "agreement/direct": 8,
+        "agreement/palette": 8,
+        "agreement/shared": 8,
+        "agreement/shared_neutral": 8,
+        "clean/exact": 16,
+        "identity/zero": 16,
+        "middle/consensus": 8,
+        "middle/consensus_neutral": 8,
+        "middle/direct": 8,
+        "middle/palette": 8,
+        "middle/shared": 8,
+        "middle/shared_neutral": 8,
+        "minimum/consensus": 8,
+        "minimum/consensus_neutral": 8,
+        "minimum/direct": 8,
+        "minimum/palette": 8,
+        "minimum/shared": 8,
+        "minimum/shared_neutral": 8
+      },
+      "visual_slots": 16,
+      "visual_useful": {
+        "agreement/consensus": 0,
+        "agreement/consensus_neutral": 0,
+        "agreement/direct": 2,
+        "agreement/palette": 0,
+        "agreement/shared": 8,
+        "agreement/shared_neutral": 0,
+        "clean/exact": 16,
+        "identity/zero": 0,
+        "middle/consensus": 4,
+        "middle/consensus_neutral": 0,
+        "middle/direct": 2,
+        "middle/palette": 0,
+        "middle/shared": 8,
+        "middle/shared_neutral": 0,
+        "minimum/consensus": 4,
+        "minimum/consensus_neutral": 0,
+        "minimum/direct": 2,
+        "minimum/palette": 0,
+        "minimum/shared": 8,
+        "minimum/shared_neutral": 0
+      }
+    },
+    "sepia": {
+      "fast": {
+        "attempts_per_case": 2,
+        "other": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 0,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        },
+        "paired": {
+          "agreement_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "agreement_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "agreement_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "agreement_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "middle_consensus_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "middle_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "middle_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "middle_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "middle_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "middle_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "minimum_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "minimum_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "minimum_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "minimum_palette_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "minimum_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "minimum_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "shared_vs_palette": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          }
+        },
+        "visible": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 2,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        }
+      },
+      "mean_renders": {
+        "agreement": 96.0,
+        "middle": 74.0,
+        "minimum": 69.0
+      },
+      "selected": {
+        "agreement": 32,
+        "middle": 32,
+        "minimum": 32
+      },
+      "stock": {
+        "attempts_per_case": 6,
+        "other": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 0,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        },
+        "paired": {
+          "agreement_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "agreement_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "agreement_consensus_vs_shared": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "agreement_vs_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "middle_consensus_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "middle_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "middle_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "middle_consensus_vs_shared": {
+            "delta": -1,
+            "losses": 1,
+            "ties": 5,
+            "wins": 0
+          },
+          "middle_vs_agreement": {
+            "delta": 1,
+            "losses": 0,
+            "ties": 5,
+            "wins": 1
+          },
+          "middle_vs_neutral": {
+            "delta": 1,
+            "losses": 0,
+            "ties": 5,
+            "wins": 1
+          },
+          "minimum_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "minimum_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "minimum_consensus_vs_shared": {
+            "delta": -1,
+            "losses": 1,
+            "ties": 5,
+            "wins": 0
+          },
+          "minimum_palette_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "minimum_vs_agreement": {
+            "delta": 1,
+            "losses": 0,
+            "ties": 5,
+            "wins": 1
+          },
+          "minimum_vs_neutral": {
+            "delta": 1,
+            "losses": 0,
+            "ties": 5,
+            "wins": 1
+          },
+          "shared_vs_palette": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          }
+        },
+        "visible": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 6,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 1,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 1,
+          "minimum/shared_neutral": 0
+        }
+      },
+      "teacher_slots": 32,
+      "useful": {
+        "agreement": 18,
+        "middle": 17,
+        "minimum": 16
+      },
+      "visual_judged": {
+        "agreement/consensus": 16,
+        "agreement/consensus_neutral": 16,
+        "agreement/direct": 16,
+        "agreement/palette": 16,
+        "agreement/shared": 16,
+        "agreement/shared_neutral": 16,
+        "clean/exact": 16,
+        "identity/zero": 16,
+        "middle/consensus": 16,
+        "middle/consensus_neutral": 16,
+        "middle/direct": 16,
+        "middle/palette": 16,
+        "middle/shared": 16,
+        "middle/shared_neutral": 16,
+        "minimum/consensus": 16,
+        "minimum/consensus_neutral": 16,
+        "minimum/direct": 16,
+        "minimum/palette": 16,
+        "minimum/shared": 16,
+        "minimum/shared_neutral": 16
+      },
+      "visual_slots": 16,
+      "visual_useful": {
+        "agreement/consensus": 4,
+        "agreement/consensus_neutral": 0,
+        "agreement/direct": 13,
+        "agreement/palette": 11,
+        "agreement/shared": 12,
+        "agreement/shared_neutral": 0,
+        "clean/exact": 16,
+        "identity/zero": 0,
+        "middle/consensus": 9,
+        "middle/consensus_neutral": 0,
+        "middle/direct": 16,
+        "middle/palette": 13,
+        "middle/shared": 14,
+        "middle/shared_neutral": 0,
+        "minimum/consensus": 10,
+        "minimum/consensus_neutral": 0,
+        "minimum/direct": 16,
+        "minimum/palette": 13,
+        "minimum/shared": 13,
+        "minimum/shared_neutral": 0
+      }
+    },
+    "silver": {
+      "fast": {
+        "attempts_per_case": 2,
+        "other": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 0,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        },
+        "paired": {
+          "agreement_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "agreement_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "agreement_consensus_vs_shared": {
+            "delta": -2,
+            "losses": 2,
+            "ties": 0,
+            "wins": 0
+          },
+          "agreement_vs_neutral": {
+            "delta": 2,
+            "losses": 0,
+            "ties": 0,
+            "wins": 2
+          },
+          "middle_consensus_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "middle_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "middle_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "middle_consensus_vs_shared": {
+            "delta": -2,
+            "losses": 2,
+            "ties": 0,
+            "wins": 0
+          },
+          "middle_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "middle_vs_neutral": {
+            "delta": 2,
+            "losses": 0,
+            "ties": 0,
+            "wins": 2
+          },
+          "minimum_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "minimum_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "minimum_consensus_vs_shared": {
+            "delta": -2,
+            "losses": 2,
+            "ties": 0,
+            "wins": 0
+          },
+          "minimum_palette_vs_direct": {
+            "delta": 2,
+            "losses": 0,
+            "ties": 0,
+            "wins": 2
+          },
+          "minimum_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "minimum_vs_neutral": {
+            "delta": 2,
+            "losses": 0,
+            "ties": 0,
+            "wins": 2
+          },
+          "shared_vs_palette": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 2,
+            "wins": 0
+          }
+        },
+        "visible": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 2,
+          "agreement/shared": 2,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 2,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 2,
+          "middle/shared": 2,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 2,
+          "minimum/shared": 2,
+          "minimum/shared_neutral": 0
+        }
+      },
+      "mean_renders": {
+        "agreement": 96.0,
+        "middle": 74.0,
+        "minimum": 64.0
+      },
+      "selected": {
+        "agreement": 32,
+        "middle": 32,
+        "minimum": 32
+      },
+      "stock": {
+        "attempts_per_case": 6,
+        "other": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 0,
+          "agreement/shared": 0,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 0,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 0,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 0,
+          "minimum/shared_neutral": 0
+        },
+        "paired": {
+          "agreement_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "agreement_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "agreement_consensus_vs_shared": {
+            "delta": -4,
+            "losses": 4,
+            "ties": 2,
+            "wins": 0
+          },
+          "agreement_vs_neutral": {
+            "delta": 4,
+            "losses": 0,
+            "ties": 2,
+            "wins": 4
+          },
+          "middle_consensus_vs_agreement": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "middle_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "middle_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "middle_consensus_vs_shared": {
+            "delta": -4,
+            "losses": 4,
+            "ties": 2,
+            "wins": 0
+          },
+          "middle_vs_agreement": {
+            "delta": 0,
+            "losses": 2,
+            "ties": 2,
+            "wins": 2
+          },
+          "middle_vs_neutral": {
+            "delta": 4,
+            "losses": 0,
+            "ties": 2,
+            "wins": 4
+          },
+          "minimum_consensus_vs_consensus_neutral": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "minimum_consensus_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "minimum_consensus_vs_shared": {
+            "delta": -6,
+            "losses": 6,
+            "ties": 0,
+            "wins": 0
+          },
+          "minimum_palette_vs_direct": {
+            "delta": 0,
+            "losses": 0,
+            "ties": 6,
+            "wins": 0
+          },
+          "minimum_vs_agreement": {
+            "delta": 2,
+            "losses": 0,
+            "ties": 4,
+            "wins": 2
+          },
+          "minimum_vs_neutral": {
+            "delta": 6,
+            "losses": 0,
+            "ties": 0,
+            "wins": 6
+          },
+          "shared_vs_palette": {
+            "delta": 0,
+            "losses": 1,
+            "ties": 4,
+            "wins": 1
+          }
+        },
+        "visible": {
+          "agreement/consensus": 0,
+          "agreement/consensus_neutral": 0,
+          "agreement/direct": 0,
+          "agreement/palette": 4,
+          "agreement/shared": 4,
+          "agreement/shared_neutral": 0,
+          "clean/exact": 5,
+          "middle/consensus": 0,
+          "middle/consensus_neutral": 0,
+          "middle/direct": 0,
+          "middle/palette": 0,
+          "middle/shared": 4,
+          "middle/shared_neutral": 0,
+          "minimum/consensus": 0,
+          "minimum/consensus_neutral": 0,
+          "minimum/direct": 0,
+          "minimum/palette": 0,
+          "minimum/shared": 6,
+          "minimum/shared_neutral": 0
+        }
+      },
+      "teacher_slots": 32,
+      "useful": {
+        "agreement": 13,
+        "middle": 10,
+        "minimum": 13
+      },
+      "visual_judged": {
+        "agreement/consensus": 16,
+        "agreement/consensus_neutral": 16,
+        "agreement/direct": 16,
+        "agreement/palette": 16,
+        "agreement/shared": 16,
+        "agreement/shared_neutral": 16,
+        "clean/exact": 16,
+        "identity/zero": 16,
+        "middle/consensus": 16,
+        "middle/consensus_neutral": 16,
+        "middle/direct": 16,
+        "middle/palette": 16,
+        "middle/shared": 16,
+        "middle/shared_neutral": 16,
+        "minimum/consensus": 16,
+        "minimum/consensus_neutral": 16,
+        "minimum/direct": 16,
+        "minimum/palette": 16,
+        "minimum/shared": 16,
+        "minimum/shared_neutral": 16
+      },
+      "visual_slots": 16,
+      "visual_useful": {
+        "agreement/consensus": 4,
+        "agreement/consensus_neutral": 0,
+        "agreement/direct": 7,
+        "agreement/palette": 2,
+        "agreement/shared": 8,
+        "agreement/shared_neutral": 0,
+        "clean/exact": 13,
+        "identity/zero": 0,
+        "middle/consensus": 0,
+        "middle/consensus_neutral": 0,
+        "middle/direct": 9,
+        "middle/palette": 1,
+        "middle/shared": 7,
+        "middle/shared_neutral": 0,
+        "minimum/consensus": 0,
+        "minimum/consensus_neutral": 0,
+        "minimum/direct": 13,
+        "minimum/palette": 0,
+        "minimum/shared": 10,
+        "minimum/shared_neutral": 0
+      }
+    }
+  }
+}
