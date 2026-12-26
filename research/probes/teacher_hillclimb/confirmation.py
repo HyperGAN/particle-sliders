@@ -46,11 +46,11 @@ def response(family, seed, rules, learner):
     results = {}
     for name in FULL if learner is toy.fit else BASE:
         v = toy.run(t, ids[name], learner)
-        results[name] = (int(v.working), v.scenes, v.alpha)
+        results[name] = (int(v.working), v.scenes, v.alpha, int(v.nominal), v.damage)
     return cost, results
 
 
-def image_trial(effect, seed, rules):
+def image_trial(effect, seed, rules, *, show=None):
     costs = []
 
     def compare(pool, ids, spent, checks):
@@ -62,7 +62,7 @@ def image_trial(effect, seed, rules):
         costs.append((spent, kept, swaps, reads))
         return new
 
-    values = pixels.experiment(effect, seed, [], compare=compare)
+    values = pixels.experiment(effect, seed, [], compare=compare, show=show)
     require(values.pop("clean")[0] == 1, "clean ceiling failed")
     return costs[0], values
 
@@ -89,7 +89,7 @@ def run(out, shard=None):
                 *(
                     f"{name}_{field}"
                     for name in arms
-                    for field in ("working", "scenes", "alpha")
+                    for field in ("working", "scenes", "alpha", "nominal", "damage")
                 ),
             ]
         )
@@ -113,7 +113,7 @@ def run(out, shard=None):
 
 
 def compare(rows, families, start, n, arms):
-    draws, totals = [], {}
+    draws, raw_draws, totals = [], [], {}
     for i, family in enumerate(families):
         group = [r for r in rows if r["family"] == family][:n]
         first = start + 1000 * i
@@ -123,9 +123,31 @@ def compare(rows, families, start, n, arms):
         )
         wins = {k: np.array([int(r[f"{k}_working"]) for r in group]) for k in arms}
         require(all(np.isin(v, [0, 1]).all() for v in wins.values()), "invalid result")
+        nominal = {k: np.array([int(r[f"{k}_nominal"]) for r in group]) for k in arms}
+        require(
+            all(np.isin(v, [0, 1]).all() for v in nominal.values()),
+            "invalid nominal result",
+        )
+        for r in group:
+            require(0 <= int(r["swaps"]) <= int(r["kept"]) <= COUNT, "bad cache")
+            for arm in arms:
+                good, damage = int(r[f"{arm}_scenes"]), int(r[f"{arm}_damage"])
+                require(0 <= good <= 64 - damage <= 64, "invalid scene counts")
+                if arm in BASE and int(r["kept"]) < COUNT:
+                    require(
+                        good
+                        == damage
+                        == int(r[f"{arm}_working"])
+                        == int(r[f"{arm}_nominal"])
+                        == 0,
+                        "credited incomplete cache",
+                    )
         draws.append(wins["replacement"] - wins["sequential"])
+        raw_draws.append(nominal["replacement"] - nominal["sequential"])
         totals[family] = {
             "working": {k: int(v.sum()) for k, v in wins.items()},
+            "nominal": {k: int(v.sum()) for k, v in nominal.items()},
+            "damage": {k: sum(int(r[f"{k}_damage"]) for r in group) for k in arms},
             "incomplete": sum(int(r["kept"]) < COUNT for r in group),
             "swaps": sum(int(r["swaps"]) for r in group),
             "checks": sum(int(r["checks"]) for r in group),
@@ -136,6 +158,7 @@ def compare(rows, families, start, n, arms):
         "requests": delta.size,
         "families": totals,
         "paired": stats,
+        "nominal_paired": paired(np.array(raw_draws)),
         "gate": None
         if n == N_STOCK
         else bool(
@@ -178,6 +201,19 @@ def summary(out, stock=False):
     }
 
 
+def previews(out):
+    rows = []
+    for i, effect in enumerate(pixels.EFFECTS):
+        show = {}
+        image_trial(effect, 510000 + i * 1000, locked(), show=show)
+        rows.append(show)
+    pixels.sheet(
+        out / "confirm.png",
+        rows,
+        ("off", "sequential", "replacement", "free", "review", "goal"),
+    )
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("test", "stock", "summary"))
@@ -192,5 +228,6 @@ if __name__ == "__main__":
     elif args.stage == "test":
         run(args.out)
         dump(args.out / "confirm.json", summary(args.out))
+        previews(args.out)
     else:
         dump(args.out / "confirm-stock.json", summary(args.out, stock=True))

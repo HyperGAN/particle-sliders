@@ -163,7 +163,7 @@ def passing(gain, spill):
     return (np.abs(gain - 1.0) <= GAIN_TOLERANCE) & (spill <= SPILL_LIMIT)
 
 
-def score(calibration, test, w, goal):
+def score(calibration, test, w, goal, *, diagnostics=False):
     gain, spill = readings(calibration, w, goal)
     g = ALPHAS[:, None] * gain
     s = ALPHAS[:, None] * spill
@@ -171,7 +171,14 @@ def score(calibration, test, w, goal):
     a = ALPHAS[np.lexsort((ALPHAS, mse, -passing(g, s).sum(1)))[0]]
     gain, spill = readings(test, w, goal)
     ok = passing(a * gain, a * spill)
-    return int(works(ok)), int(ok.sum()), float(a)
+    metrics = int(works(ok)), int(ok.sum()), float(a)
+    if diagnostics:
+        return (
+            *metrics,
+            int(works(passing(gain, spill))),
+            int((a * spill > SPILL_LIMIT).sum()),
+        )
+    return metrics
 
 
 def render(gray, features, weight, alpha):
@@ -208,11 +215,11 @@ def experiment(effect, seed, plans, *, show=None, compare=None):
 
     def train(name, ids):
         if len(ids) < COUNT:
-            result[name] = (0, 0, 0.0)
+            result[name] = (0, 0, 0.0) if compare is None else (0, 0, 0.0, 0, 0)
             return
         selected = np.asarray(ids)
         w = fit(gram[selected // 3], coef.reshape(-1, *goal.shape)[selected])
-        result[name] = score(cal, test, w, goal)
+        result[name] = score(cal, test, w, goal, diagnostics=compare is not None)
         if show is not None:
             show[name] = render(gray, x, w, result[name][2])
 
@@ -232,29 +239,33 @@ def experiment(effect, seed, plans, *, show=None, compare=None):
 
 def previews(out):
     """Raw numerical contact sheet. No recipe or seed selected by appearance."""
-    from PIL import Image
-
-    pictures = []
+    rows = []
     for i, effect in enumerate(EFFECTS):
         show = {}
         experiment(effect, 400000 + 1000 * i, fixed_plans(), show=show)
+        rows.append(show)
+    sheet(
+        out / "pixels.png",
+        rows,
+        ("off", "sequential", "free_fixed", "free_active", "review_active", "goal"),
+    )
+
+
+def sheet(path, rows, columns):
+    from PIL import Image
+
+    pictures = []
+    for show in rows:
         # A blank tile would indicate an underfilled cache.
         panels = [
             show.get(key, np.zeros_like(show["off"])).reshape(SIDE, SIDE, 3)
-            for key in (
-                "off",
-                "sequential",
-                "free_fixed",
-                "free_active",
-                "review_active",
-                "goal",
-            )
+            for key in columns
         ]
         pictures.append(np.hstack(panels))
     values = np.rint(255 * np.clip(np.vstack(pictures), 0.0, 1.0)).astype(np.uint8)
     sheet = Image.fromarray(values)
     sheet.resize((sheet.width * 4, sheet.height * 4), Image.Resampling.NEAREST).save(
-        out / "pixels.png"
+        path
     )
 
 
