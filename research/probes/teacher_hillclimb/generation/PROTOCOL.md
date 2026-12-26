@@ -2734,3 +2734,50 @@ the smaller price. A success qualifies only a direct affine
 print on these images. No game or alignment would be needed
 for that restricted use. These are prices in a replay, the
 experiment already bought the full menu.
+
+## Can the collector stop after a few clear prints?
+
+The positive-only schedules gave four working maps each on the
+[familiar panels](results/positive-dev.json) and 242 passing
+scenes out of 256. Using all images regardless of grade got three
+working maps. The 32-purchase schedule had 32 qualifying prompts
+for each sepia and ten and 14 for the two cyanotypes. The fresh
+comparisons have not been opened. Keep both scheduled prices
+and their decision fixed.
+
+**One further search.** Ask only for the description suffix.
+Try stopping as soon as each of the two brightness bands has at
+least k qualifying observations, for k from three through ten.
+Pay for all attempts, including rejected prints. Stop after 32
+regardless. At that limit use all qualifying observations if
+each band has at least three. Otherwise count a failed attempt.
+Share order across methods. The original 32-render schedule
+always runs all the way to the cap.
+
+**Choose on the first four requests.** Permute the 32 subjects
+128 times for each request with NumPy default_rng(920000 + j)
+for request j in panel order. Use the measured color bands and
+the 64 earlier test subjects. For this cheap screen compare
+unclipped RGB changes using the per-image feature products.
+Require each tint to keep at least 90% successful fits and lose
+at most three points in scene pass rate against the full 32.
+Require no wrong-style passes and overall mean cost at most 24.
+Choose the cheapest passing threshold, breaking ties in favor
+of the smaller k. If none passes, end this additional test here.
+This is a check on order sensitivity in four known collections.
+It does not multiply the number of requests.
+
+**Test the chosen threshold once.** On the eight new requests
+keep their original prompt order. Freeze all eight stopping
+positions and weights before reading displayed scores. Use the
+original 64 held-out images at 1×. If the development screen
+passed, add the chosen rule to the same shuffled positive-only
+review, before preparing any of its images or votes. This avoids
+giving the original and shortened methods different readers.
+Do not include these extra votes in any decision between the
+original methods. Require the 32-render rule to have met its
+own decision, no wrong-style pass, no loss of working maps or
+visually useful displays against 32 in either tint and mean price
+at most 24 to credit the further saving. Show all eight prices
+and results. The same full menu is available in the audit.
+Only purchases made up to the stopping point may enter a decision.
