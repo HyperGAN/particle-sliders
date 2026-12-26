@@ -46,6 +46,53 @@ def breakdown(index, good):
     return record
 
 
+def failed_checks(row):
+    """Reproduce the four quality terms at the archived 0.30 damage span."""
+    a, b = row["off_broken"], row["broken"]
+    tests = {
+        "off": 1 - a,
+        "on": 1 - b,
+        "increase": max(0.0, 1.0 - max(0.0, b - a) / 0.30),
+        "match": row["matched"],
+    }
+    require(min(tests.values()) == row["quality"], "different quality formula")
+    return "+".join(k for k, value in tests.items() if value < 0.5)
+
+
+def components(source):
+    """Retrospective explanation of flags. No decisions use the evaluation votes."""
+    rows = archive.load()
+    gates = {transfer.key(r): failed_checks(r) for r in rows}
+    keys = supply.sets(rows)
+    rejected = keys["gain"] - keys["valid"]
+    masks = {
+        k: {x for x in rejected if gates[x] == k}
+        for k in sorted({gates[x] for x in rejected})
+    }
+    require(
+        "" not in masks and not any(gates[x] for x in keys["valid"]), "bad quality mask"
+    )
+    tables = paired.load(keys["all"], source / "supply-votes.csv", readers=supply.ROLES)
+    results = {}
+    for name, roles in (("majority", supply.ROLES), ("both_new", supply.ROLES[:2])):
+        refs = supply.reference(tables, roles, 2)
+        groups = {}
+        for reason, pool in masks.items():
+            visible = keys["valid"] | pool
+            good = refs["useful"] & visible
+            slots = sum(
+                min(COUNT, len(supply.scenes({x for x in good if x[0] == v})))
+                for v, _ in anima.pools(rows)
+            )
+            groups[reason] = {
+                "options": len(pool),
+                **{field: len(pool & hits) for field, hits in refs.items()},
+                "ceiling_with_valid": slots,
+            }
+        results[name] = groups
+    return {"verified": len(rows), "threshold": 0.5, "span": 0.30, **results}
+
+
 def historical(source):
     rows = archive.load()
     keys = {transfer.key(r) for r in rows}
@@ -139,13 +186,17 @@ def review(source, *, lock_only=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=("history", "select", "evaluate"))
+    parser.add_argument(
+        "stage", choices=("history", "components", "select", "evaluate")
+    )
     parser.add_argument("out", type=Path)
     parser.add_argument("--source", type=Path, default=DATA)
     args = parser.parse_args()
     args.out.mkdir(exist_ok=True, parents=True)
     if args.stage == "history":
         study.dump(args.out / "overlap.json", historical(args.source))
+    elif args.stage == "components":
+        study.dump(args.out / "components.json", components(args.source))
     elif args.stage == "select":
         study.dump(args.out / "light-lock.json", review(args.source, lock_only=True))
     else:

@@ -49,3 +49,19 @@ def test_low_precision_does_not_qualify():
         }
         result = second.audit(index, keys, labels)
         assert result["human_audit"] == (n == 6)
+
+
+def test_quality_formula_distinguishes_relative_from_absolute_damage():
+    info = second.components(second.DATA)
+    assert (
+        info == archive.read(second.DATA / "components.json")
+        and info["verified"] == 702
+    )
+    assert sum(g["options"] for g in info["majority"].values()) == 207
+    assert info["majority"]["increase"]["ceiling_with_valid"] == 34
+    flag = {"off_broken": 0.0, "broken": 0.15, "matched": 0.9, "quality": 0.5}
+    assert not second.failed_checks(flag)
+    assert second.failed_checks(dict(flag, broken=0.45, quality=0.0)) == "increase"
+    assert second.failed_checks(dict(flag, broken=0.7, quality=0.0)) == "on+increase"
+    with pytest.raises(ValueError, match="different quality"):
+        second.failed_checks(dict(flag, quality=0.1))
