@@ -1,0 +1,191 @@
+{
+  "development_sha256": "39bc4aadb4cdfec3ed7baa1dfed33a8763165e0faa60dba5528add0451e4ae88",
+  "input_sha256": "a252498d2bf0226c91c31de2f44594ad177e7e57a6cc442e5ae37b0eae689595",
+  "targets": {
+    "effect": {
+      "arms": {
+        "both": {
+          "blocks": [
+            "detail",
+            "foil",
+            "foil_direction",
+            "patch",
+            "pixels",
+            "quality",
+            "target"
+          ],
+          "generator": 1.0,
+          "penalty": 0.01,
+          "prompt": 0.25
+        },
+        "generator": {
+          "blocks": [
+            "fidelity",
+            "patch",
+            "pixels"
+          ],
+          "generator": 0.5,
+          "penalty": 0.01,
+          "prompt": 0.0
+        },
+        "shared": {
+          "blocks": [
+            "direction",
+            "patch",
+            "pixels"
+          ],
+          "generator": 0.0,
+          "penalty": 0.01,
+          "prompt": 0.0
+        },
+        "vibe": {
+          "blocks": [
+            "direction",
+            "foil_direction"
+          ],
+          "generator": 0.0,
+          "penalty": 1.0,
+          "prompt": 0.5
+        }
+      },
+      "scores": {
+        "both": [
+          0.579975579976,
+          0.472027972028
+        ],
+        "generator": [
+          0.546581196581,
+          0.423076923077
+        ],
+        "shared": [
+          0.539804639805,
+          0.416083916084
+        ],
+        "vibe": [
+          0.553724053724,
+          0.437062937063
+        ]
+      },
+      "selected": "both"
+    },
+    "quality": {
+      "arms": {
+        "both": {
+          "blocks": [
+            "fidelity"
+          ],
+          "generator": 1.0,
+          "penalty": 0.1,
+          "prompt": 0.5
+        },
+        "generator": {
+          "blocks": [
+            "clip",
+            "fidelity"
+          ],
+          "generator": 0.25,
+          "penalty": 0.01,
+          "prompt": 0.0
+        },
+        "shared": {
+          "blocks": [
+            "clip",
+            "fidelity"
+          ],
+          "generator": 0.0,
+          "penalty": 0.01,
+          "prompt": 0.0
+        },
+        "vibe": {
+          "blocks": [
+            "clip",
+            "fidelity"
+          ],
+          "generator": 0.0,
+          "penalty": 1.0,
+          "prompt": 0.5
+        }
+      },
+      "scores": {
+        "both": [
+          0.596468401487,
+          0.517482517483
+        ],
+        "generator": [
+          0.600805452292,
+          0.524475524476
+        ],
+        "shared": [
+          0.589219330855,
+          0.534965034965
+        ],
+        "vibe": [
+          0.586617100372,
+          0.503496503497
+        ]
+      },
+      "selected": "generator"
+    },
+    "reference": {
+      "arms": {
+        "both": {
+          "blocks": [
+            "foil_direction",
+            "pixels",
+            "target"
+          ],
+          "generator": 0.5,
+          "penalty": 1.0,
+          "prompt": 1.0
+        },
+        "generator": {
+          "blocks": [
+            "detail",
+            "pixels"
+          ],
+          "generator": 0.25,
+          "penalty": 1.0,
+          "prompt": 0.0
+        },
+        "shared": {
+          "blocks": [
+            "detail",
+            "pixels"
+          ],
+          "generator": 0.0,
+          "penalty": 1.0,
+          "prompt": 0.0
+        },
+        "vibe": {
+          "blocks": [
+            "detail",
+            "foil_direction",
+            "pixels"
+          ],
+          "generator": 0.0,
+          "penalty": 1.0,
+          "prompt": 1.0
+        }
+      },
+      "scores": {
+        "both": [
+          0.573185731857,
+          0.440559440559
+        ],
+        "generator": [
+          0.536900369004,
+          0.398601398601
+        ],
+        "shared": [
+          0.541820418204,
+          0.412587412587
+        ],
+        "vibe": [
+          0.568880688807,
+          0.444055944056
+        ]
+      },
+      "selected": "both"
+    }
+  }
+}

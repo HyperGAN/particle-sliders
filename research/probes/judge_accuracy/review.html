@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Blind edit review</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:20px 3vw 36px;max-width:1420px;background:#171a1d;color:#f7f5ef;font:16px/1.4 system-ui,sans-serif}
+header,footer,nav,.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{color:#c1c9cc}header strong{font-size:.8rem;text-transform:uppercase;letter-spacing:.15em}
+h1{font-size:clamp(18px,1.7vw,26px);line-height:1.25;margin:16px 0;overflow-wrap:anywhere}
+progress{width:min(200px,40vw);accent-color:#7ad6bf}figure{margin:0}figcaption{margin-bottom:6px;color:#dfebe8;font-weight:600;font-size:14px}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+img{width:100%;aspect-ratio:1;max-height:46vh;object-fit:contain;background:#0a0d0f;display:block;border-radius:4px}
+button,input,.load{background:#23292e;color:inherit;font:inherit;padding:7px 12px;border:1px solid #515c65;border-radius:6px;cursor:pointer}
+input{max-width:12em;cursor:text}button[aria-pressed=true],button.primary{background:#88e0c6;color:#12221c;border-color:#88e0c6}
+button:disabled{opacity:.45;cursor:default}button:focus-visible,.load:focus-within,input:focus{outline:3px solid #f5b983}
+.row{border-top:1px solid #343b40;padding:7px 0}.row nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+footer{margin-top:16px}small{color:#b3bfc3}#notice{color:#f5cb91}input[type=file]{position:absolute;left:0;width:1px;height:1px;padding:0;border:0;overflow:hidden;opacity:0}
+@media(max-width:820px){.row nav{width:100%;grid-template-columns:1fr 1fr 1fr 1.5fr}.row nav button{padding:7px 2px;font-size:.88rem}section{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+figure:first-child{grid-column:1/-1;justify-self:center;width:46%}img{max-height:28vh}body{padding:12px}}
+</style>
+<header><strong>Blind edit review</strong><nav><span id="position"></span><progress></progress></nav></header>
+<h1></h1>
+<section>
+<figure><figcaption>Original</figcaption><img alt="Original image"></figure>
+<figure><figcaption>Left</figcaption><img alt="Left edit"></figure>
+<figure><figcaption>Right</figcaption><img alt="Right edit"></figure>
+</section>
+<main></main>
+<footer>
+<nav><button id="back">Previous</button><button id="next" class="primary">Next</button><small id="count"></small></nav>
+<nav><input id="alias" aria-label="Reviewer code" placeholder="Reviewer code" maxlength="40" autocomplete="off">
+<label class="load">Resume<input type="file" accept=".json"></label><button id="save">Save votes</button></nav>
+</footer>
+<p id="notice" role="status"></p>
+<small>Use a short reviewer code. Your votes stay on this page until you save them. Save before leaving and choose Resume to continue. Use Unreadable when you cannot judge a comparison.</small>
+<script>
+"use strict";
+const study = __STUDY__;
+const $ = s => document.querySelector(s);
+const questions = Object.entries(study.questions);
+let index = 0, answers = {}, dirty = false;
+const complete = c => questions.every(([k]) => study.choices.includes(answers[c.id]?.[k]));
+function refresh() {
+  const card = study.cards[index];
+  const done = study.cards.filter(complete).length;
+  $("#position").textContent = (index+1)+" / "+study.cards.length;
+  $("#count").textContent = done+" complete";
+  $("progress").max = study.cards.length;
+  $("progress").value = done;
+  $("#back").disabled = index === 0;
+  $("#next").disabled = !complete(card) || done === study.cards.length && index === done-1;
+  $("#next").textContent = index+1 === study.cards.length ? "Find unfinished" : "Next";
+  $("#save").classList.toggle("primary", done === study.cards.length);
+  document.querySelectorAll(".row button").forEach(b => b.setAttribute("aria-pressed",
+     String(answers[card.id]?.[b.dataset.key] === b.dataset.value)));
+}
+for (const [key, question] of questions) {
+  const row = document.createElement("div"), choices = document.createElement("nav");
+  row.className = "row";
+  row.textContent = question;
+  choices.setAttribute("aria-label", question);
+  for (const value of study.choices) {
+    const button = document.createElement("button");
+    Object.assign(button.dataset, {key, value});
+    button.textContent = value[0].toUpperCase()+value.slice(1);
+    button.onclick = () => {
+      const id = study.cards[index].id;
+      (answers[id] ??= {})[key] = value;
+      dirty = true;
+      $("#notice").textContent = study.cards.every(complete) ? "All comparisons complete. Save your votes." : "";
+      refresh();
+    };
+    choices.append(button);
+  }
+  row.append(choices);
+  $("main").append(row);
+}
+function show(i) {
+  window.scrollTo(0,0);
+  index = i;
+  const card = study.cards[i];
+  $("h1").textContent = card.request;
+  document.querySelectorAll("img").forEach((image, j) => image.src = card.images[j]);
+  refresh();
+}
+$("#back").onclick = () => show(index-1);
+$("#next").onclick = () => show(index+1 < study.cards.length ? index+1 : study.cards.findIndex(c => !complete(c)));
+$("#save").onclick = () => {
+  const reviewer = $("#alias").value.trim();
+  if (!reviewer) { $("#notice").textContent = "Enter a reviewer code before saving."; $("#alias").focus(); return; }
+  const data = JSON.stringify({batch:study.batch, reviewer, answers});
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([data],{type:"application/json"}));
+  link.download = (study.cards.every(complete) ? "votes-" : "partial-")+study.batch+".json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+  dirty = false;
+  $("#notice").textContent = "Check your downloads for the saved votes.";
+};
+$("input[type=file]").onchange = async event => {
+  try {
+    if (dirty && !confirm("Replace unsaved votes?")) return;
+    const data = JSON.parse(await event.target.files[0].text());
+    const ids = new Set(study.cards.map(c => c.id));
+    if (data.batch !== study.batch || typeof data.reviewer !== "string" || !data.answers ||
+        Object.entries(data.answers).some(([id, votes]) => !ids.has(id) || !votes ||
+          Object.entries(votes).some(([k,v])=>!Object.hasOwn(study.questions,k) || !study.choices.includes(v)))) throw Error();
+    answers = data.answers;
+    $("#alias").value = data.reviewer;
+    dirty = false;
+    show(Math.max(0,study.cards.findIndex(c => !complete(c))));
+    $("#notice").textContent = "Votes restored.";
+  } catch { $("#notice").textContent = "Choose a votes file saved from this review."; }
+  finally { event.target.value = ""; }
+};
+window.addEventListener("beforeunload", e => {if (dirty) {e.preventDefault(); e.returnValue = ""; }});
+show(0);
+</script>
+</html>
