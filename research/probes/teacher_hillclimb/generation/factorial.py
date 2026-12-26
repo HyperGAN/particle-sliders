@@ -91,10 +91,11 @@ def effects(values, qualified):
         worst = float(d.mean(axis=1).min())
         result["interval_97_5_pp"] = [lo, hi]
         result["worst_cell_pp"] = round(100 * worst, 3)
-        result["positive"] = bool(qualified and lo > 0)
-        result["large"] = bool(
-            result["positive"] and d.mean() >= 0.05 and worst >= -0.05
-        )
+        if qualified is not None:
+            result["positive"] = bool(qualified and lo > 0)
+            result["large"] = bool(
+                result["positive"] and d.mean() >= 0.05 and worst >= -0.05
+            )
     report["interaction"] = paired(
         differences["placement"] - differences["placement_when_direct"]
     )
@@ -126,7 +127,9 @@ def summarize(data, plan, costs, coarse):
             cells[arm] = np.array([r["nominal"] for r in group]).reshape(
                 len(stock.CELLS), n
             )
-        contrasts, changes[method] = effects(cells, checked["qualified"])
+        # Component credit belongs to the two targeted game contrasts only.
+        credit = checked["qualified"] if method == "stock" and not coarse else None
+        contrasts, changes[method] = effects(cells, credit)
         summary[method] = {
             "qualified": checked["qualified"],
             "wrong_1x": checked["wrong_1x"],
@@ -153,14 +156,17 @@ def summarize(data, plan, costs, coarse):
 def evaluate(out, source, *, shards=False):
     data = stock.replay(out, source, TAG, panel(), shards=shards, raw_wrong=True)
     require(len(data["stock"]) == 720, "missing factorial fits")
-    stock.add_controls(data, source / f"{g.TRIALS}.csv", ("clean",), raw_wrong=True)
+    controls = out if shards else source
+    stock.add_controls(data, controls / f"{g.TRIALS}.csv", ("clean",), raw_wrong=True)
     stock.add_controls(
         data,
-        source / f"{middle_game.TRIALS}.csv",
+        controls / f"{middle_game.TRIALS}.csv",
         ("middle", "coarse_middle"),
         raw_wrong=True,
     )
-    receipts = list(votes.records(source / f"{middle_game.TRIALS}-cost.csv", g.LEDGER))
+    receipts = list(
+        votes.records(controls / f"{middle_game.TRIALS}-cost.csv", g.LEDGER)
+    )
     costs = {(r[0], r[1], int(r[2]), r[3]): int(r[4]) for r in receipts}
     locked = list(votes.records(s.DATA / PLAN, COLUMNS))
     plan = {tuple(r[:6]): tuple(map(int, r[6:])) for r in locked}

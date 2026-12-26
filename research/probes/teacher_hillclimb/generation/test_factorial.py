@@ -78,6 +78,8 @@ def test_failure_if_receipts_or_probabilities_change(coarse):
     data = {"fast": rows, "stock": rows}
     result = f.summarize(data, plan, costs, coarse)
     assert result["stock"]["qualified"]
+    assert "positive" not in result["fast"]["edges"]["placement"]
+    assert ("positive" in result["stock"]["edges"]["target"]) == (not coarse)
     assert result["forecasts"]["target"]["within_five_points"]
     assert result["requests"] == (80 if coarse else 160)
     rows[-1]["wrong_1x"] = 1
@@ -92,3 +94,34 @@ def test_failure_if_receipts_or_probabilities_change(coarse):
     rows[-1]["selection_sha256"] = "changed"
     with pytest.raises(ValueError, match="purchases"):
         f.summarize(data, plan, costs, coarse)
+
+
+@pytest.mark.parametrize("shards", [False, True])
+def test_combine_reads_controls_from_previous_replays(tmp_path, monkeypatch, shards):
+    source = tmp_path / "weights"
+    out = tmp_path / "reports"
+    folder = out if shards else source
+    out.mkdir()
+    monkeypatch.setattr(stock, "replay", lambda *_a, **_k: {"stock": [None] * 720})
+    inputs = []
+
+    def add_control(data, path, arms, **kw):
+        inputs.append(path)
+
+    monkeypatch.setattr(stock, "add_controls", add_control)
+
+    def records(path, header):
+        if header == f.g.LEDGER:
+            inputs.append(path)
+            return [["test", "effect", str(j), "arm", "74"] for j in range(480)]
+        return [
+            [str(j), "effect", "0", "arm", "16", "id", "74", "0"] for j in range(960)
+        ]
+
+    monkeypatch.setattr(f.votes, "records", records)
+    monkeypatch.setattr(f, "summarize", lambda *args: {})
+    f.evaluate(out, source, shards=shards)
+    assert inputs == [
+        folder / name
+        for name in ("consensus-game.csv", "middle-game.csv", "middle-game-cost.csv")
+    ]
