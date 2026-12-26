@@ -169,9 +169,12 @@ def audit(out, source):
     )
 
 
-def run(description, design, score, inspect):
+def run(description, design, score, inspect, *, development=None):
     p = argparse.ArgumentParser(description=description)
-    p.add_argument("stage", choices=("measure", "evaluate", "fuse", "prepare", "audit"))
+    stages = ["measure", "evaluate", "fuse", "prepare", "audit"]
+    if development:
+        stages.extend(["dev", "dev-images"])
+    p.add_argument("stage", choices=stages)
     p.add_argument("out", type=Path)
     p.add_argument("--source", type=Path, default=simulate.DATA)
     p.add_argument("--shard", type=int, choices=range(len(design.cells)))
@@ -180,12 +183,16 @@ def run(description, design, score, inspect):
     p.add_argument("--model", type=Path)
     args = p.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    if args.stage == "evaluate":
+    if args.stage == "dev":
+        development[0](args.out, args.source)
+    elif args.stage == "evaluate":
         score(args.out, args.source, args.parts)
     elif args.stage == "audit":
         inspect(args.out, args.source)
     elif not args.cache:
         p.error("specify a private cache")
+    elif args.stage == "dev-images":
+        development[1](args.out, args.source, args.cache)
     elif args.stage == "prepare":
         output_votes.prepare(args.out, args.source, args.cache, design)
     elif args.stage == "fuse" and args.model:
