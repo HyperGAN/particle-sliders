@@ -10,7 +10,7 @@ import numpy as np
 from .. import archive, pixels, study
 from ..archive import require
 from ..policy import COUNT
-from ..summarize import paired
+from ..summarize import SAMPLES, paired
 from . import (
     agreement,
     amplitude,
@@ -93,16 +93,44 @@ def predict(size, history):
     return int(history[indices, 1].sum()), baseline
 
 
+def slots(scores):
+    """Apply the same tie order to the positions in every new panel."""
+    order = np.random.default_rng(875000).permutation(320)
+    return order[
+        np.argsort(-scores[..., order], axis=-1, kind="stable")[..., :CAPACITY]
+    ]
+
+
 def keep(scores):
     scores = np.asarray(scores, dtype=float)
     require(
         scores.shape == (320,) and np.isfinite(scores).all(), "wrong capacity panel"
     )
-    order = np.random.default_rng(875000).permutation(len(scores))
-    best = order[np.argsort(-scores[order], kind="stable")[:CAPACITY]]
     flags = np.zeros(len(scores), int)
-    flags[best] = 1
+    flags[slots(scores)] = 1
     return flags
+
+
+def sensitivity(scores, changes, flags):
+    """Repeat the allocation inside the bootstrap, preserving the actual capacity."""
+    require(
+        np.array_equal(flags, keep(scores)) and changes.shape == flags.shape,
+        "mismatched batch assignment",
+    )
+    n = amplitude.N
+    rng = np.random.default_rng(20261226)
+    samples = np.hstack(
+        [i * n + rng.integers(n, size=(SAMPLES, n)) for i in range(len(stock.CELLS))]
+    )
+    assigned = flags[samples].sum(1)
+    observed = changes[samples]
+    added = np.take_along_axis(observed, slots(scores[samples]), axis=1).sum(1)
+    d = (added - observed.sum(1)) * (100 / len(changes))
+    return {
+        "fixed_flags_capacity_interval": np.quantile(assigned, [0.025, 0.975]).tolist(),
+        "fixed_flags_over_capacity": float((assigned > CAPACITY).mean()),
+        "reassigned_interval_pp": np.quantile(d, [0.025, 0.975]).tolist(),
+    }
 
 
 def plan(source):
@@ -200,6 +228,11 @@ def evaluate(source):
         "different training scores",
     )
     controls = table["checks"]["qualified"]
+    limits = sensitivity(local, y, use)
+    outlines = np.array([r[1] == "prismatic" for r in rows])
+    require(outlines.sum() == 160 and not use[~outlines].any(), "different effect mix")
+    within = random_tail(y[outlines], CAPACITY, added)
+    cheaper = comparison["cost_gate"] and controls and added > 0 and p <= 0.025
     return {
         "predictions": results,
         "changes": paired(y.reshape(shape)),
@@ -211,10 +244,15 @@ def evaluate(source):
         "purchase_passes": added > 0 and p <= 0.025,
         "vs_full": comparison,
         "controls": controls,
-        "cheaper_replacement": comparison["cost_gate"]
-        and controls
-        and added > 0
-        and p <= 0.025,
+        "cheaper_replacement": cheaper,
+        "sensitivity": {
+            **limits,
+            "added_random_outline": CAPACITY * float(y[outlines].mean()),
+            "outline_tail": within,
+            "beats_outline_only": added > 0 and within <= 0.025,
+            "cheaper_at_fixed_capacity": cheaper
+            and limits["reassigned_interval_pp"][0] > -2,
+        },
         "working": {
             "upgraded": int(policy.sum()),
             **{k: int(v.sum()) for k, v in actual.items()},
