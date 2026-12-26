@@ -224,7 +224,7 @@ def check(y, p):
     }
 
 
-def evaluate(source):
+def outcomes_by_request(source):
     require(archive.digest((source / FILE).read_bytes()) == FROZEN, "forecasts changed")
 
     def outcomes(learner):
@@ -247,6 +247,11 @@ def evaluate(source):
         )
         records[key] = [y, *map(float, row[6:])]
     require(len(records) == 1680, "incomplete prediction table")
+    return records
+
+
+def evaluate(source):
+    records = outcomes_by_request(source)
     report = {}
     for label, prefix, n in (("targeted", "", g.N), ("coarse", "coarse_", g.N // 2)):
         matrix = np.array(
