@@ -332,3 +332,34 @@ below 0.23, partial below 0.75 and clear otherwise, with the same
 available options, true images, selected rules and test seeds. This
 last test is sensitivity to the reader and shares all the original draws.
 
+
+## Verify the new ranking on the released game
+
+The separate fast test favored the new rankings. The earlier 240 fresh
+full-field fits are in progress and none of the outcomes have been read.
+Add a **matched follow-up** to those same requests and existing paid
+32 × 2 pools before opening any game results. This has no effect on the
+locked breadth comparison. It is a separate analysis sharing draws with
+it. Use exactly the same game, initial seeds and scoring, including the
+wrong-effect check. No search on any released-game outcomes.
+
+- On all 240 draws, compare the original 32 × 2 selector, the tuned
+  score-only selector, the full agreement rule and an ablation that
+  sets just the direction coefficient of the full rule to zero.
+  This last control isolates agreement from the change in quality power.
+- On the first 12 draws per cell repeat original, full and ablated
+  using just the coarse check as in the sensitivity study. No new
+  clean fits are needed. Include all missing fits as failures.
+- The primary comparison is full versus original on the 240 draws with
+  the ordinary check. Keep the same screen as the preceding full-image
+  study. Report the paired difference versus both simpler selectors.
+  Treat the 120-draw coarse check as secondary. Report raw and calibrated
+  results, wins, losses and intervals separately. Only credit an additional
+  benefit to agreement if the lower bound against its exact ablation is
+  positive in that setting. Report per-cell counts even for a failed gate.
+
+On the 1,280 fast draws previously used for agreement, compute the same
+ablation post hoc, plus the fixed score-only rule versus the original.
+These diagnostics add no trials. Their purpose is to isolate which part
+of the combined rule warrants the extra calculation.
+
