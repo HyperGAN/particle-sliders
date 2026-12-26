@@ -1,0 +1,122 @@
+{
+  "pixels": {
+    "families": {
+      "cyanotype": {
+        "checks": 16661,
+        "incomplete": 0,
+        "swaps": 604,
+        "working": {
+          "free": 205,
+          "replacement": 229,
+          "review": 242,
+          "sequential": 199
+        }
+      },
+      "prismatic": {
+        "checks": 24395,
+        "incomplete": 12,
+        "swaps": 1649,
+        "working": {
+          "free": 159,
+          "replacement": 221,
+          "review": 242,
+          "sequential": 113
+        }
+      }
+    },
+    "gate": true,
+    "paired": {
+      "difference_pp": 26.953,
+      "interval_pp": [
+        23.242,
+        30.664
+      ],
+      "losses": 1,
+      "ties": 372,
+      "wins": 139
+    },
+    "requests": 512
+  },
+  "response": {
+    "families": {
+      "lookalike": {
+        "checks": 19834,
+        "incomplete": 0,
+        "swaps": 1118,
+        "working": {
+          "free": 38,
+          "replacement": 27,
+          "review": 61,
+          "sequential": 2
+        }
+      },
+      "misleading": {
+        "checks": 20079,
+        "incomplete": 0,
+        "swaps": 1770,
+        "working": {
+          "free": 0,
+          "replacement": 2,
+          "review": 2,
+          "sequential": 0
+        }
+      },
+      "noisy": {
+        "checks": 20144,
+        "incomplete": 0,
+        "swaps": 1468,
+        "working": {
+          "free": 34,
+          "replacement": 12,
+          "review": 45,
+          "sequential": 3
+        }
+      },
+      "plain": {
+        "checks": 21008,
+        "incomplete": 0,
+        "swaps": 866,
+        "working": {
+          "free": 147,
+          "replacement": 132,
+          "review": 148,
+          "sequential": 86
+        }
+      },
+      "rare-framing": {
+        "checks": 20786,
+        "incomplete": 0,
+        "swaps": 919,
+        "working": {
+          "free": 68,
+          "replacement": 56,
+          "review": 78,
+          "sequential": 28
+        }
+      },
+      "whole-scene": {
+        "checks": 21276,
+        "incomplete": 0,
+        "swaps": 1116,
+        "working": {
+          "free": 27,
+          "replacement": 36,
+          "review": 41,
+          "sequential": 4
+        }
+      }
+    },
+    "gate": true,
+    "paired": {
+      "difference_pp": 9.245,
+      "interval_pp": [
+        7.616,
+        10.938
+      ],
+      "losses": 25,
+      "ties": 1344,
+      "wins": 167
+    },
+    "requests": 1536
+  }
+}
