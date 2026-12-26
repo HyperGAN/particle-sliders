@@ -1,0 +1,676 @@
+{
+  "cells": {
+    "null/cyanotype": {
+      "adaptive": {
+        "cal_passing": 7140,
+        "calibrated": 112,
+        "incomplete": 16,
+        "passing": 6822,
+        "passing_pairs": 1569,
+        "raw": 104,
+        "teachers": 2026
+      },
+      "balanced": {
+        "cal_passing": 7071,
+        "calibrated": 110,
+        "incomplete": 16,
+        "passing": 6791,
+        "passing_pairs": 1565,
+        "raw": 103,
+        "teachers": 2025
+      },
+      "clean": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8192,
+        "passing_pairs": 2048,
+        "raw": 128,
+        "teachers": 2048
+      },
+      "fixed": {
+        "cal_passing": 7365,
+        "calibrated": 115,
+        "incomplete": 12,
+        "passing": 6973,
+        "passing_pairs": 1592,
+        "raw": 105,
+        "teachers": 2031
+      },
+      "sham": {
+        "cal_passing": 7246,
+        "calibrated": 113,
+        "incomplete": 14,
+        "passing": 6938,
+        "passing_pairs": 1571,
+        "raw": 104,
+        "teachers": 2031
+      }
+    },
+    "null/prismatic": {
+      "adaptive": {
+        "cal_passing": 6272,
+        "calibrated": 98,
+        "incomplete": 17,
+        "passing": 5893,
+        "passing_pairs": 1515,
+        "raw": 88,
+        "teachers": 2026
+      },
+      "balanced": {
+        "cal_passing": 6100,
+        "calibrated": 95,
+        "incomplete": 15,
+        "passing": 5715,
+        "passing_pairs": 1476,
+        "raw": 88,
+        "teachers": 2020
+      },
+      "clean": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8192,
+        "passing_pairs": 2048,
+        "raw": 128,
+        "teachers": 2048
+      },
+      "fixed": {
+        "cal_passing": 6496,
+        "calibrated": 100,
+        "incomplete": 14,
+        "passing": 5926,
+        "passing_pairs": 1510,
+        "raw": 90,
+        "teachers": 2027
+      },
+      "sham": {
+        "cal_passing": 6151,
+        "calibrated": 94,
+        "incomplete": 15,
+        "passing": 5925,
+        "passing_pairs": 1516,
+        "raw": 90,
+        "teachers": 2023
+      }
+    },
+    "reversal/cyanotype": {
+      "adaptive": {
+        "cal_passing": 7322,
+        "calibrated": 110,
+        "incomplete": 7,
+        "passing": 6867,
+        "passing_pairs": 1533,
+        "raw": 106,
+        "teachers": 2040
+      },
+      "balanced": {
+        "cal_passing": 7789,
+        "calibrated": 120,
+        "incomplete": 5,
+        "passing": 7607,
+        "passing_pairs": 1629,
+        "raw": 117,
+        "teachers": 2042
+      },
+      "clean": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8192,
+        "passing_pairs": 2048,
+        "raw": 128,
+        "teachers": 2048
+      },
+      "fixed": {
+        "cal_passing": 7693,
+        "calibrated": 119,
+        "incomplete": 4,
+        "passing": 7418,
+        "passing_pairs": 1604,
+        "raw": 114,
+        "teachers": 2044
+      },
+      "sham": {
+        "cal_passing": 7658,
+        "calibrated": 118,
+        "incomplete": 5,
+        "passing": 7181,
+        "passing_pairs": 1617,
+        "raw": 108,
+        "teachers": 2040
+      }
+    },
+    "reversal/prismatic": {
+      "adaptive": {
+        "cal_passing": 5844,
+        "calibrated": 90,
+        "incomplete": 8,
+        "passing": 5299,
+        "passing_pairs": 1451,
+        "raw": 81,
+        "teachers": 2038
+      },
+      "balanced": {
+        "cal_passing": 6310,
+        "calibrated": 97,
+        "incomplete": 8,
+        "passing": 6000,
+        "passing_pairs": 1539,
+        "raw": 90,
+        "teachers": 2036
+      },
+      "clean": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8192,
+        "passing_pairs": 2048,
+        "raw": 128,
+        "teachers": 2048
+      },
+      "fixed": {
+        "cal_passing": 6177,
+        "calibrated": 95,
+        "incomplete": 7,
+        "passing": 5623,
+        "passing_pairs": 1501,
+        "raw": 86,
+        "teachers": 2038
+      },
+      "sham": {
+        "cal_passing": 6900,
+        "calibrated": 107,
+        "incomplete": 9,
+        "passing": 6538,
+        "passing_pairs": 1569,
+        "raw": 99,
+        "teachers": 2036
+      }
+    },
+    "scarce/cyanotype": {
+      "adaptive": {
+        "cal_passing": 7453,
+        "calibrated": 115,
+        "incomplete": 11,
+        "passing": 7262,
+        "passing_pairs": 1688,
+        "raw": 113,
+        "teachers": 2033
+      },
+      "balanced": {
+        "cal_passing": 7548,
+        "calibrated": 116,
+        "incomplete": 8,
+        "passing": 7164,
+        "passing_pairs": 1615,
+        "raw": 109,
+        "teachers": 2037
+      },
+      "clean": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8192,
+        "passing_pairs": 2048,
+        "raw": 128,
+        "teachers": 2048
+      },
+      "fixed": {
+        "cal_passing": 7430,
+        "calibrated": 116,
+        "incomplete": 9,
+        "passing": 7079,
+        "passing_pairs": 1635,
+        "raw": 107,
+        "teachers": 2036
+      },
+      "sham": {
+        "cal_passing": 7610,
+        "calibrated": 118,
+        "incomplete": 7,
+        "passing": 7306,
+        "passing_pairs": 1649,
+        "raw": 113,
+        "teachers": 2039
+      }
+    },
+    "scarce/prismatic": {
+      "adaptive": {
+        "cal_passing": 6922,
+        "calibrated": 106,
+        "incomplete": 7,
+        "passing": 6578,
+        "passing_pairs": 1600,
+        "raw": 101,
+        "teachers": 2039
+      },
+      "balanced": {
+        "cal_passing": 6703,
+        "calibrated": 104,
+        "incomplete": 5,
+        "passing": 6370,
+        "passing_pairs": 1513,
+        "raw": 98,
+        "teachers": 2040
+      },
+      "clean": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8192,
+        "passing_pairs": 2048,
+        "raw": 128,
+        "teachers": 2048
+      },
+      "fixed": {
+        "cal_passing": 6452,
+        "calibrated": 97,
+        "incomplete": 6,
+        "passing": 5844,
+        "passing_pairs": 1463,
+        "raw": 89,
+        "teachers": 2038
+      },
+      "sham": {
+        "cal_passing": 6931,
+        "calibrated": 109,
+        "incomplete": 4,
+        "passing": 6418,
+        "passing_pairs": 1561,
+        "raw": 97,
+        "teachers": 2041
+      }
+    },
+    "unmasked/cyanotype": {
+      "adaptive": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8192,
+        "passing_pairs": 1987,
+        "raw": 128,
+        "teachers": 2048
+      },
+      "balanced": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8150,
+        "passing_pairs": 1909,
+        "raw": 126,
+        "teachers": 2048
+      },
+      "clean": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8192,
+        "passing_pairs": 2048,
+        "raw": 128,
+        "teachers": 2048
+      },
+      "fixed": {
+        "cal_passing": 7988,
+        "calibrated": 124,
+        "incomplete": 0,
+        "passing": 7863,
+        "passing_pairs": 1835,
+        "raw": 122,
+        "teachers": 2048
+      },
+      "sham": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8192,
+        "passing_pairs": 1915,
+        "raw": 128,
+        "teachers": 2048
+      }
+    },
+    "unmasked/prismatic": {
+      "adaptive": {
+        "cal_passing": 8130,
+        "calibrated": 127,
+        "incomplete": 0,
+        "passing": 8051,
+        "passing_pairs": 1865,
+        "raw": 125,
+        "teachers": 2048
+      },
+      "balanced": {
+        "cal_passing": 8019,
+        "calibrated": 125,
+        "incomplete": 0,
+        "passing": 7833,
+        "passing_pairs": 1768,
+        "raw": 120,
+        "teachers": 2048
+      },
+      "clean": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8192,
+        "passing_pairs": 2048,
+        "raw": 128,
+        "teachers": 2048
+      },
+      "fixed": {
+        "cal_passing": 7355,
+        "calibrated": 114,
+        "incomplete": 0,
+        "passing": 7036,
+        "passing_pairs": 1734,
+        "raw": 108,
+        "teachers": 2048
+      },
+      "sham": {
+        "cal_passing": 7948,
+        "calibrated": 124,
+        "incomplete": 0,
+        "passing": 7703,
+        "passing_pairs": 1779,
+        "raw": 119,
+        "teachers": 2048
+      }
+    },
+    "weak/cyanotype": {
+      "adaptive": {
+        "cal_passing": 7373,
+        "calibrated": 114,
+        "incomplete": 11,
+        "passing": 7020,
+        "passing_pairs": 1624,
+        "raw": 105,
+        "teachers": 2031
+      },
+      "balanced": {
+        "cal_passing": 7561,
+        "calibrated": 117,
+        "incomplete": 8,
+        "passing": 7196,
+        "passing_pairs": 1628,
+        "raw": 109,
+        "teachers": 2033
+      },
+      "clean": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8192,
+        "passing_pairs": 2048,
+        "raw": 128,
+        "teachers": 2048
+      },
+      "fixed": {
+        "cal_passing": 7330,
+        "calibrated": 114,
+        "incomplete": 10,
+        "passing": 6956,
+        "passing_pairs": 1591,
+        "raw": 103,
+        "teachers": 2032
+      },
+      "sham": {
+        "cal_passing": 7424,
+        "calibrated": 114,
+        "incomplete": 9,
+        "passing": 7056,
+        "passing_pairs": 1625,
+        "raw": 108,
+        "teachers": 2034
+      }
+    },
+    "weak/prismatic": {
+      "adaptive": {
+        "cal_passing": 6527,
+        "calibrated": 100,
+        "incomplete": 8,
+        "passing": 5738,
+        "passing_pairs": 1518,
+        "raw": 86,
+        "teachers": 2036
+      },
+      "balanced": {
+        "cal_passing": 6787,
+        "calibrated": 105,
+        "incomplete": 4,
+        "passing": 6227,
+        "passing_pairs": 1528,
+        "raw": 94,
+        "teachers": 2043
+      },
+      "clean": {
+        "cal_passing": 8192,
+        "calibrated": 128,
+        "incomplete": 0,
+        "passing": 8192,
+        "passing_pairs": 2048,
+        "raw": 128,
+        "teachers": 2048
+      },
+      "fixed": {
+        "cal_passing": 6478,
+        "calibrated": 99,
+        "incomplete": 7,
+        "passing": 5863,
+        "passing_pairs": 1529,
+        "raw": 88,
+        "teachers": 2036
+      },
+      "sham": {
+        "cal_passing": 6489,
+        "calibrated": 99,
+        "incomplete": 7,
+        "passing": 5884,
+        "passing_pairs": 1533,
+        "raw": 87,
+        "teachers": 2037
+      }
+    }
+  },
+  "gate": false,
+  "per_cell": 128,
+  "tests": {
+    "null": {
+      "calibrated": {
+        "balanced": {
+          "difference_pp": 1.953,
+          "interval_pp": [
+            -1.953,
+            6.25
+          ],
+          "losses": 12,
+          "ties": 227,
+          "wins": 17
+        },
+        "fixed": {
+          "difference_pp": -1.953,
+          "interval_pp": [
+            -6.641,
+            3.125
+          ],
+          "losses": 23,
+          "ties": 215,
+          "wins": 18
+        },
+        "sham": {
+          "difference_pp": 1.172,
+          "interval_pp": [
+            -2.344,
+            5.078
+          ],
+          "losses": 10,
+          "ties": 233,
+          "wins": 13
+        }
+      },
+      "raw": {
+        "balanced": {
+          "difference_pp": 0.391,
+          "interval_pp": [
+            -4.688,
+            5.859
+          ],
+          "losses": 23,
+          "ties": 209,
+          "wins": 24
+        },
+        "fixed": {
+          "difference_pp": -1.172,
+          "interval_pp": [
+            -7.031,
+            4.688
+          ],
+          "losses": 32,
+          "ties": 195,
+          "wins": 29
+        },
+        "sham": {
+          "difference_pp": -0.781,
+          "interval_pp": [
+            -5.859,
+            4.297
+          ],
+          "losses": 22,
+          "ties": 214,
+          "wins": 20
+        }
+      }
+    },
+    "primary": {
+      "calibrated": {
+        "balanced": {
+          "difference_pp": -0.651,
+          "interval_pp": [
+            -2.734,
+            1.302
+          ],
+          "losses": 34,
+          "ties": 705,
+          "wins": 29
+        },
+        "fixed": {
+          "difference_pp": 3.385,
+          "interval_pp": [
+            0.781,
+            5.99
+          ],
+          "losses": 38,
+          "ties": 666,
+          "wins": 64
+        },
+        "sham": {
+          "difference_pp": -0.26,
+          "interval_pp": [
+            -2.344,
+            1.823
+          ],
+          "losses": 33,
+          "ties": 704,
+          "wins": 31
+        }
+      },
+      "raw": {
+        "balanced": {
+          "difference_pp": 0.26,
+          "interval_pp": [
+            -2.344,
+            2.865
+          ],
+          "losses": 50,
+          "ties": 666,
+          "wins": 52
+        },
+        "fixed": {
+          "difference_pp": 5.339,
+          "interval_pp": [
+            2.474,
+            8.203
+          ],
+          "losses": 44,
+          "ties": 639,
+          "wins": 85
+        },
+        "sham": {
+          "difference_pp": 0.781,
+          "interval_pp": [
+            -1.562,
+            2.868
+          ],
+          "losses": 35,
+          "ties": 692,
+          "wins": 41
+        }
+      }
+    },
+    "reversal": {
+      "calibrated": {
+        "balanced": {
+          "difference_pp": -6.641,
+          "interval_pp": [
+            -11.719,
+            -1.562
+          ],
+          "losses": 30,
+          "ties": 213,
+          "wins": 13
+        },
+        "fixed": {
+          "difference_pp": -5.469,
+          "interval_pp": [
+            -10.938,
+            0.0
+          ],
+          "losses": 34,
+          "ties": 202,
+          "wins": 20
+        },
+        "sham": {
+          "difference_pp": -9.766,
+          "interval_pp": [
+            -14.453,
+            -5.078
+          ],
+          "losses": 33,
+          "ties": 215,
+          "wins": 8
+        }
+      },
+      "raw": {
+        "balanced": {
+          "difference_pp": -7.812,
+          "interval_pp": [
+            -13.281,
+            -2.344
+          ],
+          "losses": 36,
+          "ties": 204,
+          "wins": 16
+        },
+        "fixed": {
+          "difference_pp": -5.078,
+          "interval_pp": [
+            -10.938,
+            0.781
+          ],
+          "losses": 36,
+          "ties": 197,
+          "wins": 23
+        },
+        "sham": {
+          "difference_pp": -7.812,
+          "interval_pp": [
+            -12.891,
+            -2.734
+          ],
+          "losses": 33,
+          "ties": 210,
+          "wins": 13
+        }
+      }
+    }
+  }
+}
