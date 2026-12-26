@@ -1,5 +1,6 @@
 """Collect the frozen research recipe one paid image at a time. No test scenes."""
 
+from collections.abc import Mapping
 from dataclasses import dataclass, replace
 
 import numpy as np
@@ -32,10 +33,57 @@ class Collection:
     bought: tuple[tuple[int, int], ...]
     chosen: tuple[tuple[int, int], ...]
     common: np.ndarray | None
+    eligible: tuple[tuple[int, int], ...]
 
     @property
     def renders(self):
         return 32 + len(self.bought)
+
+    def readiness(self, reviews=None):
+        """Count distinct scenes before fitting. No visual evidence is inferred.
+
+        Reviews map eligible (scene, action) keys to True for a confirmed
+        useful pair, False for a failed check or None for an inconclusive
+        check. Leave uninspected pairs out. Repeated edits of the same scene
+        can only supply one teacher. This report never changes the collection.
+        """
+        reviews = {} if reviews is None else reviews
+        require(
+            isinstance(reviews, Mapping)
+            and set(reviews).issubset(self.eligible)
+            and all(
+                v is None or isinstance(v, (bool, np.bool_)) for v in reviews.values()
+            ),
+            "expected paired reviews of eligible edits only",
+        )
+        eligible = {i for i, _ in self.eligible}
+        good = {i for (i, _), value in reviews.items() if value}
+        missing = {k[0] for k in self.eligible if k not in reviews} - good
+        unclear = (
+            {i for (i, _), value in reviews.items() if value is None} - good - missing
+        )
+        possible = good | missing | unclear
+        keep = sum(bool(reviews.get(k)) for k in self.chosen)
+        if len(possible) < policy.COUNT:
+            action = "collect"
+        elif keep == policy.COUNT:
+            action = "confirmed"
+        elif len(good) >= policy.COUNT:
+            action = "reselect"
+        else:
+            action = "review"
+        return {
+            "renders": self.renders,
+            "eligible_scenes": len(eligible),
+            "confirmed_scenes": len(good),
+            "unreviewed_scenes": len(missing),
+            "inconclusive_scenes": len(unclear),
+            "failed_scenes": len(eligible - possible),
+            "possible_scenes": len(possible),
+            "chosen": len(self.chosen),
+            "confirmed_chosen": keep,
+            "action": action,
+        }
 
 
 def check_budget(plan, max_renders):
@@ -203,4 +251,4 @@ def run(
         common = consensus.estimates(
             gram[[i for i, _ in chosen]], np.stack([cross[k] for k in chosen]), [rule]
         )[0]
-    return Collection(tuple(bought), chosen, common)
+    return Collection(tuple(bought), chosen, common, tuple(cross))

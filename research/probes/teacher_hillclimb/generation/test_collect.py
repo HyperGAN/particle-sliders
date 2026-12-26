@@ -228,3 +228,55 @@ def test_ten_retries_reassigns_cancelled_attempts_to_incomplete_set():
                 seed=7,
                 actions=actions,
             )
+
+
+def test_readiness_separates_review_from_repeated_and_failed_purchases():
+    def start(i):
+        return collect.Neutral(i % 4, 0.1, 0, np.ones((10, 1)))
+
+    def render(i, k):
+        if i >= 18:
+            return None
+        return collect.Edit(0.8, 2, 0.7, 0.8, np.full((10, 3), 0.1))
+
+    result = collect.run(start, render, seed=4, plan="full")
+    assert len(result.eligible) == 36 and len(result.chosen) == 16
+    assert result.readiness() == {
+        "renders": 96,
+        "eligible_scenes": 18,
+        "unreviewed_scenes": 18,
+        "confirmed_scenes": 0,
+        "failed_scenes": 0,
+        "inconclusive_scenes": 0,
+        "possible_scenes": 18,
+        "chosen": 16,
+        "confirmed_chosen": 0,
+        "action": "review",
+    }
+    reviews = {key: True for key in result.chosen}
+    assert result.readiness(reviews)["action"] == "confirmed"
+    failed = {key: key[0] < 3 for key in result.eligible}
+    report = result.readiness(failed)
+    assert report["confirmed_scenes"] == 3 and report["failed_scenes"] == 15
+    assert report["possible_scenes"] == 3 and report["action"] == "collect"
+    replacements = {key: key not in result.chosen for key in result.eligible}
+    assert result.readiness(replacements)["action"] == "reselect"
+    assert result.readiness(replacements)["confirmed_chosen"] == 0
+    with pytest.raises(ValueError):
+        result.readiness({(18, 0): True})
+    with pytest.raises(ValueError):
+        result.readiness({result.chosen[0]: -1})
+
+
+def test_one_scene_counts_once_with_partial_reviews():
+    result = collect.Collection(
+        ((0, 1), (0, 3), (1, 2)), ((0, 1), (1, 2)), None, ((0, 1), (0, 3), (1, 2))
+    )
+    review = {(0, 1): None, (1, 2): None}
+    report = result.readiness(review)
+    assert report["unreviewed_scenes"] == report["inconclusive_scenes"] == 1
+    assert report["action"] == "collect"
+    review[0, 3] = np.bool_(True)
+    report = result.readiness(review)
+    assert report["confirmed_scenes"] == 1 and report["confirmed_chosen"] == 0
+    assert report["unreviewed_scenes"] == 0 and report["inconclusive_scenes"] == 1
