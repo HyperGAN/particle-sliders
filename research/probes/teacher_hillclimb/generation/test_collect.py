@@ -110,6 +110,14 @@ def test_unsigned_rgb_differences_cannot_be_silently_used():
         collect.run(start, edit, seed=1)
 
 
+def test_constant_pixel_count_before_buying_any_edits():
+    def start(i):
+        return collect.Neutral(0, 0.1, 0, np.ones((i + 1, 1)))
+
+    with pytest.raises(ValueError, match="neutral"):
+        collect.run(start, lambda *_: pytest.fail("unnecessary edit"), seed=9)
+
+
 def test_redundant_features_at_large_pixel_counts():
     gram = np.full((16, 2, 2), 256.0**2)
     change = np.array([0.5, 0.2, -0.4])

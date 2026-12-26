@@ -12,6 +12,34 @@ from . import inspect_pairs as q
 pytestmark = pytest.mark.research
 
 
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {"valid": "False"},
+        {"kept": "0"},
+        {"boss": np.nan},
+        {"boss": np.inf},
+        {"scene": 16.5},
+        {"option": "1"},
+    ],
+)
+def test_reject_ambiguous_candidates_before_inspection(bad):
+    rows = [
+        {
+            "vibe": "print",
+            "scene": i,
+            "option": 1,
+            "kept": i < 16,
+            "valid": True,
+            "boss": 1,
+        }
+        for i in range(17)
+    ]
+    rows[-1].update(bad)
+    with pytest.raises(ValueError, match="valid pool"):
+        q.inspect(rows, lambda k: pytest.fail("charged an invalid pool"))
+
+
 def test_certificate_is_the_smallest_sufficient_set():
     items = [("one", i, k) for i, k in ((1, 1), (2, 1), (1, 2), (3, 1), (2, 2), (4, 1))]
     assignments = list(product((False, True), repeat=len(items)))

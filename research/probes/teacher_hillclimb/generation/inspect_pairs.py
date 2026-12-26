@@ -2,6 +2,8 @@
 
 import argparse
 from itertools import product
+from math import isfinite
+from numbers import Integral, Real
 from pathlib import Path
 
 from .. import archive, paired, policy, study, transfer
@@ -16,8 +18,27 @@ LOCK = (3, 14)
 
 def order(rows):
     """One concept with hard-gated options in their stored order."""
+
+    def valid(r):
+        # Internal print replays append two tie breakers to the ON score.
+        priority = r["boss"] if isinstance(r["boss"], tuple) else (r["boss"],)
+        return (
+            all(
+                isinstance(r[k], Integral) and r[k] in (0, 1) for k in ("valid", "kept")
+            )
+            and r["valid"] == 1
+            and all(
+                isinstance(r[k], Integral) and not isinstance(r[k], bool)
+                for k in ("scene", "option")
+            )
+            and priority
+            and all(isinstance(v, Real) and isfinite(v) for v in priority)
+        )
+
     require(
-        all(r["valid"] for r in rows) and len({r["vibe"] for r in rows}) == 1,
+        all(valid(r) for r in rows)
+        and len({r["vibe"] for r in rows}) == 1
+        and len({isinstance(r["boss"], tuple) for r in rows}) == 1,
         "need a single valid pool",
     )
     original = [transfer.key(r) for r in rows if r["kept"]]

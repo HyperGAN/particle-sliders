@@ -71,7 +71,7 @@ def run(start, edit, *, seed, plan="middle", max_renders=96, upper_quartile=Fals
         require(
             features.ndim == 2
             and min(features.shape) > 0
-            and (not x or x[0].shape[1] == features.shape[1])
+            and (not x or x[0].shape == features.shape)
             and np.isfinite(features).all()
             and isinstance(item.frame, (int, np.integer))
             and 0 <= item.score <= 1

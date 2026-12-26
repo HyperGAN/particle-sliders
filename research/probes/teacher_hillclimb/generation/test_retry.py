@@ -13,6 +13,19 @@ from . import simulate as s
 pytestmark = pytest.mark.research
 
 
+def test_even_padded_cells_never_retrieve_an_unpaid_edit():
+    class Guard(np.ndarray):
+        def __getitem__(self, index):
+            assert (np.asarray(index[1]) == 5).all()
+            return super().__getitem__(index)
+
+    t = s.draw("prismatic", "null", 12).menu
+    on = t.on.view(Guard)
+    shop = retry.Budget(replace(t, on=on, valid=np.zeros_like(t.valid)), 2 * len(on))
+    shop.buy(np.arange(len(on)), np.full(len(on), 5))
+    assert shop.finish(study.locked()[1]).size == 0
+
+
 @pytest.mark.parametrize("effect", ("cyanotype", "prismatic"))
 def test_exactly_three_agrees_with_balanced(effect):
     rule = study.locked()[1]

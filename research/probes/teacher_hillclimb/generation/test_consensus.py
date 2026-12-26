@@ -63,6 +63,19 @@ def test_suppresses_unstable_entries_keeps_signed_edit_zero_scale_is_safe():
     assert not z.clean(x, y, z.GRID[-1]).any()
 
 
+def test_tiny_nonzero_medians_and_invalid_unsigned_differences():
+    x = np.ones((16, 1, 1))
+    y = np.repeat(
+        np.array([-0.1] * 7 + [1e-180] * 2 + [0.1] * 7)[:, None, None], 3, axis=2
+    )
+    with np.errstate(over="raise", invalid="raise"):
+        a = z.clean(x, y, z.Rule(0, None, 1))
+        assert (a > 0).all() and np.isfinite(a).all()
+        assert not z.clean(x, y, z.Rule(0.25, None, 1)).any()
+    with pytest.raises(ValueError, match="signed RGB"):
+        z.clean(x, np.zeros_like(y, dtype=np.uint8), z.GRID[0])
+
+
 @pytest.mark.parametrize("reader", saving.READERS)
 def test_all_settings_match_pixel_replay_and_no_extra_selection(reader):
     c, e, seed = next(z.tasks(True))

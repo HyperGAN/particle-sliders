@@ -46,7 +46,14 @@ def estimates(gram, cross, rules):
     a = np.linalg.solve(gram + 0.001 * np.eye(gram.shape[1]), cross)
     center = np.median(a, axis=0)
     mad = np.median(np.abs(a - center), axis=0)
-    relative = np.divide(mad, np.abs(center), out=np.zeros_like(mad), where=center != 0)
+    # Above 2 even the smallest nonzero shrinkage (0.25) sets a tap to
+    # zero. Cap the ratio before squaring so tiny centers remain finite
+    # and the unshrunk rule never multiplies zero by infinity.
+    with np.errstate(over="ignore"):
+        relative = np.divide(
+            mad, np.abs(center), out=np.zeros_like(mad), where=center != 0
+        )
+    relative = np.minimum(relative, 2.0)
     k = np.array([r.strength for r in rules])[:, None, None]
     w = center * np.maximum(0, 1 - k * relative**2)
     bank = gram.mean(0)
@@ -60,12 +67,16 @@ def estimates(gram, cross, rules):
         [goals.get(r.quantile, size) for r, size in zip(rules, scale, strict=True)]
     )
     ratio = np.divide(desired, scale, out=np.ones_like(scale), where=scale > 0)
-    return w * ratio.clip(0.5, 1.5)[:, None, None]
+    result = w * ratio.clip(0.5, 1.5)[:, None, None]
+    require(np.isfinite(result).all(), "nonfinite common filter")
+    return result
 
 
 def clean(x, differences, rule):
     """Public array interface. Mix the same estimate into each actual response."""
-    x, y = (np.asarray(a, dtype=np.float64) for a in (x, differences))
+    raw = np.asarray(differences)
+    require(raw.dtype.kind in "fi", "use signed RGB differences")
+    x, y = (np.asarray(a, dtype=np.float64) for a in (x, raw))
     require(
         x.ndim == y.ndim == 3 and x.shape[1] > 0 and y.shape == (*x.shape[:2], 3),
         "need neutral features and matching RGB changes",

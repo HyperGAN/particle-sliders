@@ -48,8 +48,19 @@ def run(
     spend the original budget. Two-attempt schedules require exactly 32
     admitted starts. If a callback fails, the caller owns any partial work.
     """
-    require(order.ndim == 2 and budget > 0, "invalid schedule or budget")
+    require(
+        all(
+            isinstance(a, (int, np.integer)) and not isinstance(a, bool)
+            for a in (budget, width, limit)
+        )
+        and order.ndim == 2
+        and budget > 0
+        and width >= 3,
+        "invalid schedule or budget",
+    )
+    budget, width, limit = map(int, (budget, width, limit))
     n = len(order)
+    require(budget <= n * (limit + 1), "budget exceeds available actions")
     require(
         limit in (2, 3)
         and order.shape[1] >= 3

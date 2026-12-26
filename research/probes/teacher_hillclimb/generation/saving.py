@@ -53,6 +53,22 @@ def tasks(dev):
             yield c, e, start + k
 
 
+def attempts(valid, order):
+    """Check IDs before any indexing. Archive replays have only three columns."""
+    require(
+        valid.ndim == order.ndim == 2
+        and valid.dtype == bool
+        and valid.shape[0] == order.shape[0] == 32
+        and order.shape[1] >= 2
+        and np.issubdtype(order.dtype, np.integer)
+        and np.all((order[:, :2] >= 0) & (order[:, :2] < valid.shape[1])),
+        "invalid admissions or actions",
+    )
+    first, second = order[:, :2].T
+    require((first != second).all(), "duplicate action")
+    return first, second
+
+
 def minimum(valid, order, *, retries=32):
     """Pay for 32 edits, then retry until 16 qualify or the allowance runs out."""
     require(
@@ -62,8 +78,7 @@ def minimum(valid, order, *, retries=32):
         valid.shape == (32, menu.ACTIONS) and order.shape == valid.shape,
         "expected 32 scenes",
     )
-    first, second = order[:, :2].T
-    require((first != second).all(), "duplicate action")
+    first, second = attempts(valid, order)
     mask = np.zeros_like(valid)
     mask[np.arange(32), first] = True
     passed = valid[np.arange(32), first]
@@ -80,10 +95,7 @@ def buy(table, order, rule, *, random_seed=None):
     """All OFFs and first attempts are paid. Only their observations may be used."""
     n = len(order)
     rows = np.arange(n)
-    first, second = order[:, :2].T
-    require(
-        n == 32 and (first != second).all(), "need two distinct actions for 32 scenes"
-    )
+    first, second = attempts(table.valid, order)
     skip = np.zeros(n, dtype=bool)
     if rule is not None:
         valid = table.valid[rows, first]

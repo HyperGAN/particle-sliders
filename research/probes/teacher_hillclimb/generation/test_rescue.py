@@ -160,3 +160,16 @@ def test_fail_explicitly_on_invalid_assumptions():
         rescue.run(
             order, 3, width=6, budget=96, start=lambda i: True, edit=lambda i, k: np.nan
         )
+
+
+@pytest.mark.parametrize(
+    "limit,budget", [(3.0, 96), (3, 3.5), (3, 96.0), (3, 129), (3, True)]
+)
+def test_reject_bad_budgets_before_paying(limit, budget):
+    def paid(*_):
+        pytest.fail("charged an invalid budget")
+
+    with pytest.raises(ValueError, match="budget"):
+        rescue.run(
+            retry.schedule(32, 5), limit, width=6, budget=budget, start=paid, edit=paid
+        )

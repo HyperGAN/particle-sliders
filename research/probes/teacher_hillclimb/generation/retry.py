@@ -97,7 +97,16 @@ class Budget:
         keep = np.argsort(-values, axis=1, kind="stable")[:, :TREATMENTS]
         rr = np.arange(n)[:, None]
         valid = np.isfinite(values[rr, keep])
-        on, q, match, _, review = (np.where(valid, a[rr, keep], 0) for a in fields)
+        # Invalid padding may point at an unpaid cell. Gather only
+        # entries known to be both paid and eligible.
+        i, j = np.nonzero(valid)
+
+        def observed(a):
+            out = np.zeros(keep.shape, dtype=a.dtype)
+            out[i, j] = a[i, keep[i, j]]
+            return out
+
+        on, q, match, review = map(observed, (t.on, t.quality, t.matched, t.review))
         pool = Pool(t.frame, t.off, on, q, match, valid)
         ids = np.asarray(choose(pool, rule, review), dtype=int)
         scenes = ids // TREATMENTS

@@ -12,6 +12,18 @@ from . import simulate as s
 pytestmark = pytest.mark.research
 
 
+def test_invalid_schedule_and_nonnumeric_bitwise_inversion():
+    t = saving.view(s.draw("prismatic", "scarce", 12, 48), "targeted")
+    order = retry.schedule(32, 12)
+    bad = order.copy()
+    bad[0, :2] = -1, 5
+    for table, plan in [(t, bad), (replace(t, valid=t.valid.astype(np.uint8)), order)]:
+        with pytest.raises(ValueError, match="admissions"):
+            saving.minimum(table.valid, plan)
+        with pytest.raises(ValueError, match="admissions"):
+            saving.buy(table, plan, None)
+
+
 def test_eligibility_and_different_first_orders():
     for seed in range(10):
         t = s.draw("prismatic", "scarce", seed, 48)
