@@ -2063,3 +2063,54 @@ in each tint. Report the shared palette separately. This is a
 descriptive decision on eight specific collections. The test
 cannot establish a benefit on a different generator or family
 of edits.
+
+## Can we spend less on the same photographic prints?
+
+On the original description menu the neutral alone already rules out
+six of 32 sepia starts in the first collection and eight in the second.
+The ON reading cannot undo OFF > 0.35 or an unreadable neutral. Keep
+the 32 neutrals, the same framing groups and all 32 neutral feature
+matrices for ranking. Skip both edits of each rejected start. With both
+word orders otherwise available, require **identical ordered choices**
+to full price on every original and new collection. This saves work
+in a live collection with stable seeds. The original trials paid for
+all images and keep their original prices.
+
+**Cheap screen on known photographs.** Use the same four original tinted
+collections as the [earlier screen](results/marginal.json). Keep the
+average of 15 other positives and compare two ways of stopping at a
+hard maximum of **74** renders. After all 32 neutrals, buy a description
+suffix on every eligible start. While fewer than 16 distinct scenes
+have qualified, buy prefixes on failed eligible starts in scene order.
+Either stop here (minimum) or use the remaining budget up to 74 on
+the weakest valid first edits, then remaining failures in order (ten
+retries with savings reassigned). Stop earlier on exhausting the menu.
+Use the existing rank and the existing ridge solver. Count short sets
+as failures. Check both options against full price on the 64 original
+test scenes, including the neutral-only average.
+
+Advance the cheaper option meeting all of the following, breaking cost
+ties in favor of the minimum. Require at least as many working fits as
+the full average in **each** tint, no wrong-style passes, a gain over
+the neutral-only control in both tints and at most 12 fewer passing
+scenes overall (out of 256). This tests two schedules. We did not add
+other prompt menus or tint estimators. A failure ends the discount
+test here. These four collections are development for this decision.
+
+**If it passes**, freeze the cheaper choice before reading any new
+photograph or recording any new measurements. Compare discounted and
+full averages on the eight new requests with the original 64 new
+test scenes and training seeds. Keep the original 96-render
+comparison as the primary study, with no change to its gates or
+scoring. The discount and its own neutral control form a separate
+paired diagnostic. Charge for all 32 neutrals on each request, count
+every failed purchase and keep failures for incomplete sets. Count
+the whole 24 fits with three seeds per collection, plus ridge results
+on eight. Check exact controls, specificity, folding and blind output
+judgments as in the full study. Require that the full mean passed its
+own test, total price at most 74 on every request, no loss in either
+tint on game or visual successes relative to the full average, and
+more successes than the corresponding neutral-only control on both
+counts in each tint. These counts on eight collections cannot
+establish equivalence over new requests.
+
