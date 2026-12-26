@@ -174,13 +174,14 @@ def reliability(y, p):
     ]
 
 
-def check(y, p):
-    """Axes are plan (ten retries, full), cell and paired draw."""
+def check(y, p, *, plans=("middle", "agreement"), models=NAMES):
+    """Axes are plan (candidate, baseline), cell and paired draw."""
+    raw, control, candidate = models
     require(
         y.ndim == 3
         and y.shape[0] == 2
         and np.isin(y, (0, 1)).all()
-        and set(p) == set(NAMES)
+        and set(p) == set(models)
         and all(v.shape == y.shape and ((v >= 0) & (v <= 1)).all() for v in p.values()),
         "bad forecasts",
     )
@@ -209,18 +210,16 @@ def check(y, p):
             "game_minus_estimate": error,
             "within_five_points": lo > -5 and hi < 5,
         }
-    relative = {
-        k: summary(losses[k] - losses["residual"]) for k in ("raw", "frequency")
-    }
+    relative = {k: summary(losses[k] - losses[candidate]) for k in (raw, control)}
     return {
-        "plans": ["middle", "agreement"],
+        "plans": list(plans),
         "requests": int(actual.size),
         "game_rates": y.mean((1, 2)).tolist(),
         "game": paired(actual),
         "models": estimates,
         "brier_reduction_times_100": relative,
-        "beats_raw": relative["raw"]["interval_points"][0] > 0,
-        "beats_frequency": relative["frequency"]["interval_points"][0] > 0,
+        "beats_" + raw: relative[raw]["interval_points"][0] > 0,
+        "beats_" + control: relative[control]["interval_points"][0] > 0,
     }
 
 

@@ -36,23 +36,38 @@ def draw(source):
         "expected 24 forecasts per arm",
     )
     hits = np.rint(counts).astype(int)
-    score = (hits * (24 - hits)).sum(1)
-    rng = np.random.default_rng(850000)
-    tied, random = rng.permutation(160), rng.permutation(160)
-    order = np.lexsort((tied, -score))
-    tail = order[60:]
-    priority = np.zeros(160, dtype=int)
-    priority[order[:60]] = 1
-    priority[tail[random[tail].argsort()[:20]]] = 5
-    cells = random.reshape(len(stock.CELLS), consensus_game.N)
-    by_cell = cells.argsort(axis=1).argsort(axis=1).ravel() < 8
-    weights = np.stack([priority, 2 * (random < 80), 2 * by_cell])
+    weights = allocation(hits, seed=850000)
     buf = io.StringIO()
     writer = csv.writer(buf, lineterminator="\n")
     writer.writerow(COLUMNS)
     for key, pair, w in zip(keys, hits, weights.T, strict=True):
         writer.writerow([*key, *pair, *w])
     return buf.getvalue().encode(), (hits[:, 0] - hits[:, 1]) / 24, weights
+
+
+def allocation(hits, *, seed):
+    """Take three eighths with certainty and sample one fifth of the remainder."""
+    size = len(hits)
+    require(
+        size in (160, 320)
+        and hits.shape == (size, 2)
+        and np.issubdtype(hits.dtype, np.integer)
+        and ((hits >= 0) & (hits <= 24)).all(),
+        "invalid pair forecasts",
+    )
+    n = size // len(stock.CELLS)
+    top = 3 * size // 8
+    score = (hits * (24 - hits)).sum(1)
+    rng = np.random.default_rng(seed)
+    tied, random = rng.permutation(size), rng.permutation(size)
+    order = np.lexsort((tied, -score))
+    tail = order[top:]
+    priority = np.zeros(size, dtype=int)
+    priority[order[:top]] = 1
+    priority[tail[random[tail].argsort()[: size // 8]]] = 5
+    cells = random.reshape(len(stock.CELLS), n)
+    by_cell = cells.argsort(axis=1).argsort(axis=1).ravel() < n // 2
+    return np.stack([priority, 2 * (random < size // 2), 2 * by_cell])
 
 
 def estimate(forecast, weight, observed):
@@ -83,11 +98,13 @@ def variance(errors, n, size):
 
 def measure(actual, predicted, weights):
     """Full outcomes enter here for the audit, after all selections are fixed."""
+    size = len(actual)
     require(
-        actual.shape == predicted.shape == (160,)
-        and weights.shape == (3, 160)
+        size in (160, 320)
+        and actual.shape == predicted.shape == (size,)
+        and weights.shape == (3, size)
         and np.isin(actual, [-1, 0, 1]).all()
-        and np.all((weights > 0).sum(1) == 80),
+        and np.all((weights > 0).sum(1) == size // 2),
         "incomplete audit",
     )
     priority, uniform, cells = weights
@@ -98,7 +115,7 @@ def measure(actual, predicted, weights):
         d = estimate(f, weight, actual[weight > 0])
         if stratified:
             groups = np.array_split(actual - f, len(stock.CELLS))
-            v = sum(variance(x, 8, len(actual)) for x in groups)
+            v = sum(variance(x, len(x) // 2, size) for x in groups)
         else:
             tail = weight != 1
             n = int((weight[tail] > 0).sum())
@@ -116,6 +133,8 @@ def measure(actual, predicted, weights):
         "uniform": summary(uniform),
         "by_cell": summary(cells, stratified=True),
     }
+    if size == 320:
+        estimates["cell_corrected"] = summary(cells, corrected=True, stratified=True)
     target = estimates["proposed"]
     rmse = target["rms_pp"]
     return {

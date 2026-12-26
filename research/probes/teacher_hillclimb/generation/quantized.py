@@ -12,6 +12,7 @@ from .. import pixels, study
 from ..archive import require
 from ..policy import COUNT
 from . import (
+    amplitude,
     bridge,
     consensus_game,
     economize,
@@ -67,7 +68,14 @@ def render(task, w):
 def audit(source, tag, trials):
     """Replay only the exported game weights. Keep a record of every verdict change."""
     names = stock.columns(
-        tag in (consensus_game.TRIALS, middle_game.TRIALS, factorial.TAG, release.TAG)
+        tag
+        in (
+            consensus_game.TRIALS,
+            middle_game.TRIALS,
+            factorial.TAG,
+            release.TAG,
+            amplitude.TAG,
+        )
     )
     rows = votes.records(source / f"{tag}.csv", names)
     log = (dict(zip(names, r, strict=True)) for r in rows if r[0] != "fast")
@@ -120,6 +128,7 @@ def studies():
     yield middle_game.TRIALS, middle_game.panel()
     yield factorial.TAG, factorial.panel()
     yield release.TAG, release.panel()
+    yield amplitude.TAG, amplitude.panel()
 
 
 if __name__ == "__main__":
