@@ -1,0 +1,93 @@
+"""Exercise the public collector with actual rendered differences, including failures."""
+
+import numpy as np
+import pytest
+
+from .. import pixels, study
+from . import agreement, breadth, collect, consensus, middle, saving
+from . import simulate as s
+
+pytestmark = pytest.mark.research
+
+
+@pytest.mark.parametrize("reader", saving.READERS)
+@pytest.mark.parametrize("plan", ("full", "minimum", "middle"))
+def test_online_matches_exhaustive_replay(plan, reader):
+    c, e, seed = next(middle.tasks(True))
+    task = s.draw(e, c, seed, n=breadth.STREAM)
+    scoring, rank = study.locked()[1], agreement.ranks()[1]
+    table, full, second = middle.setup(task, reader, scoring, rank)
+    valid = table.valid
+    starts, calls = {}, []
+
+    def start(i):
+        assert i not in starts
+        x = pixels.drawing(0, table.frame[i], task.indices[i])[1]
+        starts[i] = x
+        return collect.Neutral(table.frame[i], table.off[i], 0, x)
+
+    def attempt(i, k):
+        assert (i, k) not in calls and i in starts
+        calls.append((i, k))
+        if not valid[i, k]:
+            return None
+        return collect.Edit(
+            table.on[i, k],
+            int(2 * table.review[i, k]),
+            table.quality[i, k],
+            table.matched[i, k],
+            starts[i] @ task.coef[i, k],
+        )
+
+    result = collect.run(start, attempt, seed=seed, plan=plan)
+    mask = {
+        "full": full,
+        "minimum": second.initial,
+        "middle": second.pay(middle.locked()[0]),
+    }[plan]
+    expected = saving.choose(task, table, mask, scoring, rank)
+    assert result.bought == tuple(calls)
+    assert result.renders == 32 + len(calls) == 32 + mask.sum()
+    assert set(result.bought) == set(zip(*np.nonzero(mask), strict=True))
+    assert result.chosen == tuple(divmod(int(i), 6) for i in expected)
+    scenes, coef = s.teachers(task, expected)
+    w = consensus.targets(task.gram[scenes], coef, consensus.locked())[1]
+    np.testing.assert_allclose(result.common, w, atol=1e-9, rtol=1e-9)
+
+
+def test_rejected_costs_retained_and_no_estimate_for_short_pool():
+    def start(i):
+        return collect.Neutral(i % 4, 0.1, 0, np.ones((10, 2)))
+
+    def edit(i, k):
+        return collect.Edit(0.7, 2, 0.9, 0.9, np.ones((10, 3))) if i < 12 else None
+
+    run = collect.run(start, edit, seed=320)
+    assert len(run.chosen) == 12 and run.common is None
+    assert run.renders == 84
+    none = collect.run(start, lambda i, k: None, seed=0)
+    assert not none.chosen and none.common is None
+    assert none.renders == 96
+
+
+def test_stops_on_malformed_callbacks():
+    x = np.ones((10, 2))
+
+    def base(i):
+        return collect.Neutral(i % 4, 0.1, 0, x)
+
+    def wrong(i, k):
+        return collect.Edit(0.7, 2, 0.9, 0.9, np.ones((9, 3)))
+
+    with pytest.raises(ValueError, match="accepted"):
+        collect.run(base, wrong, seed=0)
+
+    def poor(i, k):
+        return collect.Edit(0.7, 2, 0.49, 0.9, np.ones((10, 3)))
+
+    with pytest.raises(ValueError, match="accepted"):
+        collect.run(base, poor, seed=0)
+    with pytest.raises(ValueError, match="neutral"):
+        collect.run(lambda i: collect.Neutral(i, np.nan, 0, x), wrong, seed=1)
+    with pytest.raises(ValueError, match="price"):
+        collect.run(base, wrong, seed=1, plan="unbounded")
