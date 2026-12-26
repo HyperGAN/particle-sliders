@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 
 from ..archive import require
+from . import portrait
 
 MODEL = "stabilityai/sd-turbo"
 REVISION = "c6e32bc7d06218c06c7b893ff91f82ddf487e1e5"
@@ -50,6 +51,8 @@ def side(i):
 
 
 def prompt(i, effect, action):
+    if i >= portrait.START:
+        return portrait.prompt(i, effect, action)
     subject = (SCENES + EXTRA)[i]
     if effect == "off" and action == 0:
         return subject
@@ -72,7 +75,7 @@ def path(out, i, effect, action):
 
 
 def seed(i):
-    return 610000 + i
+    return portrait.seed(i) if i >= portrait.START else 610000 + i
 
 
 def load(out, i, effect="off", action=0):
