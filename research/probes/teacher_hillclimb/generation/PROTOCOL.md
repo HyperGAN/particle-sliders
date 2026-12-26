@@ -1728,3 +1728,61 @@ for each method. These are overlapping contrasts. This diagnostic
 can explain failures of the earlier screening tool. It cannot
 validate a new recipe, establish transfer to different edits or
 replace the prospective price experiment.
+
+## Can sixteen paired checks improve the photographic teachers?
+
+We have seen the first [teacher audit](results/print-audit.json).
+The two primary proposal and ranking comparisons gained three and
+one useful examples respectively. Explicit descriptions in front
+of and after the scene filled six collections. They gave 38 useful
+teachers in 96 slots under the agreement rule. Training on the
+original choices is under way. No decoder results have been opened.
+This is a **separate, exploratory transfer test** of a rule from
+the Anima archive. Keep the original studies unchanged.
+
+1. Use the two fixed 32 × 2 menus (rotating wording and the two
+   descriptions) at the original agreement rank. Freeze the same
+   hard eligibility checks. The first uses 208 eligible pairs and
+   the second 245. Their union has 374 eligible pairs among 643
+   distinct purchases. Each method still pays for 96 renders per
+   collection. No extra images, new prompts or altered thresholds.
+2. For each print, obtain a fourth AI reading of the eligible pairs,
+   individually shuffled across menus and panels. Use the original
+   definition of a useful pair. The reader has no access to the
+   earlier votes, membership in any plan or selection decisions.
+   This lets us replay alternative inspection budgets from the
+   same answers. Report the real effort of obtaining the ratings
+   separately from what the policy consults.
+3. Apply [the frozen Anima policy](limited.py) without fitting it to
+   prints. Use the original 16 ordered choices as incumbents. Use the
+   [original per-image score](retry.py) in place of the archived
+   priority, breaking ties by position in the menu then action. A
+   paired reading must approve a challenger and disapprove its victim
+   to make a replacement. Never query an ineligible or unpurchased
+   option. Keep an incomplete collection unchanged with no checks.
+   Freeze ordered choices and query order for 0, 8, 16, 32 and
+   uncapped review before obtaining new reference votes.
+4. Three other AI sessions per style independently review **all**
+   643 pairs, shuffled across conditions and including rejections.
+   Use readers who did not inspect these print pairs before.
+   Count at least two complete votes as before. Recalculate the
+   baseline on this same new reading. Measure the ceiling in useful
+   distinct scenes per menu capped at 16, with and without the hard
+   checks. Neither hindsight ceiling is a selection recipe.
+5. Primary comparison is **16 checks against zero on descriptions**
+   with agreement (the menu with six complete collections). Use
+   the original +5 overall, at most two lost per style screen. Also
+   report panels, other limits and the same comparison on rotated
+   wording. Keep this separate from the original teacher audit even
+   when it gives the same counts. Readers from one model family may
+   agree on errors.
+
+For the primary menu only, train on the 16-check choices even if
+the teacher screen fails. Use the same three training seeds, step
+count, direct and palette targets, fast comparison and evaluation
+on the 64 displayed images as the original `visual_agreement`.
+Reuse its existing zero-check parameters. Seal the new parameters
+before scoring. Report paired changes, wrong styles, clean controls
+and displayed passing-scene counts. This additional check measures
+numerical fidelity only. It does not change the separate blind
+inspection of the original decoder outcomes.
