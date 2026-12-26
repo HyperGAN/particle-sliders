@@ -1,0 +1,116 @@
+"""Protocol checks with synthetic measurements only."""
+
+import numpy as np
+import pytest
+
+from .. import study
+from . import menu, palette, prints, render, retry
+
+pytestmark = pytest.mark.research
+
+
+def test_render_cost_and_roles():
+    assert len(set(render.SCENES + render.EXTRA)) == 168
+    jobs = list(render.requests("dev", ("off", *palette.PRINTS)))
+    assert len(jobs) == 304
+    for b in prints.BLOCKS:
+        records = prints.jobs(b)
+        assert len(set(records)) == len(records) == 512
+        assert all(render.side(i) == 384 for i, _, _ in records)
+        for e in palette.PRINTS:
+            order = retry.schedule(32, prints.seed(b, e))
+            for j, i in enumerate(prints.indices(b)):
+                assert all((i, e, a) in records for a in order[j, :2])
+        jobs.extend(records)
+    for fold in ("cal", "test"):
+        jobs.extend(render.requests(fold, ("off",)))
+    assert len(jobs) == len(set(jobs)) == 1416
+
+
+def tones():
+    y = np.linspace(0, 1, 64)
+    x = np.tile(y, (64, 1))[..., None]
+    neutral = np.clip(
+        x + np.sin(np.arange(64) * 1.2)[:, None, None] * [0.25, -0.08, 0.14], 0, 1
+    )
+    return neutral, np.repeat(x, 3, axis=2)
+
+
+def test_grades_layout_and_flat_control():
+    neutral, silver = tones()
+    off = palette.describe(neutral)
+    for effect, color in zip(
+        palette.PRINTS,
+        ([0, 0, 0], [0.09, 0.01, -0.1], [-0.12, 0.01, 0.12]),
+        strict=True,
+    ):
+        target = palette.describe(np.clip(silver + color, 0, 1))
+        assert palette.reading(target, effect)[1] == 2
+        assert all(
+            palette.reading(target, other)[1] < 2
+            for other in palette.PRINTS
+            if other != effect
+        )
+        assert palette.measure(off, target, effect)[-1] == 1
+        assert palette.measure(target, target, effect)[-1] == 0
+        wrong = palette.describe(np.clip(silver[:, ::-1] + color, 0, 1))
+        assert palette.measure(off, wrong, effect)[-1] == 0
+        blank = palette.describe(np.ones_like(silver) * 0.5 + color)
+        assert palette.reading(blank, effect)[1] == -1
+        assert palette.measure(off, blank, effect)[-1] == 0
+
+
+def test_affine_field_reduction():
+    x = np.random.default_rng(42).random((384, 384, 3))
+    w = np.arange(12).reshape(4, 3) / 12
+    y = x @ w[:3] + w[3]
+    np.testing.assert_allclose(prints.features(prints.area(x)) @ w, prints.area(y))
+
+
+def fake_table(jobs):
+    rows = []
+    for i, e, k in jobs:
+        if e == "off":
+            continue
+        on = 0.5 + 0.08 * k
+        values = [i, e, k, 0.05, on, 0.8, 0.9, 0, 2 if k > 2 else 1, 1]
+        rows.append(dict(zip(palette.HEAD, values, strict=True)))
+    return rows
+
+
+def test_private_render_free_replay_and_priority(tmp_path):
+    dev = fake_table(render.requests("dev", palette.PRINTS))
+    p = tmp_path / "scores.csv"
+    palette.save(p, dev)
+    assert palette.read(p) == dev
+    locked = prints.optimize(dev)
+    assert all(lock["best"]["actions"] == [0, 1, 5] for lock in locked.values())
+    b, e = "first", "silver"
+    data = fake_table(prints.jobs(b))
+    book = {
+        str(i): {
+            "gram": np.eye(4),
+            "cross": {f"{e}-{k}": np.ones((4, 3)) for k in range(6)},
+        }
+        for i in prints.indices(b)
+    }
+    cases = prints.compare(b, e, data, book, locked)
+    assert tuple(cases) == prints.ARMS
+    for name, (ids, mask) in cases.items():
+        assert len(ids) == 16 and len(set(ids // 6)) == 16
+        assert mask.ravel()[ids].all()
+        assert len(mask) + mask.sum() == 96
+        if name in prints.WIDE:
+            np.testing.assert_array_equal(mask, cases["wide"][1])
+        if name in prints.BASE[:6]:
+            assert (mask.sum(1) == 3).all()
+    assert (cases["wide"][1].sum(1) == 2).all()
+    assert (cases["prefix"][0] % 6 == 5).all()
+    assert (cases["suffix"][0] % 6 == 2).all()
+    with pytest.raises(ValueError):
+        prints.compare(b, e, data[1:], book, locked)
+    # Only an absent-to-clear jump earns a full feedback reward.
+    m = palette.panel(dev, render.FOLDS["dev"], e)
+    panel = menu.Counter(m).buy(np.tile([0, 1, 5], (16, 1)))
+    assert panel.reward(m.off, "clear").sum() == 16
+    assert study.locked()[1].peers == 0

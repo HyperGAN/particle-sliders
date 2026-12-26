@@ -432,3 +432,43 @@ three concepts and two panels of scenes. No significance test on
 repeated reviewers or on slots shared across methods. Do not carry
 this threshold over to the finished-slider comparison.
 
+
+
+### Selection measurements for the real renders
+
+The first six development examples informed these heuristics. An early
+linear score for silver and square root score for the tinted prints
+rejected a normally colored tram, a flower and a robin because the image
+already appeared close to the corresponding print. Square the continuous
+scores and tighten the colored-area limit for silver before evaluating
+the complete development menu. Freeze [these measurements](palette.py)
+across all methods and confirmation images. Only the choice of three
+actions in the fixed arm may depend on the remaining development results.
+
+Use visible 8-bit RGB on [0, 1]. Compute luma with coefficients
+(0.299, 0.587, 0.114). Require luma standard deviation ≥0.07 and at most
+60% of pixels outside [0.02, 0.98]. Similarity is the nonnegative
+correlation of 16 × 16 luma maps and quality is one minus their mean
+absolute difference. Both must reach 0.5. Require OFF ≤0.35 and ON > OFF.
+
+- Silver strength is squared proximity to gray, declining from one at
+  zero mean channel range to zero at 0.16. A clear print also needs mean
+  range ≤0.04 and at most 1% of pixels with range above 0.10.
+- For tints, combine coverage of the expected red-blue contrast, its
+  fraction of the mean channel range and the remaining RGB variation
+  within 16 luma bands. A clear print needs coverage ≥0.45, purity ≥0.80,
+  remaining scatter ≤0.04 and combined strength ≥0.36.
+- A readable, non-clear image with strength ≥0.23 is partial. Supply the
+  numeric and ordinal readings from these same pixels. They can share
+  errors. Keep separate blinded judgments for evaluation.
+
+### Additional paired contrast in the released-game experiment
+
+Before reading any outcomes, add one descriptive comparison of the
+combined changes on the existing 240 paired test draws. Compare 32 × 2
+plus agreement directly to 24 × 3 with the original score. Use the
+same splits, controls and intervals. Include the intermediate steps
+in the same table, as well as the fast learner's paired estimate on
+exactly the same selections. This adds no trials or tuning. Retain the
+two pre-specified primary comparisons and their own screens.
+

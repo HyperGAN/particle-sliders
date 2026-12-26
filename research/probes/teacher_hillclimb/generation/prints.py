@@ -1,0 +1,288 @@
+"""Reproduce paid prompt choices on SD-Turbo. No held-out visual vote enters here."""
+
+import argparse
+import csv
+from dataclasses import replace
+from itertools import combinations
+from pathlib import Path
+
+import numpy as np
+
+from .. import archive, study
+from ..archive import require
+from ..policy import COUNT
+from . import agreement, breadth, menu, palette, render, retry
+from . import simulate as s
+
+BLOCKS = ("first", "second")
+BASE = ("suffix", "prefix", "balanced", "fixed", "sham", "adaptive", "retry")
+WIDE = ("wide", "scores", "ablation", "agreement")
+ARMS = (*BASE, *WIDE)
+HEAD = ("block", "effect", "arm", "slot", "scene", "action")
+
+
+def seed(block, effect):
+    return 710000 + 1000 * BLOCKS.index(block) + palette.PRINTS.index(effect)
+
+
+def indices(block):
+    start = len(render.SCENES) + 8 * BLOCKS.index(block)
+    return (*render.FOLDS[block], *range(start, start + 8))
+
+
+def extra_jobs(block, effects=palette.PRINTS):
+    """The locked wide rule spends exactly two attempts at each new neutral."""
+    plan = breadth.locked()
+    require(plan.starts == 32 and plan.start == 2, "different expansion")
+    for row, i in enumerate(indices(block)[24:], 24):
+        yield i, "off", 0
+        for effect in effects:
+            order = retry.schedule(plan.starts, seed(block, effect))
+            for k in sorted(order[row, :2]):
+                yield i, effect, int(k)
+
+
+def jobs(block):
+    return [*render.requests(block, ("off", *palette.PRINTS)), *extra_jobs(block)]
+
+
+def area(rgb):
+    """Average into a 64 × 64 training field before pixel clipping."""
+    h, w, c = rgb.shape
+    require(c == 3 and h % 64 == 0 and w % 64 == 0, "incompatible image")
+    return (
+        rgb.reshape(64, h // 64, 64, w // 64, 3)
+        .mean((1, 3), dtype=np.float64)
+        .reshape(-1, 3)
+    )
+
+
+def features(x):
+    """A shared affine RGB model with one constant column."""
+    return np.column_stack((x, np.ones(len(x))))
+
+
+def measures(cache, block):
+    """Read present cells only. Store scores and compact cross-products for 32 × 2."""
+    seen = {e: retry.schedule(32, seed(block, e))[:, :2] for e in palette.PRINTS}
+    book = {}
+    rows = []
+    for i, e, k in jobs(block):
+        rgb = render.load(cache, i, e, k)
+        if e == "off":
+            neutral = palette.describe(palette.display(rgb))
+            x = features(area(rgb))
+            book[str(i)] = {"gram": (x.T @ x).tolist(), "cross": {}}
+            continue
+        values = palette.measure(neutral, palette.describe(palette.display(rgb)), e)
+        rows.append(dict(zip(palette.HEAD, [i, e, k, *values], strict=True)))
+        position = indices(block).index(i)
+        if k in seen[e][position]:
+            diff = area(rgb) - x[:, :3]
+            book[str(i)]["cross"][f"{e}-{k}"] = (x.T @ diff).tolist()
+    return rows, book
+
+
+def optimize(rows):
+    """The best static wording set may differ from one requested style to another."""
+    rule = study.locked()[1]
+    results = {}
+    for e in palette.PRINTS:
+        m = palette.panel(rows, render.FOLDS["dev"], e)
+        value = retry.rank(m, m.off[:, None], rule)
+        trials = []
+        for actions in combinations(range(menu.ACTIONS), 3):
+            best = value[:, actions].max(axis=1)
+            valid = m.valid[:, actions]
+            clear = valid & (m.review[:, actions] >= 1)
+            trials.append(
+                {
+                    "actions": list(actions),
+                    "clear": int(clear.any(1).sum()),
+                    "valid": int(valid.any(1).sum()),
+                    "score": round(float(best[np.isfinite(best)].sum()), 8),
+                }
+            )
+        best = max(trials, key=lambda r: (r["clear"], r["valid"], r["score"]))
+        results[e] = {"best": best, "trials": trials}
+    return results
+
+
+def static(block, effect, table, plan, rule):
+    ids, take = menu.collect(table, plan, rule, seed(block, effect))
+    paid = np.zeros_like(table.valid)
+    paid[np.arange(len(table.frame))[:, None], take] = True
+    return ids, paid
+
+
+def wide_table(rows, block, effect):
+    """Unbought extra variants have no score and can never be selected."""
+    scenes = indices(block)
+    local = {
+        (r["scene"], r["action"]): r
+        for r in rows
+        if r["effect"] == effect and r["scene"] in scenes
+    }
+    require(len(local) == 24 * 6 + 8 * 2, "incorrect count of treatments")
+    packed = []
+    for i in scenes:
+        measured = [k for k in range(6) if (i, k) in local]
+        require(len(measured) == (6 if i in scenes[:24] else 2), "wrong menu")
+        example = local[i, measured[0]]
+        for k in range(6):
+            if (i, k) in local:
+                packed.append(local[i, k])
+            else:
+                # Inert padding for the rectangular array, never used as evidence.
+                packed.append(
+                    dict(
+                        example,
+                        action=k,
+                        valid=0,
+                        on=0.0,
+                        matched=0.0,
+                        quality=0.0,
+                        on_grade=-1,
+                    )
+                )
+    return palette.panel(packed, scenes, effect), set(local)
+
+
+def compare(block, effect, rows, book, locked):
+    full, present = wide_table(rows, block, effect)
+    table = breadth.prefix(full, 24)
+    rule = study.locked()[1]
+    trial = seed(block, effect)
+    feedback = s.locked()
+    choices = {}
+    plans = (
+        menu.SUFFIX,
+        menu.PREFIX,
+        "balanced",
+        tuple(locked[effect]["best"]["actions"]),
+    )
+    for name, plan in zip(BASE[:4], plans, strict=True):
+        choices[name] = static(block, effect, table, plan, rule)
+    for name in ("sham", "adaptive"):
+        ids, take = menu.collect(table, feedback, rule, trial, sham=name == "sham")
+        paid = np.zeros_like(table.valid)
+        paid[np.arange(len(table.frame))[:, None], take] = True
+        choices[name] = ids, paid
+    choices["retry"] = retry.collect(table, retry.locked(), rule, trial)
+    wide, used = breadth.collect(full, breadth.locked(), rule, trial)
+    choices["wide"] = wide, used
+    scenes = indices(block)
+    gram = np.array([book[str(i)]["gram"] for i in scenes])
+    cross = np.array(
+        [
+            book[str(scenes[r])]["cross"][f"{effect}-{k}"]
+            for r, k in zip(*np.nonzero(used & full.valid), strict=True)
+        ]
+    )
+    pairs = agreement.paid(full, used, gram, cross, rule)
+    require(np.array_equal(wide, pairs.pick(agreement.Rank())), "new wide baseline")
+    scores, full_rank = agreement.ranks()
+    for name, rank in zip(
+        WIDE[1:], (scores, replace(full_rank, direction=0.0), full_rank), strict=True
+    ):
+        choices[name] = pairs.pick(rank), used
+
+    for ids, paid in choices.values():
+        require(
+            len(paid) + paid.sum() == 96 and paid.any(axis=1).all(), "unmatched budget"
+        )
+        require(
+            all(
+                (scenes[r], k) in present
+                for r, k in zip(*np.nonzero(paid), strict=True)
+            ),
+            "charged an unrendered cell",
+        )
+        require(
+            len(set(ids // 6)) == len(ids) <= COUNT
+            and (ids >= 0).all()
+            and paid.ravel()[ids].all()
+            and full.valid.ravel()[ids].all(),
+            "invalid selection",
+        )
+    return choices
+
+
+def select(out, source):
+    rows = palette.read(source / "print-measures.csv")
+    require(
+        [(r["scene"], r["effect"], r["action"]) for r in rows]
+        == [job for b in BLOCKS for job in jobs(b) if job[1] != "off"],
+        "menu cells changed",
+    )
+    book = archive.read(source / "print-products.json")
+    locked = archive.read(s.DATA / "print-lock.json")
+    require(
+        locked == optimize(palette.read(s.DATA / "print-dev.csv")),
+        "development lock changed",
+    )
+    orders = {}
+    with (out / "print-choices.csv").open("w", newline="") as file:
+        writer = csv.writer(file, lineterminator="\n")
+        writer.writerow(HEAD)
+        for b in BLOCKS:
+            for e in palette.PRINTS:
+                for arm, (ids, paid) in compare(b, e, rows, book, locked).items():
+                    orders[f"{b}/{e}/{arm}"] = [
+                        np.flatnonzero(row).tolist() for row in paid
+                    ]
+                    for slot, j in enumerate(ids, 1):
+                        writer.writerow([b, e, arm, slot, indices(b)[j // 6], j % 6])
+    study.dump(out / "print-paid.json", orders)
+
+
+def extract(cache, out):
+    cells = []
+    book = {}
+    all_jobs = []
+    for b in BLOCKS:
+        items, stats = measures(cache, b)
+        cells.extend(items)
+        book.update(stats)
+        all_jobs.extend(jobs(b))
+    palette.save(out / "print-measures.csv", cells)
+    study.dump(out / "print-products.json", book)
+    study.dump(out / "print-source.json", render.verify_cache(cache, all_jobs))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("stage", choices=("dev", "extra", "extract", "select"))
+    parser.add_argument("out", type=Path)
+    parser.add_argument("--model", type=Path)
+    parser.add_argument("--cache", type=Path)
+    parser.add_argument("--source", type=Path, default=s.DATA)
+    args = parser.parse_args()
+    args.out.mkdir(exist_ok=True, parents=True)
+    if args.stage == "extra":
+        if not args.cache or not args.model:
+            parser.error("provide --model and --cache")
+        render.verify_model(args.model)
+        render.collect(
+            args.model, args.cache, [job for b in BLOCKS for job in extra_jobs(b)]
+        )
+    if args.stage == "dev":
+        if args.cache:
+            palette.save(
+                args.out / "print-dev.csv",
+                palette.table(args.cache, render.FOLDS["dev"]),
+            )
+            manifest = render.verify_cache(
+                args.cache, render.requests("dev", ("off", *palette.PRINTS))
+            )
+            study.dump(args.out / "print-dev-source.json", manifest)
+        table = palette.read(
+            (args.out if args.cache else args.source) / "print-dev.csv"
+        )
+        study.dump(args.out / "print-lock.json", optimize(table))
+    if args.stage == "extract":
+        if not args.cache:
+            parser.error("provide --cache")
+        extract(args.cache, args.out)
+    if args.stage == "select":
+        select(args.out, args.source)
