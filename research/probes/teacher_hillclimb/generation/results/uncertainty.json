@@ -1,0 +1,103 @@
+{
+  "attempts": 720,
+  "frequency": {
+    "cyanotype": [
+      [
+        1,
+        19
+      ],
+      [
+        306,
+        329
+      ]
+    ],
+    "prismatic": [
+      [
+        1,
+        88
+      ],
+      [
+        152,
+        266
+      ]
+    ]
+  },
+  "trace": [
+    {
+      "brier": 0.1692491319,
+      "mode": "clean",
+      "scale": 0.5
+    },
+    {
+      "brier": 0.1467303241,
+      "mode": "clean",
+      "scale": 0.75
+    },
+    {
+      "brier": 0.1251398534,
+      "mode": "clean",
+      "scale": 1
+    },
+    {
+      "brier": 0.1292992863,
+      "mode": "clean",
+      "scale": 1.25
+    },
+    {
+      "brier": 0.232339892,
+      "mode": "clean",
+      "scale": 1.5
+    },
+    {
+      "brier": 0.1202039931,
+      "mode": "scatter",
+      "scale": 0.5
+    },
+    {
+      "brier": 0.0806544174,
+      "mode": "scatter",
+      "scale": 0.75
+    },
+    {
+      "brier": 0.0641059028,
+      "mode": "scatter",
+      "scale": 1
+    },
+    {
+      "brier": 0.0869767554,
+      "mode": "scatter",
+      "scale": 1.25
+    },
+    {
+      "brier": 0.1922381366,
+      "mode": "scatter",
+      "scale": 1.5
+    },
+    {
+      "brier": 0.121648341,
+      "mode": "joint",
+      "scale": 0.5
+    },
+    {
+      "brier": 0.0814814815,
+      "mode": "joint",
+      "scale": 0.75
+    },
+    {
+      "brier": 0.0597800926,
+      "mode": "joint",
+      "scale": 1
+    },
+    {
+      "brier": 0.0706283758,
+      "mode": "joint",
+      "scale": 1.25
+    },
+    {
+      "brier": 0.1626711998,
+      "mode": "joint",
+      "scale": 1.5
+    }
+  ],
+  "winner": 12
+}
