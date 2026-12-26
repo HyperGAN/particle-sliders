@@ -188,3 +188,19 @@ definition of each operator. Include the shared sequential baseline with
 a 24-scene cap. The 96-render comparison is fixed versus active with each
 locked selector. Filmstrip columns are OFF, sequential, fixed, active,
 active with an extra reader and target. A missing fit gets a blank tile.
+
+### Conservative replacement after reviewing the fixed-pool results
+
+Post hoc question. Full reranking discarded some good Anima teachers and
+a targeted check mattered in the pixel task. Test whether a **clear**
+replacement alone warrants changing the stored choice. Prefer a candidate
+the extra reader rates clear at ON and absent or partial at OFF. An
+unreadable pair never earns this priority. Then prefer an incumbent, then
+the highest original positive score, then input order. Enforce all the same
+validity checks and distinct scene IDs. Use both historical and relaxed
+positive floors. Never change an incumbent just because another partial
+case scores a little higher. Report actual additions and losses against
+the incumbent and rotate the three AI reading sessions so each supplies the
+additional check once. Each comparison uses the two remaining readers as
+its joint reference. The rotations reuse data and cannot be pooled as
+independent replications. No further threshold selection on this archive.
