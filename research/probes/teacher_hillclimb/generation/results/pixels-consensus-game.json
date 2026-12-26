@@ -1,0 +1,129 @@
+{
+  "changes": [
+    [
+      "scarce",
+      "prismatic",
+      820002,
+      "coarse_agreement",
+      52,
+      46
+    ],
+    [
+      "scarce",
+      "cyanotype",
+      821011,
+      "pooled",
+      55,
+      56
+    ],
+    [
+      "reversal",
+      "cyanotype",
+      829012,
+      "pooled",
+      54,
+      51
+    ]
+  ],
+  "counts": {
+    "agreement": {
+      "attempts": 160,
+      "complete": 160,
+      "different_scenes": 15,
+      "displayed": 138,
+      "gained": 0,
+      "lost": 0,
+      "raw": 138,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "balanced": {
+      "attempts": 160,
+      "complete": 148,
+      "different_scenes": 17,
+      "displayed": 94,
+      "gained": 0,
+      "lost": 0,
+      "raw": 94,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "clean": {
+      "attempts": 160,
+      "complete": 160,
+      "different_scenes": 0,
+      "displayed": 160,
+      "gained": 0,
+      "lost": 0,
+      "raw": 160,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "coarse_agreement": {
+      "attempts": 80,
+      "complete": 80,
+      "different_scenes": 13,
+      "displayed": 56,
+      "gained": 0,
+      "lost": 1,
+      "raw": 57,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "coarse_common": {
+      "attempts": 80,
+      "complete": 80,
+      "different_scenes": 15,
+      "displayed": 48,
+      "gained": 0,
+      "lost": 0,
+      "raw": 48,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "coarse_minimum": {
+      "attempts": 80,
+      "complete": 80,
+      "different_scenes": 23,
+      "displayed": 25,
+      "gained": 0,
+      "lost": 0,
+      "raw": 25,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "common": {
+      "attempts": 160,
+      "complete": 160,
+      "different_scenes": 31,
+      "displayed": 108,
+      "gained": 0,
+      "lost": 0,
+      "raw": 108,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "minimum": {
+      "attempts": 160,
+      "complete": 160,
+      "different_scenes": 34,
+      "displayed": 78,
+      "gained": 0,
+      "lost": 0,
+      "raw": 78,
+      "wrong": 0,
+      "wrong_displayed": 0
+    },
+    "pooled": {
+      "attempts": 160,
+      "complete": 160,
+      "different_scenes": 26,
+      "displayed": 79,
+      "gained": 1,
+      "lost": 1,
+      "raw": 79,
+      "wrong": 0,
+      "wrong_displayed": 0
+    }
+  }
+}
