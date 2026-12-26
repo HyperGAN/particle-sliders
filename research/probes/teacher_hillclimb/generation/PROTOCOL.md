@@ -2114,3 +2114,16 @@ more successes than the corresponding neutral-only control on both
 counts in each tint. These counts on eight collections cannot
 establish equivalence over new requests.
 
+
+**Screen result.** The [locked measurements](results/discount.json)
+gave three working fits to both discounted schedules. The suffix-first
+minimum took 246 renders and passed 221 of 256 scenes. The hard cap
+took 296 and passed 232. Only the latter was within 12 of full price
+at 234. Keep the six original targets and add the two capped targets
+as a separate comparison within each block. Use the same shuffle of
+all first-seed images and the same vote on any duplicate display.
+Only the six full-price targets enter the primary test. The full test
+has 192 fitted or missing rows including the cheap controls. The
+supplement has 64. Check the exact same ordered teacher choices for
+the full menu after skipping edits of rejected starts.
+

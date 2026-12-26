@@ -5,7 +5,7 @@ from pathlib import Path
 
 from .. import archive, study
 from ..archive import require
-from . import confirm, output_votes, readout, simulate, standards
+from . import confirm, discount, output_votes, readout, simulate, standards
 
 DESIGN = readout.Panel("confirm", "heldout", confirm.CELLS, confirm.table)
 ARM = "visual_agreement"
@@ -13,16 +13,25 @@ ARM = "visual_agreement"
 
 def summary(rows):
     def group(part):
+        primary = [r for r in part if r["arm"] != "capped"]
         by_target = {
-            name: readout.totals([r for r in part if r["target"] == name])
+            name: readout.totals([r for r in primary if r["target"] == name])
             for name in confirm.TARGETS
         }
+        capped = {
+            t: readout.totals(
+                [r for r in part if r["arm"] == "capped" and r["target"] == t]
+            )
+            for t in discount.TARGETS
+        }
         require(
-            len({r["requests"] for r in by_target.values()}) == 1,
+            len({r["requests"] for r in (*by_target.values(), *capped.values())}) == 1,
             "incomplete comparison",
         )
         return {
             "counts": by_target,
+            "capped": capped,
+            "capped_vs_full": readout.compare(part, ("capped", "mean"), (ARM, "mean")),
             "mean_against": {
                 name: readout.compare(part, (ARM, "mean"), (ARM, name))
                 for name in confirm.TARGETS[1:]
@@ -86,6 +95,30 @@ def decision(results, visual):
     }
 
 
+def discount_decision(results, visual, primary):
+    """The extra diagnostic cannot grant or revoke the primary conclusion."""
+    styles = {}
+    for e in DESIGN.styles:
+        counts = results["stock"]["styles"][e]
+        seen = visual["styles"][e]
+        candidate = counts["capped"]["mean"]
+        useful = seen["capped/mean"]["useful"]
+        styles[e] = {
+            "specific": candidate["other"] == 0,
+            "at_least_full": candidate["visible"]
+            >= counts["counts"]["mean"]["visible"],
+            "visual_at_least_full": useful >= seen[ARM + "/mean"]["useful"],
+            "beats_neutral": candidate["visible"]
+            > counts["capped"]["mean_neutral"]["visible"],
+            "visual_beats_neutral": useful > seen["capped/mean_neutral"]["useful"],
+        }
+    return {
+        "primary_passed": primary["passes"],
+        "styles": styles,
+        "passes": primary["passes"] and all(all(v.values()) for v in styles.values()),
+    }
+
+
 def evaluate(out, source, parts=None):
     rows, checks = readout.scored(out, source, parts, DESIGN)
     require(standards.locked(source)["qualified"], "pilot did not qualify")
@@ -95,9 +128,14 @@ def evaluate(out, source, parts=None):
 def audit(out, source):
     visual = output_votes.evaluate(source, DESIGN)
     result = archive.read(source / "confirm.json")
+    primary = decision(result, visual)
     study.dump(
         out / "confirm-audit.json",
-        {"visual": visual, "decision": decision(result, visual)},
+        {
+            "visual": visual,
+            "decision": primary,
+            "discount": discount_decision(result, visual, primary),
+        },
     )
 
 

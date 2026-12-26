@@ -11,7 +11,6 @@ from . import (
     agreement,
     collect,
     color,
-    confirm,
     marginal,
     menu,
     palette,
@@ -96,23 +95,27 @@ def pick(scenes, effect, rows, book, plan):
     }
 
 
-def menus(source, *, fresh=False, plans=PLANS):
-    if fresh:
-        groups = confirm.choices(source)
-        scene_list = confirm.indices
-        prefix = "confirm"
-    else:
-        prints.verify(source)
-        original = votes.choices(source)
-        groups = {(b, e): original[b, e, "visual_agreement"] for b, e in votes.CELLS}
-        scene_list = prints.indices
-        prefix = "print"
-    rows = palette.read(source / f"{prefix}-measures.csv")
-    book = archive.read(source / f"{prefix}-products.json")
+def locked():
+    # Screen b12e95fb predates the extraction of the new measurements.
+    path = simulate.DATA / LOCK
+    require(
+        archive.digest(path.read_bytes())
+        == "f6b68796fa463931427dceedd716650d278296e97d7cfb8257b9379ea6b5f0fb",
+        "changed discount screen",
+    )
+    return archive.read(path)["winner"]
+
+
+def menus(source):
+    prints.verify(source)
+    original = votes.choices(source)
+    groups = {(b, e): original[b, e, "visual_agreement"] for b, e in votes.CELLS}
+    rows = palette.read(source / "print-measures.csv")
+    book = archive.read(source / "print-products.json")
     result = {}
     for (b, e), pairs in groups.items():
-        requested = ("full", *plans) if e in marginal.TINTS else ("full",)
-        options = {p: pick(scene_list(b), e, rows, book, p) for p in requested}
+        requested = ("full", *PLANS) if e in marginal.TINTS else ("full",)
+        options = {p: pick(prints.indices(b), e, rows, book, p) for p in requested}
         full = options["full"]
         require(
             full["pairs"] == list(map(list, pairs))

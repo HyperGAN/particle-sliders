@@ -49,12 +49,20 @@ def test_schedule_and_tied_descriptions(panel):
     ]
     assert {j[0] for j in jobs} == set(range(400, 528))
     groups = confirm.choices(panel)
-    assert len(groups["set1", "sepia"]) == 16
-    assert {a for _, a in groups["set1", "sepia"]} == {2}
-    assert groups["set3", "cyan"] == []
-    assert sorted(groups["set4", "cyan"]) == [(i, 2) for i in range(496, 501)]
+    for price in ("full", "capped"):
+        assert len(groups["set1", "sepia"][price]) == 16
+        assert {a for _, a in groups["set1", "sepia"][price]} == {2}
+        assert groups["set3", "cyan"][price] == []
+        assert sorted(groups["set4", "cyan"][price]) == [
+            (i, 2) for i in range(496, 501)
+        ]
     locked = archive.read(panel / "confirm-choices.json")
     assert all(c["renders"] == 96 for c in locked["cells"].values())
+    assert locked["discount"] == "middle"
+    assert all(
+        c["capped"]["renders"] <= 74 and c["pruned"]["pairs"] == c["pairs"]
+        for c in locked["cells"].values()
+    )
     assert locked["cells"]["set4/cyan"]["valid_pairs"] == 10
     # Even an unused change to an input invalidates the collection lock.
     products = panel / "confirm-products.json"
@@ -118,11 +126,13 @@ def test_paired_seed_schedule_and_blank_exports(panel, monkeypatch):
         confirm.main(["fit", p, "--source", p, "--cache", p, "--shard", str(shard)])
     confirm.main(["combine", p, "--source", p, "--parts", p])
     rows = confirm.table(panel)
-    assert len(rows) == 8 * 6 * 4 and sum(w is None for *_, w in rows) == 40
+    assert len(rows) == 8 * 8 * 4 and sum(w is None for *_, w in rows) == 56
     for j, (b, e) in enumerate(confirm.CELLS):
-        local = rows[j * 24 : (j + 1) * 24]
-        assert tuple(x[0].target for x in local[::4]) == confirm.TARGETS
-        assert len({x[0].selection for x in local[4:]}) == 1
+        local = rows[j * 32 : (j + 1) * 32]
+        assert tuple(x[0].target for x in local[:24:4]) == confirm.TARGETS
+        assert tuple(x[0].target for x in local[24::4]) == ("mean", "mean_neutral")
+        assert len({x[0].selection for x in local[4:24]}) == 1
+        assert len({x[0].selection for x in local[24:]}) == 1
         assert [i for i, _ in local[0][0].choices] == list(confirm.indices(b)[:16])
         for case, learner, seed, w in local:
             if learner == "stock":

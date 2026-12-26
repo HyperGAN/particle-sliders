@@ -14,6 +14,7 @@ from . import (
     agreement,
     color,
     decoder,
+    discount,
     marginal,
     menu,
     palette,
@@ -123,21 +124,40 @@ def decisions(source):
             and min(r["matched"], r["quality"]) >= 0.5
         )
         require(r["valid"] == passed, "different admission gate")
+    winner = discount.locked()
+    cells = {}
+    for b, e in CELLS:
+        original = pick(b, e, rows, book)
+        pruned = discount.pick(indices(b), e, rows, book, "full")
+        capped = discount.pick(indices(b), e, rows, book, winner)
+        require(
+            original["pairs"] == pruned["pairs"]
+            and pruned["renders"] == 96 - 2 * pruned["rejected"]
+            and capped["renders"] <= 74
+            and all(item in pruned["bought"] for item in capped["bought"]),
+            "full choices changed or cap exceeded",
+        )
+        cells[f"{b}/{e}"] = dict(original, pruned=pruned, capped=capped)
     return {
+        "discount": winner,
         "inputs": {
             name: archive.digest((source / name).read_bytes()) for name in INPUTS
         },
-        "cells": {f"{b}/{e}": pick(b, e, rows, book) for b, e in CELLS},
+        "cells": cells,
     }
 
 
 def choices(source):
     locked = archive.read(source / "confirm-choices.json")
     require(locked == decisions(source), "changed confirmation choices")
-    return {
-        (b, e): [tuple(pair) for pair in locked["cells"][f"{b}/{e}"]["pairs"]]
-        for b, e in CELLS
-    }
+    groups = {}
+    for b, e in CELLS:
+        cell = locked["cells"][f"{b}/{e}"]
+        groups[b, e] = {
+            key: [tuple(pair) for pair in row["pairs"]]
+            for key, row in (("full", cell), ("capped", cell["capped"]))
+        }
+    return groups
 
 
 class Case(decoder.Case):
@@ -161,7 +181,9 @@ def design(groups, shard=None):
         clean = tuple((i, None) for i in indices(b)[:COUNT])
         yield Case(b, e, "clean", "exact", clean)
         for t in TARGETS[1:]:
-            yield Case(b, e, "visual_agreement", t, tuple(groups[b, e]))
+            yield Case(b, e, "visual_agreement", t, tuple(groups[b, e]["full"]))
+        for t in discount.TARGETS:
+            yield Case(b, e, "capped", t, tuple(groups[b, e]["capped"]))
 
 
 def tensors(cache, case, goal=None):

@@ -35,9 +35,13 @@ def test_confirmed_panel_requires_visual_gain_and_exact_controls(tmp_path, monke
         )
     }
     groups = {
-        (b, e): [(i, 2) for i in confirm.indices(b)[:16]] for b, e in design.cells
+        (b, e): {
+            "full": [(i, 2) for i in confirm.indices(b)[:16]],
+            "capped": [(i, 5) for i in confirm.indices(b)[:16]],
+        }
+        for b, e in design.cells
     }
-    groups[design.cells[-1]] = []
+    groups[design.cells[-1]]["full"] = []
     monkeypatch.setattr(confirm, "choices", lambda source: groups)
     monkeypatch.setattr(standards, "standards", lambda source: goals)
     monkeypatch.setattr(standards, "locked", lambda source: {"qualified": True})
@@ -86,6 +90,8 @@ def test_confirmed_panel_requires_visual_gain_and_exact_controls(tmp_path, monke
     c.evaluate(p, p)
     assert archive.read(p / "confirm.json") == before
     assert before["stock"]["all"]["counts"]["mean"]["visible"] == 21
+    assert before["stock"]["all"]["capped"]["mean"]["visible"] == 24
+    assert before["stock"]["all"]["capped_vs_full"]["wins"] == 3
     monkeypatch.setattr(render, "verify_cache", lambda cache, jobs: "test")
     black = np.zeros((1, 1, 3), dtype=np.uint8)
     monkeypatch.setattr(
@@ -104,10 +110,16 @@ def test_confirmed_panel_requires_visual_gain_and_exact_controls(tmp_path, monke
     c.audit(p, p)
     report = archive.read(p / "confirm-audit.json")
     assert report["decision"]["passes"]
+    assert report["discount"]["passes"]
     visual = report["visual"]
+    visual["styles"]["sepia"]["capped/mean"]["useful"] -= 1
+    assert c.decision(before, visual)["passes"]
+    assert not c.discount_decision(before, visual, report["decision"])["passes"]
+    visual["styles"]["sepia"]["capped/mean"]["useful"] += 1
     clean = before["stock"]["styles"]["sepia"]["counts"]["exact"]
     clean["visible"] -= 1
     assert not c.decision(before, visual)["passes"]
+    assert not c.discount_decision(before, visual, c.decision(before, visual))["passes"]
     clean["visible"] += 1
     cyan = visual["styles"]["cyan"]
     assert cyan["visual_agreement/mean"]["useful"] == 24
