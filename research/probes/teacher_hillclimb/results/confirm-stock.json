@@ -1,0 +1,154 @@
+{
+  "same_seeds_fast": {
+    "families": {
+      "lookalike": {
+        "checks": 1814,
+        "incomplete": 0,
+        "swaps": 99,
+        "working": {
+          "free": 4,
+          "replacement": 3,
+          "review": 9,
+          "sequential": 0
+        }
+      },
+      "misleading": {
+        "checks": 1860,
+        "incomplete": 0,
+        "swaps": 156,
+        "working": {
+          "free": 0,
+          "replacement": 0,
+          "review": 0,
+          "sequential": 0
+        }
+      },
+      "noisy": {
+        "checks": 1878,
+        "incomplete": 0,
+        "swaps": 102,
+        "working": {
+          "free": 3,
+          "replacement": 3,
+          "review": 2,
+          "sequential": 1
+        }
+      },
+      "plain": {
+        "checks": 1948,
+        "incomplete": 0,
+        "swaps": 75,
+        "working": {
+          "free": 11,
+          "replacement": 11,
+          "review": 11,
+          "sequential": 7
+        }
+      },
+      "rare-framing": {
+        "checks": 1955,
+        "incomplete": 0,
+        "swaps": 78,
+        "working": {
+          "free": 6,
+          "replacement": 7,
+          "review": 8,
+          "sequential": 5
+        }
+      },
+      "whole-scene": {
+        "checks": 2002,
+        "incomplete": 0,
+        "swaps": 110,
+        "working": {
+          "free": 2,
+          "replacement": 6,
+          "review": 3,
+          "sequential": 0
+        }
+      }
+    },
+    "gate": null,
+    "paired": {
+      "difference_pp": 11.806,
+      "interval_pp": [
+        6.25,
+        18.056
+      ],
+      "losses": 2,
+      "ties": 123,
+      "wins": 19
+    },
+    "requests": 144
+  },
+  "stock": {
+    "families": {
+      "lookalike": {
+        "checks": 1814,
+        "incomplete": 0,
+        "swaps": 99,
+        "working": {
+          "replacement": 4,
+          "sequential": 0
+        }
+      },
+      "misleading": {
+        "checks": 1860,
+        "incomplete": 0,
+        "swaps": 156,
+        "working": {
+          "replacement": 0,
+          "sequential": 0
+        }
+      },
+      "noisy": {
+        "checks": 1878,
+        "incomplete": 0,
+        "swaps": 102,
+        "working": {
+          "replacement": 4,
+          "sequential": 1
+        }
+      },
+      "plain": {
+        "checks": 1948,
+        "incomplete": 0,
+        "swaps": 75,
+        "working": {
+          "replacement": 11,
+          "sequential": 8
+        }
+      },
+      "rare-framing": {
+        "checks": 1955,
+        "incomplete": 0,
+        "swaps": 78,
+        "working": {
+          "replacement": 6,
+          "sequential": 5
+        }
+      },
+      "whole-scene": {
+        "checks": 2002,
+        "incomplete": 0,
+        "swaps": 110,
+        "working": {
+          "replacement": 4,
+          "sequential": 0
+        }
+      }
+    },
+    "gate": null,
+    "paired": {
+      "difference_pp": 10.417,
+      "interval_pp": [
+        4.861,
+        15.972
+      ],
+      "losses": 2,
+      "ties": 125,
+      "wins": 17
+    },
+    "requests": 144
+  }
+}
