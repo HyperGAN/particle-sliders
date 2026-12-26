@@ -147,6 +147,27 @@ def predict(out, source):
             writer.writerows(items)
 
 
+def breakdown(actual, forecast, priority):
+    """Report each edit on the full paired panel before describing the half sample."""
+    from ..summarize import paired
+
+    shape = (len(stock.CELLS), amplitude.N)
+    result = {}
+    for e in pixels.EFFECTS:
+        keep = [effect == e for _, effect in stock.CELLS]
+        upper, middle = actual.reshape(2, *shape)[:, keep]
+        expected = forecast.reshape(shape)[keep]
+        result[e] = {
+            "requests": int(upper.size),
+            "middle": int(middle.sum()),
+            "upper": int(upper.sum()),
+            "game": paired(upper - middle),
+            "prediction_pp": float(100 * expected.mean()),
+            "sampled": int((priority.reshape(shape)[keep] > 0).sum()),
+        }
+    return result
+
+
 def evaluate(source):
     receipts = verified(source)
     rows = list(votes.records(source / FILE, HEADER))
@@ -182,6 +203,7 @@ def evaluate(source):
     # Use integer counts for the paired difference before division.
     f = np.rint(24 * (predictions[0, :, 2] - predictions[1, :, 2])) / 24
     w = np.array([r[-3:] for r in draw]).T
+    report["by_effect"] = breakdown(y, f, w[0])
     report["sample"] = sample.measure(y[0] - y[1], f, w)
     report["receipts"] = receipts
     return report

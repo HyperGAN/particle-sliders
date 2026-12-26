@@ -114,6 +114,16 @@ def test_strength_graph_has_one_mark_per_paired_request():
         chart(actual[:, 1:], actual)
 
 
+def test_opposite_effects_and_unequal_sampling_remain_visible():
+    upper = np.array([int(e == "prismatic") for _, e, _ in a.tasks()])
+    actual = np.stack([upper, 1 - upper])
+    stats = sf.breakdown(actual, (2 * upper - 1) / 2, upper)
+    assert stats["prismatic"]["game"]["wins"] == stats["prismatic"]["sampled"] == 160
+    assert stats["cyanotype"]["game"]["losses"] == 160
+    assert stats["cyanotype"]["sampled"] == 0
+    assert stats["cyanotype"]["prediction_pp"] == -50
+
+
 def test_strength_readout_refuses_changed_predictions(tmp_path):
     for name in sf.FROZEN:
         (tmp_path / name).write_bytes((sf.simulate.DATA / name).read_bytes())

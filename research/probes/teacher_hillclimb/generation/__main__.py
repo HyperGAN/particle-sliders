@@ -109,6 +109,7 @@ def run(prices, version="0.20.0"):
 
 def strength():
     """Check the public paired answer against a fresh replay of both filters."""
+    from .. import archive
     from . import amplitude, strength_forecast
 
     plans = {
@@ -125,7 +126,16 @@ def strength():
     )
     report = strength_forecast.evaluate(DATA)
     require(report["game"] == change["stock"], "stored and replayed gains disagree")
+    recorded = archive.read(DATA / "amplitude.json")["targeted"]["stock"]
+    require(
+        all(recorded["raw"][a] == int(scores["stock", a].sum()) for a in plans),
+        "stored and replayed game counts disagree",
+    )
     show(scores, change, plans)
+    print("Ordered tests on the 320 targeted requests")
+    for baseline, _ in amplitude.GATES:
+        status = "passed" if recorded["ordered_passes"][baseline] else "no credit"
+        print(f"Against {plans[baseline]:<36} {status}")
     print("Earlier training errors matched by strength")
     model = report["models"]["matched"]
     gap = model["game_minus_estimate"]
@@ -136,10 +146,21 @@ def strength():
         "Discrepancy interval inside +/-5 points?",
         "yes" if model["within_five_points"] else "no",
     )
-    estimate = report["sample"]["designs"]["proposed"]
+    for effect, row in report["by_effect"].items():
+        print(
+            f"{effect:12} {row['middle']} to {row['upper']} of {row['requests']}, "
+            f"predicted {row['prediction_pp']:+.2f}, observed {row['game']['difference_pp']:+.2f} points, "
+            f"{row['sampled']} sampled"
+        )
+    audit = report["sample"]
+    estimate = audit["designs"]["proposed"]
     print(
-        f"Half sample      {estimate['estimate_pp']:+6.2f} points, finite-panel RMS error {estimate['rms_pp']:.2f}"
+        f"Half sample      {estimate['estimate_pp']:+6.2f} points, error on this draw {estimate['error_pp']:+.2f}"
     )
+    print("Finite-panel RMS error in points")
+    for name, design in audit["designs"].items():
+        print(f"  {name:18} {design['rms_pp']:.2f}")
+    print("Half-sample precision check passed?", "yes" if audit["passes"] else "no")
 
 
 def main(argv=None):
