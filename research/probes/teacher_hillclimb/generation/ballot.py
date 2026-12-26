@@ -34,6 +34,7 @@ KINDS = (
     "confirm-votes",
     "iris-reader",
     "iris-votes",
+    "moonprint-votes",
 )
 FORM = ("id", "off", "on", "match", "intact", "reason")
 ROLES = ("off", "on")
@@ -49,6 +50,11 @@ def design_for(kind):
 
 def material(source, cache, kind):
     """Only the coordinator receives the identities and exact private render cache."""
+    if kind == "moonprint-votes":
+        from . import moonprint_readout
+
+        yield from moonprint_readout.displays(source, cache)
+        return
     if kind in ("color-votes", "confirm-votes"):
         design = design_for(kind)
         groups = output_votes.groups(source, design)
@@ -143,7 +149,7 @@ def run(source, cache, private, kind, out=None):
     readers = ("d",) if kind.endswith("-reader") else votes.READERS
     images = dict(material(source, cache, kind))
     rows = []
-    styles = {"ink": ("ink",), "iris": portrait.PANELS}
+    styles = {"ink": ("ink",), "iris": portrait.PANELS, "moonprint": ("cyan",)}
     for style in styles.get(kind.split("-")[0], design_for(kind).styles):
         keys = [q for q in images if q[1] == style]
         for reader in readers:
@@ -172,6 +178,10 @@ def run(source, cache, private, kind, out=None):
             writer.writerows(sorted(rows))
         if kind in ("color-votes", "confirm-votes"):
             output_votes.seal(source, out, design_for(kind))
+        if kind == "moonprint-votes":
+            from . import moonprint_readout
+
+            moonprint_readout.seal(source, out)
 
 
 if __name__ == "__main__":

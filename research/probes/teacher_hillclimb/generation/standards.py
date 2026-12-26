@@ -53,10 +53,15 @@ def observe(cache, fold, goals, exports):
     """One pass over full-resolution neutral scenes. No learned score here."""
     require(fold in ("cal", "test", "heldout"), "expected a neutral fold")
     manifest = render.verify_cache(cache, render.requests(fold, ("off",)))
+    images = ((i, render.load(cache, i)) for i in render.FOLDS[fold])
+    return measure_rows(images, manifest, goals, exports)
+
+
+def measure_rows(images, manifest, goals, exports):
+    """Measure displayed RGB changes in the supplied order, retaining no images."""
     rows = []
     values = {k: [] for k in exports}
-    for i in render.FOLDS[fold]:
-        x = render.load(cache, i)
+    for i, x in images:
         base = color.codes(x)
         targets = {
             e: color.codes(color.edit(x, goal)) - base for e, goal in goals.items()
@@ -73,9 +78,13 @@ def observe(cache, fold, goals, exports):
 
 
 def bank(panel, fold):
+    return matrices(panel, render.FOLDS[fold])
+
+
+def matrices(panel, order):
     rows = panel["rows"]
     require(
-        [r["scene"] for r in rows] == list(render.FOLDS[fold]),
+        [r["scene"] for r in rows] == list(order),
         "missing or unordered evaluation images",
     )
     gram = np.array([r["gram"] for r in rows])
