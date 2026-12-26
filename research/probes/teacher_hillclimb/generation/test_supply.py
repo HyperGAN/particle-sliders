@@ -61,3 +61,22 @@ def test_fresh_readers_and_complete_votes():
     assert reference["split"] == 702 and reference["readings_with_unknowns"] == 0
     partition = reference["majority"]["categories"].values()
     assert sum(g["options"] for g in partition) == len(rows)
+
+
+def test_frozen_results_replay_every_held_answer():
+    from . import inspect_pairs, limited
+
+    evaluations = (
+        (supply.evaluate, "supply.json"),
+        (inspect_pairs.evaluate, "checks-test.json"),
+        (limited.freeze, "limited-lock.json"),
+        (limited.evaluate, "limited.json"),
+    )
+    for evaluate, path in evaluations:
+        assert evaluate(supply.DATA) == archive.read(supply.DATA / path)
+    report = supply.evaluate(supply.DATA)["overall"]["majority"]
+    stages = report["stages"]
+    assert stages["valid"]["options"] == 236
+    assert stages["all"]["options"] == 702
+    assert stages["all"]["ceiling"] + report["missing_from_all"] == 80
+    assert sum(c["options"] for c in report["categories"].values()) == 702
