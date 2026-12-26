@@ -1964,3 +1964,41 @@ separately, the coarse subset and eight-bit display check as
 diagnostics. Include the full upper quartile as the comparator
 with equal target construction. No claim about a general advantage
 for stronger edits or the prints follows from these drawings.
+
+### Can we forecast the effect of strength before spending on game fits?
+
+The prediction that added errors from the first RGB study missed
+the ten-retry comparison. The old errors came from a mixture of
+direct and exact targets. Here we already have **three common-target
+fits per request** under the older release. Test a simpler prediction
+matched to the training problem. Use only the earlier 160 targeted
+trials at minimum, ten-retry and full median strength. The results of
+the 0.20.1 repeat and the new panel remain unseen.
+
+For each fit, use the same Cholesky transform R of the mean feature
+Gram matrix as the game. Record the norm of R times the cheap
+filter and the residual R times (game minus cheap). For a new
+ten-retry filter, find the closest norm within each earlier request
+of the same effect, taking minimum, ten, full in that order for
+ties. Keep the 24 closest requests by absolute norm difference.
+Transport those residuals as in [the earlier test](uncertainty.py).
+Apply this rule separately at both strengths. Use all 80 earlier
+ten-retry residuals per effect with no matching as a control. No
+correction changes a training target or selects a different trial.
+
+Predict the fraction of these simulated fits passing at 1× on
+the new request's 64 drawings. An incomplete fit has probability
+zero. Freeze those probabilities, the raw fast answers and the
+sample before training. The main question is whether the paired
+95% interval on the error in the *change* for the 320 targeted
+requests fits strictly within ±5 points. Score the two alternative
+forecasts and the Brier losses separately. A correct forecast here
+is conditional on earlier fits, the same family of tasks and the
+ability to score test scenes cheaply on the simulator.
+
+Repeat the [half-price audit](sample.py) on this comparison with
+twice as many requests and seed 870000. Take all 120 most uncertain
+requests from the 24-simulation probabilities and 40 random others
+with weight five. Use the same controls and decision rule, including
+uniform and 16-per-cell sampling. Also show the forecast correction
+on that last sample. Run **all** game fits to check the result.
