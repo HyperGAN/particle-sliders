@@ -171,7 +171,7 @@ def test_cli_end_to_end_workflow(temp_forge_repo: Path, tmp_path: Path, capsys) 
     assert rc == 0 and st_data["accounting"]["usd_spent"] == 0.2
 
     rc, data = _run_cli(["--repo-root", rr, "resettlement"], capsys)
-    assert rc == 0 and data["current_particlegan"]["version"] == "0.20.0"
+    assert rc == 0 and data["current_particlegan"]["version"] == "0.20.1"
     assert data["stale_count"] == 17 and data["fresh_count"] == 0
     assert any(r["readout_id"] == "rd_paired_lb_pg019_l4_settle" for r in data["stale_readouts"])
 
