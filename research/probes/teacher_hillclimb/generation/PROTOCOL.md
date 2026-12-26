@@ -2335,3 +2335,49 @@ denominators. This checks dependence on image geometry. The
 goals are still the two drawing operators, distinct from the
 photographic print references. We do not ask a generator to
 produce the desired ON image in this check.
+
+## Which requests deserve the last 22 renders?
+
+This is a separate test of a purchase decision, before training
+the 320 strength trials. In the earlier 160 requests full median
+beat ten-retry median by 15 wins to five losses. A cheap fit to
+both sets of teachers always predicted a tie. Can we predict this
+difference *without buying* either the remaining edits or a single
+evaluation image?
+
+**Freeze one prediction per new request.** The old library has 80
+requests per effect from 0.20.0. Use the signed win (+1, 0, −1)
+for full median minus ten-retry median on each of them. Compute
+the length of the fitted ten-retry median response in exactly
+the metric used by the strength forecast, using only the selected
+neutral features and their target changes. On each new request,
+average the wins on the closest 24 historical requests for that
+effect by absolute difference in length, breaking ties in library
+order. With fewer than 16 valid pairs after the ten-retry policy
+full cannot fill either. Predict zero. Also freeze the historical
+mean per effect and the zero forecast. Commit scores, costs and
+decisions before fitting any of the 320. Use no outcomes from the
+0.20.1 repeat. No other change to the strength study.
+
+**Prediction test.** On the 320 targeted requests, use full median
+minus ten-retry median at 1× on the game as truth. Require the
+paired 95% interval on mean prediction error to fit strictly inside
+±5 points. Also require lower mean squared error per request than
+both historical means and zero. Report the paired interval for
+the errors relative to each control. The five-point criterion
+alone would not justify the two-point savings decision.
+
+**Purchase test.** At a capacity of 40 upgrades, continue to 96 on
+the highest 40 forecasts, keeping the ten-retry collection on the
+others. Break ties with a permutation of all requests from NumPy
+default_rng(875000). The final full selection uses the same ordered
+pairs as the existing full rule. Compare the policy's net wins
+over ten retries with choosing 40 uniformly at random, averaging
+over all subsets on these fixed outcomes. Require a strictly
+positive gain and a one-sided random-subset tail probability at
+most 0.025 for at least this many net wins. To call this a cheaper
+replacement for full median also require the original price,
+paired lower bound, worst-cell and control checks against that
+plan. Report the full upper-quartile and ten-retry upper-quartile
+counts alongside. The purchased outcomes are a replay. All 320
+full collections and all training attempts enter the study cost.
