@@ -82,5 +82,13 @@
     "trim-dev": 44.88,
     "trim-test": 71.48
   },
+  "subsequent_fast_runs": {
+    "consensus-dev": 9.46,
+    "consensus-test": 31.75,
+    "middle-dev": 36.61,
+    "middle-test": 100.65,
+    "uncertainty-dev": 42.56,
+    "uncertainty-predict": 10.79
+  },
   "unit": "User plus system CPU seconds measured with GNU time. Includes process startup. One thread per worker on a shared CPU."
 }

@@ -240,3 +240,30 @@ unchanged. This gives **2,520** targeted successes and **2,423**
 coarse successes under the hard cap. This is an after-the-fact cost
 check on the same fast test. The original comparison above includes
 the extra renders and the three successes.
+
+
+## How fast was the search?
+
+The [matched timing](results/timing.json) covers 960 attempts on the
+same CPU workload. The cheap fit used **46.99 CPU seconds**. Running
+the released trainer on the same 16 example slots took **13,905.18
+seconds**, about 296 times as long. Both include 20 process starts,
+making proposals, selecting teachers and exporting the fit. Both keep
+short collections. Neither includes scoring the exported parameters
+on held-out drawings. These are sums of CPU time on a shared machine.
+Elapsed time depends on contention and parallelism. The ratio does
+not apply to rendering a new image with a diffusion model.
+
+| Work with the cheap solver | CPU seconds |
+| --- | ---: |
+| [Search the ordinary rank](results/agreement.json) | 30.37 |
+| [Search 60 ways to produce a shared target](results/consensus.json) | 9.46 |
+| [Search 48 retry schedules](results/middle.json) | 36.61 |
+| [Check the schedule on 2,560 draws for both readers](results/middle-test.json) | 100.65 |
+| [Select a forecast from earlier training errors](results/uncertainty.json) | 42.56 |
+| [Make 1,680 forecasts on new requests](results/predictions.csv) | 10.79 |
+
+All six timings include their scoring or prediction work. The first
+is a rerun. The others are the original commands. The forecast uses
+already fitted examples from the earlier game trials. Their training
+cost is separate.
