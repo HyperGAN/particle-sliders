@@ -79,3 +79,24 @@ def test_flat_and_batch_rewards_and_rank():
         )
     with pytest.raises(ValueError):
         retry.rank(flat, m.off, replace(rule, peers=0.25))
+
+
+def test_every_retry_summary_entry_and_one_per_cell():
+    import csv
+
+    from ..archive import read
+
+    with (s.DATA / "retry-test.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    assert retry.summarize(rows) == read(s.DATA / "retry-test.json")
+    with pytest.raises(ValueError):
+        retry.summarize(rows[1:])
+    for i in range(0, len(rows), s.N * len(retry.ARMS)):
+        item = rows[i]
+        task = s.draw(item["effect"], item["condition"], int(item["seed"]))
+        arms = retry.selections(task, retry.locked(), s.locked(), study.locked()[1])
+        for row in rows[i : i + len(retry.ARMS)]:
+            ids = arms[row["arm"]]
+            assert tuple(int(row[k]) for k in s.METRICS) == s.evaluate(
+                task, *s.teachers(task, ids)
+            )
