@@ -5738,3 +5738,128 @@ which other attempts the experiment also trains.
   first photographic bank, once with the map directly
   and once with the two earlier errors. Allow each its
   own best mixture.
+
+## Can the ink examples teach a spatial change?
+
+The [ink comparison](results/ink.json) ended at acquisition.
+At equal cost, trying more subjects improved useful selected
+pairs only from 25 to 26 out of 32 and tied on the second
+collection. Both policies chose the same 16 subjects per
+collection. They differ on six positive choices in the first
+collection and four in the second. The earlier print filter
+cannot draw lines. Here we allow a small spatial filter with
+13 inputs per pixel and three additive RGB outputs. The goal
+is to see whether using those positives improves finished
+outputs over both a direct fit to the pixels and a good
+hand-designed line filter.
+
+**Scope.** Reuse the original AI selector's
+[choices](results/ink-choices.csv), SD-Turbo renders, two
+collections and prompt schedules. Never use the three
+evaluation votes to construct a filter. Their earlier
+aggregate results and the selector choices are known.
+The earlier request is dark pen outlines with optional
+hatching on light paper. Removing color alone is insufficient.
+No new renders. The spatial filter is a separate readout on
+the decoder output. This experiment does not train or update
+the diffusion model.
+
+### Cheap development first
+
+Develop on the **first** collection using the 32 by 2
+schedule. Freeze all candidates before asking for visual
+scores. Use 24 neutral calibration photographs, the same
+images used to check print strength earlier. Test the cheap
+ridge fit on native-resolution features. Keep a tone-only
+transfer, exact grayscale, unchanged output, direct paired
+regression and an authored line filter as controls. Include
+a transfer with the same method and training data but with
+the positives replaced by the corresponding neutral images.
+This checks whether positive teachers add anything to the
+built-in spatial features.
+
+For spatial candidates, local contrast gives each pixel
+a rank from the most likely stroke to the most likely
+background. Derive an RGB curve from brightness quantiles
+of the **positive** examples and transfer the curve to
+these ranks. Try thinner and broader features, light
+versus typical prints and estimating ink coverage directly.
+The spatial prior is a substantial assumption. It can
+produce outlines without learning where to put them from
+the teacher. The transfer uses the distribution of the
+chosen positives. Permuting the positives within a
+collection should leave the curve unchanged.
+
+Choose using two separate blinded AI readers. For each
+display ask for ink quality, same subject and shot, and
+intact output. A useful vote requires clear dark strokes
+forming recognizable contours, preserved subject and
+framing, and no visible breakdown. Count unknowns as
+misses. Give no credit to a posterized photograph, edge
+halos, texture noise alone, a frame around a photo or
+an empty white image. Maximize the smaller of the two
+useful counts. Break ties by total useful votes, then
+fewer failed preservation checks, then fixed candidate order.
+Choose the best teacher transfer and the best authored line
+prior separately. Training and evaluation of the finalists
+will be separate from this search.
+
+### What will count on new subjects?
+
+Use the **second** collection for the main test. Keep both
+96-render schedules. The original selector saw 64 positive
+proposals in the wider plan and 72 in the balanced one.
+Each fit uses 16 complete training fields of 64 by 64, with
+features calculated at the native resolution *before*
+sampling, and the same seed and released 0.20.1 recipe.
+Compare one fit at 1× on 64 new subjects, the earlier
+third photo bank. No assessment of ink on these photos
+has been used for development. The development and test
+collections and photos are disjoint. Only one new drawing
+style and one new training set are represented.
+
+- Blind three AI sessions separate from the two development
+  readers to the methods. Require two complete useful votes
+  on the same image. Keep failures, missing fits, unreadable
+  cases and unchanged controls in the denominators.
+  Include every photo, organized into the original four
+  groups of sixteen. Report each reader, agreement,
+  the majority and any requests that needed no new vote
+  because they had exactly identical pixels.
+- To claim a useful **trained** output require at least
+  **52 of 64** and at least **8 of each 16**. Require
+  exact OFF. Stop short of an absolute success claim
+  if more than two unchanged or more than two grayscale
+  controls pass.
+- The first test is whether the wider selection with our
+  learned transfer improves on learning the same pairs
+  directly. Require at least 8 net additional useful
+  outputs, a positive 95% lower bound and no group losing
+  more than two. Require the absolute success test too.
+- Separately test whether the chosen positives add value.
+  Apply the same thresholds against **both** the direct
+  authored prior and a game trained on that prior, and
+  against a game using neutral examples in place of the
+  positives. Keep each comparison visible. A good result
+  on an authored contour filter is useful, even if the
+  positive examples add nothing.
+- Also compare the 32 by 2 and 24 by 3 policies and
+  the first scheduled positive on the same selected
+  subjects in the wider plan. These comparisons test
+  selected training sets with the same estimated style
+  construction. Apply the same thresholds for a gain.
+  No claim that a test of one new training set estimates
+  how often new collections would be better.
+- Before the full fits, predict the transfer gain over
+  direct paired training with cheap ridge fits. Compare
+  **blinded visual outcomes** of both cheap outputs
+  with the same contrast after training. Use paired
+  10,000-resample intervals over subjects within the
+  four groups. Require the entire 95% interval for
+  game minus predicted gain inside ±5 percentage points.
+  This is a test of predicting the gain on one style.
+  It is separate from numerical agreement between fits.
+- These are AI checks on synthetic images. Even unanimous
+  votes do not establish human preference. Record all
+  variants and failed controls. Do not select a new
+  recipe on the 64 and count that as confirmation.
