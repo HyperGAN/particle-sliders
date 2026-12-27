@@ -9,6 +9,18 @@ from . import subjects as s
 pytestmark = pytest.mark.research
 
 
+def test_new_positive_only_collections():
+    jobs = list(render.requests("collections", ("sepia", "cyan")))
+    assert len(set(jobs)) == len(jobs) == 512
+    assert [render.seed(i) for i, _, _ in jobs[::2]] == list(range(1670000, 1670256))
+    assert all(render.side(i) == 384 and k == 2 for i, _, k in jobs)
+    assert len({render.prompt(*q) for q in jobs}) == 512
+    with pytest.raises(ValueError, match="positive suffix"):
+        render.prompt(700, "cyan", 5)
+    with pytest.raises(ValueError, match="expected a print"):
+        list(render.requests("collections", ("off",)))
+
+
 def test_each_method_uses_different_subjects_per_collection():
     assert ballot.design_for("subjects-votes") == s.DESIGN
     for e in s.DESIGN.styles:

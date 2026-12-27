@@ -25,6 +25,7 @@ FOLDS = {
     "confirmation": range(400, 528),
     "heldout": range(528, 592),
     "subjects": range(600, 664),
+    "collections": range(700, 956),
 }
 PHRASES = {
     "silver": (
@@ -74,6 +75,19 @@ def subjects():
     return rows
 
 
+@cache
+def collections():
+    rows = Path(__file__).with_name("print-collections.txt").read_text().splitlines()
+    old = set(confirmation() + SCENES + EXTRA + subjects())
+    require(
+        len(set(rows)) == len(rows) == len(FOLDS["collections"])
+        and not old.intersection(rows)
+        and all(rows),
+        "incomplete or repeated training captions",
+    )
+    return rows
+
+
 def side(i):
     return (
         512
@@ -83,6 +97,10 @@ def side(i):
 
 
 def prompt(i, effect, action):
+    if i in FOLDS["collections"]:
+        require(effect in ("sepia", "cyan") and action == 2, "positive suffix only")
+        subject = collections()[i - FOLDS["collections"].start]
+        return f"{subject}, {PHRASES[effect][action]}"
     if i in FOLDS["subjects"]:
         require(effect == "off" and action == 0, "subjects are test images only")
         return subjects()[i - FOLDS["subjects"].start]
@@ -111,7 +129,10 @@ def prompt(i, effect, action):
 def requests(fold, effects):
     for i in FOLDS[fold]:
         for effect in effects:
-            if effect == "off":
+            if fold == "collections":
+                require(effect in ("sepia", "cyan"), "expected a print tint")
+                yield i, effect, 2
+            elif effect == "off":
                 yield i, effect, 0
             elif fold == "confirmation":
                 require(effect in ("sepia", "cyan"), "unknown print style")
@@ -131,6 +152,8 @@ def path(out, i, effect, action):
 
 
 def seed(i):
+    if i in FOLDS["collections"]:
+        return 1670000 + i - FOLDS["collections"].start
     if i in FOLDS["subjects"]:
         return 890000 + i - FOLDS["subjects"].start
     if i in FOLDS["confirmation"] or i in FOLDS["heldout"]:

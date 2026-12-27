@@ -4370,3 +4370,47 @@ with the same two-error procedure as before. Score the two
 predicted **paid** changes on each panel with the same
 five-point interval criterion. This additional control gives
 no right to replace the original comparisons.
+
+## Can the inexpensive print teacher survive a new collection?
+
+The last test changed the photographs used to judge the result
+but kept four training collections per tint. The 32-positive
+rule matched the desired shade in seven of eight requests on
+the last set of subjects, versus five of eight on the earlier
+set. The last blind reading is still in progress. Here we
+change the training data and require a pass on **both** sets
+with the same filter. We are testing the numerical shade.
+
+Use [256 further descriptions](print-collections.txt) in eight
+consecutive blocks of 32, each balanced across objects, animals,
+landscapes and built environments. For each description buy
+the same 384 × 384 suffix render as in the 32-positive method,
+once for sepia and once for cyanotype. Assign one new noise
+seed per subject, 1670000 through 1670255, shared by the two
+tints. No neutral, alternate wording, replacement or external
+reference. Count all **512 renders**, including rejected images.
+Keep the pinned one-step generator and the existing automatic
+grade. Use only older data to choose a second estimator.
+Do not look at the new images or their scores before saving
+the design and locking that choice.
+
+Compare the original 32 graded positives with a plan chosen
+on old collections at 16, 24 or 32 attempts. A method can
+use only its paid prefix, in order. Apply the map itself
+and also fit one released 0.20.0 game on the locked balanced
+color chart. Compare with an exact-reference control per block
+and tint. Each request gets one common training seed,
+1680000 + 2 × block index + tint index, starting at zero with
+sepia first. Keep the same color standards, dose tests, and
+wrong-tint checks as in the 64-subject study. No new visual
+claim follows from these numbers.
+
+Use all eight collections per tint. The main score is how often
+one game fit at 1× passes the shade check on **both** groups of
+64 photographs, including at least eight per category of 16 in
+each. Measure the direct estimate and its agreement with the
+game separately. Save every selection, target and prediction
+before training and the weights before opening new scores.
+Report failures per group, disagreement between the two test
+sets and per-tint counts. These are new training draws with
+fixed test banks. Do not pool them with the earlier collections.
