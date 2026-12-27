@@ -1,0 +1,1397 @@
+{
+  "decision": {
+    "grade_credited": false,
+    "passes": false,
+    "styles": {
+      "cyan": {
+        "clean": true,
+        "doses": true,
+        "grade_preserves": true,
+        "identity": true,
+        "positive/clear": {
+          "beats_neutral": true,
+          "enough": true,
+          "preserved": true,
+          "specific": true
+        },
+        "positive/suffix": {
+          "beats_neutral": true,
+          "enough": true,
+          "preserved": true,
+          "specific": true
+        },
+        "suffix_preserves": false
+      },
+      "sepia": {
+        "clean": true,
+        "doses": true,
+        "grade_preserves": true,
+        "identity": true,
+        "positive/clear": {
+          "beats_neutral": true,
+          "enough": false,
+          "preserved": true,
+          "specific": true
+        },
+        "positive/suffix": {
+          "beats_neutral": true,
+          "enough": false,
+          "preserved": true,
+          "specific": true
+        },
+        "suffix_preserves": true
+      }
+    },
+    "suffix_passes": false
+  },
+  "fusion_sha256": "79790525fd05f5731bf059f4291cbcddc391f587278eff63252bab01c8a56dc7",
+  "visual": {
+    "cells": {
+      "set1/cyan": {
+        "clean/exact": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "individual": {
+            "a": 2,
+            "b": 2,
+            "c": 2
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 2,
+          "unknowns": 0,
+          "useful": 2,
+          "visible": 2
+        },
+        "positive/all": {
+          "individual": {
+            "a": 1,
+            "b": 3,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 1,
+          "visible": 1
+        },
+        "positive/clear": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "positive/neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "positive/suffix": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "ridge/mean": {
+          "individual": {
+            "a": 2,
+            "b": 2,
+            "c": 2
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 2,
+          "unknowns": 0,
+          "useful": 2,
+          "visible": 2
+        }
+      },
+      "set1/sepia": {
+        "clean/exact": {
+          "individual": {
+            "a": 6,
+            "b": 6,
+            "c": 6
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 7
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "positive/all": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "positive/clear": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "positive/neutral": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "positive/suffix": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "ridge/mean": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        }
+      },
+      "set2/cyan": {
+        "clean/exact": {
+          "individual": {
+            "a": 6,
+            "b": 6,
+            "c": 6
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 7
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "individual": {
+            "a": 6,
+            "b": 7,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 7
+        },
+        "positive/all": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "positive/clear": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "positive/neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "positive/suffix": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "ridge/mean": {
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 6
+        }
+      },
+      "set2/sepia": {
+        "clean/exact": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "individual": {
+            "a": 4,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 4,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 6
+        },
+        "positive/all": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "positive/clear": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "positive/neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "positive/suffix": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "ridge/mean": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        }
+      },
+      "set3/cyan": {
+        "clean/exact": {
+          "individual": {
+            "a": 6,
+            "b": 6,
+            "c": 6
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 7
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 3
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 3,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 6
+        },
+        "positive/all": {
+          "individual": {
+            "a": 5,
+            "b": 6,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 5
+        },
+        "positive/clear": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "positive/neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "positive/suffix": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "ridge/mean": {
+          "individual": {
+            "a": 3,
+            "b": 2,
+            "c": 2
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 2,
+          "unknowns": 0,
+          "useful": 2,
+          "visible": 2
+        }
+      },
+      "set3/sepia": {
+        "clean/exact": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "positive/all": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "positive/clear": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "positive/neutral": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "positive/suffix": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "ridge/mean": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 0,
+          "judged": 0,
+          "match": 0,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        }
+      },
+      "set4/cyan": {
+        "clean/exact": {
+          "individual": {
+            "a": 6,
+            "b": 6,
+            "c": 6
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 6,
+          "unknowns": 0,
+          "useful": 6,
+          "visible": 7
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 3
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 3,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 6
+        },
+        "positive/all": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "positive/clear": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "positive/neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "positive/suffix": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "ridge/mean": {
+          "individual": {
+            "a": 4,
+            "b": 5,
+            "c": 4
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 4,
+          "unknowns": 0,
+          "useful": 4,
+          "visible": 5
+        }
+      },
+      "set4/sepia": {
+        "clean/exact": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "individual": {
+            "a": 5,
+            "b": 5,
+            "c": 5
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 5,
+          "unknowns": 0,
+          "useful": 5,
+          "visible": 6
+        },
+        "positive/all": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "positive/clear": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "positive/neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 1
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "positive/suffix": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        },
+        "ridge/mean": {
+          "individual": {
+            "a": 7,
+            "b": 7,
+            "c": 7
+          },
+          "intact": 7,
+          "judged": 8,
+          "match": 8,
+          "slots": 8,
+          "unanimous": 7,
+          "unknowns": 0,
+          "useful": 7,
+          "visible": 8
+        }
+      }
+    },
+    "overall": {
+      "clean/exact": {
+        "individual": {
+          "a": 52,
+          "b": 52,
+          "c": 52
+        },
+        "intact": 56,
+        "judged": 64,
+        "match": 64,
+        "slots": 64,
+        "unanimous": 52,
+        "unknowns": 0,
+        "useful": 52,
+        "visible": 60
+      },
+      "identity/zero": {
+        "individual": {
+          "a": 0,
+          "b": 0,
+          "c": 0
+        },
+        "intact": 56,
+        "judged": 64,
+        "match": 64,
+        "slots": 64,
+        "unanimous": 0,
+        "unknowns": 0,
+        "useful": 0,
+        "visible": 0
+      },
+      "original/mean": {
+        "individual": {
+          "a": 27,
+          "b": 29,
+          "c": 23
+        },
+        "intact": 42,
+        "judged": 48,
+        "match": 48,
+        "slots": 64,
+        "unanimous": 22,
+        "unknowns": 0,
+        "useful": 28,
+        "visible": 33
+      },
+      "positive/all": {
+        "individual": {
+          "a": 48,
+          "b": 51,
+          "c": 47
+        },
+        "intact": 56,
+        "judged": 64,
+        "match": 64,
+        "slots": 64,
+        "unanimous": 47,
+        "unknowns": 0,
+        "useful": 48,
+        "visible": 54
+      },
+      "positive/clear": {
+        "individual": {
+          "a": 56,
+          "b": 56,
+          "c": 56
+        },
+        "intact": 56,
+        "judged": 64,
+        "match": 64,
+        "slots": 64,
+        "unanimous": 56,
+        "unknowns": 0,
+        "useful": 56,
+        "visible": 64
+      },
+      "positive/neutral": {
+        "individual": {
+          "a": 14,
+          "b": 14,
+          "c": 15
+        },
+        "intact": 56,
+        "judged": 64,
+        "match": 64,
+        "slots": 64,
+        "unanimous": 14,
+        "unknowns": 0,
+        "useful": 14,
+        "visible": 16
+      },
+      "positive/suffix": {
+        "individual": {
+          "a": 56,
+          "b": 56,
+          "c": 56
+        },
+        "intact": 56,
+        "judged": 64,
+        "match": 64,
+        "slots": 64,
+        "unanimous": 56,
+        "unknowns": 0,
+        "useful": 56,
+        "visible": 64
+      },
+      "ridge/mean": {
+        "individual": {
+          "a": 28,
+          "b": 28,
+          "c": 27
+        },
+        "intact": 42,
+        "judged": 48,
+        "match": 48,
+        "slots": 64,
+        "unanimous": 27,
+        "unknowns": 0,
+        "useful": 27,
+        "visible": 31
+      }
+    },
+    "styles": {
+      "cyan": {
+        "clean/exact": {
+          "individual": {
+            "a": 25,
+            "b": 25,
+            "c": 25
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 25,
+          "unknowns": 0,
+          "useful": 25,
+          "visible": 29
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "individual": {
+            "a": 18,
+            "b": 19,
+            "c": 13
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 13,
+          "unknowns": 0,
+          "useful": 18,
+          "visible": 21
+        },
+        "positive/all": {
+          "individual": {
+            "a": 20,
+            "b": 23,
+            "c": 19
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 19,
+          "unknowns": 0,
+          "useful": 20,
+          "visible": 22
+        },
+        "positive/clear": {
+          "individual": {
+            "a": 28,
+            "b": 28,
+            "c": 28
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 28,
+          "unknowns": 0,
+          "useful": 28,
+          "visible": 32
+        },
+        "positive/neutral": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "positive/suffix": {
+          "individual": {
+            "a": 28,
+            "b": 28,
+            "c": 28
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 28,
+          "unknowns": 0,
+          "useful": 28,
+          "visible": 32
+        },
+        "ridge/mean": {
+          "individual": {
+            "a": 14,
+            "b": 14,
+            "c": 13
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 13,
+          "unknowns": 0,
+          "useful": 13,
+          "visible": 15
+        }
+      },
+      "sepia": {
+        "clean/exact": {
+          "individual": {
+            "a": 27,
+            "b": 27,
+            "c": 27
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 27,
+          "unknowns": 0,
+          "useful": 27,
+          "visible": 31
+        },
+        "identity/zero": {
+          "individual": {
+            "a": 0,
+            "b": 0,
+            "c": 0
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 0,
+          "unknowns": 0,
+          "useful": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "individual": {
+            "a": 9,
+            "b": 10,
+            "c": 10
+          },
+          "intact": 14,
+          "judged": 16,
+          "match": 16,
+          "slots": 32,
+          "unanimous": 9,
+          "unknowns": 0,
+          "useful": 10,
+          "visible": 12
+        },
+        "positive/all": {
+          "individual": {
+            "a": 28,
+            "b": 28,
+            "c": 28
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 28,
+          "unknowns": 0,
+          "useful": 28,
+          "visible": 32
+        },
+        "positive/clear": {
+          "individual": {
+            "a": 28,
+            "b": 28,
+            "c": 28
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 28,
+          "unknowns": 0,
+          "useful": 28,
+          "visible": 32
+        },
+        "positive/neutral": {
+          "individual": {
+            "a": 14,
+            "b": 14,
+            "c": 15
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 14,
+          "unknowns": 0,
+          "useful": 14,
+          "visible": 16
+        },
+        "positive/suffix": {
+          "individual": {
+            "a": 28,
+            "b": 28,
+            "c": 28
+          },
+          "intact": 28,
+          "judged": 32,
+          "match": 32,
+          "slots": 32,
+          "unanimous": 28,
+          "unknowns": 0,
+          "useful": 28,
+          "visible": 32
+        },
+        "ridge/mean": {
+          "individual": {
+            "a": 14,
+            "b": 14,
+            "c": 14
+          },
+          "intact": 14,
+          "judged": 16,
+          "match": 16,
+          "slots": 32,
+          "unanimous": 14,
+          "unknowns": 0,
+          "useful": 14,
+          "visible": 16
+        }
+      }
+    },
+    "unique_pairs": 416
+  }
+}
