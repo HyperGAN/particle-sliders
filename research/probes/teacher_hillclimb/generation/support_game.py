@@ -33,7 +33,7 @@ from . import recovery_game as game
 
 TAG = "support"
 PLAN = TAG + "-plan.csv"
-FROZEN = ""
+FROZEN = "de483d4c0e3dd7a02613910f5b4e07d554b4163fa1160d8b56a543a20f28ed38"
 ARMS = ("clean", "protected", "unmasked", "weighted")
 COLUMNS = [
     *game.COLUMNS[:-2],
