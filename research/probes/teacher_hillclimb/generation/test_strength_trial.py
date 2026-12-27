@@ -116,3 +116,33 @@ def test_wrong_or_isolated_losses_and_failed_control_prevent_adoption():
     assert not trial.summarize(y, ledger)["controls"]
     y["clean"][2, 1, :3] = 1
     assert trial.summarize(y, ledger)["controls"]
+
+
+def test_scaled_fit_must_reproduce_decisions_not_only_the_average_gain():
+    from . import scale_check
+
+    y = np.tile([1, 1, 1, 0], (10, 32, 1))
+    y[:, 16:, :3] = 0
+    opposite = y[:, ::-1].copy()
+    assert scale_check.agreement(y, opposite, opposite)["usable"]
+    assert not scale_check.agreement(y, opposite, y)["usable"]
+    close = y.copy()
+    close[0, :4, 3] = 1
+    audit = scale_check.agreement(y, y, close)
+    assert audit["agreements"]["joint"] == 320
+    assert audit["all_four"] == 316 and not audit["usable"]
+
+
+def test_same_training_targets_and_close_inputs_do_not_imply_identical_exports():
+    from . import scale_check
+
+    rows = iter(trial.checked(simulate.DATA, 0))
+    next(rows)
+    full, less = next(rows)[0], next(rows)[0]
+    _, same_y, dx, dy, ds = scale_check.checks(full, less)
+    assert same_y and dy == 0 and dx < 1e-6 and ds < 1e-12
+    with pytest.raises(ValueError, match="incompatible strength"):
+        scale_check.checks(full, full)
+    y = np.ones((13, 3))
+    r = scale_check.describe([(["0", "1", dx, dy, ds], y, y * 0.5)])
+    assert r["same_exports"] == 0 and r["relative_errors"] == [1, 1, 1]
