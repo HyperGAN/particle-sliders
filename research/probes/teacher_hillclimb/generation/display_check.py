@@ -92,7 +92,7 @@ def score(boards, effect, w):
     return [a, b, a * b, max(u, v)]
 
 
-def generate(out, source, cache_dir, task):
+def generate(out, source, cache_dir, task, *, scale_from=None):
     tag = r.TAG if task is game else task.TAG
     photos = archive.read(source / rr.FILE)
     require(rr.extract(cache_dir) == photos, "different photographic inputs")
@@ -101,6 +101,7 @@ def generate(out, source, cache_dir, task):
     )
     photo = Display(geometry.readout.grouped(x))
     weights = iter(stock.read_exports(source, False, tag))
+    scaled = []
     seed = None
     with (out / (tag + "-display.csv")).open("w", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
@@ -117,6 +118,7 @@ def generate(out, source, cache_dir, task):
                     np.array_equal(gram, z.transpose(0, 2, 1) @ z), "different drawings"
                 )
                 known = {}
+                original = {}
 
             def inspect(w, drawing=drawing, e=e, known=known):
                 key = w.tobytes() if w is not None else None
@@ -132,7 +134,20 @@ def generate(out, source, cache_dir, task):
                 require(np.isfinite(fitted).all(), "nonfinite fit")
                 target = coef[0]
             writer.writerow([*head, *inspect(fitted), *inspect(target)])
+            if scale_from is not None:
+                arm = head[3]
+                if arm in scale_from:
+                    base, amount = scale_from[arm]
+                    require(
+                        base in original
+                        and (original[base] is None) == (fitted is None),
+                        "different scaling inputs",
+                    )
+                    value = None if fitted is None else amount * original[base]
+                    scaled.append([*head, *inspect(value)])
+                original[arm] = fitted
     print(tag, "displayed at 1×")
+    return scaled
 
 
 def changes(before, after):

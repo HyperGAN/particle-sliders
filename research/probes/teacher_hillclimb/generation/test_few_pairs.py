@@ -137,3 +137,38 @@ def test_holds_out_1000_requests_with_equal_shards():
         sum(s % 1000 < 10 for *_, s in game.tasks(k)) == 5 for k in range(stock.SHARDS)
     )
     assert game.SIZE == 210 and not {s for *_, s in rows} & {s for *_, s in r.tasks()}
+
+
+def test_attribution_keeps_evidence_fixed():
+    from . import shrink
+
+    options = shrink.choices(simulate.DATA)
+    for n, key in ((12, "plain"), (16, "shrunk")):
+        c, e, seed = next(middle.tasks(True))
+        t = simulate.draw(e, c, seed, n=breadth.STREAM)
+        old = few.simulate_choice(
+            t, replace(few.SHRUNK if n == 12 else few.REFERENCE, count=n)
+        )
+        new = few.simulate_choice(t, options[key])
+        assert (old.selected, old.direction, old.checks, old.paid) == (
+            new.selected,
+            new.direction,
+            new.checks,
+            new.paid,
+        )
+        assert not np.array_equal(old.weight, new.weight)
+
+
+def test_display_rescaling_checks_complete_rows_and_both_banks():
+    from . import few_display
+
+    row = ["condition", "effect", "1", "lower", "16", "selection"]
+    one = [*row, "1", "1", "1", "0"]
+    zero = [*row, "0", "0", "0", "0"]
+    assert few_display.check(one, one, True) == [True] * 4
+    assert few_display.check(one, zero, True) == [False, False, False, True]
+    assert few_display.check(zero, zero, False) is None
+    with pytest.raises(ValueError, match="missing fit"):
+        few_display.check(zero, one, False)
+    with pytest.raises(ValueError, match="wrong scaled"):
+        few_display.check(one, [*row, "1", "1", "0", "0"], True)

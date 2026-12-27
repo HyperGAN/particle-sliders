@@ -17,23 +17,24 @@ from .stream_readout import loss_bound
 PAIRS = (("small", "reference"), ("small", "full"), ("reference", "full"))
 
 
-def summarize(data, ledger):
-    counts = rr.graded_tally(game.ARMS[game.TAG], stock.CELLS, game.N, data, ledger)
+def summarize(data, ledger, *, arms=game.ARMS[game.TAG], pairs=PAIRS):
+    counts = rr.graded_tally(arms, stock.CELLS, game.N, data, ledger)
     for key, stats in counts.items():
         if key == "clean":
             continue
-        pairs = [int(row["supplied_pairs"]) for row in ledger[key]]
+        purchased = [int(row["supplied_pairs"]) for row in ledger[key]]
         sizes = {int(row["eligible_goal"]) for row in ledger[key]}
         require(len(sizes) == 1, "different goals within arm")
         goal = sizes.pop()
         require(
-            sum(i < goal for i in pairs) == stats["short"] and max(pairs) <= goal,
+            sum(i < goal for i in purchased) == stats["short"]
+            and max(purchased) <= goal,
             "short purchase hidden by a demonstration",
         )
-        stats.update(required=goal, measured=sum(pairs))
+        stats.update(required=goal, measured=sum(purchased))
     clean = rr.passed_clean(data["clean"])
     tests = {}
-    for a, b in PAIRS:
+    for a, b in pairs:
         trial = rr.contrast(data[a], data[b], r.REGULAR)
         price = counts[a]["renders"]
         old = counts[b]["renders"]
