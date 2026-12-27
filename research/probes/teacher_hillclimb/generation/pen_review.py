@@ -18,7 +18,7 @@ CHOICE = "pen-choice.json"
 FROZEN = "a7e9eaf29d17e855c40faf448e1109845467073baaf3242062612ec0f2ebc924"
 INDEX_HASH = {
     trial.DEV: "98b51e4d1f0eff7bc34a704a74c5827607b6181c292cc35fdfc450f8392df5ba",
-    trial.TEST: "",
+    trial.TEST: "e75bcf992cae8928850f57b58ac33ea06131d4bf353fd0415b1f1b3a97eef04a",
 }
 
 
