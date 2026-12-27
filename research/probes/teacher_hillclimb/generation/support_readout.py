@@ -50,6 +50,14 @@ def score(boards, row, w):
     return [*combined, a, b, a * b]
 
 
+def probabilities(predictions):
+    """The direct check is binary. Each pilot prediction counts hits in ten games."""
+    return {
+        a: np.asarray(rows, int).reshape(*SHAPE, 3) / [1, 10, 10]
+        for a, rows in predictions.items()
+    }
+
+
 def read(source, out, parts):
     photos = geometry.bank(
         archive.read(source / rr.FILE),
@@ -122,7 +130,7 @@ def read(source, out, parts):
     return (
         reshape(answers, len(METRICS)),
         reshape(estimates, len(METRICS)),
-        reshape(predictions, 3) / [1, 10, 10],
+        probabilities(predictions),
     )
 
 

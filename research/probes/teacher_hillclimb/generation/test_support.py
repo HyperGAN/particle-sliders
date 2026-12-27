@@ -93,6 +93,16 @@ def test_search_measures_both_strengths(effect):
     assert accent_parts.decisions(t.test, p, goal - p, p)[1] == 0
 
 
+def test_preserve_binary_predictions_and_average_each_arms_ten_games():
+    n = int(np.prod(read.SHAPE))
+    raw = {a: [[i % 2, i, 10 - i]] * n for i, a in enumerate(read.ARMS)}
+    result = read.probabilities(raw)
+    assert tuple(result) == read.ARMS
+    for i, arm in enumerate(read.ARMS):
+        assert result[arm].shape == (*read.SHAPE, 3)
+        assert np.all(result[arm] == [i % 2, i / 10, (10 - i) / 10])
+
+
 def test_accuracy_is_required_on_each_edit():
     estimated = np.zeros(read.SHAPE)
     actual = np.zeros(read.SHAPE)
