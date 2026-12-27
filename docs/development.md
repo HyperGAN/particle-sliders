@@ -42,6 +42,24 @@ legacy `conceptmod` aliases cannot be imported. The packaging tests also cover
 strict editable installation, uninstall and coexistence with a separately owned
 Conceptmod installation.
 
+## Publish the shared core to PyPI
+
+[The release workflow](../.github/workflows/release.yml) tests and builds the
+core on pushes to `main` and on published GitHub releases. Main pushes never
+upload to PyPI. Download the `python-package-distributions` artifact to inspect
+the wheel and source distribution.
+
+Before opting in, check that PyPI accepts all dependencies and that the
+trusted publisher matches this repository, `release.yml` and the `pypi`
+environment. Use a release commit that includes this workflow change.
+
+To opt in for one version, set the **repository Actions variable**
+`PARTICLE_SLIDERS_CORE_PYPI_TAG` to the intended tag (`v` followed by the
+version in the core's `pyproject.toml`) before publishing that GitHub release.
+Leave the variable unset to skip uploads. A different release tag skips the
+upload even if the previous tag is still configured. Clear the variable after
+publishing.
+
 ## Where changes belong
 
 - Shared game and response contracts: `packages/particle-sliders-core/src/particle_sliders`.

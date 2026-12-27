@@ -1,4 +1,4 @@
-name: Publish to PyPI
+name: Build and optionally publish to PyPI
 
 on:
   push:
@@ -18,28 +18,23 @@ jobs:
     outputs:
       source_sha: ${{ steps.package.outputs.source_sha }}
       version: ${{ steps.package.outputs.version }}
-      publish: ${{ steps.package.outputs.publish }}
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event_name == 'release' && format('refs/tags/{0}', github.event.release.tag_name) || github.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Validate the package version and check PyPI
+      - name: Validate the package version
         id: package
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
           python - <<'PY' >> "$GITHUB_OUTPUT"
-          import json
           import os
           import tomllib
           from pathlib import Path
-          from urllib.error import HTTPError
-          from urllib.parse import quote
-          from urllib.request import urlopen
 
           project = tomllib.loads(Path("packages/particle-sliders-core/pyproject.toml").read_text())["project"]
           if project["name"] != "particle-sliders-core":
@@ -50,20 +45,7 @@ jobs:
           event = os.environ["GITHUB_EVENT_NAME"]
           if event == "release" and tag != expected:
               raise SystemExit(f"Expected particle-sliders-core release {expected}, got {tag!r}")
-          publish = True
-          if event == "push":
-              try:
-                  with urlopen(f"https://pypi.org/pypi/particle-sliders-core/{quote(version, safe='')}/json", timeout=15) as response:
-                      published = json.load(response)
-              except HTTPError as error:
-                  if error.code != 404:
-                      raise
-              else:
-                  if published["info"]["name"].lower() != "particle-sliders-core":
-                      raise SystemExit("PyPI returned a different project")
-                  publish = not published["urls"]
           print(f"version={version}")
-          print(f"publish={str(publish).lower()}")
           PY
           echo "source_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
@@ -96,7 +78,8 @@ jobs:
   publish:
     name: Publish tested distributions
     needs: [validate-release, checks]
-    if: needs.validate-release.outputs.publish == 'true'
+    # Set the repository Actions variable to the one release tag approved for upload.
+    if: github.event_name == 'release' && vars.PARTICLE_SLIDERS_CORE_PYPI_TAG == github.event.release.tag_name
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency:
