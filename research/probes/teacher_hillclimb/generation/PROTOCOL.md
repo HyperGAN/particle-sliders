@@ -3063,3 +3063,116 @@ than five points per tint to use these maps as a numerical
 screen here. There are only eight distinct collections and two
 related plans. Even perfect agreement would not establish
 equivalence for other collections, trainers or styles.
+
+## What if most of the edits put the right color in the wrong place?
+
+This is a prospective stress test of the rule that a small
+group can determine direction. All preceding studies retain
+their own decisions. We have defined and purchased the 24-start
+experiment. We have not yet trained it, scored its game fits or
+evaluated the 0.20.1 comparisons. The two original mathematical
+edits were used across many decisions. Hold the schedule, scorer
+weights, feature bank, teaching textures and released 0.20.1
+training settings fixed. Change **which** edits are requested,
+how often a convincing substitute occurs and what the observer
+can tell us. Use the existing 128 confirmation **neutrals** for
+collection, independent of those prompts' photographic print
+edits, choices and outcomes. This uses actual image structure
+with simulated changes. It does not test whether a prompt can
+make a generator place a color correctly.
+
+**Four new requests.** Use the existing 13 features of the 64 ×
+64 grayscale photographs. An amber highlight can cover either
+the inner area of the light subject or its thin rim. A green
+light can cover either a displaced copy of the subject on the
+dark background or the remaining background. Exactly one region
+is requested and its partner is the wrong effect. Use the rim
+defined by the existing four neighbors, the six-pixel horizontal
+shift and the existing threshold of 0.5. Add a fraction of the
+remaining headroom 1 − gray, multiplied by RGB (0.82, 0.50, 0.06)
+or (0.06, 0.80, 0.48). Every requested edit can be expressed by
+the fixed features. Different areas of the same picture can
+require very different total amounts of added light. Neither
+the learned grade weight nor the texture bank was optimized
+on this test.
+
+**Generator.** Each request gets 32 distinct neutral photographs,
+eight per original framing group, shuffled in blocks of four.
+Draw six alternatives independently conditional on the scene.
+Each alternative puts its primary color in the requested region
+with probability 2/3 or 1/3 in the two regimes. Draw the
+intensity from 0.88 plus a scene offset (SD 0.08) and independent
+noise (SD 0.16), both normal, clipped to [0.45, 1.10]. Apply
+the same hue to the other region at a separate uniform strength
+from 0 to 0.04. Vary each RGB channel by a factor uniform within
+4% of one. Both regions remain in gamut. Use an independent
+80% eligibility draw. An edit whose primary region has no
+measurable support cannot qualify. OFF is unaltered. Scores
+see intensity plus normal noise (SD 0.10), clipped to [0.01, 1].
+Quality and match are independent uniform on [0.80, 1]. No
+score advantage is assigned to the correct location.
+
+**Separate reader.** Give the policy a simulated binary judgment
+of whether the main region was right, independently flipped
+one time in ten in expectation. The positive grade is two or
+zero. OFF always has grade zero. This deliberately assumes
+a reader with known accuracy. No vision model is trained. In a
+control, permute the judgments **only among paid eligible
+edits**, retaining their distribution. In a second control use
+the coarse intensity grade instead. Keep the same validity,
+cost, draw and training seed in every arm.
+
+**One purchase history.** Stop after 24 starts and 16 eligible
+scenes, at latest after 32 starts followed by at most one
+retry per failure and no more than 96 renders. Use the same
+agreement score to select 16 pairs. In each arm, every slot
+must come from a different scene. A short set fails. Train
+on the fixed 16 synthetic textures, all at the same price.
+The clean control receives the actual requested transformation.
+
+- Estimate a direction from all 16 selected pairs.
+- Use the top six for direction as in the 24-start comparison.
+- Prefer positive judgments when choosing those six, breaking
+  ties by the previous rank without a framing bonus. Keep the
+  16 chosen pairs fixed across these three arms.
+- **Proposed.** Use those same preferred six to set the strength
+  as well. Still measure each length across all 16 selected
+  neutral inputs. Use the same 75th percentile and stretch limit.
+- Run that last arm with shuffled judgments and with the coarse
+  grade, including the change each control makes to the selection
+  of 16.
+
+**Decision.** Run 20 draws per request and regime, 160 total,
+seven attempts each including clean. Start seeds at 950000 in
+blocks of 1000 per cell. Commit all purchases, selected and
+preferred IDs, estimated map digests and fast predictions
+before training. No tuning on this set. Train once at 128
+updates and score at raw 1× on both 64 new drawings per draw
+and the second bank of 64 photograph shapes. The drawings use
+the original independent test generator. Use the earlier
+52/64 and eight per group rule on each bank, with 75–125%
+dose and at most 15% spill. An image with zero reference
+energy is a miss. Count fits that pass the partner instead
+on either bank. The primary outcome requires both banks.
+
+First require at least 19/20 clean passes in every cell and
+no wrong-region pass by clean. Compare the proposed method
+to the original top six on the same draws. To recommend a
+change here, require at least five points improvement with
+positive lower bound in the 95% paired interval, no loss
+over five points in any cell and no increase in wrong-region
+passes. Report the effect in each regime. Require the same
+overall margin and positive lower bound against each degraded
+reader to attribute a gain to the location judgment. Count
+wrong-region passes even if these conditions fail. Compare
+the steps that change the group of six and the strength
+separately. These are explanations of the primary comparison.
+
+For both the main change and the comparison with shuffled
+grades, require the entire paired 95% interval on the
+difference of the fast and game gains within ±5 points to
+use the cheaper fit as a quantitative substitute. Use 10,000
+paired resamples within the eight cells. As in the earlier
+tests, images and many inputs are shared between trials.
+The four effects and two frequencies of correct proposals are
+designed challenges. Actual prevalence is unknown.
