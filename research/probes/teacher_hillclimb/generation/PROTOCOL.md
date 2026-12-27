@@ -5348,3 +5348,100 @@ The direct and game views may be visually similar even
 if the numerical test separates them. This measures
 apparent differences to these readers. It is not a test
 of human preference or a promotion rule.
+
+## Do weak filter coefficients explain the remaining errors?
+
+On the completed minimum-start comparison, 14 of the 15
+misses on ordinary edits had usable estimates that failed
+after training. A review of the outputs suggested checking
+spill from minor features. We explored deleting whole rows
+of the 13 by 3 coefficient matrix on the 320 old menus and
+then 1,280 more **development** requests. These are ordinary
+edits with seeds 2010000 + 1000 times the cell index plus
+0 through 127. We saw the development results before
+specifying the next test. No outcomes from the pending
+1,000-request price test informed this choice.
+
+We tried combinations of counts, changes in strength, soft
+and hard cutoffs, a check for inconsistent coefficients
+and restoring the length after pruning. The original
+suggestion, removing rows below 15% of the largest, was
+too weak. On the final sweep use the same four-grade rule
+and median of up to six examples. Skip the previous
+shrinkage. Set length from the 87.5th percentile across
+all eligible examples, with the usual limits. Ask for
+95% strength. After estimating this map, zero rows with
+RGB norm strictly below half the maximum row norm. Keep
+ties. Restore its length on the purchased inputs up to
+a multiplier between 0.8 and 1.2. No use of the hidden
+target is allowed for choosing rows, amount or teaching
+examples.
+
+On the 1,280, eight pairs at this cutoff were the cheapest
+of 6, 8, 10 and 12 to beat the previous 12-pair estimate
+on both fast measures. We chose one half for simplicity.
+A cutoff of 0.55 produced one more predicted pass at eight.
+Replay the comparison of these ten cutoffs on the same
+development requests. Include the other counts even though
+they were not chosen.
+
+### New price and controls
+
+Use 1,000 fresh requests with 100 per cell in the original
+order. Seeds are 2110000 + 1000 times the cell index plus
+0 through 99. Freeze receipts, estimated filters, training
+inputs and predictions before any new fits. Keep the same
+release 0.20.1, adaptive fields, units, seeds, 128 steps,
+16 demonstrations and first-try raw 1× score on drawings
+and the third photo bank. Count short purchases as failures.
+
+- The primary comparison is **eight pruned vs the previous
+  twelve**. Require at least 25% fewer renders and at most
+  four targeted questions per request. Require zero wrong
+  effects in both methods, at least 99 of 100 exact controls
+  in every cell and zero wrong controls. Require the paired
+  95% lower bound above −2 points on drawings, photos and
+  their intersection, with no cell losing over five points
+  on any of the three. Use 10,000 paired bootstrap resamples
+  within cells. Report total grades separately.
+- Test **six** pruned against the same twelve with a 40%
+  price cut, only crediting this second saving if the primary
+  comparison succeeds. Test against eight pruned as well,
+  requiring 20% savings. Identify whether keeping twelve
+  and changing the estimator improves the previous twelve.
+- At eight, compare pruning with the identical unpruned map
+  before teaching, keeping even the new percentile and
+  strength unchanged. For an improvement use the existing
+  five-point rule, a positive lower bound, the same clean,
+  wrong and individual cell controls. Report how many
+  failures involved spill, inadequate strength or both.
+  Also report a stricter 10% spill limit as a diagnostic.
+- Remove targeted grades at eight, breaking the group tie
+  by subject match and size as before. To recommend skipping
+  the questions require both the primary saving and the
+  same quality preservation test against graded eight.
+  Use the same game output when both versions have the
+  same seed, supplied filter, input fields, scale and
+  training tensors. Check exact equality before reusing
+  anything. Keep both observations and account for all
+  additional fits actually needed.
+- Score the supplied maps separately. Compare all changes
+  on the joint game outcome with the two earlier forecasts
+  from the first photo bank. Require a whole paired
+  95% error interval strictly inside ±5 points on each
+  contrast for quantitative agreement. These comparisons
+  are conditional on the chosen task family and pilots.
+
+### Is it safe to forget the coordinate system?
+
+Deleting coefficients assumes that the features themselves
+mean something. At eight also rotate the **feature** axes
+before deleting rows, undo the rotation and restore the
+length in the original coordinates. Use the orthogonal
+factor from QR of a 13 by 13 normal matrix with seed 42.
+Without deletion this is the same map to roundoff. Compare
+with plain and pruned **direct** application on the new test,
+including applying the rule to an exact estimate. This is a
+check on the scope of the estimator. It does not enter
+selection, training or the price test.
+
