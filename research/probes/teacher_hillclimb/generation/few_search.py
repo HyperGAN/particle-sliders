@@ -23,7 +23,7 @@ from . import few_pairs as few
 
 FILE = "few-search.json"
 TABLE = "few-search.csv"
-DIGEST = ""
+DIGEST = "49e466833d5c5a69e4f830393fb9f6718df23c8840ced7fdc60b01dae1c52db7"
 
 
 def sweep(boards, e, weights, errors, factors):

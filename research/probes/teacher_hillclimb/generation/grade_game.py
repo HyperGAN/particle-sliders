@@ -110,7 +110,7 @@ def checked(source, shard=None):
     )
 
 
-def verify_one(t, rule, receipt, w, design, *, stop_order=None, floor=24):
+def verify_one(t, rule, receipt, w, design, *, stop_order=None, floor=24, runner=None):
     """Reveal grades only on demand, with full pixels in place of stored products."""
     inputs = []
     orders = []
@@ -148,10 +148,25 @@ def verify_one(t, rule, receipt, w, design, *, stop_order=None, floor=24):
     def ids(rows):
         return " ".join(str(i * menu.ACTIONS + k) for i, k in rows)
 
-    actual = graded.run(
-        start, edit, ask, seed=t.seed, rule=rule, stop_order=stop_order, floor=floor
-    )
+    if runner is None:
+        actual = graded.run(
+            start, edit, ask, seed=t.seed, rule=rule, stop_order=stop_order, floor=floor
+        )
+    else:
+        actual = runner(start, edit, ask, seed=t.seed, rule=rule)
     group = actual.collection
+    all_grades = int(receipt["targeted_pairs"])
+    if all_grades:
+        matching = (
+            len(queries) == all_grades
+            and set(queries) == set(group.eligible)
+            and all(v == int(2 * t.menu.review[k]) for k, v in actual.answers)
+        )
+    else:
+        matching = (
+            ids(queries) == receipt["inspections"]
+            and "".join(str(v) for _, v in actual.answers) == receipt["votes"]
+        )
     require(
         group.starts == len(inputs) == int(receipt["starts"])
         and group.renders == int(receipt["renders"])
@@ -161,8 +176,7 @@ def verify_one(t, rule, receipt, w, design, *, stop_order=None, floor=24):
         and ids(group.direction) == receipt["direction"]
         and int(group.limited) == int(receipt["limited"])
         and queries == [key for key, _ in actual.answers]
-        and ids(queries) == receipt["inspections"]
-        and "".join(str(v) for _, v in actual.answers) == receipt["votes"],
+        and matching,
         "callback purchase, selection or grading mismatch",
     )
     if w is None:
