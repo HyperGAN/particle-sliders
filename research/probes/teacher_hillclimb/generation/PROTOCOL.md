@@ -4647,3 +4647,90 @@ two and every possible grade assignment. Do not change or
 refit any estimate as a result. Report the savings in
 queries on these fixed answers separately from any
 quality comparison against the fully graded policy.
+
+## Can we stop as soon as 16 examples qualify?
+
+The 24-start test taught the first game much more reliably
+on adaptive examples. It missed one price criterion, and
+neither two-fit forecast resolved that teaching effect to
+five points on both panels. We have seen all those scores.
+The short grading policy and order are already chosen. The
+new graded game results are still unknown.
+
+Change only the minimum number of starts within each price
+comparison. At **16**, stop as soon as 16 examples qualify.
+At **24**, continue until at least 24 subjects have been
+tried. Keep the same cap of 32 subjects, delayed retries,
+96 renders, and charge every failure. Use the winning
+four-grade policy with early stopping on the two ordinary
+edits, and the minority-protecting five binary checks on
+placement. Both prices use the same grading procedure.
+Record every targeted question separately from render cost.
+
+Use the same 10 cells of 32 and 8 cells of 20 as the
+[adaptive test](results/recovery-plan.csv). Start again at
+1,710,000 and 1,730,000 respectively, plus 1,000 times the
+zero-based cell number and then the offset within it. On
+each draw train the same released 0.20.1 game at that seed
+on four inputs. Use adaptive examples for the exact map,
+for the 16-start estimate and for the 24-start estimate.
+Also teach the identical 16-start estimate with the old
+fixed examples. Replay both purchases from full pixels.
+Keep raw 1× scoring, the drawings and the same third photo
+bank. This changes the request draws, not the image library.
+Include short collections as failures. Also score every
+supplied map directly without a fit.
+
+Use the earlier paired intervals and condition checks
+separately on each panel. Require at least 10% fewer
+renders in total for the cheaper method, lower bounds
+above −2 points for drawings, photos and both together,
+no cell below −5 on any of those, and no increase in
+wrong effects. Require the exact adaptive control to
+pass all but at most one draw per cell with no wrong
+effects, and zero wrong effects for both paid methods
+on ordinary edits or at most 1% each on placement.
+Evaluate the same price test on direct maps separately.
+For the teaching change require at least five points on
+the joint test, a positive lower bound, the same checks
+on every cell and the adaptive control, and no increase
+in wrong effects. The failed *old* exact control on
+outlines is already known. Do not infer that a poor
+result on fixed examples indicts the estimated map.
+
+### Can a small prior sample reproduce the teaching gain?
+
+Extract just the first four requests per cell in the
+previous adaptive test, retaining both paid fits at
+matched seeds. This is 144 fit attempts for 72 requests,
+15% of the cost by count of rerunning both presentations
+on all 480. For each successful calibration collection
+save the difference between the learned and supplied
+weights in the trainer's decorrelated coordinates, using
+the training textures and units from that fit. For a new
+request add back each such error from the same edit and
+presentation, undoing the transformation with the new
+training inputs. Score each candidate on its drawings
+and the **first** photo bank. Use the fraction passing
+both. Use the same calibration draw on both sides of
+each comparison, across conditions and across prices.
+A short collection always predicts zero.
+
+Freeze all predictions before the first new game fit.
+Compare with just using the supplied map, the earlier
+two-error forecast and carrying forward the observed
+success rate per edit on these same few earlier requests,
+scored on the first photo bank. The historical rate does
+not distinguish prices. For each panel predict the
+adaptive minus fixed gain at 16 starts, then separately
+the 16 minus 24 change with adaptive teaching. Keep the
+target of a whole paired 95% interval for prediction error
+strictly inside ±5 points. For the new forecast require
+both the interval holding calibration fixed and a second
+one resampling the four historical requests within each
+cell, sharing each draw across all new requests for its
+edit. Resample the new requests within each cell in both
+cases. Report failures at either price and timing including
+the historical fits. These checks are per comparison.
+Agreement on an average does not imply agreement on
+individual game outcomes.
