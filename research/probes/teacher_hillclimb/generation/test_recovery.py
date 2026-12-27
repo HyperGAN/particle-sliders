@@ -193,3 +193,29 @@ def test_forecast_scores_whole_requests():
     z = model.quality(name, data, ledger)
     assert z["mse_reduction"] == -0.5 and not z["better_individual"]
     assert not z["paid_vs"]["fixed_paid"]["within_five_points"]
+
+
+def test_scale_search_is_the_original_two_error_forecast_at_unit_scale():
+    from . import recovery_game as game
+    from . import strength_search as q
+
+    for e in q.pixels.EFFECTS:
+        w = r.units.goal(e)
+        x = r.region.drawings(92)
+        boards = (x, x[::-1])
+        errors = np.stack([w * 0.07, -w * 0.48])
+        assert not q.predict(boards, e, None, errors).any()
+        for tick, outcome in zip(q.TICKS, q.predict(boards, e, w, errors), strict=True):
+            a = w * tick / 40
+            assert [outcome[0], sum(outcome[1:])] == game.predict(boards, e, a, errors)
+
+
+def test_strength_search_loses_permission_on_one_weak_condition():
+    from . import strength_search as q
+
+    a = np.full((2, len(q.stock.CELLS), len(q.TICKS), 3), 21, dtype=int)
+    assert q.select(a, 32)["factor"] == 1 and not q.select(a, 32)["qualifies"]
+    a[:, :, 4, 1:] = 25
+    assert q.select(a, 32)["factor"] == 0.9 and q.select(a, 32)["qualifies"]
+    a[0, 0, 4, 1:] = 19
+    assert not q.select(a, 32)["qualifies"]
