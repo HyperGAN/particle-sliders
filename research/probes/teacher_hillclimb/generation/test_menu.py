@@ -23,6 +23,7 @@ def test_splits_and_tokens():
         *range(600, 664),
         *range(700, 956),
         *range(1000, 1032),
+        *range(1100, 1612),
     ]
     all_scenes = [i for rows in render.FOLDS.values() for i in rows]
     assert len(set(map(render.seed, all_scenes))) == len(all_scenes)
@@ -36,6 +37,19 @@ def test_splits_and_tokens():
         assert all(render.side(i) == 512 for i in render.FOLDS[fold])
         with pytest.raises(ValueError):
             list(render.requests(fold, ["silver"]))
+
+
+def test_fresh_sepia_uses_one_positive_per_subject():
+    jobs = list(render.requests("sepia", ("sepia",)))
+    assert len(jobs) == 512
+    assert len({render.prompt(*job) for job in jobs}) == 512
+    assert [render.seed(i) for i, _, _ in jobs] == list(range(2310000, 2310512))
+    assert all(render.side(i) == 384 for i, _, _ in jobs)
+    assert all(render.prompt(*job).endswith(render.PHRASES["sepia"][2]) for job in jobs)
+    with pytest.raises(ValueError):
+        list(render.requests("sepia", ("off",)))
+    with pytest.raises(ValueError):
+        render.prompt(jobs[0][0], "sepia", 5)
 
 
 def test_unique_subjects_never_supply_positive_examples():

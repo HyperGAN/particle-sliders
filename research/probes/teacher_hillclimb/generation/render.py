@@ -27,6 +27,7 @@ FOLDS = {
     "subjects": range(600, 664),
     "collections": range(700, 956),
     "shades": range(1000, 1032),
+    "sepia": range(1100, 1612),
 }
 SHADES = {
     "rust": "rust red ink on ivory paper",
@@ -112,6 +113,19 @@ def shades():
     return rows
 
 
+@cache
+def sepia():
+    rows = Path(__file__).with_name("print-sepia.txt").read_text().splitlines()
+    old = set(confirmation() + SCENES + EXTRA + subjects() + collections() + shades())
+    require(
+        len(set(rows)) == len(rows) == len(FOLDS["sepia"])
+        and not old.intersection(rows)
+        and all(rows),
+        "incomplete or repeated sepia captions",
+    )
+    return rows
+
+
 def side(i):
     return (
         512
@@ -121,6 +135,10 @@ def side(i):
 
 
 def prompt(i, effect, action):
+    if i in FOLDS["sepia"]:
+        require(effect == "sepia" and action == 2, "expected only the sepia suffix")
+        subject = sepia()[i - FOLDS["sepia"].start]
+        return f"{subject}, {PHRASES[effect][action]}"
     if i in FOLDS["shades"]:
         require(effect in SHADES and action == 0, "expected one pigment suffix")
         subject = shades()[i - FOLDS["shades"].start]
@@ -157,7 +175,10 @@ def prompt(i, effect, action):
 def requests(fold, effects):
     for i in FOLDS[fold]:
         for effect in effects:
-            if fold == "shades":
+            if fold == "sepia":
+                require(effect == "sepia", "expected a sepia print")
+                yield i, effect, 2
+            elif fold == "shades":
                 require(effect in SHADES, "expected a named shade")
                 yield i, effect, 0
             elif fold == "collections":
@@ -183,6 +204,8 @@ def path(out, i, effect, action):
 
 
 def seed(i):
+    if i in FOLDS["sepia"]:
+        return 2310000 + i - FOLDS["sepia"].start
     if i in FOLDS["shades"]:
         return 1940000 + i - FOLDS["shades"].start
     if i in FOLDS["collections"]:
