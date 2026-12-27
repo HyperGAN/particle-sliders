@@ -26,12 +26,17 @@ class MusicTeachers:
         self.candidates = {}
         self.admitted = {}
         self.schedule = None
+        self.last_admission = 0
 
     @property
     def full(self):
         return len(self.admitted) >= self.goal
 
-    def journal(self):
+    @property
+    def misses(self):
+        return len(self.attempts) - self.last_admission
+
+    def journal(self, miss_limit=None):
         data = {
             "attempts": self.attempts,
             "admission": self.admission.state,
@@ -39,6 +44,8 @@ class MusicTeachers:
         }
         if self.schedule is not None:
             data["schedule"] = self.schedule
+        if miss_limit is not None:
+            data["miss_window"] = {"limit": miss_limit, "misses": self.misses}
         return data
 
     def start_schedule(self, review_after):
@@ -61,6 +68,9 @@ class MusicTeachers:
         if pair["winner"]["reading"]["scores"]["effect"] < self.admission.minimum:
             return False
         self.admitted[key] = pair
+        # A review can qualify an earlier song. Count progress when the
+        # pair entered the set, even if its recording is much older.
+        self.last_admission = len(self.attempts)
         return True
 
     def reconsider(self):
