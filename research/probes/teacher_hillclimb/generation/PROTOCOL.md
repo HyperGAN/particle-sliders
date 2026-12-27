@@ -5304,3 +5304,47 @@ requests called in the correct direction. This extra check
 shares all the requests with the original comparison. It
 adds a control on how we teach a given selection. It does
 not add independent replications.
+
+## Can a reader put both names back on two prints?
+
+The broad hue test could accept both related shades even
+when the names are visibly distinguishable. An exact
+reference reduces all clear images to two colors, which
+can also erase distinctions visible in the original
+generator outputs. We have specified the original blind
+comparisons. This additional diagnostic uses the same
+eight requests, four pairs, with no new renders or fits.
+No new shade measurements or votes were available when we
+specified it.
+
+Give a different set of three AI readers two images and
+the two names for a pair. Ask them to assign the first
+name to the left or right image, using the other name
+for contrast. Allow a tie if the distinction is too
+small to judge and unreadable for a bad image. Do not
+show OFF, a numerical target or the source of the image.
+Use randomized order and independent balanced swaps of
+the images and names. Keep the two members of each pair
+on the same subject. Reuse the same noise seed for the
+two original generations.
+
+| What the reader sees | Subjects per pair | Which subjects |
+| --- | ---: | --- |
+| The generated reference images | 16 | Last 16 of 32, no grading |
+| The two exact reference maps | 12 | First 12 of the third bank |
+| Direct estimates of the two specific shades | 12 | Same 12 |
+| The first game fits for the two specific shades | 12 | Same 12 |
+
+Keep all 208 comparisons. If either map is unavailable,
+record missing. If the displayed pixels are identical,
+count a tie. Call a match with at least two correct
+assignments. A majority in the other direction is a
+reversal. Everything else is a tie. Report each stage
+and each pair separately, including missing and ties in
+the denominator. Compare the three map stages on the same
+subjects as paired decisions. Compare those to the
+generator only descriptively, since the subjects differ.
+The direct and game views may be visually similar even
+if the numerical test separates them. This measures
+apparent differences to these readers. It is not a test
+of human preference or a promotion rule.
