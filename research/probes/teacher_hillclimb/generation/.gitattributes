@@ -1,29 +1,10 @@
-# Allow reviewers to expand the generated trial tables separately from their source.
-results/*-test.csv linguist-generated=true
-results/*-weights.csv linguist-generated=true
-results/*-parameters.csv linguist-generated=true
-results/*-visible.csv linguist-generated=true
-results/*-votes.csv linguist-generated=true
-results/*-inspect.csv linguist-generated=true
+# Keep the source and summaries visible. Expand generated trial tables on demand.
+results/*.csv linguist-generated=true
 results/*-products.json linguist-generated=true
 results/*-test.json linguist-generated=true
-results/*-plan.csv linguist-generated=true
+results/*-photos.json linguist-generated=true
+results/*-bands.json linguist-generated=true
+results/geometry-banks.json linguist-generated=true
+results/questions-lock.json linguist-generated=true
 results/*.svg linguist-generated=true
 results/*.html linguist-generated=true
-results/amplitude.csv linguist-generated=true
-results/backtest.csv linguist-generated=true
-results/budget.csv linguist-generated=true
-results/color.csv linguist-generated=true
-results/consensus-game.csv linguist-generated=true
-results/factorial.csv linguist-generated=true
-results/game.csv linguist-generated=true
-results/middle-game.csv linguist-generated=true
-results/packed.csv linguist-generated=true
-results/ranking.csv linguist-generated=true
-results/region.csv linguist-generated=true
-results/release.csv linguist-generated=true
-results/rescue-toy.csv linguist-generated=true
-results/six.csv linguist-generated=true
-results/stream.csv linguist-generated=true
-results/texture.csv linguist-generated=true
-results/unoptimized.csv linguist-generated=true
