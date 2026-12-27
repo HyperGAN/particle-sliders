@@ -65,7 +65,7 @@ def teacher_gallery(root, vibe, attempts, kept):
             css = "kept" if selected else "broken" if state == "fail" else ""
             caption = f"{label} · {status}" if status else label
             score = scores.get((row, index))
-            score_text = f'<small>Pair score {score:g}</small>' if score is not None else ""
+            score_text = f'<small>Pair score {score}</small>' if score is not None else ""
             style = ' class="chosen"' if reviewed and selected else ""
             page.append(f'<figure{style}><a href="{url}"><img loading="lazy" alt="{escape(label)}" '
                         f'src="{url}"></a><figcaption><strong class="{css}">{escape(caption)}</strong>'
