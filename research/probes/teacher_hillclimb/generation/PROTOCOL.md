@@ -4605,3 +4605,45 @@ the estimate by 0.95. With no questions the same rule predicted
 This gives three additional games per draw, 960 attempts.
 The 320 previously fixed requests and training seeds remain
 unchanged. The strength games have not started.
+
+### Can we stop asking for grades earlier?
+
+This is a follow-up on the same four-grade choices. An
+independent check of the locked schedule found 1,263
+questions and only 24 different target maps from asking
+versus skipping every question. We know those totals
+and the predicted pass counts. The four-grade training
+has not started. A high rate of unneeded checks after
+the fact does not tell us which ones to skip.
+
+Keep both groups and the same two planned questions per
+group, or one if it is a singleton. Call the group that
+would win a tie A. If A has a planned grades and B has b,
+then A wins exactly when b times A's grade sum is at least
+a times B's grade sum. Check that inequality using the most
+unfavorable remaining scores for either group. Return early
+only if **all possible completions** produce the same
+decision. The tie rule stays fixed. This certificate uses
+no distributional assumption. The time saving assumes
+the same answer to a question regardless of its position
+and the other questions shown.
+
+Compare all 24 orders of A1, A2, B1, B2 on the old 320
+development draws. Skip absent positions without charge.
+Choose the order using the fewest grade calls, then the
+earliest permutation of the listed order. Save it before
+measuring early stopping on the 320 strength requests.
+Compare always asking, stopping in the original order and
+stopping in the chosen order. Also report how few judgments
+could suffice in hindsight by minimizing separately per
+request. Such an order cannot be selected using only the
+answers bought at run time.
+
+Require identical purchases, chosen 16, direction set,
+estimate and demonstration for every request. Check against
+the locked answers, using the public callbacks on full RGB.
+Exhaustively test each order, each group size from one to
+two and every possible grade assignment. Do not change or
+refit any estimate as a result. Report the savings in
+queries on these fixed answers separately from any
+quality comparison against the fully graded policy.

@@ -37,20 +37,19 @@ def test_grade_and_early_stop_access_use_only_paid_examples():
     for c, e, seed in list(middle.tasks(True))[::32]:
         t = simulate.draw(e, c, seed, n=breadth.STREAM)
         items = list(grade_search.estimates(t, rules))
-        # Corrupt all targeted grades not purchased by any rule.
-        observed = {i for item in items for i, _ in item.checks}
         mask = stream.purchase(t, t.menu, 24)
-        assert len(observed) <= 16
-        grades = np.full_like(t.menu.review, np.nan)
-        for i in observed:
-            grades.flat[i] = t.menu.review.flat[i]
         noisy = np.full_like(t.coef, np.nan)
-        noisy[: len(mask)][mask] = t.coef[: len(mask)][mask]
-        corrupt = replace(t, menu=replace(t.menu, review=grades), coef=noisy)
-        assert [v.record() for v in items] == [
-            v.record() for v in grade_search.estimates(corrupt, rules)
-        ]
-        for item in items:
+        valid = mask & t.menu.valid[: len(mask)]
+        noisy[: len(mask)][valid] = t.coef[: len(mask)][valid]
+        for rule, item in zip(rules, items, strict=True):
+            # Hide even the grades purchased by another rule on this request.
+            grades = np.full_like(t.menu.review, np.nan)
+            for i, answer in item.checks:
+                grades.flat[i] = t.menu.review.flat[i]
+                assert 2 * grades.flat[i] == answer
+            corrupt = replace(t, menu=replace(t.menu, review=grades), coef=noisy)
+            (repeated,) = grade_search.estimates(corrupt, [rule])
+            assert repeated.record() == item.record()
             assert len(item.checks) <= 4 and all(
                 i in item.selected for i, _ in item.checks
             )
