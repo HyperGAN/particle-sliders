@@ -1,0 +1,66 @@
+{
+  "collections": {
+    "display": {
+      "heldout": 380.99,
+      "subjects": 296.9
+    },
+    "extract": 24.37,
+    "fit": 995.66,
+    "fit_attempts": 48,
+    "generation": 20115.07,
+    "images": 512,
+    "plan": 0.32,
+    "search": 5.63
+  },
+  "ramp": {
+    "display": {
+      "heldout": 362.2,
+      "subjects": 385.04
+    },
+    "fast": 0.83,
+    "fit": 1662.41,
+    "fit_attempts": 96,
+    "generation": 0,
+    "images": 0,
+    "plan": 0.69,
+    "score": 1.37
+  },
+  "shades": {
+    "control": {
+      "fit": 98.63,
+      "inputs": 8.49,
+      "plan": 0.29
+    },
+    "display": {
+      "heldout": 125.04,
+      "subjects": 118.9
+    },
+    "fit_attempts": 32,
+    "forecast": 0.98,
+    "generation": 10250.46,
+    "images": 256,
+    "paid": {
+      "fit": 394.09,
+      "inputs": 10.57,
+      "plan": 0.45
+    },
+    "rating_packs": [
+      190.26,
+      119.75
+    ],
+    "score": 1.73
+  },
+  "swatch": {
+    "display": {
+      "heldout": 51.51,
+      "subjects": 71.7
+    },
+    "fit": 164.23,
+    "fit_attempts": 8,
+    "generation": 0,
+    "images": 0,
+    "rating_pack": 463.96,
+    "score": 0.41
+  },
+  "units": "CPU seconds summed over workers on Ryzen 9 5900X. Includes interpreter startup. Each one-step generation includes two cache checks, model verification and loading. Display reuses fixed images. Counts include unavailable fits. Excludes repeat checks and time spent rating."
+}
