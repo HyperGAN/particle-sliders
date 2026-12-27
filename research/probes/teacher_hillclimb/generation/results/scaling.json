@@ -1,0 +1,118 @@
+{
+  "full": {
+    "agreements": {
+      "drawings": 320,
+      "joint": 320,
+      "photos": 320,
+      "wrong": 320
+    },
+    "all_four": 320,
+    "complete": 319,
+    "joint": [
+      253,
+      306,
+      306
+    ],
+    "max_coefficient_error": 2.013598585578341e-05,
+    "max_input_error": 7.450580596923828e-09,
+    "max_scale_error": 1.199040866595169e-14,
+    "max_target_error": 7.450580596923828e-09,
+    "relative_errors": [
+      1.2137484816192718e-06,
+      3.54104940641784e-06,
+      5.667880065780974e-05
+    ],
+    "retrained_gain": {
+      "difference_pp": 16.562,
+      "interval_pp": [
+        13.125,
+        20.312
+      ],
+      "losses": 0,
+      "ties": 267,
+      "wins": 53
+    },
+    "same_exports": 0,
+    "same_inputs": 0,
+    "same_targets": 317,
+    "scaled_gain": {
+      "difference_pp": 16.562,
+      "interval_pp": [
+        13.125,
+        20.312
+      ],
+      "losses": 0,
+      "ties": 267,
+      "wins": 53
+    },
+    "scaled_minus_retrained": {
+      "difference_pp": 0.0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ],
+      "losses": 0,
+      "ties": 320,
+      "wins": 0
+    },
+    "usable": true
+  },
+  "paid": {
+    "agreements": {
+      "drawings": 320,
+      "joint": 320,
+      "photos": 320,
+      "wrong": 320
+    },
+    "all_four": 320,
+    "complete": 319,
+    "joint": [
+      294,
+      304,
+      304
+    ],
+    "max_coefficient_error": 4.3704989072218536e-05,
+    "max_input_error": 7.450580596923828e-09,
+    "max_scale_error": 1.7763568394002505e-14,
+    "max_target_error": 5.820766091346741e-11,
+    "relative_errors": [
+      1.130891641338525e-06,
+      4.4832738541978035e-06,
+      0.0001295900997378104
+    ],
+    "retrained_gain": {
+      "difference_pp": 3.125,
+      "interval_pp": [
+        1.25,
+        5.313
+      ],
+      "losses": 1,
+      "ties": 308,
+      "wins": 11
+    },
+    "same_exports": 0,
+    "same_inputs": 0,
+    "same_targets": 316,
+    "scaled_gain": {
+      "difference_pp": 3.125,
+      "interval_pp": [
+        1.25,
+        5.313
+      ],
+      "losses": 1,
+      "ties": 308,
+      "wins": 11
+    },
+    "scaled_minus_retrained": {
+      "difference_pp": 0.0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ],
+      "losses": 0,
+      "ties": 320,
+      "wins": 0
+    },
+    "usable": true
+  }
+}
