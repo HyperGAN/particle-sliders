@@ -2969,3 +2969,32 @@ of the two earlier panels. Score six useful winners separately.
 Neither an approval nor an eligible slot guarantees a useful
 pair, let alone a working slider. Do not train on these votes
 or use them to change the pending tests.
+
+### Does the extra search fit the earlier budgets?
+
+The 16-scene extension averaged 513.87 renders across the five
+collections. This is close to the earlier 521, but each request
+could spend more. Measure the cost needed to reach 16 for every
+order. Count a completion only if the cost falls within the cap
+for that concept. With a hard cap, no teacher from a short
+collection earns credit. Show 96 each, the earlier cost of two
+edits on 32 admitted scenes and the earlier 75% of each recorded
+menu. Also report the probability of fitting all five extensions
+into a **shared** budget of 521 under independent uniform draws
+from each of the five empirical order distributions. Convolve
+the five observed histograms, without assuming independent
+attempts within a concept.
+
+As a retrospective sensitivity check, compare stopping at the
+first 16 eligible scenes under three simple purchase orders.
+Try a single edit on every new admitted scene before revisiting
+failures, try at most two per scene before moving on, or exhaust
+all three immediately on failure. Never retry a successful scene.
+After all starts, revisit any remaining failures in rounds
+until 16 qualify. Charge each rejected neutral. None of these
+three alternatives requires a floor on the number of starts or
+uses votes to order purchases. This measures the render cost to
+fill a set. Show the number of useful examples out of 80 at
+the per-request caps using both previous panels, even if a
+cheaper rule gives worse examples. No native game comparison
+or new population of requests follows from this check.

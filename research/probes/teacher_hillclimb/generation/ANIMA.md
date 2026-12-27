@@ -103,6 +103,53 @@ averaged 104.2 renders per concept. Fixed and flexible savings
 averaged 95.8 and 101.2. The 512 orderings reuse the same
 images. They tell us how sensitive the result is to order.
 
+## When are 32 starts too few?
+
+**Four of the five requests ran out of subjects.** The first
+32 starts include rejected neutrals. Even with all three proposed
+edits, only 14 Moonprint scenes, six gravity scenes, 13 iris
+scenes and 13 echo scenes could qualify. Only sunlight had enough,
+with 24. The [shorter collector](STREAM.md) reached 16 on all
+512 sunlight orderings and none of the others.
+
+We [replayed](results/stream-archive.json) two ways to continue.
+First try one edit on each new admitted scene, then revisit
+unsuccessful ones. Stop as soon as 16 scenes qualify. The more
+expensive version also seeks an approval on six different scenes
+from the earlier paired selector. It can exhaust the menu before
+finding six. Iris and echoes had just three such scenes apiece.
+
+| Stop when | Renders for five | Extra pair checks if reviewed | Complete / 2,560 | Useful / 80, automatic | Useful / 80, reviewed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original 32-start limit | 365.0 | 54.3 | 512 | 5.11 / 5.92 | 5.11 / 5.92 |
+| 16 scenes qualify | 513.9 | 80.0 | 2,560 | 19.35 / 13.10 | 19.35 / 13.10 |
+| Also seek six approvals | 763.2 | 149.9 | 2,560 | 26.46 / 17.34 | 27.46 / 18.34 |
+| Entire archive | 981.0 | 236.0 | 2,560 | 33 / 22 | 36 / 26 |
+
+Each pair of counts gives the earlier majority among eligible
+pairs and the second majority from the wider inspection below.
+Short sets count zero. Values are averages over the same orders.
+The entire menu has one fixed outcome repeated for comparison.
+The automatic column uses the agreement score on those purchases.
+Seeking six approvals still incurs the checks even if we ignore
+them at selection. Reviewed here means taking approved candidates
+first, then breaking ties by score. It does not preserve incumbents.
+
+**Are the best six really better?** At the first 16 eligible
+scenes, a random six per concept would include 7.26 / 4.91
+useful examples in expectation out of 30. The highest scores
+gave **12.94 / 10.14**. Favoring the selector's approvals raised
+that to **16.16 / 11.83**. The most expensive menu raised those
+figures to 20 / 15 and 22 / 15. Under the first panel, ranking
+alone put six useful examples together in only 0.10 of five
+collections on average at first completion. Review raised that
+to 0.34. Under the second panel the figures were 0.07 and 0.26.
+Even the best six often include several poor examples.
+
+The extra starts and checks were costed retrospectively on
+known images. These figures measure teacher supply. They cannot
+tell us what direction an Anima slider would learn.
+
 ## Where do we lose useful examples?
 
 A separate audit mixed all 236 valid pairs with 466 earlier
