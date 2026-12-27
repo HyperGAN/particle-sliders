@@ -494,3 +494,79 @@ of this stronger blue I'd start with the direct curve or the cheap
 fit and check the shade. To match a known target, keep the target
 curve itself. These observations cover one request and two input
 banks.
+
+## Can SD-Turbo supply the color?
+
+Suppose a second generator can make useful teaching examples
+with one forward pass per prompt. Can a slider learn their
+color and apply it on Anima?
+
+We took each of four disjoint **32-render** SD-Turbo
+collections, one cyanotype proposal per subject. We kept
+automatically graded clear examples and used the two-band
+[estimator](README.md#estimate-a-print-directly-from-example-images).
+We reused the [chart fits](PRINTS.md#can-a-game-learn-from-those-unpaired-examples)
+on that estimate, the neutral controls and the reference.
+The three [additional controls](results/transfer-plan.json) learn
+on exactly the same 16 charts and seeds, with color estimated
+from all 16 Anima positives, the six approved ones, or the
+first 16 SD-Turbo positives without grading. The last compares
+the same number of source images as the full Anima selection.
+Acquiring the Anima images took extra renders and selection.
+
+We [pinned the maps](results/transfer-lock.json) before applying
+them after generation on the same **64 Anima
+outputs**. Only seven other distinct scene IDs remain in those
+pools. This [recheck](results/transfer.json) can describe what
+these maps do on a familiar bank. It cannot provide a new
+Anima request. The numerical target uses other SD-Turbo images
+and the same form of estimator, which gives these transfers
+an advantage on that measure.
+
+**We scored every fit on all 64 test images.** For the blind check
+only, each collection gets 16 different subjects, four from
+each source. Three new votes per displayed pair, with reuse
+only for pixel-identical pairs on the same subject, give the
+64 visual outcomes per row. Comparing each method with the
+first game seed of the 32-render plan, the last column counts
+how often that plan alone was useful and how often it alone
+missed. The direct map skips training. The archived colors stay
+fixed across four blocks of training seeds. A difference between
+visual blocks could come from the examples, the seed or which
+subjects were assigned. The overall comparisons pair methods on
+each subject.
+
+| Source | Fits | Passes per collection | Useful / 64 | Useful per collection | 32 graded won / lost |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Exact color | 6/12 | 1, 1, 2, 2 | 50 | 11, 12, 15, 12 | 3 / 6 |
+| All 16 Anima positives | 0/12 | 0, 0, 0, 0 | 56 | 13, 14, 16, 13 | 1 / 10 |
+| Six approved Anima positives | 0/12 | 0, 0, 0, 0 | 63 | 15, 16, 16, 16 | 0 / 16 |
+| First 16 SD-Turbo positives | 0/12 | 0, 0, 0, 0 | 21 | 0, 13, 8, 0 | 27 / 1 |
+| 32 SD-Turbo positives, graded | 2/12 | 0, 0, 2, 0 | 47 | 11, 14, 9, 13 | — |
+| 32 SD-Turbo neutrals | 0/12 | 0, 0, 0, 0 | 0 | 0, 0, 0, 0 | 47 / 0 |
+| 32 graded, direct map | 1/4 | 0, 0, 1, 0 | 48 | 12, 16, 7, 13 | 5 / 6 |
+| Unchanged | — | — | 0 | 0, 0, 0, 0 | 47 / 0 |
+
+The transfer [missed its requirements](PROTOCOL.md#can-a-print-learned-on-a-different-generator-help-on-anima).
+Even with exact colors, only **6 of 12** fits met the numerical
+test on Anima. With 32 graded examples, only two did, both
+from the third collection. This was also the only collection
+where applying the estimated color directly met the test.
+None of the maps passed for the other style.
+
+**For recognizable cyanotypes, keep the six approved Anima
+examples.** They gave 63 useful displays on these 64 subjects.
+The larger graded SD-Turbo plan gained 26 over its smaller
+ungraded counterpart, but fell 16 short of the six Anima examples.
+That comparison changes both the size of the pool and the grading.
+The 32 neutral images produced zero useful displays. Even the
+exact control fell two short of the required 52.
+
+The game and the direct map from 32 graded examples agreed
+on 53 of 64 subjects, with **five wins and six losses** for
+the game. All 512 displayed pairs were distinct. A quick direct
+preview gave a similar total here, but it missed eleven
+individual decisions. The third collection, closest to the
+numerical target, also had the fewest useful displays for both
+versions. Shade accuracy and recognition answer different
+questions.
