@@ -155,8 +155,12 @@ def finish(inputs, paid, ask, rule, *, review=True, refine=None):
 
 def assemble(inputs, paid, rule, groups, selected, answers, *, refine=None):
     """Build a collection after choosing a group and recording any answers."""
-    n = rule.count
     ids, w, limited = estimate(groups, selected, rule, refine=refine)
+    return pack(inputs, paid, rule.count, groups, answers, ids, w, limited)
+
+
+def pack(inputs, paid, n, groups, answers, ids, w, limited):
+    """Return the estimate with the actual queries, purchases and direction pairs."""
 
     def key(i):
         return divmod(int(i), menu.ACTIONS)
