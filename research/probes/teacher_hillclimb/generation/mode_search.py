@@ -31,7 +31,7 @@ def answer(value):
     return bool(value)
 
 
-def ask(t, mask, answers, *, protect_minority=False):
+def ask(t, mask, answers, *, protect_minority=False, limit=5):
     i, k = np.nonzero(mask & t.menu.valid[: len(mask)])
     paid = dict(zip(zip(i, k, strict=True), t.gram[i] @ t.coef[i, k], strict=True))
     # The ranking receives intensities, never the answer sheet.
@@ -43,6 +43,7 @@ def ask(t, mask, answers, *, protect_minority=False):
         paid,
         lambda j, a: answer(answers[j, a]),
         protect_minority=protect_minority,
+        limit=limit,
     )
 
 

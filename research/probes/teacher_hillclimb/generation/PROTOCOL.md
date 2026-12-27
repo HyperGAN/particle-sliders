@@ -3603,7 +3603,7 @@ review sensitivity uses the second bank and identical task
 draws, weighting the all-right result by 0.9 and the all-wrong
 result by 0.1.
 
-## Should we buy two more votes when three out of five barely agree?
+## Should we buy more votes if the first three disagree?
 
 The cheap solver's shared-error check exposes a risk. When every
 answer on a request is reversed, the rule without the direction

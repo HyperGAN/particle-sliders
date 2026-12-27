@@ -1,4 +1,4 @@
-"""Spend at most five location judgments when exactly two changes compete."""
+"""Choose between two locations with a five-question or extended budget."""
 
 from dataclasses import dataclass, replace
 from itertools import product, zip_longest
@@ -54,17 +54,22 @@ def questions(membership, centrality):
     return [int(i) for pair in zip_longest(*queues) for i in pair if i is not None]
 
 
-def choose(membership, centrality, review):
+def check_limit(limit):
+    require(type(limit) is int and limit in (5, 9), "review limit must be 5 or 9")
+
+
+def choose(membership, centrality, review, *, limit=5):
     """One rejected region supports the other only in this binary setting."""
+    check_limit(limit)
     answers = []
     tally = [0, 0]
-    for i in questions(membership, centrality)[:5]:
+    for i in questions(membership, centrality)[:limit]:
         correct = review(i)
         require(isinstance(correct, (bool, np.bool_)), "need a binary location verdict")
         answers.append((i, bool(correct)))
         vote = int(membership[i]) ^ int(not correct)
         tally[vote] += 1
-        if tally[vote] == 3:
+        if tally[vote] > limit // 2 or tally[vote] - tally[1 - vote] == 3:
             return vote, tuple(answers)
     raise ValueError("missing location votes")
 
@@ -108,8 +113,9 @@ class Survey:
         return self.ids[positions], common[0], bool(clamped[0])
 
 
-def survey(table, paid, gram, products, review, *, protect_minority=False):
+def survey(table, paid, gram, products, review, *, protect_minority=False, limit=5):
     """Select with coarse intensities. Only the requested binary checks are exposed."""
+    check_limit(limit)
     n = len(paid)
     view = breadth.prefix(table, n)
     grades = np.zeros(paid.shape)
@@ -145,7 +151,7 @@ def survey(table, paid, gram, products, review, *, protect_minority=False):
         return Survey(ids, g, cross, view.on[i, k], values, fallback, empty, empty, ())
     membership, centrality = clusters
     winner, answers = choose(
-        membership, centrality, lambda j: review(int(i[j]), int(k[j]))
+        membership, centrality, lambda j: review(int(i[j]), int(k[j])), limit=limit
     )
     return Survey(
         ids,
@@ -178,12 +184,15 @@ class Reviewed:
     answers: tuple
 
 
-def run(start, edit, review, *, seed, actions=None, protect_minority=False):
+def run(start, edit, review, *, seed, actions=None, protect_minority=False, limit=5):
     """For two alternative locations. Review returns True iff this location is right.
 
     Use grade=-1 on both Neutral and Edit. No human label is needed at
     render time. Only the review callback buys a location judgment.
+    The separate limit=9 option stops on a three-vote lead or five votes
+    for one group, whichever comes first.
     """
+    check_limit(limit)
     require(type(protect_minority) is bool, "expected a binary ranking switch")
     require(all(map(callable, (start, edit, review))), "need three callbacks")
     rule = locked()
@@ -198,6 +207,7 @@ def run(start, edit, review, *, seed, actions=None, protect_minority=False):
         inputs.cross,
         review,
         protect_minority=protect_minority,
+        limit=limit,
     )
     ids, w, limited = selected.estimate(rule)
 
