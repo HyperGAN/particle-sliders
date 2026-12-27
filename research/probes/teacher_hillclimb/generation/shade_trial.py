@@ -28,7 +28,10 @@ FILES = {
     PAID: ("shade-inputs.json", "shade-plan.json", "shade-parameters.csv"),
     CONTROL: ("shade-reference.json", "shade-controls.json", "shade-ceiling.csv"),
 }
-PLAN_SHA = {PAID: "", CONTROL: ""}
+PLAN_SHA = {
+    PAID: "ab5263f2bc9d0084a91f5aec8f22bd8d72493cb75fa0cf9791730c2f5fce4e40",
+    CONTROL: "",
+}
 
 
 def family(name):
