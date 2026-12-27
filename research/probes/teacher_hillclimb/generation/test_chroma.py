@@ -125,7 +125,7 @@ def test_thresholds_for_accuracy_reproduction_and_reference_are_separate():
     controls["cyan"]["0.5"]["working"] = True
     assert not scores.decision(data, controls)["exact_repaired"]
     controls["cyan"]["0.5"]["working"] = False
-    data["cyan"]["targets"]["suffix"]["scores"]["balanced"]["other"] = 1
+    data["cyan"]["targets"]["suffix"]["scores"]["balanced"]["visible"] = 9
     assert scores.decision(data, controls) == {
         "exact_repaired": True,
         "reproduced_estimates": True,
@@ -147,7 +147,7 @@ def test_plateau_in_aggregate_is_insufficient_for_cheap_substitution():
                 "effect": "sepia",
                 "target": t,
                 "teachers": "16",
-                "visible": int(i % 2 == 0),
+                "visible": int((i // 3 if arm == "direct" else i) % 2 == 0),
                 "passing": 53,
                 "continuous": 1,
                 "calibrated": 1,
@@ -172,3 +172,40 @@ def test_plateau_in_aggregate_is_insufficient_for_cheap_substitution():
     held[3]["visible"] = 0
     held[3]["other"] = 1
     assert not screen()["passes"]
+
+
+def test_balanced_wrong_tint_also_vetoes_silver_agreement():
+    rows = []
+    for arm, t, i in product(scores.ARMS, chart.TARGETS, range(12)):
+        rows.append(
+            {
+                "arm": arm,
+                "block": str(i // 3),
+                "seed": str(i),
+                "effect": "cyan",
+                "target": t,
+                "teachers": "16",
+                "visible": int(arm != "original" or i < 11),
+                "passing": 55,
+                "continuous": 1,
+                "calibrated": 1,
+                "other": 0,
+            }
+        )
+    fits = [{"working": True, "mse": 0.0} for _ in rows]
+    data, controls = panel()
+    data["cyan"] = scores.report(rows, fits)
+    assert (
+        data["cyan"]["targets"]["suffix"]["scores"]["direct"]["collections_passing"]
+        == 4
+    )
+    assert all(scores.decision(data, controls).values())
+    bad = next(r for r in rows if (r["arm"], r["target"]) == ("balanced", "suffix"))
+    bad["other"] = 1
+    data["cyan"] = scores.report(rows, fits)
+    assert scores.decision(data, controls) == {
+        "exact_repaired": True,
+        "reproduced_estimates": True,
+        "matched_reference": False,
+        "silver_predicts": False,
+    }

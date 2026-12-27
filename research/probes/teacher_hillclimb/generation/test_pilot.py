@@ -73,3 +73,20 @@ def test_joint_prediction_reuses_a_single_filter_on_both_banks():
     assert not pilot.joint(t, np.arange(15), coef[:-1], bank, errors).any()
     with pytest.raises(ValueError, match="zero reference"):
         pilot.joint(t, np.arange(16), coef, np.zeros_like(bank), errors)
+
+
+def test_exactly_five_points_fails_and_intervals_use_unrounded_counts():
+    from ..summarize import paired
+
+    truth, sims = panel()
+    sims[1, ..., 0] = 1
+    screen = pilot.compare(truth, sims)
+    # The only win depends on one pilot. Resampling the pilots broadens the interval.
+    assert screen["interval_pp"][0] < -5 < screen["interval_pp"][1]
+    assert screen["conditional"]["interval_pp"] == [-5, -5]
+    assert not screen["passes"]
+    err = np.random.default_rng(46).integers(-1, 2, sims.shape[1:])
+    stored = paired(err.mean(-1))
+    precise = pilot.fixed_pilot(err)
+    assert [round(z, 3) for z in precise["interval_pp"]] == stored["interval_pp"]
+    assert precise["interval_pp"] != stored["interval_pp"]

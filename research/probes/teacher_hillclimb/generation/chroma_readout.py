@@ -65,6 +65,17 @@ def report(rows, residuals):
                 "faithful": sum(int(f["working"]) for _, f in pairs),
                 "mean_mse": float(np.mean(errors)) if errors else None,
             }
+            if arm == "direct":
+                unique = {}
+                for r, _ in pairs:
+                    passed = r["visible"]
+                    require(
+                        unique.setdefault(r["block"], passed) == passed,
+                        "direct result changed across matched seeds",
+                    )
+                require(len(unique) == len(confirm.BLOCKS), "missing direct collection")
+                scores[arm]["collections"] = len(unique)
+                scores[arm]["collections_passing"] = sum(unique.values())
         groups[t] = {
             "scores": scores,
             "balanced_against": {

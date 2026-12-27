@@ -11,7 +11,7 @@ import numpy as np
 from .. import archive, pixels, study
 from ..archive import require
 from ..policy import COUNT
-from ..summarize import SAMPLES, paired
+from ..summarize import SAMPLES
 from . import geometry, release, simulate, stock, texture_game, textures, votes
 from . import stream_game as game
 
@@ -97,18 +97,32 @@ def bootstrap(error):
     )
 
     def counts(size):
-        return rng.multinomial(size, np.full(size, 1 / size), size=SAMPLES) / size
+        return rng.multinomial(size, np.full(size, 1 / size), size=SAMPLES)
 
     pilots = {
         e: np.concatenate([counts(K) for _ in simulate.CONDITIONS], 1)
-        / len(simulate.CONDITIONS)
         for e in pixels.EFFECTS
     }
     samples = np.zeros(SAMPLES)
     for (_, e), group in zip(stock.CELLS, error, strict=True):
         requests = counts(game.N)
-        samples += ((requests @ group) * pilots[e]).sum(1) / len(error)
-    return np.quantile(100 * samples, (0.025, 0.975))
+        samples += ((requests @ group) * pilots[e]).sum(1)
+    return np.quantile(samples, (0.025, 0.975)) * 100 / error.size
+
+
+def fixed_pilot(error):
+    """Same within-group draws as summarize.paired. Gate before rounding."""
+    rng = np.random.default_rng(20261226)
+    totals = error.sum(-1)
+    draws = np.zeros(SAMPLES, dtype=int)
+    for group in totals:
+        take = rng.integers(len(group), size=(SAMPLES, len(group)))
+        draws += group[take].sum(1)
+    interval = np.quantile(draws, (0.025, 0.975)) * 100 / error.size
+    return {
+        "difference_pp": float(error.mean() * 100),
+        "interval_pp": interval.tolist(),
+    }
 
 
 def compare(actual, guesses):
@@ -123,7 +137,7 @@ def compare(actual, guesses):
     changes = actual[1].astype(int) - actual[0]
     prediction = guesses[1].astype(int) - guesses[0]
     err = changes[..., None] - prediction
-    conditional = paired(err.mean(-1))
+    conditional = fixed_pilot(err)
     lo, hi = conditional["interval_pp"]
     a, b = bootstrap(err)
     votes_for = (guesses.sum(-1) > SIZE // 2).astype(int)
@@ -214,8 +228,10 @@ def evaluate(source):
         actual, expected = paired_data(base)
         results[base] = compare(np.stack([actual, other]), np.stack([expected, pilot]))
     return {
-        "fits": K * len(stock.CELLS),
-        "requests": len(guesses),
+        "calibration_fits": K * len(stock.CELLS),
+        "requests": len(stock.CELLS) * game.N,
+        "attempts": len(guesses),
+        "complete_fits": sum(int(h[4]) == COUNT for h in ordered),
         "forecast_sha256": archive.digest((source / FILE).read_bytes()),
         "comparisons": results,
         "passes": all(r["passes"] for r in results.values()),
