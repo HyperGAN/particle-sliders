@@ -2923,3 +2923,49 @@ difference between game and prediction inside ±5 points for
 each effect. A predicted tie for everyone is particularly easy
 to get on this panel. Report how many actual changes the fast
 fit got right.
+
+## What would the stopping rule buy in the archive?
+
+**Retrospective limit check.** The draws for the shorter collection
+are fixed. We have not evaluated their game fits. The five Anima
+menus and both sets of votes have been read before. Among the first
+32 actual starts, even looking at **all three** edits for every
+admitted neutral could supply eligible examples from only 14, 6,
+13, 13 and 24 distinct scenes in concept order. Only one concept
+can reach 16 by that point. This is a reason to check the stopping
+rule under real shortages, regardless of how the game turns out.
+
+**Purchases.** Use the same 512 within-scene prompt permutations
+as the earlier archive replay. The archive has three options per
+admitted scene. Start with the 24-start rule, paying even for
+neutrals rejected before any edits. At 32 starts retry each
+admitted failure once until 16 qualify. A short set scores zero.
+
+Compare two extensions of that exact purchase history. One keeps
+buying until there are 16 eligible scenes. The other also requires
+at least six distinct scenes with a positive judgment from
+[reader s](results/anima-selector.csv). Continue with one attempt
+on each subsequent admitted scene, then second and third attempts
+on scenes still lacking an eligible teacher or an approval for
+the second extension. Never ask for another edit on a scene
+that already has an approved one. Check every eligible paid
+pair once for the reviewed selection. Stop if the recorded menu
+runs out. Charge all extra renders and report the total cost of
+checks. Also score the entire menu. These extensions can exceed
+the earlier render budgets.
+
+**Selection.** Use the original agreement score, with color
+products on admitted neutrals only. No products for rejected
+neutrals are available. Among 16 distinct selected pairs, count
+useful examples for the top six by plain score and in expectation
+for a uniform six. The reviewed version ranks the selector's
+approvals before the other candidates, breaking ties by the
+same plain score and then by scene and action. Take at most
+one per scene and the first six of the 16 for direction. Show
+the reviewed choices on the same purchases, even before the
+six-approval condition was used for buying. This measures how
+much information the six examples contain according to each
+of the two earlier panels. Score six useful winners separately.
+Neither an approval nor an eligible slot guarantees a useful
+pair, let alone a working slider. Do not train on these votes
+or use them to change the pending tests.
