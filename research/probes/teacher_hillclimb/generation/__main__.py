@@ -270,6 +270,40 @@ def location():
     print("Both gain discrepancies inside +/-5 points?", data["prediction"]["passes"])
 
 
+def moonprint():
+    """Check the three-reader panels and preserve both definitions of success."""
+    from .. import archive
+    from . import donor_check, print_agreement, transfer_readout
+
+    checks = print_agreement.evaluate(DATA)
+    donor = donor_check.evaluate(DATA)
+    moved = transfer_readout.evaluate(DATA)
+    for name, result in (
+        ("print-agreement", checks),
+        ("donors", donor),
+        ("transfer", moved),
+    ):
+        require(
+            result == archive.read(DATA / (name + ".json")), f"different {name} score"
+        )
+    print("Six colors at 1x, useful by majority on each bank")
+    for bank, summary in checks.items():
+        counts = summary["methods"]
+        game = counts["approved"]["majority"]
+        ridge = counts["fast_approved"]["majority"]
+        print(
+            f"{bank:8} game {game}/64, ridge {ridge}/64, "
+            f"disagreements {summary['majority_disagreements']}/64 "
+            f"(95% one-sided upper bound {100 * summary['upper95']:.2f}% under independence)"
+        )
+    print("Passed the six-color test including reference fidelity?", donor["passes"])
+    print("Learn on charts and apply on archived Anima outputs")
+    for name, stats in moved["fits"].items():
+        n = moved["visual"]["counts"][name]["useful"]
+        print(f"{name:15} {stats['working']}/{len(stats['fits'])} fits, {n}/64 useful")
+    print("Passed the transfer comparison?", moved["decision"]["passes"])
+
+
 def prints():
     from pathlib import Path
     from tempfile import TemporaryDirectory
@@ -318,6 +352,7 @@ def prints():
                 decision["passes"],
                 decision["suffix_passes"],
             )
+    moonprint()
 
 
 def main(argv=None):
@@ -331,7 +366,7 @@ def main(argv=None):
     mode.add_argument(
         "--prints",
         action="store_true",
-        help="Check the two positive-only print audits from recorded measurements and votes.",
+        help="Replay print estimates, six-color agreement and transfer to Anima.",
     )
     mode.add_argument(
         "--stream",
