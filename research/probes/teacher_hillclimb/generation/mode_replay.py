@@ -11,7 +11,9 @@ from . import collect, geometry, modes, region, render, simulate, stream
 from . import mode_game as game
 
 
-def purchase(t, fields, mask, info, target, *, return_map=False, floor=24):
+def purchase(
+    t, fields, mask, info, target, *, return_map=False, floor=24, runner=None, limit=5
+):
     view = t.menu
     opened, edits, inspected = [], [], []
 
@@ -36,7 +38,7 @@ def purchase(t, fields, mask, info, target, *, return_map=False, floor=24):
 
     def review(i, k):
         require(
-            len(inspected) < 5
+            len(inspected) < limit
             and (i, k) in edits
             and view.valid[i, k]
             and (i, k) not in inspected,
@@ -48,17 +50,22 @@ def purchase(t, fields, mask, info, target, *, return_map=False, floor=24):
     def encode(keys):
         return game.rg.encode(i * mask.shape[1] + k for i, k in keys)
 
-    result = modes.run(
-        start,
-        edit,
-        review,
-        seed=t.seed,
-        protect_minority=info["arm"] == "minority",
-        floor=floor,
-    )
+    if runner is None:
+        result = modes.run(
+            start,
+            edit,
+            review,
+            seed=t.seed,
+            protect_minority=info["arm"] == "minority",
+            floor=floor,
+        )
+    else:
+        result = runner(start, edit, review, seed=t.seed)
     collection = result.collection
     require(
         collection.bought == tuple(edits)
+        and collection.starts == len(opened) == len(mask)
+        and len(edits) == mask.sum()
         and collection.renders == int(info["renders"])
         and encode(collection.chosen) == info["selected"]
         and encode(collection.direction) == info["direction"]
