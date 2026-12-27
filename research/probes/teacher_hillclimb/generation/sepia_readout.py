@@ -28,7 +28,8 @@ PAIRS = (
 )
 
 
-def improvement(a, b):
+def improvement(a, b, *, minimum=12, net=4):
+    a, b = np.asarray(a, dtype=int), np.asarray(b, dtype=int)
     diff = paired((a - b)[None, :])
     n = diff["wins"] + diff["losses"]
     p = sum(comb(n, i) for i in range(diff["wins"], n + 1)) / 2**n
@@ -36,18 +37,20 @@ def improvement(a, b):
         **diff,
         "one_sided": p,
         "loss_upper_pp": loss_bound(diff["losses"], len(a)),
-        "improved": bool(a.sum() >= 12 and a.sum() - b.sum() >= 4 and p <= 0.05),
+        "improved": bool(a.sum() >= minimum and a.sum() - b.sum() >= net and p <= 0.05),
     }
 
 
-def screen(proposed, baseline, a, b):
+def screen(proposed, baseline, a, b, *, tolerance=1, minimum=15):
     predicted = int(proposed.sum() - baseline.sum())
     gain = int(a.sum() - b.sum())
     correct = [int((x == y).sum()) for x, y in ((proposed, a), (baseline, b))]
     return {
         "gain": predicted,
         "correct": correct,
-        "matched": predicted > 0 and abs(predicted - gain) <= 1 and min(correct) >= 15,
+        "matched": predicted > 0
+        and abs(predicted - gain) <= tolerance
+        and min(correct) >= minimum,
     }
 
 
@@ -58,11 +61,9 @@ def joint(grouped, metric):
     )
 
 
-def by_method(records, plan, method):
+def by_method(records, plan, method, blocks=sepia.BLOCKS):
     inputs = [r for r in plan["rows"] if r["target"] == method]
-    require(
-        tuple(r["block"] for r in inputs) == sepia.BLOCKS, "unexpected forecast order"
-    )
+    require(tuple(r["block"] for r in inputs) == blocks, "unexpected forecast order")
     trial = {"fast": np.array([r["forecast"] for r in inputs], dtype=int)}
     result = {
         "renders": sum(r["renders"] for r in inputs),
@@ -76,7 +77,7 @@ def by_method(records, plan, method):
                 r for r in rows if r["target"] == method and r["learner"] == learner
             ]
             require(
-                tuple(r["block"] for r in subset) == sepia.BLOCKS
+                tuple(r["block"] for r in subset) == blocks
                 and all(
                     r["seed"] == ("" if learner == "direct" else str(x["seed"]))
                     for r, x in zip(subset, inputs, strict=True)

@@ -124,8 +124,8 @@ def sweep(source):
     return {"collections": len(sets), "best": best, "rows": rows}
 
 
-def extract(cache):
-    jobs = list(render.requests("sepia", ("sepia",)))
+def extract(cache, fold="sepia"):
+    jobs = list(render.requests(fold, ("sepia",)))
     return {
         "source": render.verify_cache(cache, jobs),
         "rows": [
@@ -150,18 +150,27 @@ def inputs(source):
 
 
 def plan(source):
-    donors = inputs(source)
+    return purchases(source, inputs(source), CELLS, RULES, 32, 2320000, FROZEN)
+
+
+def purchases(source, donors, cells, methods, width, first_seed, digest):
+    """Buy only the paid prefix from each collection and record first-bank predictions."""
+    require(
+        len(donors) == len(cells) * width
+        and all(RULES[k][0] <= width for k in methods),
+        "invalid purchase size",
+    )
     rows = []
     goals = standards.standards(source)
     bank = standards.bank(archive.read(source / "color-test.json"), "test")
-    for j, (block, e) in enumerate(CELLS):
-        for method in ("exact", *RULES):
+    for j, (block, e) in enumerate(cells):
+        for method in ("exact", *methods):
             count = 0
             w = goals[e]
             observed = ()
             if method != "exact":
                 count = RULES[method][0]
-                entries = [r[3] for r in donors[j * 32 : j * 32 + count]]
+                entries = [r[3] for r in donors[j * width : j * width + count]]
                 item = estimate(entries, method)
                 observed, w = item.measurements, item.weight
             good, wrong, passing = search.fast_scores(bank, goals, e, [w])
@@ -170,7 +179,7 @@ def plan(source):
                     "block": block,
                     "effect": e,
                     "target": method,
-                    "seed": 2320000 + j,
+                    "seed": first_seed + j,
                     "renders": count,
                     "measurements": list(observed),
                     "weight": None if w is None else w.tolist(),
@@ -180,7 +189,7 @@ def plan(source):
                 }
             )
     return {
-        "bands": FROZEN,
+        "bands": digest,
         "level": equalize.locked(source),
         "config": equalize.budget(source),
         "rows": rows,
