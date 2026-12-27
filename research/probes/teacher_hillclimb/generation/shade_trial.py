@@ -30,7 +30,7 @@ FILES = {
 }
 PLAN_SHA = {
     PAID: "ab5263f2bc9d0084a91f5aec8f22bd8d72493cb75fa0cf9791730c2f5fce4e40",
-    CONTROL: "",
+    CONTROL: "d06c45ff7155597bb156fdae1244a01cdc24ea17afd3fac07e29fc4714cc4b1e",
 }
 
 
