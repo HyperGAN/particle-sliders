@@ -67,23 +67,51 @@ effect on slider quality open.
 
 ## Try it on a new slider
 
-Use the review option on a fresh collection when a convincing ON image
-can still be a bad teacher. An ON that changes the person's face, light
-source or camera angle can teach that change along with the requested
-effect. Inspect the OFF and ON together. Keep the original when the
-comparison is uncertain.
+A striking ON image can make a poor teacher. If the face or camera
+angle changes, the adapter may learn that change along with the effect.
+[Vibe 0.5.0](https://github.com/HyperGAN/particle-sliders/blob/vibe-v0.5.0/docs/vibe.md#paired-teacher-review)
+asks a judge to compare OFF and ON together. An uncertain answer
+keeps the original pair. Review uses already collected pictures and
+can incur extra judge charges.
 
-| Product | Starting point | Scope |
-| --- | --- | --- |
-| [Anima 0.6.0](https://github.com/HyperGAN/anima-particle-sliders/releases/tag/v0.6.0) | [`anima-vibe-phrase --review-teachers --teachers-only`](https://github.com/HyperGAN/anima-particle-sliders/blob/v0.6.0/VIBE.md#review-teachers-across-scenes) | Compare the private gallery before fitting. The phrase trainer can bring in a different scene. Repeat without `--teachers-only` to fit. |
-| [Illustrious XL 0.2.0](https://github.com/HyperGAN/illustrious-xl-particle-sliders/releases/tag/v0.2.0) | [`--vibe 'stained glass sunlight' --review-teachers --measure`](https://github.com/HyperGAN/illustrious-xl-particle-sliders/blob/v0.2.0/README.md#run) | Inspect the pairs and check the trained slider on the held-out panels. |
-| [Vibe 0.5.0](https://github.com/HyperGAN/particle-sliders/tree/vibe-v0.5.0/packages/particle-sliders-vibe) | [Paired review](https://github.com/HyperGAN/particle-sliders/blob/vibe-v0.5.0/docs/vibe.md#paired-teacher-review) | Reuse the reviewer in compatible image hosts. The installation guide for the host supplies its training dependencies. |
+Use separate native environments for Anima and Illustrious XL.
+Follow the install and GPU requirements in the linked release for
+your model and configure `NANOGPT_API_KEY` before collection.
+The setup commands below download model files. Skip that part if
+the corresponding model is already prepared.
 
-Use separate native environments for Anima and XL. Review runs on
-already collected pictures and may incur additional judge charges.
-Keep `teachers.html` private because it contains prompts and images.
-Choosing better teaching examples is a step toward better sliders.
-Measuring the trained image still matters.
+### Anima
+
+[Install Anima 0.6.0](https://github.com/HyperGAN/anima-particle-sliders/releases/tag/v0.6.0)
+and use its [phrase trainer](https://github.com/HyperGAN/anima-particle-sliders/blob/v0.6.0/VIBE.md#review-teachers-across-scenes)
+to consider alternative scenes. The default training guard needs
+13 GiB free GPU memory and 18 GiB of available host RAM to start.
+
+```sh
+python -m lumen_studio --root ./models/anima-turbo-v11 prepare-model
+anima-vibe-phrase --vibe 'Stained glass sunlight' --model-dir ./models/anima-turbo-v11/model \
+  --out runs/sunlight --gpu 0 --review-teachers --teachers-only
+```
+
+Open `runs/sunlight/teachers.html` locally. Keep it private because
+it embeds images and prompts. Repeat the second command without
+`--teachers-only` to train on the saved choices.
+
+### Illustrious XL
+
+[Install Illustrious XL 0.2.0](https://github.com/HyperGAN/illustrious-xl-particle-sliders/releases/tag/v0.2.0).
+The [image trainer](https://github.com/HyperGAN/illustrious-xl-particle-sliders/blob/v0.2.0/README.md#train-a-visual-effect-slider)
+goes directly from automatic review into training.
+
+```sh
+illustrious-xl-particle-sliders download ./models/illustrious
+illustrious-xl-particle-sliders --model ./models/illustrious \
+  --vibe "stained glass sunlight falling across the subject" \
+  --output ./sunlight-reviewed --review-teachers --measure
+```
+
+Open `sunlight-reviewed/teachers.html` in place with its linked images.
+Use the held-out ranking and confirmation panels to judge the finished slider.
 
 ## Reproduce on CPU
 
