@@ -14,8 +14,8 @@ GRID = np.array(list(product(range(11), repeat=2))) / 8
 KINDS = ("fixed", "adaptive")
 FORECAST = "prefix-forecast.csv"
 COLUMNS = [*stock.HEAD, "step", "raw", "adjusted"]
-FROZEN = ""
-WEIGHT_SHA = ""
+FROZEN = "a09e76c3e299e2af43730cc5ffef36b52807f4d66fe3d2b0096915dd66d18f41"
+WEIGHT_SHA = "ec221f4d68246089e1b8848689504b792e969c563935eb210b7bc89af54ec2c0"
 
 
 def kind(arm):
