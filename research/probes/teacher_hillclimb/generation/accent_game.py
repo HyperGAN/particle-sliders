@@ -25,7 +25,7 @@ from . import (
 
 TAG = "accent"
 PLAN = TAG + "-plan.csv"
-FROZEN = ""
+FROZEN = "00c89abd7774efe6d28601cce1dde31ef65335e31bfa8aefa62c0e905641a243"
 ARMS = ("ordinary", "clean", "plain", "eight", "protected")
 COLUMNS = few_game.COLUMNS
 SIZE = len(ARMS) * few_game.N // 2
