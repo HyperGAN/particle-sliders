@@ -4324,3 +4324,49 @@ quality preservation and change in wrong answers separately.
 To say one can skip training require the matched direct map
 to meet the same observed 1% wrong-location limit in addition
 to preserving quality and having no increased wrong rate.
+
+### How much did choosing different fields add?
+
+The main adaptive comparison changes two things together.
+We choose the 16 demonstration images from the estimated
+map, and we also change the units in which we show that map.
+A second reviewer suggested holding one of these fixed.
+We have the original plans and pilot results but have not
+scored the 3,040 adaptive fits. Leave that study untouched.
+
+Keep the **original fixed fields**. Apply the adaptive rule's
+multiplier to achieve a length of 13, with the same limits
+of ¼ and 4, recomputed for these fields. This preserves the
+supplied map. Keep the exact and stopped estimates from the
+480 requests and run these two additional games per request,
+**960 attempts** in all. Verify each purchase, selected
+teacher, direction, map, field and training seed against the
+fixed plan. Verify target length and scale from the same
+16 training images. Keep the earlier definitions of both
+banks, costs, error limits, paired intervals and missed
+collections. Use only raw 1× for this additional comparison.
+
+Measure the two steps **in this order** on each panel.
+
+1. Hold the original fields fixed. Compare matching the
+   training length with leaving the original units alone.
+2. Keep the rule for matching length. Compare the adaptive
+   fields with the original fixed fields.
+
+For each step show the clean and paid changes separately.
+The primary result for each step is the paid change. Credit
+a gain only with the same five-point rule as before, using
+the new method's own exact control and wrong-effect checks.
+Also ask if using only the fixed fields with the new length
+preserves the adaptive result, with the two-point rule and
+the fixed method's own controls. Keep the two panels separate.
+These are conditional effects along a path, with no test of
+interactions or search over lengths on the new requests.
+
+Before these 960 fits, run the two original calibration seeds
+on each of the six exact maps with the fixed fields and
+length 13. Freeze the 12 exports and predict the new fits
+with the same two-error procedure as before. Score the two
+predicted **paid** changes on each panel with the same
+five-point interval criterion. This additional control gives
+no right to replace the original comparisons.
