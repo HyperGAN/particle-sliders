@@ -4976,3 +4976,149 @@ additional strength settings report how well the scaled
 and retrained filters agree on displayed decisions.
 Keep the raw outcomes primary. The extra two shrinkage
 arms are for attribution on the raw score only.
+
+## Should we reuse an old print?
+
+The 512 renders for the eight new collections per tint are
+in progress. We have already scored first fits on both sets
+of 64 subjects for four previous collections. Those results
+are known. We have no new fits yet from the 512 renders.
+
+For an **unchanged** request we could have bought one of
+those previous collections and kept its filter. Take the
+first, set1, which is known to pass with both the supplied
+32-render estimate and the first game trained on balanced
+charts. Freeze these four filters, two per tint. Show all
+four earlier collections as a sensitivity check. Use the
+existing exported weights and existing per-image responses.
+Verify that they are the same on the two panels. Check
+the original wrong-print and dose controls.
+
+Compare each frozen filter once against the distribution
+of the eight new collections for that tint. Count the
+32 renders and one training once. Do not count a preset
+used eight times as eight replications. A preset qualifies
+for reuse on a fixed target here if it passes on both banks
+with no wrong print on either, including the dose checks.
+We know the old outcomes so this is an accounting exercise.
+It gives no new estimate of the success rate on unseen data.
+
+## Does a different requested shade need different teachers?
+
+Keep the two broad print categories and vary the named
+pigment or finish. Use eight **new requests**. Within each
+row the other request is the deliberate mix-up.
+
+| Family | One request | Other request |
+| --- | --- | --- |
+| Warm | rust red ink on ivory paper | golden yellow ink on ivory paper |
+| Warm | deep chocolate brown ink on cream paper | delicate pale peach ink on white paper |
+| Cool | vivid cobalt blue ink on white paper | deep turquoise ink on white paper |
+| Cool | dark midnight blue ink on pale blue paper | delicate pale sky blue ink on white paper |
+
+### Collections and costs
+
+For each suffix, append a comma, a space, “monochrome
+photograph printed in ” and the specified words to
+[32 subject prompts](print-shades.txt) in order. Use
+one-step SD-Turbo on CPU with the same pinned weights,
+settings and resolution as the fresh training collections.
+Use seed 1,940,000 plus subject index from zero. Each
+shade shares the subjects and seeds. The first 16 per
+request are training images. The last 16 are independent
+subjects for establishing a reference. Publish receipts
+for all 256 renders. Do not use the references to choose
+teachers, calibrate strength, select a training seed or
+decide which requests to include. Keep failed attempts.
+
+We are asking if the generator supplies examples of a
+reproducible look that the **same** game can pick up.
+Numerical success measures agreement with other responses
+from this generator, not human approval of the interpretation.
+
+### Four ways to obtain a filter
+
+Keep the two-band model, the original automatic grade
+for the family (sepia for warm and cyan for cool), and
+the 16 balanced training charts, 128 updates and release
+0.20.0 from the preceding print experiment. No fresh
+promotion or calibration.
+
+1. **Specific.** Use only clear training images of the
+   requested shade. Apply the previously chosen middle-half
+   mean, discarding a quarter at each end rounded down.
+   Require at least three measurements per band.
+2. **All.** Use the same 16 images and the same rule
+   without the clear-print grade. This isolates selection.
+3. **Crossed.** Use the specific estimate from the other
+   request in the row. Give it the same training seed as
+   the right one. This measures whether mixing up which
+   shade was requested matters at equal price.
+4. **Preset.** Use the existing direct and trained set1 filter
+   for the broad family. This is free after a single
+   32-render purchase and one fit. Reuse means the old
+   initialization is fixed too.
+
+Include the exact reference as a separate ceiling. Train
+each new case with the first initialization at 1,950,000
+plus its zero-based request index in row order, left to
+right. Bind the new estimates before using the second
+half of the images. Keep these 24 training choices when
+adding the eight exact controls. With either missing band
+the corresponding filter is unavailable. Count the fit
+as a failure, including when the target cannot be measured.
+No crossing across broad families.
+
+### Endpoints
+
+Compute the reference by the earlier channel-wise **median**
+on clear independent reference images for that shade.
+Require three readings per band. Report the sample sizes.
+For each filter require one fit at 1× to work on **both**
+64-image sets, at 512 pixels after clipping and rounding,
+with at least 52 passes including eight in each group.
+Use the usual 25% strength, 15% orthogonal and minimum
+reference energy rules. Count successes on the opposite
+broad standard or untinted silver at 1× in continuous
+RGB as wrong prints. Check that 0, 0.5 and 1.5 times
+the exact reference fail and 1× passes on both banks.
+Keep the [earlier banks](results/subjects.json) fixed.
+Report direct and trained results separately.
+
+Use all eight requests. Report how many are measurable
+and how many crossed **reference** filters pass for the
+other shade. Lost distinction is a limitation. To credit
+the specific teachers require all eight measurable,
+at least three of four joint passes per family from both
+the exact control and specific arm, no wrong prints for
+those arms, the dose checks, at least two extra successes
+against both crossed and preset with no net losses in
+either family. For the separate grading question use the
+same gates against All. Use the same thresholds for the
+direct estimates separately. No significance claim from
+eight requests. Count differences on the paired requests.
+Use first-bank continuous scores from the stored features
+and direct two-bank displayed decisions to predict training
+on each available new estimate. Give all errors and counts
+with missing references or filters separately. Distinguish
+an unseen name for a pigment from a new kind of edit.
+
+### Check whether the named shade is visible
+
+Before reading numerical outcomes, reserve the first
+12 images of the third bank in order, three per group.
+For each request compare the first trained specific map
+with the broad preset, and separately the crossed map.
+Show OFF and two full-strength outputs with randomized
+sides and the requested wording. Hide methods, numerical
+standards, references and other responses. Use three AI
+sessions in separate randomized orders. Ask for a preference
+for the **named look** with the same subject and framing.
+Allow equal or indistinguishable, neither acceptable and
+unreadable. A majority picking one side is a win, a majority
+for the other a loss. Other responses are ties. An unavailable
+map on either side yields no visual comparison, counted
+separately. Retain identical pairs as ties. Report raw
+votes and majority outcomes per request. Interpret only as
+a check on visual specificity by these readers. Do not
+substitute this for the numerical endpoints.
