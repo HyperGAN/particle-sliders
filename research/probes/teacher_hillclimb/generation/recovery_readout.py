@@ -236,7 +236,11 @@ def training_value(name, trained, estimates):
     return result
 
 
-def replay(out, source, parts, tag, arms, trials):
+def nominal(boards, row, w):
+    return r.score(boards, row["effect"], w)
+
+
+def replay(out, source, parts, tag, arms, trials, *, score=nominal):
     """Require the exact scheduled order and reconstruct the same two-bank test."""
     panel = archive.read(source / FILE)
     photos = geometry.bank(
@@ -258,10 +262,13 @@ def replay(out, source, parts, tag, arms, trials):
             ((task, head, weights),) = stock.fitted([stored], [job])
             arm, e = head[3], head[1]
             key = row["panel"]
-            require(task.seed == head[2] and arm in arms[key], "incorrect export")
-            result = r.score((g, photos), e, weights["stock"])
+            require(
+                task.seed == head[2] and arm in arms[key] and e == row["effect"],
+                "incorrect export",
+            )
+            result = score((g, photos), row, weights["stock"])
             supplied = None if job[3] is None else job[3][0]
-            before = r.score((g, photos), e, supplied)
+            before = score((g, photos), row, supplied)
             writer.writerow([*head, *result])
             direct.writerow([*head, *before])
             ledger[key][arm].append(row)
