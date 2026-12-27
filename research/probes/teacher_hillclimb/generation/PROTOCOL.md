@@ -6439,8 +6439,8 @@ review workflow or a generative slider.
 This follow-up reuses the [eight-pair study](#do-weak-filter-coefficients-explain-the-remaining-errors).
 The purchases, the two possible sets of demonstrations, the
 number whose training inputs differ and their aggregate
-forecasts are known. No game outputs on this sample are
-available at the time of this decision. This is a new
+forecasts are known. No game outcomes on this sample
+were inspected before this decision. This is a new
 question on the same requests.
 
 ### Choose when to ask

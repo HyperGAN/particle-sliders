@@ -1,0 +1,231 @@
+{
+  "cells": [
+    [
+      "scarce",
+      "prismatic"
+    ],
+    [
+      "scarce",
+      "cyanotype"
+    ],
+    [
+      "unmasked",
+      "prismatic"
+    ],
+    [
+      "unmasked",
+      "cyanotype"
+    ],
+    [
+      "weak",
+      "prismatic"
+    ],
+    [
+      "weak",
+      "cyanotype"
+    ],
+    [
+      "null",
+      "prismatic"
+    ],
+    [
+      "null",
+      "cyanotype"
+    ],
+    [
+      "reversal",
+      "prismatic"
+    ],
+    [
+      "reversal",
+      "cyanotype"
+    ]
+  ],
+  "columns": [
+    "eight",
+    "selective",
+    "selective_changed",
+    "first",
+    "first_changed"
+  ],
+  "ordinary": {
+    "by_cell": [
+      [
+        2698,
+        965,
+        8,
+        1886,
+        1
+      ],
+      [
+        2456,
+        821,
+        8,
+        1494,
+        3
+      ],
+      [
+        2710,
+        1003,
+        5,
+        1871,
+        0
+      ],
+      [
+        2491,
+        878,
+        4,
+        1551,
+        1
+      ],
+      [
+        2717,
+        1041,
+        7,
+        1900,
+        1
+      ],
+      [
+        2477,
+        859,
+        5,
+        1526,
+        1
+      ],
+      [
+        2688,
+        985,
+        11,
+        1861,
+        5
+      ],
+      [
+        2431,
+        820,
+        7,
+        1435,
+        1
+      ],
+      [
+        2695,
+        990,
+        4,
+        1870,
+        1
+      ],
+      [
+        2501,
+        870,
+        6,
+        1577,
+        2
+      ]
+    ],
+    "eight": 25864,
+    "first": {
+      "filters_changed": 16,
+      "grades": 16971,
+      "passed": true,
+      "upper_pp": 0.278654676182416,
+      "worst_loss_pp": 0.16
+    },
+    "requests": 10000,
+    "selective": {
+      "filters_changed": 65,
+      "grades": 9232,
+      "passed": true,
+      "upper_pp": 0.8668545669761663,
+      "worst_loss_pp": 0.65
+    }
+  },
+  "reversed": {
+    "by_cell": [
+      [
+        3009,
+        1915,
+        283,
+        2869,
+        2
+      ],
+      [
+        3033,
+        1961,
+        280,
+        2863,
+        8
+      ],
+      [
+        3013,
+        1976,
+        271,
+        2861,
+        6
+      ],
+      [
+        3017,
+        1859,
+        306,
+        2838,
+        12
+      ],
+      [
+        3055,
+        1968,
+        288,
+        2920,
+        3
+      ],
+      [
+        3021,
+        1974,
+        274,
+        2838,
+        14
+      ],
+      [
+        2986,
+        1933,
+        272,
+        2832,
+        3
+      ],
+      [
+        3023,
+        1975,
+        281,
+        2851,
+        12
+      ],
+      [
+        3004,
+        1948,
+        275,
+        2844,
+        7
+      ],
+      [
+        3065,
+        1944,
+        286,
+        2885,
+        12
+      ]
+    ],
+    "eight": 30226,
+    "first": {
+      "filters_changed": 79,
+      "grades": 28601,
+      "passed": false,
+      "upper_pp": 1.0267492527565483,
+      "worst_loss_pp": 0.79
+    },
+    "requests": 10000,
+    "selective": {
+      "filters_changed": 2816,
+      "grades": 19453,
+      "passed": false,
+      "upper_pp": 29.269520256697508,
+      "worst_loss_pp": 28.16
+    }
+  }
+}

@@ -150,6 +150,12 @@ def finish(inputs, paid, ask, rule, *, review=True, refine=None):
         source=simulate.DATA,
         review=review,
     )
+    return assemble(inputs, paid, rule, groups, selected, answers, refine=refine)
+
+
+def assemble(inputs, paid, rule, groups, selected, answers, *, refine=None):
+    """Build a collection after choosing a group and recording any answers."""
+    n = rule.count
     ids, w, limited = estimate(groups, selected, rule, refine=refine)
 
     def key(i):
