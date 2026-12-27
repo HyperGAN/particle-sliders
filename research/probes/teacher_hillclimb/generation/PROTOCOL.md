@@ -5444,3 +5444,68 @@ with plain and pruned **direct** application on the new test,
 including applying the rule to an exact estimate. This is a
 check on the scope of the estimator. It does not enter
 selection, training or the price test.
+
+## If the ink and paper are clear, do we need any new pictures?
+
+The specific 16-image estimate on turquoise and sky blue
+fell short with two clear examples each. All eight requests
+had 16 measurable images without that grade. We know these
+counts. We have not seen the independent reference results,
+the new trained results or the preferences. Leave every
+comparison in the named-shade experiment intact.
+
+Test a different kind of teacher. An author specifies **two
+colors** per name. These are manual interpretations of the
+words, frozen here, without fitting colors to the pictures.
+The effort of specifying a palette matters even though it
+requires no image generation.
+
+| Request | Ink RGB | Paper RGB |
+| --- | --- | --- |
+| Rust | #983B24 | #FAF1DC |
+| Gold | #D4971A | #FAF1DC |
+| Chocolate | #482516 | #F6E9D1 |
+| Peach | #EFA580 | #FFFFFF |
+| Cobalt | #123EA6 | #FFFFFF |
+| Turquoise | #007E7E | #FFFFFF |
+| Midnight | #102043 | #DDECF9 |
+| Sky | #7FC3E8 | #FFFFFF |
+
+Use display RGB divided by 255. Let Y be brightness with
+weights 0.299, 0.587 and 0.114. If the ink exceeds brightness
+0.35, multiply its three channels by the same factor to reach
+0.35. Otherwise leave it alone. This protects some contrast
+with white or pale paper even for a light pigment. At full
+strength apply (1 − Y) ink + Y paper. At intermediate
+strength interpolate from the unchanged input.
+
+Train on sixteen balanced charts exactly as for the eight
+named estimates. Use identical seed per name. Compare trained
+results on the two 64-photo sets with the specified change at
+raw and displayed 1×. Also check OFF and half strength.
+Count a successful transfer only if both full-strength banks
+meet the 52/64 rule and 8/16 in every group. Report numerical
+fidelity to these **chosen colors** separately from fidelity
+to a generator's interpretation. Only the latter can answer
+how closely the system reproduced the generator.
+
+For another blind test take the **next twelve** photos
+of the third bank, positions 12 through 23 starting from zero.
+Use three AI readers separate from both named-shade reviews.
+Compare the trained swatches with the trained version using
+all 16 generated images, the existing trained preset and
+direct application of the same swatches. Show unchanged
+and the two alternatives in independent balanced order per
+reader, pair and request. Use the same preference choices
+and majority as for specific vs crossed. Score all 96 per
+comparison with ties, neither and missing in the denominator.
+
+For a preference over training from generated pairs require
+more than half of all 96 preferences for the swatches,
+at least six of eight shades with more wins than losses
+and no shade with more than two excess losses. Test this
+rule separately against the preset. Direct application is
+a diagnostic. Report both outcomes and per-shade counts
+regardless. These are fixed, hand-interpreted color requests
+and model readers. Do not extrapolate to a new concept,
+an open-ended prompt, a native generative slider or people.
