@@ -91,6 +91,21 @@ def test_two_seed_prediction_uses_paired_changes():
     assert z["direct"]["paid_vs"]["fixed_paid"]["bias_game_minus_forecast_pp"] == 100
 
 
+def test_game_gains_and_direct_preservation_have_opposite_directions():
+    name = r.REGULAR
+    game, _ = answers(name)
+    direct, _ = answers(name)
+    assert rr.training_value(name, game, direct)["paid"]["can_skip"]
+    direct["paid"][:, :4, :3] = 0
+    z = rr.training_value(name, game, direct)["paid"]
+    assert z["benefit"] and not z["can_skip"]
+    assert z["game_minus_estimate"]["metrics"]["joint"]["wins"] == 40
+    z = rr.training_value(name, direct, game)["paid"]
+    assert not z["benefit"] and z["can_skip"]
+    direct["clean"][0, 0, 3] = 1
+    assert not rr.training_value(name, game, direct)["paid"]["benefit"]
+
+
 def test_relative_rule_needs_only_the_supplied_map_and_covers_all_slots(monkeypatch):
     from . import band, recovery_game, relative, teaching
 

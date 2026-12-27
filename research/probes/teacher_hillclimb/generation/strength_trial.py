@@ -126,7 +126,7 @@ def forecast(data, ledger, key, divisor):
     }
 
 
-def summarize(data, ledger):
+def summarize(data, ledger, *, forecasts=True):
     counts = readout.tally(ARMS, stock.CELLS, N, data, ledger)
     ready = readout.passed_clean(data["clean"]) and not any(
         x["wrong"] for x in counts.values()
@@ -137,7 +137,7 @@ def summarize(data, ledger):
     }
     full = ready and tests["full95/full"]["gain"]
     kept = ready and tests["paid95/paid"]["preserved"]
-    return {
+    panel = {
         "counts": counts,
         "contrasts": tests,
         "controls": ready,
@@ -151,22 +151,28 @@ def summarize(data, ledger):
             and all(tests[f"{a}/{b}"]["preserved"] for b in ("full", "full95"))
             for a in ("paid", "paid95")
         },
-        "forecasts": {
+    }
+    if forecasts:
+        panel["forecasts"] = {
             key: forecast(data, ledger, key, d)
             for key, d in (("direct", 1), ("pilot", 2), ("length", 2))
-        },
-    }
+        }
+    return panel
 
 
 def evaluate(out, source, parts=None):
-    scores, ledger = readout.replay(
+    scores, ledger, estimates = readout.replay(
         out, source, parts, TAG, {TAG: ARMS}, checked(source)
     )
-    data = {
-        a: np.asarray(scores[TAG][a]).reshape(len(stock.CELLS), N, len(readout.METRICS))
-        for a in ARMS
-    }
-    study.dump(out / (TAG + ".json"), summarize(data, ledger[TAG]))
+    shape = len(stock.CELLS), N, len(readout.METRICS)
+    data, direct = (
+        {a: np.asarray(rows[TAG][a]).reshape(shape) for a in ARMS}
+        for rows in (scores, estimates)
+    )
+    result = summarize(data, ledger[TAG])
+    result["training"] = readout.training_value(r.REGULAR, data, direct)
+    result["estimates"] = summarize(direct, ledger[TAG], forecasts=False)
+    study.dump(out / (TAG + ".json"), result)
 
 
 if __name__ == "__main__":

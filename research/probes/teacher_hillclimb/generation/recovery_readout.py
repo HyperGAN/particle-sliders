@@ -185,6 +185,31 @@ def forecast(name, answers, ledger, models=(("direct", 1), ("pilot", 2))):
     return result
 
 
+def training_value(name, trained, estimates):
+    """Use the same held-out banks for the two ways to apply each purchased map."""
+    clean = passed_clean(trained["clean"]) and passed_clean(estimates["clean"])
+    if name == r.REGULAR:
+        clean = clean and not any(
+            x[..., 3].any()
+            for scores in (trained, estimates)
+            for a, x in scores.items()
+            if not a.startswith("fixed_")
+        )
+    result = {}
+    for arm, y in trained.items():
+        z = estimates[arm]
+        game = contrast(y, z, name)
+        direct = contrast(z, y, name)
+        wrong = direct["metrics"]["wrong"]["difference_pp"]
+        result[arm] = {
+            "game_minus_estimate": game,
+            "estimate_minus_game": direct,
+            "benefit": clean and game["gain"],
+            "can_skip": clean and direct["preserved"] and wrong <= 0,
+        }
+    return result
+
+
 def replay(out, source, parts, tag, arms, trials):
     """Require the exact scheduled order and reconstruct the same two-bank test."""
     panel = archive.read(source / FILE)
@@ -194,38 +219,53 @@ def replay(out, source, parts, tag, arms, trials):
     saved = stock.read_exports(parts or source, parts is not None, tag)
     ledger = {k: {a: [] for a in choices} for k, choices in arms.items()}
     full = {k: {a: [] for a in choices} for k, choices in arms.items()}
-    with (out / f"{tag}.csv").open("w", newline="") as f:
+    estimates = {k: {a: [] for a in choices} for k, choices in arms.items()}
+    with (
+        (out / f"{tag}.csv").open("w", newline="") as f,
+        (out / f"{tag}-estimates.csv").open("w", newline="") as d,
+    ):
         writer = csv.writer(f, lineterminator="\n")
+        direct = csv.writer(d, lineterminator="\n")
         writer.writerow([*stock.HEAD, *METRICS])
+        direct.writerow([*stock.HEAD, *METRICS])
         for (job, row, g), stored in zip(trials, saved, strict=True):
             ((task, head, weights),) = stock.fitted([stored], [job])
             arm, e = head[3], head[1]
             key = row["panel"]
             require(task.seed == head[2] and arm in arms[key], "incorrect export")
             result = r.score((g, photos), e, weights["stock"])
+            supplied = None if job[3] is None else job[3][0]
+            before = r.score((g, photos), e, supplied)
             writer.writerow([*head, *result])
+            direct.writerow([*head, *before])
             ledger[key][arm].append(row)
             full[key][arm].append(result)
+            estimates[key][arm].append(before)
     with (out / f"{tag}-weights.csv").open("w", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(stock.WEIGHTS)
         writer.writerows(saved)
-    return full, ledger
+    return full, ledger, estimates
 
 
 def evaluate(out, source, parts=None):
     from . import recovery_game as game
 
-    full, ledger = replay(out, source, parts, r.TAG, r.ARMS, game.checked(source))
+    full, ledger, estimates = replay(
+        out, source, parts, r.TAG, r.ARMS, game.checked(source)
+    )
     result = {}
     for k in r.PANELS:
-        data = {
-            a: np.asarray(z).reshape(len(r.CELLS[k]), r.N[k], len(METRICS))
-            for a, z in full[k].items()
-        }
+        shape = len(r.CELLS[k]), r.N[k], len(METRICS)
+        data, direct = (
+            {a: np.asarray(z).reshape(shape) for a, z in rows.items()}
+            for rows in (full[k], estimates[k])
+        )
         result[k] = {
             **summarize(k, data, ledger[k]),
             "forecasts": forecast(k, data, ledger[k]),
+            "estimates": summarize(k, direct, ledger[k]),
+            "training": training_value(k, data, direct),
         }
     study.dump(out / "recovery.json", result)
 

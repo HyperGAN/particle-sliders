@@ -512,6 +512,7 @@ def teaching_check():
         for name in (
             "recovery-weights.csv",
             "recovery.csv",
+            "recovery-estimates.csv",
             "recovery.json",
             length_forecast.FILE,
             "length-forecast.json",
@@ -541,6 +542,11 @@ def teaching_check():
             )
         print("Exact controls before and after", study["old_clean"], study["new_clean"])
         print("Gain credited?", study["gained"], "Saving credited?", study["saving"])
+        print(
+            "Applied directly, joint passes",
+            study["estimates"]["counts"]["paid"]["joint"],
+        )
+        print("Can skip training on this map?", study["training"]["paid"]["can_skip"])
         if study["direction"] is not None:
             print("Top six credited?", study["direction"])
         for method, x in {**study["forecasts"], "length": extra[name]}.items():
@@ -556,9 +562,53 @@ def teaching_check():
             )
 
 
+def reduction():
+    """Compare the adjusted target with the unmodified map at both prices."""
+    import tempfile
+    from pathlib import Path
+
+    from .. import archive
+    from . import strength_trial as trial
+
+    with tempfile.TemporaryDirectory() as folder:
+        out = Path(folder)
+        print(
+            "Checking the new 320 requests at two strengths and two prices...",
+            flush=True,
+        )
+        trial.plan(out, DATA)
+        trial.evaluate(out, DATA)
+        for suffix in ("-plan.csv", "-weights.csv", "-estimates.csv", ".csv", ".json"):
+            f = trial.TAG + suffix
+            require((out / f).read_bytes() == (DATA / f).read_bytes(), f"changed {f}")
+        result = archive.read(out / (trial.TAG + ".json"))
+    print("Method         Renders  Direct  Game  Wrong")
+    for arm in trial.ARMS:
+        row = result["counts"][arm]
+        direct = result["estimates"]["counts"][arm]["joint"]
+        print(
+            f"{arm:15} {row['mean']:6.2f} {direct:7} {row['joint']:5} {row['wrong']:6}"
+        )
+    for k, t in result["contrasts"].items():
+        y = t["metrics"]["joint"]
+        print(f"{k:15} {y['difference_pp']:+.2f} points {y['interval_pp']}")
+    print("Common reduction?", result["common_reduction"])
+    print("Cheaper plan preserved quality?", result["saving"])
+    for name, model in result["forecasts"].items():
+        q = model["errors"]["full95/full"]
+        print(
+            f"{name} forecast {q['forecast_pp']:+.2f} points. Within five? {q['within_five_points']}"
+        )
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--reduction",
+        action="store_true",
+        help="Check 95% teaching strength on 320 paired requests at two prices.",
+    )
     mode.add_argument(
         "--recovery",
         action="store_true",
@@ -600,6 +650,10 @@ def main(argv=None):
         help="ParticleGAN version used for the stored game fits.",
     )
     args = parser.parse_args(argv)
+    if args.reduction:
+        if args.release == "0.20.0":
+            parser.error("the teaching strength reduction test used 0.20.1 exclusively")
+        return reduction()
     if args.recovery:
         if args.release == "0.20.0":
             parser.error("the new demonstration tests used 0.20.1 exclusively")
