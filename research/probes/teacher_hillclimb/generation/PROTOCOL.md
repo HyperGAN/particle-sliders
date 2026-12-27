@@ -3352,3 +3352,50 @@ smaller strength. Retain all 39 fitted maps. Use the original 0.20.0
 game for 192 steps at 0.005 throughout. No test images or tint scores
 in selection.
 
+### Does one silver chart predict two tints?
+
+Vary only the teacher fields between the original and balanced charts.
+Train on the original exact reference and on the two saved graded
+transfers per collection, 64 renders (clear) and 32 renders (suffix).
+The transfers each use only their own curve. All six arms get the
+same three fresh training seeds in each of four collections and two
+tints. Use 980000 + 10 times the index in `confirm.CELLS` + 0, 1 or 2.
+That gives 144 new game fits. Keep unavailable estimates as failures.
+These are new seeds on already studied collections and photos. This
+is a diagnostic of the teacher representation, with no new blind
+panels or claim of replication on independent subjects.
+
+1. On the same 64 held-out photos check the standard 1× eight-bit
+   display criterion, all four reference doses and continuous
+   wrong-style passes. To call the exact chart repaired require
+   at least 11/12 balanced fits per tint, four or more net gains
+   over the original chart in sepia, at most one net loss in cyan,
+   no wrong-style passes on the balanced exact fits, and only
+   the unit reference dose to pass for either tint.
+2. Can we teach the estimated curve faithfully even if its shade is
+   off? Score continuous 1× against **the supplied map** on the same
+   64 photos with the same gain, spill, count and group thresholds.
+   Require at least 11/12 balanced fits per tint and estimate for
+   faithful reproduction. Also show actual display scores against
+   the frozen reference and wins and losses versus applying the
+   estimate directly. Credit recovery of the requested color only
+   for at least 10/12 displayed passes per tint and estimate with
+   no wrong-style passes. This separates learning error from a
+   mismatch in the examples.
+3. Can the small silver sweep replace training a new game for
+   each estimated curve? Subtract the intended chroma at the
+   input brightness and feed that adjusted input to the learned
+   silver **correction**. Add its result to the original input.
+   This composes two affine maps without clipping the intermediate
+   result. With an exact silver correction this is algebraically
+   the requested print. Use the three pilot fits at the selected
+   strength, paired in order with each block's three fresh seeds.
+   Freeze all 72 predictions before the new game fits. Compare
+   working decisions against the external reference on displayed
+   images, at most 10% paired disagreement and at most five points
+   absolute difference in pass rate within each tint across the
+   three targets. Also require no wrong-style passes on either
+   side. A separate control simply applies the supplied curve.
+   Report all disagreements by target. Reusing the same three
+   silver filters on all targets does not yield 72 independent
+   tests. These thresholds describe this panel only.
