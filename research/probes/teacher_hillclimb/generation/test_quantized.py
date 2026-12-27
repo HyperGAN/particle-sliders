@@ -11,6 +11,12 @@ from . import quantized as q
 pytestmark = pytest.mark.research
 
 
+def test_every_export_uses_the_expected_ledger_columns():
+    for tag, _ in q.studies():
+        with (q.DATA / f"{tag}.csv").open() as f:
+            assert next(csv.reader(f)) == list(q.columns(tag)), tag
+
+
 @pytest.mark.parametrize("effect", q.pixels.EFFECTS)
 def test_both_controls_use_the_requested_effect_first(effect):
     task = q.stock.s.draw(effect, "scarce", 109202)

@@ -68,9 +68,8 @@ def render(task, w):
     return check if task.effect == pixels.EFFECTS[0] else check[:, ::-1]
 
 
-def audit(source, tag, trials):
-    """Replay only the exported game weights. Keep a record of every verdict change."""
-    names = stock.columns(
+def columns(tag):
+    return stock.columns(
         tag
         in (
             consensus_game.TRIALS,
@@ -81,8 +80,14 @@ def audit(source, tag, trials):
             texture_game.TAG,
             texture_game.INITIAL,
             stream_game.TAG,
+            six.TAG,
         )
     )
+
+
+def audit(source, tag, trials):
+    """Replay only the exported game weights. Keep a record of every verdict change."""
+    names = columns(tag)
     rows = votes.records(source / f"{tag}.csv", names)
     log = (dict(zip(names, r, strict=True)) for r in rows if r[0] != "fast")
     saved = stock.read_exports(source, False, tag)
