@@ -1,0 +1,140 @@
+import numpy as np
+import pytest
+
+from . import recovery as r
+from . import recovery_readout as rr
+
+pytestmark = pytest.mark.research
+
+
+def answers(name):
+    cells, n = r.CELLS[name], r.N[name]
+    data = {k: np.tile([1, 1, 1, 0], (len(cells), n, 1)) for k in r.ARMS[name]}
+    ledger = {}
+    for k in r.ARMS[name]:
+        votes = ""
+        if name == r.LOCATION and not k.endswith("clean"):
+            votes = "1" * (20 if k == "full" else 4)
+        row = {"renders": 48, "teachers": 16, "votes": votes, "direct": 1, "pilot": 2}
+        ledger[k] = [row.copy() for _ in range(len(cells) * n)]
+    return data, ledger
+
+
+def test_same_estimates_and_paid_inputs_on_unequal_review_budgets():
+    todo = list(r.tasks())
+    assert len(set(todo)) == len(todo) == 480
+    assert len({x[-1] for x in todo}) == 480
+    assert sum(len(r.ARMS[x[0]]) for x in todo) == 3040
+    assert todo == [x for k in range(20) for x in r.tasks(k)]
+    for panel, c, e, s in todo[:24:16]:
+        drawings, x = r.collect(r.simulate.DATA, panel, c, e, s)
+        assert x["fixed_paid"] is x["paid"]
+        assert x["fixed_clean"] is x["clean"]
+        assert r.score((drawings, drawings), e, x["clean"].weight) == [1, 1, 1, 0]
+        assert r.score((drawings, drawings), e, None) == [0, 0, 0, 0]
+        if panel == r.LOCATION:
+            assert x["paid"].paid == x["full"].paid
+            assert len(x["paid"].checks) <= 5 < len(x["full"].checks)
+        else:
+            assert x["paid"].selected == x["stopped_all"].selected
+            assert x["full"].record()[1] == 96
+
+
+def test_failed_control_or_loss_on_one_bank_rules_out_joint_gain():
+    name = r.REGULAR
+    data, ledger = answers(name)
+    for arm in ("fixed_clean", "fixed_paid", "stopped_all"):
+        data[arm][:, :4, :3] = 0
+    z = rr.summarize(name, data, ledger)
+    assert z["gained"] and z["direction"] and z["saving"] and not z["old_clean"]
+    # A joint gain of two cannot outweigh a loss of two on drawings.
+    data["fixed_paid"][:, :4, 0] = 1
+    data["paid"][:, :2, :3] = [0, 1, 0]
+    assert not rr.summarize(name, data, ledger)["gained"]
+    data["paid"][:, :2, :3] = 1
+    data["clean"][0, :2, :3] = 0
+    bad = rr.summarize(name, data, ledger)
+    assert not any(bad[k] for k in ("gained", "direction", "saving", "new_clean"))
+
+
+def test_location_budget_counts_individual_checks_and_wrong_effect():
+    name = r.LOCATION
+    data, ledger = answers(name)
+    data["fixed_paid"][:, :3, :3] = 0
+    assert rr.summarize(name, data, ledger)["saving"]
+    ledger["paid"][0]["votes"] = "01101"
+    assert not rr.summarize(name, data, ledger)["saving"]
+    ledger["paid"][0]["votes"] = "101"
+    data["paid"][0, :2, 3] = 1
+    no = rr.summarize(name, data, ledger)
+    assert not no["saving"] and not no["gained"]
+    assert no["paid_vs"]["fixed_paid"]["metrics"]["wrong"]["worst_cell_pp"] == 10
+
+
+def test_two_seed_prediction_uses_paired_changes():
+    name = r.LOCATION
+    y, ledger = answers(name)
+    y["fixed_paid"][:, :, :3] = 0
+    for row in ledger["fixed_paid"]:
+        row["pilot"] = 0
+    z = rr.forecast(name, y, ledger)
+    assert z["pilot"]["probability_mse"] == 0
+    assert z["direct"]["probability_mse"] == 0.5
+    assert z["pilot"]["paid_vs"]["fixed_paid"]["within_five_points"]
+    assert z["direct"]["paid_vs"]["fixed_paid"]["bias_game_minus_forecast_pp"] == 100
+
+
+def test_relative_rule_needs_only_the_supplied_map_and_covers_all_slots(monkeypatch):
+    from . import band, recovery_game, relative, teaching
+
+    source = r.simulate.DATA
+    refs = band.reference(source)
+    pool = band.pool()
+    fixed = relative.fixed(source)
+    target = r.units.goal("rim")
+
+    def fail(*args):
+        raise AssertionError("accessed evaluation data or a reference")
+
+    monkeypatch.setattr(r.units, "goal", fail)
+    monkeypatch.setattr(r.geometry, "bank", fail)
+    monkeypatch.setattr(r.region, "goal", fail)
+    method = teaching.Design(source, "relative", 13, {})
+    ids, s = method.schedule(target, False)
+    zero = np.zeros_like(target)
+    assert relative.choose(pool, refs, zero, fixed) == fixed
+    assert ids != fixed and len(set(ids)) == 16
+    assert method.schedule(target, True) == (fixed, 1.0)
+    assert 0.25 <= s <= 4
+    task = recovery_game.Lesson(0, method.gram(ids) * s**2, ids, s)
+    coef = np.broadcast_to(target, (16, *target.shape))
+    x, y = recovery_game.demonstration(task, np.arange(16), coef)
+    np.testing.assert_allclose(x @ target, y, rtol=1e-13, atol=1e-13)
+    np.testing.assert_allclose(
+        np.linalg.norm(y) / 4, min(13, np.linalg.norm(teaching.inputs(ids) @ target))
+    )
+    with pytest.raises(ValueError):
+        recovery_game.demonstration(task, np.arange(16)[::-1], coef)
+    with pytest.raises(ValueError):
+        teaching.inputs((ids[0],) * 16)
+
+
+def test_smaller_predicted_relative_error_for_the_two_edges():
+    from . import band, relative
+
+    source = r.simulate.DATA
+    refs = band.reference(source)
+    pool = band.pool()
+    fixed = relative.fixed(source)
+    for e in ("prismatic", "rim"):
+        target = r.units.goal(e)
+        ids = relative.choose(pool, refs, target, fixed)
+        constrained = band.choose(pool, refs, target)
+        grams = np.array([pool[list(c)].mean(0) for c in (ids, constrained)])
+        amplifications = band.textures.objectives(grams, refs) / r.region.energy(
+            refs, target
+        )
+        estimate = amplifications.max(1) * np.maximum(
+            3.25**2, r.region.energy(grams, target)
+        )
+        assert estimate[0] < estimate[1]

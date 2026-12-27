@@ -461,9 +461,82 @@ def prints():
     moonprint()
 
 
+def teaching_check():
+    """Check the new fields, forecasts, exported fits and paired comparisons on CPU."""
+    import tempfile
+    from pathlib import Path
+
+    from .. import archive
+    from . import recovery_readout as audit
+    from . import relative
+
+    print(
+        "Recreating the demonstration choice from the calibration fits...", flush=True
+    )
+    decision = relative.design(DATA)
+    require(
+        decision == archive.read(DATA / relative.LOCK), "different demonstration choice"
+    )
+    result = relative.summarize(
+        DATA,
+        *relative.winner(DATA),
+        archive.read(DATA / relative.CHECK),
+        relative.EXTRA,
+    )
+    require(
+        result == archive.read(DATA / "relative-validation.json"), "different controls"
+    )
+    print(
+        "Selected",
+        decision["method"],
+        "at training length",
+        decision["length"],
+        flush=True,
+    )
+    print(
+        "Replaying 480 paired requests on drawings and the third photographic bank...",
+        flush=True,
+    )
+    with tempfile.TemporaryDirectory() as folder:
+        out = Path(folder)
+        audit.evaluate(out, DATA)
+        for name in ("recovery-weights.csv", "recovery.csv", "recovery.json"):
+            require(
+                (out / name).read_bytes() == (DATA / name).read_bytes(),
+                f"changed {name}",
+            )
+        panels = archive.read(out / "recovery.json")
+    for name, study in panels.items():
+        print(name)
+        print("Plan              Renders  Checks  Drawings  Photos  Both  Wrong")
+        for arm, x in study["counts"].items():
+            print(
+                f"{arm:17} {x['mean']:7.2f} {x['mean_reviews']:7.2f} {x['drawings']:9} {x['photos']:7} {x['joint']:5} {x['wrong']:6}"
+            )
+        for arm, x in study["paid_vs"].items():
+            y = x["metrics"]["joint"]
+            print(
+                f"Paid vs {arm:12} {y['difference_pp']:+.2f} points {y['interval_pp']}"
+            )
+        print("Exact controls before and after", study["old_clean"], study["new_clean"])
+        print("Gain credited?", study["gained"], "Saving credited?", study["saving"])
+        if study["direction"] is not None:
+            print("Top six credited?", study["direction"])
+        for method, x in study["forecasts"].items():
+            z = x["paid_vs"]["fixed_paid"]
+            print(
+                f"{method} forecast {z['forecast_pp']:+.2f} points. Error within five points? {z['within_five_points']}"
+            )
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--recovery",
+        action="store_true",
+        help="Check the demonstration choice and replay 480 paired requests on six effects.",
+    )
     mode.add_argument(
         "--location",
         action="store_true",
@@ -500,6 +573,10 @@ def main(argv=None):
         help="ParticleGAN version used for the stored game fits.",
     )
     args = parser.parse_args(argv)
+    if args.recovery:
+        if args.release == "0.20.0":
+            parser.error("the new demonstration tests used 0.20.1 exclusively")
+        return teaching_check()
     if args.location:
         if args.release == "0.20.0":
             parser.error("the four location tests used 0.20.1 exclusively")
