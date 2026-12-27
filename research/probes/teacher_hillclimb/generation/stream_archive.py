@@ -154,17 +154,9 @@ def concept(rows, grades, stats, frames, approved, tests, repeats):
     }
 
 
-def evaluate(source):
-    rows = archive.load()
-    grades = transfer.ratings("a", rows)
-    stats = archive.read(source / "anima-products.json")
-    frames = archive.read(study.DATA / "frames.json")
+def panels(rows, source):
     pools = supply.sets(rows)
-    labels = paired.load(
-        pools["valid"], source / "anima-selector.csv", readers=(anima.ROLE,)
-    )
-    approved = anima.approved(labels, minimum=1)
-    tests = {
+    return {
         "valid": anima.approved(
             paired.load(pools["valid"], source / "anima-votes.csv")
         ),
@@ -172,6 +164,18 @@ def evaluate(source):
             paired.load(pools["all"], source / "supply-votes.csv", readers=supply.ROLES)
         ),
     }
+
+
+def evaluate(source):
+    rows = archive.load()
+    grades = transfer.ratings("a", rows)
+    stats = archive.read(source / "anima-products.json")
+    frames = archive.read(study.DATA / "frames.json")
+    tests = panels(rows, source)
+    labels = paired.load(
+        supply.sets(rows)["valid"], source / "anima-selector.csv", readers=(anima.ROLE,)
+    )
+    approved = anima.approved(labels, minimum=1)
     return {
         v: concept(batch, grades, stats[v], frames[v], approved, tests, replay.REPEATS)
         for v, batch in anima.pools(rows)

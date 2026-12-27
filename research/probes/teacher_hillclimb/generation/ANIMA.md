@@ -150,6 +150,53 @@ The extra starts and checks were costed retrospectively on
 known images. These figures measure teacher supply. They cannot
 tell us what direction an Anima slider would learn.
 
+## Can we afford the extra starts?
+
+**A shared budget changes the answer.** The earlier extension
+cost 514 renders on average. Yet it [fit inside 521](results/stream-caps.json)
+only **61.1%** of the time. If five requests can share the
+budget, try up to three edits on a scene before moving to the
+next one. Stop on its first success. This had a much tighter spread in these
+menus. Sunlight could finish cheaply enough to leave funds for
+harder requests.
+
+| Until 16 qualify | Mean cost | Max cost | All five within 521 | Useful at completion / 80 |
+| --- | ---: | ---: | ---: | ---: |
+| Extend the 32-start policy | 513.9 | 637 | 61.1% | 19.35 / 13.10 |
+| One try before moving on | 517.5 | 661 | 59.5% | 18.81 / 12.61 |
+| Up to two | 496.5 | 631 | 86.5% | 19.65 / 12.93 |
+| Up to three | 498.9 | 536 | **99.996%** | 19.69 / 13.04 |
+
+The last three plans can stop before 24 starts. Revisit any
+unfilled scenes after running out of starts, respecting three
+tries per admitted scene. The last column allows whatever cost
+the run required. To compute the shared probability, draw one
+of the 512 observed costs independently for each request and
+sum. We counted every combination of those histograms. That
+precision describes the replay alone. New prompts could easily
+change the result.
+
+**With a separate cap for each request**, more first attempts
+can help. The columns below count complete sets out of 2,560
+at each cap, then useful examples out of 80 at the last two
+caps. The earlier 521 plan allocates 99, 122, 97, 103 and
+100 renders in concept order. The 733 plan allocates 165,
+118, 174, 107 and 169. Every short set earns zero.
+
+| Order | 96 each | 521 split | 733 split | Useful at 521 | Useful at 733 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Extend the 32-start policy | 624 | 1,200 | 2,177 | 11.28 / 9.38 | 16.01 / 11.78 |
+| One try first | **816** | **1,462** | 2,177 | 11.00 / 9.53 | 15.47 / 11.29 |
+| Up to two | 625 | 1,234 | 2,177 | 12.03 / 9.38 | 16.32 / 11.61 |
+| Up to three | 515 | 1,287 | **2,392** | 12.91 / 10.13 | 18.20 / 12.09 |
+
+Immediate retries could never finish Moonprint or iris under
+the 521 split. One try per subject finished iris in 341 of 512
+orders. Conversely, the previous fallback under the 733 split
+filled only 1,986 sets but yielded **21.19** useful teachers by
+the first panel, ahead of every early stop here. Reaching 16
+leaves little opportunity to replace a weak example.
+
 ## Where do we lose useful examples?
 
 A separate audit mixed all 236 valid pairs with 466 earlier
