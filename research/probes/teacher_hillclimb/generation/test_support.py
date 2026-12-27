@@ -16,6 +16,7 @@ from . import (
     support,
     support_pilot,
     support_search,
+    support_units,
 )
 from . import support_game as trial
 from . import support_readout as read
@@ -91,6 +92,20 @@ def test_search_measures_both_strengths(effect):
         boards, {"effect": effect, "seed": t.seed, "arm": "protected"}, goal
     ) == [1, 1, 1, 0, 1, 1, 1]
     assert accent_parts.decisions(t.test, p, goal - p, p)[1] == 0
+
+
+def test_alternative_units_change_training_scale_only():
+    source = simulate.DATA
+    w = pixels.filters("prismatic")[0]
+    reference = support.demonstrate(w, source=source)
+    for length in support_units.LENGTHS:
+        x, y, scale = support_units.demonstrate(source, w, length)
+        assert np.allclose(x @ w, y)
+        assert np.array_equal((x != 0), (reference[0] != 0))
+        assert np.allclose(y / scale, reference[1] / reference[2])
+        if length == 13:
+            assert np.array_equal(x, reference[0])
+            assert np.array_equal(y, reference[1])
 
 
 def test_preserve_binary_predictions_and_average_each_arms_ten_games():
