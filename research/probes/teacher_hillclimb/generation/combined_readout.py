@@ -29,7 +29,13 @@ PAIRS = (
     ("breadth", "balanced"),
     ("agreement", "breadth"),
 )
-HEADER = [*stock.HEAD, "renders", "fast", *rr.METRICS]
+HEADER = [*stock.HEAD, "renders", "fast", "wrong_drawings", "wrong_photos", *rr.METRICS]
+
+
+def score(boards, effect, weight):
+    """Keep each bank's wrong-effect flag as well as the union."""
+    a, b = (geometry.decisions(x, weight, effect) for x in boards)
+    return list(map(int, [a[3], b[3], a[1], b[1], a[1] * b[1], max(a[3], b[3])]))
 
 
 def finalists(source):
@@ -61,10 +67,10 @@ def answers(source, saved):
                 head[:4] == [c, e, seed, a] and list(map(str, head)) == meta[:6],
                 "different ranking row",
             )
-            raw = recovery.score((t.test, boards), e, models["stock"])
+            raw = score((t.test, boards), e, models["stock"])
             yield [*head, int(meta[6]), int(meta[-1]), *raw]
         for a, name in FINAL.items():
-            row, fit, score = next(final)
+            row, fit, previous = next(final)
             require(fit[:4] == [c, e, str(seed), a], "different final request")
             count = int(fit[4])
             if count == COUNT:
@@ -73,8 +79,8 @@ def answers(source, saved):
             else:
                 require(0 <= count < COUNT and not any(fit[6:]), "hidden short fit")
                 w = None
-            raw = recovery.score((t.test, boards), e, w)
-            require(raw == list(map(int, score[6:])), "changed final outcome")
+            raw = score((t.test, boards), e, w)
+            require(raw[2:] == list(map(int, previous[6:])), "changed final outcome")
             yield [
                 c,
                 e,
@@ -92,14 +98,37 @@ def answers(source, saved):
     )
 
 
-def controls(ref):
+def controls(ref, wrong):
     return {
-        k: bool(ref[..., j].sum(axis=1).min() >= end.N - 1 and not ref[..., 3].any())
+        k: bool(
+            ref[..., j].sum(axis=1).min() >= end.N - 1
+            and not (wrong[..., j] if j < 2 else ref[..., 3]).any()
+        )
         for j, k in enumerate(rr.METRICS[:3])
     }
 
 
-def compare(data, forecasts, prices, clean):
+def coverage(new, old, after, before):
+    """Decompose the joint wins and losses without dropping any shortfalls."""
+    result = {}
+    for key, take in (
+        ("both", new & old),
+        ("new_only", new & ~old),
+        ("old_only", ~new & old),
+        ("neither", ~new & ~old),
+    ):
+        x, y = after[take], before[take]
+        result[key] = {
+            "requests": int(take.sum()),
+            "before": int(y.sum()),
+            "after": int(x.sum()),
+            "wins": int((x > y).sum()),
+            "losses": int((x < y).sum()),
+        }
+    return result
+
+
+def compare(data, forecasts, prices, clean, complete):
     result = {}
     for a, b in PAIRS:
         test = rr.contrast(data[a], data[b], recovery.REGULAR)
@@ -118,6 +147,9 @@ def compare(data, forecasts, prices, clean):
             **test,
             "forecast": delta,
             "controls": validity,
+            "coverage": coverage(
+                complete[a], complete[b], data[a][..., 2], data[b][..., 2]
+            ),
             "render_cut_percent": 100 * (1 - prices[a] / prices[b]),
             "credited": validity["joint"] and test["gain"] and cost,
         }
@@ -126,6 +158,7 @@ def compare(data, forecasts, prices, clean):
 
 def summarize(rows):
     data, forecasts, prices, counts = {}, {}, {}, {}
+    complete, wrong = {}, {}
     shape = len(stock.CELLS), end.N
     for a in METHODS:
         records = [r for r in rows if r[3] == a]
@@ -134,8 +167,13 @@ def summarize(rows):
             "different request order",
         )
         x = np.array([r[-4:] for r in records], int).reshape(*shape, 4)
+        wrong[a] = np.array([r[8:10] for r in records], int).reshape(*shape, 2)
+        complete[a] = np.array([r[4] == COUNT for r in records]).reshape(shape)
         require(
             np.isin(x, [0, 1]).all()
+            and np.isin(wrong[a], [0, 1]).all()
+            and np.array_equal(wrong[a].max(axis=-1), x[..., 3])
+            and not x[~complete[a]].any()
             and np.array_equal(x[..., 0] * x[..., 1], x[..., 2]),
             "incorrect decisions",
         )
@@ -144,6 +182,8 @@ def summarize(rows):
         prices[a] = sum(r[6] for r in records)
         counts[a] = {
             **dict(zip(rr.METRICS, map(int, x.sum((0, 1))), strict=True)),
+            "wrong_drawings": int(wrong[a][..., 0].sum()),
+            "wrong_photos": int(wrong[a][..., 1].sum()),
             "predicted": int(forecasts[a].sum()),
             "short": sum(r[4] < COUNT for r in records),
             "renders": prices[a],
@@ -152,11 +192,11 @@ def summarize(rows):
                 for k, v in zip(stock.CELLS, x, strict=True)
             },
         }
-    clean = {a: controls(data[a]) for a in ("clean", "adaptive_exact")}
+    clean = {a: controls(data[a], wrong[a]) for a in ("clean", "adaptive_exact")}
     return {
         "counts": counts,
         "controls": clean,
-        "comparisons": compare(data, forecasts, prices, clean),
+        "comparisons": compare(data, forecasts, prices, clean, complete),
     }
 
 

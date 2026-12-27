@@ -45,9 +45,40 @@ def test_old_control_cannot_be_replaced_with_new_control():
 
     x = np.ones((10, 100, 4), int)
     x[..., 3] = 0
-    assert all(report.controls(x).values())
+    wrong = np.zeros((10, 100, 2), int)
+    assert all(report.controls(x, wrong).values())
     x[0, :2, 0] = 0
     x[0, :2, 2] = 0
-    assert report.controls(x) == {"drawings": False, "photos": True, "joint": False}
+    assert report.controls(x, wrong) == {
+        "drawings": False,
+        "photos": True,
+        "joint": False,
+    }
     x[2, 3, 3] = 1
-    assert not any(report.controls(x).values())
+    wrong[2, 3, 0] = 1
+    assert report.controls(x, wrong)["photos"]
+    wrong[2, 3, 1] = 1
+    assert not any(report.controls(x, wrong).values())
+
+
+def test_joint_gains_split_into_completed_and_new_coverage():
+    import numpy as np
+
+    from . import combined_readout as report
+
+    new = np.array([1, 1, 1, 0, 0, 1], bool)
+    old = np.array([1, 1, 0, 1, 0, 0], bool)
+    result = report.coverage(
+        new, old, np.array([1, 0, 1, 0, 0, 0]), np.array([0, 1, 0, 1, 0, 0])
+    )
+    assert result["both"] == {
+        "requests": 2,
+        "before": 1,
+        "after": 1,
+        "wins": 1,
+        "losses": 1,
+    }
+    assert result["new_only"]["requests"] == 2
+    assert result["new_only"]["wins"] == result["old_only"]["losses"] == 1
+    assert result["neither"]["requests"] == 1
+    assert sum(v["requests"] for v in result.values()) == len(new)
