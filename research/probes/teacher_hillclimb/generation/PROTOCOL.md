@@ -3866,3 +3866,30 @@ the proposed demonstration. All of these additional tests
 require the proposed exact checks to pass. Show gains by
 effect. Do not pool percentages across the two panels or
 treat repeated tests on shared images as independent.
+
+### Does a small demonstration predict the repair?
+
+Use the errors from the two calibration seeds on each
+exact teaching map. For each of the fixed and proposed
+presentations subtract the exact map from the corresponding
+fitted weights. For each purchased estimate of the same edit,
+add these two errors separately to that estimate. Average the
+two binary results on the request's drawings and **first**
+photographic bank, requiring a pass on both. Also predict by
+applying the supplied map itself on both banks. Since the map
+is identical before and after changing the demonstrations,
+this second forecast necessarily predicts a tie for that
+change. Keep both predictions before seeing any new game fits.
+If the final choice requires more development, use the same
+two seeds on its six exact demonstrations.
+
+For each panel test the difference between the game and the
+predicted gain from changing only how we teach the stopped
+estimates. Require a paired 95% interval strictly within
+±5 points. Report squared probability error on the two paid
+plans, and check predictions of other contrasts separately.
+These intervals condition on two calibration errors per
+effect and the chosen demonstrations. The calibration outcomes
+also inform the choice of demonstration. Give their cost and
+test generalization on the new draws. No prediction may use the
+new photographic bank.
