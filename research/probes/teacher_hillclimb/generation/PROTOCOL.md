@@ -5184,3 +5184,63 @@ already frozen direct prediction for steps 4 and 5 on the
 first photo bank and matched drawings. This measures the
 end-to-end change under the locked choices. It is not an
 estimate on new types of edit.
+
+## Can an old game result correct a cheap estimate of a new gain?
+
+We have seen the two locked [sets of forecasts](results/combined-plan.csv)
+and their prices. No final game fit on these 1,000 requests
+has been run. The preceding forecasts and decisions stay
+in place. This extra forecast uses the archives and costs
+no new training. Its aim is to answer whether we could have
+estimated the full change using past errors.
+
+Estimate the gain in **joint passes at raw 1×**. For each
+policy add the old mean game minus fast discrepancy to its
+new fast pass rate. Take differences on the percentage-point
+scale without clipping or rounding either adjusted mean.
+Equivalently, start from the old game change and add the
+change in the fast contrast since then. This estimates
+a difference in rates. It does not predict which individual
+requests will succeed.
+
+- For Original, Wider and Agreement, match the 240 original
+  requests from the 0.20.1 replay. Include the later 160
+  from the same replay on Original and Agreement. Match by
+  the full ordered selection. The wider arm was absent on
+  those 160. Use the ridge fit on the actual teacher pairs.
+- For Full use the 320 Full · 95% cases. For the 12-pair
+  and 16-pair candidates use the same 320 four-grade cases
+  on an earlier 24-start collection. The latter two changes
+  in collection, and the use of shrinkage, have never been
+  measured on this panel. Both use their own new fast scores.
+  Use direct application for all three adaptive policies.
+- For every old request measure the archived trained map
+  and its cheap counterpart on the matching drawings and
+  the **first** bank of photographic shapes. Include every
+  shortfall as a double zero. Use only old exports of the
+  0.20.1 game and frozen inputs to build the forecast. The
+  game on the new requests uses the **third** bank.
+- Compare all old data with a smaller history using the
+  first four requests per group of the original 240 and
+  the first four per group of 320. This uses 40 requests
+  for each of five methods, 200 attempts. Include two
+  checks for the larger sample, using only old game rates
+  or only the new uncorrected fast rates. Charge historical
+  attempts separately from the cost of reading their exports.
+
+Keep the same primary contrast, Full versus Original, and
+the five remaining [combined contrasts](#do-the-improvements-still-add-up-on-the-same-1000-requests).
+Also report 12 versus Full, 12 versus 16, and 16 versus Full.
+For each comparison, resample requests within each of the ten
+groups 10,000 times for the error in the forecast. Report
+a fixed-history interval and one also resampling each old
+experiment independently. Use the same draws across matched
+arms, including the two methods borrowing the exact same
+history. No multiplying the sample by the number of methods.
+Require **both** 95% intervals strictly within ±5 percentage
+points to claim that size of effect, conditional on the
+banks. Report whether the corrected error beats the error
+from the historical rates alone and from the uncorrected
+cheap test on the primary change. Neither a corrected rate
+nor a five-point interval establishes equivalence for the
+two-point price decision.
