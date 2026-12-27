@@ -25,7 +25,7 @@ BANDS = "sepia-bands.json"
 PLAN = "sepia-plan.json"
 PARAMETERS = "sepia-parameters.csv"
 DEV = "sepia-search.json"
-FROZEN = ""
+FROZEN = "eed7e458ceda134df10388f70691b217c634fe4427edc459200ddebc4e1941a7"
 
 
 def adjust(knots, amount, *, both=True):
