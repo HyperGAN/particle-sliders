@@ -44,6 +44,24 @@ def test_screen_reuses_dose_and_spill_without_changing_answers():
                 assert table[i, j].tolist() == [2 * direct, pilot]
 
 
+def test_block_scores_agree_on_random_weights_and_exact_boundaries():
+    rng = np.random.default_rng(723)
+    factors = (0.75, 1, 1.25)
+    for c, e in stock.CELLS[:2]:
+        t = simulate.draw(e, c, 344, n=breadth.STREAM)
+        x = units.goal(e)
+        boards = (t.test, mode_game.first(simulate.DATA))
+        trials = x + rng.normal(0, 0.013, size=(32, 13, 3))
+        trials[:5] = np.array([0.6, 0.75, 1, 1.25, 5 / 3])[:, None, None] * x
+        errors = np.zeros((2, 13, 3))
+        call = (boards, e, trials, errors, factors)
+        np.testing.assert_array_equal(
+            search.sweep(*call), search.sweep(*call, original=True)
+        )
+        with pytest.raises(ValueError, match="nonpositive"):
+            search.batch_readings(t.test, trials, x, [0])
+
+
 def test_unsolicited_answers_and_unpaid_rgb_do_not_affect_the_small_estimate():
     for c, e, seed in list(middle.tasks(True))[::40]:
         t = simulate.draw(e, c, seed, n=breadth.STREAM)

@@ -5444,4 +5444,3 @@ with plain and pruned **direct** application on the new test,
 including applying the rule to an exact estimate. This is a
 check on the scope of the estimator. It does not enter
 selection, training or the price test.
-

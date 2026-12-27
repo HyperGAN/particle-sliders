@@ -26,17 +26,47 @@ TABLE = "few-search.csv"
 DIGEST = "49e466833d5c5a69e4f830393fb9f6718df23c8840ced7fdc60b01dae1c52db7"
 
 
-def sweep(boards, e, weights, errors, factors):
+def batch_readings(gram, w, goal, factors):
+    """Compare many filters to every scene without materializing G @ W per pair."""
+    # ||X W||² = tr(G W Wᵀ), so one row product per filter suffices.
+    xy = gram @ goal
+    energy = np.sum(xy * goal, axis=(1, 2))
+    require((energy > 1e-12).all(), "zero reference")
+    cross = w.reshape(len(w), -1) @ xy.reshape(len(xy), -1).T
+    ww = w @ w.transpose(0, 2, 1)
+    square = ww.reshape(len(w), -1) @ gram.reshape(len(gram), -1).T
+    gain = cross / energy
+    spill = np.sqrt(np.maximum(0.0, square / energy - gain**2))
+
+    # Match the original accumulation order at classification boundaries.
+    levels = np.array(factors)
+    require(np.isfinite(levels).all() and (levels > 0).all(), "nonpositive dose")
+    def borderline(values, limits):
+        cuts = np.sort((np.array(limits)[:, None] / levels).ravel())
+        left = np.searchsorted(cuts, values - 1e-9)
+        right = np.searchsorted(cuts, values + 1e-9)
+        return (left != right).any(axis=1)
+
+    near = borderline(gain, [1 - pixels.GAIN_TOLERANCE, 1 + pixels.GAIN_TOLERANCE])
+    near |= borderline(spill, [pixels.SPILL_LIMIT])
+    if near.any():
+        gain[near], spill[near] = pixels.readings(gram, w[near, None], goal)
+    return gain, spill
+
+
+def sweep(boards, e, weights, errors, factors, *, original=False):
     """Reuse each candidate's dose and spill across all positive multipliers."""
     goal = pixels.filters(e)[0]
     samples = weights[:, None] + np.concatenate([np.zeros((1, 13, 3)), errors])
     require(samples.shape == (len(weights), 3, 13, 3), "need two historical errors")
     f = np.array(factors)[None, None, :]
-    trials = samples.reshape(-1, 1, 13, 3)
+    trials = samples.reshape(-1, 13, 3)
     hit = np.ones((len(trials), len(factors)), bool)
     for gram in boards:
-        require(((goal * (gram @ goal)).sum((1, 2)) > 1e-12).all(), "zero reference")
-        a, b = pixels.readings(gram, trials, goal)
+        if original:
+            a, b = pixels.readings(gram, trials[:, None], goal)
+        else:
+            a, b = batch_readings(gram, trials, goal, factors)
         yes = pixels.passing(a[:, :, None] * f, b[:, :, None] * f)
         cells = yes.reshape(len(hit), 4, 16, len(factors)).sum(2)
         hit &= (cells.min(1) >= 8) & (cells.sum(1) >= 52)
@@ -44,7 +74,7 @@ def sweep(boards, e, weights, errors, factors):
     return np.stack([2 * passed[:, 0], passed[:, 1:].sum(1)], axis=2)
 
 
-def candidates(t, n, boards, errors, *, source):
+def candidates(t, n, boards, errors, *, source, original=False):
     mask, groups, positions, checks = few.draw(t, n, source=source)
     cost = (len(mask) + int(mask.sum()), len(checks), int(len(groups.ids) < n))
     if cost[2]:
@@ -55,12 +85,12 @@ def candidates(t, n, boards, errors, *, source):
             values = few.base_weights(groups, positions[:k], few.SHAPES)
             filters.extend(values[key][0] for key in few.SHAPES)
         predictions = sweep(
-            boards, t.effect, np.stack(filters), errors, few.FACTORS
+            boards, t.effect, np.stack(filters), errors, few.FACTORS, original=original
         ).reshape(-1, 2)
     return cost, predictions
 
 
-def reference(t, boards, errors, *, source):
+def reference(t, boards, errors, *, source, original=False):
     rule = few.REFERENCE
     alt = few.simulate_choice(t, rule, source=source)
     (original,) = grade_search.estimates(
@@ -73,7 +103,14 @@ def reference(t, boards, errors, *, source):
     price = alt.starts + len(alt.paid)
     if alt.weight is None:
         return (price, len(alt.checks), 1), np.zeros(2, int)
-    outcome = sweep(boards, t.effect, alt.weight[None], errors * rule.multiplier, [1])
+    outcome = sweep(
+        boards,
+        t.effect,
+        alt.weight[None],
+        errors * rule.multiplier,
+        [1],
+        original=original,
+    )
     return (price, len(alt.checks), 0), outcome[0, 0]
 
 
@@ -153,7 +190,7 @@ def choose(out, counts, baseline, costs):
     }
 
 
-def develop(out, source):
+def develop(out, source, *, original=False):
     design = teaching.locked(source)
     photos = mode_game.first(source)
     panels = len(stock.CELLS)
@@ -165,12 +202,14 @@ def develop(out, source):
         bank = (t.test, photos)
         errors = design.errors(e, False)
         j = stock.CELLS.index((c, e))
-        price, comparison = reference(t, bank, errors, source=source)
+        price, comparison = reference(t, bank, errors, source=source, original=original)
         costs[16] += price
         baseline[j] += comparison
         sections = []
         for n in few.SIZES:
-            cost, prediction = candidates(t, n, bank, errors, source=source)
+            cost, prediction = candidates(
+                t, n, bank, errors, source=source, original=original
+            )
             costs[n] += cost
             sections.append(prediction)
         results[:, j] += np.concatenate(sections)
@@ -191,6 +230,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("out", type=Path)
     p.add_argument("--source", type=Path, default=simulate.DATA)
+    p.add_argument(
+        "--original", action="store_true", help="use the initial per-scene arithmetic"
+    )
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
-    study.dump(a.out / FILE, develop(a.out, a.source))
+    study.dump(a.out / FILE, develop(a.out, a.source, original=a.original))
