@@ -5122,3 +5122,65 @@ separately. Retain identical pairs as ties. Report raw
 votes and majority outcomes per request. Interpret only as
 a check on visual specificity by these readers. Do not
 substitute this for the numerical endpoints.
+
+## Do the improvements still add up on the same 1,000 requests?
+
+The initial 96-render ranking comparison, later changes
+to the strength and demonstrations, and price tests use
+different draws. Before starting the 12-pair or shrinkage
+game fits, add a common starting point to the 1,000 new
+requests at seed 1,810,000. We know the purchases, prices
+and predictions. Keep their earlier gates, controls and
+plans. This is an additional comparison of the combined
+policies. It does not change the winner of a search.
+
+Replay the original four 96-render ranking cases from
+[the release comparison](release.py) on exactly the same
+32-subject menu. All three paid policies train on actual
+simulated examples from their chosen scenes, including any
+undesirable changes. Count every short collection as a
+failure. Include the original 16-scene exact control with
+the same trainer and initialization. Do not tune strength.
+Use ParticleGAN 0.20.1 with the unchanged 128 steps.
+Record selection hashes, price, counts of eligible proposals
+and predictions from the fast comparison at nominal strength
+(the original ridge fit at 1×) before fitting.
+
+1. Begin with the original rank on 24 subjects, three edits each.
+2. Compare the same rank on 32 subjects, two edits each.
+3. Compare the new agreement rank on those same purchases.
+4. Use the frozen **full** 96-render result from the new
+   study with the common estimated filter, 95% strength
+   and adaptive examples. This step changes more than one
+   aspect of the teaching method.
+5. Also show the earlier 16-pair reference and the 12-pair
+   winner from that study, keeping their true prices.
+   These are the same attempts as before, not replications.
+
+The **primary equal-price** change is step 4 versus step 1.
+Also report the cheaper 12-pair method versus step 1, step 4
+versus step 3, the original ranking gain of step 3 versus
+step 1, and the two changes from step 1 to 2 and step 2 to 3.
+Use the same raw joint test on drawings and third-bank
+grayscale shapes, keeping the same bootstrap and cells.
+Give separate drawing and shape results and all wrong-effect
+counts, including for the two kinds of exact control.
+Require at least 99/100 joint successes in every cell and
+zero wrong effects with both corresponding exact controls.
+If a control fails, show the measured differences but
+withhold a general gain claim for that endpoint. Give the
+same control decision for each bank separately.
+
+Require at least five points of gain, joint 95% lower
+bound above zero, no condition falling more than five
+points on either bank or jointly, and no increase in wrong
+effects. A cheaper win over the starting policy must also
+save at least 20% of average render cost. It does not
+establish preservation against the improved 96-render method.
+For each contrast check whether the paired interval for
+game minus forecast lies strictly within five points of zero.
+Use the original ridge prediction for steps 1 to 3 and the
+already frozen direct prediction for steps 4 and 5 on the
+first photo bank and matched drawings. This measures the
+end-to-end change under the locked choices. It is not an
+estimate on new types of edit.
