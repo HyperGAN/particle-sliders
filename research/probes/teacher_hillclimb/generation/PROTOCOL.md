@@ -6090,3 +6090,98 @@ chosen methods. The original grid search, photo generation,
 generating the third-bank scores and the additional stress
 test are outside the speed comparison. No estimate of a
 trained Anima effect follows from this test.
+
+## Can a small color correction rescue sepia?
+
+On the eight new sepia collections the first games using
+the median passed on 3/8, as did the middle-half mean.
+In all five misses the median positive estimate kept more
+blue in the light tones than the reference. All 16 exact
+controls passed across the two tints.
+
+We treated those results as **development**. On the
+previous six and these eight sepia collections we tried
+amplifying the blue component of chroma in the lighter
+band or both bands, by factors 1 through 1.25 in steps
+of 0.05. We tried the four summaries from the price
+search at 32, 24, 16, 12 and 8 renders, with 16 random
+orders when using fewer than 32. We saw the continuous
+results on **all three** photo banks. With 32 renders,
+trimming the outer tenths and multiplying the blue
+departure from gray by 1.05 in both bands passed on
+both final banks for all 14. Among the candidates that
+passed all 14 this gave the most passing images on the
+first bank. We want to know whether this helps on new
+teachers. This is deliberately tuned to one established
+reference on familiar test images. It cannot establish
+that the same correction helps an unfamiliar color,
+a new photo distribution or an arbitrary request.
+
+### Sixteen fresh sepia collections
+
+Freeze the new captions, program and correction before
+rendering. Use 512 new descriptions and diffusion seeds
+2310000 through 2310511 in order. In each set of 32
+rotate through still life, animal, landscape and built
+environment, with each group supplying eight. Use the
+same one-step 384 px SD-Turbo, suffix, broad print grade,
+brightness bands and minimum of three readable examples
+per band. Every call counts. No neutral or second attempt.
+All variants on a collection use the exact same pixels or
+the first 24 of them with no skipping.
+
+Cross **median vs dropping the outer tenths** with **no
+correction vs correcting the blue component** on all 32.
+For each band, grade and aggregate as in the earlier
+price search, center the three-channel estimate to
+zero luminance, multiply the blue component by 1.05
+if specified and remove any resulting luminance
+shift. Use the original affine interpolation. At 24
+compare the median with no correction and the trimmed
+mean with correction. Include a seventh fit given the
+exact target. No method except that control may use
+the target at inference. Measure the estimate directly
+as well as training on balanced charts at the locked
+0.15 level, with the same 192 steps, learning rate
+0.005, 0.20.0 and first seed 2320000 + collection index
+for every variant in a collection. Freeze predictions
+and all inputs before fitting.
+
+The outcome is a successful first fit at 1× on **both**
+displayed sets of 64. The 52/64 and 8/16 minimums and
+wrong-print checks are unchanged. Keep all 16 collections,
+including missing estimates. Require every exact fit to
+pass on both sets and the exact dose checks to work
+only at 1×. Require no wrong print from either side of
+a qualifying comparison. No selection of a later seed
+or change of strength after training.
+
+1. Compare trimming plus correction with the uncorrected
+   median at 32. Require at least 12/16 successes, at
+   least four net improvements and a one-sided exact
+   paired sign probability at most 0.05 on changed outcomes.
+   Show counts gained and lost and paired 95% intervals.
+   Report the two single changes, both conditional changes
+   and the comparison at 24 as diagnostics.
+2. Only if the main test passes, ask whether 24 with
+   both changes beats the original median at 32 by the
+   same rules while using 25% fewer images. Also report
+   direct results. Give the upper 95% bound on the risk
+   of a loss moving from corrected 32 to corrected 24.
+   Sixteen requests cannot certify small losses.
+
+For each arm predict with the first 64 photographs and
+the unrounded rule, without any new training, as in the
+previous price study. On a qualifying improvement require
+the right direction, a difference within one success
+of the measured gain, and correct pass or fail on at
+least 15 of 16 collections on each side to call it a
+useful screen. This small study cannot certify accuracy
+to five percentage points. As a diagnostic, compare the
+continuous estimate on the two evaluation sets to the
+displayed estimate and to the trained result. This last
+check has access to those test images. Record separate
+costs for rendering, cheap search, predictions, fitting
+and evaluation. Do not count reusing a successful earlier
+print as a new trial.
+
