@@ -5,6 +5,7 @@ import os
 import re
 
 from . import collection_lock
+from .image_budget import check_budget_args
 from .openai_judge import add_judge_cli_args, build_judge_provider
 
 
@@ -14,12 +15,21 @@ def entry(argv, *, product, env_model, default_model, host_factory, provider=Non
     p.add_argument("--model",type=Path,default=os.environ.get(env_model,default_model))
     p.add_argument("--output",type=Path,help="run directory to create or resume")
     p.add_argument("--measure", action="store_true", help="print held-out ranking and confirmation scores")
+    p.add_argument("--review-teachers", action=argparse.BooleanOptionalAction, default=None,
+                   help="review existing OFF/ON pairs before training (additional judge calls, no new renders). "
+                        "Off for new runs unless requested. Resumes follow their saved choice.")
+    p.add_argument("--finish-review-early", action="store_true",
+                   help="freeze a paused teacher review with saved answers only. "
+                        "Ordinary training and evaluation costs still apply.")
     add_judge_cli_args(p)
     a = p.parse_args(argv)
     if not a.vibe.strip():
         p.error("provide a nonempty phrase")
+    if a.finish_review_early and a.review_teachers is False:
+        p.error("--finish-review-early cannot disable review on a saved run")
     slug = re.sub(r"[^\w-]+","-",a.vibe.strip()).strip("-") or "slider"
     root = (a.output or Path.cwd()/"vibes"/product/slug).resolve()
+    check_budget_args(p, a, provider, root)
     if provider is None:
         provider = build_judge_provider(
             judge_provider=a.judge_provider,
@@ -41,10 +51,17 @@ def entry(argv, *, product, env_model, default_model, host_factory, provider=Non
     with collection_lock(root):
         host = host_factory(a.model)
         try:
-            run = ImageRun(root, host, a.vibe, provider=provider)
+            run = ImageRun(root, host, a.vibe, provider=provider, review_teachers=a.review_teachers,
+                           finish_review_early=a.finish_review_early)
             result = finish(run, measure=a.measure)
             print(result["slider"]["path"],"alpha",result["alpha"],flush=True)
             print("Teacher comparisons", run.root / "teachers.html", flush=True)
+            if run.identity.get("teacher_review"):
+                from . import read_json
+                review = read_json(run.root / "teachers.json")["teacher_review"]
+                label = "Paired review (finished early)" if review["finished_early"] else "Paired review"
+                print(f"{label} checked {review['checked']} pairs and replaced "
+                      f"{review['replaced']} training examples.", flush=True)
             if a.measure:
                 for panel in ("ranking", "confirmation"):
                     measured = result[panel]

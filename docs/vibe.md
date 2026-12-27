@@ -29,6 +29,55 @@ For live native collections, keep the accepted teachers and generate fresh scene
 
 **Anima example.** For Final Boss, the neutral must score at most 0.35 and the positive at least 0.75. Three collections supplied 14 qualified pairs. Two repeated a design already retained, leaving 12. In one pair, a man holding a coffee mug in a greenhouse scored 0.01. Giving that same man an iron crown, a black armored coat and broad shoulders scored 0.927. [Anima collection instructions](https://github.com/HyperGAN/anima-particle-sliders/blob/main/VIBE.md) · [Frozen teacher binding](https://github.com/HyperGAN/anima-particle-sliders/blob/main/research/final-boss-vibe12/anima-final-boss-vibe12-20261124/freeze.py)
 
+### Paired teacher review
+
+In Vibe 0.5.0, enable [paired review](../packages/particle-sliders-vibe/README.md#paired-teacher-review-in-vibe-050)
+when several treatments compete to teach the same visual change. It is
+optional because the extra judgments cost money and the evidence concerns
+training examples. Improvement on finished Anima or Illustrious XL sliders
+has yet to be measured.
+
+The judge sees OFF and ON together. It checks for a readable original
+without the clear effect, a clear edit, the same subject and shot unless
+the request says otherwise, and no serious defects. The collector keeps
+an existing choice unless the judge scores that pair at most 0.25 and
+an eligible replacement at least 0.75. Strong alternatives are checked
+first. Uncertain answers favor the original. A failed request pauses
+selection. Review never needs to render another teacher.
+
+| Workflow | Enable on a new run | Alternatives |
+| --- | --- | --- |
+| Illustrious XL 0.2.0 image CLI | `--vibe "…" --review-teachers` | Existing qualifying pairs, including other scenes |
+| Anima 0.6.0 written-scene phrase trainer | `ANIMA_REGIME_REVIEW_TEACHERS=1` | Existing qualifying pairs, including other scenes |
+| Anima 0.6.0 `anima-vibe-train` | `--review-teachers` | Only treatments already admitted for that scene and seed |
+
+In the shared image CLI, review sees the attempts recorded when the
+collector reaches 16 teachers. Results from later jobs in the last batch
+stay outside that pool. A challenger can fall below the adaptive admission
+score. It must still show positive gain, intact structure on both sides,
+OFF ≤0.5 and quality including scene match ≥0.5. A scene can supply only
+one teacher. The Anima trainers apply their own gates.
+
+#### What improved in the archive?
+
+Five archived Anima requests supplied 80 slots. A selector checked 166
+of 236 eligible pairs and changed eight choices. Two separate panels of
+three AI readers evaluated the same choices. A pair counted only if at
+least two readers independently approved the entire comparison.
+
+| Pool in the replay | Slots | Changed | Useful on panel 1 | Useful on panel 2 |
+| --- | ---: | ---: | ---: | ---: |
+| All passing pairs | 80 | 8 | 30 → 35 | 20 → 24 |
+| Same scene only | 80 | 3 | 30 → 32 | 20 → 21 |
+| Same scene and both ON scores ≥0.75 | 54 | 0 | 27 → 27 | 17 → 17 |
+
+Four net gains on each panel came from stained-glass sunlight. Each
+panel also found one useful original that was lost. The last two rows
+are exploratory restrictions on historical data. The last row drops
+26 slots and does not reproduce today's packaged trainer. Readers
+shared a model family. Live judges can return less decisive scores.
+Keep the held-out ranking and confirmation panels separate from review.
+
 ## 2. Freeze the targets and train comparable adapters
 
 Freeze the selected prompt pairs, seeds, base-model identity, sampler and teacher responses. Share this source cache across training recipes. A recipe that changes a target should record the transformation, its parameters and the derived cache fingerprint. For diffusion, compare the teacher's neutral and positive predictions at the **same latent and timestep** on each captured path. For another architecture, document its native response and the matched condition in which it was captured. [Shared response sessions](../packages/particle-sliders-core/RESPONSE-SESSIONS.md)

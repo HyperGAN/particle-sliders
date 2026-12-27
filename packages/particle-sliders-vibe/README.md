@@ -27,6 +27,56 @@ and stops. Running the same command again requests a replacement batch under a
 fresh ID. Completed renders and scores are reused. A pending provider call still
 requires reconciliation before `--retry-pending` retries its original ID.
 
+## Paired teacher review in Vibe 0.5.0
+
+Use this when one image scores well for the requested effect but makes a
+poor training example. A stained-glass window can be obvious in an edit
+while the person and the light on their face have barely changed. Review
+asks a judge to look at the starting image and its edit together before
+the trainer freezes either trajectory.
+
+On an image product that uses this package's native image CLI, add
+`--review-teachers` to a fresh run. For example, with Illustrious XL 0.2.0,
+
+```sh
+illustrious-xl-particle-sliders --model ./models/illustrious \
+  --vibe "stained glass sunlight falling across the subject" \
+  --output ./sunlight-reviewed --review-teachers --measure
+```
+
+Use the product's installer and model. The standalone collection command
+`particle-slider-vibe` has a different interface. Anima 0.6.0 offers
+its own [phrase trainer](https://github.com/HyperGAN/anima-particle-sliders/blob/v0.6.0/research/vibe-regime/README.md#review-teachers-before-training)
+and [same-scene study](https://github.com/HyperGAN/anima-particle-sliders/blob/v0.6.0/VIBE.md#review-eligible-teacher-pairs).
+
+* Review is off by default. It adds judge calls on saved pairs, with no
+  additional teacher renders. Both images go to the configured judge.
+  A replacement requires an original score ≤0.25 and an alternative
+  ≥0.75. Only measured alternatives that pass the product's integrity,
+  matching and positive-gain checks can enter. A lower individual effect
+  score is acceptable if the pair shows the change more clearly.
+* Open `teachers.html` in the run directory. The gallery marks replacements
+  and shows the scores that decided them. `teacher-review.json` records
+  the answers and final choices. The trainer takes the selected positive,
+  explicit cue, seed and original together. It keeps 16 distinct scenes.
+* Repeat the command in the same directory to resume. The review setting
+  follows the saved run. Use the same judge and, for budgeted OpenAI runs,
+  the original ledger and limits. The image CLI accepts `--budget-usd` and
+  `--budget-ledger` only with `--judge-provider openai` and no injected
+  provider. These limits apply to the provider's own cost accounting.
+* An unanswered comparison pauses selection. If the provider cannot
+  retry, append `--finish-review-early` to freeze the supported changes.
+  This decision is final for that directory. Unanswered pairs cannot
+  justify a swap. Pending charges stay reserved. Training and evaluation
+  can still cost money. Reconcile interrupted provider requests separately.
+
+[How the review works and what improved](https://github.com/HyperGAN/particle-sliders/blob/vibe-v0.5.0/docs/vibe.md#paired-teacher-review)
+
+The Nanoodle adapter now reports a consistent validation error for
+malformed scores across graph versions. Its source fingerprint changed.
+Finish in-progress collections pinned to that adapter with their original
+build. Start new reviewed runs in new directories.
+
 ## Export V2 and serving strength
 
 Fresh native image, text and music fits apply `paired-up-v2` at the final

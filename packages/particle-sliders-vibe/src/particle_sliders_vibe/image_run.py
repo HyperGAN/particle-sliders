@@ -4,7 +4,9 @@ from pathlib import Path
 from uuid import uuid4
 
 from . import digest, file_digest, read_json, write_json
+from .image_budget import bind_review_budget
 from .scene_grid import DEFAULT_SCENE_SEED, author_grid, writer_settings
+from .teacher_review import POLICY
 
 
 def pin(path):
@@ -13,7 +15,13 @@ def pin(path):
 
 
 class ImageRun:
-    def __init__(self, directory, host, phrase, provider=None, *, scene_seed=None):
+    def __init__(self, directory, host, phrase, provider=None, *, scene_seed=None,
+                 review_teachers=None, finish_review_early=False):
+        if type(finish_review_early) is not bool:
+            raise ValueError("finish_review_early must be a boolean")
+        self.finish_review_early = finish_review_early
+        if review_teachers is not None and type(review_teachers) is not bool:
+            raise ValueError("review_teachers must be a boolean")
         if scene_seed is not None and (type(scene_seed) is not int or not 0 <= scene_seed < 2**53):
             raise ValueError("scene_seed must be an integer between 0 and 2**53 - 1")
         self.root = Path(directory).resolve()
@@ -34,11 +42,20 @@ class ImageRun:
             self.root = self.root / "scene-v2"
             self.root.mkdir(exist_ok=True)
             path = self.root / "spec.json"
+        journal = self.root / "teacher-review.json"
+        if finish_review_early and not journal.is_file():
+            raise ValueError("--finish-review-early requires a paused teacher review")
+        if journal.exists() and not path.is_file():
+            raise ValueError("Missing image run spec for teacher review")
         writer = writer_settings(provider)
         binding = dict(version="scene-vibe-v2", model=host.runtime.identity, profile=host.profile,
                        phrase=self.vibe, writer=writer, judge=digest(getattr(provider, "config", None)))
         if path.exists():
             self.identity = read_json(path)
+            policy = self.identity.get("teacher_review")
+            if policy not in (None, POLICY) or (
+                    review_teachers is not None and review_teachers != (policy == POLICY)):
+                raise ValueError("Image teacher review policy changed. Start a new run directory.")
             if scene_seed is not None and self.identity.get("scene_seed", DEFAULT_SCENE_SEED) != scene_seed:
                 raise ValueError("Image run belongs to another scene seed")
             if any(self.identity.get(k) != v for k, v in binding.items()):
@@ -46,9 +63,13 @@ class ImageRun:
             self.grid = self.identity["grid"]
             if digest(self.grid) != self.identity["grid_sha256"]:
                 raise ValueError("Saved image grid changed")
+            bind_review_budget(self.root, provider, policy, self.identity)
         else:
+            if review_teachers:
+                binding["teacher_review"] = POLICY
             if scene_seed is not None:
                 binding["scene_seed"] = scene_seed
+            bind_review_budget(self.root, provider, review_teachers, binding, fresh=True)
             self.grid = author_grid(self.root, self.vibe, writer, provider,
                                     seed=binding.get("scene_seed", DEFAULT_SCENE_SEED))
             self.identity = dict(binding, grid=self.grid, grid_sha256=digest(self.grid))

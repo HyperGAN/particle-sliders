@@ -14,6 +14,7 @@ from . import digest, read_json, weight_export, write_json
 from .image_gallery import teacher_gallery
 from .image_judge import Reader, ambiguous_structure, needs_panel_reading, panel_result, read_candidates
 from .image_run import pin
+from .image_review import apply_review, option_evidence, verify_policy
 from .image_targets import capture
 from .image_training import UPDATES, train
 from .scene_grid import DEFAULT_SCENE_SEED, author_grid
@@ -27,14 +28,24 @@ HELD_OUT = ("ranking", "confirmation")
 
 
 def collect(run):
+    review = verify_policy(run)
     saved = run.root / "teachers.json"
     if saved.exists():
         result = read_json(saved)
+        if review:
+            apply_review(run, result, reader=None, count=MIN_TEACHERS)
+        elif "teacher_review" in result:
+            raise ValueError("Image teacher review policy changed")
         teacher_gallery(run.root, run.vibe, result["attempts"], result["kept"])
         return result
     progress = run.root / "teacher-progress.json"
     prior = read_json(progress) if progress.exists() else {}
+    if prior and prior.get("teacher_review") != review:
+        raise ValueError("Image teacher review policy changed during collection")
     kept, record = prior.get("kept", {}), prior.get("attempts", [])
+    if (review and (run.root / "teacher-review.json").exists()
+            and len(kept) != MIN_TEACHERS):
+        raise ValueError("Teacher review requires complete admission records")
     policy = TeacherAdmission(.35, prior.get("admission"))
     authored = run.root / "teacher-scenes.json"
     extras = read_json(authored) if authored.exists() else []
@@ -65,7 +76,7 @@ def collect(run):
 
     def persist():
         write_json(progress, dict(kept=kept, attempts=record, round=legacy_round, next_round=next_round,
-                                  admission=policy.state))
+                                  admission=policy.state, **({"teacher_review": review} if review else {})))
 
     scenes = {scene["id"]: scene for scene in [*base, *extras]}
     for row in record:
@@ -114,6 +125,8 @@ def collect(run):
                 row = dict(scene=key, attempt=attempt, seed=candidates["seed"], structure=structure,
                            chosen=None, best_pair=candidate_pair(scene, candidates, judged),
                            unmeasured=bool(judged.get("unmeasured")))
+                if review:
+                    row["review_options"] = option_evidence(scene, candidates, judged)
                 record[:] = [r for r in record if (r["scene"], r["attempt"]) != (key, attempt)]
                 record.append(row)
                 accepted = admit(row)
@@ -131,6 +144,9 @@ def collect(run):
             if not measured:
                 raise RuntimeError("Image teacher batch was unmeasured; resume to retry the saved renders")
     result = dict(vibe=run.vibe, kept=kept, attempts=record, admission=policy.state)
+    if review:
+        apply_review(run, result, reader=reader, count=MIN_TEACHERS)
+        teacher_gallery(run.root, run.vibe, record, result["kept"])
     write_json(saved, result)
     return result
 
