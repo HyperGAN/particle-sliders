@@ -3399,3 +3399,47 @@ panels or claim of replication on independent subjects.
    Report all disagreements by target. Reusing the same three
    silver filters on all targets does not yield 72 independent
    tests. These thresholds describe this panel only.
+
+## Can 40 games predict the next 1,280 on the same textures?
+
+The original forecasts use training errors from drawings. We can
+check a smaller pilot on the actual texture bank now that all four
+collection rules use the same 16 fields. The stream and texture
+fits have started. We have seen the plans and counts of completed
+attempts, with no access to their scores for this follow-up.
+Keep the original forecasts and decisions unchanged.
+
+**Pilot.** Use only the first four upper-quartile fits in each of
+the ten earlier texture groups, on seeds 860000–869003 ending in
+000 to 003. These are 40 of the 960 already planned fits. All have
+16 teachers. Repeat these 40 to measure standalone cost and check
+the exports against the original experiment. Within each edit keep
+all 20 differences between the game filter and the cheap ridge fit
+on the same fields. No nearest-neighbor selection or scale tuning.
+
+**Predictions.** For each of 320 new stream draws and four methods,
+add these 20 errors to the new ridge coefficients, one at a time.
+Keep the same error across arms, drawings and the first bank of
+64 photographic shapes. Require both banks to pass at raw 1× for
+a success. Count short collections as failures for all 20. Save the
+20 decisions for each fit before scoring the stream game. Evaluate
+the actual exports on the drawings and the **second** photographic
+bank, as in the main study. Charge all 40 games in the cost
+comparison. Separate the cost of scoring additional candidates.
+
+Compare the stopped top six with each of ten retries using all
+16, stopped using all 16, and stopped using six at random. This
+last contrast tests a larger predicted change. For each, compare
+the true paired gain with the predicted paired gain. Take 10,000
+bootstrap samples of the 32 new requests per group, keeping
+arms paired, and independently resample the four pilots per
+earlier group with replacement. Use one shared set of pilot
+indices for every request of an edit in each bootstrap sample.
+Seed 990000. Also give the ordinary interval conditional on
+the pilot. Call this a useful estimate of all three changes only
+if **both** 95% discrepancy intervals for **each** contrast
+fall strictly within ±5 percentage points. Show each edit and
+the number of actual changes predicted in the right direction
+using majority decisions, with an exact tie counted as failure
+to predict success. This checks estimates on fixed evaluation
+banks. It cannot validate predictions about entirely new edits.
