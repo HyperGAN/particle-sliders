@@ -14,22 +14,26 @@ CONDITIONS = ("scarce", "unmasked", "weak", "null", "reversal")
 PANELS = {
     "selection": (
         1810000,
-        ("retaught", "few"),
+        ("retaught", "few", "shrink"),
         {
             "balanced": "Original",
             "breadth": "Wider",
             "agreement": "Agreement",
             "full": "Full review",
-            "reference": "16 pairs",
-            "small": "12 pairs",
+            "reference": "Plain 16",
+            "shrunk": "Shrunk 16",
+            "plain": "Plain 12",
+            "small": "Shrunk 12",
         },
     ),
     "price": (
         2110000,
-        ("sparse", "staged"),
+        ("sparse", "staged", "sixteen"),
         {
-            "reference": "Previous 12",
-            "twelve": "New 12",
+            "shrunk": "Shrunk 16",
+            "pruned": "Pruned 16",
+            "reference": "Shrunk 12",
+            "twelve": "Pruned 12",
             "plain": "Plain eight",
             "eight": "Eight",
             "ungraded": "No grades",
@@ -128,12 +132,16 @@ def load(source, panel):
     )
     # Reconcile the prices and observed outcomes against the full scoring pipeline.
     report = json.loads((source / (files[0] + ".json")).read_text())
+    larger = json.loads((source / (files[-1] + ".json")).read_text())
+    improved = ("shrunk", "plain") if panel == "selection" else ("shrunk", "pruned")
     adaptive = (
         json.loads((source / "staged.json").read_text()) if panel == "price" else None
     )
     for arm, items in results.items():
         for index, key in enumerate(("game", "direct")):
             study = adaptive if arm in ("four", "staged") else report
+            if arm in improved:
+                study = larger
             row = study[key]["counts"][arm]
             check(
                 [sum(v[i] for v in items.values()) for i in (index, 3, 5)]
