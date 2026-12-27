@@ -257,7 +257,14 @@ def location():
     from tempfile import TemporaryDirectory
 
     from .. import archive
-    from . import mode_game, mode_readout, region, region_readout, six_readout
+    from . import (
+        dispute_readout,
+        mode_game,
+        mode_readout,
+        region,
+        region_readout,
+        six_readout,
+    )
 
     with TemporaryDirectory() as directory:
         folder = Path(directory)
@@ -265,7 +272,8 @@ def location():
         six_readout.evaluate(folder, DATA)
         transfer = archive.read(folder / "six.json")
         budget = mode_readout.evaluate(folder, DATA)
-        for tag in ("region", "six", "modes"):
+        extended = dispute_readout.evaluate(folder, DATA)
+        for tag in ("region", "six", "modes", "dispute"):
             for name in (tag + ".csv", tag + ".json"):
                 require(
                     (folder / name).read_bytes() == (DATA / name).read_bytes(),
@@ -313,6 +321,16 @@ def location():
         budget["accuracy"]["passes"],
     )
     print("On the two minority comparisons?", budget["accuracy"]["secondary_passes"])
+    print("Expected changes with an extended review at 90% accuracy")
+    for n in (9, 3, 1):
+        x = extended["estimates"][f"{n}/90"]["stock"]
+        a, b = x["five"], x["nine"]
+        print(
+            f"{n} distinct readers  Joint {a['joint']:.2%} to {b['joint']:.2%}   "
+            f"Wrong {a['wrong']:.2%} to {b['wrong']:.2%}   "
+            f"Checks {a['reviews']:.2f} to {b['reviews']:.2f}"
+        )
+    print("Met the separate nine-question criteria?", extended["passes"]["stock"])
 
 
 def moonprint():
@@ -354,7 +372,13 @@ def prints():
     from tempfile import TemporaryDirectory
 
     from .. import archive
-    from . import chroma_readout, distill_readout, positive_readout, repeat_prints
+    from . import (
+        chroma_readout,
+        distill_readout,
+        positive_readout,
+        repeat_prints,
+        subjects,
+    )
 
     require(
         repeat_prints.evaluate(DATA) == archive.read(DATA / "repeat-prints.json"),
@@ -416,6 +440,24 @@ def prints():
                 )
         for tag, ok in colors["decision"].items():
             print(f"{tag.replace('_', ' ')}? {ok}")
+        latest = subjects.numerical(out, DATA)
+        seen = subjects.audit(out, DATA)
+        require(
+            latest == archive.read(DATA / "subjects.json")
+            and seen == archive.read(DATA / "subjects-audit.json"),
+            "different new subject results",
+        )
+        print("Each new subject seen once per method and tint")
+        for e, v in seen["styles"].items():
+            shade = latest["styles"][e]["methods"][subjects.SHORT]["working"]
+            count = v["counts"][subjects.SHORT]["passing"]
+            print(
+                f"{e:6} 32 positives  Shade {shade}/4  Useful {count}/64  "
+                f"Lost vs 64 positives {v['lost']}/64  "
+                f"Disagreed with chart {v['disagreements']}/64"
+            )
+        print("Met the appearance criteria at half price?", seen["passes"])
+        print("Preserved game judgments?", seen["predicts"])
     moonprint()
 
 
