@@ -1,0 +1,245 @@
+{
+  "counts": {
+    "broad/coverage": {
+      "clear": [
+        23,
+        23
+      ],
+      "failed_preservation": 0,
+      "individual": [
+        23,
+        23
+      ],
+      "split": 2,
+      "unanimous": 22,
+      "unknown": 0
+    },
+    "broad/light": {
+      "clear": [
+        20,
+        10
+      ],
+      "failed_preservation": 0,
+      "individual": [
+        20,
+        10
+      ],
+      "split": 10,
+      "unanimous": 10,
+      "unknown": 0
+    },
+    "broad/median": {
+      "clear": [
+        9,
+        1
+      ],
+      "failed_preservation": 0,
+      "individual": [
+        9,
+        1
+      ],
+      "split": 8,
+      "unanimous": 1,
+      "unknown": 0
+    },
+    "broad/neutral": {
+      "clear": [
+        1,
+        3
+      ],
+      "failed_preservation": 27,
+      "individual": [
+        1,
+        3
+      ],
+      "split": 2,
+      "unanimous": 1,
+      "unknown": 0
+    },
+    "broad/paired": {
+      "clear": [
+        0,
+        0
+      ],
+      "failed_preservation": 0,
+      "individual": [
+        0,
+        0
+      ],
+      "split": 0,
+      "unanimous": 0,
+      "unknown": 0
+    },
+    "broad/prior": {
+      "clear": [
+        19,
+        16
+      ],
+      "failed_preservation": 2,
+      "individual": [
+        19,
+        16
+      ],
+      "split": 7,
+      "unanimous": 14,
+      "unknown": 0
+    },
+    "broad/strokes": {
+      "clear": [
+        13,
+        15
+      ],
+      "failed_preservation": 5,
+      "individual": [
+        13,
+        15
+      ],
+      "split": 6,
+      "unanimous": 11,
+      "unknown": 0
+    },
+    "fine/coverage": {
+      "clear": [
+        24,
+        24
+      ],
+      "failed_preservation": 0,
+      "individual": [
+        24,
+        24
+      ],
+      "split": 0,
+      "unanimous": 24,
+      "unknown": 0
+    },
+    "fine/light": {
+      "clear": [
+        23,
+        24
+      ],
+      "failed_preservation": 0,
+      "individual": [
+        23,
+        24
+      ],
+      "split": 1,
+      "unanimous": 23,
+      "unknown": 0
+    },
+    "fine/median": {
+      "clear": [
+        7,
+        9
+      ],
+      "failed_preservation": 0,
+      "individual": [
+        7,
+        9
+      ],
+      "split": 4,
+      "unanimous": 6,
+      "unknown": 0
+    },
+    "fine/neutral": {
+      "clear": [
+        1,
+        6
+      ],
+      "failed_preservation": 25,
+      "individual": [
+        1,
+        6
+      ],
+      "split": 5,
+      "unanimous": 1,
+      "unknown": 0
+    },
+    "fine/paired": {
+      "clear": [
+        0,
+        0
+      ],
+      "failed_preservation": 0,
+      "individual": [
+        0,
+        0
+      ],
+      "split": 0,
+      "unanimous": 0,
+      "unknown": 0
+    },
+    "fine/prior": {
+      "clear": [
+        14,
+        16
+      ],
+      "failed_preservation": 4,
+      "individual": [
+        14,
+        16
+      ],
+      "split": 2,
+      "unanimous": 14,
+      "unknown": 0
+    },
+    "fine/strokes": {
+      "clear": [
+        16,
+        16
+      ],
+      "failed_preservation": 3,
+      "individual": [
+        16,
+        16
+      ],
+      "split": 2,
+      "unanimous": 15,
+      "unknown": 0
+    },
+    "mono": {
+      "clear": [
+        0,
+        0
+      ],
+      "failed_preservation": 0,
+      "individual": [
+        0,
+        0
+      ],
+      "split": 0,
+      "unanimous": 0,
+      "unknown": 0
+    },
+    "off": {
+      "clear": [
+        0,
+        0
+      ],
+      "failed_preservation": 0,
+      "individual": [
+        0,
+        0
+      ],
+      "split": 0,
+      "unanimous": 0,
+      "unknown": 0
+    },
+    "tone": {
+      "clear": [
+        0,
+        0
+      ],
+      "failed_preservation": 0,
+      "individual": [
+        0,
+        0
+      ],
+      "split": 0,
+      "unanimous": 0,
+      "unknown": 0
+    }
+  },
+  "prior": "broad/prior",
+  "teacher": "fine/coverage",
+  "unique": 408
+}

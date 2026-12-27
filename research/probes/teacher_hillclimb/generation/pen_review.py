@@ -15,7 +15,7 @@ FORM = ("id", "ink", "match", "intact")
 INDEX = ("arm", "scene", "pair", "representative")
 HEADER = ("reader", "id", "pair", "ink", "match", "intact")
 CHOICE = "pen-choice.json"
-FROZEN = ""
+FROZEN = "a7e9eaf29d17e855c40faf448e1109845467073baaf3242062612ec0f2ebc924"
 INDEX_HASH = {
     trial.DEV: "98b51e4d1f0eff7bc34a704a74c5827607b6181c292cc35fdfc450f8392df5ba",
     trial.TEST: "",
