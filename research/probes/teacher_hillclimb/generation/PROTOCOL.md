@@ -5863,3 +5863,75 @@ style and one new training set are represented.
   votes do not establish human preference. Record all
   variants and failed controls. Do not select a new
   recipe on the 64 and count that as confirmation.
+
+## Can one comparison replace the location questions?
+
+In the [two adaptive panels](#are-extra-votes-useful-when-the-estimated-location-can-be-taught),
+both location groups have an estimated edit before any
+targeted question is asked. That gives us something we
+can show the reader. Compare the two estimates **on
+the same drawing**. Make a single choice before training.
+This replaces the simulated answers about individual
+proposals with judgments of two proposed changes.
+
+This is a follow-up on the same 320 requests. The original
+five-question results are known, including three wrong
+locations. We have seen the saved decision traces. All 320
+requests split into two groups. The alternative game fits
+were already running when we specified this comparison.
+Preserve all thresholds, paid renders, selection of 16,
+two estimates, teaching method and seeds from that study.
+Use the existing first fits for both branches. Count only
+one training run per method in use, with both needed to
+reconstruct the paths here.
+
+1. Make one neutral from the drawing generator's first
+   split, with frame and index drawn independently of the
+   request. Show its two direct edits at raw 1× in random
+   order. Clip and round the display to RGB and enlarge
+   threefold by nearest neighbor. No test subjects, correct
+   filter, strengths, simulated votes, scores or outputs
+   of training enter these choices. Verify the unordered
+   pair of filters against the two studies by digest.
+2. Use three AI sessions in independent random orders with
+   fresh left and right assignments. Each sees the neutral,
+   both edits and a description. Choose the intended
+   location. Count a tie or unreadable response as a
+   failure on both banks. **A is primary**, B and C
+   separate replications. Also show majority decisions
+   requiring two votes for the same side. Never select the
+   best reader. They use the same model family.
+3. Include four clean comparisons and four identical pairs
+   per request type outside the price test. The clean
+   comparisons show the two exact edits. The identical
+   panels show the same exact edit twice. Require at
+   least 15 of 16 correct on each type of control per
+   single reader, including ties on the identical pairs.
+4. For the single-reader rule charge two displayed edits
+   per question against one per individual simulated
+   question. Require at least 40% fewer displayed edits
+   than the actual five-question policy. This measures
+   inspections. We do not assume a side-by-side comparison
+   takes the same time as one yes or no. Count review
+   controls separately. For the majority charge all
+   six displayed edits, without early stopping.
+5. Score unrounded 1× as before. Require at least 38
+   exact controls per cell of 40 with no wrong location.
+   Require **zero** wrong locations from the proposed
+   method. Compare with the actual five-question outcomes
+   using all eight cells. Require lower bounds strictly
+   above −2 percentage points with no cell losing over
+   five points, for the drawings, photo shapes and joint
+   result. Use the previous 10,000 paired resamples. Test
+   the rule on game fits and direct maps separately.
+   Compare direct and trained joint gains with the usual
+   ±5 point requirement on the whole paired interval.
+   Give the hindsight joint ceiling over the two choices.
+
+This contrasts two workflows. It changes who answers the
+question and what is shown. It cannot isolate the effect
+of the display alone. Bounds describe variation across
+menus for these readings, conditional on the tasks.
+The test asks about four unambiguous locations in a closed
+pair. A collection offering neither location or requiring
+a new kind of edit could behave quite differently.
