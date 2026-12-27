@@ -6000,3 +6000,93 @@ A favorable result would apply to one simulated family,
 with the same feature axes and the same test photos.
 A more expensive comparison changes neither the limits
 of the benchmark nor the cost of discovering the rule.
+
+## Can two cheap checks predict a large training gain?
+
+The [earlier comparison](RECOVERY.md#how-many-requests-changed)
+had a large effect that the direct map alone could never
+predict. Both sides used the same map. The two-seed
+estimates also missed the five-point forecast requirement.
+The previous experiments suggest an alternative. If the
+trainer almost never learns an exact outline on the
+fixed images, a good estimate alone is poor evidence
+that the trained outline will work.
+
+**Forecast.** Check the supplied estimate on the drawing
+bank for the request and the **first** bank of photo
+shapes. Then ask how often training on the exact target
+works on those same two banks. Use the original two
+calibration seeds for each edit and teaching method.
+Return the product. A direct failure predicts zero. A
+direct success predicts 0, ½ or 1 according to the two
+clean fits. This is a heuristic. An exact failure need
+not mean an approximate target will fail, and the two
+tests can miss correlated errors. Do not use the requested
+answer for collection, fitting the purchased filter,
+designing its examples or setting its strength.
+
+**Evaluation.** Apply it to the two eight-pair policies,
+with and without targeted judgments, on the 1,000 sparse
+requests. Their direct and two-error predictions are
+already available. We saw the gains on earlier panels and
+checked that the two exact calibrations for each teaching
+method distinguished the edits on one example. Neither
+of these eight-pair policies has been trained on the new
+requests yet. Do not change the collector or the training
+method from the price comparison. The two additional
+arms must use the same purchased edits, estimate, 95%
+strength and game seed as those policies but demonstrate
+on the original 16 fixed textures in original units.
+Each new fit uses the same 128 updates, 0.20.1 and
+Unified v22 as the adaptive fit. When two inputs are
+identical, share the fit only after checking the lesson,
+actual training tensors, seed and configuration.
+
+Freeze all forecasts before the new fits. Give direct
+alone, the clean fraction alone and the earlier two-error
+method the same tests. For the two-error method apply
+each observed error to the estimate with the same 95%
+scaling as in the price study. Score the games using the
+third photo bank and the original drawing bank for each
+request, first attempts at raw 1×. Retain every short
+purchase and count wrong effects. Report the joint count
+and the 95% paired interval for each gain.
+
+| Change | Earlier policy | Candidate |
+| --- | --- | --- |
+| Teaching | Graded, fixed | Graded, adaptive |
+| Asking | Ungraded, adaptive | Graded, adaptive |
+| Both | Ungraded, fixed | Graded, adaptive |
+
+Credit a quantitative forecast only if **all three**
+changes gain at least five points in the game, the
+predicted signs agree, and the whole paired 95% interval
+for game minus forecast stays strictly inside ±5 points
+on each. Keep forecasts and calibrations fixed. Use
+10,000 paired resamples inside each of the ten cells.
+Show the two remaining simple changes and the interaction
+as diagnostics. Report errors on the individual arms
+and by edit. A good average alone does not imply correct
+calls on individual cases. Keep separate the question of
+whether a location or ranking should be bought.
+
+As a stress test, predict the gain for Agreement over
+Original on the [retaught purchases](results/retaught-plan.csv).
+It is a different estimator, with proposals of much more
+variable quality. Their predictions are known but the
+retaught games have not begun. Count all short collections
+as failures in the joint prediction. The stress test has
+the same sign and interval requirement, reported separately.
+
+**Cost.** Rerun the eight exact calibrations and the
+two policies' forecasts on one CPU host. Charge the toy
+for drawing the requests, reconstructing estimates,
+evaluating both teaching methods and the eight calibration
+games, including process startup. Require at least a
+fivefold saving against even the fixed games alone on
+that host, after exact reuse. Record the cost of exploratory
+work separately. This prices a new comparison of the
+chosen methods. The original grid search, photo generation,
+generating the third-bank scores and the additional stress
+test are outside the speed comparison. No estimate of a
+trained Anima effect follows from this test.
