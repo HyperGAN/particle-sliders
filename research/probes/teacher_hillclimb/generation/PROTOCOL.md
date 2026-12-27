@@ -4592,3 +4592,16 @@ the **whole** paired error interval against the two-seed
 prediction falls inside ±5 points. Report the direct
 estimates separately, on the same evaluation banks. This
 study cannot tell us how well real graders would do.
+
+### Lock two checks per group
+
+The [development screen](results/grade-search.json) predicted
+308.5 of 320 for asking up to four questions. The targeted
+95% comparator had 305.5 and the original coarse policy had
+264. Both winning rules drop the bonus for agreement, order
+each group by intensity, measure size across all 16 and multiply
+the estimate by 0.95. With no questions the same rule predicted
+293.5. The zero-check winner is therefore the matched control.
+This gives three additional games per draw, 960 attempts.
+The 320 previously fixed requests and training seeds remain
+unchanged. The strength games have not started.

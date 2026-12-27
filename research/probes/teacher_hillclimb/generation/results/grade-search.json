@@ -1,0 +1,1238 @@
+{
+  "advance": true,
+  "cells": [
+    [
+      "scarce",
+      "prismatic"
+    ],
+    [
+      "scarce",
+      "cyanotype"
+    ],
+    [
+      "unmasked",
+      "prismatic"
+    ],
+    [
+      "unmasked",
+      "cyanotype"
+    ],
+    [
+      "weak",
+      "prismatic"
+    ],
+    [
+      "weak",
+      "cyanotype"
+    ],
+    [
+      "null",
+      "prismatic"
+    ],
+    [
+      "null",
+      "cyanotype"
+    ],
+    [
+      "reversal",
+      "prismatic"
+    ],
+    [
+      "reversal",
+      "cyanotype"
+    ]
+  ],
+  "chosen": {
+    "few": {
+      "bonus": false,
+      "each": 2,
+      "multiplier": 0.95,
+      "order": "intensity",
+      "subset": false
+    },
+    "none": {
+      "bonus": false,
+      "each": 0,
+      "multiplier": 0.95,
+      "order": "intensity",
+      "subset": false
+    }
+  },
+  "coarse": {
+    "by_cell": [
+      24.5,
+      25.5,
+      27.0,
+      31.5,
+      25.0,
+      25.5,
+      28.0,
+      25.5,
+      27.0,
+      24.5
+    ],
+    "checks": 0,
+    "direct": 288,
+    "predicted": 264.0,
+    "rule": null
+  },
+  "grid": [
+    {
+      "by_cell": [
+        28.0,
+        28.5,
+        20.0,
+        23.0,
+        31.0,
+        29.5,
+        30.0,
+        26.0,
+        24.0,
+        28.5
+      ],
+      "checks": 0,
+      "direct": 289,
+      "predicted": 268.5,
+      "rule": {
+        "bonus": true,
+        "each": 0,
+        "multiplier": 1.0,
+        "order": "intensity",
+        "subset": false
+      }
+    },
+    {
+      "by_cell": [
+        29.0,
+        28.5,
+        24.0,
+        23.0,
+        32.0,
+        30.0,
+        31.0,
+        26.5,
+        27.0,
+        29.5
+      ],
+      "checks": 0,
+      "direct": 287,
+      "predicted": 280.5,
+      "rule": {
+        "bonus": true,
+        "each": 0,
+        "multiplier": 0.95,
+        "order": "intensity",
+        "subset": false
+      }
+    },
+    {
+      "by_cell": [
+        21.0,
+        27.5,
+        17.0,
+        22.5,
+        22.0,
+        28.0,
+        20.5,
+        25.0,
+        18.0,
+        26.5
+      ],
+      "checks": 0,
+      "direct": 287,
+      "predicted": 228.0,
+      "rule": {
+        "bonus": true,
+        "each": 0,
+        "multiplier": 1.0,
+        "order": "intensity",
+        "subset": true
+      }
+    },
+    {
+      "by_cell": [
+        29.0,
+        27.5,
+        24.0,
+        23.0,
+        32.0,
+        28.0,
+        31.0,
+        26.5,
+        27.0,
+        27.0
+      ],
+      "checks": 0,
+      "direct": 286,
+      "predicted": 275.0,
+      "rule": {
+        "bonus": true,
+        "each": 0,
+        "multiplier": 0.95,
+        "order": "intensity",
+        "subset": true
+      }
+    },
+    {
+      "by_cell": [
+        31.0,
+        30.0,
+        26.5,
+        30.0,
+        31.0,
+        29.5,
+        30.0,
+        28.0,
+        28.0,
+        29.0
+      ],
+      "checks": 638,
+      "direct": 315,
+      "predicted": 293.0,
+      "rule": {
+        "bonus": true,
+        "each": 1,
+        "multiplier": 1.0,
+        "order": "intensity",
+        "subset": false
+      }
+    },
+    {
+      "by_cell": [
+        32.0,
+        30.0,
+        31.0,
+        30.0,
+        32.0,
+        30.0,
+        31.0,
+        28.5,
+        31.0,
+        30.0
+      ],
+      "checks": 638,
+      "direct": 314,
+      "predicted": 305.5,
+      "rule": {
+        "bonus": true,
+        "each": 1,
+        "multiplier": 0.95,
+        "order": "intensity",
+        "subset": false
+      }
+    },
+    {
+      "by_cell": [
+        22.0,
+        29.0,
+        19.5,
+        29.5,
+        22.0,
+        28.0,
+        20.5,
+        27.0,
+        21.0,
+        27.0
+      ],
+      "checks": 638,
+      "direct": 313,
+      "predicted": 245.5,
+      "rule": {
+        "bonus": true,
+        "each": 1,
+        "multiplier": 1.0,
+        "order": "intensity",
+        "subset": true
+      }
+    },
+    {
+      "by_cell": [
+        32.0,
+        29.0,
+        30.5,
+        30.0,
+        32.0,
+        28.0,
+        31.0,
+        28.5,
+        31.0,
+        27.5
+      ],
+      "checks": 638,
+      "direct": 312,
+      "predicted": 299.5,
+      "rule": {
+        "bonus": true,
+        "each": 1,
+        "multiplier": 0.95,
+        "order": "intensity",
+        "subset": true
+      }
+    },
+    {
+      "by_cell": [
+        31.0,
+        30.0,
+        26.5,
+        30.0,
+        31.0,
+        29.5,
+        31.0,
+        28.5,
+        29.0,
+        29.0
+      ],
+      "checks": 1262,
+      "direct": 318,
+      "predicted": 295.5,
+      "rule": {
+        "bonus": true,
+        "each": 2,
+        "multiplier": 1.0,
+        "order": "intensity",
+        "subset": false
+      }
+    },
+    {
+      "by_cell": [
+        32.0,
+        30.0,
+        31.0,
+        30.0,
+        32.0,
+        30.0,
+        32.0,
+        29.0,
+        32.0,
+        30.0
+      ],
+      "checks": 1262,
+      "direct": 317,
+      "predicted": 308.0,
+      "rule": {
+        "bonus": true,
+        "each": 2,
+        "multiplier": 0.95,
+        "order": "intensity",
+        "subset": false
+      }
+    },
+    {
+      "by_cell": [
+        22.0,
+        29.0,
+        19.5,
+        29.5,
+        22.0,
+        28.0,
+        21.5,
+        27.5,
+        22.0,
+        27.0
+      ],
+      "checks": 1262,
+      "direct": 316,
+      "predicted": 248.0,
+      "rule": {
+        "bonus": true,
+        "each": 2,
+        "multiplier": 1.0,
+        "order": "intensity",
+        "subset": true
+      }
+    },
+    {
+      "by_cell": [
+        32.0,
+        29.0,
+        30.5,
+        30.0,
+        32.0,
+        28.0,
+        32.0,
+        29.0,
+        32.0,
+        27.5
+      ],
+      "checks": 1262,
+      "direct": 315,
+      "predicted": 302.0,
+      "rule": {
+        "bonus": true,
+        "each": 2,
+        "multiplier": 0.95,
+        "order": "intensity",
+        "subset": true
+      }
+    },
+    {
+      "by_cell": [
+        28.0,
+        25.0,
+        20.0,
+        21.5,
+        31.0,
+        27.5,
+        29.5,
+        24.0,
+        24.0,
+        26.0
+      ],
+      "checks": 0,
+      "direct": 288,
+      "predicted": 256.5,
+      "rule": {
+        "bonus": true,
+        "each": 0,
+        "multiplier": 1.0,
+        "order": "central",
+        "subset": false
+      }
+    },
+    {
+      "by_cell": [
+        29.0,
+        26.5,
+        24.0,
+        22.0,
+        32.0,
+        27.5,
+        31.0,
+        25.0,
+        27.0,
+        26.5
+      ],
+      "checks": 0,
+      "direct": 286,
+      "predicted": 270.5,
+      "rule": {
+        "bonus": true,
+        "each": 0,
+        "multiplier": 0.95,
+        "order": "central",
+        "subset": false
+      }
+    },
+    {
+      "by_cell": [
+        23.5,
+        25.5,
+        20.0,
+        21.5,
+        29.0,
+        25.5,
+        23.5,
+        22.5,
+        22.0,
+        25.0
+      ],
+      "checks": 0,
+      "direct": 281,
+      "predicted": 238.0,
+      "rule": {
+        "bonus": true,
+        "each": 0,
+        "multiplier": 1.0,
+        "order": "central",
+        "subset": true
+      }
+    },
+    {
+      "by_cell": [
+        29.0,
+        25.5,
+        24.0,
+        22.5,
+        32.0,
+        25.5,
+        30.0,
+        23.5,
+        27.0,
+        25.0
+      ],
+      "checks": 0,
+      "direct": 277,
+      "predicted": 264.0,
+      "rule": {
+        "bonus": true,
+        "each": 0,
+        "multiplier": 0.95,
+        "order": "central",
+        "subset": true
+      }
+    },
+    {
+      "by_cell": [
+        31.0,
+        26.0,
+        26.0,
+        26.5,
+        31.0,
+        27.5,
+        30.5,
+        26.0,
+        29.0,
+        27.0
+      ],
+      "checks": 638,
+      "direct": 315,
+      "predicted": 280.5,
+      "rule": {
+        "bonus": true,
+        "each": 1,
+        "multiplier": 1.0,
+        "order": "central",
+        "subset": false
+      }
+    },
+    {
+      "by_cell": [
+        32.0,
+        28.0,
+        30.0,
+        27.5,
+        32.0,
+        27.5,
+        32.0,
+        27.0,
+        32.0,
+        27.5
+      ],
+      "checks": 638,
+      "direct": 314,
+      "predicted": 295.5,
+      "rule": {
+        "bonus": true,
+        "each": 1,
+        "multiplier": 0.95,
+        "order": "central",
+        "subset": false
+      }
+    },
+    {
+      "by_cell": [
+        26.0,
+        27.0,
+        26.0,
+        27.0,
+        29.0,
+        25.5,
+        24.5,
+        24.5,
+        27.0,
+        26.0
+      ],
+      "checks": 638,
+      "direct": 308,
+      "predicted": 262.5,
+      "rule": {
+        "bonus": true,
+        "each": 1,
+        "multiplier": 1.0,
+        "order": "central",
+        "subset": true
+      }
+    },
+    {
+      "by_cell": [
+        32.0,
+        27.0,
+        30.0,
+        28.0,
+        32.0,
+        25.5,
+        31.0,
+        25.5,
+        32.0,
+        26.0
+      ],
+      "checks": 638,
+      "direct": 304,
+      "predicted": 289.0,
+      "rule": {
+        "bonus": true,
+        "each": 1,
+        "multiplier": 0.95,
+        "order": "central",
+        "subset": true
+      }
+    },
+    {
+      "by_cell": [
+        31.0,
+        26.0,
+        26.0,
+        27.5,
+        31.0,
+        27.5,
+        30.5,
+        26.0,
+        29.0,
+        27.0
+      ],
+      "checks": 1262,
+      "direct": 316,
+      "predicted": 281.5,
+      "rule": {
+        "bonus": true,
+        "each": 2,
+        "multiplier": 1.0,
+        "order": "central",
+        "subset": false
+      }
+    },
+    {
+      "by_cell": [
+        32.0,
+        28.0,
+        30.5,
+        28.5,
+        32.0,
+        27.5,
+        32.0,
+        27.0,
+        32.0,
+        27.5
+      ],
+      "checks": 1262,
+      "direct": 316,
+      "predicted": 297.0,
+      "rule": {
+        "bonus": true,
+        "each": 2,
+        "multiplier": 0.95,
+        "order": "central",
+        "subset": false
+      }
+    },
+    {
+      "by_cell": [
+        26.0,
+        27.0,
+        25.0,
+        28.0,
+        29.0,
+        25.5,
+        24.5,
+        24.5,
+        27.0,
+        26.0
+      ],
+      "checks": 1262,
+      "direct": 309,
+      "predicted": 262.5,
+      "rule": {
+        "bonus": true,
+        "each": 2,
+        "multiplier": 1.0,
+        "order": "central",
+        "subset": true
+      }
+    },
+    {
+      "by_cell": [
+        32.0,
+        27.0,
+        30.0,
+        29.0,
+        32.0,
+        25.5,
+        31.0,
+        25.5,
+        32.0,
+        26.0
+      ],
+      "checks": 1262,
+      "direct": 305,
+      "predicted": 290.0,
+      "rule": {
+        "bonus": true,
+        "each": 2,
+        "multiplier": 0.95,
+        "order": "central",
+        "subset": true
+      }
+    },
+    {
+      "by_cell": [
+        30.0,
+        28.5,
+        26.0,
+        25.0,
+        31.0,
+        29.5,
+        30.0,
+        27.0,
+        27.0,
+        28.5
+      ],
+      "checks": 0,
+      "direct": 302,
+      "predicted": 282.5,
+      "rule": {
+        "bonus": false,
+        "each": 0,
+        "multiplier": 1.0,
+        "order": "intensity",
+        "subset": false
+      }
+    },
+    {
+      "by_cell": [
+        31.0,
+        28.5,
+        29.0,
+        25.0,
+        32.0,
+        30.0,
+        31.0,
+        27.5,
+        30.0,
+        29.5
+      ],
+      "checks": 0,
+      "direct": 300,
+      "predicted": 293.5,
+      "rule": {
+        "bonus": false,
+        "each": 0,
+        "multiplier": 0.95,
+        "order": "intensity",
+        "subset": false
+      }
+    },
+    {
+      "by_cell": [
+        21.5,
+        27.5,
+        19.0,
+        24.5,
+        21.0,
+        28.0,
+        21.5,
+        26.0,
+        20.0,
+        26.0
+      ],
+      "checks": 0,
+      "direct": 300,
+      "predicted": 235.0,
+      "rule": {
+        "bonus": false,
+        "each": 0,
+        "multiplier": 1.0,
+        "order": "intensity",
+        "subset": true
+      }
+    },
+    {
+      "by_cell": [
+        31.0,
+        27.5,
+        29.0,
+        25.0,
+        32.0,
+        28.0,
+        31.0,
+        27.5,
+        30.0,
+        27.0
+      ],
+      "checks": 0,
+      "direct": 299,
+      "predicted": 288.0,
+      "rule": {
+        "bonus": false,
+        "each": 0,
+        "multiplier": 0.95,
+        "order": "intensity",
+        "subset": true
+      }
+    },
+    {
+      "by_cell": [
+        31.0,
+        30.0,
+        28.5,
+        30.0,
+        31.0,
+        29.5,
+        30.0,
+        28.0,
+        28.0,
+        29.0
+      ],
+      "checks": 638,
+      "direct": 316,
+      "predicted": 295.0,
+      "rule": {
+        "bonus": false,
+        "each": 1,
+        "multiplier": 1.0,
+        "order": "intensity",
+        "subset": false
+      }
+    },
+    {
+      "by_cell": [
+        32.0,
+        30.0,
+        31.5,
+        30.0,
+        32.0,
+        30.0,
+        31.0,
+        28.5,
+        31.0,
+        30.0
+      ],
+      "checks": 638,
+      "direct": 314,
+      "predicted": 306.0,
+      "rule": {
+        "bonus": false,
+        "each": 1,
+        "multiplier": 0.95,
+        "order": "intensity",
+        "subset": false
+      }
+    },
+    {
+      "by_cell": [
+        22.0,
+        29.0,
+        19.5,
+        29.5,
+        21.0,
+        28.0,
+        21.5,
+        27.0,
+        21.0,
+        26.5
+      ],
+      "checks": 638,
+      "direct": 314,
+      "predicted": 245.0,
+      "rule": {
+        "bonus": false,
+        "each": 1,
+        "multiplier": 1.0,
+        "order": "intensity",
+        "subset": true
+      }
+    },
+    {
+      "by_cell": [
+        32.0,
+        29.0,
+        31.5,
+        30.0,
+        32.0,
+        28.0,
+        31.0,
+        28.5,
+        31.0,
+        27.5
+      ],
+      "checks": 638,
+      "direct": 313,
+      "predicted": 300.5,
+      "rule": {
+        "bonus": false,
+        "each": 1,
+        "multiplier": 0.95,
+        "order": "intensity",
+        "subset": true
+      }
+    },
+    {
+      "by_cell": [
+        31.0,
+        30.0,
+        28.5,
+        30.0,
+        31.0,
+        29.5,
+        31.0,
+        28.5,
+        29.0,
+        29.0
+      ],
+      "checks": 1267,
+      "direct": 319,
+      "predicted": 297.5,
+      "rule": {
+        "bonus": false,
+        "each": 2,
+        "multiplier": 1.0,
+        "order": "intensity",
+        "subset": false
+      }
+    },
+    {
+      "by_cell": [
+        32.0,
+        30.0,
+        31.5,
+        30.0,
+        32.0,
+        30.0,
+        32.0,
+        29.0,
+        32.0,
+        30.0
+      ],
+      "checks": 1267,
+      "direct": 317,
+      "predicted": 308.5,
+      "rule": {
+        "bonus": false,
+        "each": 2,
+        "multiplier": 0.95,
+        "order": "intensity",
+        "subset": false
+      }
+    },
+    {
+      "by_cell": [
+        22.0,
+        29.0,
+        19.5,
+        29.5,
+        21.0,
+        28.0,
+        22.5,
+        27.5,
+        22.0,
+        26.5
+      ],
+      "checks": 1267,
+      "direct": 317,
+      "predicted": 247.5,
+      "rule": {
+        "bonus": false,
+        "each": 2,
+        "multiplier": 1.0,
+        "order": "intensity",
+        "subset": true
+      }
+    },
+    {
+      "by_cell": [
+        32.0,
+        29.0,
+        31.5,
+        30.0,
+        32.0,
+        28.0,
+        32.0,
+        29.0,
+        32.0,
+        27.5
+      ],
+      "checks": 1267,
+      "direct": 316,
+      "predicted": 303.0,
+      "rule": {
+        "bonus": false,
+        "each": 2,
+        "multiplier": 0.95,
+        "order": "intensity",
+        "subset": true
+      }
+    },
+    {
+      "by_cell": [
+        30.0,
+        25.5,
+        26.0,
+        23.5,
+        31.0,
+        27.5,
+        29.5,
+        26.0,
+        27.0,
+        26.5
+      ],
+      "checks": 0,
+      "direct": 301,
+      "predicted": 272.5,
+      "rule": {
+        "bonus": false,
+        "each": 0,
+        "multiplier": 1.0,
+        "order": "central",
+        "subset": false
+      }
+    },
+    {
+      "by_cell": [
+        31.0,
+        27.0,
+        29.0,
+        24.0,
+        32.0,
+        27.5,
+        31.0,
+        26.5,
+        30.0,
+        27.0
+      ],
+      "checks": 0,
+      "direct": 299,
+      "predicted": 285.0,
+      "rule": {
+        "bonus": false,
+        "each": 0,
+        "multiplier": 0.95,
+        "order": "central",
+        "subset": false
+      }
+    },
+    {
+      "by_cell": [
+        25.0,
+        26.5,
+        23.0,
+        23.0,
+        29.0,
+        25.5,
+        22.5,
+        24.5,
+        25.0,
+        26.0
+      ],
+      "checks": 0,
+      "direct": 294,
+      "predicted": 250.0,
+      "rule": {
+        "bonus": false,
+        "each": 0,
+        "multiplier": 1.0,
+        "order": "central",
+        "subset": true
+      }
+    },
+    {
+      "by_cell": [
+        31.0,
+        26.0,
+        29.0,
+        24.0,
+        32.0,
+        25.5,
+        30.0,
+        25.5,
+        30.0,
+        25.5
+      ],
+      "checks": 0,
+      "direct": 290,
+      "predicted": 278.5,
+      "rule": {
+        "bonus": false,
+        "each": 0,
+        "multiplier": 0.95,
+        "order": "central",
+        "subset": true
+      }
+    },
+    {
+      "by_cell": [
+        31.0,
+        27.0,
+        29.0,
+        28.0,
+        31.0,
+        27.5,
+        30.5,
+        27.0,
+        29.0,
+        27.5
+      ],
+      "checks": 638,
+      "direct": 318,
+      "predicted": 287.5,
+      "rule": {
+        "bonus": false,
+        "each": 1,
+        "multiplier": 1.0,
+        "order": "central",
+        "subset": false
+      }
+    },
+    {
+      "by_cell": [
+        32.0,
+        28.5,
+        32.0,
+        28.5,
+        32.0,
+        27.5,
+        32.0,
+        27.5,
+        32.0,
+        28.0
+      ],
+      "checks": 638,
+      "direct": 316,
+      "predicted": 300.0,
+      "rule": {
+        "bonus": false,
+        "each": 1,
+        "multiplier": 0.95,
+        "order": "central",
+        "subset": false
+      }
+    },
+    {
+      "by_cell": [
+        26.0,
+        28.0,
+        26.0,
+        27.5,
+        29.0,
+        25.5,
+        23.5,
+        25.5,
+        27.0,
+        27.0
+      ],
+      "checks": 638,
+      "direct": 311,
+      "predicted": 265.0,
+      "rule": {
+        "bonus": false,
+        "each": 1,
+        "multiplier": 1.0,
+        "order": "central",
+        "subset": true
+      }
+    },
+    {
+      "by_cell": [
+        32.0,
+        27.5,
+        32.0,
+        28.5,
+        32.0,
+        25.5,
+        31.0,
+        26.5,
+        32.0,
+        26.5
+      ],
+      "checks": 638,
+      "direct": 307,
+      "predicted": 293.5,
+      "rule": {
+        "bonus": false,
+        "each": 1,
+        "multiplier": 0.95,
+        "order": "central",
+        "subset": true
+      }
+    },
+    {
+      "by_cell": [
+        31.0,
+        27.0,
+        29.0,
+        28.0,
+        31.0,
+        27.5,
+        30.5,
+        27.0,
+        29.0,
+        27.5
+      ],
+      "checks": 1267,
+      "direct": 318,
+      "predicted": 287.5,
+      "rule": {
+        "bonus": false,
+        "each": 2,
+        "multiplier": 1.0,
+        "order": "central",
+        "subset": false
+      }
+    },
+    {
+      "by_cell": [
+        32.0,
+        28.5,
+        32.0,
+        28.5,
+        32.0,
+        27.5,
+        32.0,
+        27.5,
+        32.0,
+        28.0
+      ],
+      "checks": 1267,
+      "direct": 316,
+      "predicted": 300.0,
+      "rule": {
+        "bonus": false,
+        "each": 2,
+        "multiplier": 0.95,
+        "order": "central",
+        "subset": false
+      }
+    },
+    {
+      "by_cell": [
+        26.0,
+        28.0,
+        26.0,
+        27.5,
+        29.0,
+        25.5,
+        23.5,
+        25.5,
+        27.0,
+        27.0
+      ],
+      "checks": 1267,
+      "direct": 311,
+      "predicted": 265.0,
+      "rule": {
+        "bonus": false,
+        "each": 2,
+        "multiplier": 1.0,
+        "order": "central",
+        "subset": true
+      }
+    },
+    {
+      "by_cell": [
+        32.0,
+        27.5,
+        32.0,
+        28.5,
+        32.0,
+        25.5,
+        31.0,
+        26.5,
+        32.0,
+        26.5
+      ],
+      "checks": 1267,
+      "direct": 307,
+      "predicted": 293.5,
+      "rule": {
+        "bonus": false,
+        "each": 2,
+        "multiplier": 0.95,
+        "order": "central",
+        "subset": true
+      }
+    }
+  ],
+  "renders": 16068,
+  "targeted": {
+    "0.95": 305.5,
+    "1.0": 291.0
+  }
+}
