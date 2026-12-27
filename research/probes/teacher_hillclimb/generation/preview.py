@@ -141,6 +141,44 @@ def index(source):
     return list(votes.records(path, HEAD))
 
 
+def examples(out, source):
+    """The first rare proposal set for each request, in reader A's order of sides."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    rare = {}
+    for _, condition, effect, seed, _ in reconsider.tasks():
+        if condition == "rare":
+            rare.setdefault(effect, seed)
+    image = Image.new("RGB", (644, 1120), "#f4f4ed")
+    ink = "#162a2c"
+    teal = "#006351"
+    draw = ImageDraw.Draw(image)
+    font = ImageFont.load_default
+    draw.text(
+        (24, 18),
+        "Which version puts the color in the right place?",
+        fill=ink,
+        font=font(size=26),
+    )
+    seen = set()
+    for (row, rgb), old in zip(layouts(source), index(source), strict=True):
+        require(list(map(str, row)) == old, "changed preview")
+        reader, _, kind, seed, effect = row[:5]
+        if reader != "a" or kind != "paid" or seed != rare[effect]:
+            continue
+        y = 72 + 262 * region.EFFECTS.index(effect)
+        draw.text((24, y), DESCRIPTIONS[effect], fill=teal, font=font(size=20))
+        for k, title in enumerate(("Original", "Left option", "Right option")):
+            x = 24 + k * 202
+            draw.text(
+                (x + 96, y + 39), title, anchor="mm", fill=ink, font=font(size=17)
+            )
+            image.paste(Image.fromarray(rgb[:, k * 192 : (k + 1) * 192]), (x, y + 56))
+        seen.add(effect)
+    require(seen == set(region.EFFECTS), "incomplete examples")
+    image.save(out / "preview.png")
+
+
 def collect(out, source, packs):
     from PIL import Image
 
@@ -168,7 +206,7 @@ def collect(out, source, packs):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("stage", choices=("prepare", "collect"))
+    p.add_argument("stage", choices=("prepare", "collect", "examples"))
     p.add_argument("out", type=Path)
     p.add_argument("--source", type=Path, default=simulate.DATA)
     p.add_argument("--packs", type=Path)
@@ -176,6 +214,8 @@ if __name__ == "__main__":
     a.out.mkdir(parents=True, exist_ok=True)
     if a.stage == "prepare":
         prepare(a.out, a.source, a.packs)
+    elif a.stage == "examples":
+        examples(a.out, a.source)
     elif a.packs is None:
         p.error("collect needs --packs")
     else:
