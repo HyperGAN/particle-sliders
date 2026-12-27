@@ -78,3 +78,23 @@ def test_all_subsets_count_and_no_archive_positions_change():
     selected = {c.target: a for c, a in d.design(d.simulate.DATA)}["approved"]
     np.testing.assert_array_equal(w[good[:index].sum()], selected)
     assert w.shape == (good.sum(), 4, 3)
+
+
+def test_same_marginals_do_not_imply_shared_decisions():
+    from . import print_agreement as a
+
+    x = np.full((64, 4), True)
+    y = x.copy()
+    x[1] = False
+    y[3] = False
+    assert a.counts(x) == a.counts(y)
+    tallies = a.compare(x, y)
+    assert tallies["both"] == [62] * 4
+    assert tallies["first_only"] == tallies["second_only"] == [1] * 4
+    assert a.upper(0, 64) == pytest.approx(1 - 0.05 ** (1 / 64))
+    assert a.upper(0, 64) < 0.05 < a.upper(1, 64)
+    p = a.upper(1, 64)
+    assert (1 - p) ** 64 + 64 * p * (1 - p) ** 63 == pytest.approx(0.05)
+    assert a.upper(64, 64) == 1.0
+    with pytest.raises(ValueError):
+        a.upper(-1, 64)
