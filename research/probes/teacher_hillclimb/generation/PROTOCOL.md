@@ -6725,3 +6725,148 @@ We know from an audit of the plan that ten tinted groups
 have one example. Preserve those choices. These diagnostics
 test the interpretation of a joint success. They cannot
 give a failed method credit in the original comparison.
+
+## Can the game ignore unused inputs?
+
+In the [two-component check](#does-the-trained-image-actually-carry-both-changes),
+the supplied Protected filter directly reproduces both
+requested strengths on 784 of 1,000 draws, even though
+the combined image works on 990. We know those direct
+numbers. The 1,000 tinted training outcomes are still
+unknown. The next comparison adds four arms to those
+same requests. It is conditional on the choices we made
+after seeing the direct scores.
+
+### Two ways to lose a faint detail
+
+The first [20 exploratory requests](results/accent-pilot.json)
+suggest a training problem. Even on exact maps, only five
+runs out of 20 recovered **both** strengths on the drawings
+and first photo bank. All 20 passed the combined check.
+The linear adapter can apply 13 features, but the exact
+change only needs three. A small erroneous weight on
+any of the other ten could overwhelm a faint tint.
+
+**Input mask.** For a supplied 13 by 3 filter, disable
+an input feature only when its entire row is zero.
+Derive this from the estimate alone on paid arms. Do
+this after selecting and scaling the 16 demonstrations.
+Do not change their RGB targets. Use the same initial
+weights, data order, whitening code, game and 128 updates
+as in the original test. Keep the 13 input columns. The
+disabled columns are zero in the training input, including
+the critic's condition. This changes the effective model
+and the whitening transform. Never replace a learned
+weight with the estimated coefficient. Verify the
+inactive rows of the exported fit are zero without
+postprocessing. Count all first attempts without a retry.
+
+**Weighted estimate.** A noisy componentwise median can
+combine the outlines of one example with the tint of
+another at a different overall strength. Divide each
+selected map by its own RGB response length measured on
+all eight subjects. Average these directions, weighting
+by squared length. This is a least squares fit of a
+common direction to images with different strengths.
+Use the same Protected test for weak rows, including
+the original normalized dispersion and the same
+87.5th percentile of the eight lengths at 95% strength.
+Normalize the weighted direction after choosing rows.
+Keep the same 0.8–1.2 bound for restoring length after
+removing features. The weighted fit directly estimates
+a unit direction, so it has no additional clip relative
+to an unnormalized median.
+
+### Development record
+
+On the first 24 of the 128 development draws in each
+of ten conditions, we screened 288 combinations of
+direction, cutoff, scale and strength. Include Protected
+and Plain. Use ordinary and tinted requests, direct
+predictions and the earlier two additive errors scaled
+by 0.95. Count a point for joint success on ordinary
+requests, a point for combined success on tinted ones
+and one for meeting both strengths there. Sum the direct
+and mean error-added decisions. Break ties by original
+order. The weighted estimate above scored highest. There
+are only 240 paired requests in this exploration. Do not
+use the 1,000 test scores to change the rule.
+
+For training exploration, reuse the same 20 tinted
+development cases as the earlier pilot. Run the mask
+on exact maps and on the earlier simple 10% coverage
+rule, and run the weighted estimate with and without
+the mask. Use the first photo bank and the same seeds
+as the original pilot. These fits are in progress. We
+have seen early masked fits that improve on the exact
+control.
+
+### Matched comparisons
+
+Keep the fixed tinted purchases, scores, grouping, grades,
+training seeds and held-out drawings. The photo test is
+the third bank. Add these **4,000 attempts**.
+
+| Map supplied to training | All inputs | Active inputs only |
+| --- | --- | --- |
+| Exact | Earlier clean | New control |
+| Protected | Earlier Protected | New fit |
+| Weighted | New fit | New fit |
+
+The primary question is whether the **mask on Protected**
+increases the number of trained fits recovering both strengths.
+Use the [separate dose test](#does-the-trained-image-actually-carry-both-changes)
+on the same images as the combined one, with no re-estimation
+of strength after training. Require at least ten points
+more joint passes, a strictly positive paired lower 95%
+bound and no condition more than five points worse.
+Also require an improvement on the exact controls by the
+same rule. For the combined score require preservation
+on drawings and photos separately and together, a lower
+bound strictly above −2 points and no condition losing
+over five points. Each exact control must reach 99
+combined passes per 100 in every cell. Require zero
+wrong-primary successes on either bank. Keep the previous
+10,000 paired resamples inside each of the ten cells.
+Regardless of gain, separately report whether the exact
+controls reach 99 per 100 in each cell on **both strengths**.
+If they miss, do not treat their failures as faults of
+collection or credit the system with reliable reproduction
+of both effects.
+
+Repeat for masking Weighted, and for the whole change
+from Protected with all inputs to Weighted with the mask.
+Compare Weighted against Protected with and without masking
+and directly. Require the same tests for an estimation
+gain with a five-point threshold and the appropriate
+combined exact control. In the estimation comparisons
+the exact control is shared. Report the counts of changes
+in each direction. Claims about teaching are confined
+to comparing actual training methods, including the new
+feature restriction.
+
+### Forecast the change before fitting
+
+Each edit has ten historical exact tinted fits per input
+method from the 20-case pilot. Use these as calibration.
+For every new request, add each error in weights to the
+supplied estimate, without rescaling it, then measure
+both strengths against that request. Average the ten
+outcomes. Also try the product of direct success and the
+historical fraction of exact successes for this edit and
+method. Use the calibration cases' own tints and test
+drawings for that fraction. Include direct alone as a
+control. All three use the first photo bank, and the
+direct and additive predictions share the drawings with
+the test. Freeze before training on the 1,000 cases.
+
+For the primary comparison, require the original ±5
+point criterion on the mean **and on each edit separately**.
+The full paired 95% interval on actual minus forecast
+must be strictly inside the limits. This is a stronger
+check after the cancellation on [two edits](FEWER.md#could-the-cheap-test-show-the-full-gain-this-time).
+Report the analogous check on the other changes. Fix
+the development fits when resampling. These checks are
+for forecasting an average, with known answers for
+the simulated edits. They do not test a real slider
+or establish accuracy on arbitrary individual requests.
