@@ -25,18 +25,24 @@ KINDS = ("archive", "approved", "neutral")
 
 
 def files(source):
-    return {
+    hashes = {
         k: archive.digest((source / k).read_bytes())
         for k in (
             transfer.PLAN,
             transfer.PARAMETERS,
             charts.PARAMETERS,
             positive_game.PARAMETERS,
+            "positive-parameters.csv",
             moonprint.PLAN,
             check.MEASURE,
             "color-reference.json",
         )
     }
+    require(
+        hashes == archive.read(source / "transfer-lock.json"),
+        "different premeasurement files",
+    )
+    return hashes
 
 
 def filled(rows):

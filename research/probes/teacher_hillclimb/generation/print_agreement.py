@@ -127,11 +127,16 @@ def bank_results(source, bank):
     data = donor_check.checked(source, bank)
     current = marks(data[2], donor_check.INSPECT, source / (kind + ".csv"))
     v = compare(current["fast_approved"], current["approved"])
+    identical = sum(
+        row["fast_approved"] == row["approved"] for row in data[2]["source"]["pixels"]
+    )
     n = v["first_only"][3] + v["second_only"][3]
+    require(n <= 64 - identical, "different votes for a shared display")
     bound = upper(n, 64)
     info = {
         "methods": {name: counts(r) for name, r in current.items()},
         "fast_vs_game": v,
+        "identical_displays": identical,
         "majority_disagreements": n,
         "upper95": bound,
         "within_five_points": bound <= 0.05,
