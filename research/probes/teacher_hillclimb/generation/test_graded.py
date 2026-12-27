@@ -146,3 +146,49 @@ def test_live_interface_only_questions_eligible_pairs_and_keeps_shortage():
     short = graded.run(off, lambda *_: None, None, rule=rules["few"], seed=513)
     assert short.collection.renders == 96 and short.collection.common is None
     assert not short.answers
+
+
+def test_all_partial_decisions_match_every_possible_completion():
+    from itertools import product
+
+    from .grade_order import ORDERS
+
+    for na, nb in product((1, 2), repeat=2):
+        a, b = list(range(na)), list(range(na, na + nb))
+        cases = list(product(range(3), repeat=na + nb))
+        expected = [int(sum(row[:na]) * nb < sum(row[na:]) * na) for row in cases]
+        for order in ORDERS:
+            seen = {}
+            for row, choice in zip(cases, expected, strict=True):
+                calls = []
+
+                def get(i, row=row, calls=calls):
+                    calls.append(i)
+                    return row[i]
+
+                winner, answers = graded.until_decided(a, b, get, order)
+                assert winner == choice
+                assert len(calls) == len(set(calls)) == len(answers)
+                assert tuple((i, row[i]) for i in calls) == answers
+                assert all(i in a + b for i in calls)
+                # For each strict prefix there must still be two possible winners.
+                for i in range(len(answers) + 1):
+                    seen.setdefault(answers[:i], set()).add(winner)
+            for row in cases:
+                _, answers = graded.until_decided(a, b, row.__getitem__, order)
+                assert seen[answers] in ({0}, {1})
+                assert all(seen[answers[:j]] == {0, 1} for j in range(len(answers)))
+    assert len(ORDERS) == 24
+
+
+def test_early_order_never_reads_after_decision_and_keeps_ties():
+    scores = {7: 2, 8: 2}
+    winner, log = graded.until_decided([7, 8], [2, 1], scores.__getitem__, (0, 1, 2, 3))
+    assert winner == 0 and log == ((7, 2), (8, 2))
+    # One grade in A, two in B. B must win strictly.
+    assert (
+        graded.until_decided([0], [1, 2], [1, 2, 0].__getitem__, (3, 2, 1, 0))[0] == 0
+    )
+    for order in ((0, 1, 2, 2), (0, 1, 2), (0, 1, 3, 4)):
+        with pytest.raises(ValueError, match="permutation"):
+            graded.until_decided([1], [2], None, order)

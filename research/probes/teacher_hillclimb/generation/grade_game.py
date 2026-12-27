@@ -110,7 +110,7 @@ def checked(source, shard=None):
     )
 
 
-def verify_one(t, rule, receipt, w, design):
+def verify_one(t, rule, receipt, w, design, *, stop_order=None):
     """Reveal grades only on demand, with full pixels in place of stored products."""
     inputs = []
     orders = []
@@ -148,7 +148,7 @@ def verify_one(t, rule, receipt, w, design):
     def ids(rows):
         return " ".join(str(i * menu.ACTIONS + k) for i, k in rows)
 
-    actual = graded.run(start, edit, ask, seed=t.seed, rule=rule)
+    actual = graded.run(start, edit, ask, seed=t.seed, rule=rule, stop_order=stop_order)
     group = actual.collection
     require(
         group.starts == len(inputs) == int(receipt["starts"])
