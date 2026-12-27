@@ -30,7 +30,7 @@ from . import recovery_readout as rr
 TAG = "shrink"
 ARMS = ("plain", "shrunk")
 PLAN = TAG + "-plan.csv"
-FROZEN = ""
+FROZEN = "5d2f0f67da120b3bd577299ac5056ebc07a5ad14fa05305231a263543c3679dc"
 SIZE = game.N
 MATCH = {"plain": "small", "shrunk": "reference"}
 COMPARISONS = (("plain", "reference"), ("small", "shrunk"))
