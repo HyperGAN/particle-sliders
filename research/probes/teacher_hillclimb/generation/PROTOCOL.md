@@ -6647,3 +6647,49 @@ breakdown of successes, wins and losses according to
 whether the exact primary alone passes both banks.
 This is an additional diagnostic on the frozen choices.
 It does not affect the paired test or selection.
+
+## Did we just use two lucky calibrations?
+
+The original two seeds were also used in developing the
+teaching rule. For Agreement over Original with adaptive
+training, adding their errors predicts **35.4** of the
+observed 36.1 points. That result is known. The raw
+predictions for the eight-pair and location studies are
+also known. Before scoring either study, add a sensitivity
+check. It does not change any of the original decisions.
+
+Take **all** 960 exact fits from the [earlier teaching
+study](results/recovery-weights.csv), none on those two
+seeds or any of the requests to be predicted. These are
+160 paired seeds for each of two edits and 40 per location
+for the four spatial edits. Each pair has the same seed
+with fixed and adaptive teaching. They use precisely the
+same target, schedule and training length as the original
+calibration. This is historical data. Earlier experiments
+have used it. Do not select among the fits.
+
+Repeat the product and additive error forecasts for five
+changes. Use Agreement over Original with the same teaching
+method, then Teaching, Asking and Both from the eight-pair
+study, then Both over Fixed on location. Keep the original
+strength conventions, first photo bank and drawings. Verify
+the original two-seed predictions with this calculation.
+Freeze the two sets of historical forecasts for each
+request before scoring the latter four changes.
+
+For each change and forecast, give the gain using the
+whole historical panel and its error with a 95% paired
+interval over the test requests. Separately, keep those
+1,000 requests and their fitted outcomes fixed. How often
+would the predicted gain land strictly within five points
+of the measured gain if we redrew two or eight calibration
+seeds per edit? Sample with replacement independently per
+edit from these empirical pairs. Share a draw across all
+requests and arms of that edit. Sum the discrete distributions
+of the gains by convolution. This varies the seed for each
+edit independently, whereas the original two seed numbers
+were used for every edit. It measures sensitivity to the
+history available here. It is neither a probability that a
+new method will work nor a substitute for the interval on
+new requests. No new training cost or speed claim is based
+on access to these additional fits.
