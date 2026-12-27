@@ -65,15 +65,37 @@ pool and original teachers. It tests no live judge, uncertain scores,
 new renders or trained sliders. A gain in useful teachers leaves the
 effect on slider quality open.
 
+## Try it on a new slider
+
+Use the review option on a fresh collection when a convincing ON image
+can still be a bad teacher. An ON that changes the person's face, light
+source or camera angle can teach that change along with the requested
+effect. Inspect the OFF and ON together. Keep the original when the
+comparison is uncertain.
+
+| Product | Starting point | Scope |
+| --- | --- | --- |
+| [Anima 0.6.0](https://github.com/HyperGAN/anima-particle-sliders/releases/tag/v0.6.0) | [`anima-vibe-phrase --review-teachers --teachers-only`](https://github.com/HyperGAN/anima-particle-sliders/blob/v0.6.0/VIBE.md#review-teachers-across-scenes) | Compare the private gallery before fitting. The phrase trainer can bring in a different scene. Repeat without `--teachers-only` to fit. |
+| [Illustrious XL 0.2.0](https://github.com/HyperGAN/illustrious-xl-particle-sliders/releases/tag/v0.2.0) | [`--vibe 'stained glass sunlight' --review-teachers --measure`](https://github.com/HyperGAN/illustrious-xl-particle-sliders/blob/v0.2.0/README.md#run) | Inspect the pairs and check the trained slider on the held-out panels. |
+| [Vibe 0.5.0](https://github.com/HyperGAN/particle-sliders/tree/vibe-v0.5.0/packages/particle-sliders-vibe) | [Paired review](https://github.com/HyperGAN/particle-sliders/blob/vibe-v0.5.0/docs/vibe.md#paired-teacher-review) | Reuse the reviewer in compatible image hosts. The installation guide for the host supplies its training dependencies. |
+
+Use separate native environments for Anima and XL. Review runs on
+already collected pictures and may incur additional judge charges.
+Keep `teachers.html` private because it contains prompts and images.
+Choosing better teaching examples is a step toward better sliders.
+Measuring the trained image still matters.
+
 ## Reproduce on CPU
 
-From the repository root, use the installed Vibe 0.5.0 wheel and the
-[research dependencies](README.md#recalculate-from-the-public-data).
-The script needs only public data and uses temporary directories for
-review receipts.
+Use a fresh Python 3.12 environment at the root of this research checkout.
+The [Vibe 0.5.0 wheel](https://github.com/HyperGAN/illustrious-xl-particle-sliders/releases/tag/v0.2.0)
+is the same in both product releases. This check uses only public tables
+and temporary review receipts. It needs no GPU, model or paid service.
 
 ```sh
 export CUDA_VISIBLE_DEVICES="" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 export MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+python -m pip install numpy==2.4.6 pillow==13.0.0 \
+  'https://github.com/HyperGAN/illustrious-xl-particle-sliders/releases/download/v0.2.0/particle_sliders_vibe-0.5.0-py3-none-any.whl#sha256=0b67242a8531474894986ebb26c0c659f1971a9089955f7b8c6b8a6f4fc5d4fd'
 python -m research.probes.teacher_hillclimb.generation.release_replay
 ```
