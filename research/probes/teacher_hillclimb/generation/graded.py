@@ -164,7 +164,7 @@ def prepare(table, paid, gram, products, bonus):
     )
 
 
-def run(start, edit, ask, *, seed, rule, actions=None, stop_order=None):
+def run(start, edit, ask, *, seed, rule, actions=None, stop_order=None, floor=24):
     """Use grade -1 when buying the images. Ask for 0, 1 or 2 only on demand.
 
     Pass None as the rule to replay the original coarse baseline. For the
@@ -174,7 +174,7 @@ def run(start, edit, ask, *, seed, rule, actions=None, stop_order=None):
     require(rule is None or rule in GRID, "unrecognized grading rule")
     inputs = collect.Purchases(start, edit)
     paid = stream.buy(
-        collect.prompts(seed, actions), inputs.open, inputs.acquire, floor=24
+        collect.prompts(seed, actions), inputs.open, inputs.acquire, floor=floor
     )
     groups = prepare(
         inputs.table, paid, inputs.gram(), inputs.cross, rule is None or rule.bonus

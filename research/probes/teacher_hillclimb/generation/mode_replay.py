@@ -11,7 +11,7 @@ from . import collect, geometry, modes, region, render, simulate, stream
 from . import mode_game as game
 
 
-def purchase(t, fields, mask, info, target, *, return_map=False):
+def purchase(t, fields, mask, info, target, *, return_map=False, floor=24):
     view = t.menu
     opened, edits, inspected = [], [], []
 
@@ -49,7 +49,12 @@ def purchase(t, fields, mask, info, target, *, return_map=False):
         return game.rg.encode(i * mask.shape[1] + k for i, k in keys)
 
     result = modes.run(
-        start, edit, review, seed=t.seed, protect_minority=info["arm"] == "minority"
+        start,
+        edit,
+        review,
+        seed=t.seed,
+        protect_minority=info["arm"] == "minority",
+        floor=floor,
     )
     collection = result.collection
     require(

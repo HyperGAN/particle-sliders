@@ -184,7 +184,17 @@ class Reviewed:
     answers: tuple
 
 
-def run(start, edit, review, *, seed, actions=None, protect_minority=False, limit=5):
+def run(
+    start,
+    edit,
+    review,
+    *,
+    seed,
+    actions=None,
+    protect_minority=False,
+    limit=5,
+    floor=24,
+):
     """For two alternative locations. Review returns True iff this location is right.
 
     Use grade=-1 on both Neutral and Edit. No human label is needed at
@@ -198,7 +208,7 @@ def run(start, edit, review, *, seed, actions=None, protect_minority=False, limi
     rule = locked()
     inputs = collect.Purchases(start, edit)
     paid = stream.buy(
-        collect.prompts(seed, actions), inputs.open, inputs.acquire, floor=24
+        collect.prompts(seed, actions), inputs.open, inputs.acquire, floor=floor
     )
     selected = survey(
         inputs.table,

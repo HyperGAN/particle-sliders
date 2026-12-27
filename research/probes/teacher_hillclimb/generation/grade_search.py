@@ -26,8 +26,8 @@ FILE = "grade-search.json"
 DIGEST = "cd5061e25c3bb14d7691419e75edfa53521101c9076b2f05353f2ac710f5fd07"
 
 
-def estimates(t, rules):
-    paid = stream.purchase(t, t.menu, 24)
+def estimates(t, rules, *, floor=24, stop_order=None):
+    paid = stream.purchase(t, t.menu, floor)
     i, k = np.nonzero(paid & t.menu.valid[: len(paid)])
     cross = dict(zip(zip(i, k, strict=True), t.gram[i] @ t.coef[i, k], strict=True))
     groups = {}
@@ -42,7 +42,7 @@ def estimates(t, rules):
             require(value in (0, 0.5, 1), "wrong grade")
             return int(2 * value)
 
-        ids, w, limited, checks = current.estimate(rule, ask)
+        ids, w, limited, checks = current.estimate(rule, ask, stop_order=stop_order)
         yield r.estimate(t, paid, current.ids, ids, w, limited, checks)
 
 
