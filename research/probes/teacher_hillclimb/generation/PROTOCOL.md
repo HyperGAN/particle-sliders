@@ -3602,3 +3602,63 @@ changing the solver from changing the bank. The correlated
 review sensitivity uses the second bank and identical task
 draws, weighting the all-right result by 0.9 and the all-wrong
 result by 0.1.
+
+## Should we buy two more votes when three out of five barely agree?
+
+The cheap solver's shared-error check exposes a risk. When every
+answer on a request is reversed, the rule without the direction
+bonus passes the wrong location on 319/320 requests. Yet more
+votes might still help if mistakes are independent. Under perfect
+grouping and 90% independent accuracy, first to three votes loses
+0.856% of the time by the binomial calculation. We considered
+stopping at different leads and limits under that idealization.
+Here we choose **a lead of three, with a limit of nine** for a
+separate sensitivity analysis. This spends extra checks only on
+a disputed selection. It cannot qualify for the five-vote budget.
+
+Use the same 320 requests and selected groups as the no-bonus
+method. Keep the first comparison and every decision in it fixed.
+The game is already running. We have seen the cheap forecasts
+and correlated stress results. This is a conditional analysis of
+the same inputs, without a claim on new requests.
+
+- Reconstruct the exact plan, including the original answers,
+  question order, selected examples and target of each fit.
+  Keep ordering by representativeness within each group, alternating
+  groups until one is exhausted. Continue in the other group.
+  At each step, stop at a three-vote **lead** or once the leader
+  has more votes than the other group could possibly get by the
+  ninth check. Compare with first to three using the identical prefix.
+- For the grouping method there are at most two maps for each
+  request. Votes choose the group. Their number and identities
+  otherwise have no influence on its map. Keep the original game
+  fit and train its alternative with the same seed, 16 textures,
+  teaching rule and 128 updates. Freeze the other group's choices,
+  target digest and cheap forecast before training. If the
+  original rule has no split, keep the same outcome on all paths
+  and charge zero checks. Keep shortfalls as failures. Report the
+  frequency of neither map working.
+- Use the second photographic bank for both solvers and the
+  original joint and wrong-location criteria. Enumerate all
+  512 error sequences on the first nine questions with independent
+  90% chance per judgment of reading its **actual example** correctly.
+  Imperfect groups can still give contradictory votes. Pair paths
+  across the two policies and charge only questions actually asked.
+  Also evaluate 80%, 85% and 95%. Separately examine a persistent
+  misunderstanding. Cycle between three readers, each always right
+  or always wrong on this request, independently with those same
+  probabilities. Enumerate the eight reader states. Using just
+  one persistent reader must recover the earlier shared-error
+  scenario with the same solver.
+- Take expected joint success, wrong-location passes, number of
+  checks and chance of exceeding five per request. Average those
+  over requests. Use 10,000 paired resamples of requests within
+  each of the eight cells. This holds the training seeds, reader
+  assumptions and two fits per request fixed.
+- For independent 90% judgments credit the extra checks only if
+  the original exact controls worked, the paired 95% lower bound
+  for improvement in joint success is positive, no cell loses
+  more than five points, expected wrong-location risk declines
+  and is at most 1%, and the expected total checks are at most
+  one third of full review. Report both solvers. Treat the other
+  accuracies and persistent errors as descriptive.
