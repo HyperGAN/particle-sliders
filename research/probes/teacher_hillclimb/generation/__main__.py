@@ -256,16 +256,21 @@ def location():
     from pathlib import Path
     from tempfile import TemporaryDirectory
 
-    from . import region, region_readout
+    from .. import archive
+    from . import mode_game, mode_readout, region, region_readout, six_readout
 
     with TemporaryDirectory() as directory:
         folder = Path(directory)
         data = region_readout.evaluate(folder, DATA)
-        for name in ("region.csv", "region.json"):
-            require(
-                (folder / name).read_bytes() == (DATA / name).read_bytes(),
-                "different location results",
-            )
+        six_readout.evaluate(folder, DATA)
+        transfer = archive.read(folder / "six.json")
+        budget = mode_readout.evaluate(folder, DATA)
+        for tag in ("region", "six", "modes"):
+            for name in (tag + ".csv", tag + ".json"):
+                require(
+                    (folder / name).read_bytes() == (DATA / name).read_bytes(),
+                    f"different results in {name}",
+                )
     print(
         "Joint successes on 160 requests. Wrong counts a partner pass on either bank."
     )
@@ -279,6 +284,35 @@ def location():
         lo, hi = r["interval_pp"]
         print(f"{key:24} {r['difference_pp']:+6.2f} [{lo:+.2f}, {hi:+.2f}]")
     print("Both gain discrepancies inside +/-5 points?", data["prediction"]["passes"])
+    print(
+        "Did using the six lengths transfer to the two original edits?",
+        transfer["passes"],
+    )
+    print("Two competing regions on 320 new requests")
+    print(
+        f"{'Method':16} {'Fast':>6} {'Game':>6} {'Wrong':>6} {'Checks':>7} {'Max':>5}"
+    )
+    for arm in mode_game.ARMS:
+        fast = budget["predicted"]["totals"][arm]
+        game = budget["stock"]["totals"][arm]
+        cost = budget["costs"].get(arm, {})
+        print(
+            f"{arm:16} {fast['joint']:6} {game['joint']:6} {game['wrong']:6} "
+            f"{cost.get('reviews', 0):7} {cost.get('max_reviews', 0):5}"
+        )
+    for arm in ("group", "minority"):
+        key = arm + "_vs_full"
+        c = budget["stock"]["comparisons"][key]
+        lo, hi = c["interval_pp"]
+        print(
+            f"{arm} vs full review {c['difference_pp']:+.2f} points "
+            f"[{lo:+.2f}, {hi:+.2f}]. Meets all criteria? {budget['decision'][key]}"
+        )
+    print(
+        "Forecast within five points on the original two comparisons?",
+        budget["accuracy"]["passes"],
+    )
+    print("On the two minority comparisons?", budget["accuracy"]["secondary_passes"])
 
 
 def moonprint():
@@ -320,7 +354,12 @@ def prints():
     from tempfile import TemporaryDirectory
 
     from .. import archive
-    from . import chroma_readout, distill_readout, positive_readout
+    from . import chroma_readout, distill_readout, positive_readout, repeat_prints
+
+    require(
+        repeat_prints.evaluate(DATA) == archive.read(DATA / "repeat-prints.json"),
+        "different results on repeated displays",
+    )
 
     with TemporaryDirectory() as directory:
         out = Path(directory)
@@ -386,7 +425,7 @@ def main(argv=None):
     mode.add_argument(
         "--location",
         action="store_true",
-        help="Refit the four location tests and count wrong effects.",
+        help="Check four location tests, transfer to two earlier edits and the five-review limit.",
     )
     mode.add_argument(
         "--prints",
