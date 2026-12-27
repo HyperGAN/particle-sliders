@@ -46,6 +46,7 @@ class Rule:
 
 REFERENCE = Rule(COUNT, 6, 0, 0.75, False, 0.95)
 SHRUNK = Rule(COUNT, 6, 1, 0.75, False, 0.95)
+UPPER = Rule(COUNT, 6, 0, 0.875, False, 0.95)
 GRID = tuple(
     Rule(n, k, rule.strength, rule.quantile, subset, m)
     for n, k, (rule, subset), m in product(SIZES, KEEP, SHAPES, FACTORS)
@@ -125,7 +126,8 @@ def run(start, edit, ask, *, seed, rule=None, actions=None, review=True, refine=
 
         rule = locked()
     require(
-        rule in (REFERENCE, SHRUNK) or rule in GRID, "unknown small-collection policy"
+        rule in (REFERENCE, SHRUNK, UPPER) or rule in GRID,
+        "unknown small-collection policy",
     )
     n = rule.count
     inputs = collect.Purchases(start, edit)
