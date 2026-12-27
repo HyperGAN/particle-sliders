@@ -1,0 +1,1610 @@
+{
+  "direct": {
+    "controls": true,
+    "counts": {
+      "agreement": {
+        "drawings": 979,
+        "joint": 951,
+        "minimum": 90,
+        "photos": 951,
+        "renders": 96000,
+        "short": 3,
+        "wrong": 0
+      },
+      "balanced": {
+        "drawings": 814,
+        "joint": 672,
+        "minimum": 38,
+        "photos": 682,
+        "renders": 96000,
+        "short": 59,
+        "wrong": 0
+      },
+      "breadth": {
+        "drawings": 848,
+        "joint": 703,
+        "minimum": 38,
+        "photos": 714,
+        "renders": 96000,
+        "short": 3,
+        "wrong": 0
+      },
+      "clean": {
+        "drawings": 1000,
+        "joint": 1000,
+        "minimum": 100,
+        "photos": 1000,
+        "renders": 0,
+        "short": 0,
+        "wrong": 0
+      },
+      "full": {
+        "drawings": 996,
+        "joint": 996,
+        "minimum": 98,
+        "photos": 996,
+        "renders": 96000,
+        "short": 3,
+        "wrong": 0
+      },
+      "reference": {
+        "drawings": 987,
+        "joint": 982,
+        "minimum": 95,
+        "photos": 982,
+        "renders": 44857,
+        "short": 3,
+        "wrong": 0
+      },
+      "small": {
+        "drawings": 985,
+        "joint": 974,
+        "minimum": 95,
+        "photos": 974,
+        "renders": 33572,
+        "short": 0,
+        "wrong": 0
+      }
+    },
+    "tests": {
+      "agreement/balanced": {
+        "coverage": {
+          "both": {
+            "after": 902,
+            "before": 672,
+            "losses": 9,
+            "requests": 941,
+            "wins": 239
+          },
+          "neither": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 3,
+            "wins": 0
+          },
+          "new_only": {
+            "after": 49,
+            "before": 0,
+            "losses": 0,
+            "requests": 56,
+            "wins": 49
+          },
+          "old_only": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 0,
+            "wins": 0
+          }
+        },
+        "credited": true,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": 9.6,
+            "interval_pp": [
+              6.8,
+              12.4
+            ],
+            "losses": 6,
+            "ties": 440,
+            "wins": 54
+          },
+          "prismatic": {
+            "difference_pp": 46.2,
+            "interval_pp": [
+              41.8,
+              50.6
+            ],
+            "losses": 3,
+            "ties": 263,
+            "wins": 234
+          }
+        },
+        "gain": true,
+        "metrics": {
+          "drawings": {
+            "difference_pp": 16.5,
+            "interval_pp": [
+              14.3,
+              18.8
+            ],
+            "loss_upper_pp": 0.7667185175231406,
+            "losses": 2,
+            "ties": 831,
+            "wins": 167,
+            "worst_cell_pp": 0.0
+          },
+          "joint": {
+            "difference_pp": 27.9,
+            "interval_pp": [
+              25.3,
+              30.6
+            ],
+            "loss_upper_pp": 1.837500846973289,
+            "losses": 9,
+            "ties": 703,
+            "wins": 288,
+            "worst_cell_pp": 0.0
+          },
+          "photos": {
+            "difference_pp": 26.9,
+            "interval_pp": [
+              24.4,
+              29.5
+            ],
+            "loss_upper_pp": 1.837500846973289,
+            "losses": 9,
+            "ties": 713,
+            "wins": 278,
+            "worst_cell_pp": 0.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": true
+      },
+      "agreement/breadth": {
+        "coverage": {
+          "both": {
+            "after": 951,
+            "before": 703,
+            "losses": 1,
+            "requests": 997,
+            "wins": 249
+          },
+          "neither": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 3,
+            "wins": 0
+          },
+          "new_only": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 0,
+            "wins": 0
+          },
+          "old_only": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 0,
+            "wins": 0
+          }
+        },
+        "credited": true,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": 5.2,
+            "interval_pp": [
+              3.2,
+              7.2
+            ],
+            "losses": 1,
+            "ties": 472,
+            "wins": 27
+          },
+          "prismatic": {
+            "difference_pp": 44.4,
+            "interval_pp": [
+              40.2,
+              48.8
+            ],
+            "losses": 0,
+            "ties": 278,
+            "wins": 222
+          }
+        },
+        "gain": true,
+        "metrics": {
+          "drawings": {
+            "difference_pp": 13.1,
+            "interval_pp": [
+              11.0,
+              15.1
+            ],
+            "loss_upper_pp": 0.2991249545095296,
+            "losses": 0,
+            "ties": 869,
+            "wins": 131,
+            "worst_cell_pp": 1.0
+          },
+          "joint": {
+            "difference_pp": 24.8,
+            "interval_pp": [
+              22.4,
+              27.2
+            ],
+            "loss_upper_pp": 0.5730258581924387,
+            "losses": 1,
+            "ties": 750,
+            "wins": 249,
+            "worst_cell_pp": 1.0
+          },
+          "photos": {
+            "difference_pp": 23.7,
+            "interval_pp": [
+              21.4,
+              26.0
+            ],
+            "loss_upper_pp": 0.5730258581924387,
+            "losses": 1,
+            "ties": 761,
+            "wins": 238,
+            "worst_cell_pp": 0.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": true
+      },
+      "breadth/balanced": {
+        "coverage": {
+          "both": {
+            "after": 668,
+            "before": 672,
+            "losses": 88,
+            "requests": 941,
+            "wins": 84
+          },
+          "neither": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 3,
+            "wins": 0
+          },
+          "new_only": {
+            "after": 35,
+            "before": 0,
+            "losses": 0,
+            "requests": 56,
+            "wins": 35
+          },
+          "old_only": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 0,
+            "wins": 0
+          }
+        },
+        "credited": false,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": 4.4,
+            "interval_pp": [
+              1.4,
+              7.4
+            ],
+            "losses": 18,
+            "ties": 442,
+            "wins": 40
+          },
+          "prismatic": {
+            "difference_pp": 1.8,
+            "interval_pp": [
+              -3.0,
+              6.6
+            ],
+            "losses": 70,
+            "ties": 351,
+            "wins": 79
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": 3.4,
+            "interval_pp": [
+              1.0,
+              5.8
+            ],
+            "loss_upper_pp": 8.014979880172842,
+            "losses": 60,
+            "ties": 846,
+            "wins": 94,
+            "worst_cell_pp": -3.0
+          },
+          "joint": {
+            "difference_pp": 3.1,
+            "interval_pp": [
+              0.3,
+              5.9
+            ],
+            "loss_upper_pp": 11.15681465785467,
+            "losses": 88,
+            "ties": 793,
+            "wins": 119,
+            "worst_cell_pp": -12.0
+          },
+          "photos": {
+            "difference_pp": 3.2,
+            "interval_pp": [
+              0.5,
+              5.9
+            ],
+            "loss_upper_pp": 10.60166835114566,
+            "losses": 83,
+            "ties": 802,
+            "wins": 115,
+            "worst_cell_pp": -12.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": false
+      },
+      "full/agreement": {
+        "coverage": {
+          "both": {
+            "after": 996,
+            "before": 951,
+            "losses": 0,
+            "requests": 997,
+            "wins": 45
+          },
+          "neither": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 3,
+            "wins": 0
+          },
+          "new_only": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 0,
+            "wins": 0
+          },
+          "old_only": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 0,
+            "wins": 0
+          }
+        },
+        "credited": false,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": 3.0,
+            "interval_pp": [
+              1.6,
+              4.6
+            ],
+            "losses": 0,
+            "ties": 485,
+            "wins": 15
+          },
+          "prismatic": {
+            "difference_pp": 6.0,
+            "interval_pp": [
+              4.0,
+              8.0
+            ],
+            "losses": 0,
+            "ties": 470,
+            "wins": 30
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": 1.7,
+            "interval_pp": [
+              0.9,
+              2.5
+            ],
+            "loss_upper_pp": 0.2991249545095296,
+            "losses": 0,
+            "ties": 983,
+            "wins": 17,
+            "worst_cell_pp": 0.0
+          },
+          "joint": {
+            "difference_pp": 4.5,
+            "interval_pp": [
+              3.3,
+              5.8
+            ],
+            "loss_upper_pp": 0.2991249545095296,
+            "losses": 0,
+            "ties": 955,
+            "wins": 45,
+            "worst_cell_pp": 0.0
+          },
+          "photos": {
+            "difference_pp": 4.5,
+            "interval_pp": [
+              3.3,
+              5.8
+            ],
+            "loss_upper_pp": 0.2991249545095296,
+            "losses": 0,
+            "ties": 955,
+            "wins": 45,
+            "worst_cell_pp": 0.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": true
+      },
+      "full/balanced": {
+        "coverage": {
+          "both": {
+            "after": 940,
+            "before": 672,
+            "losses": 0,
+            "requests": 941,
+            "wins": 268
+          },
+          "neither": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 3,
+            "wins": 0
+          },
+          "new_only": {
+            "after": 56,
+            "before": 0,
+            "losses": 0,
+            "requests": 56,
+            "wins": 56
+          },
+          "old_only": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 0,
+            "wins": 0
+          }
+        },
+        "credited": true,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": 12.6,
+            "interval_pp": [
+              9.8,
+              15.4
+            ],
+            "losses": 0,
+            "ties": 437,
+            "wins": 63
+          },
+          "prismatic": {
+            "difference_pp": 52.2,
+            "interval_pp": [
+              48.0,
+              56.4
+            ],
+            "losses": 0,
+            "ties": 239,
+            "wins": 261
+          }
+        },
+        "gain": true,
+        "metrics": {
+          "drawings": {
+            "difference_pp": 18.2,
+            "interval_pp": [
+              15.9,
+              20.5
+            ],
+            "loss_upper_pp": 0.2991249545095296,
+            "losses": 0,
+            "ties": 818,
+            "wins": 182,
+            "worst_cell_pp": 0.0
+          },
+          "joint": {
+            "difference_pp": 32.4,
+            "interval_pp": [
+              29.9,
+              34.902
+            ],
+            "loss_upper_pp": 0.2991249545095296,
+            "losses": 0,
+            "ties": 676,
+            "wins": 324,
+            "worst_cell_pp": 0.0
+          },
+          "photos": {
+            "difference_pp": 31.4,
+            "interval_pp": [
+              28.9,
+              33.9
+            ],
+            "loss_upper_pp": 0.2991249545095296,
+            "losses": 0,
+            "ties": 686,
+            "wins": 314,
+            "worst_cell_pp": 0.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": true
+      },
+      "small/balanced": {
+        "coverage": {
+          "both": {
+            "after": 916,
+            "before": 672,
+            "losses": 14,
+            "requests": 941,
+            "wins": 258
+          },
+          "neither": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 0,
+            "wins": 0
+          },
+          "new_only": {
+            "after": 58,
+            "before": 0,
+            "losses": 0,
+            "requests": 59,
+            "wins": 58
+          },
+          "old_only": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 0,
+            "wins": 0
+          }
+        },
+        "credited": true,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": 11.0,
+            "interval_pp": [
+              8.0,
+              14.005
+            ],
+            "losses": 8,
+            "ties": 429,
+            "wins": 63
+          },
+          "prismatic": {
+            "difference_pp": 49.4,
+            "interval_pp": [
+              45.0,
+              53.8
+            ],
+            "losses": 6,
+            "ties": 241,
+            "wins": 253
+          }
+        },
+        "gain": true,
+        "metrics": {
+          "drawings": {
+            "difference_pp": 17.1,
+            "interval_pp": [
+              14.7,
+              19.6
+            ],
+            "loss_upper_pp": 2.3795224533493644,
+            "losses": 13,
+            "ties": 803,
+            "wins": 184,
+            "worst_cell_pp": 0.0
+          },
+          "joint": {
+            "difference_pp": 30.2,
+            "interval_pp": [
+              27.5,
+              32.9
+            ],
+            "loss_upper_pp": 2.5113502054564476,
+            "losses": 14,
+            "ties": 670,
+            "wins": 316,
+            "worst_cell_pp": -3.0
+          },
+          "photos": {
+            "difference_pp": 29.2,
+            "interval_pp": [
+              26.6,
+              31.8
+            ],
+            "loss_upper_pp": 2.5113502054564476,
+            "losses": 14,
+            "ties": 680,
+            "wins": 306,
+            "worst_cell_pp": -3.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": true
+      }
+    }
+  },
+  "forecasts": {
+    "direct": {
+      "matched": {
+        "agreement": 954,
+        "balanced": 876,
+        "breadth": 873,
+        "clean": 999,
+        "full": 966,
+        "reference": 963,
+        "small": 969
+      },
+      "tests": {
+        "agreement/balanced": {
+          "changed": 381,
+          "correct": 266,
+          "forecast_pp": 28.1,
+          "game_minus_forecast_pp": 8.0,
+          "game_pp": 36.1,
+          "including_history_pp": null,
+          "individual": false,
+          "interval_pp": [
+            5.7,
+            10.3
+          ],
+          "within_five_points": false
+        },
+        "agreement/breadth": {
+          "changed": 342,
+          "correct": 223,
+          "forecast_pp": 24.9,
+          "game_minus_forecast_pp": 8.3,
+          "game_pp": 33.2,
+          "including_history_pp": null,
+          "individual": false,
+          "interval_pp": [
+            6.0,
+            10.6
+          ],
+          "within_five_points": false
+        },
+        "breadth/balanced": {
+          "changed": 203,
+          "correct": 114,
+          "forecast_pp": 3.2,
+          "game_minus_forecast_pp": -0.3,
+          "game_pp": 2.9000000000000004,
+          "including_history_pp": null,
+          "individual": false,
+          "interval_pp": [
+            -2.9,
+            2.4
+          ],
+          "within_five_points": true
+        },
+        "full/agreement": {
+          "changed": 100,
+          "correct": 40,
+          "forecast_pp": 4.2,
+          "game_minus_forecast_pp": 0.8,
+          "game_pp": 5.0,
+          "including_history_pp": null,
+          "individual": false,
+          "interval_pp": [
+            -0.7,
+            2.3
+          ],
+          "within_five_points": true
+        },
+        "full/balanced": {
+          "changed": 425,
+          "correct": 308,
+          "forecast_pp": 32.300000000000004,
+          "game_minus_forecast_pp": 8.799999999999999,
+          "game_pp": 41.099999999999994,
+          "including_history_pp": null,
+          "individual": false,
+          "interval_pp": [
+            6.7,
+            11.0
+          ],
+          "within_five_points": false
+        },
+        "small/balanced": {
+          "changed": 440,
+          "correct": 311,
+          "forecast_pp": 30.099999999999998,
+          "game_minus_forecast_pp": 11.899999999999999,
+          "game_pp": 42.0,
+          "including_history_pp": null,
+          "individual": false,
+          "interval_pp": [
+            9.8,
+            14.2
+          ],
+          "within_five_points": false
+        }
+      }
+    },
+    "pilot": {
+      "matched": {
+        "agreement": 925,
+        "balanced": 844,
+        "breadth": 836,
+        "clean": 999,
+        "full": 960,
+        "reference": 913,
+        "small": 942
+      },
+      "tests": {
+        "agreement/balanced": {
+          "changed": 381,
+          "correct": 314,
+          "forecast_pp": 35.4,
+          "game_minus_forecast_pp": 0.7000000000000001,
+          "game_pp": 36.1,
+          "including_history_pp": null,
+          "individual": false,
+          "interval_pp": [
+            -1.3,
+            2.7
+          ],
+          "within_five_points": true
+        },
+        "agreement/breadth": {
+          "changed": 342,
+          "correct": 272,
+          "forecast_pp": 32.7,
+          "game_minus_forecast_pp": 0.5,
+          "game_pp": 33.2,
+          "including_history_pp": null,
+          "individual": false,
+          "interval_pp": [
+            -1.45,
+            2.45
+          ],
+          "within_five_points": true
+        },
+        "breadth/balanced": {
+          "changed": 203,
+          "correct": 117,
+          "forecast_pp": 2.7,
+          "game_minus_forecast_pp": 0.2,
+          "game_pp": 2.9000000000000004,
+          "including_history_pp": null,
+          "individual": false,
+          "interval_pp": [
+            -2.15,
+            2.55
+          ],
+          "within_five_points": true
+        },
+        "full/agreement": {
+          "changed": 100,
+          "correct": 60,
+          "forecast_pp": 7.9,
+          "game_minus_forecast_pp": -2.9000000000000004,
+          "game_pp": 5.0,
+          "including_history_pp": null,
+          "individual": false,
+          "interval_pp": [
+            -4.35,
+            -1.45
+          ],
+          "within_five_points": true
+        },
+        "full/balanced": {
+          "changed": 425,
+          "correct": 378,
+          "forecast_pp": 43.3,
+          "game_minus_forecast_pp": -2.1999999999999997,
+          "game_pp": 41.099999999999994,
+          "including_history_pp": null,
+          "individual": false,
+          "interval_pp": [
+            -4.15,
+            -0.25
+          ],
+          "within_five_points": true
+        },
+        "small/balanced": {
+          "changed": 440,
+          "correct": 383,
+          "forecast_pp": 40.9,
+          "game_minus_forecast_pp": 1.0999999999999999,
+          "game_pp": 42.0,
+          "including_history_pp": null,
+          "individual": false,
+          "interval_pp": [
+            -0.85,
+            3.15
+          ],
+          "within_five_points": true
+        }
+      }
+    }
+  },
+  "game": {
+    "controls": true,
+    "counts": {
+      "agreement": {
+        "drawings": 939,
+        "joint": 912,
+        "minimum": 80,
+        "photos": 914,
+        "renders": 96000,
+        "short": 3,
+        "wrong": 0
+      },
+      "balanced": {
+        "drawings": 632,
+        "joint": 551,
+        "minimum": 20,
+        "photos": 579,
+        "renders": 96000,
+        "short": 59,
+        "wrong": 0
+      },
+      "breadth": {
+        "drawings": 667,
+        "joint": 580,
+        "minimum": 25,
+        "photos": 606,
+        "renders": 96000,
+        "short": 3,
+        "wrong": 0
+      },
+      "clean": {
+        "drawings": 999,
+        "joint": 999,
+        "minimum": 99,
+        "photos": 1000,
+        "renders": 0,
+        "short": 0,
+        "wrong": 0
+      },
+      "full": {
+        "drawings": 967,
+        "joint": 962,
+        "minimum": 92,
+        "photos": 966,
+        "renders": 96000,
+        "short": 3,
+        "wrong": 0
+      },
+      "reference": {
+        "drawings": 977,
+        "joint": 969,
+        "minimum": 93,
+        "photos": 972,
+        "renders": 44857,
+        "short": 3,
+        "wrong": 0
+      },
+      "small": {
+        "drawings": 979,
+        "joint": 971,
+        "minimum": 95,
+        "photos": 972,
+        "renders": 33572,
+        "short": 0,
+        "wrong": 0
+      }
+    },
+    "tests": {
+      "agreement/balanced": {
+        "coverage": {
+          "both": {
+            "after": 866,
+            "before": 551,
+            "losses": 10,
+            "requests": 941,
+            "wins": 325
+          },
+          "neither": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 3,
+            "wins": 0
+          },
+          "new_only": {
+            "after": 46,
+            "before": 0,
+            "losses": 0,
+            "requests": 56,
+            "wins": 46
+          },
+          "old_only": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 0,
+            "wins": 0
+          }
+        },
+        "credited": true,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": 14.6,
+            "interval_pp": [
+              11.4,
+              17.8
+            ],
+            "losses": 4,
+            "ties": 419,
+            "wins": 77
+          },
+          "prismatic": {
+            "difference_pp": 57.6,
+            "interval_pp": [
+              53.2,
+              62.2
+            ],
+            "losses": 6,
+            "ties": 200,
+            "wins": 294
+          }
+        },
+        "gain": true,
+        "metrics": {
+          "drawings": {
+            "difference_pp": 30.7,
+            "interval_pp": [
+              27.998,
+              33.6
+            ],
+            "loss_upper_pp": 2.1118317894096297,
+            "losses": 11,
+            "ties": 671,
+            "wins": 318,
+            "worst_cell_pp": 2.0
+          },
+          "joint": {
+            "difference_pp": 36.1,
+            "interval_pp": [
+              33.3,
+              39.0
+            ],
+            "loss_upper_pp": 1.975612929591114,
+            "losses": 10,
+            "ties": 619,
+            "wins": 371,
+            "worst_cell_pp": 2.0
+          },
+          "photos": {
+            "difference_pp": 33.5,
+            "interval_pp": [
+              30.9,
+              36.102
+            ],
+            "loss_upper_pp": 2.1118317894096297,
+            "losses": 11,
+            "ties": 643,
+            "wins": 346,
+            "worst_cell_pp": 0.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": true
+      },
+      "agreement/breadth": {
+        "coverage": {
+          "both": {
+            "after": 912,
+            "before": 580,
+            "losses": 5,
+            "requests": 997,
+            "wins": 337
+          },
+          "neither": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 3,
+            "wins": 0
+          },
+          "new_only": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 0,
+            "wins": 0
+          },
+          "old_only": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 0,
+            "wins": 0
+          }
+        },
+        "credited": true,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": 10.0,
+            "interval_pp": [
+              7.4,
+              12.8
+            ],
+            "losses": 1,
+            "ties": 448,
+            "wins": 51
+          },
+          "prismatic": {
+            "difference_pp": 56.4,
+            "interval_pp": [
+              52.0,
+              60.8
+            ],
+            "losses": 4,
+            "ties": 210,
+            "wins": 286
+          }
+        },
+        "gain": true,
+        "metrics": {
+          "drawings": {
+            "difference_pp": 27.2,
+            "interval_pp": [
+              24.698,
+              29.8
+            ],
+            "loss_upper_pp": 1.408118242288198,
+            "losses": 6,
+            "ties": 716,
+            "wins": 278,
+            "worst_cell_pp": 1.0
+          },
+          "joint": {
+            "difference_pp": 33.2,
+            "interval_pp": [
+              30.6,
+              35.8
+            ],
+            "loss_upper_pp": 1.2580104758784407,
+            "losses": 5,
+            "ties": 658,
+            "wins": 337,
+            "worst_cell_pp": 1.0
+          },
+          "photos": {
+            "difference_pp": 30.8,
+            "interval_pp": [
+              28.3,
+              33.3
+            ],
+            "loss_upper_pp": 1.408118242288198,
+            "losses": 6,
+            "ties": 680,
+            "wins": 314,
+            "worst_cell_pp": 0.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": true
+      },
+      "breadth/balanced": {
+        "coverage": {
+          "both": {
+            "after": 554,
+            "before": 551,
+            "losses": 87,
+            "requests": 941,
+            "wins": 90
+          },
+          "neither": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 3,
+            "wins": 0
+          },
+          "new_only": {
+            "after": 26,
+            "before": 0,
+            "losses": 0,
+            "requests": 56,
+            "wins": 26
+          },
+          "old_only": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 0,
+            "wins": 0
+          }
+        },
+        "credited": false,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": 4.6,
+            "interval_pp": [
+              1.0,
+              8.2
+            ],
+            "losses": 30,
+            "ties": 417,
+            "wins": 53
+          },
+          "prismatic": {
+            "difference_pp": 1.2,
+            "interval_pp": [
+              -3.0,
+              5.4
+            ],
+            "losses": 57,
+            "ties": 380,
+            "wins": 63
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": 3.5,
+            "interval_pp": [
+              0.6,
+              6.4
+            ],
+            "loss_upper_pp": 11.70984532042984,
+            "losses": 93,
+            "ties": 779,
+            "wins": 128,
+            "worst_cell_pp": -8.0
+          },
+          "joint": {
+            "difference_pp": 2.9,
+            "interval_pp": [
+              0.2,
+              5.8
+            ],
+            "loss_upper_pp": 11.045959881478035,
+            "losses": 87,
+            "ties": 797,
+            "wins": 116,
+            "worst_cell_pp": -8.0
+          },
+          "photos": {
+            "difference_pp": 2.7,
+            "interval_pp": [
+              0.1,
+              5.3
+            ],
+            "loss_upper_pp": 9.93245217828515,
+            "losses": 77,
+            "ties": 819,
+            "wins": 104,
+            "worst_cell_pp": -8.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": false
+      },
+      "full/agreement": {
+        "coverage": {
+          "both": {
+            "after": 962,
+            "before": 912,
+            "losses": 25,
+            "requests": 997,
+            "wins": 75
+          },
+          "neither": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 3,
+            "wins": 0
+          },
+          "new_only": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 0,
+            "wins": 0
+          },
+          "old_only": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 0,
+            "wins": 0
+          }
+        },
+        "credited": true,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": 2.4,
+            "interval_pp": [
+              1.0,
+              4.0
+            ],
+            "losses": 2,
+            "ties": 484,
+            "wins": 14
+          },
+          "prismatic": {
+            "difference_pp": 7.6,
+            "interval_pp": [
+              4.0,
+              11.2
+            ],
+            "losses": 23,
+            "ties": 416,
+            "wins": 61
+          }
+        },
+        "gain": true,
+        "metrics": {
+          "drawings": {
+            "difference_pp": 2.8,
+            "interval_pp": [
+              1.2,
+              4.4
+            ],
+            "loss_upper_pp": 3.531781463359313,
+            "losses": 22,
+            "ties": 928,
+            "wins": 50,
+            "worst_cell_pp": -4.0
+          },
+          "joint": {
+            "difference_pp": 5.0,
+            "interval_pp": [
+              3.1,
+              6.9
+            ],
+            "loss_upper_pp": 3.9030476339852296,
+            "losses": 25,
+            "ties": 900,
+            "wins": 75,
+            "worst_cell_pp": -4.0
+          },
+          "photos": {
+            "difference_pp": 5.2,
+            "interval_pp": [
+              3.4,
+              7.0
+            ],
+            "loss_upper_pp": 3.406872590188809,
+            "losses": 21,
+            "ties": 906,
+            "wins": 73,
+            "worst_cell_pp": -2.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": true
+      },
+      "full/balanced": {
+        "coverage": {
+          "both": {
+            "after": 907,
+            "before": 551,
+            "losses": 7,
+            "requests": 941,
+            "wins": 363
+          },
+          "neither": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 3,
+            "wins": 0
+          },
+          "new_only": {
+            "after": 55,
+            "before": 0,
+            "losses": 0,
+            "requests": 56,
+            "wins": 55
+          },
+          "old_only": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 0,
+            "wins": 0
+          }
+        },
+        "credited": true,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": 17.0,
+            "interval_pp": [
+              13.8,
+              20.4
+            ],
+            "losses": 2,
+            "ties": 411,
+            "wins": 87
+          },
+          "prismatic": {
+            "difference_pp": 65.2,
+            "interval_pp": [
+              61.0,
+              69.4
+            ],
+            "losses": 5,
+            "ties": 164,
+            "wins": 331
+          }
+        },
+        "gain": true,
+        "metrics": {
+          "drawings": {
+            "difference_pp": 33.5,
+            "interval_pp": [
+              30.8,
+              36.2
+            ],
+            "loss_upper_pp": 1.837500846973289,
+            "losses": 9,
+            "ties": 647,
+            "wins": 344,
+            "worst_cell_pp": 1.0
+          },
+          "joint": {
+            "difference_pp": 41.1,
+            "interval_pp": [
+              38.5,
+              43.8
+            ],
+            "loss_upper_pp": 1.5542414406376215,
+            "losses": 7,
+            "ties": 575,
+            "wins": 418,
+            "worst_cell_pp": 1.0
+          },
+          "photos": {
+            "difference_pp": 38.7,
+            "interval_pp": [
+              36.2,
+              41.2
+            ],
+            "loss_upper_pp": 1.408118242288198,
+            "losses": 6,
+            "ties": 601,
+            "wins": 393,
+            "worst_cell_pp": -1.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": true
+      },
+      "small/balanced": {
+        "coverage": {
+          "both": {
+            "after": 916,
+            "before": 551,
+            "losses": 10,
+            "requests": 941,
+            "wins": 375
+          },
+          "neither": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 0,
+            "wins": 0
+          },
+          "new_only": {
+            "after": 55,
+            "before": 0,
+            "losses": 0,
+            "requests": 59,
+            "wins": 55
+          },
+          "old_only": {
+            "after": 0,
+            "before": 0,
+            "losses": 0,
+            "requests": 0,
+            "wins": 0
+          }
+        },
+        "credited": true,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": 15.8,
+            "interval_pp": [
+              12.4,
+              19.2
+            ],
+            "losses": 6,
+            "ties": 409,
+            "wins": 85
+          },
+          "prismatic": {
+            "difference_pp": 68.2,
+            "interval_pp": [
+              64.0,
+              72.2
+            ],
+            "losses": 4,
+            "ties": 151,
+            "wins": 345
+          }
+        },
+        "gain": true,
+        "metrics": {
+          "drawings": {
+            "difference_pp": 34.7,
+            "interval_pp": [
+              32.0,
+              37.5
+            ],
+            "loss_upper_pp": 1.5542414406376215,
+            "losses": 7,
+            "ties": 639,
+            "wins": 354,
+            "worst_cell_pp": 2.0
+          },
+          "joint": {
+            "difference_pp": 42.0,
+            "interval_pp": [
+              39.4,
+              44.6
+            ],
+            "loss_upper_pp": 1.975612929591114,
+            "losses": 10,
+            "ties": 560,
+            "wins": 430,
+            "worst_cell_pp": -1.0
+          },
+          "photos": {
+            "difference_pp": 39.3,
+            "interval_pp": [
+              36.7,
+              41.8
+            ],
+            "loss_upper_pp": 2.2464029009007738,
+            "losses": 12,
+            "ties": 583,
+            "wins": 405,
+            "worst_cell_pp": -3.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": true
+      }
+    }
+  }
+}
