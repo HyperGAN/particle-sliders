@@ -3189,3 +3189,39 @@ on exact integer totals over matching draw counts, so equality
 qualifies. This clarifies the evaluation before any of the
 3,200 planned game attempts starts. No inputs, predictions,
 selection or game settings have changed.
+
+### Does the location change cost us the original effects?
+
+On the new location challenge the [cheap fits](results/region-plan.csv)
+favored preferring a clear grade and using the same six to set
+the amount. They also produced three wrong-location passes.
+Neither this study nor the 24-start comparison on the original
+edits has begun game training. Before either runs, add a
+separate check. It cannot change the primary decisions in
+either study.
+
+Take exactly the stopped purchases and the **same chosen 16**
+in all 320 targeted and 80 coarse comparisons. Require their
+original selection digests. Take the six using the location
+rule, preferring a grade of two with absent OFF and otherwise
+the original order by score. Use their 75th percentile of
+lengths, measured across all 16 chosen neutral inputs. Keep the
+fixed training textures, 128 updates, 0.20.1 game, seeds and
+the same tests for both original effects. Compare this one
+additional fit per request with the corresponding stopped top
+six, without pooling repeated comparisons. Freeze the new
+targets and fast predictions on both evaluation banks before
+training.
+
+To recommend using the same six for the new and original
+edits, require the primary location gain and reader controls,
+the 24-start targeted safety gates and preservation of quality
+against its original stopped top six. Require a paired 95%
+lower bound above −2 points and no cell losing more than
+five points, on the joint outcome and separately on drawings
+and the second photographic bank. Require zero wrong passes
+by the new method on both original edits. Report changes
+under coarse grades separately. Keep the same ±5 point
+interval criterion on the predicted gain at the stopped
+price. The same draws can identify a tradeoff. They do not supply
+an independent estimate of the original effect.
