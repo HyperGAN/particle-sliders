@@ -106,6 +106,37 @@ def test_gates_include_controls_wrong_tint_each_family_and_both_comparisons():
     assert report.decision(outcomes, True)["direct"]["specific"]
 
 
+def test_first_bank_forecast_never_needs_a_new_fit(monkeypatch):
+    from . import shade_measure as measure
+
+    def planned(source, split):
+        return {
+            "level": 1,
+            "rows": [
+                {
+                    "effect": e,
+                    "arm": arm,
+                    "weight": None if e == "gold" else np.eye(4, 3).tolist(),
+                    "seed": 1950000 + index,
+                }
+                for index, e in enumerate(trial.NAMES)
+                for arm in (trial.ARMS if split == trial.PAID else ("exact",))
+            ],
+        }
+
+    def forbid_fit(*args):
+        pytest.fail("forecast read new fitted parameters")
+
+    monkeypatch.setattr(trial, "locked", planned)
+    monkeypatch.setattr(trial, "fitted", forbid_fit)
+    estimates = measure.before(trial.simulate.DATA)
+    assert len(estimates) == 8 * 5
+    assert all(k == "direct" for _, _, k in estimates)
+    for arm in measure.METHODS:
+        assert (estimates["gold", arm, "direct"] is None) == (arm != "preset")
+        assert estimates["sky", arm, "direct"] is not None
+
+
 def test_reader_positions_recover_the_preference_with_missing_and_identical(
     tmp_path, monkeypatch
 ):

@@ -17,16 +17,17 @@ METHODS = (*trial.ARMS, "preset", "exact")
 FORECAST = "shade-fast.json"
 
 
-def reference(source):
-    rows = trial.design(trial.locked(source, trial.CONTROL))
-    return {case.effect: w for case, w in rows}
-
-
 def before(source):
-    return {
-        **trial.paid(source),
-        **{(e, "exact", "direct"): w for e, w in reference(source).items()},
+    """Use the locked plans and old presets before any new parameter export."""
+    maps = presets.locked(source)
+    result = {
+        (case.effect, case.target, "direct"): w
+        for split in (trial.PAID, trial.CONTROL)
+        for case, w in trial.design(trial.locked(source, split))
     }
+    for e in trial.NAMES:
+        result[e, "preset", "direct"] = maps[trial.family(e), "direct"]
+    return result
 
 
 def fast(source):
