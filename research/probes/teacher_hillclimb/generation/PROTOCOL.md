@@ -3720,3 +3720,41 @@ price, get no ballot and score zero.
    reader disagreement as well. No claim about a new training
    collection, generator, human rater or novel print style
    follows from this test.
+
+## Can the same filter be easier to teach in different units?
+
+The fixed [texture experiment](results/texture.json) lost every
+clean outline fit. The root mean squared length of the desired
+RGB change per drawing was 13.92. Demonstrating the same
+operator on textures raised it to 25.36. For the cyanotype
+it changed from 13.94 to 15.02. The median dose on the training
+textures with perfect outline teachers was 0.68, with 0.21
+unwanted change. All original comparisons using that bank
+stand, including the unfinished stream and location tests.
+This is a separate development study of the training examples.
+
+Multiply **both** the 16 feature arrays and their RGB targets
+by one positive constant before training. A shared linear map
+fits the scaled pairs if and only if it fits the originals.
+If it merely minimizes squared error it still minimizes that
+error after the change of units. This does change the numerical
+problem for the finite game. The fit exports its usual weights.
+At evaluation supply the original features at raw 1×. Never
+rescale, select or recalibrate a fitted slider.
+
+Use the RMS length of the 16 changes in the purchased map's
+demonstration on the fixed textures. Scale toward length 9,
+12, 15 or 18 with a multiplier between 0.25 and 4. Include
+keeping the original units. Use the release 0.20.1 budget
+and perfect examples of the six mathematical effects in that
+order, starting with outlines. Use seeds 1200000 and 1200001,
+paired across the five options. Choose one setting for all
+effects by the smallest worst relative RGB error on the
+384 training drawings and the 128 location collection inputs.
+For each combination of effect and bank divide total squared
+RGB error over both seeds by the corresponding squared signal,
+then take a square root. Break ties in favor of the original
+units followed by smaller lengths. These 60 development fits
+use no outcomes from unfinished comparisons and no additional
+test images. Publish their coefficients and the choice before
+any evaluation of the selected change on new requests.
