@@ -25,7 +25,7 @@ from . import recovery_readout as rr
 TAG = "normalized"
 PILOT = TAG + "-pilot.json"
 PLAN = TAG + "-plan.csv"
-FROZEN = ""
+FROZEN = "4b4174cf6d2a53ec64999047c8906157ce77e6b28686abe57e6cc79f547bd896"
 ARMS = ("clean", "paid")
 SHARD_SIZE = 48
 LENGTH = 13
