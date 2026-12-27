@@ -5574,3 +5574,68 @@ on already used data, with the reader model held fixed.
 Report what happens with three persistent readers and one
 persistent reader separately. A favorable vote calculation
 does not justify assuming independence in practice.
+
+## Can 17 grays calibrate a print whose colors are known?
+
+The original ink and paper test passed four of eight requests.
+Three fits were too weak. Chocolate had too much change in
+other directions. In development on those eight, we tried
+fitting one scalar by least squares on neutral grays and on
+grids with a range of colors. Limiting the adjustment on
+17 evenly spaced grays to ±15% gave eight joint passes
+*before display conversion*. We selected the cap with the
+answers in view. The original estimates and blind inspection
+will stay unchanged.
+
+### New colors and two ways to teach them
+
+Use 16 fixed hues at k/16 of a turn in HSV, starting at
+red, each with saturation 0.72. Use value 0.49 at even
+indices and 0.80 at odd indices. The first eight have
+warm paper #F7EFE3, the last eight white paper #FFFFFF.
+Round to the nearest RGB byte per channel. Apply the same
+ink brightness cap and the same input chart construction
+as in the eight manually chosen inks. Keep the two 64-photo
+banks. These are new requested colors and initializations
+on familiar test subjects. They need no generator renders.
+Before inspecting results, freeze both initializations and
+teaching inputs. Fit three seeds per palette, 2230000 plus
+ten times k plus 0, 1 and 2. Keep 0.20.0, 16 fields and
+the 192-update budget.
+
+- Start with the original balanced charts. For each trained
+  map, calculate its RGB changes and the specified changes
+  on 17 gray inputs from black to white inclusive. Divide
+  their dot product by the squared length of the trained
+  changes. Clip the scalar to [0.85, 1.15]. Use 1 for a
+  zero length. The primary test compares this **calibrated**
+  map with the identical fit before adjustment. Keep both.
+  Use no evaluation photographs to choose the scalar.
+- As a separate way to change the game itself, scale both
+  the training inputs and their changes by a common factor.
+  Set the largest singular value of a chart of RGB changes
+  to 9.6, the length along a balanced chroma axis in the
+  old chart. All 16 charts use the same patches. Clip this
+  factor to [0.25, 4]. Compare the uncalibrated first fit
+  with the original, and also report the calibration result
+  on this new fit. Keep the output coordinates unchanged.
+- Count a working fit when it matches the specified curve
+  on both banks, in raw RGB and on display, at the assigned
+  strength. Each bank needs at least 52/64 and 8/16 per
+  group. For an improvement require at least 25 percentage
+  points more successes across the 48 paired fits, a positive
+  95% lower bound, and at least three more palettes passing
+  on all three seeds. Report every win and loss, each
+  seed separately, and direct application of the requested
+  curve. This curve remains the simpler option whenever a
+  learned adapter is unnecessary.
+- As a diagnostic, treat the 17 raw gray changes together
+  as a single RGB image. Score its direction and strength
+  with the same 15% and ±25% tolerances. Measure its error
+  in predicting the three gains above. Require the whole
+  95% interval on the paired discrepancy strictly inside
+  ±5 percentage points to count the forecast as close.
+  This replaces evaluation only. It still needs each fit.
+  Use 10,000 paired bootstrap draws of palettes with their
+  three seeds kept together throughout. The intervals are
+  descriptive for these fixed color choices.
