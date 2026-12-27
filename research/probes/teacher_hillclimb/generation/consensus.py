@@ -36,8 +36,8 @@ def estimates(gram, cross, rules):
     return scaled(gram, cross, rules)[0]
 
 
-def scaled(gram, cross, rules, *, direction=None):
-    """Control which rows supply the median. All 16 set the scale and units."""
+def scaled(gram, cross, rules, *, direction=None, scale_on_direction=False):
+    """All 16 determine the metric. Optionally restrict the reference lengths."""
     require(
         gram.ndim == cross.ndim == 3
         and gram.shape[0] == COUNT
@@ -78,7 +78,8 @@ def scaled(gram, cross, rules, *, direction=None):
     def norm(z):
         return np.sqrt(np.maximum(0, (z * (bank @ z)).sum(axis=(1, 2))))
 
-    goals = dict(zip(QUANTILES[1:], np.quantile(norm(a), QUANTILES[1:]), strict=True))
+    reference = norm(rows if scale_on_direction else a)
+    goals = dict(zip(QUANTILES[1:], np.quantile(reference, QUANTILES[1:]), strict=True))
     scale = norm(w)
     desired = np.array(
         [goals.get(r.quantile, size) for r, size in zip(rules, scale, strict=True)]

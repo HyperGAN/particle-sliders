@@ -70,21 +70,41 @@ def direction(pairs, rank, ids, *, method="top", seed=None):
     if method == "random":
         require(seed is not None, "missing seed")
         return np.random.default_rng([seed, 930]).choice(COUNT, 6, replace=False)
-    require(method == "top", "unknown direction rule")
+    require(method in ("top", "review"), "unknown direction rule")
     scores = policy.scores(pairs.pool, rank.selector(), pairs.adjustment(rank))
     by_id = dict(zip(pairs.keys.flat, scores.flat, strict=True))
     values = np.array([by_id.get(i, -np.inf) for i in ids])
     require(np.isfinite(values).all(), "unknown teacher")
+    if method == "review":
+        grades = dict(zip(pairs.keys.flat, pairs.checks.flat, strict=True))
+        accepted = np.array([grades[i] == 1 for i in ids])
+        return np.lexsort((-values, ~accepted))[:6]
     return np.argsort(-values, kind="stable")[:6]
 
 
-def run(start, edit, *, seed, floor=None, max_renders=96, actions=None):
+def run(
+    start,
+    edit,
+    *,
+    seed,
+    floor=None,
+    max_renders=96,
+    actions=None,
+    prefer_review=False,
+    scale_on_direction=False,
+):
     """Use collect.Neutral and collect.Edit, paying even for rejected renders.
 
     The common map is learned on the 16 chosen pairs. Six supply its
-    direction, all 16 determine its length. If there are fewer than 16
-    teachers, return the partial collection and no common map.
+    direction, all 16 normally determine its length. To prefer a clear
+    edit with an absent OFF, set prefer_review. To take the strength
+    from the six as well, set scale_on_direction. If there are fewer
+    than 16 teachers, return the partial collection and no common map.
     """
+    require(
+        type(prefer_review) is bool and type(scale_on_direction) is bool,
+        "invalid direction controls",
+    )
     if floor is None:
         floor = locked()
     inputs = collect.Purchases(start, edit)
@@ -109,13 +129,14 @@ def run(start, edit, *, seed, floor=None, max_renders=96, actions=None):
     chosen = tuple(divmod(int(k), menu.ACTIONS) for k in ids)
     common, selected, limited = None, (), False
     if len(ids) == COUNT:
-        pos = direction(pairs, rank, ids)
+        pos = direction(pairs, rank, ids, method="review" if prefer_review else "top")
         selected = tuple(chosen[i] for i in pos)
         w, limit = consensus.scaled(
             gram[ids // menu.ACTIONS],
             np.stack([inputs.cross[k] for k in chosen]),
             [RULE],
             direction=pos,
+            scale_on_direction=scale_on_direction,
         )
         common, limited = w[0], bool(limit[0])
     return collect.Collection(
