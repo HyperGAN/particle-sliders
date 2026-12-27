@@ -5532,3 +5532,45 @@ Leave all generator-derived methods alone. These charts
 cannot be bit-identical to the previous chart construction
 for a change in brightness. Evaluate the result against the
 original specified change on both banks.
+
+## Are extra votes useful when the estimated location can be taught?
+
+In the [first test of extra votes](results/dispute.json)
+the fixed teaching method failed even with exact targets.
+Only six requests had any chance of working. We have since
+measured two 160-request sets on which the adaptive game
+learned the exact controls. At the original 24-start price
+and five-question limit it passed 155, then 147, with
+zero, then three, wrong-location passes.
+
+Use all 320 of those **previously scored** requests. This
+is a follow-up conditional on these examples. Keep the
+24-start rule in both. Use the paid arm of the recovery
+study and the later arm of the minimum-start study. Keep
+the same third photographic bank, raw 1× and both groups
+of the old selection. Earlier adaptive outcomes are known.
+Before measuring the alternative group, lock its targets,
+fields, units and initialization. Train at most one new
+0.20.1 game per request to get the alternative result.
+The two possible groups can use different teaching textures,
+as required by the previously chosen adaptive method.
+Use the same training seed. If no group split was possible,
+reuse the earlier decision for all paths and charge no
+questions. Keep any short collection in the denominator.
+
+Apply the existing five and nine question rules as written.
+Give each distinct answer pattern its probability under
+the [original reader assumptions](#should-we-buy-more-votes-if-the-first-three-disagree).
+Require the same decision criteria for 90% independent
+accuracy. The old exact gate is at least 38 in 40 in every
+cell and no wrong answer. Charge full review one question
+per paid eligible edit. Use the same 10,000 paired bootstrap
+draws within each of the eight cells and report whole-policy
+averages. Check the actual simulated answers as well as
+these expectations. Show the result for using each estimate
+directly and whether it predicts this *difference* to within
+the previous ±5 point interval. This tests an approximation
+on already used data, with the reader model held fixed.
+Report what happens with three persistent readers and one
+persistent reader separately. A favorable vote calculation
+does not justify assuming independence in practice.
