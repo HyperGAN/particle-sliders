@@ -5639,3 +5639,102 @@ the 192-update budget.
   Use 10,000 paired bootstrap draws of palettes with their
   three seeds kept together throughout. The intervals are
   descriptive for these fixed color choices.
+
+## Can the first four edits tell us when to stop?
+
+A policy that buys more pairs only on weak requests
+could do better than a fixed target at the same total
+price. We have the planned receipts and forecasts for
+six, eight and twelve pairs on the [pruning
+panel](results/sparse-plan.csv). Their game outcomes
+are still unknown. We saw the aggregate predictions and
+prices before posing this question. We used the earlier
+1,280 development draws, with no access to the pruning
+panel's game weights or the third photo bank, to design
+the stopping rule. This will be a further comparison on
+the same 1,000 draws. Keep the original decisions intact.
+
+We explored group size, support, agreement, subject
+match, intensity and several measures of strength. The
+strength of the best early change was more informative
+than agreement alone. On the same development draws we
+tried thresholds on the mean, maximum, upper quantile and
+mean of the largest two lengths, and combinations. We
+looked at totals and losses per cell for the two cheap
+scores. The reported development comparison reproduces
+the fixed counts and the chosen thresholds. It is an
+exploratory result.
+
+### When to spend more
+
+Use the same acquisition order, neutral and proposal
+costs, eligibility checks, grouping, targeted questions
+and sparse estimator. Stop before asking any targeted
+questions. Fit a ridge map to each eligible pair and
+measure each map's RGB change on the same set of all
+eligible subjects bought so far. Use the square root of
+the mean of the squared image lengths. These numbers
+depend on the scale and size of our images.
+
+1. At four eligible pairs stop if the **maximum** length
+   is at least 15.
+2. Otherwise at six stop if the **mean** is at least 11.
+3. Otherwise at eight stop if the **mean** is at least 10.
+4. Otherwise aim for twelve. A short purchase at any
+   stage is a failure. Never exceed the 96-render cap.
+   Never pay twice for a neutral or edit. Use at most
+   four targeted questions after deciding when to stop.
+
+On the 1,280 this stopped at four on 668, at six on 403,
+at eight on 180 and at twelve on 29. The two fast scores
+were 1,263 and 1,258, versus 1,262 and 1,256 at eight.
+It cost 19,280 renders against 28,616 and 3,375 targeted
+grades against 3,303. Keep these thresholds fixed.
+
+### Same price, different allocation
+
+Add only the missing 1,000 **four-pair** attempts.
+Train the same 16 demonstrations with 0.20.1. For each
+request, link the selected outcome to its fixed-count
+counterpart before inspecting any of the game results.
+Verify the full RGB callbacks, showing that the same
+questions, paid subjects, proposals, targets and teaching
+inputs suffice. Use each candidate's own purchases,
+including failures and all paid grades, regardless of
+which other attempts the experiment also trains.
+
+- The primary comparison is against **eight pruned**
+  with at least 25% fewer renders. Require the same
+  preservation rules as in the eight-pair test on both
+  banks and their intersection, including the exact
+  controls and zero wrong effects. Separately check
+  at least 50% savings over the previous twelve and
+  at least 8% savings over six pruned, applying the
+  same quality rules. Count every short purchase as a
+  failure. Report grade costs separately. Report direct
+  application separately too.
+- Could we get the same return without seeing the first
+  purchases? Compare with the highest mean joint success
+  attainable at that render price by mixing whole fixed
+  policies at four, six, eight and twelve, including
+  their pure strategies. Use the new sparse estimator for
+  all four. Use one common set of mixture fractions for
+  all conditions and effects. Allow even the best choice
+  made with the answers in hand. This is a retrospective
+  comparison under a mean render budget, with no credit
+  for unused price. Charge targeted grades separately.
+  Compare with six on its own as well. For the matched
+  price comparison require a positive lower bound on
+  the trained gain, the same exact controls, zero wrong
+  effects in the proposed rule and at most four grades.
+  Keep the expected grade count of the best mixture
+  visible. A gain here need not justify extra grades.
+- Use 10,000 paired resamples within the ten cells.
+  Recompute price, the best mixture and the difference
+  in every resample. Report game minus forecast errors
+  for the changes against eight, six, the previous twelve
+  and the best mixture, checking the same ±5 point
+  interval. The two inexpensive forecasts are from the
+  first photographic bank, once with the map directly
+  and once with the two earlier errors. Allow each its
+  own best mixture.
