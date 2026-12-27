@@ -3225,3 +3225,71 @@ under coarse grades separately. Keep the same ±5 point
 interval criterion on the predicted gain at the stopped
 price. The same draws can identify a tradeoff. They do not supply
 an independent estimate of the original effect.
+
+## Can a print learned on a different generator help on Anima?
+
+The archived Moonprint request supplied 16 selected pairs.
+Neither its shared palette nor the two-band color curve of
+six approved positives produced a working game fit on the
+64 archived test subjects. We have just **seven** further
+scene IDs in these pools. Use the same 64 for a retrospective
+comparison and keep the single request as the unit of transfer.
+This question cannot change an earlier decision. We have locked
+the SD-Turbo positive maps, started their game training and have
+not yet checked their new test outputs. No display on Anima
+from those maps has been measured or inspected.
+
+**Can we move the source of the teaching examples?** Use the
+[32-render procedure](#can-positive-examples-alone-teach-a-print)
+on SD-Turbo, with one suffix proposal per subject. Keep all
+four cyan collections. The primary arm is the released 0.20.0
+game on synthetic charts with this estimated color. Carry the
+maps and weights over unchanged. No neutral or target image
+from Anima enters that fit. Apply its final 4 × 3 map after
+generation to the archived 512 × 512 image. This tests a
+global color edit. It changes no Anima model weights.
+
+**Matched game.** For every collection and each of its three
+seeds, use the same fixed 16 charts and 192 updates, including
+the exact curve and the map from 32 neutral photographs.
+Add three controls, 36 new attempts in all. Teach the same
+charts with the curves of all 16 archived positives and of
+the six approved positives from the [donor plan](results/donors-plan.json).
+Also estimate the curve on the first 16 SD-Turbo suffix images
+of each collection, without grading or replacing any image.
+Use the existing two-band estimator for both sets of 16. This
+matches the number of final images. The archive required
+extra renders and earlier selection. These are different
+sources and selection histories, with different generation
+costs. Also include the 32-render map applied directly.
+
+**Measurements.** Lock the new fits before measuring any
+Anima result. Score every fit on the same 64 scenes and
+require the same 52/64 with eight per group. Missing fits
+fail. Count wrong-style passes. For each display method
+use the first game seed or the map itself, assigning each
+test scene to just one of the four collections. Give
+collection j the jth consecutive group of 16 rows in
+[the original order](results/moonprint-plan.json), so each
+group has four of each subject source. Only this visual
+check splits the scenes. Use another blind three-reader
+panel, the same review standard, identical-pixel deduplication
+within scene and an unchanged control. Score majority useful
+on 64 distinct displays per method, including shortfalls.
+Retain the per-collection breakdown.
+
+**Decision.** For a positive read on transferring the trained
+print, require the exact chart game to work on at least
+11 of 12 fits, the proposal on at least nine including two
+in each collection, and no wrong-style passes by either.
+Retain the four-dose reference check. Both exact and proposed
+must also pass the visual 52/64 and eight per group screen.
+Allow at most eight useful identity displays. Require the
+proposed game to beat each of the two archived and the
+neutral game controls by at least three working fits and
+at least seven net useful displays. Report the direct map
+and the comparison with 16 examples separately. The numerical
+reference came from other SD-Turbo positives and uses the
+same kind of curve. It favors this approach. Repeated votes
+from the same family of AI readers cannot establish human
+preference, or transfer to a second Anima concept.
