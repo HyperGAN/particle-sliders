@@ -26,7 +26,7 @@ from . import (
 
 TAG = "staged"
 PLAN = TAG + "-plan.csv"
-FROZEN = ""
+FROZEN = "4aa85a3d7775530592c9a66fe0ffb32717bd2a32b8eef44b2238c56ec176cde2"
 COLUMNS = [*sparse_game.COLUMNS, "winner", "strengths", "chosen_sha256"]
 SIZE = few_game.N // 2
 
