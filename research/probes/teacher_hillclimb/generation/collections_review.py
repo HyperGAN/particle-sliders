@@ -153,7 +153,15 @@ if __name__ == "__main__":
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     if a.stage == "evaluate":
-        evaluate(a.out, a.source, a.parts)
+        summary = evaluate(a.out, a.source, a.parts)
+        print("Tint       Rule         Fast  Direct  Game")
+        for e, tint in summary["styles"].items():
+            for m, numbers in tint["methods"].items():
+                print(
+                    f"{e:10} {m:11} {numbers['fast']:5} {numbers['direct']['both']:7}"
+                    f" {numbers['stock']['both']:5}"
+                )
+        print("Game decisions", summary["decision"]["stock"])
     elif a.cache and a.fold and a.shard is not None:
         folder = a.out / a.fold
         folder.mkdir(exist_ok=True)

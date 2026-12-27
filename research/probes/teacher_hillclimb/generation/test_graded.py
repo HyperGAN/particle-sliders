@@ -79,3 +79,71 @@ def test_question_budget_and_screen_limits():
     assert grade_search.select(choices, 32, 309.5)["advance"]
     assert not grade_search.select(choices, 32, 310)["advance"]
     assert len(graded.GRID) == 48
+
+
+def test_preservation_requires_both_strengths_and_saving_requires_four_or_fewer():
+    from . import grade_readout as reader
+
+    prices = {
+        a: {"grades": n, "max_grades": high, "wrong": 0}
+        for a, n, high in (
+            ("paid", 400, 20),
+            ("paid95", 400, 20),
+            ("few", 100, 4),
+            ("none", 0, 0),
+            ("coarse", 0, 0),
+        )
+    }
+    tests = {f"{a}/{b}": {"preserved": True, "gain": True} for a, b in reader.TESTS}
+    assert reader.decision(prices, tests, True)["few"]["saves_grades"]
+    tests["few/paid95"]["preserved"] = False
+    assert not reader.decision(prices, tests, True)["few"]["saves_grades"]
+    tests["few/paid95"]["preserved"] = True
+    prices["few"]["max_grades"] = 5
+    assert not reader.decision(prices, tests, True)["few"]["saves_grades"]
+    prices["few"].update(max_grades=4, grades=101)
+    assert not reader.decision(prices, tests, True)["few"]["saves_grades"]
+    prices["few"].update(grades=100, wrong=1)
+    outcome = reader.decision(prices, tests, True)
+    assert not outcome["few"]["saves_grades"] and not outcome["questions_help"]
+    assert outcome["none"]["saves_grades"]
+    assert not reader.decision(prices, tests, False)["none"]["saves_grades"]
+
+
+def test_freezing_winners_requires_unchanged_ablation_and_gradeless_baseline():
+    from . import grade_game as g
+
+    policies = g.rules(simulate.DATA)
+    assert policies["coarse"] is None
+    assert policies["few"].each == 2 and policies["none"] == replace(
+        policies["few"], each=0
+    )
+    ledger = g.comparators(simulate.DATA)
+    assert len(ledger) == 320
+    assert sum(int(r["targeted_pairs"]) for r in ledger.values()) == 5874
+    assert sum(int(r["renders"]) for r in ledger.values()) == 15997
+    assert sum(int(r["teachers"]) < 16 for r in ledger.values()) == 1
+
+
+def test_live_interface_only_questions_eligible_pairs_and_keeps_shortage():
+    from . import collect
+
+    rules = grade_search.locked()
+    x = np.eye(4)
+    off = lambda i: collect.Neutral(i % 4, 0, -1, x)
+
+    def on(i, k):
+        return collect.Edit(0.8, -1, 1, 1, np.roll(x[:, :3], i % 2, axis=0))
+
+    def ask(i, k):
+        return int(i % 2 == 0) * 2
+
+    complete = graded.run(off, on, ask, rule=rules["few"], seed=513)
+    assert len(complete.answers) == 4
+    assert all(pair in complete.collection.chosen for pair, v in complete.answers)
+    assert complete.collection.renders == 48
+    assert len(complete.collection.direction) == 6
+    assert all(i % 2 == 0 for i, _ in complete.collection.direction)
+    short = graded.run(off, lambda *_: None, None, rule=rules["few"], seed=513)
+    assert short.collection.renders == 96 and short.collection.common is None
+    assert not short.answers

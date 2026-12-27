@@ -146,4 +146,13 @@ if __name__ == "__main__":
     p.add_argument("--parts", type=Path)
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
-    evaluate(a.out, a.source, a.parts)
+    results = evaluate(a.out, a.source, a.parts)
+    print("Method         Renders  Grades  Direct  Game  Wrong")
+    for name in ARMS:
+        values = results["game"]["counts"][name]
+        applied = results["direct"]["counts"][name]["joint"]
+        print(
+            f"{name:14} {values['renders']:7} {values['grades']:7} {applied:7}"
+            f" {values['joint']:5} {values['wrong']:6}"
+        )
+    print("Game decisions", results["game"]["decision"])
