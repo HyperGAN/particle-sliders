@@ -4092,3 +4092,48 @@ on each of the six effects gave byte-identical exported weights
 on both machines. Recheck a fit per arm and effect on the
 original host. Keep CPU measurements for this batch separate
 from estimates of speedup on the first machine.
+
+## Can a stronger full-price plan change the decision?
+
+The [two calibration errors](results/recovery-plan.csv)
+predicted that a stopped collection would beat two attempts on
+every subject, 290 versus 257.5 of 320. The estimate supplied
+to the game predicted the reverse, 309 versus 320. The
+[training-coordinate forecast](results/length-forecast.csv)
+also favored the cheaper plan. Full price gives more strong
+examples to choose from. A target at the upper quartile of
+their lengths could already be too strong by the time the
+game learns it. The new recovery fits are in progress. We
+have read no outcomes from them.
+
+### Cheap search for a common target strength
+
+Revisit the 320 earlier development requests beginning at
+830000 with a floor of 24 starts and with both proposals on
+all 32 subjects. Keep the targeted rank and use the top six
+for direction at both prices. Apply one factor to the estimated
+map **before** selecting the demonstration and buying training.
+We are changing the strength we ask the teacher to show. This
+is different from changing units on both sides of a training
+pair. The exported weights and user setting stay untouched.
+
+Try 80% through 110% in steps of 2.5 points. Predict joint
+success on the original drawings and first photographic
+bank using both the supplied estimate and the two errors from
+the exact demonstrations. The latter predicts how the training
+game may disturb the edit. As in the frozen forecast, add
+the same errors for the effect regardless of which textures
+show the new estimate. Use a single factor for both prices
+and both edits. Maximize the worse predicted game rate at
+the two prices, breaking ties by higher mean predicted game
+rate, then by the worse direct rate and then by distance
+from 100%, with smaller factors first on an exact tie.
+
+Only justify a further paired comparison if **at least one
+price gains five points** on predicted game success without
+a loss of more than five points in any condition at either
+price. Also require the direct predictions to lose at most
+five points overall at each price. Keep the original forecasts,
+their evaluation and the complete record of this search.
+Use fresh requests for any test of the chosen teaching change.
+Do not use new game results to choose the factor.
