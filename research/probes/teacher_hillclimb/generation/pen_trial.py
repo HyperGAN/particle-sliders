@@ -18,7 +18,7 @@ FROZEN = {
     TEST: "2adc0189fe0c2ee6b739171c15a46e09d55674f6406d182dcc399cb9e0901820",
 }
 WEIGHTS = "pen-weights.json"
-WEIGHT_HASH = ""
+WEIGHT_HASH = "27dfdc9ff9b5fd254c3a3a620432d015ce8e22218f80fa340b65f388ccb92f40"
 
 
 def policies(stage, source):
