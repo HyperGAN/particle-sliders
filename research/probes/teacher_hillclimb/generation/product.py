@@ -32,8 +32,8 @@ from . import (
 TAG = "product"
 PLAN = TAG + "-plan.csv"
 STRESS = TAG + "-stress.csv"
-FROZEN = ""
-SECOND = ""
+FROZEN = "741eeef21564567c263d2246b6e211f42b78a6615f6cb4e89ea2e15501e27300"
+SECOND = "f537cf74bae5dc4c5cda88cb1a59d2f32fee83c4b95bb62bed77b2d05aaf1b07"
 ARMS = ("eight", "ungraded")
 PREFIX = "fixed_"
 SIZE = len(ARMS) * few_game.N // 2
