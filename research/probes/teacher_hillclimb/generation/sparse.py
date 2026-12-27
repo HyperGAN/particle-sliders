@@ -26,6 +26,11 @@ def prune(gram, w, threshold=0.5):
     )
     norms = np.linalg.norm(w, axis=1)
     keep = norms >= threshold * norms.max()
+    return restore(gram, w, keep)
+
+
+def restore(gram, w, keep):
+    """Match the original response length after a choice of feature rows."""
     if keep.all():
         return w.copy()
     reduced = np.where(keep[:, None], w, 0)
