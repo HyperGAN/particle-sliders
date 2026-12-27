@@ -134,6 +134,9 @@ def flags(source):
     union = set().union(*groups.values())
     labels = votes.readings(source / "subjects-votes.csv", union)
     result = {e: {m: np.zeros((64, 4), bool) for m in METHODS} for e in DESIGN.styles}
+    representatives = {
+        e: {m: np.full(64, -1, int) for m in METHODS} for e in DESIGN.styles
+    }
     for (b, e, a, t), keys in groups.items():
         case = decoder.Case(b, e, a, t, ())
         require(
@@ -142,23 +145,45 @@ def flags(source):
         )
         for key in keys:
             j = key[0] - render.FOLDS[NAME].start
+            representatives[e][method(case)][j] = key[2]
             v = result[e][method(case)][j]
             v[:3] = [labels[key][r]["useful"] for r in votes.READERS]
             v[3] = v[:3].sum() >= 2
-    return result, len(union)
+    return result, representatives, len(union)
 
 
-def verdict(panel):
-    def result(t):
-        return {**print_agreement.counts(t), **color.summary(t[:, 3])}
+def verdict(panel, representatives):
+    def result(m, t):
+        present = representatives[m] >= 0
+        require(not t[~present].any(), "credited missing displays")
+        return {
+            **print_agreement.counts(t[present]),
+            **color.summary(t[:, 3]),
+            "missing": int((~present).sum()),
+            "judged": int(present.sum()),
+        }
 
-    counts = {m: result(v) for m, v in panel.items()}
+    counts = {m: result(m, v) for m, v in panel.items()}
     controls = counts[EXACT]["working"] and counts[OFF]["passing"] <= 4
     contrasts = {
         m: print_agreement.compare(panel[SHORT], v)
         for m, v in panel.items()
         if m != SHORT
     }
+    for m, comparison in contrasts.items():
+        a, b = representatives[SHORT], representatives[m]
+        both = (a >= 0) & (b >= 0)
+        separate = both & (a != b)
+        comparison.update(
+            {
+                "missing_either": int((~both).sum()),
+                "shared_ballot": int((both & (a == b)).sum()),
+                "separately_judged": int(separate.sum()),
+                "separate_disagreements": (panel[SHORT][separate] != panel[m][separate])
+                .sum(0)
+                .tolist(),
+            }
+        )
     lost = contrasts[FULL]["second_only"][3]
     misses = contrasts[CHART]["first_only"][3] + contrasts[CHART]["second_only"][3]
     return {
@@ -180,8 +205,8 @@ def verdict(panel):
 
 
 def audit(out, source):
-    panel, n = flags(source)
-    result = {e: verdict(v) for e, v in panel.items()}
+    panel, representatives, n = flags(source)
+    result = {e: verdict(v, representatives[e]) for e, v in panel.items()}
     summary = {
         "pairs": n,
         "styles": result,

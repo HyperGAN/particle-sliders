@@ -32,22 +32,45 @@ def panel():
     return data
 
 
+def ids():
+    return {m: np.full(64, i, int) for i, m in enumerate(s.METHODS)}
+
+
+def test_a_missing_block_counts_against_success_but_has_no_votes():
+    flags = panel()
+    refs = ids()
+    flags[s.PAIRED][:16] = False
+    refs[s.PAIRED][:16] = -1
+    refs[s.PAIRED][16:20] = refs[s.SHORT][16:20]
+    results = s.verdict(flags, refs)
+    row = results["counts"][s.PAIRED]
+    assert row["missing"] == 16 and row["judged"] == sum(row["vote_counts"]) == 48
+    assert row["passing"] == 35
+    compare = results["short_against"][s.PAIRED]
+    assert compare["separately_judged"] == 44 and compare["shared_ballot"] == 4
+    assert compare["missing_either"] == 16 and compare["first_only"][-1] == 17
+    assert compare["separate_disagreements"][-1] == 1
+    flags[s.PAIRED][0] = True
+    with pytest.raises(ValueError, match="missing displays"):
+        s.verdict(flags, refs)
+
+
 def test_visual_price_and_forecast_require_different_controls():
     flags = panel()
-    base = s.verdict(flags)
+    base = s.verdict(flags, ids())
     assert base["price_qualified"] and base["screen_qualified"]
     assert base["loss_upper95"] < 0.05
     flags[s.CHART][60] = True
-    r = s.verdict(flags)
+    r = s.verdict(flags, ids())
     assert r["price_qualified"] and not r["screen_qualified"]
     assert r["disagreements"] == 1 and r["disagreement_upper95"] > 0.05
     flags[s.FULL][51] = False
     flags[s.FULL][54] = True
-    assert not s.verdict(flags)["price_qualified"]
-    assert s.verdict(flags)["lost"] == 1
+    assert not s.verdict(flags, ids())["price_qualified"]
+    assert s.verdict(flags, ids())["lost"] == 1
     flags = panel()
     flags[s.OFF][:5] = True
-    spoiled = s.verdict(flags)
+    spoiled = s.verdict(flags, ids())
     assert not spoiled["price_qualified"] and not spoiled["screen_qualified"]
 
 
@@ -55,7 +78,7 @@ def test_every_group_needs_at_least_eight_useful_images():
     flags = panel()
     flags[s.EXACT][:] = True
     flags[s.EXACT][:36:4] = False
-    result = s.verdict(flags)
+    result = s.verdict(flags, ids())
     assert result["counts"][s.EXACT]["passing"] == 55
     assert not result["controls"] and not result["price_qualified"]
 
@@ -63,4 +86,4 @@ def test_every_group_needs_at_least_eight_useful_images():
 def test_equal_success_to_a_neutral_estimate_does_not_qualify():
     flags = panel()
     flags[s.NEUTRAL][:52] = True
-    assert not s.verdict(flags)["price_qualified"]
+    assert not s.verdict(flags, ids())["price_qualified"]
