@@ -6210,3 +6210,90 @@ so a difference could reflect the readers as well as the
 weights. The later name matching and swatch tests are
 separate diagnostics on the original 192-step fits. Do
 not select the better-looking result across budgets.
+
+## Can a reader identify one print without a second one beside it?
+
+In the [paired name test](results/shade-names.json) all
+64 pairs of generated images had the right majority.
+The broad automatic grade excluded too many cool examples
+to support the original numerical test. The specific
+192-update fits won only 14 of 72 available comparisons
+against their broad presets by eye. Relative comparisons
+can reveal a distinction without showing either alternative
+conveys the name on its own.
+
+Here is a harder diagnostic and one attempt to improve
+the teachers. Use **one** image at a time, without its
+neutral or another shade. Supply four labels from the
+same family in random order. Three blind AI readers
+independently choose the closest color treatment or
+abstain. Keep the eight existing requests. Use subjects
+25 through 32 of the third evaluation bank for each
+filter, eight pictures per name. These photos have not
+been assigned in the earlier shade comparisons. Some
+are shared with other studies. The readers may have seen
+other subjects or prints from this research. Reuse the
+same displayed image with the same set of labels only
+once per reader, even if several methods or requests map
+to it. Show no other information. Shuffle all cards
+and each list of four choices separately per reader.
+
+- Score the broad **preset**. All four names in a family
+  give the same print on one subject, so at most one can
+  be correct. This is a control on the scoring pipeline.
+- Reuse the **specific** 192-update game and the **all**
+  game at 16 positive attempts per request. The latter
+  ignores the broad grade. Include its direct estimate.
+- Use only the **first four** of the same 16 positives
+  with no grade. Apply the same channel-wise middle-half
+  mean on each brightness band. Require at least three
+  observations per band. Keep all 16 charts, the earlier
+  seeds and 192 updates. Include this direct estimate too.
+  No generator or voter may choose which four to use.
+- Compare to the saved **ink and paper** maps and their
+  trained versions. These require someone to supply two
+  colors and cost zero extra renders.
+- As a separate check, use the **last eight** generator
+  reference images for each shade. These were in the
+  two-choice test. No grade. Their subjects differ from
+  the eight used for testing the maps.
+
+The four positives are the only new training input.
+Keep the same 0.20.0 game throughout. Freeze exports
+and a complete index of the 576 image requests before
+rating. An image passes if at least two readers assign
+the correct name. Keep all 64 attempts per method in
+the denominator. Count missing, unreadable, uncertain
+or split outcomes as misses. Report missing displays
+separately, as well as results restricted to jointly
+available outputs. Random guessing among the four names
+is 25% per reader. That is different from the probability
+that at least two readers guess correctly.
+
+To count a useful increase from dropping the grade, require
+at least 52/64 successes for All after training, at least
+four per name, and at least eight more correct assignments
+than Specific, including at least two more in each family.
+Require a positive lower 95% paired bootstrap bound over
+names. Report the analogous result for four positives.
+Credit a 75% price reduction from 16 to four only if both
+meet the 52 and four-per-name thresholds, the four-positive
+version loses no more than two net results, and no name loses
+more than two. This is a finite screening rule on eight
+names. Give the interval without inferring equivalence.
+
+For the paired changes, show intervals under two resampling
+schemes, over names or over subjects, using 10,000 draws of
+eight with replacement in each case. Keep the full result
+matrix to expose repeated measurements. Ask whether the
+direct output forecasts the gain of four versus 16. Credit
+an accurate screen here only if the predicted change is
+within one result and the majority pass status agrees on
+at least 60/64 images for each method. Report both counts
+even when no method qualifies.
+
+This is recognition among four alternatives by the readers
+available here. A filter can score well and alter a subject,
+look unnatural or miss its numerical target. Retain the
+original numerical and preference outcomes, including
+the failed cool reference checks.
