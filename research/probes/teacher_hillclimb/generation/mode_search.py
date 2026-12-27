@@ -22,6 +22,15 @@ from . import (
 N = 32
 
 
+def answer(value):
+    require(
+        isinstance(value, (int, float, np.integer, np.floating, np.bool_))
+        and value in (0, 1),
+        "need a binary location verdict",
+    )
+    return bool(value)
+
+
 def ask(t, mask, answers, *, protect_minority=False):
     i, k = np.nonzero(mask & t.menu.valid[: len(mask)])
     paid = dict(zip(zip(i, k, strict=True), t.gram[i] @ t.coef[i, k], strict=True))
@@ -32,13 +41,17 @@ def ask(t, mask, answers, *, protect_minority=False):
         mask,
         t.gram,
         paid,
-        lambda j, a: bool(answers[j, a]),
+        lambda j, a: answer(answers[j, a]),
         protect_minority=protect_minority,
     )
 
 
 def full(t, mask):
     # Same full review rule as the preceding seven-arm comparison.
+    paid = t.menu.valid[: len(mask)] & mask
+    require(
+        np.isin(t.menu.review[: len(mask)][paid], [0, 1]).all(), "need binary grades"
+    )
     scoring, rank = study.locked()[1], agreement.ranks()[1]
     return next(v for v in region.choices(t, mask, scoring, rank) if v[0] == "six")
 

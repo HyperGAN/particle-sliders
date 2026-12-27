@@ -146,7 +146,7 @@ def decision(result, prices):
     }
 
 
-def accuracy(actual, forecasts):
+def accuracy(actual, forecasts, *, clean):
     stats = {}
     for a, b in CHECKS:
         target, guess = delta(actual, a, b), delta(forecasts, a, b)
@@ -162,8 +162,9 @@ def accuracy(actual, forecasts):
         }
     return {
         "pairs": stats,
-        "passes": all(stats[f"{a}_vs_{b}"]["passes"] for a, b in CHECKS[:2]),
-        "secondary_passes": all(stats[f"{a}_vs_{b}"]["passes"] for a, b in CHECKS[2:]),
+        "passes": clean and all(stats[f"{a}_vs_{b}"]["passes"] for a, b in CHECKS[:2]),
+        "secondary_passes": clean
+        and all(stats[f"{a}_vs_{b}"]["passes"] for a, b in CHECKS[2:]),
     }
 
 
@@ -230,7 +231,9 @@ def evaluate(out, source, parts=None):
     data = {name: summary(p) for name, p in panels.items()}
     data["costs"] = costs(ledger)
     data["decision"] = decision(data["stock"], data["costs"])
-    data["accuracy"] = accuracy(panels["stock"], panels["predicted"])
+    data["accuracy"] = accuracy(
+        panels["stock"], panels["predicted"], clean=data["decision"]["clean"]
+    )
     data["correlated"] = correlated(source)
     if out is not None:
         if parts is not None:

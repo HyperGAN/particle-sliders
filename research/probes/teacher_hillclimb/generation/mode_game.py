@@ -58,7 +58,7 @@ def tasks(shard=None):
 def choices(t, mask, rule):
     _, ids, direction, w, limited = mode_search.full(t, mask)
     eligible = np.flatnonzero(t.menu.valid[: len(mask)] & mask)
-    answers = tuple((j, bool(t.menu.review.flat[j])) for j in eligible)
+    answers = tuple((j, mode_search.answer(t.menu.review.flat[j])) for j in eligible)
     yield "full", ids, direction, w, limited, answers
     for protect in (False, True):
         group = mode_search.ask(t, mask, t.menu.review, protect_minority=protect)

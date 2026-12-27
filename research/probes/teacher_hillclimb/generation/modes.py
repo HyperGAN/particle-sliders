@@ -112,7 +112,9 @@ def survey(table, paid, gram, products, review, *, protect_minority=False):
     """Select with coarse intensities. Only the requested binary checks are exposed."""
     n = len(paid)
     view = breadth.prefix(table, n)
-    view = replace(view, review=np.digitize(view.on, [0.23, 0.75]) / 2)
+    grades = np.zeros(paid.shape)
+    grades[paid] = np.digitize(view.on[paid], [0.23, 0.75]) / 2
+    view = replace(view, review=grades)
     keys = list(zip(*np.nonzero(view.valid & paid), strict=True))
     require(set(products) == set(keys), "need exactly the paid eligible pairs")
     require(type(protect_minority) is bool, "expected a binary ranking switch")
@@ -177,7 +179,13 @@ class Reviewed:
 
 
 def run(start, edit, review, *, seed, actions=None, protect_minority=False):
-    """For two alternative locations. Review returns True iff this location is right."""
+    """For two alternative locations. Review returns True iff this location is right.
+
+    Use grade=-1 on both Neutral and Edit. No human label is needed at
+    render time. Only the review callback buys a location judgment.
+    """
+    require(type(protect_minority) is bool, "expected a binary ranking switch")
+    require(all(map(callable, (start, edit, review))), "need three callbacks")
     rule = locked()
     inputs = collect.Purchases(start, edit)
     paid = stream.buy(

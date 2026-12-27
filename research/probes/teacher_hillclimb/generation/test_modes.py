@@ -80,6 +80,19 @@ def test_failed_starts_and_edits_pay_per_attempt_without_buying_answers():
     )
 
 
+def test_invalid_callbacks_or_switch_stop_before_first_purchase():
+    def reject(*args):
+        raise AssertionError("premature purchase")
+
+    for missing in range(3):
+        callbacks = [reject] * 3
+        callbacks[missing] = None
+        with pytest.raises(ValueError, match="three callbacks"):
+            modes.run(*callbacks, seed=1)
+    with pytest.raises(ValueError, match="binary ranking"):
+        modes.run(reject, reject, reject, seed=1, protect_minority=1)
+
+
 @pytest.mark.parametrize("protect, every", [(True, 3), (False, 3), (False, 2)])
 def test_binary_collector_never_reveals_unasked_grades(protect, every):
     answers = []
@@ -140,7 +153,8 @@ def test_paid_choice_does_not_consult_menu_labels_or_future_proposals():
     )
     changed = t.menu.review.copy()
     revealed = [observed.ids[j] for j, _ in observed.answers]
-    changed.flat[:] = 1 - changed.flat[:]
+    changed.flat[:] = np.nan
+    assert revealed
     changed.flat[revealed] = t.menu.review.flat[revealed]
     trial = mode_search.ask(new, m, changed)
     np.testing.assert_array_equal(trial.ids, observed.ids)
@@ -148,6 +162,13 @@ def test_paid_choice_does_not_consult_menu_labels_or_future_proposals():
     np.testing.assert_allclose(
         trial.estimate(modes.locked())[1], observed.estimate(modes.locked())[1]
     )
+    for invalid in (np.nan, -1, 2, 0.5):
+        changed.flat[revealed[0]] = invalid
+        with pytest.raises(ValueError, match="binary"):
+            mode_search.ask(new, m, changed)
+        corrupted = replace(t, menu=replace(t.menu, review=changed))
+        with pytest.raises(ValueError, match="binary"):
+            next(mode_game.choices(corrupted, m, modes.locked()))
 
 
 def test_dev_scoring_limits_and_boundary():
@@ -208,3 +229,6 @@ def test_not_enough_to_save_inspections_if_wrong_region_increases():
     ]
     panel["clean"][2, :3, 2] = 0
     assert not mode_readout.decision(mode_readout.summary(panel), prices)["clean"]
+    perfect = mode_readout.accuracy(panel, panel, clean=False)
+    assert all(row["passes"] for row in perfect["pairs"].values())
+    assert not perfect["passes"] and not perfect["secondary_passes"]
