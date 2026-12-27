@@ -3176,3 +3176,16 @@ paired resamples within the eight cells. As in the earlier
 tests, images and many inputs are shared between trials.
 The four effects and two frequencies of correct proposals are
 designed challenges. Actual prevalence is unknown.
+
+### Clarification before training the 24-start test
+
+A preflight review found a scope ambiguity in the older decision
+check. Coarse grades are specified as descriptive above. Count
+wrong-effect passes separately for the targeted and coarse arms.
+A wrong-effect pass in **any** targeted arm on either bank rules
+out both primary claims. Also report whether including all coarse
+arms would change this decision. Compare the 10% price margin
+on exact integer totals over matching draw counts, so equality
+qualifies. This clarifies the evaluation before any of the
+3,200 planned game attempts starts. No inputs, predictions,
+selection or game settings have changed.

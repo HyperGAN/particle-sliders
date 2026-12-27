@@ -91,10 +91,13 @@ def compare(table, cost, left, right):
         change = texture_game.contrast(b[bank], a[bank])
         change["loss_upper_pp"] = loss_bound(change["losses"], a[bank].size)
         result[bank] = change
-    saved = 1 - cost[left]["mean"] / cost[right]["mean"]
-    result["saved_pct"] = 100 * saved
+    require(cost[left]["n"] == cost[right]["n"], "unmatched prices")
+    paid, reference = cost[left]["total"], cost[right]["total"]
+    result["saved_pct"] = 100 * (reference - paid) / reference
     retained = all(result[s]["preserved"] for s in BANKS)
-    result["cheaper"] = retained and result["joint"]["preserved"] and saved >= 0.1
+    result["cheaper"] = (
+        retained and result["joint"]["preserved"] and 10 * paid <= 9 * reference
+    )
     result["better"] = retained and result["joint"]["gain"]
     return result
 
@@ -102,7 +105,8 @@ def compare(table, cost, left, right):
 def report(table, cost):
     stages = {}
     passed = all(table["clean"][s].sum(1).min() >= 31 for s in BANKS)
-    wrong = sum(v["wrong"] for v in table.values())
+    wrong = sum(table[name]["wrong"] for name in sg.TARGETED)
+    coarse_wrong = sum(table[name]["wrong"] for name in sg.COARSE)
     controls = bool(passed and wrong == 0)
     passed = controls
     earlier = {}
@@ -124,6 +128,8 @@ def report(table, cost):
         },
         "clean_minimum": {b: int(table["clean"][b].sum(1).min()) for b in BANKS},
         "wrong": wrong,
+        "coarse_wrong": coarse_wrong,
+        "qualified_including_coarse": controls and not coarse_wrong,
         "qualified": controls,
         "price_tests": earlier,
         "ordered_passes": stages,

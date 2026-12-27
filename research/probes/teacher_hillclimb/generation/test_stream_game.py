@@ -93,7 +93,8 @@ def outcome_table():
             "strict": values.copy(),
             "wrong": 0,
         }
-        cost[name] = {"mean": 50 if "stopped" in name or name == "random" else 74}
+        price = 50 if "stopped" in name or name == "random" else 74
+        cost[name] = {"total": price * n * 10, "n": n * 10}
     return table, cost
 
 
@@ -120,7 +121,7 @@ def test_price_gate_and_ranking_require_each_control(monkeypatch):
     table, cost = outcome_table()
     report = r.report(table, cost)
     assert report["ranking_passes"] and all(report["ordered_passes"].values())
-    cost["ten"]["mean"] = 52
+    cost["ten"]["total"] = 52 * cost["ten"]["n"]
     table["random"]["joint"][:] = 1
     report = r.report(table, cost)
     assert list(report["ordered_passes"].values()) == [True, False, False, False]
@@ -136,6 +137,16 @@ def test_price_gate_and_ranking_require_each_control(monkeypatch):
     table, cost = outcome_table()
     table["ten_all"]["wrong"] = 1
     assert not r.report(table, cost)["qualified"]
+    table, cost = outcome_table()
+    table["coarse_ten_all"]["wrong"] = 1
+    report = r.report(table, cost)
+    assert report["qualified"] and not report["qualified_including_coarse"]
+    assert report["coarse_wrong"] == 1 and report["wrong"] == 0
+    cost["stopped"]["total"] = 54 * cost["stopped"]["n"]
+    cost["ten_all"]["total"] = 60 * cost["ten_all"]["n"]
+    assert r.compare(table, cost, "stopped", "ten_all")["cheaper"]
+    cost["stopped"]["total"] += 1
+    assert not r.compare(table, cost, "stopped", "ten_all")["cheaper"]
 
 
 def test_tampered_predictions_rejected_before_training(tmp_path):
