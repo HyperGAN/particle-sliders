@@ -12,6 +12,7 @@ from ..policy import COUNT
 from ..summarize import paired
 from . import geometry, simulate, stock
 from . import recovery as r
+from .stream_readout import loss_bound
 
 FILE = "recovery-photos.json"
 FOLD = "subjects"
@@ -38,6 +39,8 @@ def contrast(a, b, name):
         worst = float((by_cell.max() if k == "wrong" else by_cell.min()) * 100)
         entry = paired(x)
         columns[k] = {**entry, "worst_cell_pp": round(worst, 4)}
+        if k != "wrong":
+            columns[k]["loss_upper_pp"] = loss_bound(entry["losses"], x.size)
     banks = [columns[k] for k in METRICS[:3]]
     stable = all(z["worst_cell_pp"] >= -5 for z in banks)
     joint = columns["joint"]
@@ -94,6 +97,7 @@ def summarize(name, data, ledger):
         )
         counts[arm] = {
             **dict(zip(METRICS, map(int, a.sum((0, 1))), strict=True)),
+            "wrong_upper_pp": loss_bound(int(a[:, :, 3].sum()), n * len(cells)),
             **prices(ledger[arm]),
             "by_cell": {
                 "/".join(key): list(map(int, row.sum(0)))

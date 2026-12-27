@@ -50,6 +50,8 @@ def test_failed_control_or_loss_on_one_bank_rules_out_joint_gain():
         data[arm][:, :4, :3] = 0
     z = rr.summarize(name, data, ledger)
     assert z["gained"] and z["direction"] and z["saving"] and not z["old_clean"]
+    assert 0.9 < z["paid_vs"]["fixed_paid"]["metrics"]["joint"]["loss_upper_pp"] < 1
+    assert 0.9 < z["counts"]["paid"]["wrong_upper_pp"] < 1
     # A joint gain of two cannot outweigh a loss of two on drawings.
     data["fixed_paid"][:, :4, 0] = 1
     data["paid"][:, :2, :3] = [0, 1, 0]
@@ -71,6 +73,8 @@ def test_location_budget_counts_individual_checks_and_wrong_effect():
     data["paid"][0, :2, 3] = 1
     no = rr.summarize(name, data, ledger)
     assert not no["saving"] and not no["gained"]
+    assert no["counts"]["paid"]["wrong_upper_pp"] > 100 * 2 / 160
+    assert 1.85 < no["counts"]["clean"]["wrong_upper_pp"] < 1.87
     assert no["paid_vs"]["fixed_paid"]["metrics"]["wrong"]["worst_cell_pp"] == 10
 
 

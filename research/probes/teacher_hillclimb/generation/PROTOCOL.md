@@ -3940,3 +3940,16 @@ more exact training seeds (1200002–1200005) on the same six
 operators before starting the new test. Report these 24 fits
 separately. Reuse only the first two calibration errors in
 the [forecast](#does-a-small-demonstration-predict-the-repair).
+
+### What could zero observed losses hide?
+
+As in the [earlier comparisons](stream_readout.py), add a
+separate one-sided 95% upper bound on the frequency of a loss
+against each alternative. Compute it on joint success and each
+bank, counting only losses. Use the same bound on the frequency
+of predicting the wrong effect on either bank. The calculation
+uses independent requests at fixed proportions over conditions.
+These bounds supplement the paired differences. They do not
+replace the tests above. In particular the 1% criterion for
+incorrect location uses the observed proportion. Even observing
+none on 160 requests would allow a rate above 1%.
