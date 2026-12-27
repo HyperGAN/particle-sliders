@@ -29,7 +29,7 @@ from . import region_game as rg
 
 TAG = "dispute"
 PLAN = TAG + "-plan.csv"
-FROZEN = None
+FROZEN = "bbb1c1bbcd6023decfc87b94e73de046e1941edab3ec6f5e58ff76b32cd6c142"
 COLUMNS = [
     *stock.HEAD,
     "first_selection",
