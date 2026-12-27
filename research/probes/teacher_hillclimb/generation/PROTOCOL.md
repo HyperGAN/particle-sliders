@@ -3662,3 +3662,61 @@ the same inputs, without a claim on new requests.
   and is at most 1%, and the expected total checks are at most
   one third of full review. Report both solvers. Treat the other
   accuracies and persistent errors as descriptive.
+
+## Do the inexpensive prints look useful on new subjects?
+
+The visual check on unpaired positives gave 28/32 in both tints
+at both prices, but those slots are four repetitions of eight
+subjects. All four failures belong to one subject. This is too
+little variation to tell how often the shortcut works on a new
+image. Keep those results and the missed numerical gates. Before
+rendering any further images, specify a test that varies the
+subjects and **does not change the fits**.
+
+Generate 64 new neutral SD-Turbo images, 512 × 512, with
+[64 new descriptions](print-subjects.txt), IDs 600–663 and seeds
+890000–890063. Cycle through objects, animals, landscape and
+the built environment. Use the same model and settings. No
+replacements for bad outputs. Do not use new positive images,
+update the learner, or tune the color. Keep the four sets of
+example positives fixed. The earlier balanced chart fits are
+running when this test is specified. Pin the parameters before
+scoring or preparing ballots.
+
+For each tint compare seven fixed methods. Check the original
+96-render paired mean of 15 with the game, the direct estimate
+on 64 and on 32 graded positives, the estimate on the 32
+neutrals, the balanced chart game on the same 32 graded positives,
+the exact reference map and no change. Take only the first seed
+of either game in each collection. Missing fits cost the full
+price, get no ballot and score zero.
+
+1. Apply each of the four collections' maps to **all 64 subjects**
+   for numerical fidelity. Use the same 1× test, wrong-style
+   check and exact dose controls. Report results separately from
+   appearance. To retain the label of a reliable shade require
+   at least three passes per tint and no wrong-style passes.
+2. Give each collection **16 exclusive subjects** for the
+   inspection. In order, assign the first 16 to set 1 and so on.
+   Require matching blocks and methods per subject. Shuffle the
+   ballots separately for three AI readers per tint. Share a vote
+   only if the two images are pixel-identical for the same subject
+   and tint. Use the previous definition of useful by majority.
+   Count every subject once per method. Report wins and losses
+   of the 32-render map against the alternatives.
+3. To support the cheaper price **for recognizable appearance**
+   require at least 52 useful displays of 64 per tint and at least
+   eight in each group of 16 by subject type. Require the same
+   minimum on the exact map, at most four useful identity displays
+   per tint, strictly more useful displays than the neutral estimate
+   and paired game per tint, and no loss of any useful display
+   against the 64-render map. The last rule gives a one-sided
+   95% upper bound under 5% for lost displays with independent
+   sampling. No pooling across tints or models.
+4. Separately ask whether the 32-render direct estimate can
+   predict usefulness of the balanced chart game on the same
+   donors. Require the visual controls and zero majority
+   disagreements per tint for that purpose. Report individual
+   reader disagreement as well. No claim about a new training
+   collection, generator, human rater or novel print style
+   follows from this test.

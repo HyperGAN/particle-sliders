@@ -51,7 +51,7 @@ def reference(cache, out, source):
 
 def observe(cache, fold, goals, exports):
     """One pass over full-resolution neutral scenes. No learned score here."""
-    require(fold in ("cal", "test", "heldout"), "expected a neutral fold")
+    require(fold in ("cal", "test", "heldout", "subjects"), "expected a neutral fold")
     manifest = render.verify_cache(cache, render.requests(fold, ("off",)))
     images = ((i, render.load(cache, i)) for i in render.FOLDS[fold])
     return measure_rows(images, manifest, goals, exports)

@@ -24,6 +24,7 @@ FOLDS = {
     "test": range(88, 152),
     "confirmation": range(400, 528),
     "heldout": range(528, 592),
+    "subjects": range(600, 664),
 }
 PHRASES = {
     "silver": (
@@ -60,11 +61,31 @@ def confirmation():
     return rows
 
 
+@cache
+def subjects():
+    rows = Path(__file__).with_name("print-subjects.txt").read_text().splitlines()
+    old = set(confirmation() + SCENES + EXTRA)
+    require(
+        len(set(rows)) == len(rows) == len(FOLDS["subjects"])
+        and not old.intersection(rows)
+        and all(rows),
+        "incomplete or repeated subject captions",
+    )
+    return rows
+
+
 def side(i):
-    return 512 if 64 <= i < len(SCENES) or i in FOLDS["heldout"] else 384
+    return (
+        512
+        if 64 <= i < len(SCENES) or i in FOLDS["heldout"] or i in FOLDS["subjects"]
+        else 384
+    )
 
 
 def prompt(i, effect, action):
+    if i in FOLDS["subjects"]:
+        require(effect == "off" and action == 0, "subjects are test images only")
+        return subjects()[i - FOLDS["subjects"].start]
     if i in FOLDS["confirmation"] or i in FOLDS["heldout"]:
         require(
             (effect == "off" and action == 0)
@@ -98,7 +119,7 @@ def requests(fold, effects):
                     yield i, effect, k
             else:
                 require(
-                    fold not in ("cal", "test", "heldout"),
+                    fold not in ("cal", "test", "heldout", "subjects"),
                     "no positive evaluation renders",
                 )
                 for k in range(6):
@@ -110,6 +131,8 @@ def path(out, i, effect, action):
 
 
 def seed(i):
+    if i in FOLDS["subjects"]:
+        return 890000 + i - FOLDS["subjects"].start
     if i in FOLDS["confirmation"] or i in FOLDS["heldout"]:
         return 880000 + i - FOLDS["confirmation"].start
     return portrait.seed(i) if i >= portrait.START else 610000 + i

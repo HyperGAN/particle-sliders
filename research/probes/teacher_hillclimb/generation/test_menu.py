@@ -20,6 +20,7 @@ def test_splits_and_tokens():
     assert [i for rows in render.FOLDS.values() for i in rows] == [
         *range(152),
         *range(400, 592),
+        *range(600, 664),
     ]
     assert len({render.seed(i) for i in range(152)}) == 152
     for fold in ("dev", "first", "second"):
@@ -28,10 +29,18 @@ def test_splits_and_tokens():
                 prompts = [render.prompt(i, effect, k) for k in range(menu.ACTIONS)]
                 assert len(set(prompts)) == 6
                 assert all(render.prompt(i, "off", 0) in p for p in prompts)
-    for fold in ("cal", "test"):
+    for fold in ("cal", "test", "subjects"):
         assert all(render.side(i) == 512 for i in render.FOLDS[fold])
         with pytest.raises(ValueError):
             list(render.requests(fold, ["silver"]))
+
+
+def test_unique_subjects_never_supply_positive_examples():
+    ids = render.FOLDS["subjects"]
+    assert list(map(render.seed, ids)) == list(range(890000, 890064))
+    assert len({render.prompt(i, "off", 0) for i in ids}) == 64
+    with pytest.raises(ValueError, match="test images"):
+        render.prompt(ids[0], "cyan", 2)
 
 
 def test_new_description_pool_and_test_bank_are_disjoint():
