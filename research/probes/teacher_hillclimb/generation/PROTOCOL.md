@@ -4076,3 +4076,19 @@ audit inexpensive on a panel if it saves at least a quarter
 of the complete fits after calibration and the observed error
 is within five points. Do not combine costs across panels or
 confuse this precision with proving a five-point improvement.
+
+### Portability check before starting the 3,040 new attempts
+
+The [locked inputs](results/recovery-plan.csv), all forecasts
+and both random inspection orders per comparison were already
+fixed when a second CPU host became available. Use the same
+frozen checkout, single-threaded trainer and release packages
+on this host. No shared GPU or new training code. The second
+host has a CPU-only PyTorch build at the same 2.13.0 version.
+Use the common AVX2 instruction set. We checked all 152 input
+records in each of shards 0, 9 and 19 before training.
+Repeating [one additional calibration seed](results/relative-check.json)
+on each of the six effects gave byte-identical exported weights
+on both machines. Recheck a fit per arm and effect on the
+original host. Keep CPU measurements for this batch separate
+from estimates of speedup on the first machine.
