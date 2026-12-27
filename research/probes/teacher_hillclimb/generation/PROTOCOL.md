@@ -4762,3 +4762,72 @@ separately. This shortcut applies to paired differences
 under deterministic replay. It cannot estimate the two
 absolute rates, certify zero wrong effects on skipped
 draws, or approximate a changed input by a similar one.
+
+## How soon does the game itself reveal the effect?
+
+The direct fit cannot distinguish two ways of presenting
+the same map. The previous miniature game changed the
+spatial coordinates and missed the size of the change.
+Try **less training** on the original full images. This
+is a second forecast on the locked minimum-start study.
+Its planned prices, choices and four earlier forecasts are
+known. The 1,920 full fits have not started. Leave those
+forecasts and tests in place regardless of this result.
+
+Reuse the 144 historical examples specified above. Repeat
+the original 128 updates and take snapshots at 8, 16 and
+32, preserving the 128-step horizon, initialization, noise
+sequence and all other settings. Require the final weights
+to match all 144 stored results exactly. This lets us
+charge for the complete calibration trajectories. Compare
+with using the early weights unmodified.
+
+Let W be the supplied map and H the snapshot. In the
+trainer's decorrelated coordinates, project H onto W to
+get a scalar dose d. Split H into dW and the remainder.
+Predict the final map by
+
+```text
+[1 + a(d − 1)] W + b(H − dW).
+```
+
+Choose a and b from 0 through 1.25 in steps of 1/8.
+This includes applying the map directly and stopping
+without correction. Use one pair of coefficients for
+fixed demonstrations and another for adaptive ones,
+shared across all edits. At each step minimize the
+fraction of misclassified joint passes on the old draws,
+giving equal weight to the two panels. Break ties by
+the smaller squared distance to (1,1), then smaller a,
+then smaller b. Use the earliest step whose mean of
+those two error rates is within one percentage point
+of the best. Both predictions and calibration labels
+use the first photo bank and the corresponding drawings.
+No new training choices, strength changes or retries
+come from this search.
+
+Lock the rule, run the early prefix on all three paid
+arms of the 480 requests and save their predictions
+**before** fitting the full games. Score the full results
+on the planned drawings and third bank. For each panel
+the primary comparison remains adaptive against fixed
+teaching at the lower price. Test 16 against 24 with
+adaptive teaching separately. Require the **whole**
+paired 95% interval for full gain minus forecast inside
+±5 percentage points on each panel. Report disagreement
+on individual outcomes and the same forecasts from the
+uncorrected snapshots. Also check agreement against
+the identical photo bank, scoring the early maps on
+the third set as a diagnostic only. These intervals are
+conditional on the chosen rule and calibration sample.
+
+To call this a fast stand-in require at least twofold
+savings in total CPU time for the 1,440 paid predictions
+versus training the same 1,440 fits. Charge all historical
+fits, startup and rule selection. Sum times over workers.
+For like-for-like timing exclude the full exact controls
+if timed separately. Otherwise use three quarters of the
+1,920-attempt total as an explicitly estimated baseline.
+In that case show steps and actual CPU totals separately
+and do not claim an exact speed ratio. Keep all previous
+comparisons regardless of which forecast does best.
