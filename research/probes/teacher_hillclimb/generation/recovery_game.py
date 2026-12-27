@@ -25,7 +25,7 @@ from . import (
 from . import recovery as r
 
 PLAN = r.TAG + "-plan.csv"
-FROZEN = None  # Set from the committed plan before training.
+FROZEN = "90286b234fd6ae6c266d1ca2e8a9d9a7c288d070e377a039345661ee30af1984"
 COLUMNS = [
     *stock.HEAD,
     "panel",
