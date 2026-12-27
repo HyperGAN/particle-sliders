@@ -6297,3 +6297,139 @@ available here. A filter can score well and alter a subject,
 look unnatural or miss its numerical target. Retain the
 original numerical and preference outcomes, including
 the failed cool reference checks.
+
+## How many purchases reveal two locations?
+
+The [placement trial](RECOVERY.md#putting-the-same-color-in-the-right-place)
+used sixteen eligible examples even when the two groups
+were obvious. The weaker vote could still put the edit
+in the wrong place. Test a smaller purchase, retaining
+the nine-question rule and a separate check for wrong
+locations. Also test the [two-part forecast](#can-two-cheap-checks-predict-a-large-training-gain)
+on four different changes. Those earlier forecasts have
+been recorded. Their new games have yet to be scored.
+
+### Exploration
+
+Use 96 development draws for each of the eight original
+location cells with seeds 2480000 + 1000 times the cell
+index + 0 through 95. Explore eligible counts six, eight,
+ten, twelve and sixteen, stopping for evidence of two
+well separated groups, minimum group size and the
+strongest coarse signal in the weaker group. Also try
+changing the length quantile from 75% to 87.5%, pruning
+as in the eight-pair test, projecting out the other group
+and reducing strength by 5%. Use the first photo bank.
+
+The strongest simple combination used the higher
+quantile, full strength and pruning. With up to nine
+answers at sixteen, the cheap test predicted **763/768**
+joint successes before training and **762** after adding
+the two calibration errors one at a time and averaging.
+At eight, with up to seven answers, it gave 719 and 709.
+At six, checking again at eight, ten, twelve and sixteen
+if needed, the chosen rule gave **762 and 758.5** at
+**21.24** renders per request. That exploration truncated
+the vote to five answers at six and seven at eight. To
+keep the same protection as the more expensive purchase,
+use the extension below on the new requests.
+
+### Purchase and vote
+
+Start one subject at a time as in the
+[minimum-start test](#can-we-stop-as-soon-as-16-examples-qualify).
+Keep failed proposals in the bill. Continue to 32 starts
+and allow the original retries when necessary. Require
+the same input eligibility. Fit the two groups of RGB
+changes on the paid subjects. Rank without the direction
+bonus. Use no location answers to check whether to stop.
+
+- Stop at six, eight, ten or twelve if there are at
+  least two members in each group, the strongest
+  coarse intensity in **each** is at least 0.85 and
+  some pair of fitted changes has cosine at most 0.5.
+  Otherwise buy sixteen.
+- Alternate central examples from the two groups,
+  starting with the larger group. A positive vote backs
+  that group. A negative backs the other. Stop when one
+  leads by three or reaches five. At most nine checks.
+  If six or eight examples run out before the decision,
+  extend to ten. Recompute the groups, count each earlier
+  answer once against its current group, then ask only
+  about unseen examples. A short purchase fails. Use the
+  original fallback if all responses are indistinguishable.
+- Use the componentwise median of up to six strongest
+  members in the preferred group. Match its length to
+  their 87.5th percentile within the earlier scaling limits.
+  [Drop small rows](#do-weak-filter-coefficients-explain-the-remaining-errors)
+  and restore the estimated length within the same limits
+  as the earlier pruning test. Do not weaken by 5%.
+
+### Matched test
+
+Use 125 fresh draws per cell, seeds 2510000 + 1000 times
+the cell index + 0 through 124. No development purchase
+enters the test. The four locations are the same as
+before. For each the intended version occurs on either
+one third or two thirds of proposals. Simulated votes
+are independently correct 90% of the time. Record the
+full trace of purchases and questions. Verify the
+collector on actual arrays with the answers hidden
+except during an explicit question.
+
+Use these six arms. Keep the same seed for all 128-step
+fits at 0.20.1 on the released game. Apart from Fixed
+all use 16 adaptive demonstrations. No decision may
+inspect the true map or either scoring bank.
+
+| Arm | What it changes |
+| --- | --- |
+| Exact | Known answer to check whether training can work |
+| Earlier | Sixteen, 75th percentile, no pruning, nine-question rule |
+| Sixteen | Sixteen with the new estimator |
+| Eight | Start at eight with the new estimator, extend to ten only for a dispute |
+| Both | Buy until both groups look strong as above |
+| Fixed | Teach the very same estimate as Both on the original fixed images and scale |
+
+The primary comparison is **Both vs Sixteen**, keeping
+the improved estimator. Require the same result against
+Earlier. Require at least 40% fewer renders, at most
+four answers on average and at most nine on any request.
+Count all joint successes at 1× on drawings and the third
+bank of photo shapes. Retain short purchases and all
+failures. Keep 10,000 paired resamples inside the eight
+cells. Require the lower 95% bound strictly above −2
+percentage points on each bank and jointly, and no loss
+over five points in any cell on any of the three tests.
+Exact must work on at least 124 of 125 in every cell with
+no wrong successes.
+
+For each price comparison also require at most 1% observed
+wrong locations in either method and the one-sided 95%
+[upper bound](stream_readout.py) on **new** wrong locations
+below 1%. Report actual gains and losses separately even
+if this passes. A wrong success on either bank counts.
+These conditions allow rare errors. Repeat separately
+using the direct map. Report Eight as a diagnostic. If
+the average price of Both is between Eight and Sixteen,
+give the expected joint score of a mixture at the same
+mean render bill. The mixture assigns prices independently
+of each request. That comparison is descriptive.
+
+Freeze predictions and receipts before fitting. Test
+the transfer of the product of two checks on **Both vs
+Fixed**. Use the two previous exact calibration seeds
+per edit and teaching method. Compare the product with
+direct, clean success alone and the two-error forecasts,
+all on the first photo bank and the same drawings. Require
+an actual gain of at least five points, a positive lower
+95% paired bound and the full paired interval on actual
+minus predicted gain strictly inside ±5 points. Report
+the errors by location and on the price comparisons.
+The argument applies to forecasting a teaching change,
+including a bad way to teach a perfect estimate. The
+reference must be learnable for a price claim. Report
+CPU time including repeating the 16 calibration fits.
+The test concerns these four exactly expressible edits
+and simulated labels. It does not validate a human
+review workflow or a generative slider.
