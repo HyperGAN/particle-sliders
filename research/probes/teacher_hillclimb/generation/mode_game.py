@@ -163,7 +163,8 @@ def fit(out, source, shard):
     )
 
 
-FROZEN = ""  # Set from the sealed plan before any fits.
+# 0c647ceb. Verify the whole plan, including query order, before each fit.
+FROZEN = "61b09c1a13ef2237e8e6c580f8fdd176cb1236c580b676f10aacc8d7aa509c7c"
 
 
 if __name__ == "__main__":
