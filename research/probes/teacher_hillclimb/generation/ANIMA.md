@@ -390,3 +390,107 @@ displays. The direct RGB change produced none. With the exact
 curve the first game fit produced **62 useful displays**. The
 filter could represent a useful print. These ways of estimating
 it from the teaching pairs did not recover one.
+
+## What if the reference blue is too pale?
+
+Try [the two blues](results/cyanotype.html) side by side.
+Download the HTML, open it offline and choose **Reference · game**
+on the left. Choose **Six · least squares** or **Six · game** on
+the right. Drag across the test pattern or try a local picture.
+There is also a [Python example](README.md#try-the-cyanotype-on-an-image).
+
+We have one archived Moonprint request. The original selector
+had approved six of its 16 positives before this follow-up.
+Take the median color of each of those six images in two
+brightness bands. Take a second median across images. Fit
+a line between these two colors and use it to recolor each
+of the same 16 neutral images. The game and ridge regression
+now see the same target rule. Neither learner has the reference
+blue. The [selection](results/donors-plan.json) uses no votes
+from the resulting prints.
+
+We tested the same learned filters on the 64 previous Anima
+outputs and on the [64 new SD-Turbo images](PRINTS.md#four-new-collections-per-tint).
+We kept the four-dose reference check and required both
+numerical and visual success on both banks. Each game row
+counts all three training seeds. Each visual count uses the
+first seed or the one ridge fit. Three AI readers per panel
+rated the displayed pairs in a fresh shuffle. We required
+a majority for a clear print on the same shot with an intact
+result. The [full record](results/donors.json) includes
+controls, paired wins and losses and the separate check of
+whether selection helped.
+
+| Training colors | Anima fits / 3 | Anima useful / 64 | Photo fits / 3 | Photo useful / 64 |
+| --- | ---: | ---: | ---: | ---: |
+| Exact curve | 3 | 51 | 3 | 56 |
+| Earlier shared palette | 0 | 1 | 0 | 10 |
+| Six neutrals | 0 | 0 | 0 | 0 |
+| All 16 positives | 0 | 59 | 0 | 55 |
+| Six approved positives | 0 | 63 | 0 | 59 |
+| Ridge on approved colors | — | 63 | — | 59 |
+| Unchanged | — | 0 | — | 0 |
+
+**A convincing blue, with poor shade control.** Switching from
+the shared palette to the six approved colors added 62 useful
+Anima displays and 49 useful photo displays. Even the unfiltered
+positives reached 59 and 55. Selection added four on each bank,
+but no additional fits met the shade requirement. We cannot
+credit the selector under the [original rule](PROTOCOL.md#can-six-reviewed-positives-supply-the-missing-color).
+
+We also scored every six-image subset without fitting the game.
+On continuous RGB with the curve applied directly the approved
+subset matched the intended change on one Anima scene and two
+photos. Of 8,008 subsets, 3,740 and 5,946 respectively did better.
+This screen only measures closeness to the prescribed blue.
+We kept the same six for all tests.
+
+### Did the same reference get the same answer?
+
+**No.** In two separate blind readings on Anima, we presented
+the identical control images in different panels. We verified
+all 64 pair hashes per control in the [repeat check](results/print-agreement.json).
+The exact control had 62 useful displays in the first reading and
+51 in the second. Eleven images lost their majority, none gained
+one. That alone moved the control across the required 52. The
+shared palette moved from two to one. The unchanged pictures
+received zero in both.
+
+The six approved colors gave **63 useful displays** in the
+second reading. The individual readers gave 62, 63 and 63.
+The game reproduced none of the 64 reference changes within
+tolerance. Its median dose was 157% of the specified change,
+with another 47% of the reference length in other directions.
+The exact game had 96% and 4%, respectively. The observers saw
+a stronger blue as a print. This rubric never asked which
+blue they preferred.
+
+We added the agreement check after seeing those archived
+counts, before the judgments on the second bank. We retained
+the original decision rule. An output can miss the prescribed shade and still
+look like a cyanotype. A separate question is whether the faster solver
+preserves those visual judgments.
+
+### Can a cheap fit screen for a recognizable print?
+
+Here it can. For the six approved colors **the ridge and game
+majorities agreed on all 64 Anima images and all 64 photos**.
+Each bank had one disagreement among 192 individual paired votes.
+No displayed pair was identical between the two methods, so they
+shared no votes. On photos all three readers called the game
+useful 59 times. The ridge counts were 59, 58 and 59.
+
+Under independent sampling of subjects within a bank, zero
+disagreements in 64 puts the one-sided 95% upper bound at 4.57%
+for each bank separately. That clears the five-point agreement
+screen for this example. It conditions on the readers, images,
+rubric and fixed filters. Both sets of judgments came from the
+same AI model family. The variation on the identical reference
+images gives a reason to repeat borderline decisions with people.
+
+The colors still differed. On photos the game had a median dose of
+171% and spill of 31%. Ridge gave 141% and 26%. For a preview
+of this stronger blue I'd start with the direct curve or the cheap
+fit and check the shade. To match a known target, keep the target
+curve itself. These observations cover one request and two input
+banks.
