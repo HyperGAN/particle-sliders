@@ -3784,3 +3784,85 @@ Make **12** development fits on the same six exact edits and
 two seeds. Check their worst relative error on both training
 banks using the same calculation as the units study. Keep
 this alternative separate from the choice of units.
+
+### A separate test on new requests and a third photographic bank
+
+Keep photographs 600–663 for a new test of geometry. The
+corresponding SD-Turbo neutral generation for the print study
+has started. We have not seen the images, any judgments of
+them or the scores. Preprocess and group them as in the
+[earlier comparison](#do-the-same-edits-work-on-unfamiliar-shapes).
+Use the same nominal 1× test on each bank. **Joint success**
+means the same fit works on the drawings and on this new
+photographic bank. As before this means 52 of 64 scenes and
+eight of each framing, at most 15% spill and at most 25%
+dose error. Count a scene with zero signal as a miss. Score
+the wrong effect on both banks. For the first two tasks use
+the other task and for the other four use the competing
+location. Never count a short collection as a pass.
+
+Use 32 new requests per cell of the original ten, seed
+1210000 + 1000i + j, in the existing order. Also make 20 per
+cell in the eight location conditions with base 1230000. The
+two panels answer separate questions. New draws use the
+previously defined generators, teachers, reader assumptions,
+four groups of test drawings, released trainer, 128 steps
+and paired initialization. These are new collections drawn
+from the same menus of subjects. Keep the results separate
+from the studies that were already collecting data.
+
+Freeze a single choice of demonstration from the development
+evidence before making the predictions or fitting any of
+these new requests. In particular require a check on exact
+inputs before buying a full panel. If the development tests
+show a further obstacle, address it using the development
+data and document the additional choices before the first
+new fit. The limit on the demonstration remains the same
+16 fields with an unchanged supplied operator. Record all
+development attempts.
+
+1. **Outlines and cyanotypes.** Compare both training
+   demonstrations, original textures and the proposed change,
+   using (a) exact maps and (b) the stopped six at the 24-start
+   floor with targeted checks as in [the original test](#can-fewer-examples-define-the-direction).
+   Keep the same map between these arms. Also compare the
+   stopped 16 and both full-price plans (16 and six) under
+   the proposed change. Seven fits per request, 2,240 in all.
+2. **Location.** Compare the same two demonstrations on the
+   exact map and on the stopped rule that protects a minority,
+   with up to five judgments. Also run the full-review
+   rule under the proposed change. Keep the previously
+   defined 90% simulated reader and the same responses to a
+   given question across plans. Five fits per request, 800
+   in all.
+
+**Decisions in each panel.** A demonstration qualifies only
+if the new exact fits jointly succeed on at least 31 of 32
+requests per original cell or 19 of 20 per location cell.
+Require no wrong-effect passes from the new clean fits on
+either bank. The comparison with the earlier method measures
+recovery from a failed control and must show the old control
+separately. For a gain in joint reliability on the paid plan
+require at least five percentage points, a positive lower
+bound of the usual paired 95% interval and no cell loss over
+five points. Also require no loss beyond five points in a
+cell of either individual bank and no increase in the count
+of wrong-effect passes. Keep the result even if the control
+check disqualifies the comparison.
+
+For the first two tasks also require zero wrong-effect
+passes on the proposed plans. Separately test the six against
+the stopped 16 for an improvement under that same gain rule.
+To credit a lower price require the preservation tests for
+joint success and both individual banks against both full-price
+plans, plus a mean price at most 60 renders. Preservation
+requires a paired lower bound strictly above −2 points and
+no loss over five points in a cell. For locations, report
+how often the competing location succeeds. To credit a
+saving require at most 20% as many judgments, at most five
+for any request, at most 1% observed wrong-location passes,
+and the same preservation tests against full review with
+the proposed demonstration. All of these additional tests
+require the proposed exact checks to pass. Show gains by
+effect. Do not pool percentages across the two panels or
+treat repeated tests on shared images as independent.
