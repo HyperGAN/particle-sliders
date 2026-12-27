@@ -65,6 +65,8 @@ def test_review_reuses_selection_without_using_any_output_labels():
         repeats=2,
     )
     assert result["possible_at_32"] < 16
+    assert result["filled_and_six_approvals"] == 0
+    assert result["minimum_immediate"] == 99
     for name, data in result["policies"].items():
         s = data["sums"]
         assert s["positive/rank"] == s["positive/review"] == s["complete"] * 6

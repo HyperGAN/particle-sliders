@@ -118,8 +118,10 @@ unsuccessful ones. Stop as soon as 16 scenes qualify. The more
 expensive version also seeks an approval on six different scenes
 from the earlier paired selector. It can exhaust the menu before
 finding six. Iris and echoes had just three such scenes apiece.
+Both goals were met in 1,536 of 2,560 replays. The table counts
+whether we found 16 eligible subjects regardless of approvals.
 
-| Stop when | Renders for five | Extra pair checks if reviewed | Complete / 2,560 | Useful / 80, automatic | Useful / 80, reviewed |
+| Stop when | Renders for five | Extra pair checks if reviewed | 16 eligible / 2,560 | Useful / 80, automatic | Useful / 80, reviewed |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Original 32-start limit | 365.0 | 54.3 | 512 | 5.11 / 5.92 | 5.11 / 5.92 |
 | 16 scenes qualify | 513.9 | 80.0 | 2,560 | 19.35 / 13.10 | 19.35 / 13.10 |
@@ -190,8 +192,11 @@ caps. The earlier 521 plan allocates 99, 122, 97, 103 and
 | Up to two | 625 | 1,234 | 2,177 | 12.03 / 9.38 | 16.32 / 11.61 |
 | Up to three | 515 | 1,287 | **2,392** | 12.91 / 10.13 | 18.20 / 12.09 |
 
-Immediate retries could never finish Moonprint or iris under
-the 521 split. One try per subject finished iris in 341 of 512
+Immediate retries finished neither Moonprint nor iris in 512
+orders under the 521 split. Even the best possible order costs
+113 renders on iris, above its cap of 97. On Moonprint the
+theoretical minimum is exactly its cap of 99. One try per
+subject finished iris in 341 of 512
 orders. Conversely, the previous fallback under the 733 split
 filled only 1,986 sets but yielded **21.19** useful teachers by
 the first panel, ahead of every early stop here. Reaching 16

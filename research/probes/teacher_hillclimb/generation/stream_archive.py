@@ -146,8 +146,21 @@ def concept(rows, grades, stats, frames, approved, tests, repeats):
     history["entire"].append(
         record(np.broadcast_to(admitted[:, None], pool.valid.shape))
     )
+    # Under immediate retries, every earlier admitted failure costs three
+    # edits. The most favorable order buys just one edit for each success.
+    possible = np.flatnonzero(pool.valid.any(1))
+    minimum = None
+    if len(possible) >= COUNT:
+        n = int(possible[COUNT - 1]) + 1
+        minimum = n + COUNT + 3 * (int(admitted[:n].sum()) - COUNT)
+    reached = sum(
+        int(len(selection[0]) == COUNT and (yes[:n] & mask).any(1).sum() >= 6)
+        for n, mask, selection in history["seek"]
+    )
     return {
         "possible_at_32": int(pool.valid[:32].any(1).sum()),
+        "minimum_immediate": minimum,
+        "filled_and_six_approvals": reached,
         "available": int(pool.valid.any(1).sum()),
         "approved": int(yes.any(1).sum()),
         "policies": {key: summarize(v, tests) for key, v in history.items()},
