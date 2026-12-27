@@ -1,0 +1,596 @@
+{
+  "advance": true,
+  "all_reviews": 4918,
+  "baseline": {
+    "drawing_scenes": 14130,
+    "drawings": 219,
+    "joint": 219,
+    "joint_by_cell": [
+      32,
+      32,
+      31,
+      32,
+      26,
+      21,
+      24,
+      21
+    ],
+    "photo_scenes": 14143,
+    "photos": 222,
+    "rule": "full",
+    "score": 189,
+    "wrong": 15,
+    "wrong_by_cell": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      7,
+      4,
+      3
+    ]
+  },
+  "candidates": [
+    {
+      "drawing_scenes": 15252,
+      "drawings": 238,
+      "joint": 238,
+      "joint_by_cell": [
+        32,
+        31,
+        31,
+        32,
+        27,
+        26,
+        31,
+        28
+      ],
+      "photo_scenes": 15253,
+      "photos": 239,
+      "rule": [
+        2,
+        "intensity",
+        0.5
+      ],
+      "score": 212,
+      "wrong": 13,
+      "wrong_by_cell": [
+        0,
+        1,
+        1,
+        0,
+        2,
+        4,
+        1,
+        4
+      ]
+    },
+    {
+      "drawing_scenes": 15244,
+      "drawings": 238,
+      "joint": 238,
+      "joint_by_cell": [
+        32,
+        31,
+        31,
+        32,
+        27,
+        26,
+        31,
+        28
+      ],
+      "photo_scenes": 15250,
+      "photos": 239,
+      "rule": [
+        2,
+        "intensity",
+        0.75
+      ],
+      "score": 212,
+      "wrong": 13,
+      "wrong_by_cell": [
+        0,
+        1,
+        1,
+        0,
+        2,
+        4,
+        1,
+        4
+      ]
+    },
+    {
+      "drawing_scenes": 14591,
+      "drawings": 228,
+      "joint": 228,
+      "joint_by_cell": [
+        30,
+        30,
+        29,
+        30,
+        28,
+        26,
+        30,
+        25
+      ],
+      "photo_scenes": 14556,
+      "photos": 228,
+      "rule": [
+        2,
+        "central",
+        0.5
+      ],
+      "score": 204,
+      "wrong": 12,
+      "wrong_by_cell": [
+        0,
+        1,
+        1,
+        0,
+        2,
+        3,
+        1,
+        4
+      ]
+    },
+    {
+      "drawing_scenes": 14840,
+      "drawings": 232,
+      "joint": 232,
+      "joint_by_cell": [
+        30,
+        31,
+        29,
+        31,
+        28,
+        26,
+        31,
+        26
+      ],
+      "photo_scenes": 14804,
+      "photos": 232,
+      "rule": [
+        2,
+        "central",
+        0.75
+      ],
+      "score": 206,
+      "wrong": 13,
+      "wrong_by_cell": [
+        0,
+        1,
+        1,
+        0,
+        2,
+        4,
+        1,
+        4
+      ]
+    },
+    {
+      "drawing_scenes": 15231,
+      "drawings": 238,
+      "joint": 238,
+      "joint_by_cell": [
+        32,
+        31,
+        31,
+        32,
+        27,
+        26,
+        31,
+        28
+      ],
+      "photo_scenes": 15187,
+      "photos": 238,
+      "rule": [
+        4,
+        "intensity",
+        0.5
+      ],
+      "score": 212,
+      "wrong": 13,
+      "wrong_by_cell": [
+        0,
+        1,
+        1,
+        0,
+        2,
+        4,
+        1,
+        4
+      ]
+    },
+    {
+      "drawing_scenes": 15290,
+      "drawings": 239,
+      "joint": 239,
+      "joint_by_cell": [
+        32,
+        31,
+        31,
+        32,
+        28,
+        26,
+        31,
+        28
+      ],
+      "photo_scenes": 15244,
+      "photos": 239,
+      "rule": [
+        4,
+        "intensity",
+        0.75
+      ],
+      "score": 213,
+      "wrong": 13,
+      "wrong_by_cell": [
+        0,
+        1,
+        1,
+        0,
+        2,
+        4,
+        1,
+        4
+      ]
+    },
+    {
+      "drawing_scenes": 14848,
+      "drawings": 232,
+      "joint": 232,
+      "joint_by_cell": [
+        30,
+        30,
+        30,
+        30,
+        27,
+        26,
+        31,
+        28
+      ],
+      "photo_scenes": 14813,
+      "photos": 232,
+      "rule": [
+        4,
+        "central",
+        0.5
+      ],
+      "score": 208,
+      "wrong": 12,
+      "wrong_by_cell": [
+        0,
+        1,
+        1,
+        0,
+        2,
+        3,
+        1,
+        4
+      ]
+    },
+    {
+      "drawing_scenes": 15225,
+      "drawings": 238,
+      "joint": 238,
+      "joint_by_cell": [
+        31,
+        31,
+        31,
+        32,
+        28,
+        26,
+        31,
+        28
+      ],
+      "photo_scenes": 15188,
+      "photos": 238,
+      "rule": [
+        4,
+        "central",
+        0.75
+      ],
+      "score": 212,
+      "wrong": 13,
+      "wrong_by_cell": [
+        0,
+        1,
+        1,
+        0,
+        2,
+        4,
+        1,
+        4
+      ]
+    },
+    {
+      "drawing_scenes": 15103,
+      "drawings": 236,
+      "joint": 236,
+      "joint_by_cell": [
+        32,
+        31,
+        31,
+        32,
+        27,
+        26,
+        31,
+        26
+      ],
+      "photo_scenes": 15066,
+      "photos": 236,
+      "rule": [
+        6,
+        "intensity",
+        0.5
+      ],
+      "score": 210,
+      "wrong": 13,
+      "wrong_by_cell": [
+        0,
+        1,
+        1,
+        0,
+        2,
+        4,
+        1,
+        4
+      ]
+    },
+    {
+      "drawing_scenes": 15290,
+      "drawings": 239,
+      "joint": 239,
+      "joint_by_cell": [
+        32,
+        31,
+        31,
+        32,
+        28,
+        26,
+        31,
+        28
+      ],
+      "photo_scenes": 15246,
+      "photos": 239,
+      "rule": [
+        6,
+        "intensity",
+        0.75
+      ],
+      "score": 213,
+      "wrong": 13,
+      "wrong_by_cell": [
+        0,
+        1,
+        1,
+        0,
+        2,
+        4,
+        1,
+        4
+      ]
+    },
+    {
+      "drawing_scenes": 14912,
+      "drawings": 233,
+      "joint": 233,
+      "joint_by_cell": [
+        31,
+        30,
+        31,
+        31,
+        27,
+        26,
+        31,
+        26
+      ],
+      "photo_scenes": 14871,
+      "photos": 233,
+      "rule": [
+        6,
+        "central",
+        0.5
+      ],
+      "score": 207,
+      "wrong": 13,
+      "wrong_by_cell": [
+        0,
+        1,
+        1,
+        0,
+        2,
+        4,
+        1,
+        4
+      ]
+    },
+    {
+      "drawing_scenes": 15285,
+      "drawings": 239,
+      "joint": 239,
+      "joint_by_cell": [
+        32,
+        31,
+        31,
+        32,
+        28,
+        26,
+        31,
+        28
+      ],
+      "photo_scenes": 15246,
+      "photos": 239,
+      "rule": [
+        6,
+        "central",
+        0.75
+      ],
+      "score": 213,
+      "wrong": 13,
+      "wrong_by_cell": [
+        0,
+        1,
+        1,
+        0,
+        2,
+        4,
+        1,
+        4
+      ]
+    },
+    {
+      "drawing_scenes": 14912,
+      "drawings": 233,
+      "joint": 233,
+      "joint_by_cell": [
+        31,
+        30,
+        31,
+        31,
+        27,
+        26,
+        31,
+        26
+      ],
+      "photo_scenes": 14871,
+      "photos": 233,
+      "rule": [
+        16,
+        "intensity",
+        0.5
+      ],
+      "score": 207,
+      "wrong": 13,
+      "wrong_by_cell": [
+        0,
+        1,
+        1,
+        0,
+        2,
+        4,
+        1,
+        4
+      ]
+    },
+    {
+      "drawing_scenes": 15279,
+      "drawings": 238,
+      "joint": 238,
+      "joint_by_cell": [
+        32,
+        31,
+        30,
+        32,
+        28,
+        26,
+        31,
+        28
+      ],
+      "photo_scenes": 15244,
+      "photos": 239,
+      "rule": [
+        16,
+        "intensity",
+        0.75
+      ],
+      "score": 212,
+      "wrong": 13,
+      "wrong_by_cell": [
+        0,
+        1,
+        1,
+        0,
+        2,
+        4,
+        1,
+        4
+      ]
+    },
+    {
+      "drawing_scenes": 14912,
+      "drawings": 233,
+      "joint": 233,
+      "joint_by_cell": [
+        31,
+        30,
+        31,
+        31,
+        27,
+        26,
+        31,
+        26
+      ],
+      "photo_scenes": 14871,
+      "photos": 233,
+      "rule": [
+        16,
+        "central",
+        0.5
+      ],
+      "score": 207,
+      "wrong": 13,
+      "wrong_by_cell": [
+        0,
+        1,
+        1,
+        0,
+        2,
+        4,
+        1,
+        4
+      ]
+    },
+    {
+      "drawing_scenes": 15279,
+      "drawings": 238,
+      "joint": 238,
+      "joint_by_cell": [
+        32,
+        31,
+        30,
+        32,
+        28,
+        26,
+        31,
+        28
+      ],
+      "photo_scenes": 15244,
+      "photos": 239,
+      "rule": [
+        16,
+        "central",
+        0.75
+      ],
+      "score": 212,
+      "wrong": 13,
+      "wrong_by_cell": [
+        0,
+        1,
+        1,
+        0,
+        2,
+        4,
+        1,
+        4
+      ]
+    }
+  ],
+  "draws": 256,
+  "queried": 890,
+  "queries_histogram": [
+    0,
+    0,
+    0,
+    168,
+    54,
+    34
+  ],
+  "renders": 12340,
+  "rule": [
+    6,
+    "intensity",
+    0.75
+  ]
+}
