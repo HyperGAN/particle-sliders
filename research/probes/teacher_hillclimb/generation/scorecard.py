@@ -11,6 +11,7 @@ HERE = Path(__file__).resolve().parent
 COLUMNS = ("condition", "effect", "seed", "arm", "teachers", "selection_sha256")
 EFFECTS = ("prismatic", "cyanotype")
 CONDITIONS = ("scarce", "unmasked", "weak", "null", "reversal")
+LOCATIONS = ("interior", "rim", "displaced", "background")
 PANELS = {
     "selection": (
         1810000,
@@ -42,8 +43,29 @@ PANELS = {
             "staged": "Adaptive",
         },
     ),
+    "teaching": (
+        2110000,
+        ("product",),
+        {
+            "fixed_ungraded": "Fixed, no grades",
+            "fixed_eight": "Fixed, graded",
+            "ungraded": "Adapt, no grades",
+            "eight": "Adapt, graded",
+        },
+    ),
+    "placement": (
+        2510000,
+        ("placement",),
+        {
+            "earlier": "Earlier 16",
+            "sixteen": "Pruned 16",
+            "eight": "Start at eight",
+            "both": "Both strong",
+            "fixed_both": "Fixed fields",
+        },
+    ),
 }
-FIELDS = ("game", "direct", "pilot", "short", "wrong", "renders", "grades")
+FIELDS = ("game", "direct", "forecast", "short", "wrong", "renders", "grades")
 
 
 def check(value, reason):
@@ -51,7 +73,7 @@ def check(value, reason):
         raise ValueError(reason)
 
 
-def observation(plan, trained, direct):
+def observation(plan, trained, direct, forecast="pilot"):
     key = [plan[col] for col in COLUMNS]
     check(
         all([v[col] for col in COLUMNS] == key for v in (trained, direct)),
@@ -70,7 +92,7 @@ def observation(plan, trained, direct):
         )
     paid = int(plan["renders"])
     count = int(plan["targeted_pairs"]) + len(plan["votes"])
-    prediction = int(plan["pilot"])
+    prediction = int(plan[forecast])
     check(
         0 <= count <= paid <= 96 and prediction in (0, 1, 2),
         "invalid price or forecast",
@@ -96,10 +118,40 @@ def chosen(plan, hashes, results, key):
     return results[arm][key]
 
 
+def design(panel):
+    if panel == "placement":
+        return ("common", "rare"), LOCATIONS, 125
+    return CONDITIONS, EFFECTS, 100
+
+
+def with_teaching_forecast(plan, fixed, adaptive, digest):
+    """Both demonstrations must use the same estimate, purchases and grade budget."""
+    estimate = int(plan["adaptive_product"])
+    check(
+        plan["adaptive_selection"] == digest
+        and fixed[1] == adaptive[1]
+        and fixed[3] == adaptive[3]
+        and fixed[5:] == adaptive[5:]
+        and int(plan["adaptive_pilot"]) == 2 * adaptive[2]
+        and estimate in (0, 1, 2),
+        "different purchase, direct result or calibration",
+    )
+    return (*adaptive[:2], estimate / 2, *adaptive[3:])
+
+
 def load(source, panel):
     start, files, labels = PANELS[panel]
     results = {name: {} for name in (*labels, "clean")}
     hashes = {}
+    prediction = "product" if panel in ("teaching", "placement") else "pilot"
+    if panel == "teaching":
+        prices = load(source, "price")
+        results["clean"] = prices["clean"]
+        with (source / "sparse-plan.csv").open() as f:
+            hashes = {
+                (v["arm"], int(v["seed"])): v["selection_sha256"]
+                for v in csv.DictReader(f)
+            }
     for prefix in files:
         with (
             (source / (prefix + "-plan.csv")).open() as p,
@@ -115,23 +167,47 @@ def load(source, panel):
                 check(name in results and name != "staged", "unknown comparison")
                 key = (plan["condition"], plan["effect"], int(plan["seed"]))
                 check(key not in results[name], "repeated request")
-                results[name][key] = observation(plan, game, direct)
+                results[name][key] = observation(plan, game, direct, prediction)
+                if panel == "teaching":
+                    a = name.removeprefix("fixed_")
+                    check(
+                        a in ("eight", "ungraded") and a != name, "unexpected fixed arm"
+                    )
+                    results[a][key] = with_teaching_forecast(
+                        plan, results[name][key], prices[a][key], hashes[a, key[2]]
+                    )
                 if panel == "price":
                     hashes[name, key] = plan["selection_sha256"]
                     if prefix == "staged":
                         check(name == "four", "unexpected fourth purchase")
                         results["staged"][key] = chosen(plan, hashes, results, key)
+    conditions, effects, size = design(panel)
     expected = {
-        (c, e, start + 1000 * (i * 2 + j) + k)
-        for i, c in enumerate(CONDITIONS)
-        for j, e in enumerate(EFFECTS)
-        for k in range(100)
+        (c, e, start + 1000 * (i * len(effects) + j) + k)
+        for i, c in enumerate(conditions)
+        for j, e in enumerate(effects)
+        for k in range(size)
     }
     check(
         all(r.keys() == expected for r in results.values()), "missing paired requests"
     )
     # Reconcile the prices and observed outcomes against the full scoring pipeline.
     report = json.loads((source / (files[0] + ".json")).read_text())
+    if panel == "teaching":
+        for arm in labels:
+            row = report["main"]["counts"][arm]
+            total = subtotal(list(results[arm].values()))
+            check(
+                (total[0], total[2], total[3], total[4])
+                == (
+                    row["joint"],
+                    row["forecasts"]["product"]["expected"],
+                    row["short"],
+                    row["wrong"],
+                ),
+                "different teaching results",
+            )
+        return results
     larger = json.loads((source / (files[-1] + ".json")).read_text())
     improved = ("shrunk", "plain") if panel == "selection" else ("shrunk", "pruned")
     adaptive = (
@@ -150,6 +226,14 @@ def load(source, panel):
                 and (
                     panel != "price"
                     or sum(v[6] for v in items.values()) == row["grades"]
+                )
+                and (
+                    panel != "placement"
+                    or (
+                        sum(v[6] for v in items.values()) == row["location_checks"]
+                        and sum(v[2] for v in items.values())
+                        == report["forecast"]["product"]["totals"][arm]
+                    )
                 ),
                 "different headline counts",
             )
@@ -165,8 +249,9 @@ def pack(source, panel):
     _, _, names = PANELS[panel]
     results = load(source, panel)
     cells = []
-    for condition in CONDITIONS:
-        for effect in EFFECTS:
+    conditions, effects, _ = design(panel)
+    for condition in conditions:
+        for effect in effects:
             keys = sorted(k for k in results["clean"] if k[:2] == (condition, effect))
             matrix = {name: [items[k] for k in keys] for name, items in results.items()}
             totals = {n: subtotal(v) for n, v in matrix.items()}
@@ -238,9 +323,11 @@ def main():
     print(
         "First four counts include all attempts. Last three columns are mean costs per request."
     )
-    print("Each panel uses different draws. Cost excludes routine checks and training.")
     print(
-        "All methods teach an estimated filter on adaptive examples, including Original rank."
+        "Price and teaching use the same draws. Cost excludes routine checks and training."
+    )
+    print(
+        "All plans use 16 demonstrations. Only the fixed alternatives use the old fields."
     )
     if args.html:
         write(args.html, records)

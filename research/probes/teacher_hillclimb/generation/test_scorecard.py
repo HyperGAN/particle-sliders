@@ -65,3 +65,32 @@ def test_missing_pairs_are_failures_and_mismatched_outcomes_rejected():
     result.update(drawings="0", photos="0", joint="0")
     plan["pilot"] = "0"
     assert scorecard.observation(plan, result, result)[3] == 1
+
+
+def test_new_panels_match_each_draw_and_only_change_the_forecast():
+    plan = {"adaptive_product": "1", "adaptive_pilot": "2", "adaptive_selection": "on"}
+    fixed = (0, 1, 0, 0, 0, 18, 2)
+    adaptive = (1, 1, 1, 0, 0, 18, 2)
+    actual = scorecard.with_teaching_forecast(plan, fixed, adaptive, "on")
+    assert actual == (1, 1, 0.5, 0, 0, 18, 2)
+    for key, value in [
+        ("adaptive_product", "3"),
+        ("adaptive_pilot", "0"),
+        ("adaptive_selection", "other"),
+    ]:
+        with pytest.raises(ValueError, match="different purchase"):
+            scorecard.with_teaching_forecast(
+                {**plan, key: value}, fixed, adaptive, "on"
+            )
+    with pytest.raises(ValueError, match="different purchase"):
+        scorecard.with_teaching_forecast(plan, fixed, (*adaptive[:6], 1), "on")
+
+
+def test_panel_sizes_and_distinct_edits():
+    for panel in scorecard.PANELS:
+        conditions, effects, n = scorecard.design(panel)
+        assert len(set(conditions)) * len(set(effects)) * n == 1000
+    assert set(scorecard.design("placement")[1]).isdisjoint(
+        scorecard.design("price")[1]
+    )
+    assert scorecard.design("teaching") == scorecard.design("price")

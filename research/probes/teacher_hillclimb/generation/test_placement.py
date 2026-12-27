@@ -7,6 +7,8 @@ import pytest
 
 from . import graded, menu, modes, placement, placement_game, region, simulate, stock
 
+pytestmark = pytest.mark.research
+
 
 def groups(n, least=0.85, cosine=0.0):
     gram = np.broadcast_to(np.eye(13), (n, 13, 13))
