@@ -113,13 +113,9 @@ def decision(tints, learner, cost):
     }
 
 
-def evaluate(out, source, parts=None):
-    plan = trial.locked(source)
-    forecasts = {
-        (r["block"], r["effect"], r["target"]): r["forecast"] for r in plan["rows"]
-    }
+def score_banks(out, source, parts, panels):
     records, checks = {}, {}
-    for fold, panel in PANELS.items():
+    for fold, panel in panels.items():
         inputs = parts / fold if parts is not None else None
         records[fold], checks[fold] = readout.scored(out, source, inputs, design=panel)
         saved = out if parts is not None else source
@@ -130,6 +126,15 @@ def evaluate(out, source, parts=None):
             "different evaluation photographs or measurements",
         )
     require(standards.locked(source)["qualified"], "unqualified original print test")
+    return records, checks
+
+
+def evaluate(out, source, parts=None):
+    plan = trial.locked(source)
+    forecasts = {
+        (r["block"], r["effect"], r["target"]): r["forecast"] for r in plan["rows"]
+    }
+    records, checks = score_banks(out, source, parts, PANELS)
     tints = {e: results(records, checks, forecasts, e) for e in marginal.TINTS}
     cost = trial.search.locked(source).cost
     report = {

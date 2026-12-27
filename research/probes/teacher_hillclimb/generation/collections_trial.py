@@ -103,10 +103,10 @@ class Case(decoder.Case):
         yield "stock", 1680000 + CELLS.index((self.block, self.effect))
 
 
-def design(record, shard=None):
+def design(record, shard=None, *, cells=CELLS, case_type=Case):
     for row in record["rows"]:
         b, e = row["block"], row["effect"]
-        if shard is not None and CELLS[shard] != (b, e):
+        if shard is not None and cells[shard] != (b, e):
             continue
         w, examples = None, ()
         if row["weight"] is not None:
@@ -115,7 +115,7 @@ def design(record, shard=None):
             examples = tuple(
                 (i, f"balanced/{record['level']}", key) for i in range(COUNT)
             )
-        yield Case(b, e, "balanced", row["target"], examples), w
+        yield case_type(b, e, "balanced", row["target"], examples), w
 
 
 def locked(source):
@@ -125,11 +125,15 @@ def locked(source):
 
 
 def fit(out, source, shard):
+    record = locked(source)
+    train_cases(out, record, shard, design(record, shard))
+
+
+def train_cases(out, record, shard, cases):
     from ..field import fit as train
 
-    record = locked(source)
     rows = []
-    for case, w in design(record, shard):
+    for case, w in cases:
         for learner, seed in case.attempts():
             result = w
             if learner == "stock" and w is not None:
@@ -142,12 +146,15 @@ def fit(out, source, shard):
 
 
 def table(source, parts=None):
+    return checked(source, parts, PARAMETERS, CELLS, list(design(locked(source))))
+
+
+def checked(source, parts, filename, cells, cases):
     paths = (
-        [source / PARAMETERS]
+        [source / filename]
         if parts is None
-        else [parts / f"fits-{i}.csv" for i in range(len(CELLS))]
+        else [parts / f"fits-{i}.csv" for i in range(len(cells))]
     )
-    cases = list(design(locked(source)))
     rows = decoder.validated(paths, (case for case, _ in cases))
     for (_, w), direct in zip(cases, rows[::2], strict=True):
         require(np.array_equal(direct[3], w), "different direct prediction")

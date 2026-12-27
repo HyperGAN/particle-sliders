@@ -6184,4 +6184,3 @@ check has access to those test images. Record separate
 costs for rendering, cheap search, predictions, fitting
 and evaluation. Do not count reusing a successful earlier
 print as a new trial.
-
