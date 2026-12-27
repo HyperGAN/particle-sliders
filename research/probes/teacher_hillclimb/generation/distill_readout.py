@@ -2,6 +2,7 @@
 
 from .. import archive, study
 from ..archive import require
+from ..policy import COUNT
 from . import (
     confirm,
     confirm_readout,
@@ -65,6 +66,35 @@ def retained(rows, plans):
     }
 
 
+def paired_available(rows, plan, base):
+    """Condition only on having a paired map. Missing challengers still fail."""
+
+    def block(key):
+        return votes.distinct(
+            [
+                ((r["block"], r["effect"], r["seed"]), r)
+                for r in rows
+                if (r["arm"], r["target"]) == key
+            ]
+        )
+
+    left, right = block(("distill", plan)), block(base)
+    require(left.keys() == right.keys() and left, "unmatched trials")
+    kept = [k for k, r in right.items() if int(r["teachers"]) == COUNT]
+    a = [left[k]["visible"] for k in kept]
+    b = [right[k]["visible"] for k in kept]
+    return {
+        "all": readout.compare(rows, ("distill", plan), base),
+        "paired_available": {
+            "attempts": len(kept),
+            "distill": sum(a),
+            "paired": sum(b),
+            "wins": sum(x > y for x, y in zip(a, b, strict=True)),
+            "losses": sum(x < y for x, y in zip(a, b, strict=True)),
+        },
+    }
+
+
 def summary(rows):
     scores = {}
     count = len({(r["effect"], r["block"]) for r in rows})
@@ -79,7 +109,7 @@ def summary(rows):
         | {"both": retained(rows, positive_game.GRADED)},
         "against_paired": {
             plan: {
-                "/".join(base): readout.compare(rows, ("distill", plan), base)
+                "/".join(base): paired_available(rows, plan, base)
                 for base in positive_game.PAIRED
             }
             for plan in positive_game.GRADED

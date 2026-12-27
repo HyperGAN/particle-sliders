@@ -275,10 +275,21 @@ def write_scores(path, records):
         writer.writerows(records)
 
 
+def same_photographs(panel, source):
+    """Match actual image receipts and per-scene reference measurements across tests."""
+    earlier = archive.read(source / "confirm-test.json")
+    require(
+        all(panel[k] == earlier[k] for k in ("source", "rows")),
+        "different confirmation photographs or measurements",
+    )
+
+
 def scored(out, source, parts=None, design=ORIGINAL):
     rows = design.table(source)
     goals = standards.standards(source)
     panel, values = collect(source, rows, goals, parts, design=design)
+    if design.name in ("charts", "positive", "distill"):
+        same_photographs(panel, source)
     cal = standards.bank(archive.read(source / "color-cal.json"), "cal")
     test = standards.bank(panel, design.fold)
     if parts is not None:

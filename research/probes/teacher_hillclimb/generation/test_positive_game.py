@@ -101,3 +101,48 @@ def test_distilled_grades_and_discount_need_separate_gains():
     data["styles"]["cyan"]["games"]["distill/clear"]["other"] = 0
     data["styles"]["sepia"]["games"]["common/chart_exact"]["visible"] = 8
     assert not r.decision(data, visual)["passes"]
+
+
+def test_condition_only_on_paired_availability():
+    from . import distill_readout as r
+
+    rows = []
+    for i, (new, old) in enumerate([(None, 1), (0, None), (1, 0), (1, 1), (0, 1)]):
+        for (arm, t), value in [
+            (("distill", "clear"), new),
+            (r.positive_game.PAIRED[0], old),
+        ]:
+            rows.append(
+                {
+                    "block": i,
+                    "seed": 0,
+                    "effect": "sepia",
+                    "arm": arm,
+                    "target": t,
+                    "visible": int(bool(value)),
+                    "teachers": 0 if value is None else 16,
+                }
+            )
+    result = r.paired_available(rows, "clear", r.positive_game.PAIRED[0])
+    assert result["all"]["both_complete"] == 3
+    assert result["paired_available"] == {
+        "attempts": 4,
+        "distill": 2,
+        "paired": 3,
+        "wins": 1,
+        "losses": 2,
+    }
+    with pytest.raises(ValueError, match="unmatched"):
+        r.paired_available(rows[:-1], "clear", r.positive_game.PAIRED[0])
+
+
+def test_reused_photos_require_identical_image_and_row_receipts(tmp_path):
+    from .. import study
+    from . import readout
+
+    original = {"source": {"digest": "original"}, "rows": [[1, 2]], "receipts": ["old"]}
+    study.dump(tmp_path / "confirm-test.json", original)
+    readout.same_photographs(dict(original, receipts=["new"]), tmp_path)
+    for key in ("source", "rows"):
+        with pytest.raises(ValueError, match="different confirmation"):
+            readout.same_photographs(dict(original, **{key: []}), tmp_path)
