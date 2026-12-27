@@ -2998,3 +2998,68 @@ fill a set. Show the number of useful examples out of 80 at
 the per-request caps using both previous panels, even if a
 cheaper rule gives worse examples. No native game comparison
 or new population of requests follows from this check.
+
+## Can the released game recover the print from positives alone?
+
+We now have the [fixed estimates](results/positive-parameters.csv)
+from the eight new collections. Two of the full paired collections
+had only 11 eligible scenes. The acquired and eligible counts are
+known. Training of the paired game is in progress. We have not
+scored any of these fits or the new positive estimates on the test
+photographs. Freeze a comparison of **estimators using identical
+game training**. Can removing the need for matched subjects also
+help when an actual training run is required?
+
+**Same teaching inputs.** Use the 16 [fixed color charts](charts.py)
+in the earlier chart comparison. For each chart C, teach the change
+C W. Estimate W from the graded 64 positives, ungraded 64 positives,
+graded 32 suffix prompts or 32 neutrals as in the direct test.
+No test photos, standards, original paired fit, or training signals
+enter W. Fit the 192-step 0.20.0 game with the same three seeds
+as the paired comparison. A missing estimate fails all three.
+This gives 96 attempts. Each set of teachers consists of 16
+synthetic charts. The number of real prompts contributing to the
+estimate is a separate count. The charts buy no model renders.
+
+Compare with the earlier chart-trained mean of 15 positives on
+matched subjects, chart exact control and original photographic
+mean of 15. Use every request, including short sets. Also
+compare on the subset where the paired map existed. Include
+direct application of the 64 and 32 graded maps once per
+collection for comparison with each training seed separately.
+
+**Evaluation.** Keep raw 1× at 52/64 displayed outputs and
+eight per group, original reference doses, wrong-tint and OFF
+checks, decoder folding and blind inspection on the first
+eight photographs for each request. The same shuffle and
+anonymization procedure runs again for these comparisons with
+identity, both graded direct controls, the four proposed game
+fits and the three earlier game fits. Inspect only first seeds.
+Readers may have seen these subjects before. These are new
+shuffled votes on familiar images. Do not combine panels.
+
+Require at least nine working **exact** chart controls out of
+12 for each tint, at least 24 useful exact displays out of 32,
+at most four useful unchanged displays, and reference success
+only at 1×. Require the graded 64 plan to meet the same two
+positive thresholds with zero wrong-style fits. To recommend
+this plan over the paired estimates it must equal or beat both
+paired games in both counts for each tint and beat both on total
+working fits. It must also strictly beat the neutral control on
+both counts in each tint. Credit using grades only for a strict
+overall working gain over using all positives and no loss in
+either count per tint. Require the same main gates plus no loss
+to the 64 plan by either count per tint to recommend reducing
+the price again to 32. In addition, report any losses against
+direct application. A working game fit is not a reason to train
+when a direct map is acceptable.
+
+**How well did the cheap map predict the trained effect?** On the
+two graded plans combined, count wins and losses for the trained
+fit against its own input map and measure how many working maps
+survive all three seeds. Require agreement on at least 90% of
+fit outcomes per tint and the gap in working rate no larger
+than five points per tint to use these maps as a numerical
+screen here. There are only eight distinct collections and two
+related plans. Even perfect agreement would not establish
+equivalence for other collections, trainers or styles.
