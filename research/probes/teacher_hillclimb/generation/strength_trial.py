@@ -25,7 +25,7 @@ from . import recovery_readout as readout
 
 TAG = "strength-trial"
 PLAN = TAG + "-plan.csv"
-FROZEN = ""
+FROZEN = "1071c96dde9a9f8f383c0c865cd5df6bab0abd629ce8776237c776eefd554d3f"
 COLUMNS = [*game.COLUMNS, "length"]
 ARMS = ("clean", "paid", "paid95", "full", "full95")
 N = r.N[r.REGULAR]
