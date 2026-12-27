@@ -30,7 +30,7 @@ FIRST = 1810000
 SIZE = (N * len(ARMS[TAG]) + CHECK * len(RATIO)) // 2
 COLUMNS = [*game.COLUMNS, "eligible_goal", "supplied_pairs", "multiplier"]
 PLAN = TAG + "-plan.csv"
-FROZEN = ""
+FROZEN = "22f82f4734f75b24a74564fc7b635f72502a9f2ceea14460987189b8345570a3"
 
 
 def tasks(shard=None):
