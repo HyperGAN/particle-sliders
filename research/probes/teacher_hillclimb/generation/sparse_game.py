@@ -80,6 +80,20 @@ def options(t, rules, source):
     return rows
 
 
+def lesson(methods, tag, c, e, seed, a, panels, item, n, factor):
+    job, meta, g = recovery_game.lesson(methods, tag, c, e, seed, a, item, panels)
+    direct, calibration = recovery_game.predict(
+        panels, e, item.weight, methods.errors(e, False) * factor
+    )
+    require(
+        meta[-2] == str(direct)
+        and (len(item.selected) == n) == (item.weight is not None),
+        "different estimate or collection size",
+    )
+    meta[-1] = str(calibration)
+    return job, [*meta, str(n), str(len(item.selected)), str(factor)], g
+
+
 def jobs(source, shard=None):
     methods = teaching.locked(source)
     rules = policies(source)
@@ -89,18 +103,7 @@ def jobs(source, shard=None):
         panels = (t.test, photos)
         previous = None
         for a, (item, n, factor) in options(t, rules, source).items():
-            job, meta, g = recovery_game.lesson(
-                methods, TAG, c, e, seed, a, item, panels
-            )
-            direct, calibration = recovery_game.predict(
-                panels, e, item.weight, methods.errors(e, False) * factor
-            )
-            require(
-                meta[-2] == str(direct)
-                and (len(item.selected) == n) == (item.weight is not None),
-                "different estimate or collection size",
-            )
-            meta[-1] = str(calibration)
+            job, meta, g = lesson(methods, TAG, c, e, seed, a, panels, item, n, factor)
             trial = (job, meta, g)
             reuse = ""
             if (
@@ -110,7 +113,7 @@ def jobs(source, shard=None):
             ):
                 require(previous[0][1][3] == "eight", "unmatched reuse")
                 reuse = "eight"
-            yield job, [*meta, str(n), str(len(item.selected)), str(factor), reuse], g
+            yield job, [*meta, reuse], g
             previous = trial
 
 

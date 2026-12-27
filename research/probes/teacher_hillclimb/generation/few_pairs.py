@@ -132,6 +132,12 @@ def run(start, edit, ask, *, seed, rule=None, actions=None, review=True, refine=
     paid = stream.buy(
         collect.prompts(seed, actions), inputs.open, inputs.acquire, floor=n, required=n
     )
+    return finish(inputs, paid, ask, rule, review=review, refine=refine)
+
+
+def finish(inputs, paid, ask, rule, *, review=True, refine=None):
+    """Ask for grades only after the last purchase, even if the price was adaptive."""
+    n = rule.count
     groups, selected, answers = decide(
         inputs.table,
         paid,
