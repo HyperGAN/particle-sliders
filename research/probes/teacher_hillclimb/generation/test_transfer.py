@@ -96,3 +96,67 @@ def test_all_decision_limits_count():
         case[key] = bad
         assert not audit.decision(numeric, visual, controls)["passes"]
         case[key] = old
+
+
+def test_weights_to_balanced_ballots_and_back(tmp_path, monkeypatch):
+    import csv
+
+    from .. import archive, study
+    from . import ballot, color, donor_check, standards, votes
+
+    goals = standards.standards(simulate.DATA)
+    goal = goals["cyan"]
+    zeros = np.zeros_like(goal)
+
+    def trials(_):
+        for b in confirm.BLOCKS:
+            for arm, name, w in [
+                ("common", "chart_exact", goal),
+                ("distill", "suffix", goal),
+                ("distill", "neutral", zeros),
+            ]:
+                c = charts.Case(b, "cyan", arm, name, ())
+                for k, s in c.attempts():
+                    yield c, k, s, w
+            c = charts.Case(b, "cyan", "positive", "suffix", ())
+            yield c, "fast", None, goal if b != "set2" else None
+
+    def controls(_):
+        for c, _ in transfer.design(simulate.DATA):
+            for k, s in c.attempts():
+                yield c, k, s, zeros
+
+    tile = np.random.default_rng(147).uniform(0, 1, (64, 64, 3))
+    full = color.full_gram
+    monkeypatch.setattr(color, "full_gram", lambda x: 64 * full(x))
+    monkeypatch.setattr(transfer.positive_game, "table", trials)
+    monkeypatch.setattr(transfer, "controls", lambda s: list(controls(s)))
+    monkeypatch.setattr(donor_check, "inputs", lambda *a: iter([tile] * 64))
+    monkeypatch.setattr(standards, "standards", lambda s: goals)
+    monkeypatch.setattr(audit, "files", lambda s: {"test": "synthetic"})
+    audit.measure(tmp_path, tmp_path, None)
+    measured = archive.read(tmp_path / audit.NAME)
+    study.dump(tmp_path / audit.check.MEASURE, measured)
+    with (tmp_path / "transfer-votes.csv").open("w") as f:
+        writer = csv.writer(f)
+        writer.writerow(votes.HEAD)
+        for key, (off, on) in ballot.material(tmp_path, None, "transfer-votes"):
+            for reader in votes.READERS:
+                writer.writerow(
+                    [*key, reader, 0, 2 * int(not np.array_equal(off, on)), 1, 1]
+                )
+    study.dump(
+        tmp_path / "transfer-votes.json",
+        donor_check.receipt(tmp_path, tmp_path, "transfer-votes"),
+    )
+    out = audit.evaluate(tmp_path)
+    assert out["decision"]["passes"]
+    assert out["visual"]["distinct_pairs"] == 128
+    direct = out["visual"]["counts"]["direct"]
+    assert direct["by_block"] == [16, 0, 16, 16]
+    assert direct["missing"] == 16 and direct["suffix_wins"] == 16
+    assert out["fits"]["direct"]["working"] == 3
+    measured["panel"]["rows"][0]["scene"] = 19
+    study.dump(tmp_path / audit.check.MEASURE, measured)
+    with pytest.raises(ValueError, match="different archive test"):
+        audit.evaluate(tmp_path)
