@@ -11,7 +11,7 @@ from ..archive import require
 from . import few_game, simulate, sparse_game, staged_game, stock
 from . import recovery_readout as rr
 
-STUDIES = ("few", "few-display", "combined", "retaught", "sparse", "staged")
+STUDIES = ("few", "few-display", "shrink", "combined", "retaught", "sparse", "staged")
 BANKS = rr.METRICS[:3]
 
 
@@ -109,14 +109,18 @@ def compare(first, second, reference):
 
 def evaluate(source, name):
     require(name in STUDIES, "unknown trial")
-    tags = {"retaught": ("retaught", "few"), "staged": ("staged", "sparse")}.get(
-        name, (name,)
-    )
+    tags = {
+        "shrink": ("shrink", "few"),
+        "retaught": ("retaught", "few"),
+        "staged": ("staged", "sparse"),
+    }.get(name, (name,))
     report = archive.read(source / f"{name}.json")
     results = {}
     for mode in ("game",) if name == "combined" else ("game", "direct"):
         table = row_values(source, tags, mode)
         tests = report["comparisons"] if name == "combined" else report[mode]["tests"]
+        if name == "shrink":
+            tests = {**tests, **report[mode]["effects"]}
         comparisons = {}
         for pair, ref in tests.items():
             a, b = pair.split("/")

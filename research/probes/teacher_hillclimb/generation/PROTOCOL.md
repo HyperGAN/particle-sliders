@@ -5935,3 +5935,68 @@ menus for these readings, conditional on the tasks.
 The test asks about four unambiguous locations in a closed
 pair. A collection offering neither location or requiring
 a new kind of edit could behave quite differently.
+
+## What if we improve the 16-pair reference too?
+
+The [factorial check](results/shrink.json) gave 980
+joint game successes out of 1,000 with shrinkage at 16.
+The 12-pair result against that stronger reference
+missed the preservation bound. This changes what we need
+to compare before recommending a cheaper policy.
+
+Reuse the 1,000 [sparse requests](results/sparse-plan.csv).
+The cheap forecasts for that experiment and the adaptive
+rule are known. Fitting the additional four-pair arm
+has started. We have not inspected its weights or scored
+any game outcomes from this panel. The seven-arm game
+fits have not begun. Leave the earlier hypotheses as
+written. This is a follow-up check against a higher price.
+
+Add two arms with 16 eligible pairs. **Shrunk** keeps the
+existing 75th percentile, shrinkage and 95% strength from
+the earlier test. **Pruned** uses the same half-maximum
+row cutoff, restoration, 87.5th percentile and strength
+as the new eight. Require the same purchased pairs,
+direction examples and questions between the two new
+arms and a matching purchase prefix with the first 12.
+Use the same training and scoring methods, game seed
+and adaptive design algorithm as the smaller budgets.
+Recheck purchases against the RGB callbacks. Record
+both direct and two-error predictions before fitting.
+
+1. Repeat the comparison of 12 with 16, both with
+   shrinkage. Require at least 20% fewer paid renders.
+   Report it separately from the first draw. Give the
+   joint difference with both panels pooled at equal
+   weight by resampling inside each cell of each panel.
+   The pooled result is descriptive because the first
+   test motivated this question.
+2. Test whether **eight pruned** can replace **both**
+   improved policies at 16 with at least 45% fewer
+   renders. Each comparison has to pass. Also check 12
+   pruned against both with a 20% saving. Compare the
+   adaptive four-to-twelve rule against both with a
+   60% saving, requiring eight to qualify before
+   crediting the adaptive result. Give results for six
+   against both at 55% savings as an additional diagnostic.
+   Compare the two expensive plans to each other at
+   equal render count without a preservation claim.
+3. Use the same price limits on every test. Up to four
+   targeted questions, at least 99 exact successes in
+   each of the ten cells, no wrong effects from the
+   exact control or either side. Require the 95% paired
+   lower bound strictly above −2 points on each bank
+   and jointly and no loss of over five points in any
+   cell on any of these measures. Use the same 10,000
+   bootstrap draws and also check the discrete bootstrap
+   quantiles by convolution. Keep the simulation primary.
+   Report successes and comparisons for direct use and
+   the game separately, including short purchases.
+   For each difference check whether direct and the
+   two-error prediction track the game to within the
+   earlier ±5 points over the whole paired interval.
+
+A favorable result would apply to one simulated family,
+with the same feature axes and the same test photos.
+A more expensive comparison changes neither the limits
+of the benchmark nor the cost of discovering the rule.
