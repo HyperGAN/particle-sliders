@@ -104,3 +104,49 @@ def test_gates_include_controls_wrong_tint_each_family_and_both_comparisons():
         outcomes[name]["crossed"]["stock"]["joint"] = True
     assert not result()["specific"]
     assert report.decision(outcomes, True)["direct"]["specific"]
+
+
+def test_reader_positions_recover_the_preference_with_missing_and_identical(
+    tmp_path, monkeypatch
+):
+    from . import shade_review as review
+
+    weights = {
+        (e, arm, "stock"): None if arm == "crossed" and e == "gold" else np.eye(4, 3)
+        for e in trial.NAMES
+        for arm in ("specific", "preset", "crossed")
+    }
+    monkeypatch.setattr(trial, "paid", lambda _: weights)
+    index = []
+    for e, a, i in review.targets():
+        other = "a" * 64 if a == "preset" and e == "sky" else "b" * 64
+        if weights[e, a, "stock"] is None:
+            other = ""
+        index.append([e, a, i, "a" * 64, other])
+    review.write(tmp_path / review.INSPECT, review.INDEX, index)
+    catalog = review.cases(tmp_path / review.INSPECT, weights)
+    for reader in review.votes.READERS:
+        jobs = review.randomize(catalog, reader)
+        assert len(jobs) == 168
+        assert sum(k for _, _, k in jobs) == 84
+        rows = []
+        for j, (e, a, i), pos in jobs:
+            winner = pos if a == "preset" else (1 - pos)
+            rows.append([j, render.SHADES[e], review.OPTIONS[winner]])
+        folder = tmp_path / reader
+        folder.mkdir()
+        review.write(folder / "ratings.csv", review.FORM, rows)
+    review.collect(tmp_path, tmp_path, tmp_path)
+    results = review.evaluate(tmp_path)
+    assert results["ballots"] == 504
+    assert results["preferences"]["preset"]["totals"] == {
+        "win": 84,
+        "identical": 12,
+        "tie": 12,
+    }
+    assert results["preferences"]["crossed"]["totals"] == {"missing": 12, "loss": 84}
+    assert review.result(["specific", "neither", "alternative"]) == "tie"
+    file = tmp_path / review.VOTES
+    file.write_text("\n".join(file.read_text().splitlines()[:-1]) + "\n")
+    with pytest.raises(ValueError):
+        review.evaluate(tmp_path)
