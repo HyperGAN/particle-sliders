@@ -131,8 +131,28 @@ def report(choices, outcomes, *, compare):
 
 
 def sensitivity(rows, outcomes, original):
+    result = policy_test(
+        rows,
+        outcomes,
+        full=original["costs"]["full"]["reviews"],
+        clean=original["decision"]["clean"],
+    )
+    observed = result["estimates"]["1/90"]["fast"]["five"]
+    require(
+        np.allclose(
+            [observed["joint"] * len(rows), observed["wrong"] * len(rows)],
+            original["correlated"]["minority"]["expected_joint_and_wrong"],
+            atol=1e-9,
+            rtol=0,
+        ),
+        "different shared error result",
+    )
+    return result
+
+
+def policy_test(rows, outcomes, *, full, clean):
+    """Apply identical stopping rules to fixed or adaptive demonstrations."""
     truth = [truth_votes(r) for r in rows]
-    full = original["costs"]["full"]["reviews"]
     result = {}
     for readers, p in product(READERS, ACCURACY):
         key = f"{readers}/{round(p * 100)}"
@@ -141,22 +161,11 @@ def sensitivity(rows, outcomes, original):
             k: report(x, v, compare=key == PRIMARY) for k, v in outcomes.items()
         }
     n = len(rows)
-    previous = original["correlated"]["minority"]
-    observed = result["1/90"]["fast"]["five"]
-    require(
-        np.allclose(
-            [observed["joint"] * n, observed["wrong"] * n],
-            previous["expected_joint_and_wrong"],
-            atol=1e-9,
-            rtol=0,
-        ),
-        "different shared error result",
-    )
 
     def passes(r):
         before, after = r["five"], r["nine"]
         return (
-            original["decision"]["clean"]
+            clean
             and r["joint_change"]["interval_pp"][0] > 0
             and r["joint_change"]["worst_cell_pp"] >= -5
             and after["wrong"] < before["wrong"]

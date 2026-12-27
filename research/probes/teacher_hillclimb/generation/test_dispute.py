@@ -93,3 +93,57 @@ def test_cost_intervals_stay_paired_and_a_risk_increase_is_worse():
     assert scores["wrong_change"]["worst_cell_pp"] == 25
     assert scores["reviews_change"]["interval"] == [4, 4]
     assert scores["beyond_five_change"]["interval_pp"] == [100, 100]
+
+
+def test_same_stopping_rules_consume_only_the_expected_extra_questions():
+    from . import reconsider, reconsider_readout
+
+    rows = [
+        dict(zip(reconsider.COLUMNS, row, strict=True))
+        for row in votes.records(simulate.DATA / reconsider.PLAN, reconsider.COLUMNS)
+    ]
+    n = len(rows)
+    assert n == 320 and len({r["seed"] for r in rows}) == 320
+    for r, (tag, c, e, seed, _) in zip(rows, reconsider.tasks(), strict=True):
+        assert [tag, c, e, str(seed)] == [
+            r["study"],
+            r["condition"],
+            r["effect"],
+            r["seed"],
+        ]
+        assert r["extended_votes"].startswith(r["first_votes"])
+        d.check_trace(r)
+    ok = np.tile([1, 1, 1, 0], (n, 1))
+    wrong = np.tile([0, 0, 0, 1], (n, 1))
+    result = reconsider_readout.summarize(
+        rows, {"clean": ok, "game": ok, "direct": ok}, {"game": wrong, "direct": wrong}
+    )
+    assert result["clean"] and result["forecast"]["interval_pp"] == [0, 0]
+    assert result["switched"] == 2
+    assert (result["five_reviews"], result["nine_reviews"], result["full_reviews"]) == (
+        1076,
+        1219,
+        6089,
+    )
+    assert result["observed"]["game"]["nine"] == [318, 318, 318, 2]
+
+
+def test_votes_cannot_rescue_an_unlearnable_location():
+    n = 320
+    rows = [{"other_group": "101010101", "correct": "101010101"}] * n
+    scores = np.zeros((n, 2, 2), int)
+    scores[:, 1, 0] = 1
+    scores[:, 0, 1] = 1
+    f = d.policy_test(rows, {"game": scores}, full=n * 19, clean=True)
+    assert f["passes"]["game"]
+    assert f["estimates"]["9/90"]["game"]["joint_change"]["difference_pp"] > 0
+    assert f["estimates"]["1/90"]["game"]["nine"]["wrong"] == pytest.approx(0.1)
+    assert not d.policy_test(rows, {"game": scores}, full=n * 19, clean=False)[
+        "passes"
+    ]["game"]
+    assert not d.policy_test(rows, {"game": scores}, full=n * 3, clean=True)["passes"][
+        "game"
+    ]
+    assert not d.policy_test(rows, {"game": scores * 0}, full=n * 19, clean=True)[
+        "passes"
+    ]["game"]
