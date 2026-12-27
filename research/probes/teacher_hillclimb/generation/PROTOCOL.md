@@ -6637,3 +6637,13 @@ and costs before fitting the new arms.
   forecasts predict the main gain using the same ±5 point
   criterion. Avoid generalizing from these two families of
   exactly representable effects.
+
+### Check the cases where omitting the tint fails
+
+In a replay of the readout with perfect control weights
+before training, the exact primary effect alone passed
+487 of the 1,000 tinted requests. Report a descriptive
+breakdown of successes, wins and losses according to
+whether the exact primary alone passes both banks.
+This is an additional diagnostic on the frozen choices.
+It does not affect the paired test or selection.

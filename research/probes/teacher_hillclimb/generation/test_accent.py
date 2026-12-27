@@ -97,6 +97,17 @@ def test_predictions_agree_with_individual_pixel_measurements(e):
     assert accent_readout.score(None, None, None) == [0] * 4
 
 
+def test_missing_a_color_matters_on_some_draws():
+    data = {a: np.zeros((1, 3, 4), int) for a in accent_readout.ARMS}
+    data["protected"][0, 0, 2] = data["protected"][0, 2, 2] = 1
+    data["eight"][0, 1, 2] = data["eight"][0, 2, 2] = 1
+    table = accent_readout.split_by_omission(np.array([[False, True, True]]), data)
+    assert table["fails"]["requests"] == table["fails"]["wins"] == 1
+    assert not table["fails"]["losses"]
+    assert table["passes"]["requests"] == 2 and table["passes"]["losses"] == 1
+    assert table["passes"]["joint"]["eight"] == 2
+
+
 def test_frozen_links_check_all_five_arms():
     rows = list(islice(accent_game.jobs(simulate.DATA), 5))
     assert tuple(job[1][3] for job, _, _ in rows) == accent_game.ARMS

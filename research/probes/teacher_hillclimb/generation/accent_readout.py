@@ -52,13 +52,33 @@ def omissions(source):
         archive.read(source / "subjects-test.json")["source"],
     )
     counts = {e: {"primary": 0, "tint": 0} for e in pixels.EFFECTS}
+    sufficient = []
     for c, e, seed in sparse_game.tasks():
         boards = (simulate.draw(e, c, seed, n=breadth.STREAM).test, photos)
         first = pixels.filters(e)[0]
         extra = accent.tint(e, seed)[0]
         for key, w in (("primary", first), ("tint", extra)):
-            counts[e][key] += int(all(works(g, w, first + extra) for g in boards))
-    return counts
+            hit = all(works(g, w, first + extra) for g in boards)
+            counts[e][key] += int(hit)
+            if key == "primary":
+                sufficient.append(hit)
+    return counts, np.asarray(sufficient).reshape(staged_readout.SHAPE)
+
+
+def split_by_omission(single, data):
+    """Diagnostic only. Separate requests where the primary alone passed."""
+    rows = {}
+    require(single.dtype == bool, "expected a binary omission check")
+    for label, mask in (("passes", single), ("fails", ~single)):
+        scores = {a: int(data[a][..., 2][mask].sum()) for a in ARMS}
+        delta = (data["protected"][..., 2] - data["eight"][..., 2])[mask]
+        rows[label] = {
+            "requests": int(mask.sum()),
+            "joint": scores,
+            "wins": int((delta > 0).sum()),
+            "losses": int((delta < 0).sum()),
+        }
+    return rows
 
 
 def panels(source, replay):
@@ -135,13 +155,19 @@ def evaluate(out, source, parts=None):
         game.checked(source),
         score=score,
     )
-    result = {"omissions": omissions(source)}
+    counts, single = omissions(source)
+    result = {"omissions": counts}
     for name, full, direct, ledger in panels(source, replay):
         result[name] = {
             "game": matched(full, ledger),
             "direct": matched(direct, ledger),
             "forecasts": few_readout.forecasts(full, ledger, pairs=PAIRS),
         }
+        if name == "tint":
+            result["primary_alone"] = {
+                "game": split_by_omission(single, full),
+                "direct": split_by_omission(single, direct),
+            }
     for method in ("direct", "game"):
         tint, ordinary = (result[p][method]["tests"] for p in ("tint", "ordinary"))
         ok = (
