@@ -6521,3 +6521,119 @@ concerns differences from the four-grade rule, which
 could itself be wrong. It assumes the answers are
 unaffected by the order and number of questions.
 
+
+## When does dropping a weak feature erase the requested edit?
+
+A small RGB coefficient can matter on nearly every pixel.
+An example is a faint paper color underneath a bright pair
+of trails. A threshold applied only to coefficients can
+delete a real part of the request. Can we protect these
+parts while keeping the noise reduction on the previous
+tasks? This is a test of target construction after collecting
+eight pairs. Freeze it before observing the game outcomes
+for these purchases.
+
+### Development and decision
+
+Reuse the 1,280 [development draws](#do-weak-filter-coefficients-explain-the-remaining-errors)
+and make an additional version of each with a secondary
+tint. We tried bounding the total change from deletion,
+limiting the amount removed, checking each feature on
+the purchased subjects and checking the variation across
+examples. Record the last two sweeps and select the round
+cutoffs below. The prediction with two errors still uses
+the previous training errors for the primary effect
+alone. We also started an exploratory check of the first
+two development seeds in each cell with perfect teachers,
+the unpruned estimate, deletion by coefficient alone and
+a rule using only a 10% response guard. This checks
+whether training on compound changes looks feasible.
+These checks can inform the design. None enter testing.
+
+Keep the full Eight grade procedure. Protect a coefficient
+row from deletion if any of these conditions holds.
+
+1. Its RGB length is at least 50% of the largest,
+   as before.
+2. On the eight subjects, the length of its response
+   alone reaches 20% of the length of the whole estimate.
+3. That response reaches 10% and the row looks consistent.
+   Fit each of the up to six chosen examples separately.
+   Divide by the length of the example's response on the
+   same eight subjects, with a floor of 10⁻¹⁰. Take the
+   coordinatewise median across the normalized filters.
+   Require the RGB length of the median absolute deviations
+   in the row to be at most a quarter of the RGB length
+   of its median, using a floor of 10⁻⁹ on the latter.
+
+Apply the original limited restoration of length after
+deletion. No test images, target colors, dose labels,
+true filters or extra grades enter this decision. Leave
+estimation before deletion and all teaching settings fixed.
+
+### Add a tint to the request
+
+Use the 1,000 draws in the [eight-pair comparison](#do-weak-filter-coefficients-explain-the-remaining-errors).
+Reuse their training seeds, neutrals, proposal identities,
+failures, coarse scores and targeted answers. We know the
+forecast totals for the original requests. This is a
+matched modification of them. It measures what happens if
+the questions still concern the primary effect. It does
+not model how a new prompt would change the generator.
+
+For a request with seed `s` use NumPy's default generator
+at `9900000 + s`. Draw three independent uniform numbers
+on [0.05, 1] and normalize the triple to unit length.
+Use the next draw for a length.
+
+- For trails, add the triple times a length uniform on
+  [0.035, 0.095] times the available headroom (one minus
+  gray). This gives a light wash over the darker areas.
+- For cyanotype, subtract the triple times a length uniform
+  on [0.025, 0.085] times gray. This changes the paper color.
+
+In each candidate teacher, include the additional change
+times the original dose of the intended primary effect,
+times a fresh Gaussian factor with mean 1 and deviation
+0.15 clipped to [0.5, 1.5]. This step belongs solely to
+the simulator. Recompute the grouping of the measured
+changes and ask for grades only on demand. Both the
+primary effect and the specified tint enter the answer.
+As before, use continuous RGB changes before display.
+
+### Matched score
+
+Use the frozen plain and coefficient-only eight-pair fits
+on ordinary requests, plus a fresh protected fit. For
+the version including the tint run four arms. Give one
+perfect teachers as a control. Use the same paid examples,
+grades and group for plain, coefficient-only and protected
+targets. In all arms keep the same 16 adaptive demonstrations
+per estimate, one run at 128 steps and ParticleGAN 0.20.1.
+Check all paid choices from RGB callbacks. Count short
+purchases as failures. Record predictions, training inputs
+and costs before fitting the new arms.
+
+- Primary. Require **at least five points more joint
+  successes** at raw 1× for Protected vs Eight with tint,
+  a positive lower 95% paired bound and no cell losing
+  over five points on drawings, photographic shapes or both.
+  On ordinary requests require preservation against Eight.
+- To claim a benefit over leaving every coefficient alone,
+  also require preservation against Plain in each panel.
+  Apply the same five-point test for a gain over Plain.
+  Keep wins and losses regardless of which tests pass.
+- Use the same 52 of 64, eight per group, 75–125% dose,
+  15% spill, 10,000 stratified paired resamples and strict
+  preservation margin above −2 points as in the original
+  eight-pair comparison. Require at least 99 perfect-teacher
+  successes in each cell of 100 and no successes on the
+  other primary edit on either bank for each comparison.
+  Report the same tests separately for direct application.
+- To see if the score even needs the tint, apply the exact
+  primary alone. As a negative control apply the tint
+  alone. Count joint successes for these omissions. Test
+  how accurately the original direct and two-error
+  forecasts predict the main gain using the same ±5 point
+  criterion. Avoid generalizing from these two families of
+  exactly representable effects.
