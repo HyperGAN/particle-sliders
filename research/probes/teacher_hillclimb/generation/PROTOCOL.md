@@ -6433,3 +6433,91 @@ CPU time including repeating the 16 calibration fits.
 The test concerns these four exactly expressible edits
 and simulated labels. It does not validate a human
 review workflow or a generative slider.
+
+## When does an eight-pair request need a second opinion?
+
+This follow-up reuses the [eight-pair study](#do-weak-filter-coefficients-explain-the-remaining-errors).
+The purchases, the two possible sets of demonstrations, the
+number whose training inputs differ and their aggregate
+forecasts are known. No game outputs on this sample are
+available at the time of this decision. This is a new
+question on the same requests.
+
+### Choose when to ask
+
+We explored indicators on the same 1,280 development
+requests as the cutoff sweep. We looked at the difference
+in mean subject match, group sizes, strongest and average
+intensity, within-group agreement, lengths, separation,
+combinations and the first answer. In particular, stopping
+after a first top grade changed the preferred group once
+without costing a direct success. A round rule using only
+match and size plus that stop cost less than one check per
+request on average and lost five net direct successes.
+Record a final sweep around it. These are exploratory choices.
+
+Use the same eight pairs, features, estimates, pruning
+and adaptive teaching. Name the group that wins a tie
+A. For a single group take the existing no-question rule.
+Otherwise subtract B's mean match from A's. Add one tenth
+of the difference in shares of the eight teachers. For
+example, a 5-to-3 split adds 0.025. Use this sum as a
+measure of confidence.
+
+- **Selective** chooses A without checking at 0.10 or more.
+  Otherwise ask about A's highest-intensity example. A grade
+  of 2 selects A immediately. For 0 or 1 continue the
+  ordinary [four-grade procedure](#can-we-stop-asking-for-grades-earlier),
+  counting this first answer exactly once.
+- **First** omits only the zero-question shortcut. Keep this
+  comparison separate to show what happens without trusting
+  the match scores so much.
+- **Eight** and **No grades** are the two original controls.
+  Both are already planned for the same 1,000 cases.
+
+### What would justify asking less?
+
+Freeze the decisions before opening any of those trained
+outcomes. Check the live RGB collector with skipped answers
+hidden. For each choice verify that the teaching images and
+requested change match a pre-existing plan. Use its actual
+first-try outcome at 1×. Keep everything paired by request
+and seed, including short purchases and failures.
+
+The primary comparison is Selective vs Eight. Require half
+as many targeted questions or fewer in total, at most four
+on any request, and no extra purchases. Use the same exact
+control, zero wrong effects, lower bounds strictly above
+−2 points on both banks and jointly, and worst-cell
+loss of at most five points as for the eight-pair study.
+Apply separately to the trained and direct versions. Report
+First with a 25% saving requirement as a diagnostic.
+Compare to assigning questions independently of the
+request by mixing Eight with No grades at the same
+mean question bill. Recalculate the fraction in each
+of 10,000 paired resamples within cells. Report the
+interval on the joint difference.
+
+### Can we check the risk before training?
+
+Count the times the decisions change the actual estimate.
+With the same deterministic demonstration generator,
+trainer, seed and test, any loss in raw binary success
+requires a different estimate. For a second check without
+training, take 1,000 new draws per cell with seeds
+2610000 + 1000 times the cell index + 0 through 999.
+Give the empirical worst possible loss and the
+[one-sided 95% upper bound](stream_readout.py) on a
+change. Check for an upper bound below two points overall
+along with the same question savings. Do not count a
+change as an observed failure.
+
+Stress just the confidence in subject match by repeating
+this decision check with the same purchases and groups
+but replacing every match by one minus that match for
+both policies. Keep all targeted answers fixed. A reversed
+score is a deliberately adverse diagnostic. The bound
+concerns differences from the four-grade rule, which
+could itself be wrong. It assumes the answers are
+unaffected by the order and number of questions.
+
