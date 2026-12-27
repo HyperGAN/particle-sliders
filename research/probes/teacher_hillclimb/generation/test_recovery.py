@@ -16,6 +16,7 @@ def answers(name):
         if name == r.LOCATION and not k.endswith("clean"):
             votes = "1" * (20 if k == "full" else 4)
         row = {"renders": 48, "teachers": 16, "votes": votes, "direct": 1, "pilot": 2}
+        row["targeted_pairs"] = 0 if name == r.LOCATION else 16
         ledger[k] = [row.copy() for _ in range(len(cells) * n)]
     return data, ledger
 
@@ -33,9 +34,11 @@ def test_same_estimates_and_paid_inputs_on_unequal_review_budgets():
         assert r.score((drawings, drawings), e, x["clean"].weight) == [1, 1, 1, 0]
         assert r.score((drawings, drawings), e, None) == [0, 0, 0, 0]
         if panel == r.LOCATION:
+            assert x["paid"].targeted_pairs == 0
             assert x["paid"].paid == x["full"].paid
             assert len(x["paid"].checks) <= 5 < len(x["full"].checks)
         else:
+            assert x["paid"].targeted_pairs >= 16 and not x["paid"].checks
             assert x["paid"].selected == x["stopped_all"].selected
             assert x["full"].record()[1] == 96
 

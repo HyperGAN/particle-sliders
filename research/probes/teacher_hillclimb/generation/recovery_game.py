@@ -12,7 +12,16 @@ import numpy as np
 from .. import archive
 from ..archive import require
 from ..policy import COUNT
-from . import mode_game, region_game, release, simulate, stock, teaching, votes
+from . import (
+    mode_game,
+    region_game,
+    relative,
+    release,
+    simulate,
+    stock,
+    teaching,
+    votes,
+)
 from . import recovery as r
 
 PLAN = r.TAG + "-plan.csv"
@@ -27,6 +36,8 @@ COLUMNS = [
     "direction",
     "inspections",
     "votes",
+    "limited",
+    "targeted_pairs",
     "targets_sha256",
     "fields",
     "scale",
@@ -95,6 +106,19 @@ def jobs(source, shard=None):
 
 
 def plan(out, source):
+    # Rebuild the choice, then independently require all four additional seeds.
+    choice = relative.design(source)
+    require(choice == archive.read(source / relative.LOCK), "changed rule")
+    validation = relative.summarize(
+        source,
+        *relative.winner(source),
+        archive.read(source / relative.CHECK),
+        relative.EXTRA,
+    )
+    require(
+        validation == archive.read(source / "relative-validation.json"),
+        "incorrect preflight",
+    )
     with (out / PLAN).open("w", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(COLUMNS)

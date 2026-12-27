@@ -61,6 +61,8 @@ class Estimate:
     direction: tuple
     checks: tuple
     weight: np.ndarray | None
+    limited: bool = False
+    targeted_pairs: int = 0
 
     def record(self):
         return [
@@ -71,13 +73,15 @@ class Estimate:
             region_game.encode(self.direction),
             region_game.encode(j for j, _ in self.checks),
             "".join(str(int(v)) for _, v in self.checks),
+            int(self.limited),
+            self.targeted_pairs,
             ""
             if self.weight is None
             else archive.digest(self.weight.astype("<f8").tobytes()),
         ]
 
 
-def estimate(t, paid, ids, direction, w, checks=()):
+def estimate(t, paid, ids, direction, w, limited, checks=(), *, targeted=False):
     eligible = np.flatnonzero(paid & t.menu.valid[: len(paid)])
     observed = [j for j, _ in checks]
     require(
@@ -96,6 +100,8 @@ def estimate(t, paid, ids, direction, w, checks=()):
         tuple(direction),
         tuple(checks),
         w,
+        limited,
+        len(eligible) if targeted else 0,
     )
 
 
@@ -110,7 +116,7 @@ def collect(source, name, c, e, seed):
     if name == REGULAR:
         t = simulate.draw(e, c, seed, n=breadth.STREAM)
         drawings = t.test
-        for arm, ids, paid, coef, selected, _ in stream_game.choices(
+        for arm, ids, paid, coef, selected, limited in stream_game.choices(
             t, "targeted", 24, *rules()
         ):
             if arm not in ("stopped", "stopped_all", "full_all", "full"):
@@ -121,7 +127,7 @@ def collect(source, name, c, e, seed):
                 "multiple targets",
             )
             key = "paid" if arm == "stopped" else arm
-            estimates[key] = estimate(t, paid, ids, selected, w)
+            estimates[key] = estimate(t, paid, ids, selected, w, limited, targeted=True)
         for top, all_pairs in (("paid", "stopped_all"), ("full", "full_all")):
             a, b = estimates[top], estimates[all_pairs]
             require(
@@ -133,7 +139,7 @@ def collect(source, name, c, e, seed):
         t = region.draw(region.photos(source), c, e, seed)
         drawings = region.drawings(seed)
         paid = stream.purchase(t, t.menu, 24)
-        for arm, ids, selected, w, _, checks in mode_game.choices(
+        for arm, ids, selected, w, limited, checks in mode_game.choices(
             t, paid, modes.locked(source)
         ):
             if arm not in ("minority", "full"):
@@ -145,7 +151,7 @@ def collect(source, name, c, e, seed):
                 "different review allowance",
             )
             estimates["paid" if arm == "minority" else "full"] = estimate(
-                t, paid, ids, selected, w, checks
+                t, paid, ids, selected, w, limited, checks
             )
     estimates["fixed_clean"] = exact
     estimates["fixed_paid"] = estimates["paid"]

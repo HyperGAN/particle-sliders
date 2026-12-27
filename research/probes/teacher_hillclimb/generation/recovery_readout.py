@@ -63,13 +63,16 @@ def contrast(a, b, name):
 def prices(meta):
     cost = np.array([int(row["renders"]) for row in meta])
     reviews = np.array([len(row["votes"]) for row in meta])
+    targeted = np.array([int(row["targeted_pairs"]) for row in meta])
     return {
         "short": sum(int(row["teachers"]) < COUNT for row in meta),
         "renders": int(cost.sum()),
         "mean": float(cost.mean()),
-        "reviews": int(reviews.sum()),
-        "mean_reviews": float(reviews.mean()),
-        "max_reviews": int(reviews.max()),
+        "targeted_pairs": int(targeted.sum()),
+        "mean_targeted": float(targeted.mean()),
+        "location_checks": int(reviews.sum()),
+        "mean_location_checks": float(reviews.mean()),
+        "max_location_checks": int(reviews.max()),
     }
 
 
@@ -114,8 +117,8 @@ def summarize(name, data, ledger):
         )
     else:
         saved = (
-            5 * paid["reviews"] <= full["reviews"]
-            and paid["max_reviews"] <= 5
+            5 * paid["location_checks"] <= full["location_checks"]
+            and paid["max_location_checks"] <= 5
             and paid["wrong"] * 100 <= len(cells) * n
             and tests["full"]["preserved"]
         )

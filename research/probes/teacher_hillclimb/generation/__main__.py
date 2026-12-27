@@ -508,10 +508,12 @@ def teaching_check():
         panels = archive.read(out / "recovery.json")
     for name, study in panels.items():
         print(name)
-        print("Plan              Renders  Checks  Drawings  Photos  Both  Wrong")
+        print(
+            "Plan              Renders  Graded Location  Drawings  Photos  Both  Wrong"
+        )
         for arm, x in study["counts"].items():
             print(
-                f"{arm:17} {x['mean']:7.2f} {x['mean_reviews']:7.2f} {x['drawings']:9} {x['photos']:7} {x['joint']:5} {x['wrong']:6}"
+                f"{arm:17} {x['mean']:7.2f} {x['mean_targeted']:7.2f} {x['mean_location_checks']:8.2f} {x['drawings']:9} {x['photos']:7} {x['joint']:5} {x['wrong']:6}"
             )
         for arm, x in study["paid_vs"].items():
             y = x["metrics"]["joint"]
