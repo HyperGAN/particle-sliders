@@ -37,6 +37,8 @@ PANELS = {
             "twelve": "Pruned 12",
             "plain": "Plain eight",
             "eight": "Eight",
+            "first": "Ask first",
+            "selective": "Selective",
             "ungraded": "No grades",
             "six": "Six",
             "four": "Four",
@@ -118,6 +120,20 @@ def chosen(plan, hashes, results, key):
     return results[arm][key]
 
 
+def selective(plan, hashes, results, key):
+    """Inherit the chosen outcomes but charge only for the observed prefix."""
+    winner = plan["winner"]
+    cost = len(plan["votes"])
+    check(
+        plan["arm"] in ("selective", "first")
+        and winner == ("ungraded" if cost <= 1 else "eight")
+        and hashes.get((winner, key)) == plan["chosen_sha256"]
+        and cost <= results["eight"][key][-1],
+        "unmatched selective review",
+    )
+    return (*results[winner][key][:-1], cost)
+
+
 def design(panel):
     if panel == "placement":
         return ("common", "rare"), LOCATIONS, 125
@@ -181,6 +197,13 @@ def load(source, panel):
                     if prefix == "staged":
                         check(name == "four", "unexpected fourth purchase")
                         results["staged"][key] = chosen(plan, hashes, results, key)
+    if panel == "price":
+        with (source / "selective-plan.csv").open() as f:
+            for row in csv.DictReader(f):
+                key = (row["condition"], row["effect"], int(row["seed"]))
+                item = selective(row, hashes, results, key)
+                check(key not in results[row["arm"]], "repeated review")
+                results[row["arm"]][key] = item
     conditions, effects, size = design(panel)
     expected = {
         (c, e, start + 1000 * (i * len(effects) + j) + k)
@@ -213,11 +236,18 @@ def load(source, panel):
     adaptive = (
         json.loads((source / "staged.json").read_text()) if panel == "price" else None
     )
+    special = (
+        json.loads((source / "selective.json").read_text())
+        if panel == "price"
+        else None
+    )
     for arm, items in results.items():
         for index, key in enumerate(("game", "direct")):
             study = adaptive if arm in ("four", "staged") else report
             if arm in improved:
                 study = larger
+            if arm in ("selective", "first"):
+                study = special
             row = study[key]["counts"][arm]
             check(
                 [sum(v[i] for v in items.values()) for i in (index, 3, 5)]

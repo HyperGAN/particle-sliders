@@ -86,6 +86,26 @@ def test_new_panels_match_each_draw_and_only_change_the_forecast():
         scorecard.with_teaching_forecast(plan, fixed, (*adaptive[:6], 1), "on")
 
 
+def test_shortcuts_copy_a_fit_and_only_charge_for_questions_actually_asked():
+    key = ("weak", "prismatic", 1)
+    rows = {
+        "eight": {key: (1, 1, 1, 0, 0, 20, 4)},
+        "ungraded": {key: (0, 1, 0.5, 0, 0, 20, 0)},
+    }
+    hashes = {("ungraded", key): "early", ("eight", key): "all"}
+    plan = {
+        "arm": "first",
+        "winner": "ungraded",
+        "chosen_sha256": "early",
+        "votes": "2",
+    }
+    assert scorecard.selective(plan, hashes, rows, key) == (0, 1, 0.5, 0, 0, 20, 1)
+    with pytest.raises(ValueError, match="unmatched"):
+        scorecard.selective({**plan, "votes": "12"}, hashes, rows, key)
+    later = {**plan, "winner": "eight", "chosen_sha256": "all", "votes": "1221"}
+    assert scorecard.selective(later, hashes, rows, key) == rows["eight"][key]
+
+
 def test_panel_sizes_and_distinct_edits():
     for panel in scorecard.PANELS:
         conditions, effects, n = scorecard.design(panel)
