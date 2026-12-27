@@ -119,6 +119,26 @@ def test_training_value_requires_own_control_and_absolute_wrong_location_limit()
     assert checks["full"]["can_skip"]
 
 
+def test_separate_steps_compare_to_their_own_controls():
+    from . import normalized as n
+
+    mode = r.LOCATION
+    _, log = answers(mode)
+    y = {k: answers(mode)[0] for k in ("original", n.TAG, "adaptive")}
+    assert len(list(n.fixed_rows(r.simulate.DATA, 6))) == n.SHARD_SIZE
+    y["original"]["paid"][..., :3] = 0
+    y["original"]["clean"][..., :3] = 0
+    y[n.TAG]["paid"][:, :10, :3] = 0
+    p = {k: d["paid"][..., 2] for k, d in y.items()}
+    z = n.summarize(mode, y, p, log)
+    assert z["units"]["gain"] and z["fields"]["gain"]
+    assert not z["simpler"]["preserved"] and not z["controls"]["original"]
+    assert z["fields"]["prediction"]["within_five_points"]
+    y[n.TAG]["clean"][0, :2, :3] = 0
+    z = n.summarize(mode, y, p, log)
+    assert not z["units"]["gain"] and z["fields"]["gain"]
+
+
 def test_relative_rule_needs_only_the_supplied_map_and_covers_all_slots(monkeypatch):
     from . import band, recovery_game, relative, teaching
 

@@ -50,13 +50,13 @@ def change_units(x, y, length):
     return s * x, s * y, s
 
 
-def fit(source, out):
+def fit(source, out, *, lengths=LENGTHS, filename=DEV):
     from .. import field
 
     require(all(version(k) == v for k, v in release.STACK.items()), "wrong release")
     x = textures.locked(source)
     rows = []
-    for seed, length, effect in product(SEEDS, LENGTHS, EFFECTS):
+    for seed, length, effect in product(SEEDS, lengths, EFFECTS):
         a, b, s = change_units(x, x @ goal(effect), length)
         w = field.fit(
             a, b, seed=seed, release=release.VERSION, **stock.field_control.locked()
@@ -71,7 +71,7 @@ def fit(source, out):
             }
         )
         print(seed, length, effect, flush=True)
-    study.dump(out / DEV, rows)
+    study.dump(out / filename, rows)
 
 
 def design(source):
