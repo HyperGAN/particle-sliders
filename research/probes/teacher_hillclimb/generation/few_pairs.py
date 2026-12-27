@@ -52,12 +52,13 @@ GRID = tuple(
 )
 
 
-def decide(table, paid, gram, products, n, ask, *, source):
+def decide(table, paid, gram, products, n, ask, *, source, review=True):
     groups = graded.prepare(table, paid, gram, products, False, required=n)
     if len(groups.ids) < n:
         return groups, np.empty(0, int), ()
-    rule = grade_search.locked(source)["few"]
-    selected, answers = groups.select(rule, ask, stop_order=grade_order.locked(source))
+    rule = grade_search.locked(source)["few" if review else "none"]
+    order = grade_order.locked(source) if review else None
+    selected, answers = groups.select(rule, ask, stop_order=order)
     return groups, selected, answers
 
 
@@ -81,16 +82,19 @@ def base_weights(groups, direction, shapes):
     return result
 
 
-def estimate(groups, selected, rule):
+def estimate(groups, selected, rule, *, refine=None):
     if len(groups.ids) < rule.count:
         return np.empty(0, int), None, False
     direction = selected[: rule.strongest]
     shape = rule.shape()
     w, limited = base_weights(groups, direction, [shape])[shape]
-    return groups.ids[direction], w * rule.multiplier, limited
+    w = w * rule.multiplier
+    if refine is not None:
+        w = refine(groups.gram.mean(0), w)
+    return groups.ids[direction], w, limited
 
 
-def draw(t, n, *, source):
+def draw(t, n, *, source, review=True):
     """Simulator access to only the purchased RGB products and requested grades."""
     mask = stream.purchase(t, t.menu, n, required=n)
     i, k = np.nonzero(mask & t.menu.valid[: len(mask)])
@@ -101,18 +105,20 @@ def draw(t, n, *, source):
         require(mask[a, b] and t.menu.valid[a, b] and z in (0, 0.5, 1), "unpaid grade")
         return int(2 * z)
 
-    return mask, *decide(t.menu, mask, t.gram, products, n, ask, source=source)
+    return mask, *decide(
+        t.menu, mask, t.gram, products, n, ask, source=source, review=review
+    )
 
 
-def simulate_choice(t, rule, *, source=simulate.DATA):
-    mask, groups, selected, answers = draw(t, rule.count, source=source)
-    direction, w, limited = estimate(groups, selected, rule)
+def simulate_choice(t, rule, *, source=simulate.DATA, review=True, refine=None):
+    mask, groups, selected, answers = draw(t, rule.count, source=source, review=review)
+    direction, w, limited = estimate(groups, selected, rule, refine=refine)
     return r.estimate(
         t, mask, groups.ids, direction, w, limited, answers, required=rule.count
     )
 
 
-def run(start, edit, ask, *, seed, rule=None, actions=None):
+def run(start, edit, ask, *, seed, rule=None, actions=None, review=True, refine=None):
     """Request only the paid pairs. No estimate when the declared count falls short."""
     if rule is None:
         from .few_search import locked
@@ -127,9 +133,16 @@ def run(start, edit, ask, *, seed, rule=None, actions=None):
         collect.prompts(seed, actions), inputs.open, inputs.acquire, floor=n, required=n
     )
     groups, selected, answers = decide(
-        inputs.table, paid, inputs.gram(), inputs.cross, n, ask, source=simulate.DATA
+        inputs.table,
+        paid,
+        inputs.gram(),
+        inputs.cross,
+        n,
+        ask,
+        source=simulate.DATA,
+        review=review,
     )
-    ids, w, limited = estimate(groups, selected, rule)
+    ids, w, limited = estimate(groups, selected, rule, refine=refine)
 
     def key(i):
         return divmod(int(i), menu.ACTIONS)
