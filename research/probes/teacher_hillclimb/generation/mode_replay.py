@@ -11,7 +11,7 @@ from . import collect, geometry, modes, region, render, simulate, stream
 from . import mode_game as game
 
 
-def purchase(t, fields, mask, info, target):
+def purchase(t, fields, mask, info, target, *, return_map=False):
     view = t.menu
     opened, edits, inspected = [], [], []
 
@@ -65,10 +65,10 @@ def purchase(t, fields, mask, info, target):
     )
     if target is None:
         require(collection.common is None, "trained on incomplete collection")
-        return 0.0
+        return (0.0, None) if return_map else 0.0
     error = float(np.abs(target - collection.common).max())
     require(error < 1e-9, "different map from full pixels")
-    return error
+    return (error, collection.common) if return_map else error
 
 
 def verify(source, cache):

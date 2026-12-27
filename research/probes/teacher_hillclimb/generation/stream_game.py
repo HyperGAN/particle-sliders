@@ -175,7 +175,9 @@ def panel(shard=None, *, source=simulate.DATA, ledger=None):
         yield job
 
 
-def checked_purchase(t, head, coefficients, receipt, floor, **options):
+def checked_purchase(
+    t, head, coefficients, receipt, floor, *, return_map=False, **options
+):
     """Rebuild this request through the public callbacks on complete RGB fields."""
     reader = "coarse" if head[3].startswith("coarse_") else "targeted"
     view = saving.view(t, reader)
@@ -224,10 +226,10 @@ def checked_purchase(t, head, coefficients, receipt, floor, **options):
     )
     if head[4] < COUNT:
         require(result.common is None, "trained on incomplete collection")
-        return 0.0
+        return (0.0, None) if return_map else 0.0
     error = float(np.max(np.abs(coefficients - result.common)))
     require(error < 1.0e-9, "different estimate from full pixels")
-    return error
+    return (error, result.common) if return_map else error
 
 
 def verify(source):

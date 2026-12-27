@@ -18,6 +18,7 @@ from . import (
     stock,
     stream,
     stream_game,
+    teaching,
 )
 from . import recovery as r
 from . import recovery_game as game
@@ -29,6 +30,7 @@ def verify(source, cache):
         "different location collection",
     )
     photos = region.photos(source)
+    design = teaching.locked(source)
     fields = np.stack(
         [geometry.features(render.load(cache, i)) for i in render.FOLDS["confirmation"]]
     )
@@ -39,6 +41,9 @@ def verify(source, cache):
             "location_checks": 0,
             "targeted_pairs": 0,
             "max_abs": 0.0,
+            "field_matches": 0,
+            "max_scale_error": 0.0,
+            "max_training_error": 0.0,
         }
         for k in r.PANELS
     }
@@ -56,17 +61,38 @@ def verify(source, cache):
             _, check, _, _ = stock.packet(
                 t, c, arm, ids, mask, cost=int(info["renders"])
             )
-            error = stream_game.checked_purchase(t, check, target, info, 24)
+            error, w = stream_game.checked_purchase(
+                t, check, target, info, 24, return_map=True
+            )
         else:
             t = region.draw(photos, c, e, seed)
             mask = stream.purchase(t, t.menu, 24)
-            error = mode_replay.purchase(
-                t, fields[t.indices], mask, {**info, "arm": "minority"}, target
+            error, w = mode_replay.purchase(
+                t,
+                fields[t.indices],
+                mask,
+                {**info, "arm": "minority"},
+                target,
+                return_map=True,
             )
-        if head[4] == COUNT:
-            x, y = game.demonstration(task, np.arange(COUNT), target)
-            require(np.allclose(x @ target, y, atol=1e-12, rtol=0), "changed operator")
         stats = totals[tag]
+        if head[4] == COUNT:
+            ids, scale = design.schedule(w, False)
+            require(ids == task.fields, "different textures from full pixels")
+            stats["field_matches"] += 1
+            ds = abs(task.scale - scale)
+            x, y = game.demonstration(task, np.arange(COUNT), target)
+            live_x, live_y, live_s = teaching.demonstrate(w, source=source)
+            diff = float(max(np.abs(live_x - x).max(), np.abs(live_y - y).max()))
+            require(
+                live_s == scale
+                and ds < 1e-9
+                and diff < 1e-9
+                and np.allclose(live_x @ w, live_y, atol=1e-12, rtol=0),
+                "different demonstration from full pixels",
+            )
+            stats["max_scale_error"] = max(stats["max_scale_error"], ds)
+            stats["max_training_error"] = max(stats["max_training_error"], diff)
         stats["requests"] += 1
         stats["renders"] += int(info["renders"])
         stats["location_checks"] += len(info["votes"])
