@@ -25,7 +25,7 @@ from . import (
 PLAN = "calibration.csv"
 COLUMNS = ["study", *stock.HEAD, "original_product", "original_add", "product", "add"]
 HISTORY = "2d0aa8cb42d1d92e517a8153cdc17447b58cac3b3b62be2478a74022db779349"
-FROZEN = ""
+FROZEN = "7a9020e827e2d13bf2e9540a23ac054f5d5d91d3d275de7ab706b07355be6dca"
 ARMS = {
     "retaught": ("balanced", "agreement"),
     "product": ("fixed_eight", "eight", "fixed_ungraded", "ungraded"),

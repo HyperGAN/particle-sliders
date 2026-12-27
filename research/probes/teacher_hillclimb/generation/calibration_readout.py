@@ -58,7 +58,19 @@ def sensitivity(cells, actual, delta, original):
         np.isclose(sum(a.mean() for a in by_edit), forecast.sum()), "unbalanced history"
     )
     errors = paired(actual - forecast)
+    detail = {}
+    for edit in sorted({e for _, e in cells}):
+        take = [e == edit for _, e in cells]
+        observed = actual[take]
+        detail[edit] = {
+            "game_pp": round(100 * float(observed.mean()), 3),
+            "original_pp": round(100 * float(original[take].mean()), 3),
+            "historical_pp": round(100 * float(forecast[take].mean()), 3),
+            "original_error": paired(observed - original[take]),
+            "historical_error": paired(observed - forecast[take]),
+        }
     return {
+        "by_edit": detail,
         "game_pp": round(100 * float(actual.mean()), 3),
         "original_pp": round(100 * float(original.mean()), 3),
         "historical_pp": round(100 * float(forecast.mean()), 3),
