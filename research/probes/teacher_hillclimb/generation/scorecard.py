@@ -16,7 +16,7 @@ PANELS = {
         1810000,
         ("retaught", "few", "shrink"),
         {
-            "balanced": "Original",
+            "balanced": "Original rank",
             "breadth": "Wider",
             "agreement": "Agreement",
             "full": "Full review",
@@ -239,6 +239,9 @@ def main():
         "First four counts include all attempts. Last three columns are mean costs per request."
     )
     print("Each panel uses different draws. Cost excludes routine checks and training.")
+    print(
+        "All methods teach an estimated filter on adaptive examples, including Original rank."
+    )
     if args.html:
         write(args.html, records)
 

@@ -106,7 +106,7 @@ function options(){
  el("candidate").value=selection?"agreement":"eight";
  el("reference").value=selection?"balanced":"reference";
  el("methods").textContent=selection ?
- "Original buys three attempts per subject. Wider buys two on more subjects. Agreement changes the ranking at that same price. Full review also changes the filter estimate. The 16- and 12-pair plans stop early and ask at most four targeted questions. Shrunk reduces coefficients when the examples disagree. Plain leaves them alone." :
+ "Original rank buys three attempts per subject. Wider buys two on more subjects. Agreement changes the ranking at that same price. All three train on new examples made with the estimated filter. Full review also changes the filter estimate. The 16- and 12-pair plans stop early and ask at most four targeted questions. Shrunk reduces coefficients when the examples disagree. Plain leaves them alone." :
  "Shrunk reduces coefficients when the examples disagree. Pruned 16, Pruned 12, Eight, Six and Four remove RGB feature rows below half the largest. Plain eight skips that removal. No grades buys eight and removes weak rows without asking questions. Adaptive uses the strength of early changes to choose four, six, eight or twelve pairs before asking for grades.";
 }
 function bar(label,amount,ratio,kind){

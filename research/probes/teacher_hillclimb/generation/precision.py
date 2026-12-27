@@ -131,6 +131,8 @@ def evaluate(source, name):
         tests = report["comparisons"] if name == "combined" else report[mode]["tests"]
         if name == "shrink":
             tests = {**tests, **report[mode]["effects"]}
+        if name == "sixteen":
+            tests = {**tests, "pruned/shrunk": report[mode]["equal_price"]}
         comparisons = {}
         for pair, ref in tests.items():
             a, b = pair.split("/")
