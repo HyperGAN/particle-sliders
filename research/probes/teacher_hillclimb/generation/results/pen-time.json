@@ -1,0 +1,18 @@
+{
+  "development": {
+    "cached_plan": 6.6,
+    "game_fits": 0,
+    "prepare": 72.96,
+    "projections": 15,
+    "ridge": 0.38
+  },
+  "test": {
+    "cached_plan": 6.38,
+    "game": 141.47,
+    "game_fits": 7,
+    "prepare": 106.69,
+    "projections": 7,
+    "ridge": 0.45
+  },
+  "units": "Ryzen 9 5900X CPU seconds per command including interpreter startup. Both stages reuse existing renders. Game starts from the cache and verifies the plan. Ridge starts from stored products. Pack creation includes original photos, controls and hashes. Excludes repeated training, votes, and independent checks."
+}
