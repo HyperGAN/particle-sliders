@@ -49,14 +49,14 @@ COLUMNS = [
 STRESS_COLUMNS = [*stock.HEAD, "direct", "pilot", "clean", "product"]
 
 
-def calibrate(source):
-    """Rerun only the eight reference fits needed for the two chosen methods."""
+def calibrate(source, effects=pixels.EFFECTS):
+    """Rerun the two seeds per requested edit and teaching method."""
     from .. import field
 
     require(all(version(k) == v for k, v in release.STACK.items()), "wrong release")
     design = teaching.locked(source)
     report = []
-    for effect in pixels.EFFECTS:
+    for effect in effects:
         w = units.goal(effect)
         for fixed in (True, False):
             ids, scale = design.schedule(w, fixed)
