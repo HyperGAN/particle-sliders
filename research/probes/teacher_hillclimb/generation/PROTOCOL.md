@@ -3465,3 +3465,103 @@ also count any reversal across all appearances. Report the
 spread across individual subjects and the four readings for the
 paired mean present in every panel. With just eight reused
 subjects, make no confidence or generalization claim.
+
+## How many location judgments are worth buying?
+
+In the location stress test, two spatially disjoint edits of the
+same hue can each look convincing. A small group of approvals
+sometimes still includes the wrong one. The cheap six-example
+estimate gave 143/160 joint passes and three wrong-location
+passes. We have not scored its game fits. Test a different idea
+on new seeds. **Separate the two kinds of changes before asking
+which one is wanted.** This assumes that there are just two
+plausible alternatives and one is right. A rejection then
+favors the other group. A rejection of an arbitrary generated
+image would have no such implication.
+
+Keep the existing four edits, two frequencies, 90% accurate
+independent binary reader, neutral photo pool, 24-start collection,
+texture bank and both evaluation rules. All compared collectors
+pay for exactly the same renders. As before, visible successes
+here are numerical tests on drawings and gray photographic shapes
+with simulated changes. No new images or real votes enter.
+
+### Grouping and review budget
+
+Use the coarse score for ranking and selecting the 16 teaching
+pairs before any location grade is visible. For each of those 16,
+fit its correction by regularized least squares. Measure the
+direction of this filter on the same 16 neutral inputs. Divide
+these directions into two groups by cosine similarity. Start
+with the two farthest apart. Assign to the nearer center, then
+normalize each group's mean direction and repeat for at most
+eight assignments. If either group is empty retain the last
+nonempty split. With no split use the original coarse rule.
+
+Query near each center, alternating groups while possible,
+starting with the larger group. Ask only about eligible paid
+pairs. Each yes votes for its group, each no for the other.
+Stop as soon as one reaches three votes. This costs at most
+**five** location judgments. Return the central change estimated
+from the winning group. As in prior work the strength uses
+the lengths of those estimates over all 16 neutral fields.
+If a subject has no eligible edit its answer is unavailable.
+Charge all failed renders. Any short set is a failure.
+
+### Cheap search
+
+On 32 new draws in each of the eight groups, seeds 1010000
+through 1017031 in blocks of 1,000, compare the following 16
+rules. Use up to 2, 4, 6 or 16 estimates from the chosen group.
+Sort by intensity or by closeness to its center. Take the median
+or upper quartile of their lengths. Use component medians for
+the direction and keep the old stretch limits. Use the fast
+solver on the textures and the first photographic bank alongside
+the drawings. Score a joint success as +1 and a wrong-region
+pass as −2. Break ties by fewer wrong passes, more passing
+individual scenes, then grid order as listed. Compare the winner
+to the six-example rule using grades for every eligible pair.
+Run the held-out game comparison only if it matches or exceeds
+that rule's joint count and costs at most a third as many grades.
+
+### New game comparison
+
+Use 40 further draws per cell starting at 1020000, in blocks of
+1,000. Freeze the purchases, order and results of the checks,
+teacher IDs, target digests and fast forecasts before fitting.
+For every draw compare four first attempts.
+
+1. An exact demonstration of the requested effect.
+2. The prior six-example rule with a grade on each paid eligible
+   edit for both selection and strength.
+3. The same 16 coarse choices and exactly the same few judgments
+   as the grouping method, but just promote yes answers and demote
+   no answers. Break ties by the original coarse rank without
+   the framing bonus and take six for direction and strength.
+4. The winning rule with at most five checks.
+
+Use the 128-step released 0.20.1 game, the same training seed,
+the same drawing test and the **second** photographic bank for
+actual scores. The primary outcome is joint success at 1×.
+A usable comparison needs 38/40 or better on exact demonstrations
+in every cell and no wrong-region passes on those controls.
+To recommend the smaller review budget require all of the following.
+
+- Same render price, no more than five grades per request and
+  at most one third as many as full review overall.
+- Paired 95% lower bound above −2 points compared with full
+  review, no cell losing over five points, and wrong-region
+  passes on either bank in at most 1% of attempts and no more
+  often than under full review.
+- Separately credit **grouping** if the gain over directly using
+  the same few votes is at least five points, the lower bound
+  is positive and wrong-region passes do not increase.
+
+Use the usual 10,000 paired resamples within the eight cells.
+For each comparison report the difference between fast and game
+gains. Accept the fast substitute on this test only when both
+95% intervals are strictly inside ±5 points. Separately report
+the results and wrong-region counts with cheap fits when all
+votes on a request are right or all are wrong, keeping the same
+expected 90% marginal accuracy. This is a sensitivity analysis
+of correlated error, outside the primary claim.
