@@ -77,12 +77,19 @@ render.collect(model, cache, json.loads(menu.read_text())["jobs"])
 PY
 "$turbo" -m "$m.field_capture" "$model" "$cache" "$work/states" "$work/capture.json"
 cmp "$p/results/field-capture.json" "$work/capture.json"
+"$py" -m "$m.field_zero" "$model" "$cache" "$work/states" "$work/no-edit" "$work/zero.json"
+cmp "$p/results/field-zero.json" "$work/zero.json"
 
 for stage in train measure
 do
   "$py" -m "$m.field_transfer" "$stage" "$model" "$cache" "$work/states" "$work/fits" "$work/decoded"
 done
 ```
+
+The original diffusion pipeline and the standalone decoder use different
+Diffusers revisions. The extra [zero-strength check](results/field-zero.json)
+compares all 36 neutral decodes before clipping and as displayed. It
+never changes the strength decision or the neutral references.
 
 For a quick check on one arm, append `--cell first-silver --arm before`
 to each training and measurement command. `select` ends after the four

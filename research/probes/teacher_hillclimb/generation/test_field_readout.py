@@ -105,3 +105,22 @@ def test_detect_missing_partner_and_different_off_before_comparing():
         readout.compare([row()], [])
     with pytest.raises(ValueError, match="different baselines"):
         readout.compare([row()], [{**row(), "off": 0.2}])
+
+
+def test_neutral_decode_check_distinguishes_raw_values_and_display():
+    import numpy as np
+
+    from .field_zero import compare
+
+    base = np.array([[[1.0, 0.25, 0.0]]], dtype=np.float32)
+    exact = compare(42, base, base)
+    assert exact["archived"] == exact["standalone"]
+    assert exact["max_abs_rgb"] == exact["max_abs_code"] == 0
+    clipped = compare(42, base, base + np.array([[[0.25, 0, -0.25]]], np.float32))
+    assert clipped["different_channels"] == 0
+    assert (
+        clipped["archived"] != clipped["standalone"] and clipped["max_abs_rgb"] == 0.25
+    )
+    assert compare(42, base, base * 0)["different_channels"] == 2
+    with pytest.raises(ValueError):
+        compare(42, base, base * np.nan)
