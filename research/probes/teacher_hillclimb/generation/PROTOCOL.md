@@ -4414,3 +4414,71 @@ before training and the weights before opening new scores.
 Report failures per group, disagreement between the two test
 sets and per-tint counts. These are new training draws with
 fixed test banks. Do not pool them with the earlier collections.
+
+### Search older collections for the challenger
+
+The new images are queued. Keep them out of the search.
+Use all six **older** training collections per tint, including
+the four that supplied the filters on the previous subject
+test. Read only [the suffix colors](results/positive-bands.json)
+and the [first two sets](results/positive-dev-bands.json).
+To approximate shade success, apply the estimate before
+clipping on the very first 64 photographs, IDs 88–151.
+That bank is separate from the two used for the new games.
+No new training, rendering or inspection during the search.
+
+Within each block use the same 128 random subject orders for
+both tints, seeded by 1690000 plus the block index. Use the
+first 16, 24 or 32 subjects. Keep the same clear grade,
+brightness bands and minimum of three contributions per band.
+Compare the channel medians with means, means dropping a
+tenth at each end, and means dropping a quarter at each end.
+Round the number removed down, separately by band. Subtract
+residual luma as before. As a second small change, keep all
+the measured difference between the two bands or shrink it to
+75% or 50%, preserving their midpoint. This gives **36 rules**.
+With every rule, use the same formula for both tints. No
+estimate gets the correct shade as input.
+
+Keep 32, median, 100% as the original. Choose a **distinct**
+challenger with no wrong-tint success in development. Rank
+by the lower of the two per-tint success rates. Among the
+challengers within three points of the best such rate,
+take the cheapest. Resolve ties by higher worst rate, then
+higher mean success, higher mean fraction of scenes passed,
+then earlier entry in the order of statistics and differences
+listed above. Report how it compared with the original.
+At 32 count the full collection once per order to maintain
+equal weight across conditions. Repeated orders and prefixes
+do not constitute independent collections.
+
+### Decisions on eight fresh collections per tint
+
+Use the **same initializations** for the exact-reference game,
+the original and the challenger within a request. The exact
+chart and the candidate being credited must each pass on
+at least six of eight in each tint with zero wrong successes.
+Require that only the unit reference dose passes on both
+sets of photographs. Apply the same checks to the direct
+estimates when discussing their performance.
+
+* A price cut must cost at most 24 renders, preserve every
+  joint success of the original game, and meet those checks.
+  A stronger result at either price requires at least two
+  extra paired joint successes out of 16 with no net loss
+  in either tint and the same checks. These are practical
+  criteria for this small panel. Give wins and losses and
+  the uncertainty on lost successes. Neither threshold
+  establishes equivalence on new collections.
+* For each rule ask whether its direct **displayed** estimate
+  predicts all 16 joint game decisions. Also report the
+  approximation available from the original **unrounded**
+  fast screen on the first bank for these fresh collections.
+  Save these fast predictions before the game fits. Distinguish
+  errors in the estimated shade from errors in learning the map.
+  Changes in agreement on the two display banks might also
+  reflect subjects and rounding.
+* No further changes to the rule or grading on these draws.
+  Keep both methods even if the search fails to beat the
+  original. The two-tint collections use paired subjects
+  and random seeds, so report per-tint uncertainty separately.
