@@ -4502,3 +4502,93 @@ The search used only the two old files for positive colors,
 the previous standards and the old development scene statistics.
 The new suffix renders are in progress. No new image or
 measurement has entered this choice.
+
+## Do the two original edits need a special grade on every pair?
+
+The 24-start policy still asks for a check specific to the
+requested effect on every eligible pair. Those checks score
+both outlines, or the blue in highlights as well as shadows.
+We have a separate five-vote procedure for binary location.
+Here we have three grades. A dim proposal doesn't prove
+the other group is right. Can we spend fewer **targeted**
+grades while holding purchases and the training method fixed?
+
+Keep the 24-start floor, eligibility, 16 selected pairs, the
+adaptive length-13 method, unadjusted 1× test and joint
+criterion. We still need the ordinary intensity, quality
+and match scores on the paid proposals and the same neutral
+features and pixel changes. Use the original noisy targeted
+grades, 0, 1 or 2. Do not count the ordinary scores as saved.
+All labels here are simulated.
+
+### Search only the old development requests
+
+Use the 320 draws at 830000 already used to choose the
+floor and strength, the first photo bank and the same two
+exact calibration errors. Select 16 with the coarse rule,
+replacing effect-specific evidence with the original cutoffs
+on intensity. Compare keeping and dropping the direction
+bonus in this step. Use the [two-group split](modes.py)
+on those 16. For each group order by decreasing intensity
+or by decreasing centrality. Ask about the first zero,
+one or two in each group, without replacing a missing
+member. The higher mean grade wins. With tied means or
+no questions, prefer the group with the higher mean **subject
+match** over all its members. Break ties by larger group,
+then group zero. A single unsplit set needs no questions.
+
+Set the direction with up to the first six of the winning
+group in that same order. Estimate size from the 75th
+percentile of all 16 changes or the chosen subset, using
+the same scaling limits. Compare nominal multipliers of
+100% and 95%. This gives **48 rules**. Rank using total
+predicted joint passes averaged over the two calibration
+errors, then the worst of the ten conditions, then total
+direct passes, then fewer grades and grid order. Enumerate
+direction bonus present first, intensity first, zero then
+one then two questions per group, all 16 first, 100% first.
+Keep a winner for zero checks and one for a positive budget.
+
+Advance to games if either winner predicts at least 93%
+joint success, no condition below 80%, and at most three
+points behind the higher of the two targeted stopped
+predictions on average. Record the original coarse stopped
+rule with no specific checks as a separate comparison.
+If we advance, include both winners, the original coarse
+rule at 100% and, if different, the positive-budget rule
+with the questions removed and all other choices unchanged.
+Keep the grades out of every operation before the callback.
+A missing set always counts as a failure.
+
+### Test a smaller grade budget with the same purchases
+
+Use the 320 paired requests at 1270000 and the exact and
+targeted stopped fits from the [strength trial](#test-95-teaching-strength-on-new-draws).
+The new rules may see only the paid examples and answers
+they buy. Lock the development choice, decisions and forecasts
+before any game outcomes on these requests. Train at the
+same seed as the earlier methods. Verify the paid prefixes
+and labels through the live collector on every request.
+The earlier 24-start and recovery comparisons stay unchanged.
+
+Check the positive-budget winner first, then the zero-budget
+one separately. Either can save targeted grades only if it
+uses at most four per request and at most a quarter as many
+in total, compared with grading all eligible proposals.
+Against **each** of 100% and 95% stopped with full targeted
+grading, require the lower bound above −2 points on drawings,
+photos and their joint result, with no loss above five points
+in any condition on any of these three outcomes. Use the
+same third photo bank, exact controls and zero wrong-effect
+checks as for the strength trial. These are gates on individual
+comparisons. No combined confidence claim over the two winners.
+
+Also give the joint gain over the original coarse policy,
+and the effect of just adding the targeted checks back to
+the otherwise identical rule. A gain uses the five-point
+rule, including a positive paired lower bound and the same
+condition and control checks. For each comparison ask if
+the **whole** paired error interval against the two-seed
+prediction falls inside ±5 points. Report the direct
+estimates separately, on the same evaluation banks. This
+study cannot tell us how well real graders would do.
