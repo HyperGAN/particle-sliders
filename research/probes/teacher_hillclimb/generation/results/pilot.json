@@ -1,0 +1,121 @@
+{
+  "attempts": 1280,
+  "calibration_fits": 40,
+  "comparisons": {
+    "random": {
+      "actual_pp": 21.5625,
+      "by_effect": {
+        "cyanotype": {
+          "estimate_pp": 33.65625,
+          "game_pp": 43.125
+        },
+        "prismatic": {
+          "estimate_pp": 0.0,
+          "game_pp": 0.0
+        }
+      },
+      "changed": 69,
+      "conditional": {
+        "difference_pp": 4.734375,
+        "interval_pp": [
+          1.296875,
+          8.234375
+        ]
+      },
+      "expected": [
+        41.05,
+        94.9
+      ],
+      "forecast_pp": 16.828125,
+      "game": [
+        81,
+        150
+      ],
+      "interval_pp": [
+        0.234375,
+        9.5625
+      ],
+      "passes": false,
+      "predicted_changes_on_ties": 25,
+      "right_on_changes": 22
+    },
+    "stopped_all": {
+      "actual_pp": 20.0,
+      "by_effect": {
+        "cyanotype": {
+          "estimate_pp": 36.3125,
+          "game_pp": 40.0
+        },
+        "prismatic": {
+          "estimate_pp": 0.0,
+          "game_pp": 0.0
+        }
+      },
+      "changed": 64,
+      "conditional": {
+        "difference_pp": 1.84375,
+        "interval_pp": [
+          -1.71875,
+          5.375
+        ]
+      },
+      "expected": [
+        36.800000000000004,
+        94.9
+      ],
+      "forecast_pp": 18.15625,
+      "game": [
+        86,
+        150
+      ],
+      "interval_pp": [
+        -2.78125,
+        6.5625
+      ],
+      "passes": false,
+      "predicted_changes_on_ties": 26,
+      "right_on_changes": 24
+    },
+    "ten_all": {
+      "actual_pp": 3.75,
+      "by_effect": {
+        "cyanotype": {
+          "estimate_pp": -15.78125,
+          "game_pp": 7.5
+        },
+        "prismatic": {
+          "estimate_pp": 0.0,
+          "game_pp": 0.0
+        }
+      },
+      "changed": 16,
+      "conditional": {
+        "difference_pp": 11.640625,
+        "interval_pp": [
+          8.640234375,
+          14.8125
+        ]
+      },
+      "expected": [
+        120.15,
+        94.9
+      ],
+      "forecast_pp": -7.890625,
+      "game": [
+        138,
+        150
+      ],
+      "interval_pp": [
+        7.578125,
+        15.96875
+      ],
+      "passes": false,
+      "predicted_changes_on_ties": 54,
+      "right_on_changes": 1
+    }
+  },
+  "complete_fits": 1280,
+  "forecast_sha256": "4fc9f80ba3ace0c2c7c1eef188f87197cacd61556c5723ab7c9375a10c24b40a",
+  "passes": false,
+  "requests": 320
+}
