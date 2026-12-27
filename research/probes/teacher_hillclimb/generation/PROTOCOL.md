@@ -4734,3 +4734,31 @@ cases. Report failures at either price and timing including
 the historical fits. These checks are per comparison.
 Agreement on an average does not imply agreement on
 individual game outcomes.
+
+### Which fits can a paired comparison omit exactly?
+
+The locked inputs show that many of the new comparisons
+will feed the game identical data. This is apparent before
+any of the graded or minimum-start fits. Compare four
+questions versus none on the matched 320 requests and
+16 versus 24 starts on the matched 480. Use the minimum
+plan's **adaptive** presentation on both sides. Count one
+short collection as a known zero without a fit. For each
+pair compare the seed, evaluation task, sequence of input
+textures, multiplier and complete supplied map. Use the
+same recipe, environment and initial state for both.
+Identical requests contribute zero to every paired
+difference. Keep them in every denominator and resample.
+
+Actually run just the changed graded pairs independently,
+then compare their exported arrays with the main run.
+For the minimum-start test extract the corresponding
+exports from the main run. In both cases require equality
+of every skipped pair's parameters and its test answers
+on the original full runs. Recreate each paired difference
+and its interval from only the retained rows plus known
+ties. Report fit counts including the full control runs
+separately. This shortcut applies to paired differences
+under deterministic replay. It cannot estimate the two
+absolute rates, certify zero wrong effects on skipped
+draws, or approximate a changed input by a similar one.
