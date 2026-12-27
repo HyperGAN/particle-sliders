@@ -31,6 +31,7 @@ DECODER_VOTES = (
     "charts-votes",
     "positive-votes",
     "distill-votes",
+    "subjects-votes",
 )
 KINDS = (
     "print-votes",
@@ -51,6 +52,10 @@ ROLES = ("off", "on")
 
 
 def design_for(kind):
+    if kind == "subjects-votes":
+        from .subjects import DESIGN
+
+        return DESIGN
     if kind == "distill-votes":
         from .distill_readout import DESIGN
 

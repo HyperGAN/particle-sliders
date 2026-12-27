@@ -60,6 +60,10 @@ class Panel:
     def scenes(self):
         return render.FOLDS[self.fold][:8]
 
+    def subjects(self, case):
+        """The original panels use the same subjects in every block."""
+        return self.scenes
+
 
 ORIGINAL = Panel("color", "test", tuple(votes.CELLS), decoder.table)
 

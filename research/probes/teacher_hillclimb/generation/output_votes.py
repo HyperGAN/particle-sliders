@@ -62,7 +62,7 @@ def prepare(out, source, cache, design=readout.ORIGINAL):
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(HEAD)
         for j, case, w in trials(source, design):
-            for i in design.scenes:
+            for i in design.subjects(case):
                 target = digest = ""
                 if w is not None:
                     digest = identity(*display(cache, i, w))
@@ -116,7 +116,9 @@ def groups(source, design=readout.ORIGINAL):
     lookup = {}
     sets = defaultdict(list)
     rows = votes.records(source / f"{design.name}-inspect.csv", HEAD)
-    items = ((j, c, w, i) for j, c, w in trials(source, design) for i in design.scenes)
+    items = (
+        (j, c, w, i) for j, c, w in trials(source, design) for i in design.subjects(c)
+    )
     for (j, c, w, i), r in zip(items, rows, strict=True):
         require(
             r[:6] == [str(j), str(i), c.block, c.effect, c.arm, c.target],
