@@ -3293,3 +3293,33 @@ reference came from other SD-Turbo positives and uses the
 same kind of curve. It favors this approach. Repeated votes
 from the same family of AI readers cannot establish human
 preference, or transfer to a second Anima concept.
+
+### Can the cheap fit reproduce what readers saw?
+
+The donor audit on the archived images revealed a disagreement
+between two endpoints. Both the first game fit and ridge
+on the six approved colors gave 63 useful displays of 64, even
+though neither passed the numerical test. Rechecking identical
+reference pixels gave 51 majorities in place of 62. Keep every
+original gate as written. Before starting the reader panel on
+the other 64 images, add a descriptive check of this difference.
+The photographic measurements are already saved. This analysis
+changes no teacher, output, reader assignment or grading rule.
+
+- Recheck the hashes of all 64 displays for the exact, shared
+  and unchanged controls across the two archived readings. Count
+  changes of majority and separate votes across the three readers.
+- For each bank count where the fast and first game fit on the six
+  approved colors give a useful display on the same subject, where
+  neither does and where they disagree, including the individual
+  readers. Record the corresponding visual results for the neutral
+  control. Keep the two banks separate. Report how much the
+  displayed change follows the reference direction and how much
+  remains outside that direction.
+- As a sensitivity check, calculate the one-sided 95% upper
+  binomial bound on the chance of a disagreement among 64
+  independent trials. Compare with 5%. This assumes independent
+  representative subjects and a fixed panel. Repeated readers,
+  systematic grading differences and curated image banks could
+  violate these assumptions. The single concept cannot show
+  agreement on other edits.
