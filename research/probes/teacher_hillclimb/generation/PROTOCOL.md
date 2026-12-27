@@ -4944,3 +4944,35 @@ bank or in the wrong-effect test. Zero differences over
 100 draws puts the one-sided 95% upper bound below 3%
 under independent sampling. Give results by multiplier.
 This check cannot make the earlier 95% comparison fail.
+
+### Does buying less help by itself?
+
+The [winner](results/few-search.json) buys 12 pairs and
+shrinks inconsistent coefficients with factor 1. The
+16-pair reference has factor 0. Their other settings
+match. The price comparison above changes both choices.
+The four-arm plan is being generated. There are no
+training results on these 1,000 requests yet.
+
+For a separate attribution check cross the two counts
+with both shrinkage factors on **all 1,000** requests.
+Add only the two missing arms and leave the original
+comparison unchanged. Require identical paid images,
+selected pairs, grades, direction set and multiplier at
+a fixed count. Recompute the adaptive examples from
+each new filter. Use the same training and scoring on
+each seed. Give paired intervals for 12 minus 16 at each
+shrinkage and 1 minus 0 at each price. Give the paired
+interaction on the joint outcome, the first price
+difference at factor 1 minus that at factor 0. Reuse
+the same price gates separately for each comparison of
+12 and 16, without changing which policy advanced.
+
+For the original four arms also test the effect of
+clipping and rounding to eight bits, using the existing
+[display procedure](display_check.py). Recheck each
+price decision on the displayed outputs. For the two
+additional strength settings report how well the scaled
+and retrained filters agree on displayed decisions.
+Keep the raw outcomes primary. The extra two shrinkage
+arms are for attribution on the raw score only.
