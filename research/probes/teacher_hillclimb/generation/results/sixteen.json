@@ -1,0 +1,3078 @@
+{
+  "accuracy": {
+    "direct": {
+      "predicted": {
+        "clean": 1000.0,
+        "eight": 993.0,
+        "four": 914.0,
+        "pruned": 998.0,
+        "reference": 978.0,
+        "shrunk": 995.0,
+        "six": 968.0,
+        "staged": 976.0,
+        "twelve": 1000.0
+      },
+      "tests": {
+        "eight/pruned": {
+          "forecast_pp": -0.5,
+          "game_minus_forecast_pp": 0.5,
+          "game_pp": 0.0,
+          "including_history_pp": null,
+          "interval_pp": [
+            -0.7,
+            1.8
+          ],
+          "within_five_points": true
+        },
+        "eight/shrunk": {
+          "forecast_pp": -0.2,
+          "game_minus_forecast_pp": -0.6,
+          "game_pp": -0.8,
+          "including_history_pp": null,
+          "interval_pp": [
+            -1.9,
+            0.7
+          ],
+          "within_five_points": true
+        },
+        "pruned/shrunk": {
+          "forecast_pp": 0.3,
+          "game_minus_forecast_pp": -1.0999999999999999,
+          "game_pp": -0.8,
+          "including_history_pp": null,
+          "interval_pp": [
+            -2.4,
+            0.10249999999996362
+          ],
+          "within_five_points": true
+        },
+        "reference/shrunk": {
+          "forecast_pp": -1.7000000000000002,
+          "game_minus_forecast_pp": 1.2,
+          "game_pp": -0.5,
+          "including_history_pp": null,
+          "interval_pp": [
+            0.1,
+            2.3
+          ],
+          "within_five_points": true
+        },
+        "six/pruned": {
+          "forecast_pp": -3.0,
+          "game_minus_forecast_pp": 0.4,
+          "game_pp": -2.6,
+          "including_history_pp": null,
+          "interval_pp": [
+            -1.0,
+            1.8
+          ],
+          "within_five_points": true
+        },
+        "six/shrunk": {
+          "forecast_pp": -2.7,
+          "game_minus_forecast_pp": -0.7000000000000001,
+          "game_pp": -3.4000000000000004,
+          "including_history_pp": null,
+          "interval_pp": [
+            -2.1,
+            0.7
+          ],
+          "within_five_points": true
+        },
+        "staged/pruned": {
+          "forecast_pp": -2.1999999999999997,
+          "game_minus_forecast_pp": 0.1,
+          "game_pp": -2.1,
+          "including_history_pp": null,
+          "interval_pp": [
+            -1.2,
+            1.4
+          ],
+          "within_five_points": true
+        },
+        "staged/shrunk": {
+          "forecast_pp": -1.9,
+          "game_minus_forecast_pp": -1.0,
+          "game_pp": -2.9000000000000004,
+          "including_history_pp": null,
+          "interval_pp": [
+            -2.3,
+            0.2
+          ],
+          "within_five_points": true
+        },
+        "twelve/pruned": {
+          "forecast_pp": 0.2,
+          "game_minus_forecast_pp": -0.1,
+          "game_pp": 0.1,
+          "including_history_pp": null,
+          "interval_pp": [
+            -1.2,
+            1.0
+          ],
+          "within_five_points": true
+        },
+        "twelve/shrunk": {
+          "forecast_pp": 0.5,
+          "game_minus_forecast_pp": -1.2,
+          "game_pp": -0.7000000000000001,
+          "including_history_pp": null,
+          "interval_pp": [
+            -2.5,
+            0.0
+          ],
+          "within_five_points": true
+        }
+      }
+    },
+    "pilot": {
+      "predicted": {
+        "clean": 1000.0,
+        "eight": 980.0,
+        "four": 928.5,
+        "pruned": 994.0,
+        "reference": 971.0,
+        "shrunk": 983.5,
+        "six": 966.5,
+        "staged": 969.5,
+        "twelve": 995.0
+      },
+      "tests": {
+        "eight/pruned": {
+          "forecast_pp": -1.4000000000000001,
+          "game_minus_forecast_pp": 1.4000000000000001,
+          "game_pp": 0.0,
+          "including_history_pp": null,
+          "interval_pp": [
+            0.1,
+            2.75
+          ],
+          "within_five_points": true
+        },
+        "eight/shrunk": {
+          "forecast_pp": -0.35000000000000003,
+          "game_minus_forecast_pp": -0.44999999999999996,
+          "game_pp": -0.8,
+          "including_history_pp": null,
+          "interval_pp": [
+            -1.8,
+            0.9
+          ],
+          "within_five_points": true
+        },
+        "pruned/shrunk": {
+          "forecast_pp": 1.05,
+          "game_minus_forecast_pp": -1.8499999999999999,
+          "game_pp": -0.8,
+          "including_history_pp": null,
+          "interval_pp": [
+            -3.25,
+            -0.5
+          ],
+          "within_five_points": true
+        },
+        "reference/shrunk": {
+          "forecast_pp": -1.25,
+          "game_minus_forecast_pp": 0.75,
+          "game_pp": -0.5,
+          "including_history_pp": null,
+          "interval_pp": [
+            -0.45,
+            1.95
+          ],
+          "within_five_points": true
+        },
+        "six/pruned": {
+          "forecast_pp": -2.75,
+          "game_minus_forecast_pp": 0.15,
+          "game_pp": -2.6,
+          "including_history_pp": null,
+          "interval_pp": [
+            -1.2,
+            1.5
+          ],
+          "within_five_points": true
+        },
+        "six/shrunk": {
+          "forecast_pp": -1.7000000000000002,
+          "game_minus_forecast_pp": -1.7000000000000002,
+          "game_pp": -3.4000000000000004,
+          "including_history_pp": null,
+          "interval_pp": [
+            -3.05,
+            -0.4
+          ],
+          "within_five_points": true
+        },
+        "staged/pruned": {
+          "forecast_pp": -2.45,
+          "game_minus_forecast_pp": 0.35000000000000003,
+          "game_pp": -2.1,
+          "including_history_pp": null,
+          "interval_pp": [
+            -0.95,
+            1.65
+          ],
+          "within_five_points": true
+        },
+        "staged/shrunk": {
+          "forecast_pp": -1.4000000000000001,
+          "game_minus_forecast_pp": -1.5,
+          "game_pp": -2.9000000000000004,
+          "including_history_pp": null,
+          "interval_pp": [
+            -2.8,
+            -0.2
+          ],
+          "within_five_points": true
+        },
+        "twelve/pruned": {
+          "forecast_pp": 0.1,
+          "game_minus_forecast_pp": 0.0,
+          "game_pp": 0.1,
+          "including_history_pp": null,
+          "interval_pp": [
+            -1.1,
+            1.1
+          ],
+          "within_five_points": true
+        },
+        "twelve/shrunk": {
+          "forecast_pp": 1.15,
+          "game_minus_forecast_pp": -1.8499999999999999,
+          "game_pp": -0.7000000000000001,
+          "including_history_pp": null,
+          "interval_pp": [
+            -3.25,
+            -0.5
+          ],
+          "within_five_points": true
+        }
+      }
+    }
+  },
+  "direct": {
+    "clean": true,
+    "counts": {
+      "clean": {
+        "by_cell": {
+          "null/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "null/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "reversal/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "reversal/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "scarce/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "scarce/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "unmasked/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "unmasked/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "weak/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "weak/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ]
+        },
+        "drawings": 1000,
+        "grades": 0,
+        "joint": 1000,
+        "max_grades": 0,
+        "mean": 0.0,
+        "mean_grades": 0.0,
+        "photos": 1000,
+        "renders": 0,
+        "short": 0,
+        "wrong": 0,
+        "wrong_upper_pp": 0.2991249545095296
+      },
+      "eight": {
+        "by_cell": {
+          "null/cyanotype": [
+            99,
+            99,
+            99,
+            0
+          ],
+          "null/prismatic": [
+            99,
+            99,
+            99,
+            0
+          ],
+          "reversal/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "reversal/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "scarce/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "scarce/prismatic": [
+            99,
+            99,
+            99,
+            0
+          ],
+          "unmasked/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "unmasked/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "weak/cyanotype": [
+            98,
+            96,
+            96,
+            0
+          ],
+          "weak/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ]
+        },
+        "drawings": 995,
+        "grades": 2579,
+        "joint": 993,
+        "max_grades": 4,
+        "mean": 22.306,
+        "mean_grades": 2.579,
+        "measured": 8000,
+        "photos": 993,
+        "renders": 22306,
+        "short": 0,
+        "wrong": 0,
+        "wrong_upper_pp": 0.2991249545095296
+      },
+      "pruned": {
+        "by_cell": {
+          "null/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "null/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "reversal/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "reversal/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "scarce/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "scarce/prismatic": [
+            99,
+            99,
+            99,
+            0
+          ],
+          "unmasked/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "unmasked/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "weak/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "weak/prismatic": [
+            99,
+            99,
+            99,
+            0
+          ]
+        },
+        "drawings": 998,
+        "grades": 2417,
+        "joint": 998,
+        "max_grades": 4,
+        "mean": 44.86,
+        "mean_grades": 2.417,
+        "measured": 15999,
+        "photos": 998,
+        "renders": 44860,
+        "short": 1,
+        "wrong": 0,
+        "wrong_upper_pp": 0.2991249545095296
+      },
+      "reference": {
+        "by_cell": {
+          "null/cyanotype": [
+            100,
+            99,
+            99,
+            0
+          ],
+          "null/prismatic": [
+            99,
+            99,
+            99,
+            0
+          ],
+          "reversal/cyanotype": [
+            98,
+            98,
+            98,
+            0
+          ],
+          "reversal/prismatic": [
+            98,
+            96,
+            96,
+            0
+          ],
+          "scarce/cyanotype": [
+            100,
+            99,
+            99,
+            0
+          ],
+          "scarce/prismatic": [
+            98,
+            97,
+            97,
+            0
+          ],
+          "unmasked/cyanotype": [
+            100,
+            99,
+            99,
+            0
+          ],
+          "unmasked/prismatic": [
+            97,
+            96,
+            96,
+            0
+          ],
+          "weak/cyanotype": [
+            99,
+            97,
+            97,
+            0
+          ],
+          "weak/prismatic": [
+            99,
+            99,
+            99,
+            0
+          ]
+        },
+        "drawings": 988,
+        "grades": 2485,
+        "joint": 979,
+        "max_grades": 4,
+        "mean": 33.512,
+        "mean_grades": 2.485,
+        "measured": 12000,
+        "photos": 979,
+        "renders": 33512,
+        "short": 0,
+        "wrong": 0,
+        "wrong_upper_pp": 0.2991249545095296
+      },
+      "shrunk": {
+        "by_cell": {
+          "null/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "null/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "reversal/cyanotype": [
+            99,
+            99,
+            99,
+            0
+          ],
+          "reversal/prismatic": [
+            100,
+            99,
+            99,
+            0
+          ],
+          "scarce/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "scarce/prismatic": [
+            98,
+            98,
+            98,
+            0
+          ],
+          "unmasked/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "unmasked/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "weak/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "weak/prismatic": [
+            99,
+            99,
+            99,
+            0
+          ]
+        },
+        "drawings": 996,
+        "grades": 2417,
+        "joint": 995,
+        "max_grades": 4,
+        "mean": 44.86,
+        "mean_grades": 2.417,
+        "measured": 15999,
+        "photos": 995,
+        "renders": 44860,
+        "short": 1,
+        "wrong": 0,
+        "wrong_upper_pp": 0.2991249545095296
+      },
+      "six": {
+        "by_cell": {
+          "null/cyanotype": [
+            97,
+            97,
+            97,
+            0
+          ],
+          "null/prismatic": [
+            97,
+            97,
+            97,
+            0
+          ],
+          "reversal/cyanotype": [
+            96,
+            95,
+            95,
+            0
+          ],
+          "reversal/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "scarce/cyanotype": [
+            97,
+            97,
+            97,
+            0
+          ],
+          "scarce/prismatic": [
+            95,
+            95,
+            95,
+            0
+          ],
+          "unmasked/cyanotype": [
+            98,
+            98,
+            98,
+            0
+          ],
+          "unmasked/prismatic": [
+            97,
+            97,
+            97,
+            0
+          ],
+          "weak/cyanotype": [
+            96,
+            95,
+            95,
+            0
+          ],
+          "weak/prismatic": [
+            97,
+            97,
+            97,
+            0
+          ]
+        },
+        "drawings": 970,
+        "grades": 2628,
+        "joint": 968,
+        "max_grades": 4,
+        "mean": 16.724,
+        "mean_grades": 2.628,
+        "measured": 6000,
+        "photos": 968,
+        "renders": 16724,
+        "short": 0,
+        "wrong": 0,
+        "wrong_upper_pp": 0.2991249545095296
+      },
+      "staged": {
+        "by_cell": {
+          "null/cyanotype": [
+            98,
+            98,
+            98,
+            0
+          ],
+          "null/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "reversal/cyanotype": [
+            94,
+            93,
+            93,
+            0
+          ],
+          "reversal/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "scarce/cyanotype": [
+            96,
+            96,
+            96,
+            0
+          ],
+          "scarce/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "unmasked/cyanotype": [
+            94,
+            94,
+            94,
+            0
+          ],
+          "unmasked/prismatic": [
+            99,
+            99,
+            99,
+            0
+          ],
+          "weak/cyanotype": [
+            96,
+            96,
+            96,
+            0
+          ],
+          "weak/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ]
+        },
+        "drawings": 977,
+        "grades": 2616,
+        "joint": 976,
+        "max_grades": 4,
+        "mean": 14.904,
+        "mean_grades": 2.616,
+        "measured": 5356,
+        "photos": 976,
+        "renders": 14904,
+        "short": 0,
+        "wrong": 0,
+        "wrong_upper_pp": 0.2991249545095296
+      },
+      "twelve": {
+        "by_cell": {
+          "null/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "null/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "reversal/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "reversal/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "scarce/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "scarce/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "unmasked/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "unmasked/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "weak/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "weak/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ]
+        },
+        "drawings": 1000,
+        "grades": 2485,
+        "joint": 1000,
+        "max_grades": 4,
+        "mean": 33.512,
+        "mean_grades": 2.485,
+        "measured": 12000,
+        "photos": 1000,
+        "renders": 33512,
+        "short": 0,
+        "wrong": 0,
+        "wrong_upper_pp": 0.2991249545095296
+      }
+    },
+    "decisions": {
+      "eight": true,
+      "replication": false,
+      "six": false,
+      "staged": false,
+      "twelve": true
+    },
+    "equal_price": {
+      "effects": {
+        "cyanotype": {
+          "difference_pp": 0.2,
+          "interval_pp": [
+            0.0,
+            0.6
+          ],
+          "losses": 0,
+          "ties": 499,
+          "wins": 1
+        },
+        "prismatic": {
+          "difference_pp": 0.4,
+          "interval_pp": [
+            0.0,
+            1.0
+          ],
+          "losses": 0,
+          "ties": 498,
+          "wins": 2
+        }
+      },
+      "gain": false,
+      "metrics": {
+        "drawings": {
+          "difference_pp": 0.2,
+          "interval_pp": [
+            0.0,
+            0.5
+          ],
+          "loss_upper_pp": 0.2991249545095296,
+          "losses": 0,
+          "ties": 998,
+          "wins": 2,
+          "worst_cell_pp": 0.0
+        },
+        "joint": {
+          "difference_pp": 0.3,
+          "interval_pp": [
+            0.0,
+            0.7
+          ],
+          "loss_upper_pp": 0.2991249545095296,
+          "losses": 0,
+          "ties": 997,
+          "wins": 3,
+          "worst_cell_pp": 0.0
+        },
+        "photos": {
+          "difference_pp": 0.3,
+          "interval_pp": [
+            0.0,
+            0.7
+          ],
+          "loss_upper_pp": 0.2991249545095296,
+          "losses": 0,
+          "ties": 997,
+          "wins": 3,
+          "worst_cell_pp": 0.0
+        },
+        "wrong": {
+          "difference_pp": 0.0,
+          "interval_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "ties": 1000,
+          "wins": 0,
+          "worst_cell_pp": 0.0
+        }
+      },
+      "preserved": true
+    },
+    "pooled": {
+      "difference_pp": -1.4,
+      "interval_pp": [
+        -2.051,
+        -0.75
+      ],
+      "losses": 37,
+      "ties": 1954,
+      "wins": 9
+    },
+    "pooled_limits_pp": [
+      -2.05,
+      -0.75
+    ],
+    "tests": {
+      "eight/pruned": {
+        "controls": true,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": -1.0,
+            "interval_pp": [
+              -2.0,
+              -0.2
+            ],
+            "losses": 5,
+            "ties": 495,
+            "wins": 0
+          },
+          "prismatic": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              -0.8,
+              0.8
+            ],
+            "losses": 2,
+            "ties": 496,
+            "wins": 2
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": -0.3,
+            "interval_pp": [
+              -0.8,
+              0.2
+            ],
+            "loss_upper_pp": 1.2580104758784407,
+            "losses": 5,
+            "ties": 993,
+            "wins": 2,
+            "worst_cell_pp": -2.0
+          },
+          "joint": {
+            "difference_pp": -0.5,
+            "interval_pp": [
+              -1.1,
+              0.1
+            ],
+            "loss_upper_pp": 1.5542414406376215,
+            "losses": 7,
+            "ties": 991,
+            "wins": 2,
+            "worst_cell_pp": -4.0
+          },
+          "photos": {
+            "difference_pp": -0.5,
+            "interval_pp": [
+              -1.1,
+              0.1
+            ],
+            "loss_upper_pp": 1.5542414406376215,
+            "losses": 7,
+            "ties": 991,
+            "wins": 2,
+            "worst_cell_pp": -4.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": true,
+        "render_cut_percent": 50.27641551493536,
+        "saved": true
+      },
+      "eight/shrunk": {
+        "controls": true,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": -0.8,
+            "interval_pp": [
+              -1.8,
+              0.0
+            ],
+            "losses": 5,
+            "ties": 494,
+            "wins": 1
+          },
+          "prismatic": {
+            "difference_pp": 0.4,
+            "interval_pp": [
+              -0.6,
+              1.4
+            ],
+            "losses": 2,
+            "ties": 494,
+            "wins": 4
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": -0.1,
+            "interval_pp": [
+              -0.7,
+              0.5
+            ],
+            "loss_upper_pp": 1.2580104758784407,
+            "losses": 5,
+            "ties": 991,
+            "wins": 4,
+            "worst_cell_pp": -2.0
+          },
+          "joint": {
+            "difference_pp": -0.2,
+            "interval_pp": [
+              -0.9,
+              0.5
+            ],
+            "loss_upper_pp": 1.5542414406376215,
+            "losses": 7,
+            "ties": 988,
+            "wins": 5,
+            "worst_cell_pp": -4.0
+          },
+          "photos": {
+            "difference_pp": -0.2,
+            "interval_pp": [
+              -0.9,
+              0.5
+            ],
+            "loss_upper_pp": 1.5542414406376215,
+            "losses": 7,
+            "ties": 988,
+            "wins": 5,
+            "worst_cell_pp": -4.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": true,
+        "render_cut_percent": 50.27641551493536,
+        "saved": true
+      },
+      "reference/shrunk": {
+        "controls": true,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": -1.4,
+            "interval_pp": [
+              -2.6,
+              -0.4
+            ],
+            "losses": 7,
+            "ties": 493,
+            "wins": 0
+          },
+          "prismatic": {
+            "difference_pp": -1.8,
+            "interval_pp": [
+              -3.2,
+              -0.6
+            ],
+            "losses": 10,
+            "ties": 489,
+            "wins": 1
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": -0.8,
+            "interval_pp": [
+              -1.5,
+              -0.2
+            ],
+            "loss_upper_pp": 1.837500846973289,
+            "losses": 9,
+            "ties": 990,
+            "wins": 1,
+            "worst_cell_pp": -3.0
+          },
+          "joint": {
+            "difference_pp": -1.6,
+            "interval_pp": [
+              -2.5,
+              -0.8
+            ],
+            "loss_upper_pp": 2.900302160863949,
+            "losses": 17,
+            "ties": 982,
+            "wins": 1,
+            "worst_cell_pp": -4.0
+          },
+          "photos": {
+            "difference_pp": -1.6,
+            "interval_pp": [
+              -2.5,
+              -0.8
+            ],
+            "loss_upper_pp": 2.900302160863949,
+            "losses": 17,
+            "ties": 982,
+            "wins": 1,
+            "worst_cell_pp": -4.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": false,
+        "render_cut_percent": 25.296477931341954,
+        "saved": false
+      },
+      "six/pruned": {
+        "controls": true,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": -3.6,
+            "interval_pp": [
+              -5.4,
+              -2.0
+            ],
+            "losses": 18,
+            "ties": 482,
+            "wins": 0
+          },
+          "prismatic": {
+            "difference_pp": -2.4,
+            "interval_pp": [
+              -4.0,
+              -1.0
+            ],
+            "losses": 14,
+            "ties": 484,
+            "wins": 2
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": -2.8,
+            "interval_pp": [
+              -3.9,
+              -1.7
+            ],
+            "loss_upper_pp": 4.51214175102615,
+            "losses": 30,
+            "ties": 968,
+            "wins": 2,
+            "worst_cell_pp": -4.0
+          },
+          "joint": {
+            "difference_pp": -3.0,
+            "interval_pp": [
+              -4.2,
+              -1.9
+            ],
+            "loss_upper_pp": 4.752945402569425,
+            "losses": 32,
+            "ties": 966,
+            "wins": 2,
+            "worst_cell_pp": -5.0
+          },
+          "photos": {
+            "difference_pp": -3.0,
+            "interval_pp": [
+              -4.2,
+              -1.9
+            ],
+            "loss_upper_pp": 4.752945402569425,
+            "losses": 32,
+            "ties": 966,
+            "wins": 2,
+            "worst_cell_pp": -5.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": false,
+        "render_cut_percent": 62.719572001783334,
+        "saved": false
+      },
+      "six/shrunk": {
+        "controls": true,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": -3.4,
+            "interval_pp": [
+              -5.2,
+              -1.8
+            ],
+            "losses": 18,
+            "ties": 481,
+            "wins": 1
+          },
+          "prismatic": {
+            "difference_pp": -2.0,
+            "interval_pp": [
+              -3.6,
+              -0.4
+            ],
+            "losses": 14,
+            "ties": 482,
+            "wins": 4
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": -2.6,
+            "interval_pp": [
+              -3.8,
+              -1.5
+            ],
+            "loss_upper_pp": 4.51214175102615,
+            "losses": 30,
+            "ties": 966,
+            "wins": 4,
+            "worst_cell_pp": -4.0
+          },
+          "joint": {
+            "difference_pp": -2.7,
+            "interval_pp": [
+              -3.9,
+              -1.6
+            ],
+            "loss_upper_pp": 4.752945402569425,
+            "losses": 32,
+            "ties": 963,
+            "wins": 5,
+            "worst_cell_pp": -5.0
+          },
+          "photos": {
+            "difference_pp": -2.7,
+            "interval_pp": [
+              -3.9,
+              -1.6
+            ],
+            "loss_upper_pp": 4.752945402569425,
+            "losses": 32,
+            "ties": 963,
+            "wins": 5,
+            "worst_cell_pp": -5.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": false,
+        "render_cut_percent": 62.719572001783334,
+        "saved": false
+      },
+      "staged/pruned": {
+        "controls": true,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": -4.6,
+            "interval_pp": [
+              -6.6,
+              -2.8
+            ],
+            "losses": 23,
+            "ties": 477,
+            "wins": 0
+          },
+          "prismatic": {
+            "difference_pp": 0.2,
+            "interval_pp": [
+              -0.4,
+              1.0
+            ],
+            "losses": 1,
+            "ties": 497,
+            "wins": 2
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": -2.1,
+            "interval_pp": [
+              -3.1,
+              -1.2
+            ],
+            "loss_upper_pp": 3.656089222116294,
+            "losses": 23,
+            "ties": 975,
+            "wins": 2,
+            "worst_cell_pp": -6.0
+          },
+          "joint": {
+            "difference_pp": -2.2,
+            "interval_pp": [
+              -3.2,
+              -1.3
+            ],
+            "loss_upper_pp": 3.779833379826697,
+            "losses": 24,
+            "ties": 974,
+            "wins": 2,
+            "worst_cell_pp": -7.0
+          },
+          "photos": {
+            "difference_pp": -2.2,
+            "interval_pp": [
+              -3.2,
+              -1.3
+            ],
+            "loss_upper_pp": 3.779833379826697,
+            "losses": 24,
+            "ties": 974,
+            "wins": 2,
+            "worst_cell_pp": -7.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": false,
+        "render_cut_percent": 66.7766384306732,
+        "saved": false
+      },
+      "staged/shrunk": {
+        "controls": true,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": -4.4,
+            "interval_pp": [
+              -6.4,
+              -2.6
+            ],
+            "losses": 23,
+            "ties": 476,
+            "wins": 1
+          },
+          "prismatic": {
+            "difference_pp": 0.6,
+            "interval_pp": [
+              -0.2,
+              1.4
+            ],
+            "losses": 1,
+            "ties": 495,
+            "wins": 4
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": -1.9,
+            "interval_pp": [
+              -2.9,
+              -0.9
+            ],
+            "loss_upper_pp": 3.656089222116294,
+            "losses": 23,
+            "ties": 973,
+            "wins": 4,
+            "worst_cell_pp": -6.0
+          },
+          "joint": {
+            "difference_pp": -1.9,
+            "interval_pp": [
+              -3.0,
+              -0.9
+            ],
+            "loss_upper_pp": 3.779833379826697,
+            "losses": 24,
+            "ties": 971,
+            "wins": 5,
+            "worst_cell_pp": -6.0
+          },
+          "photos": {
+            "difference_pp": -1.9,
+            "interval_pp": [
+              -3.0,
+              -0.9
+            ],
+            "loss_upper_pp": 3.779833379826697,
+            "losses": 24,
+            "ties": 971,
+            "wins": 5,
+            "worst_cell_pp": -6.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": false,
+        "render_cut_percent": 66.7766384306732,
+        "saved": false
+      },
+      "twelve/pruned": {
+        "controls": true,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 500,
+            "wins": 0
+          },
+          "prismatic": {
+            "difference_pp": 0.4,
+            "interval_pp": [
+              0.0,
+              1.0
+            ],
+            "losses": 0,
+            "ties": 498,
+            "wins": 2
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": 0.2,
+            "interval_pp": [
+              0.0,
+              0.5
+            ],
+            "loss_upper_pp": 0.2991249545095296,
+            "losses": 0,
+            "ties": 998,
+            "wins": 2,
+            "worst_cell_pp": 0.0
+          },
+          "joint": {
+            "difference_pp": 0.2,
+            "interval_pp": [
+              0.0,
+              0.5
+            ],
+            "loss_upper_pp": 0.2991249545095296,
+            "losses": 0,
+            "ties": 998,
+            "wins": 2,
+            "worst_cell_pp": 0.0
+          },
+          "photos": {
+            "difference_pp": 0.2,
+            "interval_pp": [
+              0.0,
+              0.5
+            ],
+            "loss_upper_pp": 0.2991249545095296,
+            "losses": 0,
+            "ties": 998,
+            "wins": 2,
+            "worst_cell_pp": 0.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": true,
+        "render_cut_percent": 25.296477931341954,
+        "saved": true
+      },
+      "twelve/shrunk": {
+        "controls": true,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": 0.2,
+            "interval_pp": [
+              0.0,
+              0.6
+            ],
+            "losses": 0,
+            "ties": 499,
+            "wins": 1
+          },
+          "prismatic": {
+            "difference_pp": 0.8,
+            "interval_pp": [
+              0.2,
+              1.6
+            ],
+            "losses": 0,
+            "ties": 496,
+            "wins": 4
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": 0.4,
+            "interval_pp": [
+              0.1,
+              0.8
+            ],
+            "loss_upper_pp": 0.2991249545095296,
+            "losses": 0,
+            "ties": 996,
+            "wins": 4,
+            "worst_cell_pp": 0.0
+          },
+          "joint": {
+            "difference_pp": 0.5,
+            "interval_pp": [
+              0.1,
+              1.0
+            ],
+            "loss_upper_pp": 0.2991249545095296,
+            "losses": 0,
+            "ties": 995,
+            "wins": 5,
+            "worst_cell_pp": 0.0
+          },
+          "photos": {
+            "difference_pp": 0.5,
+            "interval_pp": [
+              0.1,
+              1.0
+            ],
+            "loss_upper_pp": 0.2991249545095296,
+            "losses": 0,
+            "ties": 995,
+            "wins": 5,
+            "worst_cell_pp": 0.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": true,
+        "render_cut_percent": 25.296477931341954,
+        "saved": true
+      }
+    }
+  },
+  "game": {
+    "clean": true,
+    "counts": {
+      "clean": {
+        "by_cell": {
+          "null/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "null/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "reversal/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "reversal/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "scarce/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "scarce/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "unmasked/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "unmasked/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "weak/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "weak/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ]
+        },
+        "drawings": 1000,
+        "grades": 0,
+        "joint": 1000,
+        "max_grades": 0,
+        "mean": 0.0,
+        "mean_grades": 0.0,
+        "photos": 1000,
+        "renders": 0,
+        "short": 0,
+        "wrong": 0,
+        "wrong_upper_pp": 0.2991249545095296
+      },
+      "eight": {
+        "by_cell": {
+          "null/cyanotype": [
+            96,
+            96,
+            93,
+            0
+          ],
+          "null/prismatic": [
+            98,
+            99,
+            98,
+            0
+          ],
+          "reversal/cyanotype": [
+            98,
+            99,
+            98,
+            0
+          ],
+          "reversal/prismatic": [
+            99,
+            99,
+            99,
+            0
+          ],
+          "scarce/cyanotype": [
+            96,
+            100,
+            96,
+            0
+          ],
+          "scarce/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "unmasked/cyanotype": [
+            96,
+            100,
+            96,
+            0
+          ],
+          "unmasked/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "weak/cyanotype": [
+            96,
+            95,
+            94,
+            0
+          ],
+          "weak/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ]
+        },
+        "drawings": 979,
+        "grades": 2579,
+        "joint": 974,
+        "max_grades": 4,
+        "mean": 22.306,
+        "mean_grades": 2.579,
+        "measured": 8000,
+        "photos": 988,
+        "renders": 22306,
+        "short": 0,
+        "wrong": 0,
+        "wrong_upper_pp": 0.2991249545095296
+      },
+      "pruned": {
+        "by_cell": {
+          "null/cyanotype": [
+            95,
+            99,
+            95,
+            0
+          ],
+          "null/prismatic": [
+            99,
+            100,
+            99,
+            0
+          ],
+          "reversal/cyanotype": [
+            99,
+            99,
+            98,
+            0
+          ],
+          "reversal/prismatic": [
+            99,
+            99,
+            99,
+            0
+          ],
+          "scarce/cyanotype": [
+            96,
+            99,
+            95,
+            0
+          ],
+          "scarce/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "unmasked/cyanotype": [
+            94,
+            98,
+            94,
+            0
+          ],
+          "unmasked/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "weak/cyanotype": [
+            95,
+            100,
+            95,
+            0
+          ],
+          "weak/prismatic": [
+            99,
+            99,
+            99,
+            0
+          ]
+        },
+        "drawings": 976,
+        "grades": 2417,
+        "joint": 974,
+        "max_grades": 4,
+        "mean": 44.86,
+        "mean_grades": 2.417,
+        "measured": 15999,
+        "photos": 993,
+        "renders": 44860,
+        "short": 1,
+        "wrong": 0,
+        "wrong_upper_pp": 0.2991249545095296
+      },
+      "reference": {
+        "by_cell": {
+          "null/cyanotype": [
+            100,
+            99,
+            99,
+            0
+          ],
+          "null/prismatic": [
+            99,
+            99,
+            99,
+            0
+          ],
+          "reversal/cyanotype": [
+            96,
+            97,
+            96,
+            0
+          ],
+          "reversal/prismatic": [
+            97,
+            98,
+            97,
+            0
+          ],
+          "scarce/cyanotype": [
+            100,
+            99,
+            99,
+            0
+          ],
+          "scarce/prismatic": [
+            96,
+            98,
+            96,
+            0
+          ],
+          "unmasked/cyanotype": [
+            100,
+            99,
+            99,
+            0
+          ],
+          "unmasked/prismatic": [
+            99,
+            98,
+            98,
+            0
+          ],
+          "weak/cyanotype": [
+            98,
+            97,
+            97,
+            0
+          ],
+          "weak/prismatic": [
+            97,
+            97,
+            97,
+            0
+          ]
+        },
+        "drawings": 982,
+        "grades": 2485,
+        "joint": 977,
+        "max_grades": 4,
+        "mean": 33.512,
+        "mean_grades": 2.485,
+        "measured": 12000,
+        "photos": 981,
+        "renders": 33512,
+        "short": 0,
+        "wrong": 0,
+        "wrong_upper_pp": 0.2991249545095296
+      },
+      "shrunk": {
+        "by_cell": {
+          "null/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "null/prismatic": [
+            97,
+            97,
+            97,
+            0
+          ],
+          "reversal/cyanotype": [
+            99,
+            99,
+            99,
+            0
+          ],
+          "reversal/prismatic": [
+            98,
+            97,
+            97,
+            0
+          ],
+          "scarce/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "scarce/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "unmasked/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "unmasked/prismatic": [
+            95,
+            96,
+            93,
+            0
+          ],
+          "weak/cyanotype": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "weak/prismatic": [
+            96,
+            96,
+            96,
+            0
+          ]
+        },
+        "drawings": 985,
+        "grades": 2417,
+        "joint": 982,
+        "max_grades": 4,
+        "mean": 44.86,
+        "mean_grades": 2.417,
+        "measured": 15999,
+        "photos": 985,
+        "renders": 44860,
+        "short": 1,
+        "wrong": 0,
+        "wrong_upper_pp": 0.2991249545095296
+      },
+      "six": {
+        "by_cell": {
+          "null/cyanotype": [
+            95,
+            95,
+            93,
+            0
+          ],
+          "null/prismatic": [
+            98,
+            98,
+            98,
+            0
+          ],
+          "reversal/cyanotype": [
+            92,
+            94,
+            91,
+            0
+          ],
+          "reversal/prismatic": [
+            98,
+            98,
+            98,
+            0
+          ],
+          "scarce/cyanotype": [
+            94,
+            96,
+            93,
+            0
+          ],
+          "scarce/prismatic": [
+            97,
+            97,
+            97,
+            0
+          ],
+          "unmasked/cyanotype": [
+            93,
+            95,
+            91,
+            0
+          ],
+          "unmasked/prismatic": [
+            96,
+            96,
+            96,
+            0
+          ],
+          "weak/cyanotype": [
+            94,
+            94,
+            93,
+            0
+          ],
+          "weak/prismatic": [
+            98,
+            98,
+            98,
+            0
+          ]
+        },
+        "drawings": 955,
+        "grades": 2628,
+        "joint": 948,
+        "max_grades": 4,
+        "mean": 16.724,
+        "mean_grades": 2.628,
+        "measured": 6000,
+        "photos": 961,
+        "renders": 16724,
+        "short": 0,
+        "wrong": 0,
+        "wrong_upper_pp": 0.2991249545095296
+      },
+      "staged": {
+        "by_cell": {
+          "null/cyanotype": [
+            94,
+            97,
+            93,
+            0
+          ],
+          "null/prismatic": [
+            99,
+            99,
+            99,
+            0
+          ],
+          "reversal/cyanotype": [
+            91,
+            93,
+            90,
+            0
+          ],
+          "reversal/prismatic": [
+            97,
+            96,
+            96,
+            0
+          ],
+          "scarce/cyanotype": [
+            94,
+            96,
+            94,
+            0
+          ],
+          "scarce/prismatic": [
+            99,
+            99,
+            99,
+            0
+          ],
+          "unmasked/cyanotype": [
+            90,
+            94,
+            90,
+            0
+          ],
+          "unmasked/prismatic": [
+            99,
+            99,
+            99,
+            0
+          ],
+          "weak/cyanotype": [
+            95,
+            94,
+            93,
+            0
+          ],
+          "weak/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ]
+        },
+        "drawings": 958,
+        "grades": 2616,
+        "joint": 953,
+        "max_grades": 4,
+        "mean": 14.904,
+        "mean_grades": 2.616,
+        "measured": 5356,
+        "photos": 967,
+        "renders": 14904,
+        "short": 0,
+        "wrong": 0,
+        "wrong_upper_pp": 0.2991249545095296
+      },
+      "twelve": {
+        "by_cell": {
+          "null/cyanotype": [
+            96,
+            96,
+            93,
+            0
+          ],
+          "null/prismatic": [
+            99,
+            99,
+            99,
+            0
+          ],
+          "reversal/cyanotype": [
+            98,
+            98,
+            96,
+            0
+          ],
+          "reversal/prismatic": [
+            99,
+            99,
+            99,
+            0
+          ],
+          "scarce/cyanotype": [
+            99,
+            99,
+            98,
+            0
+          ],
+          "scarce/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "unmasked/cyanotype": [
+            95,
+            99,
+            94,
+            0
+          ],
+          "unmasked/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ],
+          "weak/cyanotype": [
+            97,
+            99,
+            96,
+            0
+          ],
+          "weak/prismatic": [
+            100,
+            100,
+            100,
+            0
+          ]
+        },
+        "drawings": 983,
+        "grades": 2485,
+        "joint": 975,
+        "max_grades": 4,
+        "mean": 33.512,
+        "mean_grades": 2.485,
+        "measured": 12000,
+        "photos": 989,
+        "renders": 33512,
+        "short": 0,
+        "wrong": 0,
+        "wrong_upper_pp": 0.2991249545095296
+      }
+    },
+    "decisions": {
+      "eight": false,
+      "replication": true,
+      "six": false,
+      "staged": false,
+      "twelve": false
+    },
+    "equal_price": {
+      "effects": {
+        "cyanotype": {
+          "difference_pp": -4.4,
+          "interval_pp": [
+            -6.4,
+            -2.6
+          ],
+          "losses": 23,
+          "ties": 476,
+          "wins": 1
+        },
+        "prismatic": {
+          "difference_pp": 2.8,
+          "interval_pp": [
+            1.2,
+            4.6
+          ],
+          "losses": 2,
+          "ties": 482,
+          "wins": 16
+        }
+      },
+      "gain": false,
+      "metrics": {
+        "drawings": {
+          "difference_pp": -0.9,
+          "interval_pp": [
+            -2.1,
+            0.3
+          ],
+          "loss_upper_pp": 3.656089222116294,
+          "losses": 23,
+          "ties": 963,
+          "wins": 14,
+          "worst_cell_pp": -6.0
+        },
+        "joint": {
+          "difference_pp": -0.8,
+          "interval_pp": [
+            -2.0,
+            0.4
+          ],
+          "loss_upper_pp": 3.9030476339852296,
+          "losses": 25,
+          "ties": 958,
+          "wins": 17,
+          "worst_cell_pp": -6.0
+        },
+        "photos": {
+          "difference_pp": 0.8,
+          "interval_pp": [
+            -0.0,
+            1.7
+          ],
+          "loss_upper_pp": 1.408118242288198,
+          "losses": 6,
+          "ties": 980,
+          "wins": 14,
+          "worst_cell_pp": -2.0
+        },
+        "wrong": {
+          "difference_pp": 0.0,
+          "interval_pp": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "ties": 1000,
+          "wins": 0,
+          "worst_cell_pp": 0.0
+        }
+      },
+      "preserved": false
+    },
+    "pooled": {
+      "difference_pp": -0.7,
+      "interval_pp": [
+        -1.5,
+        0.1
+      ],
+      "losses": 41,
+      "ties": 1932,
+      "wins": 27
+    },
+    "pooled_limits_pp": [
+      -1.5,
+      0.1
+    ],
+    "tests": {
+      "eight/pruned": {
+        "controls": true,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              -2.6,
+              2.4
+            ],
+            "losses": 20,
+            "ties": 460,
+            "wins": 20
+          },
+          "prismatic": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              -0.6,
+              0.6
+            ],
+            "losses": 1,
+            "ties": 498,
+            "wins": 1
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": 0.3,
+            "interval_pp": [
+              -0.8,
+              1.5
+            ],
+            "loss_upper_pp": 2.771637630614571,
+            "losses": 16,
+            "ties": 965,
+            "wins": 19,
+            "worst_cell_pp": -1.0
+          },
+          "joint": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              -1.3,
+              1.3
+            ],
+            "loss_upper_pp": 3.406872590188809,
+            "losses": 21,
+            "ties": 958,
+            "wins": 21,
+            "worst_cell_pp": -2.0
+          },
+          "photos": {
+            "difference_pp": -0.5,
+            "interval_pp": [
+              -1.3,
+              0.3
+            ],
+            "loss_upper_pp": 2.1118317894096297,
+            "losses": 11,
+            "ties": 983,
+            "wins": 6,
+            "worst_cell_pp": -5.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": true,
+        "render_cut_percent": 50.27641551493536,
+        "saved": true
+      },
+      "eight/shrunk": {
+        "controls": true,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": -4.4,
+            "interval_pp": [
+              -6.4,
+              -2.6
+            ],
+            "losses": 23,
+            "ties": 476,
+            "wins": 1
+          },
+          "prismatic": {
+            "difference_pp": 2.8,
+            "interval_pp": [
+              1.2,
+              4.6
+            ],
+            "losses": 3,
+            "ties": 480,
+            "wins": 17
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": -0.6,
+            "interval_pp": [
+              -1.8,
+              0.5
+            ],
+            "loss_upper_pp": 3.406872590188809,
+            "losses": 21,
+            "ties": 964,
+            "wins": 15,
+            "worst_cell_pp": -4.0
+          },
+          "joint": {
+            "difference_pp": -0.8,
+            "interval_pp": [
+              -2.1,
+              0.5
+            ],
+            "loss_upper_pp": 4.0257623897573875,
+            "losses": 26,
+            "ties": 956,
+            "wins": 18,
+            "worst_cell_pp": -7.0
+          },
+          "photos": {
+            "difference_pp": 0.3,
+            "interval_pp": [
+              -0.7,
+              1.3
+            ],
+            "loss_upper_pp": 2.2464029009007738,
+            "losses": 12,
+            "ties": 973,
+            "wins": 15,
+            "worst_cell_pp": -5.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": false,
+        "render_cut_percent": 50.27641551493536,
+        "saved": false
+      },
+      "reference/shrunk": {
+        "controls": true,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": -1.8,
+            "interval_pp": [
+              -3.0,
+              -0.8
+            ],
+            "losses": 9,
+            "ties": 491,
+            "wins": 0
+          },
+          "prismatic": {
+            "difference_pp": 0.8,
+            "interval_pp": [
+              -1.0,
+              2.8
+            ],
+            "losses": 10,
+            "ties": 476,
+            "wins": 14
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": -0.3,
+            "interval_pp": [
+              -1.3,
+              0.7
+            ],
+            "loss_upper_pp": 2.5113502054564476,
+            "losses": 14,
+            "ties": 975,
+            "wins": 11,
+            "worst_cell_pp": -4.0
+          },
+          "joint": {
+            "difference_pp": -0.5,
+            "interval_pp": [
+              -1.6,
+              0.6
+            ],
+            "loss_upper_pp": 3.155078409210594,
+            "losses": 19,
+            "ties": 967,
+            "wins": 14,
+            "worst_cell_pp": -4.0
+          },
+          "photos": {
+            "difference_pp": -0.4,
+            "interval_pp": [
+              -1.5,
+              0.6
+            ],
+            "loss_upper_pp": 2.771637630614571,
+            "losses": 16,
+            "ties": 972,
+            "wins": 12,
+            "worst_cell_pp": -3.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": true,
+        "render_cut_percent": 25.296477931341954,
+        "saved": true
+      },
+      "six/pruned": {
+        "controls": true,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": -3.2,
+            "interval_pp": [
+              -6.0,
+              -0.4
+            ],
+            "losses": 34,
+            "ties": 448,
+            "wins": 18
+          },
+          "prismatic": {
+            "difference_pp": -2.0,
+            "interval_pp": [
+              -3.4,
+              -0.8
+            ],
+            "losses": 11,
+            "ties": 488,
+            "wins": 1
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": -2.1,
+            "interval_pp": [
+              -3.5,
+              -0.7
+            ],
+            "loss_upper_pp": 5.46740580909712,
+            "losses": 38,
+            "ties": 945,
+            "wins": 17,
+            "worst_cell_pp": -7.0
+          },
+          "joint": {
+            "difference_pp": -2.6,
+            "interval_pp": [
+              -4.1,
+              -1.1
+            ],
+            "loss_upper_pp": 6.28855646390097,
+            "losses": 45,
+            "ties": 936,
+            "wins": 19,
+            "worst_cell_pp": -7.0
+          },
+          "photos": {
+            "difference_pp": -3.2,
+            "interval_pp": [
+              -4.5,
+              -2.0
+            ],
+            "loss_upper_pp": 5.46740580909712,
+            "losses": 38,
+            "ties": 956,
+            "wins": 6,
+            "worst_cell_pp": -6.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": false,
+        "render_cut_percent": 62.719572001783334,
+        "saved": false
+      },
+      "six/shrunk": {
+        "controls": true,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": -7.6,
+            "interval_pp": [
+              -10.0,
+              -5.2
+            ],
+            "losses": 39,
+            "ties": 460,
+            "wins": 1
+          },
+          "prismatic": {
+            "difference_pp": 0.8,
+            "interval_pp": [
+              -1.2,
+              2.8
+            ],
+            "losses": 11,
+            "ties": 474,
+            "wins": 15
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": -3.0,
+            "interval_pp": [
+              -4.5,
+              -1.6
+            ],
+            "loss_upper_pp": 6.055129266514453,
+            "losses": 43,
+            "ties": 944,
+            "wins": 13,
+            "worst_cell_pp": -7.0
+          },
+          "joint": {
+            "difference_pp": -3.4,
+            "interval_pp": [
+              -5.0,
+              -1.9
+            ],
+            "loss_upper_pp": 6.868474664903197,
+            "losses": 50,
+            "ties": 934,
+            "wins": 16,
+            "worst_cell_pp": -9.0
+          },
+          "photos": {
+            "difference_pp": -2.4,
+            "interval_pp": [
+              -3.802,
+              -1.1
+            ],
+            "loss_upper_pp": 5.585459152790734,
+            "losses": 39,
+            "ties": 946,
+            "wins": 15,
+            "worst_cell_pp": -6.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": false,
+        "render_cut_percent": 62.719572001783334,
+        "saved": false
+      },
+      "staged/pruned": {
+        "controls": true,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": -3.4,
+            "interval_pp": [
+              -6.4,
+              -0.4
+            ],
+            "losses": 37,
+            "ties": 443,
+            "wins": 20
+          },
+          "prismatic": {
+            "difference_pp": -0.8,
+            "interval_pp": [
+              -1.8,
+              0.0
+            ],
+            "losses": 5,
+            "ties": 494,
+            "wins": 1
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": -1.8,
+            "interval_pp": [
+              -3.2,
+              -0.4
+            ],
+            "loss_upper_pp": 5.349079092688897,
+            "losses": 37,
+            "ties": 944,
+            "wins": 19,
+            "worst_cell_pp": -8.0
+          },
+          "joint": {
+            "difference_pp": -2.1,
+            "interval_pp": [
+              -3.6,
+              -0.6
+            ],
+            "loss_upper_pp": 5.938075608432875,
+            "losses": 42,
+            "ties": 937,
+            "wins": 21,
+            "worst_cell_pp": -8.0
+          },
+          "photos": {
+            "difference_pp": -2.6,
+            "interval_pp": [
+              -3.8,
+              -1.4
+            ],
+            "loss_upper_pp": 4.752945402569425,
+            "losses": 32,
+            "ties": 962,
+            "wins": 6,
+            "worst_cell_pp": -6.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": false,
+        "render_cut_percent": 66.7766384306732,
+        "saved": false
+      },
+      "staged/shrunk": {
+        "controls": true,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": -7.8,
+            "interval_pp": [
+              -10.2,
+              -5.4
+            ],
+            "losses": 40,
+            "ties": 459,
+            "wins": 1
+          },
+          "prismatic": {
+            "difference_pp": 2.0,
+            "interval_pp": [
+              0.2,
+              3.8
+            ],
+            "losses": 6,
+            "ties": 478,
+            "wins": 16
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": -2.7,
+            "interval_pp": [
+              -4.1,
+              -1.3
+            ],
+            "loss_upper_pp": 5.820784976964039,
+            "losses": 41,
+            "ties": 945,
+            "wins": 14,
+            "worst_cell_pp": -10.0
+          },
+          "joint": {
+            "difference_pp": -2.9,
+            "interval_pp": [
+              -4.4,
+              -1.4
+            ],
+            "loss_upper_pp": 6.404944348440685,
+            "losses": 46,
+            "ties": 937,
+            "wins": 17,
+            "worst_cell_pp": -10.0
+          },
+          "photos": {
+            "difference_pp": -1.8,
+            "interval_pp": [
+              -3.2,
+              -0.5
+            ],
+            "loss_upper_pp": 4.8728143411803595,
+            "losses": 33,
+            "ties": 952,
+            "wins": 15,
+            "worst_cell_pp": -6.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": false,
+        "render_cut_percent": 66.7766384306732,
+        "saved": false
+      },
+      "twelve/pruned": {
+        "controls": true,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              -2.2,
+              2.2
+            ],
+            "losses": 15,
+            "ties": 470,
+            "wins": 15
+          },
+          "prismatic": {
+            "difference_pp": 0.2,
+            "interval_pp": [
+              0.0,
+              0.6
+            ],
+            "losses": 0,
+            "ties": 499,
+            "wins": 1
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": 0.7,
+            "interval_pp": [
+              -0.2,
+              1.6
+            ],
+            "loss_upper_pp": 1.6971814180724853,
+            "losses": 8,
+            "ties": 977,
+            "wins": 15,
+            "worst_cell_pp": -1.0
+          },
+          "joint": {
+            "difference_pp": 0.1,
+            "interval_pp": [
+              -1.0,
+              1.2
+            ],
+            "loss_upper_pp": 2.642018322187506,
+            "losses": 15,
+            "ties": 969,
+            "wins": 16,
+            "worst_cell_pp": -2.0
+          },
+          "photos": {
+            "difference_pp": -0.4,
+            "interval_pp": [
+              -1.1,
+              0.3
+            ],
+            "loss_upper_pp": 1.6971814180724853,
+            "losses": 8,
+            "ties": 988,
+            "wins": 4,
+            "worst_cell_pp": -3.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": true,
+        "render_cut_percent": 25.296477931341954,
+        "saved": true
+      },
+      "twelve/shrunk": {
+        "controls": true,
+        "effects": {
+          "cyanotype": {
+            "difference_pp": -4.4,
+            "interval_pp": [
+              -6.4,
+              -2.6
+            ],
+            "losses": 23,
+            "ties": 476,
+            "wins": 1
+          },
+          "prismatic": {
+            "difference_pp": 3.0,
+            "interval_pp": [
+              1.4,
+              4.8
+            ],
+            "losses": 2,
+            "ties": 481,
+            "wins": 17
+          }
+        },
+        "gain": false,
+        "metrics": {
+          "drawings": {
+            "difference_pp": -0.2,
+            "interval_pp": [
+              -1.3,
+              0.9
+            ],
+            "loss_upper_pp": 2.900302160863949,
+            "losses": 17,
+            "ties": 968,
+            "wins": 15,
+            "worst_cell_pp": -5.0
+          },
+          "joint": {
+            "difference_pp": -0.7,
+            "interval_pp": [
+              -2.0,
+              0.5
+            ],
+            "loss_upper_pp": 3.9030476339852296,
+            "losses": 25,
+            "ties": 957,
+            "wins": 18,
+            "worst_cell_pp": -7.0
+          },
+          "photos": {
+            "difference_pp": 0.4,
+            "interval_pp": [
+              -0.6,
+              1.4
+            ],
+            "loss_upper_pp": 2.1118317894096297,
+            "losses": 11,
+            "ties": 974,
+            "wins": 15,
+            "worst_cell_pp": -4.0
+          },
+          "wrong": {
+            "difference_pp": 0.0,
+            "interval_pp": [
+              0.0,
+              0.0
+            ],
+            "losses": 0,
+            "ties": 1000,
+            "wins": 0,
+            "worst_cell_pp": 0.0
+          }
+        },
+        "preserved": false,
+        "render_cut_percent": 25.296477931341954,
+        "saved": false
+      }
+    }
+  }
+}
