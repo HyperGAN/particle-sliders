@@ -3,6 +3,7 @@
 import argparse
 import csv
 import hashlib
+import shutil
 from pathlib import Path
 
 import numpy as np
@@ -179,6 +180,7 @@ def run(source, cache, private, kind, out=None):
     """Passing out collects grades. Otherwise only the private images are written."""
     readers = ("d",) if kind.endswith("-reader") else votes.READERS
     images = dict(material(source, cache, kind))
+    encoded = {}
     rows = []
     styles = {
         "ink": ("ink",),
@@ -198,7 +200,19 @@ def run(source, cache, private, kind, out=None):
                 for role, pixels in zip(ROLES, images[key], strict=True):
                     path = folder / f"{name}-{role}.png"
                     if out is None:
-                        Image.fromarray(pixels).save(path)
+                        # Neutrals repeat across methods and readers. Encode once,
+                        # then keep independent files in the shuffled directories.
+                        pixels = np.ascontiguousarray(pixels)
+                        key_id = (
+                            pixels.shape,
+                            pixels.dtype,
+                            hashlib.sha256(pixels).digest(),
+                        )
+                        if key_id in encoded:
+                            shutil.copyfile(encoded[key_id], path)
+                        else:
+                            Image.fromarray(pixels).save(path)
+                            encoded[key_id] = path
                     else:
                         with Image.open(path) as img:
                             require(

@@ -180,7 +180,20 @@ def test_ballot_strips_notes_and_rejects_replaced_pixels(tmp_path, monkeypatch):
 
     monkeypatch.setattr(ballot, "material", synthetic)
     work = tmp_path / "private"
+    saved = []
+    save = Image.Image.save
+
+    def record_save(self, path):
+        saved.append(path)
+        save(self, path)
+
+    monkeypatch.setattr(Image.Image, "save", record_save)
     ballot.run(None, None, work, "ink-votes")
+    assert len(saved) == 15  # One neutral and fourteen different positive images.
+    copies = list(work.glob("*/*-off.png"))
+    assert len(copies) == 42
+    assert all(not copies[0].samefile(q) for q in copies[1:])
+    assert len({q.read_bytes() for q in copies}) == 1
     mapping = []
     for reader in votes.READERS:
         folder = work / f"ink-{reader}"
