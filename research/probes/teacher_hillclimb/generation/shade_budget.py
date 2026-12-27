@@ -10,7 +10,10 @@ from . import shade_trial as trial
 
 TAG = "shade128"
 FILES = {trial.PAID: TAG + "-parameters.csv", trial.CONTROL: TAG + "-ceiling.csv"}
-FROZEN = {trial.PAID: "", trial.CONTROL: ""}
+FROZEN = {
+    trial.PAID: "26ad973044e5f662ad563e0195121fae72ca6cf65b0dd04ac957e6e16a1435b4",
+    trial.CONTROL: "d1745a259786e018287dd387d2035faf42c15e47f3180bdc0ae7322e3b0796b6",
+}
 
 
 def plan(source, split):
