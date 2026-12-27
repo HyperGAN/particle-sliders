@@ -241,9 +241,98 @@ def stream_prices():
             )
 
 
+def location():
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+
+    from . import region, region_readout
+
+    with TemporaryDirectory() as directory:
+        folder = Path(directory)
+        data = region_readout.evaluate(folder, DATA)
+        for name in ("region.csv", "region.json"):
+            require(
+                (folder / name).read_bytes() == (DATA / name).read_bytes(),
+                "different location results",
+            )
+    print(
+        "Joint successes on 160 requests. Wrong counts a partner pass on either bank."
+    )
+    print(f"{'Method':16} {'Fast':>6} {'Game':>6} {'Wrong':>6}")
+    for key in region.ARMS:
+        fast = data["fast"]["counts"][key]
+        game = data["stock"]["counts"][key]
+        print(f"{key:16} {fast['joint']:6} {game['joint']:6} {game['wrong']:6}")
+    print("Change in game successes in percentage points with paired 95% intervals")
+    for key, r in data["stock"]["comparisons"].items():
+        lo, hi = r["interval_pp"]
+        print(f"{key:24} {r['difference_pp']:+6.2f} [{lo:+.2f}, {hi:+.2f}]")
+    print("Both gain discrepancies inside +/-5 points?", data["prediction"]["passes"])
+
+
+def prints():
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+
+    from .. import archive
+    from . import distill_readout, positive_readout
+
+    with TemporaryDirectory() as directory:
+        out = Path(directory)
+        for name, module in (
+            ("positive", positive_readout),
+            ("distill", distill_readout),
+        ):
+            module.audit(out, DATA)
+            audit = name + "-audit.json"
+            require(
+                (out / audit).read_bytes() == (DATA / audit).read_bytes(),
+                "different print audit",
+            )
+            ratings = archive.read(out / audit)
+            results = archive.read(DATA / f"{name}.json")
+            key = "first" if name == "positive" else "games"
+            print(
+                "Direct, one attempt" if name == "positive" else "Trained, three seeds"
+            )
+            print(
+                f"{'Method':28} {'Sepia':>7} {'Cyan':>7} {'Useful sepia':>13} {'Useful cyan':>12}"
+            )
+            for arm in results["all"][key]:
+                counts = []
+                seen = []
+                for e in ("sepia", "cyan"):
+                    v = results["styles"][e][key][arm]
+                    counts.append(
+                        f"{v['visible']}/{v['attempts' if name == 'positive' else 'requests']}"
+                    )
+                    seen.append(
+                        str(ratings["visual"]["styles"][e][arm]["useful"]) + "/32"
+                    )
+                print(
+                    f"{arm:28} {counts[0]:>7} {counts[1]:>7} {seen[0]:>13} {seen[1]:>12}"
+                )
+            decision = ratings["decision"]
+            print(
+                "Passed the 64 and 32 render checks?",
+                decision["passes"],
+                decision["suffix_passes"],
+            )
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--location",
+        action="store_true",
+        help="Refit the four location tests and count wrong effects.",
+    )
+    mode.add_argument(
+        "--prints",
+        action="store_true",
+        help="Check the two positive-only print audits from recorded measurements and votes.",
+    )
     mode.add_argument(
         "--stream",
         action="store_true",
@@ -270,6 +359,14 @@ def main(argv=None):
         help="ParticleGAN version used for the stored game fits.",
     )
     args = parser.parse_args(argv)
+    if args.location:
+        if args.release == "0.20.0":
+            parser.error("the four location tests used 0.20.1 exclusively")
+        return location()
+    if args.prints:
+        if args.release == release.VERSION:
+            parser.error("the print comparisons used 0.20.0 exclusively")
+        return prints()
     if args.stream:
         if args.release == "0.20.0":
             parser.error("the early collection panel used 0.20.1 exclusively")

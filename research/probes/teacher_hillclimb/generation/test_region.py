@@ -129,3 +129,21 @@ def test_cost_and_outcome_ledger_and_controls(tmp_path):
     assert not region_readout.report(data)["passes"]
     data["clean"][2, :2, 2] = 0
     assert not region_readout.report(data)["valid"]
+
+
+def test_quick_replays_require_their_own_release(monkeypatch):
+    from . import __main__ as quick
+
+    called = []
+    monkeypatch.setattr(quick, "prints", lambda: called.append("print"))
+    monkeypatch.setattr(quick, "location", lambda: called.append("place"))
+    quick.main(["--prints"])
+    quick.main(["--location", "--release", "0.20.1"])
+    assert called == ["print", "place"]
+    for args in (
+        ["--location", "--release", "0.20.0"],
+        ["--prints", "--release", "0.20.1"],
+        ["--prints", "--location"],
+    ):
+        with pytest.raises(SystemExit):
+            quick.main(args)
