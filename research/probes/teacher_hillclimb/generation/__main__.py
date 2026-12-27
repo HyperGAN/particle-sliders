@@ -467,7 +467,7 @@ def teaching_check():
     from pathlib import Path
 
     from .. import archive
-    from . import correction_study, length_forecast, relative
+    from . import correction_study, length_forecast, relative, strength_search
     from . import recovery_readout as audit
 
     print(
@@ -505,6 +505,10 @@ def teaching_check():
         length_forecast.evaluate(out, DATA)
         correction_study.plan(out, DATA)
         correction_study.evaluate(out, DATA)
+        print("Rechecking 13 strengths at both prices...", flush=True)
+        search = strength_search.develop(DATA)
+        require(search == archive.read(DATA / strength_search.FILE), "strength search")
+        print("Chosen factor", search["factor"], "qualifies?", search["qualifies"])
         for name in (
             "recovery-weights.csv",
             "recovery.csv",
