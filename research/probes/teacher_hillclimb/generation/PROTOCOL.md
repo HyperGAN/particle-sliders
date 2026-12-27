@@ -3953,3 +3953,49 @@ These bounds supplement the paired differences. They do not
 replace the tests above. In particular the 1% criterion for
 incorrect location uses the observed proportion. Even observing
 none on 160 requests would allow a rate above 1%.
+
+### Can length in the trainer's coordinates predict the game better?
+
+This is one supplementary forecast. The [original two-error
+prediction](results/recovery-plan.csv) is frozen. None of
+the 3,040 corresponding game fits have started.
+
+In the [units pilot](results/units-development.json), on
+the first seed with fixed textures, increasing the training
+length from 12 to 18 moved the length learned for an interior
+tint from 12.63 to 12.60. The learned length barely changed
+on four other tasks. Outlines were an exception, moving from
+13.54 to 16.53. This suggests a cheap alternative to adding
+the old error unchanged. Keep the training length effectively
+constant and let the predicted direction follow the estimate.
+Use a single rule across all six edits, including outlines.
+
+For a demonstration with scaled inputs X, take the upper
+triangular factor R of the mean of XᵀX plus 10⁻⁸I so that
+RᵀR equals this regularized product. These are the coordinates
+used to decorrelate the training inputs. Use the subscript 0
+for the exact demonstration of that effect with the same
+choice of method. Let W be the purchased map and V₀ the
+earlier game fit to the exact map W₀. Predict
+
+`R⁻¹ (R W × ‖R₀ W₀‖ / ‖R W‖ + R₀ (V₀ − W₀))`.
+
+Here each norm is the square root of the sum of squared
+entries. For negligible input signal or an incomplete set,
+predict failure. Use just the two original calibration fits
+for each effect and method, with the same drawings and first
+photographic bank as the original forecast. No fresh test
+photographs, additional calibration seeds or later fits may
+inform this prediction. The prediction never supplies a
+target to the game.
+
+Save the new per-seed predictions before training and keep
+every comparison in the original forecast. In each panel
+test the adaptive versus fixed stopped gain by the same ±5
+point interval rule. Report the paired reduction in mean
+squared probability error across those two arms compared
+with the two-error forecast, resampling whole requests
+within conditions. Credit better individual prediction in
+a panel only if the lower bound exceeds zero. Report each
+panel separately, including if the forecast hurts. This
+supplement does not change the original tests.
