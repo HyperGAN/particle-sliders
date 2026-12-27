@@ -56,22 +56,27 @@ def extra(task, mask, plan, rule, ranks):
     return choices
 
 
+def selections(task, rule, plan, prior):
+    """Reconstruct the original 96-render masks and selected teacher IDs."""
+    first = breadth.prefix(task.menu, 24)
+    ids, take = menu.collect(first, "balanced", rule, task.seed)
+    seen = np.zeros_like(first.valid)
+    seen[np.arange(24)[:, None], take] = True
+    return {
+        "clean": (None, None),
+        "balanced": (ids, seen),
+        "retry": retry.collect(first, prior, rule, task.seed),
+        "breadth": breadth.collect(task.menu, plan, rule, task.seed),
+    }
+
+
 def panel(shard=None, *, supplement=False):
     rule = study.locked()[1]
     plan, prior = breadth.locked(), retry.locked()
     ranks = agreement.ranks() if supplement else None
     for c, e, seed in tasks(shard):
         task = s.draw(e, c, seed, n=breadth.STREAM)
-        first = breadth.prefix(task.menu, 24)
-        ids, take = menu.collect(first, "balanced", rule, seed)
-        seen = np.zeros_like(first.valid)
-        seen[np.arange(24)[:, None], take] = True
-        choices = {
-            "clean": (None, None),
-            "balanced": (ids, seen),
-            "retry": retry.collect(first, prior, rule, seed),
-            "breadth": breadth.collect(task.menu, plan, rule, seed),
-        }
+        choices = selections(task, rule, plan, prior)
         if supplement:
             choices = extra(task, choices["breadth"][1], plan, rule, ranks)
         for arm, (ids, seen) in choices.items():
