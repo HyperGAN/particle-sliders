@@ -40,6 +40,19 @@ def test_forecast_ties_and_cost_units():
             scorecard.summary(data, invalid)
 
 
+def test_adaptive_inherits_the_complete_chosen_row():
+    key = ("weak", "prismatic", 1)
+    rows = {
+        "four": {key: (1, 1, 0.5, 0, 0, 8, 2)},
+        "six": {key: (0, 0, 0, 0, 0, 14, 4)},
+    }
+    hashes = {("four", key): "first", ("six", key): "next"}
+    plan = {"winner": "six", "chosen_sha256": "next"}
+    assert scorecard.chosen(plan, hashes, rows, key) == rows["six"][key]
+    with pytest.raises(ValueError, match="unmatched"):
+        scorecard.chosen({**plan, "winner": "four"}, hashes, rows, key)
+
+
 def test_missing_pairs_are_failures_and_mismatched_outcomes_rejected():
     plan, result = sample()
     with pytest.raises(ValueError, match="different fits"):

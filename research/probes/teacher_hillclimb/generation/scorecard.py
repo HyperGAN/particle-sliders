@@ -26,7 +26,7 @@ PANELS = {
     ),
     "price": (
         2110000,
-        ("sparse",),
+        ("sparse", "staged"),
         {
             "reference": "Previous 12",
             "twelve": "New 12",
@@ -34,6 +34,8 @@ PANELS = {
             "eight": "Eight",
             "ungraded": "No grades",
             "six": "Six",
+            "four": "Four",
+            "staged": "Adaptive",
         },
     ),
 }
@@ -80,9 +82,20 @@ def observation(plan, trained, direct):
     )
 
 
+def chosen(plan, hashes, results, key):
+    arm = plan["winner"]
+    check(
+        arm in ("four", "six", "eight", "twelve")
+        and hashes.get((arm, key)) == plan["chosen_sha256"],
+        "unmatched adaptive purchase",
+    )
+    return results[arm][key]
+
+
 def load(source, panel):
     start, files, labels = PANELS[panel]
     results = {name: {} for name in (*labels, "clean")}
+    hashes = {}
     for prefix in files:
         with (
             (source / (prefix + "-plan.csv")).open() as p,
@@ -95,10 +108,15 @@ def load(source, panel):
                 name = plan["arm"]
                 if name in ("lower", "higher") and prefix == "few":
                     continue
-                check(name in results, "unknown comparison")
+                check(name in results and name != "staged", "unknown comparison")
                 key = (plan["condition"], plan["effect"], int(plan["seed"]))
                 check(key not in results[name], "repeated request")
                 results[name][key] = observation(plan, game, direct)
+                if panel == "price":
+                    hashes[name, key] = plan["selection_sha256"]
+                    if prefix == "staged":
+                        check(name == "four", "unexpected fourth purchase")
+                        results["staged"][key] = chosen(plan, hashes, results, key)
     expected = {
         (c, e, start + 1000 * (i * 2 + j) + k)
         for i, c in enumerate(CONDITIONS)
@@ -110,12 +128,21 @@ def load(source, panel):
     )
     # Reconcile the prices and observed outcomes against the full scoring pipeline.
     report = json.loads((source / (files[0] + ".json")).read_text())
+    adaptive = (
+        json.loads((source / "staged.json").read_text()) if panel == "price" else None
+    )
     for arm, items in results.items():
         for index, key in enumerate(("game", "direct")):
-            row = report[key]["counts"][arm]
+            study = adaptive if arm in ("four", "staged") else report
+            row = study[key]["counts"][arm]
             check(
                 [sum(v[i] for v in items.values()) for i in (index, 3, 5)]
-                == [row[v] for v in ("joint", "short", "renders")],
+                == [row[v] for v in ("joint", "short", "renders")]
+                and (index or sum(v[4] for v in items.values()) == row["wrong"])
+                and (
+                    panel != "price"
+                    or sum(v[6] for v in items.values()) == row["grades"]
+                ),
                 "different headline counts",
             )
     return results
