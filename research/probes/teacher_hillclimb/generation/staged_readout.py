@@ -155,9 +155,12 @@ def frontier(trained, supplied, ledger):
     return response
 
 
-def price_review(data, ledger):
-    counts = rr.graded_tally(ARMS, stock.CELLS, few_game.N, data, ledger)
-    for arm in ARMS[1:]:
+def price_review(data, ledger, *, arms=ARMS, prices=None):
+    """Apply the same preservation bounds with a declared saving for each pair."""
+    if prices is None:
+        prices = {(a, b): SAVINGS[b] for a, b in PAIRS}
+    counts = rr.graded_tally(arms, stock.CELLS, few_game.N, data, ledger)
+    for arm in arms[1:]:
         rows = ledger[arm]
         received = np.array([int(v["supplied_pairs"]) for v in rows])
         requested = np.array([int(v["eligible_goal"]) for v in rows])
@@ -170,7 +173,7 @@ def price_review(data, ledger):
         counts[arm]["measured"] = int(received.sum())
     clean = rr.passed_clean(data["clean"])
     tests = {}
-    for a, b in PAIRS:
+    for (a, b), cut in prices.items():
         trial = rr.contrast(data[a], data[b], recovery.REGULAR)
         paid, old = counts[a]["renders"], counts[b]["renders"]
         valid = clean and not counts[a]["wrong"] and not counts[b]["wrong"]
@@ -181,7 +184,7 @@ def price_review(data, ledger):
             "saved": valid
             and trial["preserved"]
             and counts[a]["max_grades"] <= 4
-            and 100 * paid <= (100 - SAVINGS[b]) * old,
+            and 100 * paid <= (100 - cut) * old,
         }
     return {"counts": counts, "clean": clean, "tests": tests}
 

@@ -11,7 +11,16 @@ from ..archive import require
 from . import few_game, simulate, sparse_game, staged_game, stock
 from . import recovery_readout as rr
 
-STUDIES = ("few", "few-display", "shrink", "combined", "retaught", "sparse", "staged")
+STUDIES = (
+    "few",
+    "few-display",
+    "shrink",
+    "combined",
+    "retaught",
+    "sparse",
+    "staged",
+    "sixteen",
+)
 BANKS = rr.METRICS[:3]
 
 
@@ -113,6 +122,7 @@ def evaluate(source, name):
         "shrink": ("shrink", "few"),
         "retaught": ("retaught", "few"),
         "staged": ("staged", "sparse"),
+        "sixteen": ("sixteen", "staged", "sparse"),
     }.get(name, (name,))
     report = archive.read(source / f"{name}.json")
     results = {}
