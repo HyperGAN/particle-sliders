@@ -54,6 +54,39 @@ def fit(
     release="0.20.0",
 ):
     """Only the 16 neutral feature maps and rendered RGB differences enter training."""
+    return trajectory(
+        features,
+        changes,
+        (steps,),
+        seed=seed,
+        steps=steps,
+        lr=lr,
+        rotate=rotate,
+        width=width,
+        release=release,
+    )[steps]
+
+
+def trajectory(
+    features,
+    changes,
+    checkpoints,
+    *,
+    seed,
+    steps,
+    lr=LR,
+    rotate=False,
+    width=TAPS,
+    release="0.20.0",
+):
+    """Export a prefix without changing the declared total steps of the game."""
+    checkpoints = tuple(checkpoints)
+    if (
+        not checkpoints
+        or any(type(i) is not int or not 0 < i <= steps for i in checkpoints)
+        or tuple(sorted(set(checkpoints))) != checkpoints
+    ):
+        raise ValueError("Need increasing checkpoints within the training horizon")
     if (
         width not in (4, TAPS)
         or features.shape != (COUNT, SIDE * SIDE, width)
@@ -94,7 +127,13 @@ def fit(
             recipe_overrides={"lr": lr, "d_lr_mult": D_LR_MULT},
             ema_decay=None,
         )
-        for _ in range(steps):
+        result = {}
+        for i in range(1, checkpoints[-1] + 1):
             game.step()
-        w = game.export_state_dict()["network"]["weight"].numpy().T.copy()
-    return basis @ w * SCALE
+            if i in checkpoints:
+                snapshot = game.export_state_dict()
+                if snapshot["completed_steps"] != i:
+                    raise ValueError("Checkpoint at a different step")
+                w = snapshot["network"]["weight"].numpy().T.copy()
+                result[i] = basis @ w * SCALE
+    return result

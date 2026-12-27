@@ -97,6 +97,14 @@ def test_field_game_consumes_full_rgb_geometry():
     np.testing.assert_array_equal(t.permute(0, 2, 3, 1).reshape(16, 4096, 3).numpy(), y)
     before = torch.random.get_rng_state()
     w = field.fit(x, y, seed=933, steps=3, release=RELEASE)
+    path = field.trajectory(x, y, (1, 3), seed=933, steps=3, release=RELEASE)
+    short = field.trajectory(x, y, (1,), seed=933, steps=3, release=RELEASE)
+    np.testing.assert_array_equal(path[1], short[1])
+    np.testing.assert_array_equal(path[3], w)
+    assert not np.array_equal(path[1], path[3])
+    for steps in ((), (0,), (1, 1), (3, 2), (True,), (4,)):
+        with pytest.raises(ValueError, match="increasing checkpoints"):
+            field.trajectory(x, y, steps, seed=933, steps=3, release=RELEASE)
     assert torch.equal(before, torch.random.get_rng_state())
     assert w.shape == (13, 3) and np.isfinite(w).all() and np.any(w)
     with pytest.raises(ValueError, match="complete"):
