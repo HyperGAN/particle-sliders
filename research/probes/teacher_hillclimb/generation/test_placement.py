@@ -112,3 +112,97 @@ def test_each_trial_covered_by_one_shard():
     assert jobs == list(placement_game.tasks())
     assert len(set(jobs)) == 1000 and len({seed for _, _, seed in jobs}) == 1000
     assert all(len(list(placement_game.tasks(i))) == 50 for i in range(stock.SHARDS))
+
+
+@pytest.mark.parametrize(
+    "renders,checks,maximum,lost",
+    [(601, 4000, 9, 0), (600, 4001, 9, 0), (600, 4000, 10, 0), (600, 4000, 9, 5)],
+)
+def test_require_price_votes_and_upper_limit(renders, checks, maximum, lost):
+    from . import placement_readout as report
+
+    current = {
+        "renders": renders,
+        "location_checks": checks,
+        "max_location_checks": maximum,
+        "wrong": lost,
+    }
+    previous = {"renders": 1000, "wrong": 1}
+    r = report.review_and_price(current, previous, lost, 1000)
+    assert not (r["cost_ok"] and r["votes_ok"] and r["wrong_ok"])
+    good = {
+        "renders": 600,
+        "location_checks": 4000,
+        "max_location_checks": 9,
+        "wrong": 1,
+    }
+    ok = report.review_and_price(good, previous, 1, 1000)
+    assert ok["cost_ok"] and ok["votes_ok"] and ok["wrong_ok"]
+
+
+def test_mixture_has_the_same_expected_price():
+    from . import placement_readout as report
+
+    def record(n):
+        return {
+            "drawings": 2 * n,
+            "photos": 2 * n,
+            "joint": n,
+            "wrong": 0,
+            "renders": 5 * n,
+            "location_checks": 3 * n,
+        }
+
+    data = {"eight": record(10), "sixteen": record(30), "both": record(15)}
+    result = report.mixture(data)
+    assert result["sixteen_fraction"] == 0.25
+    assert result["expected"] == data["both"]
+    data["both"] = record(31)
+    assert report.mixture(data) is None
+
+
+def test_require_success_on_both_banks_and_a_working_control():
+    from . import placement_readout as report
+
+    n = report.SHAPE
+    rows = {
+        k: [
+            {
+                "teachers": 16,
+                "renders": 30 if k in ("both", "fixed_both") else 50,
+                "votes": "101",
+                "targeted_pairs": 0,
+            }
+        ]
+        * 1000
+        for k in placement_game.ARMS
+    }
+    data = {k: np.zeros((*n, 4), int) for k in placement_game.ARMS}
+    for arm in data.values():
+        arm[..., :3] = 1
+    answer = report.results(data, rows)
+    assert answer["price_passes"]
+    data["clean"][0, :2, 1:3] = 0
+    assert not report.results(data, rows)["price_passes"]
+    data["clean"][0, :2, 1:3] = 1
+    data["both"][1, :7, :3] = 0
+    z = report.results(data, rows)
+    assert not z["price_passes"] and z["control_passes"]
+    assert z["both_vs"]["sixteen"]["metrics"]["joint"]["interval_pp"][0] > -2
+
+
+def test_price_preservation_cannot_qualify_as_a_large_teaching_gain():
+    from . import placement_readout as report
+
+    data = {k: np.zeros((*report.SHAPE, 4), int) for k in placement_game.ARMS}
+    rows = {
+        k: [{"direct": 1, "clean": 2, "pilot": 2, "product": 2}] * 1000
+        for k in placement_game.ARMS
+    }
+    for arm in data.values():
+        arm[..., :3] = 1
+    assert not report.forecast(data, rows)["product"]["teaching_passes"]
+    data["fixed_both"][..., :3] = 0
+    rows["fixed_both"] = [{"direct": 1, "clean": 0, "pilot": 0, "product": 0}] * 1000
+    f = report.forecast(data, rows)
+    assert f["product"]["teaching_passes"] and not f["direct"]["teaching_passes"]
