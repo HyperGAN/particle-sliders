@@ -1,0 +1,1644 @@
+{
+  "all": {
+    "chart_vs_map": {
+      "both_complete": 18,
+      "losses": 2,
+      "ties": 21,
+      "wins": 1,
+      "wins_minus_losses_if_both_complete": -1
+    },
+    "chart_vs_original": {
+      "both_complete": 18,
+      "losses": 2,
+      "ties": 21,
+      "wins": 1,
+      "wins_minus_losses_if_both_complete": -1
+    },
+    "chart_vs_ridge": [
+      {
+        "both_complete": 6,
+        "losses": 0,
+        "ties": 8,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      },
+      {
+        "both_complete": 6,
+        "losses": 1,
+        "ties": 7,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": -1
+      },
+      {
+        "both_complete": 6,
+        "losses": 1,
+        "ties": 6,
+        "wins": 1,
+        "wins_minus_losses_if_both_complete": 0
+      }
+    ],
+    "counts": {
+      "common/chart_exact": {
+        "calibrated": 12,
+        "continuous": 12,
+        "other": 0,
+        "passing": 1036,
+        "requests": 24,
+        "unfilled": 0,
+        "visible": 12
+      },
+      "common/chart_mean": {
+        "calibrated": 11,
+        "continuous": 6,
+        "other": 0,
+        "passing": 665,
+        "requests": 24,
+        "unfilled": 6,
+        "visible": 5
+      },
+      "common/chart_mean_neutral": {
+        "calibrated": 0,
+        "continuous": 0,
+        "other": 0,
+        "passing": 0,
+        "requests": 24,
+        "unfilled": 6,
+        "visible": 0
+      },
+      "common/photo_exact": {
+        "calibrated": 20,
+        "continuous": 15,
+        "other": 0,
+        "passing": 1247,
+        "requests": 24,
+        "unfilled": 0,
+        "visible": 13
+      },
+      "common/photo_mean": {
+        "calibrated": 9,
+        "continuous": 6,
+        "other": 0,
+        "passing": 627,
+        "requests": 24,
+        "unfilled": 6,
+        "visible": 6
+      },
+      "common/photo_mean_neutral": {
+        "calibrated": 0,
+        "continuous": 0,
+        "other": 0,
+        "passing": 1,
+        "requests": 24,
+        "unfilled": 6,
+        "visible": 0
+      },
+      "original/mean": {
+        "calibrated": 10,
+        "continuous": 6,
+        "other": 0,
+        "passing": 664,
+        "requests": 24,
+        "unfilled": 6,
+        "visible": 6
+      },
+      "original/mean_neutral": {
+        "calibrated": 0,
+        "continuous": 0,
+        "other": 0,
+        "passing": 2,
+        "requests": 24,
+        "unfilled": 6,
+        "visible": 0
+      },
+      "ridge/mean": {
+        "calibrated": 3,
+        "continuous": 2,
+        "other": 0,
+        "passing": 267,
+        "requests": 8,
+        "unfilled": 2,
+        "visible": 2
+      },
+      "ridge/mean_neutral": {
+        "calibrated": 0,
+        "continuous": 0,
+        "other": 0,
+        "passing": 0,
+        "requests": 8,
+        "unfilled": 2,
+        "visible": 0
+      }
+    },
+    "map_vs_original": {
+      "both_complete": 18,
+      "losses": 0,
+      "ties": 24,
+      "wins": 0,
+      "wins_minus_losses_if_both_complete": 0
+    }
+  },
+  "cells": {
+    "set1/cyan": {
+      "chart_vs_map": {
+        "both_complete": 3,
+        "losses": 0,
+        "ties": 3,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      },
+      "chart_vs_original": {
+        "both_complete": 3,
+        "losses": 0,
+        "ties": 3,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      },
+      "chart_vs_ridge": [
+        {
+          "both_complete": 1,
+          "losses": 0,
+          "ties": 1,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        {
+          "both_complete": 1,
+          "losses": 0,
+          "ties": 1,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        {
+          "both_complete": 1,
+          "losses": 0,
+          "ties": 1,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        }
+      ],
+      "counts": {
+        "common/chart_exact": {
+          "calibrated": 3,
+          "continuous": 3,
+          "other": 0,
+          "passing": 178,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 3
+        },
+        "common/chart_mean": {
+          "calibrated": 3,
+          "continuous": 0,
+          "other": 0,
+          "passing": 73,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "common/chart_mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "common/photo_exact": {
+          "calibrated": 2,
+          "continuous": 2,
+          "other": 0,
+          "passing": 144,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 1
+        },
+        "common/photo_mean": {
+          "calibrated": 3,
+          "continuous": 0,
+          "other": 0,
+          "passing": 35,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "common/photo_mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "calibrated": 3,
+          "continuous": 0,
+          "other": 0,
+          "passing": 29,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "original/mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "ridge/mean": {
+          "calibrated": 1,
+          "continuous": 0,
+          "other": 0,
+          "passing": 24,
+          "requests": 1,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "ridge/mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 1,
+          "unfilled": 0,
+          "visible": 0
+        }
+      },
+      "map_vs_original": {
+        "both_complete": 3,
+        "losses": 0,
+        "ties": 3,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      }
+    },
+    "set1/sepia": {
+      "chart_vs_map": {
+        "both_complete": 0,
+        "losses": 0,
+        "ties": 3,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      },
+      "chart_vs_original": {
+        "both_complete": 0,
+        "losses": 0,
+        "ties": 3,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      },
+      "chart_vs_ridge": [
+        {
+          "both_complete": 0,
+          "losses": 0,
+          "ties": 1,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        {
+          "both_complete": 0,
+          "losses": 0,
+          "ties": 1,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        {
+          "both_complete": 0,
+          "losses": 0,
+          "ties": 1,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        }
+      ],
+      "counts": {
+        "common/chart_exact": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 85,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "common/chart_mean": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "common/chart_mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "common/photo_exact": {
+          "calibrated": 2,
+          "continuous": 1,
+          "other": 0,
+          "passing": 135,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 1
+        },
+        "common/photo_mean": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "common/photo_mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "original/mean": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "original/mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "ridge/mean": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 1,
+          "unfilled": 1,
+          "visible": 0
+        },
+        "ridge/mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 1,
+          "unfilled": 1,
+          "visible": 0
+        }
+      },
+      "map_vs_original": {
+        "both_complete": 0,
+        "losses": 0,
+        "ties": 3,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      }
+    },
+    "set2/cyan": {
+      "chart_vs_map": {
+        "both_complete": 3,
+        "losses": 0,
+        "ties": 2,
+        "wins": 1,
+        "wins_minus_losses_if_both_complete": 1
+      },
+      "chart_vs_original": {
+        "both_complete": 3,
+        "losses": 0,
+        "ties": 2,
+        "wins": 1,
+        "wins_minus_losses_if_both_complete": 1
+      },
+      "chart_vs_ridge": [
+        {
+          "both_complete": 1,
+          "losses": 0,
+          "ties": 1,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        {
+          "both_complete": 1,
+          "losses": 0,
+          "ties": 1,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        {
+          "both_complete": 1,
+          "losses": 0,
+          "ties": 0,
+          "wins": 1,
+          "wins_minus_losses_if_both_complete": 1
+        }
+      ],
+      "counts": {
+        "common/chart_exact": {
+          "calibrated": 3,
+          "continuous": 3,
+          "other": 0,
+          "passing": 179,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 3
+        },
+        "common/chart_mean": {
+          "calibrated": 2,
+          "continuous": 2,
+          "other": 0,
+          "passing": 151,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 1
+        },
+        "common/chart_mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "common/photo_exact": {
+          "calibrated": 3,
+          "continuous": 3,
+          "other": 0,
+          "passing": 181,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 3
+        },
+        "common/photo_mean": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 99,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "common/photo_mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "calibrated": 1,
+          "continuous": 0,
+          "other": 0,
+          "passing": 147,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "original/mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "ridge/mean": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 50,
+          "requests": 1,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "ridge/mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 1,
+          "unfilled": 0,
+          "visible": 0
+        }
+      },
+      "map_vs_original": {
+        "both_complete": 3,
+        "losses": 0,
+        "ties": 3,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      }
+    },
+    "set2/sepia": {
+      "chart_vs_map": {
+        "both_complete": 3,
+        "losses": 0,
+        "ties": 3,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      },
+      "chart_vs_original": {
+        "both_complete": 3,
+        "losses": 0,
+        "ties": 3,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      },
+      "chart_vs_ridge": [
+        {
+          "both_complete": 1,
+          "losses": 0,
+          "ties": 1,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        {
+          "both_complete": 1,
+          "losses": 0,
+          "ties": 1,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        {
+          "both_complete": 1,
+          "losses": 0,
+          "ties": 1,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        }
+      ],
+      "counts": {
+        "common/chart_exact": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 67,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "common/chart_mean": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 51,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "common/chart_mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "common/photo_exact": {
+          "calibrated": 1,
+          "continuous": 0,
+          "other": 0,
+          "passing": 127,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "common/photo_mean": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 70,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "common/photo_mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 59,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "original/mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "ridge/mean": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 32,
+          "requests": 1,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "ridge/mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 1,
+          "unfilled": 0,
+          "visible": 0
+        }
+      },
+      "map_vs_original": {
+        "both_complete": 3,
+        "losses": 0,
+        "ties": 3,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      }
+    },
+    "set3/cyan": {
+      "chart_vs_map": {
+        "both_complete": 3,
+        "losses": 2,
+        "ties": 1,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": -2
+      },
+      "chart_vs_original": {
+        "both_complete": 3,
+        "losses": 2,
+        "ties": 1,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": -2
+      },
+      "chart_vs_ridge": [
+        {
+          "both_complete": 1,
+          "losses": 0,
+          "ties": 1,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        {
+          "both_complete": 1,
+          "losses": 1,
+          "ties": 0,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": -1
+        },
+        {
+          "both_complete": 1,
+          "losses": 1,
+          "ties": 0,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": -1
+        }
+      ],
+      "counts": {
+        "common/chart_exact": {
+          "calibrated": 3,
+          "continuous": 3,
+          "other": 0,
+          "passing": 176,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 3
+        },
+        "common/chart_mean": {
+          "calibrated": 3,
+          "continuous": 1,
+          "other": 0,
+          "passing": 128,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 1
+        },
+        "common/chart_mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "common/photo_exact": {
+          "calibrated": 3,
+          "continuous": 1,
+          "other": 0,
+          "passing": 133,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "common/photo_mean": {
+          "calibrated": 3,
+          "continuous": 3,
+          "other": 0,
+          "passing": 174,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 3
+        },
+        "common/photo_mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "calibrated": 3,
+          "continuous": 3,
+          "other": 0,
+          "passing": 175,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 3
+        },
+        "original/mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "ridge/mean": {
+          "calibrated": 1,
+          "continuous": 1,
+          "other": 0,
+          "passing": 57,
+          "requests": 1,
+          "unfilled": 0,
+          "visible": 1
+        },
+        "ridge/mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 1,
+          "unfilled": 0,
+          "visible": 0
+        }
+      },
+      "map_vs_original": {
+        "both_complete": 3,
+        "losses": 0,
+        "ties": 3,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      }
+    },
+    "set3/sepia": {
+      "chart_vs_map": {
+        "both_complete": 0,
+        "losses": 0,
+        "ties": 3,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      },
+      "chart_vs_original": {
+        "both_complete": 0,
+        "losses": 0,
+        "ties": 3,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      },
+      "chart_vs_ridge": [
+        {
+          "both_complete": 0,
+          "losses": 0,
+          "ties": 1,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        {
+          "both_complete": 0,
+          "losses": 0,
+          "ties": 1,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        {
+          "both_complete": 0,
+          "losses": 0,
+          "ties": 1,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        }
+      ],
+      "counts": {
+        "common/chart_exact": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 79,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "common/chart_mean": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "common/chart_mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "common/photo_exact": {
+          "calibrated": 3,
+          "continuous": 3,
+          "other": 0,
+          "passing": 179,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 3
+        },
+        "common/photo_mean": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "common/photo_mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "original/mean": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "original/mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 3,
+          "visible": 0
+        },
+        "ridge/mean": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 1,
+          "unfilled": 1,
+          "visible": 0
+        },
+        "ridge/mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 1,
+          "unfilled": 1,
+          "visible": 0
+        }
+      },
+      "map_vs_original": {
+        "both_complete": 0,
+        "losses": 0,
+        "ties": 3,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      }
+    },
+    "set4/cyan": {
+      "chart_vs_map": {
+        "both_complete": 3,
+        "losses": 0,
+        "ties": 3,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      },
+      "chart_vs_original": {
+        "both_complete": 3,
+        "losses": 0,
+        "ties": 3,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      },
+      "chart_vs_ridge": [
+        {
+          "both_complete": 1,
+          "losses": 0,
+          "ties": 1,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        {
+          "both_complete": 1,
+          "losses": 0,
+          "ties": 1,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        {
+          "both_complete": 1,
+          "losses": 0,
+          "ties": 1,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        }
+      ],
+      "counts": {
+        "common/chart_exact": {
+          "calibrated": 3,
+          "continuous": 3,
+          "other": 0,
+          "passing": 176,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 3
+        },
+        "common/chart_mean": {
+          "calibrated": 3,
+          "continuous": 3,
+          "other": 0,
+          "passing": 181,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 3
+        },
+        "common/chart_mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "common/photo_exact": {
+          "calibrated": 3,
+          "continuous": 2,
+          "other": 0,
+          "passing": 174,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 2
+        },
+        "common/photo_mean": {
+          "calibrated": 3,
+          "continuous": 3,
+          "other": 0,
+          "passing": 179,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 3
+        },
+        "common/photo_mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "calibrated": 3,
+          "continuous": 3,
+          "other": 0,
+          "passing": 176,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 3
+        },
+        "original/mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "ridge/mean": {
+          "calibrated": 1,
+          "continuous": 1,
+          "other": 0,
+          "passing": 59,
+          "requests": 1,
+          "unfilled": 0,
+          "visible": 1
+        },
+        "ridge/mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 1,
+          "unfilled": 0,
+          "visible": 0
+        }
+      },
+      "map_vs_original": {
+        "both_complete": 3,
+        "losses": 0,
+        "ties": 3,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      }
+    },
+    "set4/sepia": {
+      "chart_vs_map": {
+        "both_complete": 3,
+        "losses": 0,
+        "ties": 3,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      },
+      "chart_vs_original": {
+        "both_complete": 3,
+        "losses": 0,
+        "ties": 3,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      },
+      "chart_vs_ridge": [
+        {
+          "both_complete": 1,
+          "losses": 0,
+          "ties": 1,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        {
+          "both_complete": 1,
+          "losses": 0,
+          "ties": 1,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        {
+          "both_complete": 1,
+          "losses": 0,
+          "ties": 1,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        }
+      ],
+      "counts": {
+        "common/chart_exact": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 96,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "common/chart_mean": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 81,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "common/chart_mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "common/photo_exact": {
+          "calibrated": 3,
+          "continuous": 3,
+          "other": 0,
+          "passing": 174,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 3
+        },
+        "common/photo_mean": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 70,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "common/photo_mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 1,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 78,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "original/mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 2,
+          "requests": 3,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "ridge/mean": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 45,
+          "requests": 1,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "ridge/mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 1,
+          "unfilled": 0,
+          "visible": 0
+        }
+      },
+      "map_vs_original": {
+        "both_complete": 3,
+        "losses": 0,
+        "ties": 3,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      }
+    }
+  },
+  "chart_sha256": "5c9f450f4045e08bf440d85af519350eeb82cd859361cbdd4d92333842cb2e90",
+  "controls": {
+    "cyan": {
+      "0.0": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dose_high": 0,
+        "dose_low": 64,
+        "excess": 0,
+        "passing": 0,
+        "weak": 0,
+        "working": false
+      },
+      "0.5": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dose_high": 0,
+        "dose_low": 64,
+        "excess": 0,
+        "passing": 0,
+        "weak": 0,
+        "working": false
+      },
+      "1.0": {
+        "by_group": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "dose_high": 0,
+        "dose_low": 0,
+        "excess": 0,
+        "passing": 64,
+        "weak": 0,
+        "working": true
+      },
+      "2.0": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dose_high": 64,
+        "dose_low": 0,
+        "excess": 21,
+        "passing": 0,
+        "weak": 0,
+        "working": false
+      }
+    },
+    "sepia": {
+      "0.0": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dose_high": 0,
+        "dose_low": 64,
+        "excess": 0,
+        "passing": 0,
+        "weak": 0,
+        "working": false
+      },
+      "0.5": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dose_high": 0,
+        "dose_low": 64,
+        "excess": 0,
+        "passing": 0,
+        "weak": 0,
+        "working": false
+      },
+      "1.0": {
+        "by_group": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "dose_high": 0,
+        "dose_low": 0,
+        "excess": 0,
+        "passing": 64,
+        "weak": 0,
+        "working": true
+      },
+      "2.0": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dose_high": 64,
+        "dose_low": 0,
+        "excess": 9,
+        "passing": 0,
+        "weak": 0,
+        "working": false
+      }
+    }
+  },
+  "previous": "ecd64013e373ac7182bfc667c3dd94c1d82d8e5c9d1ea6ced3df105792f592ee",
+  "styles": {
+    "cyan": {
+      "chart_vs_map": {
+        "both_complete": 12,
+        "losses": 2,
+        "ties": 9,
+        "wins": 1,
+        "wins_minus_losses_if_both_complete": -1
+      },
+      "chart_vs_original": {
+        "both_complete": 12,
+        "losses": 2,
+        "ties": 9,
+        "wins": 1,
+        "wins_minus_losses_if_both_complete": -1
+      },
+      "chart_vs_ridge": [
+        {
+          "both_complete": 4,
+          "losses": 0,
+          "ties": 4,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        {
+          "both_complete": 4,
+          "losses": 1,
+          "ties": 3,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": -1
+        },
+        {
+          "both_complete": 4,
+          "losses": 1,
+          "ties": 2,
+          "wins": 1,
+          "wins_minus_losses_if_both_complete": 0
+        }
+      ],
+      "counts": {
+        "common/chart_exact": {
+          "calibrated": 12,
+          "continuous": 12,
+          "other": 0,
+          "passing": 709,
+          "requests": 12,
+          "unfilled": 0,
+          "visible": 12
+        },
+        "common/chart_mean": {
+          "calibrated": 11,
+          "continuous": 6,
+          "other": 0,
+          "passing": 533,
+          "requests": 12,
+          "unfilled": 0,
+          "visible": 5
+        },
+        "common/chart_mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 12,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "common/photo_exact": {
+          "calibrated": 11,
+          "continuous": 8,
+          "other": 0,
+          "passing": 632,
+          "requests": 12,
+          "unfilled": 0,
+          "visible": 6
+        },
+        "common/photo_mean": {
+          "calibrated": 9,
+          "continuous": 6,
+          "other": 0,
+          "passing": 487,
+          "requests": 12,
+          "unfilled": 0,
+          "visible": 6
+        },
+        "common/photo_mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 12,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "calibrated": 10,
+          "continuous": 6,
+          "other": 0,
+          "passing": 527,
+          "requests": 12,
+          "unfilled": 0,
+          "visible": 6
+        },
+        "original/mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 12,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "ridge/mean": {
+          "calibrated": 3,
+          "continuous": 2,
+          "other": 0,
+          "passing": 190,
+          "requests": 4,
+          "unfilled": 0,
+          "visible": 2
+        },
+        "ridge/mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 4,
+          "unfilled": 0,
+          "visible": 0
+        }
+      },
+      "map_vs_original": {
+        "both_complete": 12,
+        "losses": 0,
+        "ties": 12,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      }
+    },
+    "sepia": {
+      "chart_vs_map": {
+        "both_complete": 6,
+        "losses": 0,
+        "ties": 12,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      },
+      "chart_vs_original": {
+        "both_complete": 6,
+        "losses": 0,
+        "ties": 12,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      },
+      "chart_vs_ridge": [
+        {
+          "both_complete": 2,
+          "losses": 0,
+          "ties": 4,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        {
+          "both_complete": 2,
+          "losses": 0,
+          "ties": 4,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        },
+        {
+          "both_complete": 2,
+          "losses": 0,
+          "ties": 4,
+          "wins": 0,
+          "wins_minus_losses_if_both_complete": 0
+        }
+      ],
+      "counts": {
+        "common/chart_exact": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 327,
+          "requests": 12,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "common/chart_mean": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 132,
+          "requests": 12,
+          "unfilled": 6,
+          "visible": 0
+        },
+        "common/chart_mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 12,
+          "unfilled": 6,
+          "visible": 0
+        },
+        "common/photo_exact": {
+          "calibrated": 9,
+          "continuous": 7,
+          "other": 0,
+          "passing": 615,
+          "requests": 12,
+          "unfilled": 0,
+          "visible": 7
+        },
+        "common/photo_mean": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 140,
+          "requests": 12,
+          "unfilled": 6,
+          "visible": 0
+        },
+        "common/photo_mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 1,
+          "requests": 12,
+          "unfilled": 6,
+          "visible": 0
+        },
+        "original/mean": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 137,
+          "requests": 12,
+          "unfilled": 6,
+          "visible": 0
+        },
+        "original/mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 2,
+          "requests": 12,
+          "unfilled": 6,
+          "visible": 0
+        },
+        "ridge/mean": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 77,
+          "requests": 4,
+          "unfilled": 2,
+          "visible": 0
+        },
+        "ridge/mean_neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 4,
+          "unfilled": 2,
+          "visible": 0
+        }
+      },
+      "map_vs_original": {
+        "both_complete": 6,
+        "losses": 0,
+        "ties": 12,
+        "wins": 0,
+        "wins_minus_losses_if_both_complete": 0
+      }
+    }
+  }
+}
