@@ -102,11 +102,16 @@ def test_saving_requires_price_and_quality_on_every_bank():
         return review.summarize(key, scores, ledger)
 
     assert check()["gained"] and check()["saved"]
+    assert check()["counts"]["paid"]["grades"] == 2 * m * n
+    assert "location_checks" not in check()["counts"]["paid"]
     ledger["paid"][0]["renders"] = 46
     assert not check()["saved"]
     ledger["paid"][0]["renders"] = 45
     scores["paid"][0, 0, 3] = 1
     assert not check()["saved"]
+    scores["fixed_paid"][0, 0, 3] = 1
+    assert check()["gained"] and not check()["gained_with_price_wrong_cap"]
+    scores["fixed_paid"][0, 0, 3] = 0
     scores["paid"][0, :2] = [0, 1, 0, 0]
     assert not check()["saved"] and check()["gained"]
     scores["fixed_paid"][0] = [1, 1, 1, 0]

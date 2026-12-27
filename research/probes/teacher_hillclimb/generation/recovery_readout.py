@@ -106,6 +106,27 @@ def tally(arms, cells, n, data, ledger):
     return counts
 
 
+def graded_tally(arms, cells, n, data, ledger):
+    counts = tally(arms, cells, n, data, ledger)
+    for a, table in counts.items():
+        # Strip the two mutually exclusive review categories from the earlier test.
+        for key in (
+            "location_checks",
+            "mean_location_checks",
+            "max_location_checks",
+            "targeted_pairs",
+            "mean_targeted",
+        ):
+            table.pop(key)
+        checks = [int(row["targeted_pairs"]) + len(row["votes"]) for row in ledger[a]]
+        table.update(
+            grades=sum(checks),
+            max_grades=max(checks),
+            mean_grades=sum(checks) / len(checks),
+        )
+    return counts
+
+
 def summarize(name, data, ledger):
     arms, cells, n = r.ARMS[name], r.CELLS[name], r.N[name]
     counts = tally(arms, cells, n, data, ledger)

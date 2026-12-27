@@ -15,7 +15,7 @@ from . import recovery_readout as rr
 
 
 def summarize(key, data, ledger):
-    counts = rr.tally(game.ARMS, r.CELLS[key], r.N[key], data, ledger)
+    counts = rr.graded_tally(game.ARMS, r.CELLS[key], r.N[key], data, ledger)
     paid, late = counts["paid"], counts["later"]
     require(
         0 < paid["renders"] <= late["renders"] and paid["short"] == late["short"],
@@ -35,7 +35,8 @@ def summarize(key, data, ledger):
         "teaching": change,
         "price": price,
         "adaptive_control": controls,
-        "gained": controls and early_ok and change["gain"],
+        "gained": controls and change["gain"],
+        "gained_with_price_wrong_cap": controls and early_ok and change["gain"],
         "render_cut_percent": 100 * (1 - paid["renders"] / late["renders"]),
         "saved": controls
         and early_ok
