@@ -83,7 +83,7 @@ def options(t, rules, source):
 def lesson(methods, tag, c, e, seed, a, panels, item, n, factor):
     job, meta, g = recovery_game.lesson(methods, tag, c, e, seed, a, item, panels)
     direct, calibration = recovery_game.predict(
-        panels, e, item.weight, methods.errors(e, False) * factor
+        panels, e, item.weight, methods.errors(e, a.startswith("fixed_")) * factor
     )
     require(
         meta[-2] == str(direct)
@@ -159,8 +159,9 @@ def verify(source):
 class Training:
     """Reuse an adjacent result only when both the receipt and the tensors agree."""
 
-    def __init__(self, fit):
+    def __init__(self, fit, prefix=""):
         self.fit = fit
+        self.prefix = prefix
         self.previous = None
         self.current = None
 
@@ -174,8 +175,8 @@ class Training:
             require(self.previous is not None, "missing graded result")
             before, X, Y, old_seed, old_config, answer = self.previous
             require(
-                self.current["arm"] == "ungraded"
-                and before == self.current["reuse"] == "eight"
+                self.current["arm"] == self.prefix + "ungraded"
+                and before == self.current["reuse"] == self.prefix + "eight"
                 and seed == old_seed
                 and old_config == config
                 and x.dtype == X.dtype
