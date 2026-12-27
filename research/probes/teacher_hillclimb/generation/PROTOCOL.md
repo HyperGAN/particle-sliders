@@ -4137,3 +4137,70 @@ five points overall at each price. Keep the original forecasts,
 their evaluation and the complete record of this search.
 Use fresh requests for any test of the chosen teaching change.
 Do not use new game results to choose the factor.
+
+### Test 95% teaching strength on new draws
+
+The [cheap search](results/strength-search.json) chose 95%.
+On development it predicts 305.5 instead of 291 joint passes
+at the stopped price and 317 instead of 256 at full price.
+No condition lost predicted passes. Direct predictions changed
+by −2 and zero of 320. This qualifies for a paired comparison.
+We committed the choice before reading out the adaptive games.
+Do not try other strengths on the new outcomes.
+
+Keep the adaptive texture choice and length 13, the released
+0.20.1 game, 128 updates, one training seed per request shared
+between methods, and no adjustment on export. Use 32 new draws
+per original condition, seeds 1270000 + 1000 × condition index
++ offset, in the same order as the previous two-edit test.
+Count all **320 requests** on each of five arms, 1,600 attempts
+in total. Each fresh request gets new drawings but shares the
+third photographic bank with the adaptive test. Fresh refers to
+the draws, not to an independent photographic sample.
+
+* Exact control with no reduction.
+* Stop at 24 or later and use the top six of 16 for direction.
+  Teach the estimated map either unchanged or multiplied by 0.95.
+* Buy both edits on every subject and use the top six of 16.
+  Teach both strengths again.
+
+Within each price require identical starts, purchases, scores
+used for selection, 16 choices and six directions. Any missing
+collection fails both times. The target changes **before**
+choosing fields and units. This can change the fields and
+multiplier. A change to the final slider would test a different
+question. Record the new estimates, teaching choices and all
+three joint forecasts before fitting. Also count how many
+judgments and renders the collector used.
+
+**Primary question.** Does the reduction improve the full-price
+game? Compare 95% with 100% using the previous paired gain
+rule. Require a joint improvement of five points or more with
+a positive lower 95% paired bootstrap bound and no condition
+worse by over five points on either bank or jointly. Require
+the exact control to succeed at least 31 times in every
+condition, with zero wrong effects on all five arms. Count
+a win only if the very same fit works on both banks at raw 1×.
+At the stopped price report the gain test separately and also
+whether quality is preserved under the two-point rule. Only
+recommend a common reduction if it improves full price and
+preserves the stopped result.
+
+**Price question.** Compare the reduced stopped method with
+both full-price methods on the same draws. Also compare the
+original stopped plan with both. As before, a saving requires
+all three lower bounds above −2 points and no condition falling
+by over five points, versus *each* full-price method. Require
+at most 60 renders on average and the same exact and wrong
+effect checks. Report the six paired contrasts separately.
+No pooling these tests with the earlier panels.
+
+**Prediction.** For the primary contrast and each other contrast,
+measure whether the direct forecast, the two additive errors
+or the length forecast predicts the change within five points.
+Keep the whole paired 95% interval criterion and the same
+first bank of photographic shapes for prediction. We chose
+the factor on the additive forecast. Testing this on fresh
+requests measures how helpful that choice was for this
+particular pair of edits. It cannot validate a search across
+unrelated styles.
