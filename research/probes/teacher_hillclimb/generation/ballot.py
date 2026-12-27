@@ -43,6 +43,7 @@ KINDS = (
     "moonprint-votes",
     "donors-anima-votes",
     "donors-heldout-votes",
+    "transfer-votes",
 )
 FORM = ("id", "off", "on", "match", "intact", "reason")
 ROLES = ("off", "on")
@@ -70,6 +71,11 @@ def design_for(kind):
 
 def material(source, cache, kind):
     """Only the coordinator receives the identities and exact private render cache."""
+    if kind == "transfer-votes":
+        from . import transfer_readout
+
+        yield from transfer_readout.displays(source, cache)
+        return
     if kind.startswith("donors-"):
         from . import donor_check
 
@@ -179,6 +185,7 @@ def run(source, cache, private, kind, out=None):
         "iris": portrait.PANELS,
         "moonprint": ("cyan",),
         "donors": ("cyan",),
+        "transfer": ("cyan",),
     }
     for style in styles.get(kind.split("-")[0], design_for(kind).styles):
         keys = [q for q in images if q[1] == style]
@@ -212,7 +219,7 @@ def run(source, cache, private, kind, out=None):
             from . import moonprint_readout
 
             moonprint_readout.seal(source, out)
-        if kind.startswith("donors-"):
+        if kind.startswith("donors-") or kind == "transfer-votes":
             from . import donor_check
 
             donor_check.study.dump(

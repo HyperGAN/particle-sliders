@@ -46,9 +46,13 @@ def filters(rows):
     return selected
 
 
-def pairs(x, selected):
+def pairs(x, selected, scene):
     original = color.codes(x).astype(np.uint8)
     for name, w in selected.items():
+        if w.ndim == 3:
+            # A balanced display panel may assign each image to one of four fits.
+            require(w.shape == (64, 4, 3) and scene in SCENES, "bad display schedule")
+            w = w[scene]
         yield name, (original, color.codes(color.edit(x, w)).astype(np.uint8))
 
 
@@ -70,7 +74,10 @@ def record(path, source, rows, chosen, inputs, files):
                 all(color.edit(x, w, 0.0) is x for _, w in full.values()), "OFF changed"
             )
             digests.append(
-                {name: output_votes.identity(*pair) for name, pair in pairs(x, chosen)}
+                {
+                    name: output_votes.identity(*pair)
+                    for name, pair in pairs(x, chosen, i)
+                }
             )
             yield i, x
 
@@ -135,7 +142,7 @@ def displays(source, root):
 def checked_pairs(inputs, panel, chosen):
     assignment = assign(panel, chosen)
     for i, x in zip(SCENES, inputs, strict=True):
-        for j, (name, images) in enumerate(pairs(x, chosen)):
+        for j, (name, images) in enumerate(pairs(x, chosen, i)):
             require(
                 output_votes.identity(*images) == panel["source"]["pixels"][i][name],
                 "different Moonprint display",
@@ -164,7 +171,7 @@ def visual(source, panel):
     return summarize(panel, source / VOTES, INSPECT, "mean")
 
 
-def summarize(panel, path, inspect, proposal):
+def summarize(panel, path, inspect, proposal, *, available=None):
     assignment = assign(panel, inspect)
     union = set(assignment.values())
     held = votes.readings(path, union)
@@ -177,11 +184,16 @@ def summarize(panel, path, inspect, proposal):
             k: np.array([sum(row[k] for row in item.values()) >= 2 for item in labels])
             for k in metrics
         }
+        if available is not None:
+            flags["useful"] &= available[name]
         passed[name] = flags["useful"]
         scores[name] = {
             **color.summary(passed[name]),
             **{k: int(values.sum()) for k, values in flags.items()},
         }
+        if available is not None:
+            scores[name]["by_block"] = passed[name].reshape(4, 16).sum(1).tolist()
+            scores[name]["missing"] = int((~available[name]).sum())
     for name, flags in passed.items():
         scores[name][proposal + "_wins"] = int((passed[proposal] & ~flags).sum())
         scores[name][proposal + "_losses"] = int((flags & ~passed[proposal]).sum())
