@@ -52,6 +52,16 @@ def test_frozen_plan_must_match_all_forecasts(tmp_path):
         check("2")
 
 
+def test_short_cyanotype_is_a_failure_at_both_strengths_and_both_prices():
+    bank, entries = trial.options(simulate.DATA, "scarce", "cyanotype", 1271020)
+    for arm in ("paid", "paid95", "full", "full95"):
+        item = entries[arm]
+        assert item.weight is None and len(item.selected) == 15
+        assert recovery.score((bank, bank), "cyanotype", item.weight) == [0, 0, 0, 0]
+    assert len(entries["full"].paid) == 64 and entries["full"].starts == 32
+    assert entries["clean"].weight is not None
+
+
 def example():
     data = {a: np.tile([1, 1, 1, 0], (10, 32, 1)) for a in trial.ARMS}
     log = {}
