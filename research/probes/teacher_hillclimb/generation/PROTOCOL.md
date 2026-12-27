@@ -6870,3 +6870,79 @@ the development fits when resampling. These checks are
 for forecasting an average, with known answers for
 the simulated edits. They do not test a real slider
 or establish accuracy on arbitrary individual requests.
+
+## Does the sepia correction help at the same lower price?
+
+**Why another test?** The [first comparison](results/sepia.json)
+did not support a change. At 32 attempts, the median won
+15 of 16 after training, the correction 14. On collection
+five even the exact control failed. At 24 attempts the
+correction also won 14, compared with ten when estimating
+the median on the same 24. That last comparison was
+exploratory. Record it as such even if the next test wins.
+
+Use the 30 old collections as development. In each
+collection take 16 random subsets at each lower budget,
+with the same subset for all rules. Also measure the
+complete sets. Use continuous RGB on the three earlier
+photo banks. On banks two and three together, the
+old correction predicted 88% at 24 compared with 68%
+for the median. None of the other settings checked at
+that budget improved the combined success count. These
+predictions reuse the same sources many times. They
+help choose a budget and cannot measure the uncertainty
+on a fresh sample.
+
+### A fixed cap of 24
+
+* Keep the earlier two [24-attempt methods](sepia.py)
+  exactly. Use the same paid observations. Fill two
+  brightness bands from clear sepia positives, requiring
+  three in each. Compare the median to a mean that drops
+  the outer tenths and multiplies the blue departure
+  from gray by 1.05 in each band. Keep failed requests
+  in the denominator. Include the exact reference.
+* Draw **48 independent collections** from the empirical
+  library of [512 subjects](print-sepia.txt). For collection
+  `j` from 0 to 47, randomly select six distinct subjects
+  from each of the four categories with NumPy's default
+  generator seeded by `[2410000, j]`. Interleave the
+  categories in file order. Allow subjects to recur
+  across collections. Use 24 new SD-Turbo noise seeds
+  starting at `2420000 + 24 j`. Use the same one-step
+  384-pixel suffix as before. This amounts to 1,152 new
+  renders. The words, target color and photo banks are
+  familiar. This tests new draws with new noise.
+* Freeze all estimates and the cheap continuous RGB
+  predictions on bank one before training. Keep the same
+  balanced charts, game at 0.20.0, its 192 updates at
+  learning rate 0.005 and one fit per arm. Training seed
+  `2430000 + j` is shared across arms. Do not change the
+  strength, try a second seed or exclude a miss even if
+  the exact control fails. Record raw fits before testing.
+
+### Decision before rendering
+
+The primary outcome is success of a trained filter at
+1× on **both displays**, exactly the [earlier check](#can-a-small-color-correction-rescue-sepia).
+Each collection gets one vote. Require at least 36
+of 48 successes, at least five net wins over the same-cost
+median, and a one-sided exact paired sign probability no
+larger than 0.05. Keep the previous controls. Require
+48 of 48 successes on the exact reference, no wrong
+print on either bank and all dose checks. If perfect
+examples fail, report the operational counts and
+withhold attribution of a training win to collection.
+Also score the direct filter independently by the
+same rule. A win with direct use alone can only
+support using that filter directly.
+
+Report a 95% paired bootstrap interval with the same
+10,000 draws as before. Check the fast forecast using
+the earlier tolerances scaled from 16 to 48 collections.
+Require a positive predicted gain, an error of at most
+three net passes and at least 45 of 48 correct decisions
+per paid arm. Also compare the continuous and displayed
+direct estimates on the evaluation banks with the game.
+Keep the 32-attempt result separate. Even a win here
+cannot establish that buying 24 beats buying 32.
