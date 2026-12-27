@@ -21,8 +21,11 @@ def test_splits_and_tokens():
         *range(152),
         *range(400, 592),
         *range(600, 664),
+        *range(700, 956),
+        *range(1000, 1032),
     ]
-    assert len({render.seed(i) for i in range(152)}) == 152
+    all_scenes = [i for rows in render.FOLDS.values() for i in rows]
+    assert len(set(map(render.seed, all_scenes))) == len(all_scenes)
     for fold in ("dev", "first", "second"):
         for i in render.FOLDS[fold]:
             for effect in render.PHRASES:
