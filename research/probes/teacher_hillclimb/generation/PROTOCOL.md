@@ -3443,3 +3443,25 @@ the number of actual changes predicted in the right direction
 using majority decisions, with an exact tie counted as failure
 to predict success. This checks estimates on fixed evaluation
 banks. It cannot validate predictions about entirely new edits.
+
+## Can we reproduce the visual verdict on identical photos?
+
+The new print studies reuse the same eight test photographs for
+visual review. Their numerical outcomes are known. Their ballots
+are still being collected. We have looked at the display assignment
+files but have not scored any of these four panels. Use this as a
+descriptive check on the AI rubric after the two Anima readings
+disagreed. Leave each study's own ballots and decision unchanged.
+
+Join the four panels in the order confirm, charts, positive and
+distill. A match needs the same scene, requested tint and exact
+SHA-256 of the two displayed pixel arrays. Count each distinct
+pair once within a panel, even when many treatments use it. There
+are 1,296 distinct pairs across panels. Of these, 464 repeat in
+two or more, including 16 unchanged controls. For each tint
+separate unchanged images and edited images. Count majority changes
+in both directions from the first to the second appearance and
+also count any reversal across all appearances. Report the
+spread across individual subjects and the four readings for the
+paired mean present in every panel. With just eight reused
+subjects, make no confidence or generalization claim.
