@@ -22,13 +22,19 @@ from . import (
 N = 32
 
 
-def ask(t, mask, answers):
+def ask(t, mask, answers, *, protect_minority=False):
     i, k = np.nonzero(mask & t.menu.valid[: len(mask)])
     paid = dict(zip(zip(i, k, strict=True), t.gram[i] @ t.coef[i, k], strict=True))
     # The ranking receives intensities, never the answer sheet.
-
     table = replace(t.menu, review=np.zeros_like(t.menu.review))
-    return modes.survey(table, mask, t.gram, paid, lambda j, a: bool(answers[j, a]))
+    return modes.survey(
+        table,
+        mask,
+        t.gram,
+        paid,
+        lambda j, a: bool(answers[j, a]),
+        protect_minority=protect_minority,
+    )
 
 
 def full(t, mask):

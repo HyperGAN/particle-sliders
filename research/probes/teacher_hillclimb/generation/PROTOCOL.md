@@ -3594,3 +3594,11 @@ all correct examples despite at least one paid eligible match.
 Report actual and predicted gains on both contrasts. A result
 on two competing spatial changes is no reason to drop the
 agreement score in other settings.
+
+The cheap location forecasts use the first 64 photographic
+shapes as in development. The main game check uses the second
+64. In addition report ridge on that second set to separate
+changing the solver from changing the bank. The correlated
+review sensitivity uses the second bank and identical task
+draws, weighting the all-right result by 0.9 and the all-wrong
+result by 0.1.

@@ -108,14 +108,17 @@ class Survey:
         return self.ids[positions], common[0], bool(clamped[0])
 
 
-def survey(table, paid, gram, products, review):
+def survey(table, paid, gram, products, review, *, protect_minority=False):
     """Select with coarse intensities. Only the requested binary checks are exposed."""
     n = len(paid)
     view = breadth.prefix(table, n)
     view = replace(view, review=np.digitize(view.on, [0.23, 0.75]) / 2)
     keys = list(zip(*np.nonzero(view.valid & paid), strict=True))
     require(set(products) == set(keys), "need exactly the paid eligible pairs")
+    require(type(protect_minority) is bool, "expected a binary ranking switch")
     rank = agreement.ranks()[1]
+    if protect_minority:
+        rank = replace(rank, direction=0.0)
     pairs = agreement.paid(
         view,
         paid,
@@ -156,6 +159,11 @@ def survey(table, paid, gram, products, review):
 
 
 def locked(source=simulate.DATA):
+    require(
+        archive.digest((source / LOCK).read_bytes())
+        == "9b3c4e2d87ea9e6912c5e4d474c09f63f73906c9edb11aa8754efd2b73e0f595",
+        "changed development screen",
+    )
     record = archive.read(source / LOCK)
     rule = tuple(record["rule"])
     require(rule in GRID and record["advance"], "grouping did not qualify")
@@ -168,14 +176,21 @@ class Reviewed:
     answers: tuple
 
 
-def run(start, edit, review, *, seed, actions=None):
+def run(start, edit, review, *, seed, actions=None, protect_minority=False):
     """For two alternative locations. Review returns True iff this location is right."""
     rule = locked()
     inputs = collect.Purchases(start, edit)
     paid = stream.buy(
         collect.prompts(seed, actions), inputs.open, inputs.acquire, floor=24
     )
-    selected = survey(inputs.table, paid, inputs.gram(), inputs.cross, review)
+    selected = survey(
+        inputs.table,
+        paid,
+        inputs.gram(),
+        inputs.cross,
+        review,
+        protect_minority=protect_minority,
+    )
     ids, w, limited = selected.estimate(rule)
 
     def key(index):
