@@ -13,7 +13,7 @@ from . import color, modes, reconsider, recovery_game, region, simulate, stream,
 
 INDEX = "preview-index.csv"
 ANSWERS = "preview-votes.csv"
-FROZEN = ""
+FROZEN = "ce6e8f981c8090c32da825c22ac22240c611e1d53bfb55c99da6a95f2f8ad0fa"
 HEAD = ("reader", "id", "type", "seed", "effect", "frame", "drawing", "left", "rgb")
 LABELS = ("id", "request", "choice")
 HEADER = ("reader", "id", "rgb", "choice")
