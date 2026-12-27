@@ -3893,3 +3893,50 @@ effect and the chosen demonstrations. The calibration outcomes
 also inform the choice of demonstration. Give their cost and
 test generalization on the new draws. No prediction may use the
 new photographic bank.
+
+### Can sparse changes survive on drawings?
+
+The [first adaptive bank](results/band-choice.json) recovered
+both clean outline fits on all 384 training drawings and 128
+location collection images. For the rim only four of 384
+drawings passed for one seed and none for the other. Its
+target length was 11.34 on the demonstrations but only 4.03
+on drawings. A small leak compared with a large demonstration
+can overwhelm the same effect elsewhere. We have not opened
+the units sweep or any of the new recovery outcomes.
+
+For each map W supplied by the collector, let E(H) be the
+mean squared response length on fields with average feature
+product H. For each of the two collection distributions G
+measure the earlier trace score, divided by E(G). Multiply
+the worse result by max(E(H), 3.25²). This estimates relative
+error if we can hold the training response at length 13 by
+changing units, up to a factor of four. It treats training
+errors as isotropic. As a check on that approximation, test
+three lengths on the same selected fields. The rule uses
+the estimated map, never a clean reference to select fields
+for an imperfect estimate.
+
+Starting empty, greedily add the full-rank field that minimizes
+this score among the original 375 candidates, as in the previous
+selection. Fall back to the original 16 if either reference
+has negligible energy. The development calculation predicts
+a drop from 2.88 to 0.65 for the square root of the worst
+relative score on the rim, and from 0.91 to 0.67 for outlines.
+These are predictions about inputs alone.
+
+Use the same two seeds with each of **11, 13 and 15** as
+the training length for all six exact maps, 36 more fits.
+To choose between the three, the original bank with the
+winning unit change and the length-restricted alternative,
+maximize the smallest fraction of passing development scenes
+on any combination of effect, seed and collection distribution.
+Break ties by smaller worst relative RMS error as in the units
+study, then by smaller mean squared relative error and finally
+in the order restricted, units, relative at increasing length.
+This choice uses all six tasks together. No result from the
+new requests enters it. Check the resulting choice on four
+more exact training seeds (1200002–1200005) on the same six
+operators before starting the new test. Report these 24 fits
+separately. Reuse only the first two calibration errors in
+the [forecast](#does-a-small-demonstration-predict-the-repair).
