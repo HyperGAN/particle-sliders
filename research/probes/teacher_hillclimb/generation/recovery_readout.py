@@ -139,10 +139,10 @@ def summarize(name, data, ledger):
     }
 
 
-def forecast(name, answers, ledger):
+def forecast(name, answers, ledger, models=(("direct", 1), ("pilot", 2))):
     truth = {k: v[:, :, 2] for k, v in answers.items()}
     result = {}
-    for tag, divisor in (("direct", 1), ("pilot", 2)):
+    for tag, divisor in models:
         prediction = {
             k: np.array([int(r[tag]) for r in ledger[k]]).reshape(y.shape) / divisor
             for k, y in truth.items()

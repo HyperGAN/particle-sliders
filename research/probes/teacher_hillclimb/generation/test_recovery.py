@@ -145,3 +145,51 @@ def test_smaller_predicted_relative_error_for_the_two_edges():
             3.25**2, r.region.energy(grams, target)
         )
         assert estimate[0] < estimate[1]
+
+
+def test_prediction_replays_exact_pilot_and_follows_training_length():
+    from . import length_forecast as model
+    from . import teaching
+
+    design = teaching.locked(r.simulate.DATA)
+    w = r.units.goal("prismatic")
+    for fixed in (True, False):
+        ids, scale = design.schedule(w, fixed)
+        matrix = model.transform(design, ids, scale)
+        x = teaching.inputs(ids) * scale
+        np.testing.assert_allclose(
+            matrix.T @ matrix,
+            (x.transpose(0, 2, 1) @ x).mean(0) + 1e-8 * np.eye(13),
+            atol=1e-12,
+            rtol=1e-13,
+        )
+        norm = np.linalg.norm(matrix @ w)
+        errors = design.errors("prismatic", fixed)
+        expected = w + errors
+        # A doubled map on the same inputs is predicted to reach the same
+        # length. Doubling the input factor cuts the prediction in half.
+        for gain, size in ((1, 1), (2, 1), (1, 2)):
+            result = model.transport(gain * w, size * matrix, norm, matrix @ errors)
+            np.testing.assert_allclose(result, expected / size, atol=1e-13, rtol=0)
+        assert model.transport(0 * w, matrix, norm, matrix @ errors) is None
+
+
+def test_forecast_scores_whole_requests():
+    from . import length_forecast as model
+
+    name = r.LOCATION
+    data, ledger = answers(name)
+    data["fixed_paid"][:, :, :3] = 0
+    for arm in ledger:
+        for row in ledger[arm]:
+            row["length"] = 0 if arm == "fixed_paid" else 2
+    z = model.quality(name, data, ledger)
+    assert z["better_individual"] and z["interval"] == [0.5, 0.5]
+    assert z["mse_reduction"] == 0.5 and z["probability_mse"] == 0
+    assert z["paid_vs"]["fixed_paid"]["within_five_points"]
+    for arm in ("fixed_paid", "paid"):
+        for row in ledger[arm]:
+            row["length"] = 2 - row["length"]
+    z = model.quality(name, data, ledger)
+    assert z["mse_reduction"] == -0.5 and not z["better_individual"]
+    assert not z["paid_vs"]["fixed_paid"]["within_five_points"]
