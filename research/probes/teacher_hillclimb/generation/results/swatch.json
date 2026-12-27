@@ -1,0 +1,677 @@
+{
+  "joint": 4,
+  "rows": {
+    "chocolate": {
+      "heldout": {
+        "display": {
+          "by_group": [
+            10,
+            12,
+            9,
+            9
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 24,
+          "passing": 40,
+          "weak": 0,
+          "working": false
+        },
+        "half": {
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 64,
+          "excess": 0,
+          "passing": 0,
+          "weak": 0,
+          "working": false
+        },
+        "passed": false,
+        "raw": {
+          "by_group": [
+            10,
+            12,
+            10,
+            10
+          ],
+          "passing": 42,
+          "working": false
+        }
+      },
+      "subjects": {
+        "display": {
+          "by_group": [
+            7,
+            14,
+            11,
+            10
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 22,
+          "passing": 42,
+          "weak": 0,
+          "working": false
+        },
+        "half": {
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 64,
+          "excess": 0,
+          "passing": 0,
+          "weak": 0,
+          "working": false
+        },
+        "passed": false,
+        "raw": {
+          "by_group": [
+            8,
+            14,
+            12,
+            10
+          ],
+          "passing": 44,
+          "working": false
+        }
+      }
+    },
+    "cobalt": {
+      "heldout": {
+        "display": {
+          "by_group": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 0,
+          "passing": 64,
+          "weak": 0,
+          "working": true
+        },
+        "half": {
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 64,
+          "excess": 0,
+          "passing": 0,
+          "weak": 0,
+          "working": false
+        },
+        "passed": true,
+        "raw": {
+          "by_group": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "passing": 64,
+          "working": true
+        }
+      },
+      "subjects": {
+        "display": {
+          "by_group": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 0,
+          "passing": 64,
+          "weak": 0,
+          "working": true
+        },
+        "half": {
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 64,
+          "excess": 0,
+          "passing": 0,
+          "weak": 0,
+          "working": false
+        },
+        "passed": true,
+        "raw": {
+          "by_group": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "passing": 64,
+          "working": true
+        }
+      }
+    },
+    "gold": {
+      "heldout": {
+        "display": {
+          "by_group": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 0,
+          "passing": 64,
+          "weak": 0,
+          "working": true
+        },
+        "half": {
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 64,
+          "excess": 0,
+          "passing": 0,
+          "weak": 0,
+          "working": false
+        },
+        "passed": true,
+        "raw": {
+          "by_group": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "passing": 64,
+          "working": true
+        }
+      },
+      "subjects": {
+        "display": {
+          "by_group": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 0,
+          "passing": 64,
+          "weak": 0,
+          "working": true
+        },
+        "half": {
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 64,
+          "excess": 0,
+          "passing": 0,
+          "weak": 0,
+          "working": false
+        },
+        "passed": true,
+        "raw": {
+          "by_group": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "passing": 64,
+          "working": true
+        }
+      }
+    },
+    "midnight": {
+      "heldout": {
+        "display": {
+          "by_group": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 0,
+          "passing": 64,
+          "weak": 0,
+          "working": true
+        },
+        "half": {
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 64,
+          "excess": 0,
+          "passing": 0,
+          "weak": 0,
+          "working": false
+        },
+        "passed": true,
+        "raw": {
+          "by_group": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "passing": 64,
+          "working": true
+        }
+      },
+      "subjects": {
+        "display": {
+          "by_group": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 0,
+          "passing": 64,
+          "weak": 0,
+          "working": true
+        },
+        "half": {
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 64,
+          "excess": 0,
+          "passing": 0,
+          "weak": 0,
+          "working": false
+        },
+        "passed": true,
+        "raw": {
+          "by_group": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "passing": 64,
+          "working": true
+        }
+      }
+    },
+    "peach": {
+      "heldout": {
+        "display": {
+          "by_group": [
+            3,
+            3,
+            2,
+            3
+          ],
+          "dose_high": 0,
+          "dose_low": 53,
+          "excess": 0,
+          "passing": 11,
+          "weak": 0,
+          "working": false
+        },
+        "half": {
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 64,
+          "excess": 0,
+          "passing": 0,
+          "weak": 0,
+          "working": false
+        },
+        "passed": false,
+        "raw": {
+          "by_group": [
+            3,
+            3,
+            2,
+            3
+          ],
+          "passing": 11,
+          "working": false
+        }
+      },
+      "subjects": {
+        "display": {
+          "by_group": [
+            4,
+            1,
+            5,
+            1
+          ],
+          "dose_high": 0,
+          "dose_low": 53,
+          "excess": 0,
+          "passing": 11,
+          "weak": 0,
+          "working": false
+        },
+        "half": {
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 64,
+          "excess": 0,
+          "passing": 0,
+          "weak": 0,
+          "working": false
+        },
+        "passed": false,
+        "raw": {
+          "by_group": [
+            4,
+            1,
+            5,
+            1
+          ],
+          "passing": 11,
+          "working": false
+        }
+      }
+    },
+    "rust": {
+      "heldout": {
+        "display": {
+          "by_group": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 0,
+          "passing": 64,
+          "weak": 0,
+          "working": true
+        },
+        "half": {
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 64,
+          "excess": 0,
+          "passing": 0,
+          "weak": 0,
+          "working": false
+        },
+        "passed": true,
+        "raw": {
+          "by_group": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "passing": 64,
+          "working": true
+        }
+      },
+      "subjects": {
+        "display": {
+          "by_group": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "dose_high": 0,
+          "dose_low": 0,
+          "excess": 0,
+          "passing": 64,
+          "weak": 0,
+          "working": true
+        },
+        "half": {
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 64,
+          "excess": 0,
+          "passing": 0,
+          "weak": 0,
+          "working": false
+        },
+        "passed": true,
+        "raw": {
+          "by_group": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "passing": 64,
+          "working": true
+        }
+      }
+    },
+    "sky": {
+      "heldout": {
+        "display": {
+          "by_group": [
+            10,
+            7,
+            2,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 45,
+          "excess": 0,
+          "passing": 19,
+          "weak": 0,
+          "working": false
+        },
+        "half": {
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 64,
+          "excess": 0,
+          "passing": 0,
+          "weak": 0,
+          "working": false
+        },
+        "passed": false,
+        "raw": {
+          "by_group": [
+            10,
+            7,
+            2,
+            0
+          ],
+          "passing": 19,
+          "working": false
+        }
+      },
+      "subjects": {
+        "display": {
+          "by_group": [
+            10,
+            6,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 48,
+          "excess": 0,
+          "passing": 16,
+          "weak": 0,
+          "working": false
+        },
+        "half": {
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 64,
+          "excess": 0,
+          "passing": 0,
+          "weak": 0,
+          "working": false
+        },
+        "passed": false,
+        "raw": {
+          "by_group": [
+            10,
+            6,
+            0,
+            0
+          ],
+          "passing": 16,
+          "working": false
+        }
+      }
+    },
+    "turquoise": {
+      "heldout": {
+        "display": {
+          "by_group": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 61,
+          "excess": 0,
+          "passing": 3,
+          "weak": 0,
+          "working": false
+        },
+        "half": {
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 64,
+          "excess": 0,
+          "passing": 0,
+          "weak": 0,
+          "working": false
+        },
+        "passed": false,
+        "raw": {
+          "by_group": [
+            2,
+            1,
+            0,
+            0
+          ],
+          "passing": 3,
+          "working": false
+        }
+      },
+      "subjects": {
+        "display": {
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 62,
+          "excess": 2,
+          "passing": 0,
+          "weak": 0,
+          "working": false
+        },
+        "half": {
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "dose_high": 0,
+          "dose_low": 64,
+          "excess": 0,
+          "passing": 0,
+          "weak": 0,
+          "working": false
+        },
+        "passed": false,
+        "raw": {
+          "by_group": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "passing": 0,
+          "working": false
+        }
+      }
+    }
+  }
+}
