@@ -69,15 +69,22 @@ def exports(source):
     return weights, {k: v for k, v in goals.items() if v is not None}, selected
 
 
-def paths(root, fold):
-    return root / f"shade-{fold}-test.json", root / f"shade-{fold}-visible.csv"
+def paths(root, fold, study_name="shade"):
+    return (
+        root / f"{study_name}-{fold}-test.json",
+        root / f"{study_name}-{fold}-visible.csv",
+    )
 
 
 def measure(out, source, cache, fold):
     _, goals, selected = exports(source)
+    measure_panel(out, cache, fold, goals, selected)
+
+
+def measure_panel(out, cache, fold, goals, selected, study_name="shade"):
     panel, values = standards.observe(cache, fold, goals, selected)
     panel["receipt"] = readout.receipt(selected, goals, values, panel)
-    info, path = paths(out, fold)
+    info, path = paths(out, fold, study_name)
     study.dump(info, panel)
     with path.open("w", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
@@ -87,8 +94,8 @@ def measure(out, source, cache, fold):
                 writer.writerow([key, i, *pair])
 
 
-def replay(source, fold, goals, selected):
-    info, path = paths(source, fold)
+def replay(source, fold, goals, selected, study_name="shade"):
+    info, path = paths(source, fold, study_name)
     panel = archive.read(info)
     prior = archive.read(source / FOLDS[fold])
     require(panel["source"] == prior["source"], "different photo bank")

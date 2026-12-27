@@ -137,25 +137,32 @@ def design(plan):
 
 
 def fit(out, source, split):
+    train_plan(out / FILES[split][2], locked(source, split))
+
+
+def train_plan(path, record, *, fields=equalize.fields):
     from ..field import fit as train
 
-    record = locked(source, split)
     rows = []
     for case, w in design(record):
         for method, seed in case.attempts():
             result = w
             if w is not None and method == "stock":
-                x = equalize.fields(w, record["level"])
+                x = fields(w, record["level"])
                 result = train(
                     x, x @ w, seed=seed, width=4, release="0.20.0", **record["config"]
                 )
             rows.append((case, method, seed, result))
-    (out / FILES[split][2]).write_bytes(subjects.parameters(rows))
+    path.write_bytes(subjects.parameters(rows))
 
 
 def fitted(source, split):
-    expected = list(design(locked(source, split)))
-    table = decoder.validated([source / FILES[split][2]], (c for c, _ in expected))
+    return read_plan(source / FILES[split][2], locked(source, split))
+
+
+def read_plan(path, record):
+    expected = list(design(record))
+    table = decoder.validated([path], (c for c, _ in expected))
     for (_, w), direct in zip(expected, table[::2], strict=True):
         require(np.array_equal(w, direct[3]), "different supplied filter")
     return {(c.effect, c.target, k): w for c, k, _, w in table}

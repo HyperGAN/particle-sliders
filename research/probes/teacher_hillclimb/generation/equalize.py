@@ -19,7 +19,7 @@ PILOT = "equalize-pilot.json"
 LOCK = "equalize-lock.json"
 
 
-def fields(w, strength):
+def patches(w, strength):
     """Place the neutral swatches symmetrically around their desired outputs."""
     require(
         w.shape == (4, 3) and np.isfinite(w).all() and strength in STRENGTHS,
@@ -33,9 +33,15 @@ def fields(w, strength):
     y, u, v = np.array(list(product((0.32, 0.68), (-1, 1), (-1, 1)))).T
     goal = color.edit(np.repeat(y[:, None], 3, axis=1), w)
     tiles = goal + strength * (u[:, None] * a + v[:, None] * b)
+    return y, goal, tiles
+
+
+def fields(w, strength):
+    """Construct the sixteen training inputs from eight valid patches."""
+    y, goal, tiles = patches(w, strength)
     require(
         np.allclose(color.edit(tiles, w), goal, rtol=0, atol=1e-12)
-        and np.allclose(goal @ luma, y, rtol=0, atol=1e-12)
+        and np.allclose(goal @ palette.LUMA, y, rtol=0, atol=1e-12)
         and tiles.min() >= 0
         and tiles.max() <= 1,
         "map must send every swatch to a valid print of the same brightness",

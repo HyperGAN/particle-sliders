@@ -5509,3 +5509,26 @@ a diagnostic. Report both outcomes and per-shade counts
 regardless. These are fixed, hand-interpreted color requests
 and model readers. Do not extrapolate to a new concept,
 an open-ended prompt, a native generative slider or people.
+
+### Brightness check before the first swatch fit
+
+The original chart builder requires the requested output
+of each patch to have the same brightness as its input.
+The two-endpoint maps above can change brightness. A check
+before training found that subtracting the brightness change
+from the chart center suffices for six requests. At full
+chroma, gold and turquoise would require inputs outside
+the display range.
+
+Keep the original eight patches, two input brightness
+levels, color variation of 0.15, layout, initialization
+and 192 updates. To build the **inputs only**, center each
+brightness level on the output hue at the input brightness.
+Use the first of full, half and zero chroma for the center
+that keeps all input colors in range. Record which was used.
+Apply the original ink and paper map to those inputs to
+make the **targets**, with no change of color or strength.
+Leave all generator-derived methods alone. These charts
+cannot be bit-identical to the previous chart construction
+for a change in brightness. Evaluate the result against the
+original specified change on both banks.
