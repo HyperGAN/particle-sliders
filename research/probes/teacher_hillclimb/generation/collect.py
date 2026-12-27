@@ -37,6 +37,7 @@ class Collection:
     starts: int = 32
     direction: tuple[tuple[int, int], ...] = ()
     limited: bool = False
+    required: int = policy.COUNT
 
     @property
     def renders(self):
@@ -48,7 +49,8 @@ class Collection:
         Reviews map eligible (scene, action) keys to True for a confirmed
         useful pair, False for a failed check or None for an inconclusive
         check. Leave uninspected pairs out. Repeated edits of the same scene
-        can only supply one teacher. This report never changes the collection.
+        can only supply one teacher. Count purchased subjects against this
+        policy's requirement, independent of how many demonstrations we train on.
         """
         reviews = {} if reviews is None else reviews
         require(
@@ -66,12 +68,12 @@ class Collection:
             {i for (i, _), value in reviews.items() if value is None} - good - missing
         )
         possible = good | missing | unclear
-        keep = sum(bool(reviews.get(k)) for k in self.chosen)
-        if len(possible) < policy.COUNT:
+        keep = len({k[0] for k in self.chosen if reviews.get(k)})
+        if len(possible) < self.required:
             action = "collect"
-        elif keep == policy.COUNT:
+        elif keep >= self.required:
             action = "confirmed"
-        elif len(good) >= policy.COUNT:
+        elif len(good) >= self.required:
             action = "reselect"
         else:
             action = "review"

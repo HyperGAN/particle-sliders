@@ -86,6 +86,26 @@ def test_no_filter_without_the_specified_number_of_inputs():
         z = result.collection
         assert z.starts == 32 and len(z.chosen) == 3 and z.common is None
         assert z.renders == 93 and not result.answers and not z.direction
+        assert z.required == n
+        assert z.readiness(dict.fromkeys(z.chosen, True))["action"] == "collect"
+
+
+@pytest.mark.parametrize("count", [*few.SIZES, 16])
+def test_review_counts_purchased_subjects_separately_from_demonstrations(count):
+    def start(i):
+        return collect.Neutral(i % 4, 0, -1, np.eye(3))
+
+    def edit(i, k):
+        return collect.Edit(0.8, -1, 1, 1, np.eye(3) * (1 + 0.05 * i))
+
+    rule = replace(few.REFERENCE, count=count)
+    paid = few.run(start, edit, lambda i, k: 2, seed=81, rule=rule).collection
+    assert len(paid.chosen) == paid.required == count
+    assert paid.common is not None and paid.readiness()["action"] == "review"
+    reviews = dict.fromkeys(paid.chosen, True)
+    assert paid.readiness(reviews)["action"] == "confirmed"
+    reviews[paid.chosen[0]] = False
+    assert paid.readiness(reviews)["action"] == "collect"
 
 
 def test_shortlist_and_full_price_from_pixels():

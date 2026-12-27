@@ -142,5 +142,6 @@ def run(start, edit, ask, *, seed, rule=None, actions=None):
         len(paid),
         tuple(map(key, ids)),
         limited,
+        required=n,
     )
     return modes.Reviewed(result, tuple((key(i), v) for i, v in answers))
