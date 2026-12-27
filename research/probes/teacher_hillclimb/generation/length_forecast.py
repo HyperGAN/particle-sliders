@@ -17,7 +17,7 @@ from . import recovery_readout as rr
 
 FILE = "length-forecast.csv"
 COLUMNS = [*stock.HEAD, "first", "second"]
-FROZEN = None  # Fill in with the forecast digest before training.
+FROZEN = "4bb1410055d19ce64fcb108692f0f16c8f8318a957c0b7878878612d4dc20de9"
 
 
 def transform(design, fields, scale):
