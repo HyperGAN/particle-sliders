@@ -1,0 +1,791 @@
+{
+  "all": {
+    "against_paired": {
+      "clear": {
+        "common/chart_mean": {
+          "all": {
+            "both_complete": 18,
+            "losses": 3,
+            "ties": 16,
+            "wins": 5,
+            "wins_minus_losses_if_both_complete": 2
+          },
+          "paired_available": {
+            "attempts": 18,
+            "distill": 7,
+            "losses": 3,
+            "paired": 5,
+            "wins": 5
+          }
+        },
+        "original/mean": {
+          "all": {
+            "both_complete": 18,
+            "losses": 3,
+            "ties": 17,
+            "wins": 4,
+            "wins_minus_losses_if_both_complete": 1
+          },
+          "paired_available": {
+            "attempts": 18,
+            "distill": 7,
+            "losses": 3,
+            "paired": 6,
+            "wins": 4
+          }
+        }
+      },
+      "suffix": {
+        "common/chart_mean": {
+          "all": {
+            "both_complete": 18,
+            "losses": 4,
+            "ties": 16,
+            "wins": 4,
+            "wins_minus_losses_if_both_complete": 0
+          },
+          "paired_available": {
+            "attempts": 18,
+            "distill": 5,
+            "losses": 4,
+            "paired": 5,
+            "wins": 4
+          }
+        },
+        "original/mean": {
+          "all": {
+            "both_complete": 18,
+            "losses": 3,
+            "ties": 19,
+            "wins": 2,
+            "wins_minus_losses_if_both_complete": -1
+          },
+          "paired_available": {
+            "attempts": 18,
+            "distill": 5,
+            "losses": 3,
+            "paired": 6,
+            "wins": 2
+          }
+        }
+      }
+    },
+    "direct": {
+      "positive/clear": {
+        "attempts": 8,
+        "other": 0,
+        "passing": 430,
+        "visible": 6
+      },
+      "positive/suffix": {
+        "attempts": 8,
+        "other": 0,
+        "passing": 414,
+        "visible": 5
+      }
+    },
+    "games": {
+      "common/chart_exact": {
+        "calibrated": 12,
+        "continuous": 12,
+        "other": 0,
+        "passing": 1036,
+        "requests": 24,
+        "unfilled": 0,
+        "visible": 12
+      },
+      "common/chart_mean": {
+        "calibrated": 11,
+        "continuous": 6,
+        "other": 0,
+        "passing": 665,
+        "requests": 24,
+        "unfilled": 6,
+        "visible": 5
+      },
+      "distill/all": {
+        "calibrated": 3,
+        "continuous": 0,
+        "other": 0,
+        "passing": 700,
+        "requests": 24,
+        "unfilled": 0,
+        "visible": 0
+      },
+      "distill/clear": {
+        "calibrated": 11,
+        "continuous": 6,
+        "other": 0,
+        "passing": 813,
+        "requests": 24,
+        "unfilled": 0,
+        "visible": 7
+      },
+      "distill/neutral": {
+        "calibrated": 0,
+        "continuous": 0,
+        "other": 0,
+        "passing": 9,
+        "requests": 24,
+        "unfilled": 0,
+        "visible": 0
+      },
+      "distill/suffix": {
+        "calibrated": 9,
+        "continuous": 5,
+        "other": 0,
+        "passing": 726,
+        "requests": 24,
+        "unfilled": 0,
+        "visible": 5
+      },
+      "original/mean": {
+        "calibrated": 10,
+        "continuous": 6,
+        "other": 0,
+        "passing": 664,
+        "requests": 24,
+        "unfilled": 6,
+        "visible": 6
+      }
+    },
+    "retained": {
+      "both": {
+        "all_three": 3,
+        "by_seed": [
+          {
+            "losses": 7,
+            "wins": 0
+          },
+          {
+            "losses": 8,
+            "wins": 0
+          },
+          {
+            "losses": 6,
+            "wins": 0
+          }
+        ],
+        "comparisons": 48,
+        "direct": 11,
+        "losses": 21,
+        "maps": 16,
+        "passes": false,
+        "wins": 0
+      },
+      "clear": {
+        "all_three": 2,
+        "by_seed": [
+          {
+            "losses": 4,
+            "wins": 0
+          },
+          {
+            "losses": 4,
+            "wins": 0
+          },
+          {
+            "losses": 3,
+            "wins": 0
+          }
+        ],
+        "comparisons": 24,
+        "direct": 6,
+        "losses": 11,
+        "maps": 8,
+        "passes": false,
+        "wins": 0
+      },
+      "suffix": {
+        "all_three": 1,
+        "by_seed": [
+          {
+            "losses": 3,
+            "wins": 0
+          },
+          {
+            "losses": 4,
+            "wins": 0
+          },
+          {
+            "losses": 3,
+            "wins": 0
+          }
+        ],
+        "comparisons": 24,
+        "direct": 5,
+        "losses": 10,
+        "maps": 8,
+        "passes": false,
+        "wins": 0
+      }
+    }
+  },
+  "chart": "5c9f450f4045e08bf440d85af519350eeb82cd859361cbdd4d92333842cb2e90",
+  "controls": {
+    "cyan": {
+      "0.0": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dose_high": 0,
+        "dose_low": 64,
+        "excess": 0,
+        "passing": 0,
+        "weak": 0,
+        "working": false
+      },
+      "0.5": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dose_high": 0,
+        "dose_low": 64,
+        "excess": 0,
+        "passing": 0,
+        "weak": 0,
+        "working": false
+      },
+      "1.0": {
+        "by_group": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "dose_high": 0,
+        "dose_low": 0,
+        "excess": 0,
+        "passing": 64,
+        "weak": 0,
+        "working": true
+      },
+      "2.0": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dose_high": 64,
+        "dose_low": 0,
+        "excess": 21,
+        "passing": 0,
+        "weak": 0,
+        "working": false
+      }
+    },
+    "sepia": {
+      "0.0": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dose_high": 0,
+        "dose_low": 64,
+        "excess": 0,
+        "passing": 0,
+        "weak": 0,
+        "working": false
+      },
+      "0.5": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dose_high": 0,
+        "dose_low": 64,
+        "excess": 0,
+        "passing": 0,
+        "weak": 0,
+        "working": false
+      },
+      "1.0": {
+        "by_group": [
+          16,
+          16,
+          16,
+          16
+        ],
+        "dose_high": 0,
+        "dose_low": 0,
+        "excess": 0,
+        "passing": 64,
+        "weak": 0,
+        "working": true
+      },
+      "2.0": {
+        "by_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "dose_high": 64,
+        "dose_low": 0,
+        "excess": 9,
+        "passing": 0,
+        "weak": 0,
+        "working": false
+      }
+    }
+  },
+  "maps": "6316395fcf51226ea2e4e4d09c4493c1bbeccd6c689595f8a9d21c180f69b47a",
+  "screen_passes": false,
+  "styles": {
+    "cyan": {
+      "against_paired": {
+        "clear": {
+          "common/chart_mean": {
+            "all": {
+              "both_complete": 12,
+              "losses": 3,
+              "ties": 4,
+              "wins": 5,
+              "wins_minus_losses_if_both_complete": 2
+            },
+            "paired_available": {
+              "attempts": 12,
+              "distill": 7,
+              "losses": 3,
+              "paired": 5,
+              "wins": 5
+            }
+          },
+          "original/mean": {
+            "all": {
+              "both_complete": 12,
+              "losses": 3,
+              "ties": 5,
+              "wins": 4,
+              "wins_minus_losses_if_both_complete": 1
+            },
+            "paired_available": {
+              "attempts": 12,
+              "distill": 7,
+              "losses": 3,
+              "paired": 6,
+              "wins": 4
+            }
+          }
+        },
+        "suffix": {
+          "common/chart_mean": {
+            "all": {
+              "both_complete": 12,
+              "losses": 4,
+              "ties": 4,
+              "wins": 4,
+              "wins_minus_losses_if_both_complete": 0
+            },
+            "paired_available": {
+              "attempts": 12,
+              "distill": 5,
+              "losses": 4,
+              "paired": 5,
+              "wins": 4
+            }
+          },
+          "original/mean": {
+            "all": {
+              "both_complete": 12,
+              "losses": 3,
+              "ties": 7,
+              "wins": 2,
+              "wins_minus_losses_if_both_complete": -1
+            },
+            "paired_available": {
+              "attempts": 12,
+              "distill": 5,
+              "losses": 3,
+              "paired": 6,
+              "wins": 2
+            }
+          }
+        }
+      },
+      "direct": {
+        "positive/clear": {
+          "attempts": 4,
+          "other": 0,
+          "passing": 234,
+          "visible": 4
+        },
+        "positive/suffix": {
+          "attempts": 4,
+          "other": 0,
+          "passing": 216,
+          "visible": 3
+        }
+      },
+      "games": {
+        "common/chart_exact": {
+          "calibrated": 12,
+          "continuous": 12,
+          "other": 0,
+          "passing": 709,
+          "requests": 12,
+          "unfilled": 0,
+          "visible": 12
+        },
+        "common/chart_mean": {
+          "calibrated": 11,
+          "continuous": 6,
+          "other": 0,
+          "passing": 533,
+          "requests": 12,
+          "unfilled": 0,
+          "visible": 5
+        },
+        "distill/all": {
+          "calibrated": 3,
+          "continuous": 0,
+          "other": 0,
+          "passing": 479,
+          "requests": 12,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "distill/clear": {
+          "calibrated": 11,
+          "continuous": 6,
+          "other": 0,
+          "passing": 590,
+          "requests": 12,
+          "unfilled": 0,
+          "visible": 7
+        },
+        "distill/neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 0,
+          "requests": 12,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "distill/suffix": {
+          "calibrated": 8,
+          "continuous": 5,
+          "other": 0,
+          "passing": 420,
+          "requests": 12,
+          "unfilled": 0,
+          "visible": 5
+        },
+        "original/mean": {
+          "calibrated": 10,
+          "continuous": 6,
+          "other": 0,
+          "passing": 527,
+          "requests": 12,
+          "unfilled": 0,
+          "visible": 6
+        }
+      },
+      "retained": {
+        "both": {
+          "all_three": 3,
+          "by_seed": [
+            {
+              "losses": 3,
+              "wins": 0
+            },
+            {
+              "losses": 4,
+              "wins": 0
+            },
+            {
+              "losses": 2,
+              "wins": 0
+            }
+          ],
+          "comparisons": 24,
+          "direct": 7,
+          "losses": 9,
+          "maps": 8,
+          "passes": false,
+          "wins": 0
+        },
+        "clear": {
+          "all_three": 2,
+          "by_seed": [
+            {
+              "losses": 2,
+              "wins": 0
+            },
+            {
+              "losses": 2,
+              "wins": 0
+            },
+            {
+              "losses": 1,
+              "wins": 0
+            }
+          ],
+          "comparisons": 12,
+          "direct": 4,
+          "losses": 5,
+          "maps": 4,
+          "passes": false,
+          "wins": 0
+        },
+        "suffix": {
+          "all_three": 1,
+          "by_seed": [
+            {
+              "losses": 1,
+              "wins": 0
+            },
+            {
+              "losses": 2,
+              "wins": 0
+            },
+            {
+              "losses": 1,
+              "wins": 0
+            }
+          ],
+          "comparisons": 12,
+          "direct": 3,
+          "losses": 4,
+          "maps": 4,
+          "passes": false,
+          "wins": 0
+        }
+      }
+    },
+    "sepia": {
+      "against_paired": {
+        "clear": {
+          "common/chart_mean": {
+            "all": {
+              "both_complete": 6,
+              "losses": 0,
+              "ties": 12,
+              "wins": 0,
+              "wins_minus_losses_if_both_complete": 0
+            },
+            "paired_available": {
+              "attempts": 6,
+              "distill": 0,
+              "losses": 0,
+              "paired": 0,
+              "wins": 0
+            }
+          },
+          "original/mean": {
+            "all": {
+              "both_complete": 6,
+              "losses": 0,
+              "ties": 12,
+              "wins": 0,
+              "wins_minus_losses_if_both_complete": 0
+            },
+            "paired_available": {
+              "attempts": 6,
+              "distill": 0,
+              "losses": 0,
+              "paired": 0,
+              "wins": 0
+            }
+          }
+        },
+        "suffix": {
+          "common/chart_mean": {
+            "all": {
+              "both_complete": 6,
+              "losses": 0,
+              "ties": 12,
+              "wins": 0,
+              "wins_minus_losses_if_both_complete": 0
+            },
+            "paired_available": {
+              "attempts": 6,
+              "distill": 0,
+              "losses": 0,
+              "paired": 0,
+              "wins": 0
+            }
+          },
+          "original/mean": {
+            "all": {
+              "both_complete": 6,
+              "losses": 0,
+              "ties": 12,
+              "wins": 0,
+              "wins_minus_losses_if_both_complete": 0
+            },
+            "paired_available": {
+              "attempts": 6,
+              "distill": 0,
+              "losses": 0,
+              "paired": 0,
+              "wins": 0
+            }
+          }
+        }
+      },
+      "direct": {
+        "positive/clear": {
+          "attempts": 4,
+          "other": 0,
+          "passing": 196,
+          "visible": 2
+        },
+        "positive/suffix": {
+          "attempts": 4,
+          "other": 0,
+          "passing": 198,
+          "visible": 2
+        }
+      },
+      "games": {
+        "common/chart_exact": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 327,
+          "requests": 12,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "common/chart_mean": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 132,
+          "requests": 12,
+          "unfilled": 6,
+          "visible": 0
+        },
+        "distill/all": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 221,
+          "requests": 12,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "distill/clear": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 223,
+          "requests": 12,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "distill/neutral": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 9,
+          "requests": 12,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "distill/suffix": {
+          "calibrated": 1,
+          "continuous": 0,
+          "other": 0,
+          "passing": 306,
+          "requests": 12,
+          "unfilled": 0,
+          "visible": 0
+        },
+        "original/mean": {
+          "calibrated": 0,
+          "continuous": 0,
+          "other": 0,
+          "passing": 137,
+          "requests": 12,
+          "unfilled": 6,
+          "visible": 0
+        }
+      },
+      "retained": {
+        "both": {
+          "all_three": 0,
+          "by_seed": [
+            {
+              "losses": 4,
+              "wins": 0
+            },
+            {
+              "losses": 4,
+              "wins": 0
+            },
+            {
+              "losses": 4,
+              "wins": 0
+            }
+          ],
+          "comparisons": 24,
+          "direct": 4,
+          "losses": 12,
+          "maps": 8,
+          "passes": false,
+          "wins": 0
+        },
+        "clear": {
+          "all_three": 0,
+          "by_seed": [
+            {
+              "losses": 2,
+              "wins": 0
+            },
+            {
+              "losses": 2,
+              "wins": 0
+            },
+            {
+              "losses": 2,
+              "wins": 0
+            }
+          ],
+          "comparisons": 12,
+          "direct": 2,
+          "losses": 6,
+          "maps": 4,
+          "passes": false,
+          "wins": 0
+        },
+        "suffix": {
+          "all_three": 0,
+          "by_seed": [
+            {
+              "losses": 2,
+              "wins": 0
+            },
+            {
+              "losses": 2,
+              "wins": 0
+            },
+            {
+              "losses": 2,
+              "wins": 0
+            }
+          ],
+          "comparisons": 12,
+          "direct": 2,
+          "losses": 6,
+          "maps": 4,
+          "passes": false,
+          "wins": 0
+        }
+      }
+    }
+  }
+}
