@@ -122,15 +122,21 @@ def training(source, cache, shard):
 
 
 def fit(out, source, cache, shard):
+    fit_games(out / f"charts-{shard}.csv", source, training(source, cache, shard))
+
+
+def fit_games(path, source, examples):
     from ..field import fit as game
 
     config = standards.locked(source)["config"]
     require(config == {"steps": 192, "lr": 0.005}, "different print budget")
-    with (out / f"charts-{shard}.csv").open("w", newline="") as file:
+    with path.open("w", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(decoder.COLUMNS)
-        for case, pair in training(source, cache, shard):
+        for case, pair in examples:
+            require(case.complete == (pair is not None), "wrong chart availability")
             for learner, seed in case.attempts():
+                require(learner == "stock", "expected a paired game seed")
                 values = [""] * len(decoder.WEIGHT)
                 if pair is not None:
                     w = game(*pair, width=4, seed=seed, release="0.20.0", **config)
@@ -150,8 +156,12 @@ def table(source):
 
 def combine(out, source, parts):
     paths = [parts / f"charts-{i}.csv" for i in range(len(confirm.CELLS))]
-    rows = decoder.validated(paths, design(confirm.choices(source)))
-    with (out / PARAMETERS).open("w", newline="") as file:
+    combine_games(out / PARAMETERS, paths, design(confirm.choices(source)))
+
+
+def combine_games(path, parts, cases):
+    rows = decoder.validated(parts, cases)
+    with path.open("w", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(decoder.COLUMNS)
         for case, learner, seed, w in rows:

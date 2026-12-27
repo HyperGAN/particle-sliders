@@ -223,13 +223,18 @@ def write(out, source):
             )
 
 
-def table(source):
+def verified(source):
     from . import decoder
 
     estimates = list(proposed(source))
     rows = decoder.validated([source / PARAMETERS], (r[0] for r in estimates))
     for a, b in zip(rows, estimates, strict=True):
         require(np.array_equal(a[3], b[3]), "different print estimate")
+    return rows
+
+
+def table(source):
+    rows = verified(source)
     for case, learner, seed, w in confirm.table(source):
         if case.arm == "visual_agreement" and case.target == "mean":
             label = "ridge" if learner == "fast" else "original"
