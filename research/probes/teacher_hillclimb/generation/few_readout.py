@@ -150,7 +150,7 @@ def scaling(out, source, ledger, results):
             "agreements": same.sum(0).tolist(),
             "all_agree": hits,
             "disagreement_upper_pp": loss_bound(len(rows) - hits, len(rows)),
-            "passed": hits == len(rows),
+            "passed": hits == len(rows) == len(values),
         }
     return answer
 

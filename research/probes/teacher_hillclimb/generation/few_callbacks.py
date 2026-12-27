@@ -106,7 +106,7 @@ def verify(source):
         record["requests"] += 1
         record["max_abs"] = max(record["max_abs"], error)
         record["renders"] += int(info["renders"])
-        record["checks"] += len(info["votes"])
+        record["checks"] += len(info["votes"]) + int(info["targeted_pairs"])
         record["measured"] += int(info["supplied_pairs"])
     require(
         all(v["requests"] == game.N * len(game.stock.CELLS) for v in totals.values()),

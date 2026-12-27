@@ -40,12 +40,35 @@ def summarize(k, observations):
     return table
 
 
+def checked_answer(head, boards, learned, answer):
+    """Recompute the full-game labels on exactly the same requests."""
+    require(
+        learned[: len(head)] == answer[:-4] == list(map(str, head)),
+        "different full fit",
+    )
+    w = np.asarray(learned[len(head) :], dtype=float).reshape(13, 3)
+    require(np.isfinite(w).all(), "nonfinite full fit")
+    expected = r.score(boards, head[1], w)
+    require(answer[-4:] == list(map(str, expected)), "different full result")
+    return expected[2]
+
+
 def evaluate(out, source):
     forecast = source / search.FORECAST
     require(
         archive.digest(forecast.read_bytes()) == search.FROZEN, "changed predictions"
     )
+    require(
+        archive.digest((source / "prefix-weights.csv").read_bytes())
+        == search.WEIGHT_SHA,
+        "changed snapshot weights",
+    )
     predicted = votes.records(forecast, search.COLUMNS)
+    exports = (
+        v
+        for v in votes.records(source / "minimum-weights.csv", stock.WEIGHTS)
+        if v[3] != "clean"
+    )
     answers = (
         z
         for z in votes.records(source / "minimum.csv", [*stock.HEAD, *rr.METRICS])
@@ -60,8 +83,8 @@ def evaluate(out, source):
     )
     selected = prefix.choice(source)
     outcomes = {k: {a: [] for a in ARMS} for k in r.PANELS}
-    for ((task, head, _, w), g, path), row, full in zip(
-        trials, predicted, answers, strict=True
+    for ((task, head, _, w), g, path), row, full, learned in zip(
+        trials, predicted, answers, exports, strict=True
     ):
         require(
             row[:-3] == full[:-4] == list(map(str, head))
@@ -80,7 +103,8 @@ def evaluate(out, source):
             for weights in (raw, adjusted)
         ]
         require(row[-2:] == list(map(str, answer[:2])), "wrong forecast")
-        outcomes[k][arm].append([int(full[-2]), *answer])
+        actual = checked_answer(head, (g, matched), learned, full)
+        outcomes[k][arm].append([actual, *answer])
     return {k: summarize(k, panel) for k, panel in outcomes.items()}
 
 

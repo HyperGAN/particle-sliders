@@ -15,6 +15,7 @@ KINDS = ("fixed", "adaptive")
 FORECAST = "prefix-forecast.csv"
 COLUMNS = [*stock.HEAD, "step", "raw", "adjusted"]
 FROZEN = ""
+WEIGHT_SHA = ""
 
 
 def kind(arm):

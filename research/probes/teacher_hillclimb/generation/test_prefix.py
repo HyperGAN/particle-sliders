@@ -72,3 +72,19 @@ def test_early_schedule_keeps_both_historical_arms_and_all_their_snapshots():
     assert [int(row[-1]) for row in rows[:4]] == [8, 16, 32, 128]
     assert {row[3] for row in rows} == {"fixed_paid", "paid"}
     assert all(len(row) == len(stock.HEAD) + 1 for row in rows)
+
+
+def test_full_result_is_recomputed_on_the_same_request():
+    from . import prefix_readout as evaluation
+
+    head = ["scarce", "prismatic", 1710000, "paid", 16, "input-digest"]
+    banks = region.drawings(88), mode_game.first(simulate.DATA)
+    row = list(map(str, head))
+    learned = [*row, *map(str, units.goal("prismatic").ravel())]
+    result = [*row, "1", "1", "1", "0"]
+    assert evaluation.checked_answer(head, banks, learned, result) == 1
+    with pytest.raises(ValueError, match="full result"):
+        evaluation.checked_answer(head, banks, learned, [*row, "1", "1", "0", "0"])
+    learned[3] = "fixed_paid"
+    with pytest.raises(ValueError, match="full fit"):
+        evaluation.checked_answer(head, banks, learned, result)
