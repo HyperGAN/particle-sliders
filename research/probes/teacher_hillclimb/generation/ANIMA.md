@@ -7,6 +7,8 @@ are five requests with 16 slots each. Two separate inspections compare
 the same selection strategies. Each uses the same judgments for every
 candidate in a comparison. They disagree on some images. A sixth
 lighting request and two tests of lower quality scores are separate.
+The [Vibe release replay](RELEASE_REPLAY.md) checks the shipped selector
+and asks how much room for improvement remains if scenes are fixed.
 The [color check](#what-can-we-learn-from-the-16-moonprint-teachers)
 then tests a filter on archived displays. No Anima model was trained.
 
