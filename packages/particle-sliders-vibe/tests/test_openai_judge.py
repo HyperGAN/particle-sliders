@@ -385,8 +385,12 @@ def test_vibe_text_and_image_cli_wire_openai_judge_provider(tmp_path, monkeypatc
     img_captured = {}
 
     class FakeImageRun:
-        def __init__(self, root, host, vibe, provider=None):
+        def __init__(self, root, host, vibe, provider=None, *, review_teachers=None,
+                     finish_review_early=False):
+            assert not finish_review_early
             self.root = root
+            self.identity = {}
+            img_captured["review_teachers"] = review_teachers
             img_captured["provider"] = provider
 
     monkeypatch.setattr(image_run, "ImageRun", FakeImageRun)
@@ -411,6 +415,7 @@ def test_vibe_text_and_image_cli_wire_openai_judge_provider(tmp_path, monkeypatc
         host_factory=lambda _: fake_host,
     )
     img_prov = img_captured["provider"]
+    assert img_captured["review_teachers"] is None
     assert isinstance(img_prov, OpenAIDecisionProvider)
     assert img_prov.judge_id == "openai:gpt-4o-mini"
     assert img_prov.ledger is not None
