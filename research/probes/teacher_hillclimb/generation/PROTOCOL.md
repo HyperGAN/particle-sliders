@@ -3999,3 +3999,80 @@ within conditions. Credit better individual prediction in
 a panel only if the lower bound exceeds zero. Report each
 panel separately, including if the forecast hurts. This
 supplement does not change the original tests.
+
+## Can we certify an estimate when a large fraction of requests change?
+
+The [earlier stopping rule](remaining.py) is cheap when most
+paired game outcomes tie. The [new forecast](results/recovery-plan.csv)
+predicts a change on more than half of each panel. Check a
+different way of paying for just enough training to estimate
+the **joint success gain on these fixed requests**. Finish all
+the fits for independent evaluation. No new observations from
+those fits go into the design. This is a replay of an audit,
+separate from the forecast accuracy tests above.
+
+**Predict first, then pay to check mistakes.** For a single
+comparison with n paired requests there are 2n binary outcomes.
+A miss on the proposed arm or a success on the comparator
+subtracts one from the maximum possible gain of n. Predict
+every individual fit in advance. Count an incomplete collection
+as a known miss. Pay for any priority fits. Divide the rest
+by the sign of the only possible correction. For example,
+an unexpected success on the proposed arm contributes +1 and
+an unexpected success on the comparator contributes −1. The
+outcomes are fixed even if the same initializations or subjects
+occur on both sides.
+
+Compare three prespecified designs.
+
+- **Calibration.** Use two predictions from adding the old
+  errors and two from [transferring them in training coordinates](results/length-forecast.csv).
+  Pay up front for every disagreement. Trust a unanimous answer
+  as the provisional value on the remainder.
+- **Direct.** Predict from the supplied map on the original
+  forecast banks. No pilot fits or priority list.
+- **No prediction.** Set all predictions to failure and use no
+  priority list. This checks the value of the other information
+  at the same precision.
+
+Within the two sets draw separate uniform random orders before
+any training. Check at 25%, 45% and 65% of each set, rounded
+up, then buy the rest if needed. For any proposed total number
+of necessary corrections in each set, the two counts seen so
+far have independent hypergeometric distributions. To rule out
+a proposed **large** net correction, multiply the probability
+of at most the observed positive count by that of at least the
+observed negative count. To rule out a **small** net correction,
+reverse both tails. Test each product against 1/1,000. Use
+exact integer arithmetic. Keep the range of net counts that
+survives both tests. Intersect ranges over looks. If the
+intersection becomes empty buy the rest.
+
+At the true totals the inclusive tail probabilities are
+independently at least as large in distribution as uniforms.
+For two independent uniforms the chance their product is at
+most t is t + t log(1/t), by integrating min(1, t/x) from
+zero to one. A union bound over both tails and all three looks
+gives at most 6 × (1 + log 1000) / 1000, below 0.048. We do
+not assume independence **between** looks. If the interval for
+the gain is at most ten percentage points wide, return its
+midpoint. Otherwise continue. This bounds the chance of missing
+the full result by more than five points in **one prespecified
+comparison** by less than 5%. It does not cover a search over
+competing estimates, subject sampling, a worst condition or the
+effect on new requests.
+
+Use the original panel order. Compare the adaptive stopped
+plan to the fixed stopped plan first, then to the remaining
+paid alternatives in [plan order](recovery.py). Use seeds
+1240000 + 100i + 10j + k for panel i, comparison j and
+correction sign k, all starting at zero. Generate the negative
+order first. Use the same seed conventions for each design.
+Publish the plan digest before training and report every result,
+including failures to save. Count training attempts checked and
+the two calibration fits per effect and distinct demonstration
+used. The development search is a separate cost. Call an
+audit inexpensive on a panel if it saves at least a quarter
+of the complete fits after calibration and the observed error
+is within five points. Do not combine costs across panels or
+confuse this precision with proving a five-point improvement.
