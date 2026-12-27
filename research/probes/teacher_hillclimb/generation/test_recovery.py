@@ -106,6 +106,19 @@ def test_game_gains_and_direct_preservation_have_opposite_directions():
     assert not rr.training_value(name, game, direct)["paid"]["benefit"]
 
 
+def test_training_value_requires_own_control_and_absolute_wrong_location_limit():
+    name = r.LOCATION
+    y, _ = answers(name)
+    y["fixed_clean"][0, 0, 3] = 1
+    y["paid"][0, :2, 3] = 1
+    checks = rr.training_value(name, y, y)
+    assert checks["paid"]["controls"] and not checks["fixed_paid"]["controls"]
+    assert checks["paid"]["estimate_minus_game"]["preserved"]
+    assert not checks["paid"]["direct_wrong_rate_ok"]
+    assert not checks["paid"]["can_skip"] and not checks["fixed_paid"]["can_skip"]
+    assert checks["full"]["can_skip"]
+
+
 def test_relative_rule_needs_only_the_supplied_map_and_covers_all_slots(monkeypatch):
     from . import band, recovery_game, relative, teaching
 
@@ -160,6 +173,35 @@ def test_smaller_predicted_relative_error_for_the_two_edges():
             3.25**2, r.region.energy(grams, target)
         )
         assert estimate[0] < estimate[1]
+
+
+def test_reused_texture_scores_preserve_both_choices_and_exact_scale():
+    from . import band, relative, teaching, units
+
+    source = r.simulate.DATA
+    pool, refs = band.pool(), band.reference(source)
+    design = teaching.locked(source)
+    for e in (*units.EFFECTS, "prismatic"):
+        w = units.goal(e)
+        # Rebuild each extension from scratch, in the original summation order.
+        ids = np.flatnonzero(np.linalg.eigvalsh(pool)[:, 0] > 1e-5)
+        total = np.zeros((13, 13))
+        selected = []
+        for i in range(16):
+            h = (total + pool[ids]) / (i + 1)
+            ratios = relative.textures.objectives(h, refs) / r.region.energy(refs, w)
+            j = (ratios.max(1) * np.maximum(r.region.energy(h, w), 3.25**2)).argmin()
+            selected.append(int(ids[j]))
+            total += pool[ids[j]]
+            ids = np.delete(ids, j)
+        for scale in (1, 0.95):
+            fields, multiplier = design.schedule(w * scale, False)
+            if scale == 1:
+                assert fields == tuple(selected)
+            x = teaching.inputs(fields)
+            assert (
+                multiplier == units.change_units(x, x @ (w * scale), design.length)[2]
+            )
 
 
 def test_prediction_replays_exact_pilot_and_follows_training_length():

@@ -25,20 +25,28 @@ def goal(effect):
     )
 
 
-def change_units(x, y, length):
-    """Scale features and demonstrations together. Return the multiplier for auditing."""
+def multiplier(y, length):
     require(
-        x.ndim == y.ndim == 3
-        and x.shape[:2] == y.shape[:2]
-        and len(x) == COUNT
-        and np.isfinite(x).all()
+        y.ndim == 3
+        and len(y) == COUNT
         and np.isfinite(y).all()
         and (length is None or (np.isfinite(length) and length > 0)),
         "invalid demonstration or length",
     )
     norm = float(np.linalg.norm(y) / np.sqrt(COUNT))
     require(np.isfinite(norm), "nonfinite change length")
-    s = 1.0 if length is None or norm == 0 else float(np.clip(length / norm, 0.25, 4.0))
+    return (
+        1.0 if length is None or norm == 0 else float(np.clip(length / norm, 0.25, 4.0))
+    )
+
+
+def change_units(x, y, length):
+    """Scale features and demonstrations together. Return the multiplier for auditing."""
+    require(
+        x.ndim == 3 and x.shape[:2] == y.shape[:2] and np.isfinite(x).all(),
+        "invalid demonstration inputs",
+    )
+    s = multiplier(y, length)
     return s * x, s * y, s
 
 

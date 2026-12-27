@@ -187,25 +187,30 @@ def forecast(name, answers, ledger, models=(("direct", 1), ("pilot", 2))):
 
 def training_value(name, trained, estimates):
     """Use the same held-out banks for the two ways to apply each purchased map."""
-    clean = passed_clean(trained["clean"]) and passed_clean(estimates["clean"])
-    if name == r.REGULAR:
-        clean = clean and not any(
-            x[..., 3].any()
-            for scores in (trained, estimates)
-            for a, x in scores.items()
-            if not a.startswith("fixed_")
-        )
     result = {}
     for arm, y in trained.items():
+        fixed = arm.startswith("fixed_")
+        key = "fixed_clean" if fixed else "clean"
+        clean = passed_clean(trained[key]) and passed_clean(estimates[key])
+        if name == r.REGULAR:
+            clean = clean and not any(
+                x[..., 3].any()
+                for scores in (trained, estimates)
+                for a, x in scores.items()
+                if a.startswith("fixed_") == fixed
+            )
         z = estimates[arm]
         game = contrast(y, z, name)
         direct = contrast(z, y, name)
         wrong = direct["metrics"]["wrong"]["difference_pp"]
+        rate_ok = name != r.LOCATION or int(z[..., 3].sum()) * 100 <= z[..., 3].size
         result[arm] = {
             "game_minus_estimate": game,
             "estimate_minus_game": direct,
+            "controls": clean,
+            "direct_wrong_rate_ok": rate_ok,
             "benefit": clean and game["gain"],
-            "can_skip": clean and direct["preserved"] and wrong <= 0,
+            "can_skip": clean and direct["preserved"] and wrong <= 0 and rate_ok,
         }
     return result
 

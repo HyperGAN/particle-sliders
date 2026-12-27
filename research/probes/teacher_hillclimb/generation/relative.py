@@ -1,7 +1,7 @@
 """Choose demonstration fields to limit error relative to each estimated change."""
 
 import argparse
-from functools import cache
+from functools import cache, lru_cache
 from importlib.metadata import version
 from itertools import product
 from pathlib import Path
@@ -27,30 +27,48 @@ def fixed(source):
     return tuple(row["ids"])
 
 
-def choose(pool, refs, w, fallback):
+def _selector(pool, refs):
+    """Cache the map-independent matrix inversions for repeated choices."""
     require(
-        pool.shape[1:] == (13, 13)
-        and refs.shape == (2, 13, 13)
-        and w.shape == (13, 3)
-        and np.isfinite(w).all(),
-        "invalid fields or map",
+        pool.shape[1:] == (13, 13) and refs.shape == (2, 13, 13),
+        "invalid fields",
     )
-    target = region.energy(refs, w)
-    if np.any(target <= 1e-12):
-        return tuple(fallback)
-    ids = np.flatnonzero(np.linalg.eigvalsh(pool)[:, 0] > 1e-5)
-    require(len(ids) >= COUNT, "insufficient full-rank fields")
-    chosen = []
-    total = np.zeros((13, 13))
-    for j in range(COUNT):
-        h = (total + pool[ids]) / (j + 1)
-        ratios = textures.objectives(h, refs) / target
-        cost = ratios.max(1) * np.maximum(region.energy(h, w), 3.25**2)
-        i = int(np.argmin(cost))
-        chosen.append(int(ids[i]))
-        total += pool[ids[i]]
-        ids = np.delete(ids, i)
-    return tuple(chosen)
+    full_rank = np.flatnonzero(np.linalg.eigvalsh(pool)[:, 0] > 1e-5)
+
+    @lru_cache(maxsize=64)
+    def extensions(chosen):
+        # Preserve the order of addition, even for permutations of the same fields.
+        total = np.zeros((13, 13))
+        for i in chosen:
+            total += pool[i]
+        ids = full_rank[~np.isin(full_rank, chosen)]
+        h = (total + pool[ids]) / (len(chosen) + 1)
+        return ids, h, textures.objectives(h, refs)
+
+    def select(w, fallback):
+        require(w.shape == (13, 3) and np.isfinite(w).all(), "invalid map")
+        target = region.energy(refs, w)
+        if np.any(target <= 1e-12):
+            return tuple(fallback)
+        require(len(full_rank) >= COUNT, "insufficient full-rank fields")
+        chosen = ()
+        for _ in range(COUNT):
+            ids, h, scores = extensions(chosen)
+            ratios = scores / target
+            cost = ratios.max(1) * np.maximum(region.energy(h, w), 3.25**2)
+            chosen += (int(ids[cost.argmin()]),)
+        return chosen
+
+    return select
+
+
+def choose(pool, refs, w, fallback):
+    return _selector(pool, refs)(w, fallback)
+
+
+@lru_cache(maxsize=1)
+def _shared(source):
+    return _selector(band.pool(), band.reference(source))
 
 
 def fields(source, w, method):
@@ -60,7 +78,7 @@ def fields(source, w, method):
     if method == "band":
         return tuple(band.choose(band.pool(), band.reference(source), w))
     require(method == "relative", "unknown field design")
-    return choose(band.pool(), band.reference(source), w, fixed(source))
+    return _shared(source)(w, fixed(source))
 
 
 def fit(source, out, check=False):

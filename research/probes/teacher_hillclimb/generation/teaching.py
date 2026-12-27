@@ -45,8 +45,11 @@ class Design:
         if old:
             return relative.fixed(self.source), 1.0
         ids = relative.fields(self.source, w, self.method)
-        x = inputs(ids)
-        return ids, units.change_units(x, x @ w, self.length)[2]
+        # A forecast needs the multiplier, never a copy of the full training tensors.
+        changes = np.empty((COUNT, pixels.SIDE**2, 3))
+        for row, i in zip(changes, ids, strict=True):
+            np.matmul(_image(i), w, out=row)
+        return ids, units.multiplier(changes, self.length)
 
     def gram(self, ids):
         return band.pool()[list(ids)]
