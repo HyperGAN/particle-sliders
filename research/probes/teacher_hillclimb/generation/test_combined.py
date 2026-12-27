@@ -36,3 +36,18 @@ def test_new_shards_follow_finalist_order():
     assert all(len(g) == 50 for g in groups)
     assert [k for g in groups for k in g] == list(few_game.tasks())
     assert len(set(few_game.tasks())) == 1000
+
+
+def test_old_control_cannot_be_replaced_with_new_control():
+    import numpy as np
+
+    from . import combined_readout as report
+
+    x = np.ones((10, 100, 4), int)
+    x[..., 3] = 0
+    assert all(report.controls(x).values())
+    x[0, :2, 0] = 0
+    x[0, :2, 2] = 0
+    assert report.controls(x) == {"drawings": False, "photos": True, "joint": False}
+    x[2, 3, 3] = 1
+    assert not any(report.controls(x).values())
