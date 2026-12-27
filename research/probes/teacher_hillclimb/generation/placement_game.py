@@ -28,7 +28,7 @@ from . import recovery_game as game
 
 TAG = "placement"
 PLAN = TAG + "-plan.csv"
-FROZEN = ""
+FROZEN = "1ca042d9713cdb8522b46a08ec322cdf293e0676891a1ccfca97a8c70edc938c"
 ARMS = ("clean", "earlier", "sixteen", "eight", "both", "fixed_both")
 N = 125
 SIZE = len(ARMS) * len(region.CELLS) * N // stock.SHARDS
