@@ -4265,3 +4265,62 @@ thresholds to the rounded scores. Call an original gain or
 saving robust to display only when it passes both ways.
 Keep the original unrounded forecasts and evaluation primary.
 This measures numerical fidelity, separate from visual votes.
+
+### Is a second training run necessary to try a nearby strength?
+
+A reviewer noticed a cancellation in the [locked inputs](results/strength-trial-plan.csv).
+We have not started the strength fits or read the adaptive
+outcomes. At each price **319** of the 320 requests have 16
+teachers. All 638 complete pairs use the same ordered fields
+at both strengths, and 0.95 times the new multiplier agrees
+with the old one within 2 × 10⁻¹⁴.
+
+Let `X` denote the demonstrations after the common multiplier
+and `W` the original estimate. On these pairs the lower
+strength has `X′ ≈ X / 0.95` and `W′ = 0.95 W`. Thus
+`X′ W′ ≈ X W`. With exact whitening, scaling `X` alone by
+a positive number would leave the inputs seen by the game
+unchanged. Its export back to the original features would
+multiply the fitted weights by 0.95. Regularization inside
+the factorization, floating-point rounding and the training
+path can break this argument. It also need not apply to
+a change of fields or a multiplier hitting a limit.
+
+As a supplementary test predict each 95% export by scaling
+the matched 100% export by 0.95. Score with the original
+drawings and **third** photographic bank to isolate the error
+of substituting one fit for the other. This comparison buys
+one full fit per request per price. It has a different
+information budget from the forecasts made without seeing
+any of these games. Still run both games. No other factor may
+be tried on these 320 new test requests.
+
+For each price check the 319 complete pairs, maximum absolute
+coefficient difference and relative Frobenius errors, with
+median, 95th percentile and maximum. Separately check the
+equality of the scaled training targets and the actual
+whitened inputs at the precision used by the released game.
+On **all** 320 requests measure agreement for the joint
+pass, both bank decisions and wrong effects. Report the
+change in joint success relative to the original 100% fit
+for both the forecast and the rerun. Call this a useful
+substitute at a price if the paired 95% interval for the
+difference between those changes is strictly inside ±2
+points and at least 99% of requests have identical decisions
+on all four indicators. Keep a separate count of byte-identical
+and merely close coefficients. If it works, treat changes
+in performance as evidence about strength calibration and
+the cost of the search. They need not imply better learning.
+Nothing here changes the raw 1× score of an actual export.
+
+### Controls for applying a map without training
+
+The comparison between the adaptive and fixed demonstrations
+still uses the adaptive controls specified in the original
+test. For the later **game versus estimate** tables apply
+each method's own exact control. Treat the old fixed results
+as descriptive if their own check fails. For placement report
+quality preservation and change in wrong answers separately.
+To say one can skip training require the matched direct map
+to meet the same observed 1% wrong-location limit in addition
+to preserving quality and having no increased wrong rate.
