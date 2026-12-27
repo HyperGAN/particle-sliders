@@ -30,7 +30,7 @@ from . import (
 
 TAG = "sparse"
 PLAN = TAG + "-plan.csv"
-FROZEN = ""
+FROZEN = "5d1564ed19b0f4cad95485767ff691fb27687a55f14be92543d836e797d092b0"
 ARMS = ("clean", "reference", "six", "plain", "eight", "ungraded", "twelve")
 COLUMNS = [*few_game.COLUMNS, "reuse"]
 SIZE = len(ARMS) * few_game.N // 2
