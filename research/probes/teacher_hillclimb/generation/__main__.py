@@ -467,8 +467,8 @@ def teaching_check():
     from pathlib import Path
 
     from .. import archive
+    from . import correction_study, length_forecast, relative
     from . import recovery_readout as audit
-    from . import relative
 
     print(
         "Recreating the demonstration choice from the calibration fits...", flush=True
@@ -500,12 +500,27 @@ def teaching_check():
     with tempfile.TemporaryDirectory() as folder:
         out = Path(folder)
         audit.evaluate(out, DATA)
-        for name in ("recovery-weights.csv", "recovery.csv", "recovery.json"):
+        print("Checking the extra length forecast and early inspections...", flush=True)
+        length_forecast.predict(out, DATA)
+        length_forecast.evaluate(out, DATA)
+        correction_study.plan(out, DATA)
+        correction_study.evaluate(out, DATA)
+        for name in (
+            "recovery-weights.csv",
+            "recovery.csv",
+            "recovery.json",
+            length_forecast.FILE,
+            "length-forecast.json",
+            correction_study.FILE,
+            "corrections.json",
+        ):
             require(
                 (out / name).read_bytes() == (DATA / name).read_bytes(),
                 f"changed {name}",
             )
         panels = archive.read(out / "recovery.json")
+        extra = archive.read(out / "length-forecast.json")
+        costs = archive.read(out / "corrections.json")
     for name, study in panels.items():
         print(name)
         print(
@@ -524,10 +539,16 @@ def teaching_check():
         print("Gain credited?", study["gained"], "Saving credited?", study["saving"])
         if study["direction"] is not None:
             print("Top six credited?", study["direction"])
-        for method, x in study["forecasts"].items():
+        for method, x in {**study["forecasts"], "length": extra[name]}.items():
             z = x["paid_vs"]["fixed_paid"]
             print(
                 f"{method} forecast {z['forecast_pp']:+.2f} points. Error within five points? {z['within_five_points']}"
+            )
+        for method in correction_study.RULES:
+            trial = costs[f"{name}/fixed_paid/{method}"]
+            print(
+                f"{method} audit used {trial['with_calibration']}/{trial['complete_cost']} fits including calibration."
+                f" Estimate {trial['estimate_pp']:+.2f} points, error {trial['error_pp']:+.2f}."
             )
 
 
