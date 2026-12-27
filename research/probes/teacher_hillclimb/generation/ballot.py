@@ -24,16 +24,20 @@ from . import (
     votes,
 )
 
+DECODER_VOTES = (
+    "color-votes",
+    "confirm-votes",
+    "charts-votes",
+    "positive-votes",
+    "distill-votes",
+)
 KINDS = (
     "print-votes",
     "review-reader",
     "review-votes",
     "ink-reader",
     "ink-votes",
-    "color-votes",
-    "confirm-votes",
-    "charts-votes",
-    "positive-votes",
+    *DECODER_VOTES,
     "iris-reader",
     "iris-votes",
     "moonprint-votes",
@@ -45,6 +49,10 @@ ROLES = ("off", "on")
 
 
 def design_for(kind):
+    if kind == "distill-votes":
+        from .distill_readout import DESIGN
+
+        return DESIGN
     if kind == "positive-votes":
         from .positive_readout import DESIGN
 
@@ -72,7 +80,7 @@ def material(source, cache, kind):
 
         yield from moonprint_readout.displays(source, cache)
         return
-    if kind in ("color-votes", "confirm-votes", "charts-votes", "positive-votes"):
+    if kind in DECODER_VOTES:
         design = design_for(kind)
         groups = output_votes.groups(source, design)
         weights = {j: w for j, _, w in output_votes.trials(source, design)}
@@ -198,7 +206,7 @@ def run(source, cache, private, kind, out=None):
             writer = csv.writer(file, lineterminator="\n")
             writer.writerow(votes.HEAD)
             writer.writerows(sorted(rows))
-        if kind in ("color-votes", "confirm-votes", "charts-votes", "positive-votes"):
+        if kind in DECODER_VOTES:
             output_votes.seal(source, out, design_for(kind))
         if kind == "moonprint-votes":
             from . import moonprint_readout

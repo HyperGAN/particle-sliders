@@ -45,3 +45,59 @@ def test_missing_map_charges_a_trial_but_cannot_train(monkeypatch):
     [(trial, examples)] = positive_game.training(None, 0)
     assert not trial.complete and examples is None
     assert len(list(trial.attempts())) == 3
+
+
+def test_screen_counts_each_of_three_trials_and_counts_changes_both_ways():
+    from . import distill_readout as r
+
+    rows = []
+    for j in range(8):
+        h = {"block": j, "effect": "cyan", "target": "clear"}
+        rows.append(dict(**h, arm="positive", visible=int(j < 6)))
+        for seed in range(3):
+            rows.append(dict(**h, arm="distill", visible=int(j < 6), seed=seed))
+    rows[2]["visible"] = 0
+    one = r.retained(rows, ("clear",))
+    assert one["passes"] and one["losses"] == 1 and one["all_three"] == 5
+    rows[3]["visible"] = 0
+    two = r.retained(rows, ("clear",))
+    assert not two["passes"] and two["all_three"] == 5
+    rows[-1]["visible"] = 1
+    three = r.retained(rows, ("clear",))
+    assert not three["passes"] and three["wins"] == 1 and three["comparisons"] == 24
+    with pytest.raises(ValueError, match="unmatched"):
+        r.retained(rows[:-1], ("clear",))
+    with pytest.raises(ValueError, match="duplicate"):
+        r.retained(rows + [rows[-1]], ("clear",))
+
+
+def test_distilled_grades_and_discount_need_separate_gains():
+    from . import distill_readout as r
+
+    def scores(n):
+        return {
+            "/".join(k): {"visible": v * n, "other": 0}
+            for k, v in zip(r.GAMES, [11, 11, 11, 0, 9, 10, 12], strict=True)
+        }
+
+    data = {"controls": {}, "styles": {}, "all": {"games": scores(2)}}
+    visual = {"styles": {}}
+    for e in r.DESIGN.styles:
+        data["controls"][e] = {str(a): {"working": a == 1} for a in r.readout.DOSES}
+        data["styles"][e] = {"games": scores(1)}
+        visual["styles"][e] = {
+            k: {"useful": 27 if v["visible"] else 1} for k, v in scores(1).items()
+        }
+        visual["styles"][e]["identity/zero"] = {"useful": 1}
+    d = r.decision(data, visual)
+    assert d["passes"] and d["suffix_passes"] and not d["grade_credited"]
+    data["styles"]["cyan"]["games"]["distill/all"]["visible"] -= 1
+    data["all"]["games"]["distill/all"]["visible"] -= 1
+    visual["styles"]["sepia"]["distill/suffix"]["useful"] = 26
+    d = r.decision(data, visual)
+    assert d["passes"] and not d["suffix_passes"] and d["grade_credited"]
+    data["styles"]["cyan"]["games"]["distill/clear"]["other"] = 1
+    assert not r.decision(data, visual)["passes"]
+    data["styles"]["cyan"]["games"]["distill/clear"]["other"] = 0
+    data["styles"]["sepia"]["games"]["common/chart_exact"]["visible"] = 8
+    assert not r.decision(data, visual)["passes"]
