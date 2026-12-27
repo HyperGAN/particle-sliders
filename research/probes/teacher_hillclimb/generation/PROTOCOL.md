@@ -4204,3 +4204,36 @@ the factor on the additive forecast. Testing this on fresh
 requests measures how helpful that choice was for this
 particular pair of edits. It cannot validate a search across
 unrelated styles.
+
+### Would using the estimate itself change the decision?
+
+The demonstration construction assumes we can express the
+requested edit as a shared linear map. In this restricted case
+we can also apply the estimated map directly. We have not read
+the 3,040 adaptive games or run the 1,600 strength tests.
+The earlier direct predictions on the first photographic
+bank look competitive. Assess both paths on exactly the same
+test material before interpreting the value of training.
+
+Keep every estimate in both studies and score it without
+learning from the demonstrations. Use the third photographic
+bank, the same drawings, the same 1× tests and all missing
+attempts. Keep the forecasts on the first bank as they were.
+For each estimate report both successes, wins, losses and
+the paired game minus estimate differences. The primary
+comparison in each of the first two panels uses the stopped
+adaptive method. In the strength test also check both prices
+and both strengths with and without the game. Keep the
+score for the estimated map at 95% matched to its own game.
+
+Check the cost and preservation decisions on the unmodified
+estimates themselves. For the two edits compare stopping with
+both full methods in each panel. On placement compare limited
+with full review. Use the exact, wrong-effect and preservation
+rules above. Report if skipping training itself preserves
+quality against the matched adaptive game. Credit a benefit
+from game training only under the same five-point gain,
+control and worst-condition rules as the adaptive test.
+Applying the estimate instead of training once is feasible
+only for a directly usable map. It does not show that training
+can be dropped from a generative model.
