@@ -118,7 +118,7 @@ def fixed_pilot(error):
     """Same within-group draws as summarize.paired. Gate before rounding."""
     rng = np.random.default_rng(20261226)
     totals = error.sum(-1)
-    draws = np.zeros(SAMPLES, dtype=int)
+    draws = np.zeros(SAMPLES, dtype=np.result_type(totals.dtype, int))
     for group in totals:
         take = rng.integers(len(group), size=(SAMPLES, len(group)))
         draws += group[take].sum(1)

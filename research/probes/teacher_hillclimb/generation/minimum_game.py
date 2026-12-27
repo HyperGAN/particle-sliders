@@ -31,7 +31,7 @@ from . import recovery_game as game
 TAG = "minimum"
 PLAN = TAG + "-plan.csv"
 SAMPLE = TAG + "-sample.csv"
-FROZEN = ""
+FROZEN = "a32705458a7f835086c87e80732f8e91662fbff36f1a5776d4a660b7e8f6be0b"
 SAMPLE_SHA = "b89dac38d6698925ee7e2ca33fb8a75dcd5b511ddb31ddf1f61efa3fda6a1d3d"
 ARMS = ("clean", "fixed_paid", "paid", "later")
 COLUMNS = [*game.COLUMNS, "transported", "historical"]
