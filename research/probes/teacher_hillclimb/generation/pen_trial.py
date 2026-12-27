@@ -18,6 +18,7 @@ FROZEN = {
     TEST: "",
 }
 WEIGHTS = "pen-weights.json"
+WEIGHT_HASH = ""
 
 
 def policies(stage, source):
@@ -120,6 +121,20 @@ def locked(source, stage):
     return item
 
 
+def first_fit(train, a, b, seed, config):
+    """Never retry a failed attempt or silently substitute another method."""
+    try:
+        w = train(a, b, seed=seed, release=release.VERSION, **config)
+    except (ArithmeticError, RuntimeError, ValueError, np.linalg.LinAlgError) as exc:
+        import traceback
+
+        traceback.print_exc()
+        return None, type(exc).__name__
+    if not isinstance(w, np.ndarray) or w.shape != (13, 3) or not np.isfinite(w).all():
+        return None, "invalid export"
+    return w.tolist(), None
+
+
 def fit(out, source, cache):
     from ..field import fit as train
 
@@ -128,15 +143,34 @@ def fit(out, source, cache):
     inputs = data(cache, TEST, source)
     require(plan(inputs, TEST, source) == record, "different pixels or targets")
     fits = {}
+    failed = {}
     for name, (x, y) in inputs[-1].items():
         a, b, receipt = lines.lesson(x, y)
         require(receipt == record["lessons"][name], "different input tensors")
-        w = train(
-            a, b, seed=record["seed"], release=release.VERSION, **receipt["config"]
-        )
-        require(np.isfinite(w).all() and w.shape == (13, 3), "invalid export")
-        fits[name] = w.tolist()
-    study.dump(out / WEIGHTS, {"source": FROZEN[TEST], "weights": fits})
+        fits[name], error = first_fit(train, a, b, record["seed"], receipt["config"])
+        if error is not None:
+            failed[name] = error
+    study.dump(
+        out / WEIGHTS, {"source": FROZEN[TEST], "weights": fits, "failed": failed}
+    )
+
+
+def exports(source):
+    path = source / WEIGHTS
+    require(archive.digest(path.read_bytes()) == WEIGHT_HASH, "changed ink weights")
+    record = archive.read(path)
+    fits = record["weights"]
+    require(
+        record["source"] == FROZEN[TEST]
+        and set(record["failed"]) == {k for k, v in fits.items() if v is None}
+        and all(
+            np.shape(w) == (13, 3) and np.isfinite(w).all()
+            for w in fits.values()
+            if w is not None
+        ),
+        "incorrect ink export",
+    )
+    return record
 
 
 def methods(source, stage):
@@ -149,13 +183,12 @@ def methods(source, stage):
     if stage == DEV:
         versions = {a: (v["tip"], np.asarray(v["w"])) for a, v in fast.items()}
     else:
-        trained = archive.read(source / WEIGHTS)
-        require(
-            trained["source"] == FROZEN[TEST] and set(trained["weights"]) == set(fast),
-            "missing fit",
-        )
+        trained = exports(source)
+        require(set(trained["weights"]) == set(fast), "missing fit")
         versions = {
-            a: (v["tip"], np.asarray(trained["weights"][a])) for a, v in fast.items()
+            a: (v["tip"], np.asarray(trained["weights"][a]))
+            for a, v in fast.items()
+            if a not in trained["failed"]
         }
         for name in ("wide", "paired"):
             versions[name + "-ridge"] = fast[name]["tip"], np.asarray(fast[name]["w"])

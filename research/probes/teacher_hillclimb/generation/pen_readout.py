@@ -99,6 +99,7 @@ def evaluate(answers):
 def report(source):
     return {
         "selection": review.locked(source),
+        "failed_fits": trial.exports(source)["failed"],
         "unique": len(review.catalog(source, trial.TEST)),
         **evaluate(review.answers(source, trial.TEST)),
     }

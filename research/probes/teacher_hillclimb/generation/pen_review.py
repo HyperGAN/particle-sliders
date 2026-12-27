@@ -154,9 +154,13 @@ def answers(source, stage):
     for key, panels in groups.items():
         for a, i in panels:
             result[a].append((i, by_pair[key]))
-    return {
+    table = {
         a: np.asarray([z for _, z in sorted(records)]) for a, records in result.items()
     }
+    if stage == trial.TEST:
+        for name in trial.exports(source)["failed"]:
+            table[name] = np.full((64, 3, 3), -1, dtype=int)
+    return table
 
 
 def count(x):

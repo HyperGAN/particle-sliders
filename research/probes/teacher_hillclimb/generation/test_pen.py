@@ -161,3 +161,35 @@ def test_reject_an_altered_assessment_index(tmp_path: Path):
         csv.writer(out).writerow(pen_review.INDEX)
     with pytest.raises(ValueError, match="changed ink pairs"):
         pen_review.catalog(tmp_path, pen_trial.DEV)
+
+
+def test_failed_first_fit_is_a_miss_without_retry_or_substitute(tmp_path, monkeypatch):
+    attempts = []
+
+    def broken(*args, **kwargs):
+        attempts.append(kwargs["seed"])
+        raise FloatingPointError("invalid output")
+
+    weights, reason = pen_trial.first_fit(broken, None, None, 10, {})
+    assert weights is None and reason == "FloatingPointError" and attempts == [10]
+    assert pen_trial.first_fit(lambda *a, **k: None, None, None, 10, {}) == (
+        None,
+        "invalid export",
+    )
+    unavailable = np.full((64, 3, 3), -1)
+    mask, report = pen_readout.decisions(unavailable)
+    assert not mask.any() and report["joint"] == 0 and report["unknown"] == 192
+    path = tmp_path / pen_trial.WEIGHTS
+    pen_trial.study.dump(
+        path,
+        {
+            "source": pen_trial.FROZEN[pen_trial.TEST],
+            "weights": {"wide": None},
+            "failed": {"wide": reason},
+        },
+    )
+    monkeypatch.setattr(pen_trial, "WEIGHT_HASH", archive.digest(path.read_bytes()))
+    assert pen_trial.exports(tmp_path)["failed"] == {"wide": reason}
+    path.write_text(path.read_text() + " ")
+    with pytest.raises(ValueError, match="changed ink weights"):
+        pen_trial.exports(tmp_path)

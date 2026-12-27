@@ -40,6 +40,7 @@ def test_swapping_display_order_preserves_the_choice(first):
     assert select("paid", "right") == 1 - first
     assert select("paid", "tie") == select("paid", "unreadable") == -1
     assert select("exact", "left") == int(first == 0)
+    assert select("exact", "tie") == select("exact", "unreadable") == 0
     assert select("same", "tie") == 1
     assert select("same", "left") == 0
 

@@ -24,7 +24,7 @@ def decode(row, answer):
     if kind == "same":
         return int(choice == "tie")
     if choice in ("unreadable", "tie"):
-        return -1
+        return 0 if kind == "exact" else -1
     index = int(left) ^ int(choice == "right")
     return int(index == 0) if kind == "exact" else index
 
