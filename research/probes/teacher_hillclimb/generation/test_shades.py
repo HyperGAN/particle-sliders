@@ -181,3 +181,72 @@ def test_reader_positions_recover_the_preference_with_missing_and_identical(
     file.write_text("\n".join(file.read_text().splitlines()[:-1]) + "\n")
     with pytest.raises(ValueError):
         review.evaluate(tmp_path)
+
+
+def test_two_name_votes_recover_both_swaps_and_count_missing_and_tied_images(
+    tmp_path, monkeypatch
+):
+    from collections import Counter
+
+    from . import shade_names as study
+
+    weights = {
+        (e, a, k): None if e == "rust" and k == "stock" else np.eye(4, 3)
+        for e in trial.NAMES
+        for a, k in study.MAPS.values()
+    }
+    monkeypatch.setattr(study, "available", lambda _: weights)
+
+    def pixel_stream(cache, maps, key):
+        e, view, _ = key
+        for name in (e, trial.other(e)):
+            if view != "generated" and study.weight(maps, name, view) is None:
+                yield None
+            else:
+                value = trial.NAMES.index(name)
+                if e == "cobalt" and view == "reference":
+                    value = 0
+                yield np.full((4, 4, 3), value, dtype=np.uint8)
+
+    monkeypatch.setattr(study, "frames", pixel_stream)
+    monkeypatch.setattr(render, "verify_cache", lambda *args: {})
+    monkeypatch.setattr(study.archive, "read", lambda _: {"source": {}})
+    study.prepare(tmp_path, tmp_path, tmp_path)
+    index = tmp_path / study.INDEX
+    catalog = study.cases(index, weights)
+    assert Counter(catalog.values()) == {"missing": 12, "identical": 12, "ask": 184}
+    from PIL import Image
+
+    for reader in study.votes.READERS:
+        folder = tmp_path / reader
+        labels = list(study.votes.records(folder / "ratings.csv", study.FORM))
+        jobs = list(study.assignments(catalog, reader))
+        assert len(labels) == 184
+        for e in study.LOOKS:
+            combos = Counter((a, b) for _, name, _, _, a, b in jobs if e == name)
+            assert len(combos) == 4 and len(set(combos.values())) == 1
+        for row, job in zip(labels, jobs, strict=True):
+            j, e, view, _, _, _ = job
+            codes = np.array(Image.open(folder / (j + ".png")))[0, ::4, 0]
+            reference = [render.SHADES[trial.NAMES[i]] for i in codes]
+            assert sorted(reference) == sorted(row[1:3])
+            choice = reference.index(row[1])
+            if view == "direct":
+                choice = 1 - choice
+            row[3] = study.OPTIONS[choice] if reader != "c" else "tie"
+        study.shade_review.write(folder / "ratings.csv", study.FORM, labels)
+    study.collect(tmp_path, tmp_path, tmp_path)
+    result = study.evaluate(tmp_path)
+    assert result["stages"]["generated"]["totals"] == {"correct": 64}
+    assert result["stages"]["trained"]["totals"] == {"correct": 36, "missing": 12}
+    assert result["stages"]["reference"]["totals"] == {"correct": 36, "tie": 12}
+    assert result["stages"]["direct"]["totals"] == {"reversed": 48}
+    assert result["paired"]["direct/trained"] == {
+        "reversed/missing": 12,
+        "reversed/correct": 36,
+    }
+    assert sum(result["responses"].values()) == 552
+    with (tmp_path / study.RAW).open("a") as f:
+        f.write("a,001,rust,generated,1001,0,0,left\n")
+    with pytest.raises(ValueError, match="extra ballot"):
+        study.evaluate(tmp_path)
