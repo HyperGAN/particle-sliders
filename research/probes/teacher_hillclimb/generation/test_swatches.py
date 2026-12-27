@@ -50,3 +50,42 @@ def test_chart_changes_only_the_input_centers():
 def test_incomplete_or_dark_paper_is_rejected(ink, paper):
     with pytest.raises(ValueError):
         swatches.curve(ink, paper)
+
+
+def test_swatches_use_distinct_subjects_and_balance_positions_per_comparison(
+    tmp_path, monkeypatch
+):
+    from . import shade_review as review
+
+    study = review.SWATCHES
+    assert not set(study.scenes) & set(review.SCENES)
+    weights = {
+        (e, k, "stock"): np.eye(4, 3)
+        for e in trial.NAMES
+        for k in ("specific", *study.alternatives)
+    }
+    monkeypatch.setattr(swatches, "compare", lambda _: weights)
+    index = [[e, a, i, "a" * 64, "b" * 64] for e, a, i in review.targets(study)]
+    review.write(tmp_path / study.index, review.INDEX, index)
+    catalog = review.cases(tmp_path / study.index, weights, study)
+    for reader in review.votes.READERS:
+        folder = tmp_path / reader
+        folder.mkdir()
+        assignments = review.randomize(catalog, reader, study)
+        assert len(assignments) == 288 and len({k for j, k, p in assignments}) == 288
+        for e in trial.NAMES:
+            for a in study.alternatives:
+                assert sum(p for j, k, p in assignments if k[:2] == (e, a)) == 6
+        rows = []
+        for j, (e, a, i), pos in assignments:
+            prefer = a == "all" or (a == "preset" and e != "rust")
+            rows.append(
+                [j, review.render.SHADES[e], review.OPTIONS[pos if prefer else 1 - pos]]
+            )
+        review.write(folder / "ratings.csv", review.FORM, rows)
+    review.collect(tmp_path, tmp_path, tmp_path, study)
+    answer = review.evaluate(tmp_path, study)
+    assert answer["ballots"] == 864
+    assert answer["preferences"]["all"]["preferred"]
+    assert not answer["preferences"]["preset"]["preferred"]
+    assert "preferred" not in answer["preferences"]["direct"]
