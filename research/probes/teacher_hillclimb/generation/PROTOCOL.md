@@ -3323,3 +3323,32 @@ changes no teacher, output, reader assignment or grading rule.
   systematic grading differences and curated image banks could
   violate these assumptions. The single concept cannot show
   agreement on other edits.
+
+## Balancing both colors of a print correction
+
+This follow-up uses the earlier chart failure as a development observation.
+The fixed chart's exact sepia fits missed the gate across the original
+12 seeds. On the whitened inputs the mean exported response projected
+onto the first two input and output singular vectors of the intended
+correction has factors 1.21 and 0.84 relative to the intended response.
+This motivates changing only the distribution of the teaching inputs.
+
+Start with a supplied two-band print. At each brightness 0.32 and 0.68
+use its intended RGB output as the center. Add plus or minus a common
+strength along each of two orthogonal unit axes perpendicular to the
+luma vector, in every sign combination. These eight colors still map
+to the centers. Repeat them 512 times each in each of 16 shuffled fields
+with the original shuffle seeds. The two nonzero singular values of the
+correction on the whitened design should now be equal by construction.
+Reject illegal colors, rank loss and incompatible maps. No clipping of
+the training responses.
+
+Choose one common strength on **silver only**. Sweep 0.10 through 0.21
+in increments of 0.01 and include 0.155. Average squared RGB error
+relative to the squared energy of the requested edit within each image,
+then average the 24 existing calibration images and seeds 970000–970002.
+Use continuous RGB at unit strength. Lowest mean wins, ties to the
+smaller strength. Retain all 39 fitted maps. Use the original 0.20.0
+game for 192 steps at 0.005 throughout. No test images or tint scores
+in selection.
+
