@@ -4482,3 +4482,23 @@ estimates when discussing their performance.
   Keep both methods even if the search fails to beat the
   original. The two-tint collections use paired subjects
   and random seeds, so report per-tint uncertainty separately.
+
+### Lock the middle-half mean on the older collections
+
+[Search table](results/collection-search.json) SHA-256
+`e8ef62a54df4044c75acb0d3c4bfdfcc34dabb2039450fef1a7ec6d8470ad6ae`.
+Keep **32** attempts. For each brightness band drop the
+outer quarter of readings from each end, separately by
+channel. Average the remainder and keep the full difference
+between bands. The original median passed five of six older
+collections for each tint. The new estimate passed six of
+six in each. Full means and 10% trimming did too, but passed
+fewer individual scenes. The best cheaper rule scored 711/768
+on its worse tint across repeated orders. That misses the
+97% cutoff. We are testing a possible improvement at equal
+cost. Neither new method gets credit for a price cut.
+
+The search used only the two old files for positive colors,
+the previous standards and the old development scene statistics.
+The new suffix renders are in progress. No new image or
+measurement has entered this choice.
