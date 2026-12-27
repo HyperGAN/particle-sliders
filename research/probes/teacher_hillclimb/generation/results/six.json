@@ -1,0 +1,1149 @@
+{
+  "fast": {
+    "coarse_stopped": {
+      "limited": 2,
+      "preserved": false,
+      "scores": {
+        "drawings": {
+          "after": 69,
+          "before": 71,
+          "by_cell": {
+            "null/cyanotype": [
+              8,
+              8
+            ],
+            "null/prismatic": [
+              8,
+              8
+            ],
+            "reversal/cyanotype": [
+              6,
+              5
+            ],
+            "reversal/prismatic": [
+              7,
+              7
+            ],
+            "scarce/cyanotype": [
+              8,
+              8
+            ],
+            "scarce/prismatic": [
+              6,
+              6
+            ],
+            "unmasked/cyanotype": [
+              7,
+              7
+            ],
+            "unmasked/prismatic": [
+              6,
+              6
+            ],
+            "weak/cyanotype": [
+              7,
+              6
+            ],
+            "weak/prismatic": [
+              8,
+              8
+            ]
+          },
+          "by_effect": {
+            "cyanotype": [
+              36,
+              34
+            ],
+            "prismatic": [
+              35,
+              35
+            ]
+          },
+          "difference_pp": -2.5,
+          "gain": false,
+          "interval_pp": [
+            -6.25,
+            0.0
+          ],
+          "losses": 2,
+          "minimum_after": 5,
+          "preserved": false,
+          "ties": 78,
+          "wins": 0,
+          "worst_cell_pp": -12.5
+        },
+        "heldout": {
+          "after": 70,
+          "before": 71,
+          "by_cell": {
+            "null/cyanotype": [
+              8,
+              8
+            ],
+            "null/prismatic": [
+              8,
+              8
+            ],
+            "reversal/cyanotype": [
+              6,
+              5
+            ],
+            "reversal/prismatic": [
+              7,
+              7
+            ],
+            "scarce/cyanotype": [
+              8,
+              8
+            ],
+            "scarce/prismatic": [
+              6,
+              6
+            ],
+            "unmasked/cyanotype": [
+              7,
+              7
+            ],
+            "unmasked/prismatic": [
+              6,
+              6
+            ],
+            "weak/cyanotype": [
+              7,
+              7
+            ],
+            "weak/prismatic": [
+              8,
+              8
+            ]
+          },
+          "by_effect": {
+            "cyanotype": [
+              36,
+              35
+            ],
+            "prismatic": [
+              35,
+              35
+            ]
+          },
+          "difference_pp": -1.25,
+          "gain": false,
+          "interval_pp": [
+            -3.75,
+            0.0
+          ],
+          "losses": 1,
+          "minimum_after": 5,
+          "preserved": false,
+          "ties": 79,
+          "wins": 0,
+          "worst_cell_pp": -12.5
+        },
+        "joint": {
+          "after": 69,
+          "before": 71,
+          "by_cell": {
+            "null/cyanotype": [
+              8,
+              8
+            ],
+            "null/prismatic": [
+              8,
+              8
+            ],
+            "reversal/cyanotype": [
+              6,
+              5
+            ],
+            "reversal/prismatic": [
+              7,
+              7
+            ],
+            "scarce/cyanotype": [
+              8,
+              8
+            ],
+            "scarce/prismatic": [
+              6,
+              6
+            ],
+            "unmasked/cyanotype": [
+              7,
+              7
+            ],
+            "unmasked/prismatic": [
+              6,
+              6
+            ],
+            "weak/cyanotype": [
+              7,
+              6
+            ],
+            "weak/prismatic": [
+              8,
+              8
+            ]
+          },
+          "by_effect": {
+            "cyanotype": [
+              36,
+              34
+            ],
+            "prismatic": [
+              35,
+              35
+            ]
+          },
+          "difference_pp": -2.5,
+          "gain": false,
+          "interval_pp": [
+            -6.25,
+            0.0
+          ],
+          "losses": 2,
+          "minimum_after": 5,
+          "preserved": false,
+          "ties": 78,
+          "wins": 0,
+          "worst_cell_pp": -12.5
+        },
+        "strict": {
+          "after": 60,
+          "before": 63,
+          "by_cell": {
+            "null/cyanotype": [
+              7,
+              7
+            ],
+            "null/prismatic": [
+              7,
+              7
+            ],
+            "reversal/cyanotype": [
+              6,
+              5
+            ],
+            "reversal/prismatic": [
+              7,
+              6
+            ],
+            "scarce/cyanotype": [
+              8,
+              7
+            ],
+            "scarce/prismatic": [
+              5,
+              5
+            ],
+            "unmasked/cyanotype": [
+              7,
+              7
+            ],
+            "unmasked/prismatic": [
+              4,
+              4
+            ],
+            "weak/cyanotype": [
+              6,
+              6
+            ],
+            "weak/prismatic": [
+              6,
+              6
+            ]
+          },
+          "by_effect": {
+            "cyanotype": [
+              34,
+              32
+            ],
+            "prismatic": [
+              29,
+              28
+            ]
+          },
+          "difference_pp": -3.75,
+          "gain": false,
+          "interval_pp": [
+            -7.5,
+            0.0
+          ],
+          "losses": 3,
+          "minimum_after": 4,
+          "preserved": false,
+          "ties": 77,
+          "wins": 0,
+          "worst_cell_pp": -12.5
+        }
+      },
+      "wrong": 0
+    },
+    "stopped": {
+      "limited": 0,
+      "preserved": true,
+      "scores": {
+        "drawings": {
+          "after": 317,
+          "before": 318,
+          "by_cell": {
+            "null/cyanotype": [
+              31,
+              31
+            ],
+            "null/prismatic": [
+              32,
+              32
+            ],
+            "reversal/cyanotype": [
+              32,
+              32
+            ],
+            "reversal/prismatic": [
+              32,
+              32
+            ],
+            "scarce/cyanotype": [
+              32,
+              32
+            ],
+            "scarce/prismatic": [
+              32,
+              32
+            ],
+            "unmasked/cyanotype": [
+              32,
+              32
+            ],
+            "unmasked/prismatic": [
+              32,
+              32
+            ],
+            "weak/cyanotype": [
+              31,
+              30
+            ],
+            "weak/prismatic": [
+              32,
+              32
+            ]
+          },
+          "by_effect": {
+            "cyanotype": [
+              158,
+              157
+            ],
+            "prismatic": [
+              160,
+              160
+            ]
+          },
+          "difference_pp": -0.312,
+          "gain": false,
+          "interval_pp": [
+            -0.938,
+            0.0
+          ],
+          "losses": 1,
+          "minimum_after": 30,
+          "preserved": true,
+          "ties": 319,
+          "wins": 0,
+          "worst_cell_pp": -3.125
+        },
+        "heldout": {
+          "after": 318,
+          "before": 317,
+          "by_cell": {
+            "null/cyanotype": [
+              31,
+              31
+            ],
+            "null/prismatic": [
+              32,
+              32
+            ],
+            "reversal/cyanotype": [
+              32,
+              32
+            ],
+            "reversal/prismatic": [
+              31,
+              32
+            ],
+            "scarce/cyanotype": [
+              32,
+              32
+            ],
+            "scarce/prismatic": [
+              32,
+              32
+            ],
+            "unmasked/cyanotype": [
+              32,
+              32
+            ],
+            "unmasked/prismatic": [
+              32,
+              32
+            ],
+            "weak/cyanotype": [
+              31,
+              31
+            ],
+            "weak/prismatic": [
+              32,
+              32
+            ]
+          },
+          "by_effect": {
+            "cyanotype": [
+              158,
+              158
+            ],
+            "prismatic": [
+              159,
+              160
+            ]
+          },
+          "difference_pp": 0.312,
+          "gain": false,
+          "interval_pp": [
+            0.0,
+            0.938
+          ],
+          "losses": 0,
+          "minimum_after": 31,
+          "preserved": true,
+          "ties": 319,
+          "wins": 1,
+          "worst_cell_pp": 0.0
+        },
+        "joint": {
+          "after": 317,
+          "before": 317,
+          "by_cell": {
+            "null/cyanotype": [
+              31,
+              31
+            ],
+            "null/prismatic": [
+              32,
+              32
+            ],
+            "reversal/cyanotype": [
+              32,
+              32
+            ],
+            "reversal/prismatic": [
+              31,
+              32
+            ],
+            "scarce/cyanotype": [
+              32,
+              32
+            ],
+            "scarce/prismatic": [
+              32,
+              32
+            ],
+            "unmasked/cyanotype": [
+              32,
+              32
+            ],
+            "unmasked/prismatic": [
+              32,
+              32
+            ],
+            "weak/cyanotype": [
+              31,
+              30
+            ],
+            "weak/prismatic": [
+              32,
+              32
+            ]
+          },
+          "by_effect": {
+            "cyanotype": [
+              158,
+              157
+            ],
+            "prismatic": [
+              159,
+              160
+            ]
+          },
+          "difference_pp": 0.0,
+          "gain": false,
+          "interval_pp": [
+            -0.938,
+            0.938
+          ],
+          "losses": 1,
+          "minimum_after": 30,
+          "preserved": true,
+          "ties": 318,
+          "wins": 1,
+          "worst_cell_pp": -3.125
+        },
+        "strict": {
+          "after": 287,
+          "before": 303,
+          "by_cell": {
+            "null/cyanotype": [
+              30,
+              29
+            ],
+            "null/prismatic": [
+              31,
+              29
+            ],
+            "reversal/cyanotype": [
+              30,
+              30
+            ],
+            "reversal/prismatic": [
+              30,
+              26
+            ],
+            "scarce/cyanotype": [
+              31,
+              28
+            ],
+            "scarce/prismatic": [
+              30,
+              28
+            ],
+            "unmasked/cyanotype": [
+              32,
+              30
+            ],
+            "unmasked/prismatic": [
+              32,
+              32
+            ],
+            "weak/cyanotype": [
+              28,
+              28
+            ],
+            "weak/prismatic": [
+              29,
+              27
+            ]
+          },
+          "by_effect": {
+            "cyanotype": [
+              151,
+              145
+            ],
+            "prismatic": [
+              152,
+              142
+            ]
+          },
+          "difference_pp": -5.0,
+          "gain": false,
+          "interval_pp": [
+            -7.812,
+            -2.188
+          ],
+          "losses": 19,
+          "minimum_after": 26,
+          "preserved": false,
+          "ties": 298,
+          "wins": 3,
+          "worst_cell_pp": -12.5
+        }
+      },
+      "wrong": 0
+    }
+  },
+  "location_gain": false,
+  "original_qualified": false,
+  "passes": false,
+  "predictions": {
+    "coarse_stopped": {
+      "bias_pp": 0.0,
+      "changes": 2,
+      "correct_changes": 1,
+      "interval_pp": [
+        -3.75,
+        3.75
+      ],
+      "passes": true,
+      "predicted_changes": 2
+    },
+    "stopped": {
+      "bias_pp": 1.875,
+      "changes": 6,
+      "correct_changes": 0,
+      "interval_pp": [
+        0.312,
+        3.75
+      ],
+      "passes": true,
+      "predicted_changes": 2
+    }
+  },
+  "stock": {
+    "coarse_stopped": {
+      "limited": 2,
+      "preserved": false,
+      "scores": {
+        "drawings": {
+          "after": 32,
+          "before": 34,
+          "by_cell": {
+            "null/cyanotype": [
+              7,
+              6
+            ],
+            "null/prismatic": [
+              0,
+              0
+            ],
+            "reversal/cyanotype": [
+              6,
+              5
+            ],
+            "reversal/prismatic": [
+              0,
+              0
+            ],
+            "scarce/cyanotype": [
+              7,
+              7
+            ],
+            "scarce/prismatic": [
+              0,
+              0
+            ],
+            "unmasked/cyanotype": [
+              7,
+              7
+            ],
+            "unmasked/prismatic": [
+              0,
+              0
+            ],
+            "weak/cyanotype": [
+              7,
+              7
+            ],
+            "weak/prismatic": [
+              0,
+              0
+            ]
+          },
+          "by_effect": {
+            "cyanotype": [
+              34,
+              32
+            ],
+            "prismatic": [
+              0,
+              0
+            ]
+          },
+          "difference_pp": -2.5,
+          "gain": false,
+          "interval_pp": [
+            -6.25,
+            0.0
+          ],
+          "losses": 2,
+          "minimum_after": 0,
+          "preserved": false,
+          "ties": 78,
+          "wins": 0,
+          "worst_cell_pp": -12.5
+        },
+        "heldout": {
+          "after": 35,
+          "before": 36,
+          "by_cell": {
+            "null/cyanotype": [
+              8,
+              8
+            ],
+            "null/prismatic": [
+              0,
+              0
+            ],
+            "reversal/cyanotype": [
+              6,
+              5
+            ],
+            "reversal/prismatic": [
+              0,
+              0
+            ],
+            "scarce/cyanotype": [
+              8,
+              8
+            ],
+            "scarce/prismatic": [
+              0,
+              0
+            ],
+            "unmasked/cyanotype": [
+              7,
+              7
+            ],
+            "unmasked/prismatic": [
+              0,
+              0
+            ],
+            "weak/cyanotype": [
+              7,
+              7
+            ],
+            "weak/prismatic": [
+              0,
+              0
+            ]
+          },
+          "by_effect": {
+            "cyanotype": [
+              36,
+              35
+            ],
+            "prismatic": [
+              0,
+              0
+            ]
+          },
+          "difference_pp": -1.25,
+          "gain": false,
+          "interval_pp": [
+            -3.75,
+            0.0
+          ],
+          "losses": 1,
+          "minimum_after": 0,
+          "preserved": false,
+          "ties": 79,
+          "wins": 0,
+          "worst_cell_pp": -12.5
+        },
+        "joint": {
+          "after": 32,
+          "before": 34,
+          "by_cell": {
+            "null/cyanotype": [
+              7,
+              6
+            ],
+            "null/prismatic": [
+              0,
+              0
+            ],
+            "reversal/cyanotype": [
+              6,
+              5
+            ],
+            "reversal/prismatic": [
+              0,
+              0
+            ],
+            "scarce/cyanotype": [
+              7,
+              7
+            ],
+            "scarce/prismatic": [
+              0,
+              0
+            ],
+            "unmasked/cyanotype": [
+              7,
+              7
+            ],
+            "unmasked/prismatic": [
+              0,
+              0
+            ],
+            "weak/cyanotype": [
+              7,
+              7
+            ],
+            "weak/prismatic": [
+              0,
+              0
+            ]
+          },
+          "by_effect": {
+            "cyanotype": [
+              34,
+              32
+            ],
+            "prismatic": [
+              0,
+              0
+            ]
+          },
+          "difference_pp": -2.5,
+          "gain": false,
+          "interval_pp": [
+            -6.25,
+            0.0
+          ],
+          "losses": 2,
+          "minimum_after": 0,
+          "preserved": false,
+          "ties": 78,
+          "wins": 0,
+          "worst_cell_pp": -12.5
+        },
+        "strict": {
+          "after": 12,
+          "before": 16,
+          "by_cell": {
+            "null/cyanotype": [
+              4,
+              3
+            ],
+            "null/prismatic": [
+              0,
+              0
+            ],
+            "reversal/cyanotype": [
+              4,
+              1
+            ],
+            "reversal/prismatic": [
+              0,
+              0
+            ],
+            "scarce/cyanotype": [
+              5,
+              5
+            ],
+            "scarce/prismatic": [
+              0,
+              0
+            ],
+            "unmasked/cyanotype": [
+              2,
+              2
+            ],
+            "unmasked/prismatic": [
+              0,
+              0
+            ],
+            "weak/cyanotype": [
+              1,
+              1
+            ],
+            "weak/prismatic": [
+              0,
+              0
+            ]
+          },
+          "by_effect": {
+            "cyanotype": [
+              16,
+              12
+            ],
+            "prismatic": [
+              0,
+              0
+            ]
+          },
+          "difference_pp": -5.0,
+          "gain": false,
+          "interval_pp": [
+            -11.25,
+            1.25
+          ],
+          "losses": 6,
+          "minimum_after": 0,
+          "preserved": false,
+          "ties": 72,
+          "wins": 2,
+          "worst_cell_pp": -37.5
+        }
+      },
+      "wrong": 0
+    },
+    "stopped": {
+      "limited": 0,
+      "preserved": false,
+      "scores": {
+        "drawings": {
+          "after": 145,
+          "before": 151,
+          "by_cell": {
+            "null/cyanotype": [
+              29,
+              28
+            ],
+            "null/prismatic": [
+              0,
+              0
+            ],
+            "reversal/cyanotype": [
+              31,
+              30
+            ],
+            "reversal/prismatic": [
+              0,
+              0
+            ],
+            "scarce/cyanotype": [
+              29,
+              28
+            ],
+            "scarce/prismatic": [
+              0,
+              0
+            ],
+            "unmasked/cyanotype": [
+              31,
+              28
+            ],
+            "unmasked/prismatic": [
+              0,
+              0
+            ],
+            "weak/cyanotype": [
+              31,
+              31
+            ],
+            "weak/prismatic": [
+              0,
+              0
+            ]
+          },
+          "by_effect": {
+            "cyanotype": [
+              151,
+              145
+            ],
+            "prismatic": [
+              0,
+              0
+            ]
+          },
+          "difference_pp": -1.875,
+          "gain": false,
+          "interval_pp": [
+            -3.438,
+            -0.625
+          ],
+          "losses": 6,
+          "minimum_after": 0,
+          "preserved": false,
+          "ties": 314,
+          "wins": 0,
+          "worst_cell_pp": -9.375
+        },
+        "heldout": {
+          "after": 155,
+          "before": 157,
+          "by_cell": {
+            "null/cyanotype": [
+              31,
+              30
+            ],
+            "null/prismatic": [
+              0,
+              0
+            ],
+            "reversal/cyanotype": [
+              31,
+              31
+            ],
+            "reversal/prismatic": [
+              0,
+              0
+            ],
+            "scarce/cyanotype": [
+              32,
+              32
+            ],
+            "scarce/prismatic": [
+              0,
+              0
+            ],
+            "unmasked/cyanotype": [
+              32,
+              31
+            ],
+            "unmasked/prismatic": [
+              0,
+              0
+            ],
+            "weak/cyanotype": [
+              31,
+              31
+            ],
+            "weak/prismatic": [
+              0,
+              0
+            ]
+          },
+          "by_effect": {
+            "cyanotype": [
+              157,
+              155
+            ],
+            "prismatic": [
+              0,
+              0
+            ]
+          },
+          "difference_pp": -0.625,
+          "gain": false,
+          "interval_pp": [
+            -1.562,
+            0.0
+          ],
+          "losses": 2,
+          "minimum_after": 0,
+          "preserved": true,
+          "ties": 318,
+          "wins": 0,
+          "worst_cell_pp": -3.125
+        },
+        "joint": {
+          "after": 144,
+          "before": 150,
+          "by_cell": {
+            "null/cyanotype": [
+              29,
+              28
+            ],
+            "null/prismatic": [
+              0,
+              0
+            ],
+            "reversal/cyanotype": [
+              30,
+              29
+            ],
+            "reversal/prismatic": [
+              0,
+              0
+            ],
+            "scarce/cyanotype": [
+              29,
+              28
+            ],
+            "scarce/prismatic": [
+              0,
+              0
+            ],
+            "unmasked/cyanotype": [
+              31,
+              28
+            ],
+            "unmasked/prismatic": [
+              0,
+              0
+            ],
+            "weak/cyanotype": [
+              31,
+              31
+            ],
+            "weak/prismatic": [
+              0,
+              0
+            ]
+          },
+          "by_effect": {
+            "cyanotype": [
+              150,
+              144
+            ],
+            "prismatic": [
+              0,
+              0
+            ]
+          },
+          "difference_pp": -1.875,
+          "gain": false,
+          "interval_pp": [
+            -3.438,
+            -0.625
+          ],
+          "losses": 6,
+          "minimum_after": 0,
+          "preserved": false,
+          "ties": 314,
+          "wins": 0,
+          "worst_cell_pp": -9.375
+        },
+        "strict": {
+          "after": 35,
+          "before": 58,
+          "by_cell": {
+            "null/cyanotype": [
+              9,
+              6
+            ],
+            "null/prismatic": [
+              0,
+              0
+            ],
+            "reversal/cyanotype": [
+              15,
+              8
+            ],
+            "reversal/prismatic": [
+              0,
+              0
+            ],
+            "scarce/cyanotype": [
+              15,
+              9
+            ],
+            "scarce/prismatic": [
+              0,
+              0
+            ],
+            "unmasked/cyanotype": [
+              9,
+              5
+            ],
+            "unmasked/prismatic": [
+              0,
+              0
+            ],
+            "weak/cyanotype": [
+              10,
+              7
+            ],
+            "weak/prismatic": [
+              0,
+              0
+            ]
+          },
+          "by_effect": {
+            "cyanotype": [
+              58,
+              35
+            ],
+            "prismatic": [
+              0,
+              0
+            ]
+          },
+          "difference_pp": -7.187,
+          "gain": false,
+          "interval_pp": [
+            -10.0,
+            -4.687
+          ],
+          "losses": 24,
+          "minimum_after": 0,
+          "preserved": false,
+          "ties": 295,
+          "wins": 1,
+          "worst_cell_pp": -21.875
+        }
+      },
+      "wrong": 0
+    }
+  }
+}
