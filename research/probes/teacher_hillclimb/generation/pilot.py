@@ -21,6 +21,10 @@ ARMS = ("ten_all", "stopped_all", "random", "stopped")
 CALIBRATION = "pilot-0.csv"
 FILE = "pilot-forecast.csv"
 COLUMNS = [*stock.HEAD, "passes", "by_pilot"]
+FROZEN = {
+    CALIBRATION: "0bb70f9f7519917a9f5f9e4bda55d8eb42b96bb47df000d0ff08ee95ddeaf842",
+    FILE: "4fc9f80ba3ace0c2c7c1eef188f87197cacd61556c5723ab7c9375a10c24b40a",
+}
 
 
 def selected(arm, seed):
@@ -169,6 +173,13 @@ def compare(actual, guesses):
 
 
 def verify_pilot(source):
+    # A count of successes cannot check which pilot generated each bit.
+    # Keep pilot identity aligned across requests and competing policies.
+    for name, digest in FROZEN.items():
+        require(
+            archive.digest((source / name).read_bytes()) == digest,
+            f"changed pilot data in {name}",
+        )
     expected = [
         r
         for r in stock.read_exports(source, False, texture_game.TAG)

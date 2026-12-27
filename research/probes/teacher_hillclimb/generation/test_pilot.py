@@ -16,6 +16,26 @@ def panel():
     return jobs, sims
 
 
+def test_reordering_only_one_forecast_retains_its_total_but_breaks_pairing(tmp_path):
+    for name, frozen in pilot.FROZEN.items():
+        data = (simulate.DATA / name).read_bytes()
+        assert pilot.archive.digest(data) == frozen
+        (tmp_path / name).write_bytes(data)
+    path = tmp_path / pilot.FILE
+    lines = path.read_text().splitlines()
+    for i, line in enumerate(lines[1:], start=1):
+        header, bits = line.rsplit(",", 1)
+        if set(bits) == {"0", "1"}:
+            lines[i] = header + "," + bits[1:] + bits[:1]
+            assert lines[i] != line
+            break
+    else:
+        pytest.fail("expected at least one mixed verdict")
+    path.write_text("\n".join(lines) + "\n")
+    with pytest.raises(ValueError, match="changed pilot data in pilot-forecast"):
+        pilot.evaluate(tmp_path)
+
+
 def test_exact_paired_forecast_has_no_sampling_error():
     truth, sims = panel()
     truth[0, :, ::4] = 1
