@@ -41,6 +41,22 @@ def test_menu_and_review_votes_are_paired():
     assert readout.identifier("first", "sepia", "after", item) == "first-sepia-before"
 
 
+def test_reordering_kept_teachers_can_affect_calibration():
+    menu = readout.load_menu(simulate.DATA)["menus"]
+    totals = {key: readout.teacher_summary(item, set()) for key, item in menu.items()}
+    assert [
+        sum(x[k] for x in totals.values())
+        for k in ("retained", "moved", "partition_changes")
+    ] == [80, 20, 11]
+    assert {
+        k: x["partition_changes"] for k, x in totals.items() if x["partition_changes"]
+    } == {
+        "first/silver/visual_agreement": 3,
+        "second/silver/visual_agreement": 3,
+        "second/cyan/visual_agreement": 5,
+    }
+
+
 def test_choose_on_success_then_gain_then_smaller_strength():
     panels = [
         {"success": result, "gain": gain, "strength": s}

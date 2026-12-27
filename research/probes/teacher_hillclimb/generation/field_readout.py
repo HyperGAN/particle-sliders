@@ -243,10 +243,18 @@ def read_table(source):
 
 
 def teacher_summary(items, good):
-    before, after = (set(map(tuple, items[arm])) for arm in ARMS)
+    first, second = (list(map(tuple, items[arm])) for arm in ARMS)
+    before, after = set(first), set(second)
+    shared = before & after
+    # Core export_v2 holds out every fourth unique group from the end.
+    # The two rows for a teacher share a group, in menu order.
+    switched = set(first[::-4]) ^ set(second[::-4])
     return {
         "checks": len(items["checked"]),
         "replaced": len(after - before),
+        "retained": len(shared),
+        "moved": sum(first.index(x) != second.index(x) for x in shared),
+        "partition_changes": len(shared & switched),
         "before": len(before & good),
         "after": len(after & good),
         "gained": len((after - before) & good),
