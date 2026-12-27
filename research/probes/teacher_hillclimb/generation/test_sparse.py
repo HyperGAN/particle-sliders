@@ -115,3 +115,29 @@ def test_shards_and_prediction_headers():
     for job, row, _ in islice(trial.jobs(simulate.DATA, 0), len(trial.ARMS)):
         assert len(row) == len(trial.COLUMNS)
         assert not row[-1] or (row[-1] == "eight" and job[1][3] == "ungraded")
+
+
+def test_spill_and_dose_vetoes_count_blank_scenes_as_misses():
+    from . import sparse_readout as readout
+
+    e = "prismatic"
+    w = readout.pixels.filters(e)[0]
+    g = np.repeat(np.eye(13)[None], 64, axis=0)
+    g[::8] = 0
+    with np.errstate(divide="raise", invalid="raise"):
+        assert readout.failure([g], e, w) == ("pass", 1)
+        assert readout.failure([g], e, w * 0.65) == ("dose", 0)
+        shifted = w.copy()
+        shifted[1, 2] = 0.4
+        assert readout.failure([g], e, shifted) == ("spill", 0)
+        g[::4] = 0
+        assert readout.failure([g], e, w) == ("both", 0)
+
+
+def test_pruning_is_sensitive_to_the_feature_basis_even_for_exact_maps():
+    from . import sparse_readout as readout
+
+    q, _ = np.linalg.qr(np.random.default_rng(42).normal(size=(13, 13)))
+    w = readout.pixels.filters("prismatic")[0]
+    assert np.array_equal(sparse.prune(np.eye(13), w), w)
+    assert not np.allclose(readout.rotate(np.eye(13), w, q), w)

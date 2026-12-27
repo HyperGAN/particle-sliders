@@ -41,6 +41,7 @@ def batch_readings(gram, w, goal, factors):
     # Match the original accumulation order at classification boundaries.
     levels = np.array(factors)
     require(np.isfinite(levels).all() and (levels > 0).all(), "nonpositive dose")
+
     def borderline(values, limits):
         cuts = np.sort((np.array(limits)[:, None] / levels).ravel())
         left = np.searchsorted(cuts, values - 1e-9)

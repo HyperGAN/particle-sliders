@@ -51,7 +51,7 @@ def summarize(data, ledger, *, arms=game.ARMS[game.TAG], pairs=PAIRS):
     return {"counts": counts, "clean": clean, "tests": tests}
 
 
-def forecasts(data, ledger):
+def forecasts(data, ledger, *, pairs=PAIRS):
     result = {}
     for name, divisor in (("direct", 1), ("pilot", 2)):
         total = {}
@@ -60,7 +60,7 @@ def forecasts(data, ledger):
             require(set(values) <= set(range(divisor + 1)), "invalid predictions")
             total[a] = np.asarray(values).reshape(data[a].shape[:2]) / divisor
         tests = {}
-        for a, b in PAIRS:
+        for a, b in pairs:
             truth = data[a][..., 2] - data[b][..., 2]
             tests[a + "/" + b] = minimum.accuracy(
                 stock.CELLS, truth, (total[a] - total[b])[..., None], calibrated=False
