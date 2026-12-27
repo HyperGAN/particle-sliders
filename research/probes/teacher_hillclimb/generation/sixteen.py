@@ -24,7 +24,7 @@ from . import (
 
 TAG = "sixteen"
 PLAN = TAG + "-plan.csv"
-FROZEN = ""
+FROZEN = "b93af210770294e73e891fef6140ef5f69b84a02b7e3645ba9c333e78cf316e6"
 RULES = {
     "shrunk": (few_pairs.SHRUNK, None),
     "pruned": (few_pairs.UPPER, sparse.prune),
