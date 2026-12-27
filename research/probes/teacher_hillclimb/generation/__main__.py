@@ -568,6 +568,7 @@ def reduction():
     from pathlib import Path
 
     from .. import archive
+    from . import scale_check
     from . import strength_trial as trial
 
     with tempfile.TemporaryDirectory() as folder:
@@ -578,6 +579,11 @@ def reduction():
         )
         trial.plan(out, DATA)
         trial.evaluate(out, DATA)
+        scale_check.inputs(out, DATA)
+        scale_check.evaluate(out, DATA)
+        for f in (scale_check.FILE, "scaling.csv", "scaling.json"):
+            require((out / f).read_bytes() == (DATA / f).read_bytes(), f"changed {f}")
+        shortcuts = archive.read(out / "scaling.json")
         for suffix in ("-plan.csv", "-weights.csv", "-estimates.csv", ".csv", ".json"):
             f = trial.TAG + suffix
             require((out / f).read_bytes() == (DATA / f).read_bytes(), f"changed {f}")
@@ -594,6 +600,10 @@ def reduction():
         print(f"{k:15} {y['difference_pp']:+.2f} points {y['interval_pp']}")
     print("Common reduction?", result["common_reduction"])
     print("Cheaper plan preserved quality?", result["saving"])
+    for key, row in shortcuts.items():
+        print(
+            f"Scaling {key} gave {row['all_four']}/320 matching decisions. Usable? {row['usable']}"
+        )
     for name, model in result["forecasts"].items():
         q = model["errors"]["full95/full"]
         print(
