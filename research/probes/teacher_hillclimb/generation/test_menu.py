@@ -24,6 +24,7 @@ def test_splits_and_tokens():
         *range(700, 956),
         *range(1000, 1032),
         *range(1100, 1612),
+        *range(1700, 2852),
     ]
     all_scenes = [i for rows in render.FOLDS.values() for i in rows]
     assert len(set(map(render.seed, all_scenes))) == len(all_scenes)
