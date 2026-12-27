@@ -15,7 +15,7 @@ TEST = "test"
 FILE = {DEV: "pen-dev", TEST: "pen-test"}
 FROZEN = {
     DEV: "70362b4f139c9815519df1693aaa1540de460f634aea644091ee78b8849c0629",
-    TEST: "",
+    TEST: "2adc0189fe0c2ee6b739171c15a46e09d55674f6406d182dcc399cb9e0901820",
 }
 WEIGHTS = "pen-weights.json"
 WEIGHT_HASH = ""
