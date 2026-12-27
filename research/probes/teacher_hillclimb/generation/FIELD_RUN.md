@@ -99,6 +99,28 @@ shares one fit. Different hardware or dependency versions can change
 floating-point results and exact hashes. Investigate any mismatch before
 comparing the results.
 
+All 11 exports kept the trained weights. After a full rerun, compare
+the 19 tensors per fit with the last training checkpoint. Use only
+the checkpoints you created in the previous step.
+
+```sh
+"$py" - "$work/fits" <<'PY'
+from pathlib import Path
+import sys
+from safetensors.torch import load_file
+import torch
+
+folders = sorted(Path(sys.argv[1]).glob("*/fit"))
+assert len(folders) == 11
+for folder in folders:
+    trained = torch.load(folder / "FULL448.pt", map_location="cpu", weights_only=True)["adapter"]
+    exported = load_file(folder / "RAW448.safetensors")
+    assert set(exported) == set(trained) and exported
+    assert all(t.dtype == trained[k].dtype and torch.equal(t, trained[k]) for k, t in exported.items())
+    print(folder.parent.name, len(exported), "unchanged tensors")
+PY
+```
+
 ## Recheck pixels and collect a new panel
 
 A complete run has 11 fits, 176 development images and 352 test outputs.
