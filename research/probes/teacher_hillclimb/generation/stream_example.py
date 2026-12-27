@@ -12,8 +12,8 @@ from . import breadth, menu, quantized, simulate, stock, votes
 from . import stream_game as sg
 
 
-def example(source, seed=None):
-    """Default to the first outline draw that switches from a miss to a pass."""
+def example(source, seed=None, effect="prismatic"):
+    """Show the first drawing-bank win for the effect or its first request if none."""
     methods = ("stopped_all", "stopped")
     records = votes.records(source / (sg.TAG + ".csv"), stock.columns(True))
     results = {
@@ -22,7 +22,8 @@ def example(source, seed=None):
         if r[0] == "stock" and r[4] in methods
     }
     if seed is None:
-        proposals = [i for _, effect, i in sg.tasks() if effect == "prismatic"]
+        proposals = [i for _, name, i in sg.tasks() if name == effect]
+        require(bool(proposals), "unknown effect")
         seed = next(
             (i for i in proposals if [results[i, k] for k in methods] == [0, 1]),
             proposals[0],
@@ -166,3 +167,7 @@ if __name__ == "__main__":
     sample = example(args.source, args.seed)
     illustration(sample).save(args.out / "direction.png")
     print(f"Request {sample[0].seed}, drawing {sample[-1] + 1}")
+    if args.seed is None:
+        sample = example(args.source, effect="cyanotype")
+        illustration(sample).save(args.out / "direction-cyanotype.png")
+        print(f"Request {sample[0].seed}, drawing {sample[-1] + 1}")
