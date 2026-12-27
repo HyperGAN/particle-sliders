@@ -205,7 +205,7 @@ def sampling(panels=("prices", "strength")):
 def stream_prices():
     """Refit and check the prices, all 64+64 tests and paired predictions."""
     from .. import archive
-    from . import stream_readout
+    from . import pilot, stream_readout
 
     print("Checking the stopped collections and 0.20.1 game filters...", flush=True)
     data = stream_readout.calculate(DATA, DATA)
@@ -239,6 +239,17 @@ def stream_prices():
                 f"{key:16} {method:10} {d['difference_pp']:+6.2f} [{lo:+.2f}, {hi:+.2f}] "
                 f"{'inside' if r['within_five_points'] else 'outside'} +/-5 points"
             )
+    print("Game minus 40-fit pilot, resampling both pilot and requests", flush=True)
+    small = pilot.evaluate(DATA)
+    require(small == archive.read(DATA / "pilot.json"), "different pilot result")
+    for key, check in small["comparisons"].items():
+        lo, hi = check["interval_pp"]
+        print(
+            f"{key:16} {check['conditional']['difference_pp']:+6.2f} "
+            f"[{lo:+.2f}, {hi:+.2f}]   "
+            f"{check['right_on_changes']}/{check['changed']} changes called"
+        )
+    print("All three changes inside +/-5 points with both intervals?", small["passes"])
 
 
 def location():
@@ -309,7 +320,7 @@ def prints():
     from tempfile import TemporaryDirectory
 
     from .. import archive
-    from . import distill_readout, positive_readout
+    from . import chroma_readout, distill_readout, positive_readout
 
     with TemporaryDirectory() as directory:
         out = Path(directory)
@@ -352,6 +363,20 @@ def prints():
                 decision["passes"],
                 decision["suffix_passes"],
             )
+        colors = chroma_readout.evaluate(out, DATA)
+        require(colors == archive.read(DATA / "chroma.json"), "different chart results")
+        print("Balanced charts, number of passes per 12 trials on new seeds")
+        for effect, style in colors["styles"].items():
+            for label, record in style["targets"].items():
+                scores = record["scores"]
+                learned = scores["balanced"]
+                print(
+                    f"{effect:6} {label:6} Supplied curve {learned['faithful']:2}   "
+                    f"Reference shade {scores['original']['visible']:2} original "
+                    f"{learned['visible']:2} balanced {scores['transfer']['visible']:2} silver"
+                )
+        for tag, ok in colors["decision"].items():
+            print(f"{tag.replace('_', ' ')}? {ok}")
     moonprint()
 
 
