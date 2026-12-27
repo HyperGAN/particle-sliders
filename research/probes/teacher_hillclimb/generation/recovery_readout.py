@@ -83,8 +83,7 @@ def passed_clean(a):
     return bool(a[:, :, 2].sum(1).min() >= a.shape[1] - 1 and not a[:, :, 3].any())
 
 
-def summarize(name, data, ledger):
-    arms, cells, n = r.ARMS[name], r.CELLS[name], r.N[name]
+def tally(arms, cells, n, data, ledger):
     counts = {}
     for arm in arms:
         a = data[arm]
@@ -104,6 +103,12 @@ def summarize(name, data, ledger):
                 for key, row in zip(cells, a, strict=True)
             },
         }
+    return counts
+
+
+def summarize(name, data, ledger):
+    arms, cells, n = r.ARMS[name], r.CELLS[name], r.N[name]
+    counts = tally(arms, cells, n, data, ledger)
     tests = {
         arm: contrast(data["paid"], data[arm], name)
         for arm in arms
@@ -139,6 +144,17 @@ def summarize(name, data, ledger):
     }
 
 
+def miss(actual, predicted):
+    z = paired(actual - predicted)
+    lo, hi = z["interval_pp"]
+    return {
+        "forecast_pp": float(100 * predicted.mean()),
+        "bias_game_minus_forecast_pp": z["difference_pp"],
+        "interval_pp": z["interval_pp"],
+        "within_five_points": lo > -5 and hi < 5,
+    }
+
+
 def forecast(name, answers, ledger, models=(("direct", 1), ("pilot", 2))):
     truth = {k: v[:, :, 2] for k, v in answers.items()}
     result = {}
@@ -156,15 +172,7 @@ def forecast(name, answers, ledger, models=(("direct", 1), ("pilot", 2))):
             if other in ("paid", "clean", "fixed_clean"):
                 continue
             change = prediction["paid"] - prediction[other]
-            discrepancy = truth["paid"] - truth[other] - change
-            z = paired(discrepancy)
-            lo, hi = z["interval_pp"]
-            errors[other] = {
-                "forecast_pp": float(100 * change.mean()),
-                "bias_game_minus_forecast_pp": z["difference_pp"],
-                "interval_pp": z["interval_pp"],
-                "within_five_points": lo > -5 and hi < 5,
-            }
+            errors[other] = miss(truth["paid"] - truth[other], change)
         result[tag] = {
             "probability_mse": float(
                 np.mean(
@@ -177,28 +185,38 @@ def forecast(name, answers, ledger, models=(("direct", 1), ("pilot", 2))):
     return result
 
 
-def evaluate(out, source, parts=None):
-    from . import recovery_game as game
-
+def replay(out, source, parts, tag, arms, trials):
+    """Require the exact scheduled order and reconstruct the same two-bank test."""
     panel = archive.read(source / FILE)
     photos = geometry.bank(
         panel, FOLD, archive.read(source / "subjects-test.json")["source"]
     )
-    saved = stock.read_exports(parts or source, parts is not None, r.TAG)
-    ledger = {k: {a: [] for a in r.ARMS[k]} for k in r.PANELS}
-    full = {k: {a: [] for a in r.ARMS[k]} for k in r.PANELS}
-    with (out / "recovery.csv").open("w", newline="") as f:
+    saved = stock.read_exports(parts or source, parts is not None, tag)
+    ledger = {k: {a: [] for a in choices} for k, choices in arms.items()}
+    full = {k: {a: [] for a in choices} for k, choices in arms.items()}
+    with (out / f"{tag}.csv").open("w", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow([*stock.HEAD, *METRICS])
-        for (job, row, g), stored in zip(game.checked(source), saved, strict=True):
+        for (job, row, g), stored in zip(trials, saved, strict=True):
             ((task, head, weights),) = stock.fitted([stored], [job])
             arm, e = head[3], head[1]
             key = row["panel"]
-            require(task.seed == head[2] and arm in r.ARMS[key], "incorrect export")
+            require(task.seed == head[2] and arm in arms[key], "incorrect export")
             result = r.score((g, photos), e, weights["stock"])
             writer.writerow([*head, *result])
             ledger[key][arm].append(row)
             full[key][arm].append(result)
+    with (out / f"{tag}-weights.csv").open("w", newline="") as f:
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(stock.WEIGHTS)
+        writer.writerows(saved)
+    return full, ledger
+
+
+def evaluate(out, source, parts=None):
+    from . import recovery_game as game
+
+    full, ledger = replay(out, source, parts, r.TAG, r.ARMS, game.checked(source))
     result = {}
     for k in r.PANELS:
         data = {
@@ -210,10 +228,6 @@ def evaluate(out, source, parts=None):
             "forecasts": forecast(k, data, ledger[k]),
         }
     study.dump(out / "recovery.json", result)
-    with (out / "recovery-weights.csv").open("w", newline="") as f:
-        writer = csv.writer(f, lineterminator="\n")
-        writer.writerow(stock.WEIGHTS)
-        writer.writerows(saved)
 
 
 if __name__ == "__main__":

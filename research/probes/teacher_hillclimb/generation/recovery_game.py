@@ -77,6 +77,28 @@ def predict(boards, e, w, errors):
     return [direct, simulated]
 
 
+def lesson(methods, tag, c, e, seed, arm, entry, boards):
+    """Plan one game from an estimate. Both predictors see only the earlier banks."""
+    w = entry.weight
+    n = COUNT if w is not None else len(entry.selected)
+    old = arm.startswith("fixed_")
+    info = entry.record()
+    ids = ()
+    scale = 1.0
+    gram = np.empty((0, 13, 13))
+    coef = None
+    if w is not None:
+        ids, scale = methods.schedule(w, old)
+        gram = methods.gram(ids) * scale**2
+        coef = np.broadcast_to(w, (COUNT, *w.shape))
+    key = archive.digest(repr((tag, seed, info, ids, scale)).encode())
+    head = [c, e, seed, arm, n, key]
+    task = Lesson(seed, gram, ids, scale)
+    prediction = predict(boards, e, w, methods.errors(e, old))
+    meta = [*head, tag, *info, region_game.encode(ids), scale, *prediction]
+    return (task, head, np.arange(n), coef), list(map(str, meta)), boards[0]
+
+
 def jobs(source, shard=None):
     # The fresh photos are deliberately unavailable to these predictions.
     photos = mode_game.first(source)
@@ -84,25 +106,7 @@ def jobs(source, shard=None):
     for tag, c, e, seed in r.tasks(shard):
         g, options = r.collect(source, tag, c, e, seed)
         for arm in r.ARMS[tag]:
-            entry = options[arm]
-            w = entry.weight
-            n = COUNT if w is not None else len(entry.selected)
-            old = arm.startswith("fixed_")
-            info = entry.record()
-            ids = ()
-            scale = 1.0
-            gram = np.empty((0, 13, 13))
-            coef = None
-            if w is not None:
-                ids, scale = methods.schedule(w, old)
-                gram = methods.gram(ids) * scale**2
-                coef = np.broadcast_to(w, (COUNT, *w.shape))
-            key = archive.digest(repr((tag, seed, info, ids, scale)).encode())
-            head = [c, e, seed, arm, n, key]
-            task = Lesson(seed, gram, ids, scale)
-            prediction = predict((g, photos), e, w, methods.errors(e, old))
-            meta = [*head, tag, *info, region_game.encode(ids), scale, *prediction]
-            yield (task, head, np.arange(n), coef), list(map(str, meta)), g
+            yield lesson(methods, tag, c, e, seed, arm, options[arm], (g, photos))
 
 
 def plan(out, source):
@@ -126,32 +130,39 @@ def plan(out, source):
             writer.writerow(meta)
 
 
-def checked(source, shard=None):
-    require(
-        archive.digest((source / PLAN).read_bytes()) == FROZEN,
-        "different recovery plan",
-    )
-    rows = list(votes.records(source / PLAN, COLUMNS))
-    require(len(rows) == r.SHARD_SIZE * stock.SHARDS, "partial plan")
+def compare_plan(path, digest, columns, shard_size, shard, trials):
+    require(archive.digest(path.read_bytes()) == digest, "different recovery plan")
+    rows = list(votes.records(path, columns))
+    require(len(rows) == shard_size * stock.SHARDS, "partial plan")
     if shard is not None:
-        rows = rows[shard * r.SHARD_SIZE : (shard + 1) * r.SHARD_SIZE]
-    for (job, meta, drawings), row in zip(jobs(source, shard), rows, strict=True):
+        rows = rows[shard * shard_size : (shard + 1) * shard_size]
+    for (job, meta, drawings), row in zip(trials, rows, strict=True):
         require(row == meta, "different training inputs or prediction")
-        yield job, dict(zip(COLUMNS, row, strict=True)), drawings
+        yield job, dict(zip(columns, row, strict=True)), drawings
 
 
-def fit(out, source, shard):
+def checked(source, shard=None):
+    return compare_plan(
+        source / PLAN, FROZEN, COLUMNS, r.SHARD_SIZE, shard, jobs(source, shard)
+    )
+
+
+def train(out, shard, tag, trials):
     from .. import field
 
     require(all(version(k) == v for k, v in release.STACK.items()), "wrong release")
     stock.fit_trials(
         out,
         shard,
-        r.TAG,
-        (job for job, _, _ in checked(source, shard)),
+        tag,
+        (job for job, _, _ in trials),
         fit=partial(field.fit, release=release.VERSION),
         prepare=demonstration,
     )
+
+
+def fit(out, source, shard):
+    train(out, shard, r.TAG, checked(source, shard))
 
 
 if __name__ == "__main__":
