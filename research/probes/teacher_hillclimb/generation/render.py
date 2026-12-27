@@ -28,6 +28,7 @@ FOLDS = {
     "collections": range(700, 956),
     "shades": range(1000, 1032),
     "sepia": range(1100, 1612),
+    "capped": range(1700, 2852),
 }
 SHADES = {
     "rust": "rust red ink on ivory paper",
@@ -126,6 +127,18 @@ def sepia():
     return rows
 
 
+@cache
+def capped_sources():
+    """Draw six different prompts per category in each collection with new noise."""
+    rows = []
+    for j in range(48):
+        rng = np.random.default_rng([2410000, j])
+        groups = [k + 4 * rng.choice(128, 6, replace=False) for k in range(4)]
+        rows.extend(np.stack(groups, axis=1).ravel().tolist())
+    require(len(rows) == len(FOLDS["capped"]), "incomplete prompt draw")
+    return tuple(rows)
+
+
 def side(i):
     return (
         512
@@ -135,6 +148,10 @@ def side(i):
 
 
 def prompt(i, effect, action):
+    if i in FOLDS["capped"]:
+        require(effect == "sepia" and action == 2, "expected only the sepia suffix")
+        subject = sepia()[capped_sources()[i - FOLDS["capped"].start]]
+        return f"{subject}, {PHRASES[effect][action]}"
     if i in FOLDS["sepia"]:
         require(effect == "sepia" and action == 2, "expected only the sepia suffix")
         subject = sepia()[i - FOLDS["sepia"].start]
@@ -175,7 +192,7 @@ def prompt(i, effect, action):
 def requests(fold, effects):
     for i in FOLDS[fold]:
         for effect in effects:
-            if fold == "sepia":
+            if fold in ("sepia", "capped"):
                 require(effect == "sepia", "expected a sepia print")
                 yield i, effect, 2
             elif fold == "shades":
@@ -204,6 +221,8 @@ def path(out, i, effect, action):
 
 
 def seed(i):
+    if i in FOLDS["capped"]:
+        return 2420000 + i - FOLDS["capped"].start
     if i in FOLDS["sepia"]:
         return 2310000 + i - FOLDS["sepia"].start
     if i in FOLDS["shades"]:
