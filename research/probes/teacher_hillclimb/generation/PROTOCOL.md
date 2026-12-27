@@ -6184,3 +6184,29 @@ check has access to those test images. Record separate
 costs for rendering, cheap search, predictions, fitting
 and evaluation. Do not count reusing a successful earlier
 print as a new trial.
+
+## Resolve the update count for the named shades
+
+The [original plan](#four-ways-to-obtain-a-filter)
+says both **128 updates** and to keep the earlier chart
+game. Those differ. The [earlier game](results/collections-plan.json),
+[plan for the purchased examples](results/shade-plan.json)
+and [plan for the exact controls](results/shade-controls.json)
+all use **192**. We ran 192. We had seen the numerical
+results and the name assignments at 192 when we noticed
+the discrepancy. The shortage of clear cool reference
+examples already rules out a numerical win for either
+budget.
+
+Keep the original results. Also run the stated **128**
+for all 24 purchased and eight exact trials. Keep the
+same inputs, learning rate, first seeds, training release,
+charts, test sets, missing data and checks. Set 128 as
+the actual training horizon. Keep the preset fixed as
+specified. Record paired reader preferences at 128 using
+the same 12 photos, alternatives and rating rule, with
+fresh randomization. These are separate blinded readings,
+so a difference could reflect the readers as well as the
+weights. The later name matching and swatch tests are
+separate diagnostics on the original 192-step fits. Do
+not select the better-looking result across budgets.

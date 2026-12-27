@@ -87,13 +87,18 @@ def forecasts(outcomes, predicted):
 
 
 def score(source):
+    return summarize(source, measurement.exports(source), "shade")
+
+
+def summarize(source, data, name):
     predicted = measurement.fast(source)
     require(
         predicted == archive.read(source / measurement.FORECAST), "different forecast"
     )
-    weights, goals, selected = measurement.exports(source)
+    weights, goals, selected = data
     panels = {
-        f: measurement.replay(source, f, goals, selected) for f in measurement.FOLDS
+        f: measurement.replay(source, f, goals, selected, name)
+        for f in measurement.FOLDS
     }
     prints = standards.standards(source)
 

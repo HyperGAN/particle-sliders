@@ -60,6 +60,10 @@ def ordered(weights, goals, e):
 
 def exports(source):
     weights = {**trial.paid(source), **trial.fitted(source, trial.CONTROL)}
+    return from_weights(weights)
+
+
+def from_weights(weights):
     goals = {e: weights[e, "exact", "direct"] for e in trial.NAMES}
     selected = {}
     for e in trial.NAMES:
