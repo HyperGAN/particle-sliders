@@ -5244,3 +5244,63 @@ from the historical rates alone and from the uncorrected
 cheap test on the primary change. Neither a corrected rate
 nor a five-point interval establishes equivalence for the
 two-point price decision.
+
+## Does selection help when every method teaches on adaptive images?
+
+The [original comparison](#do-the-improvements-still-add-up-on-the-same-1000-requests)
+bundles changes to collection, demonstration and the estimate.
+There is a particular problem with that comparison. When
+we replayed old 0.20.1 controls on the first bank of photo
+shapes, even perfect examples on the original drawings
+worked on only 151 of 200 outline requests and 75 of 200
+cyanotypes. Neither a new score nor a larger collection can
+be expected to overcome a poor choice of training images.
+We saw historical errors and the locked new purchases and
+forecasts. None of the new 1,000 game results was available.
+
+For each of the three original 96-render selections, take
+the exact 16 pairs that the [combined plan](results/combined-plan.csv)
+would have given the game. Keep every shortfall. Convert
+the 16 to a single filter using precisely the ridge solver
+that supplied their fast scores. Do not correct the strength
+or reuse the desired change. Demonstrate the estimated filter
+on the same adaptive fields and in the same units as the
+finalists. Use the same 0.20.1 game, initialization and 128
+updates as before. There are 3,000 new attempts. Keep the
+adaptive exact control, the full 96-render estimate, and
+the 12 and 16-pair estimates from the same 1,000 requests.
+Include a check that reconstructs the 16 training pairs
+from RGB pixels instead of products.
+
+**The primary question is whether Agreement beats Original
+under the common teaching method.** This tests the ranking
+and acquisition changes with the estimator held fixed.
+Report Wider versus Original and Agreement versus Wider,
+Full versus Original and Agreement, and 12 versus Original.
+Measure wins, losses, paired 95% intervals and worst cell
+on both banks separately and together. Use the same
+99/100 clean requirement, zero wrong controls, five-point
+gain and condition limits, no increase in wrong effects and
+the same 20% price requirement as the original comparison.
+Use only the exact adaptive control for these comparisons.
+Show the number of wins on jointly complete requests and
+the contribution of changes in coverage. Count all attempts
+in the main comparisons. Report the direct application of
+the very same filters separately.
+
+**Can the toy predict this version of the game?** Keep the
+existing fast forecasts. Use the first-bank ridge and direct
+joint decisions recorded before the 1,000 requests were
+trained. The game endpoint remains the third-bank joint
+result. Require the paired 95% error interval strictly within
+±5 points, first on the primary change and separately for the
+other five. Also report whether the old two-error approximation
+does better, with exactly the published calibration cases.
+For individual accuracy give the agreement on request status
+and correct direction among the actual changes. Do not credit
+an individual predictor on any comparison with fewer than
+95% matches on either method or fewer than 80% of the changed
+requests called in the correct direction. This extra check
+shares all the requests with the original comparison. It
+adds a control on how we teach a given selection. It does
+not add independent replications.
