@@ -56,6 +56,20 @@ def test_invalid_measurements_still_fail(monkeypatch, tmp_path, answer):
         workflows(monkeypatch, answer).score('final boss', image_path(tmp_path), request_id='invalid')
 
 
+@pytest.mark.parametrize("measured", [None, {"answers": {"answer": {"type": "score", "score": True}}}])
+def test_graph_failure_validates_a_received_answer_but_preserves_transport_errors(monkeypatch, tmp_path, measured):
+    instance = workflows(monkeypatch, {})
+
+    def fail(*args, **kwargs):
+        instance.last_judgment = measured
+        raise RuntimeError("graph failed")
+
+    monkeypatch.setattr(instance.judge, "run", fail)
+    error, message = (RuntimeError, "graph failed") if measured is None else (ValueError, "no valid measured score")
+    with pytest.raises(error, match=message):
+        instance.score('fog', image_path(tmp_path), request_id='failed')
+
+
 def test_additional_decide_node_is_refused_before_execution():
     graph = score_graph()
     graph['nodes'].append(dict(graph['nodes'][-1], id='other', name='Other'))

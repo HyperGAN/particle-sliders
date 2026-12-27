@@ -129,22 +129,14 @@ class NanoodleWorkflows:
                 raise ProviderRejected('TypeSafe', self.last_rejection) from None
             if self.last_nanogpt_rejection is not None:
                 raise ProviderRejected('NanoGPT', self.last_nanogpt_rejection) from None
+            # Newer Nanoodle releases can reject a malformed decision inside
+            # the graph. Keep the same validation error for a measured reply.
+            self._validate_answer()
             raise
+        self._validate_answer()
         if result.errors:
             raise RuntimeError('score workflow contains failed nodes')
         decision = result.nodes[self.score_node].out['decision']
-        if self.last_judgment is not None:
-            answer = self.last_judgment.get('answers', {}).get('answer', {})
-            raw_score = answer.get('score')
-            if (answer.get('type') != 'score' or type(raw_score) not in (int, float)
-                    or not math.isfinite(raw_score) or not 0 <= raw_score <= self.levels - 1):
-                raise ValueError('judge returned no valid measured score')
-            raw_probabilities = answer.get('probabilities')
-            if (not isinstance(raw_probabilities, dict)
-                    or set(raw_probabilities) != {str(i) for i in range(self.levels)}
-                    or any(type(p) not in (int, float) or not math.isfinite(p) or not 0 <= p <= 1
-                           for p in raw_probabilities.values())):
-                raise ValueError('judge returned no valid measured score distribution')
         # Nanoodle exposes score+1. Use the full decision, never rounded text.
         if decision.get('mode') != 'score' or decision.get('levels') != self.levels:
             raise ValueError('score response does not match the frozen rubric')
@@ -166,6 +158,22 @@ class NanoodleWorkflows:
             score_validation=dict(probability_quantum=quantum, probability_sum=sum(probabilities),
                 expected_score=expected_score, reported_score=decision['score'] - 1),
             cost_usd=result.cost_usd if result.cost_exact else None))
+
+    def _validate_answer(self):
+        if self.last_judgment is None:
+            return
+        answers = self.last_judgment.get('answers') if isinstance(self.last_judgment, dict) else None
+        answer = answers.get('answer') if isinstance(answers, dict) else None
+        raw_score = answer.get('score') if isinstance(answer, dict) else None
+        if (type(raw_score) not in (int, float) or answer.get('type') != 'score'
+                or not 0 <= raw_score <= self.levels - 1):
+            raise ValueError('judge returned no valid measured score')
+        raw_probabilities = answer.get('probabilities')
+        if (not isinstance(raw_probabilities, dict)
+                or set(raw_probabilities) != {str(i) for i in range(self.levels)}
+                or any(type(p) not in (int, float) or not 0 <= p <= 1
+                       for p in raw_probabilities.values())):
+            raise ValueError('judge returned no valid measured score distribution')
 
 
 def typesafe_payload(decision):
