@@ -102,13 +102,31 @@ def report(choices, outcomes, *, compare):
             "beyond_five": float(choices[:, j, 2].mean()),
         }
     if compare:
-        delta = (result[:, 1] - result[:, 0]).reshape(len(region.CELLS), game.N, 2)
-        for j, k in enumerate(("joint", "wrong")):
-            stats = paired(delta[:, :, j])
-            out[k + "_change"] = {
-                **stats,
-                "worst_cell_pp": float(100 * delta[:, :, j].mean(1).min()),
-            }
+        all_metrics = np.concatenate((result, choices[:, :, 1:]), axis=2)
+        changes = (all_metrics[:, 1] - all_metrics[:, 0]).reshape(
+            len(region.CELLS), game.N, 4
+        )
+        for k, delta in zip(
+            ("joint", "wrong", "reviews", "beyond_five"),
+            changes.transpose(2, 0, 1),
+            strict=True,
+        ):
+            # A larger value is better only for joint success. For costs
+            # and wrong-location passes the worst change is an increase.
+            worst = min if k == "joint" else max
+            stats = paired(delta)
+            if k == "reviews":
+                out[k + "_change"] = {
+                    "difference": float(delta.mean()),
+                    "interval": [v / 100 for v in stats["interval_pp"]],
+                    "worst_cell": float(worst(delta.mean(1))),
+                }
+            else:
+                out[k + "_change"] = {
+                    "difference_pp": stats["difference_pp"],
+                    "interval_pp": stats["interval_pp"],
+                    "worst_cell_pp": float(100 * worst(delta.mean(1))),
+                }
     return out
 
 

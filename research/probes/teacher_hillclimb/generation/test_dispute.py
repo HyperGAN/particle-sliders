@@ -79,3 +79,17 @@ def test_frozen_two_map_trace_and_query_order():
     row["switched"] = str(1 - int(row["switched"]))
     with pytest.raises(ValueError, match="different survey"):
         d.check_trace(row)
+
+
+def test_cost_intervals_stay_paired_and_a_risk_increase_is_worse():
+    choices = np.zeros((320, 2, 3))
+    choices[:, 0, 1] = 3
+    choices[:, 1] = [0.25, 7, 1]
+    outcomes = np.zeros((320, 2, 2))
+    outcomes[:40, 0, 0] = 1
+    outcomes[40:80, 1, 1] = 1
+    scores = d.report(choices, outcomes, compare=True)
+    assert scores["joint_change"]["worst_cell_pp"] == -25
+    assert scores["wrong_change"]["worst_cell_pp"] == 25
+    assert scores["reviews_change"]["interval"] == [4, 4]
+    assert scores["beyond_five_change"]["interval_pp"] == [100, 100]
