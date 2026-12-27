@@ -147,3 +147,38 @@ def test_quick_replays_require_their_own_release(monkeypatch):
     ):
         with pytest.raises(SystemExit):
             quick.main(args)
+
+
+def test_compare_the_same_draw_for_each_effect(tmp_path):
+    from . import geometry, region_replay, stock
+
+    (tmp_path / geometry.FILE).write_bytes((simulate.DATA / geometry.FILE).read_bytes())
+    records, exports = [], []
+    for c, e, seed in region_game.tasks():
+        if c != "common" or seed % 1000 != 19:
+            continue
+        for arm in region_replay.METHODS:
+            head = [c, e, seed, arm, 16, "test"]
+            w = region.goal(e if arm != "shuffle" else region.other(e))
+            boards = (region.drawings(seed), region_game.heldout(tmp_path))
+            records.append([*head, *region_game.score(boards, e, w)])
+            exports.append([*head, *w.ravel()])
+
+    def save():
+        region_readout.write(
+            tmp_path / "region.csv", [*stock.HEAD, *region_game.METRICS], records
+        )
+
+    save()
+    region_readout.write(tmp_path / "region-weights.csv", stock.WEIGHTS, exports)
+    rows = region_replay.examples(tmp_path, "common", 19)
+    assert [e for e, _, _ in rows] == list(region.EFFECTS)
+    for _, _, fits in rows:
+        assert [(s[2], s[3]) for _, s in fits] == [(1, 0), (1, 0), (0, 1)]
+    assert region_replay.illustration(rows, "common").mode == "RGB"
+    with pytest.raises(ValueError, match="incomplete illustration"):
+        region_replay.examples(tmp_path, "rare", 19)
+    records[1][-1] += 1
+    save()
+    with pytest.raises(ValueError, match="different score"):
+        region_replay.examples(tmp_path, "common", 19)
