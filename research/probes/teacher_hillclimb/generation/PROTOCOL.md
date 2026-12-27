@@ -4831,3 +4831,116 @@ if timed separately. Otherwise use three quarters of the
 In that case show steps and actual CPU totals separately
 and do not claim an exact speed ratio. Keep all previous
 comparisons regardless of which forecast does best.
+
+## How many purchased examples does an estimated filter need?
+
+The previous policies still bought 16 distinct pairs even
+when they taught the resulting estimate on a **different**
+set of 16 training textures. Treat these as two separate
+counts. Could fewer real purchases buy a good enough
+estimate to teach? The new question applies only where
+we can compute a common filter and synthesize matched
+demonstrations. Keep the earlier tests, where a shortage
+of the required 16 examples still fails.
+
+### Search on the original two edits
+
+We know the two-price strength results, the protected
+decisions from early stopping and the purchases and
+predictions from the minimum-start comparison. We have
+not scored the graded or minimum-start games. The new
+search uses the 320 older development menus and the
+first photo bank only. Hold out a new set of 1,000 seeds.
+
+Buy the first **4, 6, 8, 10 or 12** eligible pairs on
+different subjects. Stop immediately at that count,
+trying retries only after all 32 starts. Cap the price
+at 96 and count every rejected render. Buy up to four
+targeted grades under the previously locked early stop.
+Keep the previously selected grouping and tie rule. Use
+the strongest 1, 3 or 6 examples in the winning group,
+or all of it when smaller. Use the original fallback if
+there is only one group. Compute the median coefficient
+and vary the following choices.
+
+- Use no shrinkage or reduce inconsistent coefficients by
+  the earlier median absolute deviation rule with factors
+  0.25 or 1.
+- Keep the median's own length or use the 50th, 75th
+  or 87.5th percentile of individual lengths, measured over
+  all eligible pairs or over just the direction examples.
+  Keep the earlier clamp on length correction.
+- Multiply by 0.85 to 1.10 in steps of 0.025. Charge the
+  same price for the same purchases, regardless of the rule.
+
+This gives 3,465 candidates. Compare with the locked
+16-pair policy with four early grades and 95% strength.
+Predict a pass on both banks using the estimated filter
+and separately with the two historical errors from
+adaptive exact-map fits. Average the latter two outcomes.
+To reflect the 95% rescaling test, apply the strength
+factor to both the estimated filter and the error in
+this forecast. Evaluate all rules by the same two
+forecasts. Short purchases predict failure.
+
+At each count choose the best minimum of the two total
+predictions, then the higher overall mean, then the
+larger minimum cell count. Break further ties by the
+strength closest to 1 and then enumeration order. Among
+the winners that lose no more than 1.5 points overall
+and no more than five points in any cell against the
+16-pair reference by either forecast, take the cheapest
+by purchased pair count. If none qualifies, take the best
+of the five by the same ranking and mark it as a miss
+on development. Test that one challenger regardless.
+
+### One decision on 1,000 new requests
+
+Use 100 draws per condition and edit at seed 1,810,000
+plus 1,000 times the cell index and the within-cell offset.
+Compare the winner against the **16-pair** reference
+above and against the earlier **96-render** method with
+full targeted grading, six examples setting direction
+and 95% strength. Include a separate exact-map control.
+All four arms get the same seed, 16 training examples,
+the locked adaptive design with training length 13 and
+128 steps in release 0.20.1. Use the first fit at 1×
+on both the new drawings and the third photo bank.
+Count incomplete purchases as failures in every rate.
+Replay purchases and grades with the RGB callbacks.
+
+The primary question is whether the winner can **cut
+average render cost at least 20% against the 16-pair
+reference** while preserving quality. Require zero wrong
+effects in either arm, at least 99 of 100 joint exact
+controls in every cell and no wrong exact controls. The
+paired 95% lower bounds must exceed −2 points on each
+bank and jointly. No condition may lose more than five
+points on any of those three outcomes. Cap the winner's
+targeted grades at four per draw. Report grades separately
+and give the corresponding decision against 96 renders.
+Do not credit an improvement over 96 if only the first
+test passes. Also give the 16 vs 96 comparison under
+the same gates. Use these criteria for the direct filters
+as well, keeping their conclusions separate. For each
+contrast report whether both ends of the paired interval
+for forecast error fall strictly within ±5 points.
+
+### How far does the rescaling shortcut travel?
+
+The old 95% check agreed on all decisions. Before any
+of these new outcomes, designate the first 10 draws per
+cell as an additional check. From the winning estimate
+at its chosen strength, fit **two further games** at
+multipliers 0.8 and 1.1 relative to that setting. Use the
+same inputs to the demonstration chooser except for this
+multiplier, including identical seeds. Check for changes
+in selected textures. Compare each retrained filter with
+multiplying the original learned weights. Report decisions
+on each bank and jointly, wrong effects, coverage and
+coefficient differences. To support skipping those fits
+on this panel require no decision difference on either
+bank or in the wrong-effect test. Zero differences over
+100 draws puts the one-sided 95% upper bound below 3%
+under independent sampling. Give results by multiplier.
+This check cannot make the earlier 95% comparison fail.
