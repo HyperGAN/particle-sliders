@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>What did the slider learn? · Particle Sliders</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1c2627;--muted:#576267;--line:#d8dedb;--paper:#fafbf9;--green:#006859;--miss:#e4b7a3;--active:#1a2a2d}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1180px,94%);margin:28px auto 50px}
+header,.fields,.choices,.legend,.smallhead,.brand,.level{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.smallhead{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:0 0 15px}
+.brand{font-size:16px;font-weight:700;letter-spacing:-.4px;gap:10px}
+.icon{display:inline-grid;width:23px;gap:4px}
+.icon i{position:relative;background:var(--ink);height:2px}
+.icon i::after{position:absolute;top:-2px;left:4px;content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
+.icon i:nth-child(2)::after{left:15px}
+.icon i:last-child::after{left:9px}
+.small,small,.legend{font-size:13px;color:var(--muted)}
+h1{margin:22px 0 4px;font-size:clamp(25px,3.8vw,41px);letter-spacing:-.045em;line-height:1.2}
+p{margin:5px 0;color:var(--muted)}
+button,input,select{font:inherit;color:inherit;accent-color:var(--green)}
+button,select{background:white;border:1px solid var(--line);border-radius:7px;min-height:35px;padding:5px 10px;cursor:pointer;font-size:14px}
+button:hover,select:hover{border-color:#668780}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #dd8b25;outline-offset:2px}
+button[aria-pressed=true]{background:var(--active);color:white;border-color:var(--active)}
+.choices{gap:4px}
+.fields{justify-content:space-between;gap:12px;margin:20px 0 12px}
+label{font-size:14px;font-weight:550}
+select{margin-left:3px;font-weight:400}
+.level{padding:14px;background:#edf2ef;border:1px solid #dce6df;border-radius:10px}
+.level input{min-width:130px;flex:1;cursor:pointer}
+output{font-size:20px;color:var(--green);font-weight:720;min-width:63px}
+.level button{min-height:28px;font-size:13px;padding:3px 9px}
+.inspect{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px}
+.inspect button{min-height:28px;padding:3px 8px;font-size:13px}
+.measure{border-top:1px solid var(--line);margin-top:9px;padding-top:7px;font-size:12px}
+.measure div{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.measure b{color:var(--ink);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:10px 0 8px}
+article{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
+article h3{padding:10px 10px 8px;margin:0;font-size:14px;letter-spacing:-.25px}
+canvas{image-rendering:pixelated;display:block;width:100%;aspect-ratio:1}
+.reading{padding:10px;min-height:70px;font-size:13px;color:var(--muted)}
+.reading strong{display:block;font-size:14px;color:var(--ink);margin-bottom:2px}
+.reading strong.ok{color:var(--green)}
+.reading strong.no{color:#99411e}
+h2{font-size:21px;letter-spacing:-.6px;margin:0}
+.smallhead{margin:24px 0 10px}
+.legend{gap:15px}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:5px;border-radius:3px;background:var(--green)}
+.legend span:nth-child(2)::before{background:var(--miss)}
+.legend span:nth-child(3)::before{background:#d8d8da}
+.matrix{display:grid;grid-template-columns:130px 1fr 56px;gap:8px 15px;align-items:center;font-size:14px;font-weight:600;margin-top:14px}
+.cells{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:4px;align-items:center}
+.cells button{background:var(--miss);min-height:26px;padding:0;border:none;border-radius:4px;font-size:12px;color:#552510}
+.cells button[data-verdict="Pass"]{background:var(--green);color:white}
+.cells button[data-verdict="No fit"]{background:#d8d8da;color:#4b4b53}
+.cells button[aria-current=true]{outline:2px solid var(--ink);outline-offset:1px}
+.cells button:hover,.cells button:focus-visible{outline:3px solid #dd8b25;outline-offset:1px;position:relative;z-index:2}
+footer{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer b{color:var(--ink)}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.reading{min-height:0}.matrix{grid-template-columns:110px 1fr 48px;gap:8px}.cells{gap:3px}}
+@media(max-width:760px){main{margin-top:16px}.matrix{grid-template-columns:1fr auto;gap:4px}.cells{grid-column:span 2;grid-row:auto;grid-template-columns:repeat(12,1fr);gap:5px;margin-bottom:10px}.matrix b{grid-column:2}.matrix{grid-auto-flow:row dense}.matrix div{grid-column:span 2}.cells button{min-height:30px}.level .choices{width:100%}.level button{flex:1}.fields{gap:10px}.smallhead{gap:5px}.brand{font-size:15px}}
+@media(max-width:525px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.level{gap:8px;padding:10px}.level input{min-width:85px}.fields .choices{width:100%}.choices button{flex:1}.small{font-size:12px}article h3{padding:8px}header{gap:5px}.reading{padding:8px;font-size:12px}}
+</style>
+<main>
+<header><div class="brand"><span class="icon" aria-hidden="true"><i></i><i></i><i></i></span> Particle Sliders</div><div class="small">Teacher selection &nbsp; / &nbsp; 64 × 64 RGB experiment</div></header>
+<h1>What did the slider learn?</h1>
+<p>Compare four fits on the same drawing. The full target stays fixed as you move the dial.</p>
+<div class="fields">
+<div class="choices" id="effects" aria-label="Requested effect"><button value="prismatic" aria-pressed="true">Prismatic echoes</button><button value="cyanotype" aria-pressed="false">Cyanotype</button></div>
+<label>Request <select id="request"></select></label>
+<label>Test scene <select id="scene"></select></label>
+<div class="choices" id="scale" aria-label="Scale"><button value="cal" aria-pressed="true">Calibrated</button><button value="raw" aria-pressed="false">Raw</button></div>
+</div>
+<div class="level"><label for="dose">Strength</label><input id="dose" type="range" value="100" min="0" max="150" step="5"><output id="display" for="dose">1.00×</output>
+<div class="choices" id="stops"><button value="0">OFF</button><button value="50">0.5×</button><button value="100">1×</button><button value="150">1.5×</button></div></div>
+<div class="inspect"><span class="small" id="detail"></span>
+<div class="choices" id="view" aria-label="Preview"><button value="normal" aria-pressed="true">Images</button><button value="error" aria-pressed="false">Error ×4</button></div></div>
+<div class="cards" id="cards"></div>
+<p class="small" id="tip"></p>
+<div class="smallhead"><h2 id="heading">Requests passing at this strength</h2>
+<div class="legend"><span>Pass</span><span>Miss</span><span>No fit</span></div></div>
+<p class="small">Choose a numbered request to see it above. Each row uses the same 24 requests.</p>
+<div class="matrix" id="matrix" aria-labelledby="heading"></div>
+<footer>
+<p><b>How to read this</b> &nbsp; The pictures show one test scene. The count below each picture covers all 64 scenes. A full effect needs 75–125% of the intended change with at most 15% unintended change. A fit passes with at least 52 good scenes and at least 8 of 16 in each group. The test always asks for the full effect, even at OFF.</p>
+<p><b>Teachers</b> &nbsp; Sequential keeps the first qualifying examples. Replacement protects clear examples and swaps in clear alternatives. Full review ranks all eligible options with an extra visual check. Clean uses exact examples as a control.</p>
+<p><b>Strength</b> &nbsp; Calibrated uses one multiplier per fit chosen on a separate set of 24 scenes with known targets. Raw removes the multiplier. Scores use floating-point RGB before display clipping.</p>
+<p>ParticleGAN 0.20.0 · Unified v22 · Synthetic edits · 26 December 2026 · All data is embedded for offline use.</p>
+</footer>
+</main>
+<script id="measurements" type="application/json">__MEASUREMENTS__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("measurements").textContent);
+const $=id=>document.getElementById(id);
+const arms=["sequential","replacement","review","clean"];
+const columns=["off",...arms,"goal"];
+const names={off:"Neutral",sequential:"Sequential",replacement:"Replacement",review:"Full review",clean:"Clean teachers",goal:"Full target"};
+let effect="prismatic", calibrated=true, error=false;
+const $option=(name,key)=>new Option(name,key);
+for(let i=0;i<64;i++)$("scene").add($option((i+1)+" of 64",i));
+function choices(id,key){for(const b of $(id).children)b.setAttribute("aria-pressed",b.value===key);}
+function requests(){
+  const index=$("request").selectedIndex;
+  $("request").replaceChildren(...data.tests[effect].map((t,i)=>$option((i+1)+" · "+t.seed,i)));
+  $("request").selectedIndex=Math.max(0,index);
+}
+const cards={};
+for(const key of columns){
+  const block=document.createElement("article"),h=document.createElement("h3"),canvas=document.createElement("canvas"),note=document.createElement("div");
+  h.textContent=names[key]; canvas.width=canvas.height=64; canvas.id="image-"+key;
+  canvas.setAttribute("aria-label",names[key]+" on selected scene");
+  note.className="reading"; block.append(h,canvas,note); $("cards").append(block);
+  cards[key]={canvas,note};
+}
+// The same neutral drawing and thirteen features as pixels.drawing().
+function drawing([cx,cy,rotation,petals,size,bump,phase]){
+  const g=new Float64Array(4096), mask=new Uint8Array(4096), edge=new Uint8Array(4096);
+  for(let i=0;i<4096;i++){
+    const x=(i%64)-cx, y=(i>>6)-cy, d=Math.hypot(x,y);
+    const r=d/(size*(1+bump*Math.cos(petals*(Math.atan2(y,x)+rotation))));
+    const light=.5+.5*Math.cos(.16*x+.1*y+phase);
+    if(d<size*.12)g[i]=.95;
+    else if(r<.82 && r>.76)g[i]=.45;
+    else if(r<1 && r>.25)g[i]=.64+.29*light;
+    else g[i]=.065+.12*light+.08*Math.cos(d*.35)**8;
+    mask[i]=g[i]>.5?1:0;
+  }
+  const shift=(i,dx)=>(i&~63)+((i+dx)&63);
+  for(let i=0;i<4096;i++){
+    edge[i]=mask[i]&&!(mask[shift(i,-1)]&&mask[shift(i,1)]&&mask[(i+64)&4095]&&mask[(i-64)&4095])?1:0;
+  }
+  const out=new Float64Array(4096*13);
+  for(let i=0;i<4096;i++){
+    const a=g[i], b=1-a, m=4*a*b, q=mask[i], t=13*i;
+    out.set([b,a,m,m*q,q*b,edge[i]*b],t);
+    for(let j=0;j<5;j++)out[t+6+j]=edge[shift(i,2+2*j)]*(1-q)*b;
+    if(out[t+7]&&out[t+9]){out[t+7]/=2;out[t+9]/=2;}
+    out[t+11]=mask[shift(i,6)]*(1-q)*b;out[t+12]=(1-q)*a;
+  }
+  return out;
+}
+function paint(canvas,x,w,strength,showError=false){
+  const ctx=canvas.getContext("2d"),im=ctx.createImageData(64,64);
+  for(let i=0;i<4096;i++){
+    for(let c=0;c<3;c++){
+      let change=0;
+      if(w)for(let j=0;j<13;j++)change+=x[i*13+j]*w[3*j+c];
+      let channel=x[i*13+1]+strength*change;
+      if(showError){
+        let target=0;
+        for(let j=0;j<13;j++)target+=x[i*13+j]*data.goals[effect][3*j+c];
+        channel=4*Math.abs(strength*change-target);
+      }
+      im.data[i*4+c]=255*channel;
+    }
+    im.data[i*4+3]=255;
+  }
+  ctx.putImageData(im,0,0);
+}
+function score(fit,dose){
+  if(!fit)return {status:"No fit",n:0};
+  const a=dose*(calibrated?fit.a:1), count=[0,0,0,0];
+  for(let i=0;i<64;i++)if(Math.abs(a*fit.g[i]-1)<=.25 && a*fit.s[i]<=.15)count[i>>4]++;
+  const n=count.reduce((x,y)=>x+y,0), lo=Math.min(...count);
+  return {a,n,lo,status:n>=52&&lo>=8?"Pass":"Miss"};
+}
+const matrix={};
+for(const arm of arms){
+  const label=document.createElement("span"),row=document.createElement("div"),total=document.createElement("b");
+  label.textContent=names[arm];row.className="cells";
+  const cells=data.tests[effect].map((_,i)=>{
+    const b=document.createElement("button"); b.textContent=i+1;
+    b.onclick=()=>{
+      $("request").value=i;update();
+      if($("cards").getBoundingClientRect().top<0)document.querySelector(".level").scrollIntoView({block:"start"});
+    };row.append(b);return b;
+  });
+  $("matrix").append(label,row,total);matrix[arm]={cells,total};
+}
+function update(){
+  const dose=Number($("dose").value)/100, index=Number($("request").value), scene=Number($("scene").value);
+  const trials=data.tests[effect], t=trials[index];
+  const x=drawing(data.params[scene>>4][t.indices[scene]]);
+  $("display").textContent=dose.toFixed(2)+"×";
+  choices("effects",effect);choices("scale",calibrated?"cal":"raw");choices("stops",$("dose").value);
+  choices("view",error?"error":"normal");
+  $("tip").textContent=error?"The four fitted images show absolute RGB error at 4×. Black means a perfect match to the full target.":"Dose and unwanted change refer to this scene. The pass counts cover all 64 test scenes.";
+  paint(cards.off.canvas,x,null,0);paint(cards.goal.canvas,x,data.goals[effect],1);
+  cards.off.note.innerHTML="<strong>OFF</strong>Original drawing";
+  cards.goal.note.innerHTML="<strong>Reference</strong>Exact requested edit";
+  $("detail").textContent="Request "+(index+1)+" of 24 · Seed "+t.seed+" · Scene "+(scene+1)+" of 64 · Framing group "+((scene>>4)+1)+" of 4";
+  for(const key of arms){
+    const {canvas,note}=cards[key], fit=t[key], r=score(fit,dose);
+    canvas.style.visibility=fit?"visible":"hidden";
+    if(fit){
+      paint(canvas,x,fit.w,r.a,error);
+      note.innerHTML='<strong class="'+(r.status==="Pass"?"ok":"no")+'">'+r.status+" · "+r.n+"/64</strong>Weakest group "+r.lo+"/16";
+      const pct=v=>(100*r.a*v).toFixed(1)+"%";
+      note.innerHTML+='<div class="measure"><div>Dose <b>'+pct(fit.g[scene])+'</b></div><div>Unwanted <b>'+pct(fit.s[scene])+'</b></div></div>';
+      note.title="Multiplier "+r.a.toFixed(3)+" · Scene dose "+(100*r.a*fit.g[scene]).toFixed(1)+"% · Unwanted "+(100*r.a*fit.s[scene]).toFixed(1)+"%";
+    }else{
+      note.innerHTML="<strong>No fit</strong>Fewer than 16 teachers";note.title="";
+    }
+    let good=0;
+    trials.forEach((trial,i)=>{
+      const result=score(trial[key],dose),b=matrix[key].cells[i];
+      b.dataset.verdict=result.status; b.setAttribute("aria-current",String(i===index));
+      b.title=names[key]+" · Request "+(i+1)+" · "+result.status+" · "+result.n+"/64 scenes";
+      b.setAttribute("aria-label",b.title);
+      good+=Number(result.status==="Pass");
+    });
+    matrix[key].total.textContent=good+"/24";
+  }
+}
+for(const b of $("effects").children)b.onclick=()=>{effect=b.value;requests();update();};
+for(const b of $("view").children)b.onclick=()=>{error=b.value==="error";update();};
+for(const b of $("scale").children)b.onclick=()=>{calibrated=b.value==="cal";update();};
+for(const b of $("stops").children)b.onclick=()=>{$("dose").value=b.value;update();};
+$("request").onchange=$("scene").onchange=$("dose").oninput=update;
+requests();update();
+</script>
+</html>

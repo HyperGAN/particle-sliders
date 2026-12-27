@@ -1,0 +1,238 @@
+{
+  "pixels": {
+    "families": {
+      "cyanotype": {
+        "checks": 16661,
+        "damage": {
+          "free": 1970,
+          "replacement": 1043,
+          "review": 651,
+          "sequential": 2516
+        },
+        "incomplete": 0,
+        "nominal": {
+          "free": 170,
+          "replacement": 201,
+          "review": 221,
+          "sequential": 159
+        },
+        "swaps": 604,
+        "working": {
+          "free": 205,
+          "replacement": 229,
+          "review": 242,
+          "sequential": 199
+        }
+      },
+      "prismatic": {
+        "checks": 24395,
+        "damage": {
+          "free": 5751,
+          "replacement": 1342,
+          "review": 747,
+          "sequential": 7725
+        },
+        "incomplete": 12,
+        "nominal": {
+          "free": 130,
+          "replacement": 217,
+          "review": 231,
+          "sequential": 79
+        },
+        "swaps": 1649,
+        "working": {
+          "free": 159,
+          "replacement": 221,
+          "review": 242,
+          "sequential": 113
+        }
+      }
+    },
+    "gate": true,
+    "nominal_paired": {
+      "difference_pp": 35.156,
+      "interval_pp": [
+        31.445,
+        39.062
+      ],
+      "losses": 0,
+      "ties": 332,
+      "wins": 180
+    },
+    "paired": {
+      "difference_pp": 26.953,
+      "interval_pp": [
+        23.242,
+        30.664
+      ],
+      "losses": 1,
+      "ties": 372,
+      "wins": 139
+    },
+    "requests": 512
+  },
+  "response": {
+    "families": {
+      "lookalike": {
+        "checks": 19834,
+        "damage": {
+          "free": 6818,
+          "replacement": 7885,
+          "review": 5321,
+          "sequential": 10906
+        },
+        "incomplete": 0,
+        "nominal": {
+          "free": 31,
+          "replacement": 15,
+          "review": 49,
+          "sequential": 2
+        },
+        "swaps": 1118,
+        "working": {
+          "free": 38,
+          "replacement": 27,
+          "review": 61,
+          "sequential": 2
+        }
+      },
+      "misleading": {
+        "checks": 20079,
+        "damage": {
+          "free": 14270,
+          "replacement": 11024,
+          "review": 12536,
+          "sequential": 14823
+        },
+        "incomplete": 0,
+        "nominal": {
+          "free": 0,
+          "replacement": 2,
+          "review": 1,
+          "sequential": 0
+        },
+        "swaps": 1770,
+        "working": {
+          "free": 0,
+          "replacement": 2,
+          "review": 2,
+          "sequential": 0
+        }
+      },
+      "noisy": {
+        "checks": 20144,
+        "damage": {
+          "free": 5479,
+          "replacement": 6569,
+          "review": 4935,
+          "sequential": 7908
+        },
+        "incomplete": 0,
+        "nominal": {
+          "free": 17,
+          "replacement": 9,
+          "review": 32,
+          "sequential": 1
+        },
+        "swaps": 1468,
+        "working": {
+          "free": 34,
+          "replacement": 12,
+          "review": 45,
+          "sequential": 3
+        }
+      },
+      "plain": {
+        "checks": 21008,
+        "damage": {
+          "free": 2551,
+          "replacement": 2844,
+          "review": 2476,
+          "sequential": 3793
+        },
+        "incomplete": 0,
+        "nominal": {
+          "free": 116,
+          "replacement": 98,
+          "review": 123,
+          "sequential": 72
+        },
+        "swaps": 866,
+        "working": {
+          "free": 147,
+          "replacement": 132,
+          "review": 148,
+          "sequential": 86
+        }
+      },
+      "rare-framing": {
+        "checks": 20786,
+        "damage": {
+          "free": 3598,
+          "replacement": 4202,
+          "review": 3362,
+          "sequential": 5389
+        },
+        "incomplete": 0,
+        "nominal": {
+          "free": 60,
+          "replacement": 33,
+          "review": 67,
+          "sequential": 17
+        },
+        "swaps": 919,
+        "working": {
+          "free": 68,
+          "replacement": 56,
+          "review": 78,
+          "sequential": 28
+        }
+      },
+      "whole-scene": {
+        "checks": 21276,
+        "damage": {
+          "free": 7615,
+          "replacement": 6421,
+          "review": 6255,
+          "sequential": 9487
+        },
+        "incomplete": 0,
+        "nominal": {
+          "free": 18,
+          "replacement": 24,
+          "review": 28,
+          "sequential": 3
+        },
+        "swaps": 1116,
+        "working": {
+          "free": 27,
+          "replacement": 36,
+          "review": 41,
+          "sequential": 4
+        }
+      }
+    },
+    "gate": true,
+    "nominal_paired": {
+      "difference_pp": 5.599,
+      "interval_pp": [
+        4.232,
+        7.031
+      ],
+      "losses": 24,
+      "ties": 1402,
+      "wins": 110
+    },
+    "paired": {
+      "difference_pp": 9.245,
+      "interval_pp": [
+        7.616,
+        10.938
+      ],
+      "losses": 25,
+      "ties": 1344,
+      "wins": 167
+    },
+    "requests": 1536
+  }
+}

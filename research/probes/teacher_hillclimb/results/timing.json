@@ -1,0 +1,57 @@
+{
+  "active_development": 11.24,
+  "development_search": 22.39,
+  "field_controls": [
+    73.29,
+    73.93,
+    94.62,
+    94.07,
+    133.92,
+    133.83
+  ],
+  "field_test": [
+    485.39,
+    485.76,
+    484.87,
+    482.19,
+    485.03,
+    485.56
+  ],
+  "metric": "User plus system CPU seconds including startup. Each worker uses one CPU thread. Shards share a busy machine.",
+  "pixel_test": 5.62,
+  "replacement_test": 11.63,
+  "response_test": 8.96,
+  "stock_allocation": {
+    "process_cpu_seconds": [
+      245.18,
+      246.15,
+      245.97,
+      242.75,
+      241.45,
+      244.46
+    ],
+    "total_cpu_seconds": 1465.96
+  },
+  "stock_replacement_with_nominal": {
+    "process_cpu_seconds": [
+      122.06,
+      122.97,
+      127.7,
+      120.88,
+      121.38,
+      124.75
+    ],
+    "total_cpu_seconds": 739.74
+  },
+  "stock_selections": {
+    "process_cpu_seconds": [
+      311.93,
+      307.96,
+      314.12,
+      303.36,
+      309.5,
+      306.69
+    ],
+    "total_cpu_seconds": 1853.56
+  }
+}

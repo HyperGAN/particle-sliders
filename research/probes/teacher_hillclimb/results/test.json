@@ -1,0 +1,658 @@
+{
+  "clean_floor_by_family": {
+    "lookalike": true,
+    "misleading": true,
+    "noisy": true,
+    "plain": true,
+    "rare-framing": true,
+    "whole-scene": true
+  },
+  "families": {
+    "lookalike": {
+      "case": {
+        "attempts": 256,
+        "damage_pct_fitted": 57.709,
+        "nominal_pct": 5.078,
+        "scene_pct": 38.019,
+        "underfilled": 0,
+        "working": 17,
+        "working_pct": 6.641
+      },
+      "clean": {
+        "attempts": 256,
+        "damage_pct_fitted": 0.0,
+        "nominal_pct": 100.0,
+        "scene_pct": 100.0,
+        "underfilled": 0,
+        "working": 256,
+        "working_pct": 100.0
+      },
+      "free": {
+        "attempts": 256,
+        "damage_pct_fitted": 43.176,
+        "nominal_pct": 10.156,
+        "scene_pct": 52.209,
+        "underfilled": 0,
+        "working": 31,
+        "working_pct": 12.109
+      },
+      "random": {
+        "attempts": 256,
+        "damage_pct_fitted": 84.143,
+        "nominal_pct": 0.0,
+        "scene_pct": 10.724,
+        "underfilled": 0,
+        "working": 0,
+        "working_pct": 0.0
+      },
+      "review": {
+        "attempts": 256,
+        "damage_pct_fitted": 35.071,
+        "nominal_pct": 16.016,
+        "scene_pct": 60.59,
+        "underfilled": 0,
+        "working": 51,
+        "working_pct": 19.922
+      },
+      "review_only": {
+        "attempts": 256,
+        "damage_pct_fitted": 46.307,
+        "nominal_pct": 6.641,
+        "scene_pct": 49.646,
+        "underfilled": 0,
+        "working": 23,
+        "working_pct": 8.984
+      },
+      "sequential": {
+        "attempts": 256,
+        "damage_pct_fitted": 64.905,
+        "nominal_pct": 0.781,
+        "scene_pct": 29.578,
+        "underfilled": 0,
+        "working": 4,
+        "working_pct": 1.562
+      },
+      "shuffled": {
+        "attempts": 256,
+        "damage_pct_fitted": 83.984,
+        "nominal_pct": 0.0,
+        "scene_pct": 10.73,
+        "underfilled": 0,
+        "working": 0,
+        "working_pct": 0.0
+      },
+      "strength": {
+        "attempts": 256,
+        "damage_pct_fitted": 79.382,
+        "nominal_pct": 0.0,
+        "scene_pct": 17.67,
+        "underfilled": 0,
+        "working": 0,
+        "working_pct": 0.0
+      }
+    },
+    "misleading": {
+      "case": {
+        "attempts": 256,
+        "damage_pct_fitted": 90.759,
+        "nominal_pct": 0.0,
+        "scene_pct": 7.495,
+        "underfilled": 0,
+        "working": 0,
+        "working_pct": 0.0
+      },
+      "clean": {
+        "attempts": 256,
+        "damage_pct_fitted": 0.0,
+        "nominal_pct": 100.0,
+        "scene_pct": 100.0,
+        "underfilled": 0,
+        "working": 256,
+        "working_pct": 100.0
+      },
+      "free": {
+        "attempts": 256,
+        "damage_pct_fitted": 85.944,
+        "nominal_pct": 0.0,
+        "scene_pct": 11.298,
+        "underfilled": 0,
+        "working": 0,
+        "working_pct": 0.0
+      },
+      "random": {
+        "attempts": 256,
+        "damage_pct_fitted": 86.121,
+        "nominal_pct": 0.0,
+        "scene_pct": 9.515,
+        "underfilled": 0,
+        "working": 0,
+        "working_pct": 0.0
+      },
+      "review": {
+        "attempts": 256,
+        "damage_pct_fitted": 76.489,
+        "nominal_pct": 0.0,
+        "scene_pct": 20.459,
+        "underfilled": 0,
+        "working": 0,
+        "working_pct": 0.0
+      },
+      "review_only": {
+        "attempts": 256,
+        "damage_pct_fitted": 71.875,
+        "nominal_pct": 0.0,
+        "scene_pct": 23.541,
+        "underfilled": 0,
+        "working": 0,
+        "working_pct": 0.0
+      },
+      "sequential": {
+        "attempts": 256,
+        "damage_pct_fitted": 90.033,
+        "nominal_pct": 0.0,
+        "scene_pct": 7.77,
+        "underfilled": 0,
+        "working": 0,
+        "working_pct": 0.0
+      },
+      "shuffled": {
+        "attempts": 256,
+        "damage_pct_fitted": 87.738,
+        "nominal_pct": 0.0,
+        "scene_pct": 8.289,
+        "underfilled": 0,
+        "working": 0,
+        "working_pct": 0.0
+      },
+      "strength": {
+        "attempts": 256,
+        "damage_pct_fitted": 94.946,
+        "nominal_pct": 0.0,
+        "scene_pct": 3.442,
+        "underfilled": 0,
+        "working": 0,
+        "working_pct": 0.0
+      }
+    },
+    "noisy": {
+      "case": {
+        "attempts": 256,
+        "damage_pct_fitted": 40.21,
+        "nominal_pct": 5.078,
+        "scene_pct": 49.194,
+        "underfilled": 0,
+        "working": 15,
+        "working_pct": 5.859
+      },
+      "clean": {
+        "attempts": 256,
+        "damage_pct_fitted": 0.0,
+        "nominal_pct": 100.0,
+        "scene_pct": 100.0,
+        "underfilled": 0,
+        "working": 256,
+        "working_pct": 100.0
+      },
+      "free": {
+        "attempts": 256,
+        "damage_pct_fitted": 32.08,
+        "nominal_pct": 10.156,
+        "scene_pct": 57.556,
+        "underfilled": 0,
+        "working": 38,
+        "working_pct": 14.844
+      },
+      "random": {
+        "attempts": 256,
+        "damage_pct_fitted": 71.149,
+        "nominal_pct": 0.0,
+        "scene_pct": 17.194,
+        "underfilled": 0,
+        "working": 0,
+        "working_pct": 0.0
+      },
+      "review": {
+        "attempts": 256,
+        "damage_pct_fitted": 29.572,
+        "nominal_pct": 10.938,
+        "scene_pct": 61.267,
+        "underfilled": 0,
+        "working": 40,
+        "working_pct": 15.625
+      },
+      "review_only": {
+        "attempts": 256,
+        "damage_pct_fitted": 42.047,
+        "nominal_pct": 2.734,
+        "scene_pct": 47.095,
+        "underfilled": 0,
+        "working": 9,
+        "working_pct": 3.516
+      },
+      "sequential": {
+        "attempts": 256,
+        "damage_pct_fitted": 47.742,
+        "nominal_pct": 2.734,
+        "scene_pct": 41.541,
+        "underfilled": 0,
+        "working": 8,
+        "working_pct": 3.125
+      },
+      "shuffled": {
+        "attempts": 256,
+        "damage_pct_fitted": 71.515,
+        "nominal_pct": 0.0,
+        "scene_pct": 17.78,
+        "underfilled": 0,
+        "working": 0,
+        "working_pct": 0.0
+      },
+      "strength": {
+        "attempts": 256,
+        "damage_pct_fitted": 55.78,
+        "nominal_pct": 0.391,
+        "scene_pct": 34.314,
+        "underfilled": 0,
+        "working": 3,
+        "working_pct": 1.172
+      }
+    },
+    "plain": {
+      "case": {
+        "attempts": 256,
+        "damage_pct_fitted": 18.042,
+        "nominal_pct": 41.406,
+        "scene_pct": 79.004,
+        "underfilled": 0,
+        "working": 133,
+        "working_pct": 51.953
+      },
+      "clean": {
+        "attempts": 256,
+        "damage_pct_fitted": 0.0,
+        "nominal_pct": 100.0,
+        "scene_pct": 100.0,
+        "underfilled": 0,
+        "working": 256,
+        "working_pct": 100.0
+      },
+      "free": {
+        "attempts": 256,
+        "damage_pct_fitted": 16.632,
+        "nominal_pct": 49.219,
+        "scene_pct": 80.499,
+        "underfilled": 0,
+        "working": 145,
+        "working_pct": 56.641
+      },
+      "random": {
+        "attempts": 256,
+        "damage_pct_fitted": 61.505,
+        "nominal_pct": 1.172,
+        "scene_pct": 28.961,
+        "underfilled": 0,
+        "working": 4,
+        "working_pct": 1.562
+      },
+      "review": {
+        "attempts": 256,
+        "damage_pct_fitted": 17.035,
+        "nominal_pct": 46.875,
+        "scene_pct": 79.938,
+        "underfilled": 0,
+        "working": 140,
+        "working_pct": 54.688
+      },
+      "review_only": {
+        "attempts": 256,
+        "damage_pct_fitted": 21.686,
+        "nominal_pct": 32.422,
+        "scene_pct": 75.134,
+        "underfilled": 0,
+        "working": 106,
+        "working_pct": 41.406
+      },
+      "sequential": {
+        "attempts": 256,
+        "damage_pct_fitted": 25.391,
+        "nominal_pct": 24.219,
+        "scene_pct": 70.599,
+        "underfilled": 0,
+        "working": 81,
+        "working_pct": 31.641
+      },
+      "shuffled": {
+        "attempts": 256,
+        "damage_pct_fitted": 62.286,
+        "nominal_pct": 0.0,
+        "scene_pct": 29.047,
+        "underfilled": 0,
+        "working": 1,
+        "working_pct": 0.391
+      },
+      "strength": {
+        "attempts": 256,
+        "damage_pct_fitted": 22.485,
+        "nominal_pct": 26.562,
+        "scene_pct": 74.011,
+        "underfilled": 0,
+        "working": 111,
+        "working_pct": 43.359
+      }
+    },
+    "rare-framing": {
+      "case": {
+        "attempts": 256,
+        "damage_pct_fitted": 27.563,
+        "nominal_pct": 14.062,
+        "scene_pct": 63.287,
+        "underfilled": 0,
+        "working": 48,
+        "working_pct": 18.75
+      },
+      "clean": {
+        "attempts": 256,
+        "damage_pct_fitted": 0.0,
+        "nominal_pct": 100.0,
+        "scene_pct": 100.0,
+        "underfilled": 0,
+        "working": 256,
+        "working_pct": 100.0
+      },
+      "free": {
+        "attempts": 256,
+        "damage_pct_fitted": 23.224,
+        "nominal_pct": 21.094,
+        "scene_pct": 68.671,
+        "underfilled": 0,
+        "working": 70,
+        "working_pct": 27.344
+      },
+      "random": {
+        "attempts": 256,
+        "damage_pct_fitted": 66.431,
+        "nominal_pct": 0.0,
+        "scene_pct": 21.149,
+        "underfilled": 0,
+        "working": 0,
+        "working_pct": 0.0
+      },
+      "review": {
+        "attempts": 256,
+        "damage_pct_fitted": 22.095,
+        "nominal_pct": 22.266,
+        "scene_pct": 69.543,
+        "underfilled": 0,
+        "working": 81,
+        "working_pct": 31.641
+      },
+      "review_only": {
+        "attempts": 256,
+        "damage_pct_fitted": 27.362,
+        "nominal_pct": 11.719,
+        "scene_pct": 63.062,
+        "underfilled": 0,
+        "working": 45,
+        "working_pct": 17.578
+      },
+      "sequential": {
+        "attempts": 256,
+        "damage_pct_fitted": 34.705,
+        "nominal_pct": 6.641,
+        "scene_pct": 53.711,
+        "underfilled": 0,
+        "working": 21,
+        "working_pct": 8.203
+      },
+      "shuffled": {
+        "attempts": 256,
+        "damage_pct_fitted": 67.566,
+        "nominal_pct": 0.0,
+        "scene_pct": 20.618,
+        "underfilled": 0,
+        "working": 0,
+        "working_pct": 0.0
+      },
+      "strength": {
+        "attempts": 256,
+        "damage_pct_fitted": 39.246,
+        "nominal_pct": 4.688,
+        "scene_pct": 51.282,
+        "underfilled": 0,
+        "working": 25,
+        "working_pct": 9.766
+      }
+    },
+    "whole-scene": {
+      "case": {
+        "attempts": 256,
+        "damage_pct_fitted": 50.22,
+        "nominal_pct": 3.516,
+        "scene_pct": 45.898,
+        "underfilled": 0,
+        "working": 12,
+        "working_pct": 4.688
+      },
+      "clean": {
+        "attempts": 256,
+        "damage_pct_fitted": 0.0,
+        "nominal_pct": 100.0,
+        "scene_pct": 100.0,
+        "underfilled": 0,
+        "working": 256,
+        "working_pct": 100.0
+      },
+      "free": {
+        "attempts": 256,
+        "damage_pct_fitted": 45.972,
+        "nominal_pct": 7.812,
+        "scene_pct": 49.799,
+        "underfilled": 0,
+        "working": 31,
+        "working_pct": 12.109
+      },
+      "random": {
+        "attempts": 256,
+        "damage_pct_fitted": 76.904,
+        "nominal_pct": 0.391,
+        "scene_pct": 15.71,
+        "underfilled": 0,
+        "working": 1,
+        "working_pct": 0.391
+      },
+      "review": {
+        "attempts": 256,
+        "damage_pct_fitted": 37.042,
+        "nominal_pct": 14.844,
+        "scene_pct": 59.467,
+        "underfilled": 0,
+        "working": 50,
+        "working_pct": 19.531
+      },
+      "review_only": {
+        "attempts": 256,
+        "damage_pct_fitted": 38.416,
+        "nominal_pct": 9.766,
+        "scene_pct": 57.495,
+        "underfilled": 0,
+        "working": 44,
+        "working_pct": 17.188
+      },
+      "sequential": {
+        "attempts": 256,
+        "damage_pct_fitted": 57.556,
+        "nominal_pct": 2.344,
+        "scene_pct": 37.646,
+        "underfilled": 0,
+        "working": 7,
+        "working_pct": 2.734
+      },
+      "shuffled": {
+        "attempts": 256,
+        "damage_pct_fitted": 77.991,
+        "nominal_pct": 0.0,
+        "scene_pct": 16.504,
+        "underfilled": 0,
+        "working": 0,
+        "working_pct": 0.0
+      },
+      "strength": {
+        "attempts": 256,
+        "damage_pct_fitted": 56.11,
+        "nominal_pct": 0.781,
+        "scene_pct": 39.484,
+        "underfilled": 0,
+        "working": 8,
+        "working_pct": 3.125
+      }
+    }
+  },
+  "overall": {
+    "case": {
+      "attempts": 1536,
+      "damage_pct_fitted": 47.417,
+      "nominal_pct": 11.523,
+      "scene_pct": 47.15,
+      "underfilled": 0,
+      "working": 225,
+      "working_pct": 14.648
+    },
+    "clean": {
+      "attempts": 1536,
+      "damage_pct_fitted": 0.0,
+      "nominal_pct": 100.0,
+      "scene_pct": 100.0,
+      "underfilled": 0,
+      "working": 1536,
+      "working_pct": 100.0
+    },
+    "free": {
+      "attempts": 1536,
+      "damage_pct_fitted": 41.171,
+      "nominal_pct": 16.406,
+      "scene_pct": 53.339,
+      "underfilled": 0,
+      "working": 315,
+      "working_pct": 20.508
+    },
+    "random": {
+      "attempts": 1536,
+      "damage_pct_fitted": 74.375,
+      "nominal_pct": 0.26,
+      "scene_pct": 17.209,
+      "underfilled": 0,
+      "working": 5,
+      "working_pct": 0.326
+    },
+    "review": {
+      "attempts": 1536,
+      "damage_pct_fitted": 36.217,
+      "nominal_pct": 18.49,
+      "scene_pct": 58.544,
+      "underfilled": 0,
+      "working": 362,
+      "working_pct": 23.568
+    },
+    "review_only": {
+      "attempts": 1536,
+      "damage_pct_fitted": 41.282,
+      "nominal_pct": 10.547,
+      "scene_pct": 52.662,
+      "underfilled": 0,
+      "working": 227,
+      "working_pct": 14.779
+    },
+    "sequential": {
+      "attempts": 1536,
+      "damage_pct_fitted": 53.388,
+      "nominal_pct": 6.12,
+      "scene_pct": 40.141,
+      "underfilled": 0,
+      "working": 121,
+      "working_pct": 7.878
+    },
+    "shuffled": {
+      "attempts": 1536,
+      "damage_pct_fitted": 75.18,
+      "nominal_pct": 0.0,
+      "scene_pct": 17.161,
+      "underfilled": 0,
+      "working": 1,
+      "working_pct": 0.065
+    },
+    "strength": {
+      "attempts": 1536,
+      "damage_pct_fitted": 57.992,
+      "nominal_pct": 5.404,
+      "scene_pct": 36.7,
+      "underfilled": 0,
+      "working": 147,
+      "working_pct": 9.57
+    }
+  },
+  "paired": {
+    "case-sequential": {
+      "difference_pp": 6.771,
+      "interval_pp": [
+        5.273,
+        8.268
+      ],
+      "losses": 26,
+      "ties": 1380,
+      "wins": 130
+    },
+    "free-case": {
+      "difference_pp": 5.859,
+      "interval_pp": [
+        4.297,
+        7.487
+      ],
+      "losses": 38,
+      "ties": 1370,
+      "wins": 128
+    },
+    "free-sequential": {
+      "difference_pp": 12.63,
+      "interval_pp": [
+        10.872,
+        14.453
+      ],
+      "losses": 25,
+      "ties": 1292,
+      "wins": 219
+    },
+    "review-case": {
+      "difference_pp": 8.919,
+      "interval_pp": [
+        7.031,
+        10.872
+      ],
+      "losses": 55,
+      "ties": 1289,
+      "wins": 192
+    },
+    "review-free": {
+      "difference_pp": 3.06,
+      "interval_pp": [
+        1.302,
+        4.818
+      ],
+      "losses": 71,
+      "ties": 1347,
+      "wins": 118
+    },
+    "review-sequential": {
+      "difference_pp": 15.69,
+      "interval_pp": [
+        13.737,
+        17.708
+      ],
+      "losses": 28,
+      "ties": 1239,
+      "wins": 269
+    }
+  },
+  "primary_gate": true,
+  "renders": 142872,
+  "scenes_generated": 35718
+}
