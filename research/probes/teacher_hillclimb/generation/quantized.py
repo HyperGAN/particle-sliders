@@ -20,6 +20,7 @@ from . import (
     middle_game,
     release,
     rescue_game,
+    six,
     stock,
     stream_game,
     texture_game,
@@ -137,6 +138,7 @@ def studies():
     yield texture_game.TAG, texture_game.panel()
     yield texture_game.INITIAL, texture_game.panel(initial=True)
     yield stream_game.TAG, stream_game.panel()
+    yield six.TAG, six.panel()
 
 
 if __name__ == "__main__":

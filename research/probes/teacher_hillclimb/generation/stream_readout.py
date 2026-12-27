@@ -38,9 +38,9 @@ def loss_bound(losses, n):
     return hi * 100.0
 
 
-def panel(data, learner):
+def panel(data, learner, names=(*sg.TARGETED, *sg.COARSE)):
     table = {}
-    for name in (*sg.TARGETED, *sg.COARSE):
+    for name in names:
         n = sg.SUBSET if name in sg.COARSE else sg.N
         tasks = [k for k in sg.tasks() if k[2] % 1000 < n]
         by_bank = {}

@@ -168,13 +168,15 @@ def purchase(t, table, floor, cap=96):
     )
 
 
-def target(t, ids, pairs, rank, method):
+def target(t, ids, pairs, rank, method, *, scale_on_direction=False):
     scenes, coef = simulate.teachers(t, ids)
     if len(ids) < COUNT:
         return coef, [], False
     g = t.gram[scenes]
     pos = direction(pairs, rank, ids, method=method, seed=t.seed)
-    w, limited = consensus.scaled(g, g @ coef, [RULE], direction=pos)
+    w, limited = consensus.scaled(
+        g, g @ coef, [RULE], direction=pos, scale_on_direction=scale_on_direction
+    )
     return np.broadcast_to(w[0], coef.shape), ids[pos].tolist(), bool(limited[0])
 
 

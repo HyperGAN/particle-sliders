@@ -175,7 +175,7 @@ def panel(shard=None, *, source=simulate.DATA, ledger=None):
         yield job
 
 
-def checked_purchase(t, head, coefficients, receipt, floor):
+def checked_purchase(t, head, coefficients, receipt, floor, **options):
     """Rebuild this request through the public callbacks on complete RGB fields."""
     reader = "coarse" if head[3].startswith("coarse_") else "targeted"
     view = saving.view(t, reader)
@@ -201,7 +201,7 @@ def checked_purchase(t, head, coefficients, receipt, floor):
             seen[i] @ t.coef[i, k],
         )
 
-    result = stream.run(start, edit, seed=t.seed, floor=floor)
+    result = stream.run(start, edit, seed=t.seed, floor=floor, **options)
     mask = np.zeros_like(view.valid[: len(seen)])
     for i, k in actions:
         mask[i, k] = True
