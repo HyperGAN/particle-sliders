@@ -36,11 +36,15 @@ def estimates(gram, cross, rules):
     return scaled(gram, cross, rules)[0]
 
 
-def scaled(gram, cross, rules, *, direction=None, scale_on_direction=False):
-    """All 16 determine the metric. Optionally restrict the reference lengths."""
+def scaled(
+    gram, cross, rules, *, direction=None, scale_on_direction=False, required=COUNT
+):
+    """All paid examples determine the metric. Optionally restrict reference lengths."""
     require(
         gram.ndim == cross.ndim == 3
-        and gram.shape[0] == COUNT
+        and type(required) is int
+        and 1 <= required <= COUNT
+        and gram.shape[0] == required
         and gram.shape[1] == gram.shape[2] > 0
         and cross.shape == (*gram.shape[:2], 3)
         and np.isfinite(gram).all()
@@ -56,7 +60,7 @@ def scaled(gram, cross, rules, *, direction=None, scale_on_direction=False):
             ids.ndim == 1
             and ids.dtype.kind in "iu"
             and len(ids) > 0
-            and np.all((ids >= 0) & (ids < COUNT))
+            and np.all((ids >= 0) & (ids < required))
             and len(np.unique(ids)) == len(ids),
             "invalid direction rows",
         )

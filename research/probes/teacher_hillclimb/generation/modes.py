@@ -15,9 +15,10 @@ LOCK = "modes-dev.json"
 
 
 def split(gram, cross):
-    """Cosines of fitted RGB changes, evaluated over the same 16 paid inputs."""
+    """Cosines of fitted RGB changes, evaluated over the same paid inputs."""
+    n = len(gram)
     w = np.linalg.solve(gram + 0.001 * np.eye(gram.shape[-1]), cross)
-    inner = w.reshape(COUNT, -1) @ (gram.mean(0) @ w).reshape(COUNT, -1).T
+    inner = w.reshape(n, -1) @ (gram.mean(0) @ w).reshape(n, -1).T
     length = np.sqrt(np.maximum(np.diag(inner), 0.0))
     norm = np.outer(length, length)
     cos = np.divide(inner, norm, out=np.zeros_like(inner), where=norm > 1e-16)
@@ -42,7 +43,7 @@ def split(gram, cross):
         )
     if membership is None:
         return None
-    return membership, distances[np.arange(COUNT), membership]
+    return membership, distances[np.arange(n), membership]
 
 
 def questions(membership, centrality):

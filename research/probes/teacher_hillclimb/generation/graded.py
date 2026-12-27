@@ -131,7 +131,7 @@ class Groups:
         return self.ids[indices], w, bool(limited[0]), answers
 
 
-def prepare(table, paid, gram, products, bonus):
+def prepare(table, paid, gram, products, bonus, *, required=COUNT):
     """Expose coarse intensity on paid cells. Never read the targeted grades."""
     n = len(paid)
     visible = breadth.prefix(table, n)
@@ -152,13 +152,18 @@ def prepare(table, paid, gram, products, bonus):
     if not bonus:
         rank = replace(rank, direction=0.0)
     ids = pairs.pick(rank)
-    if len(ids) < COUNT:
+    require(0 < required <= COUNT and len(ids) <= required, "wrong eligible count")
+    if len(ids) < required:
         empty = np.array([])
         return Groups(ids, empty, empty, empty, empty, empty, None)
     i, k = np.divmod(ids, menu.ACTIONS)
     x = gram[i]
     y = np.stack([products[pos] for pos in zip(i, k, strict=True)])
-    default = stream.direction(pairs, rank, ids, method="top")
+    default = (
+        stream.direction(pairs, rank, ids, method="top")
+        if required == COUNT
+        else np.arange(min(6, required))
+    )
     return Groups(
         ids, x, y, visible.matched[i, k], visible.on[i, k], default, modes.split(x, y)
     )

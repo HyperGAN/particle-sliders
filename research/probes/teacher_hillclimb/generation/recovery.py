@@ -81,16 +81,21 @@ class Estimate:
         ]
 
 
-def estimate(t, paid, ids, direction, w, limited, checks=(), *, targeted=False):
+def estimate(
+    t, paid, ids, direction, w, limited, checks=(), *, targeted=False, required=COUNT
+):
     eligible = np.flatnonzero(paid & t.menu.valid[: len(paid)])
     observed = [j for j, _ in checks]
     require(
         set(ids) <= set(eligible)
         and set(direction) <= set(ids)
-        and len(set(np.asarray(ids, dtype=int) // paid.shape[1])) == len(ids) <= COUNT
+        and 0 < required <= COUNT
+        and len(set(np.asarray(ids, dtype=int) // paid.shape[1]))
+        == len(ids)
+        <= required
         and len(set(observed)) == len(checks)
         and set(observed) <= set(eligible)
-        and (w is not None) == (len(ids) == COUNT),
+        and (w is not None) == (len(ids) == required),
         "unpaid, repeated or incomplete teaching examples",
     )
     return Estimate(

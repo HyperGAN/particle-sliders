@@ -26,11 +26,13 @@ LOCK = "stream-dev.json"
 RULE = consensus.Rule(0, 0.75, 1)
 
 
-def buy(order, start, acquire, *, floor, max_renders=96):
+def buy(order, start, acquire, *, floor, max_renders=96, required=COUNT):
     """Ask for the next neutral only if another start is still needed."""
     require(
-        type(floor) is int
-        and floor in FLOORS
+        type(required) is int
+        and required in (4, 6, 8, 10, 12, COUNT)
+        and type(floor) is int
+        and (floor in FLOORS if required == COUNT else floor == required)
         and type(max_renders) is int
         and 2 * floor <= max_renders <= 96,
         "bad minimum number of starts or render cap",
@@ -41,7 +43,7 @@ def buy(order, start, acquire, *, floor, max_renders=96):
     failed = []
     n = 0
     for i, k in enumerate(first):
-        if (i >= floor and valid >= COUNT) or i + paid.sum() + 2 > max_renders:
+        if (i >= floor and valid >= required) or i + paid.sum() + 2 > max_renders:
             break
         n += 1
         if not start(i):
@@ -53,7 +55,7 @@ def buy(order, start, acquire, *, floor, max_renders=96):
             failed.append(i)
     if n == 32:
         for i in failed:
-            if valid >= COUNT or n + paid.sum() == max_renders:
+            if valid >= required or n + paid.sum() == max_renders:
                 break
             k = int(second[i])
             paid[i, k] = True
@@ -158,13 +160,14 @@ def paid_pairs(t, table, mask, scoring):
     return agreement.paid(prefix, mask, t.gram[:n], t.gram[i] @ t.coef[i, k], scoring)
 
 
-def purchase(t, table, floor, cap=96):
+def purchase(t, table, floor, cap=96, *, required=COUNT):
     return buy(
         retry.schedule(32, t.seed),
         lambda i: True,
         lambda i, k: table.valid[i, k],
         floor=floor,
         max_renders=cap,
+        required=required,
     )
 
 
