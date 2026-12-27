@@ -4237,3 +4237,31 @@ control and worst-condition rules as the adaptive test.
 Applying the estimate instead of training once is feasible
 only for a directly usable map. It does not show that training
 can be dropped from a generative model.
+
+### What will clipping do to the two-bank tests?
+
+The adaptive and strength tests use RGB changes before rounding,
+as specified above. A small change in an already bright area
+may disappear on a display. As a sensitivity check, repeat
+the decision rules on **8-bit** outputs. This is an additional
+measurement on the same 480 and 320 draws, including the
+incomplete cyanotype, after locking all training choices and
+predictions but before reading out either study.
+
+Use the original 64 drawings of each draw and the same
+64 grayscale photographic shapes. For each of the 4,640
+attempts check both the game and the supplied map. For each
+scene round the neutral, requested, competing and actual outputs
+separately to the nearest 8-bit RGB levels after clipping to
+the unit interval. Use round to even for exact halfway
+values. Measure the difference from the rounded neutral and
+apply the original strength and spill tests to those differences.
+Keep all decisions including wrong-effect successes. A zero
+requested difference still fails the scene.
+
+Report the number newly passing and newly failing on both
+banks together. Reapply the same controls, contrasts and
+thresholds to the rounded scores. Call an original gain or
+saving robust to display only when it passes both ways.
+Keep the original unrounded forecasts and evaluation primary.
+This measures numerical fidelity, separate from visual votes.
