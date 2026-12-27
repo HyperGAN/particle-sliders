@@ -6693,3 +6693,35 @@ history available here. It is neither a probability that a
 new method will work nor a substitute for the interval on
 new requests. No new training cost or speed claim is based
 on access to these additional fits.
+
+## Does the trained image actually carry both changes?
+
+The primary score on the tinted requests checks the combined
+effect. We already know the direct scores and that the
+primary alone can satisfy that score on 487 requests. Before
+the tinted test games, add this diagnostic. Keep every
+planned decision and forecast unchanged.
+
+For each image regress the change in raw RGB jointly on
+the two exact changes, the primary effect and the tint.
+Use no intercept. Measure both coefficients in units of
+the requested strengths. An image counts for this check
+if it passes the original combined test **and** both
+individual coefficients lie in [0.75, 1.25]. Apply all
+three conditions to the same image before counting
+52/64 and 8/16 in each of four groups, on both banks as
+before. Count a missing fit, invisible change, or a
+determinant at most 10⁻¹² of the product of the two
+squared norms as a failure. Show the number of unusable
+reference images and confirm the exact combined map and
+each omission separately.
+
+Report the direct and trained counts out of 1,000,
+by primary edit and by method. Report paired gains for
+Protected over Eight and Plain with this stricter reading.
+Check how many choices relied on a group of one. The
+dispersion of a single example is zero by construction.
+We know from an audit of the plan that ten tinted groups
+have one example. Preserve those choices. These diagnostics
+test the interpretation of a joint success. They cannot
+give a failed method credit in the original comparison.
