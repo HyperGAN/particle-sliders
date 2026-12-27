@@ -3565,3 +3565,32 @@ the results and wrong-region counts with cheap fits when all
 votes on a request are right or all are wrong, keeping the same
 expected 90% marginal accuracy. This is a sensitivity analysis
 of correlated error, outside the primary claim.
+
+### Can ranking throw away a correct minority before review?
+
+The [development screen](results/modes-dev.json) chose up to six
+by intensity and the 75th percentile of their lengths. It passed
+239/256 at 890 grades, versus 219/256 at 4,918 grades, with
+13 versus 15 wrong-location passes. Among the 17 failures, 11
+selected sets contained only the wrong region. Ten of those
+had at least one correct alternative among paid eligible edits.
+The ranker favors agreement with the average direction. When the
+wrong region is more common this can discard the correct one.
+
+Before drawing the new requests, add **one** fifth arm to the
+same comparison. In the coarse selection of 16 set the existing
+direction penalty to zero. Keep every other weight, the group
+search, rule, vote limit, timing and test unchanged. Use the new
+group assignments for deciding whom to ask. This may change
+which judgments are purchased. Keep every original comparison.
+Do not retune on this additional arm.
+
+Judge this explicitly separate remedy by the same requirements
+against full review. For credit beyond the original grouped rule,
+require more joint passes, a positive lower bound on their paired
+gain, no cell losing over five points, and fewer wrong-location
+passes. Report the number of cases where the chosen set loses
+all correct examples despite at least one paid eligible match.
+Report actual and predicted gains on both contrasts. A result
+on two competing spatial changes is no reason to drop the
+agreement score in other settings.
