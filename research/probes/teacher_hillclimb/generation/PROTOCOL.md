@@ -3758,3 +3758,29 @@ units followed by smaller lengths. These 60 development fits
 use no outcomes from unfinished comparisons and no additional
 test images. Publish their coefficients and the choice before
 any evaluation of the selected change on new requests.
+
+### Can we keep the original units?
+
+Before reading the unit fits we also checked a design suggested
+by the independent review. Choose the 16 demonstration textures
+as a function of the size of the supplied filter's response.
+The same 375 candidates cover all six clean effects. We verified
+at least 50 usable fields per effect on geometry alone. The
+[original design](textures.py) never measured the size of the
+change it asked the trainer to learn.
+
+For a supplied map, keep the textures with full feature rank
+(smallest eigenvalue greater than 1e−5) and response length
+between 10 and 15. If there are fewer than 16, use the
+remaining full-rank candidates closest to that range, breaking
+ties by index. To choose among eligible inputs, start empty.
+At each step consider adding each available field once and
+pick the one minimizing the worse of the two trace scores on
+the training drawings and the location collection. Break ties
+by pool order. This rule keeps valid 64 × 64 gray inputs and
+uses the supplied operator without any change of scale.
+
+Make **12** development fits on the same six exact edits and
+two seeds. Check their worst relative error on both training
+banks using the same calculation as the units study. Keep
+this alternative separate from the choice of units.
