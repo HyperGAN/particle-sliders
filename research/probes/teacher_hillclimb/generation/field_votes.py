@@ -151,6 +151,43 @@ def score(menu, ballots):
     return {"cells": cells, "readers": checks, "changed": counts(changed, OUTCOMES)}
 
 
+def by_success(menu, ballots, tables):
+    """Describe the already unmasked preferences by the primary test result."""
+    votes_by_reader = [unmask(menu, r, ballots[r]) for r in votes.READERS]
+    groups = Counter()
+    for block, effect in votes.CELLS:
+        item = menu["menus"][f"{block}/{effect}/visual_agreement"]
+        if item["before"] == item["after"]:
+            continue
+        fits = [results.identifier(block, effect, arm, item) for arm in results.ARMS]
+        panels = [tables[name, "test"] for name in fits]
+        for scene, left, right in zip(menu["test"], *panels, strict=True):
+            require(scene == left["scene"] == right["scene"], "unaligned panels")
+            choice = majority([r[block, effect, scene][1] for r in votes_by_reader])
+            groups[left["success"], right["success"], choice] += 1
+    return groups
+
+
+def display(outcome):
+    """Keep preferences on changed menus separate from identical-image controls."""
+    print("SD-Turbo · secondary visual preferences of three AI readers")
+    print("Request             Reviewed  Original   Tie")
+
+    def row(name, counts):
+        print(f"{name:<20}{counts['after']:>8}{counts['before']:>10}{counts['tie']:>6}")
+
+    for name, cell in outcome["cells"].items():
+        if not cell["identical_control"]:
+            row(name, cell)
+    row("Changed lists", outcome["changed"])
+    for name, reader in outcome["readers"].items():
+        control = reader["control"]
+        print(
+            f"Reader {name.upper()} tied {control['tie']} of {sum(control.values())} "
+            "identical controls."
+        )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=simulate.DATA)
@@ -181,7 +218,23 @@ def main():
             ballots[row[0]].append(row)
         outcome = score(menu, ballots)
         require(read(report) == outcome, "visual decisions changed")
-    print(outcome)
+    display(outcome)
+    if not args.collect and (args.source / "field-scores.csv").is_file():
+        require(
+            results.summarize(args.source, menu) == read(args.source / "field.json"),
+            "field scores changed",
+        )
+        groups = by_success(menu, ballots, results.read_table(args.source))
+        print("Successful edits    Reviewed  Original   Tie")
+        for a, b, label in (
+            (0, 0, "Neither"),
+            (1, 1, "Both"),
+            (1, 0, "Original only"),
+            (0, 1, "Reviewed only"),
+        ):
+            print(
+                f"{label:<20}{groups[a, b, 'after']:>8}{groups[a, b, 'before']:>10}{groups[a, b, 'tie']:>6}"
+            )
 
 
 if __name__ == "__main__":

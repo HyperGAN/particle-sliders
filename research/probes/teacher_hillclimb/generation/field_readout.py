@@ -317,6 +317,32 @@ def load_menu(source):
     return read(path)
 
 
+def display(score, subjects):
+    """Report both endpoints in collection order, with their own denominators."""
+    print("SD-Turbo · original → reviewed")
+    print("Request         Useful teachers     Clear, intact edits    Gained  Lost")
+
+    def row(label, teachers, learned):
+        size = teachers["retained"] + teachers["replaced"]
+        useful = f"{teachers['before']} → {teachers['after']} of {size}"
+        edits = (
+            f"{learned['before']['success']} → {learned['after']['success']} "
+            f"of {learned['assigned']}"
+        )
+        print(
+            f"{label:<16}{useful:<20}{edits:<23}"
+            f"{learned['wins']:>6}{learned['losses']:>6}"
+        )
+
+    for name, cell in score["cells"].items():
+        row(name, cell["teachers"], cell["learned"])
+    row("Total", score["teachers"], score["pooled"]["all"])
+    print(
+        f"The same {subjects} subjects appear in each request. "
+        "Gains and losses count edits that crossed the success threshold."
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=simulate.DATA)
@@ -331,8 +357,7 @@ def main():
         dump(path, score)
     else:
         require(score == read(path), "field scores changed")
-    print(score["teachers"])
-    print(score["pooled"]["all"])
+    display(score, len(menu["test"]))
 
 
 if __name__ == "__main__":

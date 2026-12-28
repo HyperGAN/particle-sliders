@@ -45,6 +45,15 @@ def test_balanced_by_cell_and_reader():
             )
 
 
+def test_report_excludes_identical_controls_from_preferences(capsys):
+    menu, ballots = trial()
+    review.display(review.score(menu, ballots))
+    lines = capsys.readouterr().out.splitlines()
+    assert " ".join(lines[-4].split()) == "Changed lists 160 0 0"
+    assert all("32 of 32 identical controls" in line for line in lines[-3:])
+    assert not any("first/sepia" in line for line in lines)
+
+
 def test_reject_wrong_order_or_missing_reading():
     menu, ballots = trial()
     rows = ballots[votes.READERS[0]]
@@ -55,6 +64,18 @@ def test_reject_wrong_order_or_missing_reading():
     rows.pop()
     with pytest.raises(ValueError):
         review.score(menu, ballots)
+
+
+def test_secondary_preferences_use_the_same_subjects_as_the_primary_score():
+    menu, ballots = trial()
+    tables = review.results.read_table(simulate.DATA)
+    groups = review.by_success(menu, ballots, tables)
+    assert sum(groups.values()) == 160
+    assert (groups[0, 0, "after"], groups[1, 1, "after"]) == (121, 38)
+    assert groups[1, 0, "after"] == 1
+    tables["second-cyan-after", "test"].reverse()
+    with pytest.raises(ValueError, match="unaligned"):
+        review.by_success(menu, ballots, tables)
 
 
 def test_split_is_tied():

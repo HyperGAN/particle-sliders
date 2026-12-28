@@ -41,6 +41,15 @@ def test_menu_and_review_votes_are_paired():
     assert readout.identifier("first", "sepia", "after", item) == "first-sepia-before"
 
 
+def test_report_counts_intact_edits_separately_from_teachers(capsys):
+    menu = readout.load_menu(simulate.DATA)
+    score = readout.summarize(simulate.DATA, menu)
+    readout.display(score, len(menu["test"]))
+    lines = capsys.readouterr().out.splitlines()
+    assert " ".join(lines[-2].split()) == "Total 33 → 44 of 96 46 → 45 of 192 0 1"
+    assert "same 32 subjects" in lines[-1]
+
+
 def test_reordering_kept_teachers_can_affect_calibration():
     menu = readout.load_menu(simulate.DATA)["menus"]
     totals = {key: readout.teacher_summary(item, set()) for key, item in menu.items()}
