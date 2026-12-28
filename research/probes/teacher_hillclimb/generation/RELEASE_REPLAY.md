@@ -79,6 +79,11 @@ of 160 comparisons by majority, the original on 16 and neither on
 75. In 58 of the 69 reviewed wins, **both outputs fell short** of
 a clear, intact print. All readers tied all 32 identical controls.
 
+Silver accounted for most of that preference. In a separate
+[grayscale control](SILVER.md), the same training setup got a
+clean print on just one subject per fit even when given aligned
+targets. A direct conversion passed on 24 of the 32 subjects.
+
 Use review to inspect choices and replace weak examples when
 the extra judgments are worthwhile. Compare the trained slider
 on fresh subjects before counting an improvement. Neither the
@@ -137,17 +142,18 @@ Use the held-out ranking and confirmation panels to judge the finished slider.
 
 This checks the installed Vibe reviewer on both studies. It rebuilds
 the six SD-Turbo training lists and rechecks the reported strengths,
-success counts and blinded preferences from saved readings. It uses
+success counts and blinded preferences from saved readings. It also
+rechecks the separate [grayscale control](SILVER.md). It uses
 no GPU, model weights, private images or paid service. For retraining
 and checking the actual images see [the full comparison](FIELD_RUN.md).
 
 Already have the research branch? Start at its root and skip this first block.
-Otherwise, use Git to fetch just [the 86 files](replay-files.txt)
+Otherwise, use Git to fetch just [the 88 files](replay-files.txt)
 for these checks. This leaves a small checkout in `teacher-review-check`.
 
 ```sh
 set -eu
-revision=24f7dc45f67aac4413ea2d209f35c704df2b3fa2
+revision=92032e45b501988ae4bf961cbd908067fbad0ac6
 git init -q teacher-review-check
 cd teacher-review-check
 git remote add origin https://github.com/HyperGAN/particle-sliders.git
@@ -176,10 +182,13 @@ python -m "$m.release_replay"
 python -m "$m.field_menu" | cmp - "$p/results/field-menu.json"
 python -m "$m.field_readout"
 python -m "$m.field_votes"
+python -m "$m.silver_readout"
 ```
 
 The first check reports 35 reviews and 560 ordered slots. `cmp`
 prints nothing when the training lists and query order match.
-The final two tables distinguish successful edits from the pictures
+The field tables distinguish successful edits from the pictures
 the AI readers preferred. The last table splits their preferences
-according to which edits passed the primary test.
+according to which edits passed the primary test. The grayscale
+check prints the two direct counts, the two fit comparisons and
+the decisions against [the original thresholds](SILVER_PLAN.md).
