@@ -58,6 +58,12 @@ pairs** and the mean gain rose from 0.0849 to 0.1017. Yet neither set
 of silver sliders produced a single qualifying result. Across the
 other two requests the continuous scores barely moved.
 
+Would a cleaner positive example fix silver? In a [separate check](SILVER.md),
+each neutral supplied its own exact grayscale target. The encoder
+and decoder could show a qualifying print on 24 subjects. Each
+resulting slider qualified on just one. This follow-up used the
+same subjects after we had seen the results above.
+
 Every silver fit chose 1×. Every sepia and cyan fit chose 2×, the
 largest setting we offered. Both versions of each slider therefore
 ran at the **same strength**. We kept the four settings in the plan.
