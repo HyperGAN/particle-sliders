@@ -65,6 +65,26 @@ pool and original teachers. It tests no live judge, uncertain scores,
 new renders or trained sliders. A gain in useful teachers leaves the
 effect on slider quality open.
 
+## Did better examples yield clearer edits?
+
+In a [separate SD-Turbo test](FIELD.md), review improved the
+training pairs from 33 to 44 useful out of 96. The number of
+clear, intact edits went from 46 to 45 out of 192. Both trained counts
+use the same 32 subjects across six comparisons. A single result
+fell below the cutoff, with no new successes.
+
+Three blinded AI readers also compared the outputs. Where the
+teacher lists changed, they preferred the reviewed version on 69
+of 160 comparisons by majority, the original on 16 and neither on
+75. In 58 of the 69 reviewed wins, **both outputs fell short** of
+a clear, intact print. All readers tied all 32 identical controls.
+
+Use review to inspect choices and replace weak examples when
+the extra judgments are worthwhile. Compare the trained slider
+on fresh subjects before counting an improvement. Neither the
+SD-Turbo transfer nor the Anima archive measures a change in
+finished Anima or XL images.
+
 ## Try it on a new slider
 
 A striking ON image can make a poor teacher. If the face or camera
@@ -115,15 +135,51 @@ Use the held-out ranking and confirmation panels to judge the finished slider.
 
 ## Reproduce on CPU
 
-Use a fresh Python 3.12 environment at the root of this research checkout.
-The [Vibe 0.5.0 wheel](https://github.com/HyperGAN/illustrious-xl-particle-sliders/releases/tag/v0.2.0)
-is the same in both product releases. This check uses only public tables
-and temporary review receipts. It needs no GPU, model or paid service.
+This checks the installed Vibe reviewer on both studies. It rebuilds
+the six SD-Turbo training lists and rechecks the reported strengths,
+success counts and blinded preferences from saved readings. It uses
+no GPU, model weights, private images or paid service. For retraining
+and checking the actual images see [the full comparison](FIELD_RUN.md).
+
+Already have the research branch? Start at its root and skip this first block.
+Otherwise, use Git to fetch just [the 86 files](replay-files.txt)
+for these checks. This leaves a small checkout in `teacher-review-check`.
 
 ```sh
-export CUDA_VISIBLE_DEVICES="" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-export MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+set -eu
+revision=24f7dc45f67aac4413ea2d209f35c704df2b3fa2
+git init -q teacher-review-check
+cd teacher-review-check
+git remote add origin https://github.com/HyperGAN/particle-sliders.git
+git config remote.origin.promisor true
+git config remote.origin.partialclonefilter blob:none
+git fetch --no-tags --depth=1 --filter=blob:none origin "$revision"
+git show "$revision:research/probes/teacher_hillclimb/generation/replay-files.txt" |
+  git sparse-checkout set --no-cone --stdin
+git checkout --detach "$revision"
+```
+
+Use a fresh Python 3.12 environment. Both product releases include
+the same [Vibe 0.5.0 wheel](https://github.com/HyperGAN/illustrious-xl-particle-sliders/releases/tag/v0.2.0).
+
+```sh
+set -eu
+python3.12 -m venv .venv
+. .venv/bin/activate
 python -m pip install numpy==2.4.6 pillow==13.0.0 \
   'https://github.com/HyperGAN/illustrious-xl-particle-sliders/releases/download/v0.2.0/particle_sliders_vibe-0.5.0-py3-none-any.whl#sha256=0b67242a8531474894986ebb26c0c659f1971a9089955f7b8c6b8a6f4fc5d4fd'
-python -m research.probes.teacher_hillclimb.generation.release_replay
+export CUDA_VISIBLE_DEVICES="" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+p=research/probes/teacher_hillclimb/generation
+m=research.probes.teacher_hillclimb.generation
+python -m "$m.release_replay"
+python -m "$m.field_menu" | cmp - "$p/results/field-menu.json"
+python -m "$m.field_readout"
+python -m "$m.field_votes"
 ```
+
+The first check reports 35 reviews and 560 ordered slots. `cmp`
+prints nothing when the training lists and query order match.
+The final two tables distinguish successful edits from the pictures
+the AI readers preferred. The last table splits their preferences
+according to which edits passed the primary test.

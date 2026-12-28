@@ -6,11 +6,14 @@ and held-out panel for each fit have been chosen.
 
 ## Check the public tables
 
-Use the [lightweight environment](README.md#recalculate-from-the-public-data)
+For a small checkout and a replay with the released wheel, use
+[the CPU quick start](RELEASE_REPLAY.md#reproduce-on-cpu).
+For the full checkout, use [the lightweight environment](README.md#recalculate-from-the-public-data)
 from the repository root. This path uses no network, model weights or original
 images. It recomputes the majorities on training pairs, checks the exported
 identities and paired groups, chooses strengths on the four development
 subjects, scores every held-out pair and unmasks the visual ballots.
+The final table crosses the preferences with success on the same subjects.
 
 ```sh
 p=research/probes/teacher_hillclimb/generation
