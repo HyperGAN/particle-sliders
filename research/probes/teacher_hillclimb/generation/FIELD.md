@@ -19,6 +19,8 @@ The [test plan](FIELD_PLAN.md) fixes the primary measurement. The
 [visual comparison](FIELD_VOTES.md) asks a different question. A print can
 look better next to its alternative and still fail the requested effect.
 
+![SD-Turbo review raised useful teachers from 33 to 44 of 96. Clear prints went from 46 to 45 of 192. AI readers preferred review 69 times, the original 16 times and tied 75.](results/field-review.svg)
+
 ## What reached the image?
 
 The arrow goes from the original choices to reviewed choices. **Success**

@@ -20,6 +20,9 @@ p=research/probes/teacher_hillclimb/generation
 m=research.probes.teacher_hillclimb.generation
 python -m "$m.field_readout"
 python -m "$m.field_votes"
+chart=$(mktemp -d)
+python -m "$m.field_chart" "$chart"
+cmp "$chart/field-review.svg" "$p/results/field-review.svg"
 python -m pytest -q "$p/test_field_readout.py" "$p/test_field_votes.py"
 ```
 

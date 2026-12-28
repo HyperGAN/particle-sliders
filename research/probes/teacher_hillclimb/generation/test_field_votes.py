@@ -1,9 +1,11 @@
 """Make sure masking, unmasking and the identical controls use the same panels."""
 
+from xml.etree import ElementTree
+
 import pytest
 
+from . import field_chart, simulate, votes
 from . import field_votes as review
-from . import simulate, votes
 
 
 def trial():
@@ -84,3 +86,10 @@ def test_split_is_tied():
     assert review.majority(["tie", "before", "tie"]) == "tie"
     with pytest.raises(ValueError):
         review.majority(["after", "after"])
+
+
+def test_chart_replays_the_published_panel():
+    generated = field_chart.chart(simulate.DATA)
+    assert generated == (simulate.DATA / "field-review.svg").read_text()
+    root = ElementTree.fromstring(generated)
+    assert "58 of the 69 reviewed wins" in "".join(root.itertext())
