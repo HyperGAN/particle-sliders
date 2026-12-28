@@ -1,0 +1,110 @@
+{
+  "cells": {
+    "first/cyan": {
+      "after": 0,
+      "before": 0,
+      "identical_control": false,
+      "split_three_ways": 0,
+      "tie": 32,
+      "unanimous": 31
+    },
+    "first/sepia": {
+      "after": 0,
+      "before": 0,
+      "identical_control": true,
+      "split_three_ways": 0,
+      "tie": 32,
+      "unanimous": 32
+    },
+    "first/silver": {
+      "after": 24,
+      "before": 8,
+      "identical_control": false,
+      "split_three_ways": 0,
+      "tie": 0,
+      "unanimous": 27
+    },
+    "second/cyan": {
+      "after": 18,
+      "before": 5,
+      "identical_control": false,
+      "split_three_ways": 2,
+      "tie": 9,
+      "unanimous": 13
+    },
+    "second/sepia": {
+      "after": 0,
+      "before": 0,
+      "identical_control": false,
+      "split_three_ways": 0,
+      "tie": 32,
+      "unanimous": 32
+    },
+    "second/silver": {
+      "after": 27,
+      "before": 3,
+      "identical_control": false,
+      "split_three_ways": 0,
+      "tie": 2,
+      "unanimous": 25
+    }
+  },
+  "changed": {
+    "after": 69,
+    "before": 16,
+    "tie": 75
+  },
+  "readers": {
+    "a": {
+      "changed": {
+        "after": 64,
+        "before": 22,
+        "tie": 74
+      },
+      "control": {
+        "middle": 0,
+        "right": 0,
+        "tie": 32
+      },
+      "position": {
+        "middle": 38,
+        "right": 48,
+        "tie": 106
+      }
+    },
+    "b": {
+      "changed": {
+        "after": 66,
+        "before": 17,
+        "tie": 77
+      },
+      "control": {
+        "middle": 0,
+        "right": 0,
+        "tie": 32
+      },
+      "position": {
+        "middle": 46,
+        "right": 37,
+        "tie": 109
+      }
+    },
+    "c": {
+      "changed": {
+        "after": 74,
+        "before": 15,
+        "tie": 71
+      },
+      "control": {
+        "middle": 0,
+        "right": 0,
+        "tie": 32
+      },
+      "position": {
+        "middle": 46,
+        "right": 43,
+        "tie": 103
+      }
+    }
+  }
+}
