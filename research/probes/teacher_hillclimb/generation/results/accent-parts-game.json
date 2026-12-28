@@ -1,0 +1,103 @@
+{
+  "both": {
+    "counts": {
+      "cyanotype": {
+        "clean": 168,
+        "eight": 33,
+        "plain": 97,
+        "protected": 70
+      },
+      "prismatic": {
+        "clean": 240,
+        "eight": 0,
+        "plain": 82,
+        "protected": 268
+      }
+    },
+    "joint": {
+      "clean": 408,
+      "eight": 33,
+      "plain": 179,
+      "protected": 338
+    },
+    "protected_over": {
+      "eight": {
+        "difference_pp": 30.5,
+        "interval_pp": [
+          28.0,
+          33.0
+        ],
+        "losses": 0,
+        "ties": 695,
+        "wins": 305
+      },
+      "plain": {
+        "difference_pp": 15.9,
+        "interval_pp": [
+          13.0,
+          18.9
+        ],
+        "losses": 64,
+        "ties": 713,
+        "wins": 223
+      }
+    }
+  },
+  "combined": {
+    "counts": {
+      "cyanotype": {
+        "clean": 500,
+        "eight": 115,
+        "plain": 473,
+        "protected": 497
+      },
+      "prismatic": {
+        "clean": 500,
+        "eight": 17,
+        "plain": 428,
+        "protected": 488
+      }
+    },
+    "joint": {
+      "clean": 1000,
+      "eight": 132,
+      "plain": 901,
+      "protected": 985
+    },
+    "protected_over": {
+      "eight": {
+        "difference_pp": 85.3,
+        "interval_pp": [
+          83.1,
+          87.4
+        ],
+        "losses": 1,
+        "ties": 145,
+        "wins": 854
+      },
+      "plain": {
+        "difference_pp": 8.4,
+        "interval_pp": [
+          6.7,
+          10.2
+        ],
+        "losses": 4,
+        "ties": 908,
+        "wins": 88
+      }
+    }
+  },
+  "singleton_exception": {
+    "2110041": true,
+    "2112069": false,
+    "2112090": true,
+    "2113028": true,
+    "2113047": true,
+    "2113061": true,
+    "2115024": true,
+    "2118013": true,
+    "2119042": false,
+    "2119055": true
+  },
+  "unusable_images": 500
+}
