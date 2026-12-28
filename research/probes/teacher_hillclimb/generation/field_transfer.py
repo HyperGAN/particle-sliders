@@ -275,7 +275,7 @@ def decoder(model):
     return vae
 
 
-def experiment(args):
+def experiment(args, *, run_type=Run):
     require(
         version("particle-sliders-vibe") == "0.5.0"
         and version("particle-sliders-core") == version("particlegan") == "0.20.1",
@@ -305,7 +305,7 @@ def experiment(args):
                 continue
             tag = f"{bank}-{style}-{arm}"
             print(args.stage, tag, flush=True)
-            run = Run(args.work / tag, args.source, args.cache, vae)
+            run = run_type(args.work / tag, args.source, args.cache, vae)
             raw = run.fit(study[arm])
             out = args.out / tag
             out.mkdir(parents=True, exist_ok=True)
